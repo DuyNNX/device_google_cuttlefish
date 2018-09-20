@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ad15dd2_d5d69140",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2018-09-20T19:10:18Z",
+      "side": 1,
+      "message": "I just submitted the fix for this bug to master, so you can probably remove this comment.\n\nI would still recommend carrying your change, as the mesa3d project pulls in some modules unconditionally (that we don\u0027t need on cuttlefish), and this flag suppresses those modules.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 51
+      },
+      "revId": "f2f2719565437a90f1efba8be282446f75434de4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
