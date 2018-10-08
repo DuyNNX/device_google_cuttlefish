@@ -74,6 +74,7 @@ PRODUCT_PACKAGES += \
     dhcpcd-6.8.2 \
     dhcpcd-6.8.2.conf \
     e2fsck \
+    hostapd \
     ip \
     network \
     perf \
@@ -269,6 +270,12 @@ PRODUCT_PACKAGES += \
 # USB
 PRODUCT_PACKAGES += \
     android.hardware.usb@1.0-service
+
+#
+# WiFi
+#
+PRODUCT_PACKAGES += \
+    android.hardware.wifi@1.0-service \
 
 # TODO vibrator HAL
 # TODO thermal
