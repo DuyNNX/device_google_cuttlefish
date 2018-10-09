@@ -15,8 +15,11 @@
 #
 
 $(call inherit-product, build/target/product/go_defaults.mk)
+<<<<<<< HEAD   (572df4 Enable zram on cuttlefish go image)
 
 # By default, enable zram; experiment can toggle the flag,
 # which takes effect on boot
 PRODUCT_PROPERTY_OVERRIDES += \
     persist.sys.zram_enabled=1
+=======
+>>>>>>> BRANCH (75216c Remove Android Things targets.)

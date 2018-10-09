@@ -21,7 +21,10 @@ lib_path := $(notdir $(HOST_OUT_SHARED_LIBRARIES))
 tests_path := $(notdir $(HOST_OUT_NATIVE_TESTS))
 
 cvd_host_executables := \
+<<<<<<< HEAD   (572df4 Enable zram on cuttlefish go image)
     adb \
+=======
+>>>>>>> BRANCH (75216c Remove Android Things targets.)
     adbshell \
     host_region_e2e_test \
     launch_cvd \
@@ -32,8 +35,11 @@ cvd_host_executables := \
     record_audio \
     cf_qemu.sh \
     ivserver \
+<<<<<<< HEAD   (572df4 Enable zram on cuttlefish go image)
     virtual_usb_manager \
     kernel_log_monitor \
+=======
+>>>>>>> BRANCH (75216c Remove Android Things targets.)
 
 cvd_host_tests := \
     auto_free_buffer_test \

@@ -67,8 +67,12 @@ PRODUCT_PACKAGES += \
     wpa_supplicant.vsoc.conf \
     vsoc_input_service \
     vport_trigger \
+<<<<<<< HEAD   (572df4 Enable zram on cuttlefish go image)
     rename_netiface \
     setup_network \
+=======
+    rename_netiface
+>>>>>>> BRANCH (75216c Remove Android Things targets.)
 
 #
 # Packages for AOSP-available stuff we use from the framework
@@ -116,7 +120,11 @@ PRODUCT_AAPT_CONFIG := normal large xlarge hdpi xhdpi
 #
 PRODUCT_COPY_FILES += \
     device/google/cuttlefish/shared/config/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
+<<<<<<< HEAD   (572df4 Enable zram on cuttlefish go image)
     device/google/cuttlefish/shared/config/camera_v3.json:$(TARGET_COPY_OUT_VENDOR)/etc/config/camera.json \
+=======
+    device/google/cuttlefish/shared/config/camera_v1.json:$(TARGET_COPY_OUT_VENDOR)/etc/config/camera.json \
+>>>>>>> BRANCH (75216c Remove Android Things targets.)
     device/google/cuttlefish/shared/config/init.vsoc.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.vsoc.rc \
     device/google/cuttlefish/shared/config/ueventd.vsoc.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/ueventd.vsoc.rc \
     device/google/cuttlefish/shared/config/media_codecs.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml \

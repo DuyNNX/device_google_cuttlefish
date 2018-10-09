@@ -35,7 +35,12 @@ on fs
     mount_all /vendor/etc/fstab.${ro.hardware}
     restorecon_recursive /vendor
 
+<<<<<<< HEAD   (572df4 Enable zram on cuttlefish go image)
     start setup_network
+=======
+    # works around framework netiface enumeration issue
+    start rename_eth0
+>>>>>>> BRANCH (75216c Remove Android Things targets.)
 
     # TODO(ender): Find better way to talk to serial port.
     chmod 622 /dev/kmsg
@@ -74,6 +79,7 @@ on boot
     start socket_forward_proxy
 
 
+<<<<<<< HEAD   (572df4 Enable zram on cuttlefish go image)
 service setup_network /vendor/bin/setup_network ${ro.boot.cuttlefish_network}
     oneshot
 
@@ -88,6 +94,10 @@ on property:sys.boot_completed=1
 # we don't want to run swapon_all at that time.
 on sys-boot-completed-set && property:persist.sys.zram_enabled=1
     swapon_all /vendor/etc/fstab.${ro.hardware}
+=======
+service rename_eth0 /vendor/bin/rename_netiface eth0 rmnet0
+    oneshot
+>>>>>>> BRANCH (75216c Remove Android Things targets.)
 
 
 service vsoc_guest_region_e2e_test /vendor/bin/vsoc_guest_region_e2e_test
