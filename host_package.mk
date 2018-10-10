@@ -58,6 +58,7 @@ cvd_host_shared_libraries := \
     libnl \
     libc++ \
     libicuuc-host \
+    libvirglrenderer_cuttlefish \
 
 cvd_host_configs := \
     system-root.dtb \
