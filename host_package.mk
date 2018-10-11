@@ -21,7 +21,10 @@ lib_path := $(notdir $(HOST_OUT_SHARED_LIBRARIES))
 tests_path := $(notdir $(HOST_OUT_NATIVE_TESTS))
 
 cvd_host_executables := \
+<<<<<<< HEAD   (5f3400 Ignore oreo-specific changes to the configuration)
     adb \
+=======
+>>>>>>> BRANCH (573b63 Revert "Replace ip_link_add with setup_network.")
     adbshell \
     host_region_e2e_test \
     launch_cvd \

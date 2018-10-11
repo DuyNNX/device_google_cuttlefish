@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (5f3400 Ignore oreo-specific changes to the configuration)
 //
 // Copyright (C) 2018 The Android Open Source Project
 //
@@ -28,4 +29,9 @@ cc_defaults {
             ],
         },
     },
+=======
+cc_defaults {
+  name: "enabled_on_p_and_later",
+  enabled: false
+>>>>>>> BRANCH (573b63 Revert "Replace ip_link_add with setup_network.")
 }
