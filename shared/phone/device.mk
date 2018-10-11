@@ -45,7 +45,13 @@ PRODUCT_PACKAGES += \
     rild \
 
 PRODUCT_COPY_FILES += \
+<<<<<<< HEAD   (5f3400 Ignore oreo-specific changes to the configuration)
     frameworks/native/data/etc/android.hardware.telephony.gsm.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.gsm.xml
+=======
+    device/google/cuttlefish/shared/config/apns-conf.xml:system/etc/apns-conf.xml \
+    device/google/cuttlefish/shared/config/spn-conf.xml:system/etc/spn-conf.xml \
+    frameworks/native/data/etc/android.hardware.telephony.gsm.xml:system/etc/permissions/android.hardware.telephony.gsm.xml
+>>>>>>> BRANCH (573b63 Revert "Replace ip_link_add with setup_network.")
 
 # These flags are important for the GSI, but break auto
 PRODUCT_ENFORCE_RRO_TARGETS := framework-res

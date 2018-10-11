@@ -16,9 +16,19 @@
 
 PRODUCT_COPY_FILES += device/google/cuttlefish_kernel/4.4-x86_64/kernel:kernel
 
+<<<<<<< HEAD   (5f3400 Ignore oreo-specific changes to the configuration)
 PRODUCT_SHIPPING_API_LEVEL := 26
 
 DISABLE_RILD_OEM_HOOK := true
+=======
+# SwiftShader needs libcutils, which is part of the API_LEVEL 26 and 27 VNDK
+# according to pi-dev.
+# However, the framework code that was released with O MR1 doesn't agree, so we
+# can't set PRODUCT_SHIPPING_API_LEVEL. We've tried both of the values below,
+# and in both cases SwiftShader becomes unloadable due to libcutils
+# PRODUCT_SHIPPING_API_LEVEL := 26
+# BOARD_VNDK_VERSION := current
+>>>>>>> BRANCH (573b63 Revert "Replace ip_link_add with setup_network.")
 
 # Explanation of specific properties:
 #   debug.hwui.swap_with_damage avoids boot failure on M http://b/25152138
@@ -116,7 +126,11 @@ PRODUCT_AAPT_CONFIG := normal large xlarge hdpi xhdpi
 #
 PRODUCT_COPY_FILES += \
     device/google/cuttlefish/shared/config/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
+<<<<<<< HEAD   (5f3400 Ignore oreo-specific changes to the configuration)
     device/google/cuttlefish/shared/config/camera_v3.json:$(TARGET_COPY_OUT_VENDOR)/etc/config/camera.json \
+=======
+    device/google/cuttlefish/shared/config/camera_v1.json:$(TARGET_COPY_OUT_VENDOR)/etc/config/camera.json \
+>>>>>>> BRANCH (573b63 Revert "Replace ip_link_add with setup_network.")
     device/google/cuttlefish/shared/config/init.vsoc.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.vsoc.rc \
     device/google/cuttlefish/shared/config/ueventd.vsoc.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/ueventd.vsoc.rc \
     device/google/cuttlefish/shared/config/media_codecs.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml \
@@ -190,8 +204,13 @@ PRODUCT_PACKAGES += \
 #
 PRODUCT_PACKAGES += \
     audio.primary.vsoc \
+<<<<<<< HEAD   (5f3400 Ignore oreo-specific changes to the configuration)
     android.hardware.audio@4.0-impl \
     android.hardware.audio.effect@4.0-impl \
+=======
+    android.hardware.audio@2.0-impl \
+    android.hardware.audio.effect@2.0-impl \
+>>>>>>> BRANCH (573b63 Revert "Replace ip_link_add with setup_network.")
     android.hardware.audio@2.0-service
 
 #

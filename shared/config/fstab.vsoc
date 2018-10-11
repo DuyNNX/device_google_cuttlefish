@@ -1,3 +1,6 @@
 /dev/block/vdb /data ext4 nodev,noatime,nosuid,errors=panic wait
 /dev/block/vdc /cache ext4 nodev,noatime,nosuid,errors=panic wait
+<<<<<<< HEAD   (5f3400 Ignore oreo-specific changes to the configuration)
 /dev/block/zram0 none swap defaults zramsize=75%
+=======
+>>>>>>> BRANCH (573b63 Revert "Replace ip_link_add with setup_network.")
