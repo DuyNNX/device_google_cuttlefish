@@ -17,9 +17,12 @@
 ################################################
 # Begin GCE specific configurations
 
+<<<<<<< HEAD   (193c39 Allow setupwizard.mode to be changed in the launcher)
 DEVICE_MANIFEST_FILE += device/google/cuttlefish/shared/config/manifest.xml
 DEVICE_MANIFEST_FILE += device/google/cuttlefish/shared/auto/manifest-extra.xml
 
+=======
+>>>>>>> BRANCH (04d7b0 Revert "Replace ip_link_add with setup_network.")
 $(call inherit-product, $(SRC_TARGET_DIR)/product/aosp_base_telephony.mk)
 $(call inherit-product, device/google/cuttlefish/shared/device.mk)
 
@@ -47,6 +50,7 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.location.gps.xml:system/etc/permissions/android.hardware.location.gps.xml
 
+<<<<<<< HEAD   (193c39 Allow setupwizard.mode to be changed in the launcher)
 # Broadcast Radio permissions
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.broadcastradio.xml:system/etc/permissions/android.hardware.broadcastradio.xml
@@ -67,6 +71,24 @@ PRODUCT_PACKAGES += android.hardware.automotive.vehicle@2.0-service
 
 # Broadcast Radio
 PRODUCT_PACKAGES += android.hardware.broadcastradio@2.0-service
+=======
+PRODUCT_PROPERTY_OVERRIDES += \
+    android.car.hvac.demo=true
+
+PRODUCT_PROPERTY_OVERRIDES += \
+    keyguard.no_require_sim=true \
+    rild.libpath=libvsoc-ril.so \
+    ro.cdma.home.operator.alpha=Android \
+    ro.cdma.home.operator.numeric=302780 \
+    ro.gsm.home.operator.alpha=Android \
+    ro.gsm.home.operator.numeric=302780 \
+    gsm.sim.operator.numeric=302780 \
+    gsm.sim.operator.alpha=Android \
+    gsm.sim.operator.iso-country=us
+
+# vehicle HAL
+PRODUCT_PACKAGES += android.hardware.automotive.vehicle@2.0-service
+>>>>>>> BRANCH (04d7b0 Revert "Replace ip_link_add with setup_network.")
 
 # DRM HAL
 PRODUCT_PACKAGES += \
