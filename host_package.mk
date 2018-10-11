@@ -21,7 +21,10 @@ lib_path := $(notdir $(HOST_OUT_SHARED_LIBRARIES))
 tests_path := $(notdir $(HOST_OUT_NATIVE_TESTS))
 
 cvd_host_executables := \
+<<<<<<< HEAD   (3f7393 Merge "Revert "Replace ip_link_add with setup_network."" int)
     adb \
+=======
+>>>>>>> BRANCH (f72e6a Revert "Replace ip_link_add with setup_network.")
     adbshell \
     host_region_e2e_test \
     launch_cvd \

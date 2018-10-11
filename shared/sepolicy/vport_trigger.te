@@ -8,4 +8,7 @@ init_daemon_domain(vport_trigger)
 r_dir_file(vport_trigger, sysfs_type)
 
 set_prop(vport_trigger, sys_cf_ser_prop)
+<<<<<<< HEAD   (3f7393 Merge "Revert "Replace ip_link_add with setup_network."" int)
 set_prop(vport_trigger, vendor_default_prop)
+=======
+>>>>>>> BRANCH (f72e6a Revert "Replace ip_link_add with setup_network.")

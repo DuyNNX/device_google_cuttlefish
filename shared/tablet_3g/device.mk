@@ -32,6 +32,17 @@ PRODUCT_PROPERTY_OVERRIDES += \
     gsm.sim.operator.numeric=302780 \
     gsm.sim.operator.alpha=Android \
     gsm.sim.operator.iso-country=us \
+<<<<<<< HEAD   (3f7393 Merge "Revert "Replace ip_link_add with setup_network."" int)
+=======
+    gsm.sim.operator.numeric=310260 \
+    keyguard.no_require_sim=true \
+    rild.libpath=libvsoc-ril.so \
+    ro.cdma.home.operator.alpha=Android \
+    ro.cdma.home.operator.numeric=310260 \
+    ro.com.android.dataroaming=true \
+    ro.gsm.home.operator.alpha=Android \
+    ro.gsm.home.operator.numeric=310260 \
+>>>>>>> BRANCH (f72e6a Revert "Replace ip_link_add with setup_network.")
 
 PRODUCT_PACKAGES += \
     MmsService \

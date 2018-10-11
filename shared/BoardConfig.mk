@@ -50,6 +50,7 @@ BOARD_USERDATAIMAGE_PARTITION_SIZE := 4294967296
 BOARD_CACHEIMAGE_PARTITION_SIZE := 67108864
 BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
 
+<<<<<<< HEAD   (3f7393 Merge "Revert "Replace ip_link_add with setup_network."" int)
 BOARD_DRM_HWCOMPOSER_BUFFER_IMPORTER := minigbm
 BOARD_USES_DRM_HWCOMPOSER := true
 BOARD_USES_MINIGBM := true
@@ -57,6 +58,8 @@ BOARD_GPU_DRIVERS := virgl
 # This prevents mesa3d from unconditionally pulling in some modules
 BOARD_USE_CUSTOMIZED_MESA := true
 
+=======
+>>>>>>> BRANCH (f72e6a Revert "Replace ip_link_add with setup_network.")
 # Minimum size of the final bootable disk image: 10G
 # GCE will pad disk images out to 10G. Our disk images should be at least as
 # big to avoid warnings about partition table oddities.
@@ -71,8 +74,11 @@ WITH_DEXPREOPT := true
 
 USE_OPENGL_RENDERER := true
 
+<<<<<<< HEAD   (3f7393 Merge "Revert "Replace ip_link_add with setup_network."" int)
 BOARD_SWIFTSHADER_RELATIVE_PATH := gl_impl/swiftshader
 
+=======
+>>>>>>> BRANCH (f72e6a Revert "Replace ip_link_add with setup_network.")
 # Wifi.
 BOARD_WLAN_DEVICE           := wlan0
 BOARD_HOSTAPD_DRIVER        := NL80211
@@ -123,8 +129,11 @@ DHCPCD_USE_DBUS := no
 DHCPCD_USE_SCRIPT := yes
 
 USE_XML_AUDIO_POLICY_CONF := 1
+<<<<<<< HEAD   (3f7393 Merge "Revert "Replace ip_link_add with setup_network."" int)
 
 BOARD_VNDK_VERSION := current
 
 # TODO(b/73078796): remove
 BOARD_PROPERTY_OVERRIDES_SPLIT_ENABLED := true
+=======
+>>>>>>> BRANCH (f72e6a Revert "Replace ip_link_add with setup_network.")

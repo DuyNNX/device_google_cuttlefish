@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (3f7393 Merge "Revert "Replace ip_link_add with setup_network."" int)
 //
 // Copyright (C) 2018 The Android Open Source Project
 //
@@ -28,4 +29,9 @@ cc_defaults {
             ],
         },
     },
+=======
+cc_defaults {
+  name: "enabled_on_p_and_later",
+  enabled: false
+>>>>>>> BRANCH (f72e6a Revert "Replace ip_link_add with setup_network.")
 }

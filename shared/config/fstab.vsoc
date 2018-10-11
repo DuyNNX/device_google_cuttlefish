@@ -1,3 +1,6 @@
 /dev/block/vdb /data ext4 nodev,noatime,nosuid,errors=panic wait
 /dev/block/vdc /cache ext4 nodev,noatime,nosuid,errors=panic wait
+<<<<<<< HEAD   (3f7393 Merge "Revert "Replace ip_link_add with setup_network."" int)
 /dev/block/zram0 none swap defaults zramsize=75%
+=======
+>>>>>>> BRANCH (f72e6a Revert "Replace ip_link_add with setup_network.")

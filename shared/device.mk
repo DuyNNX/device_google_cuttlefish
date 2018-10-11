@@ -16,9 +16,16 @@
 
 PRODUCT_COPY_FILES += device/google/cuttlefish_kernel/4.4-x86_64/kernel:kernel
 
+<<<<<<< HEAD   (3f7393 Merge "Revert "Replace ip_link_add with setup_network."" int)
 PRODUCT_SHIPPING_API_LEVEL := 26
 
 DISABLE_RILD_OEM_HOOK := true
+=======
+# SwiftShader needs libcutils, which is part of the API_LEVEL 26 VNDK.
+# However, the framework code that was released with O doesn't know that yet,
+# so we son't set this even though the API level here is 26.
+# PRODUCT_SHIPPING_API_LEVEL := 26
+>>>>>>> BRANCH (f72e6a Revert "Replace ip_link_add with setup_network.")
 
 # Explanation of specific properties:
 #   debug.hwui.swap_with_damage avoids boot failure on M http://b/25152138
@@ -116,7 +123,11 @@ PRODUCT_AAPT_CONFIG := normal large xlarge hdpi xhdpi
 #
 PRODUCT_COPY_FILES += \
     device/google/cuttlefish/shared/config/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
+<<<<<<< HEAD   (3f7393 Merge "Revert "Replace ip_link_add with setup_network."" int)
     device/google/cuttlefish/shared/config/camera_v3.json:$(TARGET_COPY_OUT_VENDOR)/etc/config/camera.json \
+=======
+    device/google/cuttlefish/shared/config/camera_v1.json:$(TARGET_COPY_OUT_VENDOR)/etc/config/camera.json \
+>>>>>>> BRANCH (f72e6a Revert "Replace ip_link_add with setup_network.")
     device/google/cuttlefish/shared/config/init.vsoc.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.vsoc.rc \
     device/google/cuttlefish/shared/config/ueventd.vsoc.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/ueventd.vsoc.rc \
     device/google/cuttlefish/shared/config/media_codecs.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml \
@@ -190,8 +201,13 @@ PRODUCT_PACKAGES += \
 #
 PRODUCT_PACKAGES += \
     audio.primary.vsoc \
+<<<<<<< HEAD   (3f7393 Merge "Revert "Replace ip_link_add with setup_network."" int)
     android.hardware.audio@4.0-impl \
     android.hardware.audio.effect@4.0-impl \
+=======
+    android.hardware.audio@2.0-impl \
+    android.hardware.audio.effect@2.0-impl \
+>>>>>>> BRANCH (f72e6a Revert "Replace ip_link_add with setup_network.")
     android.hardware.audio@2.0-service
 
 #
