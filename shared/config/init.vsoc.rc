@@ -80,8 +80,23 @@ on boot
     mkdir /data/vendor/wifi/wpa/sockets 0770 wifi wifi
     start socket_forward_proxy
 
+<<<<<<< HEAD   (af529b Allow setupwizard.mode to be changed in the launcher)
+=======
 
 service rename_eth0 /vendor/bin/rename_netiface eth0 buried_eth0
+    oneshot
+>>>>>>> BRANCH (04d7b0 Revert "Replace ip_link_add with setup_network.")
+
+<<<<<<< HEAD   (af529b Allow setupwizard.mode to be changed in the launcher)
+service rename_eth0 /vendor/bin/rename_netiface eth0 buried_eth0
+=======
+
+service rename_eth1 /vendor/bin/rename_netiface eth1 rmnet0
+    oneshot
+
+
+service create_wifi /vendor/bin/ip_link_add virt_wifi buried_eth0 wlan0
+>>>>>>> BRANCH (04d7b0 Revert "Replace ip_link_add with setup_network.")
     oneshot
 
 
