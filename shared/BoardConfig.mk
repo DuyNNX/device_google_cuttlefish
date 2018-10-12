@@ -54,6 +54,11 @@ BOARD_DRM_HWCOMPOSER_BUFFER_IMPORTER := minigbm
 BOARD_USES_DRM_HWCOMPOSER := true
 BOARD_USES_MINIGBM := true
 BOARD_GPU_DRIVERS := virgl
+<<<<<<< HEAD   (d3b664 Allow setupwizard.mode to be changed in the launcher)
+=======
+# This prevents mesa3d from unconditionally pulling in some modules
+BOARD_USE_CUSTOMIZED_MESA := true
+>>>>>>> BRANCH (3409b8 Remove Android Things targets.)
 
 # Minimum size of the final bootable disk image: 10G
 # GCE will pad disk images out to 10G. Our disk images should be at least as
@@ -86,8 +91,8 @@ BOARD_SEPOLICY_DIRS += device/google/cuttlefish/shared/sepolicy
 
 # master has breaking changes in dlfcn.h, but the platform SDK hasn't been
 # bumped. Restore the line below when it is.
-# VSOC_VERSION_CFLAGS := -DVSOC_PLATFORM_SDK_VERSION=26
-VSOC_VERSION_CFLAGS := -DVSOC_PLATFORM_SDK_VERSION=${PLATFORM_SDK_VERSION}
+VSOC_VERSION_CFLAGS := -DVSOC_PLATFORM_SDK_VERSION=28
+# VSOC_VERSION_CFLAGS := -DVSOC_PLATFORM_SDK_VERSION=${PLATFORM_SDK_VERSION}
 VSOC_STLPORT_INCLUDES :=
 VSOC_STLPORT_LIBS :=
 VSOC_STLPORT_STATIC_LIBS :=
@@ -121,3 +126,8 @@ DHCPCD_USE_DBUS := no
 DHCPCD_USE_SCRIPT := yes
 
 USE_XML_AUDIO_POLICY_CONF := 1
+
+BOARD_VNDK_VERSION := current
+
+# TODO(b/73078796): remove
+BOARD_PROPERTY_OVERRIDES_SPLIT_ENABLED := true
