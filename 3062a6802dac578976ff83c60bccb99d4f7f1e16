@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd2c6a02_18a2d2e4",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2018-10-12T19:20:51Z",
+      "side": 1,
+      "message": "The bug only ever manifested on pie, should this be an empty commit to still use the v1 hal where possible, or is it more important to be consistent between branches?\n\nb/112734642",
+      "range": {
+        "startLine": 123,
+        "startChar": 4,
+        "endLine": 123,
+        "endChar": 108
+      },
+      "revId": "3062a6802dac578976ff83c60bccb99d4f7f1e16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
