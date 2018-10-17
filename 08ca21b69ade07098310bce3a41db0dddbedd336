@@ -1,0 +1,9 @@
+Verified+1: Greg Hartman <ghartman@google.com>
+Autosubmit+1: Greg Hartman <ghartman@google.com>
+Code-Review+2: Tristan Muntsinger <muntsinger@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Wed, 17 Oct 2018 05:17:26 +0000
+Reviewed-on: https://android-review.googlesource.com/791965
+Project: device/google/cuttlefish
+Branch: refs/heads/oreo-cuttlefish-testing
