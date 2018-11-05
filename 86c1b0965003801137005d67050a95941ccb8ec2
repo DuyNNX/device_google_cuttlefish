@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5bb5fb5b_834a0c36",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2018-11-05T19:25:26Z",
+      "side": 1,
+      "message": "nit: Do you have a bug?\nCommits without a \u0027Bug: #\u0027 line are inconvenient to cherry-pick later",
+      "revId": "86c1b0965003801137005d67050a95941ccb8ec2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
