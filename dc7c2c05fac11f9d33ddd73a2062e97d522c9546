@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5b29f9b_daa2e6ac",
+        "filename": "shared/config/init.vsoc.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1062926
+      },
+      "writtenOn": "2018-11-12T17:23:16Z",
+      "side": 1,
+      "message": "Comment is a bit redundant. I\u0027d suggest\nSet netd memlock rlimit to 8MB b/119279144",
+      "range": {
+        "startLine": 65,
+        "startChar": 6,
+        "endLine": 65,
+        "endChar": 31
+      },
+      "revId": "dc7c2c05fac11f9d33ddd73a2062e97d522c9546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
