@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37f13e23_31ce663d",
+        "filename": "shared/gsi/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1062926
+      },
+      "writtenOn": "2018-11-14T00:45:53Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this also be pulling in device/google/cuttlefish/shared/phone/device.mk",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 49
+      },
+      "revId": "b4ff1d2ff2078c78a3773803bea9de01bbca2c1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
