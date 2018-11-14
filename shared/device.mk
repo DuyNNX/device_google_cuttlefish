@@ -234,10 +234,17 @@ PRODUCT_PACKAGES += \
 #
 # GPS
 #
-PRODUCT_PACKAGES += \
-    gps.vsoc \
-    android.hardware.gnss@1.0-impl \
-    android.hardware.gnss@1.0-service
+ifeq (0, $(shell test $(PLATFORM_SDK_VERSION) -lt 28; echo $$?))
+    # Pre-P
+    PRODUCT_PACKAGES += \
+        gps.vsoc \
+        android.hardware.gnss@1.0-impl \
+        android.hardware.gnss@1.0-service
+else
+    # P+
+    PRODUCT_PACKAGES += \
+        android.hardware.gnss@2.0-service
+endif
 
 # Health
 PRODUCT_PACKAGES += \
