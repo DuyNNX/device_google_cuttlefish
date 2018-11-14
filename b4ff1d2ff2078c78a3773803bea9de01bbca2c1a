@@ -22,6 +22,30 @@
       "revId": "b4ff1d2ff2078c78a3773803bea9de01bbca2c1a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c33d4c8_5ac55e3d",
+        "filename": "shared/gsi/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2018-11-14T02:04:22Z",
+      "side": 1,
+      "message": "Was this not an issue when it went into master here?\nhttps://android-review.googlesource.com/c/device/google/cuttlefish/+/808214\n\nIf we want additional changes on this file over this CL, should we put them in a second change on top of this cherry-pick so that the merge back to master is saner?",
+      "parentUuid": "37f13e23_31ce663d",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 49
+      },
+      "revId": "b4ff1d2ff2078c78a3773803bea9de01bbca2c1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
