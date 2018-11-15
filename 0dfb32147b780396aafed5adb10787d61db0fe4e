@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3dd8706_bfc4f6b8",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1062926
+      },
+      "writtenOn": "2018-11-15T00:20:10Z",
+      "side": 1,
+      "message": "Cuttlefish shipped on oreo, which is why we\u0027re using 26.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 32
+      },
+      "revId": "0dfb32147b780396aafed5adb10787d61db0fe4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
