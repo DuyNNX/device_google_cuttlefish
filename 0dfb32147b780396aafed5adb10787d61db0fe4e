@@ -46,6 +46,30 @@
       "revId": "0dfb32147b780396aafed5adb10787d61db0fe4e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55e2f373_0db995e4",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1062926
+      },
+      "writtenOn": "2018-11-15T01:20:13Z",
+      "side": 1,
+      "message": "We definitely care about upgrades from O-MR1.",
+      "parentUuid": "c932de95_bfb662c9",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 32
+      },
+      "revId": "0dfb32147b780396aafed5adb10787d61db0fe4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
