@@ -22,6 +22,30 @@
       "revId": "0dfb32147b780396aafed5adb10787d61db0fe4e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c932de95_bfb662c9",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2018-11-15T01:07:27Z",
+      "side": 1,
+      "message": "Unless we care about upgrading system to p from an o vendor partition, or we need o and o-mr1 CTS waivers and build system leniency, we shouldn\u0027t set PRODUCT_SHIPPING_API_LEVEL to 26. I spoke to the treble and networking teams and they said that it\u0027s fine to bump this up even with platform upgrades, if you don\u0027t need these compatibility crutches. In fact, because we are setting it to 26, bugs are slowly creeping in as the platform upgrades and tightens strictness around us.",
+      "parentUuid": "b3dd8706_bfc4f6b8",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 32
+      },
+      "revId": "0dfb32147b780396aafed5adb10787d61db0fe4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
