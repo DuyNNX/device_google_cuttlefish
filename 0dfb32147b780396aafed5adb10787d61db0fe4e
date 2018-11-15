@@ -70,6 +70,30 @@
       "revId": "0dfb32147b780396aafed5adb10787d61db0fe4e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9273a3d_8651014b",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2018-11-15T02:35:14Z",
+      "side": 1,
+      "message": "Can you explain? How is this done with the launcher? Is it more important than enabling or testing new features?",
+      "parentUuid": "55e2f373_0db995e4",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 32
+      },
+      "revId": "0dfb32147b780396aafed5adb10787d61db0fe4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
