@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b5df9cec_b3b800de",
+        "filename": "shared/config/init.vsoc.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2018-11-21T23:31:46Z",
+      "side": 1,
+      "message": "With a less ambiguous binary name this comment doesn\u0027t contribute, so I removed it.",
+      "parentUuid": "2ff446dc_c52372f8",
+      "range": {
+        "startLine": 41,
+        "startChar": 16,
+        "endLine": 41,
+        "endChar": 22
+      },
+      "revId": "116d3658bc3cb91c32e0747c7fea9cbbd831630f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "61bb48ee_58c3d823",
         "filename": "shared/config/init.vsoc.rc",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "116d3658bc3cb91c32e0747c7fea9cbbd831630f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38586bc1_73909a6b",
+        "filename": "shared/config/init.vsoc.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2018-11-21T23:31:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61bb48ee_58c3d823",
+      "range": {
+        "startLine": 87,
+        "startChar": 8,
+        "endLine": 87,
+        "endChar": 21
+      },
+      "revId": "116d3658bc3cb91c32e0747c7fea9cbbd831630f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
