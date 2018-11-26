@@ -20,8 +20,6 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/aosp_base_telephony.mk)
 $(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
 $(call inherit-product, device/google/cuttlefish/shared/device.mk)
 
-TARGET_BUILD_SYSTEM_ROOT_IMAGE ?= true
-
 PRODUCT_CHARACTERISTICS := nosdcard
 
 PRODUCT_PROPERTY_OVERRIDES += \
@@ -45,3 +43,17 @@ PRODUCT_COPY_FILES += \
 # These flags are important for the GSI, but break auto
 PRODUCT_ENFORCE_RRO_TARGETS := framework-res
 PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS := device/google/cuttlefish/shared/overlay
+
+# Optional features to enable dynamic partitions, recovery
+ifeq ($(TARGET_RETROFIT_DYNAMIC_PARTITIONS),true)
+TARGET_USE_DYNAMIC_PARTITIONS ?= true
+endif
+ifeq ($(TARGET_USE_DYNAMIC_PARTITIONS),true)
+  PRODUCT_USE_DYNAMIC_PARTITIONS := true
+  TARGET_BUILD_SYSTEM_ROOT_IMAGE := false
+  ifeq ($(TARGET_RETROFIT_DYNAMIC_PARTITIONS),true)
+    PRODUCT_RETROFIT_DYNAMIC_PARTITIONS := true
+  endif
+else
+  TARGET_BUILD_SYSTEM_ROOT_IMAGE ?= true
+endif
