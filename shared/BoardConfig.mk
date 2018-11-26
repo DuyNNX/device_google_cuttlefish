@@ -18,20 +18,23 @@
 # Common BoardConfig for all supported architectures.
 #
 
+# Boot partition size: 32M
+# This is only used for OTA update packages. The image size on disk
+# will not change (as is it not a filesystem.)
+BOARD_BOOTIMAGE_PARTITION_SIZE := 33554432
+BOARD_RECOVERYIMAGE_PARTITION_SIZE := 33554432
+
 # Build a separate vendor.img partition
 BOARD_USES_VENDORIMAGE := true
 BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := ext4
-BOARD_VENDORIMAGE_PARTITION_SIZE := 100663296 # 96MB
 TARGET_COPY_OUT_VENDOR := vendor
 
-TARGET_NO_RECOVERY := true
 ifeq ($(TARGET_BUILD_SYSTEM_ROOT_IMAGE),true)
 BOARD_BUILD_SYSTEM_ROOT_IMAGE := true
 endif
 BOARD_USES_GENERIC_AUDIO := false
 USE_CAMERA_STUB := true
 TARGET_USERIMAGES_USE_EXT4 := true
-TARGET_USERIMAGES_SPARSE_EXT_DISABLED := true
 BOARD_EGL_CFG := device/google/cuttlefish/shared/config/egl.cfg
 TARGET_USES_64_BIT_BINDER := true
 
@@ -41,8 +44,6 @@ TARGET_USES_HWC2 := true
 # The compiler will occasionally generate movaps, etc.
 BOARD_MALLOC_ALIGNMENT := 16
 
-# System partition size: 3.0G
-BOARD_SYSTEMIMAGE_PARTITION_SIZE := 3221225472
 # Make the userdata partition 4G to accomodate ASAN and CTS
 BOARD_USERDATAIMAGE_PARTITION_SIZE := 4294967296
 
@@ -134,3 +135,41 @@ BOARD_VNDK_VERSION := current
 
 # TODO(b/73078796): remove
 BOARD_PROPERTY_OVERRIDES_SPLIT_ENABLED := true
+
+ifeq ($(TARGET_USE_DYNAMIC_PARTITIONS),true)
+  # For any dynamic partitions configuration, we want recovery (to apply
+  # the actual OTA updates) and to specify a super partition group
+  TARGET_RECOVERY_FSTAB := \
+    device/google/cuttlefish/shared/config/fstab.initrd-dynamic-partitions
+  TARGET_NO_RECOVERY := false
+  BOARD_KERNEL_CMDLINE += rdinit=/init
+  TARGET_RECOVERY_PIXEL_FORMAT := ABGR_8888
+  BOARD_SUPER_PARTITION_SIZE := 3321888768
+  BOARD_SUPER_PARTITION_GROUPS := google_dynamic_partitions
+  BOARD_GOOGLE_DYNAMIC_PARTITIONS_PARTITION_LIST := system vendor
+  # TODO(b/120042457): Reserve space for the recovery image
+  BOARD_SYSTEMIMAGE_PARTITION_RESERVED_SIZE := \
+    $(BOARD_RECOVERYIMAGE_PARTITION_SIZE)
+  ifeq ($(TARGET_RETROFIT_DYNAMIC_PARTITIONS),true)
+    # Optional dynamic partitions support (retrofit). We need to specify
+    # the metadata location, and original physical partition sizes
+    BOARD_SUPER_PARTITION_METADATA_DEVICE := system
+    BOARD_SUPER_PARTITION_BLOCK_DEVICES := system vendor
+    BOARD_SUPER_PARTITION_SYSTEM_DEVICE_SIZE := 3221225472
+    BOARD_SUPER_PARTITION_VENDOR_DEVICE_SIZE := 100663296
+    # TODO(b/117997386): Use correct metadata size (-4MB)
+    BOARD_GOOGLE_DYNAMIC_PARTITIONS_SIZE := 3317694464
+  else
+    # If we are not retrofitting, just use all of the super partition
+    # for dynamic partition space (4G)
+    BOARD_GOOGLE_DYNAMIC_PARTITIONS_SIZE := 3321888768
+  endif
+else
+  # No dynamic partitions support; we must specify maximum sizes
+  TARGET_NO_RECOVERY := true
+  BOARD_SYSTEMIMAGE_PARTITION_SIZE := 3221225472 # 3G
+  BOARD_VENDORIMAGE_PARTITION_SIZE := 100663296 # 96M
+  # TODO(b/120041578, b/120041970): We should be able to disable
+  # sparse even when using dynamic partitions or recovery..
+  TARGET_USERIMAGES_SPARSE_EXT_DISABLED := true
+endif
