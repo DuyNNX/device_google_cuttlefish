@@ -18,13 +18,16 @@
 # Common BoardConfig for all supported architectures.
 #
 
+# Boot partition size: 32M
+# This is only used for OTA update packages. The image size on disk
+# will not change (as is it not a filesystem.)
+BOARD_BOOTIMAGE_PARTITION_SIZE := 33554432
+
 # Build a separate vendor.img partition
 BOARD_USES_VENDORIMAGE := true
 BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := ext4
-BOARD_VENDORIMAGE_PARTITION_SIZE := 100663296 # 96MB
 TARGET_COPY_OUT_VENDOR := vendor
 
-TARGET_NO_RECOVERY := true
 ifneq (,$(CUTTLEFISH_SYSTEM_AS_ROOT))
 BOARD_BUILD_SYSTEM_ROOT_IMAGE := true
 endif
@@ -41,8 +44,6 @@ TARGET_USES_HWC2 := true
 # The compiler will occasionally generate movaps, etc.
 BOARD_MALLOC_ALIGNMENT := 16
 
-# System partition size: 3.0G
-BOARD_SYSTEMIMAGE_PARTITION_SIZE := 3221225472
 # Make the userdata partition 4G to accomodate ASAN and CTS
 BOARD_USERDATAIMAGE_PARTITION_SIZE := 4294967296
 
@@ -134,3 +135,33 @@ BOARD_VNDK_VERSION := current
 
 # TODO(b/73078796): remove
 BOARD_PROPERTY_OVERRIDES_SPLIT_ENABLED := true
+
+PRODUCT_RETROFIT_DYNAMIC_PARTITIONS ?= false
+PRODUCT_USE_DYNAMIC_PARTITIONS ?= false
+ifneq ($(PRODUCT_RETROFIT_DYNAMIC_PARTITIONS),false)
+# Optional dynamic partitions support (retrofit)
+TARGET_NO_RECOVERY := false
+BOARD_SUPER_PARTITION_SIZE := 4294967296 # 4G
+BOARD_SUPER_PARTITION_METADATA_DEVICE := system
+BOARD_SUPER_PARTITION_BLOCK_DEVICES := system vendor
+BOARD_SUPER_PARTITION_SYSTEM_DEVICE_SIZE := 3221225472 # 3G
+BOARD_SUPER_PARTITION_VENDOR_DEVICE_SIZE := 100663296 # 96M
+BOARD_SUPER_PARTITION_GROUPS := google_dynamic_partitions
+# TODO(b/117997386): Use correct metadata size
+BOARD_GOOGLE_DYNAMIC_PARTITIONS_SIZE := 4290772992 # 4G-4MB
+BOARD_GOOGLE_DYNAMIC_PARTITIONS_PARTITION_LIST := system vendor
+else ifneq ($(PRODUCT_USE_DYNAMIC_PARTITIONS),false)
+# Optional dynamic partitions support (non-retrofit)
+TARGET_NO_RECOVERY := false
+BOARD_SUPER_PARTITION_SIZE := 4294967296 # 4G
+BOARD_SUPER_PARTITION_GROUPS := google_dynamic_partitions
+BOARD_GOOGLE_DYNAMIC_PARTITIONS_SIZE := 4294967296 # 4G
+BOARD_GOOGLE_DYNAMIC_PARTITIONS_PARTITION_LIST := system vendor
+else
+# No dynamic partitions support
+BOARD_SYSTEMIMAGE_PARTITION_SIZE := 3221225472 # 3G
+BOARD_VENDORIMAGE_PARTITION_SIZE := 100663296 # 96M
+endif
+
+# Optional recovery image support
+TARGET_NO_RECOVERY ?= true
