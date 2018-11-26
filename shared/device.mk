@@ -156,19 +156,11 @@ PRODUCT_COPY_FILES += \
 # in the initrd instead. (In either case, the fstab *must also* be installed to
 # /vendor/etc)
 #
-ifeq ($(TARGET_BUILD_SYSTEM_ROOT_IMAGE),true)
 PRODUCT_COPY_FILES += \
-    device/google/cuttlefish/shared/config/fstab.dtb:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.cutf_ivsh \
-    device/google/cuttlefish/shared/config/fstab.dtb:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.cutf_cvm \
-
-else
-PRODUCT_COPY_FILES += \
-    device/google/cuttlefish/shared/config/fstab.initrd:$(TARGET_COPY_OUT_RAMDISK)/fstab.cutf_ivsh \
-    device/google/cuttlefish/shared/config/fstab.initrd:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.cutf_ivsh \
-    device/google/cuttlefish/shared/config/fstab.initrd:$(TARGET_COPY_OUT_RAMDISK)/fstab.cutf_cvm \
-    device/google/cuttlefish/shared/config/fstab.initrd:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.cutf_cvm \
-
-endif
+    $(TARGET_RECOVERY_FSTAB):$(TARGET_COPY_OUT_RAMDISK)/fstab.cutf_ivsh \
+    $(TARGET_RECOVERY_FSTAB):$(TARGET_COPY_OUT_VENDOR)/etc/fstab.cutf_ivsh \
+    $(TARGET_RECOVERY_FSTAB):$(TARGET_COPY_OUT_RAMDISK)/fstab.cutf_cvm \
+    $(TARGET_RECOVERY_FSTAB):$(TARGET_COPY_OUT_VENDOR)/etc/fstab.cutf_cvm \
 
 
 #
