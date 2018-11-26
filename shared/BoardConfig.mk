@@ -18,13 +18,16 @@
 # Common BoardConfig for all supported architectures.
 #
 
+# Boot partition size: 32M
+# This is only used for OTA update packages. The image size on disk
+# will not change (as is it not a filesystem.)
+BOARD_BOOTIMAGE_PARTITION_SIZE := 33554432
+
 # Build a separate vendor.img partition
 BOARD_USES_VENDORIMAGE := true
 BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := ext4
-BOARD_VENDORIMAGE_PARTITION_SIZE := 100663296 # 96MB
 TARGET_COPY_OUT_VENDOR := vendor
 
-TARGET_NO_RECOVERY := true
 ifneq (,$(CUTTLEFISH_SYSTEM_AS_ROOT))
 BOARD_BUILD_SYSTEM_ROOT_IMAGE := true
 endif
@@ -41,8 +44,6 @@ TARGET_USES_HWC2 := true
 # The compiler will occasionally generate movaps, etc.
 BOARD_MALLOC_ALIGNMENT := 16
 
-# System partition size: 3.0G
-BOARD_SYSTEMIMAGE_PARTITION_SIZE := 3221225472
 # Make the userdata partition 4G to accomodate ASAN and CTS
 BOARD_USERDATAIMAGE_PARTITION_SIZE := 4294967296
 
@@ -134,3 +135,34 @@ BOARD_VNDK_VERSION := current
 
 # TODO(b/73078796): remove
 BOARD_PROPERTY_OVERRIDES_SPLIT_ENABLED := true
+
+ifeq ($(PRODUCT_RETROFIT_DYNAMIC_PARTITIONS),true)
+PRODUCT_USE_DYNAMIC_PARTITIONS ?= true
+endif
+ifeq ($(PRODUCT_USE_DYNAMIC_PARTITIONS),true)
+  # For any dynamic partitions configuration, we want recovery (to apply
+  # the actual OTA updates) and to specify a 4G super partition group
+  TARGET_NO_RECOVERY := false
+  BOARD_SUPER_PARTITION_SIZE := 4294967296 # 4G
+  BOARD_SUPER_PARTITION_GROUPS := google_dynamic_partitions
+  BOARD_GOOGLE_DYNAMIC_PARTITIONS_PARTITION_LIST := system vendor
+  ifeq ($(PRODUCT_RETROFIT_DYNAMIC_PARTITIONS),true)
+    # Optional dynamic partitions support (retrofit). We need to specify
+    # the metadata location, and original physical partition sizes
+    BOARD_SUPER_PARTITION_METADATA_DEVICE := system
+    BOARD_SUPER_PARTITION_BLOCK_DEVICES := system vendor
+    BOARD_SUPER_PARTITION_SYSTEM_DEVICE_SIZE := 3221225472 # 3G
+    BOARD_SUPER_PARTITION_VENDOR_DEVICE_SIZE := 100663296 # 96M
+    # TODO(b/117997386): Use correct metadata size
+    BOARD_GOOGLE_DYNAMIC_PARTITIONS_SIZE := 4290772992 # 4G-4MB
+  else
+    # If we are not retrofitting, just use all of the super partition
+    # for dynamic partition space
+    BOARD_GOOGLE_DYNAMIC_PARTITIONS_SIZE := 4294967296 # 4G
+  endif
+else
+  # No dynamic partitions support; we must specify maximum sizes
+  TARGET_NO_RECOVERY ?= true
+  BOARD_SYSTEMIMAGE_PARTITION_SIZE := 3221225472 # 3G
+  BOARD_VENDORIMAGE_PARTITION_SIZE := 100663296 # 96M
+endif
