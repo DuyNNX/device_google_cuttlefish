@@ -18,13 +18,17 @@
 # Common BoardConfig for all supported architectures.
 #
 
+# Boot partition size: 32M
+# This is only used for OTA update packages. The image size on disk
+# will not change (as is it not a filesystem.)
+BOARD_BOOTIMAGE_PARTITION_SIZE := 33554432
+
 # Build a separate vendor.img partition
 BOARD_USES_VENDORIMAGE := true
 BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_VENDORIMAGE_PARTITION_SIZE := 100663296 # 96MB
 TARGET_COPY_OUT_VENDOR := vendor
 
-TARGET_NO_RECOVERY := true
 ifneq (,$(CUTTLEFISH_SYSTEM_AS_ROOT))
 BOARD_BUILD_SYSTEM_ROOT_IMAGE := true
 endif
@@ -134,3 +138,28 @@ BOARD_VNDK_VERSION := current
 
 # TODO(b/73078796): remove
 BOARD_PROPERTY_OVERRIDES_SPLIT_ENABLED := true
+
+# Optional dynamic partitions support (non-retrofit)
+PRODUCT_USE_DYNAMIC_PARTITIONS ?= false
+ifneq ($(PRODUCT_USE_DYNAMIC_PARTITIONS),false)
+TARGET_NO_RECOVERY := false
+BOARD_SUPER_PARTITION_SIZE := 4294967296 # 4g
+BOARD_SUPER_PARTITION_GROUPS := super
+BOARD_SUPER_SIZE := 4294967296 # 4g
+BOARD_SUPER_PARTITION_LIST := system vendor
+endif
+
+# Optional dynamic partitions support (retrofit)
+PRODUCT_RETROFIT_DYNAMIC_PARTITIONS ?= false
+ifneq ($(PRODUCT_RETROFIT_DYNAMIC_PARTITIONS),false)
+TARGET_NO_RECOVERY := false
+BOARD_SUPER_PARTITION_GROUPS := super
+BOARD_SUPER_SIZE := 4294967296 # 4g
+BOARD_SUPER_PARTITION_LIST := system vendor
+endif
+
+# Optional recovery image support
+TARGET_NO_RECOVERY ?= true
+ifneq ($(TARGET_NO_RECOVERY),true)
+BOARD_USES_FULL_RECOVERY_IMAGE := true
+endif
