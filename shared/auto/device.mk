@@ -20,7 +20,10 @@
 DEVICE_MANIFEST_FILE += device/google/cuttlefish/shared/config/manifest.xml
 DEVICE_MANIFEST_FILE += device/google/cuttlefish/shared/auto/manifest-extra.xml
 
+<<<<<<< HEAD   (1d50e5 Convert IMediaCasService to use vintf_fragments)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/aosp_base_telephony.mk)
+=======
+>>>>>>> BRANCH (625bcc Merge pi-qpr1-release PQ1A.181105.017.A1 to pi-platform-rele)
 $(call inherit-product, device/google/cuttlefish/shared/device.mk)
 
 ################################################
