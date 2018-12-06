@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0486c3e_626cc96b",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1062926
+      },
+      "writtenOn": "2018-12-06T20:28:37Z",
+      "side": 1,
+      "message": "Isn\u0027t this typically set in PRODUCT_SYSTEM_DEFAULT_PROPERTIES?\n\nhttps://cs.corp.google.com/android/device/google/taimen/device.mk?q\u003dpersist.traced.enable\u0026sq\u003dpackage:android\u0026g\u003d0\u0026l\u003d130\n\nNormally we don\u0027t accept changes directly on master: we stage them first for a week of manual testing to avoid TreeHugger breaks. However, I\u0027m willing to consider an exception if we can make an argument that the change is small.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 26
+      },
+      "revId": "6521a1885813f51b8387f5878a9ce5b8f94b7689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
