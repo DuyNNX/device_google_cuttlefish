@@ -22,6 +22,30 @@
       "revId": "6521a1885813f51b8387f5878a9ce5b8f94b7689",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea76b806_efa7ecf1",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2018-12-06T21:08:58Z",
+      "side": 1,
+      "message": "We\u0027ve had a bug for ages to use system.prop instead of PRODUCT_SYSTEM_DEFAULT_PROPERTIES (see b/111057875) because we end up in the vendor partition rather than the system one. \n\nSince cuttlefish doesn\u0027t have a system.prop (or at least one I could find), and I think PRODUCT_PROPERTY_OVERRIDES should also end up on the system partition, I thought it was better to use PRODUCT_PROPERTY_OVERRIDES instead.\n\nHappy to go with your opinion on this though.",
+      "parentUuid": "b0486c3e_626cc96b",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 26
+      },
+      "revId": "6521a1885813f51b8387f5878a9ce5b8f94b7689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
