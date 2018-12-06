@@ -46,6 +46,30 @@
       "revId": "6521a1885813f51b8387f5878a9ce5b8f94b7689",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3a46fa8_4d6a7b84",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1062926
+      },
+      "writtenOn": "2018-12-06T23:12:42Z",
+      "side": 1,
+      "message": "Thanks for the explanation.\n\ncuttlefish is often booted with the GSI, so I think this is exactly what we want.",
+      "parentUuid": "ea76b806_efa7ecf1",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 26
+      },
+      "revId": "6521a1885813f51b8387f5878a9ce5b8f94b7689",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
