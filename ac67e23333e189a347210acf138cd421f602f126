@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6741f208_511c956b",
+        "filename": "shared/sepolicy/file_contexts",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1125923
+      },
+      "writtenOn": "2018-12-10T19:46:46Z",
+      "side": 1,
+      "message": "Is this wildcard acceptable, or is it better/safer to explicitly state each binary? E.g.,\n  ...-sample-all\n  ...-sample-float-fast\n  ...-sample-float-slow\n  ...-sample-minimal\n  ...-sample-quant",
+      "range": {
+        "startLine": 34,
+        "startChar": 69,
+        "endLine": 34,
+        "endChar": 71
+      },
+      "revId": "ac67e23333e189a347210acf138cd421f602f126",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
