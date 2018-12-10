@@ -22,6 +22,30 @@
       "revId": "ac67e23333e189a347210acf138cd421f602f126",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d32bcc7_1c680c64",
+        "filename": "shared/sepolicy/file_contexts",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-12-10T21:04:11Z",
+      "side": 1,
+      "message": "The wildcard is fine as far as I\u0027m concerned. The vendor partition is dm-verity signed, and there is no risk of someone creating another binary that will happen to collide.",
+      "parentUuid": "6741f208_511c956b",
+      "range": {
+        "startLine": 34,
+        "startChar": 69,
+        "endLine": 34,
+        "endChar": 71
+      },
+      "revId": "ac67e23333e189a347210acf138cd421f602f126",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
