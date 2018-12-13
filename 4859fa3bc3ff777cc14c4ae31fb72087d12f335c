@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b73fece_2010d1f0",
+        "filename": "shared/device.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2018-12-13T22:38:29Z",
+      "side": 1,
+      "message": "you should also split the manifest entry out and +\u003d DEVICE_MANIFEST_FILE based on this. Since the 2.0 IGnss hal inherits from 1.1, the manifest will need to declare 1.1 and 2.0 for that HAL. Otherwise, this will fail VtsTrebleVintfTest",
+      "revId": "4859fa3bc3ff777cc14c4ae31fb72087d12f335c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
