@@ -69,11 +69,11 @@ on post-fs-data
     # bound zygote would fall back to the vendor implementation, disabling ASAN.
     # Note: this also works for non-ASAN and non-64bit builds because the
     # mounts just fail for the unneeded directories.
-    mount none /data/asan/vendor/lib/gl_impl/swiftshader /data/asan/vendor/lib/egl bind rec
-    mount none /data/asan/vendor/lib64/gl_impl/swiftshader /data/asan/vendor/lib64/egl bind rec
+    mount none /data/asan/vendor/lib/gl_impl/locking_wrapper /data/asan/vendor/lib/egl bind rec
+    mount none /data/asan/vendor/lib64/gl_impl/locking_wrapper /data/asan/vendor/lib64/egl bind rec
     # Now bind vendor so that zygote can initialize OpenGL
-    mount none /vendor/lib64/gl_impl/swiftshader /vendor/lib64/egl bind rec
-    mount none /vendor/lib/gl_impl/swiftshader /vendor/lib/egl bind rec
+    mount none /vendor/lib64/gl_impl/locking_wrapper /vendor/lib64/egl bind rec
+    mount none /vendor/lib/gl_impl/locking_wrapper /vendor/lib/egl bind rec
 
     mkdir /data/dalvik-cache 0771 root root
     mkdir /data/dalvik-cache/x86 0771 root system
