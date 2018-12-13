@@ -63,6 +63,9 @@ on post-fs
     setrlimit 8 8388608 8388608
 
 on post-fs-data
+    # Also bind the ASAN directories, if needed
+    mount none /data/asan/vendor/lib/gl_impl/swiftshader /data/asan/vendor/lib/egl bind rec
+    mount none /data/asan/vendor/lib64/gl_impl/swiftshader /data/asan/vendor/lib64/egl bind rec
     mkdir /data/dalvik-cache 0771 root root
     mkdir /data/dalvik-cache/x86 0771 root system
     mkdir /data/misc/dhcp-6.8.2 0755 dhcp root
