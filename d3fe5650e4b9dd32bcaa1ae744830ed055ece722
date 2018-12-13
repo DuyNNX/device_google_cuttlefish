@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58c680a9_7b70e2fa",
+        "filename": "shared/config/init.vsoc.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2018-12-13T21:17:52Z",
+      "side": 1,
+      "message": "Discussed IRL: zygote launches in late-init, which triggers post-fs-data, so when zygote launches there\u0027s a race with this moving around libraries.",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 95
+      },
+      "revId": "d3fe5650e4b9dd32bcaa1ae744830ed055ece722",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
