@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f169837_87e0a0cb",
+        "filename": "shared/config/init.vsoc.rc",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2018-12-14T00:03:51Z",
+      "side": 1,
+      "message": "Maybe not clear that this is intentional. Either way, if this change goes in as-is we should have a documentation page describing this kind of \"expected non-fatal zygote crash\" already written to preempt any confusion.",
+      "range": {
+        "startLine": 66,
+        "startChar": 45,
+        "endLine": 66,
+        "endChar": 58
+      },
+      "revId": "a7dda080b31ec46eda862020cf4930a3c7ab3605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
