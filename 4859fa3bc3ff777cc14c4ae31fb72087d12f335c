@@ -16,6 +16,24 @@
       "revId": "4859fa3bc3ff777cc14c4ae31fb72087d12f335c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0796be9_e564b7df",
+        "filename": "shared/device.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1358281
+      },
+      "writtenOn": "2018-12-14T19:06:16Z",
+      "side": 1,
+      "message": "As discussed offline, we will directly replace gnss@1.0 with gnss@2.0 in internal master branch. Abandoning this CL.",
+      "parentUuid": "4b73fece_2010d1f0",
+      "revId": "4859fa3bc3ff777cc14c4ae31fb72087d12f335c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
