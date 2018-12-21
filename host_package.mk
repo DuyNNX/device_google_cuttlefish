@@ -1,12 +1,16 @@
 LOCAL_PATH := $(call my-dir)
 
 cvd_host_package_tar := $(HOST_OUT)/cvd-host_package.tar.gz
+cf_local_image_zip := $(PRODUCT_OUT)/$(TARGET_PRODUCT)-img-$(FILE_NAME_TAG).zip
 
 .PHONY: hosttar
 hosttar: $(cvd_host_package_tar)
 
 .PHONY: cf_local_image
 cf_local_image: bootimage cacheimage hosttar systemimage userdataimage vendorimage
+	@echo "Package: $(cf_local_image_zip)"
+	$(hide) rm -rf $(cf_local_image_zip)
+	$(hide) zip -qj $(cf_local_image_zip) $(PRODUCT_OUT)/*.img $(PRODUCT_OUT)/android-info.txt
 
 $(cvd_host_package_tar): PRIVATE_TAR_FORMAT :=
 ifeq ($(HOST_OS),linux)
