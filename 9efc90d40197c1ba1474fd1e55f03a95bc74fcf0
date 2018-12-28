@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db0b5e41_657d8d5f",
+        "filename": "host_package.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1317813
+      },
+      "writtenOn": "2018-12-28T03:54:26Z",
+      "side": 1,
+      "message": "cylan@cylan:~/aosp/aosp_codebase/temo$ unzip aosp_cf_x86_64_phone-img-eng.cylan.zip \nArchive:  aosp_cf_x86_64_phone-img-eng.cylan.zip\n  inflating: boot.img                \n  inflating: cache.img               \n  inflating: system.img              \n  inflating: userdata.img            \n  inflating: vendor.img              \n extracting: android-info.txt\n\n\nThere is no kernel in this zip.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 91
+      },
+      "revId": "9efc90d40197c1ba1474fd1e55f03a95bc74fcf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
