@@ -58,6 +58,7 @@ cvd_host_shared_libraries := \
     libnl \
     libc++ \
     libicuuc-host \
+    libandroidicu-host \
     libvirglrenderer_cuttlefish \
     libEGL_swiftshader \
     libGLESv1_CM_swiftshader \
