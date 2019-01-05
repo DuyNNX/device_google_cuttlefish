@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc25959b_798c6d29",
+        "filename": "shared/config/fstab.dtb",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1062926
+      },
+      "writtenOn": "2019-01-05T02:29:08Z",
+      "side": 1,
+      "message": "Verified that this was supported on pie.",
+      "range": {
+        "startLine": 4,
+        "startChar": 30,
+        "endLine": 4,
+        "endChar": 42
+      },
+      "revId": "a5d8813c2274f3edec06714339e9446345fcac48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
