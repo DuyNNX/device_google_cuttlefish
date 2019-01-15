@@ -22,6 +22,30 @@
       "revId": "b763059b708468811f4ad216f260ac372329725e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c540d3be_6dbf3929",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1418133
+      },
+      "writtenOn": "2019-01-15T05:45:01Z",
+      "side": 1,
+      "message": "The emphasis was on default implementation, not a Cuttlefish-specific implementation. The latter would need to be done on the internal branch and will have a longer lead time, as the device-specific implementation will have priority.",
+      "parentUuid": "ba3f023c_7f3f701c",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 314,
+        "endChar": 43
+      },
+      "revId": "b763059b708468811f4ad216f260ac372329725e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
