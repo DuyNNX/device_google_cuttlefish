@@ -100,7 +100,10 @@ on boot
     mkdir /data/vendor/wifi/wpa 0770 wifi wifi
     mkdir /data/vendor/wifi/wpa/sockets 0770 wifi wifi
     start socket_forward_proxy
+<<<<<<< HEAD   (51b0b1 Add support for arm{,64} cuttlefish phone platforms)
     start socket_vsock_proxy
+=======
+>>>>>>> BRANCH (625bcc Merge pi-qpr1-release PQ1A.181105.017.A1 to pi-platform-rele)
 
 
 on property:ro.boot.vsoc_e2e_test=1

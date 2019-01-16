@@ -20,7 +20,11 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/aosp_base_telephony.mk)
 $(call inherit-product, frameworks/native/build/phone-xhdpi-2048-dalvik-heap.mk)
 $(call inherit-product, device/google/cuttlefish/shared/device.mk)
 
+<<<<<<< HEAD   (51b0b1 Add support for arm{,64} cuttlefish phone platforms)
 TARGET_BUILD_SYSTEM_ROOT_IMAGE ?= true
+=======
+CUTTLEFISH_SYSTEM_AS_ROOT := true
+>>>>>>> BRANCH (625bcc Merge pi-qpr1-release PQ1A.181105.017.A1 to pi-platform-rele)
 
 PRODUCT_CHARACTERISTICS := nosdcard
 

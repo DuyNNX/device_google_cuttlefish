@@ -38,10 +38,13 @@ $(LOCAL_BUILT_MODULE): $(LOCAL_PATH)/gen_wpa_supplicant_conf.sh
 
 include $(CLEAR_VARS)
 
+<<<<<<< HEAD   (51b0b1 Add support for arm{,64} cuttlefish phone platforms)
 # This file is deprecated and is kept round for host tools compatibility with
 # older target filesystem images. It is not necessary to pass a .dtb blob
 # through to QEMU any more.
 
+=======
+>>>>>>> BRANCH (625bcc Merge pi-qpr1-release PQ1A.181105.017.A1 to pi-platform-rele)
 LOCAL_MODULE := initrd_root_dtb
 LOCAL_MODULE_CLASS := ETC
 LOCAL_MODULE_PATH := $(HOST_OUT)/config

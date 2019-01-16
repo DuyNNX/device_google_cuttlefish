@@ -25,7 +25,11 @@ BOARD_VENDORIMAGE_PARTITION_SIZE := 100663296 # 96MB
 TARGET_COPY_OUT_VENDOR := vendor
 
 TARGET_NO_RECOVERY := true
+<<<<<<< HEAD   (51b0b1 Add support for arm{,64} cuttlefish phone platforms)
 ifeq ($(TARGET_BUILD_SYSTEM_ROOT_IMAGE),true)
+=======
+ifneq (,$(CUTTLEFISH_SYSTEM_AS_ROOT))
+>>>>>>> BRANCH (625bcc Merge pi-qpr1-release PQ1A.181105.017.A1 to pi-platform-rele)
 BOARD_BUILD_SYSTEM_ROOT_IMAGE := true
 endif
 BOARD_USES_GENERIC_AUDIO := false

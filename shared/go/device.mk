@@ -15,8 +15,11 @@
 #
 
 $(call inherit-product, build/target/product/go_defaults.mk)
+<<<<<<< HEAD   (51b0b1 Add support for arm{,64} cuttlefish phone platforms)
 
 # By default, enable zram; experiment can toggle the flag,
 # which takes effect on boot
 PRODUCT_PROPERTY_OVERRIDES += \
     persist.sys.zram_enabled=1
+=======
+>>>>>>> BRANCH (625bcc Merge pi-qpr1-release PQ1A.181105.017.A1 to pi-platform-rele)

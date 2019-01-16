@@ -9,4 +9,8 @@ init_daemon_domain(vport_trigger)
 r_dir_file(vport_trigger, sysfs_type)
 
 set_prop(vport_trigger, sys_cf_ser_prop)
+<<<<<<< HEAD   (51b0b1 Add support for arm{,64} cuttlefish phone platforms)
 set_prop(vport_trigger, vendor_ser_prop)
+=======
+set_prop(vport_trigger, vendor_default_prop)
+>>>>>>> BRANCH (625bcc Merge pi-qpr1-release PQ1A.181105.017.A1 to pi-platform-rele)
