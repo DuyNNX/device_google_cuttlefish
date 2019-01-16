@@ -46,6 +46,30 @@
       "revId": "b763059b708468811f4ad216f260ac372329725e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dece90f8_40d66518",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-01-16T23:30:15Z",
+      "side": 1,
+      "message": "I see. That is fine. Thank you for adding this. However, what I mean is that the C-interface itself that is being implemented here is deprecated. You could do something more like this to implement the 1.0 interface directly:\nhttps://android.git.corp.google.com/device/google/wahoo/+/master/vibrator/\n\nThis would also make it much easier to upgrade to 1.3 (there is no shim/APIs available which make the legacy libhardware interface work with the 1.3 APIs)",
+      "parentUuid": "c540d3be_6dbf3929",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 314,
+        "endChar": 43
+      },
+      "revId": "b763059b708468811f4ad216f260ac372329725e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
