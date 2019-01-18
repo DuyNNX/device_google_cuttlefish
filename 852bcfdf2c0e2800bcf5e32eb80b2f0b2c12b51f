@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84791af5_7e519a09",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2019-01-18T23:27:55Z",
+      "side": 1,
+      "message": "please add a bug number too",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 9
+      },
+      "revId": "852bcfdf2c0e2800bcf5e32eb80b2f0b2c12b51f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8aef33f4_2bca9758",
+        "filename": "host_package.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2019-01-18T23:27:55Z",
+      "side": 1,
+      "message": "Please add a \\ at the end and leave two lines to separate this assignment from the next. It makes it easier to do an automatic revert later (not that I think we\u0027ll need one in this case), especially if more lines are added later. I see that it wasn\u0027t there before, but it\u0027s nice to have it.",
+      "revId": "852bcfdf2c0e2800bcf5e32eb80b2f0b2c12b51f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
