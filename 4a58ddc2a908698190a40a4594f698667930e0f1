@@ -22,6 +22,30 @@
       "revId": "4a58ddc2a908698190a40a4594f698667930e0f1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b88b863e_5f54c4d7",
+        "filename": "shared/config/init.vsoc.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2019-01-19T02:00:06Z",
+      "side": 1,
+      "message": "aosp/873117 is intended to make it less noisy without guest kernel support, such that it will start working immediately once the support is there.",
+      "parentUuid": "2b12104f_5eb906d1",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 28
+      },
+      "revId": "4a58ddc2a908698190a40a4594f698667930e0f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
