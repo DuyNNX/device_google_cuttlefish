@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b12104f_5eb906d1",
+        "filename": "shared/config/init.vsoc.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2019-01-19T00:41:42Z",
+      "side": 1,
+      "message": "do we already have guest kernel support for this?",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 28
+      },
+      "revId": "4a58ddc2a908698190a40a4594f698667930e0f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
