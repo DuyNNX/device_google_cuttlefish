@@ -1,0 +1,8 @@
+Code-Review+2: Greg Hartman <ghartman@google.com>
+Autosubmit+1: Florian Mayer <fmayer@google.com>
+Presubmit-Ready+1: Florian Mayer <fmayer@google.com>
+Submitted-by: Greg Hartman <ghartman@google.com>
+Submitted-at: Thu, 07 Feb 2019 22:23:11 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/google/cuttlefish/+/878459
+Project: device/google/cuttlefish
+Branch: refs/heads/master
