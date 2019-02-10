@@ -315,3 +315,14 @@ PRODUCT_PACKAGES += \
 # WLAN driver configuration files
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf
+
+# Host packages to install
+HOST_PACKAGES += \
+    cuttlefish_net \
+    cuttlefish_time \
+    libEGL_swiftshader \
+    libGLESv1_CM_swiftshader \
+    libGLESv2_swiftshader \
+    socket_forward_proxy \
+    vsoc_lib \
+
