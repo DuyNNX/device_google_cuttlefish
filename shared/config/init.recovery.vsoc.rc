@@ -14,8 +14,13 @@ service console /system/bin/sh
     setenv HOSTNAME console
 
 on boot
-    start socket_forward_proxy
     start socket_vsock_proxy
+
+on property:ro.boot.cuttlefish_hardware=vsoc
+    start socket_forward_proxy
+
+on property:ro.boot.cuttlefish_hardware=virtio
+# TODO add virtio specific actions here
 
 on property:ro.debuggable=1
     start console

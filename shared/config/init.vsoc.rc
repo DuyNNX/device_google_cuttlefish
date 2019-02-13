@@ -14,19 +14,6 @@ on early-init
     setprop ro.setupwizard.mode ${ro.boot.setupwizard_mode}
 
 on init
-    chown system root /dev/input_events
-    chmod 0660 /dev/input_events
-    restorecon /dev/input_events
-    chown radio root /dev/ril
-    chmod 0660 /dev/ril
-    restorecon /dev/ril
-    chown audioserver root /dev/audio_data
-    chmod 0660 /dev/audio_data
-    restorecon /dev/audio_data
-    chown system root /dev/screen
-    chmod 0660 /dev/screen
-    restorecon /dev/screen
-
     # ZRAM setup
     write /sys/block/zram0/comp_algorithm lz4
 
@@ -90,16 +77,12 @@ on post-fs-data
 on late-fs
     write /dev/kmsg "GUEST_BUILD_FINGERPRINT: ${ro.build.fingerprint}"
 
-on early-boot
-    start vsoc_input_service
-
 
 on boot
     chmod 0660 /dev/cpuctl
     mkdir /data/vendor/wifi 0770 wifi wifi
     mkdir /data/vendor/wifi/wpa 0770 wifi wifi
     mkdir /data/vendor/wifi/wpa/sockets 0770 wifi wifi
-    start socket_forward_proxy
     start socket_vsock_proxy
 
 
@@ -118,6 +101,27 @@ service rename_eth1 /vendor/bin/rename_netiface eth1 rmnet0
 on property:sys.boot_completed=1
     trigger sys-boot-completed-set
 
+
+on property:ro.boot.cuttlefish_hardware=vsoc
+    chown system root /dev/input_events
+    chmod 0660 /dev/input_events
+    restorecon /dev/input_events
+    chown radio root /dev/ril
+    chmod 0660 /dev/ril
+    restorecon /dev/ril
+    chown audioserver root /dev/audio_data
+    chmod 0660 /dev/audio_data
+    restorecon /dev/audio_data
+    chown system root /dev/screen
+    chmod 0660 /dev/screen
+    restorecon /dev/screen
+
+    start vsoc_input_service
+    start socket_forward_proxy
+
+
+on property:ro.boot.cuttlefish_hardware=virtio
+# TODO add virtio specific actions here
 
 # We want one opportunity per boot to enable zram, so we
 # use a trigger we fire from the above stanza. If
