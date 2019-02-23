@@ -22,6 +22,30 @@
       "revId": "5885b935f3ac0b0a7d21487c36ca3fd36be4c4ce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24281c98_bf78888d",
+        "filename": "shared/gsi/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1139803
+      },
+      "writtenOn": "2019-02-23T06:21:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0132516_9c8653d4",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 14
+      },
+      "revId": "5885b935f3ac0b0a7d21487c36ca3fd36be4c4ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
