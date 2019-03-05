@@ -16,6 +16,24 @@
       "revId": "94436ec1ab328db38889e89d0838137d449a59bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76ef8194_c050f177",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1062926
+      },
+      "writtenOn": "2019-03-05T00:21:59Z",
+      "side": 0,
+      "message": "Not possible in this CL due to the project boundary. Filed b/127358288.\n\nWe might need the code, but there\u0027s no sense in landing it in a useless directory on the vendor partition.",
+      "parentUuid": "db127fc9_cd4f0406",
+      "revId": "94436ec1ab328db38889e89d0838137d449a59bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
