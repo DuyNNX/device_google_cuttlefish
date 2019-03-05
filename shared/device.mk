@@ -238,7 +238,7 @@ PRODUCT_PACKAGES += \
 # Audio HAL
 #
 PRODUCT_PACKAGES += \
-    audio.primary.cutf_ivsh \
+    audio.primary.cutf \
     android.hardware.audio@4.0-impl \
     android.hardware.audio.effect@4.0-impl \
     android.hardware.audio@2.0-service
