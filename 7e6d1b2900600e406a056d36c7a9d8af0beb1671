@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce23955e_6c6a18a6",
+        "filename": "shared/sepolicy/adbd.te",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-03-09T22:58:02Z",
+      "side": 1,
+      "message": "We should label the sockets instead of allowing access to unlabeled sockets.",
+      "range": {
+        "startLine": 2,
+        "startChar": 11,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "7e6d1b2900600e406a056d36c7a9d8af0beb1671",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
