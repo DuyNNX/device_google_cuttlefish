@@ -1,0 +1,2 @@
+allow adbd self:{ socket vsock_socket } {create bind listen accept getopt read write};
+allow adbd unlabeled:socket {getopt setopt read shutdown write};
