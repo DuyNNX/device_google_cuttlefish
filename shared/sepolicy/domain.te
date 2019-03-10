@@ -1,0 +1,4 @@
+# With CONFIG_TRANSPARENT_HUGEPAGE present, libjemalloc5 attempts to read
+# /sys/kernel/mm/transparent_hugepage/enabled. This access is clearly not
+# necessary, since AOSP system.img works on kernels without that config.
+dontaudit domain sysfs:file *;
