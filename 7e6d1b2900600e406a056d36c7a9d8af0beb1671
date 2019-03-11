@@ -22,6 +22,30 @@
       "revId": "7e6d1b2900600e406a056d36c7a9d8af0beb1671",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a062da1_1153b026",
+        "filename": "shared/sepolicy/adbd.te",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2019-03-11T23:51:07Z",
+      "side": 1,
+      "message": "Would unlabeled sockets be acceptable if we only gave it for the vsock_socket type?\n\nSee b/128329343 and b/128331033 for context.\n\nSince I\u0027m a SELinux noob, do you have a quick reference for how labeling works for sockets that we can read over?",
+      "parentUuid": "ce23955e_6c6a18a6",
+      "range": {
+        "startLine": 2,
+        "startChar": 11,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "7e6d1b2900600e406a056d36c7a9d8af0beb1671",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
