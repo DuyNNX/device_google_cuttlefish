@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5cbd5e92_a9b31165",
+        "filename": "shared/sepolicy/socket_forward_proxy.te",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-03-13T18:53:29Z",
+      "side": 1,
+      "message": "Should be handled from core policy. I\u0027ll upload a change.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "5833daeff0b8b352072accbd2e390d7fed97c512",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
