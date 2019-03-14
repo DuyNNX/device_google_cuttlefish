@@ -93,6 +93,30 @@
       "revId": "5c41f98001fd014a3d56cbc7ee6c5feebb12bad1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcb66b5e_bae54853",
+        "filename": "shared/sepolicy/vendor_init.te",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-03-14T20:52:25Z",
+      "side": 1,
+      "message": "vendor_init can trigger a loading of usbfunc:mass_storage LKM. \ninit has the same permission, so should be reasonable to add this to vendor_init too.\nhttps://android.googlesource.com/device/google/cuttlefish/+/refs/heads/master/shared/sepolicy/init.te#9",
+      "parentUuid": "5b51b0be_0763fb9e",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 47
+      },
+      "revId": "5c41f98001fd014a3d56cbc7ee6c5feebb12bad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
