@@ -22,6 +22,23 @@
       "revId": "24a0c4412323e7c46b59f15b939b56fbe0f217e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79c0e548_845f9cf8",
+        "filename": "shared/config/init.cutf_ivsh.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-03-14T22:06:28Z",
+      "side": 1,
+      "message": "So we discussed this.. it would be *better* to run these services as a non-root and adjust the devnode permissions, but since it was already running as root, and we\u0027re removing this service down the road, this looks like the best fix.",
+      "revId": "24a0c4412323e7c46b59f15b939b56fbe0f217e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
