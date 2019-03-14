@@ -10,3 +10,7 @@ allow vsoc_input_service uhid_device:chr_file rw_file_perms;
 allow vsoc_input_service region_screen_device:chr_file rw_file_perms;
 
 allow vsoc_input_service input_events_device:chr_file r_file_perms;
+
+# TODO(b/128624475): this domain needs dac_override capability, which platform
+# does not allow.
+permissive vsoc_input_service;
