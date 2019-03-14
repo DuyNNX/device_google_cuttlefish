@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0cbd35c_c2e701dd",
+        "filename": "shared/sepolicy/genfs_contexts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-03-14T16:15:12Z",
+      "side": 1,
+      "message": "isn\u0027t rtc a generic thing? Is there a reason we don\u0027t handle the path variants in core policy?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 67
+      },
+      "revId": "5c41f98001fd014a3d56cbc7ee6c5feebb12bad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "334c97e1_1a1b0a31",
+        "filename": "shared/sepolicy/vendor_init.te",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-03-14T16:15:12Z",
+      "side": 1,
+      "message": "do you know where this is coming from?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 47
+      },
+      "revId": "5c41f98001fd014a3d56cbc7ee6c5feebb12bad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
