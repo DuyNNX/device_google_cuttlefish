@@ -22,6 +22,30 @@
       "revId": "3a5a3a28424a20eb4ef8cacce56b13f51daa4edc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bab6d059_7dfbda59",
+        "filename": "shared/sepolicy/vsoc_input_service.te",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-03-14T21:46:13Z",
+      "side": 1,
+      "message": "Makes sense. Public documentation recommend what you suggested too.\nhttps://source.android.com/security/selinux/device-policy#granting_the_dac_override_capability",
+      "parentUuid": "b49658b1_9fe65671",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 30
+      },
+      "revId": "3a5a3a28424a20eb4ef8cacce56b13f51daa4edc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
