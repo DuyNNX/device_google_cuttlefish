@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b49658b1_9fe65671",
+        "filename": "shared/sepolicy/vsoc_input_service.te",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-03-14T21:33:08Z",
+      "side": 1,
+      "message": "Is there any reason we can\u0027t adjust the permissions on the device node (/dev/input_event I guess?) to match the permissions of the vendor process? Normally this would be done with ueventd.\u003cboard\u003e.rc. Is that still an ok thing to do?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 30
+      },
+      "revId": "3a5a3a28424a20eb4ef8cacce56b13f51daa4edc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
