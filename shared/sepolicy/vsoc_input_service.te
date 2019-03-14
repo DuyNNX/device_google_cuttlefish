@@ -8,3 +8,8 @@ allow vsoc_input_service uhid_device:chr_file rw_file_perms;
 
 # Framebuffer I/O (needed to obtain the screen size)
 allow vsoc_input_service region_screen_device:chr_file rw_file_perms;
+<<<<<<< HEAD   (def8fb Switch to the new audio HAL for native VMM audio)
+=======
+
+allow vsoc_input_service input_events_device:chr_file rw_file_perms;
+>>>>>>> CHANGE (24a0c4 Fix sepolicy for vsoc_input_service)
