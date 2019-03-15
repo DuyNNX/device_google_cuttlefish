@@ -117,6 +117,30 @@
       "revId": "5c41f98001fd014a3d56cbc7ee6c5feebb12bad1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a2abbe3_2551757b",
+        "filename": "shared/sepolicy/vendor_init.te",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-03-15T00:23:42Z",
+      "side": 1,
+      "message": "So I\u0027m wondering if there could be a device that would not need this module_request permission for init or vendor_init. The code you noticed (nice!) does look like a bit of copy/paste, because it\u0027s referring to qdss (qualcomm debug interface.)",
+      "parentUuid": "bcb66b5e_bae54853",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 47
+      },
+      "revId": "5c41f98001fd014a3d56cbc7ee6c5feebb12bad1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
