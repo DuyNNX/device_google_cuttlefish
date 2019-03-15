@@ -39,6 +39,48 @@
       "revId": "24a0c4412323e7c46b59f15b939b56fbe0f217e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "994f2e8c_7c7b8a29",
+        "filename": "shared/config/init.cutf_ivsh.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-03-15T02:12:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b5a57e95_5ba08d19",
+      "range": {
+        "startLine": 39,
+        "startChar": 10,
+        "endLine": 39,
+        "endChar": 14
+      },
+      "revId": "24a0c4412323e7c46b59f15b939b56fbe0f217e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "066477bf_26875edf",
+        "filename": "shared/config/init.cutf_ivsh.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-03-15T02:12:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "79c0e548_845f9cf8",
+      "revId": "24a0c4412323e7c46b59f15b939b56fbe0f217e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
