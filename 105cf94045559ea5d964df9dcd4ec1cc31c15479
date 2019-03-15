@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7265098_705dc5d8",
+        "filename": "shared/device.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1125923
+      },
+      "writtenOn": "2019-03-15T16:40:50Z",
+      "side": 1,
+      "message": "Were these intentionally changed to 1.1? The original CL had 1.2 IIRC.",
+      "range": {
+        "startLine": 301,
+        "startChar": 38,
+        "endLine": 301,
+        "endChar": 39
+      },
+      "revId": "105cf94045559ea5d964df9dcd4ec1cc31c15479",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
