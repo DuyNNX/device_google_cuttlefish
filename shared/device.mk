@@ -76,6 +76,8 @@ PRODUCT_PACKAGES += \
     ip_link_add \
     setup_wifi \
     vsock_logcat \
+    testcrash # won't be included in the final CL \
+    tombstone_vsock \
 
 #
 # Packages for AOSP-available stuff we use from the framework

@@ -29,7 +29,7 @@ on fs
     start setup_wifi
     # works around framework netiface enumeration issue
     start rename_eth1
-
+    start tombstone_vsock
 
     # TODO(ender): Find better way to talk to serial port.
     chmod 622 /dev/kmsg
@@ -100,6 +100,12 @@ service seriallogging /system/bin/logcat -b all -v threadtime -f /dev/cf-logcat 
     class main
     user root
     disabled
+
+
+service tombstone_vsock /vendor/bin/tombstone_vsock
+    class late_start
+    user root
+    writepid /dev/cpuset/system-background/tasks
 
 
 on property:ro.boot.vsock_logcat_port=*
