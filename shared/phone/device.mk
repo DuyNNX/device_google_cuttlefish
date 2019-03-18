@@ -41,8 +41,20 @@ PRODUCT_PACKAGES += \
     PhoneService \
     Telecom \
     TeleService \
+<<<<<<< HEAD   (842d16 Revert "Set EGL version to 3.0")
     libcuttlefish-ril \
     rild \
+=======
+    libvsoc-ril \
+
+ifeq ($(PLATFORM_VERSION), $(word 1, $(sort Q $(PLATFORM_VERSION))))
+    PRODUCT_PACKAGES += \
+        libvsoc-rild
+else
+    PRODUCT_PACKAGES += \
+        rild
+endif
+>>>>>>> BRANCH (043346 Increase the size of the vendor partition)
 
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.telephony.gsm.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.gsm.xml

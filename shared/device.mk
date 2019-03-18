@@ -149,6 +149,7 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.wifi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.xml \
     frameworks/native/data/etc/android.software.app_widgets.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.app_widgets.xml \
     system/bt/vendor_libs/test_vendor_lib/data/controller_properties.json:vendor/etc/bluetooth/controller_properties.json \
+<<<<<<< HEAD   (842d16 Revert "Set EGL version to 3.0")
 
 
 #
@@ -172,6 +173,8 @@ PRODUCT_COPY_FILES += \
     device/google/cuttlefish/shared/config/fstab.initrd:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.cutf_cvm \
 
 endif
+=======
+>>>>>>> BRANCH (043346 Increase the size of the vendor partition)
 
 
 #
@@ -208,6 +211,7 @@ PRODUCT_PACKAGES += \
 #
 PRODUCT_PACKAGES += \
     android.hardware.bluetooth@1.0-service.sim \
+    android.hardware.bluetooth.audio@2.0-impl
 
 #
 # Audio HAL
@@ -319,6 +323,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf
 
+<<<<<<< HEAD   (842d16 Revert "Set EGL version to 3.0")
 # Recovery mode
 ifneq ($(TARGET_NO_RECOVERY),true)
 
@@ -331,3 +336,7 @@ endif
 
 # Host packages to install
 PRODUCT_HOST_PACKAGES += socket_forward_proxy socket_vsock_proxy
+=======
+# Host packages to install
+PRODUCT_HOST_PACKAGES += socket_forward_proxy
+>>>>>>> BRANCH (043346 Increase the size of the vendor partition)
