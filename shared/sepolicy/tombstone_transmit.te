@@ -1,0 +1,7 @@
+type tombstone_transmit, domain, data_between_core_and_vendor_violators;
+type tombstone_transmit_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(tombstone_transmit)
+allow tombstone_transmit initial_metadata_file:file r_file_perms;
+allow tombstone_transmit tombstone_data_file:dir r_dir_perms;
+allow tombstone_transmit tombstone_data_file:file r_file_perms;
