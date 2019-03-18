@@ -26,7 +26,10 @@ BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_VENDORIMAGE_PARTITION_SIZE := 268435456 # 256 MB
 TARGET_COPY_OUT_VENDOR := vendor
 
+<<<<<<< HEAD   (882856 Convert IMediaCasService to use vintf_fragments)
 TARGET_NO_RECOVERY := true
+=======
+>>>>>>> BRANCH (893e21 Merge "Switch group for vsoc_input_service to bluetooth on p)
 ifeq ($(TARGET_BUILD_SYSTEM_ROOT_IMAGE),true)
 BOARD_BUILD_SYSTEM_ROOT_IMAGE := true
 endif
@@ -58,6 +61,12 @@ BOARD_GPU_DRIVERS := virgl
 # This prevents mesa3d from unconditionally pulling in some modules
 BOARD_USE_CUSTOMIZED_MESA := true
 
+# Enable goldfish's encoder.
+# TODO(b/113617962) Remove this if we decide to use
+# device/generic/opengl-transport to generate the encoder
+BUILD_EMULATOR_OPENGL_DRIVER := true
+BUILD_EMULATOR_OPENGL := true
+
 # Minimum size of the final bootable disk image: 10G
 # GCE will pad disk images out to 10G. Our disk images should be at least as
 # big to avoid warnings about partition table oddities.
@@ -87,7 +96,7 @@ BOARD_SEPOLICY_DIRS += device/google/cuttlefish/shared/sepolicy
 
 # master has breaking changes in dlfcn.h, but the platform SDK hasn't been
 # bumped. Restore the line below when it is.
-VSOC_VERSION_CFLAGS := -DVSOC_PLATFORM_SDK_VERSION=28
+VSOC_VERSION_CFLAGS := -DVSOC_PLATFORM_SDK_VERSION=29
 # VSOC_VERSION_CFLAGS := -DVSOC_PLATFORM_SDK_VERSION=${PLATFORM_SDK_VERSION}
 VSOC_STLPORT_INCLUDES :=
 VSOC_STLPORT_LIBS :=
@@ -127,3 +136,11 @@ BOARD_VNDK_VERSION := current
 
 # TODO(b/73078796): remove
 BOARD_PROPERTY_OVERRIDES_SPLIT_ENABLED := true
+
+TARGET_NO_RECOVERY ?= true
+TARGET_RECOVERY_PIXEL_FORMAT := ABGR_8888
+ifeq ($(TARGET_BUILD_SYSTEM_ROOT_IMAGE),true)
+TARGET_RECOVERY_FSTAB := device/google/cuttlefish/shared/config/fstab.dtb
+else
+TARGET_RECOVERY_FSTAB := device/google/cuttlefish/shared/config/fstab.initrd
+endif

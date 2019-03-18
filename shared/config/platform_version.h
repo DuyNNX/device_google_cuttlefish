@@ -15,4 +15,8 @@
  */
 #pragma once
 
+<<<<<<< HEAD   (882856 Convert IMediaCasService to use vintf_fragments)
 #define VSOC_PLATFORM_SDK_VERSION 28
+=======
+#define VSOC_PLATFORM_SDK_VERSION 29
+>>>>>>> BRANCH (893e21 Merge "Switch group for vsoc_input_service to bluetooth on p)

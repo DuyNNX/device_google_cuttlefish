@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (882856 Convert IMediaCasService to use vintf_fragments)
 #
 # Copyright 2017 The Android Open-Source Project
 #
@@ -42,3 +43,5 @@ add_lunch_combo cf_x86_64_tablet-userdebug
 add_lunch_combo cf_x86_64_tablet_3g-userdebug
 add_lunch_combo cf_x86_64_tv-userdebug
 add_lunch_combo cf_x86_64_wear-userdebug
+=======
+>>>>>>> BRANCH (893e21 Merge "Switch group for vsoc_input_service to bluetooth on p)

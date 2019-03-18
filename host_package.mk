@@ -66,6 +66,11 @@ cvd_host_shared_libraries := \
     libnl \
     libc++ \
     libicuuc-host \
+<<<<<<< HEAD   (882856 Convert IMediaCasService to use vintf_fragments)
+=======
+    libicui18n-host \
+    libandroidicu-host \
+>>>>>>> BRANCH (893e21 Merge "Switch group for vsoc_input_service to bluetooth on p)
     libopus \
     libvirglrenderer_cuttlefish \
     libEGL_swiftshader \

@@ -29,7 +29,11 @@ PRODUCT_CHARACTERISTICS := nosdcard
 
 PRODUCT_PROPERTY_OVERRIDES += \
     keyguard.no_require_sim=true \
+<<<<<<< HEAD   (882856 Convert IMediaCasService to use vintf_fragments)
     vendor.rild.libpath=libvsoc-ril.so \
+=======
+    vendor.rild.libpath=libcuttlefish-ril.so \
+>>>>>>> BRANCH (893e21 Merge "Switch group for vsoc_input_service to bluetooth on p)
     ro.cdma.home.operator.alpha=Android \
     ro.cdma.home.operator.numeric=302780 \
     ro.gsm.home.operator.alpha=Android \

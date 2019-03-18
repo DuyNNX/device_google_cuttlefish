@@ -46,9 +46,16 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_PROPERTY_OVERRIDES += \
     persist.media.treble_omx=false
 
+<<<<<<< HEAD   (882856 Convert IMediaCasService to use vintf_fragments)
 # Enable Perfetto traced
 PRODUCT_PROPERTY_OVERRIDES += \
     persist.traced.enable=1
+=======
+# Enable Perfetto traced and heapprofd
+PRODUCT_PROPERTY_OVERRIDES += \
+    persist.traced.enable=1 \
+    persist.heapprofd.enable=1
+>>>>>>> BRANCH (893e21 Merge "Switch group for vsoc_input_service to bluetooth on p)
 
 #
 # Packages for various cuttlefish-specific tests
@@ -187,8 +194,13 @@ PRODUCT_COPY_FILES += \
 #
 PRODUCT_PACKAGES += \
     hwcomposer.drm \
+<<<<<<< HEAD   (882856 Convert IMediaCasService to use vintf_fragments)
     hwcomposer.cutf_cvm \
     hwcomposer.cutf_ivsh \
+=======
+    hwcomposer.cutf_ivsh \
+    hwcomposer.cutf_cvm \
+>>>>>>> BRANCH (893e21 Merge "Switch group for vsoc_input_service to bluetooth on p)
     hwcomposer-stats \
     android.hardware.graphics.composer@2.1-impl \
     android.hardware.graphics.composer@2.1-service
@@ -208,6 +220,7 @@ PRODUCT_PACKAGES += \
 #
 PRODUCT_PACKAGES += \
     android.hardware.bluetooth@1.0-service.sim \
+    android.hardware.bluetooth.audio@2.0-impl
 
 #
 # Audio HAL
@@ -263,6 +276,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.health@2.0-service.cuttlefish
 
+# Health Storage
+PRODUCT_PACKAGES += \
+    android.hardware.health.storage@1.0-service.cuttlefish
+
 #
 # Sensors
 #
@@ -293,6 +310,23 @@ PRODUCT_PACKAGES += \
     power.cutf \
     android.hardware.power@1.0-impl \
     android.hardware.power@1.0-service
+
+
+#
+# PowerStats HAL
+#
+PRODUCT_PACKAGES += \
+    android.hardware.power.stats@1.0-service.mock
+
+#
+# NeuralNetworks HAL
+#
+PRODUCT_PACKAGES += \
+    android.hardware.neuralnetworks@1.2-service-sample-all \
+    android.hardware.neuralnetworks@1.2-service-sample-float-fast \
+    android.hardware.neuralnetworks@1.2-service-sample-float-slow \
+    android.hardware.neuralnetworks@1.2-service-sample-minimal \
+    android.hardware.neuralnetworks@1.2-service-sample-quant
 
 #
 # NeuralNetworks HAL
