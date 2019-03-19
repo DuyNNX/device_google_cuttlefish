@@ -54,6 +54,7 @@ cvd_host_tests := \
     cuttlefish_net_tests \
 
 cvd_host_shared_libraries := \
+<<<<<<< HEAD   (40deb6 Allow binfmt_misc changes for ndk translator)
     libbase \
     vsoc_lib \
     libcuttlefish_fs \
@@ -73,6 +74,29 @@ cvd_host_shared_libraries := \
     libEGL_swiftshader \
     libGLESv1_CM_swiftshader \
     libGLESv2_swiftshader \
+=======
+    libbase.so \
+    vsoc_lib.so \
+    libcuttlefish_fs.so \
+    cuttlefish_auto_resources.so \
+    libcuttlefish_strings.so \
+    libcuttlefish_utils.so \
+    cuttlefish_tcp_socket.so \
+    cuttlefish_net.so \
+    liblog.so \
+    libnl.so \
+    libc++.so \
+    libicuuc-host.so \
+    libopus.so \
+    libvirglrenderer_cuttlefish.so \
+    libEGL_swiftshader.so \
+    libGLESv1_CM_swiftshader.so \
+    libGLESv2_swiftshader.so \
+    crosvm/libepoxy.so.0 \
+    crosvm/libgbm.so.1 \
+    crosvm/libminijail.so \
+    crosvm/libvirglrenderer.so.0 \
+>>>>>>> CHANGE (9a1fd6 Land crosvm and custom libraries in the image)
 
 
 cvd_host_configs := \
@@ -83,7 +107,7 @@ cvd_host_configs := \
 cvd_host_package_files := \
      $(addprefix config/,$(cvd_host_configs)) \
      $(addprefix $(bin_path)/,$(cvd_host_executables)) \
-     $(addprefix $(lib_path)/,$(addsuffix .so,$(cvd_host_shared_libraries))) \
+     $(addprefix $(lib_path)/,$(cvd_host_shared_libraries)) \
      $(foreach test,$(cvd_host_tests), ${tests_path}/$(test)/$(test)) \
 
 $(cvd_host_package_tar): PRIVATE_FILES := $(cvd_host_package_files)
