@@ -73,6 +73,7 @@ cvd_host_shared_libraries := \
     libEGL_swiftshader \
     libGLESv1_CM_swiftshader \
     libGLESv2_swiftshader \
+    crosvm/libminijail \
 
 
 cvd_host_configs := \
