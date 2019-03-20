@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98b98c8c_02759926",
+        "filename": "shared/sepolicy/adbd.te",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-03-20T04:29:22Z",
+      "side": 1,
+      "message": "create_stream_socket_perms?",
+      "range": {
+        "startLine": 1,
+        "startChar": 40,
+        "endLine": 1,
+        "endChar": 86
+      },
+      "revId": "b0e73a931911b50dd88ae00665259ae9af9a228b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bb4c0af_7f267576",
+        "filename": "shared/sepolicy/adbd.te",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-03-20T04:29:22Z",
+      "side": 1,
+      "message": "rw_socket_perms? for future proofing?",
+      "range": {
+        "startLine": 2,
+        "startChar": 28,
+        "endLine": 2,
+        "endChar": 63
+      },
+      "revId": "b0e73a931911b50dd88ae00665259ae9af9a228b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
