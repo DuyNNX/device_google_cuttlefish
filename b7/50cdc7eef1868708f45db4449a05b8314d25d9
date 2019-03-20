@@ -1,0 +1,10 @@
+Verified+1: Tri Vo <trong@google.com>
+Code-Review+2: Greg Hartman <ghartman@google.com>
+Code-Review+2: Alistair Strachan <astrachan@google.com>
+Autosubmit+1: Alistair Strachan <astrachan@google.com>
+Presubmit-Ready+1: Tri Vo <trong@google.com>
+Submitted-by: Greg Hartman <ghartman@google.com>
+Submitted-at: Wed, 20 Mar 2019 22:33:11 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/google/cuttlefish/+/930605
+Project: device/google/cuttlefish
+Branch: refs/heads/pie-cuttlefish-testing
