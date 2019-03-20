@@ -46,6 +46,30 @@
       "revId": "7e6d1b2900600e406a056d36c7a9d8af0beb1671",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08e31629_8a72d93b",
+        "filename": "shared/sepolicy/adbd.te",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1062926
+      },
+      "writtenOn": "2019-03-20T06:18:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a062da1_1153b026",
+      "range": {
+        "startLine": 2,
+        "startChar": 11,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "7e6d1b2900600e406a056d36c7a9d8af0beb1671",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
