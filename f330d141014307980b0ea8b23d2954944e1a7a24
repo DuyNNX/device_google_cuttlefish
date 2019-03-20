@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b51e4c51_170af3af",
+        "filename": "shared/sepolicy/adbd.te",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1062926
+      },
+      "writtenOn": "2019-03-20T06:15:39Z",
+      "side": 1,
+      "message": "This is about as close as I can get due to the neverallows on ioctl.",
+      "revId": "f330d141014307980b0ea8b23d2954944e1a7a24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
