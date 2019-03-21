@@ -77,6 +77,7 @@ PRODUCT_PACKAGES += \
     setup_wifi \
     vsock_logcat \
     derp \
+    tombstone_vsock \
 
 #
 # Packages for AOSP-available stuff we use from the framework

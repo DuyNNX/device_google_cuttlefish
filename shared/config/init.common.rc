@@ -102,6 +102,12 @@ service seriallogging /system/bin/logcat -b all -v threadtime -f /dev/cf-logcat 
     disabled
 
 
+service tombstone_monitor /vendor/bin/tombstone_monitor
+    class main
+    user root
+    disabled
+
+
 on property:ro.boot.vsock_logcat_port=*
    enable vsock_logcat
 
