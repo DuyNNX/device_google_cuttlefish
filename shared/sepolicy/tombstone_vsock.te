@@ -1,0 +1,5 @@
+type tombstone_vsock, domain;
+type tombstone_vsock_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(tombstone_vsock)
+allow tombstone_vsock initial_metadata_file:file r_file_perms;
