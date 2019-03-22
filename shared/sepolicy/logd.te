@@ -1,0 +1,1 @@
+allow logd vsock_logcat:unix_stream_socket write;
