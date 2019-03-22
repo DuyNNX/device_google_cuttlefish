@@ -106,7 +106,7 @@ on property:ro.boot.vsock_logcat_port=*
    enable vsock_logcat
 
 
-service vsock_logcat /vendor/bin/vsock_logcat
+service vsock_logcat /vendor/bin/vsock_logcat -pipe_name=/dev/cf-logcat-pipe
     class main
     user root
     disabled
