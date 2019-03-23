@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccad2edf_33328b99",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2019-03-23T02:19:11Z",
+      "side": 1,
+      "message": "Does the # comment break the newline-escaping-backslash at the end here? Probably best to move comments outside of this construction.",
+      "range": {
+        "startLine": 79,
+        "startChar": 14,
+        "endLine": 79,
+        "endChar": 51
+      },
+      "revId": "5b5c9f2f13b4d9ca458933891b961954d2bf759d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
