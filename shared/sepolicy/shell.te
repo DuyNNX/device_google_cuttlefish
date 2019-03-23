@@ -1,1 +1,2 @@
+allow shell kernel:system module_request;
 allow shell serial_device:chr_file { getattr ioctl read write };
