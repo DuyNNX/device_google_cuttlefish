@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (4f8d20 mediacodec: allow dir read in /vendor)
 on early-init
 #    loglevel 8
     symlink /sdcard /storage/sdcard0
@@ -157,3 +158,5 @@ service bugreport /system/bin/dumpstate -d -p -B -z -o /sdcard/bugreport
     disabled
     oneshot
     keycodes 30 48
+=======
+>>>>>>> BRANCH (b3ee3d Use custom hwcomposer HAL for cuttleflish)

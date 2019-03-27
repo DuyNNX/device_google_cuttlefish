@@ -1,6 +1,10 @@
 allow vendor_init {
   audio_device
   input_events_device
+<<<<<<< HEAD   (4f8d20 mediacodec: allow dir read in /vendor)
   libvsoc_rild_device
+=======
+  libcuttlefish_rild_device
+>>>>>>> BRANCH (b3ee3d Use custom hwcomposer HAL for cuttleflish)
   region_screen_device
 }:chr_file { getattr };
