@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b3ad859_e446fa70",
+        "filename": "shared/config/init.common.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2019-03-27T21:16:39Z",
+      "side": 1,
+      "message": "Is this necessary? I\u0027m not sure what this dones.",
+      "range": {
+        "startLine": 108,
+        "startChar": 4,
+        "endLine": 108,
+        "endChar": 48
+      },
+      "revId": "4b45bc9aedcafba75e1cef5bf8a71c13d1b98c35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
