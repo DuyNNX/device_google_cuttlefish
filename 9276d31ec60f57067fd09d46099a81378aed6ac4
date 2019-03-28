@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4cad2f25_5393f381",
+        "filename": "shared/sepolicy/ueventd.te",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-03-28T18:32:34Z",
+      "side": 1,
+      "message": "Why does ueventd look into /metadata? Is this specific to cuttlefish?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 39
+      },
+      "revId": "9276d31ec60f57067fd09d46099a81378aed6ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
