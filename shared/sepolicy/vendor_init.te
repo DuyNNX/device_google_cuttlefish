@@ -17,3 +17,5 @@ set_prop(vendor_init, persist_adb_tcp_port_prop)
 
 set_prop(vendor_init, vendor_init_location_prop)
 set_prop(vendor_init, vendor_init_radio_prop)
+
+get_prop(vendor_init, vendor_ser_prop)
