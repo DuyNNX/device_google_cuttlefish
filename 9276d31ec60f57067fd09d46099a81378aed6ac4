@@ -22,6 +22,30 @@
       "revId": "9276d31ec60f57067fd09d46099a81378aed6ac4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c79000c_c3357758",
+        "filename": "shared/sepolicy/ueventd.te",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-03-28T19:58:37Z",
+      "side": 1,
+      "message": "Hmm, I would guess what is happening is the /metadata partition gets formatted and mounted, and this somehow sends a uevent through that triggers the search. I looked at the ueventd code but I couldn\u0027t figure it out. I added this allow because I saw similar workarounds on crosshatch-sepolicy for the /persist partition:\n\nallow ueventd persist_file:dir search;\n\nMaybe we can just drop this change?",
+      "parentUuid": "4cad2f25_5393f381",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 39
+      },
+      "revId": "9276d31ec60f57067fd09d46099a81378aed6ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
