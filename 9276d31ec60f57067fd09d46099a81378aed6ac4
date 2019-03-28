@@ -46,6 +46,30 @@
       "revId": "9276d31ec60f57067fd09d46099a81378aed6ac4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9bfb431_b38696ae",
+        "filename": "shared/sepolicy/ueventd.te",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-03-28T20:04:28Z",
+      "side": 1,
+      "message": "If the denial is innocuous, I think it\u0027s reasonable to drop this change and address the denial later.",
+      "parentUuid": "2c79000c_c3357758",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 39
+      },
+      "revId": "9276d31ec60f57067fd09d46099a81378aed6ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
