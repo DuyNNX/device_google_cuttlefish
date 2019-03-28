@@ -1,3 +1,4 @@
+type vendor_init_adb_tcp_port_prop, property_type;
 type vendor_init_location_prop, property_type;
 type vendor_init_radio_prop, property_type;
 
@@ -11,5 +12,6 @@ set_prop(vendor_init, hal_bluetooth_sim_prop)
 
 set_prop(vendor_init, traced_enabled_prop)
 
+set_prop(vendor_init, vendor_init_adb_tcp_port_prop)
 set_prop(vendor_init, vendor_init_location_prop)
 set_prop(vendor_init, vendor_init_radio_prop)
