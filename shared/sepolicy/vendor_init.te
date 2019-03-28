@@ -1,3 +1,4 @@
+type vendor_init_location_prop, property_type;
 type vendor_init_radio_prop, property_type;
 
 allow vendor_init {
@@ -9,6 +10,7 @@ allow vendor_init {
 
 set_prop(vendor_init, hal_bluetooth_sim_prop)
 
+set_prop(vendor_init, vendor_init_location_prop)
 set_prop(vendor_init, vendor_init_radio_prop)
 
 get_prop(vendor_init, vendor_ser_prop)
