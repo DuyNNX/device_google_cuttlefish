@@ -9,5 +9,7 @@ allow vendor_init {
 
 set_prop(vendor_init, hal_bluetooth_sim_prop)
 
+set_prop(vendor_init, traced_enabled_prop)
+
 set_prop(vendor_init, vendor_init_location_prop)
 set_prop(vendor_init, vendor_init_radio_prop)
