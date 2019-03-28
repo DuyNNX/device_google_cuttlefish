@@ -27,6 +27,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
     tombstoned.max_tombstone_count=500 \
     bt.rootcanal_test_console=off \
     debug.hwui.swap_with_damage=0 \
+    persist.adb.tcp.port=5555 \
     ro.carrier=unknown \
     ro.com.android.dataroaming=false \
     ro.com.google.locationfeatures=1 \
