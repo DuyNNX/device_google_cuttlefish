@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8fcd1d0a_e7ada44d",
+        "filename": "shared/sepolicy/property_contexts",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-03-28T18:24:51Z",
+      "side": 1,
+      "message": "This prop isn\u0027t vendor-specific, so vendor policy shouldn\u0027t be labeling this. Use PRODUCT_PRODUCT_PROPERTIES to set this from init via /product/build.prop.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 30
+      },
+      "revId": "59c058c99ce1e2ef69dff71e17da7156bcc26fb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
