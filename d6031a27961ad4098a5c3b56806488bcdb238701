@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f4c25fdd_3a1dcb9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-03-28T20:03:30Z",
+      "side": 1,
+      "message": "I tried this originally, but it doesn\u0027t work. Whether the property is set from vendor/build.prop or directly in the init.rc, it\u0027s still subject to exactly the same checks.\n\nThe check in this case would be against this bit of private policy:\n\n(system/sepolicy/private/property_contexts)\nservice.adb.tcp.port    u:object_r:shell_prop:s0\n\nThis is copy/pasted for 26, 27, 28 too.\n\nBecause it\u0027s labeled shell_prop already, we\u0027d otherwise have to grant vendor_init set_prop() for a shell_prop, and that\u0027s blocked by neverallow.",
+      "parentUuid": "b54ae47d_21ebcc03",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "d6031a27961ad4098a5c3b56806488bcdb238701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0bb39e3a_7a94a4ad",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2019-03-28T18:19:55Z",
       "side": 1,
       "message": "The fact one can pass a prop across Treble boundary by simply relabaling the prop on vendor side sounds like an oversight in Treble sepolicy :(",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 49
+      },
+      "revId": "d6031a27961ad4098a5c3b56806488bcdb238701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aafe9449_4f589ea8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-03-28T20:03:30Z",
+      "side": 1,
+      "message": "I think it\u0027s a bug that there\u0027s no way to change the adbd tcp port except by shell command. But just to clarify what I said in the commit message, there is *no* core policy for the persist variant of this propertly, so we are just labeling it, we aren\u0027t relabeling it.",
+      "parentUuid": "0bb39e3a_7a94a4ad",
       "range": {
         "startLine": 12,
         "startChar": 0,
