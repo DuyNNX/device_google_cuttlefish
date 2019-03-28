@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b7dc94d_0ee641c0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-03-28T18:27:26Z",
+      "side": 1,
+      "message": "Same comment as on other changes. Move the props to PRODUCT_PRODUCT_PROPERTIES",
+      "range": {
+        "startLine": 9,
+        "startChar": 47,
+        "endLine": 9,
+        "endChar": 64
+      },
+      "revId": "25b281e7762852c5ba5f3641dcb16bff14685934",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
