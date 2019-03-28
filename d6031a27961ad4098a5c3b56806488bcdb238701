@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b54ae47d_21ebcc03",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-03-28T18:19:55Z",
+      "side": 1,
+      "message": "I think it\u0027s reasonable to use PRODUCT_PRODUCT_PROPERTIES to set service.adb.tcp.port from /product/build.prop. This way the whole thing is on the system+product side of the Treble boundary, so need for sepolicy changes.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "d6031a27961ad4098a5c3b56806488bcdb238701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bb39e3a_7a94a4ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-03-28T18:19:55Z",
+      "side": 1,
+      "message": "The fact one can pass a prop across Treble boundary by simply relabaling the prop on vendor side sounds like an oversight in Treble sepolicy :(",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 49
+      },
+      "revId": "d6031a27961ad4098a5c3b56806488bcdb238701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
