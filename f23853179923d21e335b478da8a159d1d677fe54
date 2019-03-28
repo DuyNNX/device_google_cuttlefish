@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b27ff412_34eb323c",
+        "filename": "shared/sepolicy/logpersist.te",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-03-28T18:34:56Z",
+      "side": 1,
+      "message": "Add an explicit label for this /dev node.",
+      "range": {
+        "startLine": 4,
+        "startChar": 17,
+        "endLine": 4,
+        "endChar": 23
+      },
+      "revId": "f23853179923d21e335b478da8a159d1d677fe54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
