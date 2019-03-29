@@ -117,6 +117,30 @@
       "revId": "d6031a27961ad4098a5c3b56806488bcdb238701",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "753eca34_85489335",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-03-29T00:19:46Z",
+      "side": 1,
+      "message": "Yeah, this is an sepolicy bug, and we should probably add this property to the exported property list.",
+      "parentUuid": "aafe9449_4f589ea8",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 49
+      },
+      "revId": "d6031a27961ad4098a5c3b56806488bcdb238701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
