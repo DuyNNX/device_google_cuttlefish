@@ -141,6 +141,30 @@
       "revId": "d6031a27961ad4098a5c3b56806488bcdb238701",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de98a449_f0cd40b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-03-29T00:21:15Z",
+      "side": 1,
+      "message": "Or is this working just because it will only ever be accessed by shell/root?",
+      "parentUuid": "753eca34_85489335",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 49
+      },
+      "revId": "d6031a27961ad4098a5c3b56806488bcdb238701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
