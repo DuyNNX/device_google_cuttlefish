@@ -25,16 +25,22 @@ on boot
     start socket_forward_proxy
 
 
-on property:ro.boot.vsoc_e2e_test=1
+on boot && property:ro.boot.vsoc_e2e_test=1
+    mkdir /data/vendor/cf-tmp
     start vsoc_guest_region_e2e_test
 
 
 service vsoc_guest_region_e2e_test /vendor/bin/vsoc_guest_region_e2e_test
     user root
-    group shell
     oneshot
 
 
+<<<<<<< HEAD   (06ad0f Fix sepolicy for vendor_ser_prop)
+=======
+# The group for /dev/uinput  changes to uhid after pie. In older branches we
+# need to use bluetooth.
+# Reference: aosp/I53524738db1a5d3ba962b9bec35ef322ed3028f2
+>>>>>>> CHANGE (934772 Allow the guest region e2e tests to write to /data/vendor)
 service vsoc_input_service /vendor/bin/vsoc_input_service
     group root uhid
     oneshot
