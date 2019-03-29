@@ -22,6 +22,30 @@
       "revId": "f23853179923d21e335b478da8a159d1d677fe54",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fd2c30e_c8c36836",
+        "filename": "shared/sepolicy/logpersist.te",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-03-29T06:54:12Z",
+      "side": 1,
+      "message": "Tried to do that originally, but it didn\u0027t work. This diff of the other change (what you are asking for, I think) is below.\n\nIf you can\u0027t see anything wrong with my change, I\u0027d ask you to +2 this version, and we can clean it up later, as it\u0027s not really a layering violation, just too lax policy. Thanks!\n--\n\ndiff --git a/shared/sepolicy/device.te b/shared/sepolicy/device.te\nindex 38f0a2f0..32f8121e 100644\n--- a/shared/sepolicy/device.te\n+++ b/shared/sepolicy/device.te\n@@ -1,4 +1,5 @@\n # Device types\n+type cf_logcat_pipe, file_type;\n type input_events_device, dev_type;\n type libcuttlefish_rild_device, dev_type;\n type region_e2e_test_device, dev_type;\ndiff --git a/shared/sepolicy/file_contexts b/shared/sepolicy/file_contexts\nindex fe53fd2c..ed059c83 100644\n--- a/shared/sepolicy/file_contexts\n+++ b/shared/sepolicy/file_contexts\n@@ -7,6 +7,7 @@\n /dev/block/vdd  u:object_r:system_block_device:s0\n /dev/block/vde  u:object_r:metadata_block_device:s0\n /dev/block/zram0  u:object_r:swap_block_device:s0\n+/dev/cf_logcat_pipe  u:object_r:cf_logcat_pipe:s0\n /dev/e2e_managed  u:object_r:region_e2e_test_device:s0\n /dev/e2e_manager  u:object_r:region_e2e_test_device:s0\n /dev/e2e_primary  u:object_r:region_e2e_test_device:s0\ndiff --git a/shared/sepolicy/logpersist.te b/shared/sepolicy/logpersist.te\nindex f7fe1510..21176fc3 100644\n--- a/shared/sepolicy/logpersist.te\n+++ b/shared/sepolicy/logpersist.te\n@@ -1,5 +1,5 @@\n # Output to virtual serial console. Needed because seriallogging daemon\n # runs logcat and directs its output to vportXpY or cf_logcat_pipe under\n # the /dev filesystem.\n-allow logpersist device:fifo_file ra_file_perms;\n+allow logpersist cf_logcat_pipe:fifo_file ra_file_perms;\n allow logpersist virtual_serial_device:chr_file ra_file_perms;\ndiff --git a/shared/sepolicy/vsock_logcat.te b/shared/sepolicy/vsock_logcat.te\nindex 3a6e3589..7e11aaa2 100644\n--- a/shared/sepolicy/vsock_logcat.te\n+++ b/shared/sepolicy/vsock_logcat.te\n@@ -16,4 +16,4 @@ allow vsock_logcat self:{ socket vsock_socket } create_socket_perms_no_ioctl;\n \n allow vsock_logcat device:dir w_dir_perms;\n \n-allow vsock_logcat device:fifo_file create_file_perms;\n+allow vsock_logcat cf_logcat_pipe:fifo_file create_file_perms;",
+      "parentUuid": "b27ff412_34eb323c",
+      "range": {
+        "startLine": 4,
+        "startChar": 17,
+        "endLine": 4,
+        "endChar": 23
+      },
+      "revId": "f23853179923d21e335b478da8a159d1d677fe54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
