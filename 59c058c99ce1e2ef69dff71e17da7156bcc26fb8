@@ -22,6 +22,30 @@
       "revId": "59c058c99ce1e2ef69dff71e17da7156bcc26fb8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b586ede9_fde79e60",
+        "filename": "shared/sepolicy/property_contexts",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-03-29T07:09:38Z",
+      "side": 1,
+      "message": "Good suggestion, thanks.",
+      "parentUuid": "8fcd1d0a_e7ada44d",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 30
+      },
+      "revId": "59c058c99ce1e2ef69dff71e17da7156bcc26fb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
