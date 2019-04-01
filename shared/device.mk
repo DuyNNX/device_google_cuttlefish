@@ -183,9 +183,15 @@ PRODUCT_COPY_FILES += \
 # Hardware Composer HAL
 #
 PRODUCT_PACKAGES += \
+<<<<<<< HEAD   (3495bb Revert "Enable heapprofd.")
     hwcomposer.drm_minigbm \
     hwcomposer.cutf_ivsh \
     hwcomposer.cutf_cvm \
+=======
+    hwcomposer.drm \
+    hwcomposer.cutf_cvm_ashmem \
+    hwcomposer.cutf_ivsh_ashmem \
+>>>>>>> CHANGE (4de2dd Configurable gralloc and hwcomposer HAL selection)
     hwcomposer-stats \
     android.hardware.graphics.composer@2.1-impl \
     android.hardware.graphics.composer@2.1-service
@@ -195,7 +201,7 @@ PRODUCT_PACKAGES += \
 #
 PRODUCT_PACKAGES += \
     gralloc.minigbm \
-    gralloc.cutf \
+    gralloc.cutf_ashmem \
     android.hardware.graphics.mapper@2.0-impl \
     android.hardware.graphics.allocator@2.0-impl \
     android.hardware.graphics.allocator@2.0-service
