@@ -12,6 +12,8 @@ on early-init
     setprop service.adb.tcp.port 5555
     setprop ro.sf.lcd_density ${ro.boot.lcd_density}
     setprop ro.setupwizard.mode ${ro.boot.setupwizard_mode}
+    setprop ro.hardware.gralloc ${ro.boot.hardware.gralloc}
+    setprop ro.hardware.hwcomposer ${ro.boot.hardware.hwcomposer}
 
     # Disable the rootcanal test console as it violates selinux policy
     setprop bt.rootcanal_test_console off
