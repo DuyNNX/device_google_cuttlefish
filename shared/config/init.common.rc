@@ -10,7 +10,12 @@ on early-init
     mount debugfs debugfs /sys/kernel/debug
     chmod 0755 /sys/kernel/debug
     setprop ro.sf.lcd_density ${ro.boot.lcd_density}
+<<<<<<< HEAD   (3495bb Revert "Enable heapprofd.")
     setprop ro.setupwizard.mode ${ro.boot.setupwizard_mode}
+=======
+    setprop ro.hardware.gralloc ${ro.boot.hardware.gralloc}
+    setprop ro.hardware.hwcomposer ${ro.boot.hardware.hwcomposer}
+>>>>>>> CHANGE (4de2dd Configurable gralloc and hwcomposer HAL selection)
 
 
 on init
