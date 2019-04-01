@@ -12,6 +12,12 @@ on early-init
     setprop ro.sf.lcd_density ${ro.boot.lcd_density}
     setprop ro.setupwizard.mode ${ro.boot.setupwizard_mode}
 
+on property ro.boot.hardware.gralloc=*
+    setprop ro.hardware.gralloc ${ro.boot.hardware.gralloc}
+
+on property ro.boot.hardware.hwcomposer=*
+    setprop ro.hardware.hwcomposer ${ro.boot.hardware.hwcomposer}
+
 
 on init
     # ZRAM setup
