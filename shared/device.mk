@@ -18,7 +18,6 @@ PRODUCT_COPY_FILES += device/google/cuttlefish_kernel/4.14-x86_64/kernel:kernel
 
 PRODUCT_SHIPPING_API_LEVEL := 29
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
-
 DISABLE_RILD_OEM_HOOK := true
 
 # Properties that are not vendor-specific. These will go in the product
@@ -29,7 +28,6 @@ PRODUCT_PRODUCT_PROPERTIES := \
     persist.traced.enable=1 \
     persist.heapprofd.enable=1 \
     ro.com.google.locationfeatures=1 \
-    ro.setupwizard.mode=DISABLED \
  
 # Explanation of specific properties:
 #   debug.hwui.swap_with_damage avoids boot failure on M http://b/25152138
