@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4afd253f_6e327ed8",
+        "filename": "shared/config/init.common.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2019-04-02T00:24:23Z",
+      "side": 1,
+      "message": "The line just above this one is running into an issue in pie, where the property isn\u0027t set when init tries to read it (it eventually gets set though).\nThe fix we have for that is putting the use of the variable in a block that executes \u0027on early-init \u0026\u0026 property:{the property here}\u003d*\u0027, could you add that?",
+      "range": {
+        "startLine": 14,
+        "startChar": 32,
+        "endLine": 14,
+        "endChar": 59
+      },
+      "revId": "774b0abf1e86b69b3705646fee55141e625f5c0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87ffbaad_3500fa6b",
+        "filename": "shared/config/init.common.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2019-04-02T00:24:23Z",
+      "side": 1,
+      "message": "Sepolicy config is needed for reading and setting properties from vendor init.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 65
+      },
+      "revId": "774b0abf1e86b69b3705646fee55141e625f5c0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
