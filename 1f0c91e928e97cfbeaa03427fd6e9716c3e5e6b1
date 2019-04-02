@@ -22,6 +22,30 @@
       "revId": "1f0c91e928e97cfbeaa03427fd6e9716c3e5e6b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9aa04fc3_5698904d",
+        "filename": "shared/sepolicy/property_contexts",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1062926
+      },
+      "writtenOn": "2019-04-02T04:27:39Z",
+      "side": 1,
+      "message": "I followed the setupwizard pattern.\n\nNote that we have the wright to set ro.sf.lcd_density by default.",
+      "parentUuid": "ab5e47bd_5ec97b0f",
+      "range": {
+        "startLine": 10,
+        "startChar": 20,
+        "endLine": 10,
+        "endChar": 56
+      },
+      "revId": "1f0c91e928e97cfbeaa03427fd6e9716c3e5e6b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
