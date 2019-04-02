@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab5e47bd_5ec97b0f",
+        "filename": "shared/sepolicy/property_contexts",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-04-02T03:49:32Z",
+      "side": 1,
+      "message": "exported_ labels should not be applied outside of system/sepolicy. Unfortunately, we don\u0027t check that programmatically. Why do you need to pass this prop across the Treble boundary?",
+      "range": {
+        "startLine": 10,
+        "startChar": 20,
+        "endLine": 10,
+        "endChar": 56
+      },
+      "revId": "1f0c91e928e97cfbeaa03427fd6e9716c3e5e6b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
