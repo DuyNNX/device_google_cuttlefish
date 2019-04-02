@@ -6,15 +6,10 @@ on early-init
     mkdir /var/run/system 0755 system root
     mkdir /dev/gce 0750
     chown system system /dev/gce
-
     mount debugfs debugfs /sys/kernel/debug
     chmod 0755 /sys/kernel/debug
     setprop ro.sf.lcd_density ${ro.boot.lcd_density}
-
-
-on early-init && property:ro.boot.setupwizard_mode=*
     setprop ro.setupwizard.mode ${ro.boot.setupwizard_mode}
-
 
 on init
     # ZRAM setup
