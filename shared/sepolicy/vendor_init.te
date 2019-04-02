@@ -1,6 +1,10 @@
 type vendor_init_radio_prop, property_type;
+<<<<<<< HEAD   (4f34c0 Revert "Revert "Add sepolicy rules for disabling setup wizar)
 type cf_setupwizard_mode_prop, property_type;
 type vendor_init_setupwizard_prop, property_type;
+=======
+type cf_graphics_config_prop, property_type;
+>>>>>>> CHANGE (2d5c4b Also fix the lcd_density)
 
 allow vendor_init {
   audio_device
@@ -15,6 +19,10 @@ set_prop(vendor_init, vendor_init_radio_prop)
 
 get_prop(vendor_init, vendor_ser_prop)
 
+<<<<<<< HEAD   (4f34c0 Revert "Revert "Add sepolicy rules for disabling setup wizar)
 get_prop(vendor_init, cf_setupwizard_mode_prop)
 
 set_prop(vendor_init, vendor_init_setupwizard_prop)
+=======
+get_prop(vendor_init, cf_graphics_config_prop)
+>>>>>>> CHANGE (2d5c4b Also fix the lcd_density)
