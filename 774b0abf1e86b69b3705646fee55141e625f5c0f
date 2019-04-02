@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3f3ba0b0_148e70f7",
+        "filename": "shared/config/init.common.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1062926
+      },
+      "writtenOn": "2019-04-02T01:54:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4afd253f_6e327ed8",
+      "range": {
+        "startLine": 14,
+        "startChar": 32,
+        "endLine": 14,
+        "endChar": 59
+      },
+      "revId": "774b0abf1e86b69b3705646fee55141e625f5c0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87ffbaad_3500fa6b",
         "filename": "shared/config/init.common.rc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "774b0abf1e86b69b3705646fee55141e625f5c0f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d19464d9_ed5fc509",
+        "filename": "shared/config/init.common.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1062926
+      },
+      "writtenOn": "2019-04-02T01:54:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87ffbaad_3500fa6b",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 65
+      },
+      "revId": "774b0abf1e86b69b3705646fee55141e625f5c0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
