@@ -10,3 +10,4 @@ vendor.vsock_logcat_status  u:object_r:vsock_logcat_status_prop:s0
 ro.boot.hardware.gralloc u:object_r:cf_graphics_config_prop:s0 exact string
 ro.boot.hardware.hwcomposer u:object_r:cf_graphics_config_prop:s0 exact string
 ro.boot.lcd_density u:object_r:cf_graphics_config_prop:s0 exact int
+ro.boot.hardware.egl u:object_r:cf_graphics_config_prop:s0 exact string
