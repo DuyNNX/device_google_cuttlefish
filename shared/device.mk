@@ -101,7 +101,11 @@ PRODUCT_PACKAGES += \
     libGLESv1_CM_swiftshader \
     libGLESv2_swiftshader
 
-# Apps should be able to load the OpenGL implementation
+# GL implementation for virgl
+PRODUCT_PACKAGES += \
+    libGLES_mesa
+
+# Allow apps to load libGLES_mesa
 PRODUCT_COPY_FILES+=device/google/cuttlefish/shared/config/public.libraries.txt:$(TARGET_COPY_OUT_VENDOR)/etc/public.libraries.txt
 
 DEVICE_PACKAGE_OVERLAYS := device/google/cuttlefish/shared/overlay
