@@ -206,6 +206,10 @@ PRODUCT_PACKAGES += \
 #
 PRODUCT_PACKAGES += \
     android.hardware.bluetooth@1.0-service.sim \
+<<<<<<< HEAD   (a3c7ed Move toggling of setupwizard from vendor to product init)
+=======
+    android.hardware.bluetooth.a2dp@1.0-impl
+>>>>>>> CHANGE (5e13d9 Bump vintf manifest from 1->3 for P)
 
 #
 # Audio HAL
@@ -222,8 +226,8 @@ PRODUCT_PACKAGES += \
 # Drm HAL
 #
 PRODUCT_PACKAGES += \
-    android.hardware.drm@1.0-impl \
-    android.hardware.drm@1.0-service
+    android.hardware.drm@1.1-impl \
+    android.hardware.drm@1.1-service
 
 #
 # Dumpstate HAL
@@ -281,8 +285,8 @@ PRODUCT_PACKAGES += \
 # Keymaster HAL
 #
 PRODUCT_PACKAGES += \
-     android.hardware.keymaster@3.0-impl \
-     android.hardware.keymaster@3.0-service
+     android.hardware.keymaster@4.0-impl \
+     android.hardware.keymaster@4.0-service
 
 #
 # Power HAL
