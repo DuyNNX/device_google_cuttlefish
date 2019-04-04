@@ -22,6 +22,30 @@
       "revId": "dd564843723530e40373406149eafea225ea5851",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c467f43_705a9b6a",
+        "filename": "shared/auto/manifest.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-04-04T22:41:50Z",
+      "side": 1,
+      "message": "Hmmm. This is strange. Will note on b/126892442 and get to the bottom of it soon.",
+      "parentUuid": "1a8450b9_cd657ff3",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 10
+      },
+      "revId": "dd564843723530e40373406149eafea225ea5851",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
