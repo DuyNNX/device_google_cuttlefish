@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4327f505_6f4c3621",
+        "filename": "shared/config/manifest.xml",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2019-04-04T19:01:38Z",
+      "side": 1,
+      "message": "if we have bugs for this we should put \u0027TODO (b/xxxxx):\u0027 comments",
+      "range": {
+        "startLine": 20,
+        "startChar": 9,
+        "endLine": 20,
+        "endChar": 14
+      },
+      "revId": "cfa876a78d2078351650dceaa39167d128683237",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
