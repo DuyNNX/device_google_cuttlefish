@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a8450b9_cd657ff3",
+        "filename": "shared/auto/manifest.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-04-04T10:37:47Z",
+      "side": 1,
+      "message": "Note that this HAL appears to be missing from the \u0027current\u0027 interface @ 2.0, which looks like a bug in the checker to me.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 10
+      },
+      "revId": "dd564843723530e40373406149eafea225ea5851",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
