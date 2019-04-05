@@ -59,6 +59,7 @@ on boot
     mkdir /data/vendor/wifi/wpa 0770 wifi wifi
     mkdir /data/vendor/wifi/wpa/sockets 0770 wifi wifi
     start socket_vsock_proxy
+    start socket_vsock_lldb
 
 
 service setup_wifi /vendor/bin/setup_wifi
@@ -82,6 +83,8 @@ on sys-boot-completed-set && property:persist.sys.zram_enabled=1
 
 
 service socket_vsock_proxy /vendor/bin/socket_vsock_proxy -tcp_port=5555 -vsock_port=6520
+
+service socket_vsock_lldb /vendor/bin/socket_vsock_proxy -tcp_port=5039 -vsock_port=5039
 
 
 service vport_trigger /vendor/bin/vport_trigger
