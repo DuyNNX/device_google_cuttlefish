@@ -83,6 +83,8 @@ PRODUCT_PACKAGES += \
     dhcpcd-6.8.2.conf \
     e2fsck \
     ip \
+    lldb-server \
+    lldb-server64 \
     network \
     perf \
     scp \
