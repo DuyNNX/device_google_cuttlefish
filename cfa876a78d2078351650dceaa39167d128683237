@@ -22,6 +22,30 @@
       "revId": "cfa876a78d2078351650dceaa39167d128683237",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "08ba9303_2aa3fd7a",
+        "filename": "shared/config/manifest.xml",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-04-05T09:31:03Z",
+      "side": 1,
+      "message": "I agree, but I\u0027m not sure which HALs we should actually shoot to implement. This HAL in particular looks like it\u0027s for weird SoC specific stuff.",
+      "parentUuid": "4327f505_6f4c3621",
+      "range": {
+        "startLine": 20,
+        "startChar": 9,
+        "endLine": 20,
+        "endChar": 14
+      },
+      "revId": "cfa876a78d2078351650dceaa39167d128683237",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
