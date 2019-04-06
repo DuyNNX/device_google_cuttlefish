@@ -46,6 +46,30 @@
       "revId": "cfa876a78d2078351650dceaa39167d128683237",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1de2e00_ff120033",
+        "filename": "shared/config/manifest.xml",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-04-06T16:46:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08ba9303_2aa3fd7a",
+      "range": {
+        "startLine": 20,
+        "startChar": 9,
+        "endLine": 20,
+        "endChar": 14
+      },
+      "revId": "cfa876a78d2078351650dceaa39167d128683237",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
