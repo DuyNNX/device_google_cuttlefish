@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "07326597_b5dab91f",
+        "filename": "shared/config/public.libraries.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-04-06T02:10:54Z",
+      "side": 1,
+      "message": "so, I talked to Greg a bit about this. The documentation is a bit ambiguous, but this would expose the C++ ABI of these to apps (which is somewhat of a layering violation/bad for app compatibility, although the practical consequences for cf are hard to measure and are probably minimal).\n\nThe sphal library should be loaded in a special namespace which has access to vendor libraries beyond that which a HAL can access directly.\n\nIf this is not the case, we need to file a bug to fix the relevant loader/linker code. However, I expect things will just work without adding this.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 11
+      },
+      "revId": "84f5ba6a6e2db2d9b1d6e4c21db429dd0daa6dbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
