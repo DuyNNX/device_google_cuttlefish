@@ -22,6 +22,30 @@
       "revId": "84f5ba6a6e2db2d9b1d6e4c21db429dd0daa6dbc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "debca42f_ea6511cc",
+        "filename": "shared/config/public.libraries.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2019-04-06T06:41:21Z",
+      "side": 1,
+      "message": "Steven is right. These two libs don\u0027t need to be listed here as they are NOT directly used by apps but indirectly via NDK libs (libGLES.so, libOpenGL_*.so, etc.)\n\nLabeling them as same_process_hal_file should be enough to fix the problem.",
+      "parentUuid": "07326597_b5dab91f",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 11
+      },
+      "revId": "84f5ba6a6e2db2d9b1d6e4c21db429dd0daa6dbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
