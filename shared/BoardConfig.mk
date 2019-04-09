@@ -49,8 +49,8 @@ TARGET_USES_HWC2 := true
 # The compiler will occasionally generate movaps, etc.
 BOARD_MALLOC_ALIGNMENT := 16
 
-# System partition size: 1.75G
-BOARD_SYSTEMIMAGE_PARTITION_SIZE := 1879048192
+# System partition size: 3G
+BOARD_SYSTEMIMAGE_PARTITION_SIZE := 3221225472
 # Make the userdata partition 4G to accomodate ASAN and CTS
 BOARD_USERDATAIMAGE_PARTITION_SIZE := 4294967296
 
