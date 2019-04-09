@@ -22,6 +22,30 @@
       "revId": "ae20bb3ba339c3e64aefd6b7d43826dc5de6f16e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5ebc2d2_299da603",
+        "filename": "shared/sepolicy/tombstone_transmit.te",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2019-04-09T21:05:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbf68a65_986fe70a",
+      "range": {
+        "startLine": 12,
+        "startChar": 32,
+        "endLine": 12,
+        "endChar": 38
+      },
+      "revId": "ae20bb3ba339c3e64aefd6b7d43826dc5de6f16e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
