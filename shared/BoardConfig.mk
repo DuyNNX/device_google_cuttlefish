@@ -176,6 +176,7 @@ ifeq ($(TARGET_USE_DYNAMIC_PARTITIONS),true)
     BOARD_SUPER_PARTITION_METADATA_DEVICE := vda
   endif
   BOARD_KERNEL_CMDLINE += androidboot.boot_devices=pci0000:00/0000:00:03.0
+  TARGET_RELEASETOOLS_EXTENSIONS := device/google/cuttlefish/shared
 else
   # No dynamic partitions support; we must specify maximum sizes
   BOARD_SYSTEMIMAGE_PARTITION_SIZE := 1879048192 # 1.75G
