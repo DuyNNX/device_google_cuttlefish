@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d4c1e00_65705641",
+        "filename": "shared/device.mk",
+        "patchSetId": 19
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-04-11T00:36:19Z",
+      "side": 1,
+      "message": "device.mk is loaded before BoardConfig.mk, so this doesn\u0027t work (for me).",
+      "range": {
+        "startLine": 160,
+        "startChar": 6,
+        "endLine": 160,
+        "endChar": 27
+      },
+      "revId": "6e67a8ce261ec49dd45f8e010a055d8119e81411",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
