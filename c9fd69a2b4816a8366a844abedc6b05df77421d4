@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04917182_bf56e4d0",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1060959
+      },
+      "writtenOn": "2019-04-12T15:32:27Z",
+      "side": 1,
+      "message": "Put it at the bottom next to the prop?",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 41
+      },
+      "revId": "c9fd69a2b4816a8366a844abedc6b05df77421d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
