@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e189c01_933c62e1",
+        "filename": "shared/sepolicy/ueventd.te",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-04-14T00:51:42Z",
+      "side": 1,
+      "message": "I could not figure out where this comes from, but pixels don\u0027t need this permission. So I\u0027m guessing this is specific to cuttlfish.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 39
+      },
+      "revId": "23850474d9b9df64b707ebe579474c4e76570aaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
