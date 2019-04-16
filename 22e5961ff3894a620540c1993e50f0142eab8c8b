@@ -22,6 +22,30 @@
       "revId": "22e5961ff3894a620540c1993e50f0142eab8c8b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab330770_5f961ea9",
+        "filename": "shared/sepolicy/libcuttlefish_rild.te",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2019-04-16T22:14:10Z",
+      "side": 1,
+      "message": "socket was needed with 4.4 kernel, these will be cleaned up in a future CL",
+      "parentUuid": "95f01f0f_02baad94",
+      "range": {
+        "startLine": 16,
+        "startChar": 18,
+        "endLine": 16,
+        "endChar": 24
+      },
+      "revId": "22e5961ff3894a620540c1993e50f0142eab8c8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
