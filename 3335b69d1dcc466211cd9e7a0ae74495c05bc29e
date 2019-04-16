@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ee490c2_020d4db5",
+        "filename": "shared/sepolicy/rild.te",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2019-04-16T22:02:04Z",
+      "side": 1,
+      "message": "Regular sockets are straight IP/TCP, right? Could this get away with just vsock?",
+      "range": {
+        "startLine": 5,
+        "startChar": 18,
+        "endLine": 5,
+        "endChar": 24
+      },
+      "revId": "3335b69d1dcc466211cd9e7a0ae74495c05bc29e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
