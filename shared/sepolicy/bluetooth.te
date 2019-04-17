@@ -1,0 +1,2 @@
+#============= bluetooth ==============
+allow bluetooth system_data_file:dir write;
