@@ -14,8 +14,6 @@
 # limitations under the License.
 #
 
-PRODUCT_COPY_FILES += device/google/cuttlefish_kernel/4.14-x86_64/kernel:kernel
-
 PRODUCT_SHIPPING_API_LEVEL := 28
 TARGET_USES_MKE2FS := true
 
@@ -51,6 +49,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
 # Packages for various cuttlefish-specific tests
 #
 PRODUCT_PACKAGES += \
+    cuttlefish_kernel \
     vsoc_guest_region_e2e_test \
     vsoc_managed_region_e2e_test \
     vsoc_driver_test
