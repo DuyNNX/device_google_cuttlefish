@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30d655dd_18f78e93",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-04-18T00:19:00Z",
+      "side": 1,
+      "message": "Don\u0027t need this any more, I think?",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 21
+      },
+      "revId": "672e440f49493b8a0eeaa9c59d3a90d44ab2685b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
