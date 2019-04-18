@@ -211,8 +211,13 @@ PRODUCT_PACKAGES += \
 #
 PRODUCT_PACKAGES += \
     gralloc.minigbm \
+<<<<<<< HEAD   (11b32e Turn down the thermal HAL)
     gralloc.cutf \
     android.hardware.graphics.mapper@2.0-impl \
+=======
+    gralloc.cutf_ashmem \
+    android.hardware.graphics.mapper@2.0-impl-2.1 \
+>>>>>>> CHANGE (0c27a5 Upgrade graphics.mapper HAL from 2.0 to 2.1)
     android.hardware.graphics.allocator@2.0-impl \
     android.hardware.graphics.allocator@2.0-service
 
