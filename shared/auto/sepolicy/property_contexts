@@ -1,0 +1,3 @@
+ro.bootimage.build.date u:object_r:bootimage_prop:s0
+ro.bootimage.build.date.utc u:object_r:bootimage_prop:s0
+ro.bootimage.build.fingerprint u:object_r:bootimage_prop:s0
