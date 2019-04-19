@@ -1,0 +1,5 @@
+# set_prop(vendor_init, bootimage_prop)
+
+permissive vendor_init;
+
+dontaudit vendor_init kernel:system module_request;
