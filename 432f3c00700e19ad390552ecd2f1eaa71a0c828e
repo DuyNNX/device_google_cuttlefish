@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "653d787e_5d88036d",
+        "filename": "shared/config/init.common.rc",
+        "patchSetId": 11
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2019-04-23T00:49:50Z",
+      "side": 1,
+      "message": "I assume there\u0027s no \"group product\"?",
+      "range": {
+        "startLine": 108,
+        "startChar": 4,
+        "endLine": 108,
+        "endChar": 16
+      },
+      "revId": "432f3c00700e19ad390552ecd2f1eaa71a0c828e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89f8056f_6058f2eb",
+        "filename": "shared/sepolicy/tombstone_transmit.te",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2019-04-23T00:49:50Z",
+      "side": 1,
+      "message": "Does this need both or can it get away with just vsock_socket?",
+      "range": {
+        "startLine": 13,
+        "startChar": 32,
+        "endLine": 13,
+        "endChar": 38
+      },
+      "revId": "432f3c00700e19ad390552ecd2f1eaa71a0c828e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
