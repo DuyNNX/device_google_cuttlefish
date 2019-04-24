@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "36f18a35_4ad6d513",
+        "filename": "shared/auto/sepolicy/bootanim.te",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1229194
+      },
+      "writtenOn": "2019-04-24T22:06:00Z",
+      "side": 1,
+      "message": "Done. Moved to car common sepolicy",
+      "parentUuid": "ecda9ee8_26755c7c",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 52
+      },
+      "revId": "15118f3567b9d9bbed4b73f45f2d5cf15d9894b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ddbdc5b_834bf3de",
         "filename": "shared/auto/sepolicy/hal_vehicle_default.te",
         "patchSetId": 3
@@ -128,6 +152,30 @@
       "revId": "15118f3567b9d9bbed4b73f45f2d5cf15d9894b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b74a0be3_62615e3a",
+        "filename": "shared/auto/sepolicy/hal_vehicle_default.te",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1229194
+      },
+      "writtenOn": "2019-04-24T22:06:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03723a57_df1c224d",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 52
+      },
+      "revId": "15118f3567b9d9bbed4b73f45f2d5cf15d9894b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -199,6 +247,30 @@
       "revId": "15118f3567b9d9bbed4b73f45f2d5cf15d9894b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed5fa389_2649d978",
+        "filename": "shared/auto/sepolicy/platform_app.te",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1229194
+      },
+      "writtenOn": "2019-04-24T22:06:00Z",
+      "side": 1,
+      "message": "Done. Moved to car common sepolicy",
+      "parentUuid": "6b094945_38c42c58",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 59
+      },
+      "revId": "15118f3567b9d9bbed4b73f45f2d5cf15d9894b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
