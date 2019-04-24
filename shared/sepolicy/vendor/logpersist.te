@@ -1,6 +1,10 @@
 # Output to virtual serial console. Needed because seriallogging daemon
 # runs logcat and directs its output to vportXpY or cf_logcat_pipe under
 # the /dev filesystem.
+<<<<<<< HEAD   (c1f95b Merge "Remove setting that disabled mesa")
 allow logpersist device:dir r_dir_perms;
+=======
+allow logpersist device:dir read;
+>>>>>>> CHANGE (e2b720 cf: Move vendor sepolicy to match pixel sepolicy folder layo)
 allow logpersist device:fifo_file ra_file_perms;
 allow logpersist virtual_serial_device:chr_file ra_file_perms;

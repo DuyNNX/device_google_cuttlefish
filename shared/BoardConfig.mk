@@ -92,9 +92,12 @@ WIFI_DRIVER_FW_PATH_STA     := "/dev/null"
 WIFI_DRIVER_FW_PATH_AP      := "/dev/null"
 
 BOARD_SEPOLICY_DIRS += device/google/cuttlefish/shared/sepolicy/vendor
+<<<<<<< HEAD   (c1f95b Merge "Remove setting that disabled mesa")
 PRODUCT_PRIVATE_SEPOLICY_DIRS := device/google/cuttlefish/shared/sepolicy/private
 # TODO(b/131193755) remove the following line.
 PRODUCT_PUBLIC_SEPOLICY_DIRS := device/google/cuttlefish/shared/sepolicy/public
+=======
+>>>>>>> CHANGE (e2b720 cf: Move vendor sepolicy to match pixel sepolicy folder layo)
 
 # master has breaking changes in dlfcn.h, but the platform SDK hasn't been
 # bumped. Restore the line below when it is.

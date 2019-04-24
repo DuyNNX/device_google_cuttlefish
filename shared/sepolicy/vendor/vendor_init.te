@@ -4,7 +4,10 @@ type cf_graphics_config_prop, property_type;
 allow vendor_init {
   audio_device
   input_events_device
+<<<<<<< HEAD   (c1f95b Merge "Remove setting that disabled mesa")
   libcuttlefish_rild_device
+=======
+>>>>>>> CHANGE (e2b720 cf: Move vendor sepolicy to match pixel sepolicy folder layo)
   region_screen_device
 }:chr_file { getattr };
 
