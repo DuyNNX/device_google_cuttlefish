@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ff7d0f9_5ef89ced",
+        "filename": "shared/auto/sepolicy/bootanim.te",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-04-24T14:14:19Z",
+      "side": 1,
+      "message": "If you know what this is, please add a comment explaining why you dontaudit\u0027ed it. If you don\u0027t know what it is, please file a bug, then add it to a file called bug_map instead, and we\u0027ll figure out it later. An example bug_map file is in the shared cuttlefish policy.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 52
+      },
+      "revId": "15118f3567b9d9bbed4b73f45f2d5cf15d9894b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ddbdc5b_834bf3de",
+        "filename": "shared/auto/sepolicy/hal_vehicle_default.te",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-04-24T14:14:19Z",
+      "side": 1,
+      "message": "Is this HAL and its use of tcp/ip really cuttlefish specific? On a real car, what does it use?",
+      "revId": "15118f3567b9d9bbed4b73f45f2d5cf15d9894b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "112d4502_4cdc5e23",
+        "filename": "shared/auto/sepolicy/platform_app.te",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-04-24T14:14:19Z",
+      "side": 1,
+      "message": "This looks like it should be in the common car sepolicy, no?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 59
+      },
+      "revId": "15118f3567b9d9bbed4b73f45f2d5cf15d9894b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
