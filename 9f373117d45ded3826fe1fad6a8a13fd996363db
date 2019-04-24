@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "bcf5ac30_326974de",
+        "filename": "shared/auto/sepolicy/kernel.te",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1229194
+      },
+      "writtenOn": "2019-04-24T01:15:34Z",
+      "side": 1,
+      "message": "Done. I\u0027m still using this CL",
+      "parentUuid": "1ce6edf0_ce85e5d9",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 18
+      },
+      "revId": "9f373117d45ded3826fe1fad6a8a13fd996363db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1be6927b_5d331469",
         "filename": "shared/auto/sepolicy/vendor_init.te",
         "patchSetId": 2
@@ -69,6 +93,30 @@
       "revId": "9f373117d45ded3826fe1fad6a8a13fd996363db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7e4ed1b_c65e25bc",
+        "filename": "shared/auto/sepolicy/vendor_init.te",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1229194
+      },
+      "writtenOn": "2019-04-24T01:15:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1be6927b_5d331469",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 23
+      },
+      "revId": "9f373117d45ded3826fe1fad6a8a13fd996363db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
