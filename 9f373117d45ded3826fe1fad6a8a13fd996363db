@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a18c4127_a8b75041",
+        "filename": "shared/auto/sepolicy/kernel.te",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-04-24T00:27:41Z",
+      "side": 1,
+      "message": "Can we fix this to be more explicit?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 18
+      },
+      "revId": "9f373117d45ded3826fe1fad6a8a13fd996363db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1be6927b_5d331469",
+        "filename": "shared/auto/sepolicy/vendor_init.te",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-04-24T00:27:41Z",
+      "side": 1,
+      "message": "Can we fix this to be more explicit?",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 23
+      },
+      "revId": "9f373117d45ded3826fe1fad6a8a13fd996363db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
