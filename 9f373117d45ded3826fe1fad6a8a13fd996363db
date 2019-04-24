@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1ce6edf0_ce85e5d9",
+        "filename": "shared/auto/sepolicy/kernel.te",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1229194
+      },
+      "writtenOn": "2019-04-24T00:30:19Z",
+      "side": 1,
+      "message": "I\u0027m preparing a separate Change and dropping this one. I will remove those hacks to be more explicit.",
+      "parentUuid": "a18c4127_a8b75041",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 18
+      },
+      "revId": "9f373117d45ded3826fe1fad6a8a13fd996363db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1be6927b_5d331469",
         "filename": "shared/auto/sepolicy/vendor_init.te",
         "patchSetId": 2
