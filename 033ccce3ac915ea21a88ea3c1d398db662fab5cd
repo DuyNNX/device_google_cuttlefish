@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5521f7ca_beed4d45",
+        "filename": "product_sepolicy_private/tombstone_transmit.te",
+        "patchSetId": 8
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-04-24T18:47:28Z",
+      "side": 1,
+      "message": "What sets this prop?",
+      "range": {
+        "startLine": 6,
+        "startChar": 5,
+        "endLine": 6,
+        "endChar": 30
+      },
+      "revId": "033ccce3ac915ea21a88ea3c1d398db662fab5cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "961ecb53_5e4d07b9",
+        "filename": "product_sepolicy_private/tombstone_transmit.te",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-04-24T18:47:28Z",
+      "side": 1,
+      "message": "r_dir_file(tombstone_transmit, tombstone_data_file)",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 63
+      },
+      "revId": "033ccce3ac915ea21a88ea3c1d398db662fab5cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64f992bf_961a160b",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 8
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-04-24T18:47:28Z",
+      "side": 1,
+      "message": "While you\u0027re at it, i think you should change sepolicy directory layout to be symmetric with pixel, i.e. device/google/cuttlefish/shared/sepolicy/{ public, private, vendor } where the first is public product, the second is private product, and the third is vendor (which will include everything right now)",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 82
+      },
+      "revId": "033ccce3ac915ea21a88ea3c1d398db662fab5cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "671e4029_af6b6875",
+        "filename": "shared/device.mk",
+        "patchSetId": 8
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-04-24T18:47:28Z",
+      "side": 1,
+      "message": "what is this for?",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 11
+      },
+      "revId": "033ccce3ac915ea21a88ea3c1d398db662fab5cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
