@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3f05e88a_366dbb59",
+        "filename": "shared/config/init.common.rc",
+        "patchSetId": 11
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2019-04-24T03:26:46Z",
+      "side": 1,
+      "message": "There is not.",
+      "parentUuid": "653d787e_5d88036d",
+      "range": {
+        "startLine": 108,
+        "startChar": 4,
+        "endLine": 108,
+        "endChar": 16
+      },
+      "revId": "432f3c00700e19ad390552ecd2f1eaa71a0c828e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89f8056f_6058f2eb",
         "filename": "shared/sepolicy/tombstone_transmit.te",
         "patchSetId": 11
@@ -45,6 +69,30 @@
       "revId": "432f3c00700e19ad390552ecd2f1eaa71a0c828e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c796a796_153826fe",
+        "filename": "shared/sepolicy/tombstone_transmit.te",
+        "patchSetId": 11
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2019-04-24T03:26:46Z",
+      "side": 1,
+      "message": "It just needs vsock_socket. I\u0027ve removed socket.",
+      "parentUuid": "89f8056f_6058f2eb",
+      "range": {
+        "startLine": 13,
+        "startChar": 32,
+        "endLine": 13,
+        "endChar": 38
+      },
+      "revId": "432f3c00700e19ad390552ecd2f1eaa71a0c828e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
