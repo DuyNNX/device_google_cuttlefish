@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72505905_02158d9a",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2019-04-25T22:08:36Z",
+      "side": 1,
+      "message": "The CL title also promises BUILD_RECOVERY_IMAGE, but it looks like only this one is set.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 32
+      },
+      "revId": "04a85817e417a8e210eb044b22d86a300201cdff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
