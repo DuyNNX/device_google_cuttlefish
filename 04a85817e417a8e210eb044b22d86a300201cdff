@@ -22,6 +22,30 @@
       "revId": "04a85817e417a8e210eb044b22d86a300201cdff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85912aa0_3d7b3f4f",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-04-25T22:38:32Z",
+      "side": 1,
+      "message": "well spotted. there are build configs we want recovery too, and when DAP lands, we\u0027ll need recovery for OTA testing.",
+      "parentUuid": "72505905_02158d9a",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 32
+      },
+      "revId": "04a85817e417a8e210eb044b22d86a300201cdff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
