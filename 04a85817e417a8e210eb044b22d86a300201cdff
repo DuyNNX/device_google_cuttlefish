@@ -46,6 +46,30 @@
       "revId": "04a85817e417a8e210eb044b22d86a300201cdff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ac7b3a2_d3f69e42",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1479653
+      },
+      "writtenOn": "2019-04-26T00:28:36Z",
+      "side": 1,
+      "message": "This was a poorly worded CL title. I was only intending on adding the BOOT flag to cuttlefish since that seemed all that was needed. I can certainly add the flag for the recovery image as well. If I add it here though then that image will build by default which doesn\u0027t seem to happen right now. Are you all OK with that?",
+      "parentUuid": "85912aa0_3d7b3f4f",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 32
+      },
+      "revId": "04a85817e417a8e210eb044b22d86a300201cdff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
