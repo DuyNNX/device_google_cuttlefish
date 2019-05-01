@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ddb58b89_d0fb7615",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 33
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2019-05-01T21:43:46Z",
+      "side": 1,
+      "message": "This needs to be unset for dynamic partitions?",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 26
+      },
+      "revId": "38356f4d3e37c86210c17c6b8a4c5870a39e9eb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
