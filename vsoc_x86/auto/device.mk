@@ -20,4 +20,8 @@ $(call inherit-product, device/google/cuttlefish/vsoc_x86/device.mk)
 PRODUCT_NAME := aosp_cf_x86_auto
 PRODUCT_DEVICE := vsoc_x86
 PRODUCT_MODEL := Cuttlefish x86 auto
+<<<<<<< HEAD   (f4fbe7 Merge "Fix sepolicy label for drm@1.1-service.clearkey" into)
 PRODUCT_PACKAGE_OVERLAYS += device/google/cuttlefish/vsoc_x86/auto/overlay
+=======
+PRODUCT_PACKAGE_OVERLAYS := device/google/cuttlefish/vsoc_x86/auto/overlay
+>>>>>>> BRANCH (9fb171 Snap for 5450365 from 57f2f402376d980d25f4f6e5103cfb7921ccfd)
