@@ -1,3 +1,5 @@
+permissive surfaceflinger;
+
 allow surfaceflinger self:process execmem;
 
 # Read GCE initial metadata file
