@@ -1,0 +1,4 @@
+allow platform_app graphics_device:chr_file { ioctl map read write };
+allow platform_app graphics_device:chr_file { getattr write };
+allow platform_app graphics_device:dir { open read };
+allow platform_app graphics_device:chr_file write;

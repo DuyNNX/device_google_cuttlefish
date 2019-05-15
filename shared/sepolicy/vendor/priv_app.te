@@ -1,0 +1,4 @@
+allow priv_app graphics_device:chr_file { ioctl map read write };
+allow priv_app graphics_device:dir read;
+allow priv_app graphics_device:dir open;
+
