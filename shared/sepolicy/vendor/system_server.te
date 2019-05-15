@@ -6,3 +6,5 @@
 # allow execmem rule were added here.
 permissive system_server;
 dontaudit system_server self:process execmem;
+allow system_server gpu_device:dir { open read search };
+allow system_server sysfs_gpu:file { getattr open read };

@@ -1,0 +1,2 @@
+allow platform_app gpu_device:dir { open read search };
+allow platform_app sysfs_gpu:file { getattr open read };

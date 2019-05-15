@@ -1,0 +1,19 @@
+# I'm not certain that these are good, but they seem to be used.
+
+allow dex2oat runtime_event_log_tags_file:file map;
+
+allow init nativetest_data_file:dir { getattr open read };
+allow init nativetest_data_file:file getattr;
+allow init tmpfs:lnk_file create;
+
+allow kernel self:system module_request;
+
+allow proc_net proc:filesystem associate;
+
+allow shell runtime_event_log_tags_file:file map;
+
+allow untrusted_app_all runtime_event_log_tags_file:file map;
+
+allow webview_zygote zygote:unix_dgram_socket write;
+
+allow adbd ctl_start_prop:property_service set;
