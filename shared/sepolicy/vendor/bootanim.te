@@ -3,3 +3,5 @@
 allow bootanim kernel:fd use;
 
 allow bootanim self:process execmem;
+allow bootanim gpu_device:dir { open read };
+allow bootanim sysfs_gpu:file { getattr open read };
