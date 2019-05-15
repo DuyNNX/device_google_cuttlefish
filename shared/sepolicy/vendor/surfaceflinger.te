@@ -2,3 +2,5 @@ allow surfaceflinger self:process execmem;
 
 # Read GCE initial metadata file
 allow surfaceflinger initial_metadata_file:file r_file_perms;
+allow surfaceflinger gpu_device:dir { open read };
+allow surfaceflinger sysfs_gpu:file { getattr open read };
