@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02d51e1b_5ec61b92",
+        "filename": "shared/sepolicy/vendor/logpersist.te",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-05-16T18:06:20Z",
+      "side": 1,
+      "message": "logpersist is probably missing unix permission to cgroup files\nhttps://source.android.com/security/selinux/device-policy#granting_the_dac_override_capability",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 63
+      },
+      "revId": "e7874db67dad72a249b7874ae027df5f53f52564",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
