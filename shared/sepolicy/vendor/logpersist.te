@@ -4,3 +4,6 @@
 allow logpersist device:dir r_dir_perms;
 allow logpersist device:fifo_file ra_file_perms;
 allow logpersist virtual_serial_device:chr_file ra_file_perms;
+
+# Relates to cgroups/cpusets in an unknown way
+allow logpersist self:global_capability_class_set dac_override;
