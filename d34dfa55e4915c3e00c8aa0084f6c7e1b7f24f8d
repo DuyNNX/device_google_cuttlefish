@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "af4515e1_ced91d87",
+        "filename": "shared/gsi/cf_gsi.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1061057
+      },
+      "writtenOn": "2019-05-17T08:12:34Z",
+      "side": 1,
+      "message": "I\u0027d like to see this organized by separate files, under shared/phone/, for different partitions say aosp_system.mk, aosp_product.mk and vendor.mk. It will be easier to create targets with different product and/or other partitions later.\nIt\u0027s different from the convention so needs to get buy-in from the CF team.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "d34dfa55e4915c3e00c8aa0084f6c7e1b7f24f8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
