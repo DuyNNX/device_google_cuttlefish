@@ -87,7 +87,6 @@ PRODUCT_PACKAGES += \
     ip \
     network \
     perf \
-    scp \
     sleep \
     tcpdump \
     wpa_supplicant \
