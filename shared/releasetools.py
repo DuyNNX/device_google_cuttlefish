@@ -23,9 +23,7 @@ from common import BlockDifference, EmptyImage, GetUserImage
 # - Items should not be removed from the list even if dynamic partitions are
 #   deleted. When generating an incremental OTA package, this script needs to
 #   know that an image is present in source build but not in target build.
-USERIMAGE_PARTITIONS = [
-    "product",
-]
+USERIMAGE_PARTITIONS = []
 
 
 def GetUserImages(input_tmp, input_zip):
