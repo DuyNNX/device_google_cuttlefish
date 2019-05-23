@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "745b80b0_dfccb197",
+        "filename": "AndroidProducts.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-05-23T20:55:53Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand the reason for the file renames. The arm64 bit is encoded in the directory structure preceding the file path.",
+      "range": {
+        "startLine": 18,
+        "startChar": 51,
+        "endLine": 18,
+        "endChar": 64
+      },
+      "revId": "3167c7d8fa66c699466dd93bd7e76e9c4e36f2bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51456569_3d451178",
+        "filename": "shared/phone/aosp_product.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-05-23T20:55:53Z",
+      "side": 1,
+      "message": "are these bugs cuttlefish specific?\n\nIf so can you file a bug? If not, can you find the bug tracking this? If a new bug is required, please file one, and add a TODO(b/\u003cbug\u003e: tag to this comment.",
+      "range": {
+        "startLine": 28,
+        "startChar": 35,
+        "endLine": 28,
+        "endChar": 53
+      },
+      "revId": "3167c7d8fa66c699466dd93bd7e76e9c4e36f2bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df41d735_2cc19baf",
+        "filename": "shared/phone/device_vendor.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-05-23T20:55:53Z",
+      "side": 1,
+      "message": "last time I checked, this comment was obsolete, and the auto build didn\u0027t need this workaround any more. Can you try the auto build without it?",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 80
+      },
+      "revId": "3167c7d8fa66c699466dd93bd7e76e9c4e36f2bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1ebe63f_416055dd",
+        "filename": "vsoc_x86_64/phone/aosp_cf_x86_64.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-05-23T20:55:53Z",
+      "side": 1,
+      "message": "can this bit be moved into a shared config file? it doesn\u0027t seem to be architecture specific.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "3167c7d8fa66c699466dd93bd7e76e9c4e36f2bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

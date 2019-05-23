@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66cd56e4_ec74fe8e",
+        "filename": "shared/device.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-05-23T20:55:53Z",
+      "side": 0,
+      "message": "can you submit this fix separately?",
+      "range": {
+        "startLine": 90,
+        "startChar": 4,
+        "endLine": 90,
+        "endChar": 7
+      },
+      "revId": "59b3749c7b696914462cbd3b0031a27c6a8a446a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
