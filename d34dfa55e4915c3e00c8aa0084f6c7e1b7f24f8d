@@ -22,6 +22,30 @@
       "revId": "d34dfa55e4915c3e00c8aa0084f6c7e1b7f24f8d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "720aacb4_30e26f6f",
+        "filename": "shared/gsi/cf_gsi.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1128729
+      },
+      "writtenOn": "2019-05-23T04:06:31Z",
+      "side": 1,
+      "message": "The system should be just mainline_system.mk.\n\nBut there does not have a exact makefile about AOSP product.\nSo what we need is a aosp_product.mk for AOSP products, which inherit from handheld_product.mk+telephony_product.mk.\n\nFurther, we should let device.mk to be vendor only, it need to be cleaned up,\nand inherit from handheld_vendor.mk+telephony_vendor.mk",
+      "parentUuid": "af4515e1_ced91d87",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "d34dfa55e4915c3e00c8aa0084f6c7e1b7f24f8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
