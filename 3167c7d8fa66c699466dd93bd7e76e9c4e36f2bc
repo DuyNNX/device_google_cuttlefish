@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "e567142c_bb868729",
+        "filename": "AndroidProducts.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-05-24T03:48:53Z",
+      "side": 1,
+      "message": "But in cf\u0027s case, they aren\u0027t in the top level, and this isn\u0027t the generic gsi device project. Consistency with the rest of the cf device project is more important than consistency with other device projects.\n\nAlternatively, I could understand your argument if the directory structure was removed. If this cleanup results in fewer files with less content that might be a good idea.",
+      "parentUuid": "e0557a79_2769bad1",
+      "range": {
+        "startLine": 18,
+        "startChar": 51,
+        "endLine": 18,
+        "endChar": 64
+      },
+      "revId": "3167c7d8fa66c699466dd93bd7e76e9c4e36f2bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "51456569_3d451178",
         "filename": "shared/phone/aosp_product.mk",
         "patchSetId": 7
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "Most, if not all, are not CF specific. GSI has not been cleaned up completely yet.\nSzuwei, can you please provide the bugs tracking these?",
       "parentUuid": "51456569_3d451178",
+      "range": {
+        "startLine": 28,
+        "startChar": 35,
+        "endLine": 28,
+        "endChar": 53
+      },
+      "revId": "3167c7d8fa66c699466dd93bd7e76e9c4e36f2bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "916a4a39_a09503af",
+        "filename": "shared/phone/aosp_product.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-05-24T03:48:53Z",
+      "side": 1,
+      "message": "Indeed. Let\u0027s track all the issues with bugs, and keep the file comments up to date.",
+      "parentUuid": "f8c7c237_f70440a0",
       "range": {
         "startLine": 28,
         "startChar": 35,
@@ -140,6 +188,30 @@
       "revId": "3167c7d8fa66c699466dd93bd7e76e9c4e36f2bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0c86738_6e7eec0a",
+        "filename": "shared/phone/device_vendor.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-05-24T03:48:53Z",
+      "side": 1,
+      "message": "Fair enough. I\u0027ll ask.",
+      "parentUuid": "e1b62cdf_ccc5b371",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 80
+      },
+      "revId": "3167c7d8fa66c699466dd93bd7e76e9c4e36f2bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {

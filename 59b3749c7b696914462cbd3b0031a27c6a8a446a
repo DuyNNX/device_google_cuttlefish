@@ -46,6 +46,30 @@
       "revId": "59b3749c7b696914462cbd3b0031a27c6a8a446a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fddf0ea_a237e5b4",
+        "filename": "shared/device.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-05-24T03:48:53Z",
+      "side": 0,
+      "message": "That is no reason not to submit it first, then rebase this change on the other.",
+      "parentUuid": "b8260abe_1c91230d",
+      "range": {
+        "startLine": 90,
+        "startChar": 4,
+        "endLine": 90,
+        "endChar": 7
+      },
+      "revId": "59b3749c7b696914462cbd3b0031a27c6a8a446a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
