@@ -46,6 +46,30 @@
       "revId": "d34dfa55e4915c3e00c8aa0084f6c7e1b7f24f8d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c97ba683_4a6c62f0",
+        "filename": "shared/gsi/cf_gsi.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1139803
+      },
+      "writtenOn": "2019-05-24T03:28:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "720aacb4_30e26f6f",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "d34dfa55e4915c3e00c8aa0084f6c7e1b7f24f8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

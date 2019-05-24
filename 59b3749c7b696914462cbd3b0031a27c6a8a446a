@@ -22,6 +22,30 @@
       "revId": "59b3749c7b696914462cbd3b0031a27c6a8a446a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8260abe_1c91230d",
+        "filename": "shared/device.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1139803
+      },
+      "writtenOn": "2019-05-24T03:28:57Z",
+      "side": 0,
+      "message": "Without this, the CL will break internal pi_dev-plus-aosp during presubmit.",
+      "parentUuid": "66cd56e4_ec74fe8e",
+      "range": {
+        "startLine": 90,
+        "startChar": 4,
+        "endLine": 90,
+        "endChar": 7
+      },
+      "revId": "59b3749c7b696914462cbd3b0031a27c6a8a446a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }

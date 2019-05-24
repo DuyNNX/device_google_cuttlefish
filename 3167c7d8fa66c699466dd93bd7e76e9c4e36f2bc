@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e0557a79_2769bad1",
+        "filename": "AndroidProducts.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1139803
+      },
+      "writtenOn": "2019-05-24T03:28:57Z",
+      "side": 1,
+      "message": "It\u0027s easier to see its purpose by its name alone. Most GSI/aosp* products use this convention. Another benefit is these (top level) product makefiles can stay in the same directory w/o needing to change names.\n\ndevice.mk is still used by some internal products (under vendor).",
+      "parentUuid": "745b80b0_dfccb197",
+      "range": {
+        "startLine": 18,
+        "startChar": 51,
+        "endLine": 18,
+        "endChar": 64
+      },
+      "revId": "3167c7d8fa66c699466dd93bd7e76e9c4e36f2bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "51456569_3d451178",
         "filename": "shared/phone/aosp_product.mk",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2019-05-23T20:55:53Z",
       "side": 1,
       "message": "are these bugs cuttlefish specific?\n\nIf so can you file a bug? If not, can you find the bug tracking this? If a new bug is required, please file one, and add a TODO(b/\u003cbug\u003e: tag to this comment.",
+      "range": {
+        "startLine": 28,
+        "startChar": 35,
+        "endLine": 28,
+        "endChar": 53
+      },
+      "revId": "3167c7d8fa66c699466dd93bd7e76e9c4e36f2bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8c7c237_f70440a0",
+        "filename": "shared/phone/aosp_product.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1139803
+      },
+      "writtenOn": "2019-05-24T03:28:57Z",
+      "side": 1,
+      "message": "Most, if not all, are not CF specific. GSI has not been cleaned up completely yet.\nSzuwei, can you please provide the bugs tracking these?",
+      "parentUuid": "51456569_3d451178",
       "range": {
         "startLine": 28,
         "startChar": 35,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e1b62cdf_ccc5b371",
+        "filename": "shared/phone/device_vendor.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1139803
+      },
+      "writtenOn": "2019-05-24T03:28:57Z",
+      "side": 1,
+      "message": "I can try to build Cf auto w/o these two lines, but I won\u0027t be sure if it doesn\u0027t break any run time functionality (facilitated by these 2 lines) even if I can build it successfully.\nHow about keeping them for now and let the people responsible for CF auto check and confirm they are not needed any more and submit another CL to remove them?",
+      "parentUuid": "df41d735_2cc19baf",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 80
+      },
+      "revId": "3167c7d8fa66c699466dd93bd7e76e9c4e36f2bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e1ebe63f_416055dd",
         "filename": "vsoc_x86_64/phone/aosp_cf_x86_64.mk",
         "patchSetId": 7
@@ -82,6 +154,30 @@
       "writtenOn": "2019-05-23T20:55:53Z",
       "side": 1,
       "message": "can this bit be moved into a shared config file? it doesn\u0027t seem to be architecture specific.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "3167c7d8fa66c699466dd93bd7e76e9c4e36f2bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd195826_ea78b99f",
+        "filename": "vsoc_x86_64/phone/aosp_cf_x86_64.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1139803
+      },
+      "writtenOn": "2019-05-24T03:28:57Z",
+      "side": 1,
+      "message": "Current convention (for products using this mechanism) seems to prefer putting these lines on the top level makefile to make it clear that contents of system image are (basically) determined these lines.\n\nExceptions are usually listed right after the offending makefiles. So the whitelist here may need to be moved below \"device_vendor.mk\" line and whitelist in aosp_product.mk may need to be moved out and put under aosp_product.mk.\n\nI might be inaccurate/wrong. Szuwei, can you please chime in?",
+      "parentUuid": "e1ebe63f_416055dd",
       "range": {
         "startLine": 25,
         "startChar": 0,
