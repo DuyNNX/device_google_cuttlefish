@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "7a7b6854_f889a78e",
+        "filename": "AndroidProducts.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-05-24T19:30:27Z",
+      "side": 1,
+      "message": "What you\u0027ve uploaded now looks better to me. The cuttlefish team can reorganize the makefiles later.",
+      "parentUuid": "fd1472b6_660550a2",
+      "range": {
+        "startLine": 18,
+        "startChar": 51,
+        "endLine": 18,
+        "endChar": 64
+      },
+      "revId": "3167c7d8fa66c699466dd93bd7e76e9c4e36f2bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51456569_3d451178",
         "filename": "shared/phone/aosp_product.mk",
         "patchSetId": 7
@@ -283,6 +307,30 @@
       "revId": "3167c7d8fa66c699466dd93bd7e76e9c4e36f2bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9116b977_1f422733",
+        "filename": "vsoc_x86_64/phone/aosp_cf_x86_64.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-05-24T19:30:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cd195826_ea78b99f",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "3167c7d8fa66c699466dd93bd7e76e9c4e36f2bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
