@@ -44,6 +44,7 @@ $(call inherit-product, device/google/cuttlefish/shared/phone/device_vendor.mk)
 #
 DEVICE_PACKAGE_OVERLAYS += device/google/cuttlefish/vsoc_x86/phone/overlay
 
+$(call inherit-product, device/google/cuttlefish/vsoc_x86/device.mk)
 
 # Exclude features that are not available on AOSP devices.
 PRODUCT_COPY_FILES += \
