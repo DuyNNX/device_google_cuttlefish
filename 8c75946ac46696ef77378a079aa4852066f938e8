@@ -46,6 +46,30 @@
       "revId": "8c75946ac46696ef77378a079aa4852066f938e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca572a18_571d9f0f",
+        "filename": "shared/config/composite-fstab.dtb",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-05-30T23:04:10Z",
+      "side": 1,
+      "message": "On pie this is read through DT; AFAIK we still need DT for pie so it should be possible to add it to the DT blob we provide, and remove it from the fstabs. \n\nSee https://android.googlesource.com/platform/system/core/+/pie-dev/fs_mgr/fs_mgr_fstab.cpp#903",
+      "parentUuid": "d61ba0f9_f9eabd90",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 38
+      },
+      "revId": "8c75946ac46696ef77378a079aa4852066f938e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
