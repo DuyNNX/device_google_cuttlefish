@@ -94,6 +94,30 @@
       "revId": "8c75946ac46696ef77378a079aa4852066f938e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "792856c5_1ee75c0a",
+        "filename": "shared/config/composite-fstab.dtb",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-05-30T23:42:49Z",
+      "side": 1,
+      "message": "Ack. Probably not worth stirring the pot for this feature, we can live with the hard-coding for pie, but we should make sure this is cleaned up on master.",
+      "parentUuid": "f49a1c53_5da130b0",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 38
+      },
+      "revId": "8c75946ac46696ef77378a079aa4852066f938e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
