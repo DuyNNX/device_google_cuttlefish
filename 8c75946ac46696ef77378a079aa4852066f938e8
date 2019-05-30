@@ -22,6 +22,30 @@
       "revId": "8c75946ac46696ef77378a079aa4852066f938e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d61ba0f9_f9eabd90",
+        "filename": "shared/config/composite-fstab.dtb",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2019-05-30T22:26:01Z",
+      "side": 1,
+      "message": "It looks like that\u0027s a feature in Q forwards: aosp/890779\n\nRelevant implementation:\nhttps://android.googlesource.com/platform/system/core/+/master/fs_mgr/fs_mgr_fstab.cpp#767",
+      "parentUuid": "92c97a7e_eb2a3ff5",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 38
+      },
+      "revId": "8c75946ac46696ef77378a079aa4852066f938e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
