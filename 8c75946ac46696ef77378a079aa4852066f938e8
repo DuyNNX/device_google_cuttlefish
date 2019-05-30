@@ -70,6 +70,30 @@
       "revId": "8c75946ac46696ef77378a079aa4852066f938e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f49a1c53_5da130b0",
+        "filename": "shared/config/composite-fstab.dtb",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2019-05-30T23:38:50Z",
+      "side": 1,
+      "message": "Thanks for the reference, I missed that.\n\nLooks like we pass a full DTB to QEMU, but for crosvm we pass a fstab which is slotted into a prebaked DTB.\n\nQEMU:\nhttps://android.googlesource.com/device/google/cuttlefish_common/+/master/host/commands/launch/flags.cc#312\nhttps://android.googlesource.com/device/google/cuttlefish_common/+/master/host/commands/launch/flags.cc#373\nhttps://android.googlesource.com/device/google/cuttlefish_common/+/master/host/libs/vm_manager/cf_qemu.sh#197\n\ncrosvm:\nhttps://chromium.googlesource.com/chromiumos/platform/crosvm/+/refs/heads/master/arch/src/android.rs#26\nhttps://chromium-review.googlesource.com/c/chromiumos/platform/crosvm/+/1370058",
+      "parentUuid": "ca572a18_571d9f0f",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 38
+      },
+      "revId": "8c75946ac46696ef77378a079aa4852066f938e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
