@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92c97a7e_eb2a3ff5",
+        "filename": "shared/config/composite-fstab.dtb",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-05-30T21:04:55Z",
+      "side": 1,
+      "message": "If androidboot.boot_devices is set correctly, AFAIK you shouldn\u0027t need the fully qualified paths?",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 38
+      },
+      "revId": "8c75946ac46696ef77378a079aa4852066f938e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
