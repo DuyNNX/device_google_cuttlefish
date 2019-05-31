@@ -83,6 +83,7 @@ PRODUCT_PACKAGES += \
     tcpdump \
     wpa_supplicant \
     wificond \
+    crasher \
 
 #
 # Packages for the OpenGL implementation
