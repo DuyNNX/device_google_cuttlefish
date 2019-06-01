@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (19c835 Merge "Base CF phone products on mainline makefiles")
 ##########################
 # Devices
 #
@@ -58,3 +59,5 @@
 /vendor/lib(64)?/hw/gralloc.cutf.so  u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/libcuttlefish_fs.so  u:object_r:same_process_hal_file:s0
 /vendor/lib(64)?/vsoc_lib.so  u:object_r:same_process_hal_file:s0
+=======
+>>>>>>> BRANCH (65986d Re-enable copying the kernel image to the build output)

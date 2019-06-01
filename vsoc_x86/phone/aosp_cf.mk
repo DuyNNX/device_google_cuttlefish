@@ -38,6 +38,10 @@ $(call inherit-product, device/google/cuttlefish/shared/phone/device_vendor.mk)
 
 DEVICE_PACKAGE_OVERLAYS += device/google/cuttlefish/vsoc_x86/phone/overlay
 
+<<<<<<< HEAD   (19c835 Merge "Base CF phone products on mainline makefiles")
+=======
+$(call inherit-product, device/google/cuttlefish/vsoc_x86/device.mk)
+>>>>>>> BRANCH (65986d Re-enable copying the kernel image to the build output)
 
 PRODUCT_NAME := aosp_cf_x86_phone
 PRODUCT_DEVICE := vsoc_x86

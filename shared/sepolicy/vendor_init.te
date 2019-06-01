@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (19c835 Merge "Base CF phone products on mainline makefiles")
 type vendor_init_radio_prop, property_type;
 type cf_setupwizard_mode_prop, property_type;
 type vendor_init_setupwizard_prop, property_type;
@@ -14,3 +15,5 @@ set_prop(vendor_init, hal_bluetooth_sim_prop)
 set_prop(vendor_init, vendor_init_radio_prop)
 
 get_prop(vendor_init, vendor_ser_prop)
+=======
+>>>>>>> BRANCH (65986d Re-enable copying the kernel image to the build output)

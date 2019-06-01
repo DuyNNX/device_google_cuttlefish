@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (19c835 Merge "Base CF phone products on mainline makefiles")
 # TODO(b/65201432): Switch into enforcing mode once execmem issue due to OpenGL is resolved. Also
 # remove the corresponding dontaudit.
 # The current (at the time of writing) implementation of OpenGL needs to create executable memory.
@@ -5,3 +6,5 @@
 # (system/sepolicy) contains a corresponding neverallow which would cause build-time errors if the
 # allow execmem rule were added here.
 permissive system_server;
+=======
+>>>>>>> BRANCH (65986d Re-enable copying the kernel image to the build output)

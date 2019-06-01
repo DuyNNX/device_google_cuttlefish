@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (19c835 Merge "Base CF phone products on mainline makefiles")
 allow adbd self:{ socket vsock_socket } {create listen accept rw_socket_perms_no_ioctl};
 # TODO(b/130668487): Label the vsock sockets.
 allow adbd unlabeled:{socket vsock_socket} rw_socket_perms_no_ioctl;
@@ -9,3 +10,5 @@ allow adbd tmpfs:file create_file_perms;
 # TODO(b/130668487): Label the vsock sockets.
 allow su unlabeled:{ socket vsock_socket } rw_socket_perms_no_ioctl;
 ')
+=======
+>>>>>>> BRANCH (65986d Re-enable copying the kernel image to the build output)

@@ -1,2 +1,17 @@
 on early-init
+<<<<<<< HEAD   (19c835 Merge "Base CF phone products on mainline makefiles")
     setprop ro.setupwizard.mode ${ro.boot.setupwizard_mode}
+=======
+    setprop ro.setupwizard.mode ${ro.boot.setupwizard_mode}
+
+on property:ro.boot.tombstone_transmit=1
+    enable tombstone_transmit
+
+
+service tombstone_transmit /product/bin/tombstone_transmit
+    # Start tombstone_transmit after /data is mounted.
+    class late_start
+    group system
+    user root
+    disabled
+>>>>>>> BRANCH (65986d Re-enable copying the kernel image to the build output)

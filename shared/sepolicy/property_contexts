@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (19c835 Merge "Base CF phone products on mainline makefiles")
 bt.rootcanal_test_console  u:object_r:hal_bluetooth_sim_prop:s0
 sys.cf.ser.  u:object_r:sys_cf_ser_prop:s0
 vendor.ser.  u:object_r:vendor_ser_prop:s0
@@ -9,3 +10,5 @@ ro.cdma.home.operator.numeric  u:object_r:vendor_init_radio_prop:s0
 vendor.vsock_logcat_status  u:object_r:vsock_logcat_status_prop:s0
 qemu.sf.back_camera_caps  u:object_r:hal_camera_prop:s0
 qemu.sf.front_camera_caps  u:object_r:hal_camera_prop:s0
+=======
+>>>>>>> BRANCH (65986d Re-enable copying the kernel image to the build output)

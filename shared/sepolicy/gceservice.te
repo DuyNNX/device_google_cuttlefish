@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (19c835 Merge "Base CF phone products on mainline makefiles")
 # GceService app
 type gceservice, domain;
 app_domain(gceservice)
@@ -27,3 +28,5 @@ allow gceservice kernel:unix_stream_socket connectto;
 
 # gceservice writes to /dev/stune/foreground/tasks
 allow gceservice cgroup:file w_file_perms;
+=======
+>>>>>>> BRANCH (65986d Re-enable copying the kernel image to the build output)

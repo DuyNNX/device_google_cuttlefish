@@ -1,6 +1,9 @@
+<<<<<<< HEAD   (19c835 Merge "Base CF phone products on mainline makefiles")
 # Output to virtual serial console. Needed because seriallogging daemon
 # runs logcat and directs its output to vportXpY or cf_logcat_pipe under
 # the /dev filesystem.
 allow logpersist device:dir r_dir_perms;
 allow logpersist device:fifo_file ra_file_perms;
 allow logpersist virtual_serial_device:chr_file ra_file_perms;
+=======
+>>>>>>> BRANCH (65986d Re-enable copying the kernel image to the build output)

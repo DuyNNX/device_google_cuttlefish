@@ -10,6 +10,12 @@ on early-init
     mount debugfs debugfs /sys/kernel/debug
     chmod 0755 /sys/kernel/debug
     setprop ro.sf.lcd_density ${ro.boot.lcd_density}
+<<<<<<< HEAD   (19c835 Merge "Base CF phone products on mainline makefiles")
+=======
+    setprop ro.hardware.egl ${ro.boot.hardware.egl}
+    setprop ro.hardware.gralloc ${ro.boot.hardware.gralloc}
+    setprop ro.hardware.hwcomposer ${ro.boot.hardware.hwcomposer}
+>>>>>>> BRANCH (65986d Re-enable copying the kernel image to the build output)
 
 
 on init

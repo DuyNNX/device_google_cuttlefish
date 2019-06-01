@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (19c835 Merge "Base CF phone products on mainline makefiles")
 type hal_camera_prop, property_type;
 
 vndbinder_use(hal_camera_default)
@@ -5,3 +6,5 @@ vndbinder_use(hal_camera_default)
 hal_client_domain(hal_camera_default, hal_graphics_allocator)
 
 get_prop(hal_camera_default, hal_camera_prop)
+=======
+>>>>>>> BRANCH (65986d Re-enable copying the kernel image to the build output)
