@@ -34,6 +34,8 @@ cvd_host_executables := \
     extract-vmlinux \
     crosvm \
     logcat_receiver \
+    lpmake \
+    lpunpack \
 
 cvd_host_tests := \
     auto_free_buffer_test \
@@ -65,6 +67,12 @@ cvd_host_shared_libraries := \
     libEGL_swiftshader.so \
     libGLESv1_CM_swiftshader.so \
     libGLESv2_swiftshader.so \
+    liblp.so \
+    libsparse-host.so \
+    libcrypto-host.so \
+    libcrypto_utils.so \
+    libext4_utils.so \
+    libz-host.so \
     crosvm/libepoxy.so.0 \
     crosvm/libgbm.so.1 \
     crosvm/libminijail.so \
