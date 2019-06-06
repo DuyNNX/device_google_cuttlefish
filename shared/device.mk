@@ -277,9 +277,7 @@ PRODUCT_PACKAGES += \
 # Gatekeeper
 #
 PRODUCT_PACKAGES += \
-    gatekeeper.cutf \
-    android.hardware.gatekeeper@1.0-impl \
-    android.hardware.gatekeeper@1.0-service
+    android.hardware.gatekeeper@1.0-service.software
 
 #
 # GPS
