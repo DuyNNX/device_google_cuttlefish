@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2b05174d_d7efd7db",
+        "filename": "shared/config/composite-fstab.dtb",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2019-06-06T22:36:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33f3d174_36d48268",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 47
+      },
+      "revId": "6635d9762745333cde7017f1e90417fd481d5f5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84968b74_129be2b1",
         "filename": "shared/config/composite-gsi.fstab",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "6635d9762745333cde7017f1e90417fd481d5f5f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e34617e9_931b659a",
+        "filename": "shared/config/composite-gsi.fstab",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2019-06-06T22:36:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84968b74_129be2b1",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 39
+      },
+      "revId": "6635d9762745333cde7017f1e90417fd481d5f5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
