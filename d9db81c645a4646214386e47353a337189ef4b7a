@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99c900a9_063944e0",
+        "filename": "tests/src/com/android/tests/tombstoneTransmit/TombstoneTransmitTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2019-06-10T19:13:38Z",
+      "side": 1,
+      "message": "Can this be static?",
+      "range": {
+        "startLine": 106,
+        "startChar": 4,
+        "endLine": 106,
+        "endChar": 15
+      },
+      "revId": "d9db81c645a4646214386e47353a337189ef4b7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
