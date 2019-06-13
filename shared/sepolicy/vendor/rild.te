@@ -1,0 +1,6 @@
+<<<<<<< HEAD   (094b0e Add the console_forwarder target to the host_packages)
+=======
+get_prop(rild, cuttlefish_config_server_port_prop)
+
+allow rild self:{ socket vsock_socket } create_socket_perms_no_ioctl;
+>>>>>>> CHANGE (83e299 Allow the hwcomposer to access the configuration server)
