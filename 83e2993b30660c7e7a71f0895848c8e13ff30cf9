@@ -16,6 +16,24 @@
       "revId": "83e2993b30660c7e7a71f0895848c8e13ff30cf9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "441f10f4_0032d054",
+        "filename": "shared/sepolicy/vendor/property.te",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2019-06-13T21:15:18Z",
+      "side": 1,
+      "message": "this is consistent with the files in system/sepolicy/public/property.te, so yes.",
+      "parentUuid": "44a6c35c_f6bc8929",
+      "revId": "83e2993b30660c7e7a71f0895848c8e13ff30cf9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
