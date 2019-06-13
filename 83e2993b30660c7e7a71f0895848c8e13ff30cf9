@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44a6c35c_f6bc8929",
+        "filename": "shared/sepolicy/vendor/property.te",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2019-06-13T02:16:03Z",
+      "side": 1,
+      "message": "Two .te files depend on this to be defined. Is this the best way to do it?",
+      "revId": "83e2993b30660c7e7a71f0895848c8e13ff30cf9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
