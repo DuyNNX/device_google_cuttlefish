@@ -32,3 +32,6 @@ ifeq ($(TARGET_USE_DYNAMIC_PARTITIONS),true)
 else
   TARGET_BUILD_SYSTEM_ROOT_IMAGE ?= true
 endif
+
+# HDMI CEC HAL
+PRODUCT_PACKAGES += android.hardware.tv.cec@1.0-service.mock
