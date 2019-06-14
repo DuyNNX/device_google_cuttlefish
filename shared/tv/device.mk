@@ -21,6 +21,9 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/core_minimal.mk)
 $(call inherit-product, device/google/cuttlefish/shared/device.mk)
 $(call inherit-product, device/google/atv/products/atv_base.mk)
 
+# HDMI CEC HAL
+PRODUCT_PACKAGES += android.hardware.tv.cec@1.0-service.mock
+
 TARGET_USE_DYNAMIC_PARTITIONS ?= true
 ifeq ($(TARGET_USE_DYNAMIC_PARTITIONS),true)
   PRODUCT_USE_DYNAMIC_PARTITIONS := true
