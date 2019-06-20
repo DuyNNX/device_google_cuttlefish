@@ -55,6 +55,7 @@ cvd_host_executables := \
     config_server \
     tombstone_receiver \
     console_forwarder \
+    assemble_cvd \
 
 cvd_host_tests := \
     auto_free_buffer_test \
