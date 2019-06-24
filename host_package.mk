@@ -81,6 +81,8 @@ cvd_host_shared_libraries := \
     libc++.so \
     libicuuc-host.so \
     libcuttlefish_device_config.so \
+    cdisk_spec.so \
+    libprotobuf-cpp-full.so \
 
 
 cvd_host_configs := \
