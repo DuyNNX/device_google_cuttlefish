@@ -1,0 +1,7 @@
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Alistair Delva <adelva@google.com>
+Submitted-by: Dimitry Ivanov <dimitry@google.com>
+Submitted-at: Fri, 28 Jun 2019 16:31:55 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/google/cuttlefish/+/1005993
+Project: device/google/cuttlefish
+Branch: refs/heads/master
