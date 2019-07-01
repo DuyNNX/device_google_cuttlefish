@@ -46,6 +46,30 @@
       "revId": "8fddac5a7d71adb0a86fc3c7db41f4c313778001",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36e8a380_8c7b15d4",
+        "filename": "tests/src/com/android/tests/tombstoneTransmit/TombstoneTransmitTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-07-01T23:22:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae45de8d_3fcba4db",
+      "range": {
+        "startLine": 83,
+        "startChar": 48,
+        "endLine": 83,
+        "endChar": 54
+      },
+      "revId": "8fddac5a7d71adb0a86fc3c7db41f4c313778001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
