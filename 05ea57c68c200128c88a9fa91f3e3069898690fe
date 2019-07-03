@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "84d728e1_642942d8",
+        "filename": "vsoc_x86_noapex/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2019-07-03T11:39:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fbff5c3_e3722891",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 8
+      },
+      "revId": "05ea57c68c200128c88a9fa91f3e3069898690fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c91c88db_55e4d3f9",
         "filename": "vsoc_x86_noapex/aosp_cf_noapex.mk",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "05ea57c68c200128c88a9fa91f3e3069898690fe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da8e94d2_c8fe6659",
+        "filename": "vsoc_x86_noapex/aosp_cf_noapex.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2019-07-03T11:39:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c91c88db_55e4d3f9",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 53
+      },
+      "revId": "05ea57c68c200128c88a9fa91f3e3069898690fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
