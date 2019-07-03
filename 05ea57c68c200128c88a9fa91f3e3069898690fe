@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fbff5c3_e3722891",
+        "filename": "vsoc_x86_noapex/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1060959
+      },
+      "writtenOn": "2019-07-03T10:42:32Z",
+      "side": 1,
+      "message": "Could you just use include instead of -include?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 8
+      },
+      "revId": "05ea57c68c200128c88a9fa91f3e3069898690fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c91c88db_55e4d3f9",
+        "filename": "vsoc_x86_noapex/aosp_cf_noapex.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1060959
+      },
+      "writtenOn": "2019-07-03T10:42:32Z",
+      "side": 1,
+      "message": "Leave a comment that the order here is important as putting this first in the list takes precedence over the one inherited from aosp_cf",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 53
+      },
+      "revId": "05ea57c68c200128c88a9fa91f3e3069898690fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
