@@ -1,0 +1,7 @@
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Anton Hansson <hansson@google.com>
+Submitted-by: Nikita Ioffe <ioffe@google.com>
+Submitted-at: Thu, 04 Jul 2019 17:17:53 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/google/cuttlefish/+/1009130
+Project: device/google/cuttlefish
+Branch: refs/heads/master
