@@ -1,19 +1,22 @@
 LOCAL_PATH := $(call my-dir)
 
+bin_path := $(notdir $(HOST_OUT_EXECUTABLES))
+lib_path := $(notdir $(HOST_OUT_SHARED_LIBRARIES))
+tests_path := $(notdir $(HOST_OUT_NATIVE_TESTS))
+
 cvd_host_package_tar := $(HOST_OUT)/cvd-host_package.tar.gz
+fetcher_bin := $(HOST_OUT)/$(bin_path)/fetch_cvd
 
 .PHONY: hosttar
 hosttar: $(cvd_host_package_tar)
 
 # Build this by default when a developer types make
 droidcore: $(cvd_host_package_tar)
+droidcore: $(fetcher_bin)
 
 # Build and store them on the build server.
 $(call dist-for-goals, dist_files, $(cvd_host_package_tar))
-
-bin_path := $(notdir $(HOST_OUT_EXECUTABLES))
-lib_path := $(notdir $(HOST_OUT_SHARED_LIBRARIES))
-tests_path := $(notdir $(HOST_OUT_NATIVE_TESTS))
+$(call dist-for-goals, dist_files, $(fetcher_bin))
 
 cvd_host_executables := \
     adb \
