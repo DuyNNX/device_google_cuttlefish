@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10577b27_9d5ba889",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1532338
+      },
+      "writtenOn": "2019-07-17T20:04:36Z",
+      "side": 1,
+      "message": "http://andi.com",
+      "revId": "10788eaa6cce52a69628c8b3861b547a0863c0d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
