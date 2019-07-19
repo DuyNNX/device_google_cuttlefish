@@ -19,6 +19,7 @@ DEVICE_MANIFEST_FILE += device/google/cuttlefish/shared/tv/manifest.xml
 
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_minimal.mk)
 $(call inherit-product, device/google/cuttlefish/shared/device.mk)
+$(call inherit-product, device/google/atv/products/atv_base.mk)
 
 TARGET_USE_DYNAMIC_PARTITIONS ?= true
 ifeq ($(TARGET_USE_DYNAMIC_PARTITIONS),true)
