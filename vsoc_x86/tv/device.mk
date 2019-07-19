@@ -21,3 +21,8 @@ PRODUCT_NAME := aosp_cf_x86_tv
 PRODUCT_DEVICE := vsoc_x86
 PRODUCT_MODEL := Cuttlefish x86 tv
 # PRODUCT_PACKAGE_OVERLAYS := device/google/cuttlefish/vsoc_x86/tv/overlay
+
+# This isn't the right place for this, but on AOSP we get no other
+# launcher, so let's install one for testing
+PRODUCT_PACKAGES += \
+  TvSampleLeanbackLauncher
