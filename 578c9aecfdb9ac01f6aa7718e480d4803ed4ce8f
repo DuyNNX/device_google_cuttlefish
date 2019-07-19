@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "797f4946_400b7c36",
+        "filename": "vsoc_x86/tv/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2019-07-19T23:37:06Z",
+      "side": 1,
+      "message": "Is it possible for this to override anything on the non-aosp build?\n\nThe internal cf_x86_tv.mk inherits from vsoc_x86/tv/device.mk.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 26
+      },
+      "revId": "578c9aecfdb9ac01f6aa7718e480d4803ed4ce8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
