@@ -21,3 +21,4 @@
 include device/google/cuttlefish/vsoc_x86/BoardConfig.mk
 
 TARGET_FLATTEN_APEX := true
+BOARD_VENDOR_KERNEL_MODULES += $(wildcard device/google/cuttlefish_kernel/gki-x86_64/*.ko)
