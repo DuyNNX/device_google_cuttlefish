@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "7c155cc4_133eb988",
+        "filename": "shared/device.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1131915
+      },
+      "writtenOn": "2019-07-25T21:21:47Z",
+      "side": 1,
+      "message": "There should just be vendor kernel modules loaded here (GKI modules, when they exist and are required, will get loaded in first stage init). So I\u0027d replace GKI with Vendor kernel",
+      "revId": "7fe2e557d72ec31cea73521b3cde1d06b145e130",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eba0cb26_a6a77eb4",
         "filename": "shared/sepolicy/vendor/file_contexts",
         "patchSetId": 4
