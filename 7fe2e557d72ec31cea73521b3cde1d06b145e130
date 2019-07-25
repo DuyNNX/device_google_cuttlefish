@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eba0cb26_a6a77eb4",
+        "filename": "shared/sepolicy/vendor/file_contexts",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-07-25T20:58:30Z",
+      "side": 1,
+      "message": "Looks like the convention for android sepolicy labels is to use underscores?",
+      "range": {
+        "startLine": 61,
+        "startChar": 41,
+        "endLine": 61,
+        "endChar": 60
+      },
+      "revId": "7fe2e557d72ec31cea73521b3cde1d06b145e130",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e783a1ba_435fc31d",
+        "filename": "shared/sepolicy/vendor/init_insmod_sh.te",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-07-25T20:58:30Z",
+      "side": 1,
+      "message": "underscores",
+      "revId": "7fe2e557d72ec31cea73521b3cde1d06b145e130",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
