@@ -21,3 +21,12 @@ PRODUCT_NAME := aosp_cf_x86_tv
 PRODUCT_DEVICE := vsoc_x86
 PRODUCT_MODEL := Cuttlefish x86 tv
 # PRODUCT_PACKAGE_OVERLAYS := device/google/cuttlefish/vsoc_x86/tv/overlay
+
+# Cuttlefish tv:
+PRODUCT_PROPERTY_OVERRIDES += \
+        ro.hdmi.device_type=4 \
+        ro.hdmi.set_menu_language=false \
+        persist.sys.hdmi.keep_awake=false \
+
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.hdmi.cec.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.hdmi.cec.xml \

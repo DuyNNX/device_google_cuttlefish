@@ -5,6 +5,8 @@ hal_server_domain(hal_tv_cec_mock, hal_tv_cec);
 vndbinder_use(hal_tv_cec_mock);
 
 allow hal_tv_cec_mock hal_allocator:fd use;
+allow hal_tv_cec_mock device:dir w_dir_perms;
+allow hal_tv_cec_mock device:fifo_file { read write create_file_perms };
 
 type hal_tv_cec_mock_exec, exec_type, file_type, vendor_file_type;
 
