@@ -231,7 +231,7 @@ PRODUCT_PACKAGES += \
 # Audio HAL
 #
 PRODUCT_PACKAGES += \
-    audio.primary.cutf \
+    audio.primary.pcm \
     audio.r_submix.default \
     android.hardware.audio@4.0-impl:32 \
     android.hardware.audio.effect@4.0-impl:32 \
