@@ -17,6 +17,10 @@
 # Enable updating of APEXes
 $(call inherit-product, $(SRC_TARGET_DIR)/product/updatable_apex.mk)
 
+# Store a copy of the vendor image separately on the build server for easy
+# inclusion into a different super.img in a mixed build.
+$(call dist-for-goals, dist_files, $(INSTALLED_VENDORIMAGE_TARGET))
+
 PRODUCT_SHIPPING_API_LEVEL := 29
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 PRODUCT_BUILD_BOOT_IMAGE := true
