@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65d97b41_8ecb9eec",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-08-05T05:17:53Z",
+      "side": 1,
+      "message": "Can you shuffle the space allocation around so this adds up to 6GB? I guess \"system_ext\" mostly borrows from \"system\"?",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 60
+      },
+      "revId": "b6bff10bf591118115c04558c95546a3bdc00bf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
