@@ -17,6 +17,10 @@ on early-init
     # start module load in the background
     start vendor.insmod_sh
 
+on early-init && property:ro.boot.gpu_mode="angle_swiftshader"
+    setprop ro.hardware.vulkan pastel
+    setprop ro.gfx.angle.supported true
+
 on early-init && property:ro.boot.fstab_name="fstab"
     mount /dev/block/vdd /metadata ext4 nodev,noatime,nosuid,errors=panic wait,formattable
 
