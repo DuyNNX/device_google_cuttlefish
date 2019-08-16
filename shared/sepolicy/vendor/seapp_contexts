@@ -1,2 +1,7 @@
 # GceService app
 user=system seinfo=platform name=com.android.google.gce.gceservice domain=gceservice type=app_data_file
+
+# Ramdump app
+user=_app seinfo=platform name=com.android.ramdump domain=ramdump_app type=app_data_file levelFrom=all
+
+
