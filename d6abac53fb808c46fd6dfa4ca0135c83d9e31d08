@@ -22,6 +22,30 @@
       "revId": "d6abac53fb808c46fd6dfa4ca0135c83d9e31d08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2eb7395_62d28c07",
+        "filename": "shared/sepolicy/vendor/seapp_contexts",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2019-08-19T23:54:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d42d15c_6b40b68f",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 0
+      },
+      "revId": "d6abac53fb808c46fd6dfa4ca0135c83d9e31d08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
