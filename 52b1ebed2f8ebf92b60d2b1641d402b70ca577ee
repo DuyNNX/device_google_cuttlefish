@@ -16,6 +16,24 @@
       "revId": "52b1ebed2f8ebf92b60d2b1641d402b70ca577ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f81b6a3_a0afd11e",
+        "filename": "shared/sepolicy/vendor/ramdump_app.te",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2019-08-19T23:07:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a538436_51b3dc83",
+      "revId": "52b1ebed2f8ebf92b60d2b1641d402b70ca577ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
