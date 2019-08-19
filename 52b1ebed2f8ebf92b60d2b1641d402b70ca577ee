@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a538436_51b3dc83",
+        "filename": "shared/sepolicy/vendor/ramdump_app.te",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-08-19T19:15:25Z",
+      "side": 1,
+      "message": "since this is pixel-specific, maybe make another directory to distinguish pixel sepolicy?",
+      "revId": "52b1ebed2f8ebf92b60d2b1641d402b70ca577ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
