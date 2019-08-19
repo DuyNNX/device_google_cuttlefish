@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d42d15c_6b40b68f",
+        "filename": "shared/sepolicy/vendor/seapp_contexts",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2019-08-19T23:18:05Z",
+      "side": 1,
+      "message": "Can this be in vendor/google dir too?\nI can\u0027t recall if selinux build can handle that.",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 0
+      },
+      "revId": "d6abac53fb808c46fd6dfa4ca0135c83d9e31d08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
