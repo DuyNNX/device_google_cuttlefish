@@ -18,10 +18,12 @@ tests_path := $(notdir $(HOST_OUT_NATIVE_TESTS))
 cvd_host_executables := \
     adb \
     adbshell \
+    assemble_cvd \
     host_region_e2e_test \
     launch_cvd \
     lpmake \
     lpunpack \
+    run_cvd \
     socket_forward_proxy \
     socket_vsock_proxy \
     adb_connector \
