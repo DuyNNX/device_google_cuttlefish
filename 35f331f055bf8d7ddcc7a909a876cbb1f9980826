@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69dbee57_964e0e32",
+        "filename": "host_package.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2019-08-30T23:31:50Z",
+      "side": 1,
+      "message": "Remove this since cvd_host_configs is removed?",
+      "range": {
+        "startLine": 88,
+        "startChar": 5,
+        "endLine": 88,
+        "endChar": 47
+      },
+      "revId": "35f331f055bf8d7ddcc7a909a876cbb1f9980826",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
