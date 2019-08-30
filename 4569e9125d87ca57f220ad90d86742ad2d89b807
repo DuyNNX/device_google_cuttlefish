@@ -22,6 +22,30 @@
       "revId": "4569e9125d87ca57f220ad90d86742ad2d89b807",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cacff18_159a82b7",
+        "filename": "shared/sepolicy/vendor/file_contexts",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2019-08-30T21:23:11Z",
+      "side": 1,
+      "message": "Is relying on /dev/block/pci/pci0000:00/0000:00:03.0/by-name/* okay? If so, we don\u0027t have to worry about partition numbering.",
+      "parentUuid": "0f478dcc_d711e845",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 48
+      },
+      "revId": "4569e9125d87ca57f220ad90d86742ad2d89b807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
