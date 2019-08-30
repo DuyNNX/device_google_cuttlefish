@@ -197,7 +197,7 @@ PRODUCT_PACKAGES += \
 # Authsecret HAL
 #
 PRODUCT_PACKAGES += \
-    android.hardware.authsecret@1.0-service
+    android.hardware.authsecret@1.0-service.mock
 
 #
 # Hardware Composer HAL
