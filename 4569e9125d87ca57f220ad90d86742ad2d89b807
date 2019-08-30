@@ -46,6 +46,30 @@
       "revId": "4569e9125d87ca57f220ad90d86742ad2d89b807",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c33e4381_cbd64977",
+        "filename": "shared/sepolicy/vendor/file_contexts",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2019-08-30T22:30:00Z",
+      "side": 1,
+      "message": "Unfortunately the \"3.0\" part is different on crosvm and qemu so that\u0027s not viable either.\n\nSee adelva@\u0027s email on consolidating configurations, that would make this fine as-is.",
+      "parentUuid": "3cacff18_159a82b7",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 48
+      },
+      "revId": "4569e9125d87ca57f220ad90d86742ad2d89b807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
