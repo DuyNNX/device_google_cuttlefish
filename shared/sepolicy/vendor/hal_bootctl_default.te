@@ -1,0 +1,13 @@
+#============= hal_bootctl_default ==============
+
+# Needed for ReadDefaultFstab.
+allow hal_bootctl_default metadata_file:dir search;
+allow hal_bootctl_default proc_cmdline:file r_file_perms;
+
+# ReadDefaultFstab looks for /metadata/gsi/booted. We don't care about getting
+# a GSI-corrected fstab.
+dontaudit hal_bootctl_default gsi_metadata_file:dir search;
+
+# Needed for reading/writing misc partition.
+allow hal_bootctl_default block_device:dir search;
+allow hal_bootctl_default misc_block_device:blk_file rw_file_perms;
