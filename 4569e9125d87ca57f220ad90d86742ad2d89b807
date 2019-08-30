@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f478dcc_d711e845",
+        "filename": "shared/sepolicy/vendor/file_contexts",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2019-08-30T21:15:11Z",
+      "side": 1,
+      "message": "I don\u0027t know much about selinux, is it possible for it to have both labels?\n\nThe cuttlefish launcher still technically support launching in system-as-root mode (hence these extra partitions) though I don\u0027t know if it\u0027s even possible to generate cuttlefish system-as-root framework partitions on master.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 48
+      },
+      "revId": "4569e9125d87ca57f220ad90d86742ad2d89b807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
