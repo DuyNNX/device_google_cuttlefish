@@ -81,12 +81,4 @@ $(call inherit-product, packages/services/Car/car_product/build/car.mk)
 # Placed here due to b/110784510
 PRODUCT_BRAND := generic
 
-TARGET_USE_DYNAMIC_PARTITIONS ?= true
 TARGET_NO_TELEPHONY := true
-
-ifeq ($(TARGET_USE_DYNAMIC_PARTITIONS),true)
-  PRODUCT_USE_DYNAMIC_PARTITIONS := true
-  TARGET_BUILD_SYSTEM_ROOT_IMAGE := false
-else
-  TARGET_BUILD_SYSTEM_ROOT_IMAGE ?= true
-endif
