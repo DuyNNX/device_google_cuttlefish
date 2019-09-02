@@ -22,6 +22,30 @@
       "revId": "e8915624902c44370a1897e94fe4006043f0ec57",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e9c9326_170c448b",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-09-02T20:56:36Z",
+      "side": 1,
+      "message": "It is not A/B yet and we use it for OTA testing.",
+      "parentUuid": "38f480e4_7e91df8d",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "e8915624902c44370a1897e94fe4006043f0ec57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
