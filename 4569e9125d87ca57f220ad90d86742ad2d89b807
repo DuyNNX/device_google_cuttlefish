@@ -118,6 +118,30 @@
       "revId": "4569e9125d87ca57f220ad90d86742ad2d89b807",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3a79d4bb_1d00af2a",
+        "filename": "shared/sepolicy/vendor/file_contexts",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2019-09-03T20:18:19Z",
+      "side": 1,
+      "message": "Good point, that would work.",
+      "parentUuid": "333d1643_0e1f4760",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 48
+      },
+      "revId": "4569e9125d87ca57f220ad90d86742ad2d89b807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
