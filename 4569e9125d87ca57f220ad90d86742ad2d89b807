@@ -70,6 +70,30 @@
       "revId": "4569e9125d87ca57f220ad90d86742ad2d89b807",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4aca3e77_556845f1",
+        "filename": "shared/sepolicy/vendor/file_contexts",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2019-09-03T19:36:45Z",
+      "side": 1,
+      "message": "Can we add one line for the crosvm path and another line for the qemu path?",
+      "parentUuid": "c33e4381_cbd64977",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 48
+      },
+      "revId": "4569e9125d87ca57f220ad90d86742ad2d89b807",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
