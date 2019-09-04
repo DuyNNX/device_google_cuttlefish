@@ -15,3 +15,4 @@ allow vsock_logcat device:fifo_file create_file_perms;
 allow vsock_logcat kmsg_device:chr_file write;
 allow vsock_logcat self:capability net_admin;
 allow vsock_logcat self:{ socket vsock_socket } create_socket_perms_no_ioctl;
+allowxperm vsock_logcat self:{ socket vsock_socket } ioctl F2FS_IOC_SET_PIN_FILE;
