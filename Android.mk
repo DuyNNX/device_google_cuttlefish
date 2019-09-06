@@ -23,5 +23,15 @@ include $(LOCAL_PATH)/fetcher.mk
 include $(CLEAR_VARS)
 include $(LOCAL_PATH)/host_package.mk
 
+ifneq ($(filter $(TARGET_DEVICE), vsoc_arm vsoc_arm64),)
+include $(CLEAR_VARS)
+include $(LOCAL_PATH)/initramfs_arm.mk
+endif
+
+ifneq ($(filter $(TARGET_DEVICE), vsoc_x86 vsoc_x86_64 vsoc_x86_noapex),)
+include $(CLEAR_VARS)
+include $(LOCAL_PATH)/initramfs_x86.mk
+endif
+
 include $(call all-makefiles-under,$(LOCAL_PATH))
 endif
