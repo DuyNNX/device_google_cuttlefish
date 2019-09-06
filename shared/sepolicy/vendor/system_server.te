@@ -6,3 +6,4 @@
 # allow execmem rule were added here.
 permissive system_server;
 gpu_access(system_server)
+allow system_server sysfs:file { getattr open read };
