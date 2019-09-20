@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50c7476c_eeadab52",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-09-20T15:30:06Z",
+      "side": 1,
+      "message": "What happens if we don\u0027t set this? We shouldn\u0027t need a dtb, I guess you created a fake one to overcome some kind of limitation with the tool integration?",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 36
+      },
+      "revId": "50fd9d101267fd207daaf409e1646fb160f73ca5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
