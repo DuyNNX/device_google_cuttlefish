@@ -22,6 +22,30 @@
       "revId": "50fd9d101267fd207daaf409e1646fb160f73ca5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6b04625_829d0b1b",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2019-09-20T17:19:40Z",
+      "side": 1,
+      "message": "If we don\u0027t set it, the vendor-boot python build script won\u0027t complete. That\u0027s a known limitation in aosp/1110614 which steve is going to fix. In the interim, as you said, I made a fake one to workaround that issue.\n\nOnce he\u0027s resolved it in the aformentioned cl, I\u0027ll remove this.",
+      "parentUuid": "50c7476c_eeadab52",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 36
+      },
+      "revId": "50fd9d101267fd207daaf409e1646fb160f73ca5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
