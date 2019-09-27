@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a1928875_1b8784eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2019-09-27T17:35:22Z",
+      "side": 1,
+      "message": "Please also add:\n\n  Bug: 124422390",
+      "revId": "cdfaec1297a7151326937f8d49bb2d221a7fcd0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6808d8c2_508af5a6",
+        "filename": "shared/sepolicy/vendor/bug_map",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2019-09-27T17:35:22Z",
+      "side": 1,
+      "message": "please use 124422390 instead",
+      "range": {
+        "startLine": 6,
+        "startChar": 25,
+        "endLine": 6,
+        "endChar": 34
+      },
+      "revId": "cdfaec1297a7151326937f8d49bb2d221a7fcd0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
