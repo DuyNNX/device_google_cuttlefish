@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a9ab313_d9ed4265",
+        "filename": "shared/sepolicy/vendor/hal_bootctl_default.te",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2019-10-07T19:49:43Z",
+      "side": 1,
+      "message": "should this be allowed in the core policy if everything is expected to use it?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 59
+      },
+      "revId": "5a085ec4ab454f2251789ab62e8dc2d2ee5a570b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
