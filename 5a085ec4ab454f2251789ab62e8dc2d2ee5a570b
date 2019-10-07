@@ -22,6 +22,30 @@
       "revId": "5a085ec4ab454f2251789ab62e8dc2d2ee5a570b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8d2606c_80ce2660",
+        "filename": "shared/sepolicy/vendor/hal_bootctl_default.te",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1290458
+      },
+      "writtenOn": "2019-10-07T20:33:25Z",
+      "side": 1,
+      "message": "Discussed offline, moving these rules over to the core policy.",
+      "parentUuid": "4a9ab313_d9ed4265",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 59
+      },
+      "revId": "5a085ec4ab454f2251789ab62e8dc2d2ee5a570b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
