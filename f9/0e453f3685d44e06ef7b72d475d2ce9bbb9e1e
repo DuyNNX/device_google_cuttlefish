@@ -1,0 +1,7 @@
+Presubmit-Ready+1: Anton Hansson <hansson@google.com>
+Build-Cop-Override+1: Roland Levillain <rpl@google.com>
+Submitted-by: Anton Hansson <hansson@google.com>
+Submitted-at: Wed, 09 Oct 2019 12:56:45 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/google/cuttlefish/+/1137295
+Project: device/google/cuttlefish
+Branch: refs/heads/master
