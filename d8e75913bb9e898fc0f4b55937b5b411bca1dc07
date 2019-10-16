@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "163a3a1d_7b9c67d0",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2019-10-16T01:04:03Z",
+      "side": 1,
+      "message": "I believe we also need TARGET_USERIMAGES_USE_F2FS :\u003d true",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 0
+      },
+      "revId": "d8e75913bb9e898fc0f4b55937b5b411bca1dc07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
