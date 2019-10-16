@@ -45,6 +45,30 @@
       "revId": "d8e75913bb9e898fc0f4b55937b5b411bca1dc07",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee5b5f6b_78882f8f",
+        "filename": "shared/config/fstab",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-10-16T17:24:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57fcb918_f3096559",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 116
+      },
+      "revId": "d8e75913bb9e898fc0f4b55937b5b411bca1dc07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
