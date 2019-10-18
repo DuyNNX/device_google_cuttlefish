@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44102bb5_dcd2e1f6",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1368904
+      },
+      "writtenOn": "2019-10-18T12:09:23Z",
+      "side": 0,
+      "message": "We still need this because the cache partition is still EXT4, and we can\u0027t have that be a sparse img either.",
+      "revId": "038f406f5e95513c57c2f2c74b6d8563ebeecd22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
