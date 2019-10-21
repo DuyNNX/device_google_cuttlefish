@@ -1,0 +1,8 @@
+DrNo-Review+1: Cody Schuffelen <schuffelen@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Jorge Moreira Broche <jemoreira@google.com>
+Submitted-by: Cody Schuffelen <schuffelen@google.com>
+Submitted-at: Mon, 21 Oct 2019 23:01:49 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/google/cuttlefish/+/1146196
+Project: device/google/cuttlefish
+Branch: refs/heads/android10-gsi
