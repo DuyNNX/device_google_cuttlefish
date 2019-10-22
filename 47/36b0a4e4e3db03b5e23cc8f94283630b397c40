@@ -1,0 +1,7 @@
+Presubmit-Ready+1: Raman Tenneti <rtenneti@google.com>
+Build-Cop-Override+1: Raman Tenneti <rtenneti@google.com>
+Submitted-by: Raman Tenneti <rtenneti@google.com>
+Submitted-at: Tue, 22 Oct 2019 19:03:42 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/google/cuttlefish/+/1148252
+Project: device/google/cuttlefish
+Branch: refs/heads/master
