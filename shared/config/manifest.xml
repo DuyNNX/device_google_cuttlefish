@@ -192,7 +192,7 @@
     <hal format="hidl">
         <name>android.hardware.radio</name>
         <transport>hwbinder</transport>
-        <fqname>@1.4::IRadio/slot1</fqname>
+        <fqname>@1.5::IRadio/slot1</fqname>
     </hal>
     <hal format="hidl">
         <name>android.hardware.sensors</name>
