@@ -22,6 +22,30 @@
       "revId": "3775347d5bcee9969f0c0dd89d5b7de5c66bb2c4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2d09939_e99c27bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2019-10-25T15:50:33Z",
+      "side": 1,
+      "message": "I\u0027ve tested aosp_cf_x86_go_512_phone and aosp_cf_x86_go_phone locally. I\u0027ve also started a build_test Forrest run to verify.\n\nIn fact this CL isn\u0027t changing go_phone targets anymore, as go_phones aren\u0027t using mainline_system",
+      "parentUuid": "13c1811d_fd8adc6d",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 8
+      },
+      "revId": "3775347d5bcee9969f0c0dd89d5b7de5c66bb2c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
