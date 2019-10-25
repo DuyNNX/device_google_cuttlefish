@@ -46,6 +46,30 @@
       "revId": "3775347d5bcee9969f0c0dd89d5b7de5c66bb2c4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44ba235a_0b89edb6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2019-10-25T15:52:47Z",
+      "side": 1,
+      "message": "aosp_cf_*_phone targets uses device_vendor.mk\nwhile aosp_cf_*_go_phone targets uses device.mk\n\nThis CL only remove RRO enforcement from device_vendor.mk",
+      "parentUuid": "f2d09939_e99c27bf",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 8
+      },
+      "revId": "3775347d5bcee9969f0c0dd89d5b7de5c66bb2c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
