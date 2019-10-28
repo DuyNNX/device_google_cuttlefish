@@ -1,0 +1,8 @@
+Build-Cop-Override+1: Cyril Lee <cyrillee@google.com>
+Presubmit-Ready+1: Cody Schuffelen <schuffelen@google.com>
+Autosubmit+1: Cody Schuffelen <schuffelen@google.com>
+Submitted-by: Cyril Lee <cyrillee@google.com>
+Submitted-at: Mon, 28 Oct 2019 06:45:30 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/google/cuttlefish/+/1152455
+Project: device/google/cuttlefish
+Branch: refs/heads/master
