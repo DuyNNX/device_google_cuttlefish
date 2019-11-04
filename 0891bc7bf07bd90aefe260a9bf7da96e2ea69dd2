@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75a8be75_ab89de40",
+        "filename": "shared/config/init.common.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2019-11-04T23:16:25Z",
+      "side": 1,
+      "message": "this is the vsoc region, it\u0027s not needed if the region is gone.",
+      "range": {
+        "startLine": 28,
+        "startChar": 45,
+        "endLine": 31,
+        "endChar": 32
+      },
+      "revId": "0891bc7bf07bd90aefe260a9bf7da96e2ea69dd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cb71a97_bbd12e8e",
+        "filename": "shared/config/init.common.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2019-11-04T23:16:25Z",
+      "side": 1,
+      "message": "doesn\u0027t this need to be deleted from some other init file if added here?",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 28
+      },
+      "revId": "0891bc7bf07bd90aefe260a9bf7da96e2ea69dd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
