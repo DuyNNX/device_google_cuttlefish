@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75c44ddc_29db4bc8",
+        "filename": "tests/src/com/android/tests/tombstoneTransmit/TombstoneTransmitTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2019-11-06T21:45:38Z",
+      "side": 1,
+      "message": "nit: could do 1 \u003c\u003c i",
+      "range": {
+        "startLine": 75,
+        "startChar": 42,
+        "endLine": 75,
+        "endChar": 61
+      },
+      "revId": "927f0bbc255d27c74c2671a5bd05c38ab1310a24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
