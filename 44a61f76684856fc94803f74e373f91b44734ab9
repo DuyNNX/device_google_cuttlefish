@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c627e987_64e1eeaf",
+        "filename": "shared/config/init.common.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2019-11-07T00:27:27Z",
+      "side": 1,
+      "message": "this shouldn\u0027t be necessary anymore, without ivsh the input_events node shouldn\u0027t even be created.",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "44a61f76684856fc94803f74e373f91b44734ab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df9439eb_57ac25f4",
+        "filename": "shared/config/init.common.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2019-11-07T00:27:27Z",
+      "side": 1,
+      "message": "any way to write this as \"on touch\u003d* OR keyboar\u003d*\"?",
+      "range": {
+        "startLine": 138,
+        "startChar": 3,
+        "endLine": 138,
+        "endChar": 38
+      },
+      "revId": "44a61f76684856fc94803f74e373f91b44734ab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
