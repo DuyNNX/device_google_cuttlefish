@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "49375b64_7659c827",
+        "filename": "shared/config/init.common.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2019-11-08T23:17:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75a8be75_ab89de40",
+      "range": {
+        "startLine": 28,
+        "startChar": 45,
+        "endLine": 31,
+        "endChar": 32
+      },
+      "revId": "0891bc7bf07bd90aefe260a9bf7da96e2ea69dd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c51b73f6_da10d781",
         "filename": "shared/config/init.common.rc",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7e24d0f4_c30bf11b",
+        "filename": "shared/config/init.common.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2019-11-08T23:17:41Z",
+      "side": 1,
+      "message": "Turns out it is not.\nhttps://android.googlesource.com/platform/system/core/+/eb8cccf/init/README.md\n\nenable \u003cservicename\u003e\nTurns a disabled service into an enabled one as if the service did not specify disabled. If the service is supposed to be running, it will be started now.\n\nNow fixed.",
+      "parentUuid": "c51b73f6_da10d781",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 0
+      },
+      "revId": "0891bc7bf07bd90aefe260a9bf7da96e2ea69dd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6cb71a97_bbd12e8e",
         "filename": "shared/config/init.common.rc",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "0891bc7bf07bd90aefe260a9bf7da96e2ea69dd2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40e2eb89_eab2df2a",
+        "filename": "shared/config/init.common.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2019-11-08T23:17:41Z",
+      "side": 1,
+      "message": "The other input file isn\u0027t loaded due to the hardware name being different.",
+      "parentUuid": "6cb71a97_bbd12e8e",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 28
+      },
+      "revId": "0891bc7bf07bd90aefe260a9bf7da96e2ea69dd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
