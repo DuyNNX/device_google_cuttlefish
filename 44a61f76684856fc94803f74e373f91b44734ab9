@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0d0dc46e_bcac8c49",
+        "filename": "shared/config/init.common.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2019-11-08T01:09:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c627e987_64e1eeaf",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "44a61f76684856fc94803f74e373f91b44734ab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df9439eb_57ac25f4",
         "filename": "shared/config/init.common.rc",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "44a61f76684856fc94803f74e373f91b44734ab9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e588a30_25950346",
+        "filename": "shared/config/init.common.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2019-11-08T01:09:19Z",
+      "side": 1,
+      "message": "Unfortunately not. It should be possible to achieve the same effect through two triggers.\n\nhttps://android.googlesource.com/platform/system/core/+/aaab596/init/action_parser.cpp#105",
+      "parentUuid": "df9439eb_57ac25f4",
+      "range": {
+        "startLine": 138,
+        "startChar": 3,
+        "endLine": 138,
+        "endChar": 38
+      },
+      "revId": "44a61f76684856fc94803f74e373f91b44734ab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
