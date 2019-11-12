@@ -63,7 +63,6 @@ cvd_host_tests := \
 
 cvd_host_shared_libraries := \
     libbase.so \
-    vsoc_lib.so \
     libcuttlefish_fs.so \
     cuttlefish_auto_resources.so \
     libcuttlefish_strings.so \
