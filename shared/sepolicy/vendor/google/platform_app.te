@@ -1,0 +1,2 @@
+type ramdump_app, domain;
+get_prop(platform_app, vendor_aware_available_prop)
