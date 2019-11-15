@@ -597,17 +597,11 @@ bool ConcatRamdisks(const std::string& new_ramdisk_path, const std::string& ramd
   return true;
 }
 
-void CreateCompositeDisk(const vsoc::CuttlefishConfig& config) {
+void CreateCompositeDisk(const vsoc::CuttlefishConfig&) {
   if (FLAGS_composite_disk.empty()) {
     LOG(FATAL) << "asked to create composite disk, but path was empty";
   }
-  if (FLAGS_vm_manager == vm_manager::CrosvmManager::name()) {
-    std::string header_path = config.PerInstancePath("gpt_header.img");
-    std::string footer_path = config.PerInstancePath("gpt_footer.img");
-    create_composite_disk(disk_config(), header_path, footer_path, FLAGS_composite_disk);
-  } else {
-    aggregate_image(disk_config(), FLAGS_composite_disk);
-  }
+  aggregate_image(disk_config(), FLAGS_composite_disk);
 }
 
 } // namespace
