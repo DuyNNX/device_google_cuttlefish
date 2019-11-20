@@ -255,7 +255,10 @@ bool LaunchVNCServerIfEnabled(const vsoc::CuttlefishConfig& config,
     // Additionally it receives the frame updates from a virtual socket
     // instead
     auto frames_server =
-        cvd::SharedFD::VsockServer(config.frames_vsock_port(), SOCK_STREAM);
+        config.gpu_mode() == vsoc::kGpuModeDrmVirgl
+            ? CreateUnixVncInputServer(config.frames_socket_path())
+            : cvd::SharedFD::VsockServer(config.frames_vsock_port(),
+                                         SOCK_STREAM);
     if (!frames_server->IsOpen()) {
       return false;
     }
