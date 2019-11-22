@@ -22,6 +22,30 @@
       "revId": "f057a3541df7d1eca99665825d951f26b5c77bbd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d9777ae_400061d3",
+        "filename": "shared/sepolicy/vendor/gmscore_app.te",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1557662
+      },
+      "writtenOn": "2019-11-22T17:40:35Z",
+      "side": 1,
+      "message": "Thanks for the catch!",
+      "parentUuid": "5dbcaace_5e50ba96",
+      "range": {
+        "startLine": 1,
+        "startChar": 20,
+        "endLine": 1,
+        "endChar": 23
+      },
+      "revId": "f057a3541df7d1eca99665825d951f26b5c77bbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
