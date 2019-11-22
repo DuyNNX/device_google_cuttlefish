@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5dbcaace_5e50ba96",
+        "filename": "shared/sepolicy/vendor/gmscore_app.te",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1003966
+      },
+      "writtenOn": "2019-11-22T17:37:59Z",
+      "side": 1,
+      "message": "this doesn\u0027t compile.",
+      "range": {
+        "startLine": 1,
+        "startChar": 20,
+        "endLine": 1,
+        "endChar": 23
+      },
+      "revId": "f057a3541df7d1eca99665825d951f26b5c77bbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
