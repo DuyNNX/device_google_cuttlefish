@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "325a8250_8061d915",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2019-11-25T22:27:52Z",
+      "side": 1,
+      "message": "Does that require the user to run launch_cvd with -setupwizard_mode\u003dREQUIRED?\n\nhttps://android.googlesource.com/device/google/cuttlefish/+/3c1cc13/shared/config/init.product.rc#2\n\nhttps://android.googlesource.com/device/google/cuttlefish_common/+/ec67562/host/commands/assemble_cvd/flags.cc#162",
+      "range": {
+        "startLine": 10,
+        "startChar": 56,
+        "endLine": 10,
+        "endChar": 67
+      },
+      "revId": "a8cb7b95df0b430f2b73a34559e463c64db8e606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
