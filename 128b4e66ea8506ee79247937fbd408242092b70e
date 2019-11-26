@@ -22,6 +22,30 @@
       "revId": "128b4e66ea8506ee79247937fbd408242092b70e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49fcd48b_6e2668ee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1557662
+      },
+      "writtenOn": "2019-11-26T21:17:19Z",
+      "side": 1,
+      "message": "Thanks! 😂",
+      "parentUuid": "1595687a_e6002e20",
+      "range": {
+        "startLine": 10,
+        "startChar": 69,
+        "endLine": 10,
+        "endChar": 72
+      },
+      "revId": "128b4e66ea8506ee79247937fbd408242092b70e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
