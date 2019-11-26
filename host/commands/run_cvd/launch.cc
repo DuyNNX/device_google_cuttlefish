@@ -89,6 +89,8 @@ std::vector<cvd::SharedFD> LaunchKernelLogMonitor(
   pipe = cvd::SharedFD::Open(log_name.c_str(), O_RDWR);
   cvd::Command command(config.kernel_log_monitor_binary());
   command.AddParameter("-log_pipe_fd=", pipe);
+  command.AddParameter("-kernel_log_path=", config.PerInstancePath("kernel.log"));
+  command.AddParameter("-deprecated_boot_completed=", config.deprecated_boot_completed());
 
   std::vector<cvd::SharedFD> ret;
 
@@ -130,6 +132,7 @@ void LaunchLogcatReceiverIfEnabled(const vsoc::CuttlefishConfig& config,
   }
   cvd::Command cmd(config.logcat_receiver_binary());
   cmd.AddParameter("-server_fd=", socket);
+  cmd.AddParameter("-logcat_path=", config.logcat_path());
   process_monitor->StartSubprocess(std::move(cmd),
                                    GetOnSubprocessExitCallback(config));
 }
@@ -175,6 +178,7 @@ void LaunchTombstoneReceiverIfEnabled(const vsoc::CuttlefishConfig& config,
   }
   cvd::Command cmd(config.tombstone_receiver_binary());
   cmd.AddParameter("-server_fd=", socket);
+  cmd.AddParameter("-tombstone_receiver_port=", config.tombstone_receiver_port());
   cmd.AddParameter("-tombstone_dir=", tombstoneDir);
 
   process_monitor->StartSubprocess(std::move(cmd),

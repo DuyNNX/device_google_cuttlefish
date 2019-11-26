@@ -25,7 +25,6 @@
 
 #include <common/libs/fs/shared_fd.h>
 #include <common/libs/fs/shared_select.h>
-#include <host/libs/config/cuttlefish_config.h>
 
 DEFINE_int32(console_in_fd,
              -1,
@@ -33,6 +32,9 @@ DEFINE_int32(console_in_fd,
 DEFINE_int32(console_out_fd,
              -1,
              "File descriptor for the console's output channel");
+DEFINE_string(console_path,
+              "",
+              "Path to the console unix socket on the filesystem");
 
 // Handles forwarding the serial console to a socket.
 // It receives the socket fd along with a couple of fds for the console (could
@@ -191,13 +193,7 @@ int main(int argc, char** argv) {
     return -2;
   }
 
-  auto config = vsoc::CuttlefishConfig::Get();
-  if (!config) {
-    LOG(ERROR) << "Unable to get config object";
-    return -3;
-  }
-
-  auto console_socket_name = config->console_path();
+  auto console_socket_name = FLAGS_console_path;
   auto socket = cvd::SharedFD::SocketLocalServer(console_socket_name.c_str(),
                                                  false,
                                                  SOCK_STREAM,

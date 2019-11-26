@@ -36,6 +36,12 @@ DEFINE_int32(log_pipe_fd, -1,
 DEFINE_string(subscriber_fds, "",
              "A comma separated list of file descriptors (most likely pipes) to"
              " send boot events to.");
+DEFINE_string(kernel_log_pipe_name, "",
+              "The name of the kernel log fifo on the filesystem");
+DEFINE_string(kernel_log_path, "",
+              "The file path to write the kernel log to");
+DEFINE_bool(deprecated_boot_completed, false,
+            "Use the legacy boot completion reporting");
 
 std::vector<cvd::SharedFD> SubscribersFromCmdline() {
   // Validate the parameter
@@ -71,19 +77,15 @@ int main(int argc, char** argv) {
   new_action.sa_handler = SIG_IGN;
   sigaction(SIGPIPE, &new_action, &old_action);
 
-  auto config = vsoc::CuttlefishConfig::Get();
-  if (!config) {
-    LOG(ERROR) << "Unable to get config object";
-    return 1;
-  }
-
   cvd::SharedFD pipe;
-  if (FLAGS_log_pipe_fd < 0) {
-    auto log_name = config->kernel_log_pipe_name();
-    pipe = cvd::SharedFD::Open(log_name.c_str(), O_RDONLY);
-  } else {
+  if (FLAGS_log_pipe_fd > 0) {
     pipe = cvd::SharedFD::Dup(FLAGS_log_pipe_fd);
     close(FLAGS_log_pipe_fd);
+  } else if (FLAGS_kernel_log_pipe_name.size()) {
+    pipe = cvd::SharedFD::Open(FLAGS_kernel_log_pipe_name.c_str(), O_RDONLY);
+  } else {
+    LOG(FATAL) << "Neither -log_pipe_fd nor kernel_log_pipe_name was set";
+    return 1;
   }
 
   if (!pipe->IsOpen()) {
@@ -91,8 +93,8 @@ int main(int argc, char** argv) {
     return 2;
   }
 
-  monitor::KernelLogServer klog{pipe, config->PerInstancePath("kernel.log"),
-                                config->deprecated_boot_completed()};
+  monitor::KernelLogServer klog{pipe, FLAGS_kernel_log_path,
+                                FLAGS_deprecated_boot_completed};
 
   for (auto subscriber_fd: subscriber_fds) {
     if (subscriber_fd->IsOpen()) {

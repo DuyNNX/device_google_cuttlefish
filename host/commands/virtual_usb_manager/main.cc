@@ -22,33 +22,34 @@
 
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/fs/shared_select.h"
-#include "host/libs/config/cuttlefish_config.h"
 #include "host/commands/virtual_usb_manager/usbip/server.h"
 #include "host/commands/virtual_usb_manager/vadb/virtual_adb_server.h"
 
 DEFINE_int32(
     usb_v1_fd, -1,
     "A file descriptor pointing to the USB v1 open socket or -1 to create it");
+DEFINE_string(usb_v1_socket, "",
+             "A path to a unix socket to open for usb");
+DEFINE_string(usb_ip_socket, "",
+             "A path to a unix socket to open for usb-ip");
+DEFINE_int32(vhci_port, -1,
+             "USB Virtual Host Controller Interface port");
 
 int main(int argc, char** argv) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);
   google::ParseCommandLineFlags(&argc, &argv, true);
 
-  auto config = vsoc::CuttlefishConfig::Get();
-  if (!config) {
-    LOG(ERROR) << "Unable to get config object";
-    return 1;
-  }
-
   cvd::SharedFD usb_v1_server;
 
-  if (FLAGS_usb_v1_fd < 0) {
-    auto socket_name = config->usb_v1_socket_name();
-    LOG(INFO) << "Starting server at " << socket_name;
-    usb_v1_server = cvd::SharedFD::SocketLocalServer(socket_name.c_str(), false,
+  if (FLAGS_usb_v1_fd > 0) {
+    usb_v1_server = cvd::SharedFD::Dup(FLAGS_usb_v1_fd);
+  } else if (FLAGS_usb_v1_socket.size()) {
+    LOG(INFO) << "Starting server at " << FLAGS_usb_v1_socket;
+    usb_v1_server = cvd::SharedFD::SocketLocalServer(FLAGS_usb_v1_socket.c_str(), false,
                                                      SOCK_STREAM, 0666);
   } else {
-    usb_v1_server = cvd::SharedFD::Dup(FLAGS_usb_v1_fd);
+    LOG(FATAL) << "Neither -usb_v1_fd nor -usb_v1_socket was set";
+    return 1;
   }
 
   if (!usb_v1_server->IsOpen()) {
@@ -56,9 +57,9 @@ int main(int argc, char** argv) {
     return 2;
   }
 
-  vadb::VirtualADBServer adb_{usb_v1_server, config->vhci_port(),
-                              config->usb_ip_socket_name()};
-  vadb::usbip::Server usbip_{config->usb_ip_socket_name(), adb_.Pool()};
+  vadb::VirtualADBServer adb_{usb_v1_server, FLAGS_vhci_port,
+                              FLAGS_usb_ip_socket};
+  vadb::usbip::Server usbip_{FLAGS_usb_ip_socket, adb_.Pool()};
 
   CHECK(usbip_.Init()) << "Could not start USB/IP server";
 

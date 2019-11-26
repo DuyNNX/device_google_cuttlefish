@@ -184,6 +184,7 @@ std::vector<cvd::Command> CrosvmManager::StartCommands() {
   cvd::Command console_cmd(config_->console_forwarder_binary());
   console_cmd.AddParameter("--console_in_fd=", console_in_wr);
   console_cmd.AddParameter("--console_out_fd=", console_out_rd);
+  console_cmd.AddParameter("--console_path=", config_->console_path());
 
   // This needs to be the last parameter
   crosvm_cmd.AddParameter(config_->GetKernelImageToUse());

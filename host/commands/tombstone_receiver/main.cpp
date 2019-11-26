@@ -23,13 +23,13 @@
 #include <sstream>
 
 #include "common/libs/fs/shared_fd.h"
-#include "host/libs/config/cuttlefish_config.h"
 
 DEFINE_int32(
     server_fd, -1,
     "File descriptor to an already created vsock server. If negative a new "
     "server will be created at the port specified on the config file");
 DEFINE_string(tombstone_dir, "", "directory to write out tombstones in");
+DEFINE_int32(tombstone_receiver_port, -1, "vsock port to listen for tombstones on");
 
 static uint num_tombstones_in_last_second = 0;
 static std::string last_tombstone_name = "";
@@ -59,21 +59,22 @@ int main(int argc, char** argv) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);
   google::ParseCommandLineFlags(&argc, &argv, true);
 
-  auto config = vsoc::CuttlefishConfig::Get();
   cvd::SharedFD server_fd;
 
-  if (FLAGS_server_fd < 0) {
-    unsigned int port = config->tombstone_receiver_port();
-    server_fd = cvd::SharedFD::VsockServer(port, SOCK_STREAM);
-  } else {
+  if (FLAGS_server_fd > 0) {
     server_fd = cvd::SharedFD::Dup(FLAGS_server_fd);
     close(FLAGS_server_fd);
+  } else if (FLAGS_tombstone_receiver_port > 0) {
+    server_fd = cvd::SharedFD::VsockServer(FLAGS_tombstone_receiver_port, SOCK_STREAM);
+  } else {
+    LOG(FATAL) << "Received neither of -tombstone_dir and -tombstone_receiver_port";
+    return 1;
   }
 
   CHECK(server_fd->IsOpen()) << "Error creating/inheriting tombstone server: "
                              << server_fd->StrError();
   LOG(INFO) << "Host is starting server on port "
-            << config->tombstone_receiver_port();
+            << FLAGS_tombstone_receiver_port;
 
   // Server loop
   while (true) {

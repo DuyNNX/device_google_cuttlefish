@@ -24,26 +24,31 @@ DEFINE_int32(
     server_fd, -1,
     "File descriptor to an already created vsock server. If negative a new "
     "server will be created at the port specified on the config file");
+DEFINE_int32(
+    logcat_vsock_port, -1,
+    "Vsock port to host a server at to receive the logcat");
+DEFINE_string(
+    logcat_path, "",
+    "Path to save the logcat to");
 
 int main(int argc, char** argv) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);
   google::ParseCommandLineFlags(&argc, &argv, true);
 
-  auto config = vsoc::CuttlefishConfig::Get();
-
-  auto path = config->logcat_path();
   auto logcat_file =
-      cvd::SharedFD::Open(path.c_str(), O_CREAT | O_APPEND | O_WRONLY, 0666);
+      cvd::SharedFD::Open(FLAGS_logcat_path.c_str(), O_CREAT | O_APPEND | O_WRONLY, 0666);
   CHECK(logcat_file->IsOpen())
       << "Unable to open logcat file: " << logcat_file->StrError();
 
   cvd::SharedFD server_fd;
-  if (FLAGS_server_fd < 0) {
-    unsigned int port = config->logcat_vsock_port();
-    server_fd = cvd::SharedFD::VsockServer(port, SOCK_STREAM);
-  } else {
+  if (FLAGS_server_fd > 0) {
     server_fd = cvd::SharedFD::Dup(FLAGS_server_fd);
     close(FLAGS_server_fd);
+  } else if (FLAGS_logcat_vsock_port > 0) {
+    server_fd = cvd::SharedFD::VsockServer(FLAGS_logcat_vsock_port, SOCK_STREAM);
+  } else {
+    LOG(FATAL) << "Neither -server_fd nor -logcat_vsock_port was set";
+    return 1;
   }
 
   CHECK(server_fd->IsOpen()) << "Error creating or inheriting logcat server: "
