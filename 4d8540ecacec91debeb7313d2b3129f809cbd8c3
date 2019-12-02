@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab0f2537_0bfa69e1",
+        "filename": "shared/config/fstab",
+        "patchSetId": 9
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2019-12-02T22:22:48Z",
+      "side": 1,
+      "message": "Will this break the resize_up_to data_policy?\n\nhttps://android.googlesource.com/device/google/cuttlefish_common/+/master/host/commands/assemble_cvd/data_image.cc#27\n\nIt uses /sbin/resize2fs internally.",
+      "range": {
+        "startLine": 4,
+        "startChar": 34,
+        "endLine": 4,
+        "endChar": 38
+      },
+      "revId": "4d8540ecacec91debeb7313d2b3129f809cbd8c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
