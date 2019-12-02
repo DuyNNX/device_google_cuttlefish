@@ -22,6 +22,30 @@
       "revId": "4d8540ecacec91debeb7313d2b3129f809cbd8c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2307cecd_bf68a80d",
+        "filename": "shared/config/fstab",
+        "patchSetId": 9
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-12-02T23:32:39Z",
+      "side": 1,
+      "message": "I think this is resolved as part of aosp/1143581",
+      "parentUuid": "ab0f2537_0bfa69e1",
+      "range": {
+        "startLine": 4,
+        "startChar": 34,
+        "endLine": 4,
+        "endChar": 38
+      },
+      "revId": "4d8540ecacec91debeb7313d2b3129f809cbd8c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
