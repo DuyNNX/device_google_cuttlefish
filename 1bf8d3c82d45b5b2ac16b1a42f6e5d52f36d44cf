@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "515acc80_84db7cfb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2019-12-09T23:37:05Z",
+      "side": 1,
+      "message": "The change contents preserve the cf_common TEST_MAPPING and OWNERS which seems like the right thing to do. Update the CL description?",
+      "range": {
+        "startLine": 10,
+        "startChar": 3,
+        "endLine": 10,
+        "endChar": 44
+      },
+      "revId": "1bf8d3c82d45b5b2ac16b1a42f6e5d52f36d44cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34fe065d_9c82cb52",
+        "filename": "Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2019-12-09T23:37:05Z",
+      "side": 1,
+      "message": "nit: don\u0027t need two of these?",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 33
+      },
+      "revId": "1bf8d3c82d45b5b2ac16b1a42f6e5d52f36d44cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
