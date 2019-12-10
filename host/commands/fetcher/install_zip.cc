@@ -42,6 +42,9 @@ std::vector<std::string> ExtractImages(const std::string& archive_file,
   bool extraction_success = true;
   std::vector<std::string> files =
       images.size() > 0 ? images : archive.Contents();
+  for (auto it = files.begin(); it != files.end();) {
+    it = *it == "" ? files.erase(it) : ++it;
+  }
   for (const auto& file : files) {
     if (file.find(".img") == std::string::npos) {
       continue;
