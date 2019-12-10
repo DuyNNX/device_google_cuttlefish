@@ -25,4 +25,5 @@ subdirs = [
     "console_forwarder",
     "run_cvd",
     "assemble_cvd",
+    "cvd_capabilities",
 ]
