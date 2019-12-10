@@ -48,6 +48,7 @@ cvd_host_executables := \
     assemble_cvd \
     run_cvd \
     cvd_status \
+    cvd_capabilities \
 
 cvd_host_tests := \
     cuttlefish_thread_test \
