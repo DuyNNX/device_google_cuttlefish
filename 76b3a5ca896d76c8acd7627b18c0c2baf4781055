@@ -22,6 +22,30 @@
       "revId": "76b3a5ca896d76c8acd7627b18c0c2baf4781055",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e45a60a9_6048a8f1",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2019-12-11T22:42:54Z",
+      "side": 1,
+      "message": "Done.\n\nGood catch, I got paranoid after jemoreira@ pointed out that LOG(FATAL) isn\u0027t guaranteed to exit, but the standard does guarantee that this function exits.",
+      "parentUuid": "055777b5_ed51798d",
+      "range": {
+        "startLine": 144,
+        "startChar": 4,
+        "endLine": 144,
+        "endChar": 14
+      },
+      "revId": "76b3a5ca896d76c8acd7627b18c0c2baf4781055",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
