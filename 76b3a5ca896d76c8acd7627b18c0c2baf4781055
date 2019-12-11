@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "055777b5_ed51798d",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2019-12-11T22:37:59Z",
+      "side": 1,
+      "message": "optional: Can we drop this since it is after the std::exit?",
+      "range": {
+        "startLine": 144,
+        "startChar": 4,
+        "endLine": 144,
+        "endChar": 14
+      },
+      "revId": "76b3a5ca896d76c8acd7627b18c0c2baf4781055",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
