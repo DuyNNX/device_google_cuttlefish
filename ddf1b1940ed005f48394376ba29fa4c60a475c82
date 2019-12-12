@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "381d737a_e59a59d4",
+        "filename": "common/libs/fs/shared_fd.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2019-12-12T21:35:57Z",
+      "side": 1,
+      "message": "arm?",
+      "range": {
+        "startLine": 66,
+        "startChar": 22,
+        "endLine": 66,
+        "endChar": 25
+      },
+      "revId": "ddf1b1940ed005f48394376ba29fa4c60a475c82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f48af44b_080e5bf4",
+        "filename": "common/libs/fs/shared_fd.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2019-12-12T21:35:57Z",
+      "side": 1,
+      "message": "it would be nice to have a brief comment explaining why all this sorcery is needed.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 6
+      },
+      "revId": "ddf1b1940ed005f48394376ba29fa4c60a475c82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
