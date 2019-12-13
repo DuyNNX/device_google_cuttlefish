@@ -68,6 +68,7 @@ int InstanceFromEnvironment() {
 }
 
 const char* kInstances = "instances";
+const char* kAssemblyDir = "assembly_dir";
 const char* kSerialNumber = "serial_number";
 const char* kInstanceDir = "instance_dir";
 const char* kVmManager = "vm_manager";
@@ -158,6 +159,14 @@ std::string DefaultEnvironmentPath(const char* environment_key,
                                    const char* default_value,
                                    const char* subpath) {
   return cvd::StringFromEnv(environment_key, default_value) + "/" + subpath;
+}
+
+std::string CuttlefishConfig::assembly_dir() const {
+  return (*dictionary_)[kAssemblyDir].asString();
+}
+void CuttlefishConfig::set_assembly_dir(
+    const std::string& assembly_dir) {
+  (*dictionary_)[kAssemblyDir] = assembly_dir;
 }
 
 std::string CuttlefishConfig::InstanceSpecific::instance_dir() const {
