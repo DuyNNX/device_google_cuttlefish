@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "353a3e2b_4a6dd85d",
+        "filename": "shared/config/init.common.rc",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1157738
+      },
+      "writtenOn": "2019-12-13T20:25:29Z",
+      "side": 0,
+      "message": "Could you try adding the following and trying the test again?:\n\necho 950000 \u003e /dev/cpuctl/foreground/cpu.rt_runtime_us\necho 950000 \u003e /dev/cpuctl/background/cpu.rt_runtime_us\necho 950000 \u003e /dev/cpuctl/top-app/cpu.rt_runtime_us\necho 950000 \u003e /dev/cpuctl/rt/cpu.rt_runtime_us",
+      "revId": "5a5b452b02927842bcada1313b3d7176d98526a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
