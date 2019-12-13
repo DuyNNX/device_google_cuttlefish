@@ -75,7 +75,8 @@ std::vector<cvd::SharedFD> LaunchKernelLogMonitor(
     const vsoc::CuttlefishConfig& config,
     cvd::ProcessMonitor* process_monitor,
     unsigned int number_of_event_pipes) {
-  auto log_name = config.kernel_log_pipe_name();
+  auto instance = config.ForDefaultInstance();
+  auto log_name = instance.kernel_log_pipe_name();
   if (mkfifo(log_name.c_str(), 0600) != 0) {
     LOG(ERROR) << "Unable to create named pipe at " << log_name << ": "
                << strerror(errno);
@@ -154,8 +155,9 @@ TombstoneReceiverPorts LaunchTombstoneReceiverIfEnabled(
   if (!config.enable_tombstone_receiver()) {
     return {};
   }
+  auto instance = config.ForDefaultInstance();
 
-  std::string tombstoneDir = config.PerInstancePath("tombstones");
+  std::string tombstoneDir = instance.PerInstancePath("tombstones");
   if (!cvd::DirectoryExists(tombstoneDir.c_str())) {
     LOG(INFO) << "Setting up " << tombstoneDir;
     if (mkdir(tombstoneDir.c_str(), S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH) <
@@ -214,7 +216,7 @@ VncServerLaunchResult LaunchVNCServerIfEnabled(
   // on sockets and send input events to whoever connects to it (the VMM).
   cvd::SharedFD touch_server;
   if (config.vm_manager() == vm_manager::CrosvmManager::name()) {
-    touch_server = CreateUnixVncInputServer(config.touch_socket_path());
+    touch_server = CreateUnixVncInputServer(instance.touch_socket_path());
   } else {
     touch_server = cvd::SharedFD::VsockServer(SOCK_STREAM);
     server_ret.touch_server_vsock_port = touch_server->VsockServerPort();
@@ -227,7 +229,7 @@ VncServerLaunchResult LaunchVNCServerIfEnabled(
 
   cvd::SharedFD keyboard_server;
   if (config.vm_manager() == vm_manager::CrosvmManager::name()) {
-    keyboard_server = CreateUnixVncInputServer(config.keyboard_socket_path());
+    keyboard_server = CreateUnixVncInputServer(instance.keyboard_socket_path());
   } else {
     keyboard_server = cvd::SharedFD::VsockServer(SOCK_STREAM);
     server_ret.keyboard_server_vsock_port = keyboard_server->VsockServerPort();
@@ -244,7 +246,7 @@ VncServerLaunchResult LaunchVNCServerIfEnabled(
   // instead
   cvd::SharedFD frames_server;
   if (config.gpu_mode() == vsoc::kGpuModeDrmVirgl) {
-    frames_server = CreateUnixVncInputServer(config.frames_socket_path());
+    frames_server = CreateUnixVncInputServer(instance.frames_socket_path());
   } else {
     frames_server = cvd::SharedFD::VsockServer(SOCK_STREAM);
     server_ret.frames_server_vsock_port = frames_server->VsockServerPort();
