@@ -61,8 +61,6 @@ class CuttlefishConfig {
   std::string PerInstancePath(const char* file_name) const;
   std::string PerInstanceInternalPath(const char* file_name) const;
 
-  std::string instance_name() const;
-
   std::string instance_dir() const;
   void set_instance_dir(const std::string& instance_dir);
 
@@ -79,9 +77,6 @@ class CuttlefishConfig {
 
   std::string x_display() const;
   void set_x_display(const std::string& address);
-
-  std::string serial_number() const;
-  void set_serial_number(const std::string& serial_number);
 
   int cpus() const;
   void set_cpus(int cpus);
@@ -165,37 +160,11 @@ class CuttlefishConfig {
 
   std::string launcher_monitor_socket_path() const;
 
-  std::string mobile_bridge_name() const;
-  void set_mobile_bridge_name(const std::string& mobile_bridge_name);
-
-  std::string mobile_tap_name() const;
-  void set_mobile_tap_name(const std::string& mobile_tap_name);
-
-  std::string wifi_tap_name() const;
-  void set_wifi_tap_name(const std::string& wifi_tap_name);
-
-  void set_vsock_guest_cid(int vsock_guest_cid);
-  int vsock_guest_cid() const;
-
-  std::string uuid() const;
-  void set_uuid(const std::string& uuid);
-
   void set_cuttlefish_env_path(const std::string& path);
   std::string cuttlefish_env_path() const;
 
   void set_adb_mode(const std::set<std::string>& modes);
   std::set<AdbMode> adb_mode() const;
-
-  void set_host_port(int host_port);
-  int host_port() const;
-
-  void set_adb_ip_and_port(const std::string& ip_port);
-  std::string adb_ip_and_port() const;
-
-  std::string adb_device_name() const;
-
-  void set_device_title(const std::string& title);
-  std::string device_title() const;
 
   void set_setupwizard_mode(const std::string& title);
   std::string setupwizard_mode() const;
@@ -215,9 +184,6 @@ class CuttlefishConfig {
 
   void set_enable_vnc_server(bool enable_vnc_server);
   bool enable_vnc_server() const;
-
-  void set_vnc_server_port(int vnc_server_port);
-  int vnc_server_port() const;
 
   void set_vnc_server_binary(const std::string& vnc_server_binary);
   std::string vnc_server_binary() const;
@@ -281,6 +247,59 @@ class CuttlefishConfig {
 
   void set_extra_kernel_cmdline(std::string extra_cmdline);
   std::vector<std::string> extra_kernel_cmdline() const;
+
+  class InstanceSpecific;
+
+  InstanceSpecific ForInstance(int instance_num);
+  const InstanceSpecific ForInstance(int instance_num) const;
+
+  // A view into an existing CuttlefishConfig object for a particular instance.
+  class InstanceSpecific {
+    Json::Value* dictionary_;
+    friend InstanceSpecific CuttlefishConfig::ForInstance(int instance_num);
+    friend const InstanceSpecific CuttlefishConfig::ForInstance(
+        int instance_num) const;
+
+    InstanceSpecific(Json::Value* dictionary) : dictionary_(dictionary) {}
+    InstanceSpecific(const InstanceSpecific&) = delete;
+    InstanceSpecific(InstanceSpecific&&) = delete;
+    InstanceSpecific& operator=(const InstanceSpecific&) = delete;
+    InstanceSpecific& operator=(InstanceSpecific&&) = delete;
+  public:
+    std::string serial_number() const;
+    void set_serial_number(const std::string& serial_number);
+
+    void set_vnc_server_port(int vnc_server_port);
+    int vnc_server_port() const;
+
+    void set_host_port(int host_port);
+    int host_port() const;
+
+    void set_adb_ip_and_port(const std::string& ip_port);
+    std::string adb_ip_and_port() const;
+
+    std::string adb_device_name() const;
+
+    void set_device_title(const std::string& title);
+    std::string device_title() const;
+
+    std::string mobile_bridge_name() const;
+    void set_mobile_bridge_name(const std::string& mobile_bridge_name);
+
+    std::string mobile_tap_name() const;
+    void set_mobile_tap_name(const std::string& mobile_tap_name);
+
+    std::string wifi_tap_name() const;
+    void set_wifi_tap_name(const std::string& wifi_tap_name);
+
+    void set_vsock_guest_cid(int vsock_guest_cid);
+    int vsock_guest_cid() const;
+
+    std::string uuid() const;
+    void set_uuid(const std::string& uuid);
+
+    std::string instance_name() const;
+  };
 
  private:
   std::unique_ptr<Json::Value> dictionary_;

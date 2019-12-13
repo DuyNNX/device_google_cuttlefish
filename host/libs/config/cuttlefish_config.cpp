@@ -67,6 +67,7 @@ int InstanceFromEnvironment() {
   return instance;
 }
 
+const char* kInstances = "instances";
 const char* kSerialNumber = "serial_number";
 const char* kInstanceDir = "instance_dir";
 const char* kVmManager = "vm_manager";
@@ -199,10 +200,11 @@ void CuttlefishConfig::set_x_display(const std::string& address) {
   (*dictionary_)[kXDisplay] = address;
 }
 
-std::string CuttlefishConfig::serial_number() const {
+std::string CuttlefishConfig::InstanceSpecific::serial_number() const {
   return (*dictionary_)[kSerialNumber].asString();
 }
-void CuttlefishConfig::set_serial_number(const std::string& serial_number) {
+void CuttlefishConfig::InstanceSpecific::set_serial_number(
+    const std::string& serial_number) {
   (*dictionary_)[kSerialNumber] = serial_number;
 }
 
@@ -359,40 +361,43 @@ std::string CuttlefishConfig::launcher_log_path() const {
   return cvd::AbsolutePath(PerInstancePath("launcher.log"));
 }
 
-std::string CuttlefishConfig::mobile_bridge_name() const {
+std::string CuttlefishConfig::InstanceSpecific::mobile_bridge_name() const {
   return (*dictionary_)[kMobileBridgeName].asString();
 }
-void CuttlefishConfig::set_mobile_bridge_name(
+void CuttlefishConfig::InstanceSpecific::set_mobile_bridge_name(
     const std::string& mobile_bridge_name) {
   (*dictionary_)[kMobileBridgeName] = mobile_bridge_name;
 }
 
-std::string CuttlefishConfig::mobile_tap_name() const {
+std::string CuttlefishConfig::InstanceSpecific::mobile_tap_name() const {
   return (*dictionary_)[kMobileTapName].asString();
 }
-void CuttlefishConfig::set_mobile_tap_name(const std::string& mobile_tap_name) {
+void CuttlefishConfig::InstanceSpecific::set_mobile_tap_name(
+    const std::string& mobile_tap_name) {
   (*dictionary_)[kMobileTapName] = mobile_tap_name;
 }
 
-std::string CuttlefishConfig::wifi_tap_name() const {
+std::string CuttlefishConfig::InstanceSpecific::wifi_tap_name() const {
   return (*dictionary_)[kWifiTapName].asString();
 }
-void CuttlefishConfig::set_wifi_tap_name(const std::string& wifi_tap_name) {
+void CuttlefishConfig::InstanceSpecific::set_wifi_tap_name(
+    const std::string& wifi_tap_name) {
   (*dictionary_)[kWifiTapName] = wifi_tap_name;
 }
 
-int CuttlefishConfig::vsock_guest_cid() const {
+int CuttlefishConfig::InstanceSpecific::vsock_guest_cid() const {
   return (*dictionary_)[kVsockGuestCid].asInt();
 }
 
-void CuttlefishConfig::set_vsock_guest_cid(int vsock_guest_cid) {
+void CuttlefishConfig::InstanceSpecific::set_vsock_guest_cid(
+    int vsock_guest_cid) {
   (*dictionary_)[kVsockGuestCid] = vsock_guest_cid;
 }
 
-std::string CuttlefishConfig::uuid() const {
+std::string CuttlefishConfig::InstanceSpecific::uuid() const {
   return (*dictionary_)[kUuid].asString();
 }
-void CuttlefishConfig::set_uuid(const std::string& uuid) {
+void CuttlefishConfig::InstanceSpecific::set_uuid(const std::string& uuid) {
   (*dictionary_)[kUuid] = uuid;
 }
 
@@ -432,39 +437,37 @@ void CuttlefishConfig::set_adb_mode(const std::set<std::string>& mode) {
   (*dictionary_)[kAdbMode] = mode_json_obj;
 }
 
-int CuttlefishConfig::host_port() const {
+int CuttlefishConfig::InstanceSpecific::host_port() const {
   return (*dictionary_)[kHostPort].asInt();
 }
 
-void CuttlefishConfig::set_host_port(int host_port) {
+void CuttlefishConfig::InstanceSpecific::set_host_port(int host_port) {
   (*dictionary_)[kHostPort] = host_port;
 }
 
-std::string CuttlefishConfig::adb_ip_and_port() const {
+std::string CuttlefishConfig::InstanceSpecific::adb_ip_and_port() const {
   return (*dictionary_)[kAdbIPAndPort].asString();
 }
 
-void CuttlefishConfig::set_adb_ip_and_port(const std::string& ip_port) {
+void CuttlefishConfig::InstanceSpecific::set_adb_ip_and_port(
+    const std::string& ip_port) {
   (*dictionary_)[kAdbIPAndPort] = ip_port;
 }
 
-std::string CuttlefishConfig::adb_device_name() const {
-  // TODO(schuffelen): Deal with duplication between here and launch.cc
-  bool vsockTunnel = adb_mode().count(AdbMode::VsockTunnel) > 0;
-  bool vsockHalfProxy = adb_mode().count(AdbMode::VsockHalfTunnel) > 0;
-  bool nativeVsock = adb_mode().count(AdbMode::NativeVsock) > 0;
-  if (vsockTunnel || vsockHalfProxy || nativeVsock) {
+std::string CuttlefishConfig::InstanceSpecific::adb_device_name() const {
+  if (adb_ip_and_port() != "") {
     return adb_ip_and_port();
   }
   LOG(ERROR) << "no adb_mode found, returning bad device name";
   return "NO_ADB_MODE_SET_NO_VALID_DEVICE_NAME";
 }
 
-std::string CuttlefishConfig::device_title() const {
+std::string CuttlefishConfig::InstanceSpecific::device_title() const {
   return (*dictionary_)[kDeviceTitle].asString();
 }
 
-void CuttlefishConfig::set_device_title(const std::string& title) {
+void CuttlefishConfig::InstanceSpecific::set_device_title(
+    const std::string& title) {
   (*dictionary_)[kDeviceTitle] = title;
 }
 
@@ -527,11 +530,11 @@ void CuttlefishConfig::set_vnc_server_binary(
   (*dictionary_)[kVncServerBinary] = vnc_server_binary;
 }
 
-int CuttlefishConfig::vnc_server_port() const {
+int CuttlefishConfig::InstanceSpecific::vnc_server_port() const {
   return (*dictionary_)[kVncServerPort].asInt();
 }
 
-void CuttlefishConfig::set_vnc_server_port(int vnc_server_port) {
+void CuttlefishConfig::InstanceSpecific::set_vnc_server_port(int vnc_server_port) {
   (*dictionary_)[kVncServerPort] = vnc_server_port;
 }
 
@@ -790,8 +793,20 @@ std::string CuttlefishConfig::PerInstanceInternalPath(
   return PerInstancePath(relative_path.c_str());
 }
 
-std::string CuttlefishConfig::instance_name() const {
+std::string CuttlefishConfig::InstanceSpecific::instance_name() const {
   return GetPerInstanceDefault("cvd-");
+}
+
+CuttlefishConfig::InstanceSpecific CuttlefishConfig::ForInstance(
+    int instance_num) {
+  std::string id = std::to_string(instance_num);
+  return InstanceSpecific(&(*dictionary_)[kInstances][id]);
+}
+
+const CuttlefishConfig::InstanceSpecific CuttlefishConfig::ForInstance(
+    int instance_num) const {
+  std::string id = std::to_string(instance_num);
+  return InstanceSpecific(&(*dictionary_)[kInstances][id]);
 }
 
 int GetInstance() {
