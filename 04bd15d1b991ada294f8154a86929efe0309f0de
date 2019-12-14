@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9bdb3d58_3e0de516",
+        "filename": "common/libs/device_config/host_device_config.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2019-12-14T01:41:12Z",
+      "side": 1,
+      "message": "looks like this function will mostly be called like this, so it might make sense to have a shortcut like config.ForCurrentInstance()",
+      "range": {
+        "startLine": 141,
+        "startChar": 24,
+        "endLine": 141,
+        "endChar": 57
+      },
+      "revId": "04bd15d1b991ada294f8154a86929efe0309f0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd9ec9a3_c0343fcd",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2019-12-14T01:41:12Z",
+      "side": 1,
+      "message": "Is this safe? It\u0027s taking the address of an object inside a dictionary, what happens if more stuff is added to the dictionary and it needs to reallocate?",
+      "range": {
+        "startLine": 809,
+        "startChar": 27,
+        "endLine": 809,
+        "endChar": 57
+      },
+      "revId": "04bd15d1b991ada294f8154a86929efe0309f0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
