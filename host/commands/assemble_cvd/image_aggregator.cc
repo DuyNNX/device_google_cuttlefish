@@ -107,7 +107,11 @@ CompositeDisk MakeCompositeDiskSpec(const Json::Value& bpt_file,
       }
     }
     component->set_offset(bpt_partition["offset"].asUInt64());
-    component->set_read_write_capability(ReadWriteCapability::READ_WRITE);
+    if (bpt_partition["label"] == "userdata") {
+      component->set_read_write_capability(ReadWriteCapability::READ_WRITE);
+    } else {
+      component->set_read_write_capability(ReadWriteCapability::READ_ONLY);
+    }
     previous_end = bpt_partition["offset"].asUInt64() + bpt_partition["size"].asUInt64();
   }
   size_t footer_start = bpt_file["settings"]["disk_size"].asUInt64() - GPT_FOOTER_SIZE;
