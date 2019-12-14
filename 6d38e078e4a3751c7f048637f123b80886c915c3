@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "924a7966_d0e086dc",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2019-12-14T01:45:08Z",
+      "side": 1,
+      "message": "this looks the same as the one below, why is the default set in these functions instead of in the flag declaration.",
+      "range": {
+        "startLine": 371,
+        "startChar": 2,
+        "endLine": 375,
+        "endChar": 75
+      },
+      "revId": "6d38e078e4a3751c7f048637f123b80886c915c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
