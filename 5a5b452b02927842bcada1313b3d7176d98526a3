@@ -16,6 +16,24 @@
       "revId": "5a5b452b02927842bcada1313b3d7176d98526a3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a6992a4_103b62a7",
+        "filename": "shared/config/init.common.rc",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2019-12-14T01:16:46Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "353a3e2b_4a6dd85d",
+      "revId": "5a5b452b02927842bcada1313b3d7176d98526a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
