@@ -107,6 +107,10 @@ class ConsoleForwarder {
 
   [[noreturn]] void ReadLoop() {
     cvd::SharedFD client_fd;
+
+    auto epoll = cvd::SharedEpoll::Create();
+
+
     while (true) {
       cvd::SharedFDSet read_set;
       if (client_fd->IsOpen()) {

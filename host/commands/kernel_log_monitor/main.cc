@@ -24,8 +24,8 @@
 #include <gflags/gflags.h>
 #include <glog/logging.h>
 
+#include <common/libs/fs/shared_epoll.h>
 #include <common/libs/fs/shared_fd.h>
-#include <common/libs/fs/shared_select.h>
 #include <host/libs/config/cuttlefish_config.h>
 #include "host/commands/kernel_log_monitor/kernel_log_server.h"
 
@@ -114,16 +114,9 @@ int main(int argc, char** argv) {
     }
   }
 
-  for (;;) {
-    cvd::SharedFDSet fd_read;
-    fd_read.Zero();
-
-    klog.BeforeSelect(&fd_read);
-
-    int ret = cvd::Select(&fd_read, nullptr, nullptr, nullptr);
-    if (ret <= 0) continue;
-
-    klog.AfterSelect(fd_read);
+  std::unique_ptr<cvd::SharedEpoll> epoll = cvd::SharedEpoll::Create();
+  epoll->RegisterForRead(pipe, [&klog](int) { klog.HandleIncomingMessage(); });
+  while (epoll->Wait()) {
   }
 
   return 0;

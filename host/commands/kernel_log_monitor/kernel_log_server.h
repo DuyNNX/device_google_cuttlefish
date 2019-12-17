@@ -52,19 +52,11 @@ class KernelLogServer {
 
   ~KernelLogServer() = default;
 
-  // BeforeSelect is Called right before Select() to populate interesting
-  // SharedFDs.
-  void BeforeSelect(cvd::SharedFDSet* fd_read) const;
-
-  // AfterSelect is Called right after Select() to detect and respond to changes
-  // on affected SharedFDs.
-  void AfterSelect(const cvd::SharedFDSet& fd_read);
-
   void SubscribeToBootEvents(BootEventCallback callback);
- private:
   // Respond to message from remote client.
   // Returns false, if client disconnected.
   bool HandleIncomingMessage();
+ private:
 
   cvd::SharedFD pipe_fd_;
   cvd::SharedFD log_fd_;

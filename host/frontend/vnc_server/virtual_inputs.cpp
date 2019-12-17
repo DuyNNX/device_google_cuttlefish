@@ -25,7 +25,7 @@
 #include <thread>
 #include "keysyms.h"
 
-#include <common/libs/fs/shared_select.h>
+#include <common/libs/fs/shared_epoll.h>
 #include <host/libs/config/cuttlefish_config.h>
 
 using cvd::vnc::VirtualInputs;
@@ -321,22 +321,17 @@ class SocketVirtualInputs : public VirtualInputs {
     FLAGS_keyboard_fd = -1;
     LOG(INFO) << "Input socket host accepting connections...";
 
-    while (1) {
-      cvd::SharedFDSet read_set;
-      read_set.Set(touch_server);
-      read_set.Set(keyboard_server);
-      cvd::Select(&read_set, nullptr, nullptr, nullptr);
-      {
-        std::lock_guard<std::mutex> lock(socket_mutex_);
-        if (read_set.IsSet(touch_server)) {
-          touch_socket_ = cvd::SharedFD::Accept(*touch_server);
-          LOG(INFO) << "connected to touch";
-        }
-        if (read_set.IsSet(keyboard_server)) {
-          keyboard_socket_ = cvd::SharedFD::Accept(*keyboard_server);
-          LOG(INFO) << "connected to keyboard";
-        }
-      }
+    auto epoll = cvd::SharedEpoll::Create();
+    epoll->RegisterForRead(touch_server, [this, &touch_server](int) {
+      touch_socket_ = cvd::SharedFD::Accept(*touch_server);
+      LOG(INFO) << "connected to touch";
+    });
+    epoll->RegisterForRead(keyboard_server, [this, &keyboard_server](int) {
+      keyboard_socket_ = cvd::SharedFD::Accept(*keyboard_server);
+      LOG(INFO) << "connected to keyboard";
+    });
+
+    while (epoll->Wait()) {
     }
   }
   cvd::SharedFD touch_socket_;

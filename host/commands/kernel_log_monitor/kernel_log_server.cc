@@ -73,16 +73,6 @@ KernelLogServer::KernelLogServer(cvd::SharedFD pipe_fd,
       log_fd_(cvd::SharedFD::Open(log_name.c_str(), O_CREAT | O_RDWR, 0666)),
       deprecated_boot_completed_(deprecated_boot_completed) {}
 
-void KernelLogServer::BeforeSelect(cvd::SharedFDSet* fd_read) const {
-  fd_read->Set(pipe_fd_);
-}
-
-void KernelLogServer::AfterSelect(const cvd::SharedFDSet& fd_read) {
-  if (fd_read.IsSet(pipe_fd_)) {
-    HandleIncomingMessage();
-  }
-}
-
 void KernelLogServer::SubscribeToBootEvents(
     monitor::BootEventCallback callback) {
   subscribers_.push_back(callback);
