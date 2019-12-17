@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21bf71c2_65d6399b",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2019-12-17T00:31:29Z",
+      "side": 1,
+      "message": "remove this TODO?",
+      "range": {
+        "startLine": 259,
+        "startChar": 4,
+        "endLine": 259,
+        "endChar": 56
+      },
+      "revId": "efd38104f08a48254844a178dd73f0eef7297127",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5245e01_43e1f26b",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2019-12-17T00:31:29Z",
+      "side": 1,
+      "message": "remove this TODO?",
+      "range": {
+        "startLine": 264,
+        "startChar": 2,
+        "endLine": 264,
+        "endChar": 54
+      },
+      "revId": "efd38104f08a48254844a178dd73f0eef7297127",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
