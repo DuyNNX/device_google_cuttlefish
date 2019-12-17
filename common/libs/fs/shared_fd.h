@@ -202,6 +202,7 @@ class SharedFD {
 class FileInstance {
   // Give SharedFD access to the aliasing constructor.
   friend class SharedFD;
+  friend class SharedEpoll;
 
  public:
   virtual ~FileInstance() { Close(); }
