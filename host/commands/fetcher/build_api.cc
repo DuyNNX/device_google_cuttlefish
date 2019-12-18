@@ -52,6 +52,10 @@ Artifact::Artifact(const Json::Value& json_artifact) {
   crc32 = json_artifact["crc32"].asUInt();
 }
 
+bool DeviceBuild::IsPath() const {
+  return cvd::DirectoryExists(id);
+}
+
 std::ostream& operator<<(std::ostream& out, const DeviceBuild& build) {
   return out << "(id=\"" << build.id << "\", target=\"" << build.target << "\")";
 }
@@ -86,6 +90,9 @@ std::string BuildApi::LatestBuildId(const std::string& branch,
 }
 
 std::string BuildApi::BuildStatus(const DeviceBuild& build) {
+  if (build.IsPath()) {
+    return "complete";
+  }
   std::string url = BUILD_API + "/builds/" + build.id + "/" + build.target;
   auto response_json = curl.DownloadToJson(url, Headers());
   CHECK(!response_json.isMember("error")) << "Error fetching the status of "
@@ -95,6 +102,12 @@ std::string BuildApi::BuildStatus(const DeviceBuild& build) {
 }
 
 std::vector<Artifact> BuildApi::Artifacts(const DeviceBuild& build) {
+  if (build.IsPath()) {
+    auto dir = opendir(build.id);
+    if (!dir) {
+      LOG(ERROR) << "Could not get directory stream for directory";
+    }
+  }
   std::string url = BUILD_API + "/builds/" + build.id + "/" + build.target
       + "/attempts/latest/artifacts?maxResults=1000";
   auto artifacts_json = curl.DownloadToJson(url, Headers());
@@ -111,6 +124,16 @@ std::vector<Artifact> BuildApi::Artifacts(const DeviceBuild& build) {
 bool BuildApi::ArtifactToFile(const DeviceBuild& build,
                               const std::string& artifact,
                               const std::string& path) {
+  if (build.IsPath()) {
+    auto source = build.id + "/" + artifact;
+    if (symlink(source, path)) {
+      int error_num = errno;
+      LOG(ERRROR) << "Could not create symlink from " << source << " to "
+                  << destination << ": " << strerror(error_num);
+      return false;
+    }
+    return true;
+  }
   std::string url = BUILD_API + "/builds/" + build.id + "/" + build.target
       + "/attempts/latest/artifacts/" + artifact + "?alt=media";
   return curl.DownloadToFile(url, path, Headers());
@@ -119,16 +142,14 @@ bool BuildApi::ArtifactToFile(const DeviceBuild& build,
 DeviceBuild ArgumentToBuild(BuildApi* build_api, const std::string& arg,
                             const std::string& default_build_target,
                             const std::chrono::seconds& retry_period) {
-  size_t slash_pos = arg.find('/');
-  if (slash_pos != std::string::npos
-        && arg.find('/', slash_pos + 1) != std::string::npos) {
-    LOG(FATAL) << "Build argument cannot have more than one '/' slash. Was at "
-        << slash_pos << " and " << arg.find('/', slash_pos + 1);
-  }
+  size_t slash_pos = arg.rfind('/');
   std::string build_target = slash_pos == std::string::npos
       ? default_build_target : arg.substr(slash_pos + 1);
   std::string branch_or_id = slash_pos == std::string::npos
       ? arg: arg.substr(0, slash_pos);
+  if (slash_pos != std::string::npos && cvd::DirectoryExists(branch_or_id)) {
+    return DeviceBuild(branch_or_id, build_target);
+  }
   std::string branch_latest_build_id =
       build_api->LatestBuildId(branch_or_id, build_target);
   std::string build_id = branch_or_id;

@@ -54,6 +54,8 @@ struct DeviceBuild {
 
   std::string id;
   std::string target;
+
+  bool IsPath() const;
 };
 
 std::ostream& operator<<(std::ostream&, const DeviceBuild&);
