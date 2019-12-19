@@ -45,6 +45,30 @@
       "revId": "00db4b48711124b5862ccaaf49ce0dea08d378e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5efbd454_5c25558b",
+        "filename": "guest/hals/ril/libril/ril_service.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1032,
+      "author": {
+        "id": 1588212
+      },
+      "writtenOn": "2019-12-19T12:18:49Z",
+      "side": 1,
+      "message": "\"controlPin\" would be appropriate? similar to the IRadio.hal",
+      "parentUuid": "f587358c_89ff4d73",
+      "range": {
+        "startLine": 1032,
+        "startChar": 74,
+        "endLine": 1032,
+        "endChar": 80
+      },
+      "revId": "00db4b48711124b5862ccaaf49ce0dea08d378e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
