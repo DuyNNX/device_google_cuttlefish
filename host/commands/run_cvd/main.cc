@@ -342,19 +342,19 @@ std::vector<std::string> KernelCommandLineFromConfig(const vsoc::CuttlefishConfi
 
   return kernel_cmdline;
 }
-std::vector<std::string> KernelCommandLineFromVnc(const VncServerPorts& vnc_ports) {
+std::vector<std::string> KernelCommandLineFromVnc(const VncServerLaunchResult& vnc_launch) {
   std::vector<std::string> kernel_args;
-  if (vnc_ports.frames_server_vsock_port) {
+  if (vnc_launch.frames_server_vsock_port) {
     kernel_args.push_back(concat("androidboot.vsock_frames_port=",
-                                 *vnc_ports.frames_server_vsock_port));
+                                 *vnc_launch.frames_server_vsock_port));
   }
-  if (vnc_ports.touch_server_vsock_port) {
+  if (vnc_launch.touch_server_vsock_port) {
     kernel_args.push_back(concat("androidboot.vsock_touch_port=",
-                                 *vnc_ports.touch_server_vsock_port));
+                                 *vnc_launch.touch_server_vsock_port));
   }
-  if (vnc_ports.keyboard_server_vsock_port) {
+  if (vnc_launch.keyboard_server_vsock_port) {
     kernel_args.push_back(concat("androidboot.vsock_keyboard_port=",
-                                 *vnc_ports.keyboard_server_vsock_port));
+                                 *vnc_launch.keyboard_server_vsock_port));
   }
   return kernel_args;
 }
@@ -504,7 +504,7 @@ int main(int argc, char** argv) {
   kernel_args.insert(kernel_args.end(), vnc_kernel_args.begin(), vnc_kernel_args.end());
 
   // Start the guest VM
-  vm_manager->WithFrontend(vnc_kernel_args.size() > 0);
+  vm_manager->WithFrontend(vnc_server_config.launched);
   vm_manager->WithKernelCommandLine(android::base::Join(kernel_args, " "));
   auto vmm_commands = vm_manager->StartCommands();
   for (auto& vmm_cmd: vmm_commands) {
