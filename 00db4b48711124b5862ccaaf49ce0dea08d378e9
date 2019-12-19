@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3f7c66dc_f5f7ca8c",
+        "filename": "guest/hals/ril/libril/ril.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 6745,
+      "author": {
+        "id": 1588212
+      },
+      "writtenOn": "2019-12-19T12:37:43Z",
+      "side": 1,
+      "message": "sure, i ll remove this in the next patch",
+      "parentUuid": "a53161da_cb584b18",
+      "range": {
+        "startLine": 6745,
+        "startChar": 4,
+        "endLine": 6745,
+        "endChar": 10
+      },
+      "revId": "00db4b48711124b5862ccaaf49ce0dea08d378e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f587358c_89ff4d73",
         "filename": "guest/hals/ril/libril/ril_service.cpp",
         "patchSetId": 2
