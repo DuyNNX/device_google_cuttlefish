@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "d816de07_a4589130",
+        "filename": "guest/hals/ril/libril/ril.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 6745,
+      "author": {
+        "id": 1407086
+      },
+      "writtenOn": "2019-12-19T16:12:09Z",
+      "side": 1,
+      "message": "I see that you have removed completely SIM_ABSENT.\nI think it\u0027s appropriate to keep it (it might not be relevant for a given implementation, but it might apply in other cases).\n\nI was only asking to avoid the \"code is invalid\" on the next line.",
+      "parentUuid": "3f7c66dc_f5f7ca8c",
+      "range": {
+        "startLine": 6745,
+        "startChar": 4,
+        "endLine": 6745,
+        "endChar": 10
+      },
+      "revId": "00db4b48711124b5862ccaaf49ce0dea08d378e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f587358c_89ff4d73",
         "filename": "guest/hals/ril/libril/ril_service.cpp",
         "patchSetId": 2
