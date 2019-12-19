@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a53161da_cb584b18",
+        "filename": "guest/hals/ril/libril/ril.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 6745,
+      "author": {
+        "id": 1407086
+      },
+      "writtenOn": "2019-12-19T12:13:34Z",
+      "side": 1,
+      "message": "This formatting comes from RIL_REQUEST_ENTER_NETWORK_DEPERSONALIZATION.\nBut that does not really look correct. Can you avoid using 2 lines for this?",
+      "range": {
+        "startLine": 6745,
+        "startChar": 4,
+        "endLine": 6745,
+        "endChar": 10
+      },
+      "revId": "00db4b48711124b5862ccaaf49ce0dea08d378e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f587358c_89ff4d73",
+        "filename": "guest/hals/ril/libril/ril_service.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1032,
+      "author": {
+        "id": 1407086
+      },
+      "writtenOn": "2019-12-19T12:13:34Z",
+      "side": 1,
+      "message": "Use appropriate name for the variable. This is not for network personalization, so \"net\" is probably not the right one.",
+      "range": {
+        "startLine": 1032,
+        "startChar": 74,
+        "endLine": 1032,
+        "endChar": 80
+      },
+      "revId": "00db4b48711124b5862ccaaf49ce0dea08d378e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
