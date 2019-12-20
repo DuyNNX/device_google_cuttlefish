@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e6ca6c2_1c165c24",
+        "filename": "common/libs/utils/network.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2019-12-20T22:24:26Z",
+      "side": 1,
+      "message": "suggest: \\\"^iff:.*\\\" here",
+      "range": {
+        "startLine": 84,
+        "startChar": 32,
+        "endLine": 84,
+        "endChar": 42
+      },
+      "revId": "03d92824dad9fdcca44cd1490e81973cb9a1979d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
