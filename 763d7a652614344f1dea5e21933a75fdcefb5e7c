@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8efed28_5abfa782",
+        "filename": "vsoc_x86/tv/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2019-12-20T23:47:08Z",
+      "side": 1,
+      "message": "Would it be valuable to call this product out as \"aosp_cf_x86_tv_source\" so that later \"aosp_cf_x86_tv_sink\" can be added if needed?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 0
+      },
+      "revId": "763d7a652614344f1dea5e21933a75fdcefb5e7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
