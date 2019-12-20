@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b1cd9781_c39d9e66",
+        "filename": "common/libs/device_config/host_device_config.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2019-12-20T01:16:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bdb3d58_3e0de516",
+      "range": {
+        "startLine": 141,
+        "startChar": 24,
+        "endLine": 141,
+        "endChar": 57
+      },
+      "revId": "04bd15d1b991ada294f8154a86929efe0309f0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd9ec9a3_c0343fcd",
         "filename": "host/libs/config/cuttlefish_config.cpp",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "04bd15d1b991ada294f8154a86929efe0309f0de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b18d1f4_5c3a92b0",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2019-12-20T01:16:40Z",
+      "side": 1,
+      "message": "It works in practice, though this probably depends on implementation details of the json library. I\u0027ll change it to something more reliable.",
+      "parentUuid": "fd9ec9a3_c0343fcd",
+      "range": {
+        "startLine": 809,
+        "startChar": 27,
+        "endLine": 809,
+        "endChar": 57
+      },
+      "revId": "04bd15d1b991ada294f8154a86929efe0309f0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
