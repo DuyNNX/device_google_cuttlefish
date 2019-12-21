@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "504a3954_043dc0b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2019-12-21T02:14:51Z",
+      "side": 1,
+      "message": "I got the impression that all the usages of the InstanceSpecific subclasses were immutable. What do you plan to use the mutable version for?\nThe config object was designed to be the same across all host processes, so that either modifications made in one process (initially the launcher only) were visible in all other host processes or the config object was not-modifiable. How does that work with the mutable per-instance config now then?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 73
+      },
+      "revId": "a312091a26c7d7bd2936abfda84f0be25b05d45e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db4928ad_f0637e0a",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2019-12-21T02:14:51Z",
+      "side": 1,
+      "message": "nit: The word \u0027default\u0027 suggest that this is the value used if another is not provided, but it\u0027s used here and in other places unconditionally. Maybe ForCurrentInstance is a better name?",
+      "range": {
+        "startLine": 204,
+        "startChar": 33,
+        "endLine": 204,
+        "endChar": 51
+      },
+      "revId": "a312091a26c7d7bd2936abfda84f0be25b05d45e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
