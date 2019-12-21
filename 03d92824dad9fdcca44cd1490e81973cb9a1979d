@@ -22,6 +22,30 @@
       "revId": "03d92824dad9fdcca44cd1490e81973cb9a1979d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15402273_60fac7cd",
+        "filename": "common/libs/utils/network.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2019-12-21T00:20:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e6ca6c2_1c165c24",
+      "range": {
+        "startLine": 84,
+        "startChar": 32,
+        "endLine": 84,
+        "endChar": 42
+      },
+      "revId": "03d92824dad9fdcca44cd1490e81973cb9a1979d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
