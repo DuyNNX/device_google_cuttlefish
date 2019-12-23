@@ -22,6 +22,30 @@
       "revId": "67660da2da4c7b625b5be0fb3de30f016df08026",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e84fd090_6b0ad413",
+        "filename": "host/commands/fetcher/fetch_cvd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2019-12-23T22:22:46Z",
+      "side": 1,
+      "message": "I traced this back into the logging library, and it will perform an abort by default.\nhttps://cs.android.com/android/_/android/platform/system/core/+/e4d95b77d5c5983a3cdc71f05fbea168898b0cfb:base/logging.cpp;l\u003d449;drc\u003d2819c0b831edb8f87683eb39993e83570fdcb60f\n\nHowever, this is configurable by the logging library to do an arbitrary action. https://cs.android.com/android/_/android/platform/system/core/+/e4d95b77d5c5983a3cdc71f05fbea168898b0cfb:base/include/android-base/logging.h;l\u003d149;drc\u003d247ffbf3140a454fb2facf0e66ca1547e0833797\n\njemoreira@ commented on an earlier CL that LOG(FATAL) did not guarantee an abort based on preprocessor flags. I\u0027m not sure if this is an intuition that came from when Cuttlefish used glog on the host:\nhttps://android-review.googlesource.com/c/device/google/cuttlefish_common/+/1118798/3/host/commands/assemble_cvd/assemble_cvd.cc\nThe closest thing I can find to this is the DFATAL setting in glog, which has different behavior under NDEBUG and non-NDEBUG builds.\nhttps://github.com/google/glog/blob/0bf00f95aafd4dac31ef423b4d2b99b4988f8465/doc/glog.html#L85",
+      "parentUuid": "67c55974_ad8f57c4",
+      "range": {
+        "startLine": 361,
+        "startChar": 8,
+        "endLine": 361,
+        "endChar": 18
+      },
+      "revId": "67660da2da4c7b625b5be0fb3de30f016df08026",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
