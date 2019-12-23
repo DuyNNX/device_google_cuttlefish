@@ -46,6 +46,30 @@
       "revId": "67660da2da4c7b625b5be0fb3de30f016df08026",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47843562_99bf5f2d",
+        "filename": "host/commands/fetcher/fetch_cvd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-12-23T23:01:59Z",
+      "side": 1,
+      "message": "There are other LOG(FATAL) in the codebase that do not return after printing a message. But looking elsewhere in the framework, there is a similar lack of consistency.",
+      "parentUuid": "e84fd090_6b0ad413",
+      "range": {
+        "startLine": 361,
+        "startChar": 8,
+        "endLine": 361,
+        "endChar": 18
+      },
+      "revId": "67660da2da4c7b625b5be0fb3de30f016df08026",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
