@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67c55974_ad8f57c4",
+        "filename": "host/commands/fetcher/fetch_cvd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2019-12-23T19:00:26Z",
+      "side": 1,
+      "message": "The return statements after LOG(FATAL) look inconsistent to me. I think LOG(FATAL) does an assert, doesn\u0027t it? In that case I guess you don\u0027t need the returns?",
+      "range": {
+        "startLine": 361,
+        "startChar": 8,
+        "endLine": 361,
+        "endChar": 18
+      },
+      "revId": "67660da2da4c7b625b5be0fb3de30f016df08026",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
