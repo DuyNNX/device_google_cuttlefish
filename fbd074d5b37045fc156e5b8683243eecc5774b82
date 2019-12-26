@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c775dfe_e04c87db",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2019-12-26T22:36:06Z",
+      "side": 1,
+      "message": "Maybe for a later CL, but at this point it could just be \"init.rc\" or \"init.cutf_cvm.rc\" for parity with the output file.",
+      "range": {
+        "startLine": 122,
+        "startChar": 43,
+        "endLine": 122,
+        "endChar": 57
+      },
+      "revId": "fbd074d5b37045fc156e5b8683243eecc5774b82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
