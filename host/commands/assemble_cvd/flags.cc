@@ -91,8 +91,8 @@ DEFINE_string(super_image, "", "Location of the super partition image.");
 DEFINE_string(misc_image, "",
               "Location of the misc partition image. If the image does not "
               "exist, a blank new misc partition image is created.");
-DEFINE_string(composite_disk, "", "Location of the composite disk image. "
-                                  "If empty, a composite disk is not used.");
+DEFINE_string(composite_disk, "", "Location of the composite disk image. ");
+DEFINE_string(overlay_disk, "", "Location of the overlay disk.");
 
 DEFINE_bool(deprecated_boot_completed, false, "Log boot completed message to"
             " host kernel. This is only used during transition of our clients."
@@ -203,6 +203,9 @@ bool ResolveInstanceFiles() {
   std::string default_composite_disk = FLAGS_system_image_dir + "/composite.img";
   SetCommandLineOptionWithMode("composite_disk", default_composite_disk.c_str(),
                                google::FlagSettingMode::SET_FLAGS_DEFAULT);
+  std::string default_overlay_disk = FLAGS_system_image_dir + "/overlay.img";
+  SetCommandLineOptionWithMode("overlay_disk", default_overlay_disk.c_str(),
+                               google::FlagSettingMode::SET_FLAGS_DEFAULT);
   std::string default_vendor_boot_image = FLAGS_system_image_dir
                                         + "/vendor_boot.img";
   SetCommandLineOptionWithMode("vendor_boot_image",
@@ -307,7 +310,7 @@ bool InitializeCuttlefishConfiguration(
   tmp_config_obj.set_guest_force_normal_boot(FLAGS_guest_force_normal_boot);
   tmp_config_obj.set_extra_kernel_cmdline(FLAGS_extra_kernel_cmdline);
 
-  tmp_config_obj.set_virtual_disk_paths({FLAGS_composite_disk});
+  tmp_config_obj.set_virtual_disk_paths({FLAGS_overlay_disk});
 
   tmp_config_obj.set_ramdisk_image_path(ramdisk_path);
   tmp_config_obj.set_vendor_ramdisk_image_path(vendor_ramdisk_path);
@@ -573,10 +576,14 @@ void CreateCompositeDisk(const vsoc::CuttlefishConfig& config) {
   if (FLAGS_composite_disk.empty()) {
     LOG(FATAL) << "asked to create composite disk, but path was empty";
   }
+  if (FLAGS_overlay_disk.empty()) {
+    LOG(FATAL) << "asked to create overlay disk, but path was empty";
+  }
   if (FLAGS_vm_manager == vm_manager::CrosvmManager::name()) {
     std::string header_path = config.AssemblyPath("gpt_header.img");
     std::string footer_path = config.AssemblyPath("gpt_footer.img");
-    create_composite_disk(disk_config(), header_path, footer_path, FLAGS_composite_disk);
+    create_composite_disk_and_overlay(config.crosvm_binary(), disk_config(), header_path,
+                                      footer_path, FLAGS_composite_disk, FLAGS_overlay_disk);
   } else {
     aggregate_image(disk_config(), FLAGS_composite_disk);
   }
