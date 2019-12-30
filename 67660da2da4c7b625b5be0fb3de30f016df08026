@@ -70,6 +70,30 @@
       "revId": "67660da2da4c7b625b5be0fb3de30f016df08026",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6e2a300_04896b28",
+        "filename": "host/commands/fetcher/fetch_cvd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2019-12-30T22:11:21Z",
+      "side": 1,
+      "message": "Done in aosp/1199443.",
+      "parentUuid": "47843562_99bf5f2d",
+      "range": {
+        "startLine": 361,
+        "startChar": 8,
+        "endLine": 361,
+        "endChar": 18
+      },
+      "revId": "67660da2da4c7b625b5be0fb3de30f016df08026",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
