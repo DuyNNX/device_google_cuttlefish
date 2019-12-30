@@ -97,6 +97,7 @@ void WaylandServer::ServerLoop(int fd) {
 std::future<void> WaylandServer::OnFrameAfter(
     uint32_t frame_number,
     const FrameCallback& frame_callback) {
+    fprintf(stderr, "%s: call. num: %u\n", __func__, frame_number);
   // Wraps the given callback in a callback that can be waited on using
   // std::future.
   Surface::FrameCallbackPackaged packaged([&frame_callback](std::uint32_t frame_number,
