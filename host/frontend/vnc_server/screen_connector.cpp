@@ -159,7 +159,8 @@ class WaylandScreenConnector : public ScreenConnector {
 
 ScreenConnector* ScreenConnector::Get() {
   auto config = vsoc::CuttlefishConfig::Get();
-  if (config->gpu_mode() == vsoc::kGpuModeDrmVirgl) {
+  if (config->gpu_mode() == vsoc::kGpuModeDrmVirgl ||
+      config->gpu_mode() == vsoc::kGpuModeGfxStream) {
     return new WaylandScreenConnector();
   } else {
     return new SocketBasedScreenConnector();

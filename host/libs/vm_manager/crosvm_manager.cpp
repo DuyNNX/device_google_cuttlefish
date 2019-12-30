@@ -83,6 +83,14 @@ std::vector<std::string> CrosvmManager::ConfigureGpu(const std::string& gpu_mode
         "androidboot.hardware.vulkan=pastel",
     };
   }
+  if (gpu_mode == vsoc::kGpuModeGfxStream) {
+    return {
+        "androidboot.hardware.gralloc=ranchu",
+        "androidboot.hardware.hwcomposer=ranchu",
+        "androidboot.hardware.egl=emulation",
+        "androidboot.hardware.vulkan=ranchu",
+    };
+  }
   return {};
 }
 
@@ -106,7 +114,8 @@ std::vector<cvd::Command> CrosvmManager::StartCommands() {
   });
   crosvm_cmd.AddParameter("run");
 
-  if (config_->gpu_mode() == vsoc::kGpuModeDrmVirgl) {
+  if (config_->gpu_mode() == vsoc::kGpuModeDrmVirgl ||
+      config_->gpu_mode() == vsoc::kGpuModeGfxStream) {
     crosvm_cmd.AddParameter("--gpu=",
                             "width=", config_->x_res(), ",",
                             "height=", config_->y_res(), ",",

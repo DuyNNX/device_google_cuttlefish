@@ -238,7 +238,8 @@ VncServerLaunchResult LaunchVNCServerIfEnabled(
   // Additionally it receives the frame updates from a virtual socket
   // instead
   cvd::SharedFD frames_server;
-  if (config.gpu_mode() == vsoc::kGpuModeDrmVirgl) {
+  if (config.gpu_mode() == vsoc::kGpuModeDrmVirgl ||
+      config.gpu_mode() == vsoc::kGpuModeGfxStream) {
     frames_server = CreateUnixVncInputServer(config.frames_socket_path());
   } else {
     frames_server = cvd::SharedFD::VsockServer(SOCK_STREAM);
