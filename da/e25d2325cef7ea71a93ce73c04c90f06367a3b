@@ -1,0 +1,8 @@
+DrNo-Review+1: Cody Schuffelen <schuffelen@google.com>
+Code-Review+2: Alistair Delva <adelva@google.com>
+Lint+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Sat, 04 Jan 2020 02:00:19 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/google/cuttlefish/+/1200256
+Project: device/google/cuttlefish
+Branch: refs/heads/android10-gsi
