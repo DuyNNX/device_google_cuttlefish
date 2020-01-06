@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2ae27a5_b3accdd1",
+        "filename": "guest/hals/ril/libril/ril_service.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 4111,
+      "author": {
+        "id": 1407086
+      },
+      "writtenOn": "2020-01-06T22:57:00Z",
+      "side": 1,
+      "message": "Remove this",
+      "range": {
+        "startLine": 4111,
+        "startChar": 8,
+        "endLine": 4111,
+        "endChar": 100
+      },
+      "revId": "0d5f7b02c6019c71eb5c1f2c61f3b7bfe34d9699",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
