@@ -22,6 +22,30 @@
       "revId": "0d5f7b02c6019c71eb5c1f2c61f3b7bfe34d9699",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b134144_513b23ef",
+        "filename": "guest/hals/ril/libril/ril_service.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 4111,
+      "author": {
+        "id": 1588212
+      },
+      "writtenOn": "2020-01-07T05:35:35Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "d2ae27a5_b3accdd1",
+      "range": {
+        "startLine": 4111,
+        "startChar": 8,
+        "endLine": 4111,
+        "endChar": 100
+      },
+      "revId": "0d5f7b02c6019c71eb5c1f2c61f3b7bfe34d9699",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
