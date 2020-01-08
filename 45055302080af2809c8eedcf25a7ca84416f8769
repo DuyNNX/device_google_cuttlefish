@@ -46,6 +46,30 @@
       "revId": "45055302080af2809c8eedcf25a7ca84416f8769",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63625c10_0370fdab",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-01-08T19:23:38Z",
+      "side": 1,
+      "message": "Updated!",
+      "parentUuid": "7ceaacca_883bbda7",
+      "range": {
+        "startLine": 58,
+        "startChar": 13,
+        "endLine": 58,
+        "endChar": 26
+      },
+      "revId": "45055302080af2809c8eedcf25a7ca84416f8769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
