@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71ff7739_d03652c5",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-01-08T19:10:52Z",
+      "side": 1,
+      "message": "This calculation is wrong. If having width fixes some other problem that means the stride is not calculated correctly or the buffers are not given the right size",
+      "range": {
+        "startLine": 58,
+        "startChar": 13,
+        "endLine": 58,
+        "endChar": 26
+      },
+      "revId": "45055302080af2809c8eedcf25a7ca84416f8769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
