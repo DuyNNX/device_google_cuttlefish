@@ -113,6 +113,9 @@ DEVICE_PACKAGE_OVERLAYS := device/google/cuttlefish/shared/overlay
 # PRODUCT_AAPT_CONFIG and PRODUCT_AAPT_PREF_CONFIG are intentionally not set to
 # pick up every density resources.
 
+# Includes only mandatory GMS packages if they exist.
+$(call inherit-product-if-exists, vendor/partner_gms/products/gms.mk)
+
 #
 # General files
 #
