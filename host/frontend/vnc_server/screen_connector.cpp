@@ -161,7 +161,8 @@ ScreenConnector* ScreenConnector::Get() {
   auto config = vsoc::CuttlefishConfig::Get();
   if (config->gpu_mode() == vsoc::kGpuModeDrmVirgl ||
       config->gpu_mode() == vsoc::kGpuModeGfxStream) {
-    return new WaylandScreenConnector();
+    // return new WaylandScreenConnector();
+    return new SocketBasedScreenConnector();
   } else {
     return new SocketBasedScreenConnector();
   }
