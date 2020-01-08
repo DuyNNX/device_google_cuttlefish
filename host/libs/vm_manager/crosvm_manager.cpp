@@ -116,11 +116,15 @@ std::vector<cvd::Command> CrosvmManager::StartCommands() {
 
   if (config_->gpu_mode() == vsoc::kGpuModeDrmVirgl ||
       config_->gpu_mode() == vsoc::kGpuModeGfxStream) {
-    crosvm_cmd.AddParameter("--gpu=",
-                            "width=", config_->x_res(), ",",
-                            "height=", config_->y_res(), ",",
-                            "egl=true,surfaceless=true,glx=false,gles=false");
-    crosvm_cmd.AddParameter("--wayland-sock=", config_->frames_socket_path());
+   crosvm_cmd.AddParameter("--gpu=", "width=", config_->x_res(), ",",
+                           "height=", config_->y_res());
+   crosvm_cmd.AddParameter("--x-display=", ":0");
+
+    // crosvm_cmd.AddParameter("--gpu=",
+    //                         "width=", config_->x_res(), ",",
+    //                         "height=", config_->y_res(), ",",
+    //                         "egl=true,surfaceless=true,glx=false,gles=false");
+    // crosvm_cmd.AddParameter("--wayland-sock=", config_->frames_socket_path());
   }
   if (!config_->final_ramdisk_path().empty()) {
     crosvm_cmd.AddParameter("--initrd=", config_->final_ramdisk_path());
