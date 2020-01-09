@@ -45,6 +45,11 @@ std::vector<std::string> KernelCommandLineFromConfig(const vsoc::CuttlefishConfi
   AppendVector(&kernel_cmdline, vm_manager::VmManager::ConfigureBootDevices(config.vm_manager()));
 
   kernel_cmdline.push_back(concat("androidboot.serialno=", config.serial_number()));
+
+  // Needed for android kernel 4.14 to detect virtWifi
+  // TODO (schuffelen) replace this comment with the actual reason
+  kernel_cmdline.push_back("mac80211_hwsim.radios=0");
+
   kernel_cmdline.push_back(concat("androidboot.lcd_density=", config.dpi()));
   if (config.logcat_mode() == cvd::kLogcatVsockMode) {
   }
