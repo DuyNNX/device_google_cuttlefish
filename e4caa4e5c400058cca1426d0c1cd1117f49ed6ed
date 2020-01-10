@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "caad85a4_85dc8d6c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-01-10T23:11:05Z",
+      "side": 1,
+      "message": "I swear I fixed this problem in one of the other libril forks, but can\u0027t seem to find where. Alistair, do you know if there\u0027s any plan to change this implementation so that it implements the HIDL interface directly?",
+      "range": {
+        "startLine": 11,
+        "startChar": 50,
+        "endLine": 11,
+        "endChar": 54
+      },
+      "revId": "e4caa4e5c400058cca1426d0c1cd1117f49ed6ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
