@@ -22,6 +22,30 @@
       "revId": "e4caa4e5c400058cca1426d0c1cd1117f49ed6ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe10e120_77583f77",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-01-11T00:12:05Z",
+      "side": 1,
+      "message": "Although this HAL is maintained inside the cuttlefish directory, Paul (radio team) owns it. Paul, can you comment?",
+      "parentUuid": "caad85a4_85dc8d6c",
+      "range": {
+        "startLine": 11,
+        "startChar": 50,
+        "endLine": 11,
+        "endChar": 54
+      },
+      "revId": "e4caa4e5c400058cca1426d0c1cd1117f49ed6ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
