@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9afaf932_6a9de51d",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-01-14T23:29:35Z",
+      "side": 0,
+      "message": "hmm, I think the cuttlefish service might have important functionality here, which we shouldn\u0027t replace w/ a less-capable example. @cf team?",
+      "range": {
+        "startLine": 300,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 16
+      },
+      "revId": "1f7d3a44c19ca6837b482b1d9a205cecab638ebc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
