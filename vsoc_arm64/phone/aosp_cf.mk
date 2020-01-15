@@ -14,6 +14,12 @@
 # limitations under the License.
 #
 
+# Order of this and the following statements is important.
+# Putting this statement first in the list takes precedence over the one
+# inherited from mainline_system.mk.
+# TODO(b/147726967): remove once cuttlefish supports userspace reboot
+PRODUCT_PROPERTY_OVERRIDES += ro.init.userspace_reboot.is_supported=false
+
 #
 # All components inherited here go to system image (same as GSI system)
 #
