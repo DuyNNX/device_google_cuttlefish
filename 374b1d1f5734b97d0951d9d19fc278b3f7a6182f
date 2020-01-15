@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c0c39bf_7361c848",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1060959
+      },
+      "writtenOn": "2020-01-15T18:16:51Z",
+      "side": 1,
+      "message": "makes me think this shouldn\u0027t be in mainline_system. Besides, the vendor goes on /vendor anyway right? mainline_system should only really have system stuff in it.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 48
+      },
+      "revId": "374b1d1f5734b97d0951d9d19fc278b3f7a6182f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
