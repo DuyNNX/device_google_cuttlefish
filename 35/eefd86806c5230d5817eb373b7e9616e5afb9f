@@ -1,0 +1,10 @@
+Lint+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Autosubmit+1: Alistair Delva <adelva@google.com>
+Code-Review+2: Roger Ellis <ellisr@google.com>
+Code-Review+2: Alistair Delva <adelva@google.com>
+Presubmit-Ready+1: Wei Wang <wvw@google.com>
+Submitted-by: Alistair Delva <adelva@google.com>
+Submitted-at: Thu, 16 Jan 2020 23:56:39 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/google/cuttlefish/+/1206177
+Project: device/google/cuttlefish
+Branch: refs/heads/master
