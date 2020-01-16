@@ -221,18 +221,6 @@ void bpttool_make_disk_image(const std::vector<ImagePartition>& partitions,
   }
 }
 
-void CreateQcowWrapper(const std::string& crosvm_path, const std::string& path,
-                       const std::string& backing) {
-  cvd::Command crosvm_qcow2_cmd(crosvm_path);
-  crosvm_qcow2_cmd.AddParameter("create_qcow2");
-  crosvm_qcow2_cmd.AddParameter("--backing_file=", backing);
-  crosvm_qcow2_cmd.AddParameter(path);
-  int success = crosvm_qcow2_cmd.Start().Wait();
-  if (success != 0) {
-    LOG(FATAL) << "Unable to run crosvm create_qcow2. Exited with status " << success;
-  }
-}
-
 } // namespace
 
 void aggregate_image(const std::vector<ImagePartition>& partitions,
@@ -243,12 +231,10 @@ void aggregate_image(const std::vector<ImagePartition>& partitions,
   bpttool_make_disk_image(partitions, table_fd, output_path);
 };
 
-void create_composite_disk(const std::string& crosvm_path,
-                           std::vector<ImagePartition> partitions,
+void create_composite_disk(std::vector<ImagePartition> partitions,
                            const std::string& header_file,
                            const std::string& footer_file,
-                           const std::string& composite_path,
-                           const std::string& qcow_path) {
+                           const std::string& composite_path) {
   auto bpttool_input_json = bpttool_input(partitions);
   auto table_fd = bpttool_make_table(json_to_fd(bpttool_input_json));
   auto table = fd_to_json(table_fd);
@@ -259,5 +245,16 @@ void create_composite_disk(const std::string& crosvm_path,
   composite << "composite_disk\x1d";
   composite_proto.SerializeToOstream(&composite);
   composite.flush();
-  CreateQcowWrapper(crosvm_path, qcow_path, composite_path);
+}
+
+void CreateQcowWrapper(const std::string& crosvm_path, const std::string& path,
+                       const std::string& backing) {
+  cvd::Command crosvm_qcow2_cmd(crosvm_path);
+  crosvm_qcow2_cmd.AddParameter("create_qcow2");
+  crosvm_qcow2_cmd.AddParameter("--backing_file=", backing);
+  crosvm_qcow2_cmd.AddParameter(path);
+  int success = crosvm_qcow2_cmd.Start().Wait();
+  if (success != 0) {
+    LOG(FATAL) << "Unable to run crosvm create_qcow2. Exited with status " << success;
+  }
 }

@@ -577,9 +577,9 @@ void CreateCompositeDisk(const vsoc::CuttlefishConfig& config) {
   if (FLAGS_vm_manager == vm_manager::CrosvmManager::name()) {
     std::string header_path = config.AssemblyPath("gpt_header.img");
     std::string footer_path = config.AssemblyPath("gpt_footer.img");
+    create_composite_disk(disk_config(), header_path, footer_path, FLAGS_composite_disk);
     auto overlay_path = config.ForDefaultInstance().PerInstancePath("overlay.img");
-    create_composite_disk(config.crosvm_binary(), disk_config(), header_path,
-                          footer_path, FLAGS_composite_disk, overlay_path);
+    CreateQcowWrapper(config.crosvm_binary(), overlay_path, FLAGS_composite_disk);
   } else {
     aggregate_image(disk_config(), FLAGS_composite_disk);
   }
