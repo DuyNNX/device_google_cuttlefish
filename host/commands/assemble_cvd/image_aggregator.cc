@@ -221,6 +221,32 @@ void bpttool_make_disk_image(const std::vector<ImagePartition>& partitions,
   }
 }
 
+} // namespace
+
+void aggregate_image(const std::vector<ImagePartition>& partitions,
+                     const std::string& output_path) {
+  auto bpttool_input_json = bpttool_input(partitions);
+  auto input_json_fd = json_to_fd(bpttool_input_json);
+  auto table_fd = bpttool_make_table(input_json_fd);
+  bpttool_make_disk_image(partitions, table_fd, output_path);
+};
+
+void create_composite_disk(std::vector<ImagePartition> partitions,
+                           const std::string& header_file,
+                           const std::string& footer_file,
+                           const std::string& output_composite_path) {
+  auto bpttool_input_json = bpttool_input(partitions);
+  auto table_fd = bpttool_make_table(json_to_fd(bpttool_input_json));
+  auto table = fd_to_json(table_fd);
+  auto partition_table_fd = bpttool_make_partition_table(json_to_fd(bpttool_input_json));
+  CreateGptFiles(partition_table_fd, header_file, footer_file);
+  auto composite_proto = MakeCompositeDiskSpec(table, partitions, header_file, footer_file);
+  std::ofstream composite(output_composite_path.c_str(), std::ios::binary | std::ios::trunc);
+  composite << "composite_disk\x1d";
+  composite_proto.SerializeToOstream(&composite);
+  composite.flush();
+}
+
 void CreateQcowOverlay(const std::string& crosvm_path,
                        const std::string& backing_file,
                        const std::string& output_overlay_path) {
@@ -232,33 +258,4 @@ void CreateQcowOverlay(const std::string& crosvm_path,
   if (success != 0) {
     LOG(FATAL) << "Unable to run crosvm create_qcow2. Exited with status " << success;
   }
-}
-
-} // namespace
-
-void aggregate_image(const std::vector<ImagePartition>& partitions,
-                     const std::string& output_path) {
-  auto bpttool_input_json = bpttool_input(partitions);
-  auto input_json_fd = json_to_fd(bpttool_input_json);
-  auto table_fd = bpttool_make_table(input_json_fd);
-  bpttool_make_disk_image(partitions, table_fd, output_path);
-};
-
-void create_composite_disk_and_overlay(const std::string& crosvm_path,
-                                       std::vector<ImagePartition> partitions,
-                                       const std::string& header_file,
-                                       const std::string& footer_file,
-                                       const std::string& output_composite_path,
-                                       const std::string& output_overlay_path) {
-  auto bpttool_input_json = bpttool_input(partitions);
-  auto table_fd = bpttool_make_table(json_to_fd(bpttool_input_json));
-  auto table = fd_to_json(table_fd);
-  auto partition_table_fd = bpttool_make_partition_table(json_to_fd(bpttool_input_json));
-  CreateGptFiles(partition_table_fd, header_file, footer_file);
-  auto composite_proto = MakeCompositeDiskSpec(table, partitions, header_file, footer_file);
-  std::ofstream composite(output_composite_path.c_str(), std::ios::binary | std::ios::trunc);
-  composite << "composite_disk\x1d";
-  composite_proto.SerializeToOstream(&composite);
-  composite.flush();
-  CreateQcowOverlay(crosvm_path, output_composite_path, output_overlay_path);
 }
