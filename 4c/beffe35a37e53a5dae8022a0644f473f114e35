@@ -1,0 +1,7 @@
+Presubmit-Ready+1: Wei Wang <wvw@google.com>
+Build-Cop-Override+1: Jimmy Chen <jimmycmchen@google.com>
+Submitted-by: Jimmy Chen <jimmycmchen@google.com>
+Submitted-at: Fri, 17 Jan 2020 03:35:56 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/google/cuttlefish/+/1211454
+Project: device/google/cuttlefish
+Branch: refs/heads/master
