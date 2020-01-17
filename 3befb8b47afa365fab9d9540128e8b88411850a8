@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9bdaef83_23e8a1cc",
+        "filename": "guest/hals/ril/libril/ril_service.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 4146,
+      "author": {
+        "id": 1407086
+      },
+      "writtenOn": "2020-01-17T18:04:45Z",
+      "side": 1,
+      "message": "I think it would have been cleaner to define persoType with the correct type and perform the casting here, rather than at the time for the callback below.\n\nMarking as +1 anyway.",
+      "range": {
+        "startLine": 4146,
+        "startChar": 12,
+        "endLine": 4146,
+        "endChar": 21
+      },
+      "revId": "3befb8b47afa365fab9d9540128e8b88411850a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
