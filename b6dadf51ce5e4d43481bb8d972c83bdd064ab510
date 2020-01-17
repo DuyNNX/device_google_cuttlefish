@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eb17dc40_618b043b",
+        "filename": "host/frontend/gcastv2/webrtc/webRTC.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-01-17T23:39:09Z",
+      "side": 1,
+      "message": "oops",
+      "parentUuid": "c1409849_4816a0c4",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 27
+      },
+      "revId": "b6dadf51ce5e4d43481bb8d972c83bdd064ab510",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b5b5c29_49441a12",
         "filename": "host/frontend/gcastv2/webrtc/webRTC.cpp",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2020-01-17T22:47:24Z",
       "side": 1,
       "message": "Doing this stuff in a runloop only to wait for it to complete and then destroying the runloop seems unnecessary. I\u0027m ok with submitting it like this for now, but it should be fixed later.",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 9
+      },
+      "revId": "b6dadf51ce5e4d43481bb8d972c83bdd064ab510",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "61ad9f84_1fee745b",
+        "filename": "host/frontend/gcastv2/webrtc/webRTC.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-01-17T23:39:09Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "8b5b5c29_49441a12",
       "range": {
         "startLine": 110,
         "startChar": 0,
