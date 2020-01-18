@@ -1,0 +1,7 @@
+Presubmit-Ready+1: Wei Wang <wvw@google.com>
+Code-Review+2: Alistair Delva <adelva@google.com>
+Submitted-by: Alistair Delva <adelva@google.com>
+Submitted-at: Sat, 18 Jan 2020 02:31:52 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/google/cuttlefish/+/1212768
+Project: device/google/cuttlefish
+Branch: refs/heads/master
