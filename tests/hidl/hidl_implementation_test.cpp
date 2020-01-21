@@ -73,6 +73,7 @@ static const std::set<std::string> kKnownMissing = {
     "android.hardware.soundtrigger@2.2",
     "android.hardware.tetheroffload.config@1.0",
     "android.hardware.tetheroffload.control@1.0",
+    "android.hardware.tetheroffload.control@1.1",
     "android.hardware.thermal@1.1",
     "android.hardware.tv.cec@1.0",
     "android.hardware.tv.cec@2.0",
