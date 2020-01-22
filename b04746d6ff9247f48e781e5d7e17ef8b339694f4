@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e700cb87_a00d432e",
+        "filename": "host/frontend/gcastv2/webrtc/assets/js/receive.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-01-22T22:53:08Z",
+      "side": 1,
+      "message": "What does this line contribute? Is the first character of location.search ever not a \"?\"?",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 36
+      },
+      "revId": "b04746d6ff9247f48e781e5d7e17ef8b339694f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
