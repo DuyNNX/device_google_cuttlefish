@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ed68741_0d5ed394",
+        "filename": "host/frontend/gcastv2/webrtc/Packetizer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-01-22T01:53:05Z",
+      "side": 1,
+      "message": "C++17 defines weak_from_this(), can this code use that?\n\nhttps://en.cppreference.com/w/cpp/memory/enable_shared_from_this/weak_from_this\n\nweak_from_this is safer than shared_from_this, which can have undefined behavior (pre-C++17) or throw a std::bad_weak_ptr (C++17 and later)\n\nhttps://en.cppreference.com/w/cpp/memory/enable_shared_from_this/shared_from_this",
+      "range": {
+        "startLine": 58,
+        "startChar": 21,
+        "endLine": 58,
+        "endChar": 67
+      },
+      "revId": "c1d5dd040c6a7093a13aeb7b99db53481bb47b8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
