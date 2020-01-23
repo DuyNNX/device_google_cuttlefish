@@ -1,0 +1,13 @@
+Lint+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Lint+2: nazish tabassum <quic_ntabassu@quicinc.com>
+Presubmit-Verified-1: Treehugger Robot <treehugger-gerrit@google.com>
+Verified+1: nazish tabassum <quic_ntabassu@quicinc.com>
+Code-Review+1: nazish tabassum <quic_ntabassu@quicinc.com>
+Code-Review+2: Michele Berionne <mberionne@google.com>
+Code-Review+2: Alistair Delva <adelva@google.com>
+Qualcomm-Review+1: Ajay Nambi <anambi@quicinc.com>
+Submitted-by: Michele Berionne <mberionne@google.com>
+Submitted-at: Thu, 23 Jan 2020 01:10:47 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/google/cuttlefish/+/1194532
+Project: device/google/cuttlefish
+Branch: refs/heads/master
