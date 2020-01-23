@@ -14,3 +14,4 @@
 # limitations under the License.
 
 PRODUCT_COPY_FILES += device/google/cuttlefish_kernel/5.4/x86_64/kernel:kernel
+PRODUCT_VENDOR_KERNEL_HEADERS := device/google/cuttlefish_kernel/5.4/kernel-headers
