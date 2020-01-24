@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9efbfbab_7323ba52",
+        "filename": "shared/config/init.vendor.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-01-24T21:23:38Z",
+      "side": 1,
+      "message": "Can we do this at the end of the \"on fs\" block, or does setup_wifi and rename_eth1 need this?",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 53
+      },
+      "revId": "afc139c5b1ccc67788704d60ef07ac236f7a577f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
