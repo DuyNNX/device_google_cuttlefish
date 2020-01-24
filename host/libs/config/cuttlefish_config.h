@@ -141,6 +141,10 @@ class CuttlefishConfig {
   bool deprecated_boot_completed() const;
   void set_deprecated_boot_completed(bool deprecated_boot_completed);
 
+  std::string console_path() const;
+
+  std::string logcat_path() const;
+
   std::string logcat_receiver_binary() const;
   void set_logcat_receiver_binary(const std::string& binary);
 
@@ -302,6 +306,8 @@ class CuttlefishConfig {
     std::string touch_socket_path() const;
     std::string keyboard_socket_path() const;
     std::string frames_socket_path() const;
+
+    std::string access_kregistry_path() const;
 
     std::string console_path() const;
 
