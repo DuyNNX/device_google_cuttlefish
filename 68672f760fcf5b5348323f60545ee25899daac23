@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9f42c9af_b50c7338",
+        "filename": "host/commands/assemble_cvd/data_image.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2020-01-25T01:48:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae0b92b6_8c7a7e50",
+      "range": {
+        "startLine": 11,
+        "startChar": 34,
+        "endLine": 11,
+        "endChar": 42
+      },
+      "revId": "68672f760fcf5b5348323f60545ee25899daac23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d0facbe_1d438e47",
         "filename": "host/libs/config/cuttlefish_config.h",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2020-01-25T01:41:04Z",
       "side": 1,
       "message": "These methods were moved inside InstanceSpecific, please delete the definitions here.",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 146,
+        "endChar": 34
+      },
+      "revId": "68672f760fcf5b5348323f60545ee25899daac23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec56badd_a193a711",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2020-01-25T01:48:13Z",
+      "side": 1,
+      "message": "Ack. Merge conflict left-overs.",
+      "parentUuid": "8d0facbe_1d438e47",
       "range": {
         "startLine": 144,
         "startChar": 2,
