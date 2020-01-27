@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50633b81_7140eb9d",
+        "filename": "host/commands/stop_cvd/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-01-27T19:22:25Z",
+      "side": 1,
+      "message": "I\u0027d prefer to ensure all directories with the \"cuttlefish_runtime.#\" are included, instead of assuming there are at most 10.",
+      "range": {
+        "startLine": 58,
+        "startChar": 18,
+        "endLine": 58,
+        "endChar": 26
+      },
+      "revId": "511776b6b39889cccaa623daa80aed2d82552407",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b636cc52_1dadc48c",
+        "filename": "host/commands/stop_cvd/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-01-27T19:22:25Z",
+      "side": 1,
+      "message": "nit: consider also having a function for the regular stop procedure so that this function can be implemented like this:\n\nint StopInstance(...) {\n    auto res \u003d NormalGoodStopWhenAllIsOk(...);\n    if (res is bad) {\n        return FallbackStop(...);\n    }\n    return res;\n}",
+      "range": {
+        "startLine": 137,
+        "startChar": 4,
+        "endLine": 137,
+        "endChar": 60
+      },
+      "revId": "511776b6b39889cccaa623daa80aed2d82552407",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
