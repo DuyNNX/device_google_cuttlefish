@@ -22,6 +22,30 @@
       "revId": "cef8352fe6ec3644739cd1e13cd23164c9bf7ca6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b610f78e_95c2759f",
+        "filename": "host/frontend/gcastv2/webrtc/MyWebSocketHandler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-01-27T23:53:24Z",
+      "side": 1,
+      "message": "Done\n\nMade it a function in anonymous namespace instead to avoid #including the json headers from this class\u0027 header.",
+      "parentUuid": "7abe6067_59f81216",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 35
+      },
+      "revId": "cef8352fe6ec3644739cd1e13cd23164c9bf7ca6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
