@@ -22,6 +22,30 @@
       "revId": "92a9ab01c9b6e4f3b6e7254a2c2dae25e2fd9d0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4edf16a_b53aa58e",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-01-27T22:25:45Z",
+      "side": 0,
+      "message": "After this change there is no way to change the vnc port per instance. My understanding is that the webrtc ports are fixed as well. I\u0027ve updated the help text of start_vnc_server to convey this information.",
+      "parentUuid": "6c01777c_25ef8cf6",
+      "range": {
+        "startLine": 123,
+        "startChar": 48,
+        "endLine": 123,
+        "endChar": 54
+      },
+      "revId": "92a9ab01c9b6e4f3b6e7254a2c2dae25e2fd9d0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
