@@ -46,6 +46,30 @@
       "revId": "94aa57b19ec4a97e51a6da6c7aa3b380099f692b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3862e009_7e3249e0",
+        "filename": "shared/sepolicy/vendor/genfs_contexts",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002975
+      },
+      "writtenOn": "2020-01-28T01:39:23Z",
+      "side": 0,
+      "message": "Thanks. I verified this has changed as well and updated the CL.",
+      "parentUuid": "4bb3cd19_590e8e9b",
+      "range": {
+        "startLine": 14,
+        "startChar": 44,
+        "endLine": 14,
+        "endChar": 45
+      },
+      "revId": "94aa57b19ec4a97e51a6da6c7aa3b380099f692b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
