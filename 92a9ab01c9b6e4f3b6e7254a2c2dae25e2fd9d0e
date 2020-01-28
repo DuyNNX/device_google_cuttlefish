@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1eb990fd_726ea6d6",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-01-28T03:12:53Z",
+      "side": 1,
+      "message": "Can you clarify this comment? I don\u0027t fully understand it.",
+      "range": {
+        "startLine": 623,
+        "startChar": 0,
+        "endLine": 624,
+        "endChar": 17
+      },
+      "revId": "92a9ab01c9b6e4f3b6e7254a2c2dae25e2fd9d0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
