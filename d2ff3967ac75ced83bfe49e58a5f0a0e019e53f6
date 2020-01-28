@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3235db4d_78512af8",
+        "filename": "host/commands/launch/launch_cvd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-01-28T03:23:33Z",
+      "side": 1,
+      "message": "I\u0027m wondering if it matters that we\u0027re blocking on instances that are running, while a failed instance is done (waiting to report \u0027run_ret\u0027).  I guess that\u0027s the desired behavior?",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 3
+      },
+      "revId": "d2ff3967ac75ced83bfe49e58a5f0a0e019e53f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
