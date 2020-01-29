@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06221a3c_5bb12daf",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-01-29T20:46:07Z",
+      "side": 1,
+      "message": "android-base/strings.h seems to have a join method, I believe you can do\n \nprior_files \u003d android::base::Join(paths, \u0027 \u0027)",
+      "range": {
+        "startLine": 464,
+        "startChar": 2,
+        "endLine": 467,
+        "endChar": 3
+      },
+      "revId": "9b7ccf238286166c421f1962abbc2f61b30de91d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
