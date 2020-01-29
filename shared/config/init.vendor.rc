@@ -9,6 +9,11 @@ on early-init
 
     mount tracefs tracefs /sys/kernel/tracing
 
+    # TODO(b/148531943): Workaround for applications using legacy tracefs path
+    chmod 0755 /sys/kernel/debug
+    mkdir /sys/kernel/debug/tracing 0755 root root
+    mount tracefs tracefs /sys/kernel/debug/tracing
+
     setprop ro.sf.lcd_density ${ro.boot.lcd_density}
     setprop ro.hardware.egl ${ro.boot.hardware.egl}
     setprop ro.hardware.gralloc ${ro.boot.hardware.gralloc}
