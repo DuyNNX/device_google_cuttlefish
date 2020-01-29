@@ -22,6 +22,30 @@
       "revId": "d2ff3967ac75ced83bfe49e58a5f0a0e019e53f6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc08f302_ce1cd4c5",
+        "filename": "host/commands/launch/launch_cvd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-01-29T00:52:15Z",
+      "side": 1,
+      "message": "launch_cvd in general now has the behavior of \"wait until all instances of all run_cvd have exited\", which is influenced by things like daemon mode or run_cvd crashing, as you point out.\n\nThe order that it waits for these processes shouldn\u0027t matter as the run_cvd instances shouldn\u0027t have dependencies on each other, and this sequence of events should be fine:\n\n- A starts\n- B starts\n- wait(2) for A\n- B exits\n- A exits\n- wait(2) returns\n- wait(2) for B\n- wait(2) returns\n\nThe last wait(2) should return immediately as B has exited but won\u0027t be finalized until the wait(2) call.",
+      "parentUuid": "3235db4d_78512af8",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 3
+      },
+      "revId": "d2ff3967ac75ced83bfe49e58a5f0a0e019e53f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
