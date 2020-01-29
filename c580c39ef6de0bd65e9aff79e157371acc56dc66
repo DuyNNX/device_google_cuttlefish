@@ -22,6 +22,30 @@
       "revId": "c580c39ef6de0bd65e9aff79e157371acc56dc66",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b96209a9_a6c7b056",
+        "filename": "host/commands/assemble_cvd/image_aggregator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-01-29T00:51:57Z",
+      "side": 1,
+      "message": "Not following the style guide for method case when first writing the file, then only following it for new methods later.\n\nFixed now for image_aggregator.{cc,h}.",
+      "parentUuid": "ffeb33bd_62305b9d",
+      "range": {
+        "startLine": 33,
+        "startChar": 5,
+        "endLine": 33,
+        "endChar": 22
+      },
+      "revId": "c580c39ef6de0bd65e9aff79e157371acc56dc66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
