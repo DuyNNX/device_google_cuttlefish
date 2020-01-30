@@ -22,6 +22,30 @@
       "revId": "374b1d1f5734b97d0951d9d19fc278b3f7a6182f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "267ba817_3f295076",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1432579
+      },
+      "writtenOn": "2020-01-30T11:47:19Z",
+      "side": 1,
+      "message": "Done in https://android-review.googlesource.com/q/topic:%22userspace-reboot-mk%22+(status:open%20OR%20status:merged)",
+      "parentUuid": "0c0c39bf_7361c848",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 48
+      },
+      "revId": "374b1d1f5734b97d0951d9d19fc278b3f7a6182f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
