@@ -6727,6 +6727,28 @@ typedef struct {
  */
 #define RIL_REQUEST_CDMA_SEND_SMS_EXPECT_MORE 157
 
+/**
+ * RIL_REQUEST_GET_CURRENT_CALLS_1_5
+ *
+ * Requests current call list
+ *
+ * "data" is NULL
+ *
+ * "response" must be a "const RIL_Call **"
+ *
+ * Valid errors:
+ *
+ *  SUCCESS
+ *  RADIO_NOT_AVAILABLE (radio resetting)
+ *  NO_MEMORY
+ *      (request will be made again in a few hundred msec)
+ *  INTERNAL_ERR
+ *  NO_RESOURCES
+ *  CANCELLED
+ *  REQUEST_NOT_SUPPORTED
+ */
+#define RIL_REQUEST_GET_CURRENT_CALLS_1_5 163
+
 /***********************************************************************/
 
 /**
