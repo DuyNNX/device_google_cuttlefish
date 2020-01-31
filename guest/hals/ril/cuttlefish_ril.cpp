@@ -2275,6 +2275,12 @@ static void request_cdma_send_sms_expect_more(RIL_Token t) {
   return;
 }
 
+static void request_get_current_calls_1_5(RIL_Token t) {
+  ALOGV("request_get_current_calls_1_5");
+  gce_ril_env->OnRequestComplete(t, RIL_E_SUCCESS, NULL, 0);
+  return;
+}
+
 static void gce_ril_on_request(int request, void* data, size_t datalen,
                                RIL_Token t) {
   // Ignore all requests except RIL_REQUEST_GET_SIM_STATUS
@@ -2567,6 +2573,9 @@ static void gce_ril_on_request(int request, void* data, size_t datalen,
       break;
     case RIL_REQUEST_CDMA_SEND_SMS_EXPECT_MORE:
       request_cdma_send_sms_expect_more(t);
+      break;
+    case RIL_REQUEST_GET_CURRENT_CALLS_1_5:
+      request_get_current_calls_1_5(t);
       break;
     default:
       ALOGE("Request %d not supported.", request);

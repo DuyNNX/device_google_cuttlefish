@@ -566,6 +566,7 @@ struct RadioImpl_1_5 : public V1_5::IRadio {
     Return<void> sendCdmaSmsExpectMore(int32_t serial, const CdmaSmsMessage& sms);
     Return<void> supplySimDepersonalization(int32_t serial, V1_5::PersoSubstate persoType,
                                             const hidl_string& controlKey);
+    Return<void> getCurrentCalls_1_5(int32_t serial);
 };
 
 struct OemHookImpl : public IOemHook {
@@ -1045,6 +1046,14 @@ Return<void> RadioImpl_1_5::getCurrentCalls(int32_t serial) {
     RLOGD("getCurrentCalls: serial %d", serial);
 #endif
     dispatchVoid(serial, mSlotId, RIL_REQUEST_GET_CURRENT_CALLS);
+    return Void();
+}
+
+Return<void> RadioImpl_1_5::getCurrentCalls_1_5(int32_t serial) {
+#if VDBG
+    RLOGD("getCurrentCalls_1_5: serial %d", serial);
+#endif
+    dispatchVoid(serial, mSlotId, RIL_REQUEST_GET_CURRENT_CALLS_1_5);
     return Void();
 }
 
@@ -4154,18 +4163,99 @@ int radio_1_5::supplyNetworkDepersonalizationResponse(int slotId,
     return 0;
 }
 
+int radio_1_5::supplySimDepersonalizationResponse(int slotId,
+                                                 int responseType, int serial, RIL_Errno e,
+                                                 void *response, size_t responseLen) {
+#if VDBG
+    RLOGD("supplySimDepersonalizationResponse: serial %d", serial);
+#endif
+
+    if (radioService[slotId]->mRadioResponseV1_5 != NULL) {
+        RadioResponseInfo responseInfo = {};
+        int persoType = -1, remainingRetries = -1;
+        int numInts = responseLen / sizeof(int);
+        if (response == NULL || numInts != 2) {
+            RLOGE("getClirResponse Invalid response: NULL");
+            if (e == RIL_E_SUCCESS) responseInfo.error = RadioError::INVALID_RESPONSE;
+        } else {
+            int *pInt = (int *) response;
+            persoType = pInt[0];
+            remainingRetries = pInt[1];
+        }
+        Return<void> retStatus = radioService[slotId]->mRadioResponseV1_5->
+                supplySimDepersonalizationResponse(responseInfo, (::android::hardware::radio::V1_5::PersoSubstate) persoType,
+                                                   remainingRetries);
+        radioService[slotId]->checkReturnStatus(retStatus);
+    } else {
+        RLOGE("supplySimDepersonalizationResponse: radioService[%d]->mRadioResponseV1_5 == "
+                "NULL", slotId);
+    }
+
+    return 0;
+}
+
+void convertRilCallToHal(::android::hardware::radio::V1_0::Call *retCall, RIL_Call *p_call) {
+    retCall->state = (CallState) p_call->state;
+    retCall->index = p_call->index;
+    retCall->toa = p_call->toa;
+    retCall->isMpty = p_call->isMpty;
+    retCall->isMT = p_call->isMT;
+    retCall->als = p_call->als;
+    retCall->isVoice = p_call->isVoice;
+    retCall->isVoicePrivacy = p_call->isVoicePrivacy;
+    retCall->number = convertCharPtrToHidlString(p_call->number);
+    retCall->numberPresentation = (CallPresentation) p_call->numberPresentation;
+    retCall->name = convertCharPtrToHidlString(p_call->name);
+    retCall->namePresentation = (CallPresentation) p_call->namePresentation;
+    if (p_call->uusInfo != NULL && p_call->uusInfo->uusData != NULL) {
+        RIL_UUS_Info *uusInfo = p_call->uusInfo;
+        retCall->uusInfo.resize(1);
+        retCall->uusInfo[0].uusType = (UusType) uusInfo->uusType;
+        retCall->uusInfo[0].uusDcs = (UusDcs) uusInfo->uusDcs;
+        // convert uusInfo->uusData to a null-terminated string
+        char *nullTermStr = strndup(uusInfo->uusData, uusInfo->uusLength);
+        retCall->uusInfo[0].uusData = nullTermStr;
+        free(nullTermStr);
+    }
+}
+
+void convertRilCallToHal(::android::hardware::radio::V1_2::Call *retCall, RIL_Call *p_call) {
+    convertRilCallToHal(&retCall->base, p_call);
+    retCall->audioQuality = (::android::hardware::radio::V1_2::AudioQuality) 0;
+}
+
 int radio_1_5::getCurrentCallsResponse(int slotId,
                                   int responseType, int serial, RIL_Errno e,
                                   void *response, size_t responseLen) {
 #if VDBG
     RLOGD("getCurrentCallsResponse: serial %d", serial);
 #endif
+    RadioResponseInfo responseInfo = {};
 
-    if (radioService[slotId]->mRadioResponse != NULL) {
-        RadioResponseInfo responseInfo = {};
-        populateResponseInfo(responseInfo, serial, responseType, e);
+    if (radioService[slotId]->mRadioResponseV1_5 != NULL) {
 
-        hidl_vec<Call> calls;
+        hidl_vec<::android::hardware::radio::V1_5::Call> calls;
+        if ((response == NULL && responseLen != 0)
+                || (responseLen % sizeof(RIL_Call *)) != 0) {
+            RLOGE("getCurrentCallsResponse_1_5: Invalid response");
+            if (e == RIL_E_SUCCESS) responseInfo.error = RadioError::INVALID_RESPONSE;
+        } else {
+            int num = responseLen / sizeof(RIL_Call *);
+            calls.resize(num);
+
+            for (int i = 0 ; i < num ; i++) {
+                RIL_Call *p_cur = ((RIL_Call **) response)[i];
+                /* each call info */
+                convertRilCallToHal(&calls[i].base, p_cur);
+                calls[i].forwardedNumber = convertCharPtrToHidlString(p_cur->number);
+            }
+        }
+
+        Return<void> retStatus = radioService[slotId]->mRadioResponseV1_5->
+                getCurrentCallsResponse_1_5(responseInfo, calls);
+        radioService[slotId]->checkReturnStatus(retStatus);
+    } else if (radioService[slotId]->mRadioResponse != NULL) {
+        hidl_vec<::android::hardware::radio::V1_0::Call> calls;
         if ((response == NULL && responseLen != 0)
                 || (responseLen % sizeof(RIL_Call *)) != 0) {
             RLOGE("getCurrentCallsResponse: Invalid response");
@@ -4177,28 +4267,7 @@ int radio_1_5::getCurrentCallsResponse(int slotId,
             for (int i = 0 ; i < num ; i++) {
                 RIL_Call *p_cur = ((RIL_Call **) response)[i];
                 /* each call info */
-                calls[i].state = (CallState) p_cur->state;
-                calls[i].index = p_cur->index;
-                calls[i].toa = p_cur->toa;
-                calls[i].isMpty = p_cur->isMpty;
-                calls[i].isMT = p_cur->isMT;
-                calls[i].als = p_cur->als;
-                calls[i].isVoice = p_cur->isVoice;
-                calls[i].isVoicePrivacy = p_cur->isVoicePrivacy;
-                calls[i].number = convertCharPtrToHidlString(p_cur->number);
-                calls[i].numberPresentation = (CallPresentation) p_cur->numberPresentation;
-                calls[i].name = convertCharPtrToHidlString(p_cur->name);
-                calls[i].namePresentation = (CallPresentation) p_cur->namePresentation;
-                if (p_cur->uusInfo != NULL && p_cur->uusInfo->uusData != NULL) {
-                    RIL_UUS_Info *uusInfo = p_cur->uusInfo;
-                    calls[i].uusInfo.resize(1);
-                    calls[i].uusInfo[0].uusType = (UusType) uusInfo->uusType;
-                    calls[i].uusInfo[0].uusDcs = (UusDcs) uusInfo->uusDcs;
-                    // convert uusInfo->uusData to a null-terminated string
-                    char *nullTermStr = strndup(uusInfo->uusData, uusInfo->uusLength);
-                    calls[i].uusInfo[0].uusData = nullTermStr;
-                    free(nullTermStr);
-                }
+                convertRilCallToHal(&calls[i], p_cur);
             }
         }
 
