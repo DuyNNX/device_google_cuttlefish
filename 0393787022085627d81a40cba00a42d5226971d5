@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9cb56e66_5b04f59a",
+        "filename": "host/libs/vm_manager/vm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-01-31T00:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab0a5db7_2d25fa88",
+      "range": {
+        "startLine": 129,
+        "startChar": 6,
+        "endLine": 131,
+        "endChar": 17
+      },
+      "revId": "0393787022085627d81a40cba00a42d5226971d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "54a26460_108b6f06",
         "filename": "host/libs/vm_manager/vm_manager.cpp",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "0393787022085627d81a40cba00a42d5226971d5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93169a79_27d65c28",
+        "filename": "host/libs/vm_manager/vm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-01-31T00:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54a26460_108b6f06",
+      "range": {
+        "startLine": 141,
+        "startChar": 72,
+        "endLine": 141,
+        "endChar": 73
+      },
+      "revId": "0393787022085627d81a40cba00a42d5226971d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f0d7014f_f329ad40",
+        "filename": "host/libs/vm_manager/vm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-01-31T00:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1ec2d3c_3dfba29b",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 150,
+        "endChar": 41
+      },
+      "revId": "0393787022085627d81a40cba00a42d5226971d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ca14faa_73d3967b",
         "filename": "host/libs/vm_manager/vm_manager.cpp",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "0393787022085627d81a40cba00a42d5226971d5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98d59b14_5988aba3",
+        "filename": "host/libs/vm_manager/vm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-01-31T00:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ca14faa_73d3967b",
+      "range": {
+        "startLine": 160,
+        "startChar": 21,
+        "endLine": 160,
+        "endChar": 22
+      },
+      "revId": "0393787022085627d81a40cba00a42d5226971d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
