@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "2ddd8c4f_73358a38",
+        "filename": "host/libs/vm_manager/vm_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-01-31T00:55:47Z",
+      "side": 1,
+      "message": "nit: consider std::pair\u003cint\u003e instead of vector if these are always two integers.",
+      "range": {
+        "startLine": 139,
+        "startChar": 42,
+        "endLine": 139,
+        "endChar": 53
+      },
+      "revId": "c58485bc2448676ef0fece966a3372f468941293",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0aa2a432_1cb49ff7",
+        "filename": "host/libs/vm_manager/vm_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-01-31T00:55:47Z",
+      "side": 1,
+      "message": "not really true, it could be crosvm (in group \"virtaccess\") but have an older kernel version.\nMaybe it would be better to rewrite this as:\nauto in_cros \u003d cvd::InGroup(\"virtaccess\");\nif (in_cros) {\n    return in_cvdnetwork \u0026\u0026 VmManager::LinuxVersionAtLeast(config_commands, version, 4, 4);\n} else {\n    auto in_kvm \u003d VmManager::UserInGroup(\"kvm\", config_commands);\n    auto linux_ver_4_8 \u003d VmManager::LinuxVersionAtLeast(config_commands, version, 4, 8);\n    return in_cvdnetwork \u0026\u0026 in_kvm \u0026\u0026 linux_ver_4_8;\n}",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 28
+      },
+      "revId": "c58485bc2448676ef0fece966a3372f468941293",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "74352e17_411eb946",
         "filename": "host/libs/vm_manager/vm_manager.h",
         "patchSetId": 2
