@@ -24,6 +24,7 @@
     {RIL_REQUEST_CHANGE_SIM_PIN2, radio_1_5::changeIccPin2ForAppResponse},
     {RIL_REQUEST_ENTER_NETWORK_DEPERSONALIZATION, radio_1_5::supplyNetworkDepersonalizationResponse},
     {RIL_REQUEST_GET_CURRENT_CALLS, radio_1_5::getCurrentCallsResponse},
+    {RIL_REQUEST_GET_CURRENT_CALLS_1_5, radio_1_5::getCurrentCallsResponse},
     {RIL_REQUEST_DIAL, radio_1_5::dialResponse},
     {RIL_REQUEST_GET_IMSI, radio_1_5::getIMSIForAppResponse},
     {RIL_REQUEST_HANGUP, radio_1_5::hangupConnectionResponse},
