@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b9c0075f_119c6f91",
+        "filename": "host/libs/vm_manager/vm_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-01-31T01:29:54Z",
+      "side": 1,
+      "message": "I thought about pair, but can I create an empty pair? I\u0027m trying to overload the pair and pass/fail when retrieving the kernel version.",
+      "parentUuid": "2ddd8c4f_73358a38",
+      "range": {
+        "startLine": 139,
+        "startChar": 42,
+        "endLine": 139,
+        "endChar": 53
+      },
+      "revId": "c58485bc2448676ef0fece966a3372f468941293",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0aa2a432_1cb49ff7",
         "filename": "host/libs/vm_manager/vm_manager.cpp",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "c58485bc2448676ef0fece966a3372f468941293",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da39e02e_4d522365",
+        "filename": "host/libs/vm_manager/vm_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-01-31T01:29:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0aa2a432_1cb49ff7",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 28
+      },
+      "revId": "c58485bc2448676ef0fece966a3372f468941293",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
