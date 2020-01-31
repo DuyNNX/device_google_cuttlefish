@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab0a5db7_2d25fa88",
+        "filename": "host/libs/vm_manager/vm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-01-31T00:37:01Z",
+      "side": 1,
+      "message": "nit:\n\nreturn std::vector\u003cint\u003e{major, minor};",
+      "range": {
+        "startLine": 129,
+        "startChar": 6,
+        "endLine": 131,
+        "endChar": 17
+      },
+      "revId": "0393787022085627d81a40cba00a42d5226971d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54a26460_108b6f06",
+        "filename": "host/libs/vm_manager/vm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-01-31T00:37:01Z",
+      "side": 1,
+      "message": "nit: please always use brackets.",
+      "range": {
+        "startLine": 141,
+        "startChar": 72,
+        "endLine": 141,
+        "endChar": 73
+      },
+      "revId": "0393787022085627d81a40cba00a42d5226971d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1ec2d3c_3dfba29b",
+        "filename": "host/libs/vm_manager/vm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-01-31T00:37:01Z",
+      "side": 1,
+      "message": "The stream outputs can print integers as well, so this could be combined into\n\nLOG(ERROR) \u003c\u003c \"Kernel version must be \u003e\u003d \" major \u003c\u003c \".\" \u003c\u003c minor\n           \u003c\u003c \", have \" \u003c\u003c version[0] \u003c\u003c \".\" \u003c\u003c version[1];",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 150,
+        "endChar": 41
+      },
+      "revId": "0393787022085627d81a40cba00a42d5226971d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ca14faa_73d3967b",
+        "filename": "host/libs/vm_manager/vm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-01-31T00:37:01Z",
+      "side": 1,
+      "message": "nit: brackets here as well",
+      "range": {
+        "startLine": 160,
+        "startChar": 21,
+        "endLine": 160,
+        "endChar": 22
+      },
+      "revId": "0393787022085627d81a40cba00a42d5226971d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
