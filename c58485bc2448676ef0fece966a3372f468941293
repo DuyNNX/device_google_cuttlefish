@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "431fdb32_d5bff5ae",
+        "filename": "host/libs/vm_manager/vm_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-01-31T01:56:40Z",
+      "side": 1,
+      "message": "Hmm, I\u0027m not sure the code is nicer, but I did it anyway :)",
+      "parentUuid": "986e21a8_993c076e",
+      "range": {
+        "startLine": 139,
+        "startChar": 42,
+        "endLine": 139,
+        "endChar": 53
+      },
+      "revId": "c58485bc2448676ef0fece966a3372f468941293",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0aa2a432_1cb49ff7",
         "filename": "host/libs/vm_manager/vm_manager.cpp",
         "patchSetId": 2
