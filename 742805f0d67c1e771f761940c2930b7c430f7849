@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b27c6208_1fcf70e2",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-01-31T21:19:34Z",
+      "side": 1,
+      "message": "a space may be needed after -t or the command may end up like this `lsoft -tfile file file`",
+      "range": {
+        "startLine": 469,
+        "startChar": 31,
+        "endLine": 469,
+        "endChar": 34
+      },
+      "revId": "742805f0d67c1e771f761940c2930b7c430f7849",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
