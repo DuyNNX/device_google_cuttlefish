@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c54301b2_96526fb5",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-02-03T12:13:11Z",
+      "side": 1,
+      "message": "Jason, does the 2D backend require an explicit mode string like this one?",
+      "revId": "e7a324e53e8de67201d1399fa75ca468b2f6546c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
