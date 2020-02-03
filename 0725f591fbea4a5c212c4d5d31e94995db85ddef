@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad2ec71c_1f4f01be",
+        "filename": "shared/device.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-02-03T18:58:57Z",
+      "side": 1,
+      "message": "nit: you mentioned we were going with the one word \"gfxstream\" :)",
+      "range": {
+        "startLine": 107,
+        "startChar": 27,
+        "endLine": 107,
+        "endChar": 40
+      },
+      "revId": "0725f591fbea4a5c212c4d5d31e94995db85ddef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f52b60b_7b3deb25",
+        "filename": "shared/device.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-02-03T18:58:57Z",
+      "side": 1,
+      "message": "Are the \"_enc\" libraries needed? In aosp/1199436, it seems like we\u0027re only ever specifying \"emulation\" gl libraries.",
+      "range": {
+        "startLine": 117,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 17
+      },
+      "revId": "0725f591fbea4a5c212c4d5d31e94995db85ddef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c336c98_2aa66246",
+        "filename": "shared/sepolicy/vendor/file_contexts",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-02-03T18:58:57Z",
+      "side": 1,
+      "message": "related to previous comment: are the \"_enc\" ones needed?",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 76
+      },
+      "revId": "0725f591fbea4a5c212c4d5d31e94995db85ddef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
