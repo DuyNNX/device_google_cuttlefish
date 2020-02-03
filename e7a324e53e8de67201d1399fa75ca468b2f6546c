@@ -95,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "7afcf52f_f431d055",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-02-03T22:53:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "753d11b3_53e30ab7",
+      "range": {
+        "startLine": 120,
+        "startChar": 7,
+        "endLine": 120,
+        "endChar": 14
+      },
+      "revId": "e7a324e53e8de67201d1399fa75ca468b2f6546c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c54301b2_96526fb5",
         "filename": "host/libs/vm_manager/crosvm_manager.cpp",
         "patchSetId": 8
@@ -124,6 +148,24 @@
       "side": 1,
       "message": "Yes, it will the explicit mode string. I will update that soon when I update the crosvm binary in AOSP and switch to minigbm in non-accelerated rendering mode.",
       "parentUuid": "c54301b2_96526fb5",
+      "revId": "e7a324e53e8de67201d1399fa75ca468b2f6546c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "03465885_63ee419c",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-02-03T22:53:55Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0c04ac95_935f66d6",
       "revId": "e7a324e53e8de67201d1399fa75ca468b2f6546c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
