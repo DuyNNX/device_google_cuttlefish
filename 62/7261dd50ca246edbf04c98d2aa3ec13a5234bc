@@ -1,0 +1,9 @@
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Lint+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Code-Review+1: Anton Hansson <hansson@google.com>
+Code-Review+2: Alistair Delva <adelva@google.com>
+Submitted-by: Nikita Ioffe <ioffe@google.com>
+Submitted-at: Mon, 03 Feb 2020 10:24:37 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/google/cuttlefish/+/1222957
+Project: device/google/cuttlefish
+Branch: refs/heads/master
