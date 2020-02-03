@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "059df349_5432fbb7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-02-03T22:37:42Z",
+      "side": 1,
+      "message": "In the current state, gpu_mode\u003dgfxstream will require other libs on host and a crosvm build w/ the feature active, so we\u0027ll expect Test: launch_cvd --gpu_mode\u003dgfxstream to fail. The others work though and I\u0027ll put up results with various combinations of crosvm versions / host libs",
+      "parentUuid": "06625137_015e0db9",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "e7a324e53e8de67201d1399fa75ca468b2f6546c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7fd3ac50_58d326b1",
         "filename": "host/libs/config/cuttlefish_config.cpp",
         "patchSetId": 8
