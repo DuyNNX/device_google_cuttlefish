@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "06625137_015e0db9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-02-03T18:42:15Z",
+      "side": 1,
+      "message": "Make sure to add a \"Test:\" clause to the commit message.\n\nMaybe just boot with each of the three modes and add \n\n\"\nTest: launch_cvd\nTest: launch_cvd --gpu_mode\u003ddrm_virgl\nTest: launch_cvd --gpu_mode\u003dgfxstream\n\"",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "e7a324e53e8de67201d1399fa75ca468b2f6546c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fd3ac50_58d326b1",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-02-03T18:42:15Z",
+      "side": 1,
+      "message": "In chat, you mentioned we were going with one word \"gfxstream\" :)",
+      "range": {
+        "startLine": 166,
+        "startChar": 39,
+        "endLine": 166,
+        "endChar": 49
+      },
+      "revId": "e7a324e53e8de67201d1399fa75ca468b2f6546c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c54301b2_96526fb5",
         "filename": "host/libs/vm_manager/crosvm_manager.cpp",
         "patchSetId": 8
@@ -16,6 +62,24 @@
       "revId": "e7a324e53e8de67201d1399fa75ca468b2f6546c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c04ac95_935f66d6",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-02-03T18:42:15Z",
+      "side": 1,
+      "message": "Yes, it will the explicit mode string. I will update that soon when I update the crosvm binary in AOSP and switch to minigbm in non-accelerated rendering mode.",
+      "parentUuid": "c54301b2_96526fb5",
+      "revId": "e7a324e53e8de67201d1399fa75ca468b2f6546c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
