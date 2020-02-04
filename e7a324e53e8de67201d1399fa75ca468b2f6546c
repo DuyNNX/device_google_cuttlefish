@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "fae028db_b51b1080",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-02-04T00:11:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "059df349_5432fbb7",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "e7a324e53e8de67201d1399fa75ca468b2f6546c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fd3ac50_58d326b1",
         "filename": "host/libs/config/cuttlefish_config.cpp",
         "patchSetId": 8
