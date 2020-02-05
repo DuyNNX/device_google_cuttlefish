@@ -57,8 +57,8 @@ for arg in "$@" ; do
 	fi
 done
 
-USE_IMAGE=`[ -z "${IMAGE}" ] && echo "0" || echo "1"`
-OVERWRITE=`[ -e "${IMAGE}" ] && echo "1" || echo "0"`
+USE_IMAGE=$( [ -z "${IMAGE}" ] && echo "0" || echo "1" )
+OVERWRITE=$( [ -e "${IMAGE}" ] && echo "1" || echo "0" )
 if [ -z $KERNEL_DIR ]; then
 	flags_help
 	exit 1
@@ -68,28 +68,21 @@ if [ ! -e "${KERNEL_DIR}" ]; then
 	exit 1
 fi
 
-# escalate to superuser
-if [ $UID -ne 0 ]; then
-	cd ${ANDROID_BUILD_TOP}
-	. ./build/envsetup.sh
-	lunch ${TARGET_PRODUCT}-${TARGET_BUILD_VARIANT}
-	mmma external/u-boot
-	cd -
-	exec sudo -E "${0}" ${@}
-fi
+# get superuser permissions early
+sudo true
 
 if [ $OVERWRITE -eq 1 ]; then
 	OVERWRITE_IMAGE=${IMAGE}
-	IMAGE=`mktemp`
+	IMAGE=$( mktemp )
 fi
 
 if [ $USE_IMAGE -eq 0 ]; then
-	init_devs=`lsblk --nodeps -oNAME -n`
+	init_devs=$( lsblk --nodeps -oNAME -n )
 	echo "Reinsert device (to write to) into PC"
 	while true; do
-		devs=`lsblk --nodeps -oNAME -n`
+		devs=$( lsblk --nodeps -oNAME -n )
 		new_devs="$(echo -e "${init_devs}\n${devs}" | sort | uniq -u | awk 'NF')"
-		num_devs=`echo "${new_devs}" | wc -l`
+		num_devs=$( echo "${new_devs}" | wc -l )
 		if [[ "${new_devs}" == "" ]]; then
 			num_devs=0
 		fi
@@ -128,8 +121,8 @@ fi
 cd ${ANDROID_BUILD_TOP}/external/u-boot
 
 if [ ${FLAGS_p2} -eq ${FLAGS_TRUE} ]; then
-	tmpfile=`mktemp`
-	bootenv=`mktemp`
+	tmpfile=$( mktemp )
+	bootenv=$( mktemp )
 	cat > ${tmpfile} << "EOF"
 bootdelay=2
 baudrate=1500000
@@ -144,20 +137,20 @@ scan_for_boot_part=part list mmc ${devnum} -bootable devplist; env exists devpli
 find_script=if test -e mmc ${devnum}:${distro_bootpart} /boot/boot.scr; then echo Found U-Boot script /boot/boot.scr; run run_scr; fi
 run_scr=load mmc ${devnum}:${distro_bootpart} ${scriptaddr} /boot/boot.scr; source ${scriptaddr}
 EOF
-	echo "Sha=`${script_dir}/gen_sha.sh --kernel ${KERNEL_DIR}`" >> ${tmpfile}
+	echo "Sha=$( ${script_dir}/gen_sha.sh --kernel ${KERNEL_DIR} )" >> ${tmpfile}
 	${ANDROID_HOST_OUT}/bin/mkenvimage -s 32768 -o ${bootenv} - < ${tmpfile}
 fi
 
 if [ ${FLAGS_p1} -eq ${FLAGS_TRUE} ] || [ ${FLAGS_p3} -eq ${FLAGS_TRUE} ]; then
 	make ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- rock-pi-4-rk3399_defconfig
 	if [ ${FLAGS_p1} -eq ${FLAGS_TRUE} ]; then
-		make ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- -j`nproc`
+		make ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- -j$( nproc )
 	fi
 	if [ ${FLAGS_p3} -eq ${FLAGS_TRUE} ]; then
 		make ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- u-boot.itb
 	fi
 	if [ ${FLAGS_p1} -eq ${FLAGS_TRUE} ]; then
-		idbloader=`mktemp`
+		idbloader=$( mktemp )
 		${ANDROID_HOST_OUT}/bin/mkimage -n rk3399 -T rksd -d tpl/u-boot-tpl.bin ${idbloader}
 		cat spl/u-boot-spl.bin >> ${idbloader}
 	fi
@@ -174,14 +167,14 @@ if [ ${FLAGS_p5} -eq ${FLAGS_TRUE} ]; then
 	e2fsck -f ${IMAGE}
 	resize2fs ${IMAGE}
 
-	mntdir=`mktemp -d`
-	mount ${IMAGE} ${mntdir}
+	mntdir=$( mktemp -d )
+	sudo mount ${IMAGE} ${mntdir}
 	if [ $? != 0 ]; then
 		echo "error: unable to mount ${IMAGE} ${mntdir}"
 		exit 1
 	fi
 
-	cat > ${mntdir}/boot/boot.cmd << "EOF"
+	sudo bash -c "cat > ${mntdir}/boot/boot.cmd << \"EOF\"
 setenv start_poe 'gpio set 150; gpio clear 146'
 run start_poe
 setenv bootcmd_dhcp '
@@ -194,19 +187,19 @@ if dhcp ${scriptaddr} manifest.txt; then
 	setenv OldSha ${Sha}
 	setenv Sha
 	env import -t ${scriptaddr} 0x8000 ManifestVersion
-	echo "Manifest version $ManifestVersion";
-	if test "$ManifestVersion" = "1"; then
+	echo \"Manifest version $ManifestVersion\";
+	if test \"$ManifestVersion\" = \"1\"; then
 		run manifest1
-	elif test "$ManifestVersion" = "2"; then
+	elif test \"$ManifestVersion\" = \"2\"; then
 		run manifest2
 	else
 		run manifestX
 	fi
 fi'
-setenv manifestX 'echo "***** ERROR: Unknown manifest version! *****";'
+setenv manifestX 'echo \"***** ERROR: Unknown manifest version! *****\";'
 setenv manifest1 '
 env import -t ${scriptaddr} 0x8000
-if test "$Sha" != "$OldSha"; then
+if test \"$Sha\" != \"$OldSha\"; then
 	setenv serverip ${TftpServer}
 	setenv loadaddr 0x00200000
 	mmc dev 0 0;
@@ -219,12 +212,12 @@ if test "$Sha" != "$OldSha"; then
 	env export -b ${scriptaddr} 0x8000
 	mmc write ${scriptaddr} 0x1fc0 0x40
 else
-	echo "Already have ${Sha}. Booting..."
+	echo \"Already have ${Sha}. Booting...\"
 fi'
 setenv manifest2 '
 env import -t ${scriptaddr} 0x8000
-if test "$DFUethaddr" = "$ethaddr" || test "$DFUethaddr" = ""; then
-	if test "$Sha" != "$OldSha"; then
+if test \"$DFUethaddr\" = \"$ethaddr\" || test \"$DFUethaddr\" = \"\"; then
+	if test \"$Sha\" != \"$OldSha\"; then
 		setenv serverip ${TftpServer}
 		setenv loadaddr 0x00200000
 		mmc dev 0 0;
@@ -237,20 +230,20 @@ if test "$DFUethaddr" = "$ethaddr" || test "$DFUethaddr" = ""; then
 		env export -b ${scriptaddr} 0x8000
 		mmc write ${scriptaddr} 0x1fc0 0x40
 	else
-		echo "Already have ${Sha}. Booting..."
+		echo \"Already have ${Sha}. Booting...\"
 	fi
 else
-	echo "Update ${Sha} is not for me. Booting..."
+	echo \"Update ${Sha} is not for me. Booting...\"
 fi'
 setenv tftpget1 '
-if test "$file" != ""; then
+if test \"$file\" != \"\"; then
 	mw.b ${loadaddr} 0 0x400000
 	tftp ${file}
 	if test $? = 0; then
 		setenv isGz 0 && setexpr isGz sub .*\\.gz\$ 1 ${file}
 		if test $isGz = 1; then
 			if test ${file} = ${UbootEnv}; then
-				echo "** gzipped env unsupported **"
+				echo \"** gzipped env unsupported **\"
 			else
 				setexpr boffset ${offset} * 0x200
 				gzwrite mmc 0 ${loadaddr} 0x${filesize} 100000 ${boffset} && echo Updated: ${file}
@@ -279,12 +272,12 @@ fi
 load mmc ${devnum}:${distro_bootpart} 0x02080000 /boot/Image
 load mmc ${devnum}:${distro_bootpart} 0x04000000 /boot/uInitrd
 load mmc ${devnum}:${distro_bootpart} 0x01f00000 /boot/dtb/rockchip/rk3399-rock-pi-4.dtb
-setenv finduuid "part uuid mmc ${devnum}:${distro_bootpart} uuid"
+setenv finduuid \"part uuid mmc ${devnum}:${distro_bootpart} uuid\"
 run finduuid
-setenv bootargs "earlycon=uart8250,mmio32,0xff1a0000 console=ttyS2,1500000n8 loglevel=7 root=PARTUUID=${uuid} rootwait rootfstype=ext4 sdhci.debug_quirks=0x20000000"
+setenv bootargs \"earlycon=uart8250,mmio32,0xff1a0000 console=ttyS2,1500000n8 loglevel=7 root=PARTUUID=${uuid} rootwait rootfstype=ext4 sdhci.debug_quirks=0x20000000\"
 booti 0x02080000 0x04000000 0x01f00000
-EOF
-	${ANDROID_HOST_OUT}/bin/mkimage \
+EOF"
+	sudo ${ANDROID_HOST_OUT}/bin/mkimage \
 		-C none -A arm -T script -d ${mntdir}/boot/boot.cmd ${mntdir}/boot/boot.scr
 
 	cd ${KERNEL_DIR}
@@ -293,33 +286,33 @@ EOF
 	make ARCH=arm64 CC=clang CROSS_COMPILE=aarch64-linux-androidkernel- \
 	      CLANG_TRIPLE=aarch64-linux-gnu- rockpi4_defconfig
 	make ARCH=arm64 CC=clang CROSS_COMPILE=aarch64-linux-androidkernel- \
-	      CLANG_TRIPLE=aarch64-linux-gnu- -j`nproc`
+	      CLANG_TRIPLE=aarch64-linux-gnu- -j$( nproc )
 
-	cp ${KERNEL_DIR}/arch/arm64/boot/Image ${mntdir}/boot/
-	mkdir -p ${mntdir}/boot/dtb/rockchip/
-	cp ${KERNEL_DIR}/arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4.dtb ${mntdir}/boot/dtb/rockchip/
+	sudo cp ${KERNEL_DIR}/arch/arm64/boot/Image ${mntdir}/boot/
+	sudo mkdir -p ${mntdir}/boot/dtb/rockchip/
+	sudo cp ${KERNEL_DIR}/arch/arm64/boot/dts/rockchip/rk3399-rock-pi-4.dtb ${mntdir}/boot/dtb/rockchip/
 	cd -
 
-	mount -o bind /proc ${mntdir}/proc
-	mount -o bind /sys ${mntdir}/sys
-	mount -o bind /dev ${mntdir}/dev
+	sudo mount -o bind /proc ${mntdir}/proc
+	sudo mount -o bind /sys ${mntdir}/sys
+	sudo mount -o bind /dev ${mntdir}/dev
 
 	echo "Installing required packages..."
-	chroot ${mntdir} /bin/bash <<EOF
+	sudo chroot ${mntdir} /bin/bash <<EOF
 apt-get update
 apt-get install -y -f initramfs-tools u-boot-tools network-manager openssh-server sudo man-db vim git dpkg-dev cdbs debhelper config-package-dev gdisk eject lzop binfmt-support ntpdate
 EOF
 
 	echo "Turning on DHCP client..."
-	cat >${mntdir}/etc/systemd/network/dhcp.network <<EOF
+	sudo bash -c "cat >${mntdir}/etc/systemd/network/dhcp.network << \"EOF\"
 [Match]
 Name=en*
 
 [Network]
 DHCP=yes
-EOF
+EOF"
 
-	chroot ${mntdir} /bin/bash << "EOT"
+	sudo chroot ${mntdir} /bin/bash << "EOT"
 echo "Adding user vsoc-01 and groups..."
 useradd -m -G kvm,sudo -d /home/vsoc-01 --shell /bin/bash vsoc-01
 echo -e "cuttlefish\ncuttlefish" | passwd
@@ -328,14 +321,14 @@ EOT
 
 	echo "Cloning android-cuttlefish..."
 	cd ${mntdir}/home/vsoc-01
-	git clone https://github.com/google/android-cuttlefish.git
+	sudo git clone https://github.com/google/android-cuttlefish.git
 	cd -
 
 	echo "Creating PoE script..."
-	cat > ${mntdir}/usr/local/bin/poe << "EOF"
+	sudo bash -c "cat > ${mntdir}/usr/local/bin/poe << \"EOF\"
 #!/bin/bash
 
-if [ "$1" == "--start" ]; then
+if [ \"$1\" == \"--start\" ]; then
 	echo 146 > /sys/class/gpio/export
 	echo out > /sys/class/gpio/gpio146/direction
 	echo 0 > /sys/class/gpio/gpio146/value
@@ -345,7 +338,7 @@ if [ "$1" == "--start" ]; then
 	exit 0
 fi
 
-if [ "$1" == "--stop" ]; then
+if [ \"$1\" == \"--stop\" ]; then
 	echo 0 > /sys/class/gpio/gpio146/value
 	echo 146 > /sys/class/gpio/unexport
 	echo 0 > /sys/class/gpio/gpio150/value
@@ -354,28 +347,28 @@ if [ "$1" == "--stop" ]; then
 fi
 
 if [ ! -e /sys/class/gpio/gpio146/value ] || [ ! -e /sys/class/gpio/gpio150/value ]; then
-	echo "error: PoE service not initialized"
+	echo \"error: PoE service not initialized\"
 	exit 1
 fi
 
-if [ "$1" == "0" ] || [ "$1" == "off" ] || [ "$1" == "OFF" ]; then
+if [ \"$1\" == \"0\" ] || [ \"$1\" == \"off\" ] || [ \"$1\" == \"OFF\" ]; then
 	echo 0 > /sys/class/gpio/gpio150/value
 	exit 0
 fi
 
-if [ "$1" == "1" ] || [ "$1" == "on" ] || [ "$1" == "ON" ]; then
+if [ \"$1\" == \"1\" ] || [ \"$1\" == \"on\" ] || [ \"$1\" == \"ON\" ]; then
 	echo 1 > /sys/class/gpio/gpio150/value
 	exit 0
 fi
 
-echo "usage: poe <0|1>"
+echo \"usage: poe <0|1>\"
 exit 1
-EOF
-	chown root:root ${mntdir}/usr/local/bin/poe
-	chmod 755 ${mntdir}/usr/local/bin/poe
+EOF"
+	sudo chown root:root ${mntdir}/usr/local/bin/poe
+	sudo chmod 755 ${mntdir}/usr/local/bin/poe
 
 	echo "Creating PoE service..."
-	cat > ${mntdir}/etc/systemd/system/poe.service << EOF
+	sudo bash -c "cat > ${mntdir}/etc/systemd/system/poe.service << EOF
 [Unit]
  Description=PoE service
  ConditionPathExists=/usr/local/bin/poe
@@ -389,13 +382,13 @@ EOF
 
 [Install]
  WantedBy=multi-user.target
-EOF
+EOF"
 
 	echo "Creating led script..."
-	cat > ${mntdir}/usr/local/bin/led << "EOF"
+	sudo bash -c "cat > ${mntdir}/usr/local/bin/led << \"EOF\"
 #!/bin/bash
 
-if [ "$1" == "--start" ]; then
+if [ \"$1\" == \"--start\" ]; then
 	echo 125 > /sys/class/gpio/export
 	echo out > /sys/class/gpio/gpio125/direction
 	chmod 666 /sys/class/gpio/gpio125/value
@@ -403,35 +396,35 @@ if [ "$1" == "--start" ]; then
 	exit 0
 fi
 
-if [ "$1" == "--stop" ]; then
+if [ \"$1\" == \"--stop\" ]; then
 	echo 0 > /sys/class/gpio/gpio125/value
 	echo 125 > /sys/class/gpio/unexport
 	exit 0
 fi
 
 if [ ! -e /sys/class/gpio/gpio125/value ]; then
-	echo "error: led service not initialized"
+	echo \"error: led service not initialized\"
 	exit 1
 fi
 
-if [ "$1" == "0" ] || [ "$1" == "off" ] || [ "$1" == "OFF" ]; then
+if [ \"$1\" == \"0\" ] || [ \"$1\" == \"off\" ] || [ \"$1\" == \"OFF\" ]; then
 	echo 0 > /sys/class/gpio/gpio125/value
 	exit 0
 fi
 
-if [ "$1" == "1" ] || [ "$1" == "on" ] || [ "$1" == "ON" ]; then
+if [ \"$1\" == \"1\" ] || [ \"$1\" == \"on\" ] || [ \"$1\" == \"ON\" ]; then
 	echo 1 > /sys/class/gpio/gpio125/value
 	exit 0
 fi
 
-echo "usage: led <0|1>"
+echo \"usage: led <0|1>\"
 exit 1
-EOF
-	chown root:root ${mntdir}/usr/local/bin/led
-	chmod 755 ${mntdir}/usr/local/bin/led
+EOF"
+	sudo chown root:root ${mntdir}/usr/local/bin/led
+	sudo chmod 755 ${mntdir}/usr/local/bin/led
 
 	echo "Creating led service..."
-	cat > ${mntdir}/etc/systemd/system/led.service << EOF
+	sudo bash -c "cat > ${mntdir}/etc/systemd/system/led.service << EOF
 [Unit]
  Description=led service
  ConditionPathExists=/usr/local/bin/led
@@ -445,10 +438,10 @@ EOF
 
 [Install]
  WantedBy=multi-user.target
-EOF
+EOF"
 
 	echo "Creating SD duplicator script..."
-	cat > ${mntdir}/usr/local/bin/sd-dupe << "EOF"
+	sudo bash -c "cat > ${mntdir}/usr/local/bin/sd-dupe << \"EOF\"
 #!/bin/bash
 led 0
 
@@ -466,8 +459,8 @@ if [ -e /dev/mmcblk0p5 ] && [ -e /dev/mmcblk1p5 ]; then
 	sgdisk -a1 -n:4:24576:32767 -t:4:8301 -c:4:trust /dev/${dest_dev}
 	sgdisk -a1 -n:5:32768:- -A:5:set:2 -t:5:8305 -c:5:rootfs /dev/${dest_dev}
 
-	src_block_count=`tune2fs -l /dev/${src_dev}${part_num} | grep "Block count:" | sed 's/.*: *//'`
-	src_block_size=`tune2fs -l /dev/${src_dev}${part_num} | grep "Block size:" | sed 's/.*: *//'`
+	src_block_count=$( tune2fs -l /dev/${src_dev}${part_num} | grep \"Block count:\" | sed 's/.*: *//' )
+	src_block_size=$( tune2fs -l /dev/${src_dev}${part_num} | grep \"Block size:\" | sed 's/.*: *//' )
 	src_fs_size=$(( src_block_count*src_block_size ))
 	src_fs_size_m=$(( src_fs_size / 1024 / 1024 + 1 ))
 
@@ -476,49 +469,49 @@ if [ -e /dev/mmcblk0p5 ] && [ -e /dev/mmcblk1p5 ]; then
 	dd if=/dev/${src_dev}p3 of=/dev/${dest_dev}p3 conv=sync,noerror status=progress
 	dd if=/dev/${src_dev}p4 of=/dev/${dest_dev}p4 conv=sync,noerror status=progress
 
-	echo "Writing ${src_fs_size_m} MB: /dev/${src_dev} -> /dev/${dest_dev}..."
+	echo \"Writing ${src_fs_size_m} MB: /dev/${src_dev} -> /dev/${dest_dev}...\"
 	dd if=/dev/${src_dev}${part_num} of=/dev/${dest_dev}${part_num} bs=1M conv=sync,noerror status=progress
 
-	echo "Expanding /dev/${dest_dev}${part_num} filesystem..."
+	echo \"Expanding /dev/${dest_dev}${part_num} filesystem...\"
 	e2fsck -fy /dev/${dest_dev}${part_num}
 	resize2fs /dev/${dest_dev}${part_num}
 	tune2fs -O has_journal /dev/${dest_dev}${part_num}
 	e2fsck -fy /dev/${dest_dev}${part_num}
 	sync /dev/${dest_dev}
 
-	echo "Cleaning up..."
+	echo \"Cleaning up...\"
 	mount /dev/${dest_dev}${part_num} /media
 	chroot /media /usr/local/bin/install-cleanup
 
 	if [ $? == 0 ]; then
-		echo "Successfully copied Rock Pi image!"
+		echo \"Successfully copied Rock Pi image!\"
 		while true; do
 			led 1; sleep 0.5
 			led 0; sleep 0.5
 		done
 	else
-		echo "Error while copying Rock Pi image"
+		echo \"Error while copying Rock Pi image\"
 		while true; do
 			led 1; sleep 0.1
 			led 0; sleep 0.1
 		done
 	fi
 else
-	echo "Expanding /dev/${dest_dev}${part_num} filesystem..."
+	echo \"Expanding /dev/${dest_dev}${part_num} filesystem...\"
 	e2fsck -fy /dev/${dest_dev}${part_num}
 	resize2fs /dev/${dest_dev}${part_num}
 	tune2fs -O has_journal /dev/${dest_dev}${part_num}
 	e2fsck -fy /dev/${dest_dev}${part_num}
 	sync /dev/${dest_dev}
 
-	echo "Cleaning up..."
+	echo \"Cleaning up...\"
 	/usr/local/bin/install-cleanup
 fi
-EOF
+EOF"
 	chmod +x ${mntdir}/usr/local/bin/sd-dupe
 
 	echo "Creating SD duplicator service..."
-	cat > ${mntdir}/etc/systemd/system/sd-dupe.service << EOF
+	sudo bash -c "cat > ${mntdir}/etc/systemd/system/sd-dupe.service << EOF
 [Unit]
  Description=Duplicate SD card rootfs to eMMC on Rock Pi
  ConditionPathExists=/usr/local/bin/sd-dupe
@@ -532,13 +525,13 @@ EOF
 
 [Install]
  WantedBy=multi-user.target
-EOF
+EOF"
 
-	umount ${mntdir}/sys
-	umount ${mntdir}/dev
-	umount ${mntdir}/proc
+	sudo umount ${mntdir}/sys
+	sudo umount ${mntdir}/dev
+	sudo umount ${mntdir}/proc
 
-	chroot ${mntdir} /bin/bash << "EOT"
+	sudo chroot ${mntdir} /bin/bash << "EOT"
 echo "Installing cuttlefish-common package..."
 dpkg --add-architecture amd64
 apt-get update
@@ -555,12 +548,12 @@ rm -rf /home/vsoc-01/*
 EOT
 
 	echo "Creating cleanup script..."
-	cat > ${mntdir}/usr/local/bin/install-cleanup << "EOF"
+	sudo bash -c "cat > ${mntdir}/usr/local/bin/install-cleanup << \"EOF\"
 #!/bin/bash
-echo "nameserver 8.8.8.8" > /etc/resolv.conf
-MAC=`ip link | grep eth0 -A1 | grep ether | sed 's/.*\(..:..:..:..:..:..\) .*/\1/' | tr -d :`
-sed -i " 1 s/.*/& rockpi-${MAC}/" /etc/hosts
-sudo hostnamectl set-hostname "rockpi-${MAC}"
+echo \"nameserver 8.8.8.8\" > /etc/resolv.conf
+MAC=$( ip link | grep eth0 -A1 | grep ether | sed 's/.*\(..:..:..:..:..:..\) .*/\1/' | tr -d : )
+sed -i \" 1 s/.*/& rockpi-${MAC}/\" /etc/hosts
+sudo hostnamectl set-hostname \"rockpi-${MAC}\"
 
 rm /etc/machine-id
 rm /var/lib/dbus/machine-id
@@ -571,10 +564,10 @@ systemctl disable sd-dupe
 rm /etc/systemd/system/sd-dupe.service
 rm /usr/local/bin/sd-dupe
 rm /usr/local/bin/install-cleanup
-EOF
+EOF"
 	chmod +x ${mntdir}/usr/local/bin/install-cleanup
 
-	chroot ${mntdir} /bin/bash << "EOT"
+	sudo chroot ${mntdir} /bin/bash << "EOT"
 echo "Enabling services..."
 systemctl enable poe
 systemctl enable led
@@ -586,7 +579,7 @@ mkimage -A arm -O linux -T ramdisk -C none -a 0 -e 0 -n uInitrd -d /boot/initrd.
 ln -s /boot/uInitrd-5.2.0 /boot/uInitrd
 EOT
 
-	umount ${mntdir}
+	sudo umount ${mntdir}
 
 	# Turn on journaling
 	tune2fs -O ^has_journal ${IMAGE}
@@ -599,18 +592,18 @@ if [ ${USE_IMAGE} -eq 0 ]; then
 	device=/dev/${mmc_dev}
 	devicep=${device}
 
-	sgdisk -Z -a1 ${device}
-	sgdisk -a1 -n:1:64:8127 -t:1:8301 -c:1:loader1 ${device}
-	sgdisk -a1 -n:2:8128:8191 -t:2:8301 -c:2:env ${device}
-	sgdisk -a1 -n:3:16384:24575 -t:3:8301 -c:3:loader2 ${device}
-	sgdisk -a1 -n:4:24576:32767 -t:4:8301 -c:4:trust ${device}
-	sgdisk -a1 -n:5:32768:${end_sector} -A:5:set:2 -t:5:8305 -c:5:rootfs ${device}
+	sudo sgdisk -Z -a1 ${device}
+	sudo sgdisk -a1 -n:1:64:8127 -t:1:8301 -c:1:loader1 ${device}
+	sudo sgdisk -a1 -n:2:8128:8191 -t:2:8301 -c:2:env ${device}
+	sudo sgdisk -a1 -n:3:16384:24575 -t:3:8301 -c:3:loader2 ${device}
+	sudo sgdisk -a1 -n:4:24576:32767 -t:4:8301 -c:4:trust ${device}
+	sudo sgdisk -a1 -n:5:32768:${end_sector} -A:5:set:2 -t:5:8305 -c:5:rootfs ${device}
 	if [ ${FLAGS_p5} -eq ${FLAGS_TRUE} ]; then
-		dd if=${IMAGE} of=${devicep}5 bs=1M
-		resize2fs ${devicep}5 >/dev/null 2>&1
+		sudo dd if=${IMAGE} of=${devicep}5 bs=1M
+		sudo resize2fs ${devicep}5 >/dev/null 2>&1
 	fi
 else
-	device=$(losetup -f)
+	device=$( losetup -f )
 	devicep=${device}p
 	if [ ${FLAGS_p5} -eq ${FLAGS_FALSE} ]; then
 		fs_end=3G
@@ -619,14 +612,14 @@ else
 	if [ ${FLAGS_p5} -eq ${FLAGS_TRUE} ]; then
 		# Minimize rootfs filesystem
 		while true; do
-			out=`sudo resize2fs -M ${IMAGE} 2>&1`
+			out=$( sudo resize2fs -M ${IMAGE} 2>&1 )
 			if [[ $out =~ "Nothing to do" ]]; then
 				break
 			fi
 		done
 		# Minimize rootfs file size
-		block_count=`sudo tune2fs -l ${IMAGE} | grep "Block count:" | sed 's/.*: *//'`
-		block_size=`sudo tune2fs -l ${IMAGE} | grep "Block size:" | sed 's/.*: *//'`
+		block_count=$( sudo tune2fs -l ${IMAGE} | grep "Block count:" | sed 's/.*: *//' )
+		block_size=$( sudo tune2fs -l ${IMAGE} | grep "Block size:" | sed 's/.*: *//' )
 		sector_size=512
 		start_sector=32768
 		fs_size=$(( block_count*block_size ))
@@ -644,7 +637,7 @@ else
 	if [ $OVERWRITE -eq 1 ]; then
 		tmpimg=${OVERWRITE_IMAGE}
 	else
-		tmpimg=`mktemp`
+		tmpimg=$( mktemp )
 	fi
 	truncate -s ${fs_end} ${tmpimg}
 
@@ -656,27 +649,27 @@ else
 	sgdisk -a1 -n:4:24576:32767 -t:4:8301 -c:4:trust ${tmpimg}
 	sgdisk -a1 -n:5:32768:${end_sector} -A:5:set:2 -t:5:8305 -c:5:rootfs ${tmpimg}
 
-	losetup ${device} ${tmpimg}
-	partx -v --add ${device}
+	sudo losetup ${device} ${tmpimg}
+	sudo partx -v --add ${device}
 
 	if [ ${FLAGS_p5} -eq ${FLAGS_TRUE} ]; then
-		dd if=${IMAGE} of=${devicep}5 bs=1M
+		sudo dd if=${IMAGE} of=${devicep}5 bs=1M
 	fi
 fi
 if [ ${FLAGS_p1} -eq ${FLAGS_TRUE} ]; then
-	dd if=${idbloader} of=${devicep}1
+	sudo dd if=${idbloader} of=${devicep}1
 fi
 if [ ${FLAGS_p2} -eq ${FLAGS_TRUE} ]; then
-	dd if=${bootenv} of=${devicep}2
+	sudo dd if=${bootenv} of=${devicep}2
 fi
 if [ ${FLAGS_p3} -eq ${FLAGS_TRUE} ]; then
-	dd if=${ANDROID_BUILD_TOP}/external/u-boot/u-boot.itb of=${devicep}3
+	sudo dd if=${ANDROID_BUILD_TOP}/external/u-boot/u-boot.itb of=${devicep}3
 fi
 if [ ${USE_IMAGE} -eq 1 ]; then
-	chown $SUDO_USER:`id -ng $SUDO_USER` ${tmpimg}
+	chown $SUDO_USER:$( id -ng $SUDO_USER ) ${tmpimg}
 	if [ $OVERWRITE -eq 0 ]; then
 		mv ${tmpimg} ${IMAGE}
 	fi
-	partx -v --delete ${device}
-	losetup -d ${device}
+	sudo partx -v --delete ${device}
+	sudo losetup -d ${device}
 fi
