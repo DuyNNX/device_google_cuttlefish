@@ -153,6 +153,14 @@ BOARD_KERNEL_CMDLINE += firmware_class.path=/vendor/etc/
 BOARD_KERNEL_CMDLINE += init=/init
 BOARD_KERNEL_CMDLINE += androidboot.hardware=cutf_cvm
 
+<<<<<<< HEAD   (43dbeb [WebRTC UI] Remove the onInitialClick event handler)
+=======
+# TODO(b/176860479): Remove once goldfish and cuttlefish share a wifi implementation
+BOARD_KERNEL_CMDLINE += mac80211_hwsim.radios=0
+
+BOARD_KERNEL_CMDLINE += loop.max_part=7
+
+>>>>>>> CHANGE (a0e447 Re-disable mac80211_hwsim.)
 ifeq ($(TARGET_USERDATAIMAGE_FILE_SYSTEM_TYPE),f2fs)
 BOARD_KERNEL_CMDLINE += androidboot.fstab_suffix=f2fs
 endif
