@@ -13,6 +13,9 @@
     },
     {
       "name": "hal_implementation_test"
+    },
+    {
+      "name": "CtsPerfettoTestCases"
     }
   ]
 }
