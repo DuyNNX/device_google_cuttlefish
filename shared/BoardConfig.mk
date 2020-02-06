@@ -181,6 +181,7 @@ BOARD_KERNEL_CMDLINE += firmware_class.path=/vendor/etc/
 
 BOARD_KERNEL_CMDLINE += init=/init
 BOARD_KERNEL_CMDLINE += androidboot.hardware=cutf_cvm
+BOARD_KERNEL_CMDLINE += mac80211_hwsim.radios=0
 
 BOARD_KERNEL_CMDLINE += loop.max_part=7
 
