@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8f95b94_2f90d847",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-02-07T00:00:33Z",
+      "side": 0,
+      "message": "would it make sense to set properties based on these in the build system, so that we don\u0027t need to update every device manually?",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 37
+      },
+      "revId": "90532354e6cc5bfa157c16e8f531268f4857f0f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
