@@ -22,6 +22,30 @@
       "revId": "90532354e6cc5bfa157c16e8f531268f4857f0f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e6d8ba9_8b92b9d8",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1187124
+      },
+      "writtenOn": "2020-02-07T01:45:11Z",
+      "side": 0,
+      "message": "AFAIK,this is make sence because the configstore sets the config at build time.\nAnd we have shared the matching between each build config and system property in SAC (https://source.android.com/devices/architecture/configuration).\nWe can put the converter in hardware/interfaces/configstore/1.1/default/surfaceflinger.mk, but this will make it harder to delete hardware/interface/configstore.\nSo this should be set to manual.",
+      "parentUuid": "b8f95b94_2f90d847",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 37
+      },
+      "revId": "90532354e6cc5bfa157c16e8f531268f4857f0f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
