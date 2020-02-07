@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3b5940a_157756e9",
+        "filename": "shared/config/fstab",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-02-07T18:00:30Z",
+      "side": 1,
+      "message": "It\u0027s also needed to add \"inlinecrypt\" to the mount options here.  The fileencryption option just selects the encryption format, not the implementation.\n\nSee https://docs.google.com/document/d/1YMTJVPGhRGu-5Yb7Ms8gRqM4e35AybPFOfrYvGy0fpY\n\nWhen we have a chance, we\u0027re also going to document the new options properly in https://source.android.com/security/encryption/file-based#enabling-file-based-encryption",
+      "range": {
+        "startLine": 4,
+        "startChar": 39,
+        "endLine": 4,
+        "endChar": 59
+      },
+      "revId": "33039ca94a29d7b4913e9191f81b710d88f0e420",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
