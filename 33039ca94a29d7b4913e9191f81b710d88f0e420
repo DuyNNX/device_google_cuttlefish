@@ -22,6 +22,30 @@
       "revId": "33039ca94a29d7b4913e9191f81b710d88f0e420",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "784913c8_c7c920c4",
+        "filename": "shared/config/fstab",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-02-07T18:07:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3b5940a_157756e9",
+      "range": {
+        "startLine": 4,
+        "startChar": 39,
+        "endLine": 4,
+        "endChar": 59
+      },
+      "revId": "33039ca94a29d7b4913e9191f81b710d88f0e420",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
