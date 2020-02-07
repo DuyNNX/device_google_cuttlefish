@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88cba501_ed1bba16",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-02-07T18:16:18Z",
+      "side": 1,
+      "message": "Is it intentional that the metadata encryption bug is being referenced here?  Note that this change is actually independent of metadata encryption, since the new version of dm-default-key doesn\u0027t rely on the filesystem also using inline encryption to work properly.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 14
+      },
+      "revId": "5c100a274e8d81854b053684e509b7eba9f3454e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
