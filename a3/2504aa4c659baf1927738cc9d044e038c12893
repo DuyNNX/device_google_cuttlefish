@@ -1,0 +1,12 @@
+Autosubmit+1: Jorge Moreira Broche <jemoreira@google.com>
+Autosubmit+1: Roger Ellis <ellisr@google.com>
+DrNo-Review+1: Jorge Moreira Broche <jemoreira@google.com>
+Verified+1: Roger Ellis <ellisr@google.com>
+Code-Review+2: Roger Ellis <ellisr@google.com>
+Code-Review+2: Cody Schuffelen <schuffelen@google.com>
+Presubmit-Ready+1: Roger Ellis <ellisr@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Sat, 08 Feb 2020 03:57:40 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/google/cuttlefish/+/1230699
+Project: device/google/cuttlefish
+Branch: refs/heads/android10-gsi
