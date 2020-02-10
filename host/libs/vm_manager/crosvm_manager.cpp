@@ -77,7 +77,8 @@ std::vector<std::string> CrosvmManager::ConfigureGpu(const std::string& gpu_mode
   }
   if (gpu_mode == vsoc::kGpuModeGuestSwiftshader) {
     return {
-        "androidboot.hardware.gralloc=cutf_ashmem",
+        "androidboot.hardware.gralloc=minigbm",
+        //"androidboot.hardware.hwcomposer=drm_minigbm",
         "androidboot.hardware.hwcomposer=cutf_cvm_ashmem",
         "androidboot.hardware.egl=swiftshader",
         "androidboot.hardware.vulkan=pastel",
@@ -108,10 +109,17 @@ std::vector<cvd::Command> CrosvmManager::StartCommands() {
 
   if (config_->gpu_mode() == vsoc::kGpuModeDrmVirgl) {
     crosvm_cmd.AddParameter("--gpu=",
+                            "3D,"
                             "width=", config_->x_res(), ",",
                             "height=", config_->y_res(), ",",
                             "egl=true,surfaceless=true,glx=false,gles=false");
     crosvm_cmd.AddParameter("--wayland-sock=", config_->frames_socket_path());
+  } else {
+    crosvm_cmd.AddParameter("--gpu=",
+                            "2D,",
+                            "width=", config_->x_res(), ",",
+                            "height=", config_->y_res());
+    //crosvm_cmd.AddParameter("--wayland-sock=", config_->frames_socket_path());
   }
   if (!config_->final_ramdisk_path().empty()) {
     crosvm_cmd.AddParameter("--initrd=", config_->final_ramdisk_path());
