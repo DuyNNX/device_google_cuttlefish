@@ -46,6 +46,30 @@
       "revId": "33039ca94a29d7b4913e9191f81b710d88f0e420",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c6e8536e_ed556529",
+        "filename": "shared/config/fstab",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-02-10T18:02:18Z",
+      "side": 1,
+      "message": "\u003e When we have a chance, we\u0027re also going to document the new options properly in https://source.android.com/security/encryption/file-based#enabling-file-based-encryption\n\nFYI: I opened cl/293886303 to update the documentation.",
+      "parentUuid": "784913c8_c7c920c4",
+      "range": {
+        "startLine": 4,
+        "startChar": 39,
+        "endLine": 4,
+        "endChar": 59
+      },
+      "revId": "33039ca94a29d7b4913e9191f81b710d88f0e420",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
