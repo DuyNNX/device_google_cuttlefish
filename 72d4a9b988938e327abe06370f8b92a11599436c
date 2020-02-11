@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7c9ff14_e64e69a5",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-02-11T21:37:21Z",
+      "side": 1,
+      "message": "Please log the return code of this command if it is an error.",
+      "range": {
+        "startLine": 87,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 30
+      },
+      "revId": "72d4a9b988938e327abe06370f8b92a11599436c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
