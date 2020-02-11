@@ -22,6 +22,30 @@
       "revId": "72d4a9b988938e327abe06370f8b92a11599436c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "261ce7de_f4327411",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-02-11T21:39:19Z",
+      "side": 1,
+      "message": "Nevermind, that is already done in cvd::Command.\n\nhttps://cs.android.com/android/_/android/device/google/cuttlefish/+/fb0190c0294d08344483fb91d0db4ce6d8e0ce1a:common/libs/utils/subprocess.cpp;l\u003d122;drc\u003d198402cdd4d2c775528e3a0f966931ff7710085d",
+      "parentUuid": "a7c9ff14_e64e69a5",
+      "range": {
+        "startLine": 87,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 30
+      },
+      "revId": "72d4a9b988938e327abe06370f8b92a11599436c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
