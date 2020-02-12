@@ -18,11 +18,11 @@
 
 #include <string.h>
 
+#include <cros_gralloc/cros_gralloc_handle.h>
+#include <cros_gralloc/cros_gralloc_helpers.h>
 #include <cutils/properties.h>
 #include <hardware/gralloc.h>
 #include <log/log.h>
-
-#include "guest/hals/gralloc/legacy/gralloc_vsoc_priv.h"
 
 namespace cvd {
 
@@ -37,12 +37,19 @@ void BaseComposer::Dump(char* buff __unused, int buff_len __unused) {}
 int BaseComposer::PostFrameBufferTarget(buffer_handle_t buffer_handle) {
   auto buffer_id = screen_view_->NextBuffer();
   void* frame_buffer = screen_view_->GetBuffer(buffer_id);
-  const private_handle_t* p_handle =
-      reinterpret_cast<const private_handle_t*>(buffer_handle);
+
+  cros_gralloc_handle_t cros_handle =
+      cros_gralloc_convert_handle(buffer_handle);
+  if (cros_handle == nullptr) {
+    ALOGE("%s received an invalid handle", __FUNCTION__);
+    return -1;
+  }
+
   void* buffer;
   int retval = gralloc_module_->lock(gralloc_module_, buffer_handle,
                                      GRALLOC_USAGE_SW_READ_OFTEN, 0, 0,
-                                     p_handle->x_res, p_handle->y_res, &buffer);
+                                     cros_handle->width, cros_handle->height,
+                                     &buffer);
   if (retval != 0) {
     ALOGE("Got error code %d from lock function", retval);
     return -1;
