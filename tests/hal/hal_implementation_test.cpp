@@ -95,8 +95,6 @@ static const std::set<std::string> kKnownMissingHidl = {
 };
 
 static const std::set<std::string> kKnownMissingAidl = {
-    "android.hardware.light.ILights",
-
     // types-only packages, which never expect a default implementation
     "android.hardware.common.NativeHandle",
     "android.hardware.graphics.common.ExtendableType",
