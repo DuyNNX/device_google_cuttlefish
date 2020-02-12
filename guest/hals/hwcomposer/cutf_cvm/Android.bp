@@ -19,27 +19,29 @@ cc_library_shared {
     defaults: ["cuttlefish_guest_only"],
     vendor: true,
     srcs: [
-        "vsocket_screen_view.cpp",
         "hwcomposer.cpp",
+        "vsocket_screen_view.cpp",
     ],
     include_dirs: [
         "device/google/cuttlefish",
     ],
     export_include_dirs: ["."],
     static_libs: [
-        "libyuv_static", 
-        "hwcomposer_common"
+        "hwcomposer_common",
+        "libyuv_static",
     ],
     shared_libs: [
-        "liblog",
-        "libhardware",
         "libbase",
         "libcutils",
-        "libutils",
-        "libsync",
-        "libjpeg",
+        "libcuttlefish_device_config",
         "libcuttlefish_utils",
         "libcuttlefish_fs",
-        "libcuttlefish_device_config",
+        "libdrm",
+        "libhardware",
+        "libjpeg",
+        "liblog",
+        "libminigbm",
+        "libsync",
+        "libutils",
     ],
 }

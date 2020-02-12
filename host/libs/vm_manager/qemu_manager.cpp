@@ -111,7 +111,7 @@ std::vector<std::string> QemuManager::ConfigureGpu(const std::string& gpu_mode) 
   // with properities lead to non-deterministic behavior while loading the
   // HALs.
   return {
-      "androidboot.hardware.gralloc=cutf_ashmem",
+      "androidboot.hardware.gralloc=minigbm",
       "androidboot.hardware.hwcomposer=cutf_cvm_ashmem",
       "androidboot.hardware.egl=swiftshader",
       "androidboot.hardware.vulkan=pastel",
