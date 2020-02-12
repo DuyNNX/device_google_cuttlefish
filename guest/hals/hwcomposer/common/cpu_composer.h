@@ -20,8 +20,6 @@
 
 #include <hardware/gralloc.h>
 
-#include "guest/hals/gralloc/legacy/gralloc_vsoc_priv.h"
-
 #include "guest/hals/hwcomposer/common/base_composer.h"
 #include "guest/hals/hwcomposer/common/hwcomposer.h"
 
