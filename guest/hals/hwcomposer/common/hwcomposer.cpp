@@ -42,6 +42,8 @@
 #include <string>
 #include <vector>
 
+#include <cros_gralloc/cros_gralloc_handle.h>
+#include <cros_gralloc/cros_gralloc_helpers.h>
 #include <cutils/compiler.h>
 #include <cutils/properties.h>
 #include <hardware/gralloc.h>
@@ -51,8 +53,6 @@
 #include <log/log.h>
 #include <utils/String8.h>
 #include <utils/Vector.h>
-
-#include "guest/hals/gralloc/legacy/gralloc_vsoc_priv.h"
 
 #include "guest/hals/hwcomposer/common/base_composer.h"
 #include "guest/hals/hwcomposer/common/cpu_composer.h"
@@ -198,12 +198,11 @@ bool IsValidLayer(const hwc_layer_1_t& layer) {
     return false;
   }
   // Validate the handle
-  if (private_handle_t::validate(layer.handle) != 0) {
+  cros_gralloc_handle_t handle = cros_gralloc_convert_handle(layer.handle);
+  if (handle == nullptr) {
     ALOGE("%s: Layer contains an invalid gralloc handle.", __FUNCTION__);
     return false;
   }
-  const private_handle_t* p_handle =
-      reinterpret_cast<const private_handle_t*>(layer.handle);
   // Check sourceCrop
   if (layer.sourceCrop.left > layer.sourceCrop.right ||
       layer.sourceCrop.top > layer.sourceCrop.bottom) {
@@ -215,15 +214,15 @@ bool IsValidLayer(const hwc_layer_1_t& layer) {
     return false;
   }
   if (layer.sourceCrop.left < 0 || layer.sourceCrop.top < 0 ||
-      layer.sourceCrop.right > p_handle->x_res ||
-      layer.sourceCrop.bottom > p_handle->y_res) {
+      layer.sourceCrop.right > handle->width ||
+      layer.sourceCrop.bottom > handle->height) {
     ALOGE(
         "%s: Invalid sourceCrop for buffer handle: sourceCrop = [left = %d, "
         "right = %d, top = %d, bottom = %d], handle = [width = %d, height = "
         "%d]",
         __FUNCTION__, layer.sourceCrop.left, layer.sourceCrop.right,
-        layer.sourceCrop.top, layer.sourceCrop.bottom, p_handle->x_res,
-        p_handle->y_res);
+        layer.sourceCrop.top, layer.sourceCrop.bottom, handle->width,
+        handle->height);
     return false;
   }
   return true;
