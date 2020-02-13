@@ -22,6 +22,30 @@
       "revId": "9177c63813c0444f518f863e8935122093711da1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fd7bc7bc_e83b3a88",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1273909
+      },
+      "writtenOn": "2020-02-13T00:24:55Z",
+      "side": 1,
+      "message": "I disabled the check for a \"Test:\" header from DnsResolver and system/netd because it\u0027s mostly useless in a world where we have presubmit tests.",
+      "parentUuid": "73f9a6a0_6f89e126",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 8
+      },
+      "revId": "9177c63813c0444f518f863e8935122093711da1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
