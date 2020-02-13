@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "122b982c_de00ca5e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1045544
+      },
+      "writtenOn": "2020-02-13T12:10:36Z",
+      "side": 1,
+      "message": "Please add a second atest command for hal_implementation_test",
+      "range": {
+        "startLine": 10,
+        "startChar": 6,
+        "endLine": 10,
+        "endChar": 11
+      },
+      "revId": "4885f10a0642dd41cd6688434507e8bb71e691d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d50af68f_1098bdda",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1045544
+      },
+      "writtenOn": "2020-02-13T12:10:36Z",
+      "side": 1,
+      "message": "Do we need this? Seems like we might as well just merge straight from AOSP.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 52
+      },
+      "revId": "4885f10a0642dd41cd6688434507e8bb71e691d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
