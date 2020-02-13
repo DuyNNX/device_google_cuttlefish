@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0b2aca35_556443eb",
+        "filename": "guest/hals/hwcomposer/common/hwcomposer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1128849
+      },
+      "writtenOn": "2020-02-13T23:13:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a45d5ab4_e478cec0",
+      "range": {
+        "startLine": 354,
+        "startChar": 6,
+        "endLine": 359,
+        "endChar": 47
+      },
+      "revId": "0757c3b7ac34290ede6eaf2e7fbbddfb075686d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3b9c9da_2230d813",
         "filename": "guest/hals/hwcomposer/common/hwcomposer.cpp",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "0757c3b7ac34290ede6eaf2e7fbbddfb075686d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42d48085_66400c50",
+        "filename": "guest/hals/hwcomposer/common/hwcomposer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1128849
+      },
+      "writtenOn": "2020-02-13T23:13:31Z",
+      "side": 1,
+      "message": "I will check if retval is not zero, then break out",
+      "parentUuid": "d3b9c9da_2230d813",
+      "range": {
+        "startLine": 383,
+        "startChar": 4,
+        "endLine": 383,
+        "endChar": 10
+      },
+      "revId": "0757c3b7ac34290ede6eaf2e7fbbddfb075686d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
