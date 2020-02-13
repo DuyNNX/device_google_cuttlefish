@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a45d5ab4_e478cec0",
+        "filename": "guest/hals/hwcomposer/common/hwcomposer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-02-13T22:47:11Z",
+      "side": 1,
+      "message": "Looks like there is 2 extra spaces for this section",
+      "range": {
+        "startLine": 354,
+        "startChar": 6,
+        "endLine": 359,
+        "endChar": 47
+      },
+      "revId": "0757c3b7ac34290ede6eaf2e7fbbddfb075686d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3b9c9da_2230d813",
+        "filename": "guest/hals/hwcomposer/common/hwcomposer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-02-13T22:47:11Z",
+      "side": 1,
+      "message": "This currently overwrites any errors from SetLayers() that happens on an earlier display. I\u0027m guessing we should either abort early if SetLayers() fails or update this assignment to not squash earlier errors from previous calls to SetLayers().",
+      "range": {
+        "startLine": 383,
+        "startChar": 4,
+        "endLine": 383,
+        "endChar": 10
+      },
+      "revId": "0757c3b7ac34290ede6eaf2e7fbbddfb075686d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
