@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "98d81693_40d02968",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1128849
+      },
+      "writtenOn": "2020-02-14T00:36:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5711b81f_c8a10b78",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 5
+      },
+      "revId": "25e46cea099aa399ad3c4554086f2c08c9408077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4bde069_982285b0",
         "filename": "guest/hals/hwcomposer/common/hwcomposer.cpp",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2020-02-14T00:08:06Z",
       "side": 1,
       "message": "optional: I think the recommendation is to have \"output\" params as pointers",
+      "range": {
+        "startLine": 293,
+        "startChar": 75,
+        "endLine": 293,
+        "endChar": 76
+      },
+      "revId": "25e46cea099aa399ad3c4554086f2c08c9408077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "28c54e47_c37b4b07",
+        "filename": "guest/hals/hwcomposer/common/hwcomposer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1128849
+      },
+      "writtenOn": "2020-02-14T00:36:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4bde069_982285b0",
       "range": {
         "startLine": 293,
         "startChar": 75,
@@ -76,6 +124,30 @@
       "writtenOn": "2020-02-14T00:08:06Z",
       "side": 1,
       "message": "optional: could we just return 0 here and have the caller check if configs-\u003eempty(), this would simplify the return value of this function and make the function match the rest of the functions in here (0 success, -1 failure)",
+      "range": {
+        "startLine": 317,
+        "startChar": 6,
+        "endLine": 317,
+        "endChar": 15
+      },
+      "revId": "25e46cea099aa399ad3c4554086f2c08c9408077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90cbccf7_59d52795",
+        "filename": "guest/hals/hwcomposer/common/hwcomposer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1128849
+      },
+      "writtenOn": "2020-02-14T00:36:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffd56720_cd6bd362",
       "range": {
         "startLine": 317,
         "startChar": 6,
