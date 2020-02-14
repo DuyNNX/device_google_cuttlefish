@@ -48,6 +48,23 @@
     },
     {
       "key": {
+        "uuid": "814b4205_32b398ff",
+        "filename": "guest/hals/hwcomposer/common/hwcomposer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1011530
+      },
+      "writtenOn": "2020-02-14T00:26:30Z",
+      "side": 1,
+      "message": "1. More than 100 cols.\n2. How about showing displays_value?",
+      "revId": "25e46cea099aa399ad3c4554086f2c08c9408077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ffd56720_cd6bd362",
         "filename": "guest/hals/hwcomposer/common/hwcomposer.cpp",
         "patchSetId": 5
