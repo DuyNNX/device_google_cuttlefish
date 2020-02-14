@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "6236f5ae_10e720d4",
+        "filename": "guest/hals/hwcomposer/common/hwcomposer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1128849
+      },
+      "writtenOn": "2020-02-14T00:42:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28c54e47_c37b4b07",
+      "range": {
+        "startLine": 293,
+        "startChar": 75,
+        "endLine": 293,
+        "endChar": 76
+      },
+      "revId": "25e46cea099aa399ad3c4554086f2c08c9408077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "814b4205_32b398ff",
         "filename": "guest/hals/hwcomposer/common/hwcomposer.cpp",
         "patchSetId": 5
@@ -125,6 +149,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "814b4205_32b398ff",
+      "revId": "25e46cea099aa399ad3c4554086f2c08c9408077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b0d4cfe7_0537f8bf",
+        "filename": "guest/hals/hwcomposer/common/hwcomposer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1128849
+      },
+      "writtenOn": "2020-02-14T00:42:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc406586_d7e06a32",
       "revId": "25e46cea099aa399ad3c4554086f2c08c9408077",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
@@ -166,6 +208,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "ffd56720_cd6bd362",
+      "range": {
+        "startLine": 317,
+        "startChar": 6,
+        "endLine": 317,
+        "endChar": 15
+      },
+      "revId": "25e46cea099aa399ad3c4554086f2c08c9408077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a5d6214f_63c71777",
+        "filename": "guest/hals/hwcomposer/common/hwcomposer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1128849
+      },
+      "writtenOn": "2020-02-14T00:42:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90cbccf7_59d52795",
       "range": {
         "startLine": 317,
         "startChar": 6,
