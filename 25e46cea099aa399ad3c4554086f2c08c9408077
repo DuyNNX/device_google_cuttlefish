@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5711b81f_c8a10b78",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-02-14T00:08:06Z",
+      "side": 1,
+      "message": "Can you add a test tag to the commit message with something that confirms that the existing single display with vnc/webrtc still works? (I cherry-picked and confirmed locally so you just need to add the tag)",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 5
+      },
+      "revId": "25e46cea099aa399ad3c4554086f2c08c9408077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4bde069_982285b0",
+        "filename": "guest/hals/hwcomposer/common/hwcomposer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-02-14T00:08:06Z",
+      "side": 1,
+      "message": "optional: I think the recommendation is to have \"output\" params as pointers",
+      "range": {
+        "startLine": 293,
+        "startChar": 75,
+        "endLine": 293,
+        "endChar": 76
+      },
+      "revId": "25e46cea099aa399ad3c4554086f2c08c9408077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ffd56720_cd6bd362",
+        "filename": "guest/hals/hwcomposer/common/hwcomposer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-02-14T00:08:06Z",
+      "side": 1,
+      "message": "optional: could we just return 0 here and have the caller check if configs-\u003eempty(), this would simplify the return value of this function and make the function match the rest of the functions in here (0 success, -1 failure)",
+      "range": {
+        "startLine": 317,
+        "startChar": 6,
+        "endLine": 317,
+        "endChar": 15
+      },
+      "revId": "25e46cea099aa399ad3c4554086f2c08c9408077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
