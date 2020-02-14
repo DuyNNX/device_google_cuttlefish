@@ -16,6 +16,24 @@
       "revId": "3974843a0471532092abc771b8d274440b8be34b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a70b469_0df32e2f",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-02-14T23:46:25Z",
+      "side": 1,
+      "message": "oh wait, nvm, it\u0027s completely removed :)",
+      "parentUuid": "d2197058_33bf0bae",
+      "revId": "3974843a0471532092abc771b8d274440b8be34b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
