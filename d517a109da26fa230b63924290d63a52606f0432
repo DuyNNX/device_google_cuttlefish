@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd2321d9_cefd9fe8",
+        "filename": "host/frontend/gcastv2/webrtc/assets/js/viewpane.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-02-19T02:11:41Z",
+      "side": 1,
+      "message": "This declaration is invisible to the code outside the if block because const variables in javascript have \u0027block scope\u0027. See https://stackoverflow.com/questions/12272836/const-keyword-scope-in-javascript.",
+      "range": {
+        "startLine": 4,
+        "startChar": 3,
+        "endLine": 4,
+        "endChar": 65
+      },
+      "revId": "d517a109da26fa230b63924290d63a52606f0432",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f1fc720_e45d0aa0",
+        "filename": "host/frontend/gcastv2/webrtc/assets/js/viewpane.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-02-19T02:11:41Z",
+      "side": 1,
+      "message": "you don\u0027t need this anyways, the global variable deviceScreen is guaranteed to have been initialized because it\u0027s in a script that is loaded before this one.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 0
+      },
+      "revId": "d517a109da26fa230b63924290d63a52606f0432",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce92d7c2_d22efcd3",
+        "filename": "host/frontend/gcastv2/webrtc/assets/js/viewpane.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-02-19T02:11:41Z",
+      "side": 1,
+      "message": "I\u0027d prefer you use \u0027window\u0027 here instead of \u0027self\u0027.\n\nWhile self and window point to the same object, the use of window is clearer. In the general case, \u0027self\u0027 may point to either window or the global WebWorker object depending on where the code runs, but you are accessing properties that are only present in the window object. Additionally, it\u0027s a common (anti?)pattern for web developers to assign this to self to keep a reference to this in the closure, which only makes things more confusing.",
+      "range": {
+        "startLine": 12,
+        "startChar": 18,
+        "endLine": 12,
+        "endChar": 22
+      },
+      "revId": "d517a109da26fa230b63924290d63a52606f0432",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daf0425b_fb6e3a94",
+        "filename": "host/frontend/gcastv2/webrtc/assets/js/viewpane.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-02-19T02:11:41Z",
+      "side": 1,
+      "message": "these variables are unused.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 33
+      },
+      "revId": "d517a109da26fa230b63924290d63a52606f0432",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f3ec085_824e321e",
+        "filename": "host/frontend/gcastv2/webrtc/assets/js/viewpane.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-02-19T02:11:41Z",
+      "side": 1,
+      "message": "nit: const",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 3
+      },
+      "revId": "d517a109da26fa230b63924290d63a52606f0432",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97cc80fc_f6b43dee",
+        "filename": "host/frontend/gcastv2/webrtc/assets/js/viewpane.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-02-19T02:11:41Z",
+      "side": 1,
+      "message": "this is unused",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 16
+      },
+      "revId": "d517a109da26fa230b63924290d63a52606f0432",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
