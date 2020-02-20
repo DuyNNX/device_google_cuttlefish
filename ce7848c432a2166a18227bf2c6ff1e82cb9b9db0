@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18fe9c4e_cd8b3156",
+        "filename": "shared/config/fstab",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2020-02-20T15:41:47Z",
+      "side": 1,
+      "message": "Need \"reserve_root\u003d32\".\nhttps://cs.corp.google.com/android/system/core/fs_mgr/fs_mgr_fstab.cpp?g\u003d0\u0026l\u003d128",
+      "range": {
+        "startLine": 4,
+        "startChar": 62,
+        "endLine": 4,
+        "endChar": 70
+      },
+      "revId": "ce7848c432a2166a18227bf2c6ff1e82cb9b9db0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
