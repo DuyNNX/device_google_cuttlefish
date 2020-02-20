@@ -17,3 +17,8 @@ allow kernel rootfs:chr_file write;
 allow kernel device:chr_file { create setattr getattr unlink };
 allow kernel device:dir create_dir_perms;
 allow kernel self:capability mknod;
+
+userdebug_or_eng(`
+  allow kernel shell_data_file:file { read };
+  allow kernel update_engine_data_file:file { write };
+')
