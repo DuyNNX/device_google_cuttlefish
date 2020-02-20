@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b639834e_4eb56df0",
+        "filename": "host/frontend/gcastv2/webrtc/assets/js/viewpane.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1463276
+      },
+      "writtenOn": "2020-02-20T01:31:46Z",
+      "side": 1,
+      "message": "Removed this declaration.",
+      "parentUuid": "bd2321d9_cefd9fe8",
+      "range": {
+        "startLine": 4,
+        "startChar": 3,
+        "endLine": 4,
+        "endChar": 65
+      },
+      "revId": "d517a109da26fa230b63924290d63a52606f0432",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f1fc720_e45d0aa0",
         "filename": "host/frontend/gcastv2/webrtc/assets/js/viewpane.js",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "d517a109da26fa230b63924290d63a52606f0432",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2137ada4_9586cb81",
+        "filename": "host/frontend/gcastv2/webrtc/assets/js/viewpane.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1463276
+      },
+      "writtenOn": "2020-02-20T01:31:46Z",
+      "side": 1,
+      "message": "Agreed. I was trying to solve for the case that we somehow removed the script that loaded it. I\u0027ve removed this bit of code. Keeping this simple.",
+      "parentUuid": "9f1fc720_e45d0aa0",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 0
+      },
+      "revId": "d517a109da26fa230b63924290d63a52606f0432",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "fef0dff9_26652e46",
+        "filename": "host/frontend/gcastv2/webrtc/assets/js/viewpane.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1463276
+      },
+      "writtenOn": "2020-02-20T01:31:46Z",
+      "side": 1,
+      "message": "Deleted these vars as they were not being used.",
+      "parentUuid": "ce92d7c2_d22efcd3",
+      "range": {
+        "startLine": 12,
+        "startChar": 18,
+        "endLine": 12,
+        "endChar": 22
+      },
+      "revId": "d517a109da26fa230b63924290d63a52606f0432",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "daf0425b_fb6e3a94",
         "filename": "host/frontend/gcastv2/webrtc/assets/js/viewpane.js",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "d517a109da26fa230b63924290d63a52606f0432",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f89b127_b52708fc",
+        "filename": "host/frontend/gcastv2/webrtc/assets/js/viewpane.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1463276
+      },
+      "writtenOn": "2020-02-20T01:31:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "daf0425b_fb6e3a94",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 33
+      },
+      "revId": "d517a109da26fa230b63924290d63a52606f0432",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "d899877e_06f290a4",
+        "filename": "host/frontend/gcastv2/webrtc/assets/js/viewpane.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1463276
+      },
+      "writtenOn": "2020-02-20T01:31:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f3ec085_824e321e",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 3
+      },
+      "revId": "d517a109da26fa230b63924290d63a52606f0432",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "97cc80fc_f6b43dee",
         "filename": "host/frontend/gcastv2/webrtc/assets/js/viewpane.js",
         "patchSetId": 1
@@ -137,6 +257,30 @@
       "revId": "d517a109da26fa230b63924290d63a52606f0432",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2877733a_b922d3de",
+        "filename": "host/frontend/gcastv2/webrtc/assets/js/viewpane.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1463276
+      },
+      "writtenOn": "2020-02-20T01:31:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97cc80fc_f6b43dee",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 16
+      },
+      "revId": "d517a109da26fa230b63924290d63a52606f0432",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
