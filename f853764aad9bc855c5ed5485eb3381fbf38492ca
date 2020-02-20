@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86c23e6f_792a8502",
+        "filename": "shared/config/fstab",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2020-02-20T15:52:22Z",
+      "side": 1,
+      "message": "$dev /data f2fs nodev,...,reserve_root\u003d32768      latemount,wait...\n                             `- filesystem option, thus we don\u0027t need \"reservedsize\u003d128MB\" in fs_mgr flag.",
+      "range": {
+        "startLine": 4,
+        "startChar": 43,
+        "endLine": 4,
+        "endChar": 226
+      },
+      "revId": "f853764aad9bc855c5ed5485eb3381fbf38492ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
