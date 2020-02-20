@@ -17,3 +17,8 @@ allow kernel rootfs:chr_file write;
 allow kernel device:chr_file { create setattr getattr unlink };
 allow kernel device:dir create_dir_perms;
 allow kernel self:capability mknod;
+
+# Needed to run update_engine unittests.
+userdebug_or_eng(`
+  allow kernel update_engine_data_file:file { write };
+')
