@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90be6e91_d74988ec",
+        "filename": "guest/commands/vtpm_manager/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-02-21T21:06:49Z",
+      "side": 1,
+      "message": "nit: 2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "00da1f6ddb170a690eb844ab854498864b9de6aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f97e848a_8bc5c869",
+        "filename": "guest/commands/vtpm_manager/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-02-21T21:06:49Z",
+      "side": 1,
+      "message": "Is the linux/uapi/types.h header available here? It defines endianness-aware types.\nOtherwise it might be worth it to add a header in libcuttlefish_utils defining be[8,16,32,64] and le[8,16,32,64] to encapsulate working with different endianness.\nIIRC there is stuff in webrtc that also use non-native endianness.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 38
+      },
+      "revId": "00da1f6ddb170a690eb844ab854498864b9de6aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c0f0843_1fd2b223",
+        "filename": "host/commands/tpm_simulator_manager/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-02-21T21:06:49Z",
+      "side": 1,
+      "message": "2018?",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "00da1f6ddb170a690eb844ab854498864b9de6aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
