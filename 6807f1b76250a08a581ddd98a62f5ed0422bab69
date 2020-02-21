@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "486d5273_9df302ee",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-02-21T21:55:22Z",
+      "side": 1,
+      "message": "This one.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 45
+      },
+      "revId": "6807f1b76250a08a581ddd98a62f5ed0422bab69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
