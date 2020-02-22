@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2f185498_aade5509",
+        "filename": "guest/commands/vtpm_manager/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-02-22T01:22:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90be6e91_d74988ec",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "00da1f6ddb170a690eb844ab854498864b9de6aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f97e848a_8bc5c869",
         "filename": "guest/commands/vtpm_manager/main.cpp",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "122df30e_cf85d8e0",
+        "filename": "guest/commands/vtpm_manager/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-02-22T01:22:30Z",
+      "side": 1,
+      "message": "Done.\n\nThe ideal seems like a wrapper type with overloaded operators, but that is a yak to shave on another day.",
+      "parentUuid": "f97e848a_8bc5c869",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 38
+      },
+      "revId": "00da1f6ddb170a690eb844ab854498864b9de6aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9c0f0843_1fd2b223",
         "filename": "host/commands/tpm_simulator_manager/Android.bp",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "00da1f6ddb170a690eb844ab854498864b9de6aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4229d73_7f447c08",
+        "filename": "host/commands/tpm_simulator_manager/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-02-22T01:22:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c0f0843_1fd2b223",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "00da1f6ddb170a690eb844ab854498864b9de6aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
