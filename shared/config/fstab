@@ -5,6 +5,7 @@ system /system ext4 noatime,ro,errors=panic wait,logical,first_stage_mount,slots
 /dev/block/by-name/cache /cache ext4 nodev,noatime,nosuid,errors=panic wait
 /dev/block/by-name/metadata /metadata ext4 nodev,noatime,nosuid,errors=panic wait,formattable,first_stage_mount
 /dev/block/by-name/misc /misc emmc defaults defaults
+/dev/block/by-name/odm /odm ext4 nodev,noatime,nosuid,errors=panic wait,first_stage_mount,fileencryption=aes-256-xts:aes-256-cts,fsverity
 # Add all dynamic partitions except system, after this comment
 vendor /vendor ext4 noatime,ro,errors=panic wait,logical,first_stage_mount,slotselect
 product /product ext4 noatime,ro,errors=panic wait,logical,first_stage_mount,slotselect
