@@ -5,7 +5,14 @@ system /system ext4 noatime,ro,errors=panic wait,logical,first_stage_mount
 /dev/block/by-name/metadata /metadata ext4 nodev,noatime,nosuid,errors=panic wait,formattable
 /dev/block/by-name/cache /cache ext4 nodev,noatime,nosuid,errors=panic wait
 # Add all dynamic partitions except system, after this comment
+<<<<<<< HEAD   (5f9909 Mark the webrtc flags as experimental)
 vendor /vendor ext4 noatime,ro,errors=panic wait,logical,first_stage_mount
 product /product ext4 noatime,ro,errors=panic wait,logical,first_stage_mount
+=======
+odm /odm ext4 noatime,ro,errors=panic wait,logical,first_stage_mount,slotselect
+product /product ext4 noatime,ro,errors=panic wait,logical,first_stage_mount,slotselect
+system_ext /system_ext ext4 noatime,ro,errors=panic wait,logical,first_stage_mount,slotselect
+vendor /vendor ext4 noatime,ro,errors=panic wait,logical,first_stage_mount,slotselect
+>>>>>>> CHANGE (048f59 Add ODM partition to Cuttlefish)
 /dev/block/zram0 none swap defaults zramsize=75%
 /tmp /sdcard none defaults,bind recoveryonly
