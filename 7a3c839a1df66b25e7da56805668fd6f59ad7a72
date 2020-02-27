@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "06dc0f38_3b6cb414",
+        "filename": "host/frontend/gcastv2/webrtc/assets/js/cf_webrtc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-02-27T06:49:19Z",
+      "side": 1,
+      "message": "true, but putting everything in the constructor includes the member functions, and at that point why bother with the new class syntax anyways.\nI don\u0027t really mind that these fields aren\u0027t truly private, if someone decides they want to use them then that\u0027s their problem.",
+      "parentUuid": "f0205252_e1e2e4c0",
+      "range": {
+        "startLine": 77,
+        "startChar": 9,
+        "endLine": 77,
+        "endChar": 17
+      },
+      "revId": "7a3c839a1df66b25e7da56805668fd6f59ad7a72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53bbafd8_3f6450e7",
         "filename": "host/frontend/gcastv2/webrtc/assets/js/cf_webrtc.js",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "7a3c839a1df66b25e7da56805668fd6f59ad7a72",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ddcea89_d36938b9",
+        "filename": "host/frontend/gcastv2/webrtc/assets/js/cf_webrtc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-02-27T06:49:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53bbafd8_3f6450e7",
+      "range": {
+        "startLine": 121,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 5
+      },
+      "revId": "7a3c839a1df66b25e7da56805668fd6f59ad7a72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "087e411a_2b674735",
+        "filename": "host/frontend/gcastv2/webrtc/assets/js/cf_webrtc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-02-27T06:49:19Z",
+      "side": 1,
+      "message": "Honestly, I have no idea what this is for. It\u0027s being sent to the server for some reason, but I never bothered to find out why. Let\u0027s file a bug and address it later.",
+      "parentUuid": "20607939_4c93e446",
+      "range": {
+        "startLine": 181,
+        "startChar": 6,
+        "endLine": 181,
+        "endChar": 69
+      },
+      "revId": "7a3c839a1df66b25e7da56805668fd6f59ad7a72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8fcca8a_36a3fef6",
         "filename": "host/frontend/gcastv2/webrtc/assets/js/cf_webrtc.js",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "c952693f_2d8dd3f2",
+        "filename": "host/frontend/gcastv2/webrtc/assets/js/cf_webrtc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-02-27T06:49:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8fcca8a_36a3fef6",
+      "range": {
+        "startLine": 208,
+        "startChar": 11,
+        "endLine": 211,
+        "endChar": 24
+      },
+      "revId": "7a3c839a1df66b25e7da56805668fd6f59ad7a72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1404cf7d_0d742428",
         "filename": "host/frontend/gcastv2/webrtc/assets/js/cf_webrtc.js",
         "patchSetId": 2
@@ -114,6 +210,30 @@
       "revId": "7a3c839a1df66b25e7da56805668fd6f59ad7a72",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17ffa20b_0332cb8c",
+        "filename": "host/frontend/gcastv2/webrtc/assets/js/cf_webrtc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-02-27T06:49:19Z",
+      "side": 1,
+      "message": "Done\nThough I kinda like the then() chains :(",
+      "parentUuid": "1404cf7d_0d742428",
+      "range": {
+        "startLine": 304,
+        "startChar": 6,
+        "endLine": 304,
+        "endChar": 13
+      },
+      "revId": "7a3c839a1df66b25e7da56805668fd6f59ad7a72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
