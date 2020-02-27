@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0205252_e1e2e4c0",
+        "filename": "host/frontend/gcastv2/webrtc/assets/js/cf_webrtc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-02-27T02:03:19Z",
+      "side": 1,
+      "message": "Looks like the only way to get true private members is still putting everything in the constructor even with ES6: https://stackoverflow.com/a/28165599",
+      "range": {
+        "startLine": 77,
+        "startChar": 9,
+        "endLine": 77,
+        "endChar": 17
+      },
+      "revId": "7a3c839a1df66b25e7da56805668fd6f59ad7a72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53bbafd8_3f6450e7",
+        "filename": "host/frontend/gcastv2/webrtc/assets/js/cf_webrtc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-02-27T02:03:19Z",
+      "side": 1,
+      "message": "If the keys on _promiseResolvers matched the message type, then this switch wouldn\u0027t be necessary. Rather than declaring _promiseResolvers with explicit keys as identifiers in advance, what do you think of defining _promiseResolvers as `{}` then defining methods like requestICECandidate with calls like\n\nthis._promiseResolvers[\u0027ice-candidate\u0027] \u003d resolve;",
+      "range": {
+        "startLine": 121,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 5
+      },
+      "revId": "7a3c839a1df66b25e7da56805668fd6f59ad7a72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20607939_4c93e446",
+        "filename": "host/frontend/gcastv2/webrtc/assets/js/cf_webrtc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-02-27T02:03:19Z",
+      "side": 1,
+      "message": "These checks are how convoluted user agents are born... is there some kind of capability check that tests what the browser can actually do rather than which browser it is?",
+      "range": {
+        "startLine": 181,
+        "startChar": 6,
+        "endLine": 181,
+        "endChar": 69
+      },
+      "revId": "7a3c839a1df66b25e7da56805668fd6f59ad7a72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8fcca8a_36a3fef6",
+        "filename": "host/frontend/gcastv2/webrtc/assets/js/cf_webrtc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-02-27T02:03:19Z",
+      "side": 1,
+      "message": "Can this use await? It is already in an async function.",
+      "range": {
+        "startLine": 208,
+        "startChar": 11,
+        "endLine": 211,
+        "endChar": 24
+      },
+      "revId": "7a3c839a1df66b25e7da56805668fd6f59ad7a72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1404cf7d_0d742428",
+        "filename": "host/frontend/gcastv2/webrtc/assets/js/cf_webrtc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-02-27T02:03:19Z",
+      "side": 1,
+      "message": "Since this is an async function, can it also use await instaed of all the .then calls?",
+      "range": {
+        "startLine": 304,
+        "startChar": 6,
+        "endLine": 304,
+        "endChar": 13
+      },
+      "revId": "7a3c839a1df66b25e7da56805668fd6f59ad7a72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
