@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a122b49_2d07d91c",
+        "filename": "host/frontend/gcastv2/webrtc/assets/style.css",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-02-27T02:03:58Z",
+      "side": 1,
+      "message": "Remove?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 2
+      },
+      "revId": "727462c2c9580eadb028ea1a219bf8f46133cccd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
