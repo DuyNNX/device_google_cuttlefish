@@ -22,9 +22,12 @@
 #include <cstring>
 #include <fstream>
 #include <iomanip>
+#include <iostream>
 #include <iterator>
 #include <sstream>
 #include <string>
+// #include <unistd.h>
+// #include <sys/stat.h>
 
 #include <android-base/strings.h>
 #include <glog/logging.h>
@@ -33,7 +36,6 @@
 #include "common/libs/utils/environment.h"
 #include "common/libs/utils/files.h"
 #include "host/libs/vm_manager/qemu_manager.h"
-
 
 namespace {
 
@@ -151,6 +153,9 @@ const char* kBootloader = "bootloader";
 const char* kUseBootloader = "use_bootloader";
 
 const char* kBootSlot = "boot_slot";
+
+const char* kEnableMetrics = "enable_metrics";
+const char* kMetricsBinary = "metrics_binary";
 
 const char* kLoopMaxPart = "loop_max_part";
 const char* kGuestEnforceSecurity = "guest_enforce_security";
@@ -807,6 +812,22 @@ bool CuttlefishConfig::guest_force_normal_boot() const {
   return (*dictionary_)[kGuestForceNormalBoot].asBool();
 }
 
+void CuttlefishConfig::set_enable_metrics(const std::string& enable_metrics) {
+  (*dictionary_)[kEnableMetrics] = enable_metrics;
+}
+
+std::string CuttlefishConfig::enable_metrics() const {
+  return (*dictionary_)[kEnableMetrics].asString();
+}
+
+void CuttlefishConfig::set_metrics_binary(const std::string& metrics_binary) {
+  (*dictionary_)[kMetricsBinary] = metrics_binary;
+}
+
+std::string CuttlefishConfig::metrics_binary() const {
+  return (*dictionary_)[kMetricsBinary].asString();
+}
+
 void CuttlefishConfig::set_boot_image_kernel_cmdline(std::string boot_image_kernel_cmdline) {
   Json::Value args_json_obj(Json::arrayValue);
   for (const auto& arg : android::base::Split(boot_image_kernel_cmdline, " ")) {
@@ -855,8 +876,22 @@ std::vector<std::string> CuttlefishConfig::extra_kernel_cmdline() const {
 }
 
 /*static*/ const CuttlefishConfig* CuttlefishConfig::Get() {
-  static std::shared_ptr<CuttlefishConfig> config(BuildConfigImpl());
+  auto conf = BuildConfigImpl();
+  if (!conf) {
+    return nullptr;
+  }
+  static std::shared_ptr<CuttlefishConfig> config(conf);
   return config.get();
+}
+
+/*static*/ bool CuttlefishConfig::ConfigExists() {
+  auto config_file_path = cvd::StringFromEnv(kCuttlefishConfigEnvVarName,
+                                             vsoc::GetGlobalConfigFileLink());
+  auto real_file_path = cvd::AbsolutePath(config_file_path.c_str());
+  if (real_file_path.empty()) {
+    return false;
+  }
+  return (access(real_file_path.c_str(), F_OK) != -1);
 }
 
 CuttlefishConfig::CuttlefishConfig() : dictionary_(new Json::Value()) {}
@@ -994,5 +1029,54 @@ bool HostSupportsVsock() {
       std::system(
           "/usr/lib/cuttlefish-common/bin/capability_query.py vsock") == 0;
   return supported;
+}
+
+std::string ValidateMetricsConfirmation(std::string use_metrics) {
+  if (use_metrics.empty()) {
+    if (vsoc::CuttlefishConfig::ConfigExists()) {
+      auto config = vsoc::CuttlefishConfig::Get();
+      if (config) {
+        use_metrics = config->enable_metrics();
+      }
+    }
+  }
+  if (use_metrics.empty() || use_metrics == "y") {
+    std::cout << "===================================================================\n";
+    std::cout << "NOTICE:\n\n";
+    std::cout << "We collect usage statistics in accordance with our\n"
+                 "Content Licenses (https://source.android.com/setup/start/licenses),\n"
+                 "Contributor License Agreement (https://cla.developers.google.com/),\n"
+                 "Privacy Policy (https://policies.google.com/privacy) and\n"
+                 "Terms of Service (https://policies.google.com/terms).\n";
+    std::cout << "===================================================================\n\n";
+  }
+  int ch = -1;
+  if (use_metrics.empty()) {
+    std::cout << "Do you accept anonymous usage statistics reporting (Y/n)?: ";
+  } else {
+    ch = tolower(use_metrics.at(0));
+  }
+  for (;;) {
+    switch (ch) {
+      case 0:
+      case '\r':
+      case '\n':
+      case 't':
+      case 'y':
+        return "y";
+      case 'f':
+      case 'n':
+        return "n";
+      default:
+        std::cout << "Must accept/reject anonymous usage statistics reporting (Y/n): ";
+        FALLTHROUGH_INTENDED;
+      case -1:
+        char buf[2];
+        std::cin.get(buf, 2);
+        ch = tolower(*buf);
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+    }
+  }
+  return "";
 }
 }  // namespace vsoc

@@ -40,6 +40,8 @@
 DEFINE_bool(run_file_discovery, true,
             "Whether to run file discovery or get input files from stdin.");
 DEFINE_int32(num_instances, 1, "Number of Android guests to launch");
+DEFINE_string(report_anonymous_usage_stats, "", "Report anonymous usage"
+            "statistics for metrics collection and analysis.");
 
 namespace {
 
@@ -95,6 +97,8 @@ int main(int argc, char** argv) {
   forwarder.UpdateFlagDefaults();
 
   gflags::HandleCommandLineHelpFlags();
+
+  FLAGS_report_anonymous_usage_stats = vsoc::ValidateMetricsConfirmation("");
 
   cvd::SharedFD assembler_stdout, assembler_stdout_capture;
   cvd::SharedFD::Pipe(&assembler_stdout_capture, &assembler_stdout);

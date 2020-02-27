@@ -50,6 +50,7 @@ enum class AdbMode {
 class CuttlefishConfig {
  public:
   static const CuttlefishConfig* Get();
+  static bool ConfigExists();
 
   CuttlefishConfig();
   CuttlefishConfig(CuttlefishConfig&&);
@@ -249,6 +250,12 @@ class CuttlefishConfig {
   void set_guest_force_normal_boot(bool guest_force_normal_boot);
   bool guest_force_normal_boot() const;
 
+  void set_enable_metrics(const std::string& enable_metrics);
+  std::string enable_metrics() const;
+
+  void set_metrics_binary(const std::string& metrics_binary);
+  std::string metrics_binary() const;
+
   void set_boot_image_kernel_cmdline(std::string boot_image_kernel_cmdline);
   std::vector<std::string> boot_image_kernel_cmdline() const;
 
@@ -389,6 +396,9 @@ std::string DefaultEnvironmentPath(const char* environment_key,
 // Whether the host supports qemu
 bool HostSupportsQemuCli();
 bool HostSupportsVsock();
+
+// Validates metrics flag and prompts if needed
+std::string ValidateMetricsConfirmation(std::string use_metrics);
 
 // GPU modes
 extern const char* const kGpuModeGuestSwiftshader;
