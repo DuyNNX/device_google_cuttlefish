@@ -26,4 +26,5 @@ subdirs = [
     "run_cvd",
     "assemble_cvd",
     "tpm_simulator_manager",
+    "metrics",
 ]
