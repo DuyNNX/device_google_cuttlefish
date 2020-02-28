@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b293aaeb_16f9ea0f",
+        "filename": "guest/hals/hwcomposer/cutf_cvm/Android.bp",
+        "patchSetId": 17
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-02-28T03:14:20Z",
+      "side": 1,
+      "message": "Let\u0027s remove this and all vestiges of the old code in the same CL?",
+      "revId": "97ef765430d1ab13aa1234ea2824a57f75eec71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9186ae7b_3188d80e",
+        "filename": "guest/hals/hwcomposer/cutf_cvm/Android.bp",
+        "patchSetId": 17
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-02-28T03:14:20Z",
+      "side": 1,
+      "message": "like this?",
+      "revId": "97ef765430d1ab13aa1234ea2824a57f75eec71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f75d926_a75c1b5e",
+        "filename": "guest/hals/hwcomposer/cutf_cvm/HWC2.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-02-28T03:14:20Z",
+      "side": 1,
+      "message": "If this file is copied, you shouldn\u0027t update the copyright year.",
+      "revId": "97ef765430d1ab13aa1234ea2824a57f75eec71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6602fd7_92f14d6d",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-02-28T03:14:20Z",
+      "side": 1,
+      "message": "Let\u0027s just delete this line",
+      "revId": "97ef765430d1ab13aa1234ea2824a57f75eec71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
