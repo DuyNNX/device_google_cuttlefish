@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ccb2cbe_3f26e18d",
+        "filename": "host/commands/launch/launch_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-02-28T02:36:55Z",
+      "side": 1,
+      "message": "This is clever, +1",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 77
+      },
+      "revId": "871dfcab786f5bda5044ca42b4b18a4b236c9077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d09308a9_2745ced4",
+        "filename": "host/commands/metrics/metrics.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-02-28T02:36:55Z",
+      "side": 1,
+      "message": "Can this sleep so it\u0027s not busy-spinning?\n\ne.g. https://cs.android.com/android/_/android/device/google/cuttlefish/+/51360d25d380358124e25082d488b8b04163efa7:host/frontend/adb_connector/main.cpp;l\u003d52;drc\u003d957fb0f726abd3ff226f5fec7939e10e18f40d7d",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 17
+      },
+      "revId": "871dfcab786f5bda5044ca42b4b18a4b236c9077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09d8c73d_a44c6b4f",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-02-28T02:36:55Z",
+      "side": 1,
+      "message": "This will invoke BuildConfigImpl() every time CuttlefishConfig::Get() is called, and then leak the result every time after the first one as the static variable is already initialized.\n\nNot sure I understand the motivation for this change. get() should return NULL when the shared_ptr is initialized with NULL.",
+      "range": {
+        "startLine": 879,
+        "startChar": 2,
+        "endLine": 882,
+        "endChar": 3
+      },
+      "revId": "871dfcab786f5bda5044ca42b4b18a4b236c9077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfdf6eec_c0ea4fdd",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-02-28T02:36:55Z",
+      "side": 1,
+      "message": "Please use the existing cvd::FileExists function:\n\nhttps://cs.android.com/android/_/android/device/google/cuttlefish/+/51360d25d380358124e25082d488b8b04163efa7:common/libs/utils/files.h;l\u003d24;drc\u003dd0833e02611f0d0f4fe3231f6a510a487fdee06f",
+      "range": {
+        "startLine": 894,
+        "startChar": 2,
+        "endLine": 894,
+        "endChar": 54
+      },
+      "revId": "871dfcab786f5bda5044ca42b4b18a4b236c9077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51bb3db3_410720b8",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1037,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-02-28T02:36:55Z",
+      "side": 1,
+      "message": "This call makes the function unsafe to use outside of launch_cvd. If the config already exists, it\u0027ll initialize the singleton \"too early\" with the config of the last run. Can this function be moved into the launch_cvd code?\n\nPersonal preference is also that if we have code doing user interaction, it should be as close to a main() function as possible.",
+      "range": {
+        "startLine": 1037,
+        "startChar": 20,
+        "endLine": 1037,
+        "endChar": 50
+      },
+      "revId": "871dfcab786f5bda5044ca42b4b18a4b236c9077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3542e8ec_ddcdf330",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-02-28T02:36:55Z",
+      "side": 1,
+      "message": "nit:\n```\nstd::cin.get(ch);\nch \u003d tolower(ch);\n```\nshould be equivalent.",
+      "range": {
+        "startLine": 1074,
+        "startChar": 8,
+        "endLine": 1076,
+        "endChar": 27
+      },
+      "revId": "871dfcab786f5bda5044ca42b4b18a4b236c9077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d89541bc_45fbd8aa",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-02-28T02:36:55Z",
+      "side": 1,
+      "message": "Can this be an enum for yes/no/not answered?",
+      "range": {
+        "startLine": 253,
+        "startChar": 2,
+        "endLine": 254,
+        "endChar": 37
+      },
+      "revId": "871dfcab786f5bda5044ca42b4b18a4b236c9077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
