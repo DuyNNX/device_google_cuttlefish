@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3eaa7a11_4fbd5719",
+        "filename": "guest/hals/hwcomposer/cutf_cvm/Android.bp",
+        "patchSetId": 17
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1128849
+      },
+      "writtenOn": "2020-02-28T17:58:50Z",
+      "side": 1,
+      "message": "Ack. I need to keep this file for a while, to compare the results, will remove it in next CL, perhaps?",
+      "parentUuid": "b293aaeb_16f9ea0f",
+      "revId": "97ef765430d1ab13aa1234ea2824a57f75eec71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9186ae7b_3188d80e",
         "filename": "guest/hals/hwcomposer/cutf_cvm/Android.bp",
         "patchSetId": 17
@@ -33,6 +51,24 @@
       "revId": "97ef765430d1ab13aa1234ea2824a57f75eec71f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5259ea7_963fc462",
+        "filename": "guest/hals/hwcomposer/cutf_cvm/Android.bp",
+        "patchSetId": 17
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1128849
+      },
+      "writtenOn": "2020-02-28T17:58:50Z",
+      "side": 1,
+      "message": "Ack. I\u0027d like to use something like CfEmu2.cpp, hwcomposer.cpp is used in common folder, easy to get confused.",
+      "parentUuid": "9186ae7b_3188d80e",
+      "revId": "97ef765430d1ab13aa1234ea2824a57f75eec71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "6110d127_0da65180",
+        "filename": "guest/hals/hwcomposer/cutf_cvm/HWC2.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1128849
+      },
+      "writtenOn": "2020-02-28T17:58:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f75d926_a75c1b5e",
+      "revId": "97ef765430d1ab13aa1234ea2824a57f75eec71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6602fd7_92f14d6d",
         "filename": "host/libs/vm_manager/crosvm_manager.cpp",
         "patchSetId": 17
@@ -67,6 +121,24 @@
       "revId": "97ef765430d1ab13aa1234ea2824a57f75eec71f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "649b31e6_df2c09e6",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1128849
+      },
+      "writtenOn": "2020-02-28T17:58:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6602fd7_92f14d6d",
+      "revId": "97ef765430d1ab13aa1234ea2824a57f75eec71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
