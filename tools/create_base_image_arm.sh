@@ -70,17 +70,13 @@ fi
 
 # escalate to superuser
 if [ $UID -ne 0 ]; then
-	cd ${ANDROID_BUILD_TOP}
-	. ./build/envsetup.sh
-	lunch ${TARGET_PRODUCT}-${TARGET_BUILD_VARIANT}
-	mmma external/u-boot
-	cd -
 	exec sudo -E "${0}" ${@}
 fi
 
 if [ $OVERWRITE -eq 1 ]; then
 	OVERWRITE_IMAGE=${IMAGE}
 	IMAGE=`mktemp`
+	chown $SUDO_USER:`id -ng $SUDO_USER` ${IMAGE}
 fi
 
 if [ $USE_IMAGE -eq 0 ]; then
@@ -118,9 +114,19 @@ if [ $USE_IMAGE -eq 0 ]; then
 	echo "Detected device at /dev/${mmc_dev}"
 fi
 
+cd ${ANDROID_BUILD_TOP}
+. ./build/envsetup.sh
+lunch ${TARGET_PRODUCT}-${TARGET_BUILD_VARIANT}
+if [ ${FLAGS_p1} -eq ${FLAGS_TRUE} ] \
+	|| [ ${FLAGS_p2} -eq ${FLAGS_TRUE} ] \
+	|| [ ${FLAGS_p3} -eq ${FLAGS_TRUE} ]; then
+	sudo -H -u ${SUDO_USER} bash -c 'mmma external/u-boot'
+fi
+cd -
+
 if [ ${FLAGS_p1} -eq ${FLAGS_TRUE} ]; then
 	cd ${ANDROID_BUILD_TOP}/external/arm-trusted-firmware
-	CROSS_COMPILE=aarch64-linux-gnu- make PLAT=rk3399 DEBUG=0 ERROR_DEPRECATED=1 bl31
+	CROSS_COMPILE=aarch64-linux-gnu- sudo -H -u ${SUDO_USER} bash -c 'make PLAT=rk3399 DEBUG=0 ERROR_DEPRECATED=1 bl31'
 	export BL31="${ANDROID_BUILD_TOP}/external/arm-trusted-firmware/build/rk3399/release/bl31/bl31.elf"
 	cd -
 fi
@@ -130,6 +136,7 @@ cd ${ANDROID_BUILD_TOP}/external/u-boot
 if [ ${FLAGS_p2} -eq ${FLAGS_TRUE} ]; then
 	tmpfile=`mktemp`
 	bootenv=`mktemp`
+	chown $SUDO_USER:`id -ng $SUDO_USER` ${bootenv}
 	cat > ${tmpfile} << "EOF"
 bootdelay=2
 baudrate=1500000
@@ -145,20 +152,21 @@ find_script=if test -e mmc ${devnum}:${distro_bootpart} /boot/boot.scr; then ech
 run_scr=load mmc ${devnum}:${distro_bootpart} ${scriptaddr} /boot/boot.scr; source ${scriptaddr}
 EOF
 	echo "Sha=`${script_dir}/gen_sha.sh --kernel ${KERNEL_DIR}`" >> ${tmpfile}
-	${ANDROID_HOST_OUT}/bin/mkenvimage -s 32768 -o ${bootenv} - < ${tmpfile}
+	sudo -H -u ${SUDO_USER} bash -c "${ANDROID_HOST_OUT}/bin/mkenvimage -s 32768 -o ${bootenv} - < ${tmpfile}"
 fi
 
 if [ ${FLAGS_p1} -eq ${FLAGS_TRUE} ] || [ ${FLAGS_p3} -eq ${FLAGS_TRUE} ]; then
-	make ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- rock-pi-4-rk3399_defconfig
+	sudo -H -u ${SUDO_USER} bash -c 'make ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- rock-pi-4-rk3399_defconfig'
 	if [ ${FLAGS_p1} -eq ${FLAGS_TRUE} ]; then
-		make ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- -j`nproc`
+		sudo -H -u ${SUDO_USER} bash -c 'make ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- -j`nproc`'
 	fi
 	if [ ${FLAGS_p3} -eq ${FLAGS_TRUE} ]; then
-		make ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- u-boot.itb
+		sudo -H -u ${SUDO_USER} bash -c 'make ARCH=arm CROSS_COMPILE=aarch64-linux-gnu- u-boot.itb'
 	fi
 	if [ ${FLAGS_p1} -eq ${FLAGS_TRUE} ]; then
 		idbloader=`mktemp`
-		${ANDROID_HOST_OUT}/bin/mkimage -n rk3399 -T rksd -d tpl/u-boot-tpl.bin ${idbloader}
+		chown $SUDO_USER:`id -ng $SUDO_USER` ${idbloader}
+		sudo -H -u ${SUDO_USER} bash -c "${ANDROID_HOST_OUT}/bin/mkimage -n rk3399 -T rksd -d tpl/u-boot-tpl.bin ${idbloader}"
 		cat spl/u-boot-spl.bin >> ${idbloader}
 	fi
 fi
@@ -284,16 +292,16 @@ run finduuid
 setenv bootargs "earlycon=uart8250,mmio32,0xff1a0000 console=ttyS2,1500000n8 loglevel=7 root=PARTUUID=${uuid} rootwait rootfstype=ext4 sdhci.debug_quirks=0x20000000"
 booti 0x02080000 0x04000000 0x01f00000
 EOF
-	${ANDROID_HOST_OUT}/bin/mkimage \
-		-C none -A arm -T script -d ${mntdir}/boot/boot.cmd ${mntdir}/boot/boot.scr
+	sudo -H -u ${SUDO_USER} bash -c "${ANDROID_HOST_OUT}/bin/mkimage" \
+		"-C none -A arm -T script -d ${mntdir}/boot/boot.cmd ${mntdir}/boot/boot.scr"
 
 	cd ${KERNEL_DIR}
 	export PATH=${ANDROID_BUILD_TOP}/prebuilts/clang/host/linux-x86/clang-r353983c/bin:$PATH
 	export PATH=${ANDROID_BUILD_TOP}/prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9/bin:$PATH
-	make ARCH=arm64 CC=clang CROSS_COMPILE=aarch64-linux-androidkernel- \
-	      CLANG_TRIPLE=aarch64-linux-gnu- rockpi4_defconfig
-	make ARCH=arm64 CC=clang CROSS_COMPILE=aarch64-linux-androidkernel- \
-	      CLANG_TRIPLE=aarch64-linux-gnu- -j`nproc`
+	sudo -H -u ${SUDO_USER} bash -c "make ARCH=arm64 CC=clang CROSS_COMPILE=aarch64-linux-androidkernel-" \
+	      "CLANG_TRIPLE=aarch64-linux-gnu- rockpi4_defconfig"
+	sudo -H -u ${SUDO_USER} bash -c "make ARCH=arm64 CC=clang CROSS_COMPILE=aarch64-linux-androidkernel-" \
+	      "CLANG_TRIPLE=aarch64-linux-gnu- -j`nproc`"
 
 	cp ${KERNEL_DIR}/arch/arm64/boot/Image ${mntdir}/boot/
 	mkdir -p ${mntdir}/boot/dtb/rockchip/
@@ -646,6 +654,7 @@ else
 	else
 		tmpimg=`mktemp`
 	fi
+	chown $SUDO_USER:`id -ng $SUDO_USER` ${tmpimg}
 	truncate -s ${fs_end} ${tmpimg}
 
 	# Create GPT
@@ -673,7 +682,6 @@ if [ ${FLAGS_p3} -eq ${FLAGS_TRUE} ]; then
 	dd if=${ANDROID_BUILD_TOP}/external/u-boot/u-boot.itb of=${devicep}3
 fi
 if [ ${USE_IMAGE} -eq 1 ]; then
-	chown $SUDO_USER:`id -ng $SUDO_USER` ${tmpimg}
 	if [ $OVERWRITE -eq 0 ]; then
 		mv ${tmpimg} ${IMAGE}
 	fi
