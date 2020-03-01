@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "d11e5817_6b3a4c05",
+        "filename": "host/commands/metrics/metrics.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-03-01T04:54:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d09308a9_2745ced4",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 17
+      },
+      "revId": "871dfcab786f5bda5044ca42b4b18a4b236c9077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09d8c73d_a44c6b4f",
         "filename": "host/libs/config/cuttlefish_config.cpp",
         "patchSetId": 1
@@ -68,6 +92,30 @@
       "revId": "871dfcab786f5bda5044ca42b4b18a4b236c9077",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29fef2fa_784b4e1a",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-03-01T04:54:33Z",
+      "side": 1,
+      "message": "This is a debug artifact, ignore.",
+      "parentUuid": "09d8c73d_a44c6b4f",
+      "range": {
+        "startLine": 879,
+        "startChar": 2,
+        "endLine": 882,
+        "endChar": 3
+      },
+      "revId": "871dfcab786f5bda5044ca42b4b18a4b236c9077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "3d81b6f3_8dbbc544",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-03-01T04:54:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfdf6eec_c0ea4fdd",
+      "range": {
+        "startLine": 894,
+        "startChar": 2,
+        "endLine": 894,
+        "endChar": 54
+      },
+      "revId": "871dfcab786f5bda5044ca42b4b18a4b236c9077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51bb3db3_410720b8",
         "filename": "host/libs/config/cuttlefish_config.cpp",
         "patchSetId": 1
@@ -114,6 +186,30 @@
       "revId": "871dfcab786f5bda5044ca42b4b18a4b236c9077",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da7ba2ff_a74a4932",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1037,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-03-01T04:54:33Z",
+      "side": 1,
+      "message": "Yup, good catch. Agree on locality as well.",
+      "parentUuid": "51bb3db3_410720b8",
+      "range": {
+        "startLine": 1037,
+        "startChar": 20,
+        "endLine": 1037,
+        "endChar": 50
+      },
+      "revId": "871dfcab786f5bda5044ca42b4b18a4b236c9077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "d1293a82_01e647f2",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-03-01T04:54:33Z",
+      "side": 1,
+      "message": "Done. There are a couple minor differences. cin.ignore shouldn\u0027t be used in that case and more importantly the variable must change to a char (which makes the default value a bit awkward). Fortunately that\u0027s the correct logical path if that value is actually read in from the conf file for whatever reason.",
+      "parentUuid": "3542e8ec_ddcdf330",
+      "range": {
+        "startLine": 1074,
+        "startChar": 8,
+        "endLine": 1076,
+        "endChar": 27
+      },
+      "revId": "871dfcab786f5bda5044ca42b4b18a4b236c9077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d89541bc_45fbd8aa",
         "filename": "host/libs/config/cuttlefish_config.h",
         "patchSetId": 1
@@ -160,6 +280,30 @@
       "revId": "871dfcab786f5bda5044ca42b4b18a4b236c9077",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc0c259e_d8b289c7",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-03-01T04:54:33Z",
+      "side": 1,
+      "message": "Done. I could go either way on this. The advantage of having strings everywhere is there\u0027s no need to convert back and forth between strings/chars and enums. So code complexity (readability) vs strong typing.",
+      "parentUuid": "d89541bc_45fbd8aa",
+      "range": {
+        "startLine": 253,
+        "startChar": 2,
+        "endLine": 254,
+        "endChar": 37
+      },
+      "revId": "871dfcab786f5bda5044ca42b4b18a4b236c9077",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
