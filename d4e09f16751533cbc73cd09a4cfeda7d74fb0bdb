@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f342a398_74bf078d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-03-02T20:34:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a64ed3a8_c38c5e3b",
+      "range": {
+        "startLine": 13,
+        "startChar": 45,
+        "endLine": 14,
+        "endChar": 29
+      },
+      "revId": "d4e09f16751533cbc73cd09a4cfeda7d74fb0bdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebee8e84_ea0e5226",
         "filename": "host/commands/vtpm_passthrough/vtpm_passthrough.cpp",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "d4e09f16751533cbc73cd09a4cfeda7d74fb0bdb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77119709_6e4b9c66",
+        "filename": "host/commands/vtpm_passthrough/vtpm_passthrough.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-03-02T20:34:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebee8e84_ea0e5226",
+      "range": {
+        "startLine": 38,
+        "startChar": 100,
+        "endLine": 38,
+        "endChar": 102
+      },
+      "revId": "d4e09f16751533cbc73cd09a4cfeda7d74fb0bdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
