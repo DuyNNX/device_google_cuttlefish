@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a64ed3a8_c38c5e3b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-03-02T19:14:52Z",
+      "side": 1,
+      "message": "It would be to at least throw a warning when both flags are used.",
+      "range": {
+        "startLine": 13,
+        "startChar": 45,
+        "endLine": 14,
+        "endChar": 29
+      },
+      "revId": "d4e09f16751533cbc73cd09a4cfeda7d74fb0bdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebee8e84_ea0e5226",
+        "filename": "host/commands/vtpm_passthrough/vtpm_passthrough.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-03-02T19:14:52Z",
+      "side": 1,
+      "message": "nit: line too long",
+      "range": {
+        "startLine": 38,
+        "startChar": 100,
+        "endLine": 38,
+        "endChar": 102
+      },
+      "revId": "d4e09f16751533cbc73cd09a4cfeda7d74fb0bdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
