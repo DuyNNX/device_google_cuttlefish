@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17359513_81fb4ed0",
+        "filename": "host/commands/metrics/metrics.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-03-02T20:41:42Z",
+      "side": 1,
+      "message": "This may be redundant. All of the metrics logs should roll up to launcher.log or run_cvd.log (depending on -daemon), adding an extra file here will make it easier to distinguish the metrics logs.",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 75
+      },
+      "revId": "b3714151d7afcfdfd37dcbbf663d7fd7bf0b86d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
