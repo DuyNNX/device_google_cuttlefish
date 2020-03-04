@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85daadea_26c21853",
+        "filename": "host/frontend/gcastv2/webrtc/SCTPHandler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-03-04T20:51:10Z",
+      "side": 1,
+      "message": "Might be nice to have a union of all the packet alternatives rather than manual serialization code.\n\nI realize I\u0027m committing the same sin over in the TPM code...",
+      "range": {
+        "startLine": 273,
+        "startChar": 12,
+        "endLine": 274,
+        "endChar": 47
+      },
+      "revId": "2e72a37d856e1b163c5f5388c1898ddf59b27d24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
