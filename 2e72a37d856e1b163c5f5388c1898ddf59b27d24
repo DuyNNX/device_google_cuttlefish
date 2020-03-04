@@ -22,6 +22,30 @@
       "revId": "2e72a37d856e1b163c5f5388c1898ddf59b27d24",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d5954c9_4964bf84",
+        "filename": "host/frontend/gcastv2/webrtc/SCTPHandler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-03-04T22:29:52Z",
+      "side": 1,
+      "message": "I absolutely agree with this, but I\u0027ll do that in another CL because to satisfy alignment requirements of that struct I\u0027ll have to modify a lot more than just what I\u0027m adding in this Cl.",
+      "parentUuid": "85daadea_26c21853",
+      "range": {
+        "startLine": 273,
+        "startChar": 12,
+        "endLine": 274,
+        "endChar": 47
+      },
+      "revId": "2e72a37d856e1b163c5f5388c1898ddf59b27d24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
