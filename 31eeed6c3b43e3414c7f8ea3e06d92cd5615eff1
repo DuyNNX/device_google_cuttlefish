@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e307c70e_bfa78016",
+        "filename": "host/frontend/gcastv2/webrtc/SCTPHandler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-03-04T02:42:01Z",
+      "side": 1,
+      "message": "Can this be done with log levels?\n\nThese can apparently be configured through environment variables:\nhttps://cs.android.com/android/_/android/platform/system/core/+/81f46d954bbc48a83118d50db7bd2b0500e0fa0d:base/include/android-base/logging.h;l\u003d134;drc\u003dff464b128877ee75274d726aa9831fff3821dab7\nOr programatically:\nhttps://cs.android.com/android/_/android/platform/system/core/+/81f46d954bbc48a83118d50db7bd2b0500e0fa0d:base/include/android-base/logging.h;l\u003d423;drc\u003dff464b128877ee75274d726aa9831fff3821dab7",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 1
+      },
+      "revId": "31eeed6c3b43e3414c7f8ea3e06d92cd5615eff1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
