@@ -19,6 +19,7 @@
 #include <sys/stat.h>
 #include <sys/types.h>
 
+#include <cassert>
 #include <string>
 #include <vector>
 
@@ -27,6 +28,7 @@
 
 #include "common/libs/utils/network.h"
 #include "common/libs/utils/subprocess.h"
+#include "common/libs/utils/files.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/vm_manager/qemu_manager.h"
 
@@ -114,6 +116,24 @@ std::vector<std::string> CrosvmManager::ConfigureBootDevices() {
 CrosvmManager::CrosvmManager(const vsoc::CuttlefishConfig* config)
     : VmManager(config) {}
 
+
+const std::string CrosvmManager::sandbox_var_empty_dir_{"/var/empty"};
+bool CrosvmManager::chk_and_create_vempty() {
+  // note that utils is compiled with -nostdlib++
+  auto& var_empty = CrosvmManager::sandbox_var_empty_dir_;
+
+  if (cvd::DirectoryExists(var_empty)) {
+    return cvd::DirectoryIsEmpty(var_empty);
+  }
+
+  if (cvd::FileExists(var_empty)) {
+    return false;
+  }
+
+  // note: mkdir returns 0 on success
+  return (::mkdir(var_empty.c_str(), 0755) == 0) ? true : false;
+}
+
 std::vector<cvd::Command> CrosvmManager::StartCommands() {
   auto instance = config_->ForDefaultInstance();
   cvd::Command crosvm_cmd(config_->crosvm_binary(), [](cvd::Subprocess* proc) {
@@ -160,8 +180,17 @@ std::vector<cvd::Command> CrosvmManager::StartCommands() {
 
   crosvm_cmd.AddParameter("--rw-pmem-device=", instance.access_kregistry_path());
 
-  // TODO remove this (use crosvm's seccomp files)
-  crosvm_cmd.AddParameter("--disable-sandbox");
+  if (config_->enable_sandbox()) {
+    if (CrosvmManager::chk_and_create_vempty()) {
+      crosvm_cmd.AddParameter("--seccomp-policy-dir=", config_->seccomp_policy_dir());
+    } else {
+      LOG(FATAL) << "To enable Crosvm sandbox, " << CrosvmManager::sandbox_var_empty_dir_
+                 << " either does not exists but is creatable or "
+                 << " exists and is an empty directory.";
+    }
+  } else {
+    crosvm_cmd.AddParameter("--disable-sandbox");
+  }
 
   if (instance.vsock_guest_cid() >= 2) {
     crosvm_cmd.AddParameter("--cid=", instance.vsock_guest_cid());
