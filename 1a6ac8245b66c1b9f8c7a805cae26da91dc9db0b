@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd0b74d1_6d6d35ca",
+        "filename": "host/frontend/gcastv2/webrtc/assets/js/cf_webrtc.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1099348
+      },
+      "writtenOn": "2020-03-05T23:27:20Z",
+      "side": 1,
+      "message": "all strings in js can be formatted like this for interpolating values\n\n`some text ${some_interpolated_value}`",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 75
+      },
+      "revId": "1a6ac8245b66c1b9f8c7a805cae26da91dc9db0b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
