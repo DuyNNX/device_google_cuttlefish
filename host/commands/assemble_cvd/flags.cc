@@ -404,7 +404,7 @@ vsoc::CuttlefishConfig InitializeCuttlefishConfiguration(
 
     instance.set_device_title(FLAGS_device_title);
 
-    instance.set_virtual_disk_paths({const_instance.PerInstancePath("overlay.img")});
+    instance.set_virtual_disk_paths({tmp_config_obj.composite_disk_path()});
   }
 
   return tmp_config_obj;
@@ -738,7 +738,6 @@ const vsoc::CuttlefishConfig* InitFilesystemAndCreateConfig(
                    << "but the base images have changed under the overlay, making the "
                    << "overlay incompatible. Wiping the overlay files.";
     } else if (FLAGS_resume && !ShouldCreateCompositeDisk(config)) {
-      preserving.insert("overlay.img");
       preserving.insert("gpt_header.img");
       preserving.insert("gpt_footer.img");
       preserving.insert("composite.img");
@@ -897,19 +896,6 @@ const vsoc::CuttlefishConfig* InitFilesystemAndCreateConfig(
   if (ShouldCreateCompositeDisk(*config)) {
     if (!CreateCompositeDisk(*config)) {
       exit(cvd::kDiskSpaceError);
-    }
-  }
-
-  for (auto instance : config->Instances()) {
-    auto overlay_path = instance.PerInstancePath("overlay.img");
-    if (!cvd::FileExists(overlay_path) || ShouldCreateCompositeDisk(*config) || !FLAGS_resume
-        || cvd::FileModificationTime(overlay_path) < cvd::FileModificationTime(config->composite_disk_path())) {
-      if (FLAGS_resume) {
-        LOG(WARNING) << "Requested to continue an existing session, but the overlay was "
-                     << "newer than its underlying composite disk. Wiping the overlay.";
-      }
-      CreateQcowOverlay(config->crosvm_binary(), config->composite_disk_path(), overlay_path);
-      CreateBlankImage(instance.access_kregistry_path(), 1, "none", "64K");
     }
   }
 
