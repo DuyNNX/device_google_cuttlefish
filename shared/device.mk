@@ -78,6 +78,7 @@ PRODUCT_PROPERTY_OVERRIDES += ro.crypto.volume.filenames_mode=aes-256-cts
 # Packages for various GCE-specific utilities
 #
 PRODUCT_PACKAGES += \
+	vndservicemanager \
     socket_vsock_proxy \
     CuttlefishService \
     wpa_supplicant.vsoc.conf \
