@@ -908,7 +908,7 @@ const vsoc::CuttlefishConfig* InitFilesystemAndCreateConfig(
         LOG(WARNING) << "Requested to continue an existing session, but the overlay was "
                      << "newer than its underlying composite disk. Wiping the overlay.";
       }
-      CreateQcowOverlay(config->crosvm_binary(), config->composite_disk_path(), overlay_path);
+      //CreateQcowOverlay(config->crosvm_binary(), config->composite_disk_path(), overlay_path);
       CreateBlankImage(instance.access_kregistry_path(), 1, "none", "64K");
     }
   }

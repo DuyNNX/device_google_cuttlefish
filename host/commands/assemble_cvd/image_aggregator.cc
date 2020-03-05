@@ -293,7 +293,7 @@ void DeAndroidSparse(const std::vector<ImagePartition>& partitions) {
 
 void AggregateImage(const std::vector<ImagePartition>& partitions,
                     const std::string& output_path) {
-  DeAndroidSparse(partitions);
+  //DeAndroidSparse(partitions);
   auto bpttool_input_json = BpttoolInput(partitions);
   auto input_json_fd = JsonToFd(bpttool_input_json);
   auto table_fd = BpttoolMakeTable(input_json_fd);
