@@ -345,7 +345,7 @@ void DTLS::getKeyingMaterial() {
     CHECK_EQ(res, 1);
 
     // LOG(INFO) << "keying material:";
-    // hexdump(material, sizeof(material));
+    // LOG(INFO) << hexdump(material, sizeof(material));
 
     size_t offset = 0;
     const uint8_t *clientKey = &material[offset];

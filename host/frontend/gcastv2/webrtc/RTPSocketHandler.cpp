@@ -102,7 +102,7 @@ static void ProcessInputEvent(std::shared_ptr<ServerState> server_state,
     auto str = reinterpret_cast<const char *>(msg);
     if (!json_reader.parse(str, str + size, evt) < 0) {
         LOG(ERROR) << "Received invalid JSON object in input channel:";
-        hexdump(msg, size);
+        LOG(INFO) << hexdump(msg, size);
         return;
     }
     if (!evt.isMember("type") || !evt["type"].isString()) {
@@ -269,7 +269,7 @@ void RTPSocketHandler::onReceive() {
 
             if (err == -EINVAL) {
                 LOG(VERBOSE) << "Sending to DTLS instead:";
-                // hexdump(data, n);
+                // LOG(INFO) << hexdump(data, n);
 
                 onDTLSReceive(data, static_cast<size_t>(n));
 
