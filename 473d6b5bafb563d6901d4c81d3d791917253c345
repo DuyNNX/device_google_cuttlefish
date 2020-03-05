@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f589ea0e_4fa502bf",
+        "filename": "host/frontend/gcastv2/webrtc/AdbWebSocketHandler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-03-05T23:12:27Z",
+      "side": 1,
+      "message": "Uncomment and log verbose?",
+      "range": {
+        "startLine": 109,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 16
+      },
+      "revId": "473d6b5bafb563d6901d4c81d3d791917253c345",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9cad10d_413a06c0",
+        "filename": "host/frontend/gcastv2/webrtc/AdbWebSocketHandler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-03-05T23:12:27Z",
+      "side": 1,
+      "message": "Uncomment and log verbose?",
+      "range": {
+        "startLine": 222,
+        "startChar": 7,
+        "endLine": 222,
+        "endChar": 20
+      },
+      "revId": "473d6b5bafb563d6901d4c81d3d791917253c345",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f82b979a_c1eabab3",
+        "filename": "host/frontend/gcastv2/webrtc/DTLS.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-03-05T23:12:27Z",
+      "side": 1,
+      "message": "Uncomment and log verbose?",
+      "range": {
+        "startLine": 347,
+        "startChar": 7,
+        "endLine": 348,
+        "endChar": 56
+      },
+      "revId": "473d6b5bafb563d6901d4c81d3d791917253c345",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a46f839_36198023",
+        "filename": "host/frontend/gcastv2/webrtc/RTPSender.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-03-05T23:12:27Z",
+      "side": 1,
+      "message": "Uncomment and log verbose?",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 40
+      },
+      "revId": "473d6b5bafb563d6901d4c81d3d791917253c345",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3615043_b0a9c93a",
+        "filename": "host/frontend/gcastv2/webrtc/RTPSocketHandler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-03-05T23:12:27Z",
+      "side": 1,
+      "message": "Uncomment and log verbose?",
+      "range": {
+        "startLine": 272,
+        "startChar": 16,
+        "endLine": 272,
+        "endChar": 31
+      },
+      "revId": "473d6b5bafb563d6901d4c81d3d791917253c345",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ec1c4d1_31a578c5",
+        "filename": "host/frontend/gcastv2/webrtc/STUNMessage.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-03-05T23:12:27Z",
+      "side": 1,
+      "message": "Uncomment and log verbose?",
+      "range": {
+        "startLine": 333,
+        "startChar": 7,
+        "endLine": 333,
+        "endChar": 19
+      },
+      "revId": "473d6b5bafb563d6901d4c81d3d791917253c345",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
