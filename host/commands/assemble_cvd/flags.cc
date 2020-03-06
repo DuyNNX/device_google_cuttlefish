@@ -27,6 +27,7 @@
 #include "host/commands/assemble_cvd/assembler_defs.h"
 #include "host/commands/assemble_cvd/super_image_mixer.h"
 #include "host/libs/config/fetcher_config.h"
+#include "host/libs/graphics_detector/graphics_detector.h"
 #include "host/libs/vm_manager/crosvm_manager.h"
 #include "host/libs/vm_manager/qemu_manager.h"
 #include "host/libs/vm_manager/vm_manager.h"
@@ -102,9 +103,9 @@ DEFINE_string(instance_dir,
 DEFINE_string(
     vm_manager, vm_manager::CrosvmManager::name(),
     "What virtual machine manager to use, one of {qemu_cli, crosvm}");
-DEFINE_string(
-    gpu_mode, cuttlefish::kGpuModeGuestSwiftshader,
-    "What gpu configuration to use, one of {guest_swiftshader, drm_virgl}");
+DEFINE_string(gpu_mode, cuttlefish::kGpuModeAuto,
+              "What gpu configuration to use, one of {auto, drm_virgl, "
+              "gfxstream, guest_swiftshader}");
 
 DEFINE_string(system_image_dir, cuttlefish::DefaultGuestImagePath(""),
               "Location of the system partition images.");
@@ -320,6 +321,13 @@ std::string StrForInstance(const std::string& prefix, int num) {
   return stream.str();
 }
 
+bool ShouldEnableAcceleratedRendering(
+    const cuttlefish::GraphicsAvailability& availability) {
+  return availability.has_egl &&
+         availability.has_egl_surfaceless_with_gles &&
+         availability.has_discrete_gpu;
+}
+
 // Initializes the config object and saves it to file. It doesn't return it, all
 // further uses of the config should happen through the singleton
 cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
@@ -337,7 +345,31 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
     LOG(FATAL) << "Invalid vm_manager: " << FLAGS_vm_manager;
   }
   tmp_config_obj.set_vm_manager(FLAGS_vm_manager);
+
   tmp_config_obj.set_gpu_mode(FLAGS_gpu_mode);
+  if (tmp_config_obj.gpu_mode() == cuttlefish::kGpuModeAuto) {
+    const cuttlefish::GraphicsAvailability graphics_availability =
+      cuttlefish::GetGraphicsAvailability();
+
+    LOG(INFO) << GetGraphicsAvailabilityString(graphics_availability);
+
+    if (ShouldEnableAcceleratedRendering(graphics_availability)) {
+      LOG(INFO) << "GPU auto mode: detected accelerated rendering support, "
+                << "enabling gfxstream.";
+      tmp_config_obj.set_gpu_mode(cuttlefish::kGpuModeGfxStream);
+    } else {
+      LOG(INFO) << "GPU auto mode: enabling swiftshader.";
+      tmp_config_obj.set_gpu_mode(cuttlefish::kGpuModeGuestSwiftshader);
+    }
+  }
+  // Sepolicy rules need to be updated to support gpu mode. Temporarily disable
+  // auto-enabling sandbox when gpu is enabled (b/152323505).
+  if (tmp_config_obj.gpu_mode() != cuttlefish::kGpuModeGuestSwiftshader) {
+    tmp_config_obj.set_enable_sandbox(false);
+  } else {
+    tmp_config_obj.set_enable_sandbox(FLAGS_enable_sandbox);
+  }
+
   if (vm_manager::VmManager::ConfigureGpuMode(tmp_config_obj.vm_manager(),
                                               tmp_config_obj.gpu_mode()).empty()) {
     LOG(FATAL) << "Invalid gpu_mode=" << FLAGS_gpu_mode <<
@@ -422,8 +454,6 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
   tmp_config_obj.set_enable_vnc_server(FLAGS_start_vnc_server);
   tmp_config_obj.set_vnc_server_binary(
       cuttlefish::DefaultHostArtifactsPath("bin/vnc_server"));
-
-  tmp_config_obj.set_enable_sandbox(FLAGS_enable_sandbox);
 
   tmp_config_obj.set_seccomp_policy_dir(FLAGS_seccomp_policy_dir);
 
@@ -614,12 +644,6 @@ void SetDefaultFlagsForCrosvm() {
           }
           return (::mkdir(var_empty.c_str(), 0755) == 0);
         }(cuttlefish::kCrosvmVarEmptyDir);
-  }
-
-  // Sepolicy rules need to be updated to support gpu mode. Temporarily disable
-  // auto-enabling sandbox when gpu is enabled (b/152323505).
-  if (FLAGS_gpu_mode != cuttlefish::kGpuModeGuestSwiftshader) {
-    default_enable_sandbox = false;
   }
 
   SetCommandLineOptionWithMode("enable_sandbox",
