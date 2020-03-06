@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3a29573_b4a01835",
+        "filename": "host/frontend/adb_connector/adb_connection_maintainer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-03-06T19:24:47Z",
+      "side": 1,
+      "message": "how often is this function called? could the added logs messages produce too much output?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 58
+      },
+      "revId": "42c65484f6cf276df1ee4dc6545339db5f965a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5af5f2b_83e0c433",
+        "filename": "host/frontend/adb_connector/adb_connection_maintainer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-03-06T19:24:47Z",
+      "side": 1,
+      "message": "would it be possible to not make this variable global?\n\nI\u0027m thinking on passing the threads a pointer to a variable in the stack of the main function or a shared_ptr to something in the heap.",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 25
+      },
+      "revId": "42c65484f6cf276df1ee4dc6545339db5f965a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a10ed5c9_edc1ee3f",
+        "filename": "host/frontend/adb_connector/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-03-06T19:24:47Z",
+      "side": 1,
+      "message": "this needs a memory barrier, either protect it with a mutex or make it atomic",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 25
+      },
+      "revId": "42c65484f6cf276df1ee4dc6545339db5f965a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
