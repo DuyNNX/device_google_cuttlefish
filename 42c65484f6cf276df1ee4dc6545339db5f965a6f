@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9b9e3203_24c6e07e",
+        "filename": "host/frontend/adb_connector/adb_connection_maintainer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-03-06T21:43:06Z",
+      "side": 1,
+      "message": "In practice i\u0027ve only seen it fail once or twice, but I could see it getting more spammy if the adb server on the host dies. Changed to debug.",
+      "parentUuid": "b3a29573_b4a01835",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 58
+      },
+      "revId": "42c65484f6cf276df1ee4dc6545339db5f965a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5af5f2b_83e0c433",
         "filename": "host/frontend/adb_connector/adb_connection_maintainer.cpp",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "436a3694_0809d2ef",
+        "filename": "host/frontend/adb_connector/adb_connection_maintainer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-03-06T21:43:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5af5f2b_83e0c433",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 25
+      },
+      "revId": "42c65484f6cf276df1ee4dc6545339db5f965a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a10ed5c9_edc1ee3f",
         "filename": "host/frontend/adb_connector/main.cpp",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "42c65484f6cf276df1ee4dc6545339db5f965a6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ddce7e8_a9c4f8b7",
+        "filename": "host/frontend/adb_connector/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-03-06T21:43:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a10ed5c9_edc1ee3f",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 25
+      },
+      "revId": "42c65484f6cf276df1ee4dc6545339db5f965a6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
