@@ -17,7 +17,7 @@
 #include <gflags/gflags.h>
 #include <android-base/logging.h>
 
-#include "common/libs/fs/tee.h"
+#include "common/libs/utils/tee.h"
 #include "host/commands/metrics/metrics_defs.h"
 #include "host/libs/config/cuttlefish_config.h"
 
@@ -27,11 +27,11 @@ int main(int argc, char** argv) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);
   google::ParseCommandLineFlags(&argc, &argv, false);
 
-  cvd::TeeStderrToFile stderr_tee;
   auto config = vsoc::CuttlefishConfig::Get();
   auto instance = config->ForDefaultInstance();
-  auto metrics_log_path = instance.PerInstancePath("metrics.log");
-  stderr_tee.SetFile(cvd::SharedFD::Creat(metrics_log_path.c_str(), 0755));
+  cvd::TeeStderrToFile stderr_tee(instance.instance_dir());
+  stderr_tee.LinkFile(instance.PerInstancePath("metrics.log"));
+  stderr_tee.Command().Start();
 
   if (config->enable_metrics() != vsoc::CuttlefishConfig::kYes) {
     LOG(ERROR) << "metrics not enabled, but metrics were launched.";
