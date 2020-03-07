@@ -31,6 +31,7 @@ struct MonitorEntry {
   std::unique_ptr<Command> cmd;
   std::unique_ptr<Subprocess> proc;
   OnSocketReadyCb on_control_socket_ready_cb;
+  bool post_exit;
 };
 
 // Keeps track of launched subprocesses, restarts them if they unexpectedly exit
@@ -46,7 +47,8 @@ class ProcessMonitor {
   void StartSubprocess(Command cmd, OnSocketReadyCb on_control_socket_ready_cb);
   // Monitors an already started subprocess
   void MonitorExistingSubprocess(Command cmd, Subprocess sub_process,
-                                 OnSocketReadyCb on_control_socket_ready_cb);
+                                 OnSocketReadyCb on_control_socket_ready_cb,
+                                 bool post_exit = false);
   // Stops all monitored subprocesses.
   bool StopMonitoredProcesses();
   static bool RestartOnExitCb(MonitorEntry* entry);

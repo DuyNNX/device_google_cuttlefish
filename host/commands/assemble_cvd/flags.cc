@@ -1,5 +1,6 @@
 #include "host/commands/assemble_cvd/flags.h"
 
+#include <libgen.h>
 #include <dirent.h>
 #include <sys/types.h>
 #include <sys/stat.h>
@@ -16,6 +17,7 @@
 
 #include "common/libs/utils/environment.h"
 #include "common/libs/utils/files.h"
+#include "common/libs/utils/tee.h"
 #include "host/commands/assemble_cvd/boot_image_unpacker.h"
 #include "host/commands/assemble_cvd/data_image.h"
 #include "host/commands/assemble_cvd/image_aggregator.h"
@@ -723,6 +725,10 @@ const vsoc::CuttlefishConfig* InitFilesystemAndCreateConfig(
     exit(AssemblerExitCodes::kArgumentParsingError);
   }
 
+  std::unique_ptr<char, void(*)(void*)> assembly_dup(strdup(FLAGS_assembly_dir.c_str()), &free);
+  cvd::TeeStderrToFile stderr_tee(std::string(dirname(assembly_dup.get())));
+  stderr_tee.Command().Start();
+
   auto boot_img_unpacker =
     cvd::BootImageUnpacker::FromImages(FLAGS_boot_image,
                                       FLAGS_vendor_boot_image);
@@ -819,6 +825,8 @@ const vsoc::CuttlefishConfig* InitFilesystemAndCreateConfig(
     LOG(ERROR) << "Failed to obtain config singleton";
     exit(AssemblerExitCodes::kCuttlefishConfigurationInitError);
   }
+
+  stderr_tee.LinkFile(config->AssemblyPath("assemble_cvd.log"));
 
   if (!boot_img_unpacker->Unpack(config->ramdisk_image_path(),
                                  config->vendor_ramdisk_image_path(),
