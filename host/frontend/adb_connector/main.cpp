@@ -113,11 +113,7 @@ int main(int argc, char* argv[]) {
     cvd::AdbDisconnect(address);
   }
 
-  LOG(INFO) << "Waiting for threads";
+  LOG(INFO) << "Exiting without waiting for threads.";
 
-  for (auto& thread : threads) {
-    thread.join();
-  }
-
-  LOG(INFO) << "Exiting normally";
+  std::exit(0);
 }
