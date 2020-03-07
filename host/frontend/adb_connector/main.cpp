@@ -87,14 +87,6 @@ int main(int argc, char* argv[]) {
   sigaddset(&sigmask, SIGPIPE);
   pthread_sigmask(SIG_BLOCK, &sigmask, nullptr);
 
-  // Valuable for debugging issues with the exit handler.
-  // Must be done after the signal mask is set up, so the "tee to stderr and a file"
-  // thread inherits the signal mask and blocks the SIGPIPE that comes from its parent
-  // stderr pipe read end closing.
-  auto fd = cvd::SharedFD::Creat("adb_connector_logs.txt", 0755);
-  cvd::TeeStderrToFile stderr_tee;
-  stderr_tee.SetFile(fd);
-
   std::vector<std::thread> threads;
 
   std::atomic<bool> parent_alive = true;

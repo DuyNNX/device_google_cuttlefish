@@ -80,7 +80,8 @@ void ProcessMonitor::StartSubprocess(Command cmd, OnSocketReadyCb callback) {
 }
 
 void ProcessMonitor::MonitorExistingSubprocess(Command cmd, Subprocess proc,
-                                               OnSocketReadyCb callback) {
+                                               OnSocketReadyCb callback,
+                                               bool post_exit) {
   {
     std::lock_guard<std::mutex> lock(processes_mutex_);
     monitored_processes_.push_back(MonitorEntry());
@@ -88,6 +89,7 @@ void ProcessMonitor::MonitorExistingSubprocess(Command cmd, Subprocess proc,
     entry.cmd.reset(new Command(std::move(cmd)));
     entry.proc.reset(new Subprocess(std::move(proc)));
     entry.on_control_socket_ready_cb = callback;
+    entry.post_exit = post_exit;
   }
   // Wake the restarter thread up so that it starts monitoring this subprocess
   // Do this after releasing the lock so that the restarter thread is free to
@@ -106,10 +108,16 @@ bool ProcessMonitor::StopMonitoredProcesses() {
   for (auto entry_it = monitored_processes_.rbegin();
        entry_it != monitored_processes_.rend(); ++entry_it) {
     auto& entry = *entry_it;
+    if (entry.post_exit) {
+      continue;
+    }
     result = result && entry.proc->Stop();
   }
   // Wait for all processes to actually exit.
   for (auto& entry : monitored_processes_) {
+    if (entry.post_exit) {
+      continue;
+    }
     // Most processes are being killed by signals, calling Wait(void) would be
     // too verbose on the logs.
     int wstatus;
@@ -156,6 +164,7 @@ bool ProcessMonitor::RestartOnExitCb(MonitorEntry* entry) {
   }
   cvd::SubprocessOptions options;
   options.WithControlSocket(true);
+  options.ExitWithParent(!(entry->post_exit));
   entry->proc.reset(new Subprocess(entry->cmd->Start(options)));
   return true;
 }

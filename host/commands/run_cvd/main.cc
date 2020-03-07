@@ -42,7 +42,7 @@
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/fs/shared_select.h"
-#include "common/libs/fs/tee.h"
+#include "common/libs/utils/tee.h"
 #include "common/libs/utils/environment.h"
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/network.h"
@@ -296,8 +296,6 @@ int main(int argc, char** argv) {
     }
   }
 
-  cvd::TeeStderrToFile stderr_tee;
-
   std::string input_files_str;
   {
     auto input_fd = cvd::SharedFD::Dup(0);
@@ -322,7 +320,13 @@ int main(int argc, char** argv) {
   auto instance = config->ForDefaultInstance();
 
   auto runner_log_path = instance.PerInstancePath("run_cvd.log");
-  stderr_tee.SetFile(cvd::SharedFD::Creat(runner_log_path.c_str(), 0755));
+  cvd::TeeStderrToFile stderr_tee_mgr(instance.instance_dir());
+  stderr_tee_mgr.LinkFile(runner_log_path);
+  auto stderr_tee_cmd = stderr_tee_mgr.Command();
+  cvd::SubprocessOptions tee_options;
+  tee_options.WithControlSocket(true);
+  tee_options.ExitWithParent(false);
+  auto stderr_tee = stderr_tee_cmd.Start(tee_options);
 
   // Change working directory to the instance directory as early as possible to
   // ensure all host processes have the same working dir. This helps stop_cvd
@@ -406,6 +410,11 @@ int main(int argc, char** argv) {
 
   // Monitor and restart host processes supporting the CVD
   cvd::ProcessMonitor process_monitor;
+
+  process_monitor.MonitorExistingSubprocess(std::move(stderr_tee_cmd),
+                                            std::move(stderr_tee),
+                                            GetOnSubprocessExitCallback(*config),
+                                            /* post_exit */ true);
 
   if (config->enable_metrics() == vsoc::CuttlefishConfig::kYes) {
     LaunchMetrics(&process_monitor, *config);

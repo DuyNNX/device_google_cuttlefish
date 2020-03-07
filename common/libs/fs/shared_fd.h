@@ -276,6 +276,16 @@ class FileInstance {
   // in probably isn't modified, but the API spec doesn't have const.
   bool IsSet(fd_set* in) const;
 
+  int LinkAtAbsolute(const std::string& path) {
+    std::string original_path = "/proc/self/fd/" + std::to_string(fd_);
+    errno = 0;
+    off_t rval = TEMP_FAILURE_RETRY(linkat(AT_FDCWD, original_path.c_str(),
+                                           AT_FDCWD, path.c_str(),
+                                           AT_SYMLINK_FOLLOW));
+    errno_ = errno;
+    return rval;
+  }
+
   int Listen(int backlog) {
     errno = 0;
     int rval = listen(fd_, backlog);
