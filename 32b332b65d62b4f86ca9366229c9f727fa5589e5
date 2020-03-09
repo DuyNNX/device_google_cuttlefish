@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a13cd4b_63423b04",
+        "filename": "host/commands/metrics/metrics.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-03-09T21:11:39Z",
+      "side": 1,
+      "message": "Looks like this 3 lines are used elsewhere too (run_cvd). It might be worth it to create a function to do this.",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 31
+      },
+      "revId": "32b332b65d62b4f86ca9366229c9f727fa5589e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
