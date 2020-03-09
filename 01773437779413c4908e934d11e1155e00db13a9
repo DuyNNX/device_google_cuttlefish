@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "969c6766_409c1175",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-03-09T16:25:04Z",
+      "side": 1,
+      "message": "this can be removed",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 49
+      },
+      "revId": "01773437779413c4908e934d11e1155e00db13a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1696e4a_9facee61",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-03-09T16:25:04Z",
+      "side": 1,
+      "message": "please add comment w/ follow-up bug",
+      "revId": "01773437779413c4908e934d11e1155e00db13a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
