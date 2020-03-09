@@ -160,8 +160,11 @@ std::vector<cvd::Command> CrosvmManager::StartCommands() {
 
   crosvm_cmd.AddParameter("--rw-pmem-device=", instance.access_kregistry_path());
 
-  // TODO remove this (use crosvm's seccomp files)
-  crosvm_cmd.AddParameter("--disable-sandbox");
+  // TODO: figure out virtio-gpu subprocess crash in sandbox mode
+  if (gpu_mode == vsoc::kGpuModeDrmVirgl ||
+      gpu_mode == vsoc::kGpuModeGfxStream) {
+     crosvm_cmd.AddParameter("--disable-sandbox");
+  }
 
   if (instance.vsock_guest_cid() >= 2) {
     crosvm_cmd.AddParameter("--cid=", instance.vsock_guest_cid());
