@@ -25,6 +25,7 @@
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <unistd.h>
+#include <dirent.h>
 
 namespace cvd {
 
@@ -46,6 +47,27 @@ bool DirectoryExists(const std::string& path) {
     return false;
   }
   return true;
+}
+
+static bool DirectoryIsEmpty(const char* path) {
+  auto direc = ::opendir(path);
+  if (!direc) {
+    return false;
+  }
+
+  decltype(::readdir(direc)) sub = nullptr;
+  int cnt = 0;
+  while ( (sub = ::readdir(direc)) ) {
+    cnt++;
+    if (cnt > 2) {
+      return false;
+    }
+  }
+  return true;
+}
+
+bool DirectoryIsEmpty(const std::string& path) {
+  return DirectoryIsEmpty(path.c_str());
 }
 
 std::string AbsolutePath(const std::string& path) {

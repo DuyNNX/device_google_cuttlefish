@@ -38,6 +38,21 @@ class CrosvmManager : public VmManager {
   virtual ~CrosvmManager() = default;
 
   std::vector<cvd::Command> StartCommands() override;
+ private:
+  /** /var/empty, which is required by crosvm for sandbox */
+  static const std::string sandbox_var_empty_dir_;
+
+  /**
+   * check if sandbox_var_empty_dir_ exists, and try to create it
+   *
+   * if exists, return true
+   * if not exists, return (create(sandbox_var_empty_dir_))
+   *
+   * @param sandbox_var_empty_dir_ /var/empty
+   *
+   * @return whether it is NOW exists or not
+   */
+  bool chk_and_create_vempty();
 };
 
 }  // namespace vm_manager
