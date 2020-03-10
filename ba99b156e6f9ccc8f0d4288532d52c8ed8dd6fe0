@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b146bfa0_e512911a",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-03-10T22:45:32Z",
+      "side": 1,
+      "message": "nit: we usually put helper functions like this in an anonymous namespace at the beginning of the cvd namespace. Something like this:\nnamespace cvd {\nnamespace {\nbool DirectoryIsEmpty() { // notice that \u0027static\u0027 is omitted\n...\n\n}\n// functions defined in the header\n}",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 6
+      },
+      "revId": "ba99b156e6f9ccc8f0d4288532d52c8ed8dd6fe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ec22a29_06ecbb71",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-03-10T22:45:32Z",
+      "side": 1,
+      "message": "nit: why bother creating a new function if this is the only place where it\u0027s used and nothing else is done here?",
+      "range": {
+        "startLine": 70,
+        "startChar": 9,
+        "endLine": 70,
+        "endChar": 25
+      },
+      "revId": "ba99b156e6f9ccc8f0d4288532d52c8ed8dd6fe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c34410c_07bd68c5",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-03-10T22:45:32Z",
+      "side": 1,
+      "message": "FYI: We use the x86_64 binaries to run in arm64 too (because we don\u0027t have a way to build arm64 host binaries in Android yet), which means this compile time check always yields x86_64.",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 70
+      },
+      "revId": "ba99b156e6f9ccc8f0d4288532d52c8ed8dd6fe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae08dfad_8bb8572c",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-03-10T22:45:32Z",
+      "side": 1,
+      "message": "it\u0027s true we don\u0027t support any other architectures, but this is not the place to fail the build for it. Just make the default value be the empty string in this case.",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 6
+      },
+      "revId": "ba99b156e6f9ccc8f0d4288532d52c8ed8dd6fe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1676c209_97b86310",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-03-10T22:45:32Z",
+      "side": 1,
+      "message": "use the flag, leave the arch check for the flag\u0027s default value only, but honor the user\u0027s choice if they passed something else.",
+      "range": {
+        "startLine": 358,
+        "startChar": 0,
+        "endLine": 365,
+        "endChar": 0
+      },
+      "revId": "ba99b156e6f9ccc8f0d4288532d52c8ed8dd6fe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "152f4d66_5e408532",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-03-10T22:45:32Z",
+      "side": 1,
+      "message": "Use SetPath() instead of assigning directly, that ensures an absolute path is used and avoids problems if something decides to change the working directory later.",
+      "range": {
+        "startLine": 606,
+        "startChar": 2,
+        "endLine": 606,
+        "endChar": 57
+      },
+      "revId": "ba99b156e6f9ccc8f0d4288532d52c8ed8dd6fe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5087a69d_28113de7",
+        "filename": "host/libs/vm_manager/crosvm_manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-03-10T22:45:32Z",
+      "side": 1,
+      "message": "The naming convention for constants is kSandboxVarEmptyDir.",
+      "range": {
+        "startLine": 43,
+        "startChar": 27,
+        "endLine": 43,
+        "endChar": 49
+      },
+      "revId": "ba99b156e6f9ccc8f0d4288532d52c8ed8dd6fe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "261f55d5_83f55438",
+        "filename": "host/libs/vm_manager/crosvm_manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-03-10T22:45:32Z",
+      "side": 1,
+      "message": "nit: This could be a file constant in crosvm_manager.cpp instead of a private static member. It\u0027s up to you, but at least a file constant won\u0027t appear in the header where it\u0027s not used.",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 8
+      },
+      "revId": "ba99b156e6f9ccc8f0d4288532d52c8ed8dd6fe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a308ace_a56851ec",
+        "filename": "host/libs/vm_manager/crosvm_manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-03-10T22:45:32Z",
+      "side": 1,
+      "message": "can this be constexpr?",
+      "range": {
+        "startLine": 43,
+        "startChar": 9,
+        "endLine": 43,
+        "endChar": 14
+      },
+      "revId": "ba99b156e6f9ccc8f0d4288532d52c8ed8dd6fe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f89fa97_4bbd652b",
+        "filename": "host/libs/vm_manager/crosvm_manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-03-10T22:45:32Z",
+      "side": 1,
+      "message": "Member functions naming guide is CheckAndCreateVarEmpty",
+      "range": {
+        "startLine": 55,
+        "startChar": 7,
+        "endLine": 55,
+        "endChar": 28
+      },
+      "revId": "ba99b156e6f9ccc8f0d4288532d52c8ed8dd6fe0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

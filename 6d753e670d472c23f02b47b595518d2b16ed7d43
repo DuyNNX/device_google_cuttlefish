@@ -19,6 +19,29 @@
     },
     {
       "key": {
+        "uuid": "b279c630_76a202c7",
+        "filename": "common/libs/utils/files.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-03-10T22:45:32Z",
+      "side": 1,
+      "message": "nit: IsDirectoryEmpty\n\nIt\u0027s customary to name these functions (functions that check a condition and return a bool) IsSomething() instead of SomethingIs()",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 21
+      },
+      "revId": "6d753e670d472c23f02b47b595518d2b16ed7d43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "048a0552_8bdf23ea",
         "filename": "host_package.mk",
         "patchSetId": 1
