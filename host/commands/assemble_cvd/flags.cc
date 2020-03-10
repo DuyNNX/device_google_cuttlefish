@@ -10,6 +10,11 @@
 #include <iostream>
 #include <fstream>
 
+#if !defined(__x86_64__) || !defined(__aarch64)
+// for static_assert(false)
+#include <type_traits>
+#endif
+
 #include <android-base/strings.h>
 #include <gflags/gflags.h>
 #include <android-base/logging.h>
@@ -101,6 +106,22 @@ DEFINE_bool(start_vnc_server, false, "Whether to start the vnc server process. "
                                      "The VNC server runs at port 6443 + i for "
                                      "the vsoc-i user or CUTTLEFISH_INSTANCE=i, "
                                      "starting from 1.");
+DEFINE_bool(enable_sandbox,
+            false,
+            "[Experimental] Enable crosvm sandbox if /var/empty dir exists"
+            "Or, tries to create /var/empty and enable sandbox"
+            "if dir does not exit and can't be created, exit with non-zero code");
+
+#if defined(__x86_64__)
+std::string seccomp{"usr/share/cuttlefish/x86_64-linux-gnu/seccomp"};
+#elif defined(__aarch64__)
+std::string seccomp{"usr/share/cuttlefish/aarch64-linux-gnu/seccomp"};
+#else
+static_assert(false, "unsupported architecture");
+#endif
+DEFINE_string(seccomp_policy_dir,
+              vsoc::DefaultHostArtifactsPath(seccomp),
+              "[Experimental] With sandbox'ed crosvm, overrieds the security comp policy directory");
 
 DEFINE_bool(start_webrtc, false, "[Experimental] Whether to start the webrtc process.");
 
@@ -333,6 +354,16 @@ vsoc::CuttlefishConfig InitializeCuttlefishConfiguration(
   tmp_config_obj.set_enable_vnc_server(FLAGS_start_vnc_server);
   tmp_config_obj.set_vnc_server_binary(
       vsoc::DefaultHostArtifactsPath("bin/vnc_server"));
+
+#if defined(__x86_64__)
+  tmp_config_obj.set_enable_sandbox(FLAGS_enable_sandbox);
+#elif defined(__aarch64__)
+  tmp_config_obj.set_enable_sandbox(false);
+#else
+  static_assert(false, "Supported Architectures are currently aarch64 and x86_64");
+#endif
+
+  tmp_config_obj.set_seccomp_policy_dir(FLAGS_seccomp_policy_dir);
 
   tmp_config_obj.set_enable_webrtc(FLAGS_start_webrtc);
   tmp_config_obj.set_webrtc_binary(
