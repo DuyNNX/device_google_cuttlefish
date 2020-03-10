@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e51bd51_9a01f90a",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-03-10T21:40:43Z",
+      "side": 1,
+      "message": "nit: { on same line as the parameter list, like the other functions",
+      "revId": "6d753e670d472c23f02b47b595518d2b16ed7d43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "048a0552_8bdf23ea",
+        "filename": "host_package.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2020-03-10T21:40:43Z",
+      "side": 1,
+      "message": "nit: spaces instead of tabs",
+      "revId": "6d753e670d472c23f02b47b595518d2b16ed7d43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
