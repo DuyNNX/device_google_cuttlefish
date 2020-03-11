@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18c564f7_25da7b9e",
+        "filename": "host/frontend/gcastv2/webrtc/RTPSocketHandler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-03-11T22:39:54Z",
+      "side": 1,
+      "message": "these should now be (without the \u0027#if 0`)\n\nLOG(VERBOSE) \u003c\u003c \"\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\";\nLOG(VERBOSE) \u003c\u003c hexdump(data, n);\n\nhexdump in particular returns a string and prints nothing on its own.",
+      "range": {
+        "startLine": 364,
+        "startChar": 0,
+        "endLine": 368,
+        "endChar": 6
+      },
+      "revId": "630c044cc3dd478c62a5bae251bac26a8a3dd5f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
