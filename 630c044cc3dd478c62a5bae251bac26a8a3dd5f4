@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "686c9e12_bc0ca157",
+        "filename": "host/frontend/gcastv2/webrtc/MyWebSocketHandler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-03-11T22:59:44Z",
+      "side": 1,
+      "message": "They are still URL options, only the parsing and packaging are different. See https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/frontend/gcastv2/webrtc/assets/js/app.js;l\u003d45-55?q\u003dcf_webrtc.js",
+      "parentUuid": "67366db8_c6f8f0b5",
+      "revId": "630c044cc3dd478c62a5bae251bac26a8a3dd5f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18c564f7_25da7b9e",
         "filename": "host/frontend/gcastv2/webrtc/RTPSocketHandler.cpp",
         "patchSetId": 1
