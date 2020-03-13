@@ -19,6 +19,7 @@
 #include <sys/stat.h>
 #include <sys/types.h>
 
+#include <cassert>
 #include <string>
 #include <vector>
 
@@ -27,8 +28,34 @@
 
 #include "common/libs/utils/network.h"
 #include "common/libs/utils/subprocess.h"
+#include "common/libs/utils/files.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/vm_manager/qemu_manager.h"
+
+/**
+ * check if var_empty exists, and try to create it
+ *
+ * if exists, return true
+ * if not exists, return (create(kSandboxVarEmptyDir))
+ *
+ * @param var_empty  /var/empty, currently. used by crosvm sandbox
+ *
+ * @return whether it is NOW exists or not
+ */
+static bool CheckAndCreateVarEmptyDir(const std::string& var_empty) {
+  // note that utils is compiled with -nostdlib
+  // std::filesystem::* can't be used as of now
+  if (cvd::DirectoryExists(var_empty)) {
+    return cvd::IsDirectoryEmpty(var_empty);
+  }
+
+  if (cvd::FileExists(var_empty)) {
+    return false;
+  }
+
+  // note: mkdir returns 0 on success
+  return (::mkdir(var_empty.c_str(), 0755) == 0) ? true : false;
+}
 
 namespace vm_manager {
 
@@ -160,8 +187,18 @@ std::vector<cvd::Command> CrosvmManager::StartCommands() {
 
   crosvm_cmd.AddParameter("--rw-pmem-device=", instance.access_kregistry_path());
 
-  // TODO remove this (use crosvm's seccomp files)
-  crosvm_cmd.AddParameter("--disable-sandbox");
+  if (config_->enable_sandbox()) {
+    if (CheckAndCreateVarEmptyDir(config_->sandbox_empty_dir())) {
+      crosvm_cmd.AddParameter("--seccomp-policy-dir=", config_->seccomp_policy_dir());
+    } else {
+      LOG(ERROR) << "To enable Crosvm sandbox, " << config_->sandbox_empty_dir()
+                 << " either does not exists but is creatable or "
+                 << " exists and is an empty directory.";
+      return {};
+    }
+  } else {
+    crosvm_cmd.AddParameter("--disable-sandbox");
+  }
 
   if (instance.vsock_guest_cid() >= 2) {
     crosvm_cmd.AddParameter("--cid=", instance.vsock_guest_cid());

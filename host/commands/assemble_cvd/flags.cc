@@ -101,6 +101,23 @@ DEFINE_bool(start_vnc_server, false, "Whether to start the vnc server process. "
                                      "The VNC server runs at port 6443 + i for "
                                      "the vsoc-i user or CUTTLEFISH_INSTANCE=i, "
                                      "starting from 1.");
+DEFINE_bool(enable_sandbox,
+            false,
+            "[Experimental] Enable crosvm sandbox if /var/empty dir exists"
+            "Or, tries to create /var/empty and enable sandbox"
+            "if dir does not exit and can't be created, exit with non-zero code");
+
+const std::string seccomp =
+    std::string("usr/share/cuttlefish/") + cvd::HostArch() + "-linux-gnu/seccomp";
+
+DEFINE_string(seccomp_policy_dir,
+              vsoc::DefaultHostArtifactsPath(seccomp),
+              "[Experimental] With sandbox'ed crosvm, overrieds the security comp policy directory");
+
+DEFINE_string(sandbox_empty_dir,
+              "/var/empty",
+              "[Experimental] Crosvm sandbox assumes that /var/empty is an empty directory"
+              "If crosvm made it configurable, we could use this flag to change it");
 
 DEFINE_bool(start_webrtc, false, "[Experimental] Whether to start the webrtc process.");
 
@@ -335,6 +352,15 @@ vsoc::CuttlefishConfig InitializeCuttlefishConfiguration(
   tmp_config_obj.set_enable_vnc_server(FLAGS_start_vnc_server);
   tmp_config_obj.set_vnc_server_binary(
       vsoc::DefaultHostArtifactsPath("bin/vnc_server"));
+
+  if (cvd::HostArch() == "x86_64") {
+    tmp_config_obj.set_enable_sandbox(FLAGS_enable_sandbox);
+  } else {
+    tmp_config_obj.set_enable_sandbox(false);
+  }
+
+  tmp_config_obj.set_seccomp_policy_dir(FLAGS_seccomp_policy_dir);
+  tmp_config_obj.set_sandbox_empty_dir(FLAGS_sandbox_empty_dir);
 
   tmp_config_obj.set_enable_webrtc(FLAGS_start_webrtc);
   tmp_config_obj.set_webrtc_binary(
