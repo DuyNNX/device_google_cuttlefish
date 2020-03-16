@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8e2194d_0b10172d",
+        "filename": "common/libs/utils/environment.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-03-16T18:38:07Z",
+      "side": 1,
+      "message": "you can avoid having to write all this code by using https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/subprocess.h;l\u003d225.",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 14
+      },
+      "revId": "fe7c54a8bd7d6bceaebe4e561bb0e1565a89704c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "beed8760_1acd29df",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-03-16T18:38:07Z",
+      "side": 1,
+      "message": "a return value of false in this function could mean two things: directory doesn\u0027t exist or is not accessible, or it\u0027s accessible but not empty. Consider adding a LOG line here and on the other \u0027return false\u0027 below to log the reason.",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 17
+      },
+      "revId": "fe7c54a8bd7d6bceaebe4e561bb0e1565a89704c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26bc043a_711a63d2",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-03-16T18:38:07Z",
+      "side": 1,
+      "message": "Why are these flags marked as \u0027experimental\u0027? do you expect them to change behavior or disappear in the future?",
+      "range": {
+        "startLine": 106,
+        "startChar": 13,
+        "endLine": 106,
+        "endChar": 27
+      },
+      "revId": "fe7c54a8bd7d6bceaebe4e561bb0e1565a89704c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de852990_5a7cbb83",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-03-16T18:38:07Z",
+      "side": 1,
+      "message": "I\u0027d prefer to add this flag only when crosvm makes it configurable.\n\nIf we add it now and then crosvm makes it configurable, it would be reasonable for someone to expect this flag to work, but it won\u0027t because it\u0027s not being passed to crosvm.",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 85
+      },
+      "revId": "fe7c54a8bd7d6bceaebe4e561bb0e1565a89704c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ba8d871_6e5ce2fb",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-03-16T18:38:07Z",
+      "side": 1,
+      "message": "With this behavior, we are completely forbidding the user to ever attempt to run in sandbox mode under ARM, even if they got a set of policy files that should work with arm.\n\nIt would be better if, instead, we use the arch (along with the state of /var/empty and whether crosvm is the vm_manager chosen) to determine the default value of the flag. Take a look at https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/assemble_cvd/flags.cc;l\u003d195 for an example on how to do this.",
+      "range": {
+        "startLine": 356,
+        "startChar": 2,
+        "endLine": 360,
+        "endChar": 3
+      },
+      "revId": "fe7c54a8bd7d6bceaebe4e561bb0e1565a89704c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7280e9ce_f8c9ca59",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-03-16T18:38:07Z",
+      "side": 1,
+      "message": "nit: this would be easier to read like this:\n\nif (!CheckAndCreate...) {\n    LOG(ERROR) ....\n    return {}\n}\ncrosvm_cmd.AddParameter...",
+      "range": {
+        "startLine": 191,
+        "startChar": 4,
+        "endLine": 198,
+        "endChar": 5
+      },
+      "revId": "fe7c54a8bd7d6bceaebe4e561bb0e1565a89704c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
