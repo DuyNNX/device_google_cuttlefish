@@ -331,7 +331,7 @@ PRODUCT_PACKAGES += \
 # Keymaster HAL
 #
 PRODUCT_PACKAGES += \
-     android.hardware.keymaster@4.1-service
+     android.hardware.keymaster@4.1-tpm-service
 
 #
 # Power HAL

@@ -142,9 +142,10 @@ service seriallogging /system/bin/logcat -b all -v threadtime -f /dev/cf-logcat 
     user root
     disabled
 
-
-on property:ro.boot.tpm_vsock_port=*
+# Needs to happen before late-fs, which runs wait_for_keymaster.
+on late-init && property:ro.boot.tpm_vsock_port=*
   enable vtpm_manager
+  start vtpm_manager
 
 service vtpm_manager /vendor/bin/vtpm_manager -tpm_vsock_port=${ro.boot.tpm_vsock_port}
   class main
