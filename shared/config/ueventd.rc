@@ -14,4 +14,4 @@
 
 # vtpm
 /dev/tpm0 0000 root root
-/dev/tpmrm0 000 system system
+/dev/tpmrm0 0700 system system
