@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "05679756_d3fff95b",
+        "filename": "common/libs/utils/environment.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-03-17T00:10:24Z",
+      "side": 1,
+      "message": "As discussed, that API uses execv(e) and appears to require the full absolute path of the executable. /usr/bin/uname would be common but may not be guaranteed. Searching PATH would not be hard but result in a lengthy code. Popen searches the PATH on behalf of the caller. We decided to leave the code above as is.",
+      "parentUuid": "d8e2194d_0b10172d",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 14
+      },
+      "revId": "fe7c54a8bd7d6bceaebe4e561bb0e1565a89704c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "beed8760_1acd29df",
         "filename": "common/libs/utils/files.cpp",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "fe7c54a8bd7d6bceaebe4e561bb0e1565a89704c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61062e11_7b3ec958",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-03-17T00:10:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "beed8760_1acd29df",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 17
+      },
+      "revId": "fe7c54a8bd7d6bceaebe4e561bb0e1565a89704c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "deb546b0_749e2382",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-03-17T00:10:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26bc043a_711a63d2",
+      "range": {
+        "startLine": 106,
+        "startChar": 13,
+        "endLine": 106,
+        "endChar": 27
+      },
+      "revId": "fe7c54a8bd7d6bceaebe4e561bb0e1565a89704c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de852990_5a7cbb83",
         "filename": "host/commands/assemble_cvd/flags.cc",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "34f9087d_c23bcd30",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-03-17T00:10:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de852990_5a7cbb83",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 85
+      },
+      "revId": "fe7c54a8bd7d6bceaebe4e561bb0e1565a89704c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ba8d871_6e5ce2fb",
         "filename": "host/commands/assemble_cvd/flags.cc",
         "patchSetId": 1
@@ -105,6 +201,30 @@
       "writtenOn": "2020-03-16T18:38:07Z",
       "side": 1,
       "message": "With this behavior, we are completely forbidding the user to ever attempt to run in sandbox mode under ARM, even if they got a set of policy files that should work with arm.\n\nIt would be better if, instead, we use the arch (along with the state of /var/empty and whether crosvm is the vm_manager chosen) to determine the default value of the flag. Take a look at https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/assemble_cvd/flags.cc;l\u003d195 for an example on how to do this.",
+      "range": {
+        "startLine": 356,
+        "startChar": 2,
+        "endLine": 360,
+        "endChar": 3
+      },
+      "revId": "fe7c54a8bd7d6bceaebe4e561bb0e1565a89704c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d4f4abe_2f49d5b8",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-03-17T00:10:24Z",
+      "side": 1,
+      "message": "I want to keep x86_64 sandbox as false by default. --enable-sandbox is intended to be a stable flag. Thus, I think that for now, aacrch64 --enable-sandbox should not enable sandbox feature. \n\nHowever, for developers, I have added \"--enable-sandbox-force,\" which is an experimental flag. This flag will enforce sandbox feature turned on. Aarch64 developers could use this option until --enable-sandbox becomes stable on aarch64. How about that?",
+      "parentUuid": "6ba8d871_6e5ce2fb",
       "range": {
         "startLine": 356,
         "startChar": 2,
@@ -137,6 +257,30 @@
       "revId": "fe7c54a8bd7d6bceaebe4e561bb0e1565a89704c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3a46c80_808e354a",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-03-17T00:10:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7280e9ce_f8c9ca59",
+      "range": {
+        "startLine": 191,
+        "startChar": 4,
+        "endLine": 198,
+        "endChar": 5
+      },
+      "revId": "fe7c54a8bd7d6bceaebe4e561bb0e1565a89704c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
