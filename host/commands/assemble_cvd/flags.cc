@@ -234,6 +234,7 @@ DEFINE_string(logcat_mode, "", "How to send android's log messages from "
                                "guest to host. One of [serial, vsock]");
 DEFINE_bool(enable_tombstone_receiver, true, "Enables the tombstone logger on "
             "both the guest and the host");
+
 DEFINE_bool(use_bootloader, false, "Boots the device using a bootloader");
 DEFINE_string(bootloader, "", "Bootloader binary path");
 DEFINE_string(boot_slot, "", "Force booting into the given slot. If empty, "
@@ -249,6 +250,11 @@ DEFINE_bool(resume, true, "Resume using the disk from the last session, if "
 DEFINE_string(report_anonymous_usage_stats, "", "Report anonymous usage "
             "statistics for metrics collection and analysis.");
 DEFINE_string(ril_dns, "8.8.8.8", "DNS address of mobile network (RIL)");
+
+DEFINE_bool(enable_modem_simulator, true, "Enables the modem simualator for "
+            "process RILD AT command");
+DEFINE_int32(modem_simulator_count, 1, "Modem simulator count corresponding to "
+            "max sim number");
 
 namespace {
 
@@ -459,6 +465,11 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
   tmp_config_obj.set_tombstone_receiver_binary(
       cuttlefish::DefaultHostArtifactsPath("bin/tombstone_receiver"));
 
+  tmp_config_obj.set_enable_modem_simulator(FLAGS_enable_modem_simulator);
+  tmp_config_obj.set_modem_simulator_binary(
+      vsoc::DefaultHostArtifactsPath("bin/modem_simulator"));
+  tmp_config_obj.set_modem_simulator_instance_number(FLAGS_modem_simulator_count);
+
   tmp_config_obj.set_use_bootloader(FLAGS_use_bootloader);
   tmp_config_obj.set_bootloader(FLAGS_bootloader);
 
@@ -554,6 +565,14 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
       instance.set_start_webrtc_signaling_server(false);
     }
     is_first_instance = false;
+    std::stringstream ss;
+    auto base_port = 7200 + num - 2;
+    for (auto index = 0; index < FLAGS_modem_simulator_count; ++index) {
+      ss << base_port + 1 << ",";
+    }
+    std::string modem_simulator_ports = ss.str();
+    modem_simulator_ports.pop_back();
+    instance.set_modem_simulator_ports(modem_simulator_ports);
   }
 
   return tmp_config_obj;
@@ -1006,6 +1025,14 @@ const cuttlefish::CuttlefishConfig* InitFilesystemAndCreateConfig(
       preserving.insert("access-kregistry");
       preserving.insert("disk_hole");
       preserving.insert("NVChip");
+      preserving.insert("modem_nvram.json");
+      std::stringstream ss;
+      for (int i = 0; i < FLAGS_modem_simulator_count; i++) {
+        ss.clear();
+        ss << "iccprofile_for_sim" << i << ".xml";
+        preserving.insert(ss.str());
+        ss.str("");
+      }
     }
     if (!CleanPriorFiles(config, preserving)) {
       LOG(ERROR) << "Failed to clean prior files";

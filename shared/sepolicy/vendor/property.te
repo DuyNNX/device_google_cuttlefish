@@ -1,1 +1,2 @@
 type cuttlefish_config_server_port_prop, property_type;
+type cuttlefish_modem_simulator_ports, property_type;
