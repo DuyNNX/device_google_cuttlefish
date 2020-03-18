@@ -149,6 +149,10 @@ const char* kConfigServerBinary = "config_server_binary";
 const char* kRunTombstoneReceiver = "enable_tombstone_logger";
 const char* kTombstoneReceiverBinary = "tombstone_receiver_binary";
 
+const char* kRunModemSimulator = "enable_modem_simulator";
+const char* kModemSimulatorBinary = "modem_simulator_binary";
+const char* kModemSimulatorInstanceNumber = "modem_simulator_instance_number";
+
 const char* kWebRTCCertsDir = "webrtc_certs_dir";
 
 const char* kBootloader = "bootloader";
@@ -768,6 +772,30 @@ std::string CuttlefishConfig::tombstone_receiver_binary() const {
 
 void CuttlefishConfig::set_tombstone_receiver_binary(const std::string& e2e_test_binary) {
   (*dictionary_)[kTombstoneReceiverBinary] = e2e_test_binary;
+}
+
+bool CuttlefishConfig::enable_modem_simulator() const {
+  return (*dictionary_)[kRunModemSimulator].asBool();
+}
+
+void CuttlefishConfig::set_enable_modem_simulator(bool enable_modem_simulator) {
+  (*dictionary_)[kRunModemSimulator] = enable_modem_simulator;
+}
+
+std::string CuttlefishConfig::modem_simulator_binary() const {
+  return (*dictionary_)[kModemSimulatorBinary].asString();
+}
+
+void CuttlefishConfig::set_modem_simulator_binary(const std::string& binary) {
+  (*dictionary_)[kModemSimulatorBinary] = binary;
+}
+
+void CuttlefishConfig::set_modem_simulator_instance_number(int instance_number) {
+  (*dictionary_)[kModemSimulatorInstanceNumber] = instance_number;
+}
+
+int CuttlefishConfig::modem_simulator_instance_number() const {
+  return (*dictionary_)[kModemSimulatorInstanceNumber].asInt();
 }
 
 bool CuttlefishConfig::use_bootloader() const {
