@@ -434,6 +434,9 @@ int main(int argc, char** argv) {
   auto tpm_server = LaunchTpm(&process_monitor, *config);
   auto tpm_kernel_args = KernelCommandLineFromTpm(tpm_server);
 
+  auto modem_simulator_server = LaunchModemSimulatorIfEnabled(*config, &process_monitor);
+  auto modem_simualtor_server_args = KernelCommandLineFromModemSimulator(modem_simulator_server);
+
   // The streamer needs to launch before the VMM because it serves on several
   // sockets (input devices, vsock frame server) when using crosvm.
   StreamerLaunchResult streamer_config;
@@ -455,6 +458,8 @@ int main(int argc, char** argv) {
   kernel_args.insert(kernel_args.end(), config_server_args.begin(), config_server_args.end());
   kernel_args.insert(kernel_args.end(), logcat_server_args.begin(), logcat_server_args.end());
   kernel_args.insert(kernel_args.end(), tpm_kernel_args.begin(), tpm_kernel_args.end());
+  kernel_args.insert(kernel_args.end(), modem_simualtor_server_args.begin(),
+                     modem_simualtor_server_args.end());
 
   // Start the guest VM
   vm_manager->WithFrontend(streamer_config.launched);
