@@ -313,6 +313,15 @@ class CuttlefishConfig {
   void set_ril_dns(const std::string& ril_dns);
   std::string ril_dns() const;
 
+  void set_enable_modem_simulator(bool enable_modem_simulator);
+  bool enable_modem_simulator() const;
+
+  void set_modem_simulator_binary(const std::string& binary);
+  std::string modem_simulator_binary() const;
+
+  void set_modem_simulator_instance_number(int instance_numbers);
+  int modem_simulator_instance_number() const;
+
   class InstanceSpecific;
   class MutableInstanceSpecific;
 
@@ -406,6 +415,7 @@ class CuttlefishConfig {
 
     // Whether this instance should start the webrtc signaling server
     bool start_webrtc_sig_server() const;
+    std::string modem_simulator_ports() const;
   };
 
   // A view into an existing CuttlefishConfig object for a particular instance.
@@ -440,6 +450,7 @@ class CuttlefishConfig {
     void set_virtual_disk_paths(const std::vector<std::string>& disk_paths);
     void set_webrtc_device_id(const std::string& id);
     void set_start_webrtc_signaling_server(bool start);
+    void set_modem_simulator_ports(const std::string& modem_simulator_ports);
   };
 
  private:
