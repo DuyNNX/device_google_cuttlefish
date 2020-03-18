@@ -272,7 +272,8 @@ typedef enum {
     RADIO_TECH_GSM = 16, // Only supports voice
     RADIO_TECH_TD_SCDMA = 17,
     RADIO_TECH_IWLAN = 18,
-    RADIO_TECH_LTE_CA = 19
+    RADIO_TECH_LTE_CA = 19,
+    RADIO_TECH_NR = 20
 } RIL_RadioTechnology;
 
 typedef enum {
@@ -1208,6 +1209,37 @@ typedef struct
   RIL_AppStatus applications[RIL_CARD_MAX_APPS];
 } RIL_CardStatus_v6;
 
+typedef struct {
+    RIL_CardStatus_v6 base;
+
+    uint32_t physicalSlotId;
+    /**
+     * An Answer To Reset (ATR) is a message output by a Smart Card conforming to ISO/IEC 7816
+     * standards, following electrical reset of the card's chip. The ATR conveys information about
+     * the communication parameters proposed by the card, and the card's nature and state.
+     *
+     * This data is applicable only when cardState is CardState:PRESENT.
+     */
+    char *atr;
+    /**
+     * Integrated Circuit Card IDentifier (ICCID) is Unique Identifier of the SIM CARD. File is
+     * located in the SIM card at EFiccid (0x2FE2) as per ETSI 102.221. The ICCID is defined by
+     * the ITU-T recommendation E.118 ISO/IEC 7816.
+     *
+     * This data is applicable only when cardState is CardState:PRESENT.
+     */
+    char *iccid;
+} RIL_CardStatus_v1_2;
+
+typedef struct {
+    RIL_CardStatus_v1_2 base;
+    char *              eid;    /* The EID is the eUICC identifier. The EID shall be stored within the ECASD and can be
+                                 * retrieved by the Device at any time using the standard GlobalPlatform GET DATA command.
+                                 *
+                                 * This data is mandatory and applicable only when cardState is CardState:PRESENT and SIM card
+                                 * supports eUICC. */
+} RIL_CardStatus_v1_4;
+
 /** The result of a SIM refresh, returned in data[0] of RIL_UNSOL_SIM_REFRESH
  *      or as part of RIL_SimRefreshResponse_v7
  */
@@ -1429,6 +1461,15 @@ typedef struct {
     RIL_LTE_SignalStrength_v8   LTE_SignalStrength;
     RIL_TD_SCDMA_SignalStrength TD_SCDMA_SignalStrength;
 } RIL_SignalStrength_v10;
+
+typedef struct {
+    RIL_GW_SignalStrength       GW_SignalStrength;
+    RIL_CDMA_SignalStrength     CDMA_SignalStrength;
+    RIL_EVDO_SignalStrength     EVDO_SignalStrength;
+    RIL_LTE_SignalStrength_v8   LTE_SignalStrength;
+    RIL_TD_SCDMA_SignalStrength TD_SCDMA_SignalStrength;
+    RIL_SignalStrengthWcdma     WCDMA_SignalStrength;
+} RIL_SignalStrength_v12;
 
 typedef struct {
     int mcc;    /* 3-digit Mobile Country Code, 0..999, INT_MAX if unknown */
@@ -2152,6 +2193,11 @@ typedef enum {
     CDMA2000 = 0x05,    // CDMA 2000 Radio AccessNetwork
 } RIL_RadioAccessNetworks;
 
+typedef struct {
+  char *operatorNumeric;
+  RIL_RadioAccessNetworks act;
+} RIL_NetworkOperator;
+
 typedef enum {
     GERAN_BAND_T380 = 1,
     GERAN_BAND_T410 = 2,
@@ -2316,6 +2362,92 @@ typedef struct {
     RIL_CellInfo_v12* network_infos;    // List of network information
     RIL_Errno error;
 } RIL_NetworkScanResult;
+
+/* Radio Config structure @{ */
+typedef enum {
+    /* Physical slot is inactive*/
+    SLOT_STATE_INACTIVE  = 0x00,
+    /* Physical slot is active */
+    SLOT_STATE_ACTIVE    = 0x01,
+} RIL_SlotState;
+
+typedef struct {
+    /* Card state in the physical slot*/
+    RIL_CardState cardState;
+    /* Slot state Active/Inactive */
+    RIL_SlotState slotState;
+    /**
+      * An Answer To Reset (ATR) is a message output by a Smart Card conforming to ISO/IEC 7816
+      * standards, following electrical reset of the card's chip. The ATR conveys information about
+      * the communication parameters proposed by the card, and the card's nature and state.
+      * This data is applicable only when cardState is CardState:PRESENT.
+      */
+    char* atr;
+    int logicalSlotId;
+    /**
+      * Integrated Circuit Card IDentifier (ICCID) is Unique Identifier of the SIM CARD. File is
+      * located in the SIM card at EFiccid (0x2FE2) as per ETSI 102.221. The ICCID is defined by
+      * the ITU-T recommendation E.118 ISO/IEC 7816.
+      * This data is applicable only when cardState is CardState:PRESENT.
+      */
+    char* iccid;
+} RIL_SimSlotStatus;
+
+typedef struct {
+    RIL_SimSlotStatus base;
+    /**
+      * The EID is the eUICC identifier. The EID shall be stored within the ECASD and can be
+      * retrieved by the Device at any time using the standard GlobalPlatform GET DATA command.
+      *
+      * This data is mandatory and applicable only when cardState is CardState:PRESENT and SIM card
+      * supports eUICC.
+      */
+    char* eid;
+} RIL_SimSlotStatus_V1_2;
+
+#define MAX_LOGICAL_MODEM_NUM 4
+
+typedef struct {
+    /* Logical modem ID. */
+    int modemId;
+} RIL_ModemInfo;
+
+typedef struct {
+    /**
+     * maxActiveData defines how many logical modems can have
+     * PS attached simultaneously. For example, for L+L modem it
+     * should be 2.
+     */
+    int maxActiveData;
+    /**
+     * maxActiveData defines how many logical modems can have
+     * internet PDN connections simultaneously. For example, for L+L
+     * DSDS modem it’s 1, and for DSDA modem it’s 2.
+     */
+    int maxActiveInternetData;
+    /**
+     * Whether modem supports both internet PDN up so
+     * that we can do ping test before tearing down the
+     * other one.
+     */
+    int isInternetLingeringSupported;
+    /**
+     * List of logical modem information.
+     */
+    RIL_ModemInfo logicalModemList[MAX_LOGICAL_MODEM_NUM];
+} RIL_PhoneCapability;
+
+typedef struct {
+    int numOfLiveModems;
+} RIL_ModemConfig;
+/* }@ */
+
+typedef enum {
+    DATA_REQ_REASOPN_NORMAL    = 0x01,  // The reason of the data request is normal
+    DATA_REQ_REASOPN_SHUTDOWN  = 0x02,  // The reason of the data request is device shutdown
+    DATA_REQ_REASOPN_HANDOVER  = 0x03,  // The reason of the data request is IWLAN data handover
+                                        // to another transport (e.g. from cellular to wifi or vise versa)
+} RIL_DataRequestReason;
 
 /**
  * RIL_REQUEST_GET_SIM_STATUS
@@ -6732,6 +6864,114 @@ typedef struct {
  */
 #define RIL_REQUEST_CDMA_SEND_SMS_EXPECT_MORE 157
 
+#define RIL_REQUEST_LAST RIL_REQUEST_CDMA_SEND_SMS_EXPECT_MORE
+
+/***********************************************************************/
+
+/* Radio Config @{ */
+#define RIL_REQUEST_RADIO_CONFIG_BASE 600
+
+/**
+ * Get SIM Slot status.
+ *
+ * Request provides the slot status of all active and inactive SIM slots and whether card is
+ * present in the slots or not.
+ *
+ * @param serial Serial number of request.
+ *
+ * Response callback is IRadioConfigResponse.getSimSlotsStatusResponse()
+ */
+#define RIL_REQUEST_CONFIG_GET_SLOT_STATUS 601
+
+/**
+ * Set SIM Slot mapping.
+
+ * Maps the logical slots to the physical slots. Logical slot is the slot that is seen by modem.
+ * Physical slot is the actual physical slot. Request maps the physical slot to logical slot.
+ * Logical slots that are already mapped to the requested physical slot are not impacted.
+ *
+ * Example no. of logical slots 1 and physical slots 2:
+ * The only logical slot (index 0) can be mapped to first physical slot (value 0) or second
+ * physical slot(value 1), while the other physical slot remains unmapped and inactive.
+ * slotMap[0] = 1 or slotMap[0] = 0
+ *
+ * Example no. of logical slots 2 and physical slots 2:
+ * First logical slot (index 0) can be mapped to physical slot 1 or 2 and other logical slot
+ * can be mapped to other physical slot. Each logical slot must be mapped to a physical slot.
+ * slotMap[0] = 0 and slotMap[1] = 1 or slotMap[0] = 1 and slotMap[1] = 0
+ *
+ * @param serial Serial number of request
+ * @param slotMap Logical to physical slot mapping, size == no. of radio instances. Index is
+ *        mapping to logical slot and value to physical slot, need to provide all the slots
+ *        mapping when sending request in case of multi slot device.
+ *        EX: uint32_t slotMap[logical slot] = physical slot
+ *        index 0 is the first logical_slot number of logical slots is equal to number of Radio
+ *        instances and number of physical slots is equal to size of slotStatus in
+ *        getSimSlotsStatusResponse
+ *
+ * Response callback is IRadioConfigResponse.setSimSlotsMappingResponse()
+ */
+#define RIL_REQUEST_CONFIG_SET_SLOT_MAPPING 602
+
+/**
+ * Request current phone capability.
+ *
+ * @param serial Serial number of request.
+ *
+ * Response callback is IRadioResponse.getPhoneCapabilityResponse() which
+ * will return <@1.1::PhoneCapability>.
+ */
+#define RIL_REQUEST_CONFIG_GET_PHONE_CAPABILITY 603
+
+/**
+ * Set preferred data modem Id.
+ * In a multi-SIM device, notify modem layer which logical modem will be used primarily
+ * for data. It helps modem with resource optimization and decisions of what data connections
+ * should be satisfied.
+ *
+ * @param serial Serial number of request.
+ * @param modem Id the logical modem ID, which should match one of modem IDs returned
+ * from getPhoneCapability().
+ *
+ * Response callback is IRadioConfigResponse.setPreferredDataModemResponse()
+ */
+#define RIL_REQUEST_CONFIG_SET_PREFER_DATA_MODEM 604
+
+/**
+ * Set modems configurations by specifying the number of live modems (i.e modems that are
+ * enabled and actively working as part of a working telephony stack).
+ *
+ * Example: this interface can be used to switch to single/multi sim mode by specifying
+ * the number of live modems as 1, 2, etc
+ *
+ * Note: by setting the number of live modems in this API, that number of modems will
+ * subsequently get enabled/disabled
+ *
+ * @param serial serial number of request.
+ * @param modemsConfig ModemsConfig object including the number of live modems
+ *
+ * Response callback is IRadioResponse.setModemsConfigResponse()
+ */
+#define RIL_REQUEST_CONFIG_SET_MODEM_CONFIG 605
+
+/**
+ * Get modems configurations. This interface is used to get modem configurations
+ * which includes the number of live modems (i.e modems that are
+ * enabled and actively working as part of a working telephony stack)
+ *
+ * Note: in order to get the overall number of modems available on the phone,
+ * refer to getPhoneCapability API
+ *
+ * @param serial Serial number of request.
+ *
+ * Response callback is IRadioResponse.getModemsConfigResponse() which
+ * will return <@1.1::ModemsConfig>.
+ */
+#define RIL_REQUEST_CONFIG_GET_MODEM_CONFIG 606
+
+#define RIL_REQUEST_RADIO_CONFIG_LAST    RIL_REQUEST_CONFIG_GET_MODEM_CONFIG
+/* }@ */
+
 /***********************************************************************/
 
 /**
@@ -7415,6 +7655,20 @@ typedef struct {
  * "response" is a const RIL_KeepaliveStatus *
  */
 #define RIL_UNSOL_KEEPALIVE_STATUS 1050
+
+#define RIL_UNSOL_RESPONSE_LAST RIL_UNSOL_KEEPALIVE_STATUS
+
+/***********************************************************************/
+
+#define RIL_UNSOL_RESPONSE_RADIO_CONFIG_BASE 1100
+/**
+ * RIL_UNSOL_CONFIG_ICC_SLOT_STATUS
+ *
+ * "data" is the RIL_SimSlotStatus_V1_2 structure
+ */
+#define RIL_UNSOL_CONFIG_ICC_SLOT_STATUS 1051
+
+#define RIL_UNSOL_RESPONSE_RADIO_CONFIG_LAST RIL_UNSOL_CONFIG_ICC_SLOT_STATUS
 
 /***********************************************************************/
 
