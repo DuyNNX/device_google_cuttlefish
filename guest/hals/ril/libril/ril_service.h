@@ -794,6 +794,35 @@ pthread_rwlock_t * getRadioServiceRwlock(int slotId);
 
 void setNitzTimeReceived(int slotId, long timeReceived);
 
+/******************************************************************************/
+/*          Radio Config interfaces' corresponding responseFunction           */
+/******************************************************************************/
+void registerConfigService(RIL_RadioFunctions *callbacks, android::CommandInfo *commands);
+
+int getSimSlotsStatusResponse(int slotId, int responseType, int serial,
+                              RIL_Errno e, void *response, size_t responseLen);
+
+int setSimSlotsMappingResponse(int slotId, int responseType, int serial,
+                               RIL_Errno e, void *response, size_t responseLen);
+
+int getPhoneCapabilityResponse(int slotId, int responseType, int serial,
+                               RIL_Errno e, void *response, size_t responseLen);
+
+int setPreferredDataModemResponse(int slotId, int responseType, int serial,
+                                  RIL_Errno e, void *response, size_t responseLen);
+
+int setModemsConfigResponse(int slotId, int responseType, int serial,
+                            RIL_Errno e, void *response, size_t responseLen);
+
+int getModemsConfigResponse(int slotId, int responseType, int serial,
+                            RIL_Errno e, void *response, size_t responseLen);
+
+/******************************************************************************/
+/*    Radio Config unsolicited interfaces' corresponding responseFunction     */
+/******************************************************************************/
+int simSlotsStatusChanged(int slotId, int indicationType, int token,
+                          RIL_Errno e, void *response, size_t responseLen);
+
 }   // namespace radio
 
 #endif  // RIL_SERVICE_H
