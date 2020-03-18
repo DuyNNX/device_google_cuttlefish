@@ -237,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "dbc124de_2bcb825f",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-03-18T00:37:02Z",
+      "side": 1,
+      "message": ".",
+      "parentUuid": "0d4f4abe_2f49d5b8",
+      "range": {
+        "startLine": 356,
+        "startChar": 2,
+        "endLine": 360,
+        "endChar": 3
+      },
+      "revId": "fe7c54a8bd7d6bceaebe4e561bb0e1565a89704c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7280e9ce_f8c9ca59",
         "filename": "host/libs/vm_manager/crosvm_manager.cpp",
         "patchSetId": 1

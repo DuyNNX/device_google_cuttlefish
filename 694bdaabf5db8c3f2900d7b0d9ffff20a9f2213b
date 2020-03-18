@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "195fda68_60847959",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-03-18T00:37:02Z",
+      "side": 1,
+      "message": "Move the check for the architecture to the calculation of the default value (around line 479 in this file) too.",
+      "range": {
+        "startLine": 363,
+        "startChar": 2,
+        "endLine": 363,
+        "endChar": 34
+      },
+      "revId": "694bdaabf5db8c3f2900d7b0d9ffff20a9f2213b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
