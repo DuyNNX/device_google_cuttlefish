@@ -105,6 +105,9 @@ std::vector<std::string> KernelCommandLineFromConfig(const vsoc::CuttlefishConfi
 
   kernel_cmdline.push_back(concat("androidboot.vsock_keymaster_port=",
                                   instance.keymaster_vsock_port()));
+  if (config.enable_modem_simulator() && instance.modem_simulator_ports() != "") {
+    kernel_cmdline.push_back(concat("androidboot.modem_simulator_ports=", instance.modem_simulator_ports()));
+  }
 
   AppendVector(&kernel_cmdline, config.extra_kernel_cmdline());
 
