@@ -36,5 +36,8 @@ cc_binary {
     init_rc: [
         "android.hardware.dumpstate@1.1-service.cuttlefish.rc",
     ],
+    vintf_fragments: [
+        "android.hardware.dumpstate@1.1-service.cuttlefish.xml",
+    ],
     defaults: ["cuttlefish_guest_only"]
 }
