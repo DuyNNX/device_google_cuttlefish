@@ -262,8 +262,10 @@ PRODUCT_PACKAGES += \
 #
 # Dumpstate HAL
 #
-PRODUCT_PACKAGES += \
-    android.hardware.dumpstate@1.1-service.cuttlefish
+ifeq ($(LOCAL_DUMPSTATE_PRODUCT_PACKAGE),)
+    LOCAL_DUMPSTATE_PRODUCT_PACKAGE := android.hardware.dumpstate@1.1-service.cuttlefish
+endif
+PRODUCT_PACKAGES += $(LOCAL_DUMPSTATE_PRODUCT_PACKAGE)
 
 #
 # Camera
