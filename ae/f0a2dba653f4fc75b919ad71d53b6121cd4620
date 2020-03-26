@@ -1,0 +1,8 @@
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Lint+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Code-Review+2: Jorge Moreira Broche <jemoreira@google.com>
+Submitted-by: Powei Feng <powei@google.com>
+Submitted-at: Thu, 26 Mar 2020 21:05:52 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/google/cuttlefish/+/1268676
+Project: device/google/cuttlefish
+Branch: refs/heads/master
