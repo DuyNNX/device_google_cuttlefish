@@ -31,9 +31,13 @@ class SoftTpm2Keymaster41Device : public keymaster::V4_1::AndroidKeymaster41Devi
     SoftTpm2Keymaster41Device() : AndroidKeymaster41Device(SecurityLevel::TRUSTED_ENVIRONMENT) {
       impl_ = std::make_unique<::keymaster::AndroidKeymaster>(
           [&]() -> auto {
-              auto context = new keymaster::SoftTpmKeymasterContext();
+              std::unique_ptr<::keymaster::SoftTpmKeymasterContext> context;
+              while (!context) {
+                LOG(INFO) << "Attempting to connect to the TPM";
+                context = ::keymaster::SoftTpmKeymasterContext::Create();
+              }
               context->SetSystemVersion(keymaster::GetOsVersion(), keymaster::GetOsPatchlevel());
-              return context;
+              return context.release();
           }(),
           kOperationTableSize);
     }

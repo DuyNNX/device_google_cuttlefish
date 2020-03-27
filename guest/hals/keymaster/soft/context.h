@@ -14,13 +14,24 @@
 
 #pragma once
 
+#include <memory>
+#include <string>
+
 #include "keymaster/keymaster_context.h"
+
+#include "guest/hals/keymaster/tss2.h"
 
 namespace keymaster {
 
 class SoftTpmKeymasterContext : public KeymasterContext {
+private:
+  tpm::ManagedTcti connection_;
+  tpm::ManagedEsys esys_;
+
+  SoftTpmKeymasterContext(tpm::ManagedTcti&& connection, tpm::ManagedEsys&& esys);
 public:
-  SoftTpmKeymasterContext() = default;
+  static std::unique_ptr<SoftTpmKeymasterContext> Create(
+      const std::string& tpm_device = "/dev/tpmrm0");
 
   keymaster_error_t SetSystemVersion(uint32_t os_version, uint32_t os_patchlevel) override;
   void GetSystemVersion(uint32_t* os_version, uint32_t* os_patchlevel) const override;
