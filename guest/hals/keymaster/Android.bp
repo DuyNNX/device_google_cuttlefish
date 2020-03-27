@@ -29,6 +29,7 @@ cc_library {
     ],
     srcs: [
         "soft/context.cpp",
+        "tss2.cpp",
     ],
     defaults: [
         "cuttlefish_guest_only",
