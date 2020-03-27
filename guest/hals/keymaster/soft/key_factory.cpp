@@ -21,7 +21,7 @@
 namespace keymaster {
 
 SoftTpmKeyFactory::SoftTpmKeyFactory(ESYS_CONTEXT* esys, ESYS_TR parent_key,
-                                     KeyFactory* soft_factory)
+                                     const KeyFactory* soft_factory)
     : esys_(esys), parent_key_(parent_key), soft_factory_(soft_factory) {
 }
 
