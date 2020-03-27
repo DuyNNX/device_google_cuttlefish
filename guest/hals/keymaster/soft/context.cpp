@@ -14,6 +14,8 @@
 
 #include "context.h"
 
+#include "keymaster/contexts/pure_soft_keymaster_context.h"
+
 namespace keymaster {
 
 std::unique_ptr<SoftTpmKeymasterContext>
@@ -34,18 +36,18 @@ SoftTpmKeymasterContext::Create(const std::string& tpm_device) {
 
 SoftTpmKeymasterContext::SoftTpmKeymasterContext(tpm::ManagedTcti&& connection,
                                                  tpm::ManagedEsys&& esys)
-    : connection_(std::move(connection)), esys_(std::move(esys)) {
+    : connection_(std::move(connection)), esys_(std::move(esys)),
+      soft_context_(new PureSoftKeymasterContext(KM_SECURITY_LEVEL_TRUSTED_ENVIRONMENT)) {
 }
 
 keymaster_error_t
 SoftTpmKeymasterContext::SetSystemVersion(uint32_t os_version, uint32_t os_patchlevel) {
-  return KM_ERROR_UNIMPLEMENTED;
+  return soft_context_->SetSystemVersion(os_version, os_patchlevel);
 }
 
 void
 SoftTpmKeymasterContext::GetSystemVersion(uint32_t* os_version, uint32_t* os_patchlevel) const {
-  *os_version = 0;
-  *os_patchlevel = 0;
+  soft_context_->GetSystemVersion(os_version, os_patchlevel);
 }
 
 const KeyFactory* SoftTpmKeymasterContext::GetKeyFactory(keymaster_algorithm_t algorithm) const {
