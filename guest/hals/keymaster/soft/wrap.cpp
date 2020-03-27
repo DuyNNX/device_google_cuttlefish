@@ -40,12 +40,12 @@ keymaster_error_t WrapKey(ESYS_CONTEXT* esys, ESYS_TR parent_key,
   if (accessBlobSize(&inner_blob) > TPM2_MAX_SYM_DATA) {
     return KM_ERROR_MEMORY_ALLOCATION_FAILED;
   }
-  TPM2B_SENSITIVE_CREATE in_sensitive = {};
-  in_sensitive.sensitive.data.size = accessBlobSize(&inner_blob);
+  TPM2B_SENSITIVE_CREATE in_sensitive = {
+    .sensitive.data.size = (uint16_t) accessBlobSize(&inner_blob),
+  };
   memcpy(in_sensitive.sensitive.data.buffer, accessBlobData(&inner_blob),
          accessBlobSize(&inner_blob));
   TPM2B_PUBLIC in_public = {
-    .size = 0,
     .publicArea = {
       .type = TPM2_ALG_KEYEDHASH,
       .nameAlg = TPM2_ALG_SHA256,
