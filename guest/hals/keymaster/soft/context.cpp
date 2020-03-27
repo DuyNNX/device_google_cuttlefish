@@ -114,7 +114,8 @@ SoftTpmKeymasterContext::SoftTpmKeymasterContext(tpm::ManagedTcti&& connection,
                                                  tpm::ScopedHandle&& primary_key)
     : connection_(std::move(connection)), esys_(std::move(esys)),
       primary_key_(std::move(primary_key)),
-      soft_context_(new PureSoftKeymasterContext(KM_SECURITY_LEVEL_TRUSTED_ENVIRONMENT)) {
+      soft_context_(new PureSoftKeymasterContext(KM_SECURITY_LEVEL_TRUSTED_ENVIRONMENT)),
+      enforcement_(64, 64, soft_context_->enforcement_policy(), esys_.get(), primary_key_.get()) {
   size_t num_algorithms;
   auto algorithms = soft_context_->GetSupportedAlgorithms(&num_algorithms);
   for (size_t i = 0; i < num_algorithms; i++) {
@@ -213,7 +214,7 @@ keymaster_error_t SoftTpmKeymasterContext::AddRngEntropy(const uint8_t* buf, siz
 }
 
 KeymasterEnforcement* SoftTpmKeymasterContext::enforcement_policy() {
-  return nullptr;
+  return &enforcement_;
 }
 
 keymaster_error_t
