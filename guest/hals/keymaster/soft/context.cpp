@@ -18,6 +18,9 @@
 #include "tss2/tss2_mu.h"
 #include "tss2/tss2_rc.h"
 
+#include "guest/hals/keymaster/soft/key_factory.h"
+#include "guest/hals/keymaster/soft/wrap.h"
+
 namespace keymaster {
 
 static tpm::ScopedHandle SimpleCreateLoaded(ESYS_CONTEXT* esys, ESYS_TR parent) {
@@ -112,6 +115,13 @@ SoftTpmKeymasterContext::SoftTpmKeymasterContext(tpm::ManagedTcti&& connection,
     : connection_(std::move(connection)), esys_(std::move(esys)),
       primary_key_(std::move(primary_key)),
       soft_context_(new PureSoftKeymasterContext(KM_SECURITY_LEVEL_TRUSTED_ENVIRONMENT)) {
+  size_t num_algorithms;
+  auto algorithms = soft_context_->GetSupportedAlgorithms(&num_algorithms);
+  for (size_t i = 0; i < num_algorithms; i++) {
+    key_factories_[algorithms[i]] = std::unique_ptr<KeyFactory>(
+      new SoftTpmKeyFactory(esys_.get(), primary_key_.get(),
+                            soft_context_->GetKeyFactory(algorithms[i])));
+  }
 }
 
 keymaster_error_t
@@ -125,45 +135,81 @@ SoftTpmKeymasterContext::GetSystemVersion(uint32_t* os_version, uint32_t* os_pat
 }
 
 const KeyFactory* SoftTpmKeymasterContext::GetKeyFactory(keymaster_algorithm_t algorithm) const {
-  return nullptr;
+  auto factory_it = key_factories_.find(algorithm);
+  if (factory_it == key_factories_.end()) {
+    return nullptr;
+  }
+  return factory_it->second.get();
 }
 
 const OperationFactory*
 SoftTpmKeymasterContext::GetOperationFactory(keymaster_algorithm_t algorithm,
                                              keymaster_purpose_t purpose) const {
-  return nullptr;
+  auto key_factory = GetKeyFactory(algorithm);
+  return key_factory ? key_factory->GetOperationFactory(purpose) : nullptr;
 }
 
 const keymaster_algorithm_t*
 SoftTpmKeymasterContext::GetSupportedAlgorithms(size_t* algorithms_count) const {
-  *algorithms_count = 0;
-  return nullptr;
+  return soft_context_->GetSupportedAlgorithms(algorithms_count);
 }
 
 keymaster_error_t
 SoftTpmKeymasterContext::UpgradeKeyBlob(const KeymasterKeyBlob& key_to_upgrade,
                                         const AuthorizationSet& upgrade_params,
                                         KeymasterKeyBlob* upgraded_key) const {
-  return KM_ERROR_UNIMPLEMENTED;
+  KeymasterKeyBlob inner_key_blob;
+
+  auto unwrap_key_returncode = ::keymaster::UnwrapKey(esys_.get(), primary_key_.get(),
+                                                      key_to_upgrade, &inner_key_blob);
+  if (unwrap_key_returncode != KM_ERROR_OK) {
+    return unwrap_key_returncode;
+  }
+
+  KeymasterKeyBlob upgraded_inner_key;
+
+  auto upgrade_returncode = soft_context_->UpgradeKeyBlob(inner_key_blob, upgrade_params,
+                                                          &upgraded_inner_key);
+  if (upgrade_returncode != KM_ERROR_OK) {
+    return unwrap_key_returncode;
+  }
+
+  return ::keymaster::WrapKey(esys_.get(), primary_key_.get(), upgraded_inner_key, upgraded_key);
 }
 
 keymaster_error_t
 SoftTpmKeymasterContext::ParseKeyBlob(const KeymasterKeyBlob& blob,
                                       const AuthorizationSet& additional_params,
                                       UniquePtr<Key>* key) const {
-  return KM_ERROR_UNIMPLEMENTED;
+  KeymasterKeyBlob inner_key_blob;
+
+  auto unwrap_key_returncode = ::keymaster::UnwrapKey(esys_.get(), primary_key_.get(), blob,
+                                                      &inner_key_blob);
+  if (unwrap_key_returncode != KM_ERROR_OK) {
+    return unwrap_key_returncode;
+  }
+
+  return soft_context_->ParseKeyBlob(inner_key_blob, additional_params, key);
 }
 
 keymaster_error_t SoftTpmKeymasterContext::DeleteKey(const KeymasterKeyBlob& blob) const {
-  return KM_ERROR_UNIMPLEMENTED;
+  KeymasterKeyBlob inner_key_blob;
+
+  auto unwrap_key_returncode = ::keymaster::UnwrapKey(esys_.get(), primary_key_.get(), blob,
+                                                      &inner_key_blob);
+  if (unwrap_key_returncode != KM_ERROR_OK) {
+    return unwrap_key_returncode;
+  }
+
+  return soft_context_->DeleteKey(inner_key_blob);
 }
 
 keymaster_error_t SoftTpmKeymasterContext::DeleteAllKeys() const {
-  return KM_ERROR_UNIMPLEMENTED;
+  return soft_context_->DeleteAllKeys();
 }
 
 keymaster_error_t SoftTpmKeymasterContext::AddRngEntropy(const uint8_t* buf, size_t length) const {
-  return KM_ERROR_UNIMPLEMENTED;
+  return soft_context_->AddRngEntropy(buf, length);
 }
 
 KeymasterEnforcement* SoftTpmKeymasterContext::enforcement_policy() {
@@ -174,7 +220,7 @@ keymaster_error_t
 SoftTpmKeymasterContext::GenerateAttestation(const Key& key,
                                              const AuthorizationSet& attest_params,
                                              CertChainPtr* cert_chain) const {
-  return KM_ERROR_UNIMPLEMENTED;
+  return soft_context_->GenerateAttestation(key, attest_params, cert_chain);
 }
 
 keymaster_error_t
@@ -188,4 +234,4 @@ SoftTpmKeymasterContext::UnwrapKey(const KeymasterKeyBlob& wrapped_key_blob,
   return KM_ERROR_UNIMPLEMENTED;
 }
 
-} // namespace cvd
+} // namespace keymaster

@@ -14,6 +14,7 @@
 
 #pragma once
 
+#include <map>
 #include <memory>
 #include <string>
 
@@ -29,6 +30,7 @@ private:
   tpm::ManagedEsys esys_;
   tpm::ScopedHandle primary_key_;
   std::unique_ptr<KeymasterContext> soft_context_;
+  std::map<keymaster_algorithm_t, std::unique_ptr<KeyFactory>> key_factories_;
 
   SoftTpmKeymasterContext(tpm::ManagedTcti&& connection, tpm::ManagedEsys&& esys,
                           tpm::ScopedHandle&& primary_key);
