@@ -27,7 +27,7 @@ struct KeyPublicPrivate {
 };
 
 keymaster_error_t WrapKey(ESYS_CONTEXT* esys, ESYS_TR parent_key,
-                          const KeymasterKeyBlob& inner_blob, KeymasterKeyBlob* wrapped) {
+                          const keymaster_key_blob_t& inner_blob, KeymasterKeyBlob* wrapped) {
   // TODO(schuffelen): Create authorization policy for these keys.
   TPM2B_AUTH authValue = {
       .size = 0,
@@ -120,7 +120,7 @@ keymaster_error_t WrapKey(ESYS_CONTEXT* esys, ESYS_TR parent_key,
 }
 
 keymaster_error_t UnwrapKey(ESYS_CONTEXT* esys, ESYS_TR parent_key,
-                            const KeymasterKeyBlob& wrapped, KeymasterKeyBlob* inner_key) {
+                            const keymaster_key_blob_t& wrapped, KeymasterKeyBlob* inner_key) {
   TPM2B_AUTH authValue = {
       .size = 0,
       .buffer = {}

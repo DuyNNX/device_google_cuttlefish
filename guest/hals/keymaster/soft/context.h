@@ -22,6 +22,7 @@
 #include "keymaster/contexts/pure_soft_keymaster_context.h"
 
 #include "guest/hals/keymaster/tss2.h"
+#include "guest/hals/keymaster/soft/enforcement.h"
 
 namespace keymaster {
 
@@ -30,6 +31,7 @@ class SoftTpmKeymasterContext : public KeymasterContext {
   tpm::ManagedEsys esys_;
   tpm::ScopedHandle primary_key_;
   PureSoftKeymasterContext soft_context_;
+  SoftTpmKeymasterEnforcement enforcement_;
   std::map<keymaster_algorithm_t, std::unique_ptr<KeyFactory>> key_factories_;
 
   SoftTpmKeymasterContext(tpm::ManagedTcti&& connection, tpm::ManagedEsys&& esys,

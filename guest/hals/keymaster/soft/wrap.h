@@ -20,8 +20,8 @@
 namespace keymaster {
 
 keymaster_error_t WrapKey(ESYS_CONTEXT* esys, ESYS_TR parent_key,
-                          const KeymasterKeyBlob& inner_blob, KeymasterKeyBlob* wrapped);
+                          const keymaster_key_blob_t& inner_blob, KeymasterKeyBlob* wrapped);
 keymaster_error_t UnwrapKey(ESYS_CONTEXT* esys, ESYS_TR parent_key,
-                            const KeymasterKeyBlob& wrapped, KeymasterKeyBlob* inner_key);
+                            const keymaster_key_blob_t& wrapped, KeymasterKeyBlob* inner_key);
 
 }
