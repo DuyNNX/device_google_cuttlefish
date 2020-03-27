@@ -15,11 +15,19 @@
 #pragma once
 
 #include <keymaster/key_factory.h>
+#include <tss2/tss2_esys.h>
 
 namespace keymaster {
 
 class SoftTpmKeyFactory : public KeyFactory {
+private:
+  ESYS_CONTEXT* esys_;
+  ESYS_TR parent_key_;
+  const KeyFactory* soft_factory_;
 public:
+  SoftTpmKeyFactory(ESYS_CONTEXT* esys, ESYS_TR parent_key,
+                    const KeyFactory* soft_factory);
+
   keymaster_error_t GenerateKey(const AuthorizationSet& key_description,
                                 KeymasterKeyBlob* key_blob, AuthorizationSet* hw_enforced,
                                 AuthorizationSet* sw_enforced) const override;
