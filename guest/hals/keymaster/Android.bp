@@ -31,6 +31,7 @@ cc_library {
     ],
     srcs: [
         "soft/context.cpp",
+        "soft/key_factory.cpp",
         "tss2.cpp",
     ],
     defaults: [

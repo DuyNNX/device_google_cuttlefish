@@ -135,12 +135,11 @@ SoftTpmKeymasterContext::SoftTpmKeymasterContext(tpm::ManagedTcti&& connection,
 
 keymaster_error_t
 SoftTpmKeymasterContext::SetSystemVersion(uint32_t os_version, uint32_t os_patchlevel) {
-  return KM_ERROR_UNIMPLEMENTED;
+  return soft_context.SetSystemVersion(os_version, os_patchlevel);
 }
 
 void SoftTpmKeymasterContext::GetSystemVersion(uint32_t* os_version, uint32_t* os_patchlevel) const {
-  *os_version = 0;
-  *os_patchlevel = 0;
+  soft_context.GetSystemVersion(os_version, os_patchlevel);
 }
 
 const KeyFactory* SoftTpmKeymasterContext::GetKeyFactory(keymaster_algorithm_t algorithm) const {
