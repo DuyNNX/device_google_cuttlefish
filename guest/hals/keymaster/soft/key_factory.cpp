@@ -14,13 +14,29 @@
 
 #include "key_factory.h"
 
+#include "guest/hals/keymaster/soft/wrap.h"
+
+#include <utility>
+
 namespace keymaster {
+
+SoftTpmKeyFactory::SoftTpmKeyFactory(ESYS_CONTEXT* esys, ESYS_TR parent_key,
+                                     KeyFactory* soft_factory)
+    : esys_(esys), parent_key_(parent_key), soft_factory_(soft_factory) {
+}
 
 keymaster_error_t
 SoftTpmKeyFactory::GenerateKey(const AuthorizationSet& key_description,
-                            KeymasterKeyBlob* key_blob, AuthorizationSet* hw_enforced,
-                            AuthorizationSet* sw_enforced) const {
-  return KM_ERROR_UNIMPLEMENTED;
+                               KeymasterKeyBlob* key_blob, AuthorizationSet* hw_enforced,
+                               AuthorizationSet* sw_enforced) const {
+  KeymasterKeyBlob inner_key_blob;
+  auto keymaster_returncode =
+      soft_factory_->GenerateKey(key_description, &inner_key_blob, hw_enforced, sw_enforced);
+  if (keymaster_returncode != KM_ERROR_OK) {
+    return keymaster_returncode;
+  }
+
+  return WrapKey(esys_, parent_key_, std::move(inner_key_blob), key_blob);
 }
 
 keymaster_error_t
@@ -30,7 +46,15 @@ SoftTpmKeyFactory::ImportKey(const AuthorizationSet& key_description,
                              KeymasterKeyBlob* output_key_blob,
                              AuthorizationSet* hw_enforced,
                              AuthorizationSet* sw_enforced) const {
-  return KM_ERROR_UNIMPLEMENTED;
+  KeymasterKeyBlob inner_key_blob;
+  auto keymaster_returncode =
+      soft_factory_->ImportKey(key_description, input_key_material_format, input_key_material,
+                               &inner_key_blob, hw_enforced, sw_enforced);
+  if (keymaster_returncode != KM_ERROR_OK) {
+    return keymaster_returncode;
+  }
+
+  return WrapKey(esys_, parent_key_, std::move(inner_key_blob), output_key_blob);
 }
 
 keymaster_error_t
@@ -39,24 +63,31 @@ SoftTpmKeyFactory::LoadKey(KeymasterKeyBlob&& key_material,
                            AuthorizationSet&& hw_enforced,
                            AuthorizationSet&& sw_enforced,
                            UniquePtr<Key>* key) const {
-  return KM_ERROR_UNIMPLEMENTED;
+  KeymasterKeyBlob inner_key_blob;
+
+  auto unwrap_key_returncode = UnwrapKey(esys_, parent_key_, std::move(key_material),
+                                         &inner_key_blob);
+  if (unwrap_key_returncode != KM_ERROR_OK) {
+    return unwrap_key_returncode;
+  }
+
+  return soft_factory_->LoadKey(std::move(inner_key_blob), additional_params,
+                                std::move(hw_enforced), std::move(sw_enforced), key);
 }
 
 OperationFactory* SoftTpmKeyFactory::GetOperationFactory(keymaster_purpose_t purpose) const {
-  return nullptr;
+  return soft_factory_->GetOperationFactory(purpose);
 }
 
 // Informational methods.
 const keymaster_key_format_t*
 SoftTpmKeyFactory::SupportedImportFormats(size_t* format_count) const {
-  *format_count = 0;
-  return nullptr;
+  return soft_factory_->SupportedExportFormats(format_count);
 }
 
 const keymaster_key_format_t*
 SoftTpmKeyFactory::SupportedExportFormats(size_t* format_count) const {
-  *format_count = 0;
-  return nullptr;
+  return soft_factory_->SupportedExportFormats(format_count);
 }
 
 } // namespace keymaster
