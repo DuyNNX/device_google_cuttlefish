@@ -33,7 +33,8 @@ SoftTpmKeymasterContext::Create(const std::string& tpm_device) {
 }
 
 SoftTpmKeymasterContext::SoftTpmKeymasterContext(tpm::ManagedTcti&& connection, tpm::ManagedEsys&& esys)
-    : connection_(std::move(connection)), esys_(std::move(esys)) {
+    : connection_(std::move(connection)), esys_(std::move(esys)),
+      soft_context(KM_SECURITY_LEVEL_TRUSTED_ENVIRONMENT) {
 }
 
 keymaster_error_t

@@ -18,6 +18,7 @@
 #include <string>
 
 #include "keymaster/keymaster_context.h"
+#include "keymaster/contexts/pure_soft_keymaster_context.h"
 
 #include "guest/hals/keymaster/tss2.h"
 
@@ -26,6 +27,7 @@ namespace keymaster {
 class SoftTpmKeymasterContext : public KeymasterContext {
   tpm::ManagedTcti connection_;
   tpm::ManagedEsys esys_;
+  PureSoftKeymasterContext soft_context;
 
   SoftTpmKeymasterContext(tpm::ManagedTcti&& connection, tpm::ManagedEsys&& esys);
 public:
