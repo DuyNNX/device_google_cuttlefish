@@ -15,8 +15,74 @@
 #include "context.h"
 
 #include "keymaster/contexts/pure_soft_keymaster_context.h"
+#include "tss2/tss2_mu.h"
+#include "tss2/tss2_rc.h"
 
 namespace keymaster {
+
+static tpm::ScopedHandle SimpleCreateLoaded(ESYS_CONTEXT* esys, ESYS_TR parent) {
+  TPM2B_AUTH authValue = {};
+  auto rc = Esys_TR_SetAuth(esys, parent, &authValue);
+  if (rc != TSS2_RC_SUCCESS) {
+    LOG(ERROR) << "Esys_TR_SetAuth failed with return code " << rc
+               << " (" << Tss2_RC_Decode(rc) << ")";
+    return {};
+  }
+
+  TPMT_PUBLIC public_area = {
+    .type = TPM2_ALG_RSA,
+    .nameAlg = TPM2_ALG_SHA256,
+    .objectAttributes = (TPMA_OBJECT_USERWITHAUTH |
+                         TPMA_OBJECT_RESTRICTED |
+                         TPMA_OBJECT_DECRYPT |
+                         TPMA_OBJECT_FIXEDTPM |
+                         TPMA_OBJECT_FIXEDPARENT |
+                         TPMA_OBJECT_SENSITIVEDATAORIGIN),
+    .authPolicy.size = 0,
+    .parameters.rsaDetail = {
+      .symmetric = {
+        .algorithm = TPM2_ALG_AES,
+        .keyBits.aes = 128,
+        .mode.aes = TPM2_ALG_CFB,
+      },
+      .scheme.scheme = TPM2_ALG_NULL,
+      .keyBits = 2048,
+    },
+  };
+
+  TPM2B_TEMPLATE public_template = {};
+  size_t offset = 0;
+  rc = Tss2_MU_TPMT_PUBLIC_Marshal(&public_area, &public_template.buffer[0],
+                                   sizeof(public_template.buffer), &offset);
+  if (rc != TSS2_RC_SUCCESS) {
+    LOG(ERROR) << "Tss2_MU_TPMT_PUBLIC_Marshal failed with return code " << rc
+               << " (" << Tss2_RC_Decode(rc) << ")";
+    return {};
+  }
+  public_template.size = offset;
+
+  TPM2B_SENSITIVE_CREATE in_sensitive = {};
+
+  ESYS_TR rawHandle;
+  // TODO(schuffelen): Consider using TPM2_CreatePrimary for more configuration.
+  rc = Esys_CreateLoaded(
+    /* esysContext */ esys,
+    /* primaryHandle */ parent,
+    /* shandle1 */ ESYS_TR_PASSWORD,
+    /* shandle2 */ ESYS_TR_NONE,
+    /* shandle3 */ ESYS_TR_NONE,
+    /* inSensitive */ &in_sensitive,
+    /* inPublic */ &public_template,
+    /* objectHandle */ &rawHandle,
+    /* outPrivate */ nullptr,
+    /* outPublic */ nullptr);
+  if (rc != TSS2_RC_SUCCESS) {
+    LOG(ERROR) << "Esys_CreateLoaded failed with return code " << rc
+               << " (" << Tss2_RC_Decode(rc) << ")";
+    return {};
+  }
+  return tpm::ScopedHandle(esys, rawHandle);
+}
 
 std::unique_ptr<SoftTpmKeymasterContext>
 SoftTpmKeymasterContext::Create(const std::string& tpm_device) {
@@ -30,13 +96,21 @@ SoftTpmKeymasterContext::Create(const std::string& tpm_device) {
     LOG(ERROR) << "Could not create Esys";
     return {};
   }
+  auto primary_key = SimpleCreateLoaded(esys.get(), ESYS_TR_RH_OWNER);
+  if (!primary_key) {
+    LOG(ERROR) << "Could not create root primary key";
+    return {};
+  }
   return std::unique_ptr<SoftTpmKeymasterContext>(
-      new SoftTpmKeymasterContext(std::move(connection), std::move(esys)));
+      new SoftTpmKeymasterContext(std::move(connection), std::move(esys),
+                                  std::move(primary_key)));
 }
 
 SoftTpmKeymasterContext::SoftTpmKeymasterContext(tpm::ManagedTcti&& connection,
-                                                 tpm::ManagedEsys&& esys)
+                                                 tpm::ManagedEsys&& esys,
+                                                 tpm::ScopedHandle&& primary_key)
     : connection_(std::move(connection)), esys_(std::move(esys)),
+      primary_key_(std::move(primary_key)),
       soft_context_(new PureSoftKeymasterContext(KM_SECURITY_LEVEL_TRUSTED_ENVIRONMENT)) {
 }
 

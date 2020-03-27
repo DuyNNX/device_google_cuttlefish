@@ -65,4 +65,54 @@ ManagedEsys CreateManagedEsys(TSS2_TCTI_CONTEXT* tcti, TSS2_ABI_VERSION* abiVers
   return {};
 }
 
+ScopedHandle::ScopedHandle() : context_(nullptr), handle_(ESYS_TR_NONE) {
+}
+
+ScopedHandle::ScopedHandle(ESYS_CONTEXT* context, ESYS_TR handle) {
+  context_ = context;
+  handle_ = handle;
+}
+
+ScopedHandle::ScopedHandle(ScopedHandle&& other) {
+  context_ = other.context_;
+  handle_ = other.handle_;
+  other.WipeReferences();
+}
+
+ScopedHandle::~ScopedHandle() {
+  FreeResources();
+}
+
+ScopedHandle& ScopedHandle::operator=(ScopedHandle&& other) {
+  FreeResources();
+  context_ = other.context_;
+  handle_ = other.handle_;
+  other.WipeReferences();
+  return *this;
+}
+
+void ScopedHandle::WipeReferences() {
+  context_ = nullptr;
+  handle_ = ESYS_TR_NONE;
+}
+
+void ScopedHandle::FreeResources() {
+  if (!*this) {
+    return;
+  }
+  auto rc = Esys_FlushContext(context_, handle_);
+  if (rc != TSS2_RC_SUCCESS) {
+    LOG(ERROR) << "Esys_FlushContext failed with code " << rc
+               << " (" << Tss2_RC_Decode(rc) << ")";
+  }
+}
+
+ScopedHandle::operator bool() const {
+  return handle_ != ESYS_TR_NONE;
+}
+
+ESYS_TR ScopedHandle::get() const {
+  return handle_;
+}
+
 } // namespace tpm
