@@ -27,6 +27,7 @@ class SoftTpmKeymasterContext : public KeymasterContext {
 private:
   tpm::ManagedTcti connection_;
   tpm::ManagedEsys esys_;
+  std::unique_ptr<KeymasterContext> soft_context_;
 
   SoftTpmKeymasterContext(tpm::ManagedTcti&& connection, tpm::ManagedEsys&& esys);
 public:

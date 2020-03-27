@@ -15,10 +15,12 @@
 cc_library {
     name: "libkeymaster_tpm2",
     shared_libs: [
+        "libbase",
+        "libcrypto",
         "libkeymaster_messages",
         "libkeymaster_portable",
         "liblog",
-        "libbase",
+        "libsoftkeymasterdevice",
         "tpm2-tss2-esys",
         "tpm2-tss2-mu",
         "tpm2-tss2-rc",
