@@ -29,11 +29,7 @@ struct KeyPublicPrivate {
 keymaster_error_t WrapKey(ESYS_CONTEXT* esys, ESYS_TR parent_key,
                           const keymaster_key_blob_t& inner_blob, KeymasterKeyBlob* wrapped) {
   // TODO(schuffelen): Create authorization policy for these keys.
-  TPM2B_AUTH authValue = {
-      .size = 0,
-      .buffer = {}
-  };
-
+  TPM2B_AUTH authValue = {};
   auto rc = Esys_TR_SetAuth(esys, parent_key, &authValue);
   if (rc != TSS2_RC_SUCCESS) {
     LOG(ERROR) << "Esys_TR_SetAuth failed with return code " << rc
@@ -44,31 +40,21 @@ keymaster_error_t WrapKey(ESYS_CONTEXT* esys, ESYS_TR parent_key,
   if (accessBlobSize(&inner_blob) > TPM2_MAX_SYM_DATA) {
     return KM_ERROR_MEMORY_ALLOCATION_FAILED;
   }
-  TPM2B_SENSITIVE_CREATE in_sensitive = {};
-  in_sensitive.sensitive.data.size = accessBlobSize(&inner_blob);
+  TPM2B_SENSITIVE_CREATE in_sensitive = {
+    .sensitive.data.size = (uint16_t) accessBlobSize(&inner_blob),
+  };
   memcpy(in_sensitive.sensitive.data.buffer, accessBlobData(&inner_blob),
          accessBlobSize(&inner_blob));
   TPM2B_PUBLIC in_public = {
-    .size = 0,
     .publicArea = {
       .type = TPM2_ALG_KEYEDHASH,
       .nameAlg = TPM2_ALG_SHA256,
       .objectAttributes = TPMA_OBJECT_FIXEDTPM |
                           TPMA_OBJECT_FIXEDPARENT |
                           TPMA_OBJECT_USERWITHAUTH,
-      .parameters.keyedHashDetail = {
-        .scheme = {
-          .scheme = TPM2_ALG_NULL,
-          .details = {
-            .hmac = {
-              .hashAlg = TPM2_ALG_SHA256,
-            },
-          },
-        },
-      },
-      .unique.keyedHash = {
-          .size = 0,
-          .buffer = {},
+      .parameters.keyedHashDetail.scheme = {
+        .scheme = TPM2_ALG_NULL,
+        .details.hmac.hashAlg= TPM2_ALG_SHA256,
       },
     },
   };
@@ -104,11 +90,11 @@ keymaster_error_t WrapKey(ESYS_CONTEXT* esys, ESYS_TR parent_key,
   // TODO(schuffelen): Encode some metadata in the key blob.
   if (public_area) {
     key_data.public_area = *public_area;
-    free(public_area);
+    Esys_Free(public_area);
   }
   if (private_area) {
     key_data.private_area = *private_area;
-    free(private_area);
+    Esys_Free(private_area);
   }
   *wrapped = KeymasterKeyBlob((const uint8_t*) &key_data, sizeof(key_data));
 
@@ -121,11 +107,7 @@ keymaster_error_t WrapKey(ESYS_CONTEXT* esys, ESYS_TR parent_key,
 
 keymaster_error_t UnwrapKey(ESYS_CONTEXT* esys, ESYS_TR parent_key,
                             const keymaster_key_blob_t& wrapped, KeymasterKeyBlob* inner_key) {
-  TPM2B_AUTH authValue = {
-      .size = 0,
-      .buffer = {}
-  };
-
+  TPM2B_AUTH authValue = {};
   auto rc = Esys_TR_SetAuth(esys, parent_key, &authValue);
   if (rc != TSS2_RC_SUCCESS) {
     LOG(ERROR) << "Esys_TR_SetAuth failed with return code " << rc
@@ -170,7 +152,7 @@ keymaster_error_t UnwrapKey(ESYS_CONTEXT* esys, ESYS_TR parent_key,
   }
 
   *inner_key = KeymasterKeyBlob((const uint8_t*) out_data->buffer, out_data->size);
-  free(out_data); // allocated by tpm2-tss with calloc
+  Esys_Free(out_data); // allocated by tpm2-tss with calloc
 
   if (!accessBlobData(inner_key)) {
     LOG(ERROR) << "Failed to allocate key blob memory";
