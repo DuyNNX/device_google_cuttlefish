@@ -16,6 +16,27 @@
 
 namespace keymaster {
 
+std::unique_ptr<SoftTpmKeymasterContext>
+SoftTpmKeymasterContext::Create(const std::string& tpm_device) {
+  auto connection = tpm::CreateManagedTcti(tpm_device);
+  if (!connection) {
+    LOG(ERROR) << "Could not create TCTI";
+    return {};
+  }
+  auto esys = tpm::CreateManagedEsys(connection.get(), nullptr);
+  if (!esys) {
+    LOG(ERROR) << "Could not create Esys";
+    return {};
+  }
+  return std::unique_ptr<SoftTpmKeymasterContext>(
+      new SoftTpmKeymasterContext(std::move(connection), std::move(esys)));
+}
+
+SoftTpmKeymasterContext::SoftTpmKeymasterContext(tpm::ManagedTcti&& connection,
+                                                 tpm::ManagedEsys&& esys)
+    : connection_(std::move(connection)), esys_(std::move(esys)) {
+}
+
 keymaster_error_t
 SoftTpmKeymasterContext::SetSystemVersion(uint32_t os_version, uint32_t os_patchlevel) {
   return KM_ERROR_UNIMPLEMENTED;
