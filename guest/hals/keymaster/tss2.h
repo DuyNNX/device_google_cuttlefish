@@ -23,4 +23,24 @@ using ManagedEsys = std::unique_ptr<ESYS_CONTEXT, EsysDeleter>;
 
 ManagedEsys CreateManagedEsys(TSS2_TCTI_CONTEXT* tcti, TSS2_ABI_VERSION* abiVersion);
 
+class ScopedHandle {
+  public:
+    ScopedHandle();
+    ScopedHandle(ESYS_CONTEXT* context, ESYS_TR handle);
+    ~ScopedHandle();
+    ScopedHandle(const ScopedHandle&) = delete;
+    ScopedHandle(ScopedHandle&&);
+    ScopedHandle& operator=(const ScopedHandle&) = delete;
+    ScopedHandle& operator=(ScopedHandle&&);
+
+    operator bool() const;
+    ESYS_TR get() const;
+  private:
+    void FreeResources();
+    void WipeReferences();
+
+    ESYS_CONTEXT* context_;
+    ESYS_TR handle_;
+};
+
 } // namespace tpm
