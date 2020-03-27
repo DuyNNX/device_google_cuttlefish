@@ -24,7 +24,7 @@
 				compatible = "android,fstab";
 				vendor {
 					compatible = "android,vendor";
-					dev = "/dev/block/pci/pci0000:00/0000:00:03.0/by-name/vendor";
+					dev = "/dev/block/by-name/vendor";
 					type = "ext4";
 					mnt_flags = "noatime,ro,errors=panic";
 					fsmgr_flags = "wait";
@@ -32,7 +32,7 @@
 
 				product {
 					compatible = "android,product";
-					dev = "/dev/block/pci/pci0000:00/0000:00:03.0/by-name/product";
+					dev = "/dev/block/by-name/product";
 					type = "ext4";
 					mnt_flags = "noatime,ro,errors=panic";
 					fsmgr_flags = "wait";
