@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002209579",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1274355?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "66a9626e_0e3095c2",
+          "description": "Change to \"host/commands/modem_simulator/sim_service.cpp\"",
+          "replacements": [
+            {
+              "path": "host/commands/modem_simulator/sim_service.cpp",
+              "range": {
+                "startLine": 340,
+                "startChar": 52,
+                "endLine": 340,
+                "endChar": 58
+              },
+              "replacement": "UNKNOWN"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "837319c8_6025752c",
+        "filename": "host/commands/modem_simulator/sim_service.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-03-31T11:39:40Z",
+      "side": 1,
+      "message": "Common typo found: \"UNKOWN\" -- should it be \"UNKNOWN\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 340,
+        "startChar": 52,
+        "endLine": 340,
+        "endChar": 58
+      },
+      "revId": "663ee0b1a7eddbcaf388ffc77a296ed237d831e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002209579",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1274355?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "547b261a_e14f0b7f",
+          "description": "Change to \"host/commands/modem_simulator/sim_service.h\"",
+          "replacements": [
+            {
+              "path": "host/commands/modem_simulator/sim_service.h",
+              "range": {
+                "startLine": 76,
+                "startChar": 6,
+                "endLine": 76,
+                "endChar": 12
+              },
+              "replacement": "UNKNOWN"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "779a0ab2_63d608c1",
+        "filename": "host/commands/modem_simulator/sim_service.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-03-31T11:39:40Z",
+      "side": 1,
+      "message": "Common typo found: \"UNKOWN\" -- should it be \"UNKNOWN\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 76,
+        "startChar": 6,
+        "endLine": 76,
+        "endChar": 12
+      },
+      "revId": "663ee0b1a7eddbcaf388ffc77a296ed237d831e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002209579",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1274355?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "828b7da7_9a971a3f",
+          "description": "Change to \"host/commands/modem_simulator/thread_looper.cpp\"",
+          "replacements": [
+            {
+              "path": "host/commands/modem_simulator/thread_looper.cpp",
+              "range": {
+                "startLine": 128,
+                "startChar": 7,
+                "endLine": 128,
+                "endChar": 16
+              },
+              "replacement": "namespace"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "31617514_259a1a86",
+        "filename": "host/commands/modem_simulator/thread_looper.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-03-31T11:39:40Z",
+      "side": 1,
+      "message": "Common typo found: \"namesapce\" -- should it be \"namespace\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 128,
+        "startChar": 7,
+        "endLine": 128,
+        "endChar": 16
+      },
+      "revId": "663ee0b1a7eddbcaf388ffc77a296ed237d831e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
