@@ -238,6 +238,15 @@ class CuttlefishConfig {
   void set_tombstone_receiver_binary(const std::string& binary);
   std::string tombstone_receiver_binary() const;
 
+  void set_enable_modem_simulator(bool enable_modem_simulator);
+  bool enable_modem_simulator() const;
+
+  void set_modem_simulator_binary(const std::string& binary);
+  std::string modem_simulator_binary() const;
+
+  void set_modem_simulator_instance_numbers(int instance_numbers);
+  int modem_simulator_instance_numbers() const;
+
   void set_use_bootloader(bool use_bootloader);
   bool use_bootloader() const;
 

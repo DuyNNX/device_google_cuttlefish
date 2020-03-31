@@ -245,6 +245,88 @@ TombstoneReceiverPorts LaunchTombstoneReceiverIfEnabled(
   return { socket->VsockServerPort() };
 }
 
+bool StopModemSimulator() {
+  auto monitor_sock = cvd::SharedFD::SocketLocalClient("modem_simulator",
+      true, SOCK_STREAM);
+  if (!monitor_sock->IsOpen()) {
+    LOG(ERROR) << "The connection to modem simulator is closed";
+    return false;
+  }
+  std::string msg("stop");
+  if (monitor_sock->Write(msg.data(), msg.size()) < 0) {
+    monitor_sock->Close();
+    LOG(ERROR) << "Failed to send 'stop' to modem simulator";
+    return false;
+  }
+  char buf[64] = {0};
+  if (monitor_sock->Read(buf, sizeof(buf)) <= 0) {
+    monitor_sock->Close();
+    LOG(ERROR) << "Failed to read message from modem simulator";
+    return false;
+  }
+  if (strcmp(buf, "OK")) {
+    monitor_sock->Close();
+    LOG(ERROR) << "Read '" << buf << "' instead of 'OK' from modem simulator";
+    return false;
+  }
+
+  return true;
+}
+
+ModemSimulatorPorts LaunchModemSimulatorIfEnabled(
+    const vsoc::CuttlefishConfig& config, cvd::ProcessMonitor* process_monitor) {
+  if (!config.enable_modem_simulator()) {
+    LOG(INFO) << "Modem simulator not enabled";
+    return {};
+  }
+
+  int instance_numbers = config.modem_simulator_instance_numbers();
+  if (instance_numbers > 3 /* max value */ || instance_numbers < 0) {
+    LOG(ERROR) << "Modem simulator instance numbers should range between 1 and 3";
+    return {};
+  }
+
+
+  cvd::Command cmd(config.modem_simulator_binary(),
+                   [](cvd::Subprocess* proc) {
+                     auto stopped = StopModemSimulator();
+                     if (stopped) {
+                       return true;
+                     }
+                     LOG(WARNING) << "Failed to stop modem simulator nicely, "
+                         << "attempting to KILL";
+                     return KillSubprocess(proc);
+                   });
+
+  cmd.AddParameter("-sim_count=", config.modem_simulator_instance_numbers());
+
+  std::vector<unsigned int> ports;
+  auto param_builder = cmd.GetParameterBuilder();
+  param_builder << "-server_fds=";
+  for (int i = 0; i < instance_numbers; ++i) {
+    auto socket = cvd::SharedFD::VsockServer(SOCK_STREAM);
+    if (!socket->IsOpen()) {
+      LOG(ERROR) << "Unable to create modem simulator server socket: "
+                 << socket->StrError();
+      std::exit(RunnerExitCodes::kModemSimulatorServerError);
+    }
+    if (i > 0) {
+      param_builder << ",";
+    }
+    param_builder << socket;
+    ports.push_back(socket->VsockServerPort());
+  }
+  param_builder.Build();
+
+  LOG(INFO) << "before start subprocess2";
+  process_monitor->StartSubprocess(std::move(cmd),
+                                   GetOnSubprocessExitCallback(config));
+  for (auto p : ports) {
+      LOG(INFO) << "modem simulator ports: " << p;
+  }
+  return { ports };
+}
+
 StreamerLaunchResult LaunchVNCServer(
     const vsoc::CuttlefishConfig& config,
     cvd::ProcessMonitor* process_monitor,

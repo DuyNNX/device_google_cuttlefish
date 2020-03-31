@@ -185,6 +185,11 @@ DEFINE_string(logcat_mode, "", "How to send android's log messages from "
                                "guest to host. One of [serial, vsock]");
 DEFINE_bool(enable_tombstone_receiver, true, "Enables the tombstone logger on "
             "both the guest and the host");
+
+DEFINE_bool(enable_modem_simulator, true, "Enables the modem simualator for "
+            "process RILD AT command");
+DEFINE_int32(sim_count, 1, "Modem simulator instance numbers");
+
 DEFINE_bool(use_bootloader, false, "Boots the device using a bootloader");
 DEFINE_string(bootloader, "", "Bootloader binary path");
 DEFINE_string(boot_slot, "", "Force booting into the given slot. If empty, "
@@ -393,6 +398,11 @@ vsoc::CuttlefishConfig InitializeCuttlefishConfiguration(
   tmp_config_obj.set_enable_tombstone_receiver(FLAGS_enable_tombstone_receiver);
   tmp_config_obj.set_tombstone_receiver_binary(
       vsoc::DefaultHostArtifactsPath("bin/tombstone_receiver"));
+
+  tmp_config_obj.set_enable_modem_simulator(FLAGS_enable_modem_simulator);
+  tmp_config_obj.set_modem_simulator_binary(
+      vsoc::DefaultHostArtifactsPath("bin/modem_simulator"));
+  tmp_config_obj.set_modem_simulator_instance_numbers(FLAGS_sim_count);
 
   tmp_config_obj.set_use_bootloader(FLAGS_use_bootloader);
   tmp_config_obj.set_bootloader(FLAGS_bootloader);

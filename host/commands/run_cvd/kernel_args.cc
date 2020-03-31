@@ -135,3 +135,17 @@ std::vector<std::string> KernelCommandLineFromTpm(const TpmPorts& tpm) {
     concat("androidboot.tpm_vsock_port=", *tpm.server_vsock_port),
   };
 }
+
+std::vector<std::string> KernelCommandLineFromModemSimulator(
+    const ModemSimulatorPorts& modem_simulator) {
+  auto ports = modem_simulator.server_vsock_ports;
+  std::stringstream ss;
+  for (auto p : *ports) {
+      ss << p << ",";
+  }
+  std::string str = ss.str();
+  str.pop_back();
+  return {
+    concat("androidboot.modem_simulator_ports=", str),
+  };
+}
