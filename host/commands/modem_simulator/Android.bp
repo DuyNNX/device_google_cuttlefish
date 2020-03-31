@@ -1,0 +1,27 @@
+
+
+cc_binary_host {
+    name: "modem_simulator",
+    srcs: [
+        "main.cpp",
+        "channel_monitor.cpp",
+        "thread_looper.cpp",
+        "modem_simulator.cpp",
+        "modem_service.cpp",
+        "sim_service.cpp",
+        "network_service.cpp",
+    ],
+    shared_libs: [
+        "libcuttlefish_fs",
+        "libcuttlefish_utils",
+        "libbase",
+        "libnl"
+    ],
+    static_libs: [
+        "libcuttlefish_host_config",
+        "libgflags",
+        "libxml2",
+        "libjsoncpp",
+    ],
+    defaults: ["cuttlefish_host_only"],
+}

@@ -60,3 +60,9 @@ TpmPorts LaunchTpm(cvd::ProcessMonitor* process_monitor,
 
 void LaunchMetrics(cvd::ProcessMonitor* process_monitor,
                                   const vsoc::CuttlefishConfig& config);
+
+struct ModemSimulatorPorts {
+  std::optional<std::vector<unsigned int> > server_vsock_ports;
+};
+ModemSimulatorPorts LaunchModemSimulatorIfEnabled(
+    const vsoc::CuttlefishConfig& config, cvd::ProcessMonitor* process_monitor);

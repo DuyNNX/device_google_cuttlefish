@@ -64,7 +64,8 @@ cvd_host_executables := \
     make_f2fs \
     tpm_simulator_manager \
     vtpm_passthrough \
-    lz4
+    lz4 \
+    modem_simulator \
 
 cvd_host_tests := \
     monotonic_time_test \

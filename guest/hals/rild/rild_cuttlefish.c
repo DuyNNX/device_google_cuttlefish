@@ -38,6 +38,7 @@
 
 #define LIB_PATH_PROPERTY   "vendor.rild.libpath"
 #define LIB_ARGS_PROPERTY   "vendor.rild.libargs"
+#define MODEM_SIMULTOR_PORT_PROPERTY "ro.boot.modem_simulator_ports"
 #define MAX_LIB_ARGS        16
 
 static void usage(const char *argv0) {
@@ -113,6 +114,7 @@ int main(int argc, char **argv) {
     char libPath[PROPERTY_VALUE_MAX];
     // flat to indicate if -- parameters are present
     unsigned char hasLibArgs = 0;
+    char port[PROPERTY_VALUE_MAX] = {0};
 
     int i;
     // ril/socket id received as -c parameter, otherwise set to 0
@@ -159,6 +161,16 @@ int main(int argc, char **argv) {
         }
     }
 
+    property_get(MODEM_SIMULTOR_PORT_PROPERTY, port, "");
+    RLOGD("rilLibPath: %s, port: %s", rilLibPath, port);
+    if (strcmp(port, "") != 0) {
+      rilLibPath = "libreference-ril.so";
+      RLOGD("rilLibPath: %s, port: %s", rilLibPath, port);
+    }
+
+
+    RLOGD("rilLibPath: %s, port: %s", rilLibPath, port);
+
     dlHandle = dlopen(rilLibPath, RTLD_NOW);
 
     if (dlHandle == NULL) {
@@ -202,6 +214,11 @@ int main(int argc, char **argv) {
     rilArgv[argc++] = "-c";
     rilArgv[argc++] = (char*)clientId;
     RLOGD("RIL_Init argc = %d clientId = %s", argc, rilArgv[argc-1]);
+
+    if (strcmp(port, "")) {
+      rilArgv[argc++] = "-m";
+      rilArgv[argc++] = port;
+    }
 
     // Make sure there's a reasonable argv[0]
     rilArgv[0] = argv[0];

@@ -28,3 +28,4 @@ std::vector<std::string> KernelCommandLineFromTombstone(const TombstoneReceiverP
 std::vector<std::string> KernelCommandLineFromConfigServer(const ConfigServerPorts& config_server);
 std::vector<std::string> KernelCommandLineFromLogcatServer(const LogcatServerPorts& config_server);
 std::vector<std::string> KernelCommandLineFromTpm(const TpmPorts& tpm);
+std::vector<std::string> KernelCommandLineFromModemSimulator(const ModemSimulatorPorts& modem_simulator);
