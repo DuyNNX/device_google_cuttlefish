@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa93f89b_89221c5a",
+        "filename": "guest/hals/rild/rild_cuttlefish.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1463276
+      },
+      "writtenOn": "2020-04-02T20:04:11Z",
+      "side": 1,
+      "message": "minor nit: Unnecessary whitespace",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 0
+      },
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5c6474f_a68c8eb2",
+        "filename": "host/commands/modem_simulator/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1463276
+      },
+      "writtenOn": "2020-04-02T20:04:11Z",
+      "side": 1,
+      "message": "minor nit: Unnecessary whitespace",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 0
+      },
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
