@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "9f5c360a_c4d7fb76",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-03T23:14:47Z",
+      "side": 1,
+      "message": "vsock?",
+      "range": {
+        "startLine": 9,
+        "startChar": 68,
+        "endLine": 9,
+        "endChar": 72
+      },
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4428dd72_01df6b2d",
+        "filename": "guest/hals/rild/rild_cuttlefish.c",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-03T23:14:47Z",
+      "side": 1,
+      "message": "Does this need to be raised now that more arguments are being passed in lines 218, 219?",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 30
+      },
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aa93f89b_89221c5a",
         "filename": "guest/hals/rild/rild_cuttlefish.c",
         "patchSetId": 2
@@ -82,6 +128,98 @@
     },
     {
       "key": {
+        "uuid": "b221b5c3_9ced179c",
+        "filename": "host/commands/modem_simulator/channel_monitor.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-03T23:14:47Z",
+      "side": 1,
+      "message": "nit: AcceptIncomingConnection? (not plural)\n\nThis method accepts a single connection.",
+      "range": {
+        "startLine": 14,
+        "startChar": 21,
+        "endLine": 14,
+        "endChar": 46
+      },
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd1406bc_ba5cd739",
+        "filename": "host/commands/modem_simulator/channel_monitor.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-03T23:14:47Z",
+      "side": 1,
+      "message": "Can most of these INFO logs be downgraded to INFO or VERBOSE?\n\nThey can then still be seen by running `ANDROID_LOG_TAGS\u003d*:d launch_cvd`.",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 10
+      },
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "774dcd31_d0f7ae92",
+        "filename": "host/commands/modem_simulator/channel_monitor.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-03T23:14:47Z",
+      "side": 1,
+      "message": "Please use android::base::StringReplace\n\nhttps://cs.android.com/android/platform/superproject/+/master:system/core/base/include/android-base/strings.h;l\u003d90;drc\u003d908e0dfda568ddf0eb7f12e555655818241acda8",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 3
+      },
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b371acf4_5c50af62",
+        "filename": "host/commands/modem_simulator/channel_monitor.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-03T23:14:47Z",
+      "side": 1,
+      "message": "Can this use android::base::Split?\n\nhttps://cs.android.com/android/platform/superproject/+/master:system/core/base/include/android-base/strings.h;l\u003d32;drc\u003d908e0dfda568ddf0eb7f12e555655818241acda8\n\nNote this can only split by single characters, but it looks like \\r is the only relevant character to split on, and the code handling the resulting vector can still do logic based on zero-length fields.",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 3
+      },
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a6bb755d_616a6c44",
         "filename": "host/commands/modem_simulator/channel_monitor.h",
         "patchSetId": 2
@@ -93,6 +231,75 @@
       "writtenOn": "2020-04-03T22:10:59Z",
       "side": 1,
       "message": "Every file should have a Copyright notice",
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59da15a4_197b8fa5",
+        "filename": "host/commands/modem_simulator/channel_monitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-03T23:14:47Z",
+      "side": 1,
+      "message": "This happens in more places, but commenting just on this one.\n\nnit: cvd::SharedFD functions like a shared_ptr, so it\u0027s usually passed around by value rather than by reference.",
+      "range": {
+        "startLine": 28,
+        "startChar": 19,
+        "endLine": 28,
+        "endChar": 33
+      },
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c64042ee_b465827d",
+        "filename": "host/commands/modem_simulator/channel_monitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-03T23:14:47Z",
+      "side": 1,
+      "message": "Please return this as a const reference to avoid users mutating its state unexpectedly.",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 43
+      },
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e16a4d9b_1e10ac07",
+        "filename": "host/commands/modem_simulator/channel_monitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-03T23:14:47Z",
+      "side": 1,
+      "message": "This field is not used.",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 26
+      },
       "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -115,6 +322,29 @@
         "startChar": 2,
         "endLine": 44,
         "endChar": 44
+      },
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34060c3c_ba9850db",
+        "filename": "host/commands/modem_simulator/channel_monitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-03T23:14:47Z",
+      "side": 1,
+      "message": "nit: MAX_AT_COMMAND_LENGTH",
+      "range": {
+        "startLine": 44,
+        "startChar": 16,
+        "endLine": 44,
+        "endChar": 36
       },
       "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -162,6 +392,29 @@
     },
     {
       "key": {
+        "uuid": "68429c49_df193997",
+        "filename": "host/commands/modem_simulator/command_parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-03T23:14:47Z",
+      "side": 1,
+      "message": "All of the Skip* methods can use android::base::ConsumePrefix\n\nhttps://cs.android.com/android/platform/superproject/+/master:system/core/base/include/android-base/strings.h;l\u003d74;drc\u003d908e0dfda568ddf0eb7f12e555655818241acda8\n\nAlternatively, would it be viable to write this class over an istringstream instead of strings?",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 35
+      },
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "49e437b9_1133f686",
         "filename": "host/commands/modem_simulator/main.cpp",
         "patchSetId": 2
@@ -179,6 +432,75 @@
     },
     {
       "key": {
+        "uuid": "6a40afe0_4646daee",
+        "filename": "host/commands/modem_simulator/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-03T23:14:47Z",
+      "side": 1,
+      "message": "Note that these logs will appear as well in run_cvd.log or launcher.log (depending on if `--daemon` is passed), this will create an extra file with just the modem binary logs.",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 73
+      },
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de414f80_343a62f4",
+        "filename": "host/commands/modem_simulator/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-03T23:14:47Z",
+      "side": 1,
+      "message": "Does the unix socket specification guarantee that this will be read in one chunk, or could the message come in split across multiple read calls?\n\nThe only mention I could find of related functionality on http://man7.org/linux/man-pages/man7/unix.7.html is that SOCK_DGRAM preserves message boundaries, but this is configured as SOCK_STREAM above.\n\nThere are also helper functions in shared_buf.h to forcibly read and write sized chunks to stream sockets, see https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/fs/shared_buf.h\n\ne.g.\nstd::string buf(4, \u0027 \u0027);\ncvd::ReadAll(conn, \u0026buf);\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/fs/shared_buf.h;l\u003d43;drc\u003db3d64e74775124d6a17026d0eb4b8b35238f087a",
+      "range": {
+        "startLine": 104,
+        "startChar": 23,
+        "endLine": 104,
+        "endChar": 29
+      },
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64d9de95_a04ad79d",
+        "filename": "host/commands/modem_simulator/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-03T23:14:47Z",
+      "side": 1,
+      "message": "Related to above, consider using cvd::WriteAll\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/fs/shared_buf.h;l\u003d63;drc\u003db3d64e74775124d6a17026d0eb4b8b35238f087a",
+      "range": {
+        "startLine": 109,
+        "startChar": 8,
+        "endLine": 109,
+        "endChar": 40
+      },
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a08049e9_9ded4470",
         "filename": "host/commands/modem_simulator/modem_service.cpp",
         "patchSetId": 2
@@ -190,6 +512,29 @@
       "writtenOn": "2020-04-03T22:10:59Z",
       "side": 1,
       "message": "Every file should have a Copyright notice",
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cde62ede_0136dff2",
+        "filename": "host/commands/modem_simulator/modem_service.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-03T23:14:47Z",
+      "side": 1,
+      "message": "LOG(DEBUG)?",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 10
+      },
       "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -235,6 +580,29 @@
         "startChar": 6,
         "endLine": 69,
         "endChar": 48
+      },
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fe70599_5db6d01e",
+        "filename": "host/commands/modem_simulator/modem_service.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-03T23:14:47Z",
+      "side": 1,
+      "message": "Is this planned to be implemented immediately after? Otherwise,\nhttps://en.wikipedia.org/wiki/You_aren%27t_gonna_need_it",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 1
       },
       "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -305,6 +673,52 @@
     },
     {
       "key": {
+        "uuid": "ef50bf28_7405b16e",
+        "filename": "host/commands/modem_simulator/modem_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-03T23:14:47Z",
+      "side": 1,
+      "message": "If I understand the control flow correctly here:\n\n1. NetworkService creates a std::vector\u003cCommandHandler\u003e implicitly through its pre-constructor member variable initialization.\n2. NetworkService constructs ModemService through its pre-constructor member variable initialization, passing a pointer to the vector in #1.\n3. The NetworkService constructor populates the contents of the vector.\n\nRather than maintain this vector inside NetworkService with a pointer to it from ModemService, what do you think of this reorganization:\n\n- NetworkService holds a std::unique_ptr\u003cModemService\u003e rather than a ModemService member.\n- NetworkService creates the vector in the constructor body.\n- The unique_ptr is populated with a new ModemService, passing the vector by value to ModemService.\n- NetworkService does not need to store the command handler vector in its own state anymore.",
+      "range": {
+        "startLine": 80,
+        "startChar": 6,
+        "endLine": 80,
+        "endChar": 34
+      },
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdf5fe53_fe287488",
+        "filename": "host/commands/modem_simulator/modem_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-03T23:14:47Z",
+      "side": 1,
+      "message": "nit: command_matcher",
+      "range": {
+        "startLine": 80,
+        "startChar": 35,
+        "endLine": 80,
+        "endChar": 50
+      },
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "90520a91_e2732849",
         "filename": "host/commands/modem_simulator/modem_simulator.cpp",
         "patchSetId": 2
@@ -322,6 +736,29 @@
     },
     {
       "key": {
+        "uuid": "cbe56adc_d62d40a8",
+        "filename": "host/commands/modem_simulator/modem_simulator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-03T23:14:47Z",
+      "side": 1,
+      "message": "YAGNI? These don\u0027t do anything yet.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 1
+      },
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b1af2f06_804dc316",
         "filename": "host/commands/modem_simulator/modem_simulator.h",
         "patchSetId": 2
@@ -333,6 +770,121 @@
       "writtenOn": "2020-04-03T22:10:59Z",
       "side": 1,
       "message": "Every file should have a Copyright notice",
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f930967_d28fcac5",
+        "filename": "host/commands/modem_simulator/modem_simulator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-03T23:14:47Z",
+      "side": 1,
+      "message": "Not necessary if GetSharedPtr is removed.",
+      "range": {
+        "startLine": 10,
+        "startChar": 21,
+        "endLine": 10,
+        "endChar": 74
+      },
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c02ac5e_b34ef95d",
+        "filename": "host/commands/modem_simulator/modem_simulator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-03T23:14:47Z",
+      "side": 1,
+      "message": "This method isn\u0027t used. YAGNI?",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 49
+      },
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d283e547_e2eb95ff",
+        "filename": "host/commands/modem_simulator/network_service.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-03T23:14:47Z",
+      "side": 1,
+      "message": "nit: YAGNI?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7b14c57_ad939b35",
+        "filename": "host/commands/modem_simulator/sim_service.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-03T23:14:47Z",
+      "side": 1,
+      "message": "Please make this const.",
+      "range": {
+        "startLine": 12,
+        "startChar": 33,
+        "endLine": 12,
+        "endChar": 51
+      },
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e00f7611_97970280",
+        "filename": "host/commands/modem_simulator/sim_service.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-03T23:14:47Z",
+      "side": 1,
+      "message": "This does probably the wrong thing if it gets an unexpected key. It inserts a default-value (in this case, empty string) element and returns it. This also won\u0027t work if the map is made const. Please use map.find instead, and have logic handling the missing key case.",
+      "range": {
+        "startLine": 200,
+        "startChar": 22,
+        "endLine": 200,
+        "endChar": 40
+      },
       "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
@@ -401,6 +953,29 @@
         "startChar": 12,
         "endLine": 115,
         "endChar": 54
+      },
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cc1730d_85ea6b81",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-03T23:14:47Z",
+      "side": 1,
+      "message": "Can these INFO logs be pushed down to DEBUG or VERBOSE?",
+      "range": {
+        "startLine": 279,
+        "startChar": 8,
+        "endLine": 279,
+        "endChar": 12
       },
       "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
