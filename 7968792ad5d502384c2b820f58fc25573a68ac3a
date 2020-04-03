@@ -45,6 +45,366 @@
       "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce152ad1_bafd7c3e",
+        "filename": "host/commands/modem_simulator/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-03T22:10:59Z",
+      "side": 1,
+      "message": "Every file should have a Copyright notice",
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b43625fd_d0e88c7d",
+        "filename": "host/commands/modem_simulator/channel_monitor.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-03T22:10:59Z",
+      "side": 1,
+      "message": "Every file should have a Copyright notice",
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6bb755d_616a6c44",
+        "filename": "host/commands/modem_simulator/channel_monitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-03T22:10:59Z",
+      "side": 1,
+      "message": "Every file should have a Copyright notice",
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "789e61fd_7a9cd2c3",
+        "filename": "host/commands/modem_simulator/channel_monitor.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-03T22:10:59Z",
+      "side": 1,
+      "message": "looks like this is only used in channel_monitor.cpp, shouldn\u0027t it then be a file constant marked as constexpr? There is no need for every object of this class to have their own copy of the constant.",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 44
+      },
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b5c50bb_8cd8a2fc",
+        "filename": "host/commands/modem_simulator/command_parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-03T22:10:59Z",
+      "side": 1,
+      "message": "Every file should have a Copyright notice",
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "891bff88_64552620",
+        "filename": "host/commands/modem_simulator/command_parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-03T22:10:59Z",
+      "side": 1,
+      "message": "Why is this class completely defined in the header instead of having a command_paser.cpp file?\nSome of the functions in this class seem complex enough to not be made inline.",
+      "range": {
+        "startLine": 6,
+        "startChar": 7,
+        "endLine": 6,
+        "endChar": 18
+      },
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49e437b9_1133f686",
+        "filename": "host/commands/modem_simulator/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-03T22:10:59Z",
+      "side": 1,
+      "message": "Every file should have a Copyright notice",
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a08049e9_9ded4470",
+        "filename": "host/commands/modem_simulator/modem_service.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-03T22:10:59Z",
+      "side": 1,
+      "message": "Every file should have a Copyright notice",
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9437bb5a_f65ae797",
+        "filename": "host/commands/modem_simulator/modem_service.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-03T22:10:59Z",
+      "side": 1,
+      "message": "This function breaks encapsulation of the class it\u0027s in. Maybe it\u0027s better to instead have a function named SendUnsolicitedCommand(const std::string\u0026 command) which does what the code below does?",
+      "range": {
+        "startLine": 66,
+        "startChar": 35,
+        "endLine": 66,
+        "endChar": 45
+      },
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be819706_84f2c421",
+        "filename": "host/commands/modem_simulator/modem_service.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-03T22:10:59Z",
+      "side": 1,
+      "message": "nit: unsol_response +\u003d \u0027\\r\u0027",
+      "range": {
+        "startLine": 69,
+        "startChar": 6,
+        "endLine": 69,
+        "endChar": 48
+      },
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad596e0a_8742200d",
+        "filename": "host/commands/modem_simulator/modem_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-03T22:10:59Z",
+      "side": 1,
+      "message": "Every file should have a Copyright notice",
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a17879f8_0bcc4cc0",
+        "filename": "host/commands/modem_simulator/modem_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-03T22:10:59Z",
+      "side": 1,
+      "message": "Shouldn\u0027t all of these member variables be private? Their naming indicates so (end with _)",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 0
+      },
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a089f537_78aeed16",
+        "filename": "host/commands/modem_simulator/modem_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-03T22:10:59Z",
+      "side": 1,
+      "message": "Instead of using std::bind (go/avoid-bind) why not take the std::function\u003c...\u003e object as constructor parameter?\nCalling the constructor then looks like this:\nCommandHandler(command, [obj](){func(obj)})\n\nAnd it removes the need for templates in this class.",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 51
+      },
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90520a91_e2732849",
+        "filename": "host/commands/modem_simulator/modem_simulator.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-03T22:10:59Z",
+      "side": 1,
+      "message": "Every file should have a Copyright notice",
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1af2f06_804dc316",
+        "filename": "host/commands/modem_simulator/modem_simulator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-03T22:10:59Z",
+      "side": 1,
+      "message": "Every file should have a Copyright notice",
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ed05d63_c912ce4b",
+        "filename": "host/commands/modem_simulator/thread_looper.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-03T22:10:59Z",
+      "side": 1,
+      "message": "If events (with no delay) are ever posted faster than the thread can handle them this cause can cause some events to just starve because they are inserted in the front. Maybe this code should use rbegin() and rend() instead.",
+      "range": {
+        "startLine": 82,
+        "startChar": 12,
+        "endLine": 82,
+        "endChar": 27
+      },
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "338d50f2_2db46fce",
+        "filename": "host/commands/modem_simulator/thread_looper.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-03T22:10:59Z",
+      "side": 1,
+      "message": "nit: You could avoid this if you use a heap instead (std::make_heap, std::push_heap and std::pop_heap)",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 0
+      },
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91f37ebe_c4d97edf",
+        "filename": "host/commands/modem_simulator/thread_looper.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-03T22:10:59Z",
+      "side": 1,
+      "message": "Consider this case:\n\nthread_looper.PostWithDelay(\u003c20 seconds\u003e, cb1);\n// the thread will then call this wait_for() with a delay of 20 seconds\n// around 1 second later:\nthread_looper.PostWithDelay(\u003c10 seconds\u003e, cb2);\n\nWon\u0027t the call to Insert() there put cb2 in the front of the queue and wake the thread, which will see the queue is not empty, get the front and execute it immediately without waiting for the right timeout?",
+      "range": {
+        "startLine": 115,
+        "startChar": 12,
+        "endLine": 115,
+        "endChar": 54
+      },
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
