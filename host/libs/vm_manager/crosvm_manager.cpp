@@ -49,6 +49,25 @@ void AddTapFdParameter(cvd::Command* crosvm_cmd, const std::string& tap_name) {
     LOG(ERROR) << "Unable to connect to " << tap_name << ": "
                << tap_fd->StrError();
   }
+  // TODO(schuffelen): Do something similar for qemu.
+  // TODO(schuffelen): Do this just for wifi.
+  auto lease_file =
+      vsoc::ForCurrentInstance("/var/run/cuttlefish-dnsmasq-cvd-wbr-")
+      + ".leases";
+  auto lease_file_fd = cvd::SharedFD::Open(lease_file, O_RDONLY);
+  if (!lease_file_fd->IsOpen()) {
+    LOG(ERROR) << "Could not open wifi leases file";
+    return;
+  }
+  auto dhcp_leases = cvd::ParseDnsmasqLeases(lease_file_fd);
+  for (auto& lease : dhcp_leases) {
+    std::uint8_t dhcp_server_ip[] = {192, 168, 96, (std::uint8_t) (vsoc::ForCurrentInstance(1) * 4 - 3)};
+    if (!cvd::ReleaseDhcp4(tap_fd, lease.mac_address, lease.ip_address, dhcp_server_ip)) {
+      LOG(ERROR) << "Failed to release " << lease;
+    } else {
+      LOG(INFO) << "Successfully dropped " << lease;
+    }
+  }
 }
 
 bool Stop() {
