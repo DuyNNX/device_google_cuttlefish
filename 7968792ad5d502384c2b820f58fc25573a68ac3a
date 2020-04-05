@@ -960,6 +960,30 @@
     },
     {
       "key": {
+        "uuid": "0c9a1882_f68690bc",
+        "filename": "host/commands/modem_simulator/thread_looper.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-05T22:00:54Z",
+      "side": 1,
+      "message": "Sorry, I missed the inner loop. I think your code handles the example correctly.\nHowever it\u0027s quite hard to read, please consider changing it to look like this:\n\nfor (;;) {\n\tCallback cb;\n\t{\n\t\t// acquire lock\n\t\tif (queue.empty()) {\n\t\t\t// wait without timeout\n\t\t\tcontinue;\n\t\t}\n\t\tauto time_to_wait \u003d queue.front().when_? queue.front().when - now: 0;\n\t\tif (time_to_wait \u003e 0) {\n\t\t\t// wait with timeout\n\t\t\tcontinue;\n\t\t}\n\t\tcb \u003d // callback at front of queue\n\t}\n\tcb();\n}",
+      "parentUuid": "91f37ebe_c4d97edf",
+      "range": {
+        "startLine": 115,
+        "startChar": 12,
+        "endLine": 115,
+        "endChar": 54
+      },
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6cc1730d_85ea6b81",
         "filename": "host/commands/run_cvd/launch.cc",
         "patchSetId": 2
