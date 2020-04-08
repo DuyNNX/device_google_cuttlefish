@@ -57,6 +57,7 @@
 #include <host/libs/vm_manager/crosvm_manager.h>
 #include "host/libs/vm_manager/vm_manager.h"
 #include "host/libs/vm_manager/qemu_manager.h"
+#include "host/libs/msg_queue/msg_queue.h"
 
 using vsoc::ForCurrentInstance;
 using cvd::RunnerExitCodes;

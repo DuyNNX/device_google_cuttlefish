@@ -17,14 +17,19 @@ cc_binary_host {
     name: "metrics",
     srcs: [
         "metrics.cc",
+        "metricsReceiver.cc",
+        "metricsSender.cc",
     ],
     shared_libs: [
         "libcuttlefish_fs",
         "libcuttlefish_utils",
         "libbase",
+        "libcurl",
+        "cf_proto",
     ],
     static_libs: [
         "libcuttlefish_host_config",
+        "libcuttlefish_msg_queue",
         "libgflags",
         "libjsoncpp",
     ],

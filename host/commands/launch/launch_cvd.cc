@@ -87,7 +87,7 @@ void WriteFiles(cvd::FetcherConfig fetcher_config, cvd::SharedFD out) {
   }
 }
 
-std::string ValidateMetricsConfirmation(std::string use_metrics) {
+const char* ValidateMetricsConfirmation(std::string use_metrics) {
   if (use_metrics == "") {
     if (vsoc::CuttlefishConfig::ConfigExists()) {
       auto config = vsoc::CuttlefishConfig::Get();
@@ -147,8 +147,9 @@ int main(int argc, char** argv) {
 
   gflags::HandleCommandLineHelpFlags();
 
-  auto use_metrics = FLAGS_report_anonymous_usage_stats;
-  FLAGS_report_anonymous_usage_stats = ValidateMetricsConfirmation(use_metrics);
+  const char* use_metrics = ValidateMetricsConfirmation(FLAGS_report_anonymous_usage_stats);
+  SetCommandLineOptionWithMode("report_anonymous_usage_stats", use_metrics,
+                               google::FlagSettingMode::SET_FLAGS_DEFAULT);
 
   cvd::SharedFD assembler_stdout, assembler_stdout_capture;
   cvd::SharedFD::Pipe(&assembler_stdout_capture, &assembler_stdout);

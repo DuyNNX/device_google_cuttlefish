@@ -1,0 +1,48 @@
+syntax = "proto2";
+
+import "common.proto";
+
+// Wrapper for Cuttlefish Metrics log events.
+// Next index: 5
+message MetricsEvent {
+  // High level event types for this message. This is the broadest
+  // category identifier for MetricsEvent and should be used to indicate
+  // which other fields will be populated. Only used in field event_type.
+  // Next index: 4
+  enum EventType {
+    // An unspecified, unhandled event.
+    CUTTLEFISH_EVENT_TYPE_UNSPECIFIED = 0;
+
+    // The device experienced an error.
+    CUTTLEFISH_EVENT_TYPE_ERROR = 1;
+
+    // Device start event.
+    CUTTLEFISH_EVENT_TYPE_START = 2;
+
+    // Device stop event.
+    CUTTLEFISH_EVENT_TYPE_STOP = 3;
+  }
+
+  // High level error types for this message. Defines the error
+  // the device received when it experienced an error. This field
+  // should only be present when event_type is ERROR.
+  // Next index: 1
+  enum ErrorType {
+    // An unspecified, unhandled error.
+    CUTTLEFISH_ERROR_TYPE_UNSPECIFIED = 0;
+  }
+
+  // Defines the type of device event contained in this message.
+  // This is the highest level identifier for MetricsEvent messages.
+  optional EventType event_type = 1;
+
+  // Defines the error the device received when it experienced an error.
+  // The field should only be present when event_type is ERROR.
+  optional ErrorType error_type = 2;
+
+  // Time the event occurred in milliseconds since Unix epoch.
+  optional Timestamp event_time_ms = 3;
+
+  // Elapsed time for the event in milliseconds.
+  optional Duration elapsed_time_ms = 4;
+}

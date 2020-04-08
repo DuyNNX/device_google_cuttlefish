@@ -13,6 +13,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#define LOG_TAG "metrics"
+
 #include <android-base/strings.h>
 #include <gflags/gflags.h>
 #include <android-base/logging.h>
@@ -20,6 +22,9 @@
 #include "common/libs/fs/tee.h"
 #include "host/commands/metrics/metrics_defs.h"
 #include "host/libs/config/cuttlefish_config.h"
+#include "host/libs/msg_queue/msg_queue.h"
+#include "host/commands/metrics/metrics.h"
+#include "host/commands/metrics/metricsReceiver.h"
 
 using cvd::MetricsExitCodes;
 
@@ -37,6 +42,8 @@ int main(int argc, char** argv) {
     LOG(ERROR) << "metrics not enabled, but metrics were launched.";
     return cvd::MetricsExitCodes::kInvalidHostConfiguration;
   }
+
+  cvd::metricsReceiver();
 
   while (true) {
     // do nothing
