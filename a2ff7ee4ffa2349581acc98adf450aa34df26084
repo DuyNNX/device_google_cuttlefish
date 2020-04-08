@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b3c22cd_2dda243d",
+        "filename": "guest/hals/keymaster/soft/key_factory.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-08T21:44:22Z",
+      "side": 1,
+      "message": "nit: I\u0027d prefer to see visibility explicitly specified. Could you add a \u0027private:\u0027 line here?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 2
+      },
+      "revId": "a2ff7ee4ffa2349581acc98adf450aa34df26084",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
