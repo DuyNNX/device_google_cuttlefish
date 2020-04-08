@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28c3a80f_dfe87c6a",
+        "filename": "shared/sepolicy/vendor/file_contexts",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-04-08T20:00:06Z",
+      "side": 1,
+      "message": "Is /dev/tpm0 default-deny or should we label it here too?",
+      "revId": "c9ef9f17e00321283254dbbbab4eab55bd1dbb7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
