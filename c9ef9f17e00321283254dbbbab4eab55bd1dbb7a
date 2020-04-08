@@ -16,6 +16,24 @@
       "revId": "c9ef9f17e00321283254dbbbab4eab55bd1dbb7a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3eae95fa_e309dcc3",
+        "filename": "shared/sepolicy/vendor/file_contexts",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-08T20:33:47Z",
+      "side": 1,
+      "message": "It looks like this is the default for files in /dev:\nhttps://cs.android.com/android/platform/superproject/+/master:system/sepolicy/private/file_contexts;l\u003d74;drc\u003de432c093b77d5687562861144af7c9d39d675f19\n\n\"device\" appears pretty locked down:\nhttps://cs.android.com/search?q\u003d%5Csdevice:%20-file:prebuilts%20file:system%2Fsepolicy%20",
+      "parentUuid": "28c3a80f_dfe87c6a",
+      "revId": "c9ef9f17e00321283254dbbbab4eab55bd1dbb7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
