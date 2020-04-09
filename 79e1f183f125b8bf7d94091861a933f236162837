@@ -22,6 +22,30 @@
       "revId": "79e1f183f125b8bf7d94091861a933f236162837",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dcf841a_c24ab6e0",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1463276
+      },
+      "writtenOn": "2020-04-09T22:12:49Z",
+      "side": 1,
+      "message": "Spoke to Cody offline...\nI believe `inherit-product` de-dupes\nSee https://android.googlesource.com/platform/build/+/157a5e1/core/product.mk#113\n\nALL_PRODUCTS would record the visit and should still produce a unique set",
+      "parentUuid": "cfd91e9e_1aa7e079",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 68
+      },
+      "revId": "79e1f183f125b8bf7d94091861a933f236162837",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
