@@ -22,6 +22,30 @@
       "revId": "5d3ecffa1bdbc3106049b4b3e6022220afa8c0da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2966048f_c69fd078",
+        "filename": "guest/hals/keymaster/hal.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-09T23:11:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e849dae_6a82a597",
+      "range": {
+        "startLine": 39,
+        "startChar": 14,
+        "endLine": 39,
+        "endChar": 39
+      },
+      "revId": "5d3ecffa1bdbc3106049b4b3e6022220afa8c0da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
