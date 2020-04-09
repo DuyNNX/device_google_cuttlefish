@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cfd91e9e_1aa7e079",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-09T19:39:32Z",
+      "side": 1,
+      "message": "are diamond includes okay for inherit-product? this would give us the diamond\naosp_cf.mk -\u003e device.mk -\u003e languages_full.mk -\u003e languages_default.mk\naosp_cf.mk -\u003e mainline_system.mk -\u003e languages_default.mk",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 68
+      },
+      "revId": "79e1f183f125b8bf7d94091861a933f236162837",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
