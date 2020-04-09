@@ -22,6 +22,30 @@
       "revId": "a2ff7ee4ffa2349581acc98adf450aa34df26084",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05f74baf_796e1915",
+        "filename": "guest/hals/keymaster/soft/key_factory.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-09T21:44:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b3c22cd_2dda243d",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 2
+      },
+      "revId": "a2ff7ee4ffa2349581acc98adf450aa34df26084",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
