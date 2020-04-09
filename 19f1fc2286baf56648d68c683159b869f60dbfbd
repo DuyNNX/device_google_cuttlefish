@@ -1,0 +1,48 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002365719",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1282302?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "7b75a3a8_2a8f5b68",
+          "description": "Change to \"common/libs/utils/environment.cpp\"",
+          "replacements": [
+            {
+              "path": "common/libs/utils/environment.cpp",
+              "range": {
+                "startLine": 51,
+                "startChar": 28,
+                "endLine": 51,
+                "endChar": 36
+              },
+              "replacement": "available"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "e89ac81e_e25d5bfa",
+        "filename": "common/libs/utils/environment.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-09T00:52:16Z",
+      "side": 1,
+      "message": "Common typo found: \"availabe\" -- should it be \"available\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 51,
+        "startChar": 28,
+        "endLine": 51,
+        "endChar": 36
+      },
+      "revId": "19f1fc2286baf56648d68c683159b869f60dbfbd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
