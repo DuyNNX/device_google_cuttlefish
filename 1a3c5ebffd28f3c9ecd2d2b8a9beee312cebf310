@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52788577_f01688f6",
+        "filename": "host/commands/assemble_cvd/misc_info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-10T18:56:46Z",
+      "side": 1,
+      "message": "if you don\u0027t trim key and value here these will be different key-value pairs:\nkey\u003dvalue\nkey \u003d value\n\nIs that something we should be worried about?",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 4
+      },
+      "revId": "1a3c5ebffd28f3c9ecd2d2b8a9beee312cebf310",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
