@@ -46,6 +46,30 @@
       "revId": "1a3c5ebffd28f3c9ecd2d2b8a9beee312cebf310",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f20303c_f938dcb5",
+        "filename": "host/commands/assemble_cvd/misc_info.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-10T21:50:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2772068d_52e44215",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 4
+      },
+      "revId": "1a3c5ebffd28f3c9ecd2d2b8a9beee312cebf310",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
