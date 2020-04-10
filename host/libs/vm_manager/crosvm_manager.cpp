@@ -169,7 +169,6 @@ std::vector<cvd::Command> CrosvmManager::StartCommands() {
   if (!config_->final_ramdisk_path().empty()) {
     crosvm_cmd.AddParameter("--initrd=", config_->final_ramdisk_path());
   }
-  crosvm_cmd.AddParameter("--null-audio");
   crosvm_cmd.AddParameter("--mem=", config_->memory_mb());
   crosvm_cmd.AddParameter("--cpus=", config_->cpus());
   crosvm_cmd.AddParameter("--params=", kernel_cmdline_);
@@ -252,8 +251,11 @@ std::vector<cvd::Command> CrosvmManager::StartCommands() {
   console_cmd.AddParameter("--console_in_fd=", console_in_wr);
   console_cmd.AddParameter("--console_out_fd=", console_out_rd);
 
-  // This needs to be the last parameter
-  crosvm_cmd.AddParameter(config_->GetKernelImageToUse());
+  if (config_->use_bootloader()) {
+    crosvm_cmd.AddParameter("--bios=", config_->bootloader());
+  } else {
+    crosvm_cmd.AddParameter(config_->GetKernelImageToUse());
+  }
 
   // TODO(schuffelen): QEMU also needs this and this is not the best place for
   // this code. Find a better place to put it.
