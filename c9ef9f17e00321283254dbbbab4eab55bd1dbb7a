@@ -34,6 +34,24 @@
       "revId": "c9ef9f17e00321283254dbbbab4eab55bd1dbb7a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fcc1738_b4e3d1f3",
+        "filename": "shared/sepolicy/vendor/file_contexts",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-11T00:43:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3eae95fa_e309dcc3",
+      "revId": "c9ef9f17e00321283254dbbbab4eab55bd1dbb7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
