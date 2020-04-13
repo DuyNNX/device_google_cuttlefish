@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "987b0787_6ba6eba4",
+        "filename": "guest/hals/ril/cuttlefish_ril.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1381,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-13T21:08:42Z",
+      "side": 0,
+      "message": "pie-gsi is not after(P)",
+      "range": {
+        "startLine": 1381,
+        "startChar": 0,
+        "endLine": 1381,
+        "endChar": 30
+      },
+      "revId": "a2992dd08b82b810d80b7632aa74b4f369ee613d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd802047_a683a48f",
+        "filename": "guest/hals/ril/cuttlefish_ril.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2219,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-13T21:08:42Z",
+      "side": 0,
+      "message": "same",
+      "range": {
+        "startLine": 2219,
+        "startChar": 4,
+        "endLine": 2219,
+        "endChar": 30
+      },
+      "revId": "a2992dd08b82b810d80b7632aa74b4f369ee613d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6103569_d7e90ae1",
+        "filename": "guest/hals/ril/cuttlefish_ril.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2526,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-13T21:08:42Z",
+      "side": 0,
+      "message": "same",
+      "range": {
+        "startLine": 2526,
+        "startChar": 4,
+        "endLine": 2526,
+        "endChar": 30
+      },
+      "revId": "a2992dd08b82b810d80b7632aa74b4f369ee613d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7985b66_5ca5719e",
+        "filename": "guest/hals/ril/cuttlefish_ril.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-13T21:08:42Z",
+      "side": 0,
+      "message": "pie-gsi is before Q",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 26
+      },
+      "revId": "a2992dd08b82b810d80b7632aa74b4f369ee613d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
