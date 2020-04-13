@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d0b6b767_e895bb77",
+        "filename": "shared/device.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-13T17:58:54Z",
+      "side": 1,
+      "message": "Is this still intended to be the configuration where the host can choose between composite and non-composite live? Otherwise we shouldn\u0027t need both fstabs.",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 115
+      },
+      "revId": "1dd76c52666e417e959b274ddda792da02384c59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
