@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a0f8e6e8_a5cbdac6",
+        "filename": "guest/hals/ril/cuttlefish_ril.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1381,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-04-14T20:25:57Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "987b0787_6ba6eba4",
+      "range": {
+        "startLine": 1381,
+        "startChar": 0,
+        "endLine": 1381,
+        "endChar": 30
+      },
+      "revId": "a2992dd08b82b810d80b7632aa74b4f369ee613d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd802047_a683a48f",
         "filename": "guest/hals/ril/cuttlefish_ril.cpp",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "a2992dd08b82b810d80b7632aa74b4f369ee613d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64bff524_076702dc",
+        "filename": "guest/hals/ril/cuttlefish_ril.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2219,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-04-14T20:25:57Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "dd802047_a683a48f",
+      "range": {
+        "startLine": 2219,
+        "startChar": 4,
+        "endLine": 2219,
+        "endChar": 30
+      },
+      "revId": "a2992dd08b82b810d80b7632aa74b4f369ee613d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c61b23ec_fb169c6d",
+        "filename": "guest/hals/ril/cuttlefish_ril.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2526,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-04-14T20:25:57Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "b6103569_d7e90ae1",
+      "range": {
+        "startLine": 2526,
+        "startChar": 4,
+        "endLine": 2526,
+        "endChar": 30
+      },
+      "revId": "a2992dd08b82b810d80b7632aa74b4f369ee613d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c7985b66_5ca5719e",
         "filename": "guest/hals/ril/cuttlefish_ril.h",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "a2992dd08b82b810d80b7632aa74b4f369ee613d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8714d4d1_f4d1b014",
+        "filename": "guest/hals/ril/cuttlefish_ril.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-04-14T20:25:57Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "c7985b66_5ca5719e",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 26
+      },
+      "revId": "a2992dd08b82b810d80b7632aa74b4f369ee613d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
