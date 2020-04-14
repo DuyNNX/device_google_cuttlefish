@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d328bda_6880cc42",
+        "filename": "guest/hals/ril/cuttlefish_ril.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-14T19:04:33Z",
+      "side": 0,
+      "message": "pie is \u0027before Q\u0027\n\nIIRC The ril implementation under guest/hals/... was created in Q because they moved something from the framework to the telephony HAL in Q, but on Pie the system header is still available and should probably be the right one to use. The code is merged in pie-gsi probably because it was part of the cuttlefish-testing branch in cuttlefish_common.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 31
+      },
+      "revId": "3901d80ba296f879175d9a6b4dfe7d934bef4927",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
