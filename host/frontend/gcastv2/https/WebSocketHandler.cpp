@@ -22,6 +22,8 @@
 #include <iostream>
 #include <sstream>
 
+#include <string.h>
+
 ssize_t WebSocketHandler::handleRequest(
         uint8_t *data, size_t size, bool isEOS) {
     (void)isEOS;
@@ -72,6 +74,11 @@ ssize_t WebSocketHandler::handleRequest(
             for (size_t i = 0; i < payloadLen; ++i) {
                 packet[packetOffset + i] ^= ((mask >> (8 * (3 - (i % 4)))) & 0xff);
             }
+        }
+
+        uint8_t opcode = headerByte & 0x0f;
+        if (opcode == 0x9 /*ping*/) {
+          sendMessage(&packet[packetOffset], payloadLen, SendMode::pong);
         }
 
         int err = handleMessage(headerByte, &packet[packetOffset], payloadLen);
@@ -136,6 +143,7 @@ int WebSocketHandler::sendMessage(
         0x1,  // text
         0x2,  // binary
         0x8,  // closeConnection
+        0xa,  // pong
     };
 
     auto opcode = kOpCodeBySendMode[static_cast<uint8_t>(mode)];

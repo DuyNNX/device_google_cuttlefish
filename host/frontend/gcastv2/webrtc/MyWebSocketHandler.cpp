@@ -72,8 +72,14 @@ MyWebSocketHandler::~MyWebSocketHandler() {
 }
 
 int MyWebSocketHandler::handleMessage(
-        uint8_t /* headerByte */, const uint8_t *msg, size_t len) {
+        uint8_t headerByte, const uint8_t *msg, size_t len) {
     // android::hexdump(msg, len);
+
+    bool is_control_frame = (headerByte & 0x08) != 0;
+    if (is_control_frame && len == 0) {
+      // Ignore control frames that don't carry data
+      return 0;
+    }
 
     Json::Value obj;
     Json::Reader json_reader;
