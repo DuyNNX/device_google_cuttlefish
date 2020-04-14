@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea1b49af_bd8b9151",
+        "filename": "host/frontend/gcastv2/https/WebSocketHandler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-14T00:27:42Z",
+      "side": 1,
+      "message": "Return after this to not also run the handleMessage logic?\n\nAlternatively, is there a reason this doesn\u0027t fit well with handleMessage?",
+      "range": {
+        "startLine": 81,
+        "startChar": 10,
+        "endLine": 81,
+        "endChar": 73
+      },
+      "revId": "d661fa5714fa573269a211597a909523c33552a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
