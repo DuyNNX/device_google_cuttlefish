@@ -22,6 +22,30 @@
       "revId": "d661fa5714fa573269a211597a909523c33552a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ed38307_4c067393",
+        "filename": "host/frontend/gcastv2/https/WebSocketHandler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-14T01:12:35Z",
+      "side": 1,
+      "message": "handleMessage needs to be run because the spec indicates that \"application data\" can be carried in \u0027ping\u0027 frames.\n\nI think handleMessage is meant for the application specific handling of incoming messages, while handleRequest is meant for the websocket protocol itself. Given that every ping MUST be responded to, it makes more sense to do so here.\n\nThe websocket spec is in https://tools.ietf.org/html/rfc6455, if you want to take a look.",
+      "parentUuid": "ea1b49af_bd8b9151",
+      "range": {
+        "startLine": 81,
+        "startChar": 10,
+        "endLine": 81,
+        "endChar": 73
+      },
+      "revId": "d661fa5714fa573269a211597a909523c33552a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
