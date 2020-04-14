@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "519d8437_8b829e7f",
+        "filename": "shared/sepolicy/vendor/property_contexts",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-04-14T06:41:35Z",
+      "side": 1,
+      "message": "Should these be sys.cf.ser and vendor.ser (i.e. should the trailing .\u0027s be dropped)?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 12
+      },
+      "revId": "67c1d1b58e73e6c09bb903e4027206eaec141714",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
