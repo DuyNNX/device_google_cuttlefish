@@ -74,6 +74,27 @@ bool VsocketScreenView::ConnectToScreenServer() {
     return false;
   }
 
+  unsigned long long buff_len = 4 * 1024;
+  if(screen_server_->SetSockOpt(AF_VSOCK, SO_VM_SOCKETS_BUFFER_MAX_SIZE, &buff_len, sizeof(buff_len)) == -1) {
+    ALOGE("SetSockOpt failed %s", screen_server_->StrError());
+    return false;
+  }
+
+  if(screen_server_->SetSockOpt(AF_VSOCK, SO_VM_SOCKETS_BUFFER_SIZE, &buff_len, sizeof(buff_len)) == -1) {
+    ALOGE("SetSockOpt failed %s", screen_server_->StrError());
+    return false;
+  }
+
+  if(screen_server_->SetSockOpt(SOL_SOCKET, SO_SNDBUF, &buff_len, sizeof(buff_len)) == -1) {
+    ALOGE("SetSockOpt failed %s", screen_server_->StrError());
+    return false;
+  }
+
+  if(screen_server_->SetSockOpt(SOL_SOCKET, SO_RCVBUF, &buff_len, sizeof(buff_len)) == -1) {
+    ALOGE("SetSockOpt failed %s", screen_server_->StrError());
+    return false;
+  }
+
   return true;
 }
 
