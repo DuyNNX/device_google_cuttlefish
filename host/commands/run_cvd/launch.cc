@@ -121,6 +121,28 @@ StreamerLaunchResult CreateStreamerServers(cvd::Command* cmd,
     LOG(ERROR) << "Could not open frames server: " << frames_server->StrError();
     return {};
   }
+
+  uint64_t buff_len = 4 * 1024;
+  if(frames_server->SetSockOpt(AF_VSOCK, SO_VM_SOCKETS_BUFFER_MAX_SIZE, &buff_len, sizeof(buff_len)) == -1) {
+    LOG(FATAL) << "SetSockOpt failed " << frames_server->StrError();
+    return {};
+  }
+
+  if(frames_server->SetSockOpt(AF_VSOCK, SO_VM_SOCKETS_BUFFER_SIZE, &buff_len, sizeof(buff_len)) == -1) {
+    LOG(FATAL) << "SetSockOpt failed " << frames_server->StrError();
+    return {};
+  }
+
+  if(frames_server->SetSockOpt(SOL_SOCKET, SO_SNDBUF, &buff_len, sizeof(buff_len)) == -1) {
+    LOG(FATAL) << "SetSockOpt failed " << frames_server->StrError();
+    return {};
+  }
+
+  if(frames_server->SetSockOpt(SOL_SOCKET, SO_RCVBUF, &buff_len, sizeof(buff_len)) == -1) {
+    LOG(FATAL) << "SetSockOpt failed " << frames_server->StrError();
+    return {};
+  }
+
   cmd->AddParameter("-frame_server_fd=", frames_server);
   return server_ret;
 }
