@@ -50,6 +50,10 @@ bool ReadResponseLoop(cvd::SharedFD in_fd, cvd::SharedFD out_fd) {
     std::uint32_t response_size = be32toh(*reinterpret_cast<std::uint32_t*>(response_size_bytes.data()));
     message.resize(response_size, '\0');
     CHECK(cvd::ReadExact(in_fd, &message) == response_size) << "Could not read response message";
+    if (message.size() < sizeof(tpm_message_header)) {
+      LOG(ERROR) << "TPM response was too small. Size was " << message.size();
+      continue;
+    }
     auto header = reinterpret_cast<tpm_message_header*>(message.data());
     auto host_rc = betoh32(header->ordinal);
     LOG(DEBUG) << "TPM response was: \"" << Tss2_RC_Decode(host_rc) << "\" (" << host_rc << ")";
