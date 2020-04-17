@@ -976,6 +976,30 @@
     },
     {
       "key": {
+        "uuid": "803f196e_932f3382",
+        "filename": "host/commands/modem_simulator/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-17T19:07:38Z",
+      "side": 1,
+      "message": "You\u0027re right, ReadExact is a better fit.",
+      "parentUuid": "bb64cebf_040706c6",
+      "range": {
+        "startLine": 104,
+        "startChar": 23,
+        "endLine": 104,
+        "endChar": 29
+      },
+      "revId": "7968792ad5d502384c2b820f58fc25573a68ac3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "64d9de95_a04ad79d",
         "filename": "host/commands/modem_simulator/main.cpp",
         "patchSetId": 2
