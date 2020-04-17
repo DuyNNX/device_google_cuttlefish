@@ -311,6 +311,9 @@ class CuttlefishConfig {
     int tombstone_receiver_port() const;
     int logcat_port() const;
     int config_server_port() const;
+    int keyboard_server_port() const;
+    int touch_server_port() const;
+    int frames_server_port() const;
     int host_port() const;
     int tpm_port() const;
     std::string adb_ip_and_port() const;
@@ -367,6 +370,9 @@ class CuttlefishConfig {
     void set_tombstone_receiver_port(int tombstone_receiver_port);
     void set_logcat_port(int logcat_port);
     void set_config_server_port(int config_server_port);
+    void set_frames_server_port(int config_server_port);
+    void set_touch_server_port(int config_server_port);
+    void set_keyboard_server_port(int config_server_port);
     void set_host_port(int host_port);
     void set_tpm_port(int tpm_port);
     void set_adb_ip_and_port(const std::string& ip_port);
