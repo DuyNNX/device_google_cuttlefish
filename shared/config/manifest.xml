@@ -75,7 +75,6 @@
             <instance>default</instance>
         </interface>
     </hal>
-    <!-- TODO (b/130078382):
     <hal format="hidl">
         <name>android.hardware.boot</name>
         <transport>hwbinder</transport>
@@ -85,7 +84,11 @@
             <instance>default</instance>
         </interface>
     </hal>
+<<<<<<< HEAD   (e4763c Make cuttlefish an A/B device.)
     -->
+=======
+    <!-- TODO (b/130078384): -->
+>>>>>>> CHANGE (06ffd0 Add boot HAL 1.0)
     <hal format="hidl">
         <name>android.hardware.camera.provider</name>
         <transport>hwbinder</transport>

@@ -280,6 +280,13 @@ PRODUCT_PACKAGES += \
 # TODO vibrator HAL
 # TODO thermal
 
+# BootControl HAL
+PRODUCT_PACKAGES += \
+    bootctrl.default \
+    android.hardware.boot@1.0-impl \
+    android.hardware.boot@1.0-impl.recovery \
+    android.hardware.boot@1.0-service
+
 PRODUCT_PACKAGES += \
     cuttlefish_dtb
 
