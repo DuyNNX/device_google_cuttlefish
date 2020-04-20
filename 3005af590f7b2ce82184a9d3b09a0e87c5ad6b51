@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77f6acea_b351d0a6",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-20T19:42:48Z",
+      "side": 1,
+      "message": "nit: As written now in boot_config.cpp, it looks like the image is always recreated.",
+      "range": {
+        "startLine": 99,
+        "startChar": 55,
+        "endLine": 100,
+        "endChar": 66
+      },
+      "revId": "3005af590f7b2ce82184a9d3b09a0e87c5ad6b51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7bbf8e4_d396aaa1",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-20T19:42:48Z",
+      "side": 1,
+      "message": "This will (sometimes correctly) cause the composite disk to always rebuild, effectively pushing every launch into the powerwash / disk wipe scenario.\n\nIt would be correct when a user does the following:\n\n - Run `launch_cvd`\n - Run `stop_cvd`\n - Run `launch_cvd -extra_kernel_cmdline\u003d\"more args\"`\n\nThe size of the env partition will change, so the virtual disk would do the wrong thing if it was still trying to use the wrong offsets. However, it\u0027s also triggered in the following case:\n\n - Run `launch_cvd`\n - Run `stop_cvd`\n - Run `launch_cvd` again\n\nInitBootloaderEnvPartition always writes the env partition. That makes the env partition always appear newer than the composite disk (generated in an earlier run), making ShouldCreateCompositeDisk return true, causing the disk to be wiped. See the implementation of LastUpdatedInputDisk().\n\nThis will be kind of painful to deal with. The ideal would be to figure out dynamically if the env partition needs to be regenerated, but I\u0027m not sure of the best way to do that. An option that might work today but I\u0027d rather not rely on is to generate the env image in a separate file first and compare the old and new one. However, I don\u0027t know if we have guarantee that the same mkenvimage binary will always generate byte-equal images for the same inputs into the future.",
+      "range": {
+        "startLine": 963,
+        "startChar": 2,
+        "endLine": 966,
+        "endChar": 3
+      },
+      "revId": "3005af590f7b2ce82184a9d3b09a0e87c5ad6b51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
