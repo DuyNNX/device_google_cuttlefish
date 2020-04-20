@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "754fe792_32cf4719",
+        "filename": "host/libs/config/kernel_args.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-20T19:19:25Z",
+      "side": 0,
+      "message": "nit: project style is to put the \"paired\" include file at the top, before everything else.\n\nSee https://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes\n\n\"Include headers in the following order: Related header, C system headers, C++ standard library headers, other libraries\u0027 headers, your project\u0027s headers.\"",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 46
+      },
+      "revId": "b88035bdabcede83f6ee4163dd0755f5ce461d7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
