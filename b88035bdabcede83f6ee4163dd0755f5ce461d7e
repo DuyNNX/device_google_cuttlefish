@@ -22,6 +22,30 @@
       "revId": "b88035bdabcede83f6ee4163dd0755f5ce461d7e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23b293cd_ed5e6ec2",
+        "filename": "host/libs/config/kernel_args.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-20T19:23:31Z",
+      "side": 0,
+      "message": "+1\nI also like to divide the \u0027other libraries\u0027 section into \u0027other android libraries\u0027 and \u0027other cuttlefish libraries\u0027 in that order.",
+      "parentUuid": "754fe792_32cf4719",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 46
+      },
+      "revId": "b88035bdabcede83f6ee4163dd0755f5ce461d7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
