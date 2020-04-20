@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f76c2af_718419be",
+        "filename": "guest/hals/keymaster/soft/context.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-04-20T20:36:49Z",
+      "side": 1,
+      "message": "What\u0027s the difference between a PureSoftKeymasterContext and a SoftKeymasterContext? I\u0027m trying to figure out why there needs to be a wrapper class here.",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 29
+      },
+      "revId": "5f6fd12d3a158020c9c1331fa95342cda1577c7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
