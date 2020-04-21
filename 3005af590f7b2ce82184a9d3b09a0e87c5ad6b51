@@ -45,6 +45,30 @@
       "revId": "3005af590f7b2ce82184a9d3b09a0e87c5ad6b51",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16e17611_07ead767",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-21T00:33:15Z",
+      "side": 1,
+      "message": "Something else that might work is putting the env partition into a second virtual disk.",
+      "parentUuid": "b7bbf8e4_d396aaa1",
+      "range": {
+        "startLine": 963,
+        "startChar": 2,
+        "endLine": 966,
+        "endChar": 3
+      },
+      "revId": "3005af590f7b2ce82184a9d3b09a0e87c5ad6b51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
