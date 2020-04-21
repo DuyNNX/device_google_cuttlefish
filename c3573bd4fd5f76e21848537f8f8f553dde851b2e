@@ -1,0 +1,48 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002562227",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1288907?revision\u003d4",
+      "fixSuggestions": [
+        {
+          "fixId": "6b072012_e5b2fca2",
+          "description": "Change to \"host/libs/config/cuttlefish_config.h\"",
+          "replacements": [
+            {
+              "path": "host/libs/config/cuttlefish_config.h",
+              "range": {
+                "startLine": 328,
+                "startChar": 43,
+                "endLine": 328,
+                "endChar": 50
+              },
+              "replacement": "the"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "9fffa022_4bc0a907",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-21T00:26:28Z",
+      "side": 1,
+      "message": "Common typo found: \"the the\" -- should it be \"the\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 328,
+        "startChar": 43,
+        "endLine": 328,
+        "endChar": 50
+      },
+      "revId": "c3573bd4fd5f76e21848537f8f8f553dde851b2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
