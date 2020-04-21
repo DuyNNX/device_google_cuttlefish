@@ -93,6 +93,30 @@
       "revId": "3005af590f7b2ce82184a9d3b09a0e87c5ad6b51",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a780da0_0e93b034",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-21T00:57:37Z",
+      "side": 1,
+      "message": "Looks like the binary format of mkenvimage right now is\n\n```\n\u003ccrc32 of data\u003e\n\u003ckey\u003e\u003d\u003cv\u003e\\0 (repeated)\n\\0\n```\n\nThat should be stable for diffing at the moment. If this ever changes to include something like the creation timestamp (either from a change to u-boot or a change to the variables written into the file) everything will still appear to work, but we\u0027ll get silent data loss on multiple launch_cvd invocations.",
+      "parentUuid": "1a43924b_699d0348",
+      "range": {
+        "startLine": 963,
+        "startChar": 2,
+        "endLine": 966,
+        "endChar": 3
+      },
+      "revId": "3005af590f7b2ce82184a9d3b09a0e87c5ad6b51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
