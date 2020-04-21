@@ -69,6 +69,30 @@
       "revId": "3005af590f7b2ce82184a9d3b09a0e87c5ad6b51",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a43924b_699d0348",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-04-21T00:39:31Z",
+      "side": 1,
+      "message": "I\u0027d prefer your suggestion of diffing the temporary (new) env and existing env before collation. Real devices put the bootloader env on the same block device as the rest of the disk and it can sometimes be written from Android.",
+      "parentUuid": "16e17611_07ead767",
+      "range": {
+        "startLine": 963,
+        "startChar": 2,
+        "endLine": 966,
+        "endChar": 3
+      },
+      "revId": "3005af590f7b2ce82184a9d3b09a0e87c5ad6b51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
