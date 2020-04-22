@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98a03897_77480ee1",
+        "filename": "host/commands/assemble_cvd/image_aggregator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-04-22T01:40:22Z",
+      "side": 1,
+      "message": "nit: \"Generates\" to match the tense in other comments.",
+      "range": {
+        "startLine": 199,
+        "startChar": 5,
+        "endLine": 199,
+        "endChar": 13
+      },
+      "revId": "17139ee0f1d1415588c6fb864a862888cd521a90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdcaacdd_f1491c31",
+        "filename": "host/commands/assemble_cvd/image_aggregator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-04-22T01:40:22Z",
+      "side": 1,
+      "message": "What are \"last of disk\" offsets? I think you can also drop the \"a\".",
+      "range": {
+        "startLine": 58,
+        "startChar": 61,
+        "endLine": 59,
+        "endChar": 10
+      },
+      "revId": "17139ee0f1d1415588c6fb864a862888cd521a90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
