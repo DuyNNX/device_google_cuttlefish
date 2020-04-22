@@ -17,7 +17,6 @@
 #include <webrtc/RTPSocketHandler.h>
 
 #include <webrtc/Keyboard.h>
-#include <webrtc/MyWebSocketHandler.h>
 #include <webrtc/STUNMessage.h>
 #include <Utils.h>
 
