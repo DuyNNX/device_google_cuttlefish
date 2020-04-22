@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a7e3b38_a321a6cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1128729
+      },
+      "writtenOn": "2020-04-22T06:32:49Z",
+      "side": 1,
+      "message": "aosp_product.mk is created after Android 10, and no plan tot back port to Android 10.",
+      "range": {
+        "startLine": 14,
+        "startChar": 9,
+        "endLine": 14,
+        "endChar": 55
+      },
+      "revId": "7d4b37fd1a43a6de372081319da75969230da10f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
