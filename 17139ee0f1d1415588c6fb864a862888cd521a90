@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b9dbcc67_9441a620",
+        "filename": "host/commands/assemble_cvd/image_aggregator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-22T01:51:28Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "98a03897_77480ee1",
+      "range": {
+        "startLine": 199,
+        "startChar": 5,
+        "endLine": 199,
+        "endChar": 13
+      },
+      "revId": "17139ee0f1d1415588c6fb864a862888cd521a90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bdcaacdd_f1491c31",
         "filename": "host/commands/assemble_cvd/image_aggregator.h",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "17139ee0f1d1415588c6fb864a862888cd521a90",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dae57490_f91bc669",
+        "filename": "host/commands/assemble_cvd/image_aggregator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-22T01:51:28Z",
+      "side": 1,
+      "message": "Sorry about that, should be \"list\".",
+      "parentUuid": "bdcaacdd_f1491c31",
+      "range": {
+        "startLine": 58,
+        "startChar": 61,
+        "endLine": 59,
+        "endChar": 10
+      },
+      "revId": "17139ee0f1d1415588c6fb864a862888cd521a90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
