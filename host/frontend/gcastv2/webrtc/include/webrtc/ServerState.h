@@ -50,9 +50,7 @@ struct ServerState {
 
     VideoFormat videoFormat() const { return mVideoFormat; }
 
-    size_t acquireHandlerId();
-    void releaseHandlerId(size_t id);
-
+    std::shared_ptr<RunLoop> run_loop() { return mRunLoop; }
 private:
     using StreamingSource = android::StreamingSource;
 
@@ -72,8 +70,6 @@ private:
 
     std::shared_ptr<TouchSink> mTouchSink;
     std::shared_ptr<KeyboardSink> mKeyboardSink;
-
-    std::set<size_t> mAllocatedHandlerIds;
 
     void MonitorScreenConnector();
 };
