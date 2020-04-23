@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c10aa9b4_de449225",
+        "filename": "guest/hals/keymaster/soft/context.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-04-23T21:36:29Z",
+      "side": 1,
+      "message": "What do you think about adding something here to explain the use of these numbers?",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 0
+      },
+      "revId": "c6ed9e95ca0fd8be9054c1ba0c17449c228ff5d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ee4a099_095b11ca",
+        "filename": "guest/hals/keymaster/soft/context.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-04-23T21:36:29Z",
+      "side": 1,
+      "message": "Can you open a bug for this?",
+      "revId": "c6ed9e95ca0fd8be9054c1ba0c17449c228ff5d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e0df17e_77ae396c",
+        "filename": "guest/hals/keymaster/tss2.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-04-23T21:36:29Z",
+      "side": 1,
+      "message": "I think this should be removed, unless there\u0027s a compelling reason to keep it in.",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 3
+      },
+      "revId": "c6ed9e95ca0fd8be9054c1ba0c17449c228ff5d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
