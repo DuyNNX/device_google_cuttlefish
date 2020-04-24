@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "66530e9e_89e88107",
+        "filename": "guest/hals/keymaster/soft/context.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-24T22:12:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c10aa9b4_de449225",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 0
+      },
+      "revId": "c6ed9e95ca0fd8be9054c1ba0c17449c228ff5d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ee4a099_095b11ca",
         "filename": "guest/hals/keymaster/soft/context.cpp",
         "patchSetId": 5
@@ -39,6 +63,24 @@
       "revId": "c6ed9e95ca0fd8be9054c1ba0c17449c228ff5d9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5056f94_210e2505",
+        "filename": "guest/hals/keymaster/soft/context.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-24T22:12:40Z",
+      "side": 1,
+      "message": "Done. Made the TODO more specific.",
+      "parentUuid": "3ee4a099_095b11ca",
+      "revId": "c6ed9e95ca0fd8be9054c1ba0c17449c228ff5d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "c6ed9e95ca0fd8be9054c1ba0c17449c228ff5d9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17d67c16_570be2a9",
+        "filename": "guest/hals/keymaster/tss2.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-24T22:12:40Z",
+      "side": 1,
+      "message": "This was calling the \"operator bool\" function below. Changed it to be more clear what this is doing. If the resource is ESYS_TR_NONE, it shouldn\u0027t be freed.",
+      "parentUuid": "3e0df17e_77ae396c",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 3
+      },
+      "revId": "c6ed9e95ca0fd8be9054c1ba0c17449c228ff5d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
