@@ -1,0 +1,1412 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002650923",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295284?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "749daa16_e20e0515",
+          "description": "Change to \"guest/hals/ril/libril/ril_service.cpp\"",
+          "replacements": [
+            {
+              "path": "guest/hals/ril/libril/ril_service.cpp",
+              "range": {
+                "startLine": 1515,
+                "startChar": 24,
+                "endLine": 1515,
+                "endChar": 31
+              },
+              "replacement": "network"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "3b4c69b9_291b1168",
+        "filename": "guest/hals/ril/libril/ril_service.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1515,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-24T12:27:06Z",
+      "side": 1,
+      "message": "Common typo found: \"netowrk\" -- should it be \"network\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 1515,
+        "startChar": 24,
+        "endLine": 1515,
+        "endChar": 31
+      },
+      "revId": "1d37f329d7c44bf5747d6f0c12ed5e4d46688557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002650923",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295284?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "117bcf3e_c845a5cb",
+          "description": "Change to \"guest/hals/ril/libril/ril_service.cpp\"",
+          "replacements": [
+            {
+              "path": "guest/hals/ril/libril/ril_service.cpp",
+              "range": {
+                "startLine": 1517,
+                "startChar": 4,
+                "endLine": 1517,
+                "endChar": 11
+              },
+              "replacement": "network"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "72be5954_ddd0a9a5",
+        "filename": "guest/hals/ril/libril/ril_service.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1517,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-24T12:27:06Z",
+      "side": 1,
+      "message": "Common typo found: \"netowrk\" -- should it be \"network\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 1517,
+        "startChar": 4,
+        "endLine": 1517,
+        "endChar": 11
+      },
+      "revId": "1d37f329d7c44bf5747d6f0c12ed5e4d46688557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002650923",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295284?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "8abb2b42_7499aed4",
+          "description": "Change to \"guest/hals/ril/libril/ril_service.cpp\"",
+          "replacements": [
+            {
+              "path": "guest/hals/ril/libril/ril_service.cpp",
+              "range": {
+                "startLine": 1518,
+                "startChar": 30,
+                "endLine": 1518,
+                "endChar": 37
+              },
+              "replacement": "network"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "c6416bcd_208485c5",
+        "filename": "guest/hals/ril/libril/ril_service.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1518,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-24T12:27:06Z",
+      "side": 1,
+      "message": "Common typo found: \"netowrk\" -- should it be \"network\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 1518,
+        "startChar": 30,
+        "endLine": 1518,
+        "endChar": 37
+      },
+      "revId": "1d37f329d7c44bf5747d6f0c12ed5e4d46688557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002650923",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295284?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "df181d4e_0a69c430",
+          "description": "Change to \"guest/hals/ril/libril/ril_service.cpp\"",
+          "replacements": [
+            {
+              "path": "guest/hals/ril/libril/ril_service.cpp",
+              "range": {
+                "startLine": 1521,
+                "startChar": 45,
+                "endLine": 1521,
+                "endChar": 52
+              },
+              "replacement": "network"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "1e927096_2e9d9fc0",
+        "filename": "guest/hals/ril/libril/ril_service.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1521,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-24T12:27:06Z",
+      "side": 1,
+      "message": "Common typo found: \"netowrk\" -- should it be \"network\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 1521,
+        "startChar": 45,
+        "endLine": 1521,
+        "endChar": 52
+      },
+      "revId": "1d37f329d7c44bf5747d6f0c12ed5e4d46688557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002650923",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295284?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "a1bba395_90be2077",
+          "description": "Change to \"guest/hals/ril/libril/ril_service.cpp\"",
+          "replacements": [
+            {
+              "path": "guest/hals/ril/libril/ril_service.cpp",
+              "range": {
+                "startLine": 1522,
+                "startChar": 15,
+                "endLine": 1522,
+                "endChar": 22
+              },
+              "replacement": "network"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "b8961101_0635502f",
+        "filename": "guest/hals/ril/libril/ril_service.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 1522,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-24T12:27:06Z",
+      "side": 1,
+      "message": "Common typo found: \"netowrk\" -- should it be \"network\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 1522,
+        "startChar": 15,
+        "endLine": 1522,
+        "endChar": 22
+      },
+      "revId": "1d37f329d7c44bf5747d6f0c12ed5e4d46688557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002650923",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295284?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "b7a51806_83ea2303",
+          "description": "Change to \"guest/hals/ril/libril/ril_service.cpp\"",
+          "replacements": [
+            {
+              "path": "guest/hals/ril/libril/ril_service.cpp",
+              "range": {
+                "startLine": 3957,
+                "startChar": 24,
+                "endLine": 3957,
+                "endChar": 31
+              },
+              "replacement": "network"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "504b12eb_b2d374c9",
+        "filename": "guest/hals/ril/libril/ril_service.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3957,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-24T12:27:06Z",
+      "side": 1,
+      "message": "Common typo found: \"netowrk\" -- should it be \"network\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 3957,
+        "startChar": 24,
+        "endLine": 3957,
+        "endChar": 31
+      },
+      "revId": "1d37f329d7c44bf5747d6f0c12ed5e4d46688557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002650923",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295284?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "9bd2f13c_5b8d6904",
+          "description": "Change to \"guest/hals/ril/libril/ril_service.cpp\"",
+          "replacements": [
+            {
+              "path": "guest/hals/ril/libril/ril_service.cpp",
+              "range": {
+                "startLine": 3959,
+                "startChar": 4,
+                "endLine": 3959,
+                "endChar": 11
+              },
+              "replacement": "network"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "762c1b59_3569e98c",
+        "filename": "guest/hals/ril/libril/ril_service.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3959,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-24T12:27:06Z",
+      "side": 1,
+      "message": "Common typo found: \"netowrk\" -- should it be \"network\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 3959,
+        "startChar": 4,
+        "endLine": 3959,
+        "endChar": 11
+      },
+      "revId": "1d37f329d7c44bf5747d6f0c12ed5e4d46688557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002650923",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295284?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "1753374f_a90e9d4d",
+          "description": "Change to \"guest/hals/ril/libril/ril_service.cpp\"",
+          "replacements": [
+            {
+              "path": "guest/hals/ril/libril/ril_service.cpp",
+              "range": {
+                "startLine": 3960,
+                "startChar": 30,
+                "endLine": 3960,
+                "endChar": 37
+              },
+              "replacement": "network"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "f0a4e873_b76da337",
+        "filename": "guest/hals/ril/libril/ril_service.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3960,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-24T12:27:06Z",
+      "side": 1,
+      "message": "Common typo found: \"netowrk\" -- should it be \"network\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 3960,
+        "startChar": 30,
+        "endLine": 3960,
+        "endChar": 37
+      },
+      "revId": "1d37f329d7c44bf5747d6f0c12ed5e4d46688557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002650923",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295284?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "9b943b63_cc9d6d75",
+          "description": "Change to \"guest/hals/ril/libril/ril_service.cpp\"",
+          "replacements": [
+            {
+              "path": "guest/hals/ril/libril/ril_service.cpp",
+              "range": {
+                "startLine": 3963,
+                "startChar": 45,
+                "endLine": 3963,
+                "endChar": 52
+              },
+              "replacement": "network"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "7714af84_ae5eed8f",
+        "filename": "guest/hals/ril/libril/ril_service.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3963,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-24T12:27:06Z",
+      "side": 1,
+      "message": "Common typo found: \"netowrk\" -- should it be \"network\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 3963,
+        "startChar": 45,
+        "endLine": 3963,
+        "endChar": 52
+      },
+      "revId": "1d37f329d7c44bf5747d6f0c12ed5e4d46688557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002650923",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295284?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "a75f3bc0_e72479cb",
+          "description": "Change to \"guest/hals/ril/libril/ril_service.cpp\"",
+          "replacements": [
+            {
+              "path": "guest/hals/ril/libril/ril_service.cpp",
+              "range": {
+                "startLine": 3964,
+                "startChar": 15,
+                "endLine": 3964,
+                "endChar": 22
+              },
+              "replacement": "network"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "54a8a9c3_fc1d9e18",
+        "filename": "guest/hals/ril/libril/ril_service.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 3964,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-24T12:27:06Z",
+      "side": 1,
+      "message": "Common typo found: \"netowrk\" -- should it be \"network\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 3964,
+        "startChar": 15,
+        "endLine": 3964,
+        "endChar": 22
+      },
+      "revId": "1d37f329d7c44bf5747d6f0c12ed5e4d46688557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002650923",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295284?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "0d9271b7_613bf6f9",
+          "description": "Change to \"guest/hals/ril/reference-ril/reference-ril.c\"",
+          "replacements": [
+            {
+              "path": "guest/hals/ril/reference-ril/reference-ril.c",
+              "range": {
+                "startLine": 3276,
+                "startChar": 40,
+                "endLine": 3276,
+                "endChar": 46
+              },
+              "replacement": "address"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "84f2ea6d_fa9b9932",
+        "filename": "guest/hals/ril/reference-ril/reference-ril.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3276,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-24T12:27:06Z",
+      "side": 1,
+      "message": "Common typo found: \"adress\" -- should it be \"address\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 3276,
+        "startChar": 40,
+        "endLine": 3276,
+        "endChar": 46
+      },
+      "revId": "1d37f329d7c44bf5747d6f0c12ed5e4d46688557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002650923",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295284?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "5e2d896a_59caef8b",
+          "description": "Change to \"host/commands/modem_simulator/data_service.cpp\"",
+          "replacements": [
+            {
+              "path": "host/commands/modem_simulator/data_service.cpp",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 5
+              },
+              "replacement": " */"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "2072e0a6_36cc6de5",
+        "filename": "host/commands/modem_simulator/data_service.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-24T12:27:06Z",
+      "side": 1,
+      "message": "Common typo found: \" * */\" -- should it be \" */\"?\nMalformatted comment.\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 5
+      },
+      "revId": "1d37f329d7c44bf5747d6f0c12ed5e4d46688557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002650923",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295284?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "e1c3415c_abf6926b",
+          "description": "Change to \"host/commands/modem_simulator/files/iccprofile_for_sim0.xml\"",
+          "replacements": [
+            {
+              "path": "host/commands/modem_simulator/files/iccprofile_for_sim0.xml",
+              "range": {
+                "startLine": 3,
+                "startChar": 32,
+                "endLine": 3,
+                "endChar": 40
+              },
+              "replacement": "structure"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "85bae7ef_83f5a349",
+        "filename": "host/commands/modem_simulator/files/iccprofile_for_sim0.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-24T12:27:06Z",
+      "side": 1,
+      "message": "Common typo found: \"stucture\" -- should it be \"structure\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 3,
+        "startChar": 32,
+        "endLine": 3,
+        "endChar": 40
+      },
+      "revId": "1d37f329d7c44bf5747d6f0c12ed5e4d46688557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002650923",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295284?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "dba8ac7e_8f554a44",
+          "description": "Change to \"host/commands/modem_simulator/files/iccprofile_for_sim0.xml\"",
+          "replacements": [
+            {
+              "path": "host/commands/modem_simulator/files/iccprofile_for_sim0.xml",
+              "range": {
+                "startLine": 10,
+                "startChar": 34,
+                "endLine": 10,
+                "endChar": 42
+              },
+              "replacement": "structure"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "c75a3d6c_88f2a142",
+        "filename": "host/commands/modem_simulator/files/iccprofile_for_sim0.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-24T12:27:06Z",
+      "side": 1,
+      "message": "Common typo found: \"stucture\" -- should it be \"structure\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 10,
+        "startChar": 34,
+        "endLine": 10,
+        "endChar": 42
+      },
+      "revId": "1d37f329d7c44bf5747d6f0c12ed5e4d46688557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002650923",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295284?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "9c5f06c8_d3cadad0",
+          "description": "Change to \"host/commands/modem_simulator/files/iccprofile_for_sim0.xml\"",
+          "replacements": [
+            {
+              "path": "host/commands/modem_simulator/files/iccprofile_for_sim0.xml",
+              "range": {
+                "startLine": 16,
+                "startChar": 31,
+                "endLine": 16,
+                "endChar": 39
+              },
+              "replacement": "structure"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "7f965129_46f636e4",
+        "filename": "host/commands/modem_simulator/files/iccprofile_for_sim0.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-24T12:27:06Z",
+      "side": 1,
+      "message": "Common typo found: \"stucture\" -- should it be \"structure\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 16,
+        "startChar": 31,
+        "endLine": 16,
+        "endChar": 39
+      },
+      "revId": "1d37f329d7c44bf5747d6f0c12ed5e4d46688557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002650923",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295284?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "1f9b0dd9_9756cd04",
+          "description": "Change to \"host/commands/modem_simulator/files/iccprofile_for_sim0.xml\"",
+          "replacements": [
+            {
+              "path": "host/commands/modem_simulator/files/iccprofile_for_sim0.xml",
+              "range": {
+                "startLine": 23,
+                "startChar": 40,
+                "endLine": 23,
+                "endChar": 48
+              },
+              "replacement": "structure"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "009f657e_565ea88d",
+        "filename": "host/commands/modem_simulator/files/iccprofile_for_sim0.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-24T12:27:06Z",
+      "side": 1,
+      "message": "Common typo found: \"stucture\" -- should it be \"structure\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 23,
+        "startChar": 40,
+        "endLine": 23,
+        "endChar": 48
+      },
+      "revId": "1d37f329d7c44bf5747d6f0c12ed5e4d46688557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002650923",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295284?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "c9582a7a_e20e8081",
+          "description": "Change to \"host/commands/modem_simulator/files/iccprofile_for_sim0.xml\"",
+          "replacements": [
+            {
+              "path": "host/commands/modem_simulator/files/iccprofile_for_sim0.xml",
+              "range": {
+                "startLine": 27,
+                "startChar": 40,
+                "endLine": 27,
+                "endChar": 48
+              },
+              "replacement": "structure"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "be04e9ab_b3633521",
+        "filename": "host/commands/modem_simulator/files/iccprofile_for_sim0.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-24T12:27:06Z",
+      "side": 1,
+      "message": "Common typo found: \"stucture\" -- should it be \"structure\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 27,
+        "startChar": 40,
+        "endLine": 27,
+        "endChar": 48
+      },
+      "revId": "1d37f329d7c44bf5747d6f0c12ed5e4d46688557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002650923",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295284?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "6136d53e_4dfa21b2",
+          "description": "Change to \"host/commands/modem_simulator/files/iccprofile_for_sim0.xml\"",
+          "replacements": [
+            {
+              "path": "host/commands/modem_simulator/files/iccprofile_for_sim0.xml",
+              "range": {
+                "startLine": 40,
+                "startChar": 40,
+                "endLine": 40,
+                "endChar": 48
+              },
+              "replacement": "structure"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "782ecec3_661f99d2",
+        "filename": "host/commands/modem_simulator/files/iccprofile_for_sim0.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-24T12:27:06Z",
+      "side": 1,
+      "message": "Common typo found: \"stucture\" -- should it be \"structure\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 40,
+        "startChar": 40,
+        "endLine": 40,
+        "endChar": 48
+      },
+      "revId": "1d37f329d7c44bf5747d6f0c12ed5e4d46688557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002650923",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295284?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "406904ae_93dfe050",
+          "description": "Change to \"host/commands/modem_simulator/files/iccprofile_for_sim0.xml\"",
+          "replacements": [
+            {
+              "path": "host/commands/modem_simulator/files/iccprofile_for_sim0.xml",
+              "range": {
+                "startLine": 61,
+                "startChar": 40,
+                "endLine": 61,
+                "endChar": 48
+              },
+              "replacement": "structure"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "a9113ab5_4cdcb79d",
+        "filename": "host/commands/modem_simulator/files/iccprofile_for_sim0.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-24T12:27:06Z",
+      "side": 1,
+      "message": "Common typo found: \"stucture\" -- should it be \"structure\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 61,
+        "startChar": 40,
+        "endLine": 61,
+        "endChar": 48
+      },
+      "revId": "1d37f329d7c44bf5747d6f0c12ed5e4d46688557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002650923",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295284?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "503f98a8_fa4b973d",
+          "description": "Change to \"host/commands/modem_simulator/files/iccprofile_for_sim0.xml\"",
+          "replacements": [
+            {
+              "path": "host/commands/modem_simulator/files/iccprofile_for_sim0.xml",
+              "range": {
+                "startLine": 64,
+                "startChar": 40,
+                "endLine": 64,
+                "endChar": 48
+              },
+              "replacement": "structure"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "708fe269_83a785c9",
+        "filename": "host/commands/modem_simulator/files/iccprofile_for_sim0.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-24T12:27:06Z",
+      "side": 1,
+      "message": "Common typo found: \"stucture\" -- should it be \"structure\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 64,
+        "startChar": 40,
+        "endLine": 64,
+        "endChar": 48
+      },
+      "revId": "1d37f329d7c44bf5747d6f0c12ed5e4d46688557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002650923",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295284?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "5c3a8ff9_bc937e2a",
+          "description": "Change to \"host/commands/modem_simulator/files/iccprofile_for_sim0.xml\"",
+          "replacements": [
+            {
+              "path": "host/commands/modem_simulator/files/iccprofile_for_sim0.xml",
+              "range": {
+                "startLine": 67,
+                "startChar": 40,
+                "endLine": 67,
+                "endChar": 48
+              },
+              "replacement": "structure"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "65a521d2_27421e66",
+        "filename": "host/commands/modem_simulator/files/iccprofile_for_sim0.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-24T12:27:06Z",
+      "side": 1,
+      "message": "Common typo found: \"stucture\" -- should it be \"structure\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 67,
+        "startChar": 40,
+        "endLine": 67,
+        "endChar": 48
+      },
+      "revId": "1d37f329d7c44bf5747d6f0c12ed5e4d46688557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002650923",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295284?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "4d8f3fb5_cb03fdba",
+          "description": "Change to \"host/commands/modem_simulator/network_service.h\"",
+          "replacements": [
+            {
+              "path": "host/commands/modem_simulator/network_service.h",
+              "range": {
+                "startLine": 133,
+                "startChar": 73,
+                "endLine": 133,
+                "endChar": 82
+              },
+              "replacement": "multiplied"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "d4d7e848_fa6c29b8",
+        "filename": "host/commands/modem_simulator/network_service.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-24T12:27:06Z",
+      "side": 1,
+      "message": "Common typo found: \"multipled\" -- should it be \"multiplied\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 133,
+        "startChar": 73,
+        "endLine": 133,
+        "endChar": 82
+      },
+      "revId": "1d37f329d7c44bf5747d6f0c12ed5e4d46688557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002650923",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295284?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "bbbc6c39_5f26be98",
+          "description": "Change to \"host/commands/modem_simulator/network_service.h\"",
+          "replacements": [
+            {
+              "path": "host/commands/modem_simulator/network_service.h",
+              "range": {
+                "startLine": 155,
+                "startChar": 62,
+                "endLine": 155,
+                "endChar": 71
+              },
+              "replacement": "multiplied"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "dc28be47_3c6bccc8",
+        "filename": "host/commands/modem_simulator/network_service.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-24T12:27:06Z",
+      "side": 1,
+      "message": "Common typo found: \"multipled\" -- should it be \"multiplied\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 155,
+        "startChar": 62,
+        "endLine": 155,
+        "endChar": 71
+      },
+      "revId": "1d37f329d7c44bf5747d6f0c12ed5e4d46688557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002650923",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295284?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "50b881e3_c541ed6f",
+          "description": "Change to \"host/commands/modem_simulator/pdu_parser.cpp\"",
+          "replacements": [
+            {
+              "path": "host/commands/modem_simulator/pdu_parser.cpp",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 28,
+                "endChar": 5
+              },
+              "replacement": " */"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "211a962c_ae44528f",
+        "filename": "host/commands/modem_simulator/pdu_parser.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-24T12:27:06Z",
+      "side": 1,
+      "message": "Common typo found: \" * */\" -- should it be \" */\"?\nMalformatted comment.\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 5
+      },
+      "revId": "1d37f329d7c44bf5747d6f0c12ed5e4d46688557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002650923",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295284?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "3ae22203_f05928db",
+          "description": "Change to \"host/commands/modem_simulator/sim_service.cpp\"",
+          "replacements": [
+            {
+              "path": "host/commands/modem_simulator/sim_service.cpp",
+              "range": {
+                "startLine": 134,
+                "startChar": 62,
+                "endLine": 134,
+                "endChar": 68
+              },
+              "replacement": "it\u0027s a "
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "f1901bb2_8c66364f",
+        "filename": "host/commands/modem_simulator/sim_service.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-24T12:27:06Z",
+      "side": 1,
+      "message": "Common typo found: \"its a \" -- should it be \"it\u0027s a \"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 134,
+        "startChar": 62,
+        "endLine": 134,
+        "endChar": 68
+      },
+      "revId": "1d37f329d7c44bf5747d6f0c12ed5e4d46688557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002650923",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295284?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "560f76e6_1f2b0438",
+          "description": "Change to \"host/commands/modem_simulator/sms_service.cpp\"",
+          "replacements": [
+            {
+              "path": "host/commands/modem_simulator/sms_service.cpp",
+              "range": {
+                "startLine": 38,
+                "startChar": 94,
+                "endLine": 38,
+                "endChar": 100
+              },
+              "replacement": "Receive"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "c79fffd9_a44807f2",
+        "filename": "host/commands/modem_simulator/sms_service.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-24T12:27:06Z",
+      "side": 1,
+      "message": "Common typo found: \"Recive\" -- should it be \"Receive\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 38,
+        "startChar": 94,
+        "endLine": 38,
+        "endChar": 100
+      },
+      "revId": "1d37f329d7c44bf5747d6f0c12ed5e4d46688557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002650923",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295284?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "5e8cd98a_64302892",
+          "description": "Change to \"host/commands/modem_simulator/sms_service.cpp\"",
+          "replacements": [
+            {
+              "path": "host/commands/modem_simulator/sms_service.cpp",
+              "range": {
+                "startLine": 118,
+                "startChar": 0,
+                "endLine": 118,
+                "endChar": 5
+              },
+              "replacement": " */"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "ba33e314_eaa3ad2e",
+        "filename": "host/commands/modem_simulator/sms_service.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-24T12:27:06Z",
+      "side": 1,
+      "message": "Common typo found: \" * */\" -- should it be \" */\"?\nMalformatted comment.\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 5
+      },
+      "revId": "1d37f329d7c44bf5747d6f0c12ed5e4d46688557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002650923",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295284?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "b83b383b_119ea517",
+          "description": "Change to \"host/commands/modem_simulator/sms_service.cpp\"",
+          "replacements": [
+            {
+              "path": "host/commands/modem_simulator/sms_service.cpp",
+              "range": {
+                "startLine": 140,
+                "startChar": 0,
+                "endLine": 140,
+                "endChar": 5
+              },
+              "replacement": " */"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "df244689_32771eef",
+        "filename": "host/commands/modem_simulator/sms_service.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-24T12:27:06Z",
+      "side": 1,
+      "message": "Common typo found: \" * */\" -- should it be \" */\"?\nMalformatted comment.\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 5
+      },
+      "revId": "1d37f329d7c44bf5747d6f0c12ed5e4d46688557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002650923",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295284?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "def62b0d_407099f1",
+          "description": "Change to \"host/commands/modem_simulator/sms_service.cpp\"",
+          "replacements": [
+            {
+              "path": "host/commands/modem_simulator/sms_service.cpp",
+              "range": {
+                "startLine": 326,
+                "startChar": 23,
+                "endLine": 326,
+                "endChar": 29
+              },
+              "replacement": "Receive"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "a4bc60e3_6b9178cf",
+        "filename": "host/commands/modem_simulator/sms_service.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-24T12:27:06Z",
+      "side": 1,
+      "message": "Common typo found: \"Recive\" -- should it be \"Receive\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 326,
+        "startChar": 23,
+        "endLine": 326,
+        "endChar": 29
+      },
+      "revId": "1d37f329d7c44bf5747d6f0c12ed5e4d46688557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002650923",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295284?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "0cef4833_4a251d7f",
+          "description": "Change to \"host/commands/modem_simulator/sms_service.h\"",
+          "replacements": [
+            {
+              "path": "host/commands/modem_simulator/sms_service.h",
+              "range": {
+                "startLine": 46,
+                "startChar": 13,
+                "endLine": 46,
+                "endChar": 19
+              },
+              "replacement": "Receive"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "008db463_443971b0",
+        "filename": "host/commands/modem_simulator/sms_service.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-24T12:27:06Z",
+      "side": 1,
+      "message": "Common typo found: \"Recive\" -- should it be \"Receive\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 46,
+        "startChar": 13,
+        "endLine": 46,
+        "endChar": 19
+      },
+      "revId": "1d37f329d7c44bf5747d6f0c12ed5e4d46688557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002650923",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295284?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "e22372e0_59ff7971",
+          "description": "Change to \"host/commands/modem_simulator/sup_service.h\"",
+          "replacements": [
+            {
+              "path": "host/commands/modem_simulator/sup_service.h",
+              "range": {
+                "startLine": 53,
+                "startChar": 6,
+                "endLine": 53,
+                "endChar": 12
+              },
+              "replacement": "UNKNOWN"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "f0abcd3a_324fdacd",
+        "filename": "host/commands/modem_simulator/sup_service.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-24T12:27:06Z",
+      "side": 1,
+      "message": "Common typo found: \"UNKOWN\" -- should it be \"UNKNOWN\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 12
+      },
+      "revId": "1d37f329d7c44bf5747d6f0c12ed5e4d46688557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002650923",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295284?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "5d52419a_9ed5562d",
+          "description": "Change to \"host/commands/modem_simulator/thread_looper.cpp\"",
+          "replacements": [
+            {
+              "path": "host/commands/modem_simulator/thread_looper.cpp",
+              "range": {
+                "startLine": 124,
+                "startChar": 7,
+                "endLine": 124,
+                "endChar": 16
+              },
+              "replacement": "namespace"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "ab7d70d7_9c38e8fe",
+        "filename": "host/commands/modem_simulator/thread_looper.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-24T12:27:06Z",
+      "side": 1,
+      "message": "Common typo found: \"namesapce\" -- should it be \"namespace\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 124,
+        "startChar": 7,
+        "endLine": 124,
+        "endChar": 16
+      },
+      "revId": "1d37f329d7c44bf5747d6f0c12ed5e4d46688557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
