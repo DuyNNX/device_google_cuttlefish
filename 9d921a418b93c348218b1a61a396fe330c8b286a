@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002650241",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1294202?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "eae1dd83_dce7d7fa",
+        "filename": "guest/hals/ril/reference-ril/Android.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-24T11:24:47Z",
+      "side": 1,
+      "message": "Android.​mk files are being deprecated, please use blueprint files (go/soong) to define the modules",
+      "revId": "9d921a418b93c348218b1a61a396fe330c8b286a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002650243",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1294202?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "a143b8d9_b91c2aff",
+          "description": "Change to \"guest/hals/ril/reference-ril/reference-ril.c\"",
+          "replacements": [
+            {
+              "path": "guest/hals/ril/reference-ril/reference-ril.c",
+              "range": {
+                "startLine": 74,
+                "startChar": 8,
+                "endLine": 74,
+                "endChar": 16
+              },
+              "replacement": "variants"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "895ab443_2889ff56",
+        "filename": "guest/hals/ril/reference-ril/reference-ril.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-24T11:24:47Z",
+      "side": 1,
+      "message": "Common typo found: \"varients\" -- should it be \"variants\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 74,
+        "startChar": 8,
+        "endLine": 74,
+        "endChar": 16
+      },
+      "revId": "9d921a418b93c348218b1a61a396fe330c8b286a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002650243",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1294202?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "79bcb1da_e535dc81",
+          "description": "Change to \"guest/hals/ril/reference-ril/reference-ril.c\"",
+          "replacements": [
+            {
+              "path": "guest/hals/ril/reference-ril/reference-ril.c",
+              "range": {
+                "startLine": 3315,
+                "startChar": 58,
+                "endLine": 3315,
+                "endChar": 68
+              },
+              "replacement": "retrieving"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "1b7e9de9_86daf404",
+        "filename": "guest/hals/ril/reference-ril/reference-ril.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3315,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-24T11:24:47Z",
+      "side": 1,
+      "message": "Common typo found: \"retreiving\" -- should it be \"retrieving\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 3315,
+        "startChar": 58,
+        "endLine": 3315,
+        "endChar": 68
+      },
+      "revId": "9d921a418b93c348218b1a61a396fe330c8b286a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002650243",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1294202?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "ab73aab6_894d651d",
+          "description": "Change to \"guest/hals/ril/reference-ril/reference-ril.c\"",
+          "replacements": [
+            {
+              "path": "guest/hals/ril/reference-ril/reference-ril.c",
+              "range": {
+                "startLine": 3316,
+                "startChar": 10,
+                "endLine": 3316,
+                "endChar": 18
+              },
+              "replacement": "succeeded"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "f74a5b3f_fa5c5c07",
+        "filename": "guest/hals/ril/reference-ril/reference-ril.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 3316,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-24T11:24:47Z",
+      "side": 1,
+      "message": "Common typo found: \"suceeded\" -- should it be \"succeeded\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 3316,
+        "startChar": 10,
+        "endLine": 3316,
+        "endChar": 18
+      },
+      "revId": "9d921a418b93c348218b1a61a396fe330c8b286a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
