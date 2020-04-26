@@ -29,6 +29,7 @@ AB_OTA_PARTITIONS += \
     odm \
     product \
     system \
+    vbmeta \
     vendor
 
 # Properties that are not vendor-specific. These will go in the product
