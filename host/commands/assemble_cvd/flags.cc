@@ -334,6 +334,9 @@ bool InitializeCuttlefishConfiguration(
     tmp_config_obj.set_final_ramdisk_path(ramdisk_path);
   }
 
+  tmp_config_obj.set_vbmeta_image_path(FLAGS_vbmeta_image);
+  tmp_config_obj.set_vbmeta_system_image_path(FLAGS_vbmeta_system_image);
+
   tmp_config_obj.set_deprecated_boot_completed(FLAGS_deprecated_boot_completed);
   tmp_config_obj.set_logcat_receiver_binary(
       vsoc::DefaultHostArtifactsPath("bin/logcat_receiver"));
