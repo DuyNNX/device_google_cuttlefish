@@ -19,6 +19,9 @@
 #include <string>
 #include <vector>
 
+#include <android-base/strings.h>
+#include <android-base/logging.h>
+
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/vm_manager/vm_manager.h"
 
@@ -32,6 +35,23 @@ static std::string concat(const S& s, const T& t) {
   std::ostringstream os;
   os << s << t;
   return os.str();
+}
+
+static std::string CalculateVbmetaDigest(const vsoc::CuttlefishConfig& config) {
+  cvd::Command avbtool_cmd(vsoc::DefaultHostArtifactsPath("bin/avbtool"));
+  avbtool_cmd.AddParameter("calculate_vbmeta_digest");
+  avbtool_cmd.AddParameter("--image");
+  avbtool_cmd.AddParameter(config.vbmeta_image_path());
+  avbtool_cmd.AddParameter("--hash_algorithm");
+  avbtool_cmd.AddParameter("sha256");
+  std::string avbtool_output;
+  auto avbtool_ret = cvd::RunWithManagedStdio(std::move(avbtool_cmd), nullptr,
+                                              &avbtool_output, nullptr);
+  if (avbtool_ret != 0) {
+    LOG(ERROR) << "`avbtool \"" << config.vbmeta_image_path()
+               << "\"` returned " << avbtool_ret;
+  }
+  return avbtool_ret == 0 ? android::base::Split(avbtool_output, "\n")[0] : "";
 }
 
 std::vector<std::string> KernelCommandLineFromConfig(const vsoc::CuttlefishConfig& config) {
@@ -102,6 +122,10 @@ std::vector<std::string> KernelCommandLineFromConfig(const vsoc::CuttlefishConfi
   if (instance.frames_server_port()) {
     kernel_cmdline.push_back(concat("androidboot.vsock_frames_port=", instance.frames_server_port()));
   }
+
+  kernel_cmdline.push_back("androidboot.vbmeta.size=7040");
+  kernel_cmdline.push_back("androidboot.vbmeta.hash_alg=sha256");
+  kernel_cmdline.push_back(concat("androidboot.vbmeta.digest=", CalculateVbmetaDigest(config)));
 
   AppendVector(&kernel_cmdline, config.extra_kernel_cmdline());
 
