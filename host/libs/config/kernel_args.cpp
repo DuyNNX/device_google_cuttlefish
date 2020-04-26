@@ -19,6 +19,13 @@
 #include <string>
 #include <vector>
 
+#include <android-base/strings.h>
+#include <android-base/logging.h>
+
+#include <libavb/libavb.h>
+
+#include "common/libs/fs/shared_buf.h"
+
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/vm_manager/vm_manager.h"
 
@@ -32,6 +39,69 @@ static std::string concat(const S& s, const T& t) {
   std::ostringstream os;
   os << s << t;
   return os.str();
+}
+
+static size_t CalculateVbmetaSize(const vsoc::CuttlefishConfig& config) {
+  auto vbmeta_fd = cvd::SharedFD::Open(config.vbmeta_image_path(), O_RDONLY);
+  if (!vbmeta_fd->IsOpen()) {
+    LOG(ERROR) << "Could not open vbmeta file \""
+               << config.vbmeta_image_path() << '"';
+    return 0;
+  }
+
+  auto vbmeta_system_fd =
+      cvd::SharedFD::Open(config.vbmeta_system_image_path(), O_RDONLY);
+   if (!vbmeta_system_fd->IsOpen()) {
+    LOG(ERROR) << "Could not open vbmeta file \""
+               << config.vbmeta_system_image_path() << '"';
+    return 0;
+  }
+
+  std::vector<char> vbmeta_header_bytes(sizeof(AvbVBMetaImageHeader), 0);
+
+  if (cvd::ReadExact(vbmeta_fd, &vbmeta_header_bytes) < 0) {
+    LOG(ERROR) << "Could not read vbmeta file \""
+               << config.vbmeta_system_image_path() << '"';
+    return 0;
+  }
+  auto vbmeta_header_swapped = std::make_unique<AvbVBMetaImageHeader>();
+  avb_vbmeta_image_header_to_host_byte_order(
+      reinterpret_cast<AvbVBMetaImageHeader*>(vbmeta_header_bytes.data()),
+      vbmeta_header_swapped.get());
+
+  if (cvd::ReadExact(vbmeta_system_fd, &vbmeta_header_bytes) < 0) {
+    LOG(ERROR) << "Could not read vbmeta file \""
+               << config.vbmeta_system_image_path() << '"';
+    return 0;
+  }
+  auto vbmeta_system_header_swapped = std::make_unique<AvbVBMetaImageHeader>();
+  avb_vbmeta_image_header_to_host_byte_order(
+      reinterpret_cast<AvbVBMetaImageHeader*>(vbmeta_header_bytes.data()),
+      vbmeta_system_header_swapped.get());
+
+  return sizeof(AvbVBMetaImageHeader) +
+         vbmeta_header_swapped->authentication_data_block_size +
+         vbmeta_header_swapped->auxiliary_data_block_size +
+         sizeof(AvbVBMetaImageHeader) +
+         vbmeta_system_header_swapped->authentication_data_block_size +
+         vbmeta_system_header_swapped->auxiliary_data_block_size;
+}
+
+static std::string CalculateVbmetaDigest(const vsoc::CuttlefishConfig& config) {
+  cvd::Command avbtool_cmd(vsoc::DefaultHostArtifactsPath("bin/avbtool"));
+  avbtool_cmd.AddParameter("calculate_vbmeta_digest");
+  avbtool_cmd.AddParameter("--image");
+  avbtool_cmd.AddParameter(config.vbmeta_image_path());
+  avbtool_cmd.AddParameter("--hash_algorithm");
+  avbtool_cmd.AddParameter("sha256");
+  std::string avbtool_output;
+  auto avbtool_ret = cvd::RunWithManagedStdio(std::move(avbtool_cmd), nullptr,
+                                              &avbtool_output, nullptr);
+  if (avbtool_ret != 0) {
+    LOG(ERROR) << "`avbtool \"" << config.vbmeta_image_path()
+               << "\"` returned " << avbtool_ret;
+  }
+  return avbtool_ret == 0 ? android::base::Split(avbtool_output, "\n")[0] : "";
 }
 
 std::vector<std::string> KernelCommandLineFromConfig(const vsoc::CuttlefishConfig& config) {
@@ -102,6 +172,10 @@ std::vector<std::string> KernelCommandLineFromConfig(const vsoc::CuttlefishConfi
   if (instance.frames_server_port()) {
     kernel_cmdline.push_back(concat("androidboot.vsock_frames_port=", instance.frames_server_port()));
   }
+
+  kernel_cmdline.push_back("androidboot.vbmeta.hash_alg=sha256");
+  kernel_cmdline.push_back(concat("androidboot.vbmeta.size=", CalculateVbmetaSize(config)));
+  kernel_cmdline.push_back(concat("androidboot.vbmeta.digest=", CalculateVbmetaDigest(config)));
 
   AppendVector(&kernel_cmdline, config.extra_kernel_cmdline());
 
