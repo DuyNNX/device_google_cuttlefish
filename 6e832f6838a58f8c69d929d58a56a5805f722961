@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d74afcf8_c6a2b9e9",
+        "filename": "host/frontend/gcastv2/signaling_server/server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-04-27T23:18:52Z",
+      "side": 1,
+      "message": "weird reformatting?",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 81
+      },
+      "revId": "6e832f6838a58f8c69d929d58a56a5805f722961",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
