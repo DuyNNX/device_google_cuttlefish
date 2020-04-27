@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6a32543_e1336f0d",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-04-27T23:11:38Z",
+      "side": 1,
+      "message": "On Q the product interface wasn\u0027t stable, so I assume this is correct?",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 41
+      },
+      "revId": "7099dfcd868467dd7054c7a3d2869a9ae4d9dfe1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
