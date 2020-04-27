@@ -46,6 +46,30 @@
       "revId": "2341e6314ea11229f8966eb84c0e92a2dca66109",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e41546f2_11533400",
+        "filename": "shared/sepolicy/vendor/hal_bootctl_default.te",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-04-27T03:47:23Z",
+      "side": 1,
+      "message": "Actually, this looks like it\u0027s required, there some weirdness going in in the reference implementation to \"detect\" the boot slot count:\n\nhttps://android.googlesource.com/platform/hardware/interfaces/+/refs/heads/master/boot/1.1/default/boot_control/libboot_control.cpp#131",
+      "parentUuid": "708df0eb_131532e6",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 61
+      },
+      "revId": "2341e6314ea11229f8966eb84c0e92a2dca66109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
