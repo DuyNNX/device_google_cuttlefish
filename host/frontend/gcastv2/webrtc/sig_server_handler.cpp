@@ -162,6 +162,7 @@ SigServerHandler::SigServerHandler(const std::string &device_id,
     Json::Value device_info;
     Json::Value displays(Json::ValueType::arrayValue);
     Json::Value main_display;
+    main_display["stream_id"] = "display_0";
     main_display["x_res"] = config->x_res();
     main_display["y_res"] = config->y_res();
     main_display["dpi"] = config->dpi();
