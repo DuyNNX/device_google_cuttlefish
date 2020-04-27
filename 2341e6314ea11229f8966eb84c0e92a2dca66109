@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "093ece08_c9d57f6d",
+        "filename": "shared/sepolicy/vendor/hal_bootctl_default.te",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-04-27T03:35:41Z",
+      "side": 1,
+      "message": "why is this needed? If you\u0027re just adding the ab partitions, I don\u0027t see why there\u0027s a need to allow the boot control hal to get the attributes of blk files?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 61
+      },
+      "revId": "2341e6314ea11229f8966eb84c0e92a2dca66109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
