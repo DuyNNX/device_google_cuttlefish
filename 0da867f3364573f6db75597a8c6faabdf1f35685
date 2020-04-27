@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002690269",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1296684?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "9759523d_928082e9",
+          "description": "Change to \"host/commands/assemble_cvd/flags.cc\"",
+          "replacements": [
+            {
+              "path": "host/commands/assemble_cvd/flags.cc",
+              "range": {
+                "startLine": 409,
+                "startChar": 24,
+                "endLine": 409,
+                "endChar": 33
+              },
+              "replacement": "overridden"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "252fb3cf_9d9a67d4",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-27T21:20:29Z",
+      "side": 1,
+      "message": "Common typo found: \"overriden\" -- should it be \"overridden\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 409,
+        "startChar": 24,
+        "endLine": 409,
+        "endChar": 33
+      },
+      "revId": "0da867f3364573f6db75597a8c6faabdf1f35685",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002690269",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1296684?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "3d6278ce_9af6c526",
+          "description": "Change to \"host/frontend/gcastv2/webrtc/sig_server_handler.cpp\"",
+          "replacements": [
+            {
+              "path": "host/frontend/gcastv2/webrtc/sig_server_handler.cpp",
+              "range": {
+                "startLine": 225,
+                "startChar": 62,
+                "endLine": 225,
+                "endChar": 69
+              },
+              "replacement": "because"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "475dbc17_140fbb3d",
+        "filename": "host/frontend/gcastv2/webrtc/sig_server_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-27T21:20:29Z",
+      "side": 1,
+      "message": "Common typo found: \"becasue\" -- should it be \"because\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 225,
+        "startChar": 62,
+        "endLine": 225,
+        "endChar": 69
+      },
+      "revId": "0da867f3364573f6db75597a8c6faabdf1f35685",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002690269",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1296684?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "80b464e2_6af58951",
+          "description": "Change to \"host/libs/config/cuttlefish_config.h\"",
+          "replacements": [
+            {
+              "path": "host/libs/config/cuttlefish_config.h",
+              "range": {
+                "startLine": 307,
+                "startChar": 39,
+                "endLine": 307,
+                "endChar": 45
+              },
+              "replacement": "attempt"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "dd56f523_8bf4e28d",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-27T21:20:29Z",
+      "side": 1,
+      "message": "Common typo found: \"attemp\" -- should it be \"attempt\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 307,
+        "startChar": 39,
+        "endLine": 307,
+        "endChar": 45
+      },
+      "revId": "0da867f3364573f6db75597a8c6faabdf1f35685",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
