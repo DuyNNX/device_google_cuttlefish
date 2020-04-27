@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e0e65fb_24928250",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-04-27T23:12:56Z",
+      "side": 1,
+      "message": "This matches crosshatch, but is it what we want for gsi and Q/R CF build mixing? On Q the product partition interface was not stable, so maybe this should be \"product system system_ext\" instead?",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 44
+      },
+      "revId": "7c8e44d144d9854cff4720685337ac93e45b72f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
