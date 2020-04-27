@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "074a370a_311727c7",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1080813
+      },
+      "writtenOn": "2020-04-27T13:41:32Z",
+      "side": 1,
+      "message": "Just checked that the max size of /vbmeta seems not in the public headers.\n\nhttps://android.googlesource.com/platform/external/avb/+/refs/heads/master/libavb/avb_slot_verify.c#43",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 44
+      },
+      "revId": "c064054ceab9be8380dd0a73be1339bf72239ba8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
