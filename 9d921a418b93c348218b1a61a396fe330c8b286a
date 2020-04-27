@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53d5cad7_b778151a",
+        "filename": "guest/hals/ril/reference-ril/reference-ril.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1668905
+      },
+      "writtenOn": "2020-04-27T08:53:43Z",
+      "side": 1,
+      "message": "\u003e Common typo found: \"varients\" -- should it be \"variants\"?\n\u003e Note: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.\n\nPlease fix.",
+      "parentUuid": "895ab443_2889ff56",
+      "range": {
+        "startLine": 74,
+        "startChar": 8,
+        "endLine": 74,
+        "endChar": 16
+      },
+      "revId": "9d921a418b93c348218b1a61a396fe330c8b286a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
