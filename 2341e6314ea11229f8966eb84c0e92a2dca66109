@@ -22,6 +22,30 @@
       "revId": "2341e6314ea11229f8966eb84c0e92a2dca66109",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "708df0eb_131532e6",
+        "filename": "shared/sepolicy/vendor/hal_bootctl_default.te",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-04-27T03:44:43Z",
+      "side": 1,
+      "message": "Good question. I just noticed the CL generated a new avc: and fixed it. But I should probably get to the bottom of this, so we can bug_map or dontaudit it instead.",
+      "parentUuid": "093ece08_c9d57f6d",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 61
+      },
+      "revId": "2341e6314ea11229f8966eb84c0e92a2dca66109",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
