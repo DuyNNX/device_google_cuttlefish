@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "112b4807_2c12fadc",
+        "filename": "host/libs/config/kernel_args.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-28T04:02:09Z",
+      "side": 1,
+      "message": "Please log vbmeta_fd-\u003eStrError() as well.",
+      "range": {
+        "startLine": 48,
+        "startChar": 15,
+        "endLine": 48,
+        "endChar": 52
+      },
+      "revId": "847c2990dbbc9601eb00b0e034f8f258c4d20fa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c14594f0_9fd84267",
+        "filename": "host/libs/config/kernel_args.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-28T04:02:09Z",
+      "side": 1,
+      "message": "Please log vbmeta_system_fd-\u003eStrError() as well.",
+      "range": {
+        "startLine": 56,
+        "startChar": 14,
+        "endLine": 57,
+        "endChar": 13
+      },
+      "revId": "847c2990dbbc9601eb00b0e034f8f258c4d20fa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "054f7025_bde1cefb",
+        "filename": "host/libs/config/kernel_args.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-28T04:02:09Z",
+      "side": 1,
+      "message": "The unique_ptr isn\u0027t necessary here, this can just be\n\nAvbVBMetaImageHeader vbmeta_header_swapped;\n\nthen \u0026vbmeta_header_swapped instead of vbmeta_header_swapped.get() below.",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 72
+      },
+      "revId": "847c2990dbbc9601eb00b0e034f8f258c4d20fa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22d6adf9_7fa7c265",
+        "filename": "host/libs/config/kernel_args.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-28T04:02:09Z",
+      "side": 1,
+      "message": "Same comment as with vbmeta_header_swapped above.",
+      "range": {
+        "startLine": 77,
+        "startChar": 38,
+        "endLine": 77,
+        "endChar": 55
+      },
+      "revId": "847c2990dbbc9601eb00b0e034f8f258c4d20fa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "187537f7_0966b84f",
+        "filename": "host/libs/config/kernel_args.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-28T04:02:09Z",
+      "side": 1,
+      "message": "Please use .at(0) instead, that will abort if the access is out-of-bounds.",
+      "range": {
+        "startLine": 104,
+        "startChar": 70,
+        "endLine": 104,
+        "endChar": 73
+      },
+      "revId": "847c2990dbbc9601eb00b0e034f8f258c4d20fa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
