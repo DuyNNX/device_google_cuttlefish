@@ -22,6 +22,53 @@
       "revId": "7099dfcd868467dd7054c7a3d2869a9ae4d9dfe1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6fd657e_a99c6b8d",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1080813
+      },
+      "writtenOn": "2020-04-28T04:39:29Z",
+      "side": 1,
+      "message": "Yup, this looks good.\n\nActually GSI verification is done in a standalone manner (with avb_keys\u003d/path/to/avbkey in the fstab flag). So the BOARD_AVB_VBMETA_SYSTEM here doesn\u0027t quite matter for GSI mixed testing.\n\nI\u0027ve filed b/155137190 for future discussions.",
+      "parentUuid": "c6a32543_e1336f0d",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 41
+      },
+      "revId": "7099dfcd868467dd7054c7a3d2869a9ae4d9dfe1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5788b120_fed3837b",
+        "filename": "shared/sepolicy/vendor/file_contexts",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1080813
+      },
+      "writtenOn": "2020-04-28T04:39:29Z",
+      "side": 1,
+      "message": "Not sure why verity_* and verity_system_* are needed, as it seems not on real devices?\nMaybe this is just cf-specific?",
+      "range": {
+        "startLine": 8,
+        "startChar": 48,
+        "endLine": 8,
+        "endChar": 59
+      },
+      "revId": "7099dfcd868467dd7054c7a3d2869a9ae4d9dfe1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
