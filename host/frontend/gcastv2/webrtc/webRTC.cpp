@@ -21,7 +21,7 @@
 
 #include "Utils.h"
 
-#include <webrtc/AdbWebSocketHandler.h>
+#include <webrtc/AdbHandler.h>
 #include <webrtc/DTLS.h>
 #include <webrtc/RTPSocketHandler.h>
 #include <webrtc/ServerState.h>
@@ -79,17 +79,6 @@ int main(int argc, char **argv) {
   auto sig_server_handler = std::make_shared<SigServerHandler>(
       device_id, sig_server_addr, sig_server_port, sig_server_path, security,
       state);
-
-  // if (!FLAGS_adb.empty()) {
-  //   httpd->addWebSocketHandlerFactory("/control_adb", [runLoop] {
-  //     auto handler = std::make_shared<AdbWebSocketHandler>(runLoop,
-  //     FLAGS_adb);
-
-  //     handler->run();
-
-  //     return std::make_pair(0 /* OK */, handler);
-  //   });
-  // }
 
   runLoop->run();
 
