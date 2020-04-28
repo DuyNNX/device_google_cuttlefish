@@ -1,0 +1,312 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002704520",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295339?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "ee3ecf65_6ee55dad",
+          "description": "Change to \"guest/hals/ril/reference-ril/reference-ril.c\"",
+          "replacements": [
+            {
+              "path": "guest/hals/ril/reference-ril/reference-ril.c",
+              "range": {
+                "startLine": 79,
+                "startChar": 8,
+                "endLine": 79,
+                "endChar": 16
+              },
+              "replacement": "variants"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "d223ae8c_cdee53fe",
+        "filename": "guest/hals/ril/reference-ril/reference-ril.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-28T12:56:42Z",
+      "side": 1,
+      "message": "Common typo found: \"varients\" -- should it be \"variants\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 79,
+        "startChar": 8,
+        "endLine": 79,
+        "endChar": 16
+      },
+      "revId": "32116a3d7d644e1f9be92e65385b8f2b8cd15cfb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002704520",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295339?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "ff86a86d_9044cc9d",
+          "description": "Change to \"guest/hals/ril/reference-ril/reference-ril.c\"",
+          "replacements": [
+            {
+              "path": "guest/hals/ril/reference-ril/reference-ril.c",
+              "range": {
+                "startLine": 4912,
+                "startChar": 58,
+                "endLine": 4912,
+                "endChar": 68
+              },
+              "replacement": "retrieving"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "8f0d50f5_13b38d2c",
+        "filename": "guest/hals/ril/reference-ril/reference-ril.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4912,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-28T12:56:42Z",
+      "side": 1,
+      "message": "Common typo found: \"retreiving\" -- should it be \"retrieving\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 4912,
+        "startChar": 58,
+        "endLine": 4912,
+        "endChar": 68
+      },
+      "revId": "32116a3d7d644e1f9be92e65385b8f2b8cd15cfb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002704520",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295339?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "92e588f1_e94bb5ae",
+          "description": "Change to \"guest/hals/ril/reference-ril/reference-ril.c\"",
+          "replacements": [
+            {
+              "path": "guest/hals/ril/reference-ril/reference-ril.c",
+              "range": {
+                "startLine": 4913,
+                "startChar": 10,
+                "endLine": 4913,
+                "endChar": 18
+              },
+              "replacement": "succeeded"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "50560895_0e0ad2a5",
+        "filename": "guest/hals/ril/reference-ril/reference-ril.c",
+        "patchSetId": 1
+      },
+      "lineNbr": 4913,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-28T12:56:42Z",
+      "side": 1,
+      "message": "Common typo found: \"suceeded\" -- should it be \"succeeded\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 4913,
+        "startChar": 10,
+        "endLine": 4913,
+        "endChar": 18
+      },
+      "revId": "32116a3d7d644e1f9be92e65385b8f2b8cd15cfb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002704520",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295339?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "1fb01689_54070f65",
+          "description": "Change to \"host/commands/modem_simulator/network_service.h\"",
+          "replacements": [
+            {
+              "path": "host/commands/modem_simulator/network_service.h",
+              "range": {
+                "startLine": 164,
+                "startChar": 65,
+                "endLine": 164,
+                "endChar": 74
+              },
+              "replacement": "multiplied"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "0883b7e2_bd0f02c2",
+        "filename": "host/commands/modem_simulator/network_service.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-28T12:56:42Z",
+      "side": 1,
+      "message": "Common typo found: \"multipled\" -- should it be \"multiplied\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 164,
+        "startChar": 65,
+        "endLine": 164,
+        "endChar": 74
+      },
+      "revId": "32116a3d7d644e1f9be92e65385b8f2b8cd15cfb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002704520",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295339?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "957bf498_61657191",
+          "description": "Change to \"host/commands/modem_simulator/network_service.h\"",
+          "replacements": [
+            {
+              "path": "host/commands/modem_simulator/network_service.h",
+              "range": {
+                "startLine": 167,
+                "startChar": 67,
+                "endLine": 167,
+                "endChar": 76
+              },
+              "replacement": "multiplied"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "bb578a52_6ce5974c",
+        "filename": "host/commands/modem_simulator/network_service.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-28T12:56:42Z",
+      "side": 1,
+      "message": "Common typo found: \"multipled\" -- should it be \"multiplied\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 167,
+        "startChar": 67,
+        "endLine": 167,
+        "endChar": 76
+      },
+      "revId": "32116a3d7d644e1f9be92e65385b8f2b8cd15cfb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002704520",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295339?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "aa62cec3_6cbc81ec",
+          "description": "Change to \"host/commands/modem_simulator/network_service.h\"",
+          "replacements": [
+            {
+              "path": "host/commands/modem_simulator/network_service.h",
+              "range": {
+                "startLine": 173,
+                "startChar": 66,
+                "endLine": 173,
+                "endChar": 75
+              },
+              "replacement": "multiplied"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "8d256a0c_1b958e3c",
+        "filename": "host/commands/modem_simulator/network_service.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-28T12:56:42Z",
+      "side": 1,
+      "message": "Common typo found: \"multipled\" -- should it be \"multiplied\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 173,
+        "startChar": 66,
+        "endLine": 173,
+        "endChar": 75
+      },
+      "revId": "32116a3d7d644e1f9be92e65385b8f2b8cd15cfb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002704520",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1295339?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "dcf32fd1_79673db1",
+          "description": "Change to \"host/commands/modem_simulator/network_service.h\"",
+          "replacements": [
+            {
+              "path": "host/commands/modem_simulator/network_service.h",
+              "range": {
+                "startLine": 176,
+                "startChar": 68,
+                "endLine": 176,
+                "endChar": 77
+              },
+              "replacement": "multiplied"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "13dbcd9e_1b693db3",
+        "filename": "host/commands/modem_simulator/network_service.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-04-28T12:56:42Z",
+      "side": 1,
+      "message": "Common typo found: \"multipled\" -- should it be \"multiplied\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 176,
+        "startChar": 68,
+        "endLine": 176,
+        "endChar": 77
+      },
+      "revId": "32116a3d7d644e1f9be92e65385b8f2b8cd15cfb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
