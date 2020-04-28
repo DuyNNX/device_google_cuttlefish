@@ -22,6 +22,30 @@
       "revId": "6e832f6838a58f8c69d929d58a56a5805f722961",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf6a564c_adcacfaa",
+        "filename": "host/frontend/gcastv2/signaling_server/server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-28T00:27:12Z",
+      "side": 1,
+      "message": "yeah, clang-format didn\u0027t like pretty comments",
+      "parentUuid": "d74afcf8_c6a2b9e9",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 81
+      },
+      "revId": "6e832f6838a58f8c69d929d58a56a5805f722961",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
