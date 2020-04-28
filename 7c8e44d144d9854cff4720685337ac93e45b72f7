@@ -22,6 +22,30 @@
       "revId": "7c8e44d144d9854cff4720685337ac93e45b72f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4cb51d3_ef8b040b",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1080813
+      },
+      "writtenOn": "2020-04-28T03:25:50Z",
+      "side": 1,
+      "message": "Yup, having BOARD_AVB_VBMETA_SYSTEM :\u003d product system system_ext is better.\n\nBut it won\u0027t affect current mix testing because (fastboot flash --disable-verification) is used.\n\nI\u0027ve filed b/155137190 for follow-ups.\n\nThanks for the catch!",
+      "parentUuid": "5e0e65fb_24928250",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 44
+      },
+      "revId": "7c8e44d144d9854cff4720685337ac93e45b72f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
