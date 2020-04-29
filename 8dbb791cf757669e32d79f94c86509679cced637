@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ff29843_d426b2c3",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-29T19:25:37Z",
+      "side": 1,
+      "message": "Would it be viable to start the signaling server from launch_cvd instead of attaching it to the first instance?",
+      "range": {
+        "startLine": 507,
+        "startChar": 4,
+        "endLine": 515,
+        "endChar": 30
+      },
+      "revId": "8dbb791cf757669e32d79f94c86509679cced637",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
