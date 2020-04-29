@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04e7157a_a42f2dc4",
+        "filename": "host/frontend/gcastv2/signaling_server/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-29T20:31:48Z",
+      "side": 1,
+      "message": "What\u0027s this used for?",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 28
+      },
+      "revId": "9371e61850736dea2ca1d593644f3e10dc5a5ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "181071b5_4f2bc96e",
+        "filename": "host/frontend/gcastv2/signaling_server/Readme.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-29T20:31:48Z",
+      "side": 1,
+      "message": "The design also mentions `/manage`, is that coming later?",
+      "range": {
+        "startLine": 11,
+        "startChar": 33,
+        "endLine": 11,
+        "endChar": 36
+      },
+      "revId": "9371e61850736dea2ca1d593644f3e10dc5a5ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4b32f16_180157d1",
+        "filename": "host/frontend/gcastv2/signaling_server/device_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-29T20:31:48Z",
+      "side": 1,
+      "message": "Should these be size-limited?",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 63
+      },
+      "revId": "9371e61850736dea2ca1d593644f3e10dc5a5ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a35fe4da_5773e5b9",
+        "filename": "host/frontend/gcastv2/signaling_server/device_registry.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-29T20:31:48Z",
+      "side": 1,
+      "message": "Can this return early?\n\nstd::map::operator[] will actually create the elements in the map, so an attacker could try to request info for a ton of garbage device names to fill up the map and consume a lot of memory.",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 76
+      },
+      "revId": "9371e61850736dea2ca1d593644f3e10dc5a5ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "782188a3_f4e32ce4",
+        "filename": "host/frontend/gcastv2/signaling_server/server.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-29T20:31:48Z",
+      "side": 1,
+      "message": "Do these need to be shared_ptrs? They\u0027re created inside main and live for the lifetime of the program. Can they just be regular variables here, and raw pointers everywhere else?",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 65
+      },
+      "revId": "9371e61850736dea2ca1d593644f3e10dc5a5ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57758e37_25851f3a",
+        "filename": "host/frontend/gcastv2/signaling_server/server.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-29T20:31:48Z",
+      "side": 1,
+      "message": "To confirm, the web server implementation will hold a copy of this shared_ptr as long as the socket is open? Everywhere else in this implementation looks like it is using weak_ptrs.",
+      "range": {
+        "startLine": 101,
+        "startChar": 33,
+        "endLine": 101,
+        "endChar": 49
+      },
+      "revId": "9371e61850736dea2ca1d593644f3e10dc5a5ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9151898d_0b76e426",
+        "filename": "host/frontend/gcastv2/signaling_server/server.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-29T20:31:48Z",
+      "side": 1,
+      "message": "nit: A bit confusing that httpd-\u003erun(); looks like it returns immediately, but run_loop-\u003erun() looks like it will run until some catastrophic error.",
+      "range": {
+        "startLine": 111,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 18
+      },
+      "revId": "9371e61850736dea2ca1d593644f3e10dc5a5ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c3edb22_9ee68345",
+        "filename": "host/frontend/gcastv2/signaling_server/server_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-29T20:31:48Z",
+      "side": 1,
+      "message": "nit: const std::vector\u003cstd::string\u003e\u0026",
+      "range": {
+        "startLine": 26,
+        "startChar": 15,
+        "endLine": 26,
+        "endChar": 39
+      },
+      "revId": "9371e61850736dea2ca1d593644f3e10dc5a5ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f45987cc_caea0c9f",
+        "filename": "host/frontend/gcastv2/signaling_server/signal_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-29T20:31:48Z",
+      "side": 1,
+      "message": "There is a similar check here:\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/frontend/gcastv2/https/WebSocketHandler.cpp;l\u003d80;drc\u003d3c52296e527e6883e1300eb2ccd205bff8b20f76\n\nCan this get a common method or at least a static constant for the mask? Maybe with a reference to the relevant part of the specification:\nhttps://tools.ietf.org/html/rfc6455#section-5.2\n\nI assume this is referring to the most significant bit of the opcode.",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 28
+      },
+      "revId": "9371e61850736dea2ca1d593644f3e10dc5a5ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
