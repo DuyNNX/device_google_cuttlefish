@@ -22,6 +22,30 @@
       "revId": "8dbb791cf757669e32d79f94c86509679cced637",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a20ce97_089c8a1d",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-29T21:49:17Z",
+      "side": 1,
+      "message": "How would it be stopped then?",
+      "parentUuid": "2ff29843_d426b2c3",
+      "range": {
+        "startLine": 507,
+        "startChar": 4,
+        "endLine": 515,
+        "endChar": 30
+      },
+      "revId": "8dbb791cf757669e32d79f94c86509679cced637",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
