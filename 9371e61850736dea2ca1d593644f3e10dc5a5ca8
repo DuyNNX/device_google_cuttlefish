@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f4ff622e_fc40e4a9",
+        "filename": "host/frontend/gcastv2/signaling_server/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-29T23:23:26Z",
+      "side": 1,
+      "message": "no idea, it was on the original server. Deleting it seems to have no effect so it\u0027s gone now.",
+      "parentUuid": "04e7157a_a42f2dc4",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 28
+      },
+      "revId": "9371e61850736dea2ca1d593644f3e10dc5a5ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "181071b5_4f2bc96e",
         "filename": "host/frontend/gcastv2/signaling_server/Readme.md",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "9371e61850736dea2ca1d593644f3e10dc5a5ca8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c21eec4c_ac446782",
+        "filename": "host/frontend/gcastv2/signaling_server/Readme.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-29T23:23:26Z",
+      "side": 1,
+      "message": "/manage is application specific and I don\u0027t yet have a use case for that endpoint in this server. If the need arises I\u0027ll definitely add it.",
+      "parentUuid": "181071b5_4f2bc96e",
+      "range": {
+        "startLine": 11,
+        "startChar": 33,
+        "endLine": 11,
+        "endChar": 36
+      },
+      "revId": "9371e61850736dea2ca1d593644f3e10dc5a5ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a32b65a1_adb3c2ba",
+        "filename": "host/frontend/gcastv2/signaling_server/device_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-29T23:23:26Z",
+      "side": 1,
+      "message": "I don\u0027t think so.\nThis server is for development only, no production application should use it AS-IS, so whoever tries to register with this server is \u0027trusted\u0027 to provide sensibly sized id and description.",
+      "parentUuid": "b4b32f16_180157d1",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 63
+      },
+      "revId": "9371e61850736dea2ca1d593644f3e10dc5a5ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a35fe4da_5773e5b9",
         "filename": "host/frontend/gcastv2/signaling_server/device_registry.cpp",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "9371e61850736dea2ca1d593644f3e10dc5a5ca8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1777799b_995c104a",
+        "filename": "host/frontend/gcastv2/signaling_server/device_registry.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-29T23:23:26Z",
+      "side": 1,
+      "message": "This should return early indeed, but we don\u0027t need to worry about attackers here (see previous comment)",
+      "parentUuid": "a35fe4da_5773e5b9",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 76
+      },
+      "revId": "9371e61850736dea2ca1d593644f3e10dc5a5ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "25e0f711_b1314d27",
+        "filename": "host/frontend/gcastv2/signaling_server/server.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-29T23:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "782188a3_f4e32ce4",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 65
+      },
+      "revId": "9371e61850736dea2ca1d593644f3e10dc5a5ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "57758e37_25851f3a",
         "filename": "host/frontend/gcastv2/signaling_server/server.cpp",
         "patchSetId": 3
@@ -137,6 +257,30 @@
       "revId": "9371e61850736dea2ca1d593644f3e10dc5a5ca8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6eec13e_a6d20d86",
+        "filename": "host/frontend/gcastv2/signaling_server/server.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-29T23:23:26Z",
+      "side": 1,
+      "message": "yes\nThe server keeps the shared ptr for as long as the socket is open, when closed the object should be destroyed, which is why everywhere else uses weak_ptr.",
+      "parentUuid": "57758e37_25851f3a",
+      "range": {
+        "startLine": 101,
+        "startChar": 33,
+        "endLine": 101,
+        "endChar": 49
+      },
+      "revId": "9371e61850736dea2ca1d593644f3e10dc5a5ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "d3fc12e2_e8b106ee",
+        "filename": "host/frontend/gcastv2/signaling_server/server.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-29T23:23:26Z",
+      "side": 1,
+      "message": "Agreed, but that\u0027s how the http server and run loop are implemented. I intend to replace that http server with the one provided in libwebsockets in the near future, so hopefully it will not be as confusing.",
+      "parentUuid": "9151898d_0b76e426",
+      "range": {
+        "startLine": 111,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 18
+      },
+      "revId": "9371e61850736dea2ca1d593644f3e10dc5a5ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c3edb22_9ee68345",
         "filename": "host/frontend/gcastv2/signaling_server/server_config.h",
         "patchSetId": 3
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "71d609e4_4332a53f",
+        "filename": "host/frontend/gcastv2/signaling_server/server_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-29T23:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c3edb22_9ee68345",
+      "range": {
+        "startLine": 26,
+        "startChar": 15,
+        "endLine": 26,
+        "endChar": 39
+      },
+      "revId": "9371e61850736dea2ca1d593644f3e10dc5a5ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f45987cc_caea0c9f",
         "filename": "host/frontend/gcastv2/signaling_server/signal_handler.cpp",
         "patchSetId": 3
@@ -206,6 +398,30 @@
       "revId": "9371e61850736dea2ca1d593644f3e10dc5a5ca8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fb4ecce_6be1da06",
+        "filename": "host/frontend/gcastv2/signaling_server/signal_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-04-29T23:23:26Z",
+      "side": 1,
+      "message": "That code is actually wrong. It\u0027s testing for control frames instead of binary frames.\nFixed it.",
+      "parentUuid": "f45987cc_caea0c9f",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 28
+      },
+      "revId": "9371e61850736dea2ca1d593644f3e10dc5a5ca8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
