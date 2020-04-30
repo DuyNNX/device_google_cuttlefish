@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f26e28d_b6813ec4",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-30T21:49:23Z",
+      "side": 1,
+      "message": "Can this log errno here if it fails?",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 57
+      },
+      "revId": "a9e449d42387067fb157b0746daa32277bdf30be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15ce16ee_1cce5dfc",
+        "filename": "host/commands/assemble_cvd/boot_config.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-04-30T21:49:23Z",
+      "side": 1,
+      "message": "Can this check first if file_out.good() is true? If there was an I/O error in WriteEnvironment, then InitBootloaderEnvPartition should also fail.\n\nhttps://en.cppreference.com/w/cpp/io/basic_ios/good",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 26
+      },
+      "revId": "a9e449d42387067fb157b0746daa32277bdf30be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
