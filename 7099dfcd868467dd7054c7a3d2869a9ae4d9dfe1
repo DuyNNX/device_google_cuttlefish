@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "9dc444fe_14464984",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1080813
+      },
+      "writtenOn": "2020-04-30T08:38:10Z",
+      "side": 1,
+      "message": "Just to be clear, the mixed is probably for CF-R-system over CF-Q-vendor.\nSo yes, product interface isn\u0027t stable in Q.\n\nFor the CF mixing, probably just use system.img/system-ext.img/product.img and vbmeta_system.img from R (while keeps others in Q: vendor.img, boot.img, vbmeta.img, etc).\n\nSo adding \u0027product\u0027 in vbmeta_system.img LGTM, as it shouldn\u0027t be in Q-vbmeta.img.",
+      "parentUuid": "b6fd657e_a99c6b8d",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 41
+      },
+      "revId": "7099dfcd868467dd7054c7a3d2869a9ae4d9dfe1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5788b120_fed3837b",
         "filename": "shared/sepolicy/vendor/file_contexts",
         "patchSetId": 3
@@ -69,6 +93,30 @@
       "revId": "7099dfcd868467dd7054c7a3d2869a9ae4d9dfe1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "091c6890_1b6901f6",
+        "filename": "shared/sepolicy/vendor/file_contexts",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1080813
+      },
+      "writtenOn": "2020-04-30T08:38:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5788b120_fed3837b",
+      "range": {
+        "startLine": 8,
+        "startChar": 48,
+        "endLine": 8,
+        "endChar": 59
+      },
+      "revId": "7099dfcd868467dd7054c7a3d2869a9ae4d9dfe1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
