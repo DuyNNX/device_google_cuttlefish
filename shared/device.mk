@@ -101,6 +101,7 @@ PRODUCT_PACKAGES += \
     tombstone_producer \
     suspend_blocker \
     vtpm_manager \
+    secure_env \
 
 #
 # Packages for AOSP-available stuff we use from the framework
