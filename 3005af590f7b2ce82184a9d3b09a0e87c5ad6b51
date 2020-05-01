@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f5bd7f68_d7eb26c6",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-05-01T16:33:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77f6acea_b351d0a6",
+      "range": {
+        "startLine": 99,
+        "startChar": 55,
+        "endLine": 100,
+        "endChar": 66
+      },
+      "revId": "3005af590f7b2ce82184a9d3b09a0e87c5ad6b51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7bbf8e4_d396aaa1",
         "filename": "host/commands/assemble_cvd/flags.cc",
         "patchSetId": 3
@@ -117,6 +141,30 @@
       "revId": "3005af590f7b2ce82184a9d3b09a0e87c5ad6b51",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61a15e94_1eb366f7",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 966,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-05-01T16:33:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a780da0_0e93b034",
+      "range": {
+        "startLine": 963,
+        "startChar": 2,
+        "endLine": 966,
+        "endChar": 3
+      },
+      "revId": "3005af590f7b2ce82184a9d3b09a0e87c5ad6b51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
