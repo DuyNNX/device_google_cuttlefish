@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "416bf319_64472d89",
+        "filename": "host/commands/assemble_cvd/boot_config.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1003247
+      },
+      "writtenOn": "2020-05-02T16:41:54Z",
+      "side": 1,
+      "message": "I think this is wrong, not sure yet what it should be though.",
+      "range": {
+        "startLine": 64,
+        "startChar": 24,
+        "endLine": 64,
+        "endChar": 48
+      },
+      "revId": "d512a6851706c6291b2c0aa57adb4e645fe2c4d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
