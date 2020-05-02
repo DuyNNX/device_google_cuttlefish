@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24616e2b_6cd8d5ea",
+        "filename": "host/frontend/gcastv2/signaling_server/device_handler.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-05-02T00:31:13Z",
+      "side": 1,
+      "message": "Is there any danger from reusing client ids if new devices drop and register over a longer period of time?",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 25
+      },
+      "revId": "9922bc94d505d2145bff88d15e77ad0947643cda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6d2249f_e97ab8df",
+        "filename": "host/frontend/gcastv2/signaling_server/device_handler.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-05-02T00:31:13Z",
+      "side": 1,
+      "message": "RegisterDevice can fail, should this function exit early in that case?",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 58
+      },
+      "revId": "9922bc94d505d2145bff88d15e77ad0947643cda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
