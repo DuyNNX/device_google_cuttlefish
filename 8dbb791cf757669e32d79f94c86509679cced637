@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "dc0677b5_45840abc",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-05-02T01:15:21Z",
+      "side": 1,
+      "message": "nit: first",
+      "range": {
+        "startLine": 158,
+        "startChar": 50,
+        "endLine": 158,
+        "endChar": 54
+      },
+      "revId": "8dbb791cf757669e32d79f94c86509679cced637",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cd03e63_6c8a4d53",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-05-02T01:15:21Z",
+      "side": 1,
+      "message": "nit: appearance",
+      "range": {
+        "startLine": 180,
+        "startChar": 5,
+        "endLine": 180,
+        "endChar": 16
+      },
+      "revId": "8dbb791cf757669e32d79f94c86509679cced637",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2ff29843_d426b2c3",
         "filename": "host/commands/assemble_cvd/flags.cc",
         "patchSetId": 4
@@ -42,6 +88,53 @@
         "startChar": 4,
         "endLine": 515,
         "endChar": 30
+      },
+      "revId": "8dbb791cf757669e32d79f94c86509679cced637",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0ccd91a_de082958",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-05-02T01:15:21Z",
+      "side": 1,
+      "message": "It could chdir into the first cuttlefish_runtime (to be picked up by stop_cvd fallbacks) and also exit if a device exit caused there to be no devices left. I could see the second part being brittle with a single repeatedly crashing or rebooting device, depending on whether a reboot triggers an exit message.",
+      "parentUuid": "1a20ce97_089c8a1d",
+      "range": {
+        "startLine": 507,
+        "startChar": 4,
+        "endLine": 515,
+        "endChar": 30
+      },
+      "revId": "8dbb791cf757669e32d79f94c86509679cced637",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79270f56_e5bde5ff",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-05-02T01:15:21Z",
+      "side": 1,
+      "message": "nit: webrtc",
+      "range": {
+        "startLine": 599,
+        "startChar": 65,
+        "endLine": 599,
+        "endChar": 70
       },
       "revId": "8dbb791cf757669e32d79f94c86509679cced637",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",

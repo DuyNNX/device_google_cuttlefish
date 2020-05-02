@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "06455fe0_795d7372",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-05-02T01:15:21Z",
+      "side": 1,
+      "message": "nit: webrtc",
+      "range": {
+        "startLine": 308,
+        "startChar": 50,
+        "endLine": 308,
+        "endChar": 55
+      },
+      "revId": "a7ce1bc4e2cf43542c3a6791b3cf71d248c5abbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85208a64_289831b3",
+        "filename": "host/frontend/gcastv2/webrtc/include/webrtc/ws_connection.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-05-02T01:15:21Z",
+      "side": 1,
+      "message": "Rather than 4 std::function callbacks, what do you think of a pure virtual class with these 4 callbacks as methods?",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 29
+      },
+      "revId": "a7ce1bc4e2cf43542c3a6791b3cf71d248c5abbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0c2c922_3ccc5147",
+        "filename": "host/frontend/gcastv2/webrtc/sig_server_handler.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-05-02T01:15:21Z",
+      "side": 1,
+      "message": "Rather than reassigning a global, can FigureOutPublicIpIfNeeded return the ip address to its caller? The caller should store the value in memory itself if this is expensive to calculate.",
+      "range": {
+        "startLine": 80,
+        "startChar": 10,
+        "endLine": 80,
+        "endChar": 39
+      },
+      "revId": "a7ce1bc4e2cf43542c3a6791b3cf71d248c5abbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82a05044_6d61a987",
+        "filename": "host/frontend/gcastv2/webrtc/sig_server_handler.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-05-02T01:15:21Z",
+      "side": 1,
+      "message": "Should these be constants, similar to the json constants in signaling_constants.h?",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 39
+      },
+      "revId": "a7ce1bc4e2cf43542c3a6791b3cf71d248c5abbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2314a341_3e35d561",
+        "filename": "host/frontend/gcastv2/webrtc/webRTC.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-05-02T01:15:21Z",
+      "side": 1,
+      "message": "nit: Please delete if this is incomplete in this CL.",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 6
+      },
+      "revId": "a7ce1bc4e2cf43542c3a6791b3cf71d248c5abbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30093af8_24751ac4",
+        "filename": "host/frontend/gcastv2/webrtc/ws_connection.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-05-02T01:15:21Z",
+      "side": 1,
+      "message": "Can these be instance state rather than globals?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 36
+      },
+      "revId": "a7ce1bc4e2cf43542c3a6791b3cf71d248c5abbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2254f362_6d8ca8b7",
+        "filename": "host/frontend/gcastv2/webrtc/ws_connection.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-05-02T01:15:21Z",
+      "side": 1,
+      "message": "Should it be dropped from weak_by_ptr_ at this point? If a weak_ptr can\u0027t resolve to a shared_ptr, it\u0027s not coming back.",
+      "range": {
+        "startLine": 156,
+        "startChar": 4,
+        "endLine": 158,
+        "endChar": 5
+      },
+      "revId": "a7ce1bc4e2cf43542c3a6791b3cf71d248c5abbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
