@@ -152,6 +152,30 @@
       "revId": "c6ed9e95ca0fd8be9054c1ba0c17449c228ff5d9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c055abd_a1168b77",
+        "filename": "guest/hals/keymaster/tss2.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-05-04T20:04:10Z",
+      "side": 1,
+      "message": "Personal preference in this case was to do error checking in the callee to make the function safe to call in all circumstances, but I could go either way on this.",
+      "parentUuid": "b0e4f76b_b53c25b8",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 3
+      },
+      "revId": "c6ed9e95ca0fd8be9054c1ba0c17449c228ff5d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
