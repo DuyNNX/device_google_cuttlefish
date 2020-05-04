@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5913bdf2_d4bbbdc6",
+        "filename": "host/frontend/gcastv2/signaling_server/device_handler.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-05-04T20:20:13Z",
+      "side": 1,
+      "message": "The clients_ list is per-device. If a device drops, the entire client list is lost. Existing clients will not be connected to other devices, but instead will receive error notifications and be disconnected.\n\nClients are never removed from the clients_ vector. If a client drops their connection they need to re-connect to the device and then will receive a new id, the old id is lost forever (This effectively puts a limit on the number of connections a long running device can accept, but that\u0027s big enough for this use case that we don\u0027t care)",
+      "parentUuid": "24616e2b_6cd8d5ea",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 25
+      },
+      "revId": "9922bc94d505d2145bff88d15e77ad0947643cda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6d2249f_e97ab8df",
         "filename": "host/frontend/gcastv2/signaling_server/device_handler.cpp",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "9922bc94d505d2145bff88d15e77ad0947643cda",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83673c1a_e971f816",
+        "filename": "host/frontend/gcastv2/signaling_server/device_handler.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-05-04T20:20:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6d2249f_e97ab8df",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 58
+      },
+      "revId": "9922bc94d505d2145bff88d15e77ad0947643cda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
