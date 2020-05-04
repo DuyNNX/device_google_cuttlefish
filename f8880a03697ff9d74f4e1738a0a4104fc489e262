@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9925b885_a2293a16",
+        "filename": "shared/device.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1061057
+      },
+      "writtenOn": "2020-05-04T03:14:09Z",
+      "side": 1,
+      "message": "Why is this removed?",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "f8880a03697ff9d74f4e1738a0a4104fc489e262",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
