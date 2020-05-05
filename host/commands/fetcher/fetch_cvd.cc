@@ -323,7 +323,7 @@ int main(int argc, char** argv) {
       if (FLAGS_download_img_zip) {
         std::vector<std::string> image_files =
             download_images(&build_api, system_build, target_dir,
-                            {"system.img", "product.img"});
+                            {"system.img", "product.img", "vbmeta_system.img"});
         if (image_files.empty()) {
           LOG(INFO) << "Could not find system image for " << system_build
                     << "in the img zip. Assuming a super image build, which will "
