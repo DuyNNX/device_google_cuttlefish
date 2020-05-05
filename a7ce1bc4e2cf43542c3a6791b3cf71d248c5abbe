@@ -284,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "93bb84c1_8667bb7f",
+        "filename": "host/frontend/gcastv2/webrtc/ws_connection.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-05-05T22:51:26Z",
+      "side": 1,
+      "message": "Not sure I see the problem with passing a raw pointer to the WsConnection, if the WsConnection is always intended to outlive the C API objects it manages. Passing it through sounds like exactly the intended use case for the  user pointers in the C API.",
+      "parentUuid": "d86bf0dc_8c945a7e",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 36
+      },
+      "revId": "a7ce1bc4e2cf43542c3a6791b3cf71d248c5abbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2254f362_6d8ca8b7",
         "filename": "host/frontend/gcastv2/webrtc/ws_connection.cpp",
         "patchSetId": 5
