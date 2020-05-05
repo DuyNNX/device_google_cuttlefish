@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a5f3739f_244826f0",
+        "filename": "host/frontend/gcastv2/https/Support.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-05-05T19:39:00Z",
+      "side": 1,
+      "message": "Would it be ok to switch to the curl implementation in a follow up Cl?\n\nI did consider using that one for this, but it was just easier to revive the original implementation that came with this server when webrtc was first added. The implementation in curl allocates its own memory with `malloc` and expects callers to free it with `free`, so it will probably need some wrapping to match this interface.",
+      "parentUuid": "0f8258b3_68882c3e",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 71
+      },
+      "revId": "30eabdd37283caba08bb4ce9ed561a87bd83cb5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "180a152a_9723287a",
         "filename": "host/frontend/gcastv2/webrtc/assets/js/cf_webrtc.js",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "30eabdd37283caba08bb4ce9ed561a87bd83cb5e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28b11438_5ebc3ca1",
+        "filename": "host/frontend/gcastv2/webrtc/assets/js/cf_webrtc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-05-05T19:39:00Z",
+      "side": 1,
+      "message": "That won\u0027t work either.\n\nThe problem is that atob() will return a string in utf8, if the resulting binary is not a valid utf8 string an exception will be thrown.",
+      "parentUuid": "180a152a_9723287a",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 37
+      },
+      "revId": "30eabdd37283caba08bb4ce9ed561a87bd83cb5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "92eacd92_a7c37fc5",
+        "filename": "host/frontend/gcastv2/webrtc/client_handler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-05-05T19:39:00Z",
+      "side": 1,
+      "message": "It\u0027s going in the generic forward-payload RPC. The typical adb message from the client looks like this:\n{\n\tmessage-type: \"forward\",\n\tpayload: {\n\t\t\ttype: \"adb-message\",\n\t\t\tpayload: \u003cbase64 string\u003e\n\t\t}\n}\n\nThis function only builds the object in the payload field (the thing that will be sent to the client), it\u0027s wrapped with the protocol the operator understands by sendToClient_.",
+      "parentUuid": "b48747a4_0d5e9500",
+      "range": {
+        "startLine": 82,
+        "startChar": 25,
+        "endLine": 85,
+        "endChar": 46
+      },
+      "revId": "30eabdd37283caba08bb4ce9ed561a87bd83cb5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bfb2f8c6_5c868faa",
         "filename": "host/frontend/gcastv2/webrtc/client_handler.cpp",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "30eabdd37283caba08bb4ce9ed561a87bd83cb5e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16ecab7d_5b46b111",
+        "filename": "host/frontend/gcastv2/webrtc/client_handler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-05-05T19:39:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfb2f8c6_5c868faa",
+      "range": {
+        "startLine": 159,
+        "startChar": 39,
+        "endLine": 159,
+        "endChar": 47
+      },
+      "revId": "30eabdd37283caba08bb4ce9ed561a87bd83cb5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
