@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7d544289_e769c14d",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-05-05T01:34:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc0677b5_45840abc",
+      "range": {
+        "startLine": 158,
+        "startChar": 50,
+        "endLine": 158,
+        "endChar": 54
+      },
+      "revId": "8dbb791cf757669e32d79f94c86509679cced637",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2cd03e63_6c8a4d53",
         "filename": "host/commands/assemble_cvd/flags.cc",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "8dbb791cf757669e32d79f94c86509679cced637",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a825cf1f_a1d32b9a",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-05-05T01:34:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cd03e63_6c8a4d53",
+      "range": {
+        "startLine": 180,
+        "startChar": 5,
+        "endLine": 180,
+        "endChar": 16
+      },
+      "revId": "8dbb791cf757669e32d79f94c86509679cced637",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -119,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "bf2fb92f_c333e319",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-05-05T01:34:45Z",
+      "side": 1,
+      "message": "stop_cvd fallbacks only run if the regular stopping procedure fails, right? So there is no guarantee that it will be stopped at all.\nLike you said, the second option is vulnerable to the first instance failing immediately after connection. Additionally, this would require adding such logic in the server itself, which I\u0027d prefer not to do:\nSimilarly to fetch_cvd, the signaling server binary can be pre-fetched and left running on an instance and subsequent cuttlefish launches could be given the right parameters to connect to it. Making it exit when it runs out of clients would break that use case.",
+      "parentUuid": "e0ccd91a_de082958",
+      "range": {
+        "startLine": 507,
+        "startChar": 4,
+        "endLine": 515,
+        "endChar": 30
+      },
+      "revId": "8dbb791cf757669e32d79f94c86509679cced637",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "79270f56_e5bde5ff",
         "filename": "host/commands/assemble_cvd/flags.cc",
         "patchSetId": 4
@@ -139,6 +211,30 @@
       "revId": "8dbb791cf757669e32d79f94c86509679cced637",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c31c041_8027b6b6",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-05-05T01:34:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79270f56_e5bde5ff",
+      "range": {
+        "startLine": 599,
+        "startChar": 65,
+        "endLine": 599,
+        "endChar": 70
+      },
+      "revId": "8dbb791cf757669e32d79f94c86509679cced637",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
