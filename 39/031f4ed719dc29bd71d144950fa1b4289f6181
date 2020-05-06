@@ -1,0 +1,10 @@
+Autosubmit+1: Cody Schuffelen <schuffelen@google.com>
+Lint+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Code-Review+1: Peter Collingbourne <pcc@google.com>
+Code-Review+2: Alistair Delva <adelva@google.com>
+Presubmit-Verified-1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Alistair Delva <adelva@google.com>
+Submitted-at: Wed, 06 May 2020 19:30:35 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/google/cuttlefish/+/1302951
+Project: device/google/cuttlefish
+Branch: refs/heads/master
