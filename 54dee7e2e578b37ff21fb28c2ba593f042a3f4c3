@@ -22,6 +22,30 @@
       "revId": "54dee7e2e578b37ff21fb28c2ba593f042a3f4c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "015c4af6_8bb0479a",
+        "filename": "host/commands/fetcher/fetch_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-05-06T03:02:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c657062a_1237aeaa",
+      "range": {
+        "startLine": 326,
+        "startChar": 58,
+        "endLine": 326,
+        "endChar": 77
+      },
+      "revId": "54dee7e2e578b37ff21fb28c2ba593f042a3f4c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
