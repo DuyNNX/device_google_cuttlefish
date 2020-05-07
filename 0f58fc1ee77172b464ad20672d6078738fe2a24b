@@ -22,6 +22,30 @@
       "revId": "0f58fc1ee77172b464ad20672d6078738fe2a24b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaf1f642_aaa771df",
+        "filename": "host/frontend/gcastv2/webrtc/ws_connection.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-05-07T19:21:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39c0dde9_09498dfc",
+      "range": {
+        "startLine": 195,
+        "startChar": 4,
+        "endLine": 195,
+        "endChar": 26
+      },
+      "revId": "0f58fc1ee77172b464ad20672d6078738fe2a24b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
