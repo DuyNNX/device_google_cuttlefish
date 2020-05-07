@@ -25,9 +25,15 @@ cc_binary {
         "remote_keymaster.cpp",
     ],
 
+    static_libs: [
+        "libgflags",
+    ],
+
     shared_libs: [
         "liblog",
         "libcutils",
+        "libcuttlefish_security",
+        "libcuttlefish_fs",
         "libdl",
         "libbase",
         "libutils",
