@@ -24,7 +24,7 @@
 namespace cvd {
 
 ManagedKeymasterMessage CreateKeymasterMessage(
-    keymaster_command command, size_t payload_size) {
+    AndroidKeymasterCommand command, size_t payload_size) {
   auto memory = new uint8_t[payload_size + sizeof(keymaster_message)];
   auto message = reinterpret_cast<keymaster_message*>(memory);
   message->cmd = command;
@@ -43,7 +43,7 @@ KeymasterChannel::KeymasterChannel(SharedFD channel) : channel_(channel) {
 }
 
 bool KeymasterChannel::SendMessage(
-    keymaster_command command, const keymaster::Serializable& message) {
+    AndroidKeymasterCommand command, const keymaster::Serializable& message) {
   LOG(DEBUG) << "Sending message with id: " << command;
   auto payload_size = message.SerializedSize();
   auto to_send = CreateKeymasterMessage(command, payload_size);
