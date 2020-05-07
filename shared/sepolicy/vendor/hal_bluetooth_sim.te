@@ -7,3 +7,5 @@ hal_server_domain(hal_bluetooth_sim, hal_bluetooth)
 init_daemon_domain(hal_bluetooth_sim)
 
 get_prop(hal_bluetooth_sim, hal_bluetooth_sim_prop)
+
+allow hal_bluetooth_sim bluetooth_data_file:dir {search read};
