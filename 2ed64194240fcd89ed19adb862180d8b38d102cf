@@ -22,6 +22,30 @@
       "revId": "2ed64194240fcd89ed19adb862180d8b38d102cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cff4129a_a27b7a85",
+        "filename": "shared/auto/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-05-07T17:22:32Z",
+      "side": 0,
+      "message": "Yes, we enable clearkey and winevine (internal builds) in shared/device.mk.",
+      "parentUuid": "5a1a6878_3faea20c",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 61
+      },
+      "revId": "2ed64194240fcd89ed19adb862180d8b38d102cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
