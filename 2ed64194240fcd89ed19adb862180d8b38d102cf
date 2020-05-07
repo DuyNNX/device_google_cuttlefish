@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a1a6878_3faea20c",
+        "filename": "shared/auto/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2020-05-07T17:15:20Z",
+      "side": 0,
+      "message": "Is this brought in by shared/device.mk?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 61
+      },
+      "revId": "2ed64194240fcd89ed19adb862180d8b38d102cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
