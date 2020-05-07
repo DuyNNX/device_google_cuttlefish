@@ -17,17 +17,33 @@
 
 #include <android-base/logging.h>
 #include <android/hardware/keymaster/4.0/IKeymasterDevice.h>
+#include <cutils/properties.h>
+#include <gflags/gflags.h>
 #include <hidl/HidlTransportSupport.h>
+
+#include "common/libs/fs/shared_fd.h"
+#include "common/libs/security/KeymasterChannel.h"
 #include <guest/hals/keymaster/remote/RemoteKeymaster.h>
 #include <guest/hals/keymaster/remote/RemoteKeymaster4Device.h>
 
+DEFINE_uint32(
+    port,
+    static_cast<uint32_t>(property_get_int64("ro.boot.keymaster_vsock", 0)),
+    "virtio socket port to send keymaster commands to");
+
 int main() {
     ::android::hardware::configureRpcThreadpool(1, true);
-    auto remoteKeymaster = new keymaster::RemoteKeymaster();
-    int err = remoteKeymaster->Initialize();
-    if (err != 0) {
-        LOG(FATAL) << "Could not initialize RemoteKeymaster (" << err << ")";
-        return -1;
+
+    auto vsockFd = cvd::SharedFD::VsockClient(2, FLAGS_port, SOCK_STREAM);
+    if (!vsockFd->IsOpen()) {
+        LOG(FATAL) << "Could not connect to keymaster server: "
+                  << vsockFd->GetErrno();
+    }
+    cvd::KeymasterChannel keymasterChannel(vsockFd);
+    auto remoteKeymaster = new keymaster::RemoteKeymaster(&keymasterChannel);
+
+    if (!remoteKeymaster->Initialize()) {
+      LOG(FATAL) << "Could not initialize keymaster";
     }
 
     auto keymaster = new ::keymaster::V4_0::RemoteKeymaster4Device(remoteKeymaster);
