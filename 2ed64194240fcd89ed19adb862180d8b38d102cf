@@ -22,6 +22,30 @@
       "revId": "2ed64194240fcd89ed19adb862180d8b38d102cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3dc5399_b4c53c9c",
+        "filename": "shared/auto/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-05-07T17:25:56Z",
+      "side": 1,
+      "message": "Thanks for checking. Touchscreen was incorrect, this is already added by car_core_hardware.xml, so I removed it again. The other two I copied over because they used to be in shared/device.mk, but I removed that because on phone, they come in from handheld_core_hardware.xml. To prevent any possible regression on auto and tv (though unlikely) I have brought them back in their respective locations.",
+      "parentUuid": "2ce8f95f_a4568dd3",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 0
+      },
+      "revId": "2ed64194240fcd89ed19adb862180d8b38d102cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
