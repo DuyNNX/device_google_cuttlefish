@@ -39,7 +39,7 @@ int main(int argc, char** argv) {
     auto vsockFd = cvd::SharedFD::VsockClient(2, FLAGS_port, SOCK_STREAM);
     if (!vsockFd->IsOpen()) {
         LOG(FATAL) << "Could not connect to keymaster server: "
-                  << vsockFd->StrError();
+                   << vsockFd->StrError();
     }
     cvd::KeymasterChannel keymasterChannel(vsockFd);
     auto remoteKeymaster = new keymaster::RemoteKeymaster(&keymasterChannel);
