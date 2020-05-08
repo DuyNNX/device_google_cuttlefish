@@ -30,7 +30,7 @@ RemoteKeymaster::~RemoteKeymaster() {
 
 void RemoteKeymaster::ForwardCommand(AndroidKeymasterCommand command, const Serializable& req,
                                      KeymasterResponse* rsp) {
-    if (!channel_->SendMessage(command, req)) {
+    if (!channel_->SendRequest(command, req)) {
         LOG(ERROR) << "Failed to send keymaster message: " << command;
         rsp->error = KM_ERROR_UNKNOWN_ERROR;
         return;

@@ -62,7 +62,7 @@ using ManagedKeymasterMessage =
  * `payload_size`.
  */
 ManagedKeymasterMessage CreateKeymasterMessage(
-    AndroidKeymasterCommand command, size_t payload_size);
+    AndroidKeymasterCommand command, bool is_response, size_t payload_size);
 
 /*
  * Interface for communication channels that synchronously communicate Keymaster
@@ -71,11 +71,16 @@ ManagedKeymasterMessage CreateKeymasterMessage(
 class KeymasterChannel {
 private:
   SharedFD channel_;
+private:
+  bool SendMessage(AndroidKeymasterCommand command, bool response,
+                  const keymaster::Serializable& message);
 public:
   KeymasterChannel(SharedFD channel);
 
-  bool SendMessage(AndroidKeymasterCommand command,
-                   const keymaster::Serializable& message);
+  bool SendRequest(AndroidKeymasterCommand command,
+                  const keymaster::Serializable& message);
+  bool SendResponse(AndroidKeymasterCommand command,
+                  const keymaster::Serializable& message);
   ManagedKeymasterMessage ReceiveMessage();
 };
 
