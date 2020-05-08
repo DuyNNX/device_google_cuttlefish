@@ -31,7 +31,9 @@ DEFINE_uint32(
     static_cast<uint32_t>(property_get_int64("ro.boot.vsock_keymaster_port", 0)),
     "virtio socket port to send keymaster commands to");
 
-int main() {
+int main(int argc, char** argv) {
+    ::android::base::InitLogging(argv, android::base::KernelLogger);
+    gflags::ParseCommandLineFlags(&argc, &argv, true);
     ::android::hardware::configureRpcThreadpool(1, true);
 
     auto vsockFd = cvd::SharedFD::VsockClient(2, FLAGS_port, SOCK_STREAM);
