@@ -1,0 +1,11 @@
+type hal_keymaster_remote, domain, netdomain;
+type hal_keymaster_remote_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(hal_keymaster_remote)
+
+allow hal_keymaster_remote self:global_capability_class_set { net_admin net_raw };
+allow hal_keymaster_remote self:{ socket vsock_socket } { create read write listen accept bind };
+
+# TODO: socket returned by accept() has unlabeled context on it. Give it a
+# specific label.
+allow hal_keymaster_remote unlabeled:{ socket vsock_socket } { getopt read write shutdown };
