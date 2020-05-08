@@ -27,7 +27,9 @@ constexpr size_t kOperationTableSize = 16;
 
 DEFINE_int32(keymaster_fd, -1, "A file descriptor for keymaster communication");
 
-int main() {
+int main(int argc, char** argv) {
+  ::android::base::InitLogging(argv);
+  gflags::ParseCommandLineFlags(&argc, &argv, true);
   keymaster::PureSoftKeymasterContext keymaster_context{
       KM_SECURITY_LEVEL_SOFTWARE};
   keymaster::AndroidKeymaster keymaster{&keymaster_context, kOperationTableSize};
