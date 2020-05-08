@@ -16,11 +16,13 @@
 cc_binary {
     name: "secure_env",
     srcs: [
+        "keymaster_responder.cpp",
         "secure_env.cpp",
     ],
     shared_libs: [
         "libbase",
         "libcuttlefish_fs",
+        "libcuttlefish_security",
         "libcuttlefish_utils",
         "libkeymaster_portable",
         "libkeymaster_messages",
@@ -32,5 +34,20 @@ cc_binary {
     static_libs: [
         "libgflags",
     ],
+    cflags: [
+        "-fno-rtti", // Required for libkeymaster_portable
+    ],
     defaults: ["cuttlefish_host_and_guest"],
+    target: {
+        host: {
+            shared_libs: [
+                "libpuresoftkeymasterdevice_host",
+            ],
+        },
+        android: {
+            shared_libs: [
+                "libpuresoftkeymasterdevice",
+            ],
+        },
+    },
 }
