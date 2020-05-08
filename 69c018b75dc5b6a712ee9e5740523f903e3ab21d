@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f92699fa_b11fa91c",
+        "filename": "common/libs/device_config/host_device_config.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-05-08T18:32:32Z",
+      "side": 1,
+      "message": "does this mean newer versions of cuttlefish-common can\u0027t run older versions of cuttlefish?",
+      "range": {
+        "startLine": 145,
+        "startChar": 2,
+        "endLine": 148,
+        "endChar": 22
+      },
+      "revId": "69c018b75dc5b6a712ee9e5740523f903e3ab21d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
