@@ -28,7 +28,7 @@
 
 DEFINE_uint32(
     port,
-    static_cast<uint32_t>(property_get_int64("ro.boot.keymaster_vsock_port", 0)),
+    static_cast<uint32_t>(property_get_int64("ro.boot.vsock_keymaster_port", 0)),
     "virtio socket port to send keymaster commands to");
 
 int main(int argc, char** argv) {
@@ -39,7 +39,7 @@ int main(int argc, char** argv) {
     auto vsockFd = cvd::SharedFD::VsockClient(2, FLAGS_port, SOCK_STREAM);
     if (!vsockFd->IsOpen()) {
         LOG(FATAL) << "Could not connect to keymaster server: "
-                  << vsockFd->GetErrno();
+                  << vsockFd->StrError();
     }
     cvd::KeymasterChannel keymasterChannel(vsockFd);
     auto remoteKeymaster = new keymaster::RemoteKeymaster(&keymasterChannel);

@@ -36,7 +36,11 @@ int main(int argc, char** argv) {
 
   CHECK(FLAGS_keymaster_fd != -1)
       << "TODO(schuffelen): Add keymaster_fd alternative";
-  cvd::KeymasterChannel keymaster_channel(cvd::SharedFD::Dup(FLAGS_keymaster_fd));
+  auto server = cvd::SharedFD::Dup(FLAGS_keymaster_fd);
+  CHECK(server->IsOpen()) << "Could not dup server fd: " << server->StrError();
+  auto conn = cvd::SharedFD::Accept(*server);
+  CHECK(conn->IsOpen()) << "Unable to open connection: " << conn->StrError();
+  cvd::KeymasterChannel keymaster_channel(conn);
 
   KeymasterResponder keymaster_responder(&keymaster_channel, &keymaster);
 
