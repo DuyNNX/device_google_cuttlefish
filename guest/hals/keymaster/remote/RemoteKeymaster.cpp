@@ -64,7 +64,7 @@ bool RemoteKeymaster::Initialize() {
         return false;
     }
 
-    return 0;
+    return true;
 }
 
 void RemoteKeymaster::GetVersion(const GetVersionRequest& request, GetVersionResponse* response) {
