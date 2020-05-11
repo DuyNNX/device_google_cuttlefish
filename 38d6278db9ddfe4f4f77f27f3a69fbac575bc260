@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58cd68b1_8ab49102",
+        "filename": "guest/hals/keymaster/remote/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-05-11T19:48:47Z",
+      "side": 1,
+      "message": "nit: can you alphabetize this list?",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 27
+      },
+      "revId": "38d6278db9ddfe4f4f77f27f3a69fbac575bc260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eafd4625_9782fdbc",
+        "filename": "guest/hals/keymaster/remote/remote_keymaster.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-05-11T19:48:47Z",
+      "side": 1,
+      "message": "nit: can we call this \u0027buffer_end\u0027 to match \u0027buffer\u0027?",
+      "range": {
+        "startLine": 46,
+        "startChar": 19,
+        "endLine": 46,
+        "endChar": 31
+      },
+      "revId": "38d6278db9ddfe4f4f77f27f3a69fbac575bc260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b5fb880_401e16e2",
+        "filename": "guest/hals/keymaster/remote/service4.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-05-11T19:48:47Z",
+      "side": 1,
+      "message": "nit: plus one space to align with \u003c\u003c on line above",
+      "range": {
+        "startLine": 42,
+        "startChar": 17,
+        "endLine": 42,
+        "endChar": 18
+      },
+      "revId": "38d6278db9ddfe4f4f77f27f3a69fbac575bc260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
