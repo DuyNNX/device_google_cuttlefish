@@ -599,6 +599,17 @@ void SetDefaultFlagsForCrosvm() {
   SetCommandLineOptionWithMode("enable_sandbox",
                                (default_enable_sandbox ? "true" : "false"),
                                google::FlagSettingMode::SET_FLAGS_DEFAULT);
+
+  // Enable decompress_kernel by default on aarch64
+  bool default_enable_decompress_kernel = false;
+  if (cvd::HostArch() == "aarch64") {
+    default_enable_decompress_kernel = true;
+  }
+
+  SetCommandLineOptionWithMode("decompress_kernel",
+                               (default_enable_decompress_kernel ?
+                                "true" : "false"),
+                               google::FlagSettingMode::SET_FLAGS_DEFAULT);
 }
 
 bool ParseCommandLineFlags(int* argc, char*** argv) {
