@@ -416,7 +416,11 @@ vsoc::CuttlefishConfig InitializeCuttlefishConfiguration(
 
   tmp_config_obj.set_qemu_binary(FLAGS_qemu_binary);
   tmp_config_obj.set_crosvm_binary(FLAGS_crosvm_binary);
-  tmp_config_obj.set_tpm_binary(FLAGS_tpm_binary);
+  if (cvd::HostArch() == "aarch64") {
+    tmp_config_obj.set_tpm_binary("");
+  } else {
+    tmp_config_obj.set_tpm_binary(FLAGS_tpm_binary);
+  }
   tmp_config_obj.set_tpm_device(FLAGS_tpm_device);
   tmp_config_obj.set_console_forwarder_binary(
       vsoc::DefaultHostArtifactsPath("bin/console_forwarder"));
