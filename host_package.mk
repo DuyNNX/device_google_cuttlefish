@@ -55,6 +55,15 @@ cvd_host_executables := \
     logcat_receiver \
     config_server \
     console_forwarder \
+<<<<<<< HEAD   (b320ad Detect misconfigured tap/bridge interfaces)
+=======
+    assemble_cvd \
+    run_cvd \
+    cvd_status \
+    webRTC \
+    avbtool \
+    tapsetiff
+>>>>>>> CHANGE (1cbbe2 Fix networking on aarch64)
 
 cvd_host_tests := \
     auto_free_buffer_test \
