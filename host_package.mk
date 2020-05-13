@@ -63,7 +63,21 @@ cvd_host_executables := \
     run_cvd \
     cvd_status \
     webRTC \
+<<<<<<< HEAD   (055377 Detect misconfigured tap/bridge interfaces)
     avbtool \
+=======
+    webrtc_sig_server \
+    metrics \
+    fsck.f2fs \
+    resize.f2fs \
+    make_f2fs \
+    tpm_simulator_manager \
+    vtpm_passthrough \
+    ms-tpm-20-ref \
+    lz4 \
+    mkenvimage \
+    tapsetiff
+>>>>>>> CHANGE (8bcd8a Fix networking on aarch64)
 
 cvd_host_tests := \
     auto_free_buffer_test \
