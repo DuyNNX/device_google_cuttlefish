@@ -1,0 +1,4 @@
+sh_binary_host {
+    name: "tapsetiff",
+    src: "tapsetiff.py",
+}
