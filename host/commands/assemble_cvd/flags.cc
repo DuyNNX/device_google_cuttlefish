@@ -361,8 +361,9 @@ vsoc::CuttlefishConfig InitializeCuttlefishConfiguration(
         tmp_config_obj.AssemblyPath(kKernelDefaultPath.c_str()));
     tmp_config_obj.set_use_unpacked_kernel(true);
   }
+
   tmp_config_obj.set_decompress_kernel(FLAGS_decompress_kernel);
-  if (FLAGS_decompress_kernel) {
+  if (tmp_config_obj.decompress_kernel()) {
     tmp_config_obj.set_decompressed_kernel_image_path(
         tmp_config_obj.AssemblyPath("vmlinux"));
   }
@@ -599,6 +600,14 @@ void SetDefaultFlagsForCrosvm() {
   SetCommandLineOptionWithMode("enable_sandbox",
                                (default_enable_sandbox ? "true" : "false"),
                                google::FlagSettingMode::SET_FLAGS_DEFAULT);
+
+  // Crosvm requires a specific setting for kernel decompression; it must be
+  // on for aarch64 and off for x86, no other mode is supported.
+  if (cvd::HostArch() == "aarch64") {
+    tmp_config_obj.set_decompress_kernel(true);
+  } else {
+    tmp_config_obj.set_decompress_kernel(false);
+  }
 }
 
 bool ParseCommandLineFlags(int* argc, char*** argv) {
