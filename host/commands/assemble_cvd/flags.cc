@@ -361,8 +361,17 @@ vsoc::CuttlefishConfig InitializeCuttlefishConfiguration(
         tmp_config_obj.AssemblyPath(kKernelDefaultPath.c_str()));
     tmp_config_obj.set_use_unpacked_kernel(true);
   }
-  tmp_config_obj.set_decompress_kernel(FLAGS_decompress_kernel);
-  if (FLAGS_decompress_kernel) {
+
+  if (FLAGS_vm_manager == vm_manager::CrosvmManager::name()) {
+    if (cvd::HostArch() == "aarch64") {
+      tmp_config_obj.set_decompress_kernel(true);
+    } else {
+      tmp_config_obj.set_decompress_kernel(false);
+    }
+  } else {
+    tmp_config_obj.set_decompress_kernel(FLAGS_decompress_kernel);
+  }
+  if (tmp_config_obj.decompress_kernel()) {
     tmp_config_obj.set_decompressed_kernel_image_path(
         tmp_config_obj.AssemblyPath("vmlinux"));
   }
