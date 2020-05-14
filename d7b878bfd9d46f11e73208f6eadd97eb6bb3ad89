@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6482d543_5aefd873",
+        "filename": "host/commands/assemble_cvd/data_image.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-05-14T23:19:08Z",
+      "side": 1,
+      "message": "nit: Please move this to the bottom of the includes.\n\nFollowing https://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes\n\nThe \"data_image.h\" include is the \"related header\", and the other include falls under \"your project\u0027s .h files.\".",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 43
+      },
+      "revId": "d7b878bfd9d46f11e73208f6eadd97eb6bb3ad89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d44717c9_bcb53a15",
+        "filename": "host/commands/assemble_cvd/data_image.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-05-14T23:19:08Z",
+      "side": 1,
+      "message": "Rather than a separate parameter, could this correspond to a \"mbr_vfat\" value for the `image_fmt` argument?",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 12
+      },
+      "revId": "d7b878bfd9d46f11e73208f6eadd97eb6bb3ad89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddff7c4c_10554c63",
+        "filename": "host/commands/assemble_cvd/data_image.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-05-14T23:19:08Z",
+      "side": 1,
+      "message": "This can use cvd::WriteAllBinary to avoid the intermediate string.",
+      "range": {
+        "startLine": 110,
+        "startChar": 13,
+        "endLine": 110,
+        "endChar": 21
+      },
+      "revId": "d7b878bfd9d46f11e73208f6eadd97eb6bb3ad89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
