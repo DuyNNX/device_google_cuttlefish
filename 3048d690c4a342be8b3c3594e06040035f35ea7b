@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d56b7564_d63c318d",
+        "filename": "common/libs/utils/network.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-05-14T00:03:35Z",
+      "side": 1,
+      "message": "Maybe later we should move this file from common/ to host/, so it can use the cuttlefish_config.h-provided definition of this function. I\u0027m not sure anything inside this file is applicable inside the guest anyway.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 1
+      },
+      "revId": "3048d690c4a342be8b3c3594e06040035f35ea7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
