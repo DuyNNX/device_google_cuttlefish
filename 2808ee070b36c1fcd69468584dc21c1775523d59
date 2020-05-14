@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75d22e51_585ae595",
+        "filename": "host/commands/assemble_cvd/data_image.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-05-14T23:13:02Z",
+      "side": 1,
+      "message": "nit: this is redundant, one of the attributes of SharedFD is the file descriptor will be closed automatically when it goes out of scope of the function.",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 14
+      },
+      "revId": "2808ee070b36c1fcd69468584dc21c1775523d59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f631c5f_4b50bcb6",
+        "filename": "host/commands/assemble_cvd/data_image.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-05-14T23:13:02Z",
+      "side": 1,
+      "message": "Please add an error or warning when the format is unrecognized.",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 1
+      },
+      "revId": "2808ee070b36c1fcd69468584dc21c1775523d59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
