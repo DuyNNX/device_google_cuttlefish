@@ -1,0 +1,31 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000002954791",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1311150?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3fd19bcb_e6f517f1",
+        "filename": "common/libs/utils/network.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-05-14T05:46:31Z",
+      "side": 1,
+      "message": "This file contains a set of conflict markers.If this is a false alarm, add IGNORE_MERGE_CONFLICT_CHECK\u003d\u003d\u003creason\u003e to your commit message.",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 7
+      },
+      "revId": "c82072acc019fed378fc01a14c2eb8339ff01de8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
