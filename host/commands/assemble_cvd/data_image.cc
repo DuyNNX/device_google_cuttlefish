@@ -1,9 +1,12 @@
 #include "host/commands/assemble_cvd/data_image.h"
+#include "host/commands/assemble_cvd/mbr.h"
 
 #include <android-base/logging.h>
 
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/subprocess.h"
+
+#include "common/libs/fs/shared_buf.h"
 
 namespace {
 const std::string kDataPolicyUseExisting = "use_existing";
@@ -63,8 +66,10 @@ bool ResizeImage(const char* data_image, int data_image_mb) {
 } // namespace
 
 void CreateBlankImage(
-    const std::string& image, int num_mb, const std::string& image_fmt) {
+    const std::string& image, int num_mb, const std::string& image_fmt,
+    bool mbr) {
   LOG(INFO) << "Creating " << image;
+
   off_t image_size_bytes = static_cast<off_t>(num_mb) << 20;
   auto fd = cvd::SharedFD::Open(image, O_CREAT | O_TRUNC | O_RDWR, 0666);
   if (fd->Truncate(image_size_bytes) != 0) {
@@ -73,11 +78,39 @@ void CreateBlankImage(
     return;
   }
   fd->Close();
+
+  // If an MBR is requested, reserve 1MB in the image for the MBR and padding,
+  // to simulate what other OSes do by default when partitioning a drive
+  // Write the MBR after the filesystem is formatted, as the formatting tools
+  // don't consistently preserve the image contents
+  off_t offset_size_bytes = mbr ? 1 << 20 : 0;
+
   if (image_fmt == "ext4") {
-    cvd::execute({"/sbin/mkfs.ext4", image});
+    cvd::execute({"/sbin/mkfs.ext4", "-E", std::to_string(offset_size_bytes),
+                                     image});
   } else if (image_fmt == "f2fs") {
+    assert(offset_size_bytes == 0);
     auto make_f2fs_path = vsoc::DefaultHostArtifactsPath("bin/make_f2fs");
     cvd::execute({make_f2fs_path, "-t", image_fmt, image, "-g", "android"});
+  }
+
+  if (mbr) {
+    // Use 'FAT32 with LBA' for vfat, 'Linux' for everything else
+    std::uint8_t type = (image_fmt == "vfat") ? 0xC : 0x83;
+    MasterBootRecord mbr = {
+      .partitions = {{
+        .partition_type = type,
+        .first_lba = (std::uint32_t) offset_size_bytes / SECTOR_SIZE,
+        .num_sectors = (std::uint32_t) image_size_bytes / SECTOR_SIZE,
+      }},
+      .boot_signature = { 0x55, 0xAA },
+    };
+    std::string mbr_str((const char*) &mbr, sizeof(MasterBootRecord));
+    auto fd = cvd::SharedFD::Open(image, O_RDWR);
+    if (cvd::WriteAll(fd, mbr_str) != mbr_str.size()) {
+      LOG(ERROR) << "Writing MBR to " << image << " failed:" << fd->StrError();
+      return;
+    }
   }
 }
 
