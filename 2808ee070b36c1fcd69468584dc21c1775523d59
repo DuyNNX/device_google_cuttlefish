@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bfb5eb21_249c61f4",
+        "filename": "host/commands/assemble_cvd/data_image.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-05-15T15:22:36Z",
+      "side": 1,
+      "message": "Actually, we need this here because we want the truncated file to be closed before it is opened by the external tools.",
+      "parentUuid": "75d22e51_585ae595",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 14
+      },
+      "revId": "2808ee070b36c1fcd69468584dc21c1775523d59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f631c5f_4b50bcb6",
         "filename": "host/commands/assemble_cvd/data_image.cc",
         "patchSetId": 2
