@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bbf245e0_6fceecbc",
+        "filename": "host/commands/assemble_cvd/data_image.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-05-15T17:38:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6482d543_5aefd873",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 43
+      },
+      "revId": "d7b878bfd9d46f11e73208f6eadd97eb6bb3ad89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d44717c9_bcb53a15",
         "filename": "host/commands/assemble_cvd/data_image.cc",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "9048edaf_f0cfa0d0",
+        "filename": "host/commands/assemble_cvd/data_image.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-05-15T17:38:12Z",
+      "side": 1,
+      "message": "I\u0027ve folded this CL into my next one, because if we make MBR on/off an image_fmt, and we only have one format which needs it right now, it doesn\u0027t make sense for the MBR refactor to stand alone. I will abandon this CL.",
+      "parentUuid": "d44717c9_bcb53a15",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 12
+      },
+      "revId": "d7b878bfd9d46f11e73208f6eadd97eb6bb3ad89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ddff7c4c_10554c63",
         "filename": "host/commands/assemble_cvd/data_image.cc",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "d7b878bfd9d46f11e73208f6eadd97eb6bb3ad89",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f034f255_a8774a1a",
+        "filename": "host/commands/assemble_cvd/data_image.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-05-15T17:38:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddff7c4c_10554c63",
+      "range": {
+        "startLine": 110,
+        "startChar": 13,
+        "endLine": 110,
+        "endChar": 21
+      },
+      "revId": "d7b878bfd9d46f11e73208f6eadd97eb6bb3ad89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
