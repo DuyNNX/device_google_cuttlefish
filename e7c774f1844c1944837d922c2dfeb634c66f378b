@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8428828c_ec8c3148",
+        "filename": "common/libs/device_config/host_device_config.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-05-15T17:13:02Z",
+      "side": 1,
+      "message": "I wouldn\u0027t check for empty string here:\nThe cmdline parameter already defaults to \"8.8.8.8\", so this can only be empty if the user specifically wrote it like that in the cmdline, and in that case we just revert it back to \"8.8.8.8\"?\nI\u0027d prefer to respect what the user chose, even if the choice is wrong, a sensible default is already provided in the arg definition.",
+      "range": {
+        "startLine": 50,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 24
+      },
+      "revId": "e7c774f1844c1944837d922c2dfeb634c66f378b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
