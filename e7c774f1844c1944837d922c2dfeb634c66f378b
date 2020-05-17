@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "aabdfa81_0e78daba",
+        "filename": "common/libs/device_config/host_device_config.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-05-17T00:46:27Z",
+      "side": 1,
+      "message": "I agree with Jorge\u0027s feedback, therefore, please remove this unneeded initializer.",
+      "range": {
+        "startLine": 44,
+        "startChar": 24,
+        "endLine": 44,
+        "endChar": 33
+      },
+      "revId": "e7c774f1844c1944837d922c2dfeb634c66f378b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8428828c_ec8c3148",
         "filename": "common/libs/device_config/host_device_config.cpp",
         "patchSetId": 1
