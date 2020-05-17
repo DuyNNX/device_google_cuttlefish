@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3fcd35a5_aeda2b15",
+        "filename": "common/libs/device_config/host_device_config.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1693368
+      },
+      "writtenOn": "2020-05-17T07:04:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aabdfa81_0e78daba",
+      "range": {
+        "startLine": 44,
+        "startChar": 24,
+        "endLine": 44,
+        "endChar": 33
+      },
+      "revId": "e7c774f1844c1944837d922c2dfeb634c66f378b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8428828c_ec8c3148",
         "filename": "common/libs/device_config/host_device_config.cpp",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "e7c774f1844c1944837d922c2dfeb634c66f378b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "544f8587_5b256a04",
+        "filename": "common/libs/device_config/host_device_config.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1693368
+      },
+      "writtenOn": "2020-05-17T07:04:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8428828c_ec8c3148",
+      "range": {
+        "startLine": 50,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 24
+      },
+      "revId": "e7c774f1844c1944837d922c2dfeb634c66f378b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
