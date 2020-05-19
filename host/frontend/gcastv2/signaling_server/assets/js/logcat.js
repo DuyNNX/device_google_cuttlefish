@@ -131,7 +131,12 @@ function adbOnMessage(ev) {
         {
             let payloadText = utf8Decoder.decode(array.slice(24));
 
-            logcat.value += payloadText;
+            let newText = logcat.value + payloadText;
+            if (newText.length > 10000) {
+                // Limit logcat output to 10000 characters
+                newText = newText.substr(newText.length - 10000, 10000);
+            }
+            logcat.value = newText;
 
             // Scroll to bottom
             logcat.scrollTop = logcat.scrollHeight;
