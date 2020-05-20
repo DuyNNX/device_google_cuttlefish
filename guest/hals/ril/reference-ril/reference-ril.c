@@ -5510,7 +5510,8 @@ mainLoop(void *param __unused)
         fd = -1;
         while  (fd < 0) {
             if (isInEmulator()) {
-                fd = qemu_pipe_open("pipe:qemud:gsm");
+                fd = qemu_open_modem_port();
+                RLOGD("opening qemu_modem_port %d!", fd);
             } else if (s_port > 0) {
                 fd = socket_network_client("localhost", s_port, SOCK_STREAM);
             } else if (s_modem_simulator_port >= 0) {
