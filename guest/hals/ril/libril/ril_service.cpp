@@ -50,6 +50,11 @@ using android::RequestInfo;
 using android::requestToString;
 using android::sp;
 
+using DataRegStateResultV1_4 = android::hardware::radio::V1_4::DataRegStateResult;
+using PhysicalChannelConfigV1_4 =
+    android::hardware::radio::V1_4::PhysicalChannelConfig;
+using RadioTechnologyV1_4 = android::hardware::radio::V1_4::RadioTechnology;
+
 #define BOOL_TO_INT(x) (x ? 1 : 0)
 #define ATOI_NULL_HANDLED(x) (x ? atoi(x) : -1)
 #define ATOI_NULL_HANDLED_DEF(x, defaultVal) (x ? atoi(x) : defaultVal)
@@ -5093,6 +5098,36 @@ int radio_1_5::getDataRegistrationStateResponse(int slotId,
                 dataRegResponse.maxDataCalls =  ATOI_NULL_HANDLED_DEF(resp[5], 1);
                 fillCellIdentityFromDataRegStateResponseString(dataRegResponse.cellIdentity,
                         numStrings, resp);
+
+                if (radioService[slotId]->mRadioResponseV1_4 != NULL) {
+                  DataRegStateResultV1_4 dataRegResponse14 = {};
+                  dataRegResponse14.base.regState =
+                      (RegState)ATOI_NULL_HANDLED_DEF(resp[0], 4);
+                  dataRegResponse14.base.rat =
+                      ATOI_NULL_HANDLED_DEF(resp[3], 0);
+                  dataRegResponse14.base.reasonDataDenied =
+                      ATOI_NULL_HANDLED(resp[4]);
+                  dataRegResponse14.base.maxDataCalls =
+                      ATOI_NULL_HANDLED_DEF(resp[5], 1);
+                  dataRegResponse14.base.cellIdentity.cellInfoType = dataRegResponse.cellIdentity.cellInfoType;
+                  const bool enableNR = (dataRegResponse14.base.rat == (int)android::hardware::radio::V1_4::RadioTechnology::NR);
+
+                  dataRegResponse14.nrIndicators.isEndcAvailable = enableNR ? 1 : 0;
+                  dataRegResponse14.nrIndicators.isDcNrRestricted = enableNR ? 0 : 1;
+                  dataRegResponse14.nrIndicators.isNrAvailable = enableNR ? 1 : 0;
+                  if (enableNR) {
+                    RLOGD("getDataRegistrationStateResponse enabled 5g");
+                  } else {
+                    RLOGD("getDataRegistrationStateResponse disable 5g");
+                  }
+                  Return<void> retStatus =
+                      radioService[slotId]
+                          ->mRadioResponseV1_4
+                          ->getDataRegistrationStateResponse_1_4(
+                              responseInfo, dataRegResponse14);
+                  radioService[slotId]->checkReturnStatus(retStatus);
+                  return 0;
+                }
             }
         } else {
             RIL_DataRegistrationStateResponse *dataRegState =
@@ -10529,6 +10564,33 @@ int radio_1_5::carrierInfoForImsiEncryption(int slotId,
     } else {
         RLOGE("carrierInfoForImsiEncryption: radioService[%d]->mRadioIndicationV1_4 == NULL",
                 slotId);
+    }
+
+    return 0;
+}
+
+int radio_1_5::reportPhysicalChannelConfigs(int slotId,
+                               int indicationType, int token, RIL_Errno e, void *response,
+                               size_t responseLen) {
+
+    if (radioService[slotId] != NULL && radioService[slotId]->mRadioIndicationV1_4 != NULL) {
+        int *configs = (int*)response;
+          ::android::hardware::hidl_vec<PhysicalChannelConfigV1_4> physChanConfig;
+          physChanConfig.resize(1);
+          physChanConfig[0].base.status = (::android::hardware::radio::V1_2::CellConnectionStatus)configs[0];
+          physChanConfig[0].base.cellBandwidthDownlink = configs[1];
+          physChanConfig[0].rat = (::android::hardware::radio::V1_4::RadioTechnology)configs[2];
+          physChanConfig[0].rfInfo.range((::android::hardware::radio::V1_4::FrequencyRange)configs[3]);
+          physChanConfig[0].contextIds.resize(1);
+          physChanConfig[0].contextIds[0] = configs[4];
+          RLOGD("reportPhysicalChannelConfigs: %d %d %d %d %d", configs[0],
+                configs[1], configs[2], configs[3], configs[4]);
+          radioService[slotId]
+              ->mRadioIndicationV1_4->currentPhysicalChannelConfigs_1_4(
+                  RadioIndicationType::UNSOLICITED, physChanConfig);
+    } else {
+        RLOGE("reportPhysicalChannelConfigs: radioService[%d]->mRadioIndicationV1_4 == NULL", slotId);
+        return -1;
     }
 
     return 0;

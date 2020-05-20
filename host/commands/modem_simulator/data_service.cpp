@@ -15,13 +15,11 @@
 
 #include <android-base/strings.h>
 
-#include "common/libs/device_config/device_config.h"
+#include "device_config.h"
 
 #include "data_service.h"
 
 namespace cvd {
-
-static std::unique_ptr<cvd::DeviceConfig> data_connet_config_ = nullptr;;
 
 DataService::DataService(int32_t service_id,
                          std::weak_ptr<ChannelMonitor> channel_monitor,
@@ -47,11 +45,6 @@ void DataService::InitializeCommandHandlers() {
 }
 
 void DataService::InitializeServiceState() {
-  // Initialize data connection config
-  data_connet_config_ = cvd::DeviceConfig::Get();
-  if (!data_connet_config_) {
-    LOG(DEBUG) << "Failed to open device configuration!";
-  }
 }
 
 /**
@@ -129,9 +122,9 @@ void DataService::HandlePDPContext(const Client& client, std::string& command) {
   std::string ip_type(cmd.GetNextStr(','));
   std::string apn(cmd.GetNextStr(','));
 
-  auto address = data_connet_config_->ril_address_and_prefix();
-  auto dnses = data_connet_config_->ril_dns();
-  auto gateways = data_connet_config_->ril_gateway();
+  auto address = cvd::modem::DeviceConfig::ril_address_and_prefix();
+  auto dnses = cvd::modem::DeviceConfig::ril_dns();
+  auto gateways = cvd::modem::DeviceConfig::ril_gateway();
 
   PDPContext pdp_context = {cid,
                             PDPContext::ACTIVE,
@@ -271,6 +264,47 @@ void DataService::HandleReadDynamicParam(const Client& client, std::string& comm
   }
 
   client.SendCommandResponse(responses);
+}
+
+void DataService::sendOnePhysChanCfgUpdate(int status, int bandwidth, int rat,
+                                           int freq, int id) {
+  std::stringstream ss;
+  ss << "%CGFPCCFG: " << status << "," << bandwidth << "," << rat << "," << freq
+     << "," << id;
+  SendUnsolicitedCommand(ss.str());
+}
+
+void DataService::onUpdatePhysicalChannelconfigs(int modem_tech, int freq,
+                                                 int cellBandwidthDownlink) {
+  updatePhysicalChannelconfigs(modem_tech, freq, cellBandwidthDownlink, 3);
+}
+
+void DataService::updatePhysicalChannelconfigs(int modem_tech, int freq,
+                                               int cellBandwidthDownlink,
+                                               int count) {
+  if (count <= 0) {
+    return;
+  }
+
+  const int PRIMARY_SERVING = 1;
+  const int SECONDARY_SERVING = 2;
+
+  auto iter = pdp_context_.begin();
+  for (; iter != pdp_context_.end(); ++iter) {
+    if (iter->state == PDPContext::ACTIVE) {
+      sendOnePhysChanCfgUpdate(PRIMARY_SERVING, cellBandwidthDownlink,
+                               modem_tech, freq, iter->cid);
+      sendOnePhysChanCfgUpdate(SECONDARY_SERVING, cellBandwidthDownlink,
+                               modem_tech, freq, iter->cid);
+    }
+  }
+
+  // call again after 1 sec delay
+  count--;
+  thread_looper_->PostWithDelay(
+      std::chrono::seconds(1),
+      makeSafeCallback(this, &DataService::updatePhysicalChannelconfigs,
+                       modem_tech, freq, cellBandwidthDownlink, count));
 }
 
 };  // namespace cvd

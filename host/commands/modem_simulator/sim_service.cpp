@@ -15,7 +15,7 @@
 
 #include <tinyxml2.h>
 
-#include "host/libs/config/cuttlefish_config.h"
+#include "device_config.h"
 #include "common/libs/utils/files.h"
 
 #include "sim_service.h"
@@ -323,9 +323,7 @@ void SimService::InitializeSimFileSystemAndSimState() {
   ss << "iccprofile_for_sim" << service_id_ << ".xml";
   auto icc_profile_name = ss.str();
 
-  auto config = vsoc::CuttlefishConfig::Get();
-  auto instance = config->ForDefaultInstance();
-  auto icc_profile_path = instance.PerInstancePath(icc_profile_name.c_str());
+  auto icc_profile_path = cvd::modem::DeviceConfig::PerInstancePath(icc_profile_name.c_str());
   std::string file = icc_profile_path;
 
   if (!cvd::FileExists(icc_profile_path) ||
@@ -334,7 +332,7 @@ void SimService::InitializeSimFileSystemAndSimState() {
     ss.str("");
     ss << "etc/modem_simulator/files/iccprofile_for_sim" << service_id_ << ".xml";
 
-    auto etc_file_path = vsoc::DefaultHostArtifactsPath(ss.str());
+    auto etc_file_path = cvd::modem::DeviceConfig::DefaultHostArtifactsPath(ss.str());
     if (!cvd::FileExists(etc_file_path) || !cvd::FileHasContent(etc_file_path)) {
       sim_status_ = SIM_STATUS_ABSENT;
       return;
@@ -543,6 +541,8 @@ void SimService::SavePinStateToIccProfile() {
     puk2_code->SetText(pin2_status_.puk_.c_str());
   }
 
+  ss.clear();
+  ss.str("");
   ss << pin2_status_.pin_remaining_times_;
 
   auto pin2_remaining_times = pin_profile->FirstChildElement("PIN2REMAINTIMES");
