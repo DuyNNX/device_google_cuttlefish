@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "30e3c35e_495a80c8",
+        "filename": "guest/hals/keymaster/remote/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-05-20T22:06:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58cd68b1_8ab49102",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 27
+      },
+      "revId": "38d6278db9ddfe4f4f77f27f3a69fbac575bc260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eafd4625_9782fdbc",
         "filename": "guest/hals/keymaster/remote/remote_keymaster.cpp",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e29f0228_217686d2",
+        "filename": "guest/hals/keymaster/remote/remote_keymaster.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-05-20T22:06:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eafd4625_9782fdbc",
+      "range": {
+        "startLine": 46,
+        "startChar": 19,
+        "endLine": 46,
+        "endChar": 31
+      },
+      "revId": "38d6278db9ddfe4f4f77f27f3a69fbac575bc260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b5fb880_401e16e2",
         "filename": "guest/hals/keymaster/remote/service4.cpp",
         "patchSetId": 5
@@ -68,6 +116,30 @@
       "revId": "38d6278db9ddfe4f4f77f27f3a69fbac575bc260",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20aac770_6c627533",
+        "filename": "guest/hals/keymaster/remote/service4.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-05-20T22:06:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b5fb880_401e16e2",
+      "range": {
+        "startLine": 42,
+        "startChar": 17,
+        "endLine": 42,
+        "endChar": 18
+      },
+      "revId": "38d6278db9ddfe4f4f77f27f3a69fbac575bc260",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
