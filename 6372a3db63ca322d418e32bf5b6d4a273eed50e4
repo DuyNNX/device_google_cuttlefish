@@ -1,0 +1,48 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003070385",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1315898?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "686419ee_152f1817",
+          "description": "Change to \"host/commands/secure_env/tpm_key_blob_maker.h\"",
+          "replacements": [
+            {
+              "path": "host/commands/secure_env/tpm_key_blob_maker.h",
+              "range": {
+                "startLine": 43,
+                "startChar": 45,
+                "endLine": 43,
+                "endChar": 53
+              },
+              "replacement": "function"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "b8a9e45e_e8f2bccc",
+        "filename": "host/commands/secure_env/tpm_key_blob_maker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-05-20T22:06:11Z",
+      "side": 1,
+      "message": "Common typo found: \"funciton\" -- should it be \"function\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 43,
+        "startChar": 45,
+        "endLine": 43,
+        "endChar": 53
+      },
+      "revId": "6372a3db63ca322d418e32bf5b6d4a273eed50e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
