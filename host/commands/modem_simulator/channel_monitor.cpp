@@ -88,6 +88,12 @@ ChannelMonitor::ChannelMonitor(std::shared_ptr<ModemSimulator> modem,
   monitor_thread_ = std::thread([this]() { MonitorLoop(); });
 }
 
+ChannelMonitor::~ChannelMonitor() {
+    write_pipe_->Write("KO", sizeof("KO"));
+    LOG(ERROR) << "waiting for monitor thread to join";
+    monitor_thread_.join();
+}
+
 void ChannelMonitor::SetRemoteClient(cvd::SharedFD client, bool is_accepted) {
   Client remote_client(client, Client::REMOTE);
 
@@ -97,6 +103,7 @@ void ChannelMonitor::SetRemoteClient(cvd::SharedFD client, bool is_accepted) {
     ReadCommand(remote_client);
   }
   remote_client.first_read_command_ = false;
+  LOG(INFO) << "added one remote client";
   remote_clients_.push_back(remote_client);
 
   // Trigger monitor loop
@@ -113,6 +120,7 @@ void ChannelMonitor::AcceptIncomingConnection() {
     LOG(ERROR) << "Error accepting connection on socket: " << client_fd->StrError();
   } else {
     Client client(client_fd);
+  LOG(INFO) << "added one RIL client";
     clients_.push_back(client);
     if (clients_.size() == 1) {
       // The first connected client default to be the unsolicited commands channel
@@ -202,11 +210,13 @@ void ChannelMonitor::CloseRemoteConnection(cvd::SharedFD client) {
   for (; iter != remote_clients_.end(); ++iter) {
     if (iter->client_fd == client) {
       iter->client_fd->Close();
-      remote_clients_.erase(iter);
+      iter->is_valid = false;
+      //remote_clients_.erase(iter);
 
       // Trigger monitor loop
       if (write_pipe_->IsOpen()) {
-        write_pipe_->Write(" ", sizeof(""));
+        write_pipe_->Write("  ", 2);
+        LOG(INFO) << "asking to remove clients";
       } else {
         LOG(ERROR) << "Pipe created fail, can't trigger monitor loop";
       }
@@ -216,15 +226,29 @@ void ChannelMonitor::CloseRemoteConnection(cvd::SharedFD client) {
   LOG(DEBUG) << "Remote client has been erased.";
 }
 
+static void removeInvalidClients(std::vector<Client> &clients) {
+  auto iter = clients.begin();
+  for (; iter != clients.end(); ) {
+      if (iter->is_valid) {
+          ++iter;
+      } else {
+          LOG(INFO) << "removed 1 client";
+          iter = clients.erase(iter);
+      }
+  }
+}
+
 void ChannelMonitor::MonitorLoop() {
   do {
     cvd::SharedFDSet read_set;
     read_set.Set(server_);
     read_set.Set(read_pipe_);
     for (auto& client: clients_) {
+        if (client.is_valid)
       read_set.Set(client.client_fd);
     }
     for (auto& client: remote_clients_) {
+        if (client.is_valid)
       read_set.Set(client.client_fd);
     }
     int num_fds = cvd::Select(&read_set, nullptr, nullptr, nullptr);
@@ -238,6 +262,13 @@ void ChannelMonitor::MonitorLoop() {
       if (read_set.IsSet(read_pipe_)) {
         std::string buf(2, ' ');
         read_pipe_->Read(buf.data(), buf.size());  // Empty pipe
+        if (buf == std::string("KO")) {
+            LOG(ERROR) << "got KO, return now";
+            break;
+        }
+        // clean the lists
+        removeInvalidClients(clients_);
+        removeInvalidClients(remote_clients_);
       }
       for (auto& client : clients_) {
         if (read_set.IsSet(client.client_fd)) {
