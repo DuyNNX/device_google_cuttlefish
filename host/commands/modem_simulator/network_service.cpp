@@ -16,7 +16,7 @@
 #include <map>
 #include <sstream>
 
-#include "host/libs/config/cuttlefish_config.h"
+#include "device_config.h"
 #include "common/libs/utils/files.h"
 
 #include "network_service.h"
@@ -139,7 +139,7 @@ void NetworkService::InitializeSimOperator() {
   }
   if (iter == operator_list_.end()) {
     const char *operator_numeric_xml = "etc/modem_simulator/files/numeric_operator.xml";
-    auto file = vsoc::DefaultHostArtifactsPath(operator_numeric_xml);
+    auto file = cvd::modem::DeviceConfig::DefaultHostArtifactsPath(operator_numeric_xml);
     if (!cvd::FileExists(file) || !cvd::FileHasContent(file)) {
       return;
     }
