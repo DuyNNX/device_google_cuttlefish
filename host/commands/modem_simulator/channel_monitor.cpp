@@ -88,6 +88,12 @@ ChannelMonitor::ChannelMonitor(std::shared_ptr<ModemSimulator> modem,
   monitor_thread_ = std::thread([this]() { MonitorLoop(); });
 }
 
+ChannelMonitor::~ChannelMonitor() {
+    write_pipe_->Write("KO", sizeof("KO"));
+    LOG(ERROR) << "waiting for monitor thread to join";
+    monitor_thread_.join();
+}
+
 void ChannelMonitor::SetRemoteClient(cvd::SharedFD client, bool is_accepted) {
   Client remote_client(client, Client::REMOTE);
 
@@ -238,6 +244,10 @@ void ChannelMonitor::MonitorLoop() {
       if (read_set.IsSet(read_pipe_)) {
         std::string buf(2, ' ');
         read_pipe_->Read(buf.data(), buf.size());  // Empty pipe
+        if (buf == std::string("KO")) {
+            LOG(ERROR) << "got KO, return now";
+            break;
+        }
       }
       for (auto& client : clients_) {
         if (read_set.IsSet(client.client_fd)) {

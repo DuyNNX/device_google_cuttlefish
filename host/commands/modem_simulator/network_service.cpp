@@ -16,7 +16,7 @@
 #include <map>
 #include <sstream>
 
-#include "host/libs/config/cuttlefish_config.h"
+#include "device_config.h"
 #include "common/libs/utils/files.h"
 
 #include "network_service.h"
@@ -62,6 +62,7 @@ void NetworkService::InitializeCommandHandlers() {
     CommandHandler("+CTEC?",  [this](const Client& client) { this->HandleGetPreferredNetworkType(client); }),
     CommandHandler("+CTEC=?", [this](const Client& client) { this->HandleQuerySupportedTechs(client); }),
     CommandHandler("+CTEC=",  [this](const Client& client, std::string& cmd) { this->HandleSetPreferredNetworkType(client, cmd); }),
+    CommandHandler("+REMOTECTEC", [this](const Client& client, std::string& cmd) { this->HandleReceiveRemoteCTEC(client, cmd); }),
   };
 }
 
@@ -139,7 +140,7 @@ void NetworkService::InitializeSimOperator() {
   }
   if (iter == operator_list_.end()) {
     const char *operator_numeric_xml = "etc/modem_simulator/files/numeric_operator.xml";
-    auto file = vsoc::DefaultHostArtifactsPath(operator_numeric_xml);
+    auto file = cvd::modem::DeviceConfig::DefaultHostArtifactsPath(operator_numeric_xml);
     if (!cvd::FileExists(file) || !cvd::FileHasContent(file)) {
       return;
     }
@@ -1051,6 +1052,45 @@ std::string NetworkService::GetSignalStrength() {
                  << signal_strength_.nr_csi_rsrq << ","
                  << signal_strength_.nr_csi_sinr;;
   return ss.str();
+}
+
+/* AT+REMOTECTEC: ctec */
+void NetworkService::HandleReceiveRemoteCTEC(const Client& client, std::string& command) {
+
+  std::stringstream ss;
+  int preferred_mask_new = M_MODEM_TECH_LTE;
+  std::string types = command.substr(std::string("AT+REMOTECTEC: ").size());
+
+  if (types == "lte") {
+      preferred_mask_new = M_MODEM_TECH_LTE;
+  } else if (types == "3g") {
+      preferred_mask_new = M_MODEM_TECH_WCDMA;
+  } else if (types == "2g") {
+      preferred_mask_new = M_MODEM_TECH_GSM;
+  }
+
+
+  if (preferred_mask_new != preferred_network_mode_) {
+      preferred_network_mode_ = preferred_mask_new;
+  }
+  auto current_network_mode_new = (ModemTechnology)getModemTechFromPrefer(preferred_mask_new);
+  if (current_network_mode_new != current_network_mode_) {
+      current_network_mode_ = current_network_mode_new;
+      UpdateRegisterState(NET_REGISTRATION_UNREGISTERED);
+      signal_strength_.Reset();
+
+      ss << "+CTEC: "<< current_network_mode_;
+
+
+      thread_looper_->PostWithDelay(std::chrono::seconds(1),
+        makeSafeCallback(this, &NetworkService::UpdateRegisterState,
+            NET_REGISTRATION_HOME));
+
+  }
+  std::string reply("OK");
+  auto remote_client = client.client_fd;
+  remote_client->Write(reply.c_str(), reply.size());
+  CloseRemoteConnection(remote_client);
 }
 
 void NetworkService::OnSignalStrengthChanged() {

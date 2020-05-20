@@ -15,6 +15,7 @@
 
 #pragma once
 
+#include <mutex>
 #include <vector>
 #include <thread>
 
@@ -61,7 +62,7 @@ class Client {
 class ChannelMonitor {
  public:
   ChannelMonitor(std::shared_ptr<ModemSimulator> modem, cvd::SharedFD server);
-  ~ChannelMonitor() = default;
+  ~ChannelMonitor();
 
   ChannelMonitor(const ChannelMonitor&) = delete;
   ChannelMonitor& operator=(const ChannelMonitor&) = delete;
@@ -86,7 +87,7 @@ class ChannelMonitor {
   void OnClientSocketClosed(int sock);
   void ReadCommand(Client& client);
 
-  [[noreturn]] void MonitorLoop();
+  void MonitorLoop();
 };
 
 };  // namespace cvd

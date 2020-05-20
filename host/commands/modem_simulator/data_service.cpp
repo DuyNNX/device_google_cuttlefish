@@ -15,13 +15,11 @@
 
 #include <android-base/strings.h>
 
-#include "common/libs/device_config/device_config.h"
+#include "device_config.h"
 
 #include "data_service.h"
 
 namespace cvd {
-
-static std::unique_ptr<cvd::DeviceConfig> data_connet_config_ = nullptr;;
 
 DataService::DataService(int32_t service_id,
                          std::weak_ptr<ChannelMonitor> channel_monitor,
@@ -47,11 +45,6 @@ void DataService::InitializeCommandHandlers() {
 }
 
 void DataService::InitializeServiceState() {
-  // Initialize data connection config
-  data_connet_config_ = cvd::DeviceConfig::Get();
-  if (!data_connet_config_) {
-    LOG(DEBUG) << "Failed to open device configuration!";
-  }
 }
 
 /**
@@ -129,9 +122,9 @@ void DataService::HandlePDPContext(const Client& client, std::string& command) {
   std::string ip_type(cmd.GetNextStr(','));
   std::string apn(cmd.GetNextStr(','));
 
-  auto address = data_connet_config_->ril_address_and_prefix();
-  auto dnses = data_connet_config_->ril_dns();
-  auto gateways = data_connet_config_->ril_gateway();
+  auto address = cvd::modem::DeviceConfig::ril_address_and_prefix();
+  auto dnses = cvd::modem::DeviceConfig::ril_dns();
+  auto gateways = cvd::modem::DeviceConfig::ril_gateway();
 
   PDPContext pdp_context = {cid,
                             PDPContext::ACTIVE,
