@@ -50,6 +50,10 @@ class NetworkService : public ModemService, public std::enable_shared_from_this<
   void HandleSetPreferredNetworkType(const Client& client, std::string& command);
   void HandleNetworkRegistration(cvd::SharedFD client, std::string& command);
 
+ void HandleReceiveRemoteVoiceDataReg(const Client& client, std::string& command);
+  void HandleReceiveRemoteCTEC(const Client& client, std::string& command);
+  void HandleReceiveRemoteSignal(const Client& client, std::string& command);
+
   void OnSimStatusChanged(SimService::SimStatus sim_status);
   void OnVoiceRegisterStateChanged();
   void OnDataRegisterStateChanged();
@@ -76,6 +80,7 @@ class NetworkService : public ModemService, public std::enable_shared_from_this<
   bool IsHasNetwork();
   void UpdateRegisterState(RegistrationState state);
   void AdjustSignalStrengthValue(int& value, const std::pair<int, int>& range);
+  void SetSignalStrengthValue(int& value, const std::pair<int, int>& range, double percentd);
   std::string GetSignalStrength();
 
   std::shared_ptr<MiscService> misc_service_;
