@@ -13,7 +13,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include "host/libs/config/cuttlefish_config.h"
+#include "device_config.h"
 
 #include "modem_service.h"
 
@@ -133,9 +133,7 @@ void ModemService::CloseRemoteConnection(cvd::SharedFD remote_client) {
 }
 
 std::string ModemService::GetHostPort() {
-  auto config = vsoc::CuttlefishConfig::Get();
-  auto instance = config->ForDefaultInstance();
-  auto host_port = instance.host_port();
+  auto host_port = cvd::modem::DeviceConfig::host_port();
   std::stringstream ss;
   ss << host_port;
   return ss.str();
