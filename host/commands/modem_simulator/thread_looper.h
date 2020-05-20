@@ -15,8 +15,10 @@
 
 #pragma once
 
+#include <atomic>
 #include <chrono>
 #include <deque>
+#include <functional>
 #include <mutex>
 #include <condition_variable>
 
