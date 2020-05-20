@@ -7830,7 +7830,9 @@ typedef enum {
  */
 #define RIL_UNSOL_KEEPALIVE_STATUS 1050
 
-#define RIL_UNSOL_RESPONSE_LAST RIL_UNSOL_KEEPALIVE_STATUS
+#define RIL_UNSOL_PHYSICAL_CHANNEL_CONFIGS 1051
+
+#define RIL_UNSOL_RESPONSE_LAST RIL_UNSOL_PHYSICAL_CHANNEL_CONFIGS
 
 /***********************************************************************/
 
@@ -7840,7 +7842,7 @@ typedef enum {
  *
  * "data" is the RIL_SimSlotStatus_V1_2 structure
  */
-#define RIL_UNSOL_CONFIG_ICC_SLOT_STATUS 1051
+#define RIL_UNSOL_CONFIG_ICC_SLOT_STATUS 1052
 
 #define RIL_UNSOL_RESPONSE_RADIO_CONFIG_LAST RIL_UNSOL_CONFIG_ICC_SLOT_STATUS
 

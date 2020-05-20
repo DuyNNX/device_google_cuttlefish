@@ -13,8 +13,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include "host/libs/config/cuttlefish_config.h"
-
 #include "call_service.h"
 #include "nvram_config.h"
 
@@ -255,11 +253,11 @@ void CallService::HandleRejectCall(const Client& client) {
   for (auto iter = active_calls_.begin(); iter != active_calls_.end();) {
     /* ATH: hangup, since user is busy */
     if (iter->second.isCallIncoming()) {
-      auto temp = iter;
       SendCallStatusToRemote(iter->second, CallStatus::CALL_STATE_HANGUP);
-      active_calls_.erase(temp);
+      iter = active_calls_.erase(iter);
+    } else {
+      ++iter;
     }
-    ++iter;
   }
 
   client.SendCommandResponse("OK");
@@ -384,20 +382,20 @@ void CallService::HandleHangup(const Client& client,std::string& command) {
         if (iter->second.isCallIncoming() ||
             iter->second.isCallBackground() ||
             iter->second.isCallWaiting()) {
-          auto temp = iter;
           SendCallStatusToRemote(iter->second, CallStatus::CALL_STATE_HANGUP);
-          active_calls_.erase(temp);
+          iter = active_calls_.erase(iter);
+        } else {
+          ++iter;
         }
-        ++iter;
       }
       break;
     case 1:
       if (index == -1) {  // Release all active calls and accepts the other(hold or waiting) call
         for (auto iter = active_calls_.begin(); iter != active_calls_.end();) {
           if (iter->second.isCallActive()) {
-            auto temp = iter;
             SendCallStatusToRemote(iter->second, CallStatus::CALL_STATE_HANGUP);
-            active_calls_.erase(temp);
+            iter = active_calls_.erase(iter);
+            continue;
           } else if (iter->second.isCallBackground() ||
               iter->second.isCallWaiting()) {
             iter->second.SetCallActive();

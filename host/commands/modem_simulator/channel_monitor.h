@@ -15,6 +15,7 @@
 
 #pragma once
 
+#include <mutex>
 #include <vector>
 #include <thread>
 
@@ -45,6 +46,7 @@ class Client {
   std::string incomplete_command;
   std::mutex *write_mutex;
   bool first_read_command_;  // Only used when ClientType::REMOTE
+  bool is_valid = true;
 
   Client();
   ~Client();
@@ -61,7 +63,7 @@ class Client {
 class ChannelMonitor {
  public:
   ChannelMonitor(std::shared_ptr<ModemSimulator> modem, cvd::SharedFD server);
-  ~ChannelMonitor() = default;
+  ~ChannelMonitor();
 
   ChannelMonitor(const ChannelMonitor&) = delete;
   ChannelMonitor& operator=(const ChannelMonitor&) = delete;
@@ -86,7 +88,7 @@ class ChannelMonitor {
   void OnClientSocketClosed(int sock);
   void ReadCommand(Client& client);
 
-  [[noreturn]] void MonitorLoop();
+  void MonitorLoop();
 };
 
 };  // namespace cvd

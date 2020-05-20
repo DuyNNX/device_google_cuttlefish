@@ -63,6 +63,9 @@ void ModemSimulator::RegisterModemService() {
   // For getting sim status and operator
   modem_services_[kNetworkService]->DeliverModemServicePtr(
       kSimService, modem_services_[kSimService]);
+  // For updating physical channel configs
+  modem_services_[kNetworkService]->DeliverModemServicePtr(
+      kDataService, modem_services_[kDataService]);
 
   // SimService hold weak_ptr of NetworkService
   modem_services_[kSimService]->DeliverModemServicePtr(
