@@ -16,6 +16,7 @@
 cc_binary_host {
     name: "secure_env",
     srcs: [
+        "blob_serialization.cpp",
         "composite_serialization.cpp",
         "encrypted_serializable.cpp",
         "hmac_serializable.cpp",
