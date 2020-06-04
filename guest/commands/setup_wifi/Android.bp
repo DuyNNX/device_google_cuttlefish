@@ -22,11 +22,7 @@ cc_binary {
     shared_libs: [
         "cuttlefish_net",
         "libbase",
-        "libcutils",
         "liblog",
-    ],
-    static_libs: [
-        "libgflags",
     ],
     defaults: ["cuttlefish_guest_only"]
 }
