@@ -105,6 +105,7 @@ cvd_host_shared_libraries := \
     libkeymaster_portable.so \
     libsoft_attestation_cert.so \
     libcuttlefish_security.so \
+    ms-tpm-20-ref-lib.so \
 
 webrtc_assets := \
     index.html \
