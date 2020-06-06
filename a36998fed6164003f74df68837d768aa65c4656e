@@ -1,0 +1,48 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003297993",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1324707?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "7e7a86ed_9ef2b354",
+          "description": "Change to \"host/commands/secure_env/hmac_serializable.h\"",
+          "replacements": [
+            {
+              "path": "host/commands/secure_env/hmac_serializable.h",
+              "range": {
+                "startLine": 33,
+                "startChar": 19,
+                "endLine": 33,
+                "endChar": 29
+              },
+              "replacement": "accommodate"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "f9c8a2e7_122e1192",
+        "filename": "host/commands/secure_env/hmac_serializable.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-06-06T00:12:20Z",
+      "side": 1,
+      "message": "Common typo found: \"accomodate\" -- should it be \"accommodate\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 33,
+        "startChar": 19,
+        "endLine": 33,
+        "endChar": 29
+      },
+      "revId": "a36998fed6164003f74df68837d768aa65c4656e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
