@@ -304,8 +304,14 @@ PRODUCT_PACKAGES += \
     camera.cutf \
     camera.cutf.jpeg \
     camera.device@3.2-impl \
-    android.hardware.camera.provider@2.4-impl \
+    android.hardware.camera.provider@2.4-impl
+ifeq ($(TARGET_SUPPORTS_32_BIT_APPS),true)
+PRODUCT_PACKAGES += \
     android.hardware.camera.provider@2.4-service
+else
+PRODUCT_PACKAGES += \
+    android.hardware.camera.provider@2.4-service_64
+endif
 
 #
 # Gatekeeper
