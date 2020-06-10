@@ -19,6 +19,7 @@
 #include <android-base/logging.h>
 
 #include "common/libs/fs/shared_fd.h"
+#include "common/libs/utils/tee_logging.h"
 #include "host/libs/config/cuttlefish_config.h"
 
 DEFINE_int32(
@@ -29,18 +30,28 @@ int main(int argc, char** argv) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);
   google::ParseCommandLineFlags(&argc, &argv, true);
 
-  CHECK(vsoc::CuttlefishConfig::Get()) << "Could not open config";
+  auto config = vsoc::CuttlefishConfig::Get();
+
+  CHECK(config) << "Could not open cuttlefish config";
+
+  auto instance = config->ForDefaultInstance();
+
+  if (config->run_as_daemon()) {
+    android::base::SetLogger(
+        cvd::LogToFiles({instance.launcher_log_path()}));
+  } else {
+    android::base::SetLogger(
+        cvd::LogToStderrAndFiles({instance.launcher_log_path()}));
+  }
+
+  auto device_config = cvd::DeviceConfig::Get();
+
+  CHECK(device_config) << "Could not open device config";
 
   cvd::SharedFD server_fd = cvd::SharedFD::Dup(FLAGS_server_fd);
 
   CHECK(server_fd->IsOpen()) << "Inheriting logcat server: "
                              << server_fd->StrError();
-
-  auto device_config = cvd::DeviceConfig::Get();
-  if (!device_config) {
-    LOG(ERROR) << "Failed to obtain device configuration";
-    return -1;
-  }
 
   // Server loop
   while (true) {

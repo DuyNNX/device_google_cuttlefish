@@ -22,6 +22,8 @@
 #include <iomanip>
 #include <sstream>
 
+#include "host/libs/config/cuttlefish_config.h"
+#include "common/libs/utils/tee_logging.h"
 #include "common/libs/fs/shared_fd.h"
 
 DEFINE_int32(
@@ -57,6 +59,20 @@ static std::string next_tombstone_path() {
 int main(int argc, char** argv) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);
   google::ParseCommandLineFlags(&argc, &argv, true);
+
+  auto config = vsoc::CuttlefishConfig::Get();
+
+  CHECK(config) << "Could not open cuttlefish config";
+
+  auto instance = config->ForDefaultInstance();
+
+  if (config->run_as_daemon()) {
+    android::base::SetLogger(
+        cvd::LogToFiles({instance.launcher_log_path()}));
+  } else {
+    android::base::SetLogger(
+        cvd::LogToStderrAndFiles({instance.launcher_log_path()}));
+  }
 
   cvd::SharedFD server_fd = cvd::SharedFD::Dup(FLAGS_server_fd);
   close(FLAGS_server_fd);
