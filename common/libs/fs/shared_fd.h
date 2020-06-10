@@ -259,6 +259,17 @@ class FileInstance {
   // in probably isn't modified, but the API spec doesn't have const.
   bool IsSet(fd_set* in) const;
 
+  // Used with O_TMPFILE files to attach them to the filesystem.
+  int LinkAtFdCwd(const std::string& path) {
+    std::string name = "/proc/self/fd/";
+    name += std::to_string(fd_);
+    errno = 0;
+    int rval = linkat(
+        AT_FDCWD, name.c_str(), AT_FDCWD, path.c_str(), AT_SYMLINK_FOLLOW);
+    errno_ = errno;
+    return rval;
+  }
+
   int Listen(int backlog) {
     errno = 0;
     int rval = listen(fd_, backlog);

@@ -20,6 +20,7 @@
 #include <gflags/gflags.h>
 
 #include "android-base/logging.h"
+#include "common/libs/utils/tee_logging.h"
 #include "host/frontend/vnc_server/vnc_server.h"
 #include "host/frontend/vnc_server/vnc_utils.h"
 #include "host/libs/config/cuttlefish_config.h"
@@ -28,9 +29,23 @@ DEFINE_bool(agressive, false, "Whether to use agressive server");
 DEFINE_int32(port, 6444, "Port where to listen for connections");
 
 int main(int argc, char* argv[]) {
-  using ::android::base::ERROR;
   ::android::base::InitLogging(argv, android::base::StderrLogger);
-  ::gflags::ParseCommandLineFlags(&argc, &argv, true);
+  google::ParseCommandLineFlags(&argc, &argv, true);
+
+  auto config = vsoc::CuttlefishConfig::Get();
+
+  CHECK(config) << "Could not open cuttlefish config";
+
+  auto instance = config->ForDefaultInstance();
+
+  if (config->run_as_daemon()) {
+    android::base::SetLogger(
+        cvd::LogToFiles({instance.launcher_log_path()}));
+  } else {
+    android::base::SetLogger(
+        cvd::LogToStderrAndFiles({instance.launcher_log_path()}));
+  }
+
   cvd::vnc::VncServer vnc_server(FLAGS_port, FLAGS_agressive);
   vnc_server.MainLoop();
 }

@@ -21,6 +21,11 @@
 
 #include "common/libs/fs/shared_fd.h"
 
+#ifdef CUTTLEFISH_HOST
+#include "common/libs/utils/tee_logging.h"
+#include "host/libs/config/cuttlefish_config.h"
+#endif // CUTTLEFISH_HOST
+
 constexpr std::size_t kMaxPacketSize = 8192;
 
 DEFINE_string(server, "",
@@ -216,7 +221,24 @@ bool socketErrorIsRecoverable(int error) {
 }  // namespace
 
 int main(int argc, char* argv[]) {
-  gflags::ParseCommandLineFlags(&argc, &argv, true);
+  ::android::base::InitLogging(argv, android::base::StderrLogger);
+  google::ParseCommandLineFlags(&argc, &argv, true);
+
+#ifdef CUTTLEFISH_HOST
+  auto config = vsoc::CuttlefishConfig::Get();
+
+  CHECK(config) << "Could not open cuttlefish config";
+
+  auto instance = config->ForDefaultInstance();
+
+  if (config->run_as_daemon()) {
+    android::base::SetLogger(
+        cvd::LogToFiles({instance.launcher_log_path()}));
+  } else {
+    android::base::SetLogger(
+        cvd::LogToStderrAndFiles({instance.launcher_log_path()}));
+  }
+#endif // CUTTLEFISH_HOST
 
   CHECK(FLAGS_tcp_port != 0) << "Must specify -tcp_port flag";
   CHECK(FLAGS_vsock_port != 0) << "Must specify -vsock_port flag";
