@@ -1,0 +1,25 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003360709",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1294202?revision\u003d9",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d76d6fed_87c1772e",
+        "filename": "guest/hals/ril/reference-ril/Android.mk",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-06-10T18:11:54Z",
+      "side": 1,
+      "message": "Android.​mk files are being deprecated, please use blueprint files (go/soong) to define the modules",
+      "revId": "16d003678eed7ef82f316d0e5e2c4c9279cc3e54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
