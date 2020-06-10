@@ -1,5 +1,7 @@
 #include "host/commands/assemble_cvd/flags.h"
 
+#include <fcntl.h>
+
 #include <algorithm>
 #include <iostream>
 #include <fstream>
@@ -10,6 +12,7 @@
 
 #include "common/libs/utils/environment.h"
 #include "common/libs/utils/files.h"
+#include "common/libs/utils/tee_logging.h"
 #include "host/commands/assemble_cvd/boot_image_unpacker.h"
 #include "host/commands/assemble_cvd/data_image.h"
 #include "host/commands/assemble_cvd/image_aggregator.h"
@@ -784,6 +787,10 @@ void CreateCompositeDisk(const cuttlefish::CuttlefishConfig& config) {
 
 } // namespace
 
+#ifndef O_TMPFILE
+# define O_TMPFILE (020000000 | O_DIRECTORY)
+#endif
+
 const cuttlefish::CuttlefishConfig* InitFilesystemAndCreateConfig(
     int* argc, char*** argv, cuttlefish::FetcherConfig fetcher_config) {
   if (!ParseCommandLineFlags(argc, argv)) {
@@ -807,6 +814,28 @@ const cuttlefish::CuttlefishConfig* InitFilesystemAndCreateConfig(
     }
   }
 
+  std::string assembly_dir_parent = cuttlefish::AbsolutePath(FLAGS_instance_dir);
+  while (assembly_dir_parent[assembly_dir_parent.size() - 1] == '/') {
+    assembly_dir_parent =
+        assembly_dir_parent.substr(0, FLAGS_instance_dir.rfind('/'));
+  }
+  assembly_dir_parent =
+      assembly_dir_parent.substr(0, FLAGS_instance_dir.rfind('/'));
+  auto log =
+      cuttlefish::SharedFD::Open(
+          assembly_dir_parent,
+          O_WRONLY | O_TMPFILE,
+          S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP);
+  if (!log->IsOpen()) {
+    LOG(ERROR) << "Could not open O_TMPFILE precursor to assemble_cvd.log: "
+               << log->StrError();
+  } else {
+    android::base::SetLogger(cuttlefish::TeeLogger({
+      {cuttlefish::ConsoleSeverity(), cuttlefish::SharedFD::Dup(2)},
+      {cuttlefish::LogFileSeverity(), log},
+    }));
+  }
+
   auto internal_dir = FLAGS_instance_dir + "/" + cuttlefish::kInternalDirName;
   if (!cuttlefish::DirectoryExists(internal_dir)) {
     if (mkdir(internal_dir.c_str(), S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH) <
@@ -815,6 +844,19 @@ const cuttlefish::CuttlefishConfig* InitFilesystemAndCreateConfig(
                  << internal_dir << ". Error: " << errno;
       exit(AssemblerExitCodes::kInstanceDirCreationError);
     }
+  }
+
+  // Do this early so that the config object is ready for anything that needs it
+  auto config = cuttlefish::CuttlefishConfig::Get();
+  if (!config) {
+    LOG(ERROR) << "Failed to obtain config singleton";
+    exit(AssemblerExitCodes::kCuttlefishConfigurationInitError);
+  }
+
+  if (log->LinkAtCwd(config->PerInstancePath("assemble_cvd.log"))) {
+    LOG(ERROR) << "Unable to persist assemble_cvd log at "
+      << config->PerInstancePath("assemble_cvd.log")
+      << ": " << log->StrError();
   }
 
   if (!cuttlefish::FileHasContent(FLAGS_boot_image)) {
@@ -826,12 +868,6 @@ const cuttlefish::CuttlefishConfig* InitFilesystemAndCreateConfig(
 
   if (!InitializeCuttlefishConfiguration(*boot_img_unpacker)) {
     LOG(ERROR) << "Failed to initialize configuration";
-    exit(AssemblerExitCodes::kCuttlefishConfigurationInitError);
-  }
-  // Do this early so that the config object is ready for anything that needs it
-  auto config = cuttlefish::CuttlefishConfig::Get();
-  if (!config) {
-    LOG(ERROR) << "Failed to obtain config singleton";
     exit(AssemblerExitCodes::kCuttlefishConfigurationInitError);
   }
 

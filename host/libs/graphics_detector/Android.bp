@@ -47,6 +47,7 @@ cc_binary {
     static_libs: [
         "libcuttlefish_graphics_detector",
         "libgflags",
+        "libjsoncpp",
     ],
     defaults: ["cuttlefish_host_and_guest"],
 }
