@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae0115c4_4f60cf3e",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-11T23:44:59Z",
+      "side": 1,
+      "message": "should this be a warning or an error if --resume\u003dtrue was actually present in the command line instead of defaulting to true?",
+      "range": {
+        "startLine": 961,
+        "startChar": 6,
+        "endLine": 961,
+        "endChar": 16
+      },
+      "revId": "765fecace2c35ce1e28c215d432fe4b398650a8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
