@@ -307,6 +307,7 @@ bool Sensor::threadLoop() {
           " %d x %d, format %x, stride %d, buf %p, img %p",
           i, b.streamId, b.width, b.height, b.format, b.stride, b.buffer,
           b.img);
+      ALOGE("jasonjason doing capture with w:%d h:%d stride:%d img:%p", b.width, b.height, b.stride, b.img);
       switch (b.format) {
         case HAL_PIXEL_FORMAT_RAW16:
           captureRaw(b.img, gain, b.stride);
