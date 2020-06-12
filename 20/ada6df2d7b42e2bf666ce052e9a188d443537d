@@ -1,0 +1,9 @@
+Autosubmit+1: Alistair Delva <adelva@google.com>
+Code-Review+2: Raff Tsai <rafftsai@google.com>
+Build-Cop-Override+1: Raff Tsai <rafftsai@google.com>
+Presubmit-Verified-1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Alistair Delva <adelva@google.com>
+Submitted-at: Fri, 12 Jun 2020 05:22:16 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/google/cuttlefish/+/1332611
+Project: device/google/cuttlefish
+Branch: refs/heads/master
