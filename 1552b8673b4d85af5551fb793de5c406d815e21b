@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff780c4e_387e45f7",
+        "filename": "common/libs/fs/shared_fd.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-12T17:45:46Z",
+      "side": 1,
+      "message": "This name is not very good (even though it matches the name of the constant). Wouldn\u0027t calling it \u0027LinkAtCwd\u0027 be more readable? as opposed to fd-\u003eLinkAtFdCwd(\u0027path\u0027) (what\u0027s the second Fd in that name?)",
+      "range": {
+        "startLine": 263,
+        "startChar": 6,
+        "endLine": 263,
+        "endChar": 17
+      },
+      "revId": "1552b8673b4d85af5551fb793de5c406d815e21b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df76a6ad_97c85f87",
+        "filename": "common/libs/fs/shared_fd.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-12T17:45:46Z",
+      "side": 1,
+      "message": "nit: with an absolute path in the second argument, this argument is ignored. Consider passing -1 instead so that it\u0027s clear it\u0027s not used.",
+      "range": {
+        "startLine": 268,
+        "startChar": 8,
+        "endLine": 268,
+        "endChar": 16
+      },
+      "revId": "1552b8673b4d85af5551fb793de5c406d815e21b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abda426c_e5db0dad",
+        "filename": "host/frontend/vnc_server/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-12T17:45:46Z",
+      "side": 1,
+      "message": "this code is repeated a few times. it should be encapsulated in a function in a static library. Throw in that function the call to InitLogging as well",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 3
+      },
+      "revId": "1552b8673b4d85af5551fb793de5c406d815e21b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
