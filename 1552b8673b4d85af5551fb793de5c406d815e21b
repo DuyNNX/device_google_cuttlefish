@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bcbc5467_a823f8f8",
+        "filename": "common/libs/fs/shared_fd.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-06-12T21:23:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff780c4e_387e45f7",
+      "range": {
+        "startLine": 263,
+        "startChar": 6,
+        "endLine": 263,
+        "endChar": 17
+      },
+      "revId": "1552b8673b4d85af5551fb793de5c406d815e21b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df76a6ad_97c85f87",
         "filename": "common/libs/fs/shared_fd.h",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a3e13a38_67a92dff",
+        "filename": "common/libs/fs/shared_fd.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-06-12T21:23:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df76a6ad_97c85f87",
+      "range": {
+        "startLine": 268,
+        "startChar": 8,
+        "endLine": 268,
+        "endChar": 16
+      },
+      "revId": "1552b8673b4d85af5551fb793de5c406d815e21b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "abda426c_e5db0dad",
         "filename": "host/frontend/vnc_server/main.cpp",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "1552b8673b4d85af5551fb793de5c406d815e21b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79c3c73f_9c396072",
+        "filename": "host/frontend/vnc_server/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-06-12T21:23:23Z",
+      "side": 1,
+      "message": "Good point, done. I\u0027ve put it in host/libs/config/logging.{h,cpp}.\n\nI\u0027ve also done another pass through the host executables, and made sure the subprocesses of run_cvd all have it. If any are missing the common log set up, they\u0027ll be dropped from the output log files.",
+      "parentUuid": "abda426c_e5db0dad",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 3
+      },
+      "revId": "1552b8673b4d85af5551fb793de5c406d815e21b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
