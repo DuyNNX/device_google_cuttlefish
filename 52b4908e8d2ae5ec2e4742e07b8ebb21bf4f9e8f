@@ -1,0 +1,92 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003414800",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1315413?revision\u003d8",
+      "fixSuggestions": [
+        {
+          "fixId": "30100bce_f0b0c44a",
+          "description": "Change to \"host/commands/secure_env/tpm_random_source.cpp\"",
+          "replacements": [
+            {
+              "path": "host/commands/secure_env/tpm_random_source.cpp",
+              "range": {
+                "startLine": 39,
+                "startChar": 44,
+                "endLine": 39,
+                "endChar": 50
+              },
+              "replacement": "error"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "2c7b190b_1ce715a8",
+        "filename": "host/commands/secure_env/tpm_random_source.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-06-13T00:55:31Z",
+      "side": 1,
+      "message": "Common typo found: \"errror\" -- should it be \"error\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 39,
+        "startChar": 44,
+        "endLine": 39,
+        "endChar": 50
+      },
+      "revId": "52b4908e8d2ae5ec2e4742e07b8ebb21bf4f9e8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003414800",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1315413?revision\u003d8",
+      "fixSuggestions": [
+        {
+          "fixId": "d1cd7727_79645e2f",
+          "description": "Change to \"host/commands/secure_env/tpm_random_source.cpp\"",
+          "replacements": [
+            {
+              "path": "host/commands/secure_env/tpm_random_source.cpp",
+              "range": {
+                "startLine": 52,
+                "startChar": 42,
+                "endLine": 52,
+                "endChar": 48
+              },
+              "replacement": "error"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "3902f94a_b7dac377",
+        "filename": "host/commands/secure_env/tpm_random_source.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-06-13T00:55:31Z",
+      "side": 1,
+      "message": "Common typo found: \"errror\" -- should it be \"error\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 52,
+        "startChar": 42,
+        "endLine": 52,
+        "endChar": 48
+      },
+      "revId": "52b4908e8d2ae5ec2e4742e07b8ebb21bf4f9e8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
