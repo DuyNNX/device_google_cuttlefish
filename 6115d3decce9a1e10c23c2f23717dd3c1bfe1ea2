@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6bf3538_ad4a9a93",
+        "filename": "host/commands/assemble_cvd/super_image_mixer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1061057
+      },
+      "writtenOn": "2020-06-14T15:04:31Z",
+      "side": 1,
+      "message": "should be system_target_archive",
+      "range": {
+        "startLine": 201,
+        "startChar": 17,
+        "endLine": 201,
+        "endChar": 39
+      },
+      "revId": "6115d3decce9a1e10c23c2f23717dd3c1bfe1ea2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afca2a9f_71968ba1",
+        "filename": "host/commands/assemble_cvd/super_image_mixer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1061057
+      },
+      "writtenOn": "2020-06-14T15:04:31Z",
+      "side": 1,
+      "message": "should be system_target_archive",
+      "range": {
+        "startLine": 203,
+        "startChar": 9,
+        "endLine": 203,
+        "endChar": 31
+      },
+      "revId": "6115d3decce9a1e10c23c2f23717dd3c1bfe1ea2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
