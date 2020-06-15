@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "75a32c43_0aa40f58",
+        "filename": "host/commands/secure_env/tpm_keymaster_context.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-06-15T17:58:21Z",
+      "side": 1,
+      "message": "optional: can just put `~TpmKeymasterContext() \u003d default` in header file since this is empty",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 1
+      },
+      "revId": "ddefee32fbc3a5afd4ae8a809838a35c34a093d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d2635df_176d40f0",
+        "filename": "host/commands/secure_env/tpm_keymaster_context.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-06-15T17:58:21Z",
+      "side": 1,
+      "message": "optional: can just omit or comment out the variable names for unused parameters to avoid the need for the void cast\n\nkeymaster_error_t TpmKeymasterContext::UpgradeKeyBlob(\n    const KeymasterKeyBlob\u0026 /*key_to_upgrade*/,\n    const AuthorizationSet\u0026 /*upgrade_params*/,\n    KeymasterKeyBlob* /*upgraded_key*/) const {\n...\n}",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 22
+      },
+      "revId": "ddefee32fbc3a5afd4ae8a809838a35c34a093d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2a6252bc_c6ec6cb1",
+        "filename": "host/commands/secure_env/tpm_keymaster_context.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-06-15T17:58:21Z",
+      "side": 1,
+      "message": "Will these clauses be filed in later? If not, maybe \n\nif (!hw_enforced.GetTagValue() \u0026\u0026 !sf_enforced.GetTagValue()) {\n  LOG(ERROR) ...\n}",
+      "range": {
+        "startLine": 141,
+        "startChar": 2,
+        "endLine": 143,
+        "endChar": 10
+      },
+      "revId": "ddefee32fbc3a5afd4ae8a809838a35c34a093d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
