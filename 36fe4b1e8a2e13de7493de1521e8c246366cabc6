@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1de5644e_47c78140",
+        "filename": "host/commands/secure_env/composite_serialization.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-06-15T20:13:50Z",
+      "side": 1,
+      "message": "Should there be a bounds check here to ensure the end of the buffer isn\u0027t hit?",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 38
+      },
+      "revId": "36fe4b1e8a2e13de7493de1521e8c246366cabc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9565bd2b_1c5a9198",
+        "filename": "host/commands/secure_env/composite_serialization.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-06-15T20:13:50Z",
+      "side": 1,
+      "message": "When deserializing data, how does this loop ensure data ends up at the appropriate member? Is there some sort of packet struct containing an ID serialized in the incoming stream?",
+      "range": {
+        "startLine": 43,
+        "startChar": 3,
+        "endLine": 43,
+        "endChar": 45
+      },
+      "revId": "36fe4b1e8a2e13de7493de1521e8c246366cabc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
