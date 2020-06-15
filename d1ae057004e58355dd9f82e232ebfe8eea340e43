@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44d1d8cd_b276e294",
+        "filename": "host/commands/secure_env/in_process_tpm.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-06-15T20:49:10Z",
+      "side": 1,
+      "message": "Should this be an addition? It seems odd to offset to before the passed in pointer unless there\u0027s a header struct? And should there be a range check of the offset if that\u0027s the case?",
+      "range": {
+        "startLine": 48,
+        "startChar": 54,
+        "endLine": 48,
+        "endChar": 55
+      },
+      "revId": "d1ae057004e58355dd9f82e232ebfe8eea340e43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
