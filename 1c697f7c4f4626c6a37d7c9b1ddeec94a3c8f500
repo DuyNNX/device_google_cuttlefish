@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14d8c61d_82e104d5",
+        "filename": "host/commands/secure_env/tpm_hmac.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-06-15T18:14:47Z",
+      "side": 1,
+      "message": "Is the variable shadowing of \"buffer\" intended?",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 28
+      },
+      "revId": "1c697f7c4f4626c6a37d7c9b1ddeec94a3c8f500",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
