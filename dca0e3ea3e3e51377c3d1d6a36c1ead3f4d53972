@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e877c54_76b89f7e",
+        "filename": "host/commands/secure_env/tpm_resource_manager.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-15T19:58:19Z",
+      "side": 1,
+      "message": "nit: given that used_slots_ is atomic this could be implemented without locking:\n```\nauto slot_num \u003d used_slots_.fetch_add();\nif (slot_num \u003e\u003d maximum_object_slots_) {\n    used_slots_--;\n    return nullptr;\n}\n...\n```\n\non the other hand that would put the increment and decrement of the counter in different classes, so it\u0027s up to you",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 36
+      },
+      "revId": "dca0e3ea3e3e51377c3d1d6a36c1ead3f4d53972",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
