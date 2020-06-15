@@ -22,6 +22,30 @@
       "revId": "765fecace2c35ce1e28c215d432fe4b398650a8b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2a7df21_1281c25a",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 961,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-06-15T23:33:48Z",
+      "side": 1,
+      "message": "That\u0027s a good point. I\u0027ve filed b/159068082 to cover the options here.",
+      "parentUuid": "ae0115c4_4f60cf3e",
+      "range": {
+        "startLine": 961,
+        "startChar": 6,
+        "endLine": 961,
+        "endChar": 16
+      },
+      "revId": "765fecace2c35ce1e28c215d432fe4b398650a8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
