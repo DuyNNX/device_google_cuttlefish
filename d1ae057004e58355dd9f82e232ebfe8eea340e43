@@ -22,6 +22,30 @@
       "revId": "d1ae057004e58355dd9f82e232ebfe8eea340e43",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ee91de3_445d6da4",
+        "filename": "host/commands/secure_env/in_process_tpm.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-06-16T21:00:33Z",
+      "side": 1,
+      "message": "This is intended to use the header struct pattern. The code is asserting that the TSS2_TCI_CONTEXT* pointer always points to the tcti_context_ variable inside of an InProcessTpm instance.\n\nIt\u0027s intended to be similar to the container_of macro in the linux kernel:\n\nhttps://www.fsl.cs.sunysb.edu/kernel-api/re85.html",
+      "parentUuid": "44d1d8cd_b276e294",
+      "range": {
+        "startLine": 48,
+        "startChar": 54,
+        "endLine": 48,
+        "endChar": 55
+      },
+      "revId": "d1ae057004e58355dd9f82e232ebfe8eea340e43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
