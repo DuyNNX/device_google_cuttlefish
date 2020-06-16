@@ -23,7 +23,6 @@ cc_library_static {
         "base_composer.cpp",
         "geometry_utils.cpp",
         "cpu_composer.cpp",
-        "stats_keeper.cpp",
     ],
     static_libs: [
         "libyuv_static",

@@ -563,12 +563,7 @@ int cvd_hwc_open(std::unique_ptr<ScreenView> screen_view,
   dev->base.eventControl = cvd_hwc_event_control;
   dev->base.getDisplayConfigs = cvd_hwc_get_display_configs;
   dev->base.getDisplayAttributes = cvd_hwc_get_display_attributes;
-#ifdef GATHER_STATS
-  dev->composer = new cvd::StatsKeepingComposer<ComposerType>(
-      dev->vsync_data.vsync_base_timestamp, std::move(screen_view));
-#else
   dev->composer = new ComposerType(std::move(screen_view));
-#endif
 
   if (!dev->composer) {
     ALOGE("Failed to instantiate the composer object");
