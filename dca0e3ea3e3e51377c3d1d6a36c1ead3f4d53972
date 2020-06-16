@@ -22,6 +22,30 @@
       "revId": "dca0e3ea3e3e51377c3d1d6a36c1ead3f4d53972",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd80aa2e_d382eea5",
+        "filename": "host/commands/secure_env/tpm_resource_manager.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-06-16T22:56:41Z",
+      "side": 1,
+      "message": "Ah I like this, thanks!",
+      "parentUuid": "0e877c54_76b89f7e",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 36
+      },
+      "revId": "dca0e3ea3e3e51377c3d1d6a36c1ead3f4d53972",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
