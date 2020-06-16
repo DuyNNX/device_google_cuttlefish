@@ -22,6 +22,30 @@
       "revId": "1c697f7c4f4626c6a37d7c9b1ddeec94a3c8f500",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d6866b2_f1d3248d",
+        "filename": "host/commands/secure_env/tpm_hmac.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-06-16T20:59:51Z",
+      "side": 1,
+      "message": "It is not, good catch.",
+      "parentUuid": "14d8c61d_82e104d5",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 28
+      },
+      "revId": "1c697f7c4f4626c6a37d7c9b1ddeec94a3c8f500",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
