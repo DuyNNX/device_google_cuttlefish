@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a5b6b059_600c5b1e",
+        "filename": "host/commands/secure_env/composite_serialization.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-06-16T21:00:45Z",
+      "side": 1,
+      "message": "The specification of keymaster::Serializable::Serialize says that implementations should stop writing at the end pointer:\n\nhttps://cs.android.com/android/platform/superproject/+/master:system/keymaster/include/keymaster/serializable.h;l\u003d44;drc\u003d5786bc98e24787f64c84a7586880160e6709ef15",
+      "parentUuid": "1de5644e_47c78140",
+      "range": {
+        "startLine": 35,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 38
+      },
+      "revId": "36fe4b1e8a2e13de7493de1521e8c246366cabc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9565bd2b_1c5a9198",
         "filename": "host/commands/secure_env/composite_serialization.cpp",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "36fe4b1e8a2e13de7493de1521e8c246366cabc6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6935a2ab_63b7e2a4",
+        "filename": "host/commands/secure_env/composite_serialization.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-06-16T21:00:45Z",
+      "side": 1,
+      "message": "The specification of keymaster::Serializable::Deserialize says that buf_ptr is advanced to point past the data for the particular type, relying on each implementation of keymaster::Serializable to know how much data it has to grab.\n\nhttps://cs.android.com/android/platform/superproject/+/master:system/keymaster/include/keymaster/serializable.h;l\u003d51;drc\u003d5786bc98e24787f64c84a7586880160e6709ef15\n\nThis class in particular isn\u0027t safe against data corruption, which could have data going into the wrong members. Data corruption is specifically addressed in aosp/1324707, which uses a signature/hmac to detect if there is any corruption.",
+      "parentUuid": "9565bd2b_1c5a9198",
+      "range": {
+        "startLine": 43,
+        "startChar": 3,
+        "endLine": 43,
+        "endChar": 45
+      },
+      "revId": "36fe4b1e8a2e13de7493de1521e8c246366cabc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
