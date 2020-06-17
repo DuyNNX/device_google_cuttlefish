@@ -25,7 +25,7 @@
 #include <mutex>
 #include <vector>
 
-namespace cvd {
+namespace cuttlefish {
 using Message = std::vector<std::uint8_t>;
 
 class ServerSocket;
@@ -105,4 +105,16 @@ Message CreateMessage(Ts... vals) {
   return m;
 }
 
-}  // namespace cvd
+}  // namespace cuttlefish
+
+// TODO(b/159054521): Delete this when no longer used.
+namespace cvd {
+
+using cuttlefish::Message;
+using cuttlefish::ClientSocket;
+using cuttlefish::ServerSocket;
+using cuttlefish::AppendInNetworkByteOrder;
+using cuttlefish::AppendToMessage;
+using cuttlefish::CreateMessage;
+
+} // namespace cvd
