@@ -22,6 +22,30 @@
       "revId": "c43ae3ba1f335bfbcda8ed6e839324d5c7eff359",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49d1d7c9_5867fe9a",
+        "filename": "shared/phone/overlay/frameworks/base/core/res/res/values/config.xml",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1463276
+      },
+      "writtenOn": "2020-06-17T17:03:04Z",
+      "side": 1,
+      "message": "Reverting these changes now.",
+      "parentUuid": "53af2fee_a26b1d44",
+      "range": {
+        "startLine": 4,
+        "startChar": 13,
+        "endLine": 4,
+        "endChar": 17
+      },
+      "revId": "c43ae3ba1f335bfbcda8ed6e839324d5c7eff359",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
