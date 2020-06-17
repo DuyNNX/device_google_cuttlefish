@@ -119,4 +119,35 @@ void TeeStderrToFile::SetFile(SharedFD file) {
   notifier_.notify_all();
 }
 
+TeeToFile::TeeToFile(int fd) {
+  fd_ = fd;
+  original_fd_ = SharedFD::Dup(fd_);
+
+  SharedFD stderr_read, stderr_write;
+  SharedFD::Pipe(&stderr_read, &stderr_write);
+  stderr_write->UNMANAGED_Dup2(fd_);
+  stderr_write->Close();
+
+  tee_.AddSubscriber(SharedFDWriter(original_fd_));
+  tee_.AddSubscriber(
+      [this](cvd::TeeBufferPtr data) {
+        std::unique_lock lock(mutex_);
+        while (!log_file_->IsOpen()) {
+          notifier_.wait(lock);
+        }
+        cvd::WriteAll(log_file_, *data);
+      });
+  tee_.Start(std::move(stderr_read));
+}
+
+TeeToFile::~TeeToFile() {
+  original_fd_->UNMANAGED_Dup2(fd_);
+}
+
+void TeeToFile::SetFile(SharedFD file) {
+  std::lock_guard lock(mutex_);
+  log_file_ = file;
+  notifier_.notify_all();
+}
+
 } // namespace

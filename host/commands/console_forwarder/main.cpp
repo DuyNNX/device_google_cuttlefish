@@ -25,6 +25,7 @@
 
 #include <common/libs/fs/shared_fd.h>
 #include <common/libs/fs/shared_select.h>
+#include <common/libs/fs/tee.h>
 #include <host/libs/config/cuttlefish_config.h>
 
 DEFINE_int32(console_in_fd,
@@ -82,6 +83,7 @@ class ConsoleForwarder {
         // other thread.
         ssize_t bytes_written = 0;
         ssize_t bytes_to_write = buffer.size();
+
         while (bytes_to_write > 0) {
           bytes_written =
               fd->Write(buffer.data() + bytes_written, bytes_to_write);
@@ -91,7 +93,7 @@ class ConsoleForwarder {
             // be done on the reading thread (failed client will be
             // disconnected, on serial console failure this process will abort).
             break;
-          }
+	  }
           bytes_to_write -= bytes_written;
         }
       }
@@ -126,6 +128,9 @@ class ConsoleForwarder {
           std::exit(-4);
         }
         buffer.resize(bytes_read);
+	for(auto i: buffer) {
+		LOG(ERROR) << i;
+	}
         if (client_fd->IsOpen()) {
           EnqueueWrite(std::move(buffer), client_fd);
         }
@@ -183,13 +188,13 @@ int main(int argc, char** argv) {
   }
   close(FLAGS_console_in_fd);
 
-  auto console_out = cvd::SharedFD::Dup(FLAGS_console_out_fd);
+ /* auto console_out = cvd::SharedFD::Dup(FLAGS_console_out_fd);
   close(FLAGS_console_out_fd);
   if (!console_out->IsOpen()) {
     LOG(ERROR) << "Error dupping fd " << FLAGS_console_out_fd << ": "
                << console_out->StrError();
     return -2;
-  }
+  }*/
 
   auto config = vsoc::CuttlefishConfig::Get();
   if (!config) {
@@ -198,6 +203,12 @@ int main(int argc, char** argv) {
   }
 
   auto instance = config->ForDefaultInstance();
+  cvd::TeeToFile console_tee(FLAGS_console_out_fd);
+
+  auto console_log = instance.PerInstancePath("console_log");
+  console_tee.SetFile(cvd::SharedFD::Creat(console_log.c_str(), 0755));
+  close(FLAGS_console_out_fd);
+
   auto console_socket_name = instance.console_path();
   auto socket = cvd::SharedFD::SocketLocalServer(console_socket_name.c_str(),
                                                  false,
@@ -209,7 +220,7 @@ int main(int argc, char** argv) {
     return -5;
   }
 
-  ConsoleForwarder console_forwarder(socket, console_in, console_out);
+  ConsoleForwarder console_forwarder(socket, console_in, console_tee.original_fd_);
 
   // Don't get a SIGPIPE from the clients
   if (sigaction(SIGPIPE, nullptr, nullptr) != 0) {
