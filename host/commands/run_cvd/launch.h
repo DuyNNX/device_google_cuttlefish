@@ -63,6 +63,7 @@ void LaunchConsoleForwarderIfEnabled(const cuttlefish::CuttlefishConfig& config,
 
 struct SecureEnvironmentPorts {
   unsigned int server_vsock_port;
+  unsigned int server_gatekeeper_port;
 };
 
 SecureEnvironmentPorts LaunchSecureEnvironment(
