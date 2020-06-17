@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53af2fee_a26b1d44",
+        "filename": "shared/phone/overlay/frameworks/base/core/res/res/values/config.xml",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-06-17T16:56:03Z",
+      "side": 1,
+      "message": "Copyright dates shouldn\u0027t be updated with content changes. They assert the first instance of copyright claim and these files are probably derived works too.",
+      "range": {
+        "startLine": 4,
+        "startChar": 13,
+        "endLine": 4,
+        "endChar": 17
+      },
+      "revId": "c43ae3ba1f335bfbcda8ed6e839324d5c7eff359",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
