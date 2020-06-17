@@ -84,7 +84,7 @@ int memfd_create_wrapper(const char* name, unsigned int flags) {
 
 }  // namespace
 
-namespace cvd {
+namespace cuttlefish {
 
 bool FileInstance::CopyFrom(FileInstance& in, size_t length) {
   std::vector<char> buffer(8192);
@@ -383,7 +383,7 @@ SharedFD SharedFD::SocketLocalServer(const std::string& name, bool abstract,
 }
 
 SharedFD SharedFD::VsockServer(unsigned int port, int type) {
-  auto vsock = cvd::SharedFD::Socket(AF_VSOCK, type, 0);
+  auto vsock = SharedFD::Socket(AF_VSOCK, type, 0);
   if (!vsock->IsOpen()) {
     return vsock;
   }
@@ -410,7 +410,7 @@ SharedFD SharedFD::VsockServer(int type) {
 }
 
 SharedFD SharedFD::VsockClient(unsigned int cid, unsigned int port, int type) {
-  auto vsock = cvd::SharedFD::Socket(AF_VSOCK, type, 0);
+  auto vsock = SharedFD::Socket(AF_VSOCK, type, 0);
   if (!vsock->IsOpen()) {
     return vsock;
   }
@@ -425,4 +425,4 @@ SharedFD SharedFD::VsockClient(unsigned int cid, unsigned int port, int type) {
   return vsock;
 }
 
-}  // namespace cvd
+}  // namespace cuttlefish

@@ -20,7 +20,7 @@
 
 #include "common/libs/fs/shared_fd.h"
 
-namespace cvd {
+namespace cuttlefish {
 
 /**
  * Reads from fd until it is closed or errors, storing all data in buf.
@@ -117,5 +117,16 @@ template<typename T>
 ssize_t WriteAllBinary(SharedFD fd, const T* binary_data) {
   return WriteAll(fd, (const char*) binary_data, sizeof(*binary_data));
 }
+
+} // namespace cuttlefish
+
+// TODO(b/159054521): Delete this when unused.
+namespace cvd {
+
+using cuttlefish::ReadAll;
+using cuttlefish::ReadExact;
+using cuttlefish::ReadExactBinary;
+using cuttlefish::WriteAll;
+using cuttlefish::WriteAllBinary;
 
 } // namespace cvd
