@@ -25,12 +25,10 @@ namespace Json {
 class Value;
 }
 
-namespace cvd {
+namespace cuttlefish {
+  
 constexpr char kLogcatSerialMode[] = "serial";
 constexpr char kLogcatVsockMode[] = "vsock";
-}
-
-namespace vsoc {
 
 constexpr char kDefaultUuidPrefix[] = "699acfc4-c8c4-11e7-882b-5065f31dc1";
 constexpr char kCuttlefishConfigEnvVarName[] = "CUTTLEFISH_CONFIG_FILE";
@@ -492,4 +490,47 @@ bool HostSupportsVsock();
 extern const char* const kGpuModeGuestSwiftshader;
 extern const char* const kGpuModeDrmVirgl;
 extern const char* const kGpuModeGfxStream;
-}  // namespace vsoc
+}  // namespace cuttlefish
+
+// TODO(b/159054521): Delete this when not used.
+namespace cvd {
+
+using cuttlefish::kLogcatSerialMode;
+using cuttlefish::kLogcatVsockMode;
+
+} // namespace cvd
+
+// TODO(b/159054521): Delete this when not used.
+namespace vsoc {
+
+using cuttlefish::kDefaultUuidPrefix;
+using cuttlefish::kCuttlefishConfigEnvVarName;
+using cuttlefish::kVsocUserPrefix;
+using cuttlefish::kBootStartedMessage;
+using cuttlefish::kBootCompletedMessage;
+using cuttlefish::kBootFailedMessage;
+using cuttlefish::kMobileNetworkConnectedMessage;
+using cuttlefish::kWifiConnectedMessage;
+using cuttlefish::kInternalDirName;
+using cuttlefish:: kCrosvmVarEmptyDir;
+
+using cuttlefish::AdbMode;
+using cuttlefish::CuttlefishConfig;
+
+using cuttlefish::GetInstance;
+using cuttlefish::GetGlobalConfigFileLink;
+using cuttlefish::ForCurrentInstance;
+using cuttlefish::ForCurrentInstance;
+using cuttlefish::GetDefaultMempath;
+using cuttlefish::GetDefaultPerInstanceVsockCid;
+using cuttlefish::DefaultHostArtifactsPath;
+using cuttlefish::DefaultGuestImagePath;
+using cuttlefish::DefaultEnvironmentPath;
+using cuttlefish::HostSupportsQemuCli;
+using cuttlefish::HostSupportsVsock;
+
+using cuttlefish::kGpuModeGuestSwiftshader;
+using cuttlefish::kGpuModeDrmVirgl;
+using cuttlefish::kGpuModeGfxStream;
+
+} // namespace vsoc

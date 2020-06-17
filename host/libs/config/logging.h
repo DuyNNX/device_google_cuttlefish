@@ -15,8 +15,15 @@
 
 #pragma once
 
-namespace cvd {
+namespace cuttlefish {
 
 void DefaultSubprocessLogging(char* argv[]);
+
+} // namespace cuttlefish
+
+// TODO(b/159054521): Delete this when not used.
+namespace cvd {
+
+using cuttlefish::DefaultSubprocessLogging;
 
 } // namespace cvd

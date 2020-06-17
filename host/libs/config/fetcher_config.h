@@ -23,7 +23,7 @@ namespace Json {
 class Value;
 }
 
-namespace cvd {
+namespace cuttlefish {
 
 // Order in enum is not guaranteed to be stable, serialized as a string.
 enum FileSource {
@@ -81,5 +81,15 @@ public:
 
   std::string FindCvdFileWithSuffix(const std::string& suffix) const;
 };
+
+} // namespace cuttlefish
+
+// TODO(b/159054521): Delete this when not used.
+namespace cvd {
+
+using cuttlefish::FileSource::GENERATED;
+using cuttlefish::FileSource;
+using cuttlefish::CvdFile;
+using cuttlefish::FetcherConfig;
 
 } // namespace cvd

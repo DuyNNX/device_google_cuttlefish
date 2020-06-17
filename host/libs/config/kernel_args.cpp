@@ -24,6 +24,8 @@
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/vm_manager/vm_manager.h"
 
+namespace cuttlefish {
+
 template<typename T>
 static void AppendVector(std::vector<T>* destination, const std::vector<T>& source) {
   destination->insert(destination->end(), source.begin(), source.end());
@@ -45,7 +47,7 @@ static std::string mac_to_str(const std::array<unsigned char, 6>& mac) {
   return stream.str();
 }
 
-std::vector<std::string> KernelCommandLineFromConfig(const vsoc::CuttlefishConfig& config) {
+std::vector<std::string> KernelCommandLineFromConfig(const CuttlefishConfig& config) {
   auto instance = config.ForDefaultInstance();
   std::vector<std::string> kernel_cmdline;
 
@@ -127,3 +129,5 @@ std::vector<std::string> KernelCommandLineFromConfig(const vsoc::CuttlefishConfi
 
   return kernel_cmdline;
 }
+
+} // namespace cuttlefish

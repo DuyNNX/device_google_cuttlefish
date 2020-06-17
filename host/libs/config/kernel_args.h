@@ -21,4 +21,12 @@
 
 #include "host/libs/config/cuttlefish_config.h"
 
-std::vector<std::string> KernelCommandLineFromConfig(const vsoc::CuttlefishConfig& config);
+namespace cuttlefish {
+
+std::vector<std::string> KernelCommandLineFromConfig(
+    const CuttlefishConfig& config);
+
+}
+
+// TODO(b/159054521): Delete when all uses refer to the cuttlefish namespace.
+using cuttlefish::KernelCommandLineFromConfig;
