@@ -67,4 +67,18 @@ public:
   void SetFile(SharedFD file);
 };
 
+class TeeToFile {
+  int fd_;
+  cvd::SharedFD log_file_;
+  cvd::SharedFD original_fd_;
+  std::condition_variable notifier_;
+  std::mutex mutex_;
+  Tee tee_; // This should be destroyed first, so placed last.
+public:
+  TeeToFile(int fd);
+  ~TeeToFile();
+
+  void SetFile(SharedFD file);
+};
+
 } // namespace cvd
