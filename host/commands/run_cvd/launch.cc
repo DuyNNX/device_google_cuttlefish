@@ -416,10 +416,15 @@ void LaunchTpm(cvd::ProcessMonitor* process_monitor,
 
 void LaunchSecureEnvironment(cvd::ProcessMonitor* process_monitor,
                              const vsoc::CuttlefishConfig& config) {
-  auto port = config.ForDefaultInstance().keymaster_vsock_port();
-  auto server = cvd::SharedFD::VsockServer(port, SOCK_STREAM);
+  auto keymaster_port = config.ForDefaultInstance().keymaster_vsock_port();
+  auto keymaster_server =
+      cvd::SharedFD::VsockServer(keymaster_port, SOCK_STREAM);
+  auto gatekeeper_port = config.ForDefaultInstance().gatekeeper_vsock_port();
+  auto gatekeeper_server =
+      cvd::SharedFD::VsockServer(gatekeeper_port, SOCK_STREAM);
   cvd::Command command(vsoc::DefaultHostArtifactsPath("bin/secure_env"));
-  command.AddParameter("-keymaster_fd=", server);
+  command.AddParameter("-keymaster_fd=", keymaster_server);
+  command.AddParameter("-gatekeeper_fd=", gatekeeper_server);
   process_monitor->StartSubprocess(std::move(command),
                                    GetOnSubprocessExitCallback(config));
 }
