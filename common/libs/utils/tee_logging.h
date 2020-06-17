@@ -22,14 +22,14 @@
 
 #include "common/libs/fs/shared_fd.h"
 
-namespace cvd {
+namespace cuttlefish {
 
 android::base::LogSeverity ConsoleSeverity();
 android::base::LogSeverity LogFileSeverity();
 
 struct SeverityTarget {
   android::base::LogSeverity severity;
-  cvd::SharedFD target;
+  SharedFD target;
 };
 
 class TeeLogger {
@@ -50,5 +50,16 @@ public:
 
 TeeLogger LogToFiles(const std::vector<std::string>& files);
 TeeLogger LogToStderrAndFiles(const std::vector<std::string>& files);
+
+} // namespace cuttlefish
+
+// TODO(b/159054521): Delete this when unused.
+namespace cvd {
+
+using cuttlefish::ConsoleSeverity;
+using cuttlefish::LogFileSeverity;
+using cuttlefish::TeeLogger;
+using cuttlefish::LogToFiles;
+using cuttlefish::LogToStderrAndFiles;
 
 } // namespace cvd

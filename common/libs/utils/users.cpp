@@ -27,6 +27,7 @@
 
 #include <android-base/logging.h>
 
+namespace cuttlefish {
 namespace {
 gid_t GroupIdFromName(const std::string& group_name) {
   struct group grp{};
@@ -71,9 +72,10 @@ std::vector<gid_t> GetSuplementaryGroups() {
   }
   return groups;
 }
+
 }  // namespace
 
-bool cvd::InGroup(const std::string& group) {
+bool InGroup(const std::string& group) {
   auto gid = GroupIdFromName(group);
   if (gid == static_cast<gid_t>(-1)) {
     return false;
@@ -90,3 +92,5 @@ bool cvd::InGroup(const std::string& group) {
   }
   return false;
 }
+
+} // namespace cuttlefish

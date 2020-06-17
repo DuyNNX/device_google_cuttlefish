@@ -17,8 +17,15 @@
 
 #include <string>
 
-namespace cvd {
+namespace cuttlefish {
 
 bool InGroup(const std::string& group);
 
-}  // namespace cvd
+}  // namespace cuttlefish
+
+// TODO(b/159054521): Delete this when unused.
+namespace cvd {
+
+using cuttlefish::InGroup;
+
+} // namespace cvd

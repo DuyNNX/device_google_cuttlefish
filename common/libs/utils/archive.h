@@ -18,7 +18,7 @@
 #include <string>
 #include <vector>
 
-namespace cvd {
+namespace cuttlefish {
 
 // Operations on archive files
 class Archive {
@@ -33,5 +33,12 @@ public:
                     const std::string& target_directory = ".");
   std::string ExtractToMemory(const std::string& path);
 };
+
+} // namespace cuttlefish
+
+// TODO(b/159054521): Delete this when unused.
+namespace cvd {
+
+using cuttlefish::Archive;
 
 } // namespace cvd

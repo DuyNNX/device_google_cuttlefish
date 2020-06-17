@@ -17,11 +17,20 @@
 
 #include <string>
 
-namespace cvd {
+namespace cuttlefish {
 
 std::string StringFromEnv(const std::string& varname,
                           const std::string& defval);
 
 std::string HostArch();
 
-}  // namespace cvd
+}  // namespace cuttlefish
+
+
+// TODO(b/159054521): Delete this when unused.
+namespace cvd {
+
+using cuttlefish::StringFromEnv;
+using cuttlefish::HostArch;
+
+} // namespace cvd

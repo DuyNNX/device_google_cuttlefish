@@ -20,10 +20,18 @@
 #include <string>
 #include <vector>
 
-namespace cvd {
+namespace cuttlefish {
 
 bool EncodeBase64(const void* _data, size_t size, std::string* out);
 
 bool DecodeBase64(const std::string& data, std::vector<uint8_t>* buffer);
 
-}  // namespace cvd
+}  // namespace cuttlefish
+
+// TODO(b/159054521): Delete this when unused.
+namespace cvd {
+
+using cuttlefish::EncodeBase64;
+using cuttlefish::DecodeBase64;
+
+} // namespace cvd

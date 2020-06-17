@@ -17,9 +17,16 @@
 
 #include <stdint.h>
 
-namespace cvd {
+namespace cuttlefish {
 
 // Returns the smallest multiple of 2^align_log greater than or equal to val.
 uint32_t AlignToPowerOf2(uint32_t val, uint8_t align_log);
 
-}  // namespace cvd
+}  // namespace cuttlefish
+
+// TODO(b/159054521): Delete this when unused.
+namespace cvd {
+
+using cuttlefish::AlignToPowerOf2;
+
+} // namespace cvd

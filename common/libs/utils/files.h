@@ -20,7 +20,8 @@
 #include <chrono>
 #include <string>
 
-namespace cvd {
+namespace cuttlefish {
+  
 bool FileExists(const std::string& path);
 bool FileHasContent(const std::string& path);
 bool DirectoryExists(const std::string& path);
@@ -43,4 +44,24 @@ struct FileSizes {
   off_t disk_size;
 };
 FileSizes SparseFileSizes(const std::string& path);
-}  // namespace cvd
+
+}  // namespace cuttlefish
+
+// TODO(b/159054521): Delete this when unused.
+namespace cvd {
+
+using cuttlefish::FileExists;
+using cuttlefish::FileHasContent;
+using cuttlefish::DirectoryExists;
+using cuttlefish::IsDirectoryEmpty;
+using cuttlefish::FileSize;
+using cuttlefish::RemoveFile;
+using cuttlefish::RenameFile;
+using cuttlefish::ReadFile;
+using cuttlefish::FileModificationTime;
+using cuttlefish::AbsolutePath;
+using cuttlefish::CurrentDirectory;
+using cuttlefish::FileSizes;
+using cuttlefish::SparseFileSizes;
+
+} // namespace cvd

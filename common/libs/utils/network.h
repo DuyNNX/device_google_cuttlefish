@@ -22,7 +22,7 @@
 
 #include "common/libs/fs/shared_fd.h"
 
-namespace cvd {
+namespace cuttlefish {
 // Creates, or connects to if it already exists, a tap network interface. The
 // user needs CAP_NET_ADMIN to create such interfaces or be the owner to connect
 // to one.
@@ -50,3 +50,15 @@ bool ReleaseDhcp4(SharedFD tap, const std::uint8_t mac_address[6],
                   const std::uint8_t dhcp_server_ip[4]);
 
 }
+
+// TODO(b/159054521): Delete this when unused.
+namespace cvd {
+
+using cuttlefish::OpenTapInterface;
+using cuttlefish::TapInterfacesInUse;
+using cuttlefish::DnsmasqDhcp4Lease;
+// operator<<(ostream&, DnsmasqDhcp4Lease&) is found through ADL
+using cuttlefish::ParseDnsmasqLeases;
+using cuttlefish::ReleaseDhcp4;
+
+} // namespace cvd
