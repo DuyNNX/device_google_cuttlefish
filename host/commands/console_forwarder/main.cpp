@@ -47,9 +47,11 @@ class ConsoleForwarder {
  public:
   ConsoleForwarder(cvd::SharedFD socket,
                    cvd::SharedFD console_in,
-                   cvd::SharedFD console_out) : socket_(socket),
+                   cvd::SharedFD console_out,
+                   cvd::SharedFD console_log) : socket_(socket),
                                                 console_in_(console_in),
-                                                console_out_(console_out) {}
+                                                console_out_(console_out),
+                                                console_log_(console_log) {}
   [[noreturn]] void StartServer() {
     // Create a new thread to handle writes to the console and to the any client
     // connected to the socket.
@@ -126,6 +128,7 @@ class ConsoleForwarder {
           std::exit(-4);
         }
         buffer.resize(bytes_read);
+        EnqueueWrite(buffer, console_log_);
         if (client_fd->IsOpen()) {
           EnqueueWrite(std::move(buffer), client_fd);
         }
@@ -158,6 +161,7 @@ class ConsoleForwarder {
   cvd::SharedFD socket_;
   cvd::SharedFD console_in_;
   cvd::SharedFD console_out_;
+  cvd::SharedFD console_log_;
   std::thread writer_thread_;
   std::mutex write_queue_mutex_;
   std::condition_variable condvar_;
@@ -209,7 +213,9 @@ int main(int argc, char** argv) {
     return -5;
   }
 
-  ConsoleForwarder console_forwarder(socket, console_in, console_out);
+  auto console_log = instance.PerInstancePath("console_log");
+  auto console_log_fd = cvd::SharedFD::Open(console_log.c_str(), O_CREAT | O_APPEND | O_WRONLY, 0666);
+  ConsoleForwarder console_forwarder(socket, console_in, console_out, console_log_fd);
 
   // Don't get a SIGPIPE from the clients
   if (sigaction(SIGPIPE, nullptr, nullptr) != 0) {
