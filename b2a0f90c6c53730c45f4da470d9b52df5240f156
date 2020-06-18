@@ -22,6 +22,29 @@
       "revId": "b2a0f90c6c53730c45f4da470d9b52df5240f156",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2de61ddb_829d2a0e",
+        "filename": "host/commands/console_forwarder/main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-06-18T18:29:04Z",
+      "side": 1,
+      "message": "Note that if console_forwarder ever crashes run_cvd will restart it and the file will be reset: creat includes O_TRUNC which deletes the file contents every time the file is opened.\n\nEither passing in the file descriptor from run_cvd (so that it persists between crashes) or opening the file with O_CREAT | O_APPEND | O_WRONLY (so the file is deleted only by assemble_cvd / powerwashing) would solve the problem.",
+      "range": {
+        "startLine": 216,
+        "startChar": 2,
+        "endLine": 217,
+        "endChar": 72
+      },
+      "revId": "b2a0f90c6c53730c45f4da470d9b52df5240f156",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
