@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60e93571_63319b77",
+        "filename": "host/commands/console_forwarder/main.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-18T18:18:38Z",
+      "side": 1,
+      "message": "nit: this copies the buffer unnecessarily, it might be better to use a shared pointer to vector  instead to share the same read-only buffer between the two consumers.",
+      "range": {
+        "startLine": 131,
+        "startChar": 8,
+        "endLine": 131,
+        "endChar": 43
+      },
+      "revId": "b2a0f90c6c53730c45f4da470d9b52df5240f156",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
