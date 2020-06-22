@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "de009a26_fed9f800",
+        "filename": "guest/hals/camera/GrallocModule.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-06-22T23:45:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad0b7a00_1be5a966",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 9
+      },
+      "revId": "9aaace5bb72dbf4f98ce0127135634c7cc7326d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bcf500a2_8164370a",
         "filename": "guest/hals/camera/GrallocModule.cpp",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "9aaace5bb72dbf4f98ce0127135634c7cc7326d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dece4c7b_6c846e07",
+        "filename": "guest/hals/camera/GrallocModule.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-06-22T23:45:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcf500a2_8164370a",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 9
+      },
+      "revId": "9aaace5bb72dbf4f98ce0127135634c7cc7326d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
