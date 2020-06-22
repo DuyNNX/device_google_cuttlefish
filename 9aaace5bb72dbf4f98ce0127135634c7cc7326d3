@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad0b7a00_1be5a966",
+        "filename": "guest/hals/camera/GrallocModule.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1141048
+      },
+      "writtenOn": "2020-06-22T23:41:42Z",
+      "side": 1,
+      "message": "nit, this doesn\u0027t look like an error ALOGV?",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 9
+      },
+      "revId": "9aaace5bb72dbf4f98ce0127135634c7cc7326d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcf500a2_8164370a",
+        "filename": "guest/hals/camera/GrallocModule.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1141048
+      },
+      "writtenOn": "2020-06-22T23:41:42Z",
+      "side": 1,
+      "message": "Same as above",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 9
+      },
+      "revId": "9aaace5bb72dbf4f98ce0127135634c7cc7326d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
