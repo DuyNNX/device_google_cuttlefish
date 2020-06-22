@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f062e318_43dcea86",
+        "filename": "shared/phone/overlay/frameworks/base/core/res/res/values/config.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-06-22T16:52:00Z",
+      "side": 1,
+      "message": "true ?",
+      "range": {
+        "startLine": 51,
+        "startChar": 61,
+        "endLine": 51,
+        "endChar": 66
+      },
+      "revId": "bd93a506420ff9b92f1be36e763f8c4ac375a784",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
