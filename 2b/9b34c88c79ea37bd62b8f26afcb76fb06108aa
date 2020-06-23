@@ -1,0 +1,8 @@
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Lint+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Code-Review+2: Cody Schuffelen <schuffelen@google.com>
+Submitted-by: Ram Muthiah <rammuthiah@google.com>
+Submitted-at: Tue, 23 Jun 2020 02:23:58 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/google/cuttlefish/+/1284953
+Project: device/google/cuttlefish
+Branch: refs/heads/master
