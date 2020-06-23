@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f684891d_96b5e70c",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-06-23T20:37:45Z",
+      "side": 1,
+      "message": "The way that assemble_cvd works now, the serial number to be set to a different value on every launch from the host. Some files are explicitly maintained on a `--resume\u003dtrue` run (the default), but running launch_cvd --daemon \u0026\u0026 stop_cvd \u0026\u0026 launch_cvd wipes the cuttlefish_config.json file that holds these configuration values. However, it will be maintained through a guest reboot, as that doesn\u0027t trigger assemble_cvd running agaijn.\n\nThe list of files maintained is here:\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/assemble_cvd/flags.cc;l\u003d1001;drc\u003da4a9f92d1ed01ee90310a9c4367edae6fb84fc14\n\nDoes this work for your use case?",
+      "range": {
+        "startLine": 492,
+        "startChar": 4,
+        "endLine": 492,
+        "endChar": 32
+      },
+      "revId": "e2897026b5bc92af217aee7ca0720fe232896a98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37d9986f_33b3d963",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-06-23T20:37:45Z",
+      "side": 1,
+      "message": "Can this use `FLAGS_serial_number + std::to_string(num)` as the prefix instead? Explicitly including `num` makes it so if some random fluke causes the random suffixes to be the same, it\u0027ll still have distinct serial numbers in a multi-device configuration.",
+      "range": {
+        "startLine": 493,
+        "startChar": 52,
+        "endLine": 493,
+        "endChar": 59
+      },
+      "revId": "e2897026b5bc92af217aee7ca0720fe232896a98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45fd3f95_3421f837",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1199,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-06-23T20:37:45Z",
+      "side": 1,
+      "message": "nit: if this was a `const std::string\u0026` instead of a const char*, rather than the ostringstream logic below it could return `prefix + str`.",
+      "range": {
+        "startLine": 1199,
+        "startChar": 31,
+        "endLine": 1199,
+        "endChar": 50
+      },
+      "revId": "e2897026b5bc92af217aee7ca0720fe232896a98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4ebe697_7cd0c2d8",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1204,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-06-23T20:37:45Z",
+      "side": 1,
+      "message": "Please test that this is actually producing random numbers on multiple runs with `--noresume`; we might not be calling srand() anywhere at the moment.\n\nAlternatively, this could use one of the c++ random number generators:\nhttps://en.cppreference.com/w/cpp/header/random",
+      "range": {
+        "startLine": 1204,
+        "startChar": 28,
+        "endLine": 1204,
+        "endChar": 34
+      },
+      "revId": "e2897026b5bc92af217aee7ca0720fe232896a98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
