@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d387bad5_c157ce13",
+        "filename": "guest/hals/hwcomposer/common/gralloc_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-24T18:59:31Z",
+      "side": 1,
+      "message": "nit: what would happen if someone forgets to call Unlock()? would it be possible to use RAII here?",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 16
+      },
+      "revId": "bd25e780f20c6f159c710f964511cb8d43d4b15e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
