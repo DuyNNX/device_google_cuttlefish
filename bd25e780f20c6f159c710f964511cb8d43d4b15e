@@ -46,6 +46,30 @@
       "revId": "bd25e780f20c6f159c710f964511cb8d43d4b15e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "690acc4a_7d197ecc",
+        "filename": "guest/hals/hwcomposer/common/gralloc_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-24T20:57:29Z",
+      "side": 1,
+      "message": "the problem now is that the GrallocBuffer object could be destroyed before you\u0027re done with the pointer and would unlock prematurely.\nI can only think of 2 ways to implement this behavior:\n- accept an std::function object that will be executed surrounded by lock() and unlock()\n- call unlock() in the destructor of the object returned by lock()\nThe second option is more complicated as it would require a new class(es) and you won\u0027t be able to return void* anymore, but it\u0027s arguably more elegant.\nEither option is fine with me, it looks like this is more work than necessary for something like this, so if you want to leave it with the original lock/unlock approach I\u0027m fine with that too.",
+      "parentUuid": "4480a924_fe276a2c",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 16
+      },
+      "revId": "bd25e780f20c6f159c710f964511cb8d43d4b15e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
