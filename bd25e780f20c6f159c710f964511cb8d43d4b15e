@@ -70,6 +70,30 @@
       "revId": "bd25e780f20c6f159c710f964511cb8d43d4b15e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "870aeb09_d4dc745d",
+        "filename": "guest/hals/hwcomposer/common/gralloc_utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-06-24T21:58:39Z",
+      "side": 1,
+      "message": "Ack, opened b/159834777 to follow up and added TODO comments on Lock/Unlock(). Removed the locked_ tracking as users must call Lock()/Unlock() currently.",
+      "parentUuid": "690acc4a_7d197ecc",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 16
+      },
+      "revId": "bd25e780f20c6f159c710f964511cb8d43d4b15e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
