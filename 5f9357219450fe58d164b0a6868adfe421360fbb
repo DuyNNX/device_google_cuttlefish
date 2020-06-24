@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9ecd06d_d839ba29",
+        "filename": "host/commands/secure_env/secure_env.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-06-24T21:42:57Z",
+      "side": 1,
+      "message": "optional nit: maybe \u0027keymaster::AndroidKeymaster takes ownership.\u0027 to be more direct",
+      "range": {
+        "startLine": 34,
+        "startChar": 33,
+        "endLine": 34,
+        "endChar": 72
+      },
+      "revId": "5f9357219450fe58d164b0a6868adfe421360fbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
