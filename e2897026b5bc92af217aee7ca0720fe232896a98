@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cd3db587_a135a8ed",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1498656
+      },
+      "writtenOn": "2020-06-24T14:11:29Z",
+      "side": 1,
+      "message": "While that is true, the problem that we face is when devices are communicating with external services. Since multiple hosts always create devices with the same serial number, we run on the services not being able to handle tens of thousands of devices with the same serial.",
+      "parentUuid": "f684891d_96b5e70c",
+      "range": {
+        "startLine": 492,
+        "startChar": 4,
+        "endLine": 492,
+        "endChar": 32
+      },
+      "revId": "e2897026b5bc92af217aee7ca0720fe232896a98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37d9986f_33b3d963",
         "filename": "host/commands/assemble_cvd/flags.cc",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2020-06-23T20:37:45Z",
       "side": 1,
       "message": "Can this use `FLAGS_serial_number + std::to_string(num)` as the prefix instead? Explicitly including `num` makes it so if some random fluke causes the random suffixes to be the same, it\u0027ll still have distinct serial numbers in a multi-device configuration.",
+      "range": {
+        "startLine": 493,
+        "startChar": 52,
+        "endLine": 493,
+        "endChar": 59
+      },
+      "revId": "e2897026b5bc92af217aee7ca0720fe232896a98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22a67ca1_379eba8e",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1498656
+      },
+      "writtenOn": "2020-06-24T14:11:29Z",
+      "side": 1,
+      "message": "I\u0027ve changed it to use `\"CFCVD\" + std::to_string(num)` as I was a bit worried about the length of the serial number. Using the default one would result in 22 letter long serial - which might be too long?\n\nI can definitely change it back if you think that\u0027s still fine.",
+      "parentUuid": "37d9986f_33b3d963",
       "range": {
         "startLine": 493,
         "startChar": 52,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "8d1a579a_4019ba48",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1199,
+      "author": {
+        "id": 1498656
+      },
+      "writtenOn": "2020-06-24T14:11:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45fd3f95_3421f837",
+      "range": {
+        "startLine": 1199,
+        "startChar": 31,
+        "endLine": 1199,
+        "endChar": 50
+      },
+      "revId": "e2897026b5bc92af217aee7ca0720fe232896a98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4ebe697_7cd0c2d8",
         "filename": "host/libs/config/cuttlefish_config.cpp",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "e2897026b5bc92af217aee7ca0720fe232896a98",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8898dce_72007884",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1204,
+      "author": {
+        "id": 1498656
+      },
+      "writtenOn": "2020-06-24T14:11:29Z",
+      "side": 1,
+      "message": "I tried with multiple runs with \"--noresume\", which is working as intended. Running `adb shell getprop ro.serialno` after \"launch_cvd --noresume -use_random_serial --daemon\" and after \"stop_cvd; launch_cvd --noresume -use_random_serial --daemon\" are different.",
+      "parentUuid": "c4ebe697_7cd0c2d8",
+      "range": {
+        "startLine": 1204,
+        "startChar": 28,
+        "endLine": 1204,
+        "endChar": 34
+      },
+      "revId": "e2897026b5bc92af217aee7ca0720fe232896a98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
