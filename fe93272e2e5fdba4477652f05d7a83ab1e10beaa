@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6bea4bc9_5a2e302c",
+        "filename": "host/commands/fetcher/fetch_cvd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-06-25T21:20:59Z",
+      "side": 1,
+      "message": "Maybe just collapse these three lines into \n\nif (ExtractImages(target_files[0], target_dir, {\"IMAGES/system.img\"})\n    \u003d\u003d std::vector\u003cstd::string\u003e{}) {\n\nto be consistent with the other ExtractImages() calls below.",
+      "range": {
+        "startLine": 346,
+        "startChar": 8,
+        "endLine": 348,
+        "endChar": 33
+      },
+      "revId": "fe93272e2e5fdba4477652f05d7a83ab1e10beaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c36725ae_e4e69df9",
+        "filename": "host/commands/fetcher/fetch_cvd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-06-25T21:20:59Z",
+      "side": 1,
+      "message": "Can drop \"or product.img\" from this comment now.",
+      "range": {
+        "startLine": 349,
+        "startChar": 50,
+        "endLine": 349,
+        "endChar": 64
+      },
+      "revId": "fe93272e2e5fdba4477652f05d7a83ab1e10beaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
