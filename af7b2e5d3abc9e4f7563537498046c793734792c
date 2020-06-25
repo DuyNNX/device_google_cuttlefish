@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9a2e4259_e429db93",
+        "filename": "guest/hals/ril/reference-ril/reference-ril.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-06-25T19:44:02Z",
+      "side": 1,
+      "message": "will double check",
+      "parentUuid": "9820fb75_cc38907a",
+      "range": {
+        "startLine": 62,
+        "startChar": 27,
+        "endLine": 62,
+        "endChar": 33
+      },
+      "revId": "af7b2e5d3abc9e4f7563537498046c793734792c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eed0a786_71b3c6ba",
         "filename": "guest/hals/ril/reference-ril/reference-ril.c",
         "patchSetId": 14
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "befa30a5_7765b155",
+        "filename": "guest/hals/ril/reference-ril/reference-ril.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-06-25T19:44:02Z",
+      "side": 1,
+      "message": "i think the addr comes from host cuttlefish config, if i read\nthe host implementation correctly;\nrhis probably needs.clean up",
+      "parentUuid": "eed0a786_71b3c6ba",
+      "range": {
+        "startLine": 512,
+        "startChar": 24,
+        "endLine": 512,
+        "endChar": 36
+      },
+      "revId": "af7b2e5d3abc9e4f7563537498046c793734792c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9350e282_ea27b4e5",
         "filename": "shared/phone/device_vendor.mk",
         "patchSetId": 14
@@ -59,6 +107,30 @@
       "writtenOn": "2020-06-25T06:10:51Z",
       "side": 1,
       "message": "duplicates existing copy, this can be dropped",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 144
+      },
+      "revId": "af7b2e5d3abc9e4f7563537498046c793734792c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c5458ad_bd2908e1",
+        "filename": "shared/phone/device_vendor.mk",
+        "patchSetId": 14
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-06-25T19:44:02Z",
+      "side": 1,
+      "message": "will remove",
+      "parentUuid": "9350e282_ea27b4e5",
       "range": {
         "startLine": 50,
         "startChar": 4,
