@@ -22,6 +22,30 @@
       "revId": "82384c51c5459476c8ce7023885d4faac6616859",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34b77ccf_e74b9fee",
+        "filename": "host/commands/secure_env/tpm_resource_manager.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-06-25T00:13:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d047d60f_506a4a0a",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 38
+      },
+      "revId": "82384c51c5459476c8ce7023885d4faac6616859",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
