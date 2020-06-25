@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "9820fb75_cc38907a",
+        "filename": "guest/hals/ril/reference-ril/reference-ril.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-06-25T06:16:46Z",
+      "side": 1,
+      "message": "I don\u0027t think cuttlefish has an \"rmnet0\", so CUTTLEFISH_ENABLE here is a bit strange",
+      "range": {
+        "startLine": 62,
+        "startChar": 27,
+        "endLine": 62,
+        "endChar": 33
+      },
+      "revId": "af7b2e5d3abc9e4f7563537498046c793734792c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eed0a786_71b3c6ba",
+        "filename": "guest/hals/ril/reference-ril/reference-ril.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-06-25T06:16:46Z",
+      "side": 1,
+      "message": "not sure what this is being used for, but hard-coding the IP here is wrong as we have multiple mobile interfaces when running multi-tenant (more than one CF instance per machine).",
+      "range": {
+        "startLine": 512,
+        "startChar": 24,
+        "endLine": 512,
+        "endChar": 36
+      },
+      "revId": "af7b2e5d3abc9e4f7563537498046c793734792c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9350e282_ea27b4e5",
         "filename": "shared/phone/device_vendor.mk",
         "patchSetId": 14
