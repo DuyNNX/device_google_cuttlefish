@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "87376193_3b039224",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-06-25T01:16:24Z",
+      "side": 1,
+      "message": "I\u0027ve filed b/159852618 to track this. This change is fine for now, but we\u0027ll have to address this problem if we want to make `--use_random_serial` the default. It does seem like a good thing to always have enabled when we can.",
+      "parentUuid": "cd3db587_a135a8ed",
+      "range": {
+        "startLine": 492,
+        "startChar": 4,
+        "endLine": 492,
+        "endChar": 32
+      },
+      "revId": "e2897026b5bc92af217aee7ca0720fe232896a98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37d9986f_33b3d963",
         "filename": "host/commands/assemble_cvd/flags.cc",
         "patchSetId": 2
@@ -93,6 +117,30 @@
       "revId": "e2897026b5bc92af217aee7ca0720fe232896a98",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7de542b_70b950f1",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-06-25T01:16:24Z",
+      "side": 1,
+      "message": "This is good, thanks.",
+      "parentUuid": "22a67ca1_379eba8e",
+      "range": {
+        "startLine": 493,
+        "startChar": 52,
+        "endLine": 493,
+        "endChar": 59
+      },
+      "revId": "e2897026b5bc92af217aee7ca0720fe232896a98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
