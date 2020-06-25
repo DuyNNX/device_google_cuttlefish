@@ -26,14 +26,15 @@
 #include "host/libs/vm_manager/qemu_manager.h"
 #include "host/libs/vm_manager/crosvm_manager.h"
 
+namespace cuttlefish {
 namespace vm_manager {
 
-VmManager::VmManager(const cuttlefish::CuttlefishConfig* config)
+VmManager::VmManager(const CuttlefishConfig* config)
     : config_(config) {}
 
 namespace{
 template <typename T>
-VmManager* GetManagerSingleton(const cuttlefish::CuttlefishConfig* config) {
+VmManager* GetManagerSingleton(const CuttlefishConfig* config) {
   static std::shared_ptr<VmManager> vm_manager(new T(config));
   return vm_manager.get();
 }
@@ -45,7 +46,7 @@ std::map<std::string, VmManager::VmManagerHelper>
           QemuManager::name(),
           {
             GetManagerSingleton<QemuManager>,
-            cuttlefish::HostSupportsQemuCli,
+            HostSupportsQemuCli,
             QemuManager::ConfigureGpu,
             QemuManager::ConfigureBootDevices,
           },
@@ -55,7 +56,7 @@ std::map<std::string, VmManager::VmManagerHelper>
           {
             GetManagerSingleton<CrosvmManager>,
             // Same as Qemu for the time being
-            cuttlefish::HostSupportsQemuCli,
+            HostSupportsQemuCli,
             CrosvmManager::ConfigureGpu,
             CrosvmManager::ConfigureBootDevices,
           }
@@ -63,7 +64,7 @@ std::map<std::string, VmManager::VmManagerHelper>
     };
 
 VmManager* VmManager::Get(const std::string& vm_manager_name,
-                          const cuttlefish::CuttlefishConfig* config) {
+                          const CuttlefishConfig* config) {
   if (VmManager::IsValidName(vm_manager_name)) {
     return vm_manager_helpers_[vm_manager_name].builder(config);
   }
@@ -108,7 +109,7 @@ std::vector<std::string> VmManager::GetValidNames() {
 
 bool VmManager::UserInGroup(const std::string& group,
                             std::vector<std::string>* config_commands) {
-  if (!cuttlefish::InGroup(group)) {
+  if (!InGroup(group)) {
     LOG(ERROR) << "User must be a member of " << group;
     config_commands->push_back("# Add your user to the " + group + " group:");
     config_commands->push_back("sudo usermod -aG " + group + " $USER");
@@ -161,7 +162,7 @@ bool VmManager::ValidateHostConfiguration(
   auto in_cvdnetwork = VmManager::UserInGroup("cvdnetwork", config_commands);
 
   // if we're in the virtaccess group this is likely to be a CrOS environment.
-  auto is_cros = cuttlefish::InGroup("virtaccess");
+  auto is_cros = InGroup("virtaccess");
   if (is_cros) {
     // relax the minimum kernel requirement slightly, as chromeos-4.4 has the
     // needed backports to enable vhost_vsock
@@ -186,4 +187,6 @@ void VmManager::WithKernelCommandLine(const std::string& kernel_cmdline) {
   kernel_cmdline_ = kernel_cmdline;
 }
 
-}  // namespace vm_manager
+} // namespace vm_manager
+} // namespace cuttlefish
+
