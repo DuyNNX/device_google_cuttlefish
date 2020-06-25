@@ -26,6 +26,7 @@
 #include "host/libs/vm_manager/qemu_manager.h"
 #include "host/libs/vm_manager/crosvm_manager.h"
 
+namespace cuttlefish {
 namespace vm_manager {
 
 VmManager::VmManager(const cuttlefish::CuttlefishConfig* config)
@@ -186,4 +187,6 @@ void VmManager::WithKernelCommandLine(const std::string& kernel_cmdline) {
   kernel_cmdline_ = kernel_cmdline;
 }
 
-}  // namespace vm_manager
+} // namespace vm_manager
+} // namespace cuttlefish
+
