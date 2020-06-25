@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9350e282_ea27b4e5",
+        "filename": "shared/phone/device_vendor.mk",
+        "patchSetId": 14
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-06-25T06:10:51Z",
+      "side": 1,
+      "message": "duplicates existing copy, this can be dropped",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 144
+      },
+      "revId": "af7b2e5d3abc9e4f7563537498046c793734792c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
