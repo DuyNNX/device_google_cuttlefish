@@ -84,7 +84,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
 
 # Codec 2.0 is unstable on x86
 PRODUCT_PROPERTY_OVERRIDES += \
-    debug.stagefright.ccodec=0
+    debug.stagefright.ccodec?=0
 
 # Enforce privapp permissions control.
 PRODUCT_PROPERTY_OVERRIDES += ro.control_privapp_permissions=enforce
