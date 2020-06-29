@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "46b69fd7_9287f227",
+        "filename": "host/commands/modem_simulator/call_service.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-29T22:54:58Z",
+      "side": 1,
+      "message": "there are many other loops that could be written like this too",
+      "parentUuid": "ee844beb_68cf1895",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 78
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0c47b852_d0806888",
         "filename": "host/commands/modem_simulator/call_service.cpp",
         "patchSetId": 3
@@ -41,6 +65,29 @@
         "startChar": 2,
         "endLine": 240,
         "endChar": 78
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59c4640f_5720d995",
+        "filename": "host/commands/modem_simulator/call_service.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-29T22:54:58Z",
+      "side": 1,
+      "message": "calling erase on an iterator invalidates it, even if you keep a copy of it. The correct way to do this is to get the next valid iterator returned by erase(), like this:\n\nif (condition) {\n    iter \u003d container.erase(iter);\n} else {\n    iter++;\n}",
+      "range": {
+        "startLine": 387,
+        "startChar": 10,
+        "endLine": 391,
+        "endChar": 15
       },
       "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -110,6 +157,121 @@
         "startChar": 4,
         "endLine": 74,
         "endChar": 24
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a13048b_ba4aa30b",
+        "filename": "host/commands/modem_simulator/channel_monitor.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-29T22:54:58Z",
+      "side": 1,
+      "message": "initialize in the member initialization section of the constructor (between \u0027:\u0027 and \u0027{\u0027)",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 33
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db61ef34_abddd298",
+        "filename": "host/commands/modem_simulator/channel_monitor.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-29T22:54:58Z",
+      "side": 1,
+      "message": "a class that contains a mutex should not be copyable because the state of the mutex can not be copied and any members the mutex protects could be accessed in another thread at the same time the copy constructor runs.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 36
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "563c15b2_1c07c3d0",
+        "filename": "host/commands/modem_simulator/channel_monitor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-29T22:54:58Z",
+      "side": 1,
+      "message": "you can use a map or vector of smart pointer to client instead:\nstd::vector\u003cstd::unique_ptr\u003cClient\u003e\u003e v;",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 38,
+        "endChar": 3
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9387619b_3a38e490",
+        "filename": "host/commands/modem_simulator/channel_monitor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-29T22:54:58Z",
+      "side": 1,
+      "message": "don\u0027t use a pointer to a mutex, use a mutex directly",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 25
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "078aa1b8_18ff54d9",
+        "filename": "host/commands/modem_simulator/command_parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-29T22:54:58Z",
+      "side": 1,
+      "message": "Using a string_view as class parameter is dangerous: The underlying string could be destroyed before the string_view.\nPlease add comments here and everywhere CommandParser is used explaining why this usage is safe.\n\nIt might be better to copy the string just to be safe if the performance is not too bad. How long are those strings?",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 28
       },
       "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
