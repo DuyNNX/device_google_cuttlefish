@@ -32,6 +32,7 @@ cc_binary_host {
         "tpm_random_source.cpp",
         "tpm_resource_manager.cpp",
         "tpm_serialize.cpp",
+        "tpm_storage.cpp",
     ],
     shared_libs: [
         "libbase",
