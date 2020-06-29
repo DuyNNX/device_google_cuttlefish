@@ -210,6 +210,52 @@
     },
     {
       "key": {
+        "uuid": "0cd10dcc_f931d4bd",
+        "filename": "host/commands/modem_simulator/channel_monitor.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-06-29T23:09:32Z",
+      "side": 1,
+      "message": "Since the Client copy has its own instance of write_mutex, it\u0027s possible to circumvent any exclusiveness guarantees made by write_mutex by making a copy of Client. If Client absolutely must have a copy constructor, write_mutex should be a shared_ptr instead of a regular pointer so all Client instances with the same SharedFD share the same mutex as well.",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 33
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1a01ac6_a6c62758",
+        "filename": "host/commands/modem_simulator/channel_monitor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-06-29T23:09:32Z",
+      "side": 1,
+      "message": "Classes without copy and operator\u003d constructors can be stored in container types, but usually require the \"emplace\" methods, i.e. emplace_back in std::vector or emplace in std::map.",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 37,
+        "endChar": 81
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "563c15b2_1c07c3d0",
         "filename": "host/commands/modem_simulator/channel_monitor.h",
         "patchSetId": 3
@@ -272,6 +318,121 @@
         "startChar": 2,
         "endLine": 49,
         "endChar": 28
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "949a165b_9f083500",
+        "filename": "host/commands/modem_simulator/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-06-29T23:09:32Z",
+      "side": 1,
+      "message": "It\u0027s not clear if this flag is the current instance number of the modem simulator, or the total number of modem simulators running.\n\nThe flag also seems redundant considering the `server_fds.size() \u003d\u003d FLAGS_instance_number` CHECK statement below, would it be reasonable to only have `server_fds` as a flag?",
+      "range": {
+        "startLine": 31,
+        "startChar": 13,
+        "endLine": 31,
+        "endChar": 28
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfa4ef26_102dee22",
+        "filename": "host/commands/modem_simulator/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-06-29T23:09:32Z",
+      "side": 1,
+      "message": "Please add an explanation of what these file descriptors are used for.",
+      "range": {
+        "startLine": 32,
+        "startChar": 57,
+        "endLine": 32,
+        "endChar": 73
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d2ad179_8a5a0fbd",
+        "filename": "host/commands/modem_simulator/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-06-29T23:09:32Z",
+      "side": 1,
+      "message": "This assumes only an orderly shutdown by another process on the side of the monitor socket. Is it possible to save some of this data preemptively so data isn\u0027t lost in a disorderly shutdown?",
+      "range": {
+        "startLine": 137,
+        "startChar": 8,
+        "endLine": 137,
+        "endChar": 52
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "877754dd_d78731a1",
+        "filename": "host/commands/modem_simulator/nvram_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-06-29T23:09:32Z",
+      "side": 1,
+      "message": "This class looks like it was based on CuttlefishConfig, but the InstanceSpecific inner class doesn\u0027t seem applicable in this situation. Each modem_simulator process saves the NvramConfig file to `instance.PerInstancePath(\"modem_nvram.json\")`, so the configs are already one-per-instance. CuttlefishConfig specifically has that distinction because the one CuttlefishConfig class is created for all instances together.",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 26
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47fe736d_793c1ce7",
+        "filename": "host/commands/modem_simulator/thread_looper.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-06-29T23:09:32Z",
+      "side": 1,
+      "message": "Can this take a std::shared_ptr\u003cT\u003e instead of calling shared_from_this? That lifts the requirement that every class used together with this implements enable_shared_from_this.",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 76
       },
       "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
