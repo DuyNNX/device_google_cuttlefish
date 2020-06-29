@@ -95,6 +95,29 @@
     },
     {
       "key": {
+        "uuid": "bdeac606_20451155",
+        "filename": "host/commands/modem_simulator/call_service.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-29T23:33:02Z",
+      "side": 1,
+      "message": "same as before",
+      "range": {
+        "startLine": 400,
+        "startChar": 12,
+        "endLine": 400,
+        "endChar": 38
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0c5de8f4_396365ba",
         "filename": "host/commands/modem_simulator/call_service.h",
         "patchSetId": 3
@@ -233,6 +256,52 @@
     },
     {
       "key": {
+        "uuid": "9ca44cd6_c7ba4e86",
+        "filename": "host/commands/modem_simulator/channel_monitor.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-29T23:33:02Z",
+      "side": 1,
+      "message": "const std::vector\u003cstd::string\u003e\u0026\n\nIn general, always pass `const \u003ctype\u003e\u0026` as parameter when the parameter is not modified.",
+      "range": {
+        "startLine": 76,
+        "startChar": 33,
+        "endLine": 76,
+        "endChar": 58
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ef67b6c_644d75d1",
+        "filename": "host/commands/modem_simulator/channel_monitor.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-29T23:33:02Z",
+      "side": 1,
+      "message": "nit: clear() has the same effect as resize(0).",
+      "range": {
+        "startLine": 152,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 31
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c1a01ac6_a6c62758",
         "filename": "host/commands/modem_simulator/channel_monitor.h",
         "patchSetId": 3
@@ -302,6 +371,75 @@
     },
     {
       "key": {
+        "uuid": "fd77b1de_2c8d6fab",
+        "filename": "host/commands/modem_simulator/channel_monitor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-29T23:33:02Z",
+      "side": 1,
+      "message": "you almost never want a copy constructor in a class with a mutex: Copying mutexes is unsafe (and disabled by the STL).\n\nif you want to add objects of this class to a container use smart pointers like std::unique_ptr or shared_ptr, like this:\nstd::vector\u003cstd::unique_ptr\u003cClient\u003e\u003e clients;",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 31
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "583bccc7_5dca4489",
+        "filename": "host/commands/modem_simulator/command_parser.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-29T23:33:02Z",
+      "side": 1,
+      "message": "Catching an exception and ignoring it is a very bad idea in most cases. Exceptions are disabled in Android in c++ AFAIK anyways, so you should remove all try-catch blocks, the program will terminate in all cases if an exception would\u0027ve been thrown.",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 94,
+        "endChar": 3
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57dbe3a6_e8e9d04c",
+        "filename": "host/commands/modem_simulator/command_parser.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-29T23:33:02Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 3
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "078aa1b8_18ff54d9",
         "filename": "host/commands/modem_simulator/command_parser.h",
         "patchSetId": 3
@@ -318,6 +456,52 @@
         "startChar": 2,
         "endLine": 49,
         "endChar": 28
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53c08d48_97fa67a9",
+        "filename": "host/commands/modem_simulator/data_service.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-29T23:33:02Z",
+      "side": 1,
+      "message": "nit: just one",
+      "range": {
+        "startLine": 24,
+        "startChar": 78,
+        "endLine": 24,
+        "endChar": 80
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4f9ca81_1c708cd2",
+        "filename": "host/commands/modem_simulator/data_service.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-29T23:33:02Z",
+      "side": 1,
+      "message": "const std::string\u0026",
+      "range": {
+        "startLine": 32,
+        "startChar": 51,
+        "endLine": 32,
+        "endChar": 64
       },
       "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -394,6 +578,75 @@
     },
     {
       "key": {
+        "uuid": "771d1e84_f79c4563",
+        "filename": "host/commands/modem_simulator/misc_service.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-29T23:33:02Z",
+      "side": 1,
+      "message": "Consider making this function static and return the command handlers, that would allow you to make the command_handlers_ field `const`",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 30
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ef49513_f7c56e97",
+        "filename": "host/commands/modem_simulator/misc_service.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-29T23:33:02Z",
+      "side": 1,
+      "message": "This is a pointer to a static char array turned into a temporary std::string to be passed to the constructor which creates a string_view object from that temporary. I might be wrong, but I think this is technically undefined behavior.\nPlease make this string constants `static const std::string` members of MiscService.",
+      "range": {
+        "startLine": 33,
+        "startChar": 20,
+        "endLine": 33,
+        "endChar": 26
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0d903e9_0e89fdce",
+        "filename": "host/commands/modem_simulator/modem_service.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-29T23:33:02Z",
+      "side": 1,
+      "message": "are these regulart TCP port numbers in the host? If that\u0027s the case you\u0027ll need a different range, because this one conflicts with the one we set aside for adb.",
+      "range": {
+        "startLine": 44,
+        "startChar": 74,
+        "endLine": 44,
+        "endChar": 84
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9591bc18_f8b40b0d",
         "filename": "host/commands/modem_simulator/modem_service.cpp",
         "patchSetId": 3
@@ -410,6 +663,75 @@
         "startChar": 0,
         "endLine": 135,
         "endChar": 41
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecdfc495_3bcfecf8",
+        "filename": "host/commands/modem_simulator/modem_service.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-29T23:33:02Z",
+      "side": 1,
+      "message": "consider making the constructor protected if ModemService is never instantiated directly",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 60
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b25c020f_55f06434",
+        "filename": "host/commands/modem_simulator/modem_service.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-29T23:33:02Z",
+      "side": 1,
+      "message": "it looks like this should be const\n\nyou could receive it as a constructor parameter in this class and subclasses could have InitCommandHandlers be static and return the vector, so they can call it when invoking this class\u0027 constructor.",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 48
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "347a0b71_8de1895c",
+        "filename": "host/commands/modem_simulator/network_service.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-29T23:33:02Z",
+      "side": 1,
+      "message": "nit: you don\u0027t need this, just use iter",
+      "range": {
+        "startLine": 134,
+        "startChar": 29,
+        "endLine": 134,
+        "endChar": 38
       },
       "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
@@ -461,6 +783,52 @@
       "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e0adcc4_ce02f115",
+        "filename": "host/commands/modem_simulator/nvram_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-29T23:33:02Z",
+      "side": 1,
+      "message": "please put public members first, private members last",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 0
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66c2e338_b7b8ee8e",
+        "filename": "host/commands/modem_simulator/sim_service.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-29T23:33:02Z",
+      "side": 1,
+      "message": "const",
+      "range": {
+        "startLine": 46,
+        "startChar": 48,
+        "endLine": 46,
+        "endChar": 60
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {
