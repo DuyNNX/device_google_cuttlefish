@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee844beb_68cf1895",
+        "filename": "host/commands/modem_simulator/call_service.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-29T22:36:04Z",
+      "side": 1,
+      "message": "nit: this loop can be rewritten as\n\nfor (auto\u0026 iter: active_calls_) {\n    if (iter.second.isCallDialing()) {\n        iter.second.SetCallActive();\n    }\n}",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 78
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c47b852_d0806888",
+        "filename": "host/commands/modem_simulator/call_service.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-29T22:36:04Z",
+      "side": 1,
+      "message": "nit: for (auto\u0026 iter: active_calls_)",
+      "range": {
+        "startLine": 240,
+        "startChar": 2,
+        "endLine": 240,
+        "endChar": 78
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c5de8f4_396365ba",
+        "filename": "host/commands/modem_simulator/call_service.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-29T22:36:04Z",
+      "side": 1,
+      "message": "if these functions don\u0027t modify the command parameter they should accept `const std::string\u0026` instead of `std::string\u0026`.\nThe same applies for CommandParser\u0027s constructor",
+      "range": {
+        "startLine": 46,
+        "startChar": 46,
+        "endLine": 46,
+        "endChar": 66
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b76c96a_1f34f6ea",
+        "filename": "host/commands/modem_simulator/call_service.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-29T22:36:04Z",
+      "side": 1,
+      "message": "nit: we usually sort private class members like this:\nconstructors\ndestructor\nmember functions\nmember variables",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 0
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e06a8f0_ce4af361",
+        "filename": "host/commands/modem_simulator/call_service.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-29T22:36:04Z",
+      "side": 1,
+      "message": "Private member variable names should always end with \u0027_\u0027.",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 24
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
