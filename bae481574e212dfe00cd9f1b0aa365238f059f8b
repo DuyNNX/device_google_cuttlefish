@@ -1782,6 +1782,30 @@
     },
     {
       "key": {
+        "uuid": "b8548fc1_2c3bcb0e",
+        "filename": "host/commands/modem_simulator/sup_service.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-06-30T22:01:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45dc8f8d_1e5af825",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 109,
+        "endChar": 2
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "241144fb_7aa9b542",
         "filename": "host/commands/modem_simulator/thread_looper.cpp",
         "patchSetId": 3
