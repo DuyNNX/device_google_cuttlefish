@@ -1805,6 +1805,30 @@
     },
     {
       "key": {
+        "uuid": "9dd33f20_bf108751",
+        "filename": "host/commands/modem_simulator/thread_looper.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-06-30T21:57:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "241144fb_7aa9b542",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 31
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1d719b2_696e811b",
         "filename": "host/commands/modem_simulator/thread_looper.cpp",
         "patchSetId": 3
@@ -1825,6 +1849,30 @@
       "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1805fb60_8754c065",
+        "filename": "host/commands/modem_simulator/thread_looper.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-06-30T21:57:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1d719b2_696e811b",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 3
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
