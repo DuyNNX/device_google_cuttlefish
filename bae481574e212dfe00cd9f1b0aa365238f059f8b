@@ -1013,6 +1013,30 @@
     },
     {
       "key": {
+        "uuid": "91fe73c0_a939ed35",
+        "filename": "host/commands/modem_simulator/data_service.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-06-30T20:58:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4f9ca81_1c708cd2",
+      "range": {
+        "startLine": 32,
+        "startChar": 51,
+        "endLine": 32,
+        "endChar": 64
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "949a165b_9f083500",
         "filename": "host/commands/modem_simulator/main.cpp",
         "patchSetId": 3
