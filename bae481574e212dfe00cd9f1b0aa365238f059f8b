@@ -1319,6 +1319,30 @@
     },
     {
       "key": {
+        "uuid": "a67c0181_e4db7089",
+        "filename": "host/commands/modem_simulator/modem_service.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-06-30T22:46:53Z",
+      "side": 1,
+      "message": "changed to [8000, 8999], hope this is ok",
+      "parentUuid": "b0d903e9_0e89fdce",
+      "range": {
+        "startLine": 44,
+        "startChar": 74,
+        "endLine": 44,
+        "endChar": 84
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9591bc18_f8b40b0d",
         "filename": "host/commands/modem_simulator/modem_service.cpp",
         "patchSetId": 3
