@@ -1759,6 +1759,30 @@
     },
     {
       "key": {
+        "uuid": "81d77627_c39fd428",
+        "filename": "host/commands/modem_simulator/sim_service.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-06-30T22:05:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66c2e338_b7b8ee8e",
+      "range": {
+        "startLine": 46,
+        "startChar": 48,
+        "endLine": 46,
+        "endChar": 60
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45dc8f8d_1e5af825",
         "filename": "host/commands/modem_simulator/sup_service.h",
         "patchSetId": 3
