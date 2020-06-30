@@ -1225,6 +1225,30 @@
     },
     {
       "key": {
+        "uuid": "66c961bc_e2961fdd",
+        "filename": "host/commands/modem_simulator/misc_service.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-06-30T21:21:38Z",
+      "side": 1,
+      "message": "This InitializeCommandHandlers takes \"this\" pointer, making it static will lose access\nto \"this\"",
+      "parentUuid": "771d1e84_f79c4563",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 30
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ef49513_f7c56e97",
         "filename": "host/commands/modem_simulator/misc_service.cpp",
         "patchSetId": 3
@@ -1245,6 +1269,30 @@
       "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4abd92c_245fff73",
+        "filename": "host/commands/modem_simulator/misc_service.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-06-30T21:21:38Z",
+      "side": 1,
+      "message": "Jorge, CommandHandler has a copy of the string (not a string_view); so it is safe.",
+      "parentUuid": "9ef49513_f7c56e97",
+      "range": {
+        "startLine": 33,
+        "startChar": 20,
+        "endLine": 33,
+        "endChar": 26
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
