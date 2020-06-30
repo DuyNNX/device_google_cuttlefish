@@ -1111,6 +1111,75 @@
     },
     {
       "key": {
+        "uuid": "45dc8f8d_1e5af825",
+        "filename": "host/commands/modem_simulator/sup_service.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-30T00:29:24Z",
+      "side": 1,
+      "message": "nit: no semicolon after namespace",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 109,
+        "endChar": 2
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "241144fb_7aa9b542",
+        "filename": "host/commands/modem_simulator/thread_looper.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-30T00:29:24Z",
+      "side": 1,
+      "message": "please add a check that the looper_thread_ is not the current thread at the begining of the destructor. This destructor could end up running as a result of calling one of the callbacks, which is unsafe because upon returning from the callback members (stopped_ and lock_) of an already destroyed object would be accessed. Additionally, calling join() on the current thread causes a deadlock.\n\nCHECK(looper_thread_.get_id() !\u003d std::this_thread::get_id()) \u003c\u003c \"Destructor called from looper thread\";",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 31
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1d719b2_696e811b",
+        "filename": "host/commands/modem_simulator/thread_looper.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-30T00:29:24Z",
+      "side": 1,
+      "message": "the mutex should be held when modifying stopped_, and not held when calling notify_all() as that\u0027s a pesimization, see https://en.cppreference.com/w/cpp/thread/condition_variable/notify_all",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 3
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "47fe736d_793c1ce7",
         "filename": "host/commands/modem_simulator/thread_looper.h",
         "patchSetId": 3
@@ -1127,6 +1196,53 @@
         "startChar": 1,
         "endLine": 26,
         "endChar": 76
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9190c03a_bfd70987",
+        "filename": "host/commands/modem_simulator/thread_looper.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-30T00:29:24Z",
+      "side": 1,
+      "message": "I\u0027d guess that most usages of this is something like makeSafeCallback(this, ...), which would still require enable_share_from_this, but definitely pass the weak_ptr to this function instead of the raw pointer, like this: makeSafeCallback(weak_from_this(), ...).",
+      "parentUuid": "47fe736d_793c1ce7",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 76
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25a2a492_fe137092",
+        "filename": "host/commands/modem_simulator/thread_looper.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-06-30T00:29:24Z",
+      "side": 1,
+      "message": "you could call obj-\u003eweak_from_this(), but in this case it should receive the weak pointer as a parameter instead.",
+      "range": {
+        "startLine": 27,
+        "startChar": 17,
+        "endLine": 27,
+        "endChar": 59
       },
       "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
