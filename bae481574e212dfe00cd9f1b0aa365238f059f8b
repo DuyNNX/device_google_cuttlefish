@@ -613,6 +613,30 @@
     },
     {
       "key": {
+        "uuid": "3dce2d3a_1bb1f14f",
+        "filename": "host/commands/modem_simulator/channel_monitor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-06-30T19:28:08Z",
+      "side": 1,
+      "message": "now the clients_ is changed to be a vector of std::unique_ptr\u003cClient\u003e;\nand CLient\u0027s copy ctors are deleted.",
+      "parentUuid": "c1a01ac6_a6c62758",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 37,
+        "endChar": 81
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "563c15b2_1c07c3d0",
         "filename": "host/commands/modem_simulator/channel_monitor.h",
         "patchSetId": 3
@@ -964,6 +988,30 @@
     },
     {
       "key": {
+        "uuid": "eaff4dd2_0d113ae3",
+        "filename": "host/commands/modem_simulator/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-06-30T19:28:08Z",
+      "side": 1,
+      "message": "removed instance number flag; as it is the same as server_fds.size",
+      "parentUuid": "949a165b_9f083500",
+      "range": {
+        "startLine": 31,
+        "startChar": 13,
+        "endLine": 31,
+        "endChar": 28
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dfa4ef26_102dee22",
         "filename": "host/commands/modem_simulator/main.cpp",
         "patchSetId": 3
@@ -987,6 +1035,30 @@
     },
     {
       "key": {
+        "uuid": "d0d4026c_791cdac3",
+        "filename": "host/commands/modem_simulator/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-06-30T19:28:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfa4ef26_102dee22",
+      "range": {
+        "startLine": 32,
+        "startChar": 57,
+        "endLine": 32,
+        "endChar": 73
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d2ad179_8a5a0fbd",
         "filename": "host/commands/modem_simulator/main.cpp",
         "patchSetId": 3
@@ -1007,6 +1079,30 @@
       "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51ed35dc_566a7514",
+        "filename": "host/commands/modem_simulator/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-06-30T19:28:08Z",
+      "side": 1,
+      "message": "done: called a save whenever the guest is making some config changes",
+      "parentUuid": "9d2ad179_8a5a0fbd",
+      "range": {
+        "startLine": 137,
+        "startChar": 8,
+        "endLine": 137,
+        "endChar": 52
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
