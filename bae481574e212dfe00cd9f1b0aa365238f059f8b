@@ -348,6 +348,30 @@
     },
     {
       "key": {
+        "uuid": "4b23c42f_f6ba01e9",
+        "filename": "host/commands/modem_simulator/channel_monitor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-06-30T00:19:15Z",
+      "side": 1,
+      "message": "+1, this sounds like the best approach.",
+      "parentUuid": "563c15b2_1c07c3d0",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 38,
+        "endChar": 3
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9387619b_3a38e490",
         "filename": "host/commands/modem_simulator/channel_monitor.h",
         "patchSetId": 3
@@ -693,6 +717,75 @@
     },
     {
       "key": {
+        "uuid": "4ed0c899_079b247d",
+        "filename": "host/commands/modem_simulator/modem_service.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-06-30T00:19:15Z",
+      "side": 1,
+      "message": "This method is not called outside subclasses, can it be protected?",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 59
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccbda777_4ec34b4a",
+        "filename": "host/commands/modem_simulator/modem_service.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-06-30T00:19:15Z",
+      "side": 1,
+      "message": "nit: this method looks unused.",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 61
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6f9ade8_bcd7b531",
+        "filename": "host/commands/modem_simulator/modem_service.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-06-30T00:19:15Z",
+      "side": 1,
+      "message": "These methods are not called outside subclasses, can they be protected?",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 65
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b25c020f_55f06434",
         "filename": "host/commands/modem_simulator/modem_service.h",
         "patchSetId": 3
@@ -709,6 +802,168 @@
         "startChar": 2,
         "endLine": 114,
         "endChar": 48
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "375f258b_dddd6ba6",
+        "filename": "host/commands/modem_simulator/modem_service.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-06-30T00:19:15Z",
+      "side": 1,
+      "message": "+1\n\nPointers returned by GetCommandHandler can be invalidated by modifying this vector internally, and GetCommandHandler is public.",
+      "parentUuid": "b25c020f_55f06434",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 48
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0065c110_6aae9f29",
+        "filename": "host/commands/modem_simulator/modem_simulator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-06-30T00:19:15Z",
+      "side": 1,
+      "message": "Should this be something stronger like LOG(FATAL)? There are other places that assume nvram_config is non-null, so those would segfault if this fails.",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 60
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a4d0648_0d60cee8",
+        "filename": "host/commands/modem_simulator/modem_simulator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-06-30T00:19:15Z",
+      "side": 1,
+      "message": "This looks like an elaborate mechanism to support circular dependencies between the different modem services, though the only one in practice is between SimService and NetworkService. Rather than making this part of the generic ModemService implementation, can all the ModemService implementations take their dependencies as arguments, except for the special case of the one circular dependency?",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 49
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "184089f4_88755a7b",
+        "filename": "host/commands/modem_simulator/modem_simulator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-06-30T00:19:15Z",
+      "side": 1,
+      "message": "Could ChannelMonitor be a regular instance member of ModemSimulator? It looks like the difficult part is that both need to make calls on each other, which looks the reason for using a combination of shared_ptr and weak_ptr to avoid circular shared_ptr references. If it\u0027s a regular instance member, the `this` pointer can be passed from ModemSimulator into the ChannelMonitor constructor. This should be safe as long as the ChannelMonitor constructor doesn\u0027t try to dereference the ModemSimulator pointer immediately.",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 49
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c557ffd5_bdfa4eb4",
+        "filename": "host/commands/modem_simulator/modem_simulator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-06-30T00:19:15Z",
+      "side": 1,
+      "message": "Can ThreadLooper be a regular instance member of ModemSimulator? It looks like the various ModemService instances have shared_ptrs to the same ThreadLooper. If none of the ModemService implementations outlive the ModemSimulator, could those hold regular pointers instead?",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 47
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ffefda2_5dd5e96e",
+        "filename": "host/commands/modem_simulator/modem_simulator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-06-30T00:19:15Z",
+      "side": 1,
+      "message": "Are any of the ModemService implementations expected to outlive the ModemSimulator? If not, can this use std::unique_ptr instead of std::shared_ptr?",
+      "range": {
+        "startLine": 46,
+        "startChar": 29,
+        "endLine": 46,
+        "endChar": 58
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8c83891_05331614",
+        "filename": "host/commands/modem_simulator/modem_simulator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-06-30T00:19:15Z",
+      "side": 1,
+      "message": "Instead of a std::map for these instances, what do you think of creating all these as individual instance members? There\u0027s logic with iterators / checking validity in the implementation class that could be avoided by referring to the instances by name directly.\n\nThey could also use the concrete instance type instead of the ModemService superclass without risk of circular header dependencies through pre-declaring the class in the header through writing it in the style:\n\n  class SimService;\n  std::unique_ptr\u003cSimService\u003e sim_service;",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 28
       },
       "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
