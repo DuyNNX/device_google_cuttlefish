@@ -487,6 +487,30 @@
     },
     {
       "key": {
+        "uuid": "dd09b2bf_442ecc70",
+        "filename": "host/commands/modem_simulator/command_parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-06-30T00:26:54Z",
+      "side": 1,
+      "message": "It\u0027s possible to satisfy both the safety / lifetime concerns and use the android-base/strings.h methods by creating a copy of the input string, and then keeping a string_view of that memory that is used together with the methods like ConsumePrefix.",
+      "parentUuid": "078aa1b8_18ff54d9",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 28
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "53c08d48_97fa67a9",
         "filename": "host/commands/modem_simulator/data_service.cpp",
         "patchSetId": 3
