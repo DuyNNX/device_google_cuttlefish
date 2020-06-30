@@ -378,6 +378,30 @@
     },
     {
       "key": {
+        "uuid": "3cdecda8_7d31ae6e",
+        "filename": "host/commands/modem_simulator/channel_monitor.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-06-30T07:08:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a13048b_ba4aa30b",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 33
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db61ef34_abddd298",
         "filename": "host/commands/modem_simulator/channel_monitor.cpp",
         "patchSetId": 3
@@ -398,6 +422,30 @@
       "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "721b5e00_700a858d",
+        "filename": "host/commands/modem_simulator/channel_monitor.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-06-30T07:08:35Z",
+      "side": 1,
+      "message": "copy ctor deleted",
+      "parentUuid": "db61ef34_abddd298",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 36
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -424,6 +472,30 @@
     },
     {
       "key": {
+        "uuid": "a5256dde_eaf5cba7",
+        "filename": "host/commands/modem_simulator/channel_monitor.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-06-30T07:08:35Z",
+      "side": 1,
+      "message": "Client is made not copiable; and write_mutex is now a uniqure_ptr\u003cstd::mutex\u003e",
+      "parentUuid": "0cd10dcc_f931d4bd",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 33
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ca44cd6_c7ba4e86",
         "filename": "host/commands/modem_simulator/channel_monitor.cpp",
         "patchSetId": 3
@@ -447,6 +519,30 @@
     },
     {
       "key": {
+        "uuid": "d6b459ef_6b1bb23f",
+        "filename": "host/commands/modem_simulator/channel_monitor.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-06-30T07:08:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ca44cd6_c7ba4e86",
+      "range": {
+        "startLine": 76,
+        "startChar": 33,
+        "endLine": 76,
+        "endChar": 58
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ef67b6c_644d75d1",
         "filename": "host/commands/modem_simulator/channel_monitor.cpp",
         "patchSetId": 3
@@ -467,6 +563,30 @@
       "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1df5618_6ca7d299",
+        "filename": "host/commands/modem_simulator/channel_monitor.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-06-30T07:08:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ef67b6c_644d75d1",
+      "range": {
+        "startLine": 152,
+        "startChar": 2,
+        "endLine": 152,
+        "endChar": 31
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
