@@ -799,6 +799,30 @@
     },
     {
       "key": {
+        "uuid": "c71c4f73_47528104",
+        "filename": "host/commands/modem_simulator/command_parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-06-30T17:31:46Z",
+      "side": 1,
+      "message": "Done\n\nkept a copy of the original string and let command_ refers to the copy",
+      "parentUuid": "dd09b2bf_442ecc70",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 28
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53c08d48_97fa67a9",
         "filename": "host/commands/modem_simulator/data_service.cpp",
         "patchSetId": 3
