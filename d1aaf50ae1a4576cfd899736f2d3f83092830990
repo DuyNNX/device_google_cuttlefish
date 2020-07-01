@@ -1,0 +1,92 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003708913",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1353821?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "28ce9c35_7a5123fd",
+          "description": "Change to \"host/frontend/webrtc/lib/port_range_socket_factory.h\"",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/lib/port_range_socket_factory.h",
+              "range": {
+                "startLine": 29,
+                "startChar": 34,
+                "endLine": 29,
+                "endChar": 43
+              },
+              "replacement": "overridden"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "b319d655_0abc9bbd",
+        "filename": "host/frontend/webrtc/lib/port_range_socket_factory.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-01T18:57:27Z",
+      "side": 1,
+      "message": "Common typo found: \"overriden\" -- should it be \"overridden\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 29,
+        "startChar": 34,
+        "endLine": 29,
+        "endChar": 43
+      },
+      "revId": "d1aaf50ae1a4576cfd899736f2d3f83092830990",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003708913",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1353821?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "a1c75757_8f35d7ef",
+          "description": "Change to \"host/frontend/webrtc/lib/streamer.cpp\"",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/lib/streamer.cpp",
+              "range": {
+                "startLine": 196,
+                "startChar": 18,
+                "endLine": 196,
+                "endChar": 28
+              },
+              "replacement": "synchronize"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "1cdbad5b_a1ce5acc",
+        "filename": "host/frontend/webrtc/lib/streamer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-01T18:57:27Z",
+      "side": 1,
+      "message": "Common typo found: \"syncronize\" -- should it be \"synchronize\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 196,
+        "startChar": 18,
+        "endLine": 196,
+        "endChar": 28
+      },
+      "revId": "d1aaf50ae1a4576cfd899736f2d3f83092830990",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
