@@ -57,7 +57,7 @@ bool KeymasterChannel::SendMessage(
     AndroidKeymasterCommand command,
     bool is_response,
     const keymaster::Serializable& message) {
-  LOG(DEBUG) << "Sending message with id: " << command;
+  LOG(ERROR) << "Sending message with id: " << command;
   auto payload_size = message.SerializedSize();
   auto to_send = CreateKeymasterMessage(command, is_response, payload_size);
   message.Serialize(to_send->payload, to_send->payload + payload_size);
@@ -79,7 +79,7 @@ ManagedKeymasterMessage KeymasterChannel::ReceiveMessage() {
     LOG(ERROR) << "Could not read Keymaster Message: " << channel_->StrError();
     return {};
   }
-  LOG(DEBUG) << "Received message with id: " << message_header.cmd;
+  LOG(ERROR) << "Received message with id: " << message_header.cmd;
   auto message = CreateKeymasterMessage(message_header.cmd,
                                         message_header.is_response,
                                         message_header.payload_size);

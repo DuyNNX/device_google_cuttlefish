@@ -32,9 +32,12 @@ DEFINE_uint32(
     "virtio socket port to send keymaster commands to");
 
 int main(int argc, char** argv) {
-    ::android::base::InitLogging(argv);
+     setenv("ANDROID_LOG_TAGS", "*:v", 1);
+    ::android::base::InitLogging(argv, android::base::KernelLogger);
     gflags::ParseCommandLineFlags(&argc, &argv, true);
     ::android::hardware::configureRpcThreadpool(1, true);
+
+    LOG(ERROR) << "Hello!";
 
     auto vsockFd = cuttlefish::SharedFD::VsockClient(2, FLAGS_port, SOCK_STREAM);
     if (!vsockFd->IsOpen()) {
