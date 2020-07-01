@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d6e5043_b7dcf8ff",
+        "filename": "shared/config/fstab.ext4",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-07-01T17:32:37Z",
+      "side": 0,
+      "message": "Instead of directly hacking these fstabs, can you check in another two new ones:\n\nfstab-erofs.ext4\nfstab-erofs.f2fs\n\nAnd then update the PRODUCT_COPY_FILES in shared/device.mk to check the new TARGET_RO_FILE_SYSTEM_TYPE variable to decide which to install?",
+      "revId": "7e60f761f12491e6c7509836c129a069d999c7ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

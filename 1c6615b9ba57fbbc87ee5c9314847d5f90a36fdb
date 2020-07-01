@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "282d5171_ca508b9d",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-07-01T17:32:37Z",
+      "side": 1,
+      "message": "Can you factor this out to a variable like \"TARGET_RO_FILE_SYSTEM_TYPE ?\u003d ext4\" and then we can switch to erofs with:\n\n$ m TARGET_RO_FILE_SYSTEM_TYPE\u003derofs\n\n?",
+      "range": {
+        "startLine": 25,
+        "startChar": 38,
+        "endLine": 25,
+        "endChar": 43
+      },
+      "revId": "1c6615b9ba57fbbc87ee5c9314847d5f90a36fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11cc35db_4d797456",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-07-01T17:32:37Z",
+      "side": 1,
+      "message": "Then you can use $(TARGET_RO_FILE_SYSTEM_TYPE) here and below..",
+      "range": {
+        "startLine": 36,
+        "startChar": 38,
+        "endLine": 36,
+        "endChar": 43
+      },
+      "revId": "1c6615b9ba57fbbc87ee5c9314847d5f90a36fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
