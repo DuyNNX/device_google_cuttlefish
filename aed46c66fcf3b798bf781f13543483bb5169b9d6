@@ -1,0 +1,46 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003694388",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1352778?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "06b20d05_89973708",
+        "filename": "host/libs/graphics_detector/include/EGL/eglext.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-01T00:02:02Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary\u0027 or \u0027secondary\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "revId": "aed46c66fcf3b798bf781f13543483bb5169b9d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003694388",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1352778?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0c086d23_11378d0e",
+        "filename": "host/libs/graphics_detector/include/KHR/khrplatform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-01T00:02:02Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary\u0027 or \u0027secondary\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "revId": "aed46c66fcf3b798bf781f13543483bb5169b9d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
