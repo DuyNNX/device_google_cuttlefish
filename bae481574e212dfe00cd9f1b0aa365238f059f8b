@@ -1413,6 +1413,30 @@
     },
     {
       "key": {
+        "uuid": "5fa27cbe_ce993310",
+        "filename": "host/commands/modem_simulator/modem_service.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-07-01T04:52:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecdfc495_3bcfecf8",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 60
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ed0c899_079b247d",
         "filename": "host/commands/modem_simulator/modem_service.h",
         "patchSetId": 3
@@ -1436,6 +1460,30 @@
     },
     {
       "key": {
+        "uuid": "ad26b2a6_daf7686b",
+        "filename": "host/commands/modem_simulator/modem_service.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-07-01T04:52:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ed0c899_079b247d",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 59
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ccbda777_4ec34b4a",
         "filename": "host/commands/modem_simulator/modem_service.h",
         "patchSetId": 3
@@ -1456,6 +1504,30 @@
       "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50724f5c_66788b9c",
+        "filename": "host/commands/modem_simulator/modem_service.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-07-01T04:52:17Z",
+      "side": 1,
+      "message": "deleted",
+      "parentUuid": "ccbda777_4ec34b4a",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 61
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
