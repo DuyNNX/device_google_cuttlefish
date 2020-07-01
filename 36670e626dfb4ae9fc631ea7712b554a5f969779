@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fdc4de3_bdbc8c01",
+        "filename": "host/commands/modem_simulator/modem_service.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1668905
+      },
+      "writtenOn": "2020-07-01T01:44:41Z",
+      "side": 1,
+      "message": "these values are the ports of other cuttlefish instances, designed to be used for remote sms and call between cuttlefish instances, so the ports \u003c6520, 6527\u003e is necessary for marking which cuttlefish instance to communicate, the vaule \u003c8000, 8999\u003e is invaild.",
+      "revId": "36670e626dfb4ae9fc631ea7712b554a5f969779",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
