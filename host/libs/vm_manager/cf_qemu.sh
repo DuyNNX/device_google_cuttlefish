@@ -104,9 +104,10 @@ for virtual_disk in "${virtual_disk_array[@]}"; do
     bootindex=",bootindex=1"
   else
     bootindex=""
+    format=",format=raw"
   fi
   args+=(
-    -drive "file=${virtual_disk},format=raw,if=none,id=drive-virtio-disk${virtual_disk_index},aio=threads"
+    -drive "file=${virtual_disk},if=none,id=drive-virtio-disk${virtual_disk_index},aio=threads${format}"
     -device "virtio-blk-pci,scsi=off,drive=drive-virtio-disk${virtual_disk_index},id=virtio-disk${virtual_disk_index}${bootindex}"
   )
   virtual_disk_index=$((virtual_disk_index + 1))
