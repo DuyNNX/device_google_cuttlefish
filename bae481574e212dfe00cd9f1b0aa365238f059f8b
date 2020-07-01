@@ -1529,6 +1529,30 @@
     },
     {
       "key": {
+        "uuid": "12680462_1802687c",
+        "filename": "host/commands/modem_simulator/modem_service.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-07-01T04:11:59Z",
+      "side": 1,
+      "message": "the tricky part is the \u0027this\u0027 pointer in the initcommandhandler method:\nvoid SimService::InitializeCommandHandlers() {\n  command_handlers_ \u003d {\n    CommandHandler(\"+CPIN?\",  [this](const Client\u0026 client) { this-\u003eHandleSIMStatusReq(client); }),\n    CommandHandler(\"+CPIN\u003d\",  [this](const Client\u0026 client, std::string\u0026 cmd) { this-\u003eHandleChangeOrEnterPIN(client, cmd); }),\n...\n}\n\nit is not obvious how to circumvent this yet.",
+      "parentUuid": "375f258b_dddd6ba6",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 48
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0065c110_6aae9f29",
         "filename": "host/commands/modem_simulator/modem_simulator.cpp",
         "patchSetId": 3
