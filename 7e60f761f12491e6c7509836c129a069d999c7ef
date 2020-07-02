@@ -52,6 +52,24 @@
       "revId": "7e60f761f12491e6c7509836c129a069d999c7ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79dbb62f_5d0ea0d6",
+        "filename": "shared/config/fstab.ext4",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1703091
+      },
+      "writtenOn": "2020-07-02T01:26:31Z",
+      "side": 0,
+      "message": "Okay, got it. I will try to write a new version later...\n\nThanks,\nGao Xiang",
+      "parentUuid": "1d5e602d_fdfd5fc2",
+      "revId": "7e60f761f12491e6c7509836c129a069d999c7ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
