@@ -34,6 +34,24 @@
       "revId": "7e60f761f12491e6c7509836c129a069d999c7ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d5e602d_fdfd5fc2",
+        "filename": "shared/config/fstab.ext4",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-07-02T01:20:49Z",
+      "side": 0,
+      "message": "This can just be a cuttlefish change. Other devices will make a selection when they are added to AOSP. Cuttlefish is a virtual platform and it enables more testing scenarios, which is why I want all the additional fstab combinations.",
+      "parentUuid": "ddfa4c9a_95eaa033",
+      "revId": "7e60f761f12491e6c7509836c129a069d999c7ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
