@@ -1,0 +1,12 @@
+Autosubmit+1: Suren Baghdasaryan <surenb@google.com>
+Code-Review+2: Alistair Delva <adelva@google.com>
+Code-Review+2: Tom Cherry <tomcherry@google.com>
+Code-Review+1: Roman Kiryanov <rkir@google.com>
+Verified+1: Suren Baghdasaryan <surenb@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Lint+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Thu, 02 Jul 2020 00:43:34 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/google/cuttlefish/+/1354164
+Project: device/google/cuttlefish
+Branch: refs/heads/master
