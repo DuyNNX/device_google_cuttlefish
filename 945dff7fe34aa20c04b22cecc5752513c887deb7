@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003752359",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1352778?revision\u003d3",
+      "fixSuggestions": [
+        {
+          "fixId": "94018ff5_d5d8e9d1",
+          "description": "Change to \"host/libs/graphics_detector/graphics_detector.cpp\"",
+          "replacements": [
+            {
+              "path": "host/libs/graphics_detector/graphics_detector.cpp",
+              "range": {
+                "startLine": 532,
+                "startChar": 33,
+                "endLine": 532,
+                "endChar": 43
+              },
+              "replacement": "available"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "b0d9c672_f3ab4645",
+        "filename": "host/libs/graphics_detector/graphics_detector.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-06T19:46:13Z",
+      "side": 1,
+      "message": "Common typo found: \"availabile\" -- should it be \"available\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 532,
+        "startChar": 33,
+        "endLine": 532,
+        "endChar": 43
+      },
+      "revId": "945dff7fe34aa20c04b22cecc5752513c887deb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003752360",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1352778?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2bf53473_bbf08e05",
+        "filename": "host/libs/graphics_detector/include/EGL/eglext.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-06T19:46:13Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary\u0027 or \u0027secondary\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "revId": "945dff7fe34aa20c04b22cecc5752513c887deb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003752360",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1352778?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "10b12cc4_9a2d3aaa",
+        "filename": "host/libs/graphics_detector/include/KHR/khrplatform.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-06T19:46:13Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary\u0027 or \u0027secondary\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "revId": "945dff7fe34aa20c04b22cecc5752513c887deb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
