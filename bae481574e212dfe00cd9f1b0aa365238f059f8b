@@ -1883,6 +1883,54 @@
     },
     {
       "key": {
+        "uuid": "b40499ca_2753d472",
+        "filename": "host/commands/modem_simulator/modem_simulator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-07-06T04:57:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ffefda2_5dd5e96e",
+      "range": {
+        "startLine": 46,
+        "startChar": 29,
+        "endLine": 46,
+        "endChar": 58
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "75e2a91f_492428b0",
+        "filename": "host/commands/modem_simulator/modem_simulator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-07-06T04:57:05Z",
+      "side": 1,
+      "message": "having a map/or a list provides a convenient way to iterate\nthrough the services when a request comes in; having to go through each concrete class\nto check if a specific command should be handled there seems a bit more tedious.\n\njust my 2 cents",
+      "parentUuid": "d8c83891_05331614",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 28
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "347a0b71_8de1895c",
         "filename": "host/commands/modem_simulator/network_service.cpp",
         "patchSetId": 3
