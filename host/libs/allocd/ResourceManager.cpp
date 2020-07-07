@@ -46,16 +46,10 @@ ResourceManager::~ResourceManager() {
     it = ActiveInterfaces.erase(it);
   }
 
-  if (!use_json) {
-    ShutdownResponse response(success ? RequestStatus::Success
-                                      : RequestStatus::Failure);
-    ShutdownSocket->Send(&response, sizeof(ShutdownResponse), 0);
-  } else {
-    Json::Value resp;
-    resp["request_type"] = "shutdown";
-    resp["request_status"] = success ? "success" : "failure";
-    SendJsonMsg(ShutdownSocket, resp);
-  }
+  Json::Value resp;
+  resp["request_type"] = "shutdown";
+  resp["request_status"] = success ? "success" : "failure";
+  SendJsonMsg(ShutdownSocket, resp);
   LOG(INFO) << "Daemon Shutdown complete";
   unlink(location.c_str());
 }
@@ -91,14 +85,6 @@ bool ResourceManager::RemoveInterface(std::string iface) {
   return success;
 }
 
-//void ResourceManager::SendCreateInterfaceResponse(SharedFD client_socket,
-                                                  //bool success,
-                                                  //std::string iface) {
-  //auto status = (success ? RequestStatus::Success : RequestStatus::Failure);
-  //CreateInterfaceResponse resp(status, iface);
-  //client_socket->Send(&resp, sizeof(resp), send_flags);
-//}
-
 bool ResourceManager::ValidateRequest(Json::Value& request) {
   if (!request.isMember("request_type") ||
       !request["request_type"].isString()) {
@@ -108,14 +94,11 @@ bool ResourceManager::ValidateRequest(Json::Value& request) {
   return true;
 }
 
-
 std::string ResourceManager::RecvAll(SharedFD sock, const size_t count) {
   return cuttlefish::RecvAll(sock, count);
 }
 
-
 void ResourceManager::JsonServer() {
-  use_json = true;
   LOG(INFO) << "starting server on " << defaultLocation;
   auto server = SharedFD::SocketLocalServer(defaultLocation, false, SOCK_STREAM,
                                             socket_mode);
@@ -180,7 +163,6 @@ void ResourceManager::JsonServer() {
   }
   server->Close();
 }
-
 
 bool ResourceManager::CheckCredentials(SharedFD client_socket, uid_t uid) {
   bool success = true;
