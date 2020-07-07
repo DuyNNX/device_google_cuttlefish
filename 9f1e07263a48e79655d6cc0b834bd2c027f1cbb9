@@ -1,0 +1,510 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6b6269e_ac04dcb6",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-07T23:46:35Z",
+      "side": 1,
+      "message": "Can this be a std::map\u003cstd::string, Json::ValueType\u003e?",
+      "range": {
+        "startLine": 43,
+        "startChar": 10,
+        "endLine": 43,
+        "endChar": 62
+      },
+      "revId": "9f1e07263a48e79655d6cc0b834bd2c027f1cbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a89a0a1_57e3db61",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-07T23:46:35Z",
+      "side": 1,
+      "message": "Rather than a callback, what do you think of returning the error string? Empty string would be the equivalent to a success return, and any other return value would be a failure.",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 52
+      },
+      "revId": "9f1e07263a48e79655d6cc0b834bd2c027f1cbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dce3b72_4901a2aa",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-07T23:46:35Z",
+      "side": 1,
+      "message": "Can this also use validateJsonObject?",
+      "range": {
+        "startLine": 163,
+        "startChar": 4,
+        "endLine": 177,
+        "endChar": 5
+      },
+      "revId": "9f1e07263a48e79655d6cc0b834bd2c027f1cbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2a6b785_f4a9dad1",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-07T23:46:35Z",
+      "side": 1,
+      "message": "Can this also use validateJsonObject?",
+      "range": {
+        "startLine": 189,
+        "startChar": 4,
+        "endLine": 213,
+        "endChar": 5
+      },
+      "revId": "9f1e07263a48e79655d6cc0b834bd2c027f1cbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ace3455f_81fe69a6",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-07T23:46:35Z",
+      "side": 1,
+      "message": "Can these all be combined into a single validateJsonObject statement?",
+      "range": {
+        "startLine": 389,
+        "startChar": 4,
+        "endLine": 406,
+        "endChar": 5
+      },
+      "revId": "9f1e07263a48e79655d6cc0b834bd2c027f1cbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "990d568b_29105cb9",
+        "filename": "host/frontend/webrtc/lib/client_handler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-07T23:46:35Z",
+      "side": 1,
+      "message": "Please mark the methods overridden from this class as \"override\".",
+      "range": {
+        "startLine": 36,
+        "startChar": 29,
+        "endLine": 36,
+        "endChar": 59
+      },
+      "revId": "9f1e07263a48e79655d6cc0b834bd2c027f1cbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b0289fd_6abd3542",
+        "filename": "host/frontend/webrtc/lib/client_handler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-07T23:46:35Z",
+      "side": 1,
+      "message": "Is this a hard requirement? I don\u0027t see any calls to shared_from_this other than on WsConnectionContextImpl. There\u0027s also no guarantee a client puts an instance of this class into a shared_ptr, as the constructor is public.",
+      "range": {
+        "startLine": 37,
+        "startChar": 34,
+        "endLine": 37,
+        "endChar": 57
+      },
+      "revId": "9f1e07263a48e79655d6cc0b834bd2c027f1cbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec530d63_f88280e2",
+        "filename": "host/frontend/webrtc/lib/client_handler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-07T23:46:35Z",
+      "side": 1,
+      "message": "nit: Since this is private, it can only be called by member functions anyway right? Maybe just \"Intentionally private, disconnect the client by destroying the object.\"",
+      "range": {
+        "startLine": 112,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 15
+      },
+      "revId": "9f1e07263a48e79655d6cc0b834bd2c027f1cbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cdef7ef_f929629b",
+        "filename": "host/frontend/webrtc/lib/client_handler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-07T23:46:35Z",
+      "side": 1,
+      "message": "Nit: remove, or replace with a todo?",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 47
+      },
+      "revId": "9f1e07263a48e79655d6cc0b834bd2c027f1cbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29901eed_ec69cd30",
+        "filename": "host/frontend/webrtc/lib/connection_observer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-07T23:46:35Z",
+      "side": 1,
+      "message": "Are instances of this expected to be reused between connections? If not, can this return std::unique_ptr? There\u0027s an easy conversion from unique_ptr to shared_ptr, but not the reverse.\n\nhttps://stackoverflow.com/a/37885232",
+      "range": {
+        "startLine": 41,
+        "startChar": 15,
+        "endLine": 41,
+        "endChar": 25
+      },
+      "revId": "9f1e07263a48e79655d6cc0b834bd2c027f1cbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b007c35_ef5753f5",
+        "filename": "host/frontend/webrtc/lib/port_range_socket_factory.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-07T23:46:35Z",
+      "side": 1,
+      "message": "What do you think of \"IntersectPortRange\"? Also, can this be a static / empty-namespace function defined only in this file, rather than a class member? It doesn\u0027t seem to use any members of the class directly, they\u0027re only passed as arguments.",
+      "range": {
+        "startLine": 56,
+        "startChar": 54,
+        "endLine": 56,
+        "endChar": 68
+      },
+      "revId": "9f1e07263a48e79655d6cc0b834bd2c027f1cbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59381b1d_69495494",
+        "filename": "host/frontend/webrtc/lib/port_range_socket_factory.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-07T23:46:35Z",
+      "side": 1,
+      "message": "nit: intersect?",
+      "range": {
+        "startLine": 71,
+        "startChar": 20,
+        "endLine": 71,
+        "endChar": 29
+      },
+      "revId": "9f1e07263a48e79655d6cc0b834bd2c027f1cbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "753b86f3_8905ffc7",
+        "filename": "host/frontend/webrtc/lib/streamer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-07T23:46:35Z",
+      "side": 1,
+      "message": "Can this take a WsConnection*? It don\u0027t look like it\u0027ll need to hang on to this pointer, and it seems reasonable to assume the caller will maintain it exists while it is used in this function.",
+      "range": {
+        "startLine": 49,
+        "startChar": 14,
+        "endLine": 49,
+        "endChar": 43
+      },
+      "revId": "9f1e07263a48e79655d6cc0b834bd2c027f1cbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21a4992d_eb9ad373",
+        "filename": "host/frontend/webrtc/lib/streamer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-07T23:46:35Z",
+      "side": 1,
+      "message": "Should this log an error if parsing fails?",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 61
+      },
+      "revId": "9f1e07263a48e79655d6cc0b834bd2c027f1cbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5653792a_106041b7",
+        "filename": "host/frontend/webrtc/lib/streamer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-07T23:46:35Z",
+      "side": 1,
+      "message": "Should this also log an error?",
+      "range": {
+        "startLine": 378,
+        "startChar": 4,
+        "endLine": 378,
+        "endChar": 19
+      },
+      "revId": "9f1e07263a48e79655d6cc0b834bd2c027f1cbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "129697d9_5ea350c5",
+        "filename": "host/frontend/webrtc/lib/streamer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-07T23:46:35Z",
+      "side": 1,
+      "message": "In the meantime, can it have a \"using \u003d\" declaration that could eventually be replaced with a new class?",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 74
+      },
+      "revId": "9f1e07263a48e79655d6cc0b834bd2c027f1cbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3546c33f_44d2f655",
+        "filename": "host/frontend/webrtc/lib/streamer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-07T23:46:35Z",
+      "side": 1,
+      "message": "TODO: implement audio?",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 23
+      },
+      "revId": "9f1e07263a48e79655d6cc0b834bd2c027f1cbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c979b3aa_d320b06b",
+        "filename": "host/frontend/webrtc/lib/streamer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-07T23:46:35Z",
+      "side": 1,
+      "message": "Is it a problem if the operator_observer is already destroyed by the time it\u0027s used inside the logic of Register?",
+      "range": {
+        "startLine": 86,
+        "startChar": 21,
+        "endLine": 86,
+        "endChar": 29
+      },
+      "revId": "9f1e07263a48e79655d6cc0b834bd2c027f1cbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "490ee781_2cf19574",
+        "filename": "host/frontend/webrtc/lib/streamer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-07T23:46:35Z",
+      "side": 1,
+      "message": "Is this a requirement? It looks like shared_from_this is only invoked on WsConnectionContextImpl.",
+      "range": {
+        "startLine": 92,
+        "startChar": 33,
+        "endLine": 92,
+        "endChar": 56
+      },
+      "revId": "9f1e07263a48e79655d6cc0b834bd2c027f1cbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "165a36c8_5272e43c",
+        "filename": "host/frontend/webrtc/lib/ws_connection.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-07T23:46:35Z",
+      "side": 1,
+      "message": "nit: Please use curly brackets.",
+      "range": {
+        "startLine": 161,
+        "startChar": 2,
+        "endLine": 162,
+        "endChar": 1
+      },
+      "revId": "9f1e07263a48e79655d6cc0b834bd2c027f1cbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83c928ba_bc7290b4",
+        "filename": "host/frontend/webrtc/lib/ws_connection.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-07T23:46:35Z",
+      "side": 1,
+      "message": "Should it log an error if any of these lock() calls fail and return a null shared_ptr?",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 3
+      },
+      "revId": "9f1e07263a48e79655d6cc0b834bd2c027f1cbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d97ed96_3fe1aa23",
+        "filename": "host/frontend/webrtc/lib/ws_connection.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-07T23:46:35Z",
+      "side": 1,
+      "message": "Can this be a std::unique_ptr? Would prevent using std::enable_shared_from_this though.\n\nhttps://stackoverflow.com/a/37885232",
+      "range": {
+        "startLine": 48,
+        "startChar": 9,
+        "endLine": 48,
+        "endChar": 24
+      },
+      "revId": "9f1e07263a48e79655d6cc0b834bd2c027f1cbb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
