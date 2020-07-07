@@ -57,7 +57,7 @@ int main(int argc, char* argv[]) {
   {
     ResourceManager m;
     m.SetSocketLocation(FLAGS_socket_path);
-    m.Server();
+    m.JsonServer();
   }
 
   return 0;  // EXIT_SUCCESS? or status
