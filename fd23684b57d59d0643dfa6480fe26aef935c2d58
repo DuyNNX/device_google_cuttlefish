@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f304b30_da5540d5",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-07T19:47:28Z",
+      "side": 1,
+      "message": "Can this be replaced with std::string(getenv(\"PATH\"))?\n\ni.e.\n\n  std::string current_path \u003d getenv(\"PATH\") \u003d\u003d nullptr ? \"\" : getenv(\"PATH\");\n  std::string bin_folder \u003d cuttlefish::DefaultHostArtifactsPath(\"bin\");\n  decomp_cmd.SetEnvironment({\"PATH\u003d\" + current_path + \":\" + bin_folder});\n\nThe ideal would be to preserve all other environment variables as well, but that would make this a lot more complicated.",
+      "range": {
+        "startLine": 787,
+        "startChar": 35,
+        "endLine": 787,
+        "endChar": 48
+      },
+      "revId": "fd23684b57d59d0643dfa6480fe26aef935c2d58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
