@@ -16,7 +16,10 @@
 
 #include "utils.h"
 
+#include "Request.h"
+
 namespace cuttlefish {
+
 bool SendAll(SharedFD sock, const std::string& msg) {
   // from adb_connection_maintainer.cpp
   ssize_t total_written{};
@@ -69,7 +72,6 @@ bool SendJsonMsg(SharedFD client_socket, Json::Value& resp) {
 
 std::optional<Json::Value> RecvJsonMsg(SharedFD client_socket) {
   RequestHeader header;
-  // char recv_buff[kMaxPayloadSize] = { 0 };:e
   client_socket->Recv(&header, sizeof(header), recv_flags);
 
   // consider doing something better w/ the version number?
@@ -86,36 +88,19 @@ std::optional<Json::Value> RecvJsonMsg(SharedFD client_socket) {
 }
 
 std::string ReqTyToStr(RequestType req_ty) {
-  switch (req_ty) {
-    case RequestType::ID:
-      return "alloc_id";
-
-    case RequestType::Shutdown:
-      return "shutdown";
-
-    case RequestType::CreateInterface:
-      return "create_interface";
-
-    case RequestType::DestroyInterface:
-      return "destroy_interface";
-
-    case RequestType::None:
-      return "none ";
-
-    case RequestType::Invalid:
-      return "invalid";
-  }
+  auto it = RequestTyToStrMap.find(req_ty);
+  if (it == RequestTyToStrMap.end())
+    return "invalid";
+  else
+    return it->second;
 }
 
 RequestType StrToReqTy(std::string req) {
-  if (req == "none") return RequestType::None;
-  if (req == "alloc_id") return RequestType::ID;
-  if (req == "create_interface") return RequestType::CreateInterface;
-  if (req == "destroy_interface") return RequestType::DestroyInterface;
-  if (req == "shutdown") return RequestType::Shutdown;
-  if (req == "shutdown") return RequestType::Shutdown;
-
-  return RequestType::Invalid;
+  auto it = StrToRequestTyMap.find(req.c_str());
+  if (it == StrToRequestTyMap.end())
+    return RequestType::Invalid;
+  else
+    return it->second;
 }
 
 std::string StatusToStr(RequestStatus st) {
