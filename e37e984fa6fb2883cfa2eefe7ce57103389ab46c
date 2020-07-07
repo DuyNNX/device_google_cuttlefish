@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "efabdc6c_ec23bc9f",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-07-07T17:43:19Z",
+      "side": 1,
+      "message": "I don\u0027t think we need this, shared/device.mk should always be included first.",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 66
+      },
+      "revId": "e37e984fa6fb2883cfa2eefe7ce57103389ab46c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
