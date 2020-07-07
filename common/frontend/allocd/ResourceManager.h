@@ -36,7 +36,6 @@ struct ResourceManager {
   std::set<std::string> ActiveInterfaces;
   cuttlefish::SharedFD ShutdownSocket;
   std::string location = defaultLocation;
-  bool use_json = false;
 
  public:
   ResourceManager() = default;
@@ -44,8 +43,6 @@ struct ResourceManager {
   ~ResourceManager();
 
   void SetSocketLocation(std::string sock_name);
-
-  //void Server();
 
   void JsonServer();
 
@@ -59,17 +56,6 @@ struct ResourceManager {
   bool ValidateRequest(Json::Value& request);
 
   std::string RecvAll(cuttlefish::SharedFD sock, const size_t count);
-
-  //void HandleIdRequest(SharedFD client_socket);
-
-  //void HandleShutdownRequest(SharedFD client_socket);
-
-  //void HandleCreateInterfaceRequest(SharedFD client_socket);
-
-  //void HandleDestroyInterfaceRequest(SharedFD client_socket, size_t len);
-
-  //void SendCreateInterfaceResponse(SharedFD client_socket, bool success,
-                                   //std::string iface);
 
   void JsonHandleIdRequest(SharedFD client_socket);
 

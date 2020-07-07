@@ -14,47 +14,5 @@
  * limitations under the License.
  */
 
-
 #pragma once
-
-#include <cstdint>
-#include <string>
-
-#include "Request.h"
-
-namespace cuttlefish {
-using ResponseType = RequestType;
-
-struct Response : public Request {
-  RequestStatus Status = RequestStatus::None;
-  Response() : Request(), Status(RequestStatus::None) {}
-
-  Response(RequestType ty, uint16_t size, RequestStatus st)
-      : Request(ty, size), Status(st) {}
-};
-
-struct IDResponse : public Response {
-  uint32_t ID;
-  IDResponse(RequestStatus st, uint32_t id)
-      : Response(RequestType::ID, sizeof(ID), st), ID(id) {}
-};
-
-struct CreateInterfaceResponse : public Response {
-  char InterfaceName[kMaxPayloadSize] = {0};
-  CreateInterfaceResponse(RequestStatus st, std::string ifaceName)
-      : Response(RequestType::CreateInterface, ifaceName.size(), st),
-        InterfaceName{0} {
-    ifaceName.copy(InterfaceName, kMaxPayloadSize);
-  }
-};
-
-struct DestroyInterfaceResponse : public Response {
-  DestroyInterfaceResponse(RequestStatus st)
-      : Response(RequestType::DestroyInterface, 0, st) {}
-};
-
-struct ShutdownResponse : public Response {
-  ShutdownResponse(RequestStatus st) : Response(RequestType::Shutdown, 0, st) {}
-};
-
-}  // namespace cuttlefish
+namespace cuttlefish {}  // namespace cuttlefish
