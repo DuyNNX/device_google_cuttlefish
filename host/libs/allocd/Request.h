@@ -23,21 +23,12 @@
 
 #include <algorithm>
 #include <cstdint>
+#include <map>
 #include <memory>
 #include <optional>
-#include <set>
 #include <string>
 
-#include "json/forwards.h"
-
 namespace cuttlefish {
-
-constexpr uint32_t kMaxPayloadSize = 60;
-
-const std::set<const char*> JsonRequestTypes = {
-    "none", "create_interface", "destroy_interface", "alloc_id", "shutdown"};
-
-const std::set<const char*> JsonInterfaceTypes = {"mtap", "wtap", "wbr"};
 
 // TODO: expand RequestType to handle more resources
 enum class RequestType : uint16_t {
@@ -49,50 +40,50 @@ enum class RequestType : uint16_t {
   Invalid
 };
 
+const std::map<RequestType, const char*> RequestTyToStrMap = {
+    {RequestType::None, "none"},
+    {RequestType::ID, "alloc_id"},
+    {RequestType::CreateInterface, "create_interface"},
+    {RequestType::DestroyInterface, "destroy_interface"},
+    {RequestType::Shutdown, "shutdown"},
+    {RequestType::Invalid, "invalid"}};
+
+const std::map<const char*, RequestType> StrToRequestTyMap = {
+    {"none", RequestType::None},
+    {"alloc_id", RequestType::ID},
+    {"create_interface", RequestType::CreateInterface},
+    {"destroy_interface", RequestType::DestroyInterface},
+    {"shutdown", RequestType::Shutdown},
+    {"invalid", RequestType::Invalid}};
+
 enum class IfaceType : uint16_t { Invalid = 0, mtap, wtap, wbr };
 
+const std::map<const char*, IfaceType> StrToIfaceTyMap = {
+    {"invalid", IfaceType::Invalid},
+    {"mtap", IfaceType::mtap},
+    {"wtap", IfaceType::wtap},
+    {"wbr", IfaceType::wbr}};
+
+const std::map<IfaceType, const char*> IfaceTyToStrMap = {
+    {IfaceType::Invalid, "invalid"},
+    {IfaceType::mtap, "mtap"},
+    {IfaceType::wtap, "wtap"},
+};
 enum class RequestStatus : uint16_t { None = 0, Success, Failure };
+
+const std::map<RequestStatus, const char*> ReqStatusToStrMap = {
+    {RequestStatus::None, "none"},
+    {RequestStatus::Failure, "failure"},
+    {RequestStatus::Success, "success"}};
+
+const std::map<const char*, RequestStatus> StrToReqStatusMap = {
+    {"none", RequestStatus::None},
+    {"failure", RequestStatus::Failure},
+    {"success", RequestStatus::Success}};
 
 struct RequestHeader {
   uint16_t version;
   uint16_t len;
-};
-
-
-struct Request {
-  RequestType ReqTy = RequestType::Invalid;
-  uint16_t len = 0;
-
-  Request() : ReqTy(RequestType::None), len(0) {}
-
-  Request(RequestType ty, uint16_t size) : ReqTy(ty), len(size) {}
-};
-
-struct IDReqest : public Request {
-  IDReqest() : Request(RequestType::ID, 0) {}
-};
-
-struct ShutdownReqest : public Request {
-  ShutdownReqest() : Request(RequestType::Shutdown, 0) {}
-};
-
-struct CreateInterfaceRequest : public Request {
-  uid_t uid = 0;
-  IfaceType iface = IfaceType::Invalid;
-
-  CreateInterfaceRequest()
-      : Request(RequestType::CreateInterface, sizeof(uid)) {}
-};
-
-struct DestroyInterfaceRequest : public Request {
-  char InterfaceName[kMaxPayloadSize] = {0};
-
-  DestroyInterfaceRequest(std::string iface)
-      : Request(RequestType::DestroyInterface,
-                std::min((size_t)kMaxPayloadSize, iface.size())),
-        InterfaceName{} {
-    iface.copy(InterfaceName, kMaxPayloadSize);
-  }
 };
 
 class JsonRequestReader {
@@ -116,6 +107,5 @@ class JsonRequestReader {
  private:
   Json::Reader reader;
 };
-
 
 }  // namespace cuttlefish
