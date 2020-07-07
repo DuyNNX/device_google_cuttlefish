@@ -34,6 +34,24 @@
       "revId": "7c5462428e7f27408241898045eb2a4cb08ea1de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cceb479f_93b68901",
+        "filename": "shared/config/fstab.ext4",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-07-07T22:42:22Z",
+      "side": 1,
+      "message": "Done. Although, I don\u0027t know if it is correct to leave out the argument for \"avb\" option.",
+      "parentUuid": "c5364b11_943de0aa",
+      "revId": "7c5462428e7f27408241898045eb2a4cb08ea1de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
