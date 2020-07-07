@@ -784,6 +784,7 @@ bool CleanPriorFiles(const cuttlefish::CuttlefishConfig& config, const std::set<
 bool DecompressKernel(const std::string& src, const std::string& dst) {
   cuttlefish::Command decomp_cmd(cuttlefish::DefaultHostArtifactsPath("bin/extract-vmlinux"));
   decomp_cmd.AddParameter(src);
+  decomp_cmd.SetEnvironment({"PATH=/bin:/usr/bin:" + cuttlefish::DefaultHostArtifactsPath("bin")});
   auto output_file = cuttlefish::SharedFD::Creat(dst.c_str(), 0666);
   if (!output_file->IsOpen()) {
     LOG(ERROR) << "Unable to create decompressed image file: "
