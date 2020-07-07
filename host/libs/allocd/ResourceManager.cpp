@@ -90,14 +90,14 @@ bool ResourceManager::RemoveInterface(std::string iface) {
 
   return success;
 }
-void ResourceManager::SendCreateInterfaceResponse(SharedFD client_socket,
 
-                                                  bool success,
-                                                  std::string iface) {
-  auto status = (success ? RequestStatus::Success : RequestStatus::Failure);
-  CreateInterfaceResponse resp(status, iface);
-  client_socket->Send(&resp, sizeof(resp), send_flags);
-}
+//void ResourceManager::SendCreateInterfaceResponse(SharedFD client_socket,
+                                                  //bool success,
+                                                  //std::string iface) {
+  //auto status = (success ? RequestStatus::Success : RequestStatus::Failure);
+  //CreateInterfaceResponse resp(status, iface);
+  //client_socket->Send(&resp, sizeof(resp), send_flags);
+//}
 
 bool ResourceManager::ValidateRequest(Json::Value& request) {
   if (!request.isMember("request_type") ||
@@ -107,61 +107,12 @@ bool ResourceManager::ValidateRequest(Json::Value& request) {
   }
   return true;
 }
-void ResourceManager::Server() {
-  LOG(INFO) << "starting server on " << location;
-  auto server =
-      SharedFD::SocketLocalServer(location, false, SOCK_STREAM, socket_mode);
-  CHECK(server->IsOpen()) << "Could not start server at " << location;
-  LOG(INFO) << "Accepting client connections";
 
-  while (true) {
-    auto client_socket = SharedFD::Accept(*server);
-    CHECK(client_socket->IsOpen()) << "error creating client socket";
-    Request req;
-    // char recv_buff[kMaxPayloadSize] = { 0 };:e
-    client_socket->Recv(&req, sizeof(req), recv_flags);
-
-    switch (req.ReqTy) {
-      case RequestType::ID: {
-        HandleIdRequest(client_socket);
-        break;
-      }
-      case RequestType::Shutdown: {
-        HandleShutdownRequest(client_socket);
-        return;
-      }
-      case RequestType::CreateInterface: {
-        HandleCreateInterfaceRequest(client_socket);
-        break;
-      }
-      case RequestType::DestroyInterface: {
-        HandleDestroyInterfaceRequest(client_socket, req.len);
-        break;
-      }
-      case RequestType::None: {
-        break;
-      }
-      case RequestType::Invalid: {
-        LOG(WARNING) << "Invalid Request Type, closing connection";
-        break;
-      }
-    }
-    LOG(INFO) << "closing client socket";
-    client_socket->Close();
-  }
-  LOG(INFO) << "closing server socket";
-  server->Close();
-}
 
 std::string ResourceManager::RecvAll(SharedFD sock, const size_t count) {
   return cuttlefish::RecvAll(sock, count);
 }
 
-void ResourceManager::HandleIdRequest(SharedFD client_socket) {
-  auto id = AllocateID();
-  IDResponse resp(RequestStatus::Success, id);
-  client_socket->Send(&resp, sizeof(resp), send_flags);
-}
 
 void ResourceManager::JsonServer() {
   use_json = true;
@@ -230,59 +181,6 @@ void ResourceManager::JsonServer() {
   server->Close();
 }
 
-void ResourceManager::HandleShutdownRequest(SharedFD client_socket) {
-  LOG(INFO) << "Received Shutdown Request";
-  ShutdownSocket = client_socket;
-}
-
-void ResourceManager::HandleCreateInterfaceRequest(SharedFD client_socket) {
-  LOG(INFO) << "Received CreateInterface Request";
-  CreateInterfaceRequest req;
-  auto err = client_socket->Recv(&req.uid, sizeof(uid_t) + sizeof(RequestType),
-                                 recv_flags);
-  if (err < 0) {
-    LOG(WARNING) << "could not receive complete request";
-    SendCreateInterfaceResponse(client_socket, false, "");
-    return;
-  }
-
-  // TODO: use result of CheckCredentials()
-  if (!CheckCredentials(client_socket, req.uid)) {
-    LOG(WARNING) << "Credential check failed";
-    SendCreateInterfaceResponse(client_socket, false, "");
-    return;
-  }
-
-  auto user_opt = getUserName(req.uid);
-
-  bool success = false;
-  std::stringstream ss;
-  if (!user_opt) {
-    LOG(WARNING) << "UserName could not be matched to UID, closing request";
-  } else {
-    // TODO: ID part of interface can only be 0-99, so maybe track in an
-    // array/bitset?
-    ss << "cvd-" << IfaceTyToStr(req.iface) << "-"
-       << user_opt.value().substr(0, 4) << std::setfill('0') << std::setw(2)
-       << AllocateID() % 100;
-    success = AddInterface(ss.str());
-  }
-
-  SendCreateInterfaceResponse(client_socket, success, ss.str());
-}
-
-void ResourceManager::HandleDestroyInterfaceRequest(SharedFD client_socket,
-                                                    size_t len) {
-  DestroyInterfaceRequest req("");
-  client_socket->Recv(&req.InterfaceName,
-                      std::min(sizeof(req.InterfaceName), len), recv_flags);
-
-  LOG(INFO) << "Received DestroyInterface Request for " << req.InterfaceName;
-  auto success = RemoveInterface(req.InterfaceName);
-  DestroyInterfaceResponse resp(success ? RequestStatus::Success
-                                        : RequestStatus::Failure);
-  client_socket->Send(&resp, sizeof(resp), send_flags);
-}
 
 bool ResourceManager::CheckCredentials(SharedFD client_socket, uid_t uid) {
   bool success = true;
