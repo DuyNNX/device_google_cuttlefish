@@ -23,7 +23,6 @@ cvd_host_executables := \
     allocd \
     allocd_client \
     json_allocd \
-    allocd_json_client \
     adbshell \
     launch_cvd \
     lpmake \
