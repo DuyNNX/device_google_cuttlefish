@@ -88,6 +88,24 @@
       "revId": "7c5462428e7f27408241898045eb2a4cb08ea1de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "901f3a10_c5ccc5d1",
+        "filename": "shared/config/fstab.ext4",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-07-08T19:03:09Z",
+      "side": 1,
+      "message": "I\u0027m not really sure myself. I just copied the use of \"avb\", \"avb\u003dvbmeta\" and \"avb\u003dvbmeta_system\" from pixel, but perhaps we should clean it up if it is wrong.\n\nCuttlefish is using chained vbmeta, so boot/vendor_boot/vendor/vendor_dlkm should come from vbmeta.img, and system/system_ext/product/odm should come from vbmeta_system.img.",
+      "parentUuid": "33b692e1_db096f72",
+      "revId": "7c5462428e7f27408241898045eb2a4cb08ea1de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
