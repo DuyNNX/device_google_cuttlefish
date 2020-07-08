@@ -56,6 +56,11 @@ std::string TargetFilesZip(const cuttlefish::FetcherConfig& fetcher_config,
 }
 
 const std::string kMiscInfoPath = "META/misc_info.txt";
+const std::set<std::string> kSystemPartitions = {
+  "system",
+  "system_ext",
+  "product",
+};
 const std::set<std::string> kDefaultTargetImages = {
   "IMAGES/boot.img",
   "IMAGES/cache.img",
@@ -117,6 +122,10 @@ bool CombineTargetZipFiles(const std::string& default_target_zip,
     LOG(ERROR) << "System target files zip does not have " << kMiscInfoPath;
     return false;
   }
+
+  // Mix "dynamic_partition_list" in misc_info.txt from both builds.
+  // Take system partitions from system's misc_info.txt and
+  // take non-system partitions from default's misc_info.txt.
   const auto default_misc =
       ParseMiscInfo(default_target_archive.ExtractToMemory(kMiscInfoPath));
   if (default_misc.size() == 0) {
@@ -130,13 +139,18 @@ bool CombineTargetZipFiles(const std::string& default_target_zip,
     return false;
   }
   auto output_misc = default_misc;
-  auto system_super_partitions = SuperPartitionComponents(system_misc);
-  if (std::find(system_super_partitions.begin(), system_super_partitions.end(),
-                "odm") == system_super_partitions.end()) {
-    // odm is not one of the partitions skipped by the system check
-    system_super_partitions.push_back("odm");
+  std::vector<std::string> super_partitions;
+  for (auto partition: SuperPartitionComponents(default_misc)) {
+    if (kSystemPartitions.count(partition) == 0) {
+      super_partitions.push_back(partition);
+    }
   }
-  SetSuperPartitionComponents(system_super_partitions, &output_misc);
+  for (auto partition: SuperPartitionComponents(system_misc)) {
+    if (kSystemPartitions.count(partition) > 0) {
+      super_partitions.push_back(partition);
+    }
+  }
+  SetSuperPartitionComponents(super_partitions, &output_misc);
   auto misc_output_path = output_path + "/" + kMiscInfoPath;
   cuttlefish::SharedFD misc_output_file =
       cuttlefish::SharedFD::Creat(misc_output_path.c_str(), 0644);
