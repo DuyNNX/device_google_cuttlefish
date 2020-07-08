@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3211e125_19697e05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1042638
+      },
+      "writtenOn": "2020-07-08T22:24:58Z",
+      "side": 1,
+      "message": "CP (with changes) from ag/12102516. I will submit the internal change first because this one will have downstream conflicts anyway.",
+      "revId": "fa11a5d626f73ce1bc51792596fe59fa3244bad3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
