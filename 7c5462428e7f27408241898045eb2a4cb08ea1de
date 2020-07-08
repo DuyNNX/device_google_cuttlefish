@@ -52,6 +52,24 @@
       "revId": "7c5462428e7f27408241898045eb2a4cb08ea1de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfd8ffc0_561e7729",
+        "filename": "shared/config/fstab.ext4",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1080813
+      },
+      "writtenOn": "2020-07-08T03:13:29Z",
+      "side": 1,
+      "message": "I think we can just specify avb\u003dvbmeta (similar to /vendor), assuming \u0027vendor_dlkm\u0027 hashtree descriptor is included in vbmeta.img (can run `avbtool info_image --image $OUT/vbmeta.img` to check).\n\nPlease also ensure the device can boot after enabling avb.\n\n`adb shell dmctl list devices` shows whether the verity is enabled for a partition or not.\n\ne.g.,\n\nadb shell dmctl list devices\nAvailable Device Mapper Devices:\nsystem_ext_a         : 253:4\nuserdata             : 253:9\nsystem_b             : 253:1\nsystem_a             : 253:0\nvendor-verity        : 253:7  \u003c-- dm-verity device for /vendor\nvendor_a             : 253:2\nsystem_ext-verity    : 253:6\nproduct-verity       : 253:8\nsystem-verity        : 253:5\nproduct_a            : 253:3",
+      "parentUuid": "cceb479f_93b68901",
+      "revId": "7c5462428e7f27408241898045eb2a4cb08ea1de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
