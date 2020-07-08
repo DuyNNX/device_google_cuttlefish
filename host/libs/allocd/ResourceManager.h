@@ -35,7 +35,7 @@ struct ResourceManager {
   std::atomic_uint32_t GlobalID = 0;
   std::set<std::string> ActiveInterfaces;
   cuttlefish::SharedFD ShutdownSocket;
-  std::string location = defaultLocation;
+  std::string location = default_location;
 
  public:
   ResourceManager() = default;
