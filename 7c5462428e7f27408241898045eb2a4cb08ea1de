@@ -106,6 +106,24 @@
       "revId": "7c5462428e7f27408241898045eb2a4cb08ea1de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1717b274_1b592d66",
+        "filename": "shared/config/fstab.ext4",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-07-08T21:27:59Z",
+      "side": 1,
+      "message": "Bowgo, can you give us some suggestions on product/system_ext/odm/vendor_dlkm?\n\nIs there a reason why odm should be from vbmeta_system.img? I see this code:\n\n   BOARD_AVB_VBMETA_SYSTEM :\u003d product system system_ext\n\nI think odm should be excluded from vbmeta_system and should be from vbmeta directly.\n\nBowgo, what\u0027s the difference between \"avb\" and \"avb\u003dvbmeta\"? From this code:\n\nhttps://android.googlesource.com/platform/system/core/+/9e84b3166fb1f8f8f2cb6d34c4760bcef774479c/init/first_stage_mount.cpp#667\n\nIt appears that the correct correspondence is not necessary in fstab. First_stage_init simply grabs all vbmeta partitions.",
+      "parentUuid": "901f3a10_c5ccc5d1",
+      "revId": "7c5462428e7f27408241898045eb2a4cb08ea1de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
