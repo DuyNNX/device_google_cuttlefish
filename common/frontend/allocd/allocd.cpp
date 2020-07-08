@@ -41,7 +41,7 @@
 #include "host/libs/config/logging.h"
 
 using namespace cuttlefish;
-DEFINE_string(socket_path, defaultLocation, "Socket path");
+DEFINE_string(socket_path, default_location, "Socket path");
 
 int main(int argc, char* argv[]) {
   // cuttlefish::DefaultSubprocessLogging(argv);
