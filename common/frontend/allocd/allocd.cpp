@@ -44,8 +44,6 @@ using namespace cuttlefish;
 DEFINE_string(socket_path, default_location, "Socket path");
 
 int main(int argc, char* argv[]) {
-  // cuttlefish::DefaultSubprocessLogging(argv);
-  //::android::base::InitLogging(argv, android::base::LogdLogger());
   ::android::base::InitLogging(argv, android::base::StderrLogger);
 
   google::ParseCommandLineFlags(&argc, &argv, true);
