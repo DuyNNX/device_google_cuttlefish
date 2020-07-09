@@ -124,6 +124,24 @@
       "revId": "7c5462428e7f27408241898045eb2a4cb08ea1de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "844f8edf_794b9b28",
+        "filename": "shared/config/fstab.ext4",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1080813
+      },
+      "writtenOn": "2020-07-09T02:50:12Z",
+      "side": 1,
+      "message": "\u003e Is there a reason why odm should be from vbmeta_system.img? I see this code:\n\u003e BOARD_AVB_VBMETA_SYSTEM :\u003d product system system_ext\n\nI don\u0027t understand why odm is from vbmeta_system.img, as there are only product/system/system_ext set for BOARD_AVB_VBMETA_SYSTEM. Can you elaborate?\n\n\u003e Bowgo, what\u0027s the difference between \"avb\" and \"avb\u003dvbmeta\"? \n\"avb\" means we should enable AVB verification (usually hashtree for dm-verity), prior to mount the partition.\n\n\"avb\u003dpartition\" indicates the vbmeta location of the AVB hashtree descriptor, this is for init to probe those vbmeta partitions (/vbmeta or /vbmeta_system) during the first-stage mount. \n\nSo at least one of system/system_ext/product fstab_entry should specify avb\u003dvbmeta_system, so init will probe vbmeta_system partition. Same for vendor/vendor_dlkm/odm, at least one of them should specify avb\u003dvbmeta.\n\nSince /vendor already specifies avb\u003dvbmeta, for /vendor_dlkm, it can specify either avb or avb\u003dvbmeta.\n\nOr we can just make it simple and explicit:\n  \nvendor          avb\u003dvbmeta\nvendor_dlkm     avb\u003dvbmeta\nodm             avb\u003dvbmeta\nsystem          avb\u003dvbmeta_system\nsystem_ext      avb\u003dvbmeta_system\nproduct         avb\u003dvbmeta_system",
+      "parentUuid": "1717b274_1b592d66",
+      "revId": "7c5462428e7f27408241898045eb2a4cb08ea1de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
