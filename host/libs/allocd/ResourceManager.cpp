@@ -149,13 +149,14 @@ void ResourceManager::JsonServer() {
         break;
       }
       case RequestType::Invalid: {
-        LOG(WARNING) << "Invalid Request Type, closing connection";
+        LOG(WARNING) << "Invalid Request Type: " << req["request_type"];
         break;
       }
       case RequestType::None: {
         break;
       }
     }
+    LOG(INFO) << "closing connection to client";
     client_socket->Close();
   }
   server->Close();
