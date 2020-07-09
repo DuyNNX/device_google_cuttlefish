@@ -38,6 +38,7 @@ bool SendAll(cuttlefish::SharedFD sock, const std::string& msg);
 
 // returns true if successfully sent the whole message
 bool SendJsonMsg(cuttlefish::SharedFD client_socket, Json::Value& resp);
+
 std::optional<Json::Value> RecvJsonMsg(cuttlefish::SharedFD client_socket);
 
 RequestType StrToReqTy(std::string req);
