@@ -94,9 +94,6 @@ bool ResourceManager::ValidateRequest(Json::Value& request) {
   return true;
 }
 
-std::string ResourceManager::RecvAll(SharedFD sock, const size_t count) {
-  return cuttlefish::RecvAll(sock, count);
-}
 
 void ResourceManager::JsonServer() {
   LOG(INFO) << "starting server on " << default_location;
