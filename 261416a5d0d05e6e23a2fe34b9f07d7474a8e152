@@ -22,6 +22,30 @@
       "revId": "261416a5d0d05e6e23a2fe34b9f07d7474a8e152",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f75d506_b63a3bbc",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-07-09T03:08:12Z",
+      "side": 1,
+      "message": "The code is brought back in the next change.",
+      "parentUuid": "5081c272_361282f8",
+      "range": {
+        "startLine": 214,
+        "startChar": 5,
+        "endLine": 214,
+        "endChar": 8
+      },
+      "revId": "261416a5d0d05e6e23a2fe34b9f07d7474a8e152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
