@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "364a9b19_72dd6354",
+        "filename": "host/libs/config/kernel_args.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-09T21:14:19Z",
+      "side": 1,
+      "message": "Please swap these, i.e.\n\n  if (config.kgdb()) {\n    ...\n  } else {\n    ...\n  }",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 3
+      },
+      "revId": "d8b842e553fd8f866dc7723e798a90dc7150d85a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "433223eb_e1d0cd7c",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-09T21:14:19Z",
+      "side": 1,
+      "message": "Please swap the order of these, i.e.\n\n  if (config-\u003ekgdb()) {\n    ...\n  } else {\n    ...\n  }",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 3
+      },
+      "revId": "d8b842e553fd8f866dc7723e798a90dc7150d85a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7c50ad3_5538b1b9",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-09T21:14:19Z",
+      "side": 1,
+      "message": "Please swap the order of these, i.e.\n\n  if (config-\u003ekgdb()) {\n    ...\n  } else {\n    ...\n  }",
+      "range": {
+        "startLine": 214,
+        "startChar": 2,
+        "endLine": 222,
+        "endChar": 0
+      },
+      "revId": "d8b842e553fd8f866dc7723e798a90dc7150d85a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
