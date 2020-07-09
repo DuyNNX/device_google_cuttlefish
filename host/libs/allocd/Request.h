@@ -48,7 +48,7 @@ const std::map<RequestType, const char*> RequestTyToStrMap = {
     {RequestType::Shutdown, "shutdown"},
     {RequestType::Invalid, "invalid"}};
 
-const std::map<const char*, RequestType> StrToRequestTyMap = {
+const std::map<std::string, RequestType> StrToRequestTyMap = {
     {"none", RequestType::None},
     {"alloc_id", RequestType::ID},
     {"create_interface", RequestType::CreateInterface},
@@ -58,25 +58,25 @@ const std::map<const char*, RequestType> StrToRequestTyMap = {
 
 enum class IfaceType : uint16_t { Invalid = 0, mtap, wtap, wbr };
 
-const std::map<const char*, IfaceType> StrToIfaceTyMap = {
+const std::map<std::string, IfaceType> StrToIfaceTyMap = {
     {"invalid", IfaceType::Invalid},
     {"mtap", IfaceType::mtap},
     {"wtap", IfaceType::wtap},
     {"wbr", IfaceType::wbr}};
 
-const std::map<IfaceType, const char*> IfaceTyToStrMap = {
+const std::map<IfaceType, std::string> IfaceTyToStrMap = {
     {IfaceType::Invalid, "invalid"},
     {IfaceType::mtap, "mtap"},
     {IfaceType::wtap, "wtap"},
 };
 enum class RequestStatus : uint16_t { None = 0, Success, Failure };
 
-const std::map<RequestStatus, const char*> ReqStatusToStrMap = {
+const std::map<RequestStatus, std::string> ReqStatusToStrMap = {
     {RequestStatus::None, "none"},
     {RequestStatus::Failure, "failure"},
     {RequestStatus::Success, "success"}};
 
-const std::map<const char*, RequestStatus> StrToReqStatusMap = {
+const std::map<std::string, RequestStatus> StrToReqStatusMap = {
     {"none", RequestStatus::None},
     {"failure", RequestStatus::Failure},
     {"success", RequestStatus::Success}};
