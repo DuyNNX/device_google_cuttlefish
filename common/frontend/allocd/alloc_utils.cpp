@@ -151,7 +151,7 @@ bool create_mobile_interface(std::string name, uint16_t id,
   return false;
 }
 
-bool destoy_mobile_interface(std::string name, uint16_t id,
+bool destroy_mobile_interface(std::string name, uint16_t id,
                              std::string ipaddr) {
   if (id > 63) {
     LOG(ERROR) << "ID exceeds maximum value to assign a netmask: " << id;
