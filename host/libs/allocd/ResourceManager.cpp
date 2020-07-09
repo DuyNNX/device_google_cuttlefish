@@ -218,4 +218,45 @@ void ResourceManager::HandleDestroyInterfaceRequest(SharedFD client_socket,
   client_socket->Send(&resp, sizeof(resp), send_flags);
 }
 
+bool ResourceManager::CheckCredentials(SharedFD client_socket, uid_t uid) {
+  bool success = true;
+
+  // do nothing code to avoid unused parameters. remove if enabling checks
+  if (!uid || !client_socket->IsOpen()) {
+    return false;
+  }
+
+#if 0
+  // TODO: SharedFD could support checking the euid from the socket w/
+  // getsockopt, but we would have to add support. This snippet is will work,
+  // but I want to avoid changing external code for now, so I've removed the
+  // change from lib/fs/shared_fd.h. Add it back, or remove the credential check
+  /*
+    int GetSockOpt(int level, int optname, void* optval, socklen_t* optlen) {
+      errno = 0;
+      int rval = getsockopt(fd_, level, optname, optval, optlen);
+      errno_ = errno;
+      return rval;
+    }
+  */
+
+  struct ucred ucred {};
+  socklen_t len = sizeof(struct ucred);
+
+  // TODO: replace magic number for error code
+  if (-1 == client_socket->GetSockOpt(SOL_SOCKET, SO_PEERCRED, &ucred, &len)) {
+    LOG(WARNING) << "Failed to get Socket Credentials";
+    // TODO: check erno and failure conditions
+  }
+
+  if (uid != ucred.uid) {
+    LOG(WARNING) << "Message UID: " << uid
+                 << " does not match socket's EUID: " << ucred.uid;
+    // TODO: do something useful here
+    success = false;
+  }
+#endif
+
+  return success;
+}
 }
