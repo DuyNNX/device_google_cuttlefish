@@ -335,28 +335,20 @@ bool setup_gateway(std::string name, std::string ipaddr) {
   auto netmask = "/24";
   auto network = ipaddr + ".0" + netmask;
   auto dhcp_range = ipaddr + ".2," + ipaddr + ".255";
-  std::stringstream ss;
-  ss << "ip addr add " << gateway << netmask << " broadcast + dev " << name;
 
-  auto command = ss.str();
-  LOG(INFO) << "setup gateway: " << command;
-  int status = run_external_command(command);
-
-  if (status != 0) {
+  if (!add_gateway(name, gateway, netmask)) {
     return false;
   }
 
   has_gateway = true;
-  status = start_dnsmasq(name, gateway, dhcp_range);
-  if (status != 0) {
+  if (start_dnsmasq(name, gateway, dhcp_range)) {
     cleanup_gateway(name, ipaddr, has_gateway, has_dnsmasq, has_iptable);
     return false;
   }
 
   has_dnsmasq = true;
-  status = iptable_config(network, true);
 
-  auto ret = status != 0;
+  auto ret = iptable_config(network, true);
   if (!ret) {
     cleanup_gateway(name, ipaddr, has_gateway, has_dnsmasq, has_iptable);
     LOG(WARNING) << "Failed to setup ip tables";
@@ -378,11 +370,7 @@ void cleanup_gateway(std::string name, std::string ipaddr, bool has_gateway,
     stop_dnsmasq(name);
   }
   if (has_gateway) {
-    std::stringstream ss;
-    ss << "ip addr del " << gateway << netmask << " broadcast + dev " << name;
-    auto command = ss.str();
-    LOG(INFO) << "removing gateway: " << command;
-    run_external_command(command);
+    destroy_gateway(name, gateway, netmask);
   }
 }
 
