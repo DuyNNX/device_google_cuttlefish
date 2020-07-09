@@ -142,6 +142,24 @@
       "revId": "7c5462428e7f27408241898045eb2a4cb08ea1de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88be0f90_c2dc5ba2",
+        "filename": "shared/config/fstab.ext4",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-07-09T03:07:32Z",
+      "side": 1,
+      "message": "Sorry, I think you\u0027re right that odm comes from vbmeta (as summarized). I got confused about this partition (we aren\u0027t actually using it at the moment).\n\nAlso, I\u0027d personally prefer the redundant qualifiers, it\u0027s more likely to be maintained correctly.",
+      "parentUuid": "844f8edf_794b9b28",
+      "revId": "7c5462428e7f27408241898045eb2a4cb08ea1de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
