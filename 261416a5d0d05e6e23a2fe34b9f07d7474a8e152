@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5081c272_361282f8",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-09T00:58:33Z",
+      "side": 1,
+      "message": "why not delete the entire block?",
+      "range": {
+        "startLine": 214,
+        "startChar": 5,
+        "endLine": 214,
+        "endChar": 8
+      },
+      "revId": "261416a5d0d05e6e23a2fe34b9f07d7474a8e152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
