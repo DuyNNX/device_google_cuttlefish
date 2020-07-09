@@ -15,10 +15,13 @@
  */
 
 #include "utils.h"
+#include <cstdint>
 
 #include "Request.h"
 
 namespace cuttlefish {
+
+constexpr uint16_t kHeaderVersion = 1;
 
 bool SendAll(SharedFD sock, const std::string& msg) {
   // from adb_connection_maintainer.cpp
@@ -62,7 +65,7 @@ bool SendJsonMsg(SharedFD client_socket, Json::Value& resp) {
   // fill in header
   RequestHeader* header = reinterpret_cast<RequestHeader*>(header_buff.data());
   header->len = resp_str.size();
-  header->version = 1;
+  header->version = kHeaderVersion;
 
   auto payload = header_buff + resp_str;
 
@@ -77,7 +80,7 @@ std::optional<Json::Value> RecvJsonMsg(SharedFD client_socket) {
   // consider doing something better w/ the version number?
   // It might make sense to dispatch the rest of the server's behavior based
   // on which version is selected
-  if (header.version != 1) {
+  if (header.version != kHeaderVersion) {
     LOG(WARNING) << "bad request header version: " << header.version;
   }
 
