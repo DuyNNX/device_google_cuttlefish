@@ -114,10 +114,63 @@ bool create_wireless_interface(std::string name, bool use_ipv4, bool use_ipv6) {
   return true;
 }
 
-//bool create_mobile_interface(std::string name, std::string ipaddr)
-//{
-  //return false;
-//}
+bool create_mobile_interface(std::string name, uint16_t id,
+                             std::string ipaddr) {
+  if (id > 63) {
+    LOG(ERROR) << "ID exceeds maximum value to assign a netmask: " << id;
+    return false;
+  }
+
+  std::stringstream ss;
+  auto netmask = "/30";
+
+  ss << ipaddr << "." << (4 * id + 1);
+  std::string gateway = ss.str();
+  ss.clear();
+
+  ss << ipaddr << "." << (4 * id) << netmask;
+
+  auto network = ss.str();
+
+  if (!create_tap(name)) {
+    return false;
+  }
+
+  if (!add_gateway(name, gateway, netmask)) {
+    destroy_tap(name);
+  }
+
+  if (!iptable_config(network, true)) {
+    destroy_gateway(name, gateway, netmask);
+    destroy_tap(name);
+  };
+
+  return false;
+}
+
+bool destoy_mobile_interface(std::string name, uint16_t id,
+                             std::string ipaddr) {
+  if (id > 63) {
+    LOG(ERROR) << "ID exceeds maximum value to assign a netmask: " << id;
+    return false;
+  }
+
+  std::stringstream ss;
+  auto netmask = "/30";
+
+  ss << ipaddr << "." << (4 * id + 1);
+  std::string gateway = ss.str();
+  ss.clear();
+
+  ss << ipaddr << "." << (4 * id) << netmask;
+
+  auto network = ss.str();
+  iptable_config(network, false);
+  destroy_gateway(name, gateway, netmask);
+  destroy_tap(name);
+
+  return false;
+}
 
 bool add_gateway(std::string name, std::string gateway, std::string netmask) {
   std::stringstream ss;
