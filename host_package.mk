@@ -20,6 +20,10 @@ aarch64_seccomp_files_path := usr/share/cuttlefish/aarch64-linux-gnu/seccomp
 
 cvd_host_executables := \
     adb \
+    allocd \
+    allocd_client \
+    json_allocd \
+    allocd_json_client \
     adbshell \
     launch_cvd \
     lpmake \
