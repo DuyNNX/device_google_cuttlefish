@@ -178,6 +178,24 @@
       "revId": "7c5462428e7f27408241898045eb2a4cb08ea1de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a08fe92f_a764ed94",
+        "filename": "shared/config/fstab.ext4",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-07-09T06:39:52Z",
+      "side": 1,
+      "message": "I think the confusing part is that it still boots up even though the fstab don\u0027t explicitly say the value of \"avb\" for each entry. \n\nShould we have some sort of tests to avoid this from regressing in the future? If so, should this test be part of *TS requirements, or just be part of presubmit / postsubmit?",
+      "parentUuid": "a0ba2165_b1f6e0c0",
+      "revId": "7c5462428e7f27408241898045eb2a4cb08ea1de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
