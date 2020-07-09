@@ -49,5 +49,105 @@ std::string RecvAll(SharedFD sock, const size_t count) {
   return {data.get(), count};
 }
 
+bool SendJsonMsg(SharedFD client_socket, Json::Value& resp) {
+  LOG(INFO) << "Sending response to client";
+  Json::FastWriter writer;
+  auto resp_str = writer.write(resp);
+
+  std::string header_buff(sizeof(RequestHeader), 0);
+
+  // fill in header
+  RequestHeader* header = reinterpret_cast<RequestHeader*>(header_buff.data());
+  header->len = resp_str.size();
+  header->version = 1;
+
+  auto payload = header_buff + resp_str;
+
+  // client_socket->Send(header_buff.get(), len, send_flags);
+  return SendAll(client_socket, payload);
+}
+
+std::optional<Json::Value> RecvJsonMsg(SharedFD client_socket) {
+  RequestHeader header;
+  // char recv_buff[kMaxPayloadSize] = { 0 };:e
+  client_socket->Recv(&header, sizeof(header), recv_flags);
+
+  // consider doing something better w/ the version number?
+  // It might make sense to dispatch the rest of the server's behavior based
+  // on which version is selected
+  if (header.version != 1) {
+    LOG(WARNING) << "bad request header version: " << header.version;
+  }
+
+  std::string payload = RecvAll(client_socket, header.len);
+
+  JsonRequestReader reader;
+  return reader.parse(payload);
+}
+
+std::string ReqTyToStr(RequestType req_ty) {
+  switch (req_ty) {
+    case RequestType::ID:
+      return "alloc_id";
+
+    case RequestType::Shutdown:
+      return "shutdown";
+
+    case RequestType::CreateInterface:
+      return "create_interface";
+
+    case RequestType::DestroyInterface:
+      return "destroy_interface";
+
+    case RequestType::None:
+      return "none ";
+
+    case RequestType::Invalid:
+      return "invalid";
+  }
+}
+
+RequestType StrToReqTy(std::string req) {
+  if (req == "none") return RequestType::None;
+  if (req == "alloc_id") return RequestType::ID;
+  if (req == "create_interface") return RequestType::CreateInterface;
+  if (req == "destroy_interface") return RequestType::DestroyInterface;
+  if (req == "shutdown") return RequestType::Shutdown;
+  if (req == "shutdown") return RequestType::Shutdown;
+
+  return RequestType::Invalid;
+}
+
+std::string StatusToStr(RequestStatus st) {
+  switch (st) {
+    case RequestStatus::None:
+      return "none";
+    case RequestStatus::Success:
+      return "success";
+    case RequestStatus::Failure:
+      return "failure";
+  }
+}
+
+std::string IfaceTyToStr(IfaceType iface) {
+  switch (iface) {
+    case IfaceType::Invalid:
+      return "invalid";
+    case IfaceType::mtap:
+      return "mtap";
+    case IfaceType::wtap:
+      return "wtap";
+    case IfaceType::wbr:
+      return "wbr";
+  }
+}
+
+IfaceType StrToIfaceTy(std::string iface) {
+  if (iface == "mtap") return IfaceType::mtap;
+  if (iface == "wtap") return IfaceType::wtap;
+  if (iface == "wbr") return IfaceType::wbr;
+
+  return IfaceType::Invalid;
+}
 
 }  // namespace cuttlefish
