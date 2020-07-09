@@ -119,6 +119,27 @@ bool create_wireless_interface(std::string name, bool use_ipv4, bool use_ipv6) {
   //return false;
 //}
 
+bool add_gateway(std::string name, std::string gateway, std::string netmask) {
+  std::stringstream ss;
+  ss << "ip addr add " << gateway << netmask << " broadcast + dev " << name;
+  auto command = ss.str();
+  LOG(INFO) << "setup gateway: " << command;
+  int status = run_external_command(command);
+
+  return status == 0;
+}
+
+bool destroy_gateway(std::string name, std::string gateway,
+                     std::string netmask) {
+  std::stringstream ss;
+  ss << "ip addr del " << gateway << netmask << " broadcast + dev " << name;
+  auto command = ss.str();
+  LOG(INFO) << "removing gateway: " << command;
+  int status = run_external_command(command);
+
+  return status == 0;
+}
+
 bool destroy_wireless_interface(std::string name, bool use_ipv4,
                                 bool use_ipv6) {
   if (use_ipv6) {
