@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff09e4ef_d181c2f2",
+        "filename": "host/commands/logcat_receiver/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-09T01:29:36Z",
+      "side": 1,
+      "message": "use WriteAll() (https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/fs/shared_buf.h;l\u003d106?q\u003dWriteAll) instead.\nSharedFD::Write() could write less than \u0027read\u0027 characters and it would not be an error.",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 26
+      },
+      "revId": "656c47c50aa5900e2482e36f921a461532e4bf5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
