@@ -36,6 +36,7 @@ constexpr char wireless_ip[] = "192.168.96";
 constexpr char mobile_ip[] = "192.168.97";
 constexpr int socket_mode = 0666;
 
+bool add_gateway(std::string name, std::string gateway, std::string netmask);
 bool add_tap_iface(std::string name);
 bool bring_up_iface(std::string name);
 bool create_bridge(std::string name);
@@ -44,6 +45,8 @@ bool create_tap(std::string name);
 bool create_wireless_interface(std::string name, bool use_ipv4, bool use_ipv6);
 bool delete_iface(std::string name);
 bool destroy_ebtables(std::string name, bool use_ipv4);
+bool destroy_gateway(std::string name, std::string gateway,
+                     std::string netmask);
 bool destroy_tap(std::string name);
 bool destroy_wireless_interface(std::string name, bool use_ipv4, bool use_ipv6);
 bool ebtables_broute(std::string name, bool use_ipv4, bool add);
