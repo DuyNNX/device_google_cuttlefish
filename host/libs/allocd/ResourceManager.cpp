@@ -94,11 +94,10 @@ bool ResourceManager::ValidateRequest(Json::Value& request) {
   return true;
 }
 
-
 void ResourceManager::JsonServer() {
   LOG(INFO) << "starting server on " << default_location;
-  auto server = SharedFD::SocketLocalServer(default_location, false, SOCK_STREAM,
-                                            socket_mode);
+  auto server = SharedFD::SocketLocalServer(default_location, false,
+                                            SOCK_STREAM, socket_mode);
   CHECK(server->IsOpen()) << "Could not start server at " << default_location;
   LOG(INFO) << "Accepting client connections";
 
