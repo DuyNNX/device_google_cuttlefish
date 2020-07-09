@@ -47,6 +47,8 @@ bool delete_iface(std::string name);
 bool destroy_ebtables(std::string name, bool use_ipv4);
 bool destroy_gateway(std::string name, std::string gateway,
                      std::string netmask);
+bool destroy_mobile_interface(std::string name, uint16_t id,
+                              std::string ipaddr);
 bool destroy_tap(std::string name);
 bool destroy_wireless_interface(std::string name, bool use_ipv4, bool use_ipv6);
 bool ebtables_broute(std::string name, bool use_ipv4, bool add);
