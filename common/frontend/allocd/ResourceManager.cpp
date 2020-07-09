@@ -163,6 +163,72 @@ void ResourceManager::HandleIdRequest(SharedFD client_socket) {
   client_socket->Send(&resp, sizeof(resp), send_flags);
 }
 
+void ResourceManager::JsonServer() {
+  use_json = true;
+  LOG(INFO) << "starting server on " << defaultLocation;
+  auto server = SharedFD::SocketLocalServer(defaultLocation, false, SOCK_STREAM,
+                                            socket_mode);
+  CHECK(server->IsOpen()) << "Could not start server at " << defaultLocation;
+  LOG(INFO) << "Accepting client connections";
+
+  while (true) {
+    auto client_socket = SharedFD::Accept(*server);
+    CHECK(client_socket->IsOpen()) << "error creating client socket";
+
+    struct timeval timeout;
+    timeout.tv_sec = 10;
+    timeout.tv_usec = 0;
+
+    int err = client_socket->SetSockOpt(SOL_SOCKET, SO_RCVTIMEO, &timeout,
+                                        sizeof(timeout));
+    if (err < 0) {
+      LOG(WARNING) << "Could not set socket timeout";
+      continue;
+    }
+
+    auto req_opt = RecvJsonMsg(client_socket);
+
+    if (!req_opt) {
+      LOG(WARNING) << "Invalid JSON Request, closing connection";
+    }
+
+    Json::Value req = req_opt.value();
+
+    if (!ValidateRequest(req)) {
+      continue;
+    }
+
+    auto req_ty = StrToReqTy(req["request_type"].asString());
+
+    switch (req_ty) {
+      case RequestType::ID: {
+        JsonHandleIdRequest(client_socket);
+        break;
+      }
+      case RequestType::Shutdown: {
+        JsonHandleShutdownRequest(client_socket);
+        return;
+      }
+      case RequestType::CreateInterface: {
+        JsonHandleCreateInterfaceRequest(client_socket, req);
+        break;
+      }
+      case RequestType::DestroyInterface: {
+        JsonHandleDestroyInterfaceRequest(client_socket, req);
+        break;
+      }
+      case RequestType::Invalid: {
+        LOG(WARNING) << "Invalid Request Type, closing connection";
+        break;
+      }
+      case RequestType::None: {
+        break;
+      }
+    }
+    client_socket->Close();
+  }
+  server->Close();
+}
 
 void ResourceManager::HandleShutdownRequest(SharedFD client_socket) {
   LOG(INFO) << "Received Shutdown Request";
@@ -259,4 +325,82 @@ bool ResourceManager::CheckCredentials(SharedFD client_socket, uid_t uid) {
 
   return success;
 }
+
+void ResourceManager::JsonHandleIdRequest(SharedFD client_socket) {
+  Json::Value resp;
+  resp["request_type"] = "allocate_id";
+  resp["request_status"] = "success";
+  resp["id"] = AllocateID();
+  SendJsonMsg(client_socket, resp);
+}
+
+void ResourceManager::JsonHandleShutdownRequest(SharedFD client_socket) {
+  // TODO: we need to handle json client shutdown
+  LOG(INFO) << "Received Shutdown Request";
+  ShutdownSocket = client_socket;
+}
+
+void ResourceManager::JsonHandleCreateInterfaceRequest(SharedFD client_socket,
+                                                       Json::Value& request) {
+  LOG(INFO) << "Received CreateInterface Request";
+
+  if (!request.isMember("uid") || !request["uid"].isUInt()) {
+    LOG(WARNING) << "Input event doesn't have a valid 'uid' field";
+  }
+  if (!request.isMember("iface_type") || !request["iface_type"].isString()) {
+    LOG(WARNING) << "Input event doesn't have a valid 'iface_type' field";
+  }
+
+  auto uid = request["uid"].asUInt();
+
+  const char* request_type = "request_type";
+  Json::Value resp;
+  resp[request_type] = "create_interface";
+  resp["iface_name"] = "";
+  resp["request_status"] = "failure";
+
+  // TODO: use result of CheckCredentials()
+  if (!CheckCredentials(client_socket, uid)) {
+    LOG(WARNING) << "Credential check failed";
+    resp["request_status"] = "failure";
+    SendJsonMsg(client_socket, resp);
+    return;
+  }
+
+  auto user_opt = getUserName(uid);
+
+  bool success = false;
+  std::stringstream ss;
+  if (!user_opt) {
+    LOG(WARNING) << "UserName could not be matched to UID, closing request";
+  } else {
+    // TODO: ID part of interface can only be 0-99, so maybe track in an
+    // array/bitset?
+    ss << "cvd-" << request["iface_type"].asString() << "-"
+       << user_opt.value().substr(0, 4) << std::setfill('0') << std::setw(2)
+       << AllocateID() % 100;
+    success = AddInterface(ss.str());
+  }
+
+  if (success) {
+    resp["request_status"] = "success";
+    resp["iface_name"] = ss.str();
+  }
+
+  SendJsonMsg(client_socket, resp);
+}
+
+void ResourceManager::JsonHandleDestroyInterfaceRequest(SharedFD client_socket,
+                                                        Json::Value& request) {
+  if (!request.isMember("iface_name") || !request["iface_name"].isString()) {
+    LOG(WARNING) << "Input event doesn't have a valid 'iface_name' field";
+  }
+
+  LOG(INFO) << "Received DestroyInterface Request for "
+            << request["iface_name"].asString();
+  Json::Value resp;
+  resp["request_type"] = "destroy_interface";
+  auto success = RemoveInterface(request["iface_name"].asString());
+  resp["request_status"] = (success ? "success" : "failure");
+  SendJsonMsg(client_socket, resp);
 }
