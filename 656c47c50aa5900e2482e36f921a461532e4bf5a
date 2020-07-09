@@ -22,6 +22,30 @@
       "revId": "656c47c50aa5900e2482e36f921a461532e4bf5a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edb47245_e137b5af",
+        "filename": "host/commands/logcat_receiver/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-07-09T01:39:38Z",
+      "side": 1,
+      "message": "Well, CHECK() would fail below, so it would be an error, but an error for no good reason!",
+      "parentUuid": "ff09e4ef_d181c2f2",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 26
+      },
+      "revId": "656c47c50aa5900e2482e36f921a461532e4bf5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
