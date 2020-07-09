@@ -1,6 +1,9 @@
 #include "alloc_utils.h"
 
+#include <cstdint>
 #include <fstream>
+
+#include "android-base/logging.h"
 
 namespace cuttlefish {
 
