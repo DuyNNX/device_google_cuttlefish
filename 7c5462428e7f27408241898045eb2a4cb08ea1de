@@ -160,6 +160,24 @@
       "revId": "7c5462428e7f27408241898045eb2a4cb08ea1de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0ba2165_b1f6e0c0",
+        "filename": "shared/config/fstab.ext4",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1080813
+      },
+      "writtenOn": "2020-07-09T03:24:10Z",
+      "side": 1,
+      "message": "It\u0027s ok, just for discussions.\n\n+1 for redundant qualifiers, as it also clearly describes how the vbmeta chain is formed.\n\n\u003e I got confused about this partition (we aren\u0027t actually using it at the moment).\n\nA bit off topic, maybe we can run some HAL services from the odm partition to have continuous test on it. IIRC, some OEMs are using the ODM partition so it\u0027s good for us to have some test on it. \n\nNote that Pixel devices has no /odm partition, so it seems CF will be the only testing vehicle for /odm.\nps: this is definitely a separate topic",
+      "parentUuid": "88be0f90_c2dc5ba2",
+      "revId": "7c5462428e7f27408241898045eb2a4cb08ea1de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
