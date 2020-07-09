@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "46a8a198_58fdf934",
+        "filename": "host/libs/config/kernel_args.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-07-09T22:57:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "364a9b19_72dd6354",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 3
+      },
+      "revId": "d8b842e553fd8f866dc7723e798a90dc7150d85a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "433223eb_e1d0cd7c",
         "filename": "host/libs/vm_manager/crosvm_manager.cpp",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "789a3d6c_7c8d9646",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-07-09T22:57:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "433223eb_e1d0cd7c",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 270,
+        "endChar": 3
+      },
+      "revId": "d8b842e553fd8f866dc7723e798a90dc7150d85a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7c50ad3_5538b1b9",
         "filename": "host/libs/vm_manager/qemu_manager.cpp",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "d8b842e553fd8f866dc7723e798a90dc7150d85a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ce8f4fb_b1cb7577",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-07-09T22:57:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7c50ad3_5538b1b9",
+      "range": {
+        "startLine": 214,
+        "startChar": 2,
+        "endLine": 222,
+        "endChar": 0
+      },
+      "revId": "d8b842e553fd8f866dc7723e798a90dc7150d85a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
