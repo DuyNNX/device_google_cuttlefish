@@ -99,10 +99,10 @@ std::string ResourceManager::RecvAll(SharedFD sock, const size_t count) {
 }
 
 void ResourceManager::JsonServer() {
-  LOG(INFO) << "starting server on " << defaultLocation;
-  auto server = SharedFD::SocketLocalServer(defaultLocation, false, SOCK_STREAM,
+  LOG(INFO) << "starting server on " << default_location;
+  auto server = SharedFD::SocketLocalServer(default_location, false, SOCK_STREAM,
                                             socket_mode);
-  CHECK(server->IsOpen()) << "Could not start server at " << defaultLocation;
+  CHECK(server->IsOpen()) << "Could not start server at " << default_location;
   LOG(INFO) << "Accepting client connections";
 
   while (true) {
