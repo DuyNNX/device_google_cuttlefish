@@ -34,6 +34,11 @@ namespace cuttlefish {
 
 constexpr uint32_t kMaxPayloadSize = 60;
 
+const std::set<const char*> JsonRequestTypes = {
+    "none", "create_interface", "destroy_interface", "alloc_id", "shutdown"};
+
+const std::set<const char*> JsonInterfaceTypes = {"mtap", "wtap", "wbr"};
+
 // TODO: expand RequestType to handle more resources
 enum class RequestType : uint16_t {
   None = 0,
@@ -88,6 +93,28 @@ struct DestroyInterfaceRequest : public Request {
         InterfaceName{} {
     iface.copy(InterfaceName, kMaxPayloadSize);
   }
+};
+
+class JsonRequestReader {
+ public:
+  JsonRequestReader() = default;
+
+  ~JsonRequestReader() = default;
+
+  std::optional<Json::Value> parse(std::string msg) {
+    Json::Value ret;
+    std::string errs;
+
+    if (!reader.parse(msg, ret)) {
+      LOG(WARNING) << "Received invalid JSON object in input channel:";
+      LOG(INFO) << "Invalid JSON: " << msg;
+      return std::nullopt;
+    }
+    return ret;
+  }
+
+ private:
+  Json::Reader reader;
 };
 
 
