@@ -1,0 +1,9 @@
+Presubmit-Verified-Together+1: Treehugger Robot <treehugger-gerrit@google.com>
+Code-Review+2: Jorge Moreira Broche <jemoreira@google.com>
+Autosubmit+1: Alistair Delva <adelva@google.com>
+Presubmit-Verified-1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Thu, 09 Jul 2020 23:30:36 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/google/cuttlefish/+/1359083
+Project: device/google/cuttlefish
+Branch: refs/heads/master
