@@ -77,7 +77,7 @@ bool create_wireless_interface(std::string name, bool use_ipv4, bool use_ipv6) {
   has_tap = true;
   if (!link_tap_to_bridge(name, bridge_name)) {
     cleanup_wireless_interface(name, wireless_ip, has_tap, has_ipv4, has_ipv6,
-                     has_gateway);
+                               has_gateway);
     return false;
   }
 
@@ -87,7 +87,7 @@ bool create_wireless_interface(std::string name, bool use_ipv4, bool use_ipv6) {
   if (use_ipv4) {
     if (!create_ebtables(name, true)) {
       cleanup_wireless_interface(name, wireless_ip, has_tap, has_ipv4, has_ipv6,
-                       has_gateway);
+                                 has_gateway);
       return false;
     }
     has_ipv4 = true;
@@ -96,7 +96,7 @@ bool create_wireless_interface(std::string name, bool use_ipv4, bool use_ipv6) {
   if (use_ipv6) {
     if (create_ebtables(name, false)) {
       cleanup_wireless_interface(name, wireless_ip, has_tap, has_ipv4, has_ipv6,
-                       has_gateway);
+                                 has_gateway);
       return false;
     }
     has_ipv6 = true;
@@ -205,8 +205,9 @@ bool destroy_wireless_interface(std::string name, bool use_ipv4,
   return destroy_tap(name);
 }
 
-void cleanup_wireless_interface(std::string name, std::string ipaddr, bool has_tap,
-                      bool has_ipv4, bool has_ipv6, bool has_gateway) {
+void cleanup_wireless_interface(std::string name, std::string ipaddr,
+                                bool has_tap, bool has_ipv4, bool has_ipv6,
+                                bool has_gateway) {
   if (has_gateway) {
     cleanup_gateway(name, ipaddr, true, true, true);
   }
