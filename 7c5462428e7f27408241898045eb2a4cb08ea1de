@@ -196,6 +196,24 @@
       "revId": "7c5462428e7f27408241898045eb2a4cb08ea1de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d187d1c3_60cc568d",
+        "filename": "shared/config/fstab.ext4",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1080813
+      },
+      "writtenOn": "2020-07-09T07:10:34Z",
+      "side": 1,
+      "message": "I see.\n\n\u0027avb\u0027 flag in fstab just tells init whether to enable dm-verity for this partition or not, and it shouldn\u0027t affect booting. Without \u0027avb\u0027, init just mounts the partition directly without any dm-verity setup.\n\nFor verified boot, note that AVB (which in turn uses dm-verity in the kernel) is a preferred implementation of this feature but not the only one method (e.g., OEMs might have their own verified boot solutions).\n\nThere seems some CTS to check that verified boot is enabled. e.g., b/63657226.\nBut it probably still cannot cover the case here.\n\nMaybe we can open a bug to security team to raise the discussions.",
+      "parentUuid": "a08fe92f_a764ed94",
+      "revId": "7c5462428e7f27408241898045eb2a4cb08ea1de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
