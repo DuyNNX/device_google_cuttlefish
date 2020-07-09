@@ -56,7 +56,7 @@ std::string RecvAll(SharedFD sock, const size_t count) {
 }
 
 bool SendJsonMsg(SharedFD client_socket, Json::Value& resp) {
-  LOG(INFO) << "Sending response to client";
+  LOG(INFO) << "Sending JSON message";
   Json::FastWriter writer;
   auto resp_str = writer.write(resp);
 
@@ -74,6 +74,7 @@ bool SendJsonMsg(SharedFD client_socket, Json::Value& resp) {
 }
 
 std::optional<Json::Value> RecvJsonMsg(SharedFD client_socket) {
+  LOG(INFO) << "Receiving JSON message";
   RequestHeader header;
   client_socket->Recv(&header, sizeof(header), recv_flags);
 
