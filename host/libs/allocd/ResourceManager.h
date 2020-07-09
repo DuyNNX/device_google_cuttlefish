@@ -55,8 +55,6 @@ struct ResourceManager {
 
   bool ValidateRequest(Json::Value& request);
 
-  std::string RecvAll(cuttlefish::SharedFD sock, const size_t count);
-
   void JsonHandleIdRequest(SharedFD client_socket);
 
   void JsonHandleShutdownRequest(SharedFD client_socket);
@@ -68,5 +66,9 @@ struct ResourceManager {
                                          Json::Value& request);
 
   bool CheckCredentials(SharedFD client_socket, uid_t uid);
+
+
+
+
 };
 }  // namespace cuttlefish
