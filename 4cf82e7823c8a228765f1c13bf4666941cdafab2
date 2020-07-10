@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "291893e2_0ff39856",
+        "filename": "common/frontend/allocd/utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-10T22:34:37Z",
+      "side": 1,
+      "message": "don\u0027t duplicate code, move it to a common place and reuse it",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 39
+      },
+      "revId": "4cf82e7823c8a228765f1c13bf4666941cdafab2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "520aab31_014d8fa4",
+        "filename": "common/frontend/allocd/utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-10T22:34:37Z",
+      "side": 1,
+      "message": "this should be under common/libs/fs. If they aren\u0027t, add them there.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "revId": "4cf82e7823c8a228765f1c13bf4666941cdafab2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "608d2a66_fee16553",
+        "filename": "common/frontend/allocd/utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-10T22:34:37Z",
+      "side": 1,
+      "message": "These shouldn\u0027t be under common/libs/fs. This is a good place to keep them around.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 0
+      },
+      "revId": "4cf82e7823c8a228765f1c13bf4666941cdafab2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
