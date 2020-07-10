@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "6fce25f2_df2d76da",
+        "filename": "common/frontend/allocd/Request.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-10T20:22:11Z",
+      "side": 1,
+      "message": "What\u0027s the purpose of RequestStatus::None and RequestType::None?\nJust by looking at this Cl it appears it\u0027s only used to invalidate the default constructor of the base class. Wouldn\u0027t it be more helpful to delete the default constructor and make the other constructor protected in class Request?",
+      "range": {
+        "startLine": 49,
+        "startChar": 38,
+        "endLine": 49,
+        "endChar": 46
+      },
+      "revId": "1a5436e11962b7dedbc712cf3849c5c9dd5e245b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1699363b_c2177171",
         "filename": "common/frontend/allocd/Request.h",
         "patchSetId": 1
