@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "071a65f0_f117f026",
+        "filename": "common/frontend/allocd/Request.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-10T20:14:39Z",
+      "side": 1,
+      "message": "nit: we prefer TODOs to be in this format:\n// TODO (b/\u003cbug number\u003e): \u003csummary\u003e\nif you solve this TODO in the same series of changes and there is no need to create a new issue in buganizer for it then this format is also allowed:\n// TODO (\u003cusername\u003e): \u003csummary\u003e",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 9
+      },
+      "revId": "1a5436e11962b7dedbc712cf3849c5c9dd5e245b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1699363b_c2177171",
+        "filename": "common/frontend/allocd/Request.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-10T20:14:39Z",
+      "side": 1,
+      "message": "\u003e Common typo found: \"Reqest\" -- should it be \"Request\"?\n\u003e Note: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.\n\nPlease fix.",
+      "parentUuid": "c8cce119_05375842",
+      "range": {
+        "startLine": 70,
+        "startChar": 15,
+        "endLine": 70,
+        "endChar": 21
+      },
+      "revId": "1a5436e11962b7dedbc712cf3849c5c9dd5e245b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80852092_1b9828f5",
+        "filename": "common/frontend/allocd/Request.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-10T20:14:39Z",
+      "side": 1,
+      "message": "\u003e Common typo found: \"Reqest\" -- should it be \"Request\"?\n\u003e Note: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.\n\nPlease fix.",
+      "parentUuid": "fbcae574_f402de07",
+      "range": {
+        "startLine": 71,
+        "startChar": 10,
+        "endLine": 71,
+        "endChar": 16
+      },
+      "revId": "1a5436e11962b7dedbc712cf3849c5c9dd5e245b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}

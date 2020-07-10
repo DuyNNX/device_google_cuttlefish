@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eaf34799_add86146",
+        "filename": "common/frontend/allocd/Request.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-10T20:14:39Z",
+      "side": 0,
+      "message": "The common directory is for code that will run in both the guest and the host. Given that you\u0027re writing a host daemon (that should in fact never be accessed from code in the guest) this should be under device/google/cuttlefish/host instead.\n\nThe frontend subdirectory is intended for user-facing components, such as the VNC server or the webrtc streamer. Your daemon is not user facing, so it should be under host/commands (commands is a bad name, executables would have been better) unless this is a library intended to be used by more than one executable (such as allocd and run_cvd|assemble_cvd) in which case it should be under host/libs.",
+      "revId": "2746475f2fab0e3d23622a930f6aefc49313de04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
