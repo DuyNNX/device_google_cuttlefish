@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "051355ec_6f1f60ff",
+        "filename": "common/frontend/allocd/ResourceManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-10T23:24:23Z",
+      "side": 1,
+      "message": "continue; after?",
+      "range": {
+        "startLine": 192,
+        "startChar": 6,
+        "endLine": 192,
+        "endChar": 65
+      },
+      "revId": "cfddde819447b2e0d4fdc3982d277621708f73f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
