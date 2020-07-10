@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4895a61b_324afac9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-10T22:30:36Z",
+      "side": 1,
+      "message": "allocates?",
+      "range": {
+        "startLine": 14,
+        "startChar": 9,
+        "endLine": 14,
+        "endChar": 19
+      },
+      "revId": "1621afc941a9a0618b1b73152a3ca5d3affbe944",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c7aac2f_301bea19",
+        "filename": "common/frontend/allocd/ResourceManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-10T22:30:36Z",
+      "side": 1,
+      "message": "Prefer putting all this function definitions inside a namespace `cuttlefish {}` block.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 0
+      },
+      "revId": "1621afc941a9a0618b1b73152a3ca5d3affbe944",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df93ca3c_efb51586",
+        "filename": "common/frontend/allocd/ResourceManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-10T22:30:36Z",
+      "side": 1,
+      "message": "nit: would this be more readable?\n\nfor (auto\u0026 iface: ActiveInterfaces) {\n    success \u0026\u003d destroy_tap(iface);\n}\nActiveInterfaces.clear();",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 3
+      },
+      "revId": "1621afc941a9a0618b1b73152a3ca5d3affbe944",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57a354b6_f8dacdef",
+        "filename": "common/frontend/allocd/ResourceManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-10T22:30:36Z",
+      "side": 1,
+      "message": "shouldn\u0027t the iface name be removed from the set if create_tap fails?",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 59
+      },
+      "revId": "1621afc941a9a0618b1b73152a3ca5d3affbe944",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3db568f0_c62c26e8",
+        "filename": "common/frontend/allocd/ResourceManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-10T22:30:36Z",
+      "side": 1,
+      "message": "This shutdown operation has the side effect of destroying all the network interfaces the allocator daemon manages. Such an operation should not be available on the socket since that would allow any connection to cause the destruction of the interfaces other connections own.\n\nAn alternative could be that handling shutdown is done by not processing new connections on the socket, but keeping the ones already existing around and serviced until all those close, and only then finishing the shutdown.",
+      "range": {
+        "startLine": 129,
+        "startChar": 5,
+        "endLine": 132,
+        "endChar": 7
+      },
+      "revId": "1621afc941a9a0618b1b73152a3ca5d3affbe944",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db2a91bd_8a5281c4",
+        "filename": "common/frontend/allocd/ResourceManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-10T22:30:36Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this connection be kept around until the client no longer needs the allocated resources?",
+      "range": {
+        "startLine": 150,
+        "startChar": 4,
+        "endLine": 150,
+        "endChar": 27
+      },
+      "revId": "1621afc941a9a0618b1b73152a3ca5d3affbe944",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab2ca859_e42205e9",
+        "filename": "common/frontend/allocd/ResourceManager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-10T22:30:36Z",
+      "side": 1,
+      "message": "go/cppstyleguide\nprivate fields should be named in snake case and end in \u0027_\u0027: \"global_id_\"",
+      "range": {
+        "startLine": 35,
+        "startChar": 23,
+        "endLine": 35,
+        "endChar": 31
+      },
+      "revId": "1621afc941a9a0618b1b73152a3ca5d3affbe944",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f9a3a6c_e88dd5ed",
+        "filename": "common/frontend/allocd/ResourceManager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-10T22:30:36Z",
+      "side": 1,
+      "message": "You should keep track of which user/socket connection owns the interface and only destroy/modify it at the request of that user.",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 40
+      },
+      "revId": "1621afc941a9a0618b1b73152a3ca5d3affbe944",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06033c62_3a1a76af",
+        "filename": "common/frontend/allocd/ResourceManager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-10T22:30:36Z",
+      "side": 1,
+      "message": "isn\u0027t there a function to do just that under common/libs/fs? if there isn\u0027t consider adding this function there instead",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 21
+      },
+      "revId": "1621afc941a9a0618b1b73152a3ca5d3affbe944",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
