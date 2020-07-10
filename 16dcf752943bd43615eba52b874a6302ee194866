@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a84f826_caee33a1",
+        "filename": "common/frontend/allocd/ResourceManager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-10T23:14:12Z",
+      "side": 1,
+      "message": "why? you should add whatever you need to SharedFD.",
+      "range": {
+        "startLine": 232,
+        "startChar": 5,
+        "endLine": 232,
+        "endChar": 55
+      },
+      "revId": "16dcf752943bd43615eba52b874a6302ee194866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
