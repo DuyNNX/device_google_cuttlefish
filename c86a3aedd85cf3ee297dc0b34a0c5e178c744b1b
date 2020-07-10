@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fce689cb_40e3468a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-07-10T02:33:34Z",
+      "side": 1,
+      "message": "For commits like this one, is it possible to squash it into whatever introduced the original change?",
+      "revId": "c86a3aedd85cf3ee297dc0b34a0c5e178c744b1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
