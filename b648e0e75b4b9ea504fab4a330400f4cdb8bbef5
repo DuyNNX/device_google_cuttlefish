@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce3265b9_6322e91b",
+        "filename": "common/frontend/allocd/Response.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-10T20:53:23Z",
+      "side": 1,
+      "message": "2020",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "b648e0e75b4b9ea504fab4a330400f4cdb8bbef5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce52ec5d_6e2c09af",
+        "filename": "common/frontend/allocd/Response.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-10T20:53:23Z",
+      "side": 1,
+      "message": "We try to follow the google c++ style guide (go/c++styleguide):\n- File names should be snake-case\n- #include directives are made relative to device/google/cuttlefish\nso this should be:\n#include \"common/frontend/allocd/request.h\"",
+      "range": {
+        "startLine": 23,
+        "startChar": 9,
+        "endLine": 23,
+        "endChar": 20
+      },
+      "revId": "b648e0e75b4b9ea504fab4a330400f4cdb8bbef5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f54d21c_34985282",
+        "filename": "common/frontend/allocd/Response.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-10T20:53:23Z",
+      "side": 1,
+      "message": "Inheritance should be reserved for \u0027Is-A\u0027 relationships only. It doesn\u0027t seem to me that a Response \u0027is a\u0027 Request.\nConsider using composition instead of inheritance, as in a Response \u0027has a\u0027 or \u0027relates to a\u0027 Request.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 32
+      },
+      "revId": "b648e0e75b4b9ea504fab4a330400f4cdb8bbef5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
