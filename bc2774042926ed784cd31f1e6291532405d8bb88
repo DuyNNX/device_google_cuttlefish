@@ -1,0 +1,92 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003831181",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1359982?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "0e813b1d_7ad76a0f",
+          "description": "Change to \"host/libs/allocd/Request.h\"",
+          "replacements": [
+            {
+              "path": "host/libs/allocd/Request.h",
+              "range": {
+                "startLine": 70,
+                "startChar": 15,
+                "endLine": 70,
+                "endChar": 21
+              },
+              "replacement": "Request"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "fbf354b1_665c4a1e",
+        "filename": "host/libs/allocd/Request.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-11T00:57:28Z",
+      "side": 1,
+      "message": "Common typo found: \"Reqest\" -- should it be \"Request\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 70,
+        "startChar": 15,
+        "endLine": 70,
+        "endChar": 21
+      },
+      "revId": "bc2774042926ed784cd31f1e6291532405d8bb88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003831181",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1359982?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "1b44da90_a9c0a90a",
+          "description": "Change to \"host/libs/allocd/Request.h\"",
+          "replacements": [
+            {
+              "path": "host/libs/allocd/Request.h",
+              "range": {
+                "startLine": 71,
+                "startChar": 10,
+                "endLine": 71,
+                "endChar": 16
+              },
+              "replacement": "Request"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "e88e1545_bb74c09f",
+        "filename": "host/libs/allocd/Request.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-11T00:57:28Z",
+      "side": 1,
+      "message": "Common typo found: \"Reqest\" -- should it be \"Request\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 71,
+        "startChar": 10,
+        "endLine": 71,
+        "endChar": 16
+      },
+      "revId": "bc2774042926ed784cd31f1e6291532405d8bb88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
