@@ -1,0 +1,48 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003831164",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1359990?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "96e22360_06e4262f",
+          "description": "Change to \"host/libs/allocd/client.cpp\"",
+          "replacements": [
+            {
+              "path": "host/libs/allocd/client.cpp",
+              "range": {
+                "startLine": 95,
+                "startChar": 12,
+                "endLine": 95,
+                "endChar": 18
+              },
+              "replacement": "Request"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "242d1b7d_5253aeb8",
+        "filename": "host/libs/allocd/client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-11T00:57:22Z",
+      "side": 1,
+      "message": "Common typo found: \"Reqest\" -- should it be \"Request\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 95,
+        "startChar": 12,
+        "endLine": 95,
+        "endChar": 18
+      },
+      "revId": "487dfd88fd90bae7fceb518e23a1b6accd24a09c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
