@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "058e7256_12517bd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-07-11T00:04:40Z",
+      "side": 1,
+      "message": "typo in \"Bug\"",
+      "revId": "54d0f1385ba420ccde211d47d1f565df5d33b90d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
