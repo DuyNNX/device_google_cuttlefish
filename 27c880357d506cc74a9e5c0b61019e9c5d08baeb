@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ef6ef77_98f83cf1",
+        "filename": "common/libs/fs/shared_buf.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-07-12T06:57:39Z",
+      "side": 1,
+      "message": "Cody, due to the lack of c++17 support on this branch, I just used this hack. I think it\u0027s safe because of the way libcxx implements -\u003edata(), but maybe there\u0027s a better way?",
+      "range": {
+        "startLine": 82,
+        "startChar": 23,
+        "endLine": 82,
+        "endChar": 41
+      },
+      "revId": "27c880357d506cc74a9e5c0b61019e9c5d08baeb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
