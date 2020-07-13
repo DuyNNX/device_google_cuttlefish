@@ -16,6 +16,23 @@
       "revId": "8c6bc10e52435924e2cb1de80eaddd64f7e18866",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8c3dec34_9274851b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-07-13T19:53:59Z",
+      "side": 1,
+      "message": "friendly ping,\n   please feel free to add other devs on the list if you dont have the bandwidth.\n\nthanks\n   ",
+      "revId": "8c6bc10e52435924e2cb1de80eaddd64f7e18866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
