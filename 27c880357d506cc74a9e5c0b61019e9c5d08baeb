@@ -22,6 +22,30 @@
       "revId": "27c880357d506cc74a9e5c0b61019e9c5d08baeb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48b485df_aaf3f4c6",
+        "filename": "common/libs/fs/shared_buf.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-13T19:38:56Z",
+      "side": 1,
+      "message": "`\u0026(buf-\u003efront())` should work if I\u0027m reading the standard correctly. The standard at that version also explicitly says not to modify the contents of `data()`.\n\nExcerpts from N3242 follow (latest c++11 draft):\n\nSection 21.4.1 basic_string general requirements\n\n  5 The char-like objects in a basic_string object shall be stored contiguously. That is, for any basic_string object s, the identity \u0026*(s.begin() + n) \u003d\u003d \u0026*s.begin() + n shall hold for all values of n such that 0 \u003c\u003d n \u003c s.size().\n\nSection 21.4.5 basic_string element access\n\n  reference operator[](size_type pos) noexcept;\n\n  Returns: *(begin() + pos) if pos \u003c size(), otherwise a reference to an object of type T with value charT(); the referenced value shall not be modified.\n\n  charT\u0026 front() noexcept;\n\n  7 Requires: !empty()\n  8 Effects: Equivalent to operator[](0).\n\nSection 21.4.7.1 basic_string accessors\n\n  const charT* data() const noexcept;\n\n  3 Requires: The program shall not alter any of the values stored in the character array",
+      "parentUuid": "5ef6ef77_98f83cf1",
+      "range": {
+        "startLine": 82,
+        "startChar": 23,
+        "endLine": 82,
+        "endChar": 41
+      },
+      "revId": "27c880357d506cc74a9e5c0b61019e9c5d08baeb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
