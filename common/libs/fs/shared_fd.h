@@ -137,6 +137,14 @@ class SharedFD {
   static SharedFD VsockServer(int type);
   static SharedFD VsockClient(unsigned int cid, unsigned int port, int type);
 
+  // Sends contents of msg through sock, checking for socket error conditions
+  // returns true if contents sent successfully, false on any error condition
+  static bool SendAll(SharedFD sock, const std::string& msg);
+
+  // Receives count bytes from sock, checking for socket error conditions
+  // returns A string containing the received data, otherwise the empty string
+  static std::string RecvAll(SharedFD sock, const size_t count);
+
   bool operator==(const SharedFD& rhs) const { return value_ == rhs.value_; }
 
   bool operator!=(const SharedFD& rhs) const { return value_ != rhs.value_; }
@@ -399,6 +407,8 @@ class FileInstance {
   std::string identity_;
   char strerror_buf_[160];
 };
+
+
 
 /* Methods that need both a fully defined SharedFD and a fully defined
    FileInstance. */

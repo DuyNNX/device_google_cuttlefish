@@ -424,4 +424,36 @@ SharedFD SharedFD::VsockClient(unsigned int cid, unsigned int port, int type) {
   return vsock;
 }
 
+bool SharedFD::SendAll(SharedFD sock, const std::string& msg) {
+  // from adb_connection_maintainer.cpp
+  ssize_t total_written{};
+  while (total_written < static_cast<ssize_t>(msg.size())) {
+    if (!sock->IsOpen()) {
+      return false;
+    }
+    auto just_written = sock->Send(msg.c_str() + total_written,
+                                   msg.size() - total_written, MSG_NOSIGNAL);
+    if (just_written <= 0) {
+      return false;
+    }
+    total_written += just_written;
+  }
+  return true;
+}
+
+std::string SharedFD::RecvAll(SharedFD sock, const size_t count) {
+  // from adb_connection_maintainer.cpp
+  size_t total_read{};
+  std::unique_ptr<char[]> data(new char[count]);
+  while (total_read < count) {
+    auto just_read = sock->Read(data.get() + total_read, count - total_read);
+    if (just_read <= 0) {
+      LOG(WARNING) << "socket closed early";
+      return {};
+    }
+    total_read += just_read;
+  }
+  return {data.get(), count};
+}
+
 }  // namespace cuttlefish
