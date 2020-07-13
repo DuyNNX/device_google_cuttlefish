@@ -46,6 +46,30 @@
       "revId": "27c880357d506cc74a9e5c0b61019e9c5d08baeb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9ce4bd6_a249161f",
+        "filename": "common/libs/fs/shared_buf.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-07-13T21:47:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48b485df_aaf3f4c6",
+      "range": {
+        "startLine": 82,
+        "startChar": 23,
+        "endLine": 82,
+        "endChar": 41
+      },
+      "revId": "27c880357d506cc74a9e5c0b61019e9c5d08baeb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
