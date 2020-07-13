@@ -17,6 +17,7 @@
 #include "host/libs/allocd/utils.h"
 
 #include <cstdint>
+#include <optional>
 
 #include "common/libs/fs/shared_fd.h"
 #include "host/libs/allocd/request.h"
@@ -47,17 +48,70 @@ std::optional<Json::Value> RecvJsonMsg(SharedFD client_socket) {
   RequestHeader header;
   client_socket->Recv(&header, sizeof(header), recv_flags);
 
-  // TODO (paulkirth): consider doing something better w/ the version number?
   // It might make sense to dispatch the rest of the server's behavior based
-  // on which version is selected
+  // on which version is selected. Since we only have a single version as of
+  // now, this can wait until the change is required.
   if (header.version != kHeaderVersion) {
     LOG(WARNING) << "bad request header version: " << header.version;
+    return std::nullopt;
   }
 
   std::string payload = SharedFD::RecvAll(client_socket, header.len);
 
   JsonRequestReader reader;
   return reader.parse(payload);
+}
+
+std::string ReqTyToStr(RequestType req_ty) {
+  auto it = RequestTyToStrMap.find(req_ty);
+  if (it == RequestTyToStrMap.end()) {
+    return "invalid";
+  } else {
+    return it->second;
+  }
+}
+
+RequestType StrToReqTy(std::string req) {
+  auto it = StrToRequestTyMap.find(req.c_str());
+  if (it == StrToRequestTyMap.end()) {
+    return RequestType::Invalid;
+  } else {
+    return it->second;
+  }
+}
+
+std::string StatusToStr(RequestStatus st) {
+  switch (st) {
+    case RequestStatus::Invalid:
+      return "invalid";
+    case RequestStatus::Pending:
+      return "pending";
+    case RequestStatus::Success:
+      return "success";
+    case RequestStatus::Failure:
+      return "failure";
+  }
+}
+
+std::string IfaceTyToStr(IfaceType iface) {
+  switch (iface) {
+    case IfaceType::Invalid:
+      return "invalid";
+    case IfaceType::mtap:
+      return "mtap";
+    case IfaceType::wtap:
+      return "wtap";
+    case IfaceType::wbr:
+      return "wbr";
+  }
+}
+
+IfaceType StrToIfaceTy(std::string iface) {
+  if (iface == "mtap") return IfaceType::mtap;
+  if (iface == "wtap") return IfaceType::wtap;
+  if (iface == "wbr") return IfaceType::wbr;
+
+  return IfaceType::Invalid;
 }
 
 }  // namespace cuttlefish

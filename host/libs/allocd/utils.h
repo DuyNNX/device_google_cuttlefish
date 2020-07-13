@@ -28,6 +28,8 @@
 
 namespace cuttlefish {
 
+constexpr char kDefaultLocation[] = "/tmp/cuttlefish_allocd.sock";
+
 static constexpr int send_flags = 0;
 static constexpr int recv_flags = 0;
 
@@ -35,5 +37,15 @@ static constexpr int recv_flags = 0;
 bool SendJsonMsg(cuttlefish::SharedFD client_socket, Json::Value& resp);
 
 std::optional<Json::Value> RecvJsonMsg(cuttlefish::SharedFD client_socket);
+
+RequestType StrToReqTy(std::string req);
+
+std::string ReqTyToStr(RequestType req_ty);
+
+IfaceType StrToIfaceTy(std::string iface);
+
+std::string IfaceTyToStr(IfaceType iface);
+
+std::string StatusToStr(RequestStatus st);
 
 }  // namespace cuttlefish
