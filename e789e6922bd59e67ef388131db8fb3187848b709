@@ -16,6 +16,23 @@
       "revId": "e789e6922bd59e67ef388131db8fb3187848b709",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db46bfac_bde8e743",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-07-13T15:40:49Z",
+      "side": 1,
+      "message": "Looks good, once the project is added to external/ we can merge this.",
+      "revId": "e789e6922bd59e67ef388131db8fb3187848b709",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
