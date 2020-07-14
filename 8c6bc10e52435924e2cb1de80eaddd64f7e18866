@@ -317,6 +317,30 @@
     },
     {
       "key": {
+        "uuid": "8fc34994_5198ba32",
+        "filename": "host/commands/modem_simulator/network_service.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-07-14T22:56:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5780c10a_25db9898",
+      "range": {
+        "startLine": 133,
+        "startChar": 8,
+        "endLine": 133,
+        "endChar": 35
+      },
+      "revId": "8c6bc10e52435924e2cb1de80eaddd64f7e18866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fe7b1c0_3faecf9d",
         "filename": "host/commands/modem_simulator/network_service.cpp",
         "patchSetId": 27
@@ -337,6 +361,30 @@
       "revId": "8c6bc10e52435924e2cb1de80eaddd64f7e18866",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a35f36c6_e1d96463",
+        "filename": "host/commands/modem_simulator/network_service.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-07-14T22:56:12Z",
+      "side": 1,
+      "message": "Done\n\nchanged implementation to avoid such issue",
+      "parentUuid": "9fe7b1c0_3faecf9d",
+      "range": {
+        "startLine": 134,
+        "startChar": 8,
+        "endLine": 134,
+        "endChar": 66
+      },
+      "revId": "8c6bc10e52435924e2cb1de80eaddd64f7e18866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
