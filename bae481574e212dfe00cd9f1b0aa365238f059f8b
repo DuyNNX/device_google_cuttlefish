@@ -2051,6 +2051,30 @@
     },
     {
       "key": {
+        "uuid": "6d59f85b_b59ab8e2",
+        "filename": "host/commands/modem_simulator/modem_simulator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-14T20:53:07Z",
+      "side": 1,
+      "message": "That alternative assumes no padding, which is not guaranteed by the standard. Maybe a packed struct would be safer, but that\u0027s also a non-standard extension...",
+      "parentUuid": "31bb7d5d_faf922db",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 28
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "347a0b71_8de1895c",
         "filename": "host/commands/modem_simulator/network_service.cpp",
         "patchSetId": 3
