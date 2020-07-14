@@ -153,6 +153,30 @@
     },
     {
       "key": {
+        "uuid": "1d4f597d_1cd587fa",
+        "filename": "host/commands/modem_simulator/modem_service.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-07-14T20:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "977754ef_aefd0d1e",
+      "range": {
+        "startLine": 45,
+        "startChar": 17,
+        "endLine": 45,
+        "endChar": 28
+      },
+      "revId": "8c6bc10e52435924e2cb1de80eaddd64f7e18866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "faf441c6_58466160",
         "filename": "host/commands/modem_simulator/modem_service.h",
         "patchSetId": 27
@@ -176,6 +200,30 @@
     },
     {
       "key": {
+        "uuid": "abb23b5d_40b82113",
+        "filename": "host/commands/modem_simulator/modem_service.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-07-14T20:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faf441c6_58466160",
+      "range": {
+        "startLine": 46,
+        "startChar": 17,
+        "endLine": 46,
+        "endChar": 28
+      },
+      "revId": "8c6bc10e52435924e2cb1de80eaddd64f7e18866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35479a84_2fb39b32",
         "filename": "host/commands/modem_simulator/modem_service.h",
         "patchSetId": 27
@@ -196,6 +244,30 @@
       "revId": "8c6bc10e52435924e2cb1de80eaddd64f7e18866",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3b12c60_52d3dbb3",
+        "filename": "host/commands/modem_simulator/modem_service.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-07-14T20:30:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35479a84_2fb39b32",
+      "range": {
+        "startLine": 50,
+        "startChar": 14,
+        "endLine": 50,
+        "endChar": 25
+      },
+      "revId": "8c6bc10e52435924e2cb1de80eaddd64f7e18866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
