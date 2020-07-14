@@ -2075,6 +2075,30 @@
     },
     {
       "key": {
+        "uuid": "2019627b_71133383",
+        "filename": "host/commands/modem_simulator/modem_simulator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-14T20:56:48Z",
+      "side": 1,
+      "message": "good point. I\u0027d just stick with the container then",
+      "parentUuid": "6d59f85b_b59ab8e2",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 28
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "347a0b71_8de1895c",
         "filename": "host/commands/modem_simulator/network_service.cpp",
         "patchSetId": 3
