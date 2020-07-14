@@ -36,6 +36,29 @@
     },
     {
       "key": {
+        "uuid": "a6c7f542_d63aa821",
+        "filename": "host/commands/modem_simulator/call_service.cpp",
+        "patchSetId": 27
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-14T20:40:08Z",
+      "side": 1,
+      "message": "nit: with a `continue` in the `if` block you don\u0027t need an `else` block. I think the code is more readable without the `else`.",
+      "range": {
+        "startLine": 396,
+        "startChar": 12,
+        "endLine": 396,
+        "endChar": 16
+      },
+      "revId": "8c6bc10e52435924e2cb1de80eaddd64f7e18866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1c76337e_47b780d9",
         "filename": "host/commands/modem_simulator/main.cpp",
         "patchSetId": 27

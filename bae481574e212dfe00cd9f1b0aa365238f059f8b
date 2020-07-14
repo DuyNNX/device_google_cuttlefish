@@ -1697,6 +1697,30 @@
     },
     {
       "key": {
+        "uuid": "c83bfd95_a1449e68",
+        "filename": "host/commands/modem_simulator/modem_service.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-14T20:40:08Z",
+      "side": 1,
+      "message": "It is indeed a good idea to get rid of `GetCommandHandler()` and let each service in modem_simulator handle the message, command_handlers_ being const or not.\n\nHowever, the member variable being visible is not the only reason to make it const. It is a member variable that is only initialized in the constructor and never modified, for it to be non-const is misleading.\n\nYou can still capture `this` with the approach I suggested:\n`InitCommandHandlers` can be non-static, but return the command handlers instead of modifying the `command_handlers_` field. Then call it from the constructor to be passed the superclass\u0027 constructor.\nThe lambdas created in `InitCommandHandlers` will have a copy of `this` which is a pointer to an object that is not completely initialized yet, but that\u0027s OK: by the time they are called the object has already been initialized and nothing should break. There would be problems if the superclass\u0027 constructor called any of those handlers, but that would be wrong in any other way too (the same reason why virtual functions should never be called from the superclass\u0027 constructor)",
+      "parentUuid": "bdf7174a_3753ee54",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 48
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0065c110_6aae9f29",
         "filename": "host/commands/modem_simulator/modem_simulator.cpp",
         "patchSetId": 3
@@ -1991,6 +2015,30 @@
       "side": 1,
       "message": "How about distinct std::unique_ptr\u003cConcreteType\u003e members plus a std::vector\u003cModemServer*\u003e for iteration?",
       "parentUuid": "75e2a91f_492428b0",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 28
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31bb7d5d_faf922db",
+        "filename": "host/commands/modem_simulator/modem_simulator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-14T20:40:08Z",
+      "side": 1,
+      "message": "Having both instance members and the container would be duplicated code: someone could add a new service in the future as an instance member and forget to add it to the container.\n\nI\u0027m not a big fan of having a container instead of different members just for the sake of iterating, but the only alternative I can think of is not better:\n\nclass ModemSimulator {\n...\nprivate:\nstruct {\n    std::unique_ptr\u003cModemService\u003e service_1;\n    std::unique_ptr\u003cModemService\u003e service_2;\n    std::unique_ptr\u003cModemService\u003e service_3;\n} services_;\n\nstd::vector\u003cModemService*\u003e Services() {\n    std::vector\u003cModemService*\u003e ret;\n    std::unique_ptr\u003cModemService\u003e* begin \u003d reinterpret_cast\u003cstd::unique_ptr\u003cModemService\u003e*\u003e(\u0026services_);\n    auto count \u003d sizeof(services_) / sizeof(services_.service1);\n    for (auto ptr_ptr \u003d begin; ptr_ptr !\u003d begin + count; ptr_ptr++) {\n        ret.push_back(ptr_ptr-\u003eget());\n    }\n    return ret;\n}\n\n// then you can iterate with: for (auto service: Services) { service-\u003ehandle.... }\n\n};",
+      "parentUuid": "08745fb7_57fbe0af",
       "range": {
         "startLine": 46,
         "startChar": 2,
