@@ -35,6 +35,7 @@ namespace {
 
 const int GPT_HEADER_SIZE = 512 * 34;
 const int GPT_FOOTER_SIZE = 512 * 33;
+const int PARTITION_ALIGNMENT = 4096;
 
 const std::string BPTTOOL_FILE_PATH = "bin/cf_bpttool";
 
@@ -48,6 +49,10 @@ Json::Value bpttool_input(const std::vector<ImagePartition>& partitions) {
                  << "\" but it was missing";
     }
     total_size += partition_file_size;
+    auto alignment_extra = partition_file_size % PARTITION_ALIGNMENT;
+    if (alignment_extra != 0) {
+      total_size += PARTITION_ALIGNMENT - alignment_extra;
+    }
     file_sizes.push_back(partition_file_size);
   }
   Json::Value bpttool_input_json;
