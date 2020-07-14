@@ -1673,6 +1673,30 @@
     },
     {
       "key": {
+        "uuid": "bdf7174a_3753ee54",
+        "filename": "host/commands/modem_simulator/modem_service.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-14T00:45:30Z",
+      "side": 1,
+      "message": "Yeah, your suggestion sounds like the best solution.\n\nIt\u0027s technically possible to do in the constructor, but a bit awkward.\n\n  class MyClass {\n  public:\n      MyClass(const std::vector\u003cstd::function\u003cvoid(void)\u003e\u003e\u0026 funcs)\n        : funcs_(funcs) {}\n  private:\n      const std::vector\u003cstd::function\u003cvoid(void)\u003e\u003e funcs_;\n  };\n\n  class MySubClass : MyClass {\n  public:\n      MySubClass() : MyClass({[this]() { this-\u003efn(); }}) {}\n  };",
+      "parentUuid": "b2627e35_586f61f8",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 48
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0065c110_6aae9f29",
         "filename": "host/commands/modem_simulator/modem_simulator.cpp",
         "patchSetId": 3
@@ -1943,6 +1967,30 @@
       "side": 1,
       "message": "having a map/or a list provides a convenient way to iterate\nthrough the services when a request comes in; having to go through each concrete class\nto check if a specific command should be handled there seems a bit more tedious.\n\njust my 2 cents",
       "parentUuid": "d8c83891_05331614",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 28
+      },
+      "revId": "bae481574e212dfe00cd9f1b0aa365238f059f8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08745fb7_57fbe0af",
+        "filename": "host/commands/modem_simulator/modem_simulator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-14T00:45:30Z",
+      "side": 1,
+      "message": "How about distinct std::unique_ptr\u003cConcreteType\u003e members plus a std::vector\u003cModemServer*\u003e for iteration?",
+      "parentUuid": "75e2a91f_492428b0",
       "range": {
         "startLine": 46,
         "startChar": 2,
