@@ -31,7 +31,7 @@ class QemuManager : public VmManager {
  public:
   static const std::string name();
   static std::vector<std::string> ConfigureGpu(const std::string& gpu_mode);
-  static std::vector<std::string> ConfigureBootDevices();
+  static std::vector<std::string> ConfigureBootDevices(bool has_bootloader);
 
   QemuManager(const cuttlefish::CuttlefishConfig* config);
   virtual ~QemuManager() = default;

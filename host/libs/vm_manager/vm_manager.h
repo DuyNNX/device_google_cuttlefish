@@ -40,7 +40,7 @@ class VmManager {
   static std::vector<std::string> ConfigureGpuMode(
       const std::string& vmm_name, const std::string& gpu_mode);
   static std::vector<std::string> ConfigureBootDevices(
-      const std::string& vmm_name);
+      const std::string& vmm_name, bool has_bootloader);
   static bool IsVmManagerSupported(const std::string& name);
   static std::vector<std::string> GetValidNames();
 
@@ -81,7 +81,7 @@ class VmManager {
     // Whether the host packages support this vm manager
     std::function<bool()> support_checker;
     std::function<std::vector<std::string>(const std::string&)> configure_gpu_mode;
-    std::function<std::vector<std::string>()> configure_boot_devices;
+    std::function<std::vector<std::string>(bool)> configure_boot_devices;
   };
   // Asociates a vm manager helper to every valid vm manager name
   static std::map<std::string, VmManagerHelper> vm_manager_helpers_;

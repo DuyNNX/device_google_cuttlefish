@@ -33,7 +33,7 @@ class CrosvmManager : public VmManager {
   static const std::string name();
   static bool EnsureInstanceDirExists(const std::string& instance_dir);
   static std::vector<std::string> ConfigureGpu(const std::string& gpu_mode);
-  static std::vector<std::string> ConfigureBootDevices();
+  static std::vector<std::string> ConfigureBootDevices(bool has_bootloader);
 
   CrosvmManager(const cuttlefish::CuttlefishConfig* config);
   virtual ~CrosvmManager() = default;
