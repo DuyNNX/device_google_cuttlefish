@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fa74af0_a575a57d",
+        "filename": "common/libs/security/gatekeeper_channel.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-15T23:52:59Z",
+      "side": 1,
+      "message": "This could return a pointer with an alignment different than that of gatekeeper_message. Consider using std::aligned_alloc and alignof() instead.\n\nOr you could use malloc, which guarantees alignment suitable for every builtin type.",
+      "range": {
+        "startLine": 28,
+        "startChar": 15,
+        "endLine": 28,
+        "endChar": 27
+      },
+      "revId": "e697c5cd496301ee3e56bb355df2189d58449d3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2868bc3_31bbe6f2",
+        "filename": "common/libs/security/gatekeeper_channel.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-15T23:52:59Z",
+      "side": 1,
+      "message": "nit: public parts first",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 7
+      },
+      "revId": "e697c5cd496301ee3e56bb355df2189d58449d3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "698f9b23_b7ef2e4e",
+        "filename": "common/libs/security/gatekeeper_channel.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-15T23:52:59Z",
+      "side": 1,
+      "message": "What\u0027s the difference between gatekeeper_message and GateKeeperMessage?",
+      "range": {
+        "startLine": 78,
+        "startChar": 37,
+        "endLine": 78,
+        "endChar": 54
+      },
+      "revId": "e697c5cd496301ee3e56bb355df2189d58449d3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
