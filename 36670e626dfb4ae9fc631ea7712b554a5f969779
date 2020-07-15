@@ -16,6 +16,24 @@
       "revId": "36670e626dfb4ae9fc631ea7712b554a5f969779",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5da472b_99eb3814",
+        "filename": "host/commands/modem_simulator/modem_service.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-15T05:42:26Z",
+      "side": 1,
+      "message": "Those ports are currently used for ADB, is that what you\u0027re using to communicate?",
+      "parentUuid": "3fdc4de3_bdbc8c01",
+      "revId": "36670e626dfb4ae9fc631ea7712b554a5f969779",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
