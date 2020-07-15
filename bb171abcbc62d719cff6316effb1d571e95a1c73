@@ -22,6 +22,30 @@
       "revId": "bb171abcbc62d719cff6316effb1d571e95a1c73",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f949c2db_5fbca7c9",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-07-15T05:55:29Z",
+      "side": 1,
+      "message": "Just tried this but it seems like the device hangs with the bootloader flag. uboot currently sets the console to ttyS1. Assuming that\u0027s the case, it seems like uboot\u0027s dtb should set the port to ttyS0 I think?  Otherwise, I\u0027m not sure what\u0027s preventing this from working.",
+      "parentUuid": "dc121c0c_e2055d3f",
+      "range": {
+        "startLine": 258,
+        "startChar": 6,
+        "endLine": 258,
+        "endChar": 21
+      },
+      "revId": "bb171abcbc62d719cff6316effb1d571e95a1c73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
