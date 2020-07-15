@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c826ed90_3efdf25f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 34
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-15T18:41:03Z",
+      "side": 1,
+      "message": "I have nothing else to point out, +2 since adelva@ and schufflen@ already gave their approval",
+      "revId": "d7b01978880cb2bb606d554fdeabe2c3fd859d18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
