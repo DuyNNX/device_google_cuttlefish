@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc121c0c_e2055d3f",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-07-15T02:56:01Z",
+      "side": 1,
+      "message": "Here you can just check if the bootloader flag is specified, and use the same path as kgdb. This will preserve the virtio-console, but it will go to /dev/null (so no need to mess with pci device names) but it will switch the hardware serial back on. The only other change you need is to conditionalize the androidboot.console\u003dttyS0 parameter on the bootloader flag, too.",
+      "range": {
+        "startLine": 258,
+        "startChar": 6,
+        "endLine": 258,
+        "endChar": 21
+      },
+      "revId": "bb171abcbc62d719cff6316effb1d571e95a1c73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
