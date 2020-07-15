@@ -52,6 +52,24 @@
       "revId": "36670e626dfb4ae9fc631ea7712b554a5f969779",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "765ff0ca_b1b29bc3",
+        "filename": "host/commands/modem_simulator/modem_service.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-07-15T06:49:32Z",
+      "side": 1,
+      "message": "btw, I will have to change it again to get it work with emulator, as named pipe\ndoes not appear to work the same way on windows. but it is another cl.",
+      "parentUuid": "365f940c_2335a5d5",
+      "revId": "36670e626dfb4ae9fc631ea7712b554a5f969779",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
