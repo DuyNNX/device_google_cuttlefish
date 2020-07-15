@@ -34,6 +34,24 @@
       "revId": "36670e626dfb4ae9fc631ea7712b554a5f969779",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "365f940c_2335a5d5",
+        "filename": "host/commands/modem_simulator/modem_service.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-07-15T06:38:49Z",
+      "side": 1,
+      "message": "I see, will change it back; thanks for pointing this out.\nIIUC, \"modem_simulator\u003cport\u003e\" is used, it is a named socket;\nso it should not conflict with adb port.",
+      "parentUuid": "b5da472b_99eb3814",
+      "revId": "36670e626dfb4ae9fc631ea7712b554a5f969779",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
