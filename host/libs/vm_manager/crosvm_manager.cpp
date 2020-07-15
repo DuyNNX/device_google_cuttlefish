@@ -215,7 +215,7 @@ std::vector<cuttlefish::Command> CrosvmManager::StartCommands() {
   // virtio-console driver may not be available for early messages
   // In kgdb mode, earlycon is an interactive console, and so early
   // dmesg will go there instead of the kernel.log
-  if (!config_->kgdb()) {
+  if (!(config_->use_bootloader() || config_->kgdb())){
     crosvm_cmd.AddParameter("--serial=hardware=serial,num=1,type=file,path=",
                             instance.kernel_log_pipe_name(), ",earlycon=true");
   }
