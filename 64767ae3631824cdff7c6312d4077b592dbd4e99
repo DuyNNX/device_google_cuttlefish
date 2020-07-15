@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b239919_af4bc6ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 33
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-15T03:34:50Z",
+      "side": 1,
+      "message": "There are still some outstanding comments but I don\u0027t have anything else to bring up.",
+      "revId": "64767ae3631824cdff7c6312d4077b592dbd4e99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
