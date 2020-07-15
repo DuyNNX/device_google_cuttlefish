@@ -263,7 +263,10 @@ std::vector<cuttlefish::Command> CrosvmManager::StartCommands() {
     // allocated to Android's serial console, and redirect it to a sink. This
     // ensures that that the PCI device assignments (and thus sepolicy) don't
     // have to change
-    crosvm_cmd.AddParameter("--serial=hardware=virtio-console,num=2,type=sink");
+    crosvm_cmd.AddParameter("--serial=hardware=serial,num=2,type=sink");
+  } else if (config_->use_bootloader()) {
+    crosvm_cmd.AddParameter("--serial=hardware=serial,num=2,type=file,path=",
+                            console_pipe_name, ",stdin=true");
   } else {
     crosvm_cmd.AddParameter("--serial=hardware=virtio-console,num=2,type=file,path=",
                             console_pipe_name, ",stdin=true");
