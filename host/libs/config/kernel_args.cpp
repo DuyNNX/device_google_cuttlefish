@@ -63,7 +63,7 @@ std::vector<std::string> KernelCommandLineFromConfig(const cuttlefish::Cuttlefis
   } else {
     // If kgdb is disabled, the Android serial console spawns on a
     // virtio-console port
-    kernel_cmdline.push_back("androidboot.console=hvc1");
+    kernel_cmdline.push_back("androidboot.console=ttyS1");
   }
   kernel_cmdline.push_back(concat("androidboot.serialno=", instance.serial_number()));
   kernel_cmdline.push_back(concat("androidboot.lcd_density=", config.dpi()));
