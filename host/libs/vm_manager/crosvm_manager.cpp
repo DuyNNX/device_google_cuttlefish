@@ -131,11 +131,17 @@ std::vector<std::string> CrosvmManager::ConfigureGpu(const std::string& gpu_mode
   return {};
 }
 
-std::vector<std::string> CrosvmManager::ConfigureBootDevices() {
+std::vector<std::string> CrosvmManager::ConfigureBootDevices(bool has_bootloader) {
   // TODO There is no way to control this assignment with crosvm (yet)
   if (cuttlefish::HostArch() == "x86_64") {
-    // PCI domain 0, bus 0, device 4, function 0
-    return { "androidboot.boot_devices=pci0000:00/0000:00:04.0" };
+    if(has_bootloader) {
+        // PCI domain 0, bus 0, device 3, function 0
+        // The bootloader doesn't support virtio console so there's one less pci id
+        return { "androidboot.boot_devices=pci0000:00/0000:00:03.0" };
+    } else {
+        // PCI domain 0, bus 0, device 4, function 0
+        return { "androidboot.boot_devices=pci0000:00/0000:00:04.0" };
+    }
   } else {
     return { "androidboot.boot_devices=10000.pci" };
   }
@@ -263,7 +269,10 @@ std::vector<cuttlefish::Command> CrosvmManager::StartCommands() {
     // allocated to Android's serial console, and redirect it to a sink. This
     // ensures that that the PCI device assignments (and thus sepolicy) don't
     // have to change
-    crosvm_cmd.AddParameter("--serial=hardware=virtio-console,num=2,type=sink");
+    crosvm_cmd.AddParameter("--serial=hardware=serial,num=2,type=sink");
+  } else if (config_->use_bootloader()) {
+    crosvm_cmd.AddParameter("--serial=hardware=serial,num=2,type=file,path=",
+                            console_pipe_name, ",stdin=true");
   } else {
     crosvm_cmd.AddParameter("--serial=hardware=virtio-console,num=2,type=file,path=",
                             console_pipe_name, ",stdin=true");

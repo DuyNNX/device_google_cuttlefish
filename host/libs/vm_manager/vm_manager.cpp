@@ -91,12 +91,12 @@ std::vector<std::string> VmManager::ConfigureGpuMode(
 }
 
 std::vector<std::string> VmManager::ConfigureBootDevices(
-    const std::string& vmm_name) {
+    const std::string& vmm_name, bool has_bootloader) {
   auto it = vm_manager_helpers_.find(vmm_name);
   if (it == vm_manager_helpers_.end()) {
     return {};
   }
-  return it->second.configure_boot_devices();
+  return it->second.configure_boot_devices(has_bootloader);
 }
 
 std::vector<std::string> VmManager::GetValidNames() {
