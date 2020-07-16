@@ -34,10 +34,13 @@
 #include <android-base/logging.h>
 
 #include "common/libs/fs/shared_select.h"
+#include "common/libs/utils/environment.h"
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/subprocess.h"
 #include "common/libs/utils/users.h"
 #include "host/libs/config/cuttlefish_config.h"
+
+std::string cuttlefish::vm_manager::QemuManager::target_arch = "aarch64";
 
 namespace cuttlefish {
 namespace vm_manager {
@@ -87,6 +90,8 @@ bool Stop() {
 
 const std::string QemuManager::name() { return "qemu_cli"; }
 
+const std::string QemuManager::TargetArch() { return target_arch; }
+
 std::vector<std::string> QemuManager::ConfigureGpu(const std::string& gpu_mode) {
   if (gpu_mode != cuttlefish::kGpuModeGuestSwiftshader) {
     return {};
@@ -104,12 +109,22 @@ std::vector<std::string> QemuManager::ConfigureGpu(const std::string& gpu_mode) 
 }
 
 std::vector<std::string> QemuManager::ConfigureBootDevices() {
-  // PCI domain 0, bus 0, device 5, function 0
-  return { "androidboot.boot_devices=pci0000:00/0000:00:05.0" };
+  if (TargetArch() == "x86_64") {
+    // PCI domain 0, bus 0, device 5, function 0
+    return { "androidboot.boot_devices=pci0000:00/0000:00:05.0" };
+  } else {
+    return { "androidboot.boot_devices=4010000000.pcie" };
+  }
 }
 
 QemuManager::QemuManager(const cuttlefish::CuttlefishConfig* config)
-  : VmManager(config) {}
+  : VmManager(config) {
+  if (android::base::EndsWith(config->qemu_binary(), "system-aarch64")) {
+    target_arch = "aarch64";
+  } else {
+    target_arch = cuttlefish::HostArch();
+  }
+}
 
 std::vector<cuttlefish::Command> QemuManager::StartCommands() {
   auto instance = config_->ForDefaultInstance();
@@ -124,14 +139,14 @@ std::vector<cuttlefish::Command> QemuManager::StartCommands() {
     return KillSubprocess(proc);
   };
 
-  bool is_arm = android::base::EndsWith(config_->qemu_binary(), "system-aarch64");
+  bool is_arm = TargetArch() == "aarch64";
 
   cuttlefish::Command qemu_cmd(config_->qemu_binary(), stop);
   qemu_cmd.AddParameter("-name");
   qemu_cmd.AddParameter("guest=", instance.instance_name(), ",debug-threads=on");
 
   qemu_cmd.AddParameter("-machine");
-  auto machine = is_arm ? "virt,gic_version=2" : "pc-i440fx-2.8,accel=kvm";
+  auto machine = is_arm ? "virt,gic-version=2" : "pc-i440fx-2.8,accel=kvm";
   qemu_cmd.AddParameter(machine, ",usb=off,dump-guest-core=off");
 
   qemu_cmd.AddParameter("-m");
@@ -255,16 +270,15 @@ std::vector<cuttlefish::Command> QemuManager::StartCommands() {
   qemu_cmd.AddParameter("tap,id=hostnet0,ifname=", instance.wifi_tap_name(),
                         ",script=no,downscript=no");
 
-  auto romfile = is_arm ? ",romfile" : "";
   qemu_cmd.AddParameter("-device");
-  qemu_cmd.AddParameter("virtio-net-pci,netdev=hostnet0,id=net0", romfile);
+  qemu_cmd.AddParameter("virtio-net-pci,netdev=hostnet0,id=net0");
 
   qemu_cmd.AddParameter("-netdev");
   qemu_cmd.AddParameter("tap,id=hostnet1,ifname=", instance.mobile_tap_name(),
                         ",script=no,downscript=no");
 
   qemu_cmd.AddParameter("-device");
-  qemu_cmd.AddParameter("virtio-net-pci,netdev=hostnet1,id=net1", romfile);
+  qemu_cmd.AddParameter("virtio-net-pci,netdev=hostnet1,id=net1");
 
   qemu_cmd.AddParameter("-device");
   qemu_cmd.AddParameter("virtio-balloon-pci,id=balloon0");
