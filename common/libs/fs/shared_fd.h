@@ -294,6 +294,15 @@ class FileInstance {
     return rval;
   }
 
+  SharedFD OpenAt(const std::string& path, int flags, mode_t mode = 0) {
+    int fd = TEMP_FAILURE_RETRY(openat(fd_, path.c_str(), flags, mode));
+    if (fd == -1) {
+      return SharedFD(std::shared_ptr<FileInstance>(new FileInstance(fd, errno)));
+    } else {
+      return SharedFD(std::shared_ptr<FileInstance>(new FileInstance(fd, 0)));
+    }
+  }
+
   ssize_t Recv(void* buf, size_t len, int flags) {
     errno = 0;
     ssize_t rval = TEMP_FAILURE_RETRY(recv(fd_, buf, len, flags));
