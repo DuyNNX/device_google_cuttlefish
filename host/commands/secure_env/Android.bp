@@ -19,6 +19,7 @@ cc_binary_host {
         "composite_serialization.cpp",
         "encrypted_serializable.cpp",
         "gatekeeper_responder.cpp",
+        "gatekeeper_storage.cpp",
         "hmac_serializable.cpp",
         "in_process_tpm.cpp",
         "keymaster_responder.cpp",
