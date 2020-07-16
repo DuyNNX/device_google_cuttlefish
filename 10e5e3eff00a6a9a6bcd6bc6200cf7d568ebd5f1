@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66c93862_25d5c19a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-07-16T21:39:14Z",
+      "side": 1,
+      "message": "Not yet ready for review. Place holder. \n\nCurrently built, and the test passed.",
+      "revId": "10e5e3eff00a6a9a6bcd6bc6200cf7d568ebd5f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
