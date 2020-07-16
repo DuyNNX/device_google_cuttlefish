@@ -22,6 +22,30 @@
       "revId": "004c73e6d99d3b0050d25901f6d8f17c02f9a663",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4a1bf1d_d90595da",
+        "filename": "host/commands/run_cvd/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-16T23:56:25Z",
+      "side": 1,
+      "message": "Good catch, fixed.",
+      "parentUuid": "232b595d_803ce49d",
+      "range": {
+        "startLine": 362,
+        "startChar": 34,
+        "endLine": 362,
+        "endChar": 38
+      },
+      "revId": "004c73e6d99d3b0050d25901f6d8f17c02f9a663",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
