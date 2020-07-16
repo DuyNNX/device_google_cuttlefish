@@ -46,6 +46,54 @@
       "revId": "bb171abcbc62d719cff6316effb1d571e95a1c73",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a90179d_97c38c9e",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-07-16T04:17:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f949c2db_5fbca7c9",
+      "range": {
+        "startLine": 258,
+        "startChar": 6,
+        "endLine": 258,
+        "endChar": 21
+      },
+      "revId": "bb171abcbc62d719cff6316effb1d571e95a1c73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a68a2c94_10f4f752",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-07-16T04:17:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f949c2db_5fbca7c9",
+      "range": {
+        "startLine": 258,
+        "startChar": 6,
+        "endLine": 258,
+        "endChar": 21
+      },
+      "revId": "bb171abcbc62d719cff6316effb1d571e95a1c73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
