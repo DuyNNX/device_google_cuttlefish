@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003905622",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1364945?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "df759bdd_db7ea10c",
+        "filename": "guest/hals/confirmationui/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-16T21:42:52Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary\u0027 or \u0027secondary\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 36,
+        "startChar": 29,
+        "endLine": 36,
+        "endChar": 35
+      },
+      "revId": "10e5e3eff00a6a9a6bcd6bc6200cf7d568ebd5f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003905622",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1364945?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "c0c1f49b_8467695c",
+        "filename": "guest/hals/confirmationui/ConfirmationUI.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-16T21:42:52Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary\u0027 or \u0027secondary\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 38,
+        "startChar": 30,
+        "endLine": 38,
+        "endChar": 36
+      },
+      "revId": "10e5e3eff00a6a9a6bcd6bc6200cf7d568ebd5f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003905622",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1364945?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9c7dc5ef_16e83116",
+        "filename": "guest/hals/confirmationui/ConfirmationUI.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-16T21:42:52Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary\u0027 or \u0027secondary\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 47,
+        "startChar": 38,
+        "endLine": 47,
+        "endChar": 44
+      },
+      "revId": "10e5e3eff00a6a9a6bcd6bc6200cf7d568ebd5f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
