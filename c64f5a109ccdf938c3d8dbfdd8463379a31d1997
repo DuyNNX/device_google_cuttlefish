@@ -1,0 +1,48 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003892053",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1364084?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "32f00a2d_cf9e2b2c",
+          "description": "Change to \"host/commands/run_cvd/main.cc\"",
+          "replacements": [
+            {
+              "path": "host/commands/run_cvd/main.cc",
+              "range": {
+                "startLine": 347,
+                "startChar": 49,
+                "endLine": 347,
+                "endChar": 55
+              },
+              "replacement": "pseudo"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "237f1abb_7fdc69d2",
+        "filename": "host/commands/run_cvd/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-16T02:33:58Z",
+      "side": 1,
+      "message": "Common typo found: \"psuedo\" -- should it be \"pseudo\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 347,
+        "startChar": 49,
+        "endLine": 347,
+        "endChar": 55
+      },
+      "revId": "c64f5a109ccdf938c3d8dbfdd8463379a31d1997",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
