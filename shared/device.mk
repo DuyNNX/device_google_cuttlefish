@@ -376,6 +376,12 @@ PRODUCT_PACKAGES += \
      android.hardware.keymaster@4.1-service.remote
 
 #
+# ConfirmationUI HAL
+#
+PRODUCT_PACKAGES += \
+     android.hardware.confirmationui@1.0-service.cuttlefish
+
+#
 # Power HAL
 #
 PRODUCT_PACKAGES += \
