@@ -14,18 +14,22 @@
  * limitations under the License.
  */
 
+#include <android-base/logging.h>
+#include <android-base/strings.h>
 #include <dirent.h>
-#include <inttypes.h>
-#include <limits.h>
-#include <stdio.h>
-#include <stdint.h>
-#include <stdlib.h>
-#include <sys/types.h>
-#include <sys/stat.h>
-#include <sys/wait.h>
 #include <fcntl.h>
-#include <unistd.h>
+#include <gflags/gflags.h>
+#include <inttypes.h>
+#include <json/json.h>
+#include <limits.h>
 #include <signal.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <sys/stat.h>
+#include <sys/types.h>
+#include <sys/wait.h>
+#include <unistd.h>
 
 #include <algorithm>
 #include <cstdlib>
@@ -36,14 +40,12 @@
 #include <string>
 #include <vector>
 
-#include <android-base/strings.h>
-#include <gflags/gflags.h>
-#include <android-base/logging.h>
-
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/fs/shared_select.h"
 #include "common/libs/utils/environment.h"
 #include "host/commands/run_cvd/runner_defs.h"
+#include "host/libs/allocd/request.h"
+#include "host/libs/allocd/utils.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/vm_manager/vm_manager.h"
 
@@ -59,8 +61,10 @@ std::set<std::string> FallbackPaths() {
   paths.insert(parent_path + "/cuttlefish_assembly");
   paths.insert(parent_path + "/cuttlefish_assembly/*");
 
-  std::unique_ptr<DIR, int(*)(DIR*)> dir(opendir(parent_path.c_str()), closedir);
-  for (auto entity = readdir(dir.get()); entity != nullptr; entity = readdir(dir.get())) {
+  std::unique_ptr<DIR, int (*)(DIR*)> dir(opendir(parent_path.c_str()),
+                                          closedir);
+  for (auto entity = readdir(dir.get()); entity != nullptr;
+       entity = readdir(dir.get())) {
     std::string subdir(entity->d_name);
     if (!android::base::StartsWith(subdir, "cuttlefish_runtime.")) {
       continue;
@@ -73,26 +77,24 @@ std::set<std::string> FallbackPaths() {
     // Add files in the tombstone directory
     paths.insert(instance_dir + "/tombstones/*");
     // Add files in the internal directory
-    paths.insert(instance_dir + "/" + std::string(cuttlefish::kInternalDirName) + "/*");
-    // Add files in the shared directory
-    paths.insert(instance_dir + "/" + std::string(cuttlefish::kSharedDirName) + "/*");
+    paths.insert(instance_dir + "/" +
+                 std::string(cuttlefish::kInternalDirName) + "/*");
   }
   return paths;
 }
 
-std::set<std::string> PathsForInstance(const cuttlefish::CuttlefishConfig& config,
-                                       const cuttlefish::CuttlefishConfig::InstanceSpecific instance) {
+std::set<std::string> PathsForInstance(
+    const cuttlefish::CuttlefishConfig& config,
+    const cuttlefish::CuttlefishConfig::InstanceSpecific instance) {
   return {
-    config.assembly_dir(),
-    config.assembly_dir() + "/*",
-    instance.instance_dir(),
-    instance.PerInstancePath("*"),
-    instance.PerInstancePath("tombstones"),
-    instance.PerInstancePath("tombstones/*"),
-    instance.instance_internal_dir(),
-    instance.PerInstanceInternalPath("*"),
-    instance.PerInstancePath(cuttlefish::kSharedDirName),
-    instance.PerInstancePath(cuttlefish::kSharedDirName) + "/*",
+      config.assembly_dir(),
+      config.assembly_dir() + "/*",
+      instance.instance_dir(),
+      instance.PerInstancePath("*"),
+      instance.PerInstancePath("tombstones"),
+      instance.PerInstancePath("tombstones/*"),
+      instance.instance_internal_dir(),
+      instance.PerInstanceInternalPath("*"),
   };
 }
 
@@ -111,7 +113,7 @@ std::set<pid_t> GetCandidateProcessGroups(const std::set<std::string>& paths) {
   }
   int64_t pid;
   std::set<pid_t> ret{};
-  while(fscanf(cmd_out.get(), "%" PRId64, &pid) != EOF) {
+  while (fscanf(cmd_out.get(), "%" PRId64, &pid) != EOF) {
     pid_t pgid = getpgid(static_cast<pid_t>(pid));
     if (pgid < 0) {
       LOG(ERROR) << "Unable to get process group of " << pid << ": "
@@ -126,10 +128,10 @@ std::set<pid_t> GetCandidateProcessGroups(const std::set<std::string>& paths) {
 }
 
 int FallBackStop(const std::set<std::string>& paths) {
-  auto exit_code = 1; // Having to fallback is an error
+  auto exit_code = 1;  // Having to fallback is an error
 
   auto process_groups = GetCandidateProcessGroups(paths);
-  for (auto pgid: process_groups) {
+  for (auto pgid : process_groups) {
     LOG(INFO) << "Sending SIGKILL to process group " << pgid;
     auto retval = killpg(pgid, SIGKILL);
     if (retval < 0) {
@@ -142,14 +144,15 @@ int FallBackStop(const std::set<std::string>& paths) {
   return exit_code;
 }
 
-bool CleanStopInstance(const cuttlefish::CuttlefishConfig::InstanceSpecific& instance) {
+bool CleanStopInstance(
+    const cuttlefish::CuttlefishConfig::InstanceSpecific& instance) {
   auto monitor_path = instance.launcher_monitor_socket_path();
   if (monitor_path.empty()) {
     LOG(ERROR) << "No path to launcher monitor found";
     return false;
   }
-  auto monitor_socket = cuttlefish::SharedFD::SocketLocalClient(monitor_path.c_str(),
-                                                         false, SOCK_STREAM);
+  auto monitor_socket = cuttlefish::SharedFD::SocketLocalClient(
+      monitor_path.c_str(), false, SOCK_STREAM);
   if (!monitor_socket->IsOpen()) {
     LOG(ERROR) << "Unable to connect to launcher monitor at " << monitor_path
                << ": " << monitor_socket->StrError();
@@ -166,9 +169,10 @@ bool CleanStopInstance(const cuttlefish::CuttlefishConfig::InstanceSpecific& ins
   cuttlefish::SharedFDSet read_set;
   read_set.Set(monitor_socket);
   struct timeval timeout = {FLAGS_wait_for_launcher, 0};
-  int selected = cuttlefish::Select(&read_set, nullptr, nullptr,
-                             FLAGS_wait_for_launcher <= 0 ? nullptr : &timeout);
-  if (selected < 0){
+  int selected =
+      cuttlefish::Select(&read_set, nullptr, nullptr,
+                         FLAGS_wait_for_launcher <= 0 ? nullptr : &timeout);
+  if (selected < 0) {
     LOG(ERROR) << "Failed communication with the launcher monitor: "
                << strerror(errno);
     return false;
@@ -193,8 +197,9 @@ bool CleanStopInstance(const cuttlefish::CuttlefishConfig::InstanceSpecific& ins
   return true;
 }
 
-int StopInstance(const cuttlefish::CuttlefishConfig& config,
-                 const cuttlefish::CuttlefishConfig::InstanceSpecific& instance) {
+int StopInstance(
+    const cuttlefish::CuttlefishConfig& config,
+    const cuttlefish::CuttlefishConfig::InstanceSpecific& instance) {
   bool res = CleanStopInstance(instance);
   if (!res) {
     return FallBackStop(PathsForInstance(config, instance));
@@ -203,6 +208,30 @@ int StopInstance(const cuttlefish::CuttlefishConfig& config,
 }
 
 }  // anonymous namespace
+
+/// Send a StopSession request to allocd
+void ReleaseAllocdResources(cuttlefish::SharedFD allocd_sock,
+                            uint32_t session_id) {
+  if (!allocd_sock->IsOpen() || session_id == -1) {
+    return;
+  }
+  Json::Value config;
+  Json::Value request_list;
+  Json::Value req;
+  req["request_type"] =
+      cuttlefish::ReqTyToStr(cuttlefish::RequestType::StopSession);
+  req["session_id"] = session_id;
+  request_list.append(req);
+  config["config_request"]["request_list"] = request_list;
+  cuttlefish::SendJsonMsg(allocd_sock, config);
+  auto resp_opt = RecvJsonMsg(allocd_sock);
+  if (!resp_opt.has_value()) {
+    LOG(ERROR) << "Bad response from allocd";
+    return;
+  }
+  auto resp = resp_opt.value();
+  LOG(INFO) << "Stop Session operation: " << resp["config_status"];
+}
 
 int main(int argc, char** argv) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);
@@ -216,7 +245,22 @@ int main(int argc, char** argv) {
 
   int ret = 0;
   for (const auto& instance : config->Instances()) {
-    ret |= StopInstance(*config, instance);
+    auto session_id = instance.session_id();
+    int exit_status = StopInstance(*config, instance);
+    if (exit_status == 0 && instance.use_allocd()) {
+      // only release session resources if the instance was stopped
+      cuttlefish::SharedFD allocd_sock =
+          cuttlefish::SharedFD::SocketLocalClient(cuttlefish::kDefaultLocation,
+                                                  false, SOCK_STREAM);
+      if (!allocd_sock->IsOpen()) {
+        LOG(ERROR) << "Unable to connect to allocd on "
+                   << cuttlefish::kDefaultLocation << ": "
+                   << allocd_sock->StrError();
+      }
+
+      ReleaseAllocdResources(allocd_sock, session_id);
+    }
+    ret |= exit_status;
   }
 
   return ret;
