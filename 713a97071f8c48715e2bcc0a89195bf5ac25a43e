@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb258ec4_fe11a55f",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1058768
+      },
+      "writtenOn": "2020-07-17T17:55:47Z",
+      "side": 1,
+      "message": "Perhaps we could just add a -target_arch command line parameter?",
+      "revId": "713a97071f8c48715e2bcc0a89195bf5ac25a43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
