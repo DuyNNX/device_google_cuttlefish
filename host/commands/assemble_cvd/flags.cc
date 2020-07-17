@@ -11,10 +11,12 @@
 #include <array>
 #include <iostream>
 #include <fstream>
+#include <optional>
 #include <set>
 
 #include <android-base/strings.h>
 #include <gflags/gflags.h>
+#include <json/json.h>
 #include <android-base/logging.h>
 
 #include "common/libs/utils/environment.h"
@@ -27,6 +29,8 @@
 #include "host/commands/assemble_cvd/super_image_mixer.h"
 #include "host/libs/config/data_image.h"
 #include "host/libs/config/fetcher_config.h"
+#include "host/libs/allocd/utils.h"
+#include "host/libs/allocd/request.h"
 #include "host/libs/vm_manager/crosvm_manager.h"
 #include "host/libs/vm_manager/qemu_manager.h"
 #include "host/libs/vm_manager/vm_manager.h"
@@ -521,6 +525,14 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
 
   bool is_first_instance = true;
   for (const auto& num : instance_nums) {
+
+    auto iface_opt = RequestIfaces();
+    if (!iface_opt.has_value()) {
+      LOG(FATAL)
+          << "Failed to acquire interfaces from Resource Allocator Daemon!";
+    }
+
+    auto iface_config = iface_opt.value();
     auto instance = tmp_config_obj.ForInstance(num);
     auto const_instance = const_cast<const cuttlefish::CuttlefishConfig&>(tmp_config_obj)
         .ForInstance(num);
@@ -532,10 +544,14 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
       instance.set_serial_number(FLAGS_serial_number + std::to_string(num));
     }
 
-    instance.set_mobile_bridge_name(StrForInstance("cvd-mbr-", num));
-    instance.set_mobile_tap_name(StrForInstance("cvd-mtap-", num));
 
-    instance.set_wifi_tap_name(StrForInstance("cvd-wtap-", num));
+    instance.set_session_id(iface_config.mobile_tap.session_id);
+
+    // is mobile_bridge a thing? cuttlefish_common.init doesn't set one up
+    instance.set_mobile_bridge_name(StrForInstance("cvd-mbr-", num));
+    instance.set_mobile_tap_name(iface_config.mobile_tap.name);
+
+    instance.set_wifi_tap_name(iface_config.wireless_tap.name);
 
     instance.set_vsock_guest_cid(3 + num - 1);
 
@@ -1276,4 +1292,85 @@ const cuttlefish::CuttlefishConfig* InitFilesystemAndCreateConfig(
 
 std::string GetConfigFilePath(const cuttlefish::CuttlefishConfig& config) {
   return config.AssemblyPath("cuttlefish_config.json");
+}
+
+std::optional<IfaceConfig> RequestIfaces()
+{
+  cuttlefish::SharedFD allocd_sock = cuttlefish::SharedFD::SocketLocalClient(
+      cuttlefish::kDefaultLocation, false, SOCK_STREAM);
+  if (!allocd_sock->IsOpen()) {
+    LOG(FATAL) << "Unable to connect to allocd on "
+               << cuttlefish::kDefaultLocation << ": "
+               << allocd_sock->StrError();
+    exit(cuttlefish::kAllocdConnectionError);
+  }
+
+  Json::Value resource_config;
+  Json::Value request_list;
+  Json::Value req;
+  req["request_type"] = "create_interface";
+  req["uid"] = geteuid();
+  req["iface_type"] = "mtap";
+  request_list.append(req);
+  req["iface_type"] = "wtap";
+  request_list.append(req);
+
+  resource_config["config_request"]["request_list"] = request_list;
+
+  if (!cuttlefish::SendJsonMsg(allocd_sock, resource_config)) {
+    LOG(FATAL) << "Failed to send JSON to allocd\n";
+    return std::nullopt;
+  }
+
+  auto resp_opt = cuttlefish::RecvJsonMsg(allocd_sock);
+  if (!resp_opt.has_value()) {
+    LOG(FATAL) << "Bad Response from allocd\n";
+    exit(cuttlefish::kAllocdConnectionError);
+  }
+  auto resp = resp_opt.value();
+
+  if (!resp.isMember("config_status") || !resp["config_status"].isString()) {
+    LOG(FATAL) << "Bad response from allocd: " << resp;
+    exit(cuttlefish::kAllocdConnectionError);
+  }
+
+  if (resp["config_status"].asString() !=
+      cuttlefish::StatusToStr(cuttlefish::RequestStatus::Success)) {
+    LOG(FATAL) << "Failed to allocate interfaces " << resp;
+    exit(cuttlefish::kAllocdConnectionError);
+  }
+
+  if (!resp.isMember("session_id") || !resp["session_id"].isUInt()) {
+    LOG(FATAL) << "Bad response from allocd: " << resp;
+    exit(cuttlefish::kAllocdConnectionError);
+  }
+  auto session_id = resp["session_id"].asUInt();
+  IfaceConfig config;
+
+  if (!resp.isMember("response_list") || !resp["response_list"].isArray()) {
+    LOG(FATAL) << "Bad response from allocd: " << resp;
+    exit(cuttlefish::kAllocdConnectionError);
+  }
+
+  Json::Value resp_list = resp["response_list"];
+  Json::Value mtap_resp;
+  Json::Value wifi_resp;
+  if (resp_list[0]["iface_type"].asString() ==
+      cuttlefish::IfaceTyToStr(cuttlefish::IfaceType::mtap)) {
+    mtap_resp = resp_list[0];
+    wifi_resp = resp_list[1];
+  } else {
+    mtap_resp = resp_list[1];
+    wifi_resp = resp_list[0];
+  }
+
+  config.mobile_tap.name = mtap_resp["iface_name"].asString();
+  config.mobile_tap.resource_id = mtap_resp["resource_id"].asUInt();
+  config.mobile_tap.session_id = session_id;
+
+  config.wireless_tap.name = wifi_resp["iface_name"].asString();
+  config.wireless_tap.resource_id = wifi_resp["resource_id"].asUInt();
+  config.wireless_tap.session_id = session_id;
+
+  return config;
 }
