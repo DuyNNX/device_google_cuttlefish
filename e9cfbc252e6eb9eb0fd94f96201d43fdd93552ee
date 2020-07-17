@@ -1,0 +1,58 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003923225",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1341858?revision\u003d11",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7813b025_5697a111",
+        "filename": "common/libs/security/gatekeeper_channel.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-17T20:33:41Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary\u0027 or \u0027secondary\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 22,
+        "startChar": 13,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "e9cfbc252e6eb9eb0fd94f96201d43fdd93552ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003923225",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1341858?revision\u003d11",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "40dcbf49_686b34e4",
+        "filename": "common/libs/security/gatekeeper_channel.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-17T20:33:41Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary\u0027 or \u0027secondary\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 40,
+        "startChar": 7,
+        "endLine": 40,
+        "endChar": 13
+      },
+      "revId": "e9cfbc252e6eb9eb0fd94f96201d43fdd93552ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
