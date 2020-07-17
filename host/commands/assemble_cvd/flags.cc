@@ -371,6 +371,9 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
   if (!vmm) {
     LOG(FATAL) << "Invalid vm_manager: " << FLAGS_vm_manager;
   }
+  if (FLAGS_vm_manager == QemuManager::name()) {
+    vmm->ConfigureTargetArch(FLAGS_qemu_binary);
+  }
   tmp_config_obj.set_vm_manager(FLAGS_vm_manager);
 
   const cuttlefish::GraphicsAvailability graphics_availability =
@@ -462,7 +465,8 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
   // 2. If using a ramdisk or kernel besides the one in the boot.img - The boot.img
   //    doesn't get repackaged in this scenario currently. Once it does, bootloader
   //    boot will suppprt runtime selected kernels and/or ramdisks.
-  if (cuttlefish::HostArch() == "aarch64") {
+  if (cuttlefish::HostArch() == "aarch64" ||
+      (FLAGS_vm_manager == QemuManager::name() && QemuManager::TargetArch() == "aarch64")) {
     SetCommandLineOptionWithMode("use_bootloader", "false",
         google::FlagSettingMode::SET_FLAGS_DEFAULT);
   }
