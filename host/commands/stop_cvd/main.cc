@@ -39,6 +39,7 @@
 #include <android-base/strings.h>
 #include <gflags/gflags.h>
 #include <android-base/logging.h>
+#include <json/json.h>
 
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/fs/shared_select.h"
@@ -46,6 +47,8 @@
 #include "host/commands/run_cvd/runner_defs.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/vm_manager/vm_manager.h"
+#include "host/libs/allocd/utils.h"
+#include "host/libs/allocd/request.h"
 
 DEFINE_int32(wait_for_launcher, 5,
              "How many seconds to wait for the launcher to respond to the stop "
@@ -200,6 +203,38 @@ int StopInstance(const cuttlefish::CuttlefishConfig& config,
 
 }  // anonymous namespace
 
+/// A guard class to ensure that resources are requested to be deallocated by
+/// allocd when the guard goes out of scope.
+class SessionGuard {
+ public:
+  SessionGuard(uint32_t session_id, cuttlefish::SharedFD sock)
+      : session_id_(session_id), allocd_sock_(sock){};
+  ~SessionGuard() {
+    if (!allocd_sock_->IsOpen() || session_id_ == -1) {
+      return;
+    }
+    Json::Value config;
+    Json::Value request_list;
+    Json::Value req;
+    req["request_type"] = "stop_session";
+    req["session_id"] = session_id_;
+    request_list.append(req);
+    config["config_request"]["request_list"] = request_list;
+    cuttlefish::SendJsonMsg(allocd_sock_, config);
+    auto resp_opt = RecvJsonMsg(allocd_sock_);
+    if (!resp_opt.has_value()) {
+      LOG(ERROR) << "Bad response from allocd";
+      return;
+    }
+    auto resp = resp_opt.value();
+    LOG(INFO) << "Stop Session operation: " << resp["config_status"];
+  }
+
+ private:
+  uint32_t session_id_ = -1;
+  cuttlefish::SharedFD allocd_sock_;
+};
+
 int main(int argc, char** argv) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);
   google::ParseCommandLineFlags(&argc, &argv, true);
@@ -212,6 +247,18 @@ int main(int argc, char** argv) {
 
   int ret = 0;
   for (const auto& instance : config->Instances()) {
+    cuttlefish::SharedFD allocd_sock = cuttlefish::SharedFD::SocketLocalClient(
+        cuttlefish::kDefaultLocation, false, SOCK_STREAM);
+    if (!allocd_sock->IsOpen()) {
+      LOG(ERROR) << "Unable to connect to allocd on "
+                 << cuttlefish::kDefaultLocation << ": "
+                 << allocd_sock->StrError();
+    }
+
+    auto session_id = instance.session_id();
+    LOG(INFO) << "Connected to allocd";
+    SessionGuard session_guard(session_id, allocd_sock);
+    LOG(INFO) << "Obtained SessionGuard for session: " << session_id;
     ret |= StopInstance(*config, instance);
   }
 
