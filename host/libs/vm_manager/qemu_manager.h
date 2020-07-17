@@ -30,6 +30,7 @@ namespace vm_manager {
 class QemuManager : public VmManager {
  public:
   static const std::string name();
+  static const std::string TargetArch();
   static std::vector<std::string> ConfigureGpu(const std::string& gpu_mode);
   static std::vector<std::string> ConfigureBootDevices();
 
@@ -37,6 +38,9 @@ class QemuManager : public VmManager {
   virtual ~QemuManager() = default;
 
   std::vector<cuttlefish::Command> StartCommands() override;
+
+ private:
+  static std::string target_arch;
 };
 
 } // namespace vm_manager
