@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "840fdb68_580cadab",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-17T22:03:18Z",
+      "side": 1,
+      "message": "Should this round up in case the memory size is not a whole number of megabytes?",
+      "range": {
+        "startLine": 141,
+        "startChar": 24,
+        "endLine": 141,
+        "endChar": 65
+      },
+      "revId": "6e36bde844c0c303fd135cb18d8a44edd447836b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
