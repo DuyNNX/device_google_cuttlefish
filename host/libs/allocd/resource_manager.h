@@ -135,6 +135,10 @@ struct ResourceManager {
 
   void SetUseIpv6Bridge(bool ipv6) { use_ipv6_bridge_ = ipv6; }
 
+  void SetUseEbtablesLegacy(bool use_legacy) {
+    use_ebtables_legacy_ = use_legacy;
+  }
+
   std::optional<std::shared_ptr<Session>> FindSession(uint32_t id);
 
  private:
@@ -146,6 +150,7 @@ struct ResourceManager {
   std::string location = kDefaultLocation;
   bool use_ipv4_bridge_ = true;
   bool use_ipv6_bridge_ = true;
+  bool use_ebtables_legacy_ = false;
   cuttlefish::SharedFD shutdown_socket_;
 };
 
