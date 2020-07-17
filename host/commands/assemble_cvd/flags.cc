@@ -389,35 +389,44 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
   tmp_config_obj.set_guest_force_normal_boot(FLAGS_guest_force_normal_boot);
   tmp_config_obj.set_extra_kernel_cmdline(FLAGS_extra_kernel_cmdline);
 
-  std::string console_cmdline = "";
+  std::string vm_cmdline = "";
   if (FLAGS_vm_manager == QemuManager::name()) {
     // crosvm sets up the console= earlycon= flags for us, but QEMU does not.
     // Set them explicitly here to match how we will configure the VM manager
-    console_cmdline += "console=hvc0";
+    vm_cmdline += "console=hvc0";
     if (cuttlefish::HostArch() == "aarch64") {
       // To update the pl011 address:
       // $ qemu-system-aarch64 -machine virt -cpu cortex-a57 -machine dumpdtb=virt.dtb
       // $ dtc -O dts -o virt.dts -I dtb virt.dtb
       // In the virt.dts file, look for a uart node
-      console_cmdline += " earlycon=pl011,mmio32,0x9000000";
+      vm_cmdline += " earlycon=pl011,mmio32,0x9000000";
       if (FLAGS_kgdb) {
-        console_cmdline += " androidboot.console=ttyAMA0 kgdboc=ttyAMA0";
+        vm_cmdline += " androidboot.console=ttyAMA0 kgdboc=ttyAMA0";
       }
     } else {
       // To update the uart8250 address:
       // $ qemu-system-x86_64 -kernel bzImage -serial stdio | grep ttyS0
       // Only 'io' mode works; mmio and mmio32 do not
-      console_cmdline += " earlycon=uart8250,io,0x3f8";
+      vm_cmdline += " earlycon=uart8250,io,0x3f8";
       if (FLAGS_kgdb) {
-        console_cmdline += " androidboot.console=ttyS0 kgdboc=ttyS0";
+        vm_cmdline += " androidboot.console=ttyS0 kgdboc=ttyS0";
       }
+
+      // crosvm sets up the ramoops.xx= flags for us, but QEMU does not.
+      // See external/crosvm/x86_64/src/lib.rs
+      // this feature is not supported on aarch64
+      vm_cmdline += " ramoops.mem_address=0x100000000";
+      vm_cmdline += " ramoops.mem_size=0x200000";
+      vm_cmdline += " ramoops.console_size=0x80000";
+      vm_cmdline += " ramoops.record_size=0x80000";
+      vm_cmdline += " ramoops.dump_oops=1";
     }
   } else {
     if (FLAGS_kgdb) {
-      console_cmdline += "androidboot.console=ttyS0 kgdboc=ttyS0";
+      vm_cmdline += "androidboot.console=ttyS0 kgdboc=ttyS0";
     }
   }
-  tmp_config_obj.set_vm_manager_kernel_cmdline(console_cmdline);
+  tmp_config_obj.set_vm_manager_kernel_cmdline(vm_cmdline);
 
   tmp_config_obj.set_ramdisk_image_path(ramdisk_path);
   tmp_config_obj.set_vendor_ramdisk_image_path(vendor_ramdisk_path);
