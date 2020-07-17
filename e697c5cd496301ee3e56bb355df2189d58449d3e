@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "690c61b6_1263e286",
+        "filename": "common/libs/security/gatekeeper_channel.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-17T20:36:04Z",
+      "side": 1,
+      "message": "Good catch, fixed.",
+      "parentUuid": "9fa74af0_a575a57d",
+      "range": {
+        "startLine": 28,
+        "startChar": 15,
+        "endLine": 28,
+        "endChar": 27
+      },
+      "revId": "e697c5cd496301ee3e56bb355df2189d58449d3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2868bc3_31bbe6f2",
         "filename": "common/libs/security/gatekeeper_channel.h",
         "patchSetId": 9
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "a9a58df5_981d794d",
+        "filename": "common/libs/security/gatekeeper_channel.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-17T20:36:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2868bc3_31bbe6f2",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 7
+      },
+      "revId": "e697c5cd496301ee3e56bb355df2189d58449d3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "698f9b23_b7ef2e4e",
         "filename": "common/libs/security/gatekeeper_channel.h",
         "patchSetId": 9
@@ -68,6 +116,30 @@
       "revId": "e697c5cd496301ee3e56bb355df2189d58449d3e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "634e0484_1d87ff6a",
+        "filename": "common/libs/security/gatekeeper_channel.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-17T20:36:04Z",
+      "side": 1,
+      "message": "Renamed to GatekeeperRawMessage and made the documentation comment more descriptive.",
+      "parentUuid": "698f9b23_b7ef2e4e",
+      "range": {
+        "startLine": 78,
+        "startChar": 37,
+        "endLine": 78,
+        "endChar": 54
+      },
+      "revId": "e697c5cd496301ee3e56bb355df2189d58449d3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
