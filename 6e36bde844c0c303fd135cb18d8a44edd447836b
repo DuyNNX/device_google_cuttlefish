@@ -22,6 +22,30 @@
       "revId": "6e36bde844c0c303fd135cb18d8a44edd447836b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07990cf7_cf98d7e7",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-07-17T22:09:03Z",
+      "side": 1,
+      "message": "In practice it won\u0027t happen because CreateBlankImage() takes its size in MB, and so this file will never have a size which is fractional megabytes.",
+      "parentUuid": "840fdb68_580cadab",
+      "range": {
+        "startLine": 141,
+        "startChar": 24,
+        "endLine": 141,
+        "endChar": 65
+      },
+      "revId": "6e36bde844c0c303fd135cb18d8a44edd447836b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
