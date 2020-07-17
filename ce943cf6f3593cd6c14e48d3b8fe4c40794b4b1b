@@ -22,6 +22,30 @@
       "revId": "ce943cf6f3593cd6c14e48d3b8fe4c40794b4b1b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c42c3fe2_3dca49da",
+        "filename": "host/commands/console_forwarder/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-07-17T04:55:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa7febb3_cb3fe303",
+      "range": {
+        "startLine": 78,
+        "startChar": 28,
+        "endLine": 78,
+        "endChar": 34
+      },
+      "revId": "ce943cf6f3593cd6c14e48d3b8fe4c40794b4b1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
