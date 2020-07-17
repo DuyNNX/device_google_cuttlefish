@@ -36,11 +36,14 @@
 #include <vulkan/vulkan.h>
 
 #include "common/libs/fs/shared_select.h"
+#include "common/libs/utils/environment.h"
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/subprocess.h"
 #include "common/libs/utils/users.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/known_paths.h"
+
+std::string cuttlefish::vm_manager::QemuManager::target_arch = "aarch64";
 
 namespace cuttlefish {
 namespace vm_manager {
@@ -88,8 +91,21 @@ bool Stop() {
 
 }  // namespace
 
+
+/* static */ std::string QemuManager::TargetArch() { return target_arch; }
+
 bool QemuManager::IsSupported() {
   return HostSupportsQemuCli();
+}
+
+void QemuManager::ConfigureTargetArch(const std::string& qemu_binary) {
+  if (android::base::EndsWith(qemu_binary, "system-aarch64")) {
+    target_arch = "aarch64";
+  } else if (android::base::EndsWith(qemu_binary, "system-arm")) {
+    target_arch = "arm";
+  } else {
+    target_arch = cuttlefish::HostArch();
+  }
 }
 
 std::vector<std::string> QemuManager::ConfigureGpuMode(
@@ -121,11 +137,17 @@ std::vector<std::string> QemuManager::ConfigureGpuMode(
 }
 
 std::vector<std::string> QemuManager::ConfigureBootDevices(int num_disks) {
-  // QEMU has additional PCI devices for an ISA bridge and PIIX4
-  std::stringstream stream;
-  stream << std::setfill('0') << std::setw(2) << std::hex
-         << 2 + VmManager::kDefaultNumHvcs + VmManager::kMaxDisks - num_disks;
-  return {"androidboot.boot_devices=pci0000:00/0000:00:" + stream.str() + ".0"};
+  if (TargetArch() == "x86_64") {
+    // QEMU has additional PCI devices for an ISA bridge and PIIX4
+    std::stringstream stream;
+    stream << std::setfill('0') << std::setw(2) << std::hex
+           << 2 + VmManager::kDefaultNumHvcs + VmManager::kMaxDisks - num_disks;
+    return {"androidboot.boot_devices=pci0000:00/0000:00:" + stream.str() + ".0"};
+  } else if (TargetArch() == "arm") {
+    return { "androidboot.boot_devices=3f000000.pcie" };
+  } else {
+    return { "androidboot.boot_devices=4010000000.pcie" };
+  }
 }
 
 std::vector<Command> QemuManager::StartCommands(const CuttlefishConfig& config) {
@@ -206,7 +228,15 @@ std::vector<Command> QemuManager::StartCommands(const CuttlefishConfig& config) 
     hvc_num++;
   };
 
-  bool is_arm = android::base::EndsWith(config.qemu_binary(), "system-aarch64");
+  bool is_arm = false;
+  std::string cpu = "host";
+  if (TargetArch() == "arm") {
+    is_arm = true;
+    cpu = "cortex-a15";
+  } else if (TargetArch() == "aarch64") {
+    is_arm = true;
+    cpu = "cortex-a53";
+  }
 
   auto access_kregistry_size_bytes = 0;
   if (FileExists(instance.access_kregistry_path())) {
@@ -427,7 +457,7 @@ std::vector<Command> QemuManager::StartCommands(const CuttlefishConfig& config) 
   qemu_cmd.AddParameter("virtio-gpu-pci,id=gpu0");
 
   qemu_cmd.AddParameter("-cpu");
-  qemu_cmd.AddParameter(is_arm ? "cortex-a53" : "host");
+  qemu_cmd.AddParameter(cpu);
 
   qemu_cmd.AddParameter("-msg");
   qemu_cmd.AddParameter("timestamp=on");
