@@ -371,6 +371,9 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
   if (!vmm) {
     LOG(FATAL) << "Invalid vm_manager: " << FLAGS_vm_manager;
   }
+  if (FLAGS_vm_manager == QemuManager::name()) {
+    vmm->ConfigureTargetArch(FLAGS_qemu_binary);
+  }
   tmp_config_obj.set_vm_manager(FLAGS_vm_manager);
 
   const cuttlefish::GraphicsAvailability graphics_availability =
