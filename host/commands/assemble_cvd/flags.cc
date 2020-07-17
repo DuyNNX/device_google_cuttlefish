@@ -369,6 +369,9 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
   if (!vmm) {
     LOG(FATAL) << "Invalid vm_manager: " << FLAGS_vm_manager;
   }
+  if (FLAGS_vm_manager == QemuManager::name()) {
+    vmm->ConfigureTargetArch(FLAGS_qemu_binary);
+  }
   tmp_config_obj.set_vm_manager(FLAGS_vm_manager);
 
   const cuttlefish::GraphicsAvailability graphics_availability =
@@ -710,6 +713,13 @@ void SetDefaultFlagsForQemu() {
     SetCommandLineOptionWithMode("start_vnc_server", "true",
                                  google::FlagSettingMode::SET_FLAGS_DEFAULT);
   }
+  bool decompress_kernel = false;
+  if (QemuManager::TargetArch() == "aarch64") {
+    decompress_kernel = true;
+  }
+  SetCommandLineOptionWithMode("decompress_kernel",
+                               (decompress_kernel ? "true" : "false"),
+                               google::FlagSettingMode::SET_FLAGS_DEFAULT);
 }
 
 void SetDefaultFlagsForCrosvm() {
