@@ -1,0 +1,58 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003923218",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1341986?revision\u003d10",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "07495a85_f8905dea",
+        "filename": "guest/hals/gatekeeper/remote/remote_gatekeeper.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-17T20:33:40Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary\u0027 or \u0027secondary\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 151,
+        "startChar": 48,
+        "endLine": 151,
+        "endChar": 54
+      },
+      "revId": "b8fcb35b5a38808da7dec2434c0eb98571fb0512",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003923218",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1341986?revision\u003d10",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a73933a9_256cda79",
+        "filename": "guest/hals/gatekeeper/remote/service.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-17T20:33:40Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary\u0027 or \u0027secondary\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 45,
+        "startChar": 47,
+        "endLine": 45,
+        "endChar": 53
+      },
+      "revId": "b8fcb35b5a38808da7dec2434c0eb98571fb0512",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
