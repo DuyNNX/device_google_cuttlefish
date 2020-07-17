@@ -22,6 +22,30 @@
       "revId": "b18a4011cfba7333403a45557c84a4af06c39eb6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cf7a9ba_08159bcf",
+        "filename": "host/commands/run_cvd/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-07-17T16:49:56Z",
+      "side": 1,
+      "message": "Isn\u0027t -r for re-attaching? The pty is recreated each time launch_cvd is run, and screen will die when the cvd is stopped.",
+      "parentUuid": "00b3ca88_710960be",
+      "range": {
+        "startLine": 384,
+        "startChar": 43,
+        "endLine": 384,
+        "endChar": 51
+      },
+      "revId": "b18a4011cfba7333403a45557c84a4af06c39eb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
