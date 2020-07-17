@@ -29,10 +29,8 @@
 
 namespace cuttlefish {
 
-
-// TODO (paulkirth): Need to have the name of the ebtables program set
-// somewhere, for now hardcode it, until resolved
 constexpr char kEbtablesName[] = "ebtables";
+constexpr char kEbtablesLegacyName[] = "ebtables-legacy";
 
 // Wireless network prefix
 constexpr char kWirelessIp[] = "192.168.96";
@@ -46,6 +44,7 @@ struct WirelessNetworkConfig {
   bool has_broute_ipv4 = false;
   bool has_broute_ipv6 = false;
   bool has_tap = false;
+  bool use_ebtables_legacy = false;
 };
 
 // struct for managing configuration state
@@ -70,18 +69,20 @@ bool DeleteIface(std::string name);
 bool CreateBridge(std::string name);
 bool DestroyBridge(std::string name);
 
-bool CreateEbtables(std::string name, bool use_ipv4);
-bool DestroyEbtables(std::string name, bool use_ipv4);
-bool EbtablesBroute(std::string name, bool use_ipv4, bool add);
-bool EbtablesFilter(std::string name, bool use_ipv4, bool add);
+bool CreateEbtables(std::string name, bool use_ipv, bool use_ebtables_legacy);
+bool DestroyEbtables(std::string name, bool use_ipv4, bool use_ebtables_legacy);
+bool EbtablesBroute(std::string name, bool use_ipv4, bool add,
+                    bool use_ebtables_legacy);
+bool EbtablesFilter(std::string name, bool use_ipv4, bool add,
+                    bool use_ebtables_legacy);
 
 bool CreateMobileIface(std::string name, uint16_t id, std::string ipaddr);
 bool DestroyMobileIface(std::string name, uint16_t id, std::string ipaddr);
 
 bool CreateWirelessIface(std::string name, bool has_ipv4_bridge,
-                         bool has_ipv6_bridge);
-bool DestroyWirelessIface(std::string name, bool has_ipv4_bridge,
-                          bool use_ipv6);
+                         bool has_ipv6_bridge, bool use_ebtables_legacy);
+bool DestroyWirelessIface(std::string name, bool has_ipv4_bridge, bool use_ipv6,
+                          bool use_ebtables_legacy);
 void CleanupWirelessIface(std::string name,
                           const WirelessNetworkConfig& config);
 
