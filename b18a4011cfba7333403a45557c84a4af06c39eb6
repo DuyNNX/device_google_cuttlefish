@@ -46,6 +46,30 @@
       "revId": "b18a4011cfba7333403a45557c84a4af06c39eb6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d16d9ea_c759544c",
+        "filename": "host/commands/run_cvd/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-07-17T18:13:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5cf7a9ba_08159bcf",
+      "range": {
+        "startLine": 384,
+        "startChar": 43,
+        "endLine": 384,
+        "endChar": 51
+      },
+      "revId": "b18a4011cfba7333403a45557c84a4af06c39eb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
