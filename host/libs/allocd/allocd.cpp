@@ -41,6 +41,7 @@
 
 using namespace cuttlefish;
 DEFINE_string(socket_path, kDefaultLocation, "Socket path");
+DEFINE_bool(ebtables_legacy, false, "use ebtables-legacy instead of ebtables");
 
 int main(int argc, char* argv[]) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);
