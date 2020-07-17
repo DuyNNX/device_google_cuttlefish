@@ -35,6 +35,7 @@ class CrosvmManager : public VmManager {
   virtual ~CrosvmManager() = default;
 
   bool IsSupported() override;
+  void ConfigureTargetArch(const std::string&) override {}
   std::vector<std::string> ConfigureGpuMode(const std::string&) override;
   std::vector<std::string> ConfigureBootDevices() override;
 
