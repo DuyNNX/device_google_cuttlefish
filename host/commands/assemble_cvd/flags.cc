@@ -394,7 +394,7 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
     // crosvm sets up the console= earlycon= flags for us, but QEMU does not.
     // Set them explicitly here to match how we will configure the VM manager
     vm_cmdline += "console=hvc0";
-    if (cuttlefish::HostArch() == "aarch64") {
+    if (QemuManager::TargetArch() == "aarch64") {
       // To update the pl011 address:
       // $ qemu-system-aarch64 -machine virt -cpu cortex-a57 -machine dumpdtb=virt.dtb
       // $ dtc -O dts -o virt.dts -I dtb virt.dtb
@@ -634,7 +634,13 @@ bool SaveConfig(const cuttlefish::CuttlefishConfig& tmp_config_obj) {
 }
 
 void SetDefaultFlagsForQemu() {
-  // for now, we don't set non-default options for QEMU
+  bool decompress_kernel = false;
+  if (QemuManager::TargetArch() == "aarch64") {
+    decompress_kernel = true;
+  }
+  SetCommandLineOptionWithMode("decompress_kernel",
+                               (decompress_kernel ? "true" : "false"),
+                               google::FlagSettingMode::SET_FLAGS_DEFAULT);
 }
 
 void SetDefaultFlagsForCrosvm() {
