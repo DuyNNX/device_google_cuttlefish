@@ -64,7 +64,7 @@ bool BringUpIface(std::string name) {
 }
 
 bool CreateWirelessIface(std::string name, bool has_ipv4_bridge,
-                         bool has_ipv6_bridge) {
+                         bool has_ipv6_bridge, bool use_ebtables_legacy) {
   // assume bridge exists
 
   WirelessNetworkConfig config{false, false, false};
@@ -86,7 +86,7 @@ bool CreateWirelessIface(std::string name, bool has_ipv4_bridge,
   }
 
   if (!has_ipv4_bridge) {
-    if (!CreateEbtables(name, true)) {
+    if (!CreateEbtables(name, true, use_ebtables_legacy)) {
       CleanupWirelessIface(name, config);
       return false;
     }
@@ -94,7 +94,7 @@ bool CreateWirelessIface(std::string name, bool has_ipv4_bridge,
   }
 
   if (!has_ipv6_bridge) {
-    if (CreateEbtables(name, false)) {
+    if (CreateEbtables(name, false, use_ebtables_legacy)) {
       CleanupWirelessIface(name, config);
       return false;
     }
@@ -181,13 +181,13 @@ bool DestroyGateway(std::string name, std::string gateway,
 }
 
 bool DestroyWirelessIface(std::string name, bool has_ipv4_bridge,
-                          bool has_ipv6_bridge) {
+                          bool has_ipv6_bridge, bool use_ebtables_legacy) {
   if (!has_ipv6_bridge) {
-    DestroyEbtables(name, false);
+    DestroyEbtables(name, false, use_ebtables_legacy);
   }
 
   if (!has_ipv4_bridge) {
-    DestroyEbtables(name, true);
+    DestroyEbtables(name, true, use_ebtables_legacy);
   }
 
   return DestroyIface(name);
@@ -202,11 +202,11 @@ void CleanupWirelessIface(std::string name,
   //}
 
   if (config.has_broute_ipv6) {
-    DestroyEbtables(name, false);
+    DestroyEbtables(name, false, config.use_ebtables_legacy);
   }
 
   if (config.has_broute_ipv4) {
-    DestroyEbtables(name, true);
+    DestroyEbtables(name, true, config.use_ebtables_legacy);
   }
 
   if (config.has_tap) {
@@ -214,17 +214,30 @@ void CleanupWirelessIface(std::string name,
   }
 }
 
-bool CreateEbtables(std::string name, bool use_ipv4) {
-  return EbtablesBroute(name, use_ipv4, true) &&
-         EbtablesFilter(name, use_ipv4, true);
+bool CreateEbtables(std::string name, bool use_ipv4, bool use_ebtables_legacy) {
+  return EbtablesBroute(name, use_ipv4, true, use_ebtables_legacy) &&
+         EbtablesFilter(name, use_ipv4, true, use_ebtables_legacy);
 }
-bool DestroyEbtables(std::string name, bool use_ipv4) {
-  return EbtablesBroute(name, use_ipv4, false) &&
-         EbtablesFilter(name, use_ipv4, false);
+
+bool DestroyEbtables(std::string name, bool use_ipv4,
+                     bool use_ebtables_legacy) {
+  return EbtablesBroute(name, use_ipv4, false, use_ebtables_legacy) &&
+         EbtablesFilter(name, use_ipv4, false, use_ebtables_legacy);
 }
-bool EbtablesBroute(std::string name, bool use_ipv4, bool add) {
+
+bool EbtablesBroute(std::string name, bool use_ipv4, bool add,
+                    bool use_ebtables_legacy) {
   std::stringstream ss;
-  ss << kEbtablesName << " -t broute " << (add ? "-A" : "-D") << " BROUTING -p "
+  // we don't know the name of the ebtables program, but since we're going to
+  // exec this program name, make sure they can only choose between the two
+  // options we currently support, and not something they can overwrite
+  if (use_ebtables_legacy) {
+    ss << kEbtablesLegacyName;
+  } else {
+    ss << kEbtablesName;
+  }
+
+  ss << " -t broute " << (add ? "-A" : "-D") << " BROUTING -p "
      << (use_ipv4 ? "ipv4" : "ipv6") << " --in-if " << name << " -j DROP";
   auto command = ss.str();
   int status = RunExternalCommand(command);
@@ -232,9 +245,16 @@ bool EbtablesBroute(std::string name, bool use_ipv4, bool add) {
   return status == 0;
 }
 
-bool EbtablesFilter(std::string name, bool use_ipv4, bool add) {
+bool EbtablesFilter(std::string name, bool use_ipv4, bool add,
+                    bool use_ebtables_legacy) {
   std::stringstream ss;
-  ss << kEbtablesName << " -t filter " << (add ? "-A" : "-D") << " FORWARD -p "
+  if (use_ebtables_legacy) {
+    ss << kEbtablesLegacyName;
+  } else {
+    ss << kEbtablesName;
+  }
+
+  ss << " -t filter " << (add ? "-A" : "-D") << " FORWARD -p "
      << (use_ipv4 ? "ipv4" : "ipv6") << " --out-if " << name << " -j DROP";
   auto command = ss.str();
   int status = RunExternalCommand(command);
