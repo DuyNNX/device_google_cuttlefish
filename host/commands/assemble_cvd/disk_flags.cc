@@ -359,7 +359,7 @@ static bool IsBootconfigSupported(const std::string& kernel_image_path,
   const std::string ikconfig_path = build_dir + "/ikconfig";
 
   // Kernel is always uncompressed on aaarch64
-  if (HostArch() == "aarch64") {
+  if (TargetArch() == "aarch64") {
     vmlinux_path = kernel_image_path;
   } else {
     CHECK(DecompressKernel(kernel_image_path, vmlinux_path))
