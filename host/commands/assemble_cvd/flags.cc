@@ -459,7 +459,7 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
     // crosvm sets up the console= earlycon= panic= flags for us if booting straight to
     // the kernel, but QEMU and the bootloader via crosvm does not.
     vm_manager_cmdline += "console=hvc0 panic=-1";
-    if (cuttlefish::HostArch() == "aarch64") {
+    if (QemuManager::TargetArch() == "aarch64") {
       if (FLAGS_vm_manager == QemuManager::name()) {
         // To update the pl011 address:
         // $ qemu-system-aarch64 -machine virt -cpu cortex-a57 -machine dumpdtb=virt.dtb
@@ -507,7 +507,7 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
       console_dev = "hvc1";
     } else {
       // crosvm ARM does not support ttyAMA. ttyAMA is a part of ARM arch.
-      if (cuttlefish::HostArch() == "aarch64" && FLAGS_vm_manager != CrosvmManager::name()) {
+      if (cuttlefish::TargetArch() == "aarch64" && FLAGS_vm_manager != CrosvmManager::name()) {
         console_dev = "ttyAMA0";
       } else {
         console_dev = "ttyS0";
@@ -764,6 +764,13 @@ void SetDefaultFlagsForQemu() {
     SetCommandLineOptionWithMode("start_vnc_server", "true",
                                  google::FlagSettingMode::SET_FLAGS_DEFAULT);
   }
+  bool decompress_kernel = false;
+  if (QemuManager::TargetArch() == "aarch64") {
+    decompress_kernel = true;
+  }
+  SetCommandLineOptionWithMode("decompress_kernel",
+                               (decompress_kernel ? "true" : "false"),
+                               google::FlagSettingMode::SET_FLAGS_DEFAULT);
 }
 
 void SetDefaultFlagsForCrosvm() {
