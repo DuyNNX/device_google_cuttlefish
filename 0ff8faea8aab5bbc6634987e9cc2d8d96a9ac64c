@@ -1,0 +1,409 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003923219",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1341987?revision\u003d12",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6bc916eb_759c0536",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-17T20:33:45Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary\u0027 or \u0027secondary\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 419,
+        "startChar": 10,
+        "endLine": 419,
+        "endChar": 16
+      },
+      "revId": "0ff8faea8aab5bbc6634987e9cc2d8d96a9ac64c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003923219",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1341987?revision\u003d12",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "74878f3a_8f038ceb",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-17T20:33:45Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary\u0027 or \u0027secondary\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 420,
+        "startChar": 10,
+        "endLine": 420,
+        "endChar": 16
+      },
+      "revId": "0ff8faea8aab5bbc6634987e9cc2d8d96a9ac64c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003923219",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1341987?revision\u003d12",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8bdfaa52_830807a3",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-17T20:33:45Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary\u0027 or \u0027secondary\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 421,
+        "startChar": 43,
+        "endLine": 421,
+        "endChar": 49
+      },
+      "revId": "0ff8faea8aab5bbc6634987e9cc2d8d96a9ac64c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003923219",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1341987?revision\u003d12",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1323a4f8_ec383ea6",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-17T20:33:45Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary\u0027 or \u0027secondary\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 426,
+        "startChar": 28,
+        "endLine": 426,
+        "endChar": 34
+      },
+      "revId": "0ff8faea8aab5bbc6634987e9cc2d8d96a9ac64c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003923219",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1341987?revision\u003d12",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3aa8c077_9b618816",
+        "filename": "host/commands/secure_env/secure_env.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-17T20:33:45Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary\u0027 or \u0027secondary\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 101,
+        "startChar": 10,
+        "endLine": 101,
+        "endChar": 16
+      },
+      "revId": "0ff8faea8aab5bbc6634987e9cc2d8d96a9ac64c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003923219",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1341987?revision\u003d12",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "5c52c2c8_9e82c457",
+        "filename": "host/commands/secure_env/secure_env.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-17T20:33:45Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary\u0027 or \u0027secondary\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 102,
+        "startChar": 11,
+        "endLine": 102,
+        "endChar": 17
+      },
+      "revId": "0ff8faea8aab5bbc6634987e9cc2d8d96a9ac64c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003923219",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1341987?revision\u003d12",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b896e1d2_9dc6cbef",
+        "filename": "host/commands/secure_env/secure_env.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-17T20:33:45Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary\u0027 or \u0027secondary\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 103,
+        "startChar": 42,
+        "endLine": 103,
+        "endChar": 48
+      },
+      "revId": "0ff8faea8aab5bbc6634987e9cc2d8d96a9ac64c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003923219",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1341987?revision\u003d12",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "56595c4b_3bb437d8",
+        "filename": "host/commands/secure_env/secure_env.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-17T20:33:45Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary\u0027 or \u0027secondary\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 114,
+        "startChar": 17,
+        "endLine": 114,
+        "endChar": 23
+      },
+      "revId": "0ff8faea8aab5bbc6634987e9cc2d8d96a9ac64c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003923219",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1341987?revision\u003d12",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "6169cdcd_bcb45824",
+        "filename": "host/commands/secure_env/secure_env.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-17T20:33:45Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary\u0027 or \u0027secondary\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 115,
+        "startChar": 12,
+        "endLine": 115,
+        "endChar": 18
+      },
+      "revId": "0ff8faea8aab5bbc6634987e9cc2d8d96a9ac64c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003923219",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1341987?revision\u003d12",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "94e38bcd_c2b0df54",
+        "filename": "host/commands/secure_env/secure_env.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-17T20:33:45Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary\u0027 or \u0027secondary\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 116,
+        "startChar": 13,
+        "endLine": 116,
+        "endChar": 19
+      },
+      "revId": "0ff8faea8aab5bbc6634987e9cc2d8d96a9ac64c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003923219",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1341987?revision\u003d12",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3e3a6615_d459b24a",
+        "filename": "host/commands/secure_env/secure_env.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-17T20:33:45Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary\u0027 or \u0027secondary\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 117,
+        "startChar": 42,
+        "endLine": 117,
+        "endChar": 48
+      },
+      "revId": "0ff8faea8aab5bbc6634987e9cc2d8d96a9ac64c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003923219",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1341987?revision\u003d12",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f086b837_a4c13c3f",
+        "filename": "host/commands/secure_env/secure_env.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-17T20:33:45Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary\u0027 or \u0027secondary\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 118,
+        "startChar": 19,
+        "endLine": 118,
+        "endChar": 25
+      },
+      "revId": "0ff8faea8aab5bbc6634987e9cc2d8d96a9ac64c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003923219",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1341987?revision\u003d12",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "98382e3c_221fd5a8",
+        "filename": "host/commands/secure_env/secure_env.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-17T20:33:45Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary\u0027 or \u0027secondary\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 120,
+        "startChar": 7,
+        "endLine": 120,
+        "endChar": 13
+      },
+      "revId": "0ff8faea8aab5bbc6634987e9cc2d8d96a9ac64c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003923219",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1341987?revision\u003d12",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d0c0eb9a_6fe37cae",
+        "filename": "host/commands/secure_env/secure_env.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-17T20:33:45Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary\u0027 or \u0027secondary\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 122,
+        "startChar": 14,
+        "endLine": 122,
+        "endChar": 20
+      },
+      "revId": "0ff8faea8aab5bbc6634987e9cc2d8d96a9ac64c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003923219",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1341987?revision\u003d12",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1925b212_24863283",
+        "filename": "host/commands/secure_env/secure_env.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-17T20:33:45Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary\u0027 or \u0027secondary\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 138,
+        "startChar": 5,
+        "endLine": 138,
+        "endChar": 11
+      },
+      "revId": "0ff8faea8aab5bbc6634987e9cc2d8d96a9ac64c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
