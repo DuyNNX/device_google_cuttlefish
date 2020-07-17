@@ -16,6 +16,24 @@
       "revId": "713a97071f8c48715e2bcc0a89195bf5ac25a43e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3edc0645_0daa549b",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-07-17T18:01:00Z",
+      "side": 1,
+      "message": "Yes, that probably would be better. We could then also just update the default qemu_binary so the user does not need to specify it manually.",
+      "parentUuid": "fb258ec4_fe11a55f",
+      "revId": "713a97071f8c48715e2bcc0a89195bf5ac25a43e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
