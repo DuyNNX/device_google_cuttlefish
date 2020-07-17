@@ -64,6 +64,7 @@ std::vector<std::string> KernelCommandLineFromConfig(const cuttlefish::Cuttlefis
     // However, if the bootloader is enabled, virtio console can't
     // be used since uboot doesn't support it.
     kernel_cmdline.push_back("androidboot.console=ttyS1");
+    kernel_cmdline.push_back("pci=noacpi reboot=k panic=-1 console=hvc0 earlycon=uart8250,io,0x3f8");
   } else {
     // If kgdb is disabled, the Android serial console spawns on a
     // virtio-console port
