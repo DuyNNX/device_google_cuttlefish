@@ -30,6 +30,7 @@ class VmManager {
   virtual ~VmManager() = default;
 
   virtual bool IsSupported() = 0;
+  virtual void ConfigureTargetArch(const std::string&) = 0;
   virtual std::vector<std::string> ConfigureGpuMode(const std::string&) = 0;
   virtual std::vector<std::string> ConfigureBootDevices() = 0;
 

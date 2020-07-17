@@ -64,7 +64,8 @@ std::vector<std::string> VmManagerKernelCmdline(const CuttlefishConfig& config) 
     // crosvm sets up the console= earlycon= panic= flags for us if booting straight to
     // the kernel, but QEMU and the bootloader via crosvm does not.
     AppendVector(&vm_manager_cmdline, {"console=hvc0", "panic=-1"});
-    if (HostArch() == "aarch64") {
+    if (QemuManager::TargetArch() == "aarch64" ||
+        QemuManager::TargetArch() == "arm") {
       if (config.vm_manager() == QemuManager::name()) {
         // To update the pl011 address:
         // $ qemu-system-aarch64 -machine virt -cpu cortex-a57 -machine dumpdtb=virt.dtb
@@ -112,7 +113,9 @@ std::vector<std::string> VmManagerKernelCmdline(const CuttlefishConfig& config) 
       console_dev = "hvc1";
     } else {
       // crosvm ARM does not support ttyAMA. ttyAMA is a part of ARM arch.
-      if (HostArch() == "aarch64" && config.vm_manager() != CrosvmManager::name()) {
+      if (config.vm_manager() != CrosvmManager::name() &&
+          (QemuManager::TargetArch() == "aarch64" ||
+           QemuManager::TargetArch() == "arm")) {
         console_dev = "ttyAMA0";
       } else {
         console_dev = "ttyS0";
