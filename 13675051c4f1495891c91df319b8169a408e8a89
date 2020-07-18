@@ -1,0 +1,92 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003927775",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1366240?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "e1b3132f_ed81c5ac",
+          "description": "Change to \"host/libs/allocd/resource_manager.cpp\"",
+          "replacements": [
+            {
+              "path": "host/libs/allocd/resource_manager.cpp",
+              "range": {
+                "startLine": 84,
+                "startChar": 30,
+                "endLine": 84,
+                "endChar": 36
+              },
+              "replacement": "Acquire"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "59df8a2f_b3dc44bb",
+        "filename": "host/libs/allocd/resource_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-18T00:39:24Z",
+      "side": 1,
+      "message": "Common typo found: \"Aquire\" -- should it be \"Acquire\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 84,
+        "startChar": 30,
+        "endLine": 84,
+        "endChar": 36
+      },
+      "revId": "13675051c4f1495891c91df319b8169a408e8a89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003927775",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1366240?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "1c439de9_334bfcc6",
+          "description": "Change to \"host/libs/allocd/resource_manager.cpp\"",
+          "replacements": [
+            {
+              "path": "host/libs/allocd/resource_manager.cpp",
+              "range": {
+                "startLine": 92,
+                "startChar": 30,
+                "endLine": 92,
+                "endChar": 36
+              },
+              "replacement": "Acquire"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "1fb963b3_c7170dcc",
+        "filename": "host/libs/allocd/resource_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-18T00:39:24Z",
+      "side": 1,
+      "message": "Common typo found: \"Aquire\" -- should it be \"Acquire\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 92,
+        "startChar": 30,
+        "endLine": 92,
+        "endChar": 36
+      },
+      "revId": "13675051c4f1495891c91df319b8169a408e8a89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
