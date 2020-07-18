@@ -137,14 +137,14 @@ std::vector<cuttlefish::Command> QemuManager::StartCommands() {
   qemu_cmd.AddParameter(machine, ",usb=off,dump-guest-core=off");
 
   qemu_cmd.AddParameter("-m");
-  qemu_cmd.AddParameter(config_->memory_mb());
+  qemu_cmd.AddParameter(config_->Get(kMemoryMb));
 
   qemu_cmd.AddParameter("-overcommit");
   qemu_cmd.AddParameter("mem-lock=off");
 
   qemu_cmd.AddParameter("-smp");
-  qemu_cmd.AddParameter(config_->cpus(), ",sockets=", config_->cpus(),
-                        ",cores=1,threads=1");
+  auto cpus = config_->Get(kCpus);
+  qemu_cmd.AddParameter(cpus, ",sockets=", cpus, ",cores=1,threads=1");
 
   qemu_cmd.AddParameter("-uuid");
   qemu_cmd.AddParameter(instance.uuid());
