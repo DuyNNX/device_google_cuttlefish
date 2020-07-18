@@ -349,8 +349,8 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
                " does not work with vm_manager=" << FLAGS_vm_manager;
   }
 
-  tmp_config_obj.set_cpus(FLAGS_cpus);
-  tmp_config_obj.set_memory_mb(FLAGS_memory_mb);
+  tmp_config_obj.Generic().Set(cuttlefish::vm_manager::kCpus, FLAGS_cpus);
+  tmp_config_obj.Generic().Set(cuttlefish::vm_manager::kMemoryMb, FLAGS_memory_mb);
 
   tmp_config_obj.set_dpi(FLAGS_dpi);
   tmp_config_obj.set_setupwizard_mode(FLAGS_setupwizard_mode);

@@ -78,8 +78,6 @@ const char* const kWaylandSocket = "wayland_socket";
 const char* const kXDisplay = "x_display";
 const char* kDeviceTitle = "device_title";
 
-const char* kCpus = "cpus";
-const char* kMemoryMb = "memory_mb";
 const char* kDpi = "dpi";
 const char* kXRes = "x_res";
 const char* kYRes = "y_res";
@@ -253,16 +251,6 @@ std::string CuttlefishConfig::InstanceSpecific::serial_number() const {
 void CuttlefishConfig::MutableInstanceSpecific::set_serial_number(
     const std::string& serial_number) {
   (*Dictionary())[kSerialNumber] = serial_number;
-}
-
-int CuttlefishConfig::cpus() const { return (*dictionary_)[kCpus].asInt(); }
-void CuttlefishConfig::set_cpus(int cpus) { (*dictionary_)[kCpus] = cpus; }
-
-int CuttlefishConfig::memory_mb() const {
-  return (*dictionary_)[kMemoryMb].asInt();
-}
-void CuttlefishConfig::set_memory_mb(int memory_mb) {
-  (*dictionary_)[kMemoryMb] = memory_mb;
 }
 
 int CuttlefishConfig::dpi() const { return (*dictionary_)[kDpi].asInt(); }

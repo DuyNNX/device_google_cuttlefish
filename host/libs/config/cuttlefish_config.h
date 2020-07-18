@@ -91,12 +91,6 @@ class CuttlefishConfig {
   std::string x_display() const;
   void set_x_display(const std::string& address);
 
-  int cpus() const;
-  void set_cpus(int cpus);
-
-  int memory_mb() const;
-  void set_memory_mb(int memory_mb);
-
   int dpi() const;
   void set_dpi(int dpi);
 

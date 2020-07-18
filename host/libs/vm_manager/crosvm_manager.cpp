@@ -176,8 +176,8 @@ std::vector<cuttlefish::Command> CrosvmManager::StartCommands() {
     crosvm_cmd.AddParameter("--initrd=", config_->final_ramdisk_path());
   }
   // crosvm_cmd.AddParameter("--null-audio");
-  crosvm_cmd.AddParameter("--mem=", config_->memory_mb());
-  crosvm_cmd.AddParameter("--cpus=", config_->cpus());
+  crosvm_cmd.AddParameter("--mem=", config_->Generic().Get(kMemoryMb));
+  crosvm_cmd.AddParameter("--cpus=", config_->Generic().Get(kCpus));
   crosvm_cmd.AddParameter("--params=", kernel_cmdline_);
   for (const auto& disk : instance.virtual_disk_paths()) {
     crosvm_cmd.AddParameter("--rwdisk=", disk);
