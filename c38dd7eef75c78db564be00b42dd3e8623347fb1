@@ -1,0 +1,48 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003928569",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1366245?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "0785255e_9a98da07",
+          "description": "Change to \"host/commands/assemble_cvd/flags.cc\"",
+          "replacements": [
+            {
+              "path": "host/commands/assemble_cvd/flags.cc",
+              "range": {
+                "startLine": 532,
+                "startChar": 24,
+                "endLine": 532,
+                "endChar": 30
+              },
+              "replacement": "acquire"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "47ad4818_1c374c63",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-18T01:51:52Z",
+      "side": 1,
+      "message": "Common typo found: \"aquire\" -- should it be \"acquire\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 532,
+        "startChar": 24,
+        "endLine": 532,
+        "endChar": 30
+      },
+      "revId": "c38dd7eef75c78db564be00b42dd3e8623347fb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
