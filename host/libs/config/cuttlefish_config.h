@@ -86,9 +86,6 @@ class CuttlefishConfig {
 
   std::string composite_disk_path() const;
 
-  std::string vm_manager() const;
-  void set_vm_manager(const std::string& name);
-
   std::string gpu_mode() const;
   void set_gpu_mode(const std::string& name);
 

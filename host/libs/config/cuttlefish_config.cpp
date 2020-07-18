@@ -73,7 +73,6 @@ const char* kInstances = "instances";
 const char* kAssemblyDir = "assembly_dir";
 const char* kSerialNumber = "serial_number";
 const char* kInstanceDir = "instance_dir";
-const char* kVmManager = "vm_manager";
 const char* const kGpuMode = "gpu_mode";
 const char* const kWaylandSocket = "wayland_socket";
 const char* const kXDisplay = "x_display";
@@ -226,13 +225,6 @@ void CuttlefishConfig::MutableInstanceSpecific::set_instance_dir(
 
 std::string CuttlefishConfig::InstanceSpecific::instance_internal_dir() const {
   return PerInstancePath(kInternalDirName);
-}
-
-std::string CuttlefishConfig::vm_manager() const {
-  return (*dictionary_)[kVmManager].asString();
-}
-void CuttlefishConfig::set_vm_manager(const std::string& name) {
-  (*dictionary_)[kVmManager] = name;
 }
 
 std::string CuttlefishConfig::gpu_mode() const {

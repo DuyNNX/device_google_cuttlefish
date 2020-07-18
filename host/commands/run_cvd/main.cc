@@ -458,7 +458,8 @@ int main(int argc, char** argv) {
     return RunnerExitCodes::kTapDeviceInUse;
   }
 
-  auto vm_manager = VmManager::Get(config->vm_manager(), config);
+  auto vm_manager =
+      VmManager::Get(config->Get(cuttlefish::vm_manager::kProperty), config);
 
   // Check host configuration
   std::vector<std::string> config_commands;
