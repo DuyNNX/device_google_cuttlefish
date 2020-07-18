@@ -298,9 +298,10 @@ bool PowerwashFiles() {
   CreateBlankImage(sdcard_path, sdcard_mb_size, "sdcard");
 
   auto overlay_path = instance.PerInstancePath("overlay.img");
+  auto crosvm_path = config->Get(cuttlefish::vm_manager::kCrosvmBinary);
   unlink(overlay_path.c_str());
   if (!CreateQcowOverlay(
-      config->crosvm_binary(), config->composite_disk_path(), overlay_path)) {
+      crosvm_path, config->composite_disk_path(), overlay_path)) {
     LOG(ERROR) << "CreateQcowOverlay failed";
     return false;
   }

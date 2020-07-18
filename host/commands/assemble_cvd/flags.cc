@@ -448,8 +448,8 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
   tmp_config_obj.set_config_server_binary(
       cuttlefish::DefaultHostArtifactsPath("bin/config_server"));
 
-  tmp_config_obj.set_qemu_binary(FLAGS_qemu_binary);
-  tmp_config_obj.set_crosvm_binary(FLAGS_crosvm_binary);
+  tmp_config_obj.Set(cuttlefish::vm_manager::kQemuBinary, FLAGS_qemu_binary);
+  tmp_config_obj.Set(cuttlefish::vm_manager::kCrosvmBinary, FLAGS_crosvm_binary);
   tmp_config_obj.set_tpm_binary(FLAGS_tpm_binary);
   tmp_config_obj.set_tpm_device(FLAGS_tpm_device);
   tmp_config_obj.set_console_forwarder_binary(
@@ -1256,7 +1256,8 @@ const cuttlefish::CuttlefishConfig* InitFilesystemAndCreateConfig(
                   << "but the disk files have become out of date. Wiping the "
                   << "old session files and starting a new session.";
       }
-      CreateQcowOverlay(config->crosvm_binary(), config->composite_disk_path(), overlay_path);
+      auto crosvm_path = config->Get(cuttlefish::vm_manager::kCrosvmBinary);
+      CreateQcowOverlay(crosvm_path, config->composite_disk_path(), overlay_path);
       CreateBlankImage(instance.access_kregistry_path(), 2 /* mb */, "none");
       CreateBlankImage(instance.pstore_path(), 2 /* mb */, "none");
     }

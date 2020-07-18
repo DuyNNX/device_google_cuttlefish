@@ -124,9 +124,11 @@ std::vector<cuttlefish::Command> QemuManager::StartCommands() {
     return KillSubprocess(proc);
   };
 
-  bool is_arm = android::base::EndsWith(config_->qemu_binary(), "system-aarch64");
+  auto qemu_binary = config_->Get(kQemuBinary);
 
-  cuttlefish::Command qemu_cmd(config_->qemu_binary(), stop);
+  bool is_arm = android::base::EndsWith(qemu_binary, "system-aarch64");
+
+  cuttlefish::Command qemu_cmd(qemu_binary, stop);
   qemu_cmd.AddParameter("-name");
   qemu_cmd.AddParameter("guest=", instance.instance_name(), ",debug-threads=on");
 
