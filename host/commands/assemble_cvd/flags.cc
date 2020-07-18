@@ -340,10 +340,11 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
   if (!VmManager::IsValidName(FLAGS_vm_manager)) {
     LOG(FATAL) << "Invalid vm_manager: " << FLAGS_vm_manager;
   }
-  tmp_config_obj.set_vm_manager(FLAGS_vm_manager);
+  tmp_config_obj.Generic().Set(cuttlefish::vm_manager::kProperty, FLAGS_vm_manager);
   tmp_config_obj.set_gpu_mode(FLAGS_gpu_mode);
-  if (VmManager::ConfigureGpuMode(tmp_config_obj.vm_manager(),
-                                  tmp_config_obj.gpu_mode()).empty()) {
+  if (VmManager::ConfigureGpuMode(
+      tmp_config_obj.Generic().Get(cuttlefish::vm_manager::kProperty),
+      tmp_config_obj.gpu_mode()).empty()) {
     LOG(FATAL) << "Invalid gpu_mode=" << FLAGS_gpu_mode <<
                " does not work with vm_manager=" << FLAGS_vm_manager;
   }
