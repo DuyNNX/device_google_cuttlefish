@@ -68,6 +68,7 @@ int InstanceFromEnvironment() {
   return instance;
 }
 
+const char* kGeneric = "generic";
 const char* kInstances = "instances";
 const char* kAssemblyDir = "assembly_dir";
 const char* kSerialNumber = "serial_number";
@@ -1113,7 +1114,8 @@ bool CuttlefishConfig::kgdb() const {
   return cuttlefish::FileExists(real_file_path);
 }
 
-CuttlefishConfig::CuttlefishConfig() : dictionary_(new Json::Value()) {}
+CuttlefishConfig::CuttlefishConfig()
+    : dictionary_(new Json::Value()), generic_(new GenericConfig()) {}
 // Can't use '= default' on the header because the compiler complains of
 // Json::Value being an incomplete type
 CuttlefishConfig::~CuttlefishConfig() = default;
@@ -1134,6 +1136,7 @@ bool CuttlefishConfig::LoadFromFile(const char* file) {
                << reader.getFormattedErrorMessages();
     return false;
   }
+  generic_ = std::make_unique<GenericConfig>((*dictionary_)[kGeneric]);
   return true;
 }
 bool CuttlefishConfig::SaveToFile(const std::string& file) const {
@@ -1142,6 +1145,7 @@ bool CuttlefishConfig::SaveToFile(const std::string& file) const {
     LOG(ERROR) << "Unable to write to file " << file;
     return false;
   }
+  (*dictionary_)[kGeneric] = generic_->Export();
   ofs << *dictionary_;
   return !ofs.fail();
 }
