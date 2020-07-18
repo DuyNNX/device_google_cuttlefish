@@ -29,6 +29,8 @@
 namespace cuttlefish {
 namespace vm_manager {
 
+StringProperty kProperty("vm_manager");
+
 VmManager::VmManager(const cuttlefish::CuttlefishConfig* config)
     : config_(config) {}
 

@@ -85,7 +85,7 @@ StreamerLaunchResult CreateStreamerServers(
   cuttlefish::SharedFD keyboard_server;
 
   auto instance = config.ForDefaultInstance();
-  if (config.vm_manager() == QemuManager::name()) {
+  if (config.Generic().Get(cuttlefish::vm_manager::kProperty) == QemuManager::name()) {
     cmd->AddParameter("-write_virtio_input");
 
     touch_server = cuttlefish::SharedFD::VsockServer(instance.touch_server_port(),

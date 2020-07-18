@@ -23,9 +23,12 @@
 
 #include <common/libs/utils/subprocess.h>
 #include <host/libs/config/cuttlefish_config.h>
+#include <host/libs/config/generic_config.h>
 
 namespace cuttlefish {
 namespace vm_manager {
+
+extern StringProperty kProperty;
 
 // Superclass of every guest VM manager. It provides a static getter that
 // returns the requested vm manager as a singleton.
