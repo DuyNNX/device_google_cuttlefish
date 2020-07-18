@@ -21,6 +21,8 @@
 #include <set>
 #include <vector>
 
+#include "host/libs/config/generic_config.h"
+
 namespace Json {
 class Value;
 }
@@ -66,6 +68,9 @@ class CuttlefishConfig {
   // Saves the configuration object in a file, it can then be read in other
   // processes by passing the --config_file option.
   bool SaveToFile(const std::string& file) const;
+
+  GenericConfig* Generic() { return generic_.get(); }
+  const GenericConfig* Generic() const { return generic_.get(); }
 
   std::string assembly_dir() const;
   void set_assembly_dir(const std::string& assembly_dir);
@@ -459,6 +464,7 @@ class CuttlefishConfig {
 
  private:
   std::unique_ptr<Json::Value> dictionary_;
+  std::unique_ptr<GenericConfig> generic_;
 
   void SetPath(const std::string& key, const std::string& path);
   bool LoadFromFile(const char* file);

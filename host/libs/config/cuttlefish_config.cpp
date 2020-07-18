@@ -1113,7 +1113,8 @@ bool CuttlefishConfig::kgdb() const {
   return cuttlefish::FileExists(real_file_path);
 }
 
-CuttlefishConfig::CuttlefishConfig() : dictionary_(new Json::Value()) {}
+CuttlefishConfig::CuttlefishConfig()
+    : dictionary_(new Json::Value()), generic_(new GenericConfig()) {}
 // Can't use '= default' on the header because the compiler complains of
 // Json::Value being an incomplete type
 CuttlefishConfig::~CuttlefishConfig() = default;
@@ -1134,6 +1135,7 @@ bool CuttlefishConfig::LoadFromFile(const char* file) {
                << reader.getFormattedErrorMessages();
     return false;
   }
+  generic_ = std::make_unique<GenericConfig>(*dictionary_);
   return true;
 }
 bool CuttlefishConfig::SaveToFile(const std::string& file) const {
@@ -1142,7 +1144,15 @@ bool CuttlefishConfig::SaveToFile(const std::string& file) const {
     LOG(ERROR) << "Unable to write to file " << file;
     return false;
   }
-  ofs << *dictionary_;
+  auto dict_copy = *dictionary_;
+  auto generic_json = generic_->Export();
+  for (const auto& key : generic_json.getMemberNames()) {
+    if (dict_copy.isMember(key)) {
+      LOG(FATAL) << "Duplicate config property: " << key;
+    }
+    dict_copy[key] = generic_json[key];
+  }
+  ofs << dict_copy;
   return !ofs.fail();
 }
 
