@@ -1,0 +1,180 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003927745",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1366245?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "1d730827_79c5369f",
+          "description": "Change to \"host/commands/assemble_cvd/flags.cc\"",
+          "replacements": [
+            {
+              "path": "host/commands/assemble_cvd/flags.cc",
+              "range": {
+                "startLine": 532,
+                "startChar": 24,
+                "endLine": 532,
+                "endChar": 30
+              },
+              "replacement": "acquire"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "a0cb98ce_74d07a33",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-18T00:39:23Z",
+      "side": 1,
+      "message": "Common typo found: \"aquire\" -- should it be \"acquire\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 532,
+        "startChar": 24,
+        "endLine": 532,
+        "endChar": 30
+      },
+      "revId": "be82bf001443ed4c412452f7a0789f14acec021b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003927745",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1366245?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "b857244e_60f42fed",
+          "description": "Change to \"host/commands/assemble_cvd/flags.cc\"",
+          "replacements": [
+            {
+              "path": "host/commands/assemble_cvd/flags.cc",
+              "range": {
+                "startLine": 1308,
+                "startChar": 14,
+                "endLine": 1308,
+                "endChar": 21
+              },
+              "replacement": "resource"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "41624b3d_fbeae689",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1308,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-18T00:39:23Z",
+      "side": 1,
+      "message": "Common typo found: \"resouce\" -- should it be \"resource\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 1308,
+        "startChar": 14,
+        "endLine": 1308,
+        "endChar": 21
+      },
+      "revId": "be82bf001443ed4c412452f7a0789f14acec021b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003927745",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1366245?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "d79a0b6e_7c919998",
+          "description": "Change to \"host/commands/assemble_cvd/flags.cc\"",
+          "replacements": [
+            {
+              "path": "host/commands/assemble_cvd/flags.cc",
+              "range": {
+                "startLine": 1318,
+                "startChar": 2,
+                "endLine": 1318,
+                "endChar": 9
+              },
+              "replacement": "resource"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "8f43e611_adce064b",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1318,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-18T00:39:23Z",
+      "side": 1,
+      "message": "Common typo found: \"resouce\" -- should it be \"resource\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 1318,
+        "startChar": 2,
+        "endLine": 1318,
+        "endChar": 9
+      },
+      "revId": "be82bf001443ed4c412452f7a0789f14acec021b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000003927745",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1366245?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "343c30a1_7920eb8b",
+          "description": "Change to \"host/commands/assemble_cvd/flags.cc\"",
+          "replacements": [
+            {
+              "path": "host/commands/assemble_cvd/flags.cc",
+              "range": {
+                "startLine": 1320,
+                "startChar": 44,
+                "endLine": 1320,
+                "endChar": 51
+              },
+              "replacement": "resource"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "c32a4d6c_999840d5",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1320,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-18T00:39:23Z",
+      "side": 1,
+      "message": "Common typo found: \"resouce\" -- should it be \"resource\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 1320,
+        "startChar": 44,
+        "endLine": 1320,
+        "endChar": 51
+      },
+      "revId": "be82bf001443ed4c412452f7a0789f14acec021b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
