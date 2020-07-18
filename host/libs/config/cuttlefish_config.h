@@ -167,12 +167,6 @@ class CuttlefishConfig {
   void set_setupwizard_mode(const std::string& title);
   std::string setupwizard_mode() const;
 
-  void set_qemu_binary(const std::string& qemu_binary);
-  std::string qemu_binary() const;
-
-  void set_crosvm_binary(const std::string& crosvm_binary);
-  std::string crosvm_binary() const;
-
   void set_tpm_binary(const std::string& tpm_binary);
   std::string tpm_binary() const;
 

@@ -77,7 +77,7 @@ bool ReleaseDhcpLeases(const std::string& lease_path, cuttlefish::SharedFD tap_f
 
 bool Stop() {
   auto config = cuttlefish::CuttlefishConfig::Get();
-  cuttlefish::Command command(config->crosvm_binary());
+  cuttlefish::Command command(config->Generic().Get(kCrosvmBinary));
   command.AddParameter("stop");
   command.AddParameter(GetControlSocketPath(config));
 
@@ -146,7 +146,8 @@ CrosvmManager::CrosvmManager(const cuttlefish::CuttlefishConfig* config)
 
 std::vector<cuttlefish::Command> CrosvmManager::StartCommands() {
   auto instance = config_->ForDefaultInstance();
-  cuttlefish::Command crosvm_cmd(config_->crosvm_binary(), [](cuttlefish::Subprocess* proc) {
+  auto crosvm_binary = config_->Generic().Get(kCrosvmBinary);
+  cuttlefish::Command crosvm_cmd(crosvm_binary, [](cuttlefish::Subprocess* proc) {
     auto stopped = Stop();
     if (stopped) {
       return true;

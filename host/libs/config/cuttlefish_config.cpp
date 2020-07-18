@@ -113,8 +113,6 @@ const char* kAdbIPAndPort = "adb_ip_and_port";
 const char* kSetupWizardMode = "setupwizard_mode";
 const char* kTpmDevice = "tpm_device";
 
-const char* kQemuBinary = "qemu_binary";
-const char* kCrosvmBinary = "crosvm_binary";
 const char* kTpmBinary = "tpm_binary";
 const char* kConsoleForwarderBinary = "console_forwarder_binary";
 const char* kKernelLogMonitorBinary = "kernel_log_monitor_binary";
@@ -555,22 +553,6 @@ std::string CuttlefishConfig::setupwizard_mode() const {
 
 void CuttlefishConfig::set_setupwizard_mode(const std::string& mode) {
   (*dictionary_)[kSetupWizardMode] = mode;
-}
-
-std::string CuttlefishConfig::qemu_binary() const {
-  return (*dictionary_)[kQemuBinary].asString();
-}
-
-void CuttlefishConfig::set_qemu_binary(const std::string& qemu_binary) {
-  (*dictionary_)[kQemuBinary] = qemu_binary;
-}
-
-std::string CuttlefishConfig::crosvm_binary() const {
-  return (*dictionary_)[kCrosvmBinary].asString();
-}
-
-void CuttlefishConfig::set_crosvm_binary(const std::string& crosvm_binary) {
-  (*dictionary_)[kCrosvmBinary] = crosvm_binary;
 }
 
 std::string CuttlefishConfig::tpm_binary() const {

@@ -30,6 +30,8 @@ namespace cuttlefish {
 namespace vm_manager {
 
 StringProperty kProperty("vm_manager");
+PathProperty kCrosvmBinary("crosvm_binary");
+PathProperty kQemuBinary("qemu_binary");
 
 VmManager::VmManager(const cuttlefish::CuttlefishConfig* config)
     : config_(config) {}

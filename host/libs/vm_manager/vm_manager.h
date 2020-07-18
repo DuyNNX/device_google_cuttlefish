@@ -29,6 +29,8 @@ namespace cuttlefish {
 namespace vm_manager {
 
 extern StringProperty kProperty;
+extern PathProperty kCrosvmBinary;
+extern PathProperty kQemuBinary;
 
 // Superclass of every guest VM manager. It provides a static getter that
 // returns the requested vm manager as a singleton.
