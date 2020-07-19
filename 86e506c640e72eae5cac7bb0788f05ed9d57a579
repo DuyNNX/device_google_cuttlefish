@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc635624_d62abb21",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-07-19T17:32:33Z",
+      "side": 1,
+      "message": "This should check for QEMU, because crosvm doesn\u0027t emulate pl011.",
+      "range": {
+        "startLine": 398,
+        "startChar": 4,
+        "endLine": 398,
+        "endChar": 46
+      },
+      "revId": "86e506c640e72eae5cac7bb0788f05ed9d57a579",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49e08a33_9a7a1763",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-07-19T17:32:33Z",
+      "side": 1,
+      "message": "And here, we should check for aarch64 again, but and use \"mmio\" instead of \"io\" (just looking at the crosvm code; arch/src/serial.rs). The port address seems to be the same though.",
+      "range": {
+        "startLine": 411,
+        "startChar": 48,
+        "endLine": 411,
+        "endChar": 50
+      },
+      "revId": "86e506c640e72eae5cac7bb0788f05ed9d57a579",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
