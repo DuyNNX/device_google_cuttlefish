@@ -63,7 +63,8 @@ void ModemSimulator::RegisterModemService() {
   auto supservice = std::make_unique<SupService>(
       modem_id_, channel_monitor_.get(), thread_looper_);
 
-  netservice->SetupDependency(miscservice.get(), simservice.get());
+  netservice->SetupDependency(miscservice.get(), simservice.get(),
+                              dataservice.get());
   simservice->SetupDependency(netservice.get());
   callservice->SetupDependency(simservice.get(), netservice.get());
   stkservice->SetupDependency(simservice.get());
