@@ -18,16 +18,15 @@
 
 #include <mutex>
 
-#include <pc/video_track_source.h>
-
-#include "host/frontend/webrtc/video_frame_buffer.h"
+#include "host/frontend/webrtc/cvd_video_frame_buffer.h"
+#include "host/frontend/webrtc/lib/video_sink.h"
 #include "host/libs/screen_connector/screen_connector.h"
 
 namespace cuttlefish {
 class DisplayHandler {
  public:
   DisplayHandler(
-      std::shared_ptr<rtc::VideoSinkInterface<webrtc::VideoFrame>> display_sink,
+      std::shared_ptr<webrtc_streaming::VideoSink> display_sink,
       ScreenConnector* screen_connector);
   ~DisplayHandler() = default;
 
@@ -35,9 +34,9 @@ class DisplayHandler {
   void SendLastFrame();
 
  private:
-  std::shared_ptr<rtc::VideoSinkInterface<webrtc::VideoFrame>> display_sink_;
+  std::shared_ptr<webrtc_streaming::VideoSink> display_sink_;
   ScreenConnector* screen_connector_;
-  rtc::scoped_refptr<CvdVideoFrameBuffer> last_buffer_;
+  std::shared_ptr<webrtc_streaming::VideoFrameBuffer> last_buffer_;
   std::mutex last_buffer_mutex_;
   std::mutex next_frame_mutex_;
 };
