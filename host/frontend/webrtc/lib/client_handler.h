@@ -119,10 +119,7 @@ class ClientHandler : public webrtc::PeerConnectionObserver,
 
   void LogAndReplyError(const std::string& error_msg) const;
 
-  void ParseOptions(const Json::Value& options);
-
   int client_id_;
-  uint32_t options_;
   std::shared_ptr<ConnectionObserver> observer_;
   std::function<void(const Json::Value&)> send_to_client_;
   std::function<void()> on_connection_closed_cb_;
