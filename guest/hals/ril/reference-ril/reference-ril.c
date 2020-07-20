@@ -5261,7 +5261,34 @@ static void onUnsolicited (const char *s, const char *sms_pdu)
         return;
     }
 
-    if (strStartsWith(s, "%CTZV:")) {
+#define  CGFPCCFG "%CGFPCCFG:"
+    if (strStartsWith(s, CGFPCCFG)) {
+        /* cuttlefish/goldfish specific
+        */
+        char *response;
+        line = p = strdup(s);
+        RLOGD("got CGFPCCFG line %s and %s\n", s, p);
+        err = at_tok_start(&line);
+        if(err) {
+            RLOGE("invalid CGFPCCFG line %s and %s\n", s, p);
+        }
+#define kSize 5
+        int configs[kSize];
+        for (int i=0; i < kSize && !err; ++i) {
+            err = at_tok_nextint(&line, &(configs[i]));
+            RLOGD("got i %d, val = %d", i, configs[i]);
+        }
+        if(err) {
+            RLOGE("invalid CGFPCCFG line %s and %s\n", s, p);
+        } else {
+            int modem_tech = configs[2];
+            configs[2] = techFromModemType(modem_tech);
+            RIL_onUnsolicitedResponse (
+                RIL_UNSOL_PHYSICAL_CHANNEL_CONFIGS,
+                configs, kSize);
+        }
+        free(p);
+    } else if (strStartsWith(s, "%CTZV:")) {
         /* TI specific -- NITZ time */
         char *response;
 
@@ -5510,7 +5537,8 @@ mainLoop(void *param __unused)
         fd = -1;
         while  (fd < 0) {
             if (isInEmulator()) {
-                fd = qemu_pipe_open("pipe:qemud:gsm");
+                fd = qemu_open_modem_port();
+                RLOGD("opening qemu_modem_port %d!", fd);
             } else if (s_port > 0) {
                 fd = socket_network_client("localhost", s_port, SOCK_STREAM);
             } else if (s_modem_simulator_port >= 0) {
