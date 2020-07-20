@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2945dbfb_a66361ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-07-20T00:23:38Z",
+      "side": 1,
+      "message": "Roman, you might be interested in this, it allowed me to implement ramoops pstore w/ QEMU without goldfish_pstore. I\u0027m not sure when nvdimm support was added to QEMU, though.",
+      "revId": "14e5d099ec54eab4a29536a9f0178d4db2c122aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
