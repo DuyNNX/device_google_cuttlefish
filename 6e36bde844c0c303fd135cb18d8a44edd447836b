@@ -46,6 +46,30 @@
       "revId": "6e36bde844c0c303fd135cb18d8a44edd447836b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f458865_f7d3fbb9",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-20T20:33:07Z",
+      "side": 1,
+      "message": "That\u0027s not a clear part of the cuttlefish::FileSize API contract visible from this class though. To assert that this will always be true, can this code at least check whether it\u0027s a whole number of megabytes and LOG(FATAL) if it isn\u0027t?",
+      "parentUuid": "07990cf7_cf98d7e7",
+      "range": {
+        "startLine": 141,
+        "startChar": 24,
+        "endLine": 141,
+        "endChar": 65
+      },
+      "revId": "6e36bde844c0c303fd135cb18d8a44edd447836b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
