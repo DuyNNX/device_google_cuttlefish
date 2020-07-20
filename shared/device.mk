@@ -440,3 +440,6 @@ PRODUCT_SOONG_NAMESPACES += external/mesa3d
 # Need this so that the application's loop on reading input can be synchronized
 # with HW VSYNC
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.surface_flinger.running_without_sync_framework=true
+
+# Installs gsi keys into ramdisk, to boot GSI with verified boot.
+$(call inherit-product, $(SRC_TARGET_DIR)/product/gsi_keys.mk)
