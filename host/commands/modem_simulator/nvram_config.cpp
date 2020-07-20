@@ -20,7 +20,7 @@
 #include <gflags/gflags.h>
 #include <android-base/logging.h>
 
-#include "host/libs/config/cuttlefish_config.h"
+#include "device_config.h"
 #include "common/libs/utils/files.h"
 
 #include "nvram_config.h"
@@ -48,9 +48,7 @@ const bool  kDefaultEmergencyMode         = false;
  * Returns nullptr if there was an error loading from file
  */
 NvramConfig* NvramConfig::BuildConfigImpl(size_t num_instances) {
-  auto config = cuttlefish::CuttlefishConfig::Get();
-  auto instance = config->ForDefaultInstance();
-  auto nvram_config_path = instance.PerInstancePath("modem_nvram.json");
+  auto nvram_config_path = cuttlefish::modem::DeviceConfig::PerInstancePath("modem_nvram.json");
 
   auto ret = new NvramConfig(num_instances);
   if (ret) {
@@ -102,9 +100,7 @@ NvramConfig::InstanceSpecific NvramConfig::ForInstance(int num) const {
 }
 
 std::string NvramConfig::ConfigFileLocation() const {
-  auto cf_instance_num = cuttlefish::CuttlefishConfig::Get();
-  auto instance = cf_instance_num->ForDefaultInstance();
-  return cuttlefish::AbsolutePath(instance.PerInstancePath("modem_nvram.json"));
+  return cuttlefish::AbsolutePath(cuttlefish::modem::DeviceConfig::PerInstancePath("modem_nvram.json"));
 }
 
 bool NvramConfig::LoadFromFile(const char* file) {

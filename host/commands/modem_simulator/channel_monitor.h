@@ -15,6 +15,7 @@
 
 #pragma once
 
+#include <mutex>
 #include <vector>
 #include <thread>
 
@@ -45,6 +46,7 @@ class Client {
   std::string incomplete_command;
   std::mutex write_mutex;
   bool first_read_command_;  // Only used when ClientType::REMOTE
+  bool is_valid = true;
 
   Client() = default;
   ~Client() = default;
