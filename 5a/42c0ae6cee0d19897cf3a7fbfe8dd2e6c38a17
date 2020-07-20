@@ -1,0 +1,10 @@
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Lint+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Verified+1: Lingfeng Yang <lfy@google.com>
+Code-Review+1: Lingfeng Yang <lfy@google.com>
+Code-Review+2: Alistair Delva <adelva@google.com>
+Submitted-by: Lingfeng Yang <lfy@google.com>
+Submitted-at: Mon, 20 Jul 2020 20:09:24 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/google/cuttlefish/+/1365996
+Project: device/google/cuttlefish
+Branch: refs/heads/master
