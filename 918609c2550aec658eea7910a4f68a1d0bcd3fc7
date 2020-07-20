@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "509cab09_695ab3ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1061057
+      },
+      "writtenOn": "2020-07-20T09:10:15Z",
+      "side": 1,
+      "message": "Sorry, I didn\u0027t make it clear in the commit message.\naosp/1366958 on aosp/master has a better description\n\nI didn\u0027t actually add GSI keys here. Let\u0027s add them if android10 CF becomes locked.",
+      "revId": "918609c2550aec658eea7910a4f68a1d0bcd3fc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
