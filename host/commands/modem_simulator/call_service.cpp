@@ -13,8 +13,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include "host/libs/config/cuttlefish_config.h"
-
 #include "call_service.h"
 #include "nvram_config.h"
 
@@ -280,8 +278,9 @@ void CallService::HandleRejectCall(const Client& client) {
     if (iter->second.isCallIncoming()) {
       SendCallStatusToRemote(iter->second, CallStatus::CALL_STATE_HANGUP);
       iter = active_calls_.erase(iter);
+    } else {
+      ++iter;
     }
-    ++iter;
   }
 
   client.SendCommandResponse("OK");
