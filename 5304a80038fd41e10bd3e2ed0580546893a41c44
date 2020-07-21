@@ -70,6 +70,30 @@
       "revId": "5304a80038fd41e10bd3e2ed0580546893a41c44",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53615bc4_7df460c5",
+        "filename": "host/commands/modem_simulator/cf_device_config.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-07-21T21:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "245e6feb_c4346cbc",
+      "range": {
+        "startLine": 18,
+        "startChar": 9,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "5304a80038fd41e10bd3e2ed0580546893a41c44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
