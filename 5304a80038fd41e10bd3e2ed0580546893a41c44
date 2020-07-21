@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "311c6454_4a032c0f",
+        "filename": "host/commands/modem_simulator/cf_device_config.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-21T19:57:01Z",
+      "side": 1,
+      "message": "please use path relative to device/google/cuttlefish, \"host/commands/modem_simulator/device_config.h\" in this case",
+      "range": {
+        "startLine": 18,
+        "startChar": 9,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "5304a80038fd41e10bd3e2ed0580546893a41c44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
