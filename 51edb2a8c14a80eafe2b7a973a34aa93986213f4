@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "0a03a863_bedf2d7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-07-21T05:42:24Z",
+      "side": 1,
+      "message": "cuttlefish_config refactor looks fine to me",
+      "revId": "51edb2a8c14a80eafe2b7a973a34aa93986213f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "479db476_7413f557",
         "filename": "host/commands/modem_simulator/modem-lib-sources.cmake",
         "patchSetId": 8
