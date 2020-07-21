@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "479db476_7413f557",
+        "filename": "host/commands/modem_simulator/modem-lib-sources.cmake",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-07-21T05:41:58Z",
+      "side": 1,
+      "message": "Can the cmakefile be carried somewhere else, like in an emulator project, at least until we move this code? I would prefer not to give any impression that cmake is supported in a standalone way for device/google/cuttlefish code.",
+      "revId": "51edb2a8c14a80eafe2b7a973a34aa93986213f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
