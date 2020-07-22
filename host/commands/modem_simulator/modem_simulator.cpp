@@ -31,6 +31,12 @@ namespace cuttlefish {
 ModemSimulator::ModemSimulator(int32_t modem_id)
     : modem_id_(modem_id), thread_looper_(new ThreadLooper()) {}
 
+ModemSimulator::~ModemSimulator() {
+  // this will stop the looper so all the callbacks
+  // will be gone;
+  delete thread_looper_;
+}
+
 void ModemSimulator::LoadNvramConfig() {
   auto nvram_config = NvramConfig::Get();
   if (!nvram_config) {
