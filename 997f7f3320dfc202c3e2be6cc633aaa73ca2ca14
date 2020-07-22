@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97b9ef25_05d4ad1e",
+        "filename": "host/commands/modem_simulator/call_service.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-22T17:53:25Z",
+      "side": 1,
+      "message": "Could the object pointed to by \u0027this\u0027 be destroyed before the callback executes?\nIn other words, is the call service ever destroyed? and if it is, does it guarantee there are not pending callbacks?",
+      "range": {
+        "startLine": 218,
+        "startChar": 37,
+        "endLine": 218,
+        "endChar": 42
+      },
+      "revId": "997f7f3320dfc202c3e2be6cc633aaa73ca2ca14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
