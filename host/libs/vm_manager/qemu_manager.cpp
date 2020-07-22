@@ -124,9 +124,9 @@ std::vector<cuttlefish::Command> QemuManager::StartCommands() {
     return KillSubprocess(proc);
   };
 
-  bool is_arm = android::base::EndsWith(config_->qemu_binary(), "system-aarch64");
+  bool is_arm = android::base::EndsWith(config_->vm_config().qemu_binary(), "system-aarch64");
 
-  cuttlefish::Command qemu_cmd(config_->qemu_binary(), stop);
+  cuttlefish::Command qemu_cmd(config_->vm_config().qemu_binary(), stop);
   qemu_cmd.AddParameter("-name");
   qemu_cmd.AddParameter("guest=", instance.instance_name(), ",debug-threads=on");
 
@@ -135,13 +135,13 @@ std::vector<cuttlefish::Command> QemuManager::StartCommands() {
   qemu_cmd.AddParameter(machine, ",usb=off,dump-guest-core=off");
 
   qemu_cmd.AddParameter("-m");
-  qemu_cmd.AddParameter(config_->memory_mb());
+  qemu_cmd.AddParameter(config_->vm_config().memory_mb());
 
   qemu_cmd.AddParameter("-overcommit");
   qemu_cmd.AddParameter("mem-lock=off");
 
   qemu_cmd.AddParameter("-smp");
-  qemu_cmd.AddParameter(config_->cpus(), ",sockets=", config_->cpus(),
+  qemu_cmd.AddParameter(config_->vm_config().cpus(), ",sockets=", config_->vm_config().cpus(),
                         ",cores=1,threads=1");
 
   qemu_cmd.AddParameter("-uuid");

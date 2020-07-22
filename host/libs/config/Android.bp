@@ -22,6 +22,7 @@ cc_library_host_static {
         "generic_config.cpp",
         "kernel_args.cpp",
         "logging.cpp",
+        "vm_config.cpp",
     ],
     shared_libs: [
         "libcuttlefish_fs",

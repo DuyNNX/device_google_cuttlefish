@@ -72,14 +72,11 @@ const char* kInstances = "instances";
 const char* kAssemblyDir = "assembly_dir";
 const char* kSerialNumber = "serial_number";
 const char* kInstanceDir = "instance_dir";
-const char* kVmManager = "vm_manager";
 const char* const kGpuMode = "gpu_mode";
 const char* const kWaylandSocket = "wayland_socket";
 const char* const kXDisplay = "x_display";
 const char* kDeviceTitle = "device_title";
 
-const char* kCpus = "cpus";
-const char* kMemoryMb = "memory_mb";
 const char* kDpi = "dpi";
 const char* kXRes = "x_res";
 const char* kYRes = "y_res";
@@ -113,8 +110,6 @@ const char* kAdbIPAndPort = "adb_ip_and_port";
 const char* kSetupWizardMode = "setupwizard_mode";
 const char* kTpmDevice = "tpm_device";
 
-const char* kQemuBinary = "qemu_binary";
-const char* kCrosvmBinary = "crosvm_binary";
 const char* kTpmBinary = "tpm_binary";
 const char* kConsoleForwarderBinary = "console_forwarder_binary";
 const char* kKernelLogMonitorBinary = "kernel_log_monitor_binary";
@@ -208,6 +203,14 @@ const Json::Value* CuttlefishConfig::InstanceSpecific::Dictionary() const {
   return &(*config_->dictionary_)[kInstances][id_];
 }
 
+VmConfigBuilder CuttlefishConfig::vm_config() {
+  return VmConfigBuilder(generic_.get());
+}
+
+VmConfig CuttlefishConfig::vm_config() const {
+  return VmConfig(generic_.get());
+}
+
 std::string CuttlefishConfig::assembly_dir() const {
   return (*dictionary_)[kAssemblyDir].asString();
 }
@@ -225,13 +228,6 @@ void CuttlefishConfig::MutableInstanceSpecific::set_instance_dir(
 
 std::string CuttlefishConfig::InstanceSpecific::instance_internal_dir() const {
   return PerInstancePath(kInternalDirName);
-}
-
-std::string CuttlefishConfig::vm_manager() const {
-  return (*dictionary_)[kVmManager].asString();
-}
-void CuttlefishConfig::set_vm_manager(const std::string& name) {
-  (*dictionary_)[kVmManager] = name;
 }
 
 std::string CuttlefishConfig::gpu_mode() const {
@@ -262,16 +258,6 @@ std::string CuttlefishConfig::InstanceSpecific::serial_number() const {
 void CuttlefishConfig::MutableInstanceSpecific::set_serial_number(
     const std::string& serial_number) {
   (*Dictionary())[kSerialNumber] = serial_number;
-}
-
-int CuttlefishConfig::cpus() const { return (*dictionary_)[kCpus].asInt(); }
-void CuttlefishConfig::set_cpus(int cpus) { (*dictionary_)[kCpus] = cpus; }
-
-int CuttlefishConfig::memory_mb() const {
-  return (*dictionary_)[kMemoryMb].asInt();
-}
-void CuttlefishConfig::set_memory_mb(int memory_mb) {
-  (*dictionary_)[kMemoryMb] = memory_mb;
 }
 
 int CuttlefishConfig::dpi() const { return (*dictionary_)[kDpi].asInt(); }
@@ -562,22 +548,6 @@ std::string CuttlefishConfig::setupwizard_mode() const {
 
 void CuttlefishConfig::set_setupwizard_mode(const std::string& mode) {
   (*dictionary_)[kSetupWizardMode] = mode;
-}
-
-std::string CuttlefishConfig::qemu_binary() const {
-  return (*dictionary_)[kQemuBinary].asString();
-}
-
-void CuttlefishConfig::set_qemu_binary(const std::string& qemu_binary) {
-  (*dictionary_)[kQemuBinary] = qemu_binary;
-}
-
-std::string CuttlefishConfig::crosvm_binary() const {
-  return (*dictionary_)[kCrosvmBinary].asString();
-}
-
-void CuttlefishConfig::set_crosvm_binary(const std::string& crosvm_binary) {
-  (*dictionary_)[kCrosvmBinary] = crosvm_binary;
 }
 
 std::string CuttlefishConfig::tpm_binary() const {

@@ -343,16 +343,16 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
   if (!VmManager::IsValidName(FLAGS_vm_manager)) {
     LOG(FATAL) << "Invalid vm_manager: " << FLAGS_vm_manager;
   }
-  tmp_config_obj.set_vm_manager(FLAGS_vm_manager);
+  tmp_config_obj.vm_config().set_vm_manager(FLAGS_vm_manager);
   tmp_config_obj.set_gpu_mode(FLAGS_gpu_mode);
-  if (VmManager::ConfigureGpuMode(tmp_config_obj.vm_manager(),
+  if (VmManager::ConfigureGpuMode(tmp_config_obj.vm_config().vm_manager(),
                                   tmp_config_obj.gpu_mode()).empty()) {
     LOG(FATAL) << "Invalid gpu_mode=" << FLAGS_gpu_mode <<
                " does not work with vm_manager=" << FLAGS_vm_manager;
   }
 
-  tmp_config_obj.set_cpus(FLAGS_cpus);
-  tmp_config_obj.set_memory_mb(FLAGS_memory_mb);
+  tmp_config_obj.vm_config().set_cpus(FLAGS_cpus);
+  tmp_config_obj.vm_config().set_memory_mb(FLAGS_memory_mb);
 
   tmp_config_obj.set_dpi(FLAGS_dpi);
   tmp_config_obj.set_setupwizard_mode(FLAGS_setupwizard_mode);
@@ -447,8 +447,8 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
   tmp_config_obj.set_config_server_binary(
       cuttlefish::DefaultHostArtifactsPath("bin/config_server"));
 
-  tmp_config_obj.set_qemu_binary(FLAGS_qemu_binary);
-  tmp_config_obj.set_crosvm_binary(FLAGS_crosvm_binary);
+  tmp_config_obj.vm_config().set_qemu_binary(FLAGS_qemu_binary);
+  tmp_config_obj.vm_config().set_crosvm_binary(FLAGS_crosvm_binary);
   tmp_config_obj.set_tpm_binary(FLAGS_tpm_binary);
   tmp_config_obj.set_tpm_device(FLAGS_tpm_device);
   tmp_config_obj.set_console_forwarder_binary(
@@ -1255,7 +1255,8 @@ const cuttlefish::CuttlefishConfig* InitFilesystemAndCreateConfig(
                   << "but the disk files have become out of date. Wiping the "
                   << "old session files and starting a new session.";
       }
-      CreateQcowOverlay(config->crosvm_binary(), config->composite_disk_path(), overlay_path);
+      auto crosvm_path = config->vm_config().crosvm_binary();
+      CreateQcowOverlay(crosvm_path, config->composite_disk_path(), overlay_path);
       CreateBlankImage(instance.access_kregistry_path(), 2 /* mb */, "none");
       CreateBlankImage(instance.pstore_path(), 2 /* mb */, "none");
     }
