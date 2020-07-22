@@ -33,6 +33,7 @@ PRODUCT_PACKAGES += \
     PhoneService \
     Telecom \
     TeleService \
+    Stk \
     libcuttlefish-ril \
     libcuttlefish-ril-2 \
     libcuttlefish-rild
