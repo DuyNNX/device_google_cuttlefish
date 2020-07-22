@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "11bb419f_6ebac6d3",
+        "filename": "host/commands/modem_simulator/thread_looper.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-22T19:51:34Z",
+      "side": 1,
+      "message": "it\u0027d be a good idea to call Stop() here too, just in case",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 29
+      },
+      "revId": "c4af3a60511d2b8ba0a49fdc85c9e50920aac62c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bf5b1f6_9420d8e4",
+        "filename": "host/commands/modem_simulator/thread_looper.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-22T19:51:34Z",
+      "side": 1,
+      "message": "You may want to add \u0027if (stopped_) return;\u0027, required if you make a call from the destructor as I suggested above.",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 27
+      },
+      "revId": "c4af3a60511d2b8ba0a49fdc85c9e50920aac62c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
