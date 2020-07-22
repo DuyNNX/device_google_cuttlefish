@@ -94,8 +94,10 @@ BOARD_GPU_DRIVERS := virgl
 # Enable goldfish's encoder.
 # TODO(b/113617962) Remove this if we decide to use
 # device/generic/opengl-transport to generate the encoder
+ifneq ($(CUTTLEFISH_SKIP_OPENGL_BUILD),true)
 BUILD_EMULATOR_OPENGL_DRIVER := true
 BUILD_EMULATOR_OPENGL := true
+endif
 
 # Minimum size of the final bootable disk image: 10G
 # GCE will pad disk images out to 10G. Our disk images should be at least as
