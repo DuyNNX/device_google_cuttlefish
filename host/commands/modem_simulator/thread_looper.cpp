@@ -25,16 +25,6 @@ ThreadLooper::ThreadLooper()
 }
 
 ThreadLooper::~ThreadLooper() {
-  CHECK(looper_thread_.get_id() != std::this_thread::get_id())
-      << "Destructor called from looper thread";
-  {
-    std::lock_guard<std::mutex> autolock(lock_);
-    stopped_ = true;
-  }
-  cond_.notify_all();
-  if (looper_thread_.joinable()) {
-    looper_thread_.join();
-  }
 }
 
 bool ThreadLooper::Event::operator<=(const Event &other) const {
@@ -119,6 +109,19 @@ void ThreadLooper::ThreadLoop() {
       queue_.pop_front();
     }
     cb();
+  }
+}
+
+void ThreadLooper::Stop() {
+  CHECK(looper_thread_.get_id() != std::this_thread::get_id())
+      << "Destructor called from looper thread";
+  {
+    std::lock_guard<std::mutex> autolock(lock_);
+    stopped_ = true;
+  }
+  cond_.notify_all();
+  if (looper_thread_.joinable()) {
+    looper_thread_.join();
   }
 }
 
