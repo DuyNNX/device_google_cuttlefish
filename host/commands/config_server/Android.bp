@@ -23,10 +23,10 @@ cc_binary_host {
         "libcuttlefish_fs",
         "liblog",
         "libcuttlefish_utils",
-        "libcuttlefish_device_config",
     ],
     static_libs: [
         "libcuttlefish_host_config",
+        "libcuttlefish_device_config",
         "libgflags",
         "libjsoncpp",
     ],
