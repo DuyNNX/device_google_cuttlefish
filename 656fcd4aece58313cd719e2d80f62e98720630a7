@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "395b7ab4_f811c6e1",
+        "filename": "host/commands/modem_simulator/modem_simulator.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-22T18:42:39Z",
+      "side": 1,
+      "message": "This code executes before the destruction of modem_services_, which means all modem services now have an invalid pointer.\nPerhaps it\u0027d be better to stop the looper first, then destroy the modem services and finally destroy the looper. To make that explicit you could make thread_looper_ of type std::unique_ptr\u003cThreadLooper\u003e and implement this destructor like this:\n\nthread_looper_-\u003eStop();\nmodem_services_-\u003eclear();",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 24
+      },
+      "revId": "656fcd4aece58313cd719e2d80f62e98720630a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
