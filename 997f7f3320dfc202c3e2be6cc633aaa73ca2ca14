@@ -22,6 +22,30 @@
       "revId": "997f7f3320dfc202c3e2be6cc633aaa73ca2ca14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae3a9f0c_d3c68db5",
+        "filename": "host/commands/modem_simulator/call_service.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-07-22T18:20:31Z",
+      "side": 1,
+      "message": "good question;\nadded explicit delete(which waits for the looper to quit) in\nmodem_simulator.",
+      "parentUuid": "97b9ef25_05d4ad1e",
+      "range": {
+        "startLine": 218,
+        "startChar": 37,
+        "endLine": 218,
+        "endChar": 42
+      },
+      "revId": "997f7f3320dfc202c3e2be6cc633aaa73ca2ca14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
