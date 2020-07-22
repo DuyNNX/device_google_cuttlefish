@@ -23,6 +23,7 @@
 
 #include <common/libs/utils/subprocess.h>
 #include <host/libs/config/cuttlefish_config.h>
+#include "host/libs/vm_manager/vm_config.h"
 
 namespace cuttlefish {
 namespace vm_manager {
@@ -70,6 +71,7 @@ class VmManager {
 
   const cuttlefish::CuttlefishConfig* config_;
   VmManager(const cuttlefish::CuttlefishConfig* config);
+  VmConfig vm_config();
 
   bool frontend_enabled_;
   std::string kernel_cmdline_;

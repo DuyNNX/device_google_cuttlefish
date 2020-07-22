@@ -79,9 +79,6 @@ class CuttlefishConfig {
 
   std::string composite_disk_path() const;
 
-  std::string vm_manager() const;
-  void set_vm_manager(const std::string& name);
-
   std::string gpu_mode() const;
   void set_gpu_mode(const std::string& name);
 
@@ -93,12 +90,6 @@ class CuttlefishConfig {
 
   std::string x_display() const;
   void set_x_display(const std::string& address);
-
-  int cpus() const;
-  void set_cpus(int cpus);
-
-  int memory_mb() const;
-  void set_memory_mb(int memory_mb);
 
   int dpi() const;
   void set_dpi(int dpi);
@@ -169,12 +160,6 @@ class CuttlefishConfig {
 
   void set_setupwizard_mode(const std::string& title);
   std::string setupwizard_mode() const;
-
-  void set_qemu_binary(const std::string& qemu_binary);
-  std::string qemu_binary() const;
-
-  void set_crosvm_binary(const std::string& crosvm_binary);
-  std::string crosvm_binary() const;
 
   void set_tpm_binary(const std::string& tpm_binary);
   std::string tpm_binary() const;

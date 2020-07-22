@@ -24,6 +24,7 @@
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/vm_manager/vm_manager.h"
 
+using cuttlefish::vm_manager::VmConfig;
 using cuttlefish::vm_manager::VmManager;
 
 template<typename T>
@@ -48,14 +49,15 @@ static std::string mac_to_str(const std::array<unsigned char, 6>& mac) {
 }
 
 std::vector<std::string> KernelCommandLineFromConfig(const cuttlefish::CuttlefishConfig& config) {
+  VmConfig vm_config(&config);
   auto instance = config.ForDefaultInstance();
   std::vector<std::string> kernel_cmdline;
 
   AppendVector(&kernel_cmdline, config.vm_manager_kernel_cmdline());
   AppendVector(&kernel_cmdline, config.boot_image_kernel_cmdline());
   AppendVector(&kernel_cmdline,
-               VmManager::ConfigureGpuMode(config.vm_manager(), config.gpu_mode()));
-  AppendVector(&kernel_cmdline, VmManager::ConfigureBootDevices(config.vm_manager()));
+               VmManager::ConfigureGpuMode(vm_config.vm_manager(), config.gpu_mode()));
+  AppendVector(&kernel_cmdline, VmManager::ConfigureBootDevices(vm_config.vm_manager()));
 
   if (config.kgdb()) {
     kernel_cmdline.push_back("kgdboc_earlycon");

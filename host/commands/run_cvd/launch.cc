@@ -16,6 +16,7 @@
 using cuttlefish::MonitorEntry;
 using cuttlefish::RunnerExitCodes;
 using cuttlefish::vm_manager::QemuManager;
+using cuttlefish::vm_manager::VmConfig;
 
 namespace {
 
@@ -85,7 +86,7 @@ StreamerLaunchResult CreateStreamerServers(
   cuttlefish::SharedFD keyboard_server;
 
   auto instance = config.ForDefaultInstance();
-  if (config.vm_manager() == QemuManager::name()) {
+  if (VmConfig(&config).vm_manager() == QemuManager::name()) {
     cmd->AddParameter("-write_virtio_input");
 
     touch_server = cuttlefish::SharedFD::VsockServer(instance.touch_server_port(),

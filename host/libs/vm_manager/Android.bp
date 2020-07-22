@@ -18,6 +18,7 @@ cc_library_host_static {
     srcs: [
         "crosvm_manager.cpp",
         "qemu_manager.cpp",
+        "vm_config.cpp",
         "vm_manager.cpp",
     ],
     shared_libs: [

@@ -61,6 +61,7 @@
 
 using cuttlefish::ForCurrentInstance;
 using cuttlefish::RunnerExitCodes;
+using cuttlefish::vm_manager::VmConfig;
 using cuttlefish::vm_manager::VmManager;
 
 namespace {
@@ -299,8 +300,9 @@ bool PowerwashFiles() {
 
   auto overlay_path = instance.PerInstancePath("overlay.img");
   unlink(overlay_path.c_str());
+  auto vm_config = VmConfig(config);
   if (!CreateQcowOverlay(
-      config->crosvm_binary(), config->composite_disk_path(), overlay_path)) {
+      vm_config.crosvm_binary(), config->composite_disk_path(), overlay_path)) {
     LOG(ERROR) << "CreateQcowOverlay failed";
     return false;
   }
@@ -458,7 +460,8 @@ int main(int argc, char** argv) {
     return RunnerExitCodes::kTapDeviceInUse;
   }
 
-  auto vm_manager = VmManager::Get(config->vm_manager(), config);
+  auto vm_config = VmConfig(config);
+  auto vm_manager = VmManager::Get(vm_config.vm_manager(), config);
 
   // Check host configuration
   std::vector<std::string> config_commands;

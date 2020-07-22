@@ -32,6 +32,10 @@ namespace vm_manager {
 VmManager::VmManager(const cuttlefish::CuttlefishConfig* config)
     : config_(config) {}
 
+VmConfig VmManager::vm_config() {
+  return VmConfig(config_);
+}
+
 namespace{
 template <typename T>
 VmManager* GetManagerSingleton(const cuttlefish::CuttlefishConfig* config) {

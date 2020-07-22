@@ -42,6 +42,8 @@ using cuttlefish::RandomSerialNumber;
 using cuttlefish::AssemblerExitCodes;
 using cuttlefish::vm_manager::CrosvmManager;
 using cuttlefish::vm_manager::QemuManager;
+using cuttlefish::vm_manager::VmConfig;
+using cuttlefish::vm_manager::VmConfigBuilder;
 using cuttlefish::vm_manager::VmManager;
 
 DEFINE_string(cache_image, "", "Location of the cache partition image.");
@@ -336,6 +338,8 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
   CHECK(NumStreamers() <= 1);
 
   cuttlefish::CuttlefishConfig tmp_config_obj;
+  VmConfigBuilder vm_config(&tmp_config_obj);
+
   tmp_config_obj.set_assembly_dir(FLAGS_assembly_dir);
   if (!VmManager::IsValidName(FLAGS_vm_manager)) {
     LOG(FATAL) << "Invalid vm_manager: " << FLAGS_vm_manager;
@@ -343,16 +347,16 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
   if (!VmManager::IsValidName(FLAGS_vm_manager)) {
     LOG(FATAL) << "Invalid vm_manager: " << FLAGS_vm_manager;
   }
-  tmp_config_obj.set_vm_manager(FLAGS_vm_manager);
+  vm_config.set_vm_manager(FLAGS_vm_manager);
   tmp_config_obj.set_gpu_mode(FLAGS_gpu_mode);
-  if (VmManager::ConfigureGpuMode(tmp_config_obj.vm_manager(),
+  if (VmManager::ConfigureGpuMode(vm_config.vm_manager(),
                                   tmp_config_obj.gpu_mode()).empty()) {
     LOG(FATAL) << "Invalid gpu_mode=" << FLAGS_gpu_mode <<
                " does not work with vm_manager=" << FLAGS_vm_manager;
   }
 
-  tmp_config_obj.set_cpus(FLAGS_cpus);
-  tmp_config_obj.set_memory_mb(FLAGS_memory_mb);
+  vm_config.set_cpus(FLAGS_cpus);
+  vm_config.set_memory_mb(FLAGS_memory_mb);
 
   tmp_config_obj.set_dpi(FLAGS_dpi);
   tmp_config_obj.set_setupwizard_mode(FLAGS_setupwizard_mode);
@@ -447,8 +451,8 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
   tmp_config_obj.set_config_server_binary(
       cuttlefish::DefaultHostArtifactsPath("bin/config_server"));
 
-  tmp_config_obj.set_qemu_binary(FLAGS_qemu_binary);
-  tmp_config_obj.set_crosvm_binary(FLAGS_crosvm_binary);
+  vm_config.set_qemu_binary(FLAGS_qemu_binary);
+  vm_config.set_crosvm_binary(FLAGS_crosvm_binary);
   tmp_config_obj.set_tpm_binary(FLAGS_tpm_binary);
   tmp_config_obj.set_tpm_device(FLAGS_tpm_device);
   tmp_config_obj.set_console_forwarder_binary(
@@ -1255,7 +1259,8 @@ const cuttlefish::CuttlefishConfig* InitFilesystemAndCreateConfig(
                   << "but the disk files have become out of date. Wiping the "
                   << "old session files and starting a new session.";
       }
-      CreateQcowOverlay(config->crosvm_binary(), config->composite_disk_path(), overlay_path);
+      auto vm_config = VmConfig(config);
+      CreateQcowOverlay(vm_config.crosvm_binary(), config->composite_disk_path(), overlay_path);
       CreateBlankImage(instance.access_kregistry_path(), 2 /* mb */, "none");
       CreateBlankImage(instance.pstore_path(), 2 /* mb */, "none");
     }
