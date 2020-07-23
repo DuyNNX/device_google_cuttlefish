@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97f06053_0bf839d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1046106
+      },
+      "writtenOn": "2020-07-23T06:45:22Z",
+      "side": 1,
+      "message": "Paul, will this implementation be useful for your tests?",
+      "revId": "f23a59dd86d311042cfb785742b1686781c0b11e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
