@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8131f374_27d6da47",
+        "filename": "host/libs/allocd/utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-23T23:44:39Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be a fatal error?\nif the map doesn\u0027t have a valid RequestType object it means someone forgot to include it there, so it\u0027s probably best to fail fast.",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 111,
+        "endChar": 21
+      },
+      "revId": "4c70944d9a8ce81d93bda9da42469367514ec9da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e96558a_84165d47",
+        "filename": "host/libs/allocd/utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-23T23:44:39Z",
+      "side": 1,
+      "message": "Is there a better location for this? Somewhere under /var/run maybe?",
+      "range": {
+        "startLine": 31,
+        "startChar": 38,
+        "endLine": 31,
+        "endChar": 41
+      },
+      "revId": "4c70944d9a8ce81d93bda9da42469367514ec9da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
