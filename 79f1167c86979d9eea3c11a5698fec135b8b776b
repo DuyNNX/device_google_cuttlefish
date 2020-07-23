@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6b7f0893_e122ed2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2020-07-23T19:21:11Z",
+      "side": 1,
+      "message": "The flow is usually AOSP first, then cherry-pick to internal",
+      "parentUuid": "6af9b706_d3148893",
+      "revId": "79f1167c86979d9eea3c11a5698fec135b8b776b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eef6ce06_06e72165",
         "filename": "shared/device.mk",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2020-07-23T19:15:36Z",
       "side": 1,
       "message": "Why not `?\u003d` ?",
+      "range": {
+        "startLine": 282,
+        "startChar": 27,
+        "endLine": 282,
+        "endChar": 29
+      },
+      "revId": "79f1167c86979d9eea3c11a5698fec135b8b776b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f32f617a_42210853",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2020-07-23T19:21:11Z",
+      "side": 1,
+      "message": "Consistency with other portions of this file which use the ifeq pattern instead of ?\u003d\n\nI agree with you that ?\u003d is an improvement, but I\u0027d rather be consistent for now (and we can always land a separate CL to clean up all instances to the shorter pattern)",
+      "parentUuid": "eef6ce06_06e72165",
       "range": {
         "startLine": 282,
         "startChar": 27,
