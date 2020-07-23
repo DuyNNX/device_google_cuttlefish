@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0edf3c07_2d08b764",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-07-23T20:20:19Z",
+      "side": 1,
+      "message": "This may conflict with the stuff Bo is doing, adding him to check.",
+      "revId": "6e21864beae76da494118a4d08ff2fa16c46bc7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
