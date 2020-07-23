@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e57f0de_fdbb543f",
+        "filename": "host/libs/allocd/request.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-23T23:18:12Z",
+      "side": 1,
+      "message": "please move the definition of these constants to a source file.",
+      "range": {
+        "startLine": 43,
+        "startChar": 59,
+        "endLine": 49,
+        "endChar": 38
+      },
+      "revId": "56b4b28188650048ed3ad53868ace3339998303e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
