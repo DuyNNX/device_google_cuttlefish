@@ -304,6 +304,10 @@ std::vector<cuttlefish::Command> CrosvmManager::StartCommands() {
   crosvm_cmd.AddParameter("--serial=hardware=virtio-console,num=3,type=file,path=",
                           instance.logcat_pipe_name());
 
+  // Set up directory shared with virtio-fs
+  crosvm_cmd.AddParameter("--shared-dir=", instance.PerInstancePath("shared"),
+                          ":shared:type=fs");
+
   // This needs to be the last parameter
   if (config_->use_bootloader()) {
     crosvm_cmd.AddParameter("--bios=", config_->bootloader());
