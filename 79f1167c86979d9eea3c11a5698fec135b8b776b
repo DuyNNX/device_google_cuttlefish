@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6af9b706_d3148893",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569496
+      },
+      "writtenOn": "2020-07-23T19:15:36Z",
+      "side": 1,
+      "message": "Should we land it in AOSP or land it in internal (master maybe?) and then cherry-pick it here?",
+      "revId": "79f1167c86979d9eea3c11a5698fec135b8b776b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eef6ce06_06e72165",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1569496
+      },
+      "writtenOn": "2020-07-23T19:15:36Z",
+      "side": 1,
+      "message": "Why not `?\u003d` ?",
+      "range": {
+        "startLine": 282,
+        "startChar": 27,
+        "endLine": 282,
+        "endChar": 29
+      },
+      "revId": "79f1167c86979d9eea3c11a5698fec135b8b776b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
