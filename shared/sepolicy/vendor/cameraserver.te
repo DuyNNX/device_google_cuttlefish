@@ -1,4 +1,9 @@
 # Read GCE initial metadata file
 allow cameraserver initial_metadata_file:file r_file_perms;
 
+# external webcam support
+allow cameraserver device:dir r_dir_perms;
+allow cameraserver video_device:dir r_dir_perms;
+allow cameraserver video_device:chr_file rw_file_perms;
+
 gpu_access(cameraserver)
