@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9db1117_d6c885da",
+        "filename": "host/libs/allocd/alloc_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-07-24T08:21:41Z",
+      "side": 1,
+      "message": "delete?",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 0
+      },
+      "revId": "862d6faa1ee1f1ef66c013628f480741b2fdec3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4509bb1b_93883ce6",
+        "filename": "host/libs/allocd/alloc_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-07-24T08:21:41Z",
+      "side": 1,
+      "message": "Debug artifact?",
+      "revId": "862d6faa1ee1f1ef66c013628f480741b2fdec3f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
