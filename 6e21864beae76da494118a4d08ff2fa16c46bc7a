@@ -33,6 +33,23 @@
       "revId": "6e21864beae76da494118a4d08ff2fa16c46bc7a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "afa41ce0_fb40de96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141163
+      },
+      "writtenOn": "2020-07-24T01:30:07Z",
+      "side": 1,
+      "message": "The presubmit failure is on Camera which is not related to this change",
+      "revId": "6e21864beae76da494118a4d08ff2fa16c46bc7a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
