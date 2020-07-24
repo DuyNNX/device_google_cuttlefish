@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "685d0f7b_48dd33e3",
+        "filename": "host/libs/allocd/request.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-07-24T08:21:00Z",
+      "side": 1,
+      "message": "I think there was supposed to be a comment here? Is this from the auto-formatter?",
+      "revId": "56b4b28188650048ed3ad53868ace3339998303e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8e57f0de_fdbb543f",
         "filename": "host/libs/allocd/request.h",
         "patchSetId": 1
