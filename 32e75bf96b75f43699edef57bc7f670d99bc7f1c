@@ -1,0 +1,58 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004007678",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1372242?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "bfdc93a8_7c3edf9e",
+        "filename": "host/commands/secure_env/tpm_key_blob_maker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-24T02:24:26Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary\u0027 or \u0027secondary\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 208,
+        "startChar": 14,
+        "endLine": 208,
+        "endChar": 20
+      },
+      "revId": "32e75bf96b75f43699edef57bc7f670d99bc7f1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004007678",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1372242?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "58fd0561_d07b2d12",
+        "filename": "host/commands/secure_env/tpm_key_blob_maker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-24T02:24:26Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary\u0027 or \u0027secondary\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 224,
+        "startChar": 28,
+        "endLine": 224,
+        "endChar": 34
+      },
+      "revId": "32e75bf96b75f43699edef57bc7f670d99bc7f1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
