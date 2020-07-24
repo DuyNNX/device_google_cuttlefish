@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10d4c458_e7bf0fed",
+        "filename": "common/libs/fs/shared_fd.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-07-24T08:21:17Z",
+      "side": 1,
+      "message": "If there are conditions that can cause the socket to close in between writes (which is implied by the location of this chunk of code), then there\u0027s a race here. Further the check itself is redundant, because the send will fail in this case and return the same result. The reason that\u0027s important is because in most cases the socket will be open, so let\u0027s remove extra system calls where we can (especially in common/libs).",
+      "range": {
+        "startLine": 431,
+        "startChar": 0,
+        "endLine": 433,
+        "endChar": 5
+      },
+      "revId": "4160ee32ae2a2859396454ff8e356260b48b2c5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3950b6c_045bdf90",
+        "filename": "common/libs/fs/shared_fd.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-07-24T08:21:17Z",
+      "side": 1,
+      "message": "\"a\" I assume?",
+      "range": {
+        "startLine": 145,
+        "startChar": 13,
+        "endLine": 145,
+        "endChar": 14
+      },
+      "revId": "4160ee32ae2a2859396454ff8e356260b48b2c5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdd1b114_6c8e85b7",
+        "filename": "common/libs/fs/shared_fd.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-07-24T08:21:17Z",
+      "side": 1,
+      "message": "Is this the formatter?",
+      "revId": "4160ee32ae2a2859396454ff8e356260b48b2c5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f91b1583_ba464cc8",
+        "filename": "host/libs/allocd/utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-07-24T08:21:17Z",
+      "side": 1,
+      "message": "Not sure a warning is needed for now (or ever). Just as you say version branching can be handled here in future.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 69
+      },
+      "revId": "4160ee32ae2a2859396454ff8e356260b48b2c5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
