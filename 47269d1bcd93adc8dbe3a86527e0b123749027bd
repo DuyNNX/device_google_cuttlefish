@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "48d86fb2_09bdad20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-07-24T08:21:54Z",
+      "side": 1,
+      "message": "There\u0027s some commented out code here that needs to be deleted.  Not sure if that\u0027s handled in future CLs or not.",
+      "revId": "47269d1bcd93adc8dbe3a86527e0b123749027bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
