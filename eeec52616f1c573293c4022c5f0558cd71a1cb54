@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91009a26_b1d8dc09",
+        "filename": "host/commands/stop_cvd/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-07-24T08:23:42Z",
+      "side": 1,
+      "message": "Is this necessary?",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 257,
+        "endChar": 0
+      },
+      "revId": "eeec52616f1c573293c4022c5f0558cd71a1cb54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
