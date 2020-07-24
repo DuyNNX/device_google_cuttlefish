@@ -16,6 +16,23 @@
       "revId": "f23a59dd86d311042cfb785742b1686781c0b11e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0d5a415b_71c567c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-07-24T14:28:39Z",
+      "side": 1,
+      "message": "Feature needs to be disabled if gpu mode is changed (bug in crosvm).",
+      "revId": "f23a59dd86d311042cfb785742b1686781c0b11e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
