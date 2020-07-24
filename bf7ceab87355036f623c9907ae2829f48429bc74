@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9495b8be_728a8838",
+        "filename": "host/libs/allocd/resource_manager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-07-24T08:22:52Z",
+      "side": 1,
+      "message": "I don\u0027t see where you\u0027re currently tracking this.  It looks like it\u0027s part of the destroy request, but I don\u0027t see it specified in the allocd client.",
+      "range": {
+        "startLine": 424,
+        "startChar": 0,
+        "endLine": 425,
+        "endChar": 26
+      },
+      "revId": "bf7ceab87355036f623c9907ae2829f48429bc74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
