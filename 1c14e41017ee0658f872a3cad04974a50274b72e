@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb5d31cb_948f3a08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-07-24T08:22:12Z",
+      "side": 1,
+      "message": "Can the test client be placed into a test directory?",
+      "revId": "1c14e41017ee0658f872a3cad04974a50274b72e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "89ccd522_2b5cb010",
+        "filename": "host/libs/allocd/client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-07-24T08:22:12Z",
+      "side": 1,
+      "message": "Why the shortened name?",
+      "range": {
+        "startLine": 30,
+        "startChar": 48,
+        "endLine": 30,
+        "endChar": 62
+      },
+      "revId": "1c14e41017ee0658f872a3cad04974a50274b72e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fb2b33a_dcdd39fc",
+        "filename": "host/libs/allocd/client.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-07-24T08:22:12Z",
+      "side": 1,
+      "message": "destroyed",
+      "range": {
+        "startLine": 35,
+        "startChar": 54,
+        "endLine": 35,
+        "endChar": 63
+      },
+      "revId": "1c14e41017ee0658f872a3cad04974a50274b72e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
