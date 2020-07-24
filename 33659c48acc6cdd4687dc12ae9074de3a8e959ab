@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7e09c5e1_b58bdeb0",
+        "filename": "host/libs/allocd/resource_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1727050
+      },
+      "writtenOn": "2020-07-24T23:17:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3dd0b76a_1829cf0e",
+      "range": {
+        "startLine": 113,
+        "startChar": 23,
+        "endLine": 113,
+        "endChar": 42
+      },
+      "revId": "33659c48acc6cdd4687dc12ae9074de3a8e959ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6d69a033_b297f872",
         "filename": "host/libs/allocd/resource_manager.cpp",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7c1db35e_d2e27f58",
+        "filename": "host/libs/allocd/resource_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1727050
+      },
+      "writtenOn": "2020-07-24T23:17:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6d69a033_b297f872",
+      "range": {
+        "startLine": 117,
+        "startChar": 23,
+        "endLine": 117,
+        "endChar": 35
+      },
+      "revId": "33659c48acc6cdd4687dc12ae9074de3a8e959ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8e4c0cea_fb48adeb",
         "filename": "host/libs/allocd/resource_manager.cpp",
         "patchSetId": 1
@@ -59,6 +107,24 @@
       "writtenOn": "2020-07-24T08:21:54Z",
       "side": 1,
       "message": "So this is returning success right now?",
+      "revId": "33659c48acc6cdd4687dc12ae9074de3a8e959ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca6f3f31_a15f6e78",
+        "filename": "host/libs/allocd/resource_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1727050
+      },
+      "writtenOn": "2020-07-24T23:17:23Z",
+      "side": 1,
+      "message": "We check for general failure, but are not checking and reporting the erno condition. This would only return success when the provided uid in the message matches the ucred.uid. so if they can reliably force getsockopt to fail, then they could forge their credentials to match the default value of uid. so we should probably exit here unconditionally. \n\nI will amend this to report failure here and fail fast.",
+      "parentUuid": "8e4c0cea_fb48adeb",
       "revId": "33659c48acc6cdd4687dc12ae9074de3a8e959ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
