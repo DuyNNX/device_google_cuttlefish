@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a75662f9_593970ef",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1365,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-07-24T08:23:27Z",
+      "side": 1,
+      "message": "This isn\u0027t very extensible as written (e.g. if mobile bridge is added). What do you think about iterating through the resp_list?",
+      "range": {
+        "startLine": 1358,
+        "startChar": 0,
+        "endLine": 1365,
+        "endChar": 3
+      },
+      "revId": "3402a809ccb83ca55f7137b8b2c83fd90e085820",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
