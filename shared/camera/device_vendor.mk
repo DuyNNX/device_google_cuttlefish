@@ -45,7 +45,12 @@ PRODUCT_PACKAGES += com.google.emulated.camera.provider.hal
 PRODUCT_PACKAGES += com.google.emulated.camera.provider.hal.fastscenecycle
 endif
 PRODUCT_PACKAGES += \
+    android.hardware.camera.provider@2.7-impl-google \
     android.hardware.camera.provider@2.7-service-google \
-    libgooglecamerahwl_impl \
-    android.hardware.camera.provider@2.7-impl-google
+    libgooglecamerahwl_impl
 endif
+
+PRODUCT_COPY_FILES += \
+    device/google/cuttlefish/shared/config/external_camera_config.xml:$(TARGET_COPY_OUT_VENDOR)/etc/external_camera_config.xml \
+PRODUCT_PACKAGES += \
+    android.hardware.camera.provider@2.7-external-service
