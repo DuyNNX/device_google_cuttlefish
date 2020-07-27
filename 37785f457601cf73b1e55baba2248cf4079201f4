@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "114d8b66_a1c4ec14",
+        "filename": "guest/hals/ril/reference-libril/ril_service.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 8103,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-07-27T16:25:14Z",
+      "side": 1,
+      "message": "most of the other changes are straight forward re-applying\noriginal cl, except here, PTAL",
+      "range": {
+        "startLine": 8075,
+        "startChar": 0,
+        "endLine": 8103,
+        "endChar": 5
+      },
+      "revId": "37785f457601cf73b1e55baba2248cf4079201f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
