@@ -1,0 +1,9 @@
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Lint+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Code-Review+2: Alistair Delva <adelva@google.com>
+DrNo-Review+1: Alistair Delva <adelva@google.com>
+Submitted-by: Jason Macnak <natsu@google.com>
+Submitted-at: Mon, 27 Jul 2020 23:21:43 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/google/cuttlefish/+/1373558
+Project: device/google/cuttlefish
+Branch: refs/heads/android10-gsi
