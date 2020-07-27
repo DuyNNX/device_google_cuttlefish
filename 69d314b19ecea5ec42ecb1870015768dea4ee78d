@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed90329e_8850568a",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-27T23:26:48Z",
+      "side": 1,
+      "message": "Can this use kSharedDirName from cuttlefish_config.h?",
+      "range": {
+        "startLine": 310,
+        "startChar": 70,
+        "endLine": 310,
+        "endChar": 79
+      },
+      "revId": "69d314b19ecea5ec42ecb1870015768dea4ee78d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
