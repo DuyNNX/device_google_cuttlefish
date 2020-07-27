@@ -1,0 +1,227 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004052036",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1373562?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b558c25c_759e5a21",
+        "filename": "guest/hals/confirmationui/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-27T22:27:06Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary\u0027 or \u0027secondary\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 52,
+        "startChar": 29,
+        "endLine": 52,
+        "endChar": 35
+      },
+      "revId": "9299da26e69142cc2148a8cf5e792fc6e82c7c27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004052036",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1373562?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "4a1ac49d_5ebfab39",
+        "filename": "guest/hals/confirmationui/TrustyConfirmationUI.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-27T22:27:06Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary\u0027 or \u0027secondary\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 22,
+        "startChar": 30,
+        "endLine": 22,
+        "endChar": 36
+      },
+      "revId": "9299da26e69142cc2148a8cf5e792fc6e82c7c27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004052036",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1373562?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "06c62474_08100f59",
+        "filename": "guest/hals/confirmationui/TrustyConfirmationUI.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-27T22:27:06Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary\u0027 or \u0027secondary\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 67,
+        "startChar": 30,
+        "endLine": 67,
+        "endChar": 36
+      },
+      "revId": "9299da26e69142cc2148a8cf5e792fc6e82c7c27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004052035",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1373562?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "72bb81b8_73c4e226",
+          "description": "Change to \"guest/hals/confirmationui/TrustyConfirmationUI.cpp\"",
+          "replacements": [
+            {
+              "path": "guest/hals/confirmationui/TrustyConfirmationUI.cpp",
+              "range": {
+                "startLine": 161,
+                "startChar": 16,
+                "endLine": 161,
+                "endChar": 23
+              },
+              "replacement": "divided"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "c513b9bf_7a8149df",
+        "filename": "guest/hals/confirmationui/TrustyConfirmationUI.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-27T22:27:06Z",
+      "side": 1,
+      "message": "Common typo found: \"devided\" -- should it be \"divided\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 161,
+        "startChar": 16,
+        "endLine": 161,
+        "endChar": 23
+      },
+      "revId": "9299da26e69142cc2148a8cf5e792fc6e82c7c27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004052035",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1373562?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "189394fd_073a841a",
+          "description": "Change to \"guest/hals/confirmationui/TrustyConfirmationUI.cpp\"",
+          "replacements": [
+            {
+              "path": "guest/hals/confirmationui/TrustyConfirmationUI.cpp",
+              "range": {
+                "startLine": 174,
+                "startChar": 65,
+                "endLine": 174,
+                "endChar": 76
+              },
+              "replacement": "successfully"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "e5c92ec3_87f5ada8",
+        "filename": "guest/hals/confirmationui/TrustyConfirmationUI.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-27T22:27:06Z",
+      "side": 1,
+      "message": "Common typo found: \"sucessfully\" -- should it be \"successfully\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line.",
+      "range": {
+        "startLine": 174,
+        "startChar": 65,
+        "endLine": 174,
+        "endChar": 76
+      },
+      "revId": "9299da26e69142cc2148a8cf5e792fc6e82c7c27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004052036",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1373562?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b86c365f_5f2e83d2",
+        "filename": "guest/hals/confirmationui/TrustyConfirmationUI.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-27T22:27:06Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary\u0027 or \u0027secondary\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 21,
+        "startChar": 30,
+        "endLine": 21,
+        "endChar": 36
+      },
+      "revId": "9299da26e69142cc2148a8cf5e792fc6e82c7c27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004052036",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1373562?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "01d416eb_5fc9c7ba",
+        "filename": "guest/hals/confirmationui/TrustyConfirmationUI.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-27T22:27:06Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary\u0027 or \u0027secondary\u0027; see https://developers.google.com/style/inclusive-documentation for more details.",
+      "range": {
+        "startLine": 60,
+        "startChar": 38,
+        "endLine": 60,
+        "endChar": 44
+      },
+      "revId": "9299da26e69142cc2148a8cf5e792fc6e82c7c27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
