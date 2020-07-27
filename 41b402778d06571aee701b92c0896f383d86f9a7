@@ -16,6 +16,52 @@
       "revId": "41b402778d06571aee701b92c0896f383d86f9a7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7501b15a_05f77b14",
+        "filename": "guest/hals/ril/reference-libril/ril_service.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3238,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-27T19:57:05Z",
+      "side": 1,
+      "message": "delete this",
+      "range": {
+        "startLine": 3236,
+        "startChar": 0,
+        "endLine": 3238,
+        "endChar": 20
+      },
+      "revId": "41b402778d06571aee701b92c0896f383d86f9a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78a7d608_0eb7fb4c",
+        "filename": "guest/hals/ril/reference-libril/ril_service.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 10574,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-07-27T19:57:05Z",
+      "side": 1,
+      "message": "nit: the format doesn\u0027t look right here. did you run clang-format?\nif clang-format has never been run in this file it can hurt more than it helps at this point, but some editors will let you run it just for the selected text.",
+      "range": {
+        "startLine": 10572,
+        "startChar": 44,
+        "endLine": 10574,
+        "endChar": 52
+      },
+      "revId": "41b402778d06571aee701b92c0896f383d86f9a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
