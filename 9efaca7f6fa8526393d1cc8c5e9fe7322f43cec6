@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51e9c86b_0553956c",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-28T23:03:26Z",
+      "side": 1,
+      "message": "My understanding of the decision on the 2020-07-13 meeting was that using the allocator daemon functionality would be enabled by a flag. Here it looks like the allocator daemon is used unconditionally, and assemble_cvd will fail if the allocator daemon is not running.",
+      "range": {
+        "startLine": 553,
+        "startChar": 4,
+        "endLine": 557,
+        "endChar": 5
+      },
+      "revId": "9efaca7f6fa8526393d1cc8c5e9fe7322f43cec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
