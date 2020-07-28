@@ -16,6 +16,23 @@
       "revId": "57fa5be27fb2d3cfb66517546e2dcb6768a9bf2b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6f4e96e6_6b4d47b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-28T21:37:44Z",
+      "side": 1,
+      "message": "Still failing only on a physical device test boot...",
+      "revId": "57fa5be27fb2d3cfb66517546e2dcb6768a9bf2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
