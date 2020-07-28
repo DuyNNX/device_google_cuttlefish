@@ -1,0 +1,139 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004075069",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1375183?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "814024d3_83cb4703",
+        "filename": "host/libs/config/cuttlefish_config_instance.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-28T21:38:58Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary/secondary\u0027 or \u0027manager/worker\u0027; see https://source.android.com/setup/contribute/respectful-code for more details.",
+      "range": {
+        "startLine": 56,
+        "startChar": 16,
+        "endLine": 56,
+        "endChar": 22
+      },
+      "revId": "286134d85054da78df8286e57e35afcae71026c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004075069",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1375183?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3010e1c7_46c732fd",
+        "filename": "host/libs/config/cuttlefish_config_instance.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-28T21:38:58Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary/secondary\u0027 or \u0027manager/worker\u0027; see https://source.android.com/setup/contribute/respectful-code for more details.",
+      "range": {
+        "startLine": 266,
+        "startChar": 43,
+        "endLine": 266,
+        "endChar": 49
+      },
+      "revId": "286134d85054da78df8286e57e35afcae71026c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004075069",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1375183?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2d918db8_fbc76157",
+        "filename": "host/libs/config/cuttlefish_config_instance.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-28T21:38:58Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary/secondary\u0027 or \u0027manager/worker\u0027; see https://source.android.com/setup/contribute/respectful-code for more details.",
+      "range": {
+        "startLine": 267,
+        "startChar": 29,
+        "endLine": 267,
+        "endChar": 35
+      },
+      "revId": "286134d85054da78df8286e57e35afcae71026c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004075069",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1375183?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "50bb293c_8f07f05b",
+        "filename": "host/libs/config/cuttlefish_config_instance.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-28T21:38:58Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary/secondary\u0027 or \u0027manager/worker\u0027; see https://source.android.com/setup/contribute/respectful-code for more details.",
+      "range": {
+        "startLine": 270,
+        "startChar": 55,
+        "endLine": 270,
+        "endChar": 61
+      },
+      "revId": "286134d85054da78df8286e57e35afcae71026c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004075069",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1375183?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1a70226f_d053422b",
+        "filename": "host/libs/config/cuttlefish_config_instance.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-28T21:38:58Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary/secondary\u0027 or \u0027manager/worker\u0027; see https://source.android.com/setup/contribute/respectful-code for more details.",
+      "range": {
+        "startLine": 271,
+        "startChar": 22,
+        "endLine": 271,
+        "endChar": 28
+      },
+      "revId": "286134d85054da78df8286e57e35afcae71026c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
