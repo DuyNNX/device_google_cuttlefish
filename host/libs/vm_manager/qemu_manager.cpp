@@ -38,6 +38,7 @@
 #include "common/libs/utils/subprocess.h"
 #include "common/libs/utils/users.h"
 #include "host/libs/config/cuttlefish_config.h"
+#include "host/libs/config/files.h"
 
 namespace cuttlefish {
 namespace vm_manager {
@@ -126,16 +127,16 @@ std::vector<cuttlefish::Command> QemuManager::StartCommands() {
 
   bool is_arm = android::base::EndsWith(config_->qemu_binary(), "system-aarch64");
 
-  auto access_kregistry_size_bytes = cuttlefish::FileSize(instance.access_kregistry_path());
+  auto access_kregistry_size_bytes = FileSize(access_kregistry_path(instance));
   if (access_kregistry_size_bytes & (1024 * 1024 - 1)) {
-      LOG(FATAL) << instance.access_kregistry_path() <<  " file size ("
+      LOG(FATAL) << access_kregistry_path(instance) <<  " file size ("
                  << access_kregistry_size_bytes << ") not a multiple of 1MB";
       return {};
   }
 
-  auto pstore_size_bytes = cuttlefish::FileSize(instance.pstore_path());
+  auto pstore_size_bytes = FileSize(pstore_path(instance));
   if (pstore_size_bytes & (1024 * 1024 - 1)) {
-      LOG(FATAL) << instance.pstore_path() <<  " file size ("
+      LOG(FATAL) << pstore_path(instance) <<  " file size ("
                  << pstore_size_bytes << ") not a multiple of 1MB";
       return {};
   }
@@ -197,11 +198,11 @@ std::vector<cuttlefish::Command> QemuManager::StartCommands() {
   if (config_->kgdb() || config_->use_bootloader()) {
     qemu_cmd.AddParameter("-chardev");
     qemu_cmd.AddParameter("socket,id=earlycon,path=",
-                          instance.console_path(), ",server,nowait");
+                          console_path(instance), ",server,nowait");
   } else {
     qemu_cmd.AddParameter("-chardev");
     qemu_cmd.AddParameter("file,id=earlycon,path=",
-                          instance.kernel_log_pipe_name(), ",append=on");
+                          kernel_log_pipe_name(instance), ",append=on");
   }
 
   // On ARM, -serial will imply an AMBA pl011 serial port. On x86, -serial
@@ -215,7 +216,7 @@ std::vector<cuttlefish::Command> QemuManager::StartCommands() {
   // loaded. Give it the first nr, so it gets /dev/hvc0.
   qemu_cmd.AddParameter("-chardev");
   qemu_cmd.AddParameter("file,id=hvc0,path=",
-                        instance.kernel_log_pipe_name(), ",append=on");
+                        kernel_log_pipe_name(instance), ",append=on");
 
   qemu_cmd.AddParameter("-device");
   qemu_cmd.AddParameter("virtio-serial-pci-non-transitional,max_ports=1,id=virtio-serial0");
@@ -235,7 +236,7 @@ std::vector<cuttlefish::Command> QemuManager::StartCommands() {
     qemu_cmd.AddParameter("null,id=hvc1");
   } else {
     qemu_cmd.AddParameter("-chardev");
-    qemu_cmd.AddParameter("socket,id=hvc1,path=", instance.console_path(),
+    qemu_cmd.AddParameter("socket,id=hvc1,path=", console_path(instance),
                           ",server,nowait");
   }
 
@@ -250,7 +251,7 @@ std::vector<cuttlefish::Command> QemuManager::StartCommands() {
 
   qemu_cmd.AddParameter("-chardev");
   qemu_cmd.AddParameter("file,id=hvc2,path=",
-                        instance.logcat_pipe_name(), ",append=on");
+                        logcat_pipe_name(instance), ",append=on");
 
   qemu_cmd.AddParameter("-device");
   qemu_cmd.AddParameter("virtio-serial-pci-non-transitional,max_ports=1,id=virtio-serial2");
@@ -276,7 +277,7 @@ std::vector<cuttlefish::Command> QemuManager::StartCommands() {
     // located at this address. This is currently x86 only.
     qemu_cmd.AddParameter("-object");
     qemu_cmd.AddParameter("memory-backend-file,id=objpmem0,share,mem-path=",
-                          instance.pstore_path(), ",size=", pstore_size_bytes);
+                          pstore_path(instance), ",size=", pstore_size_bytes);
 
     qemu_cmd.AddParameter("-device");
     qemu_cmd.AddParameter("nvdimm,memdev=objpmem0,id=ramoops");
@@ -284,7 +285,7 @@ std::vector<cuttlefish::Command> QemuManager::StartCommands() {
 
   qemu_cmd.AddParameter("-object");
   qemu_cmd.AddParameter("memory-backend-file,id=objpmem1,share,mem-path=",
-                        instance.access_kregistry_path(), ",size=",
+                        access_kregistry_path(instance), ",size=",
                         access_kregistry_size_bytes);
 
   qemu_cmd.AddParameter("-device");

@@ -10,6 +10,7 @@
 #include "common/libs/utils/size_utils.h"
 #include "host/commands/run_cvd/pre_launch_initializers.h"
 #include "host/commands/run_cvd/runner_defs.h"
+#include "host/libs/config/files.h"
 #include "host/libs/vm_manager/crosvm_manager.h"
 #include "host/libs/vm_manager/qemu_manager.h"
 
@@ -94,8 +95,8 @@ StreamerLaunchResult CreateStreamerServers(
         cuttlefish::SharedFD::VsockServer(instance.keyboard_server_port(),
                                    SOCK_STREAM);
   } else {
-    touch_server = CreateUnixInputServer(instance.touch_socket_path());
-    keyboard_server = CreateUnixInputServer(instance.keyboard_socket_path());
+    touch_server = CreateUnixInputServer(cuttlefish::touch_socket_path(instance));
+    keyboard_server = CreateUnixInputServer(cuttlefish::keyboard_socket_path(instance));
   }
   if (!touch_server->IsOpen()) {
     LOG(ERROR) << "Could not open touch server: " << touch_server->StrError();
@@ -113,7 +114,7 @@ StreamerLaunchResult CreateStreamerServers(
   cuttlefish::SharedFD frames_server;
   if (config.gpu_mode() == cuttlefish::kGpuModeDrmVirgl ||
       config.gpu_mode() == cuttlefish::kGpuModeGfxStream) {
-    frames_server = CreateUnixInputServer(instance.frames_socket_path());
+    frames_server = CreateUnixInputServer(cuttlefish::frames_socket_path(instance));
   } else {
     frames_server = cuttlefish::SharedFD::VsockServer(instance.frames_server_port(),
                                                SOCK_STREAM);
@@ -132,7 +133,7 @@ std::vector<cuttlefish::SharedFD> LaunchKernelLogMonitor(
     const cuttlefish::CuttlefishConfig& config, cuttlefish::ProcessMonitor* process_monitor,
     unsigned int number_of_event_pipes) {
   auto instance = config.ForDefaultInstance();
-  auto log_name = instance.kernel_log_pipe_name();
+  auto log_name = cuttlefish::kernel_log_pipe_name(instance);
   if (mkfifo(log_name.c_str(), 0600) != 0) {
     LOG(ERROR) << "Unable to create named pipe at " << log_name << ": "
                << strerror(errno);
@@ -176,7 +177,7 @@ std::vector<cuttlefish::SharedFD> LaunchKernelLogMonitor(
 void LaunchLogcatReceiver(const cuttlefish::CuttlefishConfig& config,
                           cuttlefish::ProcessMonitor* process_monitor) {
   auto instance = config.ForDefaultInstance();
-  auto log_name = instance.logcat_pipe_name();
+  auto log_name = cuttlefish::logcat_pipe_name(instance);
   if (mkfifo(log_name.c_str(), 0600) != 0) {
     LOG(ERROR) << "Unable to create named pipe at " << log_name << ": "
                << strerror(errno);

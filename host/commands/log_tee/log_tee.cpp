@@ -20,6 +20,7 @@
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/tee_logging.h"
 #include "host/libs/config/cuttlefish_config.h"
+#include "host/libs/config/files.h"
 
 DEFINE_string(process_name, "", "The process to credit log messages to");
 DEFINE_int32(log_fd_in, -1, "The file descriptor to read logs from.");
@@ -38,10 +39,11 @@ int main(int argc, char** argv) {
 
   if (config->run_as_daemon()) {
     android::base::SetLogger(
-        cuttlefish::LogToFiles({instance.launcher_log_path()}));
+        cuttlefish::LogToFiles({cuttlefish::launcher_log_path(instance)}));
   } else {
     android::base::SetLogger(
-        cuttlefish::LogToStderrAndFiles({instance.launcher_log_path()}));
+        cuttlefish::LogToStderrAndFiles(
+            {cuttlefish::launcher_log_path(instance)}));
   }
 
   auto log_fd = cuttlefish::SharedFD::Dup(FLAGS_log_fd_in);

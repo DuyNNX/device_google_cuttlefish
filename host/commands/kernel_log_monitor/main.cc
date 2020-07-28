@@ -27,6 +27,7 @@
 #include <common/libs/fs/shared_fd.h>
 #include <common/libs/fs/shared_select.h>
 #include <host/libs/config/cuttlefish_config.h>
+#include <host/libs/config/files.h>
 #include <host/libs/config/logging.h>
 #include "host/commands/kernel_log_monitor/kernel_log_server.h"
 
@@ -80,7 +81,7 @@ int main(int argc, char** argv) {
 
   cuttlefish::SharedFD pipe;
   if (FLAGS_log_pipe_fd < 0) {
-    auto log_name = instance.kernel_log_pipe_name();
+    auto log_name = cuttlefish::kernel_log_pipe_name(instance);
     pipe = cuttlefish::SharedFD::Open(log_name.c_str(), O_RDONLY);
   } else {
     pipe = cuttlefish::SharedFD::Dup(FLAGS_log_pipe_fd);

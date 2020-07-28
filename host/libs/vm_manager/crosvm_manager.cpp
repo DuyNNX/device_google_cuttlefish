@@ -31,6 +31,7 @@
 #include "common/libs/utils/subprocess.h"
 #include "common/libs/utils/files.h"
 #include "host/libs/config/cuttlefish_config.h"
+#include "host/libs/config/files.h"
 #include "host/libs/vm_manager/qemu_manager.h"
 
 namespace cuttlefish {
@@ -169,7 +170,7 @@ std::vector<cuttlefish::Command> CrosvmManager::StartCommands() {
                             "width=", config_->x_res(), ",",
                             "height=", config_->y_res(), ",",
                             "egl=true,surfaceless=true,glx=false,gles=true");
-    crosvm_cmd.AddParameter("--wayland-sock=", instance.frames_socket_path());
+    crosvm_cmd.AddParameter("--wayland-sock=", frames_socket_path(instance));
   }
   if (!config_->final_ramdisk_path().empty()) {
     crosvm_cmd.AddParameter("--initrd=", config_->final_ramdisk_path());
@@ -184,17 +185,17 @@ std::vector<cuttlefish::Command> CrosvmManager::StartCommands() {
   crosvm_cmd.AddParameter("--socket=", GetControlSocketPath(config_));
 
   if (frontend_enabled_) {
-    crosvm_cmd.AddParameter("--single-touch=", instance.touch_socket_path(),
+    crosvm_cmd.AddParameter("--single-touch=", touch_socket_path(instance),
                             ":", config_->x_res(), ":", config_->y_res());
-    crosvm_cmd.AddParameter("--keyboard=", instance.keyboard_socket_path());
+    crosvm_cmd.AddParameter("--keyboard=", keyboard_socket_path(instance));
   }
 
   auto wifi_tap = AddTapFdParameter(&crosvm_cmd, instance.wifi_tap_name());
   AddTapFdParameter(&crosvm_cmd, instance.mobile_tap_name());
 
-  crosvm_cmd.AddParameter("--rw-pmem-device=", instance.access_kregistry_path());
-  crosvm_cmd.AddParameter("--pstore=path=", instance.pstore_path(), ",size=",
-                          cuttlefish::FileSize(instance.pstore_path()));
+  crosvm_cmd.AddParameter("--rw-pmem-device=", access_kregistry_path(instance));
+  crosvm_cmd.AddParameter("--pstore=path=", pstore_path(instance), ",size=",
+                          FileSize(pstore_path(instance)));
 
   if (config_->enable_sandbox()) {
     const bool seccomp_exists = cuttlefish::DirectoryExists(config_->seccomp_policy_dir());
@@ -221,23 +222,23 @@ std::vector<cuttlefish::Command> CrosvmManager::StartCommands() {
   // dmesg will go there instead of the kernel.log
   if (!(config_->use_bootloader() || config_->kgdb())) {
     crosvm_cmd.AddParameter("--serial=hardware=serial,num=1,type=file,path=",
-                            instance.kernel_log_pipe_name(), ",earlycon=true");
+                            kernel_log_pipe_name(instance), ",earlycon=true");
   }
 
   // Use a virtio-console instance for the main kernel console. All
   // messages will switch from earlycon to virtio-console after the driver
   // is loaded, and crosvm will append to the kernel log automatically
   crosvm_cmd.AddParameter("--serial=hardware=virtio-console,num=1,type=file,path=",
-                          instance.kernel_log_pipe_name(), ",console=true");
+                          kernel_log_pipe_name(instance), ",console=true");
 
-  auto console_in_pipe_name = instance.console_in_pipe_name();
+  auto console_in_pipe_name = cuttlefish::console_in_pipe_name(instance);
   if (mkfifo(console_in_pipe_name.c_str(), 0600) != 0) {
     auto error = errno;
     LOG(ERROR) << "Failed to create console input fifo for crosvm: "
                << strerror(error);
     return {};
   }
-  auto console_out_pipe_name = instance.console_out_pipe_name();
+  auto console_out_pipe_name = cuttlefish::console_out_pipe_name(instance);
   if (mkfifo(console_out_pipe_name.c_str(), 0660) != 0) {
     auto error = errno;
     LOG(ERROR) << "Failed to create console output fifo for crosvm: "
@@ -302,7 +303,7 @@ std::vector<cuttlefish::Command> CrosvmManager::StartCommands() {
 
   // Serial port for logcat, redirected to a pipe
   crosvm_cmd.AddParameter("--serial=hardware=virtio-console,num=3,type=file,path=",
-                          instance.logcat_pipe_name());
+                          logcat_pipe_name(instance));
 
   // This needs to be the last parameter
   if (config_->use_bootloader()) {

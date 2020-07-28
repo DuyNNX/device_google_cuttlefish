@@ -29,6 +29,7 @@
 #include <common/libs/fs/shared_fd.h>
 #include <common/libs/fs/shared_select.h>
 #include <host/libs/config/cuttlefish_config.h>
+#include <host/libs/config/files.h>
 #include <host/libs/config/logging.h>
 
 DEFINE_int32(console_in_fd,
@@ -254,7 +255,7 @@ int main(int argc, char** argv) {
   }
 
   auto instance = config->ForDefaultInstance();
-  auto console_path = instance.console_path();
+  auto console_path = cuttlefish::console_path(instance);
   auto console_log = instance.PerInstancePath("console_log");
   auto console_log_fd = cuttlefish::SharedFD::Open(console_log.c_str(), O_CREAT | O_APPEND | O_WRONLY, 0666);
   ConsoleForwarder console_forwarder(console_path, console_in, console_out, console_log_fd);

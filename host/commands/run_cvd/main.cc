@@ -53,6 +53,7 @@
 #include "host/commands/run_cvd/process_monitor.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/data_image.h"
+#include "host/libs/config/files.h"
 #include "host/libs/config/kernel_args.h"
 #include "host/commands/kernel_log_monitor/kernel_log_server.h"
 #include <host/libs/vm_manager/crosvm_manager.h>
@@ -209,7 +210,7 @@ cuttlefish::SharedFD DaemonizeLauncher(const cuttlefish::CuttlefishConfig& confi
       std::exit(RunnerExitCodes::kDaemonizationError);
     }
     // Redirect standard I/O
-    auto log_path = instance.launcher_log_path();
+    auto log_path = cuttlefish::launcher_log_path(instance);
     auto log =
         cuttlefish::SharedFD::Open(log_path.c_str(), O_CREAT | O_WRONLY | O_APPEND,
                             S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP);
@@ -268,28 +269,28 @@ bool PowerwashFiles() {
   auto instance = config->ForDefaultInstance();
 
   // TODO(schuffelen): Create these FIFOs in assemble_cvd instead of run_cvd.
-  auto kernel_log_pipe = instance.kernel_log_pipe_name();
+  auto kernel_log_pipe = cuttlefish::kernel_log_pipe_name(instance);
   unlink(kernel_log_pipe.c_str());
 
-  auto console_in_pipe = instance.console_in_pipe_name();
+  auto console_in_pipe = cuttlefish::console_in_pipe_name(instance);
   unlink(console_in_pipe.c_str());
 
-  auto console_out_pipe = instance.console_out_pipe_name();
+  auto console_out_pipe = cuttlefish::console_out_pipe_name(instance);
   unlink(console_out_pipe.c_str());
 
-  auto logcat_pipe = instance.logcat_pipe_name();
+  auto logcat_pipe = cuttlefish::logcat_pipe_name(instance);
   unlink(logcat_pipe.c_str());
 
 // TODO(schuffelen): Clean up duplication with assemble_cvd
-  auto kregistry_path = instance.access_kregistry_path();
+  auto kregistry_path = cuttlefish::access_kregistry_path(instance);
   unlink(kregistry_path.c_str());
   CreateBlankImage(kregistry_path, 2 /* mb */, "none");
 
-  auto pstore_path = instance.pstore_path();
+  auto pstore_path = cuttlefish::pstore_path(instance);
   unlink(pstore_path.c_str());
   CreateBlankImage(pstore_path, 2 /* mb */, "none");
 
-  auto sdcard_path = instance.sdcard_path();
+  auto sdcard_path = cuttlefish::sdcard_path(instance);
   auto sdcard_size = cuttlefish::FileSize(sdcard_path);
   unlink(sdcard_path.c_str());
   // round up
@@ -428,7 +429,7 @@ int main(int argc, char** argv) {
   auto config = cuttlefish::CuttlefishConfig::Get();
   auto instance = config->ForDefaultInstance();
 
-  auto log_path = instance.launcher_log_path();
+  auto log_path = cuttlefish::launcher_log_path(instance);
 
   {
     std::ofstream launcher_log_ofstream(log_path.c_str());
@@ -479,15 +480,18 @@ int main(int argc, char** argv) {
 
   LOG(INFO) << "The following files contain useful debugging information:";
   if (config->run_as_daemon()) {
-    LOG(INFO) << "  Launcher log: " << instance.launcher_log_path();
+    LOG(INFO) << "  Launcher log: " << cuttlefish::launcher_log_path(instance);
   }
-  LOG(INFO) << "  Android's logcat output: " << instance.logcat_path();
+  LOG(INFO) << "  Android's logcat output: "
+            << cuttlefish::logcat_path(instance);
   LOG(INFO) << "  Kernel log: " << instance.PerInstancePath("kernel.log");
   LOG(INFO) << "  Instance configuration: " << GetConfigFilePath(*config);
   LOG(INFO) << "  Instance environment: " << config->cuttlefish_env_path();
-  LOG(INFO) << "To access the console run: screen " << instance.console_path();
+  LOG(INFO) << "To access the console run: screen "
+            << cuttlefish::console_path(instance);
 
-  auto launcher_monitor_path = instance.launcher_monitor_socket_path();
+  auto launcher_monitor_path =
+      cuttlefish::launcher_monitor_socket_path(instance);
   auto launcher_monitor_socket = cuttlefish::SharedFD::SocketLocalServer(
       launcher_monitor_path.c_str(), false, SOCK_STREAM, 0666);
   if (!launcher_monitor_socket->IsOpen()) {

@@ -43,6 +43,7 @@
 #include "common/libs/utils/environment.h"
 #include "host/commands/run_cvd/runner_defs.h"
 #include "host/libs/config/cuttlefish_config.h"
+#include "host/libs/config/files.h"
 #include "host/libs/vm_manager/vm_manager.h"
 
 DEFINE_int32(instance_num, cuttlefish::GetInstance(),
@@ -63,7 +64,7 @@ int main(int argc, char** argv) {
   }
 
   auto instance = config->ForInstance(FLAGS_instance_num);
-  auto monitor_path = instance.launcher_monitor_socket_path();
+  auto monitor_path = cuttlefish::launcher_monitor_socket_path(instance);
   if (monitor_path.empty()) {
     LOG(ERROR) << "No path to launcher monitor found";
     return 2;

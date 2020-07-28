@@ -22,6 +22,7 @@
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
 #include "host/libs/config/cuttlefish_config.h"
+#include "host/libs/config/files.h"
 #include "host/libs/config/logging.h"
 
 DEFINE_int32(log_pipe_fd, -1,
@@ -47,7 +48,7 @@ int main(int argc, char** argv) {
 
   cuttlefish::SharedFD pipe;
   if (FLAGS_log_pipe_fd < 0) {
-    auto log_name = instance.logcat_pipe_name();
+    auto log_name = cuttlefish::logcat_pipe_name(instance);
     pipe = cuttlefish::SharedFD::Open(log_name.c_str(), O_RDONLY);
   } else {
     pipe = cuttlefish::SharedFD::Dup(FLAGS_log_pipe_fd);
@@ -59,7 +60,7 @@ int main(int argc, char** argv) {
     return 2;
   }
 
-  auto path = instance.logcat_path();
+  auto path = cuttlefish::logcat_path(instance);
   auto logcat_file =
       cuttlefish::SharedFD::Open(path.c_str(), O_CREAT | O_APPEND | O_WRONLY, 0666);
 

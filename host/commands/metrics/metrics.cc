@@ -20,6 +20,7 @@
 #include "common/libs/utils/tee_logging.h"
 #include "host/commands/metrics/metrics_defs.h"
 #include "host/libs/config/cuttlefish_config.h"
+#include "host/libs/config/files.h"
 
 using cuttlefish::MetricsExitCodes;
 
@@ -36,11 +37,12 @@ int main(int argc, char** argv) {
 
   if (config->run_as_daemon()) {
     android::base::SetLogger(
-        cuttlefish::LogToFiles({metrics_log_path, instance.launcher_log_path()}));
+        cuttlefish::LogToFiles(
+            {metrics_log_path, cuttlefish::launcher_log_path(instance)}));
   } else {
     android::base::SetLogger(
         cuttlefish::LogToStderrAndFiles(
-            {metrics_log_path, instance.launcher_log_path()}));
+            {metrics_log_path, cuttlefish::launcher_log_path(instance)}));
   }
 
   if (config->enable_metrics() != cuttlefish::CuttlefishConfig::kYes) {

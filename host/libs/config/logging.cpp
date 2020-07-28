@@ -19,6 +19,7 @@
 
 #include "common/libs/utils/tee_logging.h"
 #include "host/libs/config/cuttlefish_config.h"
+#include "host/libs/config/files.h"
 
 using android::base::SetLogger;
 
@@ -34,9 +35,9 @@ void DefaultSubprocessLogging(char* argv[]) {
   auto instance = config->ForDefaultInstance();
 
   if (config->run_as_daemon()) {
-    SetLogger(LogToFiles({instance.launcher_log_path()}));
+    SetLogger(LogToFiles({launcher_log_path(instance)}));
   } else {
-    SetLogger(LogToStderrAndFiles({instance.launcher_log_path()}));
+    SetLogger(LogToStderrAndFiles({launcher_log_path(instance)}));
   }
 }
 

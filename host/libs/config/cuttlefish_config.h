@@ -378,31 +378,6 @@ class CuttlefishConfig {
 
     std::string instance_internal_dir() const;
 
-    std::string touch_socket_path() const;
-    std::string keyboard_socket_path() const;
-    std::string frames_socket_path() const;
-
-    std::string access_kregistry_path() const;
-
-    std::string pstore_path() const;
-
-    std::string console_path() const;
-
-    std::string logcat_path() const;
-
-    std::string kernel_log_pipe_name() const;
-
-    std::string console_in_pipe_name() const;
-    std::string console_out_pipe_name() const;
-
-    std::string logcat_pipe_name() const;
-
-    std::string launcher_log_path() const;
-
-    std::string launcher_monitor_socket_path() const;
-
-    std::string sdcard_path() const;
-
     // The device id the webrtc process should use to register with the
     // signaling server
     std::string webrtc_device_id() const;

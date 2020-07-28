@@ -26,6 +26,7 @@
 #include "common/libs/utils/tee_logging.h"
 #include "host/commands/modem_simulator/modem_simulator.h"
 #include "host/libs/config/cuttlefish_config.h"
+#include "host/libs/config/files.h"
 
 // we can start multiple modems simultaneously; each modem
 // will listent to one server fd for incoming sms/phone call
@@ -65,7 +66,7 @@ int main(int argc, char** argv) {
   auto modem_log_path = instance.PerInstancePath("modem_simulator.log");
 
   {
-    auto log_path = instance.launcher_log_path();
+    auto log_path = cuttlefish::launcher_log_path(instance);
     std::vector<std::string> log_files{log_path, modem_log_path};
     android::base::SetLogger(cuttlefish::LogToStderrAndFiles(log_files));
   }

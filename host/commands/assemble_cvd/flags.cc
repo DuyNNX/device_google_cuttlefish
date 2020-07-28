@@ -25,8 +25,10 @@
 #include "host/commands/assemble_cvd/image_aggregator.h"
 #include "host/commands/assemble_cvd/assembler_defs.h"
 #include "host/commands/assemble_cvd/super_image_mixer.h"
+#include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/data_image.h"
 #include "host/libs/config/fetcher_config.h"
+#include "host/libs/config/files.h"
 #include "host/libs/vm_manager/crosvm_manager.h"
 #include "host/libs/vm_manager/qemu_manager.h"
 #include "host/libs/vm_manager/vm_manager.h"
@@ -588,7 +590,7 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
 
     instance.set_virtual_disk_paths({
       const_instance.PerInstancePath("overlay.img"),
-      const_instance.sdcard_path(),
+      cuttlefish::sdcard_path(const_instance),
     });
 
     std::array<unsigned char, 6> mac_address;
@@ -1227,16 +1229,16 @@ const cuttlefish::CuttlefishConfig* InitFilesystemAndCreateConfig(
   }
 
   for (const auto& instance : config->Instances()) {
-    if (!cuttlefish::FileExists(instance.access_kregistry_path())) {
-      CreateBlankImage(instance.access_kregistry_path(), 2 /* mb */, "none");
+    if (!cuttlefish::FileExists(cuttlefish::access_kregistry_path(instance))) {
+      CreateBlankImage(cuttlefish::access_kregistry_path(instance), 2 /* mb */, "none");
     }
 
-    if (!cuttlefish::FileExists(instance.pstore_path())) {
-      CreateBlankImage(instance.pstore_path(), 2 /* mb */, "none");
+    if (!cuttlefish::FileExists(cuttlefish::pstore_path(instance))) {
+      CreateBlankImage(cuttlefish::pstore_path(instance), 2 /* mb */, "none");
     }
 
-    if (!cuttlefish::FileExists(instance.sdcard_path())) {
-      CreateBlankImage(instance.sdcard_path(),
+    if (!cuttlefish::FileExists(cuttlefish::sdcard_path(instance))) {
+      CreateBlankImage(cuttlefish::sdcard_path(instance),
                        FLAGS_blank_sdcard_image_mb, "sdcard");
     }
   }
@@ -1281,8 +1283,8 @@ const cuttlefish::CuttlefishConfig* InitFilesystemAndCreateConfig(
                   << "old session files and starting a new session.";
       }
       CreateQcowOverlay(config->crosvm_binary(), config->composite_disk_path(), overlay_path);
-      CreateBlankImage(instance.access_kregistry_path(), 2 /* mb */, "none");
-      CreateBlankImage(instance.pstore_path(), 2 /* mb */, "none");
+      CreateBlankImage(cuttlefish::access_kregistry_path(instance), 2 /* mb */, "none");
+      CreateBlankImage(cuttlefish::pstore_path(instance), 2 /* mb */, "none");
     }
   }
 
