@@ -271,8 +271,11 @@ PRODUCT_PACKAGES += \
 # Gralloc HAL
 #
 PRODUCT_PACKAGES += \
-    android.hardware.graphics.allocator@3.0-service.minigbm \
-    android.hardware.graphics.mapper@3.0-impl.minigbm
+    gralloc.minigbm \
+    gralloc.cutf_ashmem \
+    android.hardware.graphics.mapper@2.0-impl-2.1 \
+    android.hardware.graphics.allocator@2.0-impl \
+    android.hardware.graphics.allocator@2.0-service
 
 #
 # Bluetooth HAL and Compatibility Bluetooth library (for older revs).
