@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7cf0feb_991ec946",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-28T19:54:43Z",
+      "side": 1,
+      "message": "Presubmit failure looks like it\u0027s on an unrelated device, re-running.",
+      "revId": "57fa5be27fb2d3cfb66517546e2dcb6768a9bf2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
