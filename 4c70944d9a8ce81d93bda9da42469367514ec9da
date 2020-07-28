@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "22949364_3365a844",
+        "filename": "host/libs/allocd/utils.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1727050
+      },
+      "writtenOn": "2020-07-28T21:05:35Z",
+      "side": 1,
+      "message": "That is a good point. I\u0027ve refactored the enum-\u003estring mapping apis to use a switch instead. There will be a compiler warning if the switch case is uncovered. I think it will be registered as an error w/ the normal compiler flags used by cuttlefish.",
+      "parentUuid": "8131f374_27d6da47",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 111,
+        "endChar": 21
+      },
+      "revId": "4c70944d9a8ce81d93bda9da42469367514ec9da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e96558a_84165d47",
         "filename": "host/libs/allocd/utils.h",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "4c70944d9a8ce81d93bda9da42469367514ec9da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16b01f58_e6f29cf8",
+        "filename": "host/libs/allocd/utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1727050
+      },
+      "writtenOn": "2020-07-28T21:05:35Z",
+      "side": 1,
+      "message": "My plan was to have the socket location in a directory owned by the cvdnetwork group, which limits which clients can interact w/ the daemon. Do we have something like that on the system already?\n\nIf we don\u0027t have something like that, then we may need to create one. In that case, I suppose the debian package is the correct choice to create that directory. In the meantime I\u0027ll change this path to /var/run/cuttlefish/cuttlefish_allocd.sock",
+      "parentUuid": "8e96558a_84165d47",
+      "range": {
+        "startLine": 31,
+        "startChar": 38,
+        "endLine": 31,
+        "endChar": 41
+      },
+      "revId": "4c70944d9a8ce81d93bda9da42469367514ec9da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
