@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "3d9f2433_bd294a44",
+        "filename": "guest/hals/ril/reference-libril/ril_service.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 3238,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-07-28T02:41:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7501b15a_05f77b14",
+      "range": {
+        "startLine": 3236,
+        "startChar": 0,
+        "endLine": 3238,
+        "endChar": 20
+      },
+      "revId": "41b402778d06571aee701b92c0896f383d86f9a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78a7d608_0eb7fb4c",
         "filename": "guest/hals/ril/reference-libril/ril_service.cpp",
         "patchSetId": 4
@@ -62,6 +86,30 @@
       "revId": "41b402778d06571aee701b92c0896f383d86f9a7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dccd2a3d_937d2a9e",
+        "filename": "guest/hals/ril/reference-libril/ril_service.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 10574,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-07-28T02:41:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78a7d608_0eb7fb4c",
+      "range": {
+        "startLine": 10572,
+        "startChar": 44,
+        "endLine": 10574,
+        "endChar": 52
+      },
+      "revId": "41b402778d06571aee701b92c0896f383d86f9a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
