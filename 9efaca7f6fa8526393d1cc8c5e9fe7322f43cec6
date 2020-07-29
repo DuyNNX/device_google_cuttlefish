@@ -46,6 +46,30 @@
       "revId": "9efaca7f6fa8526393d1cc8c5e9fe7322f43cec6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "414fab82_72232a88",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1727050
+      },
+      "writtenOn": "2020-07-29T20:50:33Z",
+      "side": 1,
+      "message": "This is now behind a flag, passed from launch_cvd to assemble_cvd. The default is to use the static interfaces created by the debian package.\n\nI modified the way those are assigned slightly to use a common interface. If the \u0027use_allocd\u0027 flag is not set, it creates interface names based on the instance number, and populates session ids w/ a default value for the config to use.",
+      "parentUuid": "1ac23410_05e34a9d",
+      "range": {
+        "startLine": 553,
+        "startChar": 4,
+        "endLine": 557,
+        "endChar": 5
+      },
+      "revId": "9efaca7f6fa8526393d1cc8c5e9fe7322f43cec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
