@@ -1,0 +1,31 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004098938",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1365015?revision\u003d5",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "b67f0d52_b59e59ec",
+        "filename": "host/libs/allocd/alloc_utils.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-07-29T20:44:29Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary/secondary\u0027 or \u0027manager/worker\u0027; see https://source.android.com/setup/contribute/respectful-code for more details.",
+      "range": {
+        "startLine": 241,
+        "startChar": 44,
+        "endLine": 241,
+        "endChar": 50
+      },
+      "revId": "4eec008ea05c4671e7b3d3ee7b3921da2c520e30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
