@@ -85,6 +85,30 @@
       "revId": "4160ee32ae2a2859396454ff8e356260b48b2c5d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58e05775_9a3bb292",
+        "filename": "host/libs/allocd/utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1727050
+      },
+      "writtenOn": "2020-07-29T00:13:02Z",
+      "side": 1,
+      "message": "I was considering moving this check to be:\n\n```\nif( header.version \u003c kMinHeaderVersion || header.version \u003e kCurHeaderVersion){\n  // log bad header\n  return nullopt;\n}\n```\n\nIn that case, so you still think the logging should go? My rationale was that at least if its logged, someone can see why the message was rejected.",
+      "parentUuid": "f91b1583_ba464cc8",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 69
+      },
+      "revId": "4160ee32ae2a2859396454ff8e356260b48b2c5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
