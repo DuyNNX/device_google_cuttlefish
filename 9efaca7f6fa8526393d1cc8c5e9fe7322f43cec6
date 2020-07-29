@@ -22,6 +22,30 @@
       "revId": "9efaca7f6fa8526393d1cc8c5e9fe7322f43cec6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ac23410_05e34a9d",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1727050
+      },
+      "writtenOn": "2020-07-29T17:14:12Z",
+      "side": 1,
+      "message": "Thanks for pointing that out. That is certainly the case w/ the code as written. I will update the CL to use an additional flag. My thought on this is to add a flag to launch_cvd that will run assemble_cvd in away similar to what is in this CL, or to use the prior logic if that flag is not set. If the flag is enabled, then I still think that assemble_cvd should fail if the daemon is not running. \n\nDoes that match your recollection of our discussion?",
+      "parentUuid": "51e9c86b_0553956c",
+      "range": {
+        "startLine": 553,
+        "startChar": 4,
+        "endLine": 557,
+        "endChar": 5
+      },
+      "revId": "9efaca7f6fa8526393d1cc8c5e9fe7322f43cec6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
