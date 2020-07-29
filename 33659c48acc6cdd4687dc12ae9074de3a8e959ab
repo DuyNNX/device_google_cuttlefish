@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "6ccb9513_d29a7b32",
+        "filename": "host/libs/allocd/resource_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1727050
+      },
+      "writtenOn": "2020-07-29T00:55:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e09c5e1_b58bdeb0",
+      "range": {
+        "startLine": 113,
+        "startChar": 23,
+        "endLine": 113,
+        "endChar": 42
+      },
+      "revId": "33659c48acc6cdd4687dc12ae9074de3a8e959ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d69a033_b297f872",
         "filename": "host/libs/allocd/resource_manager.cpp",
         "patchSetId": 1
@@ -93,6 +117,30 @@
       "revId": "33659c48acc6cdd4687dc12ae9074de3a8e959ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87e1488b_d7d96dd4",
+        "filename": "host/libs/allocd/resource_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1727050
+      },
+      "writtenOn": "2020-07-29T00:55:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c1db35e_d2e27f58",
+      "range": {
+        "startLine": 117,
+        "startChar": 23,
+        "endLine": 117,
+        "endChar": 35
+      },
+      "revId": "33659c48acc6cdd4687dc12ae9074de3a8e959ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
