@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "869c5624_40a99e79",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2020-07-30T16:42:52Z",
+      "side": 1,
+      "message": "What if one has a custom audio hal implementation that doesn\u0027t need those files?\n\nMaybe we should set the default LOCAL_AUDIO_PRODUCT_COPY_FILES :\u003d in the ifeq for LOCAL_AUDIO_PRODUCT_PACKAGE, e.g. in pseudocode\n\n    ifeq (PACKAGE,\"\")\n      PACKAGE :\u003d ...\n      ifeq (FILES,\"\")\n        FILES :\u003d\n      endif\n    endif\n\nThen it would allow one to customize the configuration files for the default HAL, as well as customize the HAL and then assume full control of the configuration files as well\n\nwdyt?",
+      "range": {
+        "startLine": 289,
+        "startChar": 0,
+        "endLine": 289,
+        "endChar": 41
+      },
+      "revId": "19de922aa3ee022d8262d3a8ceca3d278041443e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
