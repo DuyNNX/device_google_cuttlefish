@@ -22,6 +22,30 @@
       "revId": "a34f00b50c9862c434fe3d2e578821aebbb4fd1e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fcfacb4_8325b63c",
+        "filename": "common/libs/fs/shared_fd.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1727050
+      },
+      "writtenOn": "2020-07-30T17:54:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9594e036_3ef5268f",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 0
+      },
+      "revId": "a34f00b50c9862c434fe3d2e578821aebbb4fd1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }

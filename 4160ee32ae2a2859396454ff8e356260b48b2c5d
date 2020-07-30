@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "67235f5b_326a5718",
+        "filename": "common/libs/fs/shared_fd.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1727050
+      },
+      "writtenOn": "2020-07-30T17:54:15Z",
+      "side": 1,
+      "message": "Fixed per our discussion. Note this code moved to shared_buff.cc",
+      "parentUuid": "10d4c458_e7bf0fed",
+      "range": {
+        "startLine": 431,
+        "startChar": 0,
+        "endLine": 433,
+        "endChar": 5
+      },
+      "revId": "4160ee32ae2a2859396454ff8e356260b48b2c5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3950b6c_045bdf90",
         "filename": "common/libs/fs/shared_fd.h",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "873b7da3_e2f522eb",
+        "filename": "common/libs/fs/shared_fd.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1727050
+      },
+      "writtenOn": "2020-07-30T17:54:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3950b6c_045bdf90",
+      "range": {
+        "startLine": 145,
+        "startChar": 13,
+        "endLine": 145,
+        "endChar": 14
+      },
+      "revId": "4160ee32ae2a2859396454ff8e356260b48b2c5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bdd1b114_6c8e85b7",
         "filename": "common/libs/fs/shared_fd.h",
         "patchSetId": 1
@@ -62,6 +110,24 @@
       "revId": "4160ee32ae2a2859396454ff8e356260b48b2c5d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e907510e_d3a98ad6",
+        "filename": "common/libs/fs/shared_fd.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1727050
+      },
+      "writtenOn": "2020-07-30T17:54:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdd1b114_6c8e85b7",
+      "revId": "4160ee32ae2a2859396454ff8e356260b48b2c5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
