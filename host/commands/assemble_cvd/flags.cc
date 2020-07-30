@@ -376,20 +376,24 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
     }
   }
 
-  if (FLAGS_kgdb) {
-    vm_manager_cmdline += " kgdboc_earlycon kgdbcon";
+  if (FLAGS_kgdb || FLAGS_use_bootloader) {
+    // If the bootloader is enabled, virtio console can't be used since
+    // uboot doesn't support it.
+
     // crosvm ARM does not support ttyAMA. ttyAMA is a part of ARM arch.
     if (FLAGS_vm_manager == QemuManager::name() && cuttlefish::HostArch() == "aarch64") {
-      vm_manager_cmdline += " androidboot.console=ttyAMA0 kgdboc=ttyAMA0";
+      vm_manager_cmdline += " androidboot.console=ttyAMA0";
+      if(FLAGS_kgdb) {
+        vm_manager_cmdline += " kgdboc_earlycon kgdbcon kgdboc=ttyAMA0";
+      }
     } else {
-      vm_manager_cmdline += " androidboot.console=ttyS0 kgdboc=ttyS0";
+      vm_manager_cmdline += " androidboot.console=ttyS0";
+      if(FLAGS_kgdb) {
+        vm_manager_cmdline += " kgdboc_earlycon kgdbcon kgdboc=ttyS0";
+      }
     }
-  } else if (FLAGS_use_bootloader) {
-    // However, if the bootloader is enabled, virtio console can't
-    // be used since uboot doesn't support it.
-    vm_manager_cmdline += " androidboot.console=ttyS1";
   } else {
-    // If kgdb is disabled, the Android serial console spawns on a
+    // If kgdb/bootloader are disabled, the Android serial console spawns on a
     // virtio-console port
     vm_manager_cmdline += " androidboot.console=hvc1";
   }
