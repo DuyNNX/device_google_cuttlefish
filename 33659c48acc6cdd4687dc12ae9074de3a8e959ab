@@ -176,6 +176,24 @@
       "revId": "33659c48acc6cdd4687dc12ae9074de3a8e959ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ae27d8a_8f9f769e",
+        "filename": "host/libs/allocd/resource_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1727050
+      },
+      "writtenOn": "2020-07-30T18:15:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca6f3f31_a15f6e78",
+      "revId": "33659c48acc6cdd4687dc12ae9074de3a8e959ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
