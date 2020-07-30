@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b6c9886_43b26818",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1727050
+      },
+      "writtenOn": "2020-07-30T19:39:19Z",
+      "side": 1,
+      "message": "Mis-merged on rebase.",
+      "revId": "04076c48c50bcb0933ed218f4c3c81d9c1d04e75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
