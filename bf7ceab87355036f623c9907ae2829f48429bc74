@@ -22,6 +22,30 @@
       "revId": "bf7ceab87355036f623c9907ae2829f48429bc74",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bffd924_8a47b828",
+        "filename": "host/libs/allocd/resource_manager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1727050
+      },
+      "writtenOn": "2020-07-30T19:16:25Z",
+      "side": 1,
+      "message": "Looking at this todo, I\u0027m not sure that it is clear that I\u0027m talking to the numeric id portion of an interface name, not the ResourceID. i.e. cvd-mtap-paul00, that 00 is the part I\u0027m looking at. Right now this isn\u0027t tracked. The interface name is derived from the ResourceID, which is unique, and all interface names are guaranteed to be unique, since we do track those as well. The ResourceId(the thing returned by AllocateID, and in JSON as global_id) is tracked in the call to AddInterface, which stores it in a data structure owned by managed_resources, and also serves as a key for resource lookup.\n\nWhen the client request a resource be released, then the client just sends the interface name and ResourceID. We check that they match up, then drop the resource. When changing to session based resource management, they can still request that a specific ResourceID be dropped, or that an all resources associated w/ that session be dropped. The session Id and resource ID will be part of the JSON response from the daemon back to the client. \n\nThe simplest approach to avoiding an issue here, might be just to attempt to acquire an interface in a loop until either we reach 100 iterations, or we were able to satisfy the request. It would eat through resource IDs faster ... but its a uint32 so.I think that is big enough, even for a long running system.",
+      "parentUuid": "9495b8be_728a8838",
+      "range": {
+        "startLine": 424,
+        "startChar": 0,
+        "endLine": 425,
+        "endChar": 26
+      },
+      "revId": "bf7ceab87355036f623c9907ae2829f48429bc74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
