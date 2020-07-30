@@ -16,6 +16,24 @@
       "revId": "04076c48c50bcb0933ed218f4c3c81d9c1d04e75",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b25f3cf3_b9daac7a",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1727050
+      },
+      "writtenOn": "2020-07-30T20:22:35Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "8b6c9886_43b26818",
+      "revId": "04076c48c50bcb0933ed218f4c3c81d9c1d04e75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
