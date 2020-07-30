@@ -16,6 +16,29 @@
       "revId": "d40bcd927682607d72bd0f27cc0ff0eb84837876",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64d8b22c_f5227ac0",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-07-30T17:51:03Z",
+      "side": 1,
+      "message": "to process RILD AT commands",
+      "range": {
+        "startLine": 243,
+        "startChar": 42,
+        "endLine": 244,
+        "endChar": 36
+      },
+      "revId": "d40bcd927682607d72bd0f27cc0ff0eb84837876",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
