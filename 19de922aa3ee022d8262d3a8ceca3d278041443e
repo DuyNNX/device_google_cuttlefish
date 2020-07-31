@@ -22,6 +22,30 @@
       "revId": "19de922aa3ee022d8262d3a8ceca3d278041443e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d137fb47_44dfa2d0",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1569496
+      },
+      "writtenOn": "2020-07-31T19:00:35Z",
+      "side": 1,
+      "message": "What if one want to use the default HAL impl, but configure them differently? IMHO the implementation and configurations should be decoupled. Maybe \"equals to empty string\" is not a good condition here. Will use \"?\u003d\" instead, if the downstream don\u0027t need them they can simply do `LOCAL_AUDIO_PRODUCT_COPY_FILES ?\u003d `",
+      "parentUuid": "869c5624_40a99e79",
+      "range": {
+        "startLine": 289,
+        "startChar": 0,
+        "endLine": 289,
+        "endChar": 41
+      },
+      "revId": "19de922aa3ee022d8262d3a8ceca3d278041443e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
