@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71e876b2_86965df0",
+        "filename": "host/commands/assemble_cvd/image_aggregator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-31T02:24:42Z",
+      "side": 1,
+      "message": "Unfortunately \"Master Boot Record\" is an industry specification: https://en.wikipedia.org/wiki/Master_boot_record\n\nIt should be fine to refer to it by just the abbreviation though as \"MBR\" should be just as recognizable as \"Master Boot Record\".",
+      "range": {
+        "startLine": 52,
+        "startChar": 26,
+        "endLine": 52,
+        "endChar": 33
+      },
+      "revId": "ed418c9fbe923a50b91969ae548c03bee5f53fde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50e142cf_76bf9981",
+        "filename": "host/commands/assemble_cvd/image_aggregator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-31T02:24:42Z",
+      "side": 1,
+      "message": "nit: please make this MBR as well.",
+      "range": {
+        "startLine": 218,
+        "startChar": 57,
+        "endLine": 218,
+        "endChar": 64
+      },
+      "revId": "ed418c9fbe923a50b91969ae548c03bee5f53fde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b09c2068_08395142",
+        "filename": "host/commands/secure_env/tpm_key_blob_maker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-31T02:24:42Z",
+      "side": 1,
+      "message": "This is named after the Keymaster HAL, is there a rename planned for that?\n\nhttps://android.googlesource.com/platform/hardware/interfaces/+/refs/heads/master/keymaster/",
+      "range": {
+        "startLine": 26,
+        "startChar": 33,
+        "endLine": 26,
+        "endChar": 44
+      },
+      "revId": "ed418c9fbe923a50b91969ae548c03bee5f53fde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
