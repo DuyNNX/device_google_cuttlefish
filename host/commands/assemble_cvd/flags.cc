@@ -239,7 +239,7 @@ DEFINE_bool(kgdb, false, "Configure the virtual device for debugging the kernel 
                          "kgdb support.");
 
 // by default, this modem-simulator is disabled
-DEFINE_bool(enable_modem_simulator, false,
+DEFINE_bool(enable_modem_simulator, true,
             "Enable the modem simulator to process RILD AT commands");
 DEFINE_int32(modem_simulator_count, 1,
              "Modem simulator count corresponding to maximum sim number");
@@ -588,7 +588,7 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
     }
     is_first_instance = false;
     std::stringstream ss;
-    auto base_port = 7200 + num - 2;
+    auto base_port = 9200 + num - 2;
     for (auto index = 0; index < FLAGS_modem_simulator_count; ++index) {
       ss << base_port + 1 << ",";
     }
