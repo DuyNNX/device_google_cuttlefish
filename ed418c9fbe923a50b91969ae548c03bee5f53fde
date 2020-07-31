@@ -133,6 +133,30 @@
       "revId": "ed418c9fbe923a50b91969ae548c03bee5f53fde",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f98077d3_baef3f47",
+        "filename": "host/commands/secure_env/tpm_key_blob_maker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-31T20:11:12Z",
+      "side": 1,
+      "message": "You\u0027re right, that would be better.",
+      "parentUuid": "2176f84a_861481cf",
+      "range": {
+        "startLine": 26,
+        "startChar": 33,
+        "endLine": 26,
+        "endChar": 44
+      },
+      "revId": "ed418c9fbe923a50b91969ae548c03bee5f53fde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
