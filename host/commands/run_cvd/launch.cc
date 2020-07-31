@@ -362,6 +362,7 @@ bool StopModemSimulator() {
 void LaunchModemSimulatorIfEnabled(
     const cuttlefish::CuttlefishConfig& config,
     cuttlefish::ProcessMonitor* process_monitor) {
+    LOG(INFO) << "Modem simulator started 0";
   if (!config.enable_modem_simulator()) {
     LOG(DEBUG) << "Modem simulator not enabled";
     return;

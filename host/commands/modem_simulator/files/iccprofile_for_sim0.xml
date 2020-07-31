@@ -73,7 +73,7 @@
 
     <ADF name="USIM" path="7FFF" aid="A0000000871002FF86FF0389FFFFFFFF">
         <EF name="EF_IMSI" id="6F07" structure="transparent">
-            <CIMI>460110031689666</CIMI>
+            <CIMI>310260000000000</CIMI>
         </EF>
         <EF name="EF_MSISDN" id="6F40" structure="linear fixed">
             <SIMIO cmd="C0" p1="0" p2="0" p3="F" data="">144,0,621982054221001C0283026F408A01058B036F0605800200388800</SIMIO>
