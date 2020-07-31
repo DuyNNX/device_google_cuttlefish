@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "53b42150_2a7a1433",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-07-31T02:25:34Z",
+      "side": 1,
+      "message": "Thanks for making this change!",
+      "revId": "ed418c9fbe923a50b91969ae548c03bee5f53fde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71e876b2_86965df0",
         "filename": "host/commands/assemble_cvd/image_aggregator.cc",
         "patchSetId": 1
