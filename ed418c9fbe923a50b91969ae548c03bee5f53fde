@@ -109,6 +109,30 @@
       "revId": "ed418c9fbe923a50b91969ae548c03bee5f53fde",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2176f84a_861481cf",
+        "filename": "host/commands/secure_env/tpm_key_blob_maker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1734904
+      },
+      "writtenOn": "2020-07-31T07:36:18Z",
+      "side": 1,
+      "message": "Do you think it\u0027s better to use \"Keymaster\" instead of \"Key master\" to align the HAL name?",
+      "parentUuid": "b09c2068_08395142",
+      "range": {
+        "startLine": 26,
+        "startChar": 33,
+        "endLine": 26,
+        "endChar": 44
+      },
+      "revId": "ed418c9fbe923a50b91969ae548c03bee5f53fde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
