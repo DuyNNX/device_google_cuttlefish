@@ -362,11 +362,13 @@ bool StopModemSimulator() {
 void LaunchModemSimulatorIfEnabled(
     const cuttlefish::CuttlefishConfig& config,
     cuttlefish::ProcessMonitor* process_monitor) {
+    LOG(INFO) << "Modem simulator started 0";
   if (!config.enable_modem_simulator()) {
     LOG(DEBUG) << "Modem simulator not enabled";
     return;
   }
 
+    LOG(INFO) << "Modem simulator started 1";
   int instance_number = config.modem_simulator_instance_number();
   if (instance_number > 3 /* max value */ || instance_number < 0) {
     LOG(ERROR)
@@ -374,6 +376,7 @@ void LaunchModemSimulatorIfEnabled(
     return;
   }
 
+    LOG(INFO) << "Modem simulator started 2";
   cuttlefish::Command cmd(
       config.modem_simulator_binary(), [](cuttlefish::Subprocess* proc) {
         auto stopped = StopModemSimulator();
@@ -394,6 +397,7 @@ void LaunchModemSimulatorIfEnabled(
     auto temp = (pos != std::string::npos) ? ports.substr(0, pos - 1) : ports;
     auto port = std::stoi(temp);
     ports = ports.substr(pos + 1);
+    LOG(INFO) << "Modem simulator started port " << port;
 
     auto socket = cuttlefish::SharedFD::VsockServer(port, SOCK_STREAM);
     if (!socket->IsOpen()) {
@@ -408,8 +412,10 @@ void LaunchModemSimulatorIfEnabled(
   }
   param_builder.Build();
 
+    LOG(INFO) << "Modem simulator started 3";
   process_monitor->StartSubprocess(std::move(cmd),
                                    GetOnSubprocessExitCallback(config));
+    LOG(INFO) << "Modem simulator started 4";
 }
 
 void LaunchSocketVsockProxyIfEnabled(cuttlefish::ProcessMonitor* process_monitor,
