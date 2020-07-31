@@ -58,7 +58,11 @@ static void *noopRemoveWarning( void *a ) { return a; }
 
 /* pathname returned from RIL_REQUEST_SETUP_DATA_CALL / RIL_REQUEST_SETUP_DEFAULT_PDP */
 // This is used if Wifi is not supported, plain old eth0
+#ifdef CUTTLEFISH_ENABLE
+#define PPP_TTY_PATH_ETH0 "rmnet0"
+#else
 #define PPP_TTY_PATH_ETH0 "eth0"
+#endif
 // This is used if Wifi is supported to separate radio and wifi interface
 #define PPP_TTY_PATH_RADIO0 "radio0"
 
@@ -503,6 +507,41 @@ static int parseSimResponseLine(char* line, RIL_SIM_IO_Response* response) {
     return 0;
 }
 
+#ifdef CUTTLEFISH_ENABLE
+static void set_Ip_Addr(const char *addr) {
+  RLOGD("%s %d setting ip addr %s on interface %s", __func__, __LINE__, addr,
+        PPP_TTY_PATH_ETH0);
+  struct ifreq request;
+  int status = 0;
+  int sock = socket(AF_INET, SOCK_DGRAM, IPPROTO_IP);
+  if (sock == -1) {
+    RLOGE("Failed to open interface socket: %s (%d)", strerror(errno), errno);
+    return;
+  }
+
+  memset(&request, 0, sizeof(request));
+  strncpy(request.ifr_name, PPP_TTY_PATH_ETH0, sizeof(request.ifr_name));
+  request.ifr_name[sizeof(request.ifr_name) - 1] = '\0';
+
+  char *myaddr = strdup(addr);
+  char *pch = NULL;
+  pch = strchr(myaddr, '/');
+  if (pch) {
+    *pch = '\0';
+  }
+
+  struct sockaddr_in *sin = (struct sockaddr_in *)&request.ifr_addr;
+  sin->sin_family = AF_INET;
+  sin->sin_addr.s_addr = inet_addr(myaddr);
+  if (ioctl(sock, SIOCSIFADDR, &request) < 0) {
+    RLOGE("%s: failed.", __func__);
+  }
+
+  free(myaddr);
+  RLOGD("%s %d done.", __func__, __LINE__);
+}
+#endif
+
 enum InterfaceState {
     kInterfaceUp,
     kInterfaceDown,
@@ -838,6 +877,9 @@ static void requestOrSendDataCallList(int cid, RIL_Token *t)
         int addresses_size = strlen(out) + 1;
         responses[i].addresses = alloca(addresses_size);
         strlcpy(responses[i].addresses, out, addresses_size);
+#ifdef CUTTLEFISH_ENABLE
+        set_Ip_Addr(responses[i].addresses);
+#endif
 
         if (isInEmulator()) {
             /* We are in the emulator - the dns servers are listed
