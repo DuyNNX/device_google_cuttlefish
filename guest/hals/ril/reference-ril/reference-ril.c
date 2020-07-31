@@ -58,7 +58,11 @@ static void *noopRemoveWarning( void *a ) { return a; }
 
 /* pathname returned from RIL_REQUEST_SETUP_DATA_CALL / RIL_REQUEST_SETUP_DEFAULT_PDP */
 // This is used if Wifi is not supported, plain old eth0
+#ifdef CUTTLEFISH_ENABLE
+#define PPP_TTY_PATH_ETH0 "rmnet0"
+#else
 #define PPP_TTY_PATH_ETH0 "eth0"
+#endif
 // This is used if Wifi is supported to separate radio and wifi interface
 #define PPP_TTY_PATH_RADIO0 "radio0"
 
@@ -503,6 +507,18 @@ static int parseSimResponseLine(char* line, RIL_SIM_IO_Response* response) {
     return 0;
 }
 
+#ifdef CUTTLEFISH_ENABLE
+static void set_Ipv4_Addr(int sock, struct ifreq *ifr) {
+    const char *addr = "192.168.97.2";
+    struct sockaddr_in *sin = (struct sockaddr_in *)&ifr->ifr_addr;
+    sin->sin_family = AF_INET;
+    sin->sin_addr.s_addr = inet_addr(addr);
+    if (ioctl(sock, SIOCSIFADDR, ifr) < 0) {
+        RLOGE("set_Ipv4_Addr: failed.");
+    }
+}
+#endif
+
 enum InterfaceState {
     kInterfaceUp,
     kInterfaceDown,
@@ -547,6 +563,10 @@ static RIL_Errno setInterfaceState(const char* interfaceName,
         close(sock);
         return RIL_E_GENERIC_FAILURE;
     }
+
+#ifdef CUTTLEFISH_ENABLE
+    set_Ipv4_Addr(sock, &request);
+#endif
 
     close(sock);
     return RIL_E_SUCCESS;
