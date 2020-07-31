@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "020c2c16_7ea87da6",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2020-07-31T20:37:30Z",
+      "side": 1,
+      "message": "Hmm.. what happens if I define LOCAL_AUDIO_PRODUCT_PACKAGE in a downstream device, but not LOCAL_AUDIO_PRODUCT_COPY_FILES. Will the default ones be picked? Is there a way to override that and really say and mean \"no need to copy any files for this\"?",
+      "range": {
+        "startLine": 288,
+        "startChar": 0,
+        "endLine": 288,
+        "endChar": 30
+      },
+      "revId": "b32d0a1ae9bd4581d362157df13e9d5c3a129ef1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86de7fe8_abdf0a53",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2020-07-31T20:37:30Z",
+      "side": 1,
+      "message": "Is this needed? or could it just be\n\n    ifneq(L_A_D_P_O,)\n      D_P_O +\u003d L_A_D_P_O\n    endif",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 35
+      },
+      "revId": "b32d0a1ae9bd4581d362157df13e9d5c3a129ef1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
