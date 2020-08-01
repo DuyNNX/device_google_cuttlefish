@@ -16,6 +16,52 @@
       "revId": "41f619d97dadbc629fafe5e088638859b2c7e6ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b87e3d5_8dd98a7b",
+        "filename": "guest/hals/ril/reference-ril/reference-ril.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-08-01T00:10:41Z",
+      "side": 1,
+      "message": "Do we care to wrap this with ifdefs? If this is already a CF fork, can\u0027t we just modify this code directly?",
+      "range": {
+        "startLine": 61,
+        "startChar": 7,
+        "endLine": 61,
+        "endChar": 24
+      },
+      "revId": "41f619d97dadbc629fafe5e088638859b2c7e6ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bca7b0f_9a31aa54",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-08-01T00:10:41Z",
+      "side": 1,
+      "message": "Remove all these, I think?",
+      "range": {
+        "startLine": 365,
+        "startChar": 4,
+        "endLine": 365,
+        "endChar": 45
+      },
+      "revId": "41f619d97dadbc629fafe5e088638859b2c7e6ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
