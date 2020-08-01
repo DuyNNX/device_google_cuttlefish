@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "471a3ba2_97a87906",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-08-01T00:23:54Z",
+      "side": 1,
+      "message": "Thanks Alistair;\n\nYan:\ncould you please check why the config hal is 1.1 instead of 1.2\nalso could you check whether I missed anything?\n\n",
+      "revId": "057eeff65dd023ea479346c9e469a60471249813",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
