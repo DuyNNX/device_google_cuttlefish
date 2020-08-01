@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72129ff9_5796fdf5",
+        "filename": "shared/config/manifest.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-08-01T00:08:24Z",
+      "side": 1,
+      "message": "was 1.2 a typo, or we don\u0027t have it in AOSP? Otherwise, any reason we can\u0027t do radio.config 1.2 in the new simulator?",
+      "range": {
+        "startLine": 220,
+        "startChar": 17,
+        "endLine": 220,
+        "endChar": 20
+      },
+      "revId": "642e2812548d395bbd754f1bd72cea61cebe4542",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
