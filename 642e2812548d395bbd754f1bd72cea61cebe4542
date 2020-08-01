@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "5f4422b1_013dd46f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-08-01T00:19:39Z",
+      "side": 1,
+      "message": "good question,\nI was wondering too; will follow up with Yan.",
+      "revId": "642e2812548d395bbd754f1bd72cea61cebe4542",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72129ff9_5796fdf5",
         "filename": "shared/config/manifest.xml",
         "patchSetId": 2
@@ -22,6 +39,30 @@
       "revId": "642e2812548d395bbd754f1bd72cea61cebe4542",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "046094a8_fc661e89",
+        "filename": "shared/config/manifest.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-08-01T00:19:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "72129ff9_5796fdf5",
+      "range": {
+        "startLine": 220,
+        "startChar": 17,
+        "endLine": 220,
+        "endChar": 20
+      },
+      "revId": "642e2812548d395bbd754f1bd72cea61cebe4542",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
