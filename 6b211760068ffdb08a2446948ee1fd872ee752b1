@@ -46,6 +46,30 @@
       "revId": "6b211760068ffdb08a2446948ee1fd872ee752b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7392d3db_38feac1f",
+        "filename": "host/commands/secure_env/tpm_key_blob_maker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-08-01T10:00:46Z",
+      "side": 1,
+      "message": "Good to know, thanks.",
+      "parentUuid": "6e4fc671_16f6beb2",
+      "range": {
+        "startLine": 26,
+        "startChar": 33,
+        "endLine": 26,
+        "endChar": 40
+      },
+      "revId": "6b211760068ffdb08a2446948ee1fd872ee752b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
