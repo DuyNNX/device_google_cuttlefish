@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7eeb5d1_aab28efb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-08-01T00:00:18Z",
+      "side": 1,
+      "message": "compared to goldfish\u0027s current ril stack, this has more failures\nbut still an improvement over current cf ril stack;\n\nwe could get this in and keep working on the failures\nor we could fix all the failures and turn it on.\n\n",
+      "revId": "41f619d97dadbc629fafe5e088638859b2c7e6ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
