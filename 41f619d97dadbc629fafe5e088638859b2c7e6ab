@@ -66,6 +66,30 @@
     },
     {
       "key": {
+        "uuid": "8d63939b_5ddcb379",
+        "filename": "guest/hals/ril/reference-ril/reference-ril.c",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-08-03T03:58:08Z",
+      "side": 1,
+      "message": "The #ifdefs are still there in PS7.",
+      "parentUuid": "cc9e6852_afedf62b",
+      "range": {
+        "startLine": 61,
+        "startChar": 7,
+        "endLine": 61,
+        "endChar": 24
+      },
+      "revId": "41f619d97dadbc629fafe5e088638859b2c7e6ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7bca7b0f_9a31aa54",
         "filename": "host/commands/run_cvd/launch.cc",
         "patchSetId": 5
