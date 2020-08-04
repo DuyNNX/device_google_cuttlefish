@@ -442,3 +442,6 @@ PRODUCT_SOONG_NAMESPACES += external/mesa3d
 # Need this so that the application's loop on reading input can be synchronized
 # with HW VSYNC
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.surface_flinger.running_without_sync_framework=true
+
+# TODO can't install stuff to system
+# PRODUCT_PACKAGES += com.android.gki.boot.img_5.4-android12-0

@@ -194,3 +194,5 @@ PRODUCT_COPY_FILES += \
     device/google/cuttlefish/required_images:required_images \
 
 BOARD_BUILD_SYSTEM_ROOT_IMAGE := false
+
+BOARD_KERNEL_MODULE_INTERFACE_VERSIONS := 5.4-android12-0
