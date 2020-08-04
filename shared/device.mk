@@ -502,3 +502,6 @@ NATIVE_COVERAGE_PATHS := \
     frameworks/ml/nn \
     packages/modules/DnsResolver \
     system/netd
+
+
+PRODUCT_PACKAGES += com.android.gki.kmi_5_4_android12_0
