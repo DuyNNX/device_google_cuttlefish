@@ -18,6 +18,7 @@
 #include "gatekeeper/gatekeeper.h"
 #include "tss2/tss2_esys.h"
 
+#include "host/commands/secure_env/gatekeeper_storage.h"
 #include "host/commands/secure_env/tpm_random_source.h"
 #include "host/commands/secure_env/tpm_resource_manager.h"
 
@@ -27,7 +28,10 @@
  */
 class TpmGatekeeper : public gatekeeper::GateKeeper {
 public:
-  TpmGatekeeper(TpmResourceManager* resource_manager);
+  TpmGatekeeper(
+      TpmResourceManager* resource_manager,
+      GatekeeperStorage* secure_storage,
+      GatekeeperStorage* insecure_storage);
 
   bool GetAuthTokenKey(
       const uint8_t** auth_token_key, uint32_t* length) const override;
@@ -70,5 +74,7 @@ public:
   bool IsHardwareBacked() const override;
 private:
   TpmResourceManager* resource_manager_;
+  GatekeeperStorage* secure_storage_;
+  GatekeeperStorage* insecure_storage_;
   TpmRandomSource random_source_;
 };
