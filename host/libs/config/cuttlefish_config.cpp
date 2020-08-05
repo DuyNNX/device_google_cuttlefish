@@ -115,6 +115,9 @@ const char* kWebRTCBinary = "webrtc_binary";
 const char* kWebRTCAssetsDir = "webrtc_assets_dir";
 const char* kWebRTCEnableADBWebSocket = "webrtc_enable_adb_websocket";
 
+const char* kGnssGrpcProxyBinary = "gnss_grpc_proxy_binary";
+const char* kEnableGnssGrpcProxy = "enable_gnss_grpc_proxy";
+
 const char* kRestartSubprocesses = "restart_subprocesses";
 const char* kRunAdbConnector = "run_adb_connector";
 const char* kAdbConnectorBinary = "adb_connector_binary";
@@ -395,6 +398,23 @@ std::string CuttlefishConfig::console_forwarder_binary() const {
 void CuttlefishConfig::set_console_forwarder_binary(
     const std::string& binary) {
   (*dictionary_)[kConsoleForwarderBinary] = binary;
+}
+
+std::string CuttlefishConfig::gnss_grpc_proxy_binary() const {
+  return (*dictionary_)[kGnssGrpcProxyBinary].asString();
+}
+
+void CuttlefishConfig::set_gnss_grpc_proxy_binary(
+    const std::string& binary) {
+  (*dictionary_)[kGnssGrpcProxyBinary] = binary;
+}
+
+void CuttlefishConfig::set_enable_gnss_grpc_proxy(const bool enable_gnss_grpc_proxy) {
+  (*dictionary_)[kEnableGnssGrpcProxy] = enable_gnss_grpc_proxy;
+}
+
+bool CuttlefishConfig::enable_gnss_grpc_proxy() const {
+  return (*dictionary_)[kEnableGnssGrpcProxy].asBool();
 }
 
 std::string CuttlefishConfig::kernel_log_monitor_binary() const {
