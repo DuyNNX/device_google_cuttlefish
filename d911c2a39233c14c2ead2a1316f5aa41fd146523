@@ -16,6 +16,52 @@
       "revId": "d911c2a39233c14c2ead2a1316f5aa41fd146523",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "549c761a_fae05457",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-08-05T01:33:02Z",
+      "side": 1,
+      "message": "nit: Can this be a positive conditional phrase, e.g. CUTTLEFISH_INCLUDE_OPENGL_BUILD?\n\nThen this code would look like\n\n  ifneq ($(CUTTLEFISH_INCLUDE_OPENGL_BUILD),false)\n  ...\n  endif\n\nAnd shared/mini/device.mk would define\n\n  CUTTLEFISH_INCLUDE_OPENGL_BUILD :\u003d false",
+      "range": {
+        "startLine": 97,
+        "startChar": 9,
+        "endLine": 97,
+        "endChar": 37
+      },
+      "revId": "d911c2a39233c14c2ead2a1316f5aa41fd146523",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d1b9d74_26226431",
+        "filename": "shared/mini/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-08-05T01:33:02Z",
+      "side": 1,
+      "message": "Since this file is the more minimal one, would it be a good idea to make the shared device.mk inherit from this one instead of duplicating a minimal set of functionality into the mini device? That has less risk of the minimal file getting out of date, but also less stability if the minimal system is not well defined yet.\n\nI\u0027m assuming the biggest conflict here is whether it\u0027s possible to inherit from both product/minimal_system.mk and product/mainline_system.mk at the same time, but maybe separating into even more files would allow it to work.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "d911c2a39233c14c2ead2a1316f5aa41fd146523",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
