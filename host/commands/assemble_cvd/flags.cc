@@ -97,6 +97,9 @@ DEFINE_bool(start_vnc_server, false, "Whether to start the vnc server process. "
                                      "The VNC server runs at port 6443 + i for "
                                      "the vsoc-i user or CUTTLEFISH_INSTANCE=i, "
                                      "starting from 1.");
+
+DEFINE_bool(start_gnss_proxy, false, "Whether to start the gnss proxy.");
+
 /**
  *
  * crosvm sandbox feature requires /var/empty and seccomp directory
@@ -486,6 +489,10 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
   tmp_config_obj.set_tombstone_receiver_binary(
       cuttlefish::DefaultHostArtifactsPath("bin/tombstone_receiver"));
 
+  tmp_config_obj.set_enable_gnss_grpc_proxy(FLAGS_start_gnss_proxy);
+  tmp_config_obj.set_gnss_grpc_proxy_binary(
+    cuttlefish::DefaultHostArtifactsPath("bin/gnss_grpc_proxy"));
+
   tmp_config_obj.set_use_bootloader(FLAGS_use_bootloader);
   tmp_config_obj.set_bootloader(FLAGS_bootloader);
 
@@ -548,6 +555,7 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
     }
     instance.set_keymaster_vsock_port(7200 + num - 1);
     instance.set_gatekeeper_vsock_port(7300 + num - 1);
+    instance.set_gnss_grpc_proxy_server_port(7400 + num -1);
 
     instance.set_device_title(FLAGS_device_title);
 
