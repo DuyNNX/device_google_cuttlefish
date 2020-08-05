@@ -18,6 +18,7 @@
 #include <stdlib.h>
 #include <signal.h>
 #include <unistd.h>
+#include <sys/inotify.h>
 
 #include <deque>
 #include <thread>
@@ -37,6 +38,8 @@ DEFINE_int32(console_in_fd,
 DEFINE_int32(console_out_fd,
              -1,
              "File descriptor for the console's output channel");
+
+#define INOTIFY_MAX_EVENT_SIZE (sizeof(struct inotify_event) + NAME_MAX + 1)
 
 // Handles forwarding the serial console to a pseudo-terminal (PTY)
 // It receives a couple of fds for the console (could be the same fd twice if,
@@ -119,6 +122,23 @@ class ConsoleForwarder {
     return pty_shared_fd;
   }
 
+  cuttlefish::SharedFD OpenInotify() {
+    int pty_watcher = inotify_init();
+    if (pty_watcher < 0) {
+      LOG(ERROR) << "Failed to init a inotify descriptor";
+      std::exit(-13);
+    }
+    int ret = inotify_add_watch(pty_watcher, console_path_.c_str(), IN_OPEN);
+    if (ret < 0) {
+      LOG(ERROR) << "inotify failed to init a watcher for " << console_path_.c_str();
+      std::exit(-14);
+    }
+
+    auto pty_watcher_fd = cuttlefish::SharedFD::Dup(pty_watcher);
+    close(pty_watcher);
+    return pty_watcher_fd;
+  }
+
   void EnqueueWrite(std::shared_ptr<std::vector<char>> buf_ptr, cuttlefish::SharedFD fd) {
     std::lock_guard<std::mutex> lock(write_queue_mutex_);
     write_queue_.emplace_back(fd, buf_ptr);
@@ -167,14 +187,24 @@ class ConsoleForwarder {
 
   [[noreturn]] void ReadLoop() {
     cuttlefish::SharedFD client_fd;
+    cuttlefish::SharedFD inotify_fd;
+    bool pty_has_been_opened = false;
     while (true) {
       if (!client_fd->IsOpen()) {
         client_fd = OpenPTY();
+	if(inotify_fd->IsOpen()) {
+          inotify_fd->Close();
+        }
+        inotify_fd = OpenInotify();
       }
 
       cuttlefish::SharedFDSet read_set;
       read_set.Set(console_out_);
       read_set.Set(client_fd);
+      read_set.Set(client_fd);
+      if(!pty_has_been_opened) {
+        read_set.Set(inotify_fd);
+      }
 
       cuttlefish::Select(&read_set, nullptr, nullptr, nullptr);
       if (read_set.IsSet(console_out_)) {
@@ -188,7 +218,7 @@ class ConsoleForwarder {
         }
         buf_ptr->resize(bytes_read);
         EnqueueWrite(buf_ptr, console_log_);
-        if (client_fd->IsOpen()) {
+        if (client_fd->IsOpen() && pty_has_been_opened) {
           EnqueueWrite(buf_ptr, client_fd);
         }
       }
@@ -205,6 +235,17 @@ class ConsoleForwarder {
         } else {
           buf_ptr->resize(bytes_read);
           EnqueueWrite(buf_ptr, console_in_);
+        }
+      }
+      if (!pty_has_been_opened && read_set.IsSet(inotify_fd)) {
+        char event_readout[INOTIFY_MAX_EVENT_SIZE];
+        struct inotify_event *i = (inotify_event*)(event_readout);
+        auto bytes_read = inotify_fd->Read(event_readout, INOTIFY_MAX_EVENT_SIZE);
+        if(bytes_read >= sizeof(struct inotify_event)) {
+          if(i->mask & IN_OPEN) {
+            pty_has_been_opened = true;
+            inotify_fd->Close();
+          }
         }
       }
     }
