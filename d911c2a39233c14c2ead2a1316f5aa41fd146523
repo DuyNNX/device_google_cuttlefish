@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "f347406d_d718e4c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-08-05T02:29:43Z",
+      "side": 1,
+      "message": "If this is primarily for FVP, and FVP is maintained in goldfish, why not make this change there?",
+      "revId": "d911c2a39233c14c2ead2a1316f5aa41fd146523",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "549c761a_fae05457",
         "filename": "shared/BoardConfig.mk",
         "patchSetId": 1
