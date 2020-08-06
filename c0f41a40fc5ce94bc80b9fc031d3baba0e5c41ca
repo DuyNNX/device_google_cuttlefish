@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4de0de37_6602d2ff",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-08-06T19:20:09Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be ttyS1? or kgdboc\u003dttyS1?",
+      "range": {
+        "startLine": 396,
+        "startChar": 50,
+        "endLine": 396,
+        "endChar": 55
+      },
+      "revId": "c0f41a40fc5ce94bc80b9fc031d3baba0e5c41ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
