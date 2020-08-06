@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "34799107_393804b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1322766
+      },
+      "writtenOn": "2020-08-06T12:20:57Z",
+      "side": 1,
+      "message": "This is meant to be used in the CI so that the system_minimal does not go stale. I am not sure if Goldfish is a good target for the CI. Peter suggested using Cuttlefish, maybe he can shed some light to the topic.",
+      "parentUuid": "f347406d_d718e4c7",
+      "revId": "d911c2a39233c14c2ead2a1316f5aa41fd146523",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "549c761a_fae05457",
         "filename": "shared/BoardConfig.mk",
         "patchSetId": 1
@@ -59,6 +77,30 @@
     },
     {
       "key": {
+        "uuid": "b6c075da_8c57513a",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1322766
+      },
+      "writtenOn": "2020-08-06T12:20:57Z",
+      "side": 1,
+      "message": "Sure. Will change this.",
+      "parentUuid": "549c761a_fae05457",
+      "range": {
+        "startLine": 97,
+        "startChar": 9,
+        "endLine": 97,
+        "endChar": 37
+      },
+      "revId": "d911c2a39233c14c2ead2a1316f5aa41fd146523",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2d1b9d74_26226431",
         "filename": "shared/mini/device.mk",
         "patchSetId": 1
@@ -70,6 +112,30 @@
       "writtenOn": "2020-08-05T01:33:02Z",
       "side": 1,
       "message": "Since this file is the more minimal one, would it be a good idea to make the shared device.mk inherit from this one instead of duplicating a minimal set of functionality into the mini device? That has less risk of the minimal file getting out of date, but also less stability if the minimal system is not well defined yet.\n\nI\u0027m assuming the biggest conflict here is whether it\u0027s possible to inherit from both product/minimal_system.mk and product/mainline_system.mk at the same time, but maybe separating into even more files would allow it to work.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "d911c2a39233c14c2ead2a1316f5aa41fd146523",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae125341_b57ac8a0",
+        "filename": "shared/mini/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1322766
+      },
+      "writtenOn": "2020-08-06T12:20:57Z",
+      "side": 1,
+      "message": "I can take a look.",
+      "parentUuid": "2d1b9d74_26226431",
       "range": {
         "startLine": 15,
         "startChar": 0,
