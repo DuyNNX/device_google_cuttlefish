@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a06b5be3_0992f9d6",
+        "filename": "host/frontend/gcastv2/signaling_server/assets/js/cf_webrtc.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-08-06T23:42:11Z",
+      "side": 1,
+      "message": "Update to not mention adb? Since this is for generic control messages.",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 69
+      },
+      "revId": "f25b8893972c9043f22629c13fe16b482c286adb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f17f9c92_64f40631",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-08-06T23:42:11Z",
+      "side": 1,
+      "message": "Is this just for testing for now, until the ControlChannel is used for actual device control?\n\nIf so, can you please add a TODO for b/163078987 to use this to actually control the device?",
+      "range": {
+        "startLine": 332,
+        "startChar": 0,
+        "endLine": 332,
+        "endChar": 56
+      },
+      "revId": "f25b8893972c9043f22629c13fe16b482c286adb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e1a65c2_605fcfc9",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-08-06T23:42:11Z",
+      "side": 1,
+      "message": "(Just curious) what is this used for? As in, what would msg/size/binary contain here?",
+      "range": {
+        "startLine": 549,
+        "startChar": 0,
+        "endLine": 549,
+        "endChar": 54
+      },
+      "revId": "f25b8893972c9043f22629c13fe16b482c286adb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
