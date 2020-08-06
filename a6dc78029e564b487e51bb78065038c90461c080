@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7698bfd_9524d16e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-08-06T19:33:08Z",
+      "side": 1,
+      "message": "what\u0027s wrong with blocking the \u0027write\u0027 thread?\nThe whole point of it being a thread is that it can block as it needs without bothering the \u0027read\u0027 thread.\nThe one downside I see about the \u0027write\u0027 thread being blocked is that the buffer queue will be consuming memory and could potentially explode. But that could still happen if the client disconnects, right?\nWould it be better to just put a (fairly big) limit on the size of the queue and drop any buffer that would \u0027overflow\u0027 it?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 72
+      },
+      "revId": "a6dc78029e564b487e51bb78065038c90461c080",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02a867b0_c797e7ec",
+        "filename": "host/commands/console_forwarder/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-08-06T19:33:08Z",
+      "side": 1,
+      "message": "nit: spaces",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 1
+      },
+      "revId": "a6dc78029e564b487e51bb78065038c90461c080",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
