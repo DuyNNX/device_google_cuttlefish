@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13db6a2e_5041349f",
+        "filename": "host/frontend/webrtc_operator/websocket_handler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-08-07T22:12:02Z",
+      "side": 1,
+      "message": "nit: This will make a copy of the buffer vector. Does `const auto\u0026` work here?",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 6
+      },
+      "revId": "c25249eeebdeec2bd843da08fe3b36fec891a397",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "359f876e_e40db92e",
+        "filename": "host/frontend/webrtc_operator/websocket_handler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-08-07T22:12:02Z",
+      "side": 1,
+      "message": "nit: It\u0027s slightly confusing to have this copy of `start`, as it gets out date below when buffer_queue_.back().start is modified below.",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 42
+      },
+      "revId": "c25249eeebdeec2bd843da08fe3b36fec891a397",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
