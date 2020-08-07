@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3b3995e_97ba8da3",
+        "filename": "host/frontend/webrtc/adb_handler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-08-07T20:38:17Z",
+      "side": 1,
+      "message": "This should be `len - sent`, so it doesn\u0027t over-send data if the first write is partial.",
+      "range": {
+        "startLine": 71,
+        "startChar": 52,
+        "endLine": 71,
+        "endChar": 55
+      },
+      "revId": "5c8dd189a1a8d92dc3f3feea0bc967aa64a8b4e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
