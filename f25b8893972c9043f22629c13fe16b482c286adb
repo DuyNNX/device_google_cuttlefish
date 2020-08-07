@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "031c2a9d_350cb8e5",
+        "filename": "host/frontend/gcastv2/signaling_server/assets/js/cf_webrtc.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-08-07T00:07:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a06b5be3_0992f9d6",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 69
+      },
+      "revId": "f25b8893972c9043f22629c13fe16b482c286adb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f17f9c92_64f40631",
         "filename": "host/frontend/webrtc/lib/client_handler.cpp",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "927d824b_a08df3b0",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-08-07T00:07:29Z",
+      "side": 1,
+      "message": "Actually, that was an oversight: the observer should have a OnControlMessage() function.\nFixed.",
+      "parentUuid": "f17f9c92_64f40631",
+      "range": {
+        "startLine": 332,
+        "startChar": 0,
+        "endLine": 332,
+        "endChar": 56
+      },
+      "revId": "f25b8893972c9043f22629c13fe16b482c286adb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e1a65c2_605fcfc9",
         "filename": "host/frontend/webrtc/lib/client_handler.cpp",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "f25b8893972c9043f22629c13fe16b482c286adb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fe1fef4_c757ae7a",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-08-07T00:07:29Z",
+      "side": 1,
+      "message": "That\u0027s up to you (the person writing the control panel) 😊\n\nThis is just passing a function object to the observer that allows the observer to send data over the control channel to this client. To send that data you have to call the object and give it a buffer, a size and a hint on whether the data being sent is text or binary (don\u0027t know why you have to provide that, but the data channel protocol requires it).",
+      "parentUuid": "7e1a65c2_605fcfc9",
+      "range": {
+        "startLine": 549,
+        "startChar": 0,
+        "endLine": 549,
+        "endChar": 54
+      },
+      "revId": "f25b8893972c9043f22629c13fe16b482c286adb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
