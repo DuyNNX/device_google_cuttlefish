@@ -22,6 +22,30 @@
       "revId": "5c8dd189a1a8d92dc3f3feea0bc967aa64a8b4e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fffeffaf_32053a87",
+        "filename": "host/frontend/webrtc/adb_handler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-08-08T01:31:42Z",
+      "side": 1,
+      "message": "Good catch! Fixed",
+      "parentUuid": "b3b3995e_97ba8da3",
+      "range": {
+        "startLine": 71,
+        "startChar": 52,
+        "endLine": 71,
+        "endChar": 55
+      },
+      "revId": "5c8dd189a1a8d92dc3f3feea0bc967aa64a8b4e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
