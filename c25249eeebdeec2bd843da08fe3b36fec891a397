@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "aa8af43d_4d3ee2f8",
+        "filename": "host/frontend/webrtc_operator/websocket_handler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-08-08T01:31:37Z",
+      "side": 1,
+      "message": "You\u0027re right. I had this as a reference first, but changed it while debugging some free after use issue and forgot to change it back.\nBTW, lws_write takes \u0027unsigned char*\u0027 instead of \u0027const unsigned char*\u0027, so I have to make it just \u0027auto\u0026\u0027 instead of \u0027const auto\u0026\u0027.\nDone",
+      "parentUuid": "13db6a2e_5041349f",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 6
+      },
+      "revId": "c25249eeebdeec2bd843da08fe3b36fec891a397",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "359f876e_e40db92e",
         "filename": "host/frontend/webrtc_operator/websocket_handler.cpp",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "c25249eeebdeec2bd843da08fe3b36fec891a397",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa0ab6d5_0383dcf8",
+        "filename": "host/frontend/webrtc_operator/websocket_handler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-08-08T01:31:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "359f876e_e40db92e",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 42
+      },
+      "revId": "c25249eeebdeec2bd843da08fe3b36fec891a397",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
