@@ -46,6 +46,30 @@
       "revId": "5bd0c83e0fac7cf2fcc88d689343ef0e04cb6aaf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45d729f8_2322dc36",
+        "filename": "host/commands/console_forwarder/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-08-10T19:46:05Z",
+      "side": 1,
+      "message": "good point. I missed the differentiation between socket and non-socket fds.\nThe comment above it already says pty, so that\u0027s enough.",
+      "parentUuid": "33017af3_1a5d1824",
+      "range": {
+        "startLine": 150,
+        "startChar": 15,
+        "endLine": 150,
+        "endChar": 39
+      },
+      "revId": "5bd0c83e0fac7cf2fcc88d689343ef0e04cb6aaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
