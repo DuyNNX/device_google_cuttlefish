@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "719c3b63_fe7d1a50",
+        "filename": "host/commands/console_forwarder/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-08-10T19:05:18Z",
+      "side": 1,
+      "message": "according to the write manpage you have to check for EAGAIN and EWOULDBLOCK because these could be different and implementations could return either.",
+      "range": {
+        "startLine": 150,
+        "startChar": 15,
+        "endLine": 150,
+        "endChar": 39
+      },
+      "revId": "5bd0c83e0fac7cf2fcc88d689343ef0e04cb6aaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
