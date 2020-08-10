@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b158ece1_6ee1459b",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-08-10T20:16:57Z",
+      "side": 1,
+      "message": "nit: I think this could be simplified into\n\n```\nstd::string console_dev \u003d FLAGS_vm_manager \u003d\u003d QemuManager::name() \u0026\u0026 cuttlefish::HostArch() \u003d\u003d \"aarch64\"? \"ttyAMA0\" : \"ttyS0\";\nvm_manager_cmdline +\u003d \" androidboot.console\u003d\" + console_dev;\nif (FLAGS_kgdb) {\n\tvm_manager_cmdline +\u003d \" kgdboc_earlycon kgdbcon kgdboc\u003d\" + console_dev;\n}\n```\n\nAnd, if you re-write the whole block as follows, it\u0027s easier to see that the only change change in cmdline is in the console device being used.\n\n```\nstd::string console_dev;\n// If the bootloader is enabled, virtio console can\u0027t be used since\n// uboot doesn\u0027t support it.\nauto can_use_virtio_console \u003d !FLAGS_kgdb \u0026\u0026 !FLAGS_use_bootloader;\nif (can_use_virtio_console) {\n\tconsole_dev \u003d \"hvc1\";\n} else {\n\t// crosvm ARM does not support ttyAMA. ttyAMA is a part of ARM arch.\n\tif (cuttlefish::HostArch() \u003d\u003d \"aarch64\" \u0026\u0026 FLAGS_vm_manager !\u003d CrosvmManager::name()) {\n\t\tconsole_dev \u003d \"ttyAMA0\";\n\t} else {\n\t\t// crosvm ARM does not support ttyAMA. ttyAMA is a part of ARM arch.\n\t\tconsole_dev \u003d \"ttyS0\";\t\t\n\t}\n}\n\nvm_manager_cmdline +\u003d \" androidboot.console\u003d\" + console_dev;\nif (FLAGS_kgdb) {\n\tvm_manager_cmdline +\u003d \" kgdboc_earlycon kgdbcon kgdboc\u003d\" + console_dev;\n}\n```",
+      "range": {
+        "startLine": 395,
+        "startChar": 4,
+        "endLine": 405,
+        "endChar": 5
+      },
+      "revId": "9b735a7fdf3eec4bf07640101b33c4302c3f5b15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
