@@ -22,6 +22,30 @@
       "revId": "5bd0c83e0fac7cf2fcc88d689343ef0e04cb6aaf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33017af3_1a5d1824",
+        "filename": "host/commands/console_forwarder/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-08-10T19:29:53Z",
+      "side": 1,
+      "message": "Since this is a pty device and not a socket, the write manpage says that write only returns EAGAIN in this scenario (https://man7.org/linux/man-pages/man2/write.2.html).\n\nWould a comment be sufficient to indicate this to the reader?",
+      "parentUuid": "719c3b63_fe7d1a50",
+      "range": {
+        "startLine": 150,
+        "startChar": 15,
+        "endLine": 150,
+        "endChar": 39
+      },
+      "revId": "5bd0c83e0fac7cf2fcc88d689343ef0e04cb6aaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }

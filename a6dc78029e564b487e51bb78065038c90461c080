@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5bbadeb2_bfe460d0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-08-10T19:29:53Z",
+      "side": 1,
+      "message": "Resolved by making the write nonblocking per your suggestion offline.",
+      "parentUuid": "d7698bfd_9524d16e",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 72
+      },
+      "revId": "a6dc78029e564b487e51bb78065038c90461c080",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02a867b0_c797e7ec",
         "filename": "host/commands/console_forwarder/main.cpp",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "a6dc78029e564b487e51bb78065038c90461c080",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a479b6e_730e7d73",
+        "filename": "host/commands/console_forwarder/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-08-10T19:29:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02a867b0_c797e7ec",
+      "range": {
+        "startLine": 195,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 1
+      },
+      "revId": "a6dc78029e564b487e51bb78065038c90461c080",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
