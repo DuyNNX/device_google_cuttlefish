@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30ba4deb_47f5a540",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-08-10T16:17:43Z",
+      "side": 1,
+      "message": "minor comment nits",
+      "revId": "b24cb497290fad9e7cc620333fd96c8876b97a8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4f10af6f_e7bdea18",
+        "filename": "host/commands/secure_env/insecure_fallback_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-08-10T16:17:43Z",
+      "side": 1,
+      "message": "Should this be an \u0027and\u0027? or should \u0027lose\u0027 be changed to \u0027hide\u0027? Seeing \u0027[A] but [B]\u0027 makes me think that [A] is different than [B] but the current wording makes me thing that both are negatives.",
+      "range": {
+        "startLine": 30,
+        "startChar": 38,
+        "endLine": 30,
+        "endChar": 41
+      },
+      "revId": "b24cb497290fad9e7cc620333fd96c8876b97a8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a1ea6b5_5f7726a0",
+        "filename": "host/commands/secure_env/insecure_fallback_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-08-10T16:17:43Z",
+      "side": 1,
+      "message": "optional: maybe add a sentence to the class comment about the thread-safety-ness of the class? It seems like you would need to synchronize externally for multiple Writes().",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 56
+      },
+      "revId": "b24cb497290fad9e7cc620333fd96c8876b97a8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
