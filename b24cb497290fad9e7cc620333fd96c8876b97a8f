@@ -42,6 +42,30 @@
     },
     {
       "key": {
+        "uuid": "54e40af8_6236c482",
+        "filename": "host/commands/secure_env/insecure_fallback_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-08-10T20:05:54Z",
+      "side": 1,
+      "message": "Good catch. You\u0027re right, this should be \"and\" not \"but\".",
+      "parentUuid": "4f10af6f_e7bdea18",
+      "range": {
+        "startLine": 30,
+        "startChar": 38,
+        "endLine": 30,
+        "endChar": 41
+      },
+      "revId": "b24cb497290fad9e7cc620333fd96c8876b97a8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a1ea6b5_5f7726a0",
         "filename": "host/commands/secure_env/insecure_fallback_storage.h",
         "patchSetId": 2
@@ -62,6 +86,30 @@
       "revId": "b24cb497290fad9e7cc620333fd96c8876b97a8f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbc1e159_097a7c51",
+        "filename": "host/commands/secure_env/insecure_fallback_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-08-10T20:05:54Z",
+      "side": 1,
+      "message": "Good point, done.",
+      "parentUuid": "6a1ea6b5_5f7726a0",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 56
+      },
+      "revId": "b24cb497290fad9e7cc620333fd96c8876b97a8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
