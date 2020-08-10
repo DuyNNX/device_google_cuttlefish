@@ -22,6 +22,30 @@
       "revId": "c18c5637ab31cb06ef79099730e7bef108471f40",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3a0e584_951dc331",
+        "filename": "host/commands/secure_env/tpm_gatekeeper.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-08-10T20:06:53Z",
+      "side": 1,
+      "message": "Good point, done.",
+      "parentUuid": "a264a62a_118311e3",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 130
+      },
+      "revId": "c18c5637ab31cb06ef79099730e7bef108471f40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
