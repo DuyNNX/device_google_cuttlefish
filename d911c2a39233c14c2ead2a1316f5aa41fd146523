@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "32d502be_a54b70bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1067098
+      },
+      "writtenOn": "2020-08-11T01:52:27Z",
+      "side": 1,
+      "message": "Yes, as far as I know we aren\u0027t set up to actually boot e.g. aosp_x86 images on our CI (we can build them, but not boot them), but that support exists for CF hence the addition of a CF target.",
+      "parentUuid": "34799107_393804b1",
+      "revId": "d911c2a39233c14c2ead2a1316f5aa41fd146523",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "549c761a_fae05457",
         "filename": "shared/BoardConfig.mk",
         "patchSetId": 1
