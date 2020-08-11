@@ -46,6 +46,20 @@ function ConnectToDevice(device_id) {
     logcatBtn.remove();
   };
 
+  function createControlPanelButton(id, text) {
+    let button = document.createElement('button');
+    button.id = id;
+    button.innerHTML = text;
+    document.getElementById('control_panel').appendChild(button);
+    button.addEventListener('mousedown', onControlPanelButton);
+    button.addEventListener('mouseup', onControlPanelButton);
+    button.addEventListener('mouseout', onControlPanelButton);
+  }
+  createControlPanelButton('powerButton', 'Power');
+  // TODO(b/163628929): Add volume buttons.
+  //createControlPanelButton('volumeUpButton', 'Volume Up');
+  //createControlPanelButton('volumeDownButton', 'Volume Down');
+
   let options = {
     wsUrl: ((location.protocol == 'http:') ? 'ws://' : 'wss://') +
       location.host + '/connect_client',
@@ -76,6 +90,18 @@ function ConnectToDevice(device_id) {
       startKeyboardTracking();
       keyboardCaptureButton.classList.add(selectedClass);
     }
+  }
+
+  function onControlPanelButton(e) {
+    var command;
+    if (e.target.id == 'powerButton') {
+      command = 'power';
+    }
+    // TODO(163628929): Handle volume buttons.
+    deviceConnection.sendControlCommand({
+      command: command,
+      state: e.type == 'mousedown' ? "down" : "up",
+    });
   }
 
   function startMouseTracking() {

@@ -15,6 +15,9 @@
  -->
 
 <html>
+    <link
+      href="//fonts.googleapis.com/css?family=Open+Sans:300,400&lang=en"
+      rel="stylesheet" type="text/css">
     <head>
         <title>My Virtual Device Playground</title>
 
@@ -30,16 +33,15 @@
         <button id="keyboardCaptureBtn">Capture Keyboard</button>
         <button id="showLogcatBtn">Show Logcat</button>
         <hr>
-        <section class="noscroll">
-            <div class="one">
-                <video id="deviceScreen" autoplay ></video>
-            </div>
-
-            <div class="two" >
-                <textarea id="logcat" rows="55" cols="120" readonly >
-                </textarea>
-            </div>
-        </section>
+        <div id='leftpane'>
+          <video id="deviceScreen" autoplay ></video>
+        </div>
+        <div id='rightpane'>
+          <div id='control_panel'>
+            <h2>Device Controls</h2>
+          </div>
+          <textarea id="logcat" rows="55" cols="120" readonly ></textarea>
+        </div>
       </section>
 
         <script src="js/logcat.js"></script>

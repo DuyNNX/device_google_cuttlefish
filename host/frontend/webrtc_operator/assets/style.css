@@ -15,54 +15,20 @@
  */
 
 body {
-    background-color:black
+    background-color:black;
+    width: 100%;
+    height: 100%;
+    margin: 0;
 }
 
 #device_connection {
-  visibility: hidden;
+    visibility: hidden;
 }
 
-#device_selector {
-  color: whitesmoke;
-}
-#device_selector li.device_entry {
-  cursor: pointer;
-}
-
-.noscroll {
-    touch-action: none;
-}
-
-.one {
-    float: left;
-}
-
-#logcat {
-    display: none;
-    font-family: monospace;
-    padding: 10px;
-}
-
-button.selected {
+#device_connection button.selected {
     background-color: #aaaaaa;
     border-style: solid;
     border-color: #aaaaaa;
-}
-
-
-.noscroll {
-    text-align: center;
-}
-
-section.noscroll div.one {
-    display: inline-block;
-    width: 100%;
-    height: 90%;
-}
-
-#deviceScreen {
-    max-width: 100%;
-    max-height: 100%;
 }
 
 #refresh_list {
@@ -73,12 +39,66 @@ section.noscroll div.one {
     margin-left: 10px;
 }
 
-#logcat {
-  color: #aaaaaa;
-  background-color: black;
-  margin-top: 40px;
+#device_selector {
+    color: whitesmoke;
+}
+#device_selector li.device_entry {
+    cursor: pointer;
 }
 
+
 #device_connection video {
-  touch-action: none;
+    touch-action: none;
+}
+
+#leftpane {
+    touch-action: none;
+    float: left;
+    width: 30%;
+    height: 90%;
+    display: inline-block;
+}
+
+#deviceScreen {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+
+#rightpane {
+    float: right;
+    width: 70%;
+    text-align: left;
+}
+
+#control_panel {
+    font-family: 'Open Sans', sans-serif;
+    width: 600px;
+}
+
+#control_panel h2 {
+    color: white;
+}
+
+#control_panel button {
+    height: 80px;
+    width: 150px;
+    display: inline-block;
+    margin: 0 0.5em;
+    font-size: 20px;
+    border: none;
+    background-color: #dbdbdb;
+    transition-duration: 0.2s;
+}
+#control_panel button:hover {
+    background-color: #c9c9c9;
+}
+
+#logcat {
+    display: none;
+    font-family: monospace;
+    padding: 10px;
+    color: #aaaaaa;
+    background-color: black;
+    margin-top: 40px;
 }

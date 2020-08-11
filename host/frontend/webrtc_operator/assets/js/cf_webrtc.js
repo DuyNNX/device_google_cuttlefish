@@ -185,8 +185,8 @@ class DeviceConnection {
   }
 
   // Send control commands to the device
-  sendControlMessage(msg) {
-    this._controlChannel.send(msg);
+  sendControlCommand(command) {
+    this._controlChannel.send(JSON.stringify(command));
   }
 
   // Provide a callback to receive control-related comms from the device
