@@ -36,7 +36,7 @@ class ConnectionObserver {
   virtual void OnAdbChannelOpen(
       std::function<bool(const uint8_t*, size_t)> adb_message_sender) = 0;
   virtual void OnAdbMessage(const uint8_t* msg, size_t size) = 0;
-  virtual void OnControlMessage(const uint8_t* msg, size_t size) = 0;
+  virtual void OnControlCommand(const std::string& command, const std::string& state) = 0;
 };
 
 class ConnectionObserverFactory {
