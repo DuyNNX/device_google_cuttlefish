@@ -56,9 +56,8 @@ function ConnectToDevice(device_id) {
     button.addEventListener('mouseout', onControlPanelButton);
   }
   createControlPanelButton('powerButton', 'Power');
-  // TODO(b/163628929): Add volume buttons.
-  //createControlPanelButton('volumeUpButton', 'Volume Up');
-  //createControlPanelButton('volumeDownButton', 'Volume Down');
+  createControlPanelButton('volumeUpButton', 'Volume Up');
+  createControlPanelButton('volumeDownButton', 'Volume Down');
 
   let options = {
     wsUrl: ((location.protocol == 'http:') ? 'ws://' : 'wss://') +
@@ -96,8 +95,11 @@ function ConnectToDevice(device_id) {
     var command;
     if (e.target.id == 'powerButton') {
       command = 'power';
+    } else if (e.target.id == 'volumeUpButton') {
+      command = 'volumeup';
+    } else if (e.target.id == 'volumeDownButton') {
+      command = 'volumedown';
     }
-    // TODO(163628929): Handle volume buttons.
     deviceConnection.sendControlCommand({
       command: command,
       state: e.type == 'mousedown' ? "down" : "up",
