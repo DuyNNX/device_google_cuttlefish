@@ -48,3 +48,12 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.telephony.gsm.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.telephony.gsm.xml
 
 DEVICE_PACKAGE_OVERLAYS += device/google/cuttlefish/shared/phone/overlay
+
+# TODO(b/163628929): Remove this custom Key Layout file.
+# Add a custom Key Layout for the Crosvm Virtio Keyboard.
+# This .kl file is a copy of Generic.kl, but with:
+#   F1 mapped to VOLUME_MUTE
+#   F2 mapped to VOLUME_DOWN
+#   F3 mapped to VOLUME_UP
+PRODUCT_COPY_FILES += \
+    device/google/cuttlefish/shared/phone/Crosvm_Virtio_Keyboard.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/Crosvm_Virtio_Keyboard.kl

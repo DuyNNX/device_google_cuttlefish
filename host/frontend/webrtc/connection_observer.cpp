@@ -163,10 +163,17 @@ class ConnectionObserverImpl
     LOG(VERBOSE) << "Control command: " << command << " (" << state << ")";
     if (command == "power") {
       OnKeyboardEvent(KEY_POWER, state == "down");
-    }
-    else {
+    } else if (command == "volumemute") {
+      // TODO(b/163628929): Send KEY_MUTE
+      OnKeyboardEvent(KEY_F1, state == "down");
+    } else if (command == "volumedown") {
+      // TODO(b/163628929): Send KEY_VOLUMEDOWN
+      OnKeyboardEvent(KEY_F2, state == "down");
+    } else if (command == "volumeup") {
+      // TODO(b/163628929): Send KEY_VOLUMEUP
+      OnKeyboardEvent(KEY_F3, state == "down");
+    } else {
       LOG(WARNING) << "Unsupported control command: " << command << " (" << state << ")";
-      // TODO(b/163628929): Handle VOLUME commands.
       // TODO(b/163081337): Handle custom commands.
     }
   }
