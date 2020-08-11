@@ -46,6 +46,26 @@ function ConnectToDevice(device_id) {
     logcatBtn.remove();
   };
 
+  function createControlPanelButton(command, title, img_src) {
+    let button = document.createElement('button');
+    document.getElementById('control_panel').appendChild(button);
+    button.title = title;
+    button.dataset.command = command;
+    button.addEventListener('mousedown', onControlPanelButton);
+    button.addEventListener('mouseup', onControlPanelButton);
+    button.addEventListener('mouseout', onControlPanelButton);
+
+    let img = document.createElement('img');
+    button.appendChild(img);
+    img.src = img_src;
+    img.alt = title;
+  }
+  // TODO(b/163628929): Add volume buttons.
+  createControlPanelButton('power', 'Power', 'https://fonts.gstatic.com/s/i/googlematerialicons/power_settings_new/v6/black-48dp/1x/gm_power_settings_new_black_48dp.png');
+  createControlPanelButton('volumemute', 'Volume Mute', 'https://fonts.gstatic.com/s/i/googlematerialicons/volume_mute/v6/black-48dp/1x/gm_volume_mute_black_48dp.png');
+  createControlPanelButton('volumedown', 'Volume Down', 'https://fonts.gstatic.com/s/i/googlematerialicons/volume_down/v6/black-48dp/1x/gm_volume_down_black_48dp.png');
+  createControlPanelButton('volumeup', 'Volume Up', 'https://fonts.gstatic.com/s/i/googlematerialicons/volume_up/v6/black-48dp/1x/gm_volume_up_black_48dp.png');
+
   let options = {
     wsUrl: ((location.protocol == 'http:') ? 'ws://' : 'wss://') +
       location.host + '/connect_client',
@@ -76,6 +96,14 @@ function ConnectToDevice(device_id) {
       startKeyboardTracking();
       keyboardCaptureButton.classList.add(selectedClass);
     }
+  }
+
+  function onControlPanelButton(e) {
+    // TODO(163628929): Handle volume buttons.
+    deviceConnection.sendControlCommand({
+      command: e.target.dataset.command,
+      state: e.type == 'mousedown' ? "down" : "up",
+    });
   }
 
   function startMouseTracking() {
