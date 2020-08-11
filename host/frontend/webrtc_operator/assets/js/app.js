@@ -46,6 +46,11 @@ function ConnectToDevice(device_id) {
     logcatBtn.remove();
   };
 
+  let powerButton = document.getElementById('powerBtn');
+  powerButton.addEventListener('mousedown', onPowerButton);
+  powerButton.addEventListener('mouseup', onPowerButton);
+  powerButton.addEventListener('mouseout', onPowerButton);
+
   let options = {
     wsUrl: ((location.protocol == 'http:') ? 'ws://' : 'wss://') +
       location.host + '/connect_client',
@@ -76,6 +81,13 @@ function ConnectToDevice(device_id) {
       startKeyboardTracking();
       keyboardCaptureButton.classList.add(selectedClass);
     }
+  }
+
+  function onPowerButton(e) {
+    deviceConnection.sendControlCommand({
+      command: 'power',
+      state: e.type == 'mousedown' ? "down" : "up",
+    });
   }
 
   function startMouseTracking() {
