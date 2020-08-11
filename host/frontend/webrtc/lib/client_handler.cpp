@@ -322,13 +322,37 @@ ControlChannelHandler::~ControlChannelHandler() {
 }
 
 void ControlChannelHandler::OnStateChange() {
-  LOG(VERBOSE) << "Input channel state changed to "
+  LOG(VERBOSE) << "Control channel state changed to "
                << webrtc::DataChannelInterface::DataStateString(
                       control_channel_->state());
 }
 
 void ControlChannelHandler::OnMessage(const webrtc::DataBuffer &msg) {
-  observer_->OnControlMessage(msg.data.cdata(), msg.size());
+  if (msg.binary) {
+    // TODO (jemoreira) consider binary protocol to avoid JSON parsing overhead
+    LOG(ERROR) << "Received invalid (binary) data on input channel";
+    return;
+  }
+  auto size = msg.size();
+
+  Json::Value evt;
+  Json::Reader json_reader;
+  auto str = msg.data.cdata<char>();
+  if (!json_reader.parse(str, str + size, evt) < 0) {
+    LOG(ERROR) << "Received invalid JSON object over control channel";
+    return;
+  }
+  auto result =
+      validateJsonObject(evt, "command",
+                         {{"command", Json::ValueType::stringValue},
+                          {"state", Json::ValueType::stringValue}});
+  if (!result.ok()) {
+    LOG(ERROR) << result.error();
+    return;
+  }
+  auto event_command = evt["command"].asString();
+  auto event_state = evt["state"].asString();
+  observer_->OnControlCommand(event_command, event_state);
 }
 
 void ControlChannelHandler::Send(const uint8_t *msg, size_t size, bool binary) {
