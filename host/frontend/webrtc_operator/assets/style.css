@@ -15,7 +15,10 @@
  */
 
 body {
-    background-color:black
+    background-color:black;
+    width: 100%;
+    height: 100%;
+    margin: 0;
 }
 
 #device_connection {
@@ -29,18 +32,27 @@ body {
   cursor: pointer;
 }
 
-.noscroll {
+#leftpane {
     touch-action: none;
+    float: left;
+    width: 30%;
+    height: 90%;
+    display: inline-block;
 }
 
-.one {
-    float: left;
+#rightpane {
+    /*float: left;*/
+    width: 70%;
+    text-align: left;
 }
 
 #logcat {
     display: none;
     font-family: monospace;
     padding: 10px;
+    color: #aaaaaa;
+    background-color: black;
+    margin-top: 40px;
 }
 
 button.selected {
@@ -49,16 +61,6 @@ button.selected {
     border-color: #aaaaaa;
 }
 
-
-.noscroll {
-    text-align: center;
-}
-
-section.noscroll div.one {
-    display: inline-block;
-    width: 100%;
-    height: 90%;
-}
 
 #deviceScreen {
     max-width: 100%;
@@ -71,12 +73,6 @@ section.noscroll div.one {
 
 #device_list .device_entry button {
     margin-left: 10px;
-}
-
-#logcat {
-  color: #aaaaaa;
-  background-color: black;
-  margin-top: 40px;
 }
 
 #device_connection video {
