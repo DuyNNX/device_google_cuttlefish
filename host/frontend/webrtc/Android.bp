@@ -17,6 +17,7 @@ cc_library_static {
     name: "libcuttlefish_webrtc",
     srcs: [
         "lib/client_handler.cpp",
+        "lib/connection_observer.cpp",
         "lib/keyboard.cpp",
         "lib/port_range_socket_factory.cpp",
         "lib/streamer.cpp",
