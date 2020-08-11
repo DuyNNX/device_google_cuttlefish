@@ -137,8 +137,12 @@ class ConnectionObserverImpl
   void OnAdbMessage(const uint8_t *msg, size_t size) override {
     adb_handler_->handleMessage(msg, size);
   }
-  void OnControlMessage(const uint8_t */*msg*/, size_t /*size*/) override {
+  void OnControlCommand(const std::string& command) override {
+    LOG(INFO) << "Control Command: " << command;
     // TODO (b/163078987): Respond to control commands from the clients
+    if (command == "power") {
+    //  OnKeyboardEvent(KEY_POWER, true);
+    }
   }
 
  private:

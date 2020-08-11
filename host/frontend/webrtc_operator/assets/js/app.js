@@ -46,6 +46,11 @@ function ConnectToDevice(device_id) {
     logcatBtn.remove();
   };
 
+  let powerButton = document.getElementById('powerBtn');
+  powerButton.addEventListener('click', onPowerButton);
+  powerButton.addEventListener('onmousedown', onPowerButton);
+  powerButton.addEventListener('onmouseup', onPowerButton);
+
   let options = {
     wsUrl: ((location.protocol == 'http:') ? 'ws://' : 'wss://') +
       location.host + '/connect_client',
@@ -76,6 +81,14 @@ function ConnectToDevice(device_id) {
       startKeyboardTracking();
       keyboardCaptureButton.classList.add(selectedClass);
     }
+  }
+
+  function onPowerButton(e) {
+    console.log('danielnorman power button:');
+    console.log(e);
+    deviceConnection.sendControlCommand({
+      command: 'power',
+    });
   }
 
   function startMouseTracking() {
