@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29ca4ff4_9ee78c57",
+        "filename": "host/commands/secure_env/gatekeeper_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-08-11T18:36:23Z",
+      "side": 1,
+      "message": "The mechanism for destruction here is the unique_ptr right? i.e. if the caller of this function re-assigns the resulting unique ptr, the value there gets destroyed? Or is it based on overwriting the value attached to the that key using the Write function?",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 16
+      },
+      "revId": "9ef98c4a16cc65838284430cd70e24dbaec45081",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
