@@ -17,6 +17,10 @@
 #pragma once
 
 #include <functional>
+#include <map>
+#include <optional>
+
+#include <json/json.h>
 
 namespace cuttlefish {
 namespace webrtc_streaming {
@@ -45,6 +49,25 @@ class ConnectionObserverFactory {
   // Called when a new connection is requested
   virtual std::shared_ptr<ConnectionObserver> CreateObserver() = 0;
 };
+
+class ValidationResult {
+ public:
+  ValidationResult() = default;
+  ValidationResult(const std::string &error) : error_(error) {}
+
+  // Helper method to ensure a json object has the required fields convertible
+  // to the appropriate types.
+  static ValidationResult ValidateJsonObject(
+    const Json::Value &obj, const std::string &type,
+    const std::map<std::string, Json::ValueType> &fields);
+
+  bool ok() const { return !error_.has_value(); }
+  std::string error() const { return error_.value_or(""); }
+
+ private:
+  std::optional<std::string> error_;
+};
+
 
 }  // namespace webrtc_streaming
 }  // namespace cuttlefish
