@@ -70,6 +70,30 @@
       "revId": "9ef98c4a16cc65838284430cd70e24dbaec45081",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bc230c7_2f88c45a",
+        "filename": "host/commands/secure_env/gatekeeper_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-08-12T04:48:03Z",
+      "side": 1,
+      "message": "Whoops. Didn\u0027t mean to resolve just yet.",
+      "parentUuid": "191c69db_aeccbf4f",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 16
+      },
+      "revId": "9ef98c4a16cc65838284430cd70e24dbaec45081",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
