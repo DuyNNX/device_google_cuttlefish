@@ -34,6 +34,24 @@
       "revId": "8c2df01290962715b9981039d6ec05b727c8db09",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "863496ab_bd88c587",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-08-12T17:49:45Z",
+      "side": 1,
+      "message": "If we are going to add another target for CI anyway, and FVP is still goldfish-based, let\u0027s add a goldfish target instead.",
+      "parentUuid": "18e5746a_70539107",
+      "revId": "8c2df01290962715b9981039d6ec05b727c8db09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
