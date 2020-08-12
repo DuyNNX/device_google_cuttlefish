@@ -2,6 +2,98 @@
   "comments": [
     {
       "key": {
+        "uuid": "e37ab701_986c6e89",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-08-12T19:20:59Z",
+      "side": 1,
+      "message": "Don\u0027t do this parsing here, move it to the observer implementation.\n\nFrom the library point of view these commands should be a black box. Webrtc streaming is designed to be usable with other devices (emulator) as well. They should be able to take both this library and the one in cf_webrtc.js and write their own streamer and client app with it. But other devices won\u0027t necessarily support the same commands (the emulator uses gRPC IIRC).\n\nSo, for this class those messages should just be a buffer and a length, and then the particular observer implementation receiving should parse accordingly. This means that the equivalent methods in the client library should also treat this messages as just buffers and be unaware of its contents (which I think I didn\u0027t do, so you should probably fix it for).",
+      "range": {
+        "startLine": 331,
+        "startChar": 2,
+        "endLine": 355,
+        "endChar": 58
+      },
+      "revId": "d9c8c286c201788ff3ff48a27d1eebce4b781bd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dcb37ef_2517d457",
+        "filename": "host/frontend/webrtc_operator/assets/index.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-08-12T19:20:59Z",
+      "side": 1,
+      "message": "Why do you need this?\nWe have tried not to depend on external resources in this client to keep it simple and ensure it works with the minimum requirements for cuttlefish (which don\u0027t include being connected to the internet) until now.",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 39
+      },
+      "revId": "d9c8c286c201788ff3ff48a27d1eebce4b781bd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af912be6_394b3eb8",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-08-12T19:20:59Z",
+      "side": 1,
+      "message": "\u0027mouseout\u0027 without \u0027mouseover\u0027 feels a bit strange. What are you capturing mouseout for?",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 62
+      },
+      "revId": "d9c8c286c201788ff3ff48a27d1eebce4b781bd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "624e72ea_1778eb36",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-08-12T19:20:59Z",
+      "side": 1,
+      "message": "Instead of checking the id of the button to determine the command, you could add the command as a data attribute of the button. See https://developer.mozilla.org/en-US/docs/Learn/HTML/Howto/Use_data_attributes.",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 5
+      },
+      "revId": "d9c8c286c201788ff3ff48a27d1eebce4b781bd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4e0d05aa_9a8ed5de",
         "filename": "host/frontend/webrtc_operator/assets/js/app.js",
         "patchSetId": 5
@@ -22,6 +114,30 @@
       "revId": "d9c8c286c201788ff3ff48a27d1eebce4b781bd2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b601d13_7279e5a6",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-08-12T19:20:59Z",
+      "side": 1,
+      "message": "SG\nAre you intentionally interpreting \u0027mouseout\u0027 as an \u0027up\u0027? I think this generates an \u0027up\u0027 event every time the user passes the mouse over the button, even without clicking.",
+      "parentUuid": "4e0d05aa_9a8ed5de",
+      "range": {
+        "startLine": 103,
+        "startChar": 6,
+        "endLine": 103,
+        "endChar": 51
+      },
+      "revId": "d9c8c286c201788ff3ff48a27d1eebce4b781bd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     },
     {
       "key": {
