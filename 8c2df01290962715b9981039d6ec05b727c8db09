@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c81c69ec_e6be196c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-08-12T16:18:45Z",
+      "side": 1,
+      "message": "Frank, is it true that the aosp master build of the emulator doesn\u0027t boot?\n\nNote that just because we add this lunch target to cuttlefish, it does not mean that it can be added to presubmit (likely it cannot for capacity reasons), so that isn\u0027t a valid reason to make this change to CF instead of the emulator.",
+      "revId": "8c2df01290962715b9981039d6ec05b727c8db09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
