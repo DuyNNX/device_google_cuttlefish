@@ -46,6 +46,30 @@
       "revId": "9ef98c4a16cc65838284430cd70e24dbaec45081",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "191c69db_aeccbf4f",
+        "filename": "host/commands/secure_env/gatekeeper_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-08-12T04:47:33Z",
+      "side": 1,
+      "message": "Could that be specified as a comment (the bit about the malformed request causing data loss by overwriting stored values)? It\u0027s not fairly clear how to go about doing this form of deletion from the comment above the class.",
+      "parentUuid": "f432a5f0_41c05e09",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 16
+      },
+      "revId": "9ef98c4a16cc65838284430cd70e24dbaec45081",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
