@@ -22,6 +22,30 @@
       "revId": "9ef98c4a16cc65838284430cd70e24dbaec45081",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f432a5f0_41c05e09",
+        "filename": "host/commands/secure_env/gatekeeper_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-08-12T01:01:34Z",
+      "side": 1,
+      "message": "There is no mechanism for destroying key/value pairs at this point. The std::unique_ptr manages the memory of the TPM2B_MAX_NV_BUFFER that holds the binary data that is saved, but the value returned is only a copy of the data. For the two implementations of this class written now, one stores these values on disk with an in-memory cache, and the other stores the keys on disk with an in-memory cache and stores the values inside the TPM storage.\n\nYou\u0027re right that as implemented today the same result is accomplished by overwriting the value with a new one using Write. Gatekeeper doesn\u0027t have an API interface to delete users, the closest it comes is that some malformed requests by design cause data loss by triggering a Write in the storage backend that writes over the stored values.",
+      "parentUuid": "29ca4ff4_9ee78c57",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 16
+      },
+      "revId": "9ef98c4a16cc65838284430cd70e24dbaec45081",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
