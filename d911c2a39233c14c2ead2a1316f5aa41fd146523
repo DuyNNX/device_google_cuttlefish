@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "14c4d71f_8911a6dc",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1322766
+      },
+      "writtenOn": "2020-08-12T16:10:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6c075da_8c57513a",
+      "range": {
+        "startLine": 97,
+        "startChar": 9,
+        "endLine": 97,
+        "endChar": 37
+      },
+      "revId": "d911c2a39233c14c2ead2a1316f5aa41fd146523",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d1b9d74_26226431",
         "filename": "shared/mini/device.mk",
         "patchSetId": 1
@@ -163,6 +187,30 @@
       "revId": "d911c2a39233c14c2ead2a1316f5aa41fd146523",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa81ac38_ee4cf3ef",
+        "filename": "shared/mini/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1322766
+      },
+      "writtenOn": "2020-08-12T16:10:10Z",
+      "side": 1,
+      "message": "I have split this into two files so that I don\u0027t add anything to the other targets.\n\nNow that mini/device.mk is smaller, I could maybe move it into mini/aosp_cf.mk. I choose not to do this in case anyone wants to the target for other architectures.",
+      "parentUuid": "ae125341_b57ac8a0",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 1
+      },
+      "revId": "d911c2a39233c14c2ead2a1316f5aa41fd146523",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
