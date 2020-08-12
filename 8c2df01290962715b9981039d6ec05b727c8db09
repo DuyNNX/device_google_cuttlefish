@@ -52,6 +52,24 @@
       "revId": "8c2df01290962715b9981039d6ec05b727c8db09",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2b4cea5_bfae3c66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1067098
+      },
+      "writtenOn": "2020-08-12T18:04:43Z",
+      "side": 1,
+      "message": "It would mean that we lose the ability to boot test the configuration on CI (AFAIK). I\u0027m not saying that the emulator doesn\u0027t boot, I\u0027m saying that the CI doesn\u0027t know how to boot GF images (again, AFAIK). If that were not the case, I would expect to see boot test results on the aosp_x86 target of https://ci.android.com/builds/branches/aosp-master/grid whereas we see them being run on aosp_cf_x86_phone.",
+      "parentUuid": "863496ab_bd88c587",
+      "revId": "8c2df01290962715b9981039d6ec05b727c8db09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
