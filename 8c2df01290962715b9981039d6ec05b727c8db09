@@ -16,6 +16,24 @@
       "revId": "8c2df01290962715b9981039d6ec05b727c8db09",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "18e5746a_70539107",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1067098
+      },
+      "writtenOn": "2020-08-12T17:48:22Z",
+      "side": 1,
+      "message": "FYI, I\u0027m talking about CI in general, not presubmit. For this target in particular I expect that we may add it to throttled postsubmit.",
+      "parentUuid": "c81c69ec_e6be196c",
+      "revId": "8c2df01290962715b9981039d6ec05b727c8db09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
