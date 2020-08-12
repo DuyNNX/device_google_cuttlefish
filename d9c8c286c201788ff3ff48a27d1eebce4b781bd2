@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4e0d05aa_9a8ed5de",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-08-12T17:54:03Z",
+      "side": 1,
+      "message": "I left this as a generic \u0027state\u0027 rather than something like \"down: True\" in case any future controls have more than 2 states.",
+      "range": {
+        "startLine": 103,
+        "startChar": 6,
+        "endLine": 103,
+        "endChar": 51
+      },
+      "revId": "d9c8c286c201788ff3ff48a27d1eebce4b781bd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21aa4721_89d59508",
+        "filename": "host/frontend/webrtc_operator/assets/style.css",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-08-12T17:54:03Z",
+      "side": 1,
+      "message": "In addition to new sections for the control panel, I rearranged this file to be in order:\n1. Device selection elements\n2. Left pane (device video feed)\n3. Right pane (control panel above, logcat below)\n\nHere\u0027s a screenshot of the rendered page with logcat visible: https://screenshot.googleplex.com/42paAHLhGw8.png",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "d9c8c286c201788ff3ff48a27d1eebce4b781bd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
