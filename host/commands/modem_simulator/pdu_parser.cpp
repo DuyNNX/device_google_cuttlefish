@@ -15,8 +15,8 @@
 
 #include "host/commands/modem_simulator/pdu_parser.h"
 
-#include <unistd.h>
-
+#include <thread>
+#include <chrono>
 #include <algorithm>
 #include <ctime>
 #include <iomanip>
@@ -166,7 +166,7 @@ std::string PDUParser::CreateStatuReport(int message_reference) {
 
   pdu += originator_address_;
   pdu += GetCurrentTimeStamp();
-  sleep(1);
+  std::this_thread::sleep_for(std::chrono::milliseconds(1000));
   pdu += GetCurrentTimeStamp();
   pdu += "00"; /* "00" means that SMS have been sent successfully */
 

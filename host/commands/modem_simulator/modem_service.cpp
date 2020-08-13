@@ -17,6 +17,7 @@
 
 #include <cstring>
 
+#include <android-base/logging.h>
 #include "host/commands/modem_simulator/device_config.h"
 
 namespace cuttlefish {
