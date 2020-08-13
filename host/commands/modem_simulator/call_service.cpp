@@ -17,6 +17,12 @@
 
 #include "host/commands/modem_simulator/nvram_config.h"
 
+#include <iostream>
+#include <thread>
+#include <chrono>
+
+#include <android-base/logging.h>
+
 namespace cuttlefish {
 
 CallService::CallService(int32_t service_id, ChannelMonitor* channel_monitor,
@@ -236,7 +242,7 @@ void CallService::HandleDial(const Client& client, const std::string& command) {
   }
 
   client.SendCommandResponse("OK");
-  sleep(2);
+  std::this_thread::sleep_for(std::chrono::seconds(2));
 }
 
 void CallService::SendCallStatusToRemote(CallStatus& call,

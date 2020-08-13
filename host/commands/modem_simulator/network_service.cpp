@@ -23,6 +23,7 @@
 #include "host/commands/modem_simulator/nvram_config.h"
 #include "host/commands/modem_simulator/thread_looper.h"
 
+#include <android-base/logging.h>
 namespace cuttlefish {
 
 // string type; two byte location area code in hexadecimal format

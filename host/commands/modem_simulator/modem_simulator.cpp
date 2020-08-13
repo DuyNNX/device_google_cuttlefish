@@ -17,6 +17,7 @@
 
 #include <memory>
 
+#include <android-base/logging.h>
 #include "host/commands/modem_simulator/call_service.h"
 #include "host/commands/modem_simulator/data_service.h"
 #include "host/commands/modem_simulator/misc_service.h"
