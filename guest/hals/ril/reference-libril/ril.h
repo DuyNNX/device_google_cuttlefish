@@ -120,6 +120,7 @@ extern "C" {
 #define MAX_RADIO_ACCESS_NETWORKS 8
 #define MAX_BROADCAST_SMS_CONFIG_INFO 25
 
+#define RIL_RADIO_ACCESS_SPECIFIER_MAX_SIZE 8
 
 typedef void * RIL_Token;
 
@@ -2434,6 +2435,51 @@ typedef struct {
     RIL_RadioAccessSpecifier specifiers[MAX_RADIO_ACCESS_NETWORKS]; // Radio access networks
                                                                     // with bands/channels.
 } RIL_NetworkScanRequest;
+
+
+typedef enum {
+    RADIO_ACCESS_UNKNOWN = 0, /* Unknown access network */
+    RADIO_ACCESS_NET_GERAN = 1, /* GSM EDGE Radio Access Network */
+    RADIO_ACCESS_NET_UTRAN = 2, /* Universal Terrestrial Radio Access Network */
+    RADIO_ACCESS_NET_EUTRAN = 3, /* Evolved Universal Terrestrial Radio Access Network */
+    RADIO_ACCESS_NET_CDMA2000 = 4, /* CDMA 2000 network */
+    RADIO_ACCESS_NET_IWLAN = 5, /* Interworking Wireless LAN */
+    RADIO_ACCESS_NET_NGRAN = 6, /* Next-Generation Radio Access Network */
+/* the following definitions are extended in radio/1.4 */
+} RIL_RadioAccessNetworks_v1_5;
+
+typedef struct {
+    RIL_RadioAccessNetworks_v1_5 radio_access_network; // The type of network to scan.
+    uint32_t bands_length; // Length of bands
+    union {
+        RIL_GeranBands geran_bands[MAX_BANDS];
+        RIL_UtranBands utran_bands[MAX_BANDS];
+        RIL_EutranBands eutran_bands[MAX_BANDS];
+        RIL_NgranBands ngran_bands[MAX_BANDS];
+    } bands;
+    uint32_t channels_length; // Length of channels
+    uint32_t channels[MAX_CHANNELS]; // Frequency channels to scan
+} RIL_RadioAccessSpecifier_v1_5;
+
+typedef struct {
+    RIL_ScanType type;
+
+    int32_t interval;
+
+    uint32_t specifiers_length;  // Length of specifiers
+
+    RIL_RadioAccessSpecifier_v1_5 specifiers[RIL_RADIO_ACCESS_SPECIFIER_MAX_SIZE];
+
+    int32_t maxSearchTime;
+
+    int32_t incrementalResults;
+
+    int32_t incrementalResultsPeriodicity;
+
+    uint32_t mccMncsNumbers;
+
+    char **mccMncs;
+} RIL_NetworkScanRequest_v1_5;
 
 typedef enum {
     PARTIAL = 0x01,   // The result contains a part of the scan results
