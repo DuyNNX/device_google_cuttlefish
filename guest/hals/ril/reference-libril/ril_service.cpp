@@ -50,7 +50,7 @@ using android::RequestInfo;
 using android::requestToString;
 using android::sp;
 
-using DataRegStateResultV1_4 = android::hardware::radio::V1_4::DataRegStateResult;
+using RegStateResultV1_5 = android::hardware::radio::V1_5::RegStateResult;
 using PhysicalChannelConfigV1_4 =
     android::hardware::radio::V1_4::PhysicalChannelConfig;
 using RadioTechnologyV1_4 = android::hardware::radio::V1_4::RadioTechnology;
@@ -2427,26 +2427,22 @@ Return<void> RadioImpl_1_6::iccOpenLogicalChannel(int32_t serial, const hidl_str
 #if VDBG
     RLOGD("iccOpenLogicalChannel: serial %d", serial);
 #endif
-    if (s_vendorFunctions->version < 15) {
-        dispatchString(serial, mSlotId, RIL_REQUEST_SIM_OPEN_CHANNEL, aid.c_str());
-    } else {
-        RequestInfo *pRI = android::addRequestToList(serial, mSlotId, RIL_REQUEST_SIM_OPEN_CHANNEL);
-        if (pRI == NULL) {
-            return Void();
-        }
-
-        RIL_OpenChannelParams params = {};
-
-        params.p2 = p2;
-
-        if (!copyHidlStringToRil(&params.aidPtr, aid, pRI)) {
-            return Void();
-        }
-
-        CALL_ONREQUEST(pRI->pCI->requestNumber, &params, sizeof(params), pRI, mSlotId);
-
-        memsetAndFreeStrings(1, params.aidPtr);
+    RequestInfo *pRI = android::addRequestToList(serial, mSlotId, RIL_REQUEST_SIM_OPEN_CHANNEL);
+    if (pRI == NULL) {
+        return Void();
     }
+
+    RIL_OpenChannelParams params = {};
+
+    params.p2 = p2;
+
+    if (!copyHidlStringToRil(&params.aidPtr, aid, pRI)) {
+        return Void();
+    }
+
+    CALL_ONREQUEST(pRI->pCI->requestNumber, &params, sizeof(params), pRI, mSlotId);
+
+    memsetAndFreeStrings(1, params.aidPtr);
     return Void();
 }
 
@@ -3765,11 +3761,15 @@ Return<void> RadioImpl_1_6::setSystemSelectionChannels_1_5(int32_t serial,
     return Void();
 }
 
-int prepareNetworkScanRequest_1_5(RIL_NetworkScanRequest &scan_request,
+int prepareNetworkScanRequest_1_5(RIL_NetworkScanRequest_v1_5 &scan_request,
         const V1_5::NetworkScanRequest& request, RequestInfo *pRI) {
     scan_request.type = (RIL_ScanType) request.type;
     scan_request.interval = request.interval;
     scan_request.specifiers_length = request.specifiers.size();
+    scan_request.maxSearchTime = request.maxSearchTime;
+    scan_request.incrementalResults = request.incrementalResults;
+    scan_request.incrementalResultsPeriodicity = request.incrementalResultsPeriodicity;
+    scan_request.mccMncsNumbers = request.mccMncs.size();
 
     int intervalLow = static_cast<int>(V1_2::ScanIntervalRange::MIN);
     int intervalHigh = static_cast<int>(V1_2::ScanIntervalRange::MAX);
@@ -3804,18 +3804,42 @@ int prepareNetworkScanRequest_1_5(RIL_NetworkScanRequest &scan_request,
     }
 
     for (size_t i = 0; i < request.specifiers.size(); ++i) {
-        if (request.specifiers[i].bands.geranBands().size() > MAX_BANDS
-                || request.specifiers[i].bands.utranBands().size() > MAX_BANDS
-                || request.specifiers[i].bands.eutranBands().size() > MAX_BANDS
-                || request.specifiers[i].bands.ngranBands().size() > MAX_BANDS
-                || request.specifiers[i].channels.size() > MAX_CHANNELS) {
+        if (request.specifiers[i].channels.size() > MAX_CHANNELS) {
             sendErrorResponse(pRI, RIL_E_INVALID_ARGUMENTS);
             return -1;
         }
+        switch (request.specifiers[i].bands.getDiscriminator()) {
+            case V1_5::RadioAccessSpecifier::Bands::hidl_discriminator::geranBands:
+                if (request.specifiers[i].bands.geranBands().size() > MAX_BANDS) {
+                  sendErrorResponse(pRI, RIL_E_INVALID_ARGUMENTS);
+                  return -1;
+                }
+                break;
+            case V1_5::RadioAccessSpecifier::Bands::hidl_discriminator::utranBands:
+                if (request.specifiers[i].bands.utranBands().size() > MAX_BANDS) {
+                  sendErrorResponse(pRI, RIL_E_INVALID_ARGUMENTS);
+                  return -1;
+                }
+                break;
+            case V1_5::RadioAccessSpecifier::Bands::hidl_discriminator::eutranBands:
+                if (request.specifiers[i].bands.eutranBands().size() > MAX_BANDS) {
+                  sendErrorResponse(pRI, RIL_E_INVALID_ARGUMENTS);
+                  return -1;
+                }
+                break;
+            case V1_5::RadioAccessSpecifier::Bands::hidl_discriminator::ngranBands:
+                if (request.specifiers[i].bands.ngranBands().size() > MAX_BANDS) {
+                  sendErrorResponse(pRI, RIL_E_INVALID_ARGUMENTS);
+                  return -1;
+                }
+                break;
+            default:
+              break;
+        }
         const V1_5::RadioAccessSpecifier& ras_from = request.specifiers[i];
-        RIL_RadioAccessSpecifier& ras_to = scan_request.specifiers[i];
+        RIL_RadioAccessSpecifier_v1_5& ras_to = scan_request.specifiers[i];
 
-        ras_to.radio_access_network = (RIL_RadioAccessNetworks) ras_from.radioAccessNetwork;
+        ras_to.radio_access_network = (RIL_RadioAccessNetworks_v1_5) ras_from.radioAccessNetwork;
         ras_to.channels_length = ras_from.channels.size();
 
         std::copy(ras_from.channels.begin(), ras_from.channels.end(), ras_to.channels);
@@ -3823,30 +3847,61 @@ int prepareNetworkScanRequest_1_5(RIL_NetworkScanRequest &scan_request,
         switch (request.specifiers[i].radioAccessNetwork) {
             case V1_5::RadioAccessNetworks::GERAN:
                 ras_to.bands_length = ras_from.bands.geranBands().size();
-                bands = (std::vector<uint32_t> *) &ras_from.bands;
+
+                bands = (std::vector<uint32_t> *) &ras_from.bands.geranBands();
+                // safe to copy to geran_bands because it's a union member
+                for (size_t idx = 0; idx < ras_to.bands_length; ++idx) {
+                    ras_to.bands.geran_bands[idx] = (RIL_GeranBands) (*bands)[idx];
+                }
                 break;
             case V1_5::RadioAccessNetworks::UTRAN:
                 ras_to.bands_length = ras_from.bands.utranBands().size();
                 bands = (std::vector<uint32_t> *) &ras_from.bands;
+                // safe to copy to geran_bands because it's a union member
+                for (size_t idx = 0; idx < ras_to.bands_length; ++idx) {
+                    ras_to.bands.utran_bands[idx] = (RIL_UtranBands) (*bands)[idx];
+                }
                 break;
             case V1_5::RadioAccessNetworks::EUTRAN:
                 ras_to.bands_length = ras_from.bands.eutranBands().size();
                 bands = (std::vector<uint32_t> *) &ras_from.bands;
+                // safe to copy to geran_bands because it's a union member
+                for (size_t idx = 0; idx < ras_to.bands_length; ++idx) {
+                    ras_to.bands.eutran_bands[idx] = (RIL_EutranBands) (*bands)[idx];
+                }
                 break;
             case V1_5::RadioAccessNetworks::NGRAN:
                 ras_to.bands_length = ras_from.bands.ngranBands().size();
                 bands = (std::vector<uint32_t> *) &ras_from.bands;
+                // safe to copy to geran_bands because it's a union member
+                for (size_t idx = 0; idx < ras_to.bands_length; ++idx) {
+                    ras_to.bands.ngran_bands[idx] = (RIL_NgranBands) (*bands)[idx];
+                }
                 break;
             default:
                 sendErrorResponse(pRI, RIL_E_INVALID_ARGUMENTS);
                 return -1;
         }
-        // safe to copy to geran_bands because it's a union member
-        for (size_t idx = 0; idx < ras_to.bands_length; ++idx) {
-            ras_to.bands.geran_bands[idx] = (RIL_GeranBands) (*bands)[idx];
-        }
     }
-
+    if (scan_request.mccMncsNumbers != 0) {
+        char **pStrings = (char **)calloc(scan_request.mccMncsNumbers, sizeof(char *));
+        if (pStrings == NULL) {
+            RLOGE("Memory allocation failed for request %s",
+                    requestToString(pRI->pCI->requestNumber));
+            sendErrorResponse(pRI, RIL_E_NO_MEMORY);
+            return -1;
+        }
+        for (size_t i = 0; i < request.mccMncs.size(); ++i) {
+            if (!copyHidlStringToRil(&pStrings[i], hidl_string(request.mccMncs[i]), pRI)) {
+                for (size_t j = 0; j < i; j++) {
+                    memsetAndFreeStrings(1, pStrings[j]);
+                }
+                free(pStrings);
+                return -1;
+            }
+        }
+        scan_request.mccMncs = pStrings;
+    }
     return 0;
 }
 
@@ -3861,7 +3916,7 @@ Return<void> RadioImpl_1_6::startNetworkScan_1_5(int32_t serial,
         return Void();
     }
 
-    RIL_NetworkScanRequest scan_request = {};
+    RIL_NetworkScanRequest_v1_5 scan_request = {};
 
     if (prepareNetworkScanRequest_1_5(scan_request, request, pRI) < 0) {
         return Void();
@@ -4807,6 +4862,87 @@ void fillCellIdentityResponse(CellIdentity &cellIdentity, RIL_CellIdentity_v16 &
     }
 }
 
+void fillCellIdentityResponse_1_5(V1_5::CellIdentity &cellIdentity,
+                                  RIL_CellIdentity_v16 &rilCellIdentity) {
+
+    switch (rilCellIdentity.cellInfoType) {
+        case RIL_CELL_INFO_TYPE_GSM: {
+            V1_5::CellIdentityGsm gsm;
+            gsm.base.base.mcc = std::to_string(rilCellIdentity.cellIdentityGsm.mcc);
+            gsm.base.base.mnc = ril::util::mnc::decode(rilCellIdentity.cellIdentityGsm.mnc);
+            if (gsm.base.base.mcc == "-1") {
+                gsm.base.base.mcc = "";
+            }
+            gsm.base.base.lac = rilCellIdentity.cellIdentityGsm.lac;
+            gsm.base.base.cid = rilCellIdentity.cellIdentityGsm.cid;
+            gsm.base.base.arfcn = rilCellIdentity.cellIdentityGsm.arfcn;
+            gsm.base.base.bsic = rilCellIdentity.cellIdentityGsm.bsic;
+            cellIdentity.gsm(gsm);
+            break;
+        }
+
+        case RIL_CELL_INFO_TYPE_WCDMA: {
+            V1_5::CellIdentityWcdma wcdma;
+            wcdma.base.base.mcc = std::to_string(rilCellIdentity.cellIdentityGsm.mcc);
+            wcdma.base.base.mnc = ril::util::mnc::decode(rilCellIdentity.cellIdentityWcdma.mnc);
+            if (wcdma.base.base.mcc == "-1") {
+                wcdma.base.base.mcc = "";
+            }
+            wcdma.base.base.lac = rilCellIdentity.cellIdentityWcdma.lac;
+            wcdma.base.base.cid = rilCellIdentity.cellIdentityWcdma.cid;
+            wcdma.base.base.psc = rilCellIdentity.cellIdentityWcdma.psc;
+            wcdma.base.base.uarfcn = rilCellIdentity.cellIdentityWcdma.uarfcn;
+            cellIdentity.wcdma(wcdma);
+            break;
+        }
+
+        case RIL_CELL_INFO_TYPE_CDMA: {
+            V1_2::CellIdentityCdma cdma;
+            cdma.base.networkId = rilCellIdentity.cellIdentityCdma.networkId;
+            cdma.base.systemId = rilCellIdentity.cellIdentityCdma.systemId;
+            cdma.base.baseStationId =
+                    rilCellIdentity.cellIdentityCdma.basestationId;
+            cdma.base.longitude = rilCellIdentity.cellIdentityCdma.longitude;
+            cdma.base.latitude = rilCellIdentity.cellIdentityCdma.latitude;
+            cellIdentity.cdma(cdma);
+            break;
+        }
+
+        case RIL_CELL_INFO_TYPE_LTE: {
+            V1_5::CellIdentityLte lte;
+            lte.base.base.mcc = std::to_string(rilCellIdentity.cellIdentityGsm.mcc);
+            lte.base.base.mnc = ril::util::mnc::decode(rilCellIdentity.cellIdentityLte.mnc);
+            if (lte.base.base.mcc == "-1") {
+                lte.base.base.mcc = "";
+            }
+            lte.base.base.ci = rilCellIdentity.cellIdentityLte.ci;
+            lte.base.base.pci = rilCellIdentity.cellIdentityLte.pci;
+            lte.base.base.tac = rilCellIdentity.cellIdentityLte.tac;
+            lte.base.base.earfcn = rilCellIdentity.cellIdentityLte.earfcn;
+            cellIdentity.lte(lte);
+            break;
+        }
+
+        case RIL_CELL_INFO_TYPE_TD_SCDMA: {
+            V1_5::CellIdentityTdscdma tdscdma;
+            tdscdma.base.base.mcc = std::to_string(rilCellIdentity.cellIdentityGsm.mcc);
+            tdscdma.base.base.mnc = ril::util::mnc::decode(rilCellIdentity.cellIdentityTdscdma.mnc);
+            if (tdscdma.base.base.mcc == "-1") {
+                tdscdma.base.base.mcc = "";
+            }
+            tdscdma.base.base.lac = rilCellIdentity.cellIdentityTdscdma.lac;
+            tdscdma.base.base.cid = rilCellIdentity.cellIdentityTdscdma.cid;
+            tdscdma.base.base.cpid = rilCellIdentity.cellIdentityTdscdma.cpid;
+            cellIdentity.tdscdma(tdscdma);
+            break;
+        }
+
+        default: {
+            break;
+        }
+    }
+}
+
 int convertResponseStringEntryToInt(char **response, int index, int numStrings) {
     if ((response != NULL) &&  (numStrings > index) && (response[index] != NULL)) {
         return atoi(response[index]);
@@ -4829,7 +4965,7 @@ int convertResponseHexStringEntryToInt(char **response, int index, int numString
  * Response is a  "char **".
  * First and Second entries are in hex string format
  * and rest are integers represented in ascii format. */
-void fillCellIdentityFromVoiceRegStateResponseString(CellIdentity &cellIdentity,
+void fillCellIdentityFromVoiceRegStateResponseString(V1_5::CellIdentity &cellIdentity,
         int numStrings, char** response) {
 
     RIL_CellIdentity_v16 rilCellIdentity;
@@ -4846,6 +4982,14 @@ void fillCellIdentityFromVoiceRegStateResponseString(CellIdentity &cellIdentity,
             /* valid CID are hexstrings in the range 0x00000000 - 0xffffffff */
             rilCellIdentity.cellIdentityGsm.cid =
                     convertResponseHexStringEntryToInt(response, 2, numStrings);
+
+            if (numStrings > 15) {
+                rilCellIdentity.cellIdentityGsm.mcc =
+                        convertResponseStringEntryToInt(response, 15, numStrings);
+
+                rilCellIdentity.cellIdentityGsm.mnc =
+                        convertResponseStringEntryToInt(response, 16, numStrings);
+            }
             break;
         }
 
@@ -4859,6 +5003,14 @@ void fillCellIdentityFromVoiceRegStateResponseString(CellIdentity &cellIdentity,
                     convertResponseHexStringEntryToInt(response, 2, numStrings);
             rilCellIdentity.cellIdentityWcdma.psc =
                     convertResponseStringEntryToInt(response, 14, numStrings);
+
+            if (numStrings > 15) {
+                rilCellIdentity.cellIdentityGsm.mcc =
+                        convertResponseStringEntryToInt(response, 15, numStrings);
+
+                rilCellIdentity.cellIdentityGsm.mnc =
+                        convertResponseStringEntryToInt(response, 16, numStrings);
+            }
             break;
         }
 
@@ -4870,6 +5022,14 @@ void fillCellIdentityFromVoiceRegStateResponseString(CellIdentity &cellIdentity,
             /* valid CID are hexstrings in the range 0x00000000 - 0xffffffff */
             rilCellIdentity.cellIdentityTdscdma.cid =
                     convertResponseHexStringEntryToInt(response, 2, numStrings);
+
+            if (numStrings > 15) {
+                rilCellIdentity.cellIdentityGsm.mcc =
+                        convertResponseStringEntryToInt(response, 15, numStrings);
+
+                rilCellIdentity.cellIdentityGsm.mnc =
+                        convertResponseStringEntryToInt(response, 16, numStrings);
+            }
             break;
         }
 
@@ -4896,6 +5056,14 @@ void fillCellIdentityFromVoiceRegStateResponseString(CellIdentity &cellIdentity,
             /* valid CID are hexstrings in the range 0x00000000 - 0xffffffff */
             rilCellIdentity.cellIdentityLte.ci =
                     convertResponseHexStringEntryToInt(response, 2, numStrings);
+
+            if (numStrings > 15) {
+                rilCellIdentity.cellIdentityGsm.mcc =
+                        convertResponseStringEntryToInt(response, 15, numStrings);
+
+                rilCellIdentity.cellIdentityGsm.mnc =
+                        convertResponseStringEntryToInt(response, 16, numStrings);
+            }
             break;
         }
 
@@ -4904,7 +5072,7 @@ void fillCellIdentityFromVoiceRegStateResponseString(CellIdentity &cellIdentity,
         }
     }
 
-    fillCellIdentityResponse(cellIdentity, rilCellIdentity);
+    fillCellIdentityResponse_1_5(cellIdentity, rilCellIdentity);
 }
 
 /* Fill Cell Identity info from Data Registration State Response.
@@ -4912,7 +5080,7 @@ void fillCellIdentityFromVoiceRegStateResponseString(CellIdentity &cellIdentity,
  * Response is a  "char **".
  * First and Second entries are in hex string format
  * and rest are integers represented in ascii format. */
-void fillCellIdentityFromDataRegStateResponseString(CellIdentity &cellIdentity,
+void fillCellIdentityFromDataRegStateResponseString(V1_5::CellIdentity &cellIdentity,
         int numStrings, char** response) {
 
     RIL_CellIdentity_v16 rilCellIdentity;
@@ -5012,7 +5180,7 @@ void fillCellIdentityFromDataRegStateResponseString(CellIdentity &cellIdentity,
         }
     }
 
-    fillCellIdentityResponse(cellIdentity, rilCellIdentity);
+    fillCellIdentityResponse_1_5(cellIdentity, rilCellIdentity);
 }
 
 int radio_1_6::getVoiceRegistrationStateResponse(int slotId,
@@ -5031,21 +5199,56 @@ int radio_1_6::getVoiceRegistrationStateResponse(int slotId,
         if (response == NULL) {
                RLOGE("getVoiceRegistrationStateResponse Invalid response: NULL");
                if (e == RIL_E_SUCCESS) responseInfo.error = RadioError::INVALID_RESPONSE;
-        } else if (s_vendorFunctions->version <= 14) {
-            if (numStrings != 15) {
+        } else if (s_vendorFunctions->version <= 14 &&
+                   radioService[slotId]->mRadioResponseV1_5 != NULL) {
+            RegStateResultV1_5 regResponse = {};
+            if (numStrings != 18) {
                 RLOGE("getVoiceRegistrationStateResponse Invalid response: NULL");
                 if (e == RIL_E_SUCCESS) responseInfo.error = RadioError::INVALID_RESPONSE;
             } else {
                 char **resp = (char **) response;
-                voiceRegResponse.regState = (RegState) ATOI_NULL_HANDLED_DEF(resp[0], 4);
-                voiceRegResponse.rat = ATOI_NULL_HANDLED(resp[3]);
-                voiceRegResponse.cssSupported = ATOI_NULL_HANDLED_DEF(resp[7], 0);
-                voiceRegResponse.roamingIndicator = ATOI_NULL_HANDLED(resp[10]);
-                voiceRegResponse.systemIsInPrl = ATOI_NULL_HANDLED_DEF(resp[11], 0);
-                voiceRegResponse.defaultRoamingIndicator = ATOI_NULL_HANDLED_DEF(resp[12], 0);
-                voiceRegResponse.reasonForDenial = ATOI_NULL_HANDLED_DEF(resp[13], 0);
-                fillCellIdentityFromVoiceRegStateResponseString(voiceRegResponse.cellIdentity,
+
+                regResponse.regState = (RegState)ATOI_NULL_HANDLED_DEF(resp[0], 4);
+                int rat = ATOI_NULL_HANDLED_DEF(resp[3], 0);
+                // Modify for Bug833309: set default rat value to RADIO_TECH_UNKNOWN
+                regResponse.rat = (V1_4::RadioTechnology)rat;
+                if (rat == RADIO_TECH_EVDO_0 || rat == RADIO_TECH_EVDO_A ||
+                    rat == RADIO_TECH_EVDO_B || rat == RADIO_TECH_1xRTT ||
+                    rat == RADIO_TECH_IS95A || rat == RADIO_TECH_IS95B ||
+                    rat == RADIO_TECH_EHRPD) {
+                    V1_5::RegStateResult::AccessTechnologySpecificInfo::
+                            Cdma2000RegistrationInfo cdmaInfo;
+                    cdmaInfo.cssSupported = ATOI_NULL_HANDLED_DEF(resp[7], 0);
+                    cdmaInfo.roamingIndicator = ATOI_NULL_HANDLED(resp[10]);
+                    cdmaInfo.systemIsInPrl = (V1_5::PrlIndicator)ATOI_NULL_HANDLED_DEF(resp[11], 0);
+                    cdmaInfo.defaultRoamingIndicator= ATOI_NULL_HANDLED_DEF(resp[12], 0);
+                    regResponse.accessTechnologySpecificInfo.cdmaInfo(cdmaInfo);
+                } else {
+                    V1_5::RegStateResult::AccessTechnologySpecificInfo::
+                        EutranRegistrationInfo eutranInfo;
+                    if (rat == RADIO_TECH_LTE || rat == RADIO_TECH_LTE_CA ||
+                        rat == RADIO_TECH_NR) {
+                        eutranInfo.lteVopsInfo.isVopsSupported = false;
+                        eutranInfo.lteVopsInfo.isEmcBearerSupported = false;
+                    }
+                    eutranInfo.nrIndicators.isEndcAvailable = false;
+                    eutranInfo.nrIndicators.isDcNrRestricted = false;
+                    eutranInfo.nrIndicators.isEndcAvailable = false;
+                    regResponse.accessTechnologySpecificInfo.eutranInfo(eutranInfo);
+                }
+                regResponse.reasonForDenial = (V1_5::RegistrationFailCause)
+                        ATOI_NULL_HANDLED_DEF(resp[13], 0);
+                regResponse.registeredPlmn = convertCharPtrToHidlString(resp[17]);
+
+                fillCellIdentityFromVoiceRegStateResponseString(regResponse.cellIdentity,
                         numStrings, resp);
+
+                Return<void> retStatus =
+                    radioService[slotId]
+                        ->mRadioResponseV1_5
+                        ->getVoiceRegistrationStateResponse_1_5(
+                            responseInfo, regResponse);
+                radioService[slotId]->checkReturnStatus(retStatus);
             }
         } else {
             RIL_VoiceRegistrationStateResponse *voiceRegState =
@@ -5085,57 +5288,53 @@ int radio_1_6::getDataRegistrationStateResponse(int slotId,
 #if VDBG
     RLOGD("getDataRegistrationStateResponse: serial %d", serial);
 #endif
-
     if (radioService[slotId]->mRadioResponse != NULL) {
         RadioResponseInfo responseInfo = {};
-        populateResponseInfo(responseInfo, serial, responseType, e);
         DataRegStateResult dataRegResponse = {};
+        populateResponseInfo(responseInfo, serial, responseType, e);
         if (response == NULL) {
             RLOGE("getDataRegistrationStateResponse Invalid response: NULL");
             if (e == RIL_E_SUCCESS) responseInfo.error = RadioError::INVALID_RESPONSE;
-        } else if (s_vendorFunctions->version <= 14) {
+        } else if (s_vendorFunctions->version <= 14 &&
+                   radioService[slotId]->mRadioResponseV1_5 != NULL) {
+            RegStateResultV1_5 regResponse = {};
             int numStrings = responseLen / sizeof(char *);
-            if ((numStrings != 6) && (numStrings != 11)) {
-                RLOGE("getDataRegistrationStateResponse Invalid response: NULL");
+            if ((numStrings != 6) && (numStrings != 11) && (numStrings != 14)) {
+                RLOGE("getDataRegistrationStateResponse1 Invalid response: NULL");
                 if (e == RIL_E_SUCCESS) responseInfo.error = RadioError::INVALID_RESPONSE;
             } else {
                 char **resp = (char **) response;
-                dataRegResponse.regState = (RegState) ATOI_NULL_HANDLED_DEF(resp[0], 4);
-                dataRegResponse.rat =  ATOI_NULL_HANDLED_DEF(resp[3], 0);
-                dataRegResponse.reasonDataDenied =  ATOI_NULL_HANDLED(resp[4]);
-                dataRegResponse.maxDataCalls =  ATOI_NULL_HANDLED_DEF(resp[5], 1);
-                fillCellIdentityFromDataRegStateResponseString(dataRegResponse.cellIdentity,
+                int rat = ATOI_NULL_HANDLED_DEF(resp[3], 0);
+                regResponse.regState = (RegState)ATOI_NULL_HANDLED_DEF(resp[0], 4);
+                regResponse.rat = (V1_4::RadioTechnology)rat;
+                regResponse.reasonForDenial =
+                        (V1_5::RegistrationFailCause)ATOI_NULL_HANDLED(resp[4]);
+                if (numStrings > 13) {
+                    regResponse.registeredPlmn = convertCharPtrToHidlString(resp[13]);
+                }
+
+                V1_5::RegStateResult::AccessTechnologySpecificInfo::
+                        EutranRegistrationInfo eutranInfo;
+                if (rat == RADIO_TECH_LTE || rat == RADIO_TECH_LTE_CA ||
+                    rat == RADIO_TECH_NR) {
+                    eutranInfo.lteVopsInfo.isVopsSupported = false;
+                    eutranInfo.lteVopsInfo.isEmcBearerSupported = false;
+                }
+                eutranInfo.nrIndicators.isEndcAvailable = false;
+                eutranInfo.nrIndicators.isDcNrRestricted = false;
+                eutranInfo.nrIndicators.isEndcAvailable = false;
+                regResponse.accessTechnologySpecificInfo.eutranInfo(eutranInfo);
+
+                fillCellIdentityFromDataRegStateResponseString(regResponse.cellIdentity,
                         numStrings, resp);
 
-                if (radioService[slotId]->mRadioResponseV1_4 != NULL) {
-                  DataRegStateResultV1_4 dataRegResponse14 = {};
-                  dataRegResponse14.base.regState =
-                      (RegState)ATOI_NULL_HANDLED_DEF(resp[0], 4);
-                  dataRegResponse14.base.rat =
-                      ATOI_NULL_HANDLED_DEF(resp[3], 0);
-                  dataRegResponse14.base.reasonDataDenied =
-                      ATOI_NULL_HANDLED(resp[4]);
-                  dataRegResponse14.base.maxDataCalls =
-                      ATOI_NULL_HANDLED_DEF(resp[5], 1);
-                  dataRegResponse14.base.cellIdentity.cellInfoType = dataRegResponse.cellIdentity.cellInfoType;
-                  const bool enableNR = (dataRegResponse14.base.rat == (int)android::hardware::radio::V1_4::RadioTechnology::NR);
-
-                  dataRegResponse14.nrIndicators.isEndcAvailable = enableNR ? 1 : 0;
-                  dataRegResponse14.nrIndicators.isDcNrRestricted = enableNR ? 0 : 1;
-                  dataRegResponse14.nrIndicators.isNrAvailable = enableNR ? 1 : 0;
-                  if (enableNR) {
-                    RLOGD("getDataRegistrationStateResponse enabled 5g");
-                  } else {
-                    RLOGD("getDataRegistrationStateResponse disable 5g");
-                  }
-                  Return<void> retStatus =
-                      radioService[slotId]
-                          ->mRadioResponseV1_4
-                          ->getDataRegistrationStateResponse_1_4(
-                              responseInfo, dataRegResponse14);
-                  radioService[slotId]->checkReturnStatus(retStatus);
-                  return 0;
-                }
+                Return<void> retStatus =
+                    radioService[slotId]
+                        ->mRadioResponseV1_5
+                        ->getDataRegistrationStateResponse_1_5(
+                            responseInfo, regResponse);
+                radioService[slotId]->checkReturnStatus(retStatus);
+                return 0;
             }
         } else {
             RIL_DataRegistrationStateResponse *dataRegState =
