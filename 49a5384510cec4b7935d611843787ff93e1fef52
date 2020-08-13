@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c906f3e1_c2e6308a",
+        "filename": "host/commands/assemble_cvd/boot_config.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-08-13T22:50:34Z",
+      "side": 1,
+      "message": "nit: singular is \"index\", plural is \"indexes\" or \"indices\".",
+      "range": {
+        "startLine": 44,
+        "startChar": 21,
+        "endLine": 44,
+        "endChar": 27
+      },
+      "revId": "49a5384510cec4b7935d611843787ff93e1fef52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
