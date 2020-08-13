@@ -21,6 +21,7 @@
 #include "host/commands/modem_simulator/device_config.h"
 #include "host/commands/modem_simulator/network_service.h"
 #include "host/commands/modem_simulator/pdu_parser.h"
+#include "host/commands/modem_simulator/nvram_config.h"
 
 namespace cuttlefish {
 
@@ -149,6 +150,7 @@ XMLElement* SimService::SimFileSystem::FindAttribute(XMLElement *parent,
   XMLElement* child = parent->FirstChildElement();
   while (child) {
     const XMLAttribute *attr = child->FindAttribute(attr_name.c_str());
+
     if (attr && attr->Value() == attr_value) {
       break;
     }
@@ -355,8 +357,14 @@ void SimService::InitializeServiceState() {
 }
 
 void SimService::InitializeSimFileSystemAndSimState() {
+  auto nvram_config = NvramConfig::Get();
+  auto sim_type = nvram_config->sim_type();
   std::stringstream ss;
-  ss << "iccprofile_for_sim" << service_id_ << ".xml";
+  if (sim_type == 2) {  // Special sim card for CtsCarrierApiTestCases
+    ss << "iccprofile_for_sim" << service_id_ << "_for_CtsCarrierApiTestCases.xml";
+  } else {
+    ss << "iccprofile_for_sim" << service_id_ << ".xml";
+  }
   auto icc_profile_name = ss.str();
 
   auto icc_profile_path = cuttlefish::modem::DeviceConfig::PerInstancePath(
@@ -367,7 +375,13 @@ void SimService::InitializeSimFileSystemAndSimState() {
       !cuttlefish::FileHasContent(icc_profile_path.c_str())) {
     ss.clear();
     ss.str("");
-    ss << "etc/modem_simulator/files/iccprofile_for_sim" << service_id_ << ".xml";
+
+    if (sim_type == 2) {  // Special sim card for CtsCarrierApiTestCases
+      ss << "etc/modem_simulator/files/iccprofile_for_sim" << service_id_
+          << "_for_CtsCarrierApiTestCases.xml";
+    } else {
+      ss << "etc/modem_simulator/files/iccprofile_for_sim" << service_id_ << ".xml";
+    }
 
     auto etc_file_path =
         cuttlefish::modem::DeviceConfig::DefaultHostArtifactsPath(ss.str());
@@ -1277,6 +1291,19 @@ void SimService::HandleOpenLogicalChannel(const Client& client,
     return;
   }
 
+  XMLElement *root = sim_file_system_.GetRootElement();
+  if (!root) {
+    client.SendCommandResponse(kCmeErrorOperationNotAllowed);
+    return;
+  }
+
+  std::string aid_value(*cmd);
+  XMLElement* df = SimFileSystem::FindAttribute(root, "aid", aid_value);
+  if (!df) {
+    client.SendCommandResponse(kCmeErrorNotFound);
+    return;
+  }
+
   std::vector<LogicalChannel>::iterator iter = logical_channels_.begin();
   for (; iter != logical_channels_.end(); ++iter) {
     if (!iter->is_open) break;
@@ -1322,7 +1349,7 @@ void SimService::HandleCloseLogicalChannel(const Client& client,
     if (iter->session_id == session_id) break;
   }
 
-  if (iter != logical_channels_.end()) {
+  if (iter != logical_channels_.end() && iter->is_open) {
     iter->is_open = false;
     iter->df_name.clear();
     responses.push_back("+CCHC");
@@ -1386,20 +1413,33 @@ void SimService::HandleTransmitLogicalChannel(const Client& client,
     return;
   }
 
+  // Get aid
   XMLElement* df = SimFileSystem::FindAttribute(root, "aid", iter->df_name);
   if (!df) {
     client.SendCommandResponse(kCmeErrorNotFound);
     return;
   }
 
-  std::string attr_value(cmd->substr(2));  // skip session id
-  XMLElement* final = SimFileSystem::FindAttribute(df, "CGLA", attr_value);
+  std::string command_vaule(*cmd);
+  if (command_vaule.substr(2, 2) == "a4") {
+    last_file_id_ = command_vaule.substr(command_vaule.length() - 4, 4);
+  }
+  XMLElement* file = SimFileSystem::FindAttribute(df, "id", last_file_id_);
+  if (!file) {
+    client.SendCommandResponse(kCmeErrorNotFound);
+    return;
+  }
+
+  std::string attr_value(*cmd);
+  XMLElement* final = SimFileSystem::FindAttribute(file, "cmd", attr_value);
   if (!final) {
     client.SendCommandResponse(kCmeErrorNotFound);
     return;
   }
 
-  responses.push_back(final->GetText());
+  std::stringstream ss;
+  ss << "+CGLA: " << final->GetText();
+  responses.push_back(ss.str());
   responses.push_back("OK");
   client.SendCommandResponse(responses);
 }

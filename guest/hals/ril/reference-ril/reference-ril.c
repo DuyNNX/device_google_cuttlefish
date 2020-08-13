@@ -58,7 +58,11 @@ static void *noopRemoveWarning( void *a ) { return a; }
 
 /* pathname returned from RIL_REQUEST_SETUP_DATA_CALL / RIL_REQUEST_SETUP_DEFAULT_PDP */
 // This is used if Wifi is not supported, plain old eth0
+#ifdef CUTTLEFISH_ENABLE
+#define PPP_TTY_PATH_ETH0 "rmnet0"
+#else
 #define PPP_TTY_PATH_ETH0 "eth0"
+#endif
 // This is used if Wifi is supported to separate radio and wifi interface
 #define PPP_TTY_PATH_RADIO0 "radio0"
 
@@ -358,6 +362,7 @@ static int s_expectAnswer = 0;
 static int s_cell_info_rate_ms = INT_MAX;
 static int s_mcc = 0;
 static int s_mnc = 0;
+static int s_mncLength = 2;
 static int s_lac = 0;
 static int s_cid = 0;
 
@@ -502,6 +507,41 @@ static int parseSimResponseLine(char* line, RIL_SIM_IO_Response* response) {
     }
     return 0;
 }
+
+#ifdef CUTTLEFISH_ENABLE
+static void set_Ip_Addr(const char *addr) {
+  RLOGD("%s %d setting ip addr %s on interface %s", __func__, __LINE__, addr,
+        PPP_TTY_PATH_ETH0);
+  struct ifreq request;
+  int status = 0;
+  int sock = socket(AF_INET, SOCK_DGRAM, IPPROTO_IP);
+  if (sock == -1) {
+    RLOGE("Failed to open interface socket: %s (%d)", strerror(errno), errno);
+    return;
+  }
+
+  memset(&request, 0, sizeof(request));
+  strncpy(request.ifr_name, PPP_TTY_PATH_ETH0, sizeof(request.ifr_name));
+  request.ifr_name[sizeof(request.ifr_name) - 1] = '\0';
+
+  char *myaddr = strdup(addr);
+  char *pch = NULL;
+  pch = strchr(myaddr, '/');
+  if (pch) {
+    *pch = '\0';
+  }
+
+  struct sockaddr_in *sin = (struct sockaddr_in *)&request.ifr_addr;
+  sin->sin_family = AF_INET;
+  sin->sin_addr.s_addr = inet_addr(myaddr);
+  if (ioctl(sock, SIOCSIFADDR, &request) < 0) {
+    RLOGE("%s: failed.", __func__);
+  }
+
+  free(myaddr);
+  RLOGD("%s %d done.", __func__, __LINE__);
+}
+#endif
 
 enum InterfaceState {
     kInterfaceUp,
@@ -838,6 +878,9 @@ static void requestOrSendDataCallList(int cid, RIL_Token *t)
         int addresses_size = strlen(out) + 1;
         responses[i].addresses = alloca(addresses_size);
         strlcpy(responses[i].addresses, out, addresses_size);
+#ifdef CUTTLEFISH_ENABLE
+        set_Ip_Addr(responses[i].addresses);
+#endif
 
         if (isInEmulator()) {
             /* We are in the emulator - the dns servers are listed
@@ -1734,8 +1777,8 @@ static int mapNetworkRegistrationResponse(int in_response) {
     return out_response;
 }
 
-#define REG_STATE_LEN 15
-#define REG_DATA_STATE_LEN 6
+#define REG_STATE_LEN 18
+#define REG_DATA_STATE_LEN 14
 static void requestRegistrationState(int request, void *data __unused,
                                         size_t datalen __unused, RIL_Token t)
 {
@@ -1820,17 +1863,32 @@ static void requestRegistrationState(int request, void *data __unused,
      * 4th byte : Registration denial code
      * 5th byte : The max. number of simultaneous Data Calls
      */
-    if(request == RIL_REQUEST_DATA_REGISTRATION_STATE) {
+    if (request == RIL_REQUEST_DATA_REGISTRATION_STATE) {
         // asprintf(&responseStr[4], "3");
         // asprintf(&responseStr[5], "1");
+        asprintf(&responseStr[11], "%d", s_mcc);
+        asprintf(&responseStr[12], "%d", s_mnc);
+        if (s_mncLength == 2) {
+          asprintf(&responseStr[13], "%03d%02d", s_mcc, s_mnc);
+        } else {
+          asprintf(&responseStr[13], "%03d%03d", s_mcc, s_mnc);
+        }
+    } else {  // Voice
+        asprintf(&responseStr[15], "%d", s_mcc);
+        asprintf(&responseStr[16], "%d", s_mnc);
+        if (s_mncLength == 2) {
+          asprintf(&responseStr[17], "%03d%02d", s_mcc, s_mnc);
+        } else {
+          asprintf(&responseStr[17], "%03d%03d", s_mcc, s_mnc);
+        }
     }
+
 
     for (j = startfrom; j < numElements; j++) {
         if (!responseStr[i]) goto error;
     }
     free(registration);
     registration = NULL;
-
     RIL_onRequestComplete(t, RIL_E_SUCCESS, responseStr, numElements*sizeof(responseStr));
     for (j = 0; j < numElements; j++ ) {
         free(responseStr[j]);
@@ -1912,13 +1970,15 @@ static void requestOperator(void *data __unused, size_t datalen __unused, RIL_To
         // Simple assumption that mcc and mnc are 3 digits each
         int length = strlen(response[i]);
         if (length == 6) {
+            s_mncLength = 3;
             if (sscanf(response[i], "%3d%3d", &s_mcc, &s_mnc) != 2) {
                 RLOGE("requestOperator expected mccmnc to be 6 decimal digits");
             }
         } else if (length == 5) {
-          if (sscanf(response[i], "%3d%2d", &s_mcc, &s_mnc) != 2) {
-              RLOGE("requestOperator expected mccmnc to be 5 decimal digits");
-          }
+            s_mncLength = 2;
+            if (sscanf(response[i], "%3d%2d", &s_mcc, &s_mnc) != 2) {
+                RLOGE("requestOperator expected mccmnc to be 5 decimal digits");
+            }
         }
     }
 
@@ -1933,6 +1993,9 @@ static void requestOperator(void *data __unused, size_t datalen __unused, RIL_To
     return;
 error:
     RLOGE("requestOperator must not return error when radio is on");
+    s_mncLength = 0;
+    s_mcc = 0;
+    s_mnc = 0;
     RIL_onRequestComplete(t, RIL_E_GENERIC_FAILURE, NULL, 0);
     at_response_free(p_response);
 }
@@ -1942,6 +2005,8 @@ static void requestCdmaSendSMS(void *data, size_t datalen, RIL_Token t)
     int err = 1; // Set to go to error:
     RIL_SMS_Response response;
     RIL_CDMA_SMS_Message* rcsm;
+
+    memset(&response, 0, sizeof(response));
 
     if (getSIMStatus() == SIM_ABSENT) {
         RIL_onRequestComplete(t, RIL_E_SIM_ABSENT, NULL, 0);
@@ -1965,7 +2030,6 @@ static void requestCdmaSendSMS(void *data, size_t datalen, RIL_Token t)
     // Cdma Send SMS implementation will go here:
     // But it is not implemented yet.
 
-    memset(&response, 0, sizeof(response));
     response.messageRef = 1;
     RIL_onRequestComplete(t, RIL_E_SUCCESS, &response, sizeof(response));
     return;
@@ -2158,7 +2222,6 @@ static void requestSimCloseChannel(void *data, size_t datalen, RIL_Token t)
         return;
     }
 
-
     RIL_onRequestComplete(t, RIL_E_SUCCESS, NULL, 0);
 
     at_response_free(p_response);
@@ -2170,10 +2233,11 @@ static void requestSimTransmitApduChannel(void *data,
 {
     ATResponse *p_response = NULL;
     int err;
+    int len = 0;
     char *cmd;
-    char *line;
+    char *line = NULL;
     size_t cmd_size;
-    RIL_SIM_IO_Response sim_response;
+    RIL_SIM_IO_Response sr = {0};
     RIL_SIM_APDU *apdu = (RIL_SIM_APDU *)data;
 
     if (apdu == NULL || datalen != sizeof(RIL_SIM_APDU)) {
@@ -2186,26 +2250,36 @@ static void requestSimTransmitApduChannel(void *data,
              apdu->sessionid, cmd_size, apdu->cla, apdu->instruction,
              apdu->p1, apdu->p2, apdu->p3, apdu->data ? apdu->data : "");
 
-    err = at_send_command_singleline(cmd, "+CGLA", &p_response);
+    err = at_send_command_singleline(cmd, "+CGLA:", &p_response);
     free(cmd);
     if (err < 0 || p_response == NULL || p_response->success == 0) {
         ALOGE("Error %d transmitting APDU: %d",
               err, p_response ? p_response->success : 0);
-        RIL_onRequestComplete(t, RIL_E_GENERIC_FAILURE, NULL, 0);
-        at_response_free(p_response);
-        return;
+        goto error;
     }
 
     line = p_response->p_intermediates->line;
-    err = parseSimResponseLine(line, &sim_response);
+    err = at_tok_start(&line);
+    if (err < 0) goto error;
 
-    if (err == 0) {
-        RIL_onRequestComplete(t, RIL_E_SUCCESS,
-                              &sim_response, sizeof(sim_response));
-    } else {
-        ALOGE("Error %d parsing SIM response line: %s", err, line);
-        RIL_onRequestComplete(t, RIL_E_GENERIC_FAILURE, NULL, 0);
-    }
+    err = at_tok_nextint(&line, &len);
+    if (err < 0) goto error;
+
+    err = at_tok_nextstr(&line, &(sr.simResponse));
+    if (err < 0) goto error;
+
+    len = strlen(sr.simResponse);
+    if (len < 4) goto error;
+
+    sscanf(&(sr.simResponse[len - 4]), "%02x%02x", &(sr.sw1), &(sr.sw2));
+    sr.simResponse[len - 4] = '\0';
+
+    RIL_onRequestComplete(t, RIL_E_SUCCESS, &sr, sizeof(sr));
+    at_response_free(p_response);
+    return;
+
+error:
+    RIL_onRequestComplete(t, RIL_E_GENERIC_FAILURE, NULL, 0);
     at_response_free(p_response);
 }
 
@@ -2865,7 +2939,7 @@ static void requestGetMute(void *data, size_t datalen, RIL_Token t)
     char *line = NULL;
     ATResponse *p_response = NULL;
 
-    err = at_send_command_singleline("AT+CMUT?", "+CMUX:", &p_response);
+    err = at_send_command_singleline("AT+CMUT?", "+CMUT:", &p_response);
     if (err < 0 || p_response->success) {
         goto done;
     }

@@ -259,6 +259,7 @@ class SimService : public ModemService, public std::enable_shared_from_this<SimS
       df_name(""), is_open(false), session_id(session_id) {};
   };
   std::vector<LogicalChannel> logical_channels_;
+  std::string last_file_id_;
 
   int cdma_subscription_source_;
   int cdma_roaming_preference_;
