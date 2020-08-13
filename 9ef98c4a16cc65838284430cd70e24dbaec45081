@@ -94,6 +94,30 @@
       "revId": "9ef98c4a16cc65838284430cd70e24dbaec45081",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63307588_15fad3af",
+        "filename": "host/commands/secure_env/gatekeeper_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-08-13T23:49:26Z",
+      "side": 1,
+      "message": "I\u0027ve added a comment here about how to destroy data, but put the comment about malformed requests in aosp/1393743, see\n\nhttps://android-review.googlesource.com/c/device/google/cuttlefish/+/1393743/3..4/host/commands/secure_env/tpm_gatekeeper.h\n\nAt the abstraction level of GatekeeperStorage, it doesn\u0027t make decisions on what values are supposed to be saved and what should be overwritten. The issue of receiving a malformed request is handled in TpmGatekeeper by deciding to destroy some data inside its GatekeeperStorage implementation.",
+      "parentUuid": "5bc230c7_2f88c45a",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 16
+      },
+      "revId": "9ef98c4a16cc65838284430cd70e24dbaec45081",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
