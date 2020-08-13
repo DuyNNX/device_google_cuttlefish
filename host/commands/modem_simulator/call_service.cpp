@@ -59,7 +59,7 @@ std::vector<CommandHandler> CallService::InitializeCommandHandlers() {
                      [this](const Client& client, std::string& cmd) {
                        this->HandleHangup(client, cmd);
                      }),
-      CommandHandler("+CMUT=",
+      CommandHandler("+CMUT",
                      [this](const Client& client, std::string& cmd) {
                        this->HandleMute(client, cmd);
                      }),
@@ -236,7 +236,6 @@ void CallService::HandleDial(const Client& client, const std::string& command) {
   }
 
   client.SendCommandResponse("OK");
-  sleep(2);
 }
 
 void CallService::SendCallStatusToRemote(CallStatus& call,
