@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e87e9d22_c39660a4",
+        "filename": "host/frontend/webrtc/adb_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-08-13T18:39:09Z",
+      "side": 1,
+      "message": "nit: spaces",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 1
+      },
+      "revId": "dfce5b691ebdbfe22aaa45a882e7a9e5dbb20414",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
