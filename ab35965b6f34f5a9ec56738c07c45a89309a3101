@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "937d0f92_c2f1c845",
+        "filename": ".vscode/settings.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-08-14T23:57:48Z",
+      "side": 1,
+      "message": "Yeap",
+      "parentUuid": "c2cc398b_4f7e9621",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "ab35965b6f34f5a9ec56738c07c45a89309a3101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aaaa6089_94b907dc",
         "filename": "host/frontend/vnc_server/virtual_inputs.cpp",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "ab35965b6f34f5a9ec56738c07c45a89309a3101",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16e19f8d_67ac218a",
+        "filename": "host/frontend/vnc_server/virtual_inputs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-08-14T23:57:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aaaa6089_94b907dc",
+      "range": {
+        "startLine": 234,
+        "startChar": 8,
+        "endLine": 234,
+        "endChar": 24
+      },
+      "revId": "ab35965b6f34f5a9ec56738c07c45a89309a3101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a14fe3b5_f8602850",
+        "filename": "host/libs/input_connectors/input_connectors.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-08-14T23:57:48Z",
+      "side": 1,
+      "message": "Agreed, I\u0027ll change it to return const T*.\nAnd will also rename size() as byte_size() to make sure it\u0027s not confused with the number of events in the buffer.",
+      "parentUuid": "99d3c54d_335af123",
+      "range": {
+        "startLine": 78,
+        "startChar": 14,
+        "endLine": 78,
+        "endChar": 18
+      },
+      "revId": "ab35965b6f34f5a9ec56738c07c45a89309a3101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3327cd1c_98ed1967",
         "filename": "host/libs/input_connectors/input_connectors.h",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "ab35965b6f34f5a9ec56738c07c45a89309a3101",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51537c0c_7249d757",
+        "filename": "host/libs/input_connectors/input_connectors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-08-14T23:57:48Z",
+      "side": 1,
+      "message": "The point of this Cl is to de-duplicate sending the input events to the guest, not the creation of SharedFDs from raw file descriptors. I\u0027ll change it to accept a SharedFD here, and address the SharedFD::TakeOver idea in a different CL (b/164531974)",
+      "parentUuid": "3327cd1c_98ed1967",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 13
+      },
+      "revId": "ab35965b6f34f5a9ec56738c07c45a89309a3101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
