@@ -1,0 +1,9 @@
+Lint+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Code-Review+2: Roger Ellis <ellisr@google.com>
+Autosubmit+1: Roger Ellis <ellisr@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Fri, 14 Aug 2020 01:32:15 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/google/cuttlefish/+/1397508
+Project: device/google/cuttlefish
+Branch: refs/heads/master
