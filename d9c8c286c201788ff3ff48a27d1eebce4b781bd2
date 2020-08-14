@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0632280b_36e35aa8",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-08-14T23:35:30Z",
+      "side": 1,
+      "message": "Thanks for the info! Makes sense, I moved the command handling outside of lib/ and into the observer.\n\nSince that file was now going to use JSON validation as well, I moved validateJsonObject into a reusable location in the lib.",
+      "parentUuid": "e37ab701_986c6e89",
+      "range": {
+        "startLine": 331,
+        "startChar": 2,
+        "endLine": 355,
+        "endChar": 58
+      },
+      "revId": "d9c8c286c201788ff3ff48a27d1eebce4b781bd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4dcb37ef_2517d457",
         "filename": "host/frontend/webrtc_operator/assets/index.html",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "d9c8c286c201788ff3ff48a27d1eebce4b781bd2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acc52a66_d27f3703",
+        "filename": "host/frontend/webrtc_operator/assets/index.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-08-14T23:35:30Z",
+      "side": 1,
+      "message": "As discussed in chat, we\u0027ll be attempting to use external resources for fonts (including icon fonts), which default to plain text if no internet connection.",
+      "parentUuid": "4dcb37ef_2517d457",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 39
+      },
+      "revId": "d9c8c286c201788ff3ff48a27d1eebce4b781bd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e5476360_60debaf1",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-08-14T23:35:30Z",
+      "side": 1,
+      "message": "I added a comment. It was to catch users who click and hold down, then move their mouse out of the button area and let go.",
+      "parentUuid": "af912be6_394b3eb8",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 62
+      },
+      "revId": "d9c8c286c201788ff3ff48a27d1eebce4b781bd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "624e72ea_1778eb36",
         "filename": "host/frontend/webrtc_operator/assets/js/app.js",
         "patchSetId": 5
@@ -91,6 +163,30 @@
       "revId": "d9c8c286c201788ff3ff48a27d1eebce4b781bd2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4ae64a2_14599ba0",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-08-14T23:35:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "624e72ea_1778eb36",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 5
+      },
+      "revId": "d9c8c286c201788ff3ff48a27d1eebce4b781bd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -141,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "77ec0e2b_1bd630f0",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-08-14T23:35:30Z",
+      "side": 1,
+      "message": "Fixed it to only trigger if a mouse button is held down.",
+      "parentUuid": "8b601d13_7279e5a6",
+      "range": {
+        "startLine": 103,
+        "startChar": 6,
+        "endLine": 103,
+        "endChar": 51
+      },
+      "revId": "d9c8c286c201788ff3ff48a27d1eebce4b781bd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "21aa4721_89d59508",
         "filename": "host/frontend/webrtc_operator/assets/style.css",
         "patchSetId": 5
@@ -185,6 +305,30 @@
       "revId": "d9c8c286c201788ff3ff48a27d1eebce4b781bd2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbc5cee3_c6f41e59",
+        "filename": "host/frontend/webrtc_operator/assets/style.css",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-08-14T23:35:30Z",
+      "side": 1,
+      "message": "Here\u0027s regular web browser (\u003e1000px): https://screenshot.googleplex.com/3af9a4e0-5708-44ce-9008-f0e5a105677d\nand mobile: https://screenshot.googleplex.com/24428974-55e9-4dd6-8ca0-5807b814ef00",
+      "parentUuid": "0e4143bc_a842427d",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "d9c8c286c201788ff3ff48a27d1eebce4b781bd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
