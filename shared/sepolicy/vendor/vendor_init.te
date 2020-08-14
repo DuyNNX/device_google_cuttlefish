@@ -12,6 +12,8 @@ set_prop(vendor_init, vendor_init_radio_prop)
 
 get_prop(vendor_init, vendor_ser_prop)
 
+get_prop(vendor_init, cuttlefish_config_gfxstream_log_prop)
 get_prop(vendor_init, cf_graphics_config_prop)
+set_prop(vendor_init, cf_graphics_config_prop)
 
 get_prop(vendor_init, cf_fstab_name_prop)
