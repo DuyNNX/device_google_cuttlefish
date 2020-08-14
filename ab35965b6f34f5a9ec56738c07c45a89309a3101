@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2cc398b_4f7e9621",
+        "filename": ".vscode/settings.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-08-14T21:51:33Z",
+      "side": 1,
+      "message": "Included on accident?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "ab35965b6f34f5a9ec56738c07c45a89309a3101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaaa6089_94b907dc",
+        "filename": "host/frontend/vnc_server/virtual_inputs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-08-14T21:51:33Z",
+      "side": 1,
+      "message": "nit: Can this class accept these as inputs rather than creating them itself?\n\nThat separates the use of the flag from the implementation of the class.",
+      "range": {
+        "startLine": 234,
+        "startChar": 8,
+        "endLine": 234,
+        "endChar": 24
+      },
+      "revId": "ab35965b6f34f5a9ec56738c07c45a89309a3101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99d3c54d_335af123",
+        "filename": "host/libs/input_connectors/input_connectors.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-08-14T21:51:33Z",
+      "side": 1,
+      "message": "While it does return the same value as the non-const data(), it\u0027s a bit confusing to have T* for one and void* for the other. Could this be something like \"raw_data\"?",
+      "range": {
+        "startLine": 78,
+        "startChar": 14,
+        "endLine": 78,
+        "endChar": 18
+      },
+      "revId": "ab35965b6f34f5a9ec56738c07c45a89309a3101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3327cd1c_98ed1967",
+        "filename": "host/libs/input_connectors/input_connectors.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-08-14T21:51:33Z",
+      "side": 1,
+      "message": "Part of the motivation of SharedFD is to make the ownership semantics clear on who is keeping track of file descriptors in terms of code rather than reading comments on implementation classes. If this is addressing the duplication of code involving creating SharedFDs from flags, that could also be done by creating something like SharedFD::TakeOver(int fd) and using it with the flag values.\n\nIs it reasonable to accept a SharedFD here?",
+      "range": {
+        "startLine": 28,
+        "startChar": 6,
+        "endLine": 28,
+        "endChar": 13
+      },
+      "revId": "ab35965b6f34f5a9ec56738c07c45a89309a3101",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
