@@ -1,0 +1,11 @@
+type hal_confirmationui_cuttlefish, domain;
+hal_server_domain(hal_confirmationui_cuttlefish, hal_confirmationui)
+
+type hal_confirmationui_cuttlefish_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_confirmationui_cuttlefish)
+
+allow hal_confirmationui_cuttlefish self:{ socket vsock_socket } create_socket_perms_no_ioctl;
+
+type cuttlefish_vsock_confirmationui_port, property_type;
+
+get_prop(hal_confirmationui_cuttlefish, cuttlefish_vsock_confirmationui_port)
