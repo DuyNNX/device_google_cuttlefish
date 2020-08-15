@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b90bb43b_dd5e04c6",
+        "filename": "host/frontend/webrtc/lib/connection_observer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-08-15T00:42:20Z",
+      "side": 1,
+      "message": "This class doesn\u0027t have much to do with a connection observer. Consider moving it to a file on its own (maybe utils.h+utils.cpp)",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 0
+      },
+      "revId": "9ffd32171f5ae464bba3fc350435629ed50e1a94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
