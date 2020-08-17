@@ -20,5 +20,10 @@ include $(LOCAL_PATH)/fetcher.mk
 include $(CLEAR_VARS)
 include $(LOCAL_PATH)/host_package.mk
 
+ifneq ($(filter vsoc_x86 vsoc_x86_64, $(TARGET_BOARD_PLATFORM)),)
+include $(CLEAR_VARS)
+include $(LOCAL_PATH)/bootloader.mk
+endif
+
 include $(call first-makefiles-under,$(LOCAL_PATH))
 endif
