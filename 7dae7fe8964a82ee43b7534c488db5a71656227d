@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "222d5556_24c30738",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-08-17T04:20:32Z",
+      "side": 1,
+      "message": "wonder why we want additional option?",
+      "range": {
+        "startLine": 251,
+        "startChar": 13,
+        "endLine": 252,
+        "endChar": 68
+      },
+      "revId": "7dae7fe8964a82ee43b7534c488db5a71656227d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01e16729_5f4f7a89",
+        "filename": "host/commands/modem_simulator/channel_monitor.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-08-17T04:20:32Z",
+      "side": 1,
+      "message": "DEBUG?",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 48,
+        "endChar": 10
+      },
+      "revId": "7dae7fe8964a82ee43b7534c488db5a71656227d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f79b0a1d_071a9523",
+        "filename": "host/commands/modem_simulator/channel_monitor.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-08-17T04:20:32Z",
+      "side": 1,
+      "message": "why not DEBUG ?",
+      "range": {
+        "startLine": 153,
+        "startChar": 12,
+        "endLine": 153,
+        "endChar": 16
+      },
+      "revId": "7dae7fe8964a82ee43b7534c488db5a71656227d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b57e5ee_51e11496",
+        "filename": "host/commands/modem_simulator/sim_service.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-08-17T04:20:32Z",
+      "side": 1,
+      "message": "DEBUG?",
+      "range": {
+        "startLine": 892,
+        "startChar": 6,
+        "endLine": 892,
+        "endChar": 11
+      },
+      "revId": "7dae7fe8964a82ee43b7534c488db5a71656227d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "117769e8_28b3f401",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-08-17T04:20:32Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 49
+      },
+      "revId": "7dae7fe8964a82ee43b7534c488db5a71656227d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
