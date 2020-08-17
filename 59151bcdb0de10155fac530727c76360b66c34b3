@@ -1,0 +1,58 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004447759",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1398931?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "88b5f67e_8a53c503",
+        "filename": "guest/hals/ril/reference-ril/reference-ril.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2346,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-08-17T01:08:29Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027complex\u0027, \u0027unexpected\u0027, or \u0027placeholder\u0027; see https://developers.google.com/style/inclusive-documentation#ableist-language for more details.",
+      "range": {
+        "startLine": 2346,
+        "startChar": 9,
+        "endLine": 2346,
+        "endChar": 14
+      },
+      "revId": "59151bcdb0de10155fac530727c76360b66c34b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004447759",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1398931?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d74a7560_2716d6e9",
+        "filename": "guest/hals/ril/reference-ril/reference-ril.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2400,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-08-17T01:08:29Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027complex\u0027, \u0027unexpected\u0027, or \u0027placeholder\u0027; see https://developers.google.com/style/inclusive-documentation#ableist-language for more details.",
+      "range": {
+        "startLine": 2400,
+        "startChar": 56,
+        "endLine": 2400,
+        "endChar": 61
+      },
+      "revId": "59151bcdb0de10155fac530727c76360b66c34b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
