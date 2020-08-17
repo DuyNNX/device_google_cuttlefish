@@ -22,6 +22,30 @@
       "revId": "9ffd32171f5ae464bba3fc350435629ed50e1a94",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cf60c16_cef816fc",
+        "filename": "host/frontend/webrtc/lib/connection_observer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-08-17T16:31:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b90bb43b_dd5e04c6",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 0
+      },
+      "revId": "9ffd32171f5ae464bba3fc350435629ed50e1a94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
