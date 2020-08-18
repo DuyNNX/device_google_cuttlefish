@@ -379,6 +379,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
      android.hardware.keymaster@4.1-service.remote
 
+
+PRODUCT_PACKAGES += \
+     android.hardware.keymint@1.0-service
+
 #
 # Power HAL
 #
