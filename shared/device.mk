@@ -438,6 +438,10 @@ endif
 PRODUCT_PACKAGES += \
     $(LOCAL_KEYMASTER_PRODUCT_PACKAGE)
 
+
+PRODUCT_PACKAGES += \
+     android.hardware.keymint@1.0-service
+
 #
 # Power HAL
 #
