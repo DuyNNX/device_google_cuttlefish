@@ -254,6 +254,7 @@ namespace {
 const std::string kKernelDefaultPath = "kernel";
 const std::string kInitramfsImg = "initramfs.img";
 const std::string kRamdiskConcatExt = ".concat";
+const std::string kBootloaderDefaultPath = "bootloader";
 
 std::pair<uint16_t, uint16_t> ParsePortRange(const std::string& flag) {
   static const std::regex rgx("[0-9]+:[0-9]+");
@@ -494,12 +495,19 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
   tmp_config_obj.set_tombstone_receiver_binary(
       cuttlefish::DefaultHostArtifactsPath("bin/tombstone_receiver"));
 
-  tmp_config_obj.set_use_bootloader(FLAGS_use_bootloader);
-  tmp_config_obj.set_bootloader(FLAGS_bootloader);
-
   tmp_config_obj.set_enable_metrics(FLAGS_report_anonymous_usage_stats);
   tmp_config_obj.set_metrics_binary(
       cuttlefish::DefaultHostArtifactsPath("bin/metrics"));
+
+  std::string discovered_bootloader = fetcher_config.FindCvdFileWithSuffix(kBootloaderDefaultPath);
+  std::string foreign_bootloader = FLAGS_bootloader.size() ? FLAGS_bootloader: discovered_bootloader;
+  tmp_config_obj.set_bootloader(foreign_bootloader);
+
+  if (FLAGS_vm_manager == QemuManager::name() || cuttlefish::HostArch() != "x86_64") {
+    tmp_config_obj.set_use_bootloader(false);
+  } else {
+    tmp_config_obj.set_use_bootloader(FLAGS_use_bootloader);
+  }
 
   if (!FLAGS_boot_slot.empty()) {
       tmp_config_obj.set_boot_slot(FLAGS_boot_slot);
