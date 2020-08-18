@@ -1,0 +1,10 @@
+Autosubmit+1: Jorge Moreira Broche <jemoreira@google.com>
+Presubmit-Ready+1: Treehugger Robot <treehugger-gerrit@google.com>
+Lint+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Code-Review+2: Tristan Muntsinger <muntsinger@google.com>
+Presubmit-Verified-Together+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Tue, 18 Aug 2020 19:48:05 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/google/cuttlefish/+/1401367
+Project: device/google/cuttlefish
+Branch: refs/heads/master
