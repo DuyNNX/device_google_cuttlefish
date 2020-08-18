@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d6138e1_4c3edfef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2020-08-18T19:47:57Z",
+      "side": 1,
+      "message": "Sam, is there anything else we need here? adelva@ mentioned aosp_cf_x86_64_only_phone as a useful place to look at re. known workarounds for 64-bit-only targets",
+      "revId": "91779cba0fa97d92ffab1f8a4d7f0e738ddb7b9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
