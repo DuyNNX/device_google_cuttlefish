@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc4e1b3c_255e74e5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-08-18T17:53:12Z",
+      "side": 1,
+      "message": "could we just use type\u003d2 as default? what is the motivation behind\ntwo sim types, Yan ?",
+      "range": {
+        "startLine": 10,
+        "startChar": 13,
+        "endLine": 10,
+        "endChar": 76
+      },
+      "revId": "db5e603988a3c7c7b82f7211606b26ea4bf097c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
