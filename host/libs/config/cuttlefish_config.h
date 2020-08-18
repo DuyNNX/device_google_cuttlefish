@@ -238,7 +238,7 @@ class CuttlefishConfig {
   void set_use_bootloader(bool use_bootloader);
   bool use_bootloader() const;
 
-  void set_bootloader(const std::string& bootloader_path);
+  void set_bootloader(const std::string& bootloader);
   std::string bootloader() const;
 
   void set_boot_slot(const std::string& boot_slot);
