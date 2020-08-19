@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8db18bfa_6da298a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1668905
+      },
+      "writtenOn": "2020-08-19T09:39:23Z",
+      "side": 1,
+      "message": "for CtsCarrierApiTestCases, it needs special sim card.\nfor other cases, it cann\u0027t use the special sim card with security issue that causing the cases fail.",
+      "parentUuid": "dc4e1b3c_255e74e5",
+      "range": {
+        "startLine": 10,
+        "startChar": 13,
+        "endLine": 10,
+        "endChar": 76
+      },
+      "revId": "db5e603988a3c7c7b82f7211606b26ea4bf097c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "90a7fe6a_81d55e61",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 9
