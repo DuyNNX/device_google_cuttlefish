@@ -94,6 +94,102 @@
       "revId": "d9fb7f2a3b46a132636e3beb857c4a61d915b434",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61d686be_1ebc0826",
+        "filename": "shared/auto/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1605607
+      },
+      "writtenOn": "2020-08-19T22:57:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "343e1aee_120a9baf",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 174
+      },
+      "revId": "d9fb7f2a3b46a132636e3beb857c4a61d915b434",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68006c26_1a2a0f03",
+        "filename": "shared/auto/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1605607
+      },
+      "writtenOn": "2020-08-19T22:57:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "343e1aee_120a9baf",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 174
+      },
+      "revId": "d9fb7f2a3b46a132636e3beb857c4a61d915b434",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0ac8db48_38483f0f",
+        "filename": "shared/auto/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1605607
+      },
+      "writtenOn": "2020-08-19T22:57:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "343e1aee_120a9baf",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 174
+      },
+      "revId": "d9fb7f2a3b46a132636e3beb857c4a61d915b434",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3c327b0f_354d6c98",
+        "filename": "shared/auto/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1605607
+      },
+      "writtenOn": "2020-08-19T22:57:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "343e1aee_120a9baf",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 174
+      },
+      "revId": "d9fb7f2a3b46a132636e3beb857c4a61d915b434",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
