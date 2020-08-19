@@ -70,6 +70,30 @@
       "revId": "d9fb7f2a3b46a132636e3beb857c4a61d915b434",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "343e1aee_120a9baf",
+        "filename": "shared/auto/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2020-08-19T16:47:39Z",
+      "side": 1,
+      "message": "I tend to agree. I worry a bit about the complexity of a rework (mostly in terms of how much work each device.mk has to do and how easy to read and maintain it is), but - yes - the duplication is not especially nice\n\nIdeally, at each level, you\u0027d want to say:\n- all the sensors of my parent and add X;\n- all the sensors of my parent and remove Y;\n- only the specific sensor Z;\n\nand combinations thereof (e.g. - all the sensors of my parent +X, -Y, +Z, -T)\n\nThis is worth thinking about though, for sure. I am not exactly happy w/ the duplication either (and other surfaces here don\u0027t do any favors in terms of complexity)",
+      "parentUuid": "eef67c2e_157062c5",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 174
+      },
+      "revId": "d9fb7f2a3b46a132636e3beb857c4a61d915b434",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
