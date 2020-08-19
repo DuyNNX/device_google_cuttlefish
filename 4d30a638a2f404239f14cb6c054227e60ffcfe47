@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34b737ba_62032992",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2020-08-19T02:51:41Z",
+      "side": 1,
+      "message": "Hmm.. it seems like we basically end up with a bunch of duplication here:\n- there is the list of sensors for the default cuttlefish;\n- then the list of sensors for auto, which is a copy of the default list + accel + compass\n\nThis is a negative because if one wants to add (or remove) a sensor, then it has to be done in both places, or otherwise you end up out of sync whether you meant to or not. Now add other surfaces (e.g. TV) to the list who may also want to do this, and it complicates the matrix quite a bit\n\nUnfortunately, this is the \"simplest\" thing to write here, and reducing duplication quickly makes things complicated to grok. You\u0027d want to have a DEFAULT_CF_SENSOR_LIST \u003d ... (whatever is in shared/device.mk); then each variant would define its own VARIANT_CF_SENSOR_LIST \u003d ... (whatever is in auto/device.mk). And for example auto could say something like:\n\n    ifeq (VARIANT_CF_SENSOR_LIST,)\n      VARIANT_CF_SENSOR_LIST \u003d DEFAULT_CF_SENSOR_LIST + accel+compass\n    endif\n\nin the main device.mk you\u0027d do\n   ifeq(VARIANT_CF_SENSOR_LIST,)\n      PRODUCT_COPY_FILES +\u003d DEFAULT_CF_SENSOR_LIST\n   else\n      PRODUCT_COPY_FILES +\u003d VARIANT_CF_SENSOR_LIST\n   endif\n\nIf you had a device downstream of auto/device.mk that wanted to override the list of sensors completely, then it would just say\n\n    VARIANT_CF_SENSOR_LIST \u003d sensor1 + sensor2 + ...\n\nThis still doesn\u0027t solve the case of a downstream auto/device.mk device that wants to *add* a sensor, but make sure it keeps whatever sensors its parent supports without duplication; much less the case of removing a sensor. To say nothing of devices downstream of devices downstream...\n\nThe more you want to solve this without duplication, the trickier it becomes to get right, and the harder it becomes for downstream devices to actually figure it out, which is in itself a concern. There are textual manipulation functions in Make that could probably help here, but even then it is not obvious \u0026 probably more complexity than we should have in an individual device build.\n\nAll of the above to say, if Alistair is OK with duplicating sensor files between shared/device.mk and auto/device.mk, it might be the least painful path for now, and we can figure out something smarter later; but I can\u0027t see a solution that both reduces duplication and is not gnarly to support when writing or reading device Makefiles",
+      "revId": "4d30a638a2f404239f14cb6c054227e60ffcfe47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
