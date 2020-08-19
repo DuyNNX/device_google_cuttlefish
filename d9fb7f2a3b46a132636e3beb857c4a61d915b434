@@ -46,6 +46,30 @@
       "revId": "d9fb7f2a3b46a132636e3beb857c4a61d915b434",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eef67c2e_157062c5",
+        "filename": "shared/auto/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-08-19T16:42:18Z",
+      "side": 1,
+      "message": "That\u0027s what makes this approach hacky, I suppose. I think the time has come to revisit it, because this duplication of copy lines is confusing.",
+      "parentUuid": "27dfd716_f29ac8b7",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 174
+      },
+      "revId": "d9fb7f2a3b46a132636e3beb857c4a61d915b434",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
