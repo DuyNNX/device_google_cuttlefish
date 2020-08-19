@@ -22,6 +22,30 @@
       "revId": "d9fb7f2a3b46a132636e3beb857c4a61d915b434",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27dfd716_f29ac8b7",
+        "filename": "shared/auto/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2020-08-19T16:26:19Z",
+      "side": 1,
+      "message": "Would that work though? In shared/device.mk the check is\n\n    ifeq ($(LOCAL_SENSOR_PRODUCT_FILES),)\n      .. then add ..\n\nIf this file lists accel and compass, then the if clause won\u0027t trigger and the other sensors won\u0027t be added",
+      "parentUuid": "9fa465b1_21d273da",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 174
+      },
+      "revId": "d9fb7f2a3b46a132636e3beb857c4a61d915b434",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
