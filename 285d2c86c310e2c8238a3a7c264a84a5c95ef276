@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de640e99_623e19b4",
+        "filename": "shared/auto/device.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-08-19T22:58:57Z",
+      "side": 1,
+      "message": "Do we need this any more? We can just use PRODUCT_COPY_FILES directly now, right?",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 30
+      },
+      "revId": "285d2c86c310e2c8238a3a7c264a84a5c95ef276",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b110a0e6_9c34217b",
+        "filename": "shared/auto/device.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-08-19T22:58:57Z",
+      "side": 1,
+      "message": "nit: trailing space",
+      "range": {
+        "startLine": 39,
+        "startChar": 148,
+        "endLine": 39,
+        "endChar": 149
+      },
+      "revId": "285d2c86c310e2c8238a3a7c264a84a5c95ef276",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d363f35_7a72052c",
+        "filename": "shared/device.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-08-19T22:58:57Z",
+      "side": 1,
+      "message": "I would use LOCAL_SENSOR_FILE_OVERRIDES instead (LOCAL_xxx is special) and I would also invert your test below to \"ifneq ($(LOCAL_SENSOR_FILE_OVERRIDES),true)\", then you don\u0027t need to set it except in your downstream project, right?",
+      "range": {
+        "startLine": 190,
+        "startChar": 0,
+        "endLine": 190,
+        "endChar": 30
+      },
+      "revId": "285d2c86c310e2c8238a3a7c264a84a5c95ef276",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2401986_9e9d0ee5",
+        "filename": "shared/device.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-08-19T22:58:57Z",
+      "side": 1,
+      "message": "We can just use PRODUCT_COPY_FILES directly here",
+      "range": {
+        "startLine": 193,
+        "startChar": 4,
+        "endLine": 193,
+        "endChar": 30
+      },
+      "revId": "285d2c86c310e2c8238a3a7c264a84a5c95ef276",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "155ab762_8c5469d8",
+        "filename": "shared/device.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-08-19T22:58:57Z",
+      "side": 1,
+      "message": "If the purpose of LOCAL_SENSOR_PRODUCT_FILES is just to omit some sensors, then we don\u0027t need this var. Otherwise, we can use LOCAL_SENSOR_PRODUCT_FILES\u003d\u003d\"\" instead of SENSOR_FILE_OVERRIDES\u003d\u003dtrue, and as well as negating some of these config files, we can choose to append LOCAL_SENSOR_PRODUCT_FILES to PRODUCT_COPY_FILES in an \"else\" statement. I think that would be cleaner.",
+      "range": {
+        "startLine": 202,
+        "startChar": 24,
+        "endLine": 202,
+        "endChar": 50
+      },
+      "revId": "285d2c86c310e2c8238a3a7c264a84a5c95ef276",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
