@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fa465b1_21d273da",
+        "filename": "shared/auto/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-08-19T14:48:02Z",
+      "side": 1,
+      "message": "You\u0027re already testing LOCAL_SENSOR_PRODUCT_FILES in shared/device.mk, which auto inherits from. Why list these sensors again? This change can be much simpler and just reference the accelerometer and compass xml files.",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 174
+      },
+      "revId": "d9fb7f2a3b46a132636e3beb857c4a61d915b434",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
