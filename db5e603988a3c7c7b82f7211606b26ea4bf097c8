@@ -63,6 +63,29 @@
       "revId": "db5e603988a3c7c7b82f7211606b26ea4bf097c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "de638654_aa88f249",
+        "filename": "host/commands/modem_simulator/pdu_parser.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-08-19T15:46:05Z",
+      "side": 1,
+      "message": "there is a bug here:\nwhen the tzdiff is negative, the pdu will have extra - there an that failed\nthe majority of visualvoicemailservicetest, as the pdu will be rejected\nbecause its length is odd\naccording to the standard, when the tzdiff is negative, it should be speciall\nhandeled .\n\nthat might explain why it passed on yoru side (china timezone tzdiff is postive,\nI think)",
+      "range": {
+        "startLine": 271,
+        "startChar": 2,
+        "endLine": 271,
+        "endChar": 72
+      },
+      "revId": "db5e603988a3c7c7b82f7211606b26ea4bf097c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
