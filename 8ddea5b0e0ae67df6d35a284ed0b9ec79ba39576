@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b099a6a7_263dff7e",
+        "filename": "guest/hals/ril/reference-libril/ril_service.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-08-20T23:41:11Z",
+      "side": 1,
+      "message": "nit: We don\u0027t normally use comments to disable code. Could this just be deleted?",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 0
+      },
+      "revId": "8ddea5b0e0ae67df6d35a284ed0b9ec79ba39576",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "442256bb_75ca6a6d",
+        "filename": "guest/hals/ril/reference-ril/reference-ril.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-08-20T23:41:11Z",
+      "side": 1,
+      "message": "Please use the implementation in libcuttlefish_utils? device/google/cuttlefish/common/libs/utils/Android.bp",
+      "range": {
+        "startLine": 437,
+        "startChar": 0,
+        "endLine": 549,
+        "endChar": 1
+      },
+      "revId": "8ddea5b0e0ae67df6d35a284ed0b9ec79ba39576",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a269b176_366c6fbd",
+        "filename": "guest/hals/ril/reference-ril/reference-ril.c",
+        "patchSetId": 14
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-08-20T23:41:11Z",
+      "side": 1,
+      "message": "Where is this file descriptor closed?\nWould it make sense to use cuttlefish::SharedFD instead to ensure it\u0027s always closed?",
+      "range": {
+        "startLine": 637,
+        "startChar": 2,
+        "endLine": 637,
+        "endChar": 10
+      },
+      "revId": "8ddea5b0e0ae67df6d35a284ed0b9ec79ba39576",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
