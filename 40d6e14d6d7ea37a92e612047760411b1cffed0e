@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a74cbba_4ea8bd1b",
+        "filename": "vsoc_x86_64/bootloader.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-08-20T14:17:08Z",
+      "side": 1,
+      "message": "u-boot.rom so we don\u0027t have to rename it?",
+      "range": {
+        "startLine": 16,
+        "startChar": 82,
+        "endLine": 16,
+        "endChar": 96
+      },
+      "revId": "40d6e14d6d7ea37a92e612047760411b1cffed0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
