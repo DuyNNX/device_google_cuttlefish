@@ -1,0 +1,6 @@
+Build-Cop-Override+1: Colin Cross <ccross@android.com>
+Submitted-by: Colin Cross <ccross@android.com>
+Submitted-at: Fri, 21 Aug 2020 03:45:35 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/google/cuttlefish/+/1406688
+Project: device/google/cuttlefish
+Branch: refs/heads/master
