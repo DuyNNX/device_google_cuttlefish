@@ -22,6 +22,30 @@
       "revId": "5bb88336f63dc3f3cbe1142c33f9bfab85f7d1c4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8420548a_054d47c1",
+        "filename": "vsoc_x86_64/auto/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2020-08-21T18:42:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40ab7892_449e0b25",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "5bb88336f63dc3f3cbe1142c33f9bfab85f7d1c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
