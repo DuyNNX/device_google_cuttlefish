@@ -86,7 +86,8 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_PROPERTY_OVERRIDES += \
     wlan.driver.status=ok
 
-ifeq ($(LOCAL_ENABLE_CODEC2),)
+LOCAL_ENABLE_CODEC2 ?= true
+ifneq ($(LOCAL_ENABLE_CODEC2),true)
 # Codec 2.0 is unstable on x86; disable it
 PRODUCT_PROPERTY_OVERRIDES += \
     debug.stagefright.ccodec=0
