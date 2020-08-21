@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33635839_1b28bf47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-08-21T21:31:54Z",
+      "side": 1,
+      "message": "Actually, can we copy x86_64_only instead? I\u0027m not sure if we care about a 64-bit build with 32-bit compatibility, do we?",
+      "revId": "39cd7e1ba239ce8e15ea893e562361e7dfe5b909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
