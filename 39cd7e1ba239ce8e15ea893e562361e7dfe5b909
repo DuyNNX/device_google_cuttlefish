@@ -16,6 +16,24 @@
       "revId": "39cd7e1ba239ce8e15ea893e562361e7dfe5b909",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d0e70688_159b3fd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-08-21T21:32:33Z",
+      "side": 1,
+      "message": "Ah, I see that\u0027s what you did, but the target doesn\u0027t have the \"only\" bit. That\u0027s okay with me.",
+      "parentUuid": "33635839_1b28bf47",
+      "revId": "39cd7e1ba239ce8e15ea893e562361e7dfe5b909",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
