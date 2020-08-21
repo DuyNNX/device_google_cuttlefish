@@ -22,6 +22,30 @@
       "revId": "40d6e14d6d7ea37a92e612047760411b1cffed0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "194fd256_25ee3ae2",
+        "filename": "vsoc_x86_64/bootloader.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-08-21T03:55:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a74cbba_4ea8bd1b",
+      "range": {
+        "startLine": 16,
+        "startChar": 82,
+        "endLine": 16,
+        "endChar": 96
+      },
+      "revId": "40d6e14d6d7ea37a92e612047760411b1cffed0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
