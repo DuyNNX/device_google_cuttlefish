@@ -1,0 +1,10 @@
+Code-Review+2: Sam Lin <samlin@google.com>
+Code-Review+2: Alistair Delva <adelva@google.com>
+Verified+1: Enrico Granata <egranata@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Lint+1: Lint 🤖 <android-build-prod-ayeaye@system.gserviceaccount.com>
+Submitted-by: Enrico Granata <egranata@google.com>
+Submitted-at: Fri, 21 Aug 2020 22:01:01 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/google/cuttlefish/+/1406309
+Project: device/google/cuttlefish
+Branch: refs/heads/master
