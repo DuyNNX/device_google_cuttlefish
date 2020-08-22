@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b2cb57c_e1ca109e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-08-22T00:56:34Z",
+      "side": 1,
+      "message": "most of the CTS failures are cleaned up now;\nand this cl enables simulator in cuttlefish",
+      "revId": "63283736b4dec54c82b2907729c1b1948ae92fd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
