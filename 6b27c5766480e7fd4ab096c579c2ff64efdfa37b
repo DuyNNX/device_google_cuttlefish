@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5e163e8_1853e6df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-08-22T22:16:08Z",
+      "side": 1,
+      "message": "Yan,\n  could you please do a rebase before uploading your cl?\n\nthanks",
+      "revId": "6b27c5766480e7fd4ab096c579c2ff64efdfa37b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
