@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b3f202b_79cbc388",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-08-24T14:14:31Z",
+      "side": 1,
+      "message": "hello reviewers:\n  the presubmit is clean now, and PTAL, thanks\n",
+      "revId": "e208a684db33fde7aaace94587092f6b8ce7d9a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
