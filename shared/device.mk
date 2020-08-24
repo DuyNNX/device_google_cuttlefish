@@ -38,6 +38,7 @@ TARGET_USERDATAIMAGE_FILE_SYSTEM_TYPE ?= f2fs
 
 AB_OTA_UPDATER := true
 AB_OTA_PARTITIONS += \
+    modules \
     odm \
     odm_dlkm \
     product \
@@ -238,6 +239,11 @@ PRODUCT_COPY_FILES += \
     device/google/cuttlefish/shared/config/fstab.ext4:$(TARGET_COPY_OUT_RAMDISK)/fstab.ext4 \
     device/google/cuttlefish/shared/config/fstab.ext4:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.ext4 \
     device/google/cuttlefish/shared/config/fstab.ext4:$(TARGET_COPY_OUT_RECOVERY)/root/first_stage_ramdisk/fstab.ext4
+
+# TODO remove this
+# Add some random file to ensure the partition is not empty.
+PRODUCT_COPY_FILES += \
+    device/google/cuttlefish/shared/config/fstab.ext4:$(TARGET_COPY_OUT_MODULES)/fstab.ext4 \
 
 # Packages for HAL implementations
 
