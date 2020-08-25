@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d02075e_bf28e287",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1108919
+      },
+      "writtenOn": "2020-08-25T22:48:25Z",
+      "side": 1,
+      "message": "i think this looks ok -- goes from \"enable codec2\" to \"disable omx\" orientation from patchset 2 to patchset 4.   Marco gave it the +2 earlier, so deferring to him for the +2.",
+      "revId": "85a32becd9bc0ef0859f1a50757790533c6e09f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
