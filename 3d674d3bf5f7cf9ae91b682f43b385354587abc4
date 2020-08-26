@@ -1,0 +1,48 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004614940",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1410959?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "12ba4442_30583477",
+          "description": "Change to \"host/commands/assemble_cvd/flags.cc\"",
+          "replacements": [
+            {
+              "path": "host/commands/assemble_cvd/flags.cc",
+              "range": {
+                "startLine": 349,
+                "startChar": 35,
+                "endLine": 349,
+                "endChar": 42
+              },
+              "replacement": "doesn\u0027t"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "8ed6a1d8_c292e3a7",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-08-26T00:59:04Z",
+      "side": 1,
+      "message": "Common typo found: \"doens\u0027t\" -- should it be \"doesn\u0027t\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027NO_TYPO_CHECK\u003d\u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 349,
+        "startChar": 35,
+        "endLine": 349,
+        "endChar": 42
+      },
+      "revId": "3d674d3bf5f7cf9ae91b682f43b385354587abc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
