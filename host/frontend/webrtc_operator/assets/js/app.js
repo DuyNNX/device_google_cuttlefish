@@ -88,7 +88,30 @@ function ConnectToDevice(device_id) {
         deviceScreen.srcObject = videoStream;
       }).catch(e => console.error('Unable to get display stream: ', e));
       startMouseTracking();  // TODO stopMouseTracking() when disconnected
+      updateDeviceDetails(deviceConnection.description);
   });
+
+  function updateDeviceDetails(deviceInfo) {
+    if (deviceInfo.displays) {
+      let dpi = deviceInfo.displays[0].dpi;
+      let x_res = deviceInfo.displays[0].x_res;
+      let y_res = deviceInfo.displays[0].y_res;
+      updateDeviceDetails.displayDetails =
+          `display - ${x_res}x${y_res} (${dpi}DPI)`;
+    }
+    if (deviceInfo.hardware) {
+      let cpu = hardware.cpu;
+      let ram = hardware.ram;
+      updateDeviceDetails.hardwareDetails =
+          `cpu - ${cpu}\nram - ${ram}`;
+    }
+    document.getElementById('device_details_hardware').textContent = [
+        updateDeviceDetails.hardwareDetails,
+        updateDeviceDetails.displayDetails,
+    ].join('\n');
+  }
+  updateDeviceDetails.hardwareDetails = '';
+  updateDeviceDetails.displayDetails = '';
 
   function onKeyboardCaptureClick(e) {
     const selectedClass = 'selected';
