@@ -62,6 +62,54 @@
       "revId": "67b7410b50f9b4fd61fcdbd19013d83deeea4a3b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5e68b88_7181cc6e",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-08-28T19:38:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6c209ac_8fbb9c6c",
+      "range": {
+        "startLine": 108,
+        "startChar": 27,
+        "endLine": 108,
+        "endChar": 30
+      },
+      "revId": "67b7410b50f9b4fd61fcdbd19013d83deeea4a3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "928a3eea_b1887d3d",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-08-28T19:38:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9286e3da_8e2949b6",
+      "range": {
+        "startLine": 108,
+        "startChar": 11,
+        "endLine": 108,
+        "endChar": 14
+      },
+      "revId": "67b7410b50f9b4fd61fcdbd19013d83deeea4a3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
