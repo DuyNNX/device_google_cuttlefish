@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42709d9e_871c166a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-08-28T17:30:41Z",
+      "side": 1,
+      "message": "Screenshot of new icons: https://screenshot.googleplex.com/AXfKduBxAprS4Uh",
+      "revId": "5a5d22d712c20564d671d42e82e8ff4c023fb0b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
