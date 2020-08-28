@@ -154,7 +154,7 @@ std::vector<cuttlefish::Command> CrosvmManager::StartCommands() {
     }
     LOG(WARNING) << "Failed to stop VMM nicely, attempting to KILL";
     return KillSubprocess(proc);
-  });
+  }, true);
   crosvm_cmd.AddParameter("run");
 
   auto gpu_mode = config_->gpu_mode();
@@ -178,7 +178,15 @@ std::vector<cuttlefish::Command> CrosvmManager::StartCommands() {
   // crosvm_cmd.AddParameter("--null-audio");
   crosvm_cmd.AddParameter("--mem=", config_->memory_mb());
   crosvm_cmd.AddParameter("--cpus=", config_->cpus());
-  crosvm_cmd.AddParameter("--params=", kernel_cmdline_);
+  static const char* whitespace = "\t\n\r\f\v ";
+  kernel_cmdline_.erase(kernel_cmdline_.find_last_not_of(whitespace) + 1); // r trim
+  kernel_cmdline_.erase(0, kernel_cmdline_.find_first_not_of(whitespace)); // l trim
+  std::string::iterator new_end =
+        std::unique(kernel_cmdline_.begin(), kernel_cmdline_.end(),
+        [=](char lhs, char rhs){ return (lhs == rhs) && (lhs == ' '); }
+        );
+  kernel_cmdline_.erase(new_end, kernel_cmdline_.end());
+  crosvm_cmd.AddParameter("--params=", "\"" + kernel_cmdline_ + "\"");
   for (const auto& disk : instance.virtual_disk_paths()) {
     crosvm_cmd.AddParameter("--rwdisk=", disk);
   }

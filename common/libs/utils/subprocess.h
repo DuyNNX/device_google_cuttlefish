@@ -151,8 +151,13 @@ class Command {
   // optional subprocess stopper. When not provided, stopper defaults to sending
   // SIGKILL to the subprocess.
   Command(const std::string& executable,
-          SubprocessStopper stopper = KillSubprocess)
+          SubprocessStopper stopper = KillSubprocess,
+          bool gdb_wrapper = false)
       : subprocess_stopper_(stopper) {
+    if (gdb_wrapper) {
+      command_.push_back("/usr/bin/gdbserver");
+      command_.push_back("localhost:1234");
+    }
     command_.push_back(executable);
   }
   Command(Command&&) = default;
