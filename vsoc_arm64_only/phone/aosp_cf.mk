@@ -21,6 +21,10 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/generic_system.mk)
 
 PRODUCT_ENFORCE_ARTIFACT_PATH_REQUIREMENTS := relaxed
+PRODUCT_ARTIFACT_PATH_REQUIREMENT_ALLOWED_LIST := \
+    system/bin/crosvm \
+    system/lib64/libfdt.so \
+    system/lib64/%.dylib.so \
 
 #
 # All components inherited here go to system_ext image (same as GSI system_ext)

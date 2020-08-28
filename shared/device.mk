@@ -455,6 +455,10 @@ PRODUCT_COPY_FILES += \
 # Host packages to install
 PRODUCT_HOST_PACKAGES += socket_vsock_proxy
 
+# Nested virtualization
+PRODUCT_PACKAGES += \
+    crosvm \
+
 PRODUCT_EXTRA_VNDK_VERSIONS := 28 29
 
 PRODUCT_SOONG_NAMESPACES += external/mesa3d
