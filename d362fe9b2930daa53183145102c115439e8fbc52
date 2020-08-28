@@ -1,0 +1,51 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37b29ee0_61b84389",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-08-28T23:11:51Z",
+      "side": 1,
+      "message": "\u003e Common typo found: \"doens\u0027t\" -- should it be \"doesn\u0027t\"?\n\u003e Note: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027NO_TYPO_CHECK\u003d\u003creason\u003e\u0027in the commit message.\n\nPlease fix.",
+      "parentUuid": "28f8cb04_daa15aa5",
+      "range": {
+        "startLine": 349,
+        "startChar": 35,
+        "endLine": 349,
+        "endChar": 42
+      },
+      "revId": "d362fe9b2930daa53183145102c115439e8fbc52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e4f18c7_0e0182ba",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-08-28T23:11:51Z",
+      "side": 1,
+      "message": "Please use SET_FLAGS_DEFAULT: if someone explicitly requests --use_bootloader on an incompatible environment, it shouldn\u0027t pretend to work without actually using the bootloader.",
+      "range": {
+        "startLine": 359,
+        "startChar": 33,
+        "endLine": 359,
+        "endChar": 48
+      },
+      "revId": "d362fe9b2930daa53183145102c115439e8fbc52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
