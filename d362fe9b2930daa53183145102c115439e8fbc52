@@ -26,6 +26,30 @@
     },
     {
       "key": {
+        "uuid": "4ad26fa5_db10a80e",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-08-29T01:07:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37b29ee0_61b84389",
+      "range": {
+        "startLine": 349,
+        "startChar": 35,
+        "endLine": 349,
+        "endChar": 42
+      },
+      "revId": "d362fe9b2930daa53183145102c115439e8fbc52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e4f18c7_0e0182ba",
         "filename": "host/commands/assemble_cvd/flags.cc",
         "patchSetId": 2
@@ -46,6 +70,30 @@
       "revId": "d362fe9b2930daa53183145102c115439e8fbc52",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be549e5c_c8ab8e3c",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-08-29T01:07:04Z",
+      "side": 1,
+      "message": "Good point. Fixed.",
+      "parentUuid": "2e4f18c7_0e0182ba",
+      "range": {
+        "startLine": 359,
+        "startChar": 33,
+        "endLine": 359,
+        "endChar": 48
+      },
+      "revId": "d362fe9b2930daa53183145102c115439e8fbc52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
