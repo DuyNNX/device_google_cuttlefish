@@ -50,6 +50,40 @@
       "revId": "e208a684db33fde7aaace94587092f6b8ce7d9a3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35de2447_e1208c67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1096946
+      },
+      "writtenOn": "2020-09-01T17:54:52Z",
+      "side": 1,
+      "message": "Hi,\n\nWe run a static analyzer across Android; it caught a potential NULL dereference introduced by this CL, and a few other related bugs in the area. Can someone PTAL?\n\nThanks!",
+      "revId": "e208a684db33fde7aaace94587092f6b8ce7d9a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c8b9f12a_e88b7850",
+        "filename": "guest/hals/ril/reference-libril/ril_service.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 4406,
+      "author": {
+        "id": 1096946
+      },
+      "writtenOn": "2020-09-01T17:54:52Z",
+      "side": 1,
+      "message": "Looks like if the condition on line 4408 fires (e.g., we get an invalid response), we may unconditionally dereference this on line 4449. I\u0027m not sure what a great fix for this is, since we appear to always want a fully-populated `RIL_CardStatus_v1_5`.\n\nThis issue also apparently exists for `p_cur` (since it\u0027s used in a lot of the branches below, and is initialized from a potentially-null pointer).\n\nThese issues were caught by our static analyzer:\n\n\u003e device/google/cuttlefish/guest/hals/ril/reference-libril/ril_service.cpp:4444:63: warning: Dereference of null pointer [clang-analyzer-core.NullDereference]\n\u003e device/google/cuttlefish/guest/hals/ril/reference-libril/ril_service.cpp:4469:63: warning: Dereference of null pointer [clang-analyzer-core.NullDereference]\u003e device/google/cuttlefish/guest/hals/ril/reference-libril/ril_service.cpp:4478:63: warning: Dereference of null pointer [clang-analyzer-core.NullDereference]\u003e device/google/cuttlefish/guest/hals/ril/reference-libril/ril_service.cpp:4486:63: warning: Dereference of null pointer [clang-analyzer-core.NullDereference]\n\u003e device/google/cuttlefish/guest/hals/ril/reference-libril/ril_service.cpp:4449:73: warning: Dereference of null pointer [clang-analyzer-core.NullDereference]",
+      "revId": "e208a684db33fde7aaace94587092f6b8ce7d9a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
