@@ -413,7 +413,7 @@ void CreateDynamicDiskFiles(const cuttlefish::FetcherConfig& fetcher_config,
     }
   }
 
-  if (!cuttlefish::FileHasContent(FLAGS_bootloader)) {
+  if (FLAGS_use_bootloader && !cuttlefish::FileHasContent(FLAGS_bootloader)) {
     LOG(ERROR) << "File not found: " << FLAGS_bootloader;
     exit(cuttlefish::kCuttlefishConfigurationInitError);
   }
