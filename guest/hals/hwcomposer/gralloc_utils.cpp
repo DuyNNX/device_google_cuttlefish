@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include "guest/hals/hwcomposer/common/gralloc_utils.h"
+#include "guest/hals/hwcomposer/gralloc_utils.h"
 
 #include <drm_fourcc.h>
 #include <log/log.h>
@@ -23,7 +23,7 @@
 #include "cros_gralloc/cros_gralloc_handle.h"
 #include "cros_gralloc/cros_gralloc_helpers.h"
 #include "guest/hals/gralloc/legacy/gralloc_vsoc_priv.h"
-#include "guest/hals/hwcomposer/common/drm_utils.h"
+#include "guest/hals/hwcomposer/drm_utils.h"
 
 using android::hardware::graphics::common::V1_2::PixelFormat;
 using android::hardware::graphics::common::V1_0::BufferUsage;
