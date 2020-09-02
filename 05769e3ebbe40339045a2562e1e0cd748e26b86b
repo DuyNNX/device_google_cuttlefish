@@ -1,0 +1,48 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000004735163",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1417699?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "d2ce7f84_94c1a1d3",
+          "description": "Change to \"shared/BoardConfig.mk\"",
+          "replacements": [
+            {
+              "path": "shared/BoardConfig.mk",
+              "range": {
+                "startLine": 82,
+                "startChar": 36,
+                "endLine": 82,
+                "endChar": 46
+              },
+              "replacement": "accommodate"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "831d2d8a_e3a15a62",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1550585
+      },
+      "writtenOn": "2020-09-02T03:01:02Z",
+      "side": 1,
+      "message": "Common typo found: \"accomodate\" -- should it be \"accommodate\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027NO_TYPO_CHECK\u003d\u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 82,
+        "startChar": 36,
+        "endLine": 82,
+        "endChar": 46
+      },
+      "revId": "05769e3ebbe40339045a2562e1e0cd748e26b86b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
