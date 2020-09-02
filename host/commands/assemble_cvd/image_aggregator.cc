@@ -32,7 +32,6 @@
 #include <android-base/logging.h>
 #include <json/json.h>
 #include <google/protobuf/text_format.h>
-#include <sparse/sparse.h>
 #include <uuid.h>
 #include <zlib.h>
 
@@ -43,6 +42,10 @@
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/mbr.h"
 #include "device/google/cuttlefish/host/commands/assemble_cvd/cdisk_spec.pb.h"
+
+#ifndef __ANDROID__
+#include <sparse/sparse.h>
+#endif
 
 namespace {
 
@@ -120,6 +123,7 @@ struct PartitionInfo {
   std::uint64_t offset;
 };
 
+#ifndef __ANDROID__
 /*
  * Returns the file size of `file_path`. If `file_path` is an Android-Sparse
  * file, returns the file size it would have after being converted to a raw
@@ -141,6 +145,11 @@ std::uint64_t UnsparsedSize(const std::string& file_path) {
   close(fd);
   return size;
 }
+#else
+std::uint64_t UnsparsedSize(const std::string& file_path) {
+  return cuttlefish::FileSize(file_path);
+}
+#endif
 
 /*
  * strncpy equivalent for u16 data. GPT disks use UTF16-LE for disk labels.
@@ -305,6 +314,7 @@ bool WriteEnd(cuttlefish::SharedFD out, const GptEnd& end, std::int64_t padding)
   return true;
 }
 
+#ifndef __ANDROID__
 /**
  * Converts any Android-Sparse image files in `partitions` to raw image files.
  *
@@ -352,12 +362,15 @@ void DeAndroidSparse(const std::vector<ImagePartition>& partitions) {
     close(fd);
   }
 }
+#endif
 
 } // namespace
 
 void AggregateImage(const std::vector<ImagePartition>& partitions,
                     const std::string& output_path) {
+#ifndef __ANDROID__
   DeAndroidSparse(partitions);
+#endif
   CompositeDiskBuilder builder;
   for (auto& disk : partitions) {
     builder.AppendDisk(disk);
