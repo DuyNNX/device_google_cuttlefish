@@ -132,7 +132,7 @@ VSOC_STLPORT_INCLUDES :=
 VSOC_STLPORT_LIBS :=
 VSOC_STLPORT_STATIC_LIBS :=
 VSOC_TEST_INCLUDES := external/googletest/googlemock/include external/googletest/googletest/include
-VSOC_TEST_LIBRARIES := libgmock_main_host libgtest_host libgmock_host
+VSOC_TEST_LIBRARIES := libgmock_main libgtest libgmock
 VSOC_LIBCXX_STATIC := libc++_static
 VSOC_PROTOBUF_SHARED_LIB := libprotobuf-cpp-full
 
