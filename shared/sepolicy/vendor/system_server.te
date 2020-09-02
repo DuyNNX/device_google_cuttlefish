@@ -5,5 +5,12 @@
 # (system/sepolicy) contains a corresponding neverallow which would cause build-time errors if the
 # allow execmem rule were added here.
 permissive system_server;
+<<<<<<< HEAD   (cea1a0 Delete vsock_logcat and references to it)
 dontaudit system_server self:process execmem;
 virgl_access(system_server)
+=======
+gpu_access(system_server)
+
+# Cuttlefish is still using the legacy wifi HAL (pre-HIDL)
+get_prop(system_server, exported_wifi_prop)
+>>>>>>> CHANGE (eb761b Speculative fix for wifi property access)
