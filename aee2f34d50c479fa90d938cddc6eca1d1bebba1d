@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "321a716e_bb7630f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-09-02T15:45:12Z",
+      "side": 1,
+      "message": "Note: I didn\u0027t wrap this with frontend_enabled_ as with crosvm, because the frontends are not enabled when drm_virgl is specified, but there is still a frontend (the built-in vnc server).",
+      "revId": "aee2f34d50c479fa90d938cddc6eca1d1bebba1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
