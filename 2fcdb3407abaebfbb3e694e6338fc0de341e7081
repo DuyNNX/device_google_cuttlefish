@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "53d92a9a_f49f50f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-09-03T22:32:56Z",
+      "side": 1,
+      "message": "Please squash aosp/1419756 into this one. Both Cls only make sense together.",
+      "revId": "2fcdb3407abaebfbb3e694e6338fc0de341e7081",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77a5572a_f923d8c9",
         "filename": "host/libs/vm_manager/crosvm_manager.cpp",
         "patchSetId": 1
