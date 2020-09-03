@@ -1,0 +1,27 @@
+cc_binary_host {
+  name: "cf_rotation_action_server",
+  srcs: ["cf_rotation_action_server.cpp"],
+  defaults: [
+    "cuttlefish_host_only",
+  ],
+  shared_libs: [
+    "libbase",
+    "liblog",
+    "libutils",
+    "libcuttlefish_fs",
+  ],
+}
+
+cc_binary_host {
+  name: "cf_rotation_host",
+  srcs: ["cf_rotation_host.cpp"],
+  defaults: [
+    "cuttlefish_host_only",
+  ],
+  shared_libs: [
+    "libbase",
+    "liblog",
+    "libutils",
+    "libcuttlefish_fs",
+  ],
+}
