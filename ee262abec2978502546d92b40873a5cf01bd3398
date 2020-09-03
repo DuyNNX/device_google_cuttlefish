@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7beff90_d59b6b5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-09-03T22:31:50Z",
+      "side": 1,
+      "message": "This CL commit needs to be squashed with its parent.",
+      "revId": "ee262abec2978502546d92b40873a5cf01bd3398",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81799510_735d100e",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-09-03T22:31:50Z",
+      "side": 1,
+      "message": "When minimal mode is enabled the keyboard server should never be created and the `-keyboard_fd` parameter should be set to -1. You\u0027d need to ensure that the webrtc/vnc server don\u0027t create a keyboard server when the parameters is -1 (I don\u0027t remember if this is what those do)",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 54
+      },
+      "revId": "ee262abec2978502546d92b40873a5cf01bd3398",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
