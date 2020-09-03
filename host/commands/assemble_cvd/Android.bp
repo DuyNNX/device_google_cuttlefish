@@ -56,12 +56,18 @@ cc_binary_host {
     ],
     static_libs: [
         "libext2_uuid",
-        "libsparse",
         "libcuttlefish_host_config",
         "libcuttlefish_vm_manager",
         "libgflags",
         "libxml2",
         "libjsoncpp",
     ],
+    target: {
+        host: {
+            static_libs: [
+                "libsparse",
+            ],
+        },
+    },
     defaults: ["cuttlefish_host_only", "cuttlefish_libicuuc"],
 }
