@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "687aea7d_3706b28c",
+        "filename": "host/commands/modem_simulator/modem_simulator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-09-03T18:48:19Z",
+      "side": 1,
+      "message": "wouldn\u0027t it be better to just have a std::unique_ptr\u003cSpecificModemServiceClass\u003e member variable for each modem service instead of the combination of map and raw pointers?",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 0
+      },
+      "revId": "e01016738ef7b47e44003ce53ee286c10268e9b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
