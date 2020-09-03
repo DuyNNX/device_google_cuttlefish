@@ -20,6 +20,8 @@
 #include <sys/types.h>
 
 #include <cassert>
+#include <iostream>
+#include <fstream>
 #include <string>
 #include <vector>
 
@@ -44,6 +46,7 @@ std::string GetControlSocketPath(const cuttlefish::CuttlefishConfig* config) {
       .PerInstanceInternalPath("crosvm_control.sock");
 }
 
+/*
 cuttlefish::SharedFD AddTapFdParameter(cuttlefish::Command* crosvm_cmd,
                                 const std::string& tap_name) {
   auto tap_fd = cuttlefish::OpenTapInterface(tap_name);
@@ -55,6 +58,7 @@ cuttlefish::SharedFD AddTapFdParameter(cuttlefish::Command* crosvm_cmd,
   }
   return tap_fd;
 }
+
 
 bool ReleaseDhcpLeases(const std::string& lease_path, cuttlefish::SharedFD tap_fd) {
   auto lease_file_fd = cuttlefish::SharedFD::Open(lease_path, O_RDONLY);
@@ -76,6 +80,8 @@ bool ReleaseDhcpLeases(const std::string& lease_path, cuttlefish::SharedFD tap_f
   return success;
 }
 
+*/
+
 bool Stop() {
   auto config = cuttlefish::CuttlefishConfig::Get();
   cuttlefish::Command command(config->crosvm_binary());
@@ -86,6 +92,10 @@ bool Stop() {
 
   return process.Wait() == 0;
 }
+
+//std::string EscapeQuotes(const std::string& in) {
+//  return android::base::StringReplace(in, "\"", "\\\"", /*all=*/true);
+//}
 
 }  // namespace
 
@@ -178,7 +188,7 @@ std::vector<cuttlefish::Command> CrosvmManager::StartCommands() {
   // crosvm_cmd.AddParameter("--null-audio");
   crosvm_cmd.AddParameter("--mem=", config_->memory_mb());
   crosvm_cmd.AddParameter("--cpus=", config_->cpus());
-  crosvm_cmd.AddParameter("--params=", kernel_cmdline_);
+  crosvm_cmd.AddParameter("--params=\"", kernel_cmdline_, "\"");
   for (const auto& disk : instance.virtual_disk_paths()) {
     crosvm_cmd.AddParameter("--rwdisk=", disk);
   }
@@ -190,8 +200,8 @@ std::vector<cuttlefish::Command> CrosvmManager::StartCommands() {
     crosvm_cmd.AddParameter("--keyboard=", instance.keyboard_socket_path());
   }
 
-  auto wifi_tap = AddTapFdParameter(&crosvm_cmd, instance.wifi_tap_name());
-  AddTapFdParameter(&crosvm_cmd, instance.mobile_tap_name());
+  //auto wifi_tap = AddTapFdParameter(&crosvm_cmd, instance.wifi_tap_name());
+  //AddTapFdParameter(&crosvm_cmd, instance.mobile_tap_name());
 
   crosvm_cmd.AddParameter("--rw-pmem-device=", instance.access_kregistry_path());
   crosvm_cmd.AddParameter("--pstore=path=", instance.pstore_path(), ",size=",
@@ -332,6 +342,7 @@ std::vector<cuttlefish::Command> CrosvmManager::StartCommands() {
   // Only run the leases workaround if we are not using the new network
   // bridge architecture - in that case, we have a wider DHCP address
   // space and stale leases should be much less of an issue
+  /*
   if (!cuttlefish::FileExists("/var/run/cuttlefish-dnsmasq-cvd-wbr.leases")) {
     // TODO(schuffelen): QEMU also needs this and this is not the best place for
     // this code. Find a better place to put it.
@@ -343,9 +354,42 @@ std::vector<cuttlefish::Command> CrosvmManager::StartCommands() {
                  << "network may not work.";
     }
   }
+  */
 
   std::vector<cuttlefish::Command> ret;
-  ret.push_back(std::move(crosvm_cmd));
+  if (true) {
+    // Nvidia Graphics Debugger's --args command line flag is not repeatable but
+    // Crosvm flag parsing depends on arguments being separated. Create a little
+    // wrapper script to launch Crosvm with all the desired flags.
+    const std::string crosvm_launcher_script_filename = "/mnt/build1t/zero-copy/aosp-master/out/host/linux-x86/bin/launch_crosvm_for_ngfx_exe.sh";
+
+    std::ofstream crosvm_launcher_script;
+    crosvm_launcher_script.open(crosvm_launcher_script_filename);
+    crosvm_launcher_script << android::base::Join(crosvm_cmd.GetCommand(), " \\\n");
+    crosvm_launcher_script << " &> ~/Desktop/log.txt";
+    crosvm_launcher_script << std::endl;
+    crosvm_launcher_script.close();
+
+
+    const std::string ngfx = "/usr/local/google/home/natsu/nvidia/NVIDIA-Nsight-Graphics-2020.4/host/linux-desktop-nomad-x64/ngfx";
+
+    cuttlefish::Command graphics_debug_command(ngfx);
+    graphics_debug_command.AddParameter("--activity=Frame Debugger");
+    graphics_debug_command.AddParameter("--verbose");
+    graphics_debug_command.AddParameter("--launch-detached");
+
+    graphics_debug_command.AddParameter("--exe=", crosvm_launcher_script_filename);
+    //graphics_debug_command.AddParameter("--exe=", config_->crosvm_binary());
+
+    graphics_debug_command.RedirectStdIO(cuttlefish::Subprocess::StdIOChannel::kStdOut,
+                           log_out_wr);
+    graphics_debug_command.RedirectStdIO(cuttlefish::Subprocess::StdIOChannel::kStdErr,
+                           log_out_wr);
+    ret.push_back(std::move(graphics_debug_command));
+  } else {
+    ret.push_back(std::move(crosvm_cmd));
+  }
+
   ret.push_back(std::move(console_cmd));
   ret.push_back(std::move(log_tee_cmd));
   return ret;

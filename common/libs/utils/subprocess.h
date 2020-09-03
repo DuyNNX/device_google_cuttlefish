@@ -25,6 +25,8 @@
 
 #include <common/libs/fs/shared_fd.h>
 
+#include "android-base/strings.h"
+
 namespace cuttlefish {
 class Command;
 class Subprocess;
@@ -199,6 +201,20 @@ class Command {
     // This is safe because the constructor guarantees the name of the binary to
     // be at index 0 on the vector
     return command_[0];
+  }
+
+  std::string GetExeString() const {
+    return command_[0];
+  }
+
+  std::string GetArgsString() const {
+    std::vector<std::string> copy = command_;
+    copy.erase(copy.begin());
+    return android::base::Join(copy, ' ');
+  }
+
+  const std::vector<std::string>& GetCommand() const {
+    return command_;
   }
 
  private:
