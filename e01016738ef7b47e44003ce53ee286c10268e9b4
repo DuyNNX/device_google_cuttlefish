@@ -70,6 +70,30 @@
       "revId": "e01016738ef7b47e44003ce53ee286c10268e9b4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6369497_8fc1ef83",
+        "filename": "host/commands/modem_simulator/modem_simulator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-09-03T19:46:49Z",
+      "side": 1,
+      "message": "Thanks for the link to the previous discussion, I had forgotten about it.",
+      "parentUuid": "3e0acaca_8c675feb",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 0
+      },
+      "revId": "e01016738ef7b47e44003ce53ee286c10268e9b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
