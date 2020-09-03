@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ffe3175_81e7ca6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-09-03T16:31:42Z",
+      "side": 1,
+      "message": "Bo, could we also look at removing the dynamic_cast\u003c\u003es?",
+      "revId": "3bda1d87b5a39ac9cd5adaf499e6193d2104e008",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
