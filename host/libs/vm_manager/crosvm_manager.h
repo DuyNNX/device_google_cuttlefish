@@ -18,6 +18,7 @@
 #include <string>
 #include <vector>
 
+#include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/vm_manager/vm_manager.h"
 
 #include "common/libs/fs/shared_fd.h"
@@ -39,8 +40,19 @@ class CrosvmManager : public VmManager {
   virtual ~CrosvmManager() = default;
 
   std::vector<cuttlefish::Command> StartCommands() override;
+
+  /// Add command and crosvm parameters that must always be enabled
+  [[nodiscard]] bool AddMinimalModeParams(
+      cuttlefish::Command& crosvm_cmd, 
+      cuttlefish::Command& console_cmd,
+      cuttlefish::Command& log_tee_cmd,
+      cuttlefish::CuttlefishConfig::InstanceSpecific& instance);
+
+  /// Add command and crosvm parameters that should be enabled outside of minimal mode
+  [[nodiscard]] bool AddNormalParams(
+      cuttlefish::Command& crosvm_cmd,
+      cuttlefish::CuttlefishConfig::InstanceSpecific& instance);
 };
 
 } // namespace vm_manager
 } // namespace cuttlefish
-
