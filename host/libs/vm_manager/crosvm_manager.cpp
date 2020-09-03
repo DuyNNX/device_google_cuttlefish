@@ -187,18 +187,30 @@ std::vector<cuttlefish::Command> CrosvmManager::StartCommands() {
   if (frontend_enabled_) {
     crosvm_cmd.AddParameter("--single-touch=", instance.touch_socket_path(),
                             ":", config_->x_res(), ":", config_->y_res());
-    crosvm_cmd.AddParameter("--keyboard=", instance.keyboard_socket_path());
+    if (config_->enable_minimal_mode()) {
+      LOG(INFO) << "Minimal Mode disabling keyboard";
+    }else{
+      crosvm_cmd.AddParameter("--keyboard=", instance.keyboard_socket_path());
+    }
   }
 
-  auto wifi_tap = AddTapFdParameter(&crosvm_cmd, instance.wifi_tap_name());
-  AddTapFdParameter(&crosvm_cmd, instance.mobile_tap_name());
+  cuttlefish::SharedFD wifi_tap;
+  if (config_->enable_minimal_mode()) {
+    LOG(INFO) << "Minimal Mode disabling Network (wifi and mobile tap)";
+    LOG(INFO) << "Minimal Mode disabling pmem device";
+  }else{
+    wifi_tap = AddTapFdParameter(&crosvm_cmd, instance.wifi_tap_name());
+    AddTapFdParameter(&crosvm_cmd, instance.mobile_tap_name());
 
-  crosvm_cmd.AddParameter("--rw-pmem-device=", instance.access_kregistry_path());
-  crosvm_cmd.AddParameter("--pstore=path=", instance.pstore_path(), ",size=",
-                          cuttlefish::FileSize(instance.pstore_path()));
+    crosvm_cmd.AddParameter("--rw-pmem-device=",
+                            instance.access_kregistry_path());
+    crosvm_cmd.AddParameter("--pstore=path=", instance.pstore_path(), ",size=",
+                            cuttlefish::FileSize(instance.pstore_path()));
+  }
 
   if (config_->enable_sandbox()) {
-    const bool seccomp_exists = cuttlefish::DirectoryExists(config_->seccomp_policy_dir());
+    const bool seccomp_exists =
+        cuttlefish::DirectoryExists(config_->seccomp_policy_dir());
     const std::string& var_empty_dir = cuttlefish::kCrosvmVarEmptyDir;
     const bool var_empty_available = cuttlefish::DirectoryExists(var_empty_dir);
     if (!var_empty_available || !seccomp_exists) {
@@ -331,18 +343,23 @@ std::vector<cuttlefish::Command> CrosvmManager::StartCommands() {
     crosvm_cmd.AddParameter(config_->GetKernelImageToUse());
   }
 
-  // Only run the leases workaround if we are not using the new network
-  // bridge architecture - in that case, we have a wider DHCP address
-  // space and stale leases should be much less of an issue
-  if (!cuttlefish::FileExists("/var/run/cuttlefish-dnsmasq-cvd-wbr.leases")) {
-    // TODO(schuffelen): QEMU also needs this and this is not the best place for
-    // this code. Find a better place to put it.
-    auto lease_file =
-        cuttlefish::ForCurrentInstance("/var/run/cuttlefish-dnsmasq-cvd-wbr-")
-        + ".leases";
-    if (!ReleaseDhcpLeases(lease_file, wifi_tap)) {
-      LOG(ERROR) << "Failed to release wifi DHCP leases. Connecting to the wifi "
-                 << "network may not work.";
+  if (config_->enable_minimal_mode()) {
+    LOG(INFO) << "Minimal Mode disabling DHCP";
+  } else {
+    // Only run the leases workaround if we are not using the new network
+    // bridge architecture - in that case, we have a wider DHCP address
+    // space and stale leases should be much less of an issue
+    if (!cuttlefish::FileExists("/var/run/cuttlefish-dnsmasq-cvd-wbr.leases")) {
+      // TODO(schuffelen): QEMU also needs this and this is not the best place
+      // for this code. Find a better place to put it.
+      auto lease_file = cuttlefish::ForCurrentInstance(
+                            "/var/run/cuttlefish-dnsmasq-cvd-wbr-") +
+                        ".leases";
+      if (!ReleaseDhcpLeases(lease_file, wifi_tap)) {
+        LOG(ERROR)
+            << "Failed to release wifi DHCP leases. Connecting to the wifi "
+            << "network may not work.";
+      }
     }
   }
 
