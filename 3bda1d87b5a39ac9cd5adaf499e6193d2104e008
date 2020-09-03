@@ -16,6 +16,24 @@
       "revId": "3bda1d87b5a39ac9cd5adaf499e6193d2104e008",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3543d278_1b3494f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-09-03T16:36:08Z",
+      "side": 1,
+      "message": "Sure, Alistair,\n  there are only a few of them used, and should be removed instead.\nwill update the cl",
+      "parentUuid": "1ffe3175_81e7ca6a",
+      "revId": "3bda1d87b5a39ac9cd5adaf499e6193d2104e008",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
