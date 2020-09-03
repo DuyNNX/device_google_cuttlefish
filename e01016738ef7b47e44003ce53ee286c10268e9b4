@@ -46,6 +46,30 @@
       "revId": "e01016738ef7b47e44003ce53ee286c10268e9b4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e0acaca_8c675feb",
+        "filename": "host/commands/modem_simulator/modem_simulator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-09-03T19:16:53Z",
+      "side": 1,
+      "message": "Previous discussion: https://android-review.googlesource.com/c/device/google/cuttlefish/+/1348974/comment/d8c83891_05331614/",
+      "parentUuid": "41e9ba6d_d25081f2",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 0
+      },
+      "revId": "e01016738ef7b47e44003ce53ee286c10268e9b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
