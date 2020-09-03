@@ -22,6 +22,30 @@
       "revId": "e01016738ef7b47e44003ce53ee286c10268e9b4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41e9ba6d_d25081f2",
+        "filename": "host/commands/modem_simulator/modem_simulator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2020-09-03T18:52:25Z",
+      "side": 1,
+      "message": "Jorge,\n   previous discussion was about having a way to iterate through all the services.\n having a collection appears to be convenient for that purpose",
+      "parentUuid": "687aea7d_3706b28c",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 0
+      },
+      "revId": "e01016738ef7b47e44003ce53ee286c10268e9b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
