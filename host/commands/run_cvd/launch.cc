@@ -89,14 +89,19 @@ StreamerLaunchResult CreateStreamerServers(
   if (config.vm_manager() == QemuManager::name()) {
     cmd->AddParameter("-write_virtio_input");
 
-    touch_server = cuttlefish::SharedFD::VsockServer(instance.touch_server_port(),
-                                              SOCK_STREAM);
-    keyboard_server =
-        cuttlefish::SharedFD::VsockServer(instance.keyboard_server_port(),
-                                   SOCK_STREAM);
+    touch_server = cuttlefish::SharedFD::VsockServer(
+        instance.touch_server_port(), SOCK_STREAM);
+
+    if (!config.enable_minimal_mode()) {
+      keyboard_server = cuttlefish::SharedFD::VsockServer(
+          instance.keyboard_server_port(), SOCK_STREAM);
+    }
   } else {
     touch_server = CreateUnixInputServer(instance.touch_socket_path());
-    keyboard_server = CreateUnixInputServer(instance.keyboard_socket_path());
+
+    if (!config.enable_minimal_mode()) {
+      keyboard_server = CreateUnixInputServer(instance.keyboard_socket_path());
+    }
   }
   if (!touch_server->IsOpen()) {
     LOG(ERROR) << "Could not open touch server: " << touch_server->StrError();
@@ -104,11 +109,12 @@ StreamerLaunchResult CreateStreamerServers(
   }
   cmd->AddParameter("-touch_fd=", touch_server);
 
-  if (!keyboard_server->IsOpen()) {
+  if (!keyboard_server->IsOpen() &&!config.enable_minimal_mode()) {
     LOG(ERROR) << "Could not open keyboard server: "
                << keyboard_server->StrError();
     return {};
   }
+
   cmd->AddParameter("-keyboard_fd=", keyboard_server);
 
   cuttlefish::SharedFD frames_server;
