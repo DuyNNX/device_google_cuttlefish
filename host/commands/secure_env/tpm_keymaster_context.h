@@ -78,6 +78,7 @@ public:
   keymaster_error_t GenerateAttestation(
       const keymaster::Key& key,
       const keymaster::AuthorizationSet& attest_params,
+      const bool self_sign,
       keymaster::CertChainPtr* cert_chain) const override;
 
   keymaster_error_t UnwrapKey(

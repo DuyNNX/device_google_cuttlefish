@@ -269,6 +269,7 @@ keymaster::KeymasterEnforcement* TpmKeymasterContext::enforcement_policy() {
 keymaster_error_t TpmKeymasterContext::GenerateAttestation(
     const keymaster::Key& key,
     const AuthorizationSet& attest_params,
+    const bool self_sign,
     keymaster::CertChainPtr* cert_chain) const {
   LOG(INFO) << "TODO(b/155697200): Link attestation back to the TPM";
   keymaster_error_t error = KM_ERROR_OK;
@@ -302,6 +303,7 @@ keymaster_error_t TpmKeymasterContext::GenerateAttestation(
       *attestation_chain,
       *attestation_key,
       *attestation_context_,
+      self_sign,
       cert_chain);
 }
 
