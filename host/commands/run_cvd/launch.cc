@@ -109,6 +109,17 @@ StreamerLaunchResult CreateStreamerServers(
                << keyboard_server->StrError();
     return {};
   }
+
+  if (config.enable_minimal_mode()) {
+    LOG(INFO) << "Minimal Mode closing keyboard server connection";
+    // if minimal mode is enabled, then close the file descriptor
+    // A more significant refactor of the logic here would be required to not
+    // open the SharedFD at all, and webrtc currently expects this SharedFD to
+    // exist, even if it is closed, which will cause it to hang if the keyboard
+    // device is removed.
+    keyboard_server->Close();
+  }
+
   cmd->AddParameter("-keyboard_fd=", keyboard_server);
 
   cuttlefish::SharedFD frames_server;
