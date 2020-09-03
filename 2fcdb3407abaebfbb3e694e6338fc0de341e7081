@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77a5572a_f923d8c9",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-09-03T22:25:54Z",
+      "side": 1,
+      "message": "did you consider creating two functions for adding the parameters to crosvm_cmd and console_cmd?\n\nThen StartCommands would look like this:\n```\nCommand crosvm_cmd(...)\nCommand console_cmd(...)\n\nAddMinimalModeParameters(crosvm_cmd, console_cmd);\nif (!minimal_mode_enabled) {\n    AddNonMimimalModeParameters(crosvm_cmd, console_cmd);\n}\n```",
+      "range": {
+        "startLine": 150,
+        "startChar": 22,
+        "endLine": 150,
+        "endChar": 32
+      },
+      "revId": "2fcdb3407abaebfbb3e694e6338fc0de341e7081",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "348ee9a7_3aef87e5",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-09-03T22:25:54Z",
+      "side": 1,
+      "message": "nit: make these VERBOSE",
+      "range": {
+        "startLine": 191,
+        "startChar": 10,
+        "endLine": 191,
+        "endChar": 14
+      },
+      "revId": "2fcdb3407abaebfbb3e694e6338fc0de341e7081",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
