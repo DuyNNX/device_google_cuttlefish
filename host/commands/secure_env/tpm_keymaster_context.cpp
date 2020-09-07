@@ -268,6 +268,7 @@ keymaster::KeymasterEnforcement* TpmKeymasterContext::enforcement_policy() {
 
 keymaster_error_t TpmKeymasterContext::GenerateAttestation(
     const keymaster::Key& key,
+    const keymaster::AsymmetricKey* attest_key,
     const AuthorizationSet& attest_params,
     const int keymint_version,
     keymaster::CertChainPtr* cert_chain) const {
@@ -301,6 +302,7 @@ keymaster_error_t TpmKeymasterContext::GenerateAttestation(
   return keymaster::generate_attestation(
       asymmetric_key,
       keymint_version,
+      attest_key,
       attest_params,
       *attestation_chain,
       *attestation_key,
