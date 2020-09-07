@@ -82,6 +82,7 @@ public:
 
   keymaster_error_t GenerateAttestation(
       const keymaster::Key& key,
+      const keymaster::AsymmetricKey* attest_key,
       const keymaster::AuthorizationSet& attest_params,
       keymaster::CertChainPtr* cert_chain) const override;
 
