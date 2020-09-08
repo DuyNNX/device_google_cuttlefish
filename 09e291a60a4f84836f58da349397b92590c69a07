@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc03d9e7_83cd38f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-09-08T15:18:36Z",
+      "side": 1,
+      "message": "Cody: The only non-trivial change here is to fetch_cvd; I assume you wanted a minimal, statically-linked version for the host so it could be downloaded in isolation of the rest of the host package, but on Android target that shouldn\u0027t matter, hence the use of \"shared_libs\".",
+      "revId": "09e291a60a4f84836f58da349397b92590c69a07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
