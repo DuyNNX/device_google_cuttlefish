@@ -56,6 +56,12 @@ namespace {
 std::string kAssemblerBin = cuttlefish::DefaultHostArtifactsPath("bin/assemble_cvd");
 std::string kRunnerBin = cuttlefish::DefaultHostArtifactsPath("bin/run_cvd");
 
+/// maps a commandline flag to other flags with which it conflicts
+const std::map<const char*, std::vector<const char*>> kConflictMap = {
+    {"enable_minimal_mode",
+     {"enable_modem_simulator", "modem_simulator_sim_type",
+      "modem_simulator_count", "tpm_binary", "tpm_device"}}};
+
 cuttlefish::Subprocess StartAssembler(cuttlefish::SharedFD assembler_stdin,
                                cuttlefish::SharedFD assembler_stdout,
                                const std::vector<std::string>& argv) {
@@ -140,6 +146,34 @@ std::string ValidateMetricsConfirmation(std::string use_metrics) {
   }
   return "";
 }
+
+/// returns true if flag was set explicitly
+/// returns false if the flag was not found or was not set on the commandline
+bool CheckIfFlagWasSet(const std::string& flag_name) {
+  gflags::CommandLineFlagInfo flag_info;
+  bool ret = gflags::GetCommandLineFlagInfo(flag_name.c_str(), &flag_info);
+  if (!ret) {
+    // flag not found, so we can't say anything
+    return false;
+  }
+  return !flag_info.is_default;
+}
+
+/// exists the program if conflicting flags were set and logs the error
+void CheckConflictingFlags() {
+  for (const auto& [key, flag_list] : kConflictMap) {
+    if (!CheckIfFlagWasSet(key)) {
+      continue;
+    }
+    for (const std::string& flag : flag_list) {
+      if (CheckIfFlagWasSet(flag)) {
+        LOG(ERROR) << "Found conflicting flags: " << key << " & " << flag;
+        exit(-1);
+      }
+    }
+  }
+}
+
 } // namespace
 
 int main(int argc, char** argv) {
@@ -154,6 +188,8 @@ int main(int argc, char** argv) {
   gflags::HandleCommandLineHelpFlags();
 
   setenv("CF_CONSOLE_SEVERITY", FLAGS_verbosity.c_str(), /* replace */ false);
+
+  CheckConflictingFlags();
 
   auto use_metrics = FLAGS_report_anonymous_usage_stats;
   FLAGS_report_anonymous_usage_stats = ValidateMetricsConfirmation(use_metrics);
