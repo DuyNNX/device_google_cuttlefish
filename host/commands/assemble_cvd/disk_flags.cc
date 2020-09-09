@@ -230,11 +230,17 @@ static std::chrono::system_clock::time_point LastUpdatedInputDisk() {
 }
 
 bool ShouldCreateCompositeDisk(const cuttlefish::CuttlefishConfig& config) {
-  if (!cuttlefish::FileExists(config.composite_disk_path())) {
-    return true;
+  auto oldest_composite_disk_age = std::chrono::system_clock::time_point::max();
+  for (auto instance : config.Instances()) {
+    if (!cuttlefish::FileExists(instance.composite_disk_path())) {
+      return true;
+    }
+    auto composite_age = cuttlefish::FileModificationTime(instance.composite_disk_path());
+    if(composite_age < oldest_composite_disk_age) {
+      oldest_composite_disk_age = composite_age;
+    }
   }
-  auto composite_age = cuttlefish::FileModificationTime(config.composite_disk_path());
-  return composite_age < LastUpdatedInputDisk();
+  return oldest_composite_disk_age < LastUpdatedInputDisk();
 }
 
 static bool ConcatRamdisks(
@@ -265,9 +271,10 @@ static off_t AvailableSpaceAtPath(const std::string& path) {
   return vfs.f_bsize * vfs.f_bavail; // block size * free blocks for unprivileged users
 }
 
-bool CreateCompositeDisk(const cuttlefish::CuttlefishConfig& config) {
-  if (!cuttlefish::SharedFD::Open(config.composite_disk_path().c_str(), O_WRONLY | O_CREAT, 0644)->IsOpen()) {
-    LOG(ERROR) << "Could not ensure " << config.composite_disk_path() << " exists";
+bool CreateCompositeDisk(const cuttlefish::CuttlefishConfig& config,
+                         const cuttlefish::CuttlefishConfig::InstanceSpecific& instance) {
+  if (!cuttlefish::SharedFD::Open(instance.composite_disk_path().c_str(), O_WRONLY | O_CREAT, 0644)->IsOpen()) {
+    LOG(ERROR) << "Could not ensure " << instance.composite_disk_path() << " exists";
     return false;
   }
   if (config.vm_manager() == CrosvmManager::name()) {
@@ -294,11 +301,11 @@ bool CreateCompositeDisk(const cuttlefish::CuttlefishConfig& config) {
     std::string header_path = config.AssemblyPath("gpt_header.img");
     std::string footer_path = config.AssemblyPath("gpt_footer.img");
     CreateCompositeDisk(disk_config(), header_path, footer_path,
-                        config.composite_disk_path());
+                        instance.composite_disk_path());
   } else {
     // If this doesn't fit into the disk, it will fail while aggregating. The
     // aggregator doesn't maintain any sparse attributes.
-    AggregateImage(disk_config(), config.composite_disk_path());
+    AggregateImage(disk_config(), instance.composite_disk_path());
   }
   return true;
 }
@@ -428,24 +435,25 @@ void CreateDynamicDiskFiles(const cuttlefish::FetcherConfig& fetcher_config,
 
   bool oldCompositeDisk = ShouldCreateCompositeDisk(*config);
   bool newDataImage = dataImageResult == DataImageResult::FileUpdated;
-  if (oldCompositeDisk || newDataImage) {
-    if (!CreateCompositeDisk(*config)) {
-      exit(cuttlefish::kDiskSpaceError);
-    }
-  }
 
   for (auto instance : config->Instances()) {
+    if (oldCompositeDisk || newDataImage) {
+      if (!CreateCompositeDisk(*config, instance)) {
+        exit(cuttlefish::kDiskSpaceError);
+      }
+    }
+
     auto overlay_path = instance.PerInstancePath("overlay.img");
     bool missingOverlay = !cuttlefish::FileExists(overlay_path);
     bool newOverlay = cuttlefish::FileModificationTime(overlay_path)
-        < cuttlefish::FileModificationTime(config->composite_disk_path());
+        < cuttlefish::FileModificationTime(instance.composite_disk_path());
     if (missingOverlay || oldCompositeDisk || !FLAGS_resume || newDataImage || newOverlay) {
       if (FLAGS_resume) {
         LOG(INFO) << "Requested to continue an existing session, (the default) "
                   << "but the disk files have become out of date. Wiping the "
                   << "old session files and starting a new session.";
       }
-      CreateQcowOverlay(config->crosvm_binary(), config->composite_disk_path(), overlay_path);
+      CreateQcowOverlay(config->crosvm_binary(), instance.composite_disk_path(), overlay_path);
       CreateBlankImage(instance.access_kregistry_path(), 2 /* mb */, "none");
       CreateBlankImage(instance.pstore_path(), 2 /* mb */, "none");
     }
