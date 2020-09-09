@@ -21,7 +21,7 @@ struct IfaceConfig {
   IfaceData wireless_tap;
 };
 
-// Acquires interfaces from the resource allocator daemon if it is enabled, 
-// or fallse back to using the static resources created by the debian package
+// Acquires interfaces from the resource allocator daemon if it is enabled,
+// or falls back to using the static resources created by the debian package
 std::optional<IfaceConfig> AcquireIfaces(int num);
 std::optional<IfaceConfig> RequestIfaces();

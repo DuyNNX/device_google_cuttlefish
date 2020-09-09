@@ -262,6 +262,12 @@ const std::string kKernelDefaultPath = "kernel";
 const std::string kInitramfsImg = "initramfs.img";
 const std::string kRamdiskConcatExt = ".concat";
 
+/// maps a commandline flag to other flags with which it conflicts
+const std::map<const char*, std::vector<const char*>> kConflictMap = {
+    {"enable_minimal_mode",
+     {"enable_modem_simulator", "modem_simulator_sim_type",
+      "modem_simulator_count", "tpm_binary", "tpm_device"}}};
+
 std::pair<uint16_t, uint16_t> ParsePortRange(const std::string& flag) {
   static const std::regex rgx("[0-9]+:[0-9]+");
   CHECK(std::regex_match(flag, rgx))
@@ -293,6 +299,37 @@ std::string StrForInstance(const std::string& prefix, int num) {
   stream << prefix << std::setfill('0') << std::setw(2) << num;
   return stream.str();
 }
+
+/// Check if a flag was explicitly set
+/// returns true if flag was set explicitly
+/// returns false if the flag was not found or was not set
+bool CheckIfFlagWasSet(const std::string& flag_name) {
+  gflags::CommandLineFlagInfo flag_info;
+  bool ret = gflags::GetCommandLineFlagInfo(flag_name.c_str(), &flag_info);
+  if (!ret) {
+    // flag not found, so we can't say anything
+    return false;
+  }
+  return !flag_info.is_default;
+}
+
+
+
+/// returns the first pair of conflicting flags found or nullopt
+std::optional<std::pair<std::string, std::string> >FindConflictingFlags() {
+  for (const auto& [key, flag_list] : kConflictMap) {
+    if (!CheckIfFlagWasSet(key)) {
+      continue;
+    }
+    for (const std::string& flag : flag_list) {
+      if (CheckIfFlagWasSet(flag)) {
+        return std::make_pair(key, flag);
+      }
+    }
+  }
+  return std::nullopt;
+}
+
 
 // Initializes the config object and saves it to file. It doesn't return it, all
 // further uses of the config should happen through the singleton
@@ -849,6 +886,12 @@ const cuttlefish::CuttlefishConfig* InitFilesystemAndCreateConfig(
   if (!ParseCommandLineFlags(argc, argv)) {
     LOG(ERROR) << "Failed to parse command arguments";
     exit(AssemblerExitCodes::kArgumentParsingError);
+  }
+  auto conflict = FindConflictingFlags();
+  if (conflict) {
+    LOG(ERROR) << "Found conflicting flags: " << conflict->first << " & "
+               << conflict->second;
+    exit(AssemblerExitCodes::kConflictingFlags);
   }
 
   std::string assembly_dir_parent = cuttlefish::AbsolutePath(FLAGS_assembly_dir);

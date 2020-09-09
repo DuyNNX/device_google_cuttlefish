@@ -44,6 +44,7 @@ enum AssemblerExitCodes : int {
   kAssemblyDirCreationError = 23,
   kDiskSpaceError = 24,
   kAllocdConnectionError = 25,
+  kConflictingFlags = 26,
 };
 
 }  // namespace cuttlefish
