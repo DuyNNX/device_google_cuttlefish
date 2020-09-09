@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0af34193_a8ef6fba",
+        "filename": "host/commands/launch/launch_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-09-09T04:23:01Z",
+      "side": 1,
+      "message": "Please move this logic to assemble_cvd/flags.cc, to be closer to the definitions of these flags. launch_cvd doesn\u0027t otherwise have knowledge of these flags, it just forwards them transparently using FlagForwarder.",
+      "range": {
+        "startLine": 192,
+        "startChar": 2,
+        "endLine": 192,
+        "endChar": 26
+      },
+      "revId": "94888d74a9125263a7625af87bd3b4ccd40c7030",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
