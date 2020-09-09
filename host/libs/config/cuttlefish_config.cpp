@@ -438,6 +438,10 @@ std::string CuttlefishConfig::InstanceSpecific::sdcard_path() const {
   return cuttlefish::AbsolutePath(PerInstancePath("sdcard.img"));
 }
 
+std::string CuttlefishConfig::InstanceSpecific::composite_disk_path() const {
+  return cuttlefish::AbsolutePath(PerInstancePath("composite.img"));
+}
+
 std::string CuttlefishConfig::InstanceSpecific::modem_simulator_ports() const {
   return (*Dictionary())[kModemSimulatorPorts].asString();
 }
@@ -1207,10 +1211,6 @@ bool CuttlefishConfig::SaveToFile(const std::string& file) const {
 std::string CuttlefishConfig::AssemblyPath(
     const std::string& file_name) const {
   return cuttlefish::AbsolutePath(assembly_dir() + "/" + file_name);
-}
-
-std::string CuttlefishConfig::composite_disk_path() const {
-  return AssemblyPath("composite.img");
 }
 
 std::string CuttlefishConfig::InstanceSpecific::PerInstancePath(
