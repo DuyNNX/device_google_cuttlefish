@@ -92,11 +92,8 @@ static const std::set<std::string> kKnownMissingHidl = {
 
 static const std::set<std::string> kKnownMissingAidl = {
     // types-only packages, which never expect a default implementation
-    "android.hardware.common.NativeHandle",
-    "android.hardware.graphics.common.BufferUsage",
-    "android.hardware.graphics.common.HardwareBuffer",
-    "android.hardware.graphics.common.HardwareBufferDescription",
-    "android.hardware.graphics.common.PixelFormat",
+    "android.hardware.common.",
+    "android.hardware.graphics.common.",
 
     // These KeyMaster types are in an AIDL types-only HAL because they're used
     // by the Identity Credential AIDL HAL. Remove this when fully porting
@@ -247,6 +244,13 @@ TEST(Hal, AllAidlInterfacesAreInAosp) {
     }
 }
 
+// android.hardware.foo.IFoo -> android.hardware.foo.
+std::string getAidlPackage(const std::string& aidlType) {
+    size_t lastDot = aidlType.rfind('.');
+    CHECK(lastDot != std::string::npos);
+    return aidlType.substr(0, lastDot + 1);
+}
+
 TEST(Hal, AidlInterfacesImplemented) {
     std::set<std::string> manifest = allAidlManifestInterfaces();
     std::set<std::string> thoughtMissing = kKnownMissingAidl;
@@ -260,7 +264,9 @@ TEST(Hal, AidlInterfacesImplemented) {
         bool knownMissing = false;
         for (const std::string& type : iface.types) {
             if (manifest.erase(type) > 0) hasRegistration = true;
+            // TODO(b/167600506): cleanup all types in known missing list
             if (thoughtMissing.erase(type) > 0) knownMissing = true;
+            if (thoughtMissing.erase(getAidlPackage(type)) > 0) knownMissing = true;
         }
 
         if (knownMissing) {
