@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56b6a9c6_e402f2a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-09-10T00:23:53Z",
+      "side": 1,
+      "message": "Next change will focus on making a unique env.img per instance and making the partition list become instance specific.",
+      "revId": "2c37208ea014516e1b5515741c06033128086304",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
