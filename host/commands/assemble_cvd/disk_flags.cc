@@ -154,8 +154,8 @@ std::vector<ImagePartition> disk_config(const cuttlefish::CuttlefishConfig::Inst
   // u-boot must be updated as well (see boot_config.cc and
   // configs/cf-x86_defconfig in external/u-boot).
   partitions.push_back(ImagePartition {
-    .label = "env",
-    .image_file_path = instance.env_image_path(),
+    .label = "uboot_env",
+    .image_file_path = instance.uboot_env_image_path(),
   });
   partitions.push_back(ImagePartition {
     .label = "misc",
