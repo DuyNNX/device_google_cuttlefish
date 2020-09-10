@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cba46a22_5f93c786",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-09-10T03:48:55Z",
+      "side": 1,
+      "message": "Since this returns `true` when any instance is outdated, this causes a behavioral change. Consider:\n\n  $ launch_cvd --daemon --num_instances\u003d1\n  # do some things in the VM\n  $ stop_cvd\n  $ launch_cvd --num_instances\u003d2\n\nThe second instance would be considered outdated, so ShouldCreateCompositeDisk will return `true`, and then both composite disks and overlays are recreated. This causes data loss as the instance 1 overlay is unnecessarily recreated.",
+      "range": {
+        "startLine": 436,
+        "startChar": 26,
+        "endLine": 436,
+        "endChar": 61
+      },
+      "revId": "1d8a474e0f24aa3c6acb92439ca60a60cf32a752",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
