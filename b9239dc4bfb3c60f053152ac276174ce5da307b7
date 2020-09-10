@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49d0284b_304a11f9",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-09-10T03:52:23Z",
+      "side": 1,
+      "message": "nit: more than 100 columns, here and below",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 105
+      },
+      "revId": "b9239dc4bfb3c60f053152ac276174ce5da307b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91080618_204d4d9e",
+        "filename": "host/libs/config/kernel_args.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-09-10T03:52:23Z",
+      "side": 1,
+      "message": "nit: more than 100 columns.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 162
+      },
+      "revId": "b9239dc4bfb3c60f053152ac276174ce5da307b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af2a8477_21c9cb66",
+        "filename": "host/libs/config/kernel_args.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-09-10T03:52:23Z",
+      "side": 1,
+      "message": "nit: more than 100 columns",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "b9239dc4bfb3c60f053152ac276174ce5da307b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
