@@ -46,9 +46,6 @@ using cuttlefish::vm_manager::CrosvmManager;
 DEFINE_string(system_image_dir, cuttlefish::DefaultGuestImagePath(""),
               "Location of the system partition images.");
 
-DEFINE_string(boot_env_image, "",
-              "Location of the boot environment image. If the image does not "
-              "exist, a default boot environment image is created.");
 DEFINE_string(boot_image, "",
               "Location of cuttlefish boot image. If empty it is assumed to be "
               "boot.img in the directory specified by -system_image_dir.");
@@ -112,9 +109,6 @@ bool ResolveInstanceFiles() {
   SetCommandLineOptionWithMode("vendor_boot_image",
                                default_vendor_boot_image.c_str(),
                                google::FlagSettingMode::SET_FLAGS_DEFAULT);
-  std::string default_boot_env_image = FLAGS_system_image_dir + "/env.img";
-  SetCommandLineOptionWithMode("boot_env_image", default_boot_env_image.c_str(),
-                               google::FlagSettingMode::SET_FLAGS_DEFAULT);
   std::string default_vbmeta_image = FLAGS_system_image_dir + "/vbmeta.img";
   SetCommandLineOptionWithMode("vbmeta_image", default_vbmeta_image.c_str(),
                                google::FlagSettingMode::SET_FLAGS_DEFAULT);
@@ -153,7 +147,7 @@ static bool DecompressKernel(const std::string& src, const std::string& dst) {
   return decomp_proc.Started() && decomp_proc.Wait() == 0;
 }
 
-static std::vector<ImagePartition> disk_config() {
+std::vector<ImagePartition> disk_config(const cuttlefish::CuttlefishConfig::InstanceSpecific& instance) {
   std::vector<ImagePartition> partitions;
 
   // Note that if the positions of env or misc change, the environment for
@@ -161,7 +155,7 @@ static std::vector<ImagePartition> disk_config() {
   // configs/cf-x86_defconfig in external/u-boot).
   partitions.push_back(ImagePartition {
     .label = "env",
-    .image_file_path = FLAGS_boot_env_image,
+    .image_file_path = instance.env_image_path(),
   });
   partitions.push_back(ImagePartition {
     .label = "misc",
@@ -218,9 +212,9 @@ static std::vector<ImagePartition> disk_config() {
   return partitions;
 }
 
-static std::chrono::system_clock::time_point LastUpdatedInputDisk() {
+static std::chrono::system_clock::time_point LastUpdatedInputDisk(const cuttlefish::CuttlefishConfig::InstanceSpecific& instance) {
   std::chrono::system_clock::time_point ret;
-  for (auto& partition : disk_config()) {
+  for (auto& partition : disk_config(instance)) {
     auto partition_mod_time = cuttlefish::FileModificationTime(partition.image_file_path);
     if (partition_mod_time > ret) {
       ret = partition_mod_time;
@@ -231,16 +225,24 @@ static std::chrono::system_clock::time_point LastUpdatedInputDisk() {
 
 bool ShouldCreateCompositeDisk(const cuttlefish::CuttlefishConfig& config) {
   auto oldest_composite_disk_age = std::chrono::system_clock::time_point::max();
+  auto newest_input_img_age = std::chrono::system_clock::time_point::min();
   for (auto instance : config.Instances()) {
     if (!cuttlefish::FileExists(instance.composite_disk_path())) {
       return true;
     }
+
     auto composite_age = cuttlefish::FileModificationTime(instance.composite_disk_path());
     if(composite_age < oldest_composite_disk_age) {
       oldest_composite_disk_age = composite_age;
     }
+
+    auto input_disk_age = LastUpdatedInputDisk(instance);
+    if(input_disk_age > newest_input_img_age) {
+      newest_input_img_age = input_disk_age;
+    }
   }
-  return oldest_composite_disk_age < LastUpdatedInputDisk();
+
+  return oldest_composite_disk_age < newest_input_img_age;
 }
 
 static bool ConcatRamdisks(
@@ -300,12 +302,12 @@ bool CreateCompositeDisk(const cuttlefish::CuttlefishConfig& config,
     }
     std::string header_path = config.AssemblyPath("gpt_header.img");
     std::string footer_path = config.AssemblyPath("gpt_footer.img");
-    CreateCompositeDisk(disk_config(), header_path, footer_path,
+    CreateCompositeDisk(disk_config(instance), header_path, footer_path,
                         instance.composite_disk_path());
   } else {
     // If this doesn't fit into the disk, it will fail while aggregating. The
     // aggregator doesn't maintain any sparse attributes.
-    AggregateImage(disk_config(), instance.composite_disk_path());
+    AggregateImage(disk_config(instance), instance.composite_disk_path());
   }
   return true;
 }
@@ -385,8 +387,10 @@ void CreateDynamicDiskFiles(const cuttlefish::FetcherConfig& fetcher_config,
   }
 
   // Create boot_config if necessary
-  if (!InitBootloaderEnvPartition(*config, FLAGS_boot_env_image)) {
-    exit(cuttlefish::kCuttlefishConfigurationInitError);
+  for (auto instance : config->Instances()) {
+    if (!InitBootloaderEnvPartition(*config, instance)) {
+      exit(cuttlefish::kCuttlefishConfigurationInitError);
+    }
   }
 
   if (!cuttlefish::FileExists(FLAGS_metadata_image)) {
