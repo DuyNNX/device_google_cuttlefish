@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4fbfe872_ba04f375",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-09-11T23:08:08Z",
+      "side": 1,
+      "message": "This resource needs to be destroyed after use.\n\nConsider using one of these two strategies:\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/stop_cvd/main.cc;l\u003d64;drc\u003d1e84830ddecbbb3ae94f9e26f1e4fba89cd4ce57\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/fetcher/build_api.cc;l\u003d154;drc\u003d77aa52a39a5edb3a2bd926a8a9a2a01d2fca5cae",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 35
+      },
+      "revId": "3208d2700529ad45b8e924d87ecbb830d01b6ba0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
