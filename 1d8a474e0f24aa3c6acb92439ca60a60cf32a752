@@ -22,6 +22,30 @@
       "revId": "1d8a474e0f24aa3c6acb92439ca60a60cf32a752",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfbbf79e_2770e683",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-09-11T02:31:18Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cba46a22_5f93c786",
+      "range": {
+        "startLine": 436,
+        "startChar": 26,
+        "endLine": 436,
+        "endChar": 61
+      },
+      "revId": "1d8a474e0f24aa3c6acb92439ca60a60cf32a752",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
