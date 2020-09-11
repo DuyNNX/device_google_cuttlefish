@@ -22,6 +22,29 @@
       "revId": "3208d2700529ad45b8e924d87ecbb830d01b6ba0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d598463f_11f90b23",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-09-11T23:14:38Z",
+      "side": 1,
+      "message": "This should be \"^\" + FLAGS_instance_dir + \"\\\\.\" ...\n\ncuttlefish_runtime is only the default value of FLAGS_instance_dir.\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/assemble_cvd/flags.cc;l\u003d539;drc\u003d1a4da177a2f430307fed73496f26686837a54925",
+      "range": {
+        "startLine": 822,
+        "startChar": 34,
+        "endLine": 822,
+        "endChar": 52
+      },
+      "revId": "3208d2700529ad45b8e924d87ecbb830d01b6ba0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
