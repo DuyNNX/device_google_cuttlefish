@@ -259,6 +259,11 @@ endif
 PRODUCT_PACKAGES += \
     android.hardware.atrace@1.0-service
 
+
+PRODUCT_PACKAGES += \
+    android.hardware.media.c2@1.1-default-service
+
+
 #
 # Authsecret HAL
 #
