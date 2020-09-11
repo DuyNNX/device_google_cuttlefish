@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef2a27b8_07d06f4e",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-09-11T03:25:22Z",
+      "side": 1,
+      "message": "Not necessarily. Consider this more involved case compared than the previous scenario:\n\n  $ m -j\n  $ launch_cvd --daemon --num_instances\u003d2\n  $ stop_cvd\n  $ m clean\n  $ m -j\n  $ launch_cvd --daemon --num_instances\u003d1\n  $ stop_cvd\n  $ launch_cvd --daemon --num_instances\u003d2\n\nThe last `launch_cvd` still triggers ShouldCreateAllComposite disks as the second instance is too old, while the first is new enough. This scenario is likely on a developer workstation, as there is no mechanism to clean up old cuttlefish_runtime directories so developers could have ancient cuttlefish_runtime.N directories from the last time they attempted a many-instance run.",
+      "range": {
+        "startLine": 234,
+        "startChar": 2,
+        "endLine": 235,
+        "endChar": 74
+      },
+      "revId": "b6810c6d7aacea7da2715b2365a9cc31afc95f40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
