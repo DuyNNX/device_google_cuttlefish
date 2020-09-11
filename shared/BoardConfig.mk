@@ -183,3 +183,4 @@ PRODUCT_COPY_FILES += \
     device/google/cuttlefish/required_images:required_images \
 
 BOARD_BUILD_SYSTEM_ROOT_IMAGE := false
+BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
