@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b0d5689_6c1a904e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409782
+      },
+      "writtenOn": "2020-09-11T00:04:10Z",
+      "side": 1,
+      "message": "smoreland@ This was supposed to be a CP from ag/12317017 but that change depends on ag/12276189 which is not in aosp currently. is it okay for this to just contain the sepolicy changes for cuttlefish or will that cause potential merge conflict related issues?",
+      "revId": "de2dd3d0a55b0bb0dbe1e0b61f11f807d6fd4ea8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
