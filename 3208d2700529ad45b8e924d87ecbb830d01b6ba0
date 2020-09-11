@@ -45,6 +45,30 @@
       "revId": "3208d2700529ad45b8e924d87ecbb830d01b6ba0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15822161_de684cb1",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-09-11T23:16:41Z",
+      "side": 1,
+      "message": "Hmm, I missed that the default is a full path. That could be more messy considering DirectoryContents only returns the basename of the files.",
+      "parentUuid": "d598463f_11f90b23",
+      "range": {
+        "startLine": 822,
+        "startChar": 34,
+        "endLine": 822,
+        "endChar": 52
+      },
+      "revId": "3208d2700529ad45b8e924d87ecbb830d01b6ba0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
