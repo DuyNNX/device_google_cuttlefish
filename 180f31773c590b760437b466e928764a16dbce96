@@ -22,6 +22,30 @@
       "revId": "180f31773c590b760437b466e928764a16dbce96",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2de6d681_9f0a6652",
+        "filename": "host/commands/secure_env/tpm_keymaster_enforcement.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-09-11T20:29:52Z",
+      "side": 1,
+      "message": ".",
+      "parentUuid": "ae86c5b3_7c625bf0",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 49
+      },
+      "revId": "180f31773c590b760437b466e928764a16dbce96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
