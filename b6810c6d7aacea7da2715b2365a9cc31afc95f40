@@ -22,6 +22,30 @@
       "revId": "b6810c6d7aacea7da2715b2365a9cc31afc95f40",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93a73018_2c1d20bb",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-09-11T23:17:19Z",
+      "side": 1,
+      "message": "Ack. Solved by deleting all instance files if ShouldCreateAllCompositeDisks returns true.",
+      "parentUuid": "ef2a27b8_07d06f4e",
+      "range": {
+        "startLine": 234,
+        "startChar": 2,
+        "endLine": 235,
+        "endChar": 74
+      },
+      "revId": "b6810c6d7aacea7da2715b2365a9cc31afc95f40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
