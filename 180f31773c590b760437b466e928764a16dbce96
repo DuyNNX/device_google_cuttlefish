@@ -46,6 +46,30 @@
       "revId": "180f31773c590b760437b466e928764a16dbce96",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7214bccf_bc5a9035",
+        "filename": "host/commands/secure_env/tpm_keymaster_enforcement.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-09-12T00:43:48Z",
+      "side": 1,
+      "message": "Addressed in aosp/1424873.",
+      "parentUuid": "2de6d681_9f0a6652",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 49
+      },
+      "revId": "180f31773c590b760437b466e928764a16dbce96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
