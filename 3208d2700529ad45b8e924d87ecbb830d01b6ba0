@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eb76db79_53161a83",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-09-12T01:27:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fbfe872_ba04f375",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 35
+      },
+      "revId": "3208d2700529ad45b8e924d87ecbb830d01b6ba0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d598463f_11f90b23",
         "filename": "host/commands/assemble_cvd/flags.cc",
         "patchSetId": 7
@@ -69,6 +93,30 @@
       "revId": "3208d2700529ad45b8e924d87ecbb830d01b6ba0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb21028f_26034c24",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-09-12T01:27:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15822161_de684cb1",
+      "range": {
+        "startLine": 822,
+        "startChar": 34,
+        "endLine": 822,
+        "endChar": 52
+      },
+      "revId": "3208d2700529ad45b8e924d87ecbb830d01b6ba0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
