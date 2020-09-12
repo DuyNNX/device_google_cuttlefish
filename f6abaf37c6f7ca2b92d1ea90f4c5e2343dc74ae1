@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b67f92c1_76643058",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 821,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-09-12T01:39:47Z",
+      "side": 1,
+      "message": "nit: these should take the absolute path of FLAGS_instance_dir first, in case the user has overridden it with a non-absolute path.",
+      "range": {
+        "startLine": 819,
+        "startChar": 2,
+        "endLine": 821,
+        "endChar": 83
+      },
+      "revId": "f6abaf37c6f7ca2b92d1ea90f4c5e2343dc74ae1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
