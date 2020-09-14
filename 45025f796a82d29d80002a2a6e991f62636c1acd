@@ -104,6 +104,30 @@
       "revId": "45025f796a82d29d80002a2a6e991f62636c1acd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f21e23f9_a45155fd",
+        "filename": "host_package.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1373864
+      },
+      "writtenOn": "2020-09-14T17:25:01Z",
+      "side": 1,
+      "message": "\u003e What this (and maybe other packaging rules) need is a way to keep symlinks that point inside the archive while dereferencing ones outside.\n\nThat would be nice, but short of a generic wrapper for tar, the solution here would be to split the tar invocation into two, one with and one without the h flag.",
+      "parentUuid": "0bb5c4df_22d1df31",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 15
+      },
+      "revId": "45025f796a82d29d80002a2a6e991f62636c1acd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
