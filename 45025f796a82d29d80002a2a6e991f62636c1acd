@@ -80,6 +80,30 @@
       "revId": "45025f796a82d29d80002a2a6e991f62636c1acd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0bb5c4df_22d1df31",
+        "filename": "host_package.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2020-09-14T16:14:25Z",
+      "side": 1,
+      "message": "What this (and maybe other packaging rules) need is a way to keep symlinks that point inside the archive while dereferencing ones outside.  Dereferencing only absolute symlinks might be enough?  That would depend on support in each packaging tool, or maybe we should have a tool that takes a list of files to package and produces a temporary directory with symlinks resolved as needed for passing to the archive tools.",
+      "parentUuid": "66e1bafc_f8c3aff0",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 15
+      },
+      "revId": "45025f796a82d29d80002a2a6e991f62636c1acd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
