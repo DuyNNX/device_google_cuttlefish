@@ -56,6 +56,30 @@
       "revId": "45025f796a82d29d80002a2a6e991f62636c1acd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "66e1bafc_f8c3aff0",
+        "filename": "host_package.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-09-14T14:48:16Z",
+      "side": 1,
+      "message": "That\u0027s fine. This package isn\u0027t really size optimized yet.",
+      "parentUuid": "202c13e6_cc1fd518",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 15
+      },
+      "revId": "45025f796a82d29d80002a2a6e991f62636c1acd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
