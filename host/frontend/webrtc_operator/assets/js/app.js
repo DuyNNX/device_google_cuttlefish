@@ -64,6 +64,7 @@ function ConnectToDevice(device_id) {
     button.innerHTML = icon_name;
   }
   createControlPanelButton('power', 'Power', 'power_settings_new');
+  createControlPanelButton('menu', 'Menu', 'menu');
   createControlPanelButton('home', 'Home', 'home');
   createControlPanelButton('volumemute', 'Volume Mute', 'volume_mute');
   createControlPanelButton('volumedown', 'Volume Down', 'volume_down');
