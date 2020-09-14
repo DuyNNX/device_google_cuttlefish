@@ -1,0 +1,9 @@
+Code-Review+2: Jiyong Park <jiyong@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Lint+1: Lint 🤖 <android-build-ayeaye@system.gserviceaccount.com>
+Autosubmit+1: Inseob Kim <inseob@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Mon, 14 Sep 2020 08:22:27 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/google/cuttlefish/+/1426413
+Project: device/google/cuttlefish
+Branch: refs/heads/master
