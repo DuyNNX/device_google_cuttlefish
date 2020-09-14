@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d92cd81e_781b5bda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1373864
+      },
+      "writtenOn": "2020-09-14T00:16:53Z",
+      "side": 1,
+      "message": "See https://r.android.com/1404637 for why I\u0027m doing this. Thx.",
+      "revId": "45025f796a82d29d80002a2a6e991f62636c1acd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
