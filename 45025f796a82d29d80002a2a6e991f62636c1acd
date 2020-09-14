@@ -33,6 +33,29 @@
       "revId": "45025f796a82d29d80002a2a6e991f62636c1acd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "202c13e6_cc1fd518",
+        "filename": "host_package.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1373864
+      },
+      "writtenOn": "2020-09-14T11:50:17Z",
+      "side": 1,
+      "message": "Thanks for the review. I should add that a side effect of this CL is that this relative symlink gets dereferenced to another copy of fsck.f2fs, which adds 968 KB to the archive.",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 15
+      },
+      "revId": "45025f796a82d29d80002a2a6e991f62636c1acd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
