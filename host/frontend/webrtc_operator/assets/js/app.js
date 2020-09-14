@@ -64,10 +64,18 @@ function ConnectToDevice(device_id) {
     button.innerHTML = icon_name;
   }
   createControlPanelButton('power', 'Power', 'power_settings_new');
+<<<<<<< HEAD   (38e059 Adds the Device Details pane to the WebRTC client.)
   // TODO(b/163628929): Add volume buttons.
   //createControlPanelButton('volumemute', 'Volume Mute', 'volume_mute');
   //createControlPanelButton('volumedown', 'Volume Down', 'volume_down');
   //createControlPanelButton('volumeup', 'Volume Up', 'volume_up');
+=======
+  createControlPanelButton('home', 'Home', 'home');
+  createControlPanelButton('menu', 'Menu', 'menu');
+  createControlPanelButton('volumemute', 'Volume Mute', 'volume_mute');
+  createControlPanelButton('volumedown', 'Volume Down', 'volume_down');
+  createControlPanelButton('volumeup', 'Volume Up', 'volume_up');
+>>>>>>> CHANGE (d8b81c Adds a MENU key to the control panel.)
 
   let options = {
     wsUrl: ((location.protocol == 'http:') ? 'ws://' : 'wss://') +

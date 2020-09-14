@@ -163,8 +163,22 @@ class ConnectionObserverImpl
     LOG(VERBOSE) << "Control command: " << command << " (" << state << ")";
     if (command == "power") {
       OnKeyboardEvent(KEY_POWER, state == "down");
+<<<<<<< HEAD   (38e059 Adds the Device Details pane to the WebRTC client.)
     }
     else {
+=======
+    } else if (command == "home") {
+      OnKeyboardEvent(KEY_HOMEPAGE, state == "down");
+    } else if (command == "menu") {
+      OnKeyboardEvent(KEY_MENU, state == "down");
+    } else if (command == "volumemute") {
+      OnKeyboardEvent(KEY_MUTE, state == "down");
+    } else if (command == "volumedown") {
+      OnKeyboardEvent(KEY_VOLUMEDOWN, state == "down");
+    } else if (command == "volumeup") {
+      OnKeyboardEvent(KEY_VOLUMEUP, state == "down");
+    } else {
+>>>>>>> CHANGE (d8b81c Adds a MENU key to the control panel.)
       LOG(WARNING) << "Unsupported control command: " << command << " (" << state << ")";
       // TODO(b/163628929): Handle VOLUME commands.
       // TODO(b/163081337): Handle custom commands.
