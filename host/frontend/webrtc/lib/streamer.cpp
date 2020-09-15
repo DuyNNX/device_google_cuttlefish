@@ -24,6 +24,7 @@
 #include <api/audio_codecs/builtin_audio_decoder_factory.h>
 #include <api/audio_codecs/builtin_audio_encoder_factory.h>
 #include <api/create_peerconnection_factory.h>
+#include <api/media_stream_interface.h>
 #include <api/peer_connection_interface.h>
 #include <api/video_codecs/builtin_video_decoder_factory.h>
 #include <api/video_codecs/builtin_video_encoder_factory.h>
@@ -159,6 +160,8 @@ class StreamerImpl : public Streamer {
   std::unique_ptr<rtc::Thread> worker_thread_;
   std::unique_ptr<rtc::Thread> signal_thread_;
   std::map<std::string, DisplayDescriptor> displays_;
+  std::mutex video_tracks_lock_;
+  std::map<std::string, rtc::scoped_refptr<webrtc::VideoTrackInterface>> video_tracks_;
   std::map<int, std::shared_ptr<ClientHandler>> clients_;
   std::shared_ptr<WsObserver> ws_observer_;
   std::weak_ptr<OperatorObserver> operator_observer_;
@@ -196,6 +199,9 @@ std::shared_ptr<VideoSink> StreamerImpl::AddDisplay(const std::string& label,
         rtc::scoped_refptr<VideoTrackSourceImpl> source(
             new rtc::RefCountedObject<VideoTrackSourceImpl>(width, height));
         displays_[label] = {width, height, dpi, touch_enabled, source};
+        std::lock_guard lock(video_tracks_lock_);
+        video_tracks_[label] =
+            peer_connection_factory_->CreateVideoTrack(label, source.get());
         return std::shared_ptr<VideoSink>(
             new VideoTrackSourceImplSinkWrapper(source));
       });
@@ -441,12 +447,10 @@ std::shared_ptr<ClientHandler> StreamerImpl::CreateClientHandler(int client_id) 
     return nullptr;
   }
 
-  for (auto& entry : displays_) {
+  std::lock_guard lock(video_tracks_lock_);
+  for (auto& entry : video_tracks_) {
     auto& label = entry.first;
-    auto& video_source = entry.second.source;
-
-    auto video_track =
-        peer_connection_factory_->CreateVideoTrack(label, video_source.get());
+    auto& video_track = entry.second;
     client_handler->AddDisplay(video_track, label);
   }
 

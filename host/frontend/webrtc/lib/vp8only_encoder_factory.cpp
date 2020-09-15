@@ -16,6 +16,8 @@
 
 #include "host/frontend/webrtc/lib/vp8only_encoder_factory.h"
 
+#include <android-base/logging.h>
+
 namespace cuttlefish {
 namespace webrtc_streaming {
 VP8OnlyEncoderFactory::VP8OnlyEncoderFactory(
@@ -24,6 +26,7 @@ VP8OnlyEncoderFactory::VP8OnlyEncoderFactory(
 
 std::vector<webrtc::SdpVideoFormat> VP8OnlyEncoderFactory::GetSupportedFormats()
     const {
+  LOG(INFO) << "GetSupportedFormats";
   std::vector<webrtc::SdpVideoFormat> ret;
   // Allow only VP8
   for (auto& format : inner_->GetSupportedFormats()) {
@@ -36,16 +39,19 @@ std::vector<webrtc::SdpVideoFormat> VP8OnlyEncoderFactory::GetSupportedFormats()
 
 webrtc::VideoEncoderFactory::CodecInfo VP8OnlyEncoderFactory::QueryVideoEncoder(
     const webrtc::SdpVideoFormat& format) const {
+  LOG(INFO) << "QueryVideoEncoder";
   return inner_->QueryVideoEncoder(format);
 }
 
 std::unique_ptr<webrtc::VideoEncoder> VP8OnlyEncoderFactory::CreateVideoEncoder(
     const webrtc::SdpVideoFormat& format) {
+  LOG(INFO) << "CreateVideoEncoder";
   return inner_->CreateVideoEncoder(format);
 }
 
 std::unique_ptr<webrtc::VideoEncoderFactory::EncoderSelectorInterface>
 VP8OnlyEncoderFactory::GetEncoderSelector() const {
+  LOG(INFO) << "GetEncoderSelector";
   return inner_->GetEncoderSelector();
 }
 
