@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32fc24f5_41477de0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-09-15T19:58:22Z",
+      "side": 1,
+      "message": "Thanks Ram! We\u0027ll get this back on ASAP.",
+      "revId": "14038cd1d3e92a4c9e227df67924890fab58c9ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
