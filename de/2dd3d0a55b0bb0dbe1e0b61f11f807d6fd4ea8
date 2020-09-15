@@ -1,0 +1,8 @@
+Code-Review+2: Joel Galenson <jgalenson@google.com>
+Lint+1: Lint 🤖 <android-build-ayeaye@system.gserviceaccount.com>
+Bypass-Presubmit+1: Benjamin Schwartz <bsschwar@google.com>
+Submitted-by: Benjamin Schwartz <bsschwar@google.com>
+Submitted-at: Tue, 15 Sep 2020 16:39:32 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/google/cuttlefish/+/1425236
+Project: device/google/cuttlefish
+Branch: refs/heads/master
