@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f85b10a_03e74736",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-09-15T23:15:19Z",
+      "side": 1,
+      "message": "Is this a requirement for webrtc on QEMU?",
+      "range": {
+        "startLine": 661,
+        "startChar": 6,
+        "endLine": 661,
+        "endChar": 60
+      },
+      "revId": "0520fcf3417004066f2e35304e08d365e6a96cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
