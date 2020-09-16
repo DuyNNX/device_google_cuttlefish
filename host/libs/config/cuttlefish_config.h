@@ -187,6 +187,19 @@ class CuttlefishConfig {
   void set_vehicle_hal_grpc_server_binary(const std::string& vhal_server_binary);
   std::string vehicle_hal_grpc_server_binary() const;
 
+  struct ControlPanelButton {
+    std::string command;
+    std::string title;
+    std::string icon_name;
+  };
+  struct ActionServerConfig {
+    std::string socket_name;
+    std::string binary;
+    std::vector<ControlPanelButton> buttons;
+  };
+  void set_action_servers(const std::string& config_path);
+  std::vector<ActionServerConfig> action_servers() const;
+
   void set_restart_subprocesses(bool restart_subprocesses);
   bool restart_subprocesses() const;
 
