@@ -48,7 +48,7 @@ function ConnectToDevice(device_id) {
 
   function createControlPanelButton(command, title, icon_name) {
     let button = document.createElement('button');
-    document.getElementById('control_panel').appendChild(button);
+    document.getElementById('control_panel_buttons').appendChild(button);
     button.title = title;
     button.dataset.command = command;
     // Capture mousedown/up/out commands instead of click to enable
@@ -92,6 +92,9 @@ function ConnectToDevice(device_id) {
       // TODO(b/163080005): Call updateDeviceDetails for any dynamic device
       // details that may change after this initial connection.
       updateDeviceDetails(deviceConnection.description);
+      for (const button of deviceConnection.description.control_panel_buttons) {
+        createControlPanelButton(button.command, button.title, button.icon_name);
+      }
   });
 
   function updateDeviceDetails(deviceInfo) {
