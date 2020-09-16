@@ -232,6 +232,9 @@ DEFINE_string(tpm_device, "", "A host TPM device to pass through commands to.");
 DEFINE_bool(restart_subprocesses, true, "Restart any crashed host process");
 DEFINE_bool(enable_vehicle_hal_grpc_server, true, "Enables the vehicle HAL "
             "emulation gRPC server on the host");
+DEFINE_string(action_server_config, "", "Path to a custom action server config. "
+                                        "Defaults to the value of build variable "
+                                        "CVD_ACTION_SERVER_CONFIG.");
 DEFINE_bool(use_bootloader, true, "Boots the device using a bootloader");
 DEFINE_string(bootloader, "", "Bootloader binary path");
 DEFINE_string(boot_slot, "", "Force booting into the given slot. If empty, "
@@ -582,6 +585,22 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
   tmp_config_obj.set_enable_vehicle_hal_grpc_server(FLAGS_enable_vehicle_hal_grpc_server);
   tmp_config_obj.set_vehicle_hal_grpc_server_binary(
       cuttlefish::DefaultHostArtifactsPath("bin/android.hardware.automotive.vehicle@2.0-virtualization-grpc-server"));
+
+  if (!FLAGS_action_server_config.empty()) {
+    tmp_config_obj.set_action_servers(cuttlefish::AbsolutePath(FLAGS_action_server_config));
+  } else {
+    std::string action_server_dir = cuttlefish::DefaultHostArtifactsPath("etc/action_server_config");
+    std::vector<std::string> action_server_configs;
+    for (const auto& path : cuttlefish::DirectoryContents(action_server_dir)) {
+      if (path != "." && path != "..") action_server_configs.push_back(path);
+    }
+    if (action_server_configs.size() > 1) {
+      LOG(ERROR) << "Expected at most one action server config file, found " <<
+                 action_server_configs.size();
+    } else if (action_server_configs.size() == 1) {
+      tmp_config_obj.set_action_servers(action_server_dir + "/" + action_server_configs[0]);
+    }
+  }
 
   tmp_config_obj.set_use_bootloader(FLAGS_use_bootloader);
   tmp_config_obj.set_bootloader(FLAGS_bootloader);

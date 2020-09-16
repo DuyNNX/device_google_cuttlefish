@@ -1,0 +1,19 @@
+cc_binary_host {
+  name: "cuttlefish_sample_action_server",
+  srcs: ["sample_action_server.cpp"],
+  defaults: [
+    "cuttlefish_host_only",
+  ],
+  shared_libs: [
+    "libbase",
+    "liblog",
+    "libutils",
+    "libcuttlefish_fs",
+  ],
+}
+
+prebuilt_etc_host {
+  name: "cuttlefish_sample_action_server_config.json",
+  src: "sample_config.json",
+  sub_dir: "action_server_config",
+}

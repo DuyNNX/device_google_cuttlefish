@@ -117,6 +117,14 @@ const char* kWebRTCEnableADBWebSocket = "webrtc_enable_adb_websocket";
 const char* kEnableVehicleHalServer = "enable_vehicle_hal_server";
 const char* kVehicleHalServerBinary = "vehicle_hal_server_binary";
 
+const char* kActionServers = "action_servers";
+const char* kActionServerName = "name";
+const char* kActionServerBinary = "binary";
+const char* kActionServerButtons = "buttons";
+const char* kActionServerButtonCommand = "command";
+const char* kActionServerButtonTitle = "title";
+const char* kActionServerButtonIconName = "icon_name";
+
 const char* kRestartSubprocesses = "restart_subprocesses";
 const char* kRunAdbConnector = "run_adb_connector";
 
@@ -442,6 +450,35 @@ void CuttlefishConfig::set_vehicle_hal_grpc_server_binary(const std::string& veh
 
 std::string CuttlefishConfig::vehicle_hal_grpc_server_binary() const {
   return (*dictionary_)[kVehicleHalServerBinary].asString();
+}
+
+void CuttlefishConfig::set_action_servers(const std::string& config_path) {
+  Json::Reader reader;
+  std::ifstream ifs(config_path);
+  if (!reader.parse(ifs, (*dictionary_)[kActionServers])) {
+    LOG(ERROR) << "Could not read action server config file " << config_path << ": "
+               << reader.getFormattedErrorMessages();
+  }
+}
+
+std::vector<CuttlefishConfig::ActionServerConfig> CuttlefishConfig::action_servers() const {
+  std::vector<CuttlefishConfig::ActionServerConfig> result;
+  for (Json::Value action_server : (*dictionary_)[kActionServers]) {
+    std::vector<CuttlefishConfig::ControlPanelButton> buttons;
+    for (const Json::Value& button_entry : action_server[kActionServerButtons]) {
+      CuttlefishConfig::ControlPanelButton button = {
+                           button_entry[kActionServerButtonCommand].asString(),
+                           button_entry[kActionServerButtonTitle].asString(),
+                           button_entry[kActionServerButtonIconName].asString()};
+      buttons.push_back(button);
+    }
+    CuttlefishConfig::ActionServerConfig action_server_config = {
+      action_server[kActionServerName].asString() + ".sock",
+      action_server[kActionServerBinary].asString(),
+      buttons};
+    result.push_back(action_server_config);
+  }
+  return result;
 }
 
 void CuttlefishConfig::set_webrtc_assets_dir(const std::string& webrtc_assets_dir) {

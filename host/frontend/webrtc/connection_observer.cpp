@@ -18,6 +18,7 @@
 
 #include <linux/input.h>
 
+#include <map>
 #include <thread>
 #include <vector>
 
@@ -80,9 +81,11 @@ class ConnectionObserverImpl
  public:
   ConnectionObserverImpl(cuttlefish::SharedFD touch_fd,
                          cuttlefish::SharedFD keyboard_fd,
+                         std::map<std::string, cuttlefish::SharedFD> commands_to_action_servers,
                          std::weak_ptr<DisplayHandler> display_handler)
       : touch_client_(touch_fd),
         keyboard_client_(keyboard_fd),
+        commands_to_action_servers_(commands_to_action_servers),
         weak_display_handler_(display_handler) {}
   virtual ~ConnectionObserverImpl() = default;
 
@@ -174,14 +177,19 @@ class ConnectionObserverImpl
     } else if (command == "volumeup") {
       OnKeyboardEvent(KEY_VOLUMEUP, state == "down");
     } else {
-      LOG(WARNING) << "Unsupported control command: " << command << " (" << state << ")";
-      // TODO(b/163081337): Handle custom commands.
+      if (commands_to_action_servers_.find(command) != commands_to_action_servers_.end()) {
+        std::string action_server_message = command + ":" + state;
+        commands_to_action_servers_[command]->Write(action_server_message.c_str(), 128);
+      } else {
+        LOG(ERROR) << "Unsupported control command: " << command << " (" << state << ")";
+      }
     }
   }
 
  private:
   cuttlefish::SharedFD touch_client_;
   cuttlefish::SharedFD keyboard_client_;
+  std::map<std::string, cuttlefish::SharedFD> commands_to_action_servers_;
   std::shared_ptr<cuttlefish::webrtc_streaming::AdbHandler> adb_handler_;
   std::weak_ptr<DisplayHandler> weak_display_handler_;
 };
@@ -193,8 +201,20 @@ CfConnectionObserverFactory::CfConnectionObserverFactory(
 std::shared_ptr<cuttlefish::webrtc_streaming::ConnectionObserver>
 CfConnectionObserverFactory::CreateObserver() {
   return std::shared_ptr<cuttlefish::webrtc_streaming::ConnectionObserver>(
-      new ConnectionObserverImpl(touch_fd_, keyboard_fd_,
+      new ConnectionObserverImpl(touch_fd_, keyboard_fd_, commands_to_action_servers_,
                                  weak_display_handler_));
+}
+
+void CfConnectionObserverFactory::AddActionServer(cuttlefish::SharedFD action_server_fd,
+                                                  const std::vector<std::string>& commands) {
+  for (const std::string& command : commands) {
+    if (commands_to_action_servers_.find(command) != commands_to_action_servers_.end()) {
+      LOG(ERROR) << "Duplicate action server command: " << command;
+      continue;
+    }
+    LOG(DEBUG) << "Action server is listening to command: " << command;
+    commands_to_action_servers_[command] = action_server_fd;
+  }
 }
 
 void CfConnectionObserverFactory::SetDisplayHandler(

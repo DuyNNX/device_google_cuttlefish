@@ -48,7 +48,7 @@ body {
 #control_view {
     text-align: left;
     padding: 10px;
-    min-width: 450px;
+    max-width: 480px;
 }
 /* Screens >1000px place the device view on the left and the control
  * view on the right. Other screens have deview view on top and control
@@ -78,6 +78,8 @@ body {
 
 #control_panel {
     font-family: 'Open Sans', sans-serif;
+    display: flex;
+    flex-wrap: wrap;
 }
 
 #control_panel h2 {
