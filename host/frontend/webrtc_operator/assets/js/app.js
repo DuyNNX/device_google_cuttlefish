@@ -92,6 +92,9 @@ function ConnectToDevice(device_id) {
       // TODO(b/163080005): Call updateDeviceDetails for any dynamic device
       // details that may change after this initial connection.
       updateDeviceDetails(deviceConnection.description);
+      for (const button of deviceConnection.description.control_panel_buttons) {
+        createControlPanelButton(button.command, button.title, button.icon_name);
+      }
   });
 
   function updateDeviceDetails(deviceInfo) {
