@@ -107,6 +107,17 @@ int main(int argc, char **argv) {
       new CfOperatorObserver());
   streamer->Register(operator_observer);
 
+  cuttlefish::SharedFD socket =
+      cuttlefish::SharedFD::SocketLocalServer(cvd_config->ForDefaultInstance().PerInstancePath(
+          "cuttlefish_sample_action_server.sock"), false, SOCK_STREAM, 0666);
+  cuttlefish::SharedFD action_server = cuttlefish::SharedFD::Accept(*socket);
+  if (!action_server->IsOpen()) {
+    LOG(ERROR) << "Error connecting to action server.";
+  } else {
+    LOG(WARNING) << "Connected to action server!";
+    observer_factory->SetActionServer(action_server);
+  }
+
   display_handler->Loop();
 
   return 0;

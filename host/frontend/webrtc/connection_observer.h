@@ -34,11 +34,14 @@ class CfConnectionObserverFactory
   std::shared_ptr<cuttlefish::webrtc_streaming::ConnectionObserver> CreateObserver()
       override;
 
+  void SetActionServer(cuttlefish::SharedFD action_server_fd);
+
   void SetDisplayHandler(std::weak_ptr<DisplayHandler> display_handler);
 
  private:
   cuttlefish::SharedFD touch_fd_;
   cuttlefish::SharedFD keyboard_fd_;
+  cuttlefish::SharedFD action_server_fd_;
   std::weak_ptr<DisplayHandler> weak_display_handler_;
 };
 

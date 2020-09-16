@@ -80,9 +80,11 @@ class ConnectionObserverImpl
  public:
   ConnectionObserverImpl(cuttlefish::SharedFD touch_fd,
                          cuttlefish::SharedFD keyboard_fd,
+                         cuttlefish::SharedFD action_server_fd,
                          std::weak_ptr<DisplayHandler> display_handler)
       : touch_client_(touch_fd),
         keyboard_client_(keyboard_fd),
+        action_server_client_(action_server_fd),
         weak_display_handler_(display_handler) {}
   virtual ~ConnectionObserverImpl() = default;
 
@@ -174,14 +176,15 @@ class ConnectionObserverImpl
     } else if (command == "volumeup") {
       OnKeyboardEvent(KEY_VOLUMEUP, state == "down");
     } else {
-      LOG(WARNING) << "Unsupported control command: " << command << " (" << state << ")";
-      // TODO(b/163081337): Handle custom commands.
+      std::string action_server_message = command + ":" + state;
+      action_server_client_->Write(action_server_message.c_str(), 128);
     }
   }
 
  private:
   cuttlefish::SharedFD touch_client_;
   cuttlefish::SharedFD keyboard_client_;
+  cuttlefish::SharedFD action_server_client_;
   std::shared_ptr<cuttlefish::webrtc_streaming::AdbHandler> adb_handler_;
   std::weak_ptr<DisplayHandler> weak_display_handler_;
 };
@@ -193,8 +196,12 @@ CfConnectionObserverFactory::CfConnectionObserverFactory(
 std::shared_ptr<cuttlefish::webrtc_streaming::ConnectionObserver>
 CfConnectionObserverFactory::CreateObserver() {
   return std::shared_ptr<cuttlefish::webrtc_streaming::ConnectionObserver>(
-      new ConnectionObserverImpl(touch_fd_, keyboard_fd_,
+      new ConnectionObserverImpl(touch_fd_, keyboard_fd_, action_server_fd_,
                                  weak_display_handler_));
+}
+
+void CfConnectionObserverFactory::SetActionServer(cuttlefish::SharedFD action_server_fd) {
+  action_server_fd_ = action_server_fd;
 }
 
 void CfConnectionObserverFactory::SetDisplayHandler(

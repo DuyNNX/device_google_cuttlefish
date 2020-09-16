@@ -71,6 +71,9 @@ cvd_host_executables := \
 ifneq ($(wildcard device/google/trout),)
     cvd_host_executables += android.hardware.automotive.vehicle@2.0-virtualization-grpc-server
 endif
+CVD_ACTION_SERVERS += cuttlefish_sample_action_server
+cvd_host_executables += $(CVD_ACTION_SERVERS)
+
 
 cvd_host_tests := \
     cuttlefish_net_tests \
