@@ -569,6 +569,21 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
   tmp_config_obj.set_vehicle_hal_grpc_server_binary(
       cuttlefish::DefaultHostArtifactsPath("bin/android.hardware.automotive.vehicle@2.0-virtualization-grpc-server"));
 
+  // TODO parse the (enforced) only file in etc/action_server_config/* as JSON
+  // instead of hardcode here.
+  tmp_config_obj.add_action_server(
+      "sample1",
+      "bin/cuttlefish_sample_action_server",
+      {{
+         "rotate", "Screen Rotation", "screen_rotation"
+       }});
+  tmp_config_obj.add_action_server(
+      "sample2",
+      "bin/cuttlefish_sample_action_server",
+      {{
+         "fold", "Fold", "fullscreen"
+       }});
+
   tmp_config_obj.set_use_bootloader(FLAGS_use_bootloader);
   tmp_config_obj.set_bootloader(FLAGS_bootloader);
 

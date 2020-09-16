@@ -16,6 +16,7 @@
 
 #pragma once
 
+#include <map>
 #include <memory>
 
 #include "common/libs/fs/shared_fd.h"
@@ -34,11 +35,15 @@ class CfConnectionObserverFactory
   std::shared_ptr<cuttlefish::webrtc_streaming::ConnectionObserver> CreateObserver()
       override;
 
+  void AddActionServer(cuttlefish::SharedFD action_server_fd,
+                       const std::vector<std::string>& commands);
+
   void SetDisplayHandler(std::weak_ptr<DisplayHandler> display_handler);
 
  private:
   cuttlefish::SharedFD touch_fd_;
   cuttlefish::SharedFD keyboard_fd_;
+  std::map<std::string, cuttlefish::SharedFD> commands_to_action_servers_;
   std::weak_ptr<DisplayHandler> weak_display_handler_;
 };
 
