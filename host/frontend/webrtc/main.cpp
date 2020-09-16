@@ -103,9 +103,28 @@ int main(int argc, char **argv) {
 
   streamer->SetHardwareSpecs(cvd_config->cpus(), cvd_config->memory_mb());
 
+  for (const auto& action_server_config : cvd_config->action_servers()) {
+    LOG(INFO) << "Connecting to action server: " << action_server_config.binary;
+    cuttlefish::SharedFD socket =
+      cuttlefish::SharedFD::SocketLocalServer(cvd_config->ForDefaultInstance().PerInstancePath(
+          action_server_config.socket_name.c_str()), false, SOCK_STREAM, 0666);
+    cuttlefish::SharedFD action_server = cuttlefish::SharedFD::Accept(*socket);
+    if (action_server->IsOpen()) {
+      std::vector<std::string> commands_for_this_server;
+      for (const auto& button : action_server_config.buttons) {
+        streamer->AddControlPanelButton(button.command, button.title, button.icon_name);
+        commands_for_this_server.push_back(button.command);
+      }
+      observer_factory->AddActionServer(action_server, commands_for_this_server);
+    } else {
+      LOG(ERROR) << "Error connecting to action server: " << action_server_config.binary;
+    }
+  }
+
   std::shared_ptr<cuttlefish::webrtc_streaming::OperatorObserver> operator_observer(
       new CfOperatorObserver());
   streamer->Register(operator_observer);
+
 
   display_handler->Loop();
 

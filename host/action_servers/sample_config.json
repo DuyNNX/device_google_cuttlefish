@@ -1,0 +1,13 @@
+[
+	{
+		"name" : "cuttlefish_sample_action_server",
+		"binary" : "bin/cuttlefish_sample_action_server",
+		"buttons" :  [
+			{
+				"command" : "rotate",
+				"title" : "Screen Rotation",
+				"icon_name" : "screen_rotation"
+			}
+                ]
+        }
+]
