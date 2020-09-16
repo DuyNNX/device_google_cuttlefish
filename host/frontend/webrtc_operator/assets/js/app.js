@@ -69,6 +69,7 @@ function ConnectToDevice(device_id) {
   createControlPanelButton('volumemute', 'Volume Mute', 'volume_mute');
   createControlPanelButton('volumedown', 'Volume Down', 'volume_down');
   createControlPanelButton('volumeup', 'Volume Up', 'volume_up');
+  createControlPanelButton('rotate', 'Screen Rotation', 'screen_rotation');
 
   let options = {
     wsUrl: ((location.protocol == 'http:') ? 'ws://' : 'wss://') +

@@ -313,6 +313,7 @@ StreamerLaunchResult LaunchWebRTC(cuttlefish::ProcessMonitor* process_monitor,
   cuttlefish::Command webrtc(cuttlefish::WebRtcBinary());
 
   auto server_ret = CreateStreamerServers(&webrtc, config);
+  LaunchActionServers(process_monitor, config);
 
   // TODO get from launcher params
   process_monitor->StartSubprocess(std::move(webrtc),
@@ -512,6 +513,16 @@ void LaunchSecureEnvironment(cuttlefish::ProcessMonitor* process_monitor,
   command.AddParameter("-gatekeeper_fd=", gatekeeper_server);
   process_monitor->StartSubprocess(std::move(command),
                                    GetOnSubprocessExitCallback(config));
+}
+
+void LaunchActionServers(cuttlefish::ProcessMonitor* process_monitor,
+                        const cuttlefish::CuttlefishConfig& config) {
+  for (const auto& action_server : config.action_servers()) {
+    cuttlefish::Command command(cuttlefish::DefaultHostArtifactsPath(action_server.binary));
+    command.AddParameter(config.ForDefaultInstance().PerInstancePath(action_server.socket_name.c_str()));
+    process_monitor->StartSubprocess(std::move(command),
+                                   GetOnSubprocessExitCallback(config));
+  }
 }
 
 void LaunchVerhicleHalServerIfEnabled(const cuttlefish::CuttlefishConfig& config,
