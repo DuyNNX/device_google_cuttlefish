@@ -22,6 +22,30 @@
       "revId": "0520fcf3417004066f2e35304e08d365e6a96cc0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67cd6258_102e02a1",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-09-16T15:25:52Z",
+      "side": 1,
+      "message": "This code is making sure a streamer is not started if GPU acceleration is enabled, as in that case we will use QEMU\u0027s built-in VNC server and WebRTC won\u0027t be supported. So, the change here seems correct to me.",
+      "parentUuid": "8f85b10a_03e74736",
+      "range": {
+        "startLine": 661,
+        "startChar": 6,
+        "endLine": 661,
+        "endChar": 60
+      },
+      "revId": "0520fcf3417004066f2e35304e08d365e6a96cc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
