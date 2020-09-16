@@ -66,6 +66,7 @@ cvd_host_executables := \
     log_tee \
     modem_simulator \
     gnss_grpc_proxy \
+    cuttlefish_sample_action_server \
 
 ifneq ($(wildcard device/google/trout),)
     cvd_host_executables += android.hardware.automotive.vehicle@2.0-virtualization-grpc-server
