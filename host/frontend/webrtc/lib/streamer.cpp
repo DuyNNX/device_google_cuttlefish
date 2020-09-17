@@ -79,180 +79,168 @@ std::unique_ptr<rtc::Thread> CreateAndStartThread(const std::string& name) {
   return thread;
 }
 
-class StreamerImpl : public Streamer {
- public:
-  StreamerImpl(const StreamerConfig& cfg,
-               rtc::scoped_refptr<webrtc::PeerConnectionFactoryInterface>
-                   peer_connection_factory,
-               std::unique_ptr<rtc::Thread> network_thread,
-               std::unique_ptr<rtc::Thread> worker_thread,
-               std::unique_ptr<rtc::Thread> signal_thread,
-               std::shared_ptr<ConnectionObserverFactory> factory);
-  ~StreamerImpl() override = default;
-
-  std::shared_ptr<VideoSink> AddDisplay(const std::string& label, int width,
-                                        int height, int dpi,
-                                        bool touch_enabled) override;
-  void SetHardwareSpecs(int cpus, int memory_mb) override;
-  void AddAudio(const std::string& label) override;
-  void Register(std::weak_ptr<OperatorObserver> operator_observer) override;
-  void Unregister() override;
-
- private:
-  // This allows the websocket observer methods to be private in Streamer.
-  class WsObserver : public WsConnectionObserver {
-   public:
-    WsObserver(StreamerImpl* streamer) : streamer_(streamer) {}
-    ~WsObserver() override = default;
-
-    void OnOpen() override { streamer_->OnOpen(); }
-    void OnClose() override { streamer_->OnClose(); }
-    void OnError(const std::string& error) override {
-      streamer_->OnError(error);
-    }
-    void OnReceive(const uint8_t* msg, size_t length, bool is_binary) override {
-      streamer_->OnReceive(msg, length, is_binary);
-    }
-
-   private:
-    StreamerImpl* streamer_;
-  };
-  struct DisplayDescriptor {
-    int width;
-    int height;
-    int dpi;
-    bool touch_enabled;
-    rtc::scoped_refptr<webrtc::VideoTrackSourceInterface> source;
-  };
-  struct HardwareDescriptor {
-    int cpus;
-    int memory_mb;
-  };
-  // TODO (jemoreira): move to a place in common with the signaling server
-  struct OperatorServerConfig {
-    std::vector<webrtc::PeerConnectionInterface::IceServer> servers;
-  };
-
-  std::shared_ptr<ClientHandler> CreateClientHandler(int client_id);
-
-  void SendMessageToClient(int client_id, const Json::Value& msg);
-  void DestroyClientHandler(int client_id);
-
-  // For use by WsObserver
-  void OnOpen();
-  void OnClose();
-  void OnError(const std::string& error);
-  void OnReceive(const uint8_t* msg, size_t length, bool is_binary);
-
-  void HandleConfigMessage(const Json::Value& msg);
-  void HandleClientMessage(const Json::Value& server_message);
-
-  // All accesses to these variables happen from the signal_thread_, so there is
-  // no need for extra synchronization mechanisms (mutex)
-  StreamerConfig config_;
-  OperatorServerConfig operator_config_;
-  std::shared_ptr<WsConnection> server_connection_;
-  std::shared_ptr<ConnectionObserverFactory> connection_observer_factory_;
-  rtc::scoped_refptr<webrtc::PeerConnectionFactoryInterface>
-      peer_connection_factory_;
-  std::unique_ptr<rtc::Thread> network_thread_;
-  std::unique_ptr<rtc::Thread> worker_thread_;
-  std::unique_ptr<rtc::Thread> signal_thread_;
-  std::map<std::string, DisplayDescriptor> displays_;
-  std::map<int, std::shared_ptr<ClientHandler>> clients_;
-  std::shared_ptr<WsObserver> ws_observer_;
-  std::weak_ptr<OperatorObserver> operator_observer_;
-  HardwareDescriptor hardware_;
+struct DisplayDescriptor {
+  int width;
+  int height;
+  int dpi;
+  bool touch_enabled;
+  rtc::scoped_refptr<webrtc::VideoTrackSourceInterface> source;
 };
 
-StreamerImpl::StreamerImpl(
-    const StreamerConfig& cfg,
-    rtc::scoped_refptr<webrtc::PeerConnectionFactoryInterface>
-        peer_connection_factory,
-    std::unique_ptr<rtc::Thread> network_thread,
-    std::unique_ptr<rtc::Thread> worker_thread,
-    std::unique_ptr<rtc::Thread> signal_thread,
-    std::shared_ptr<ConnectionObserverFactory> connection_observer_factory)
-    : config_(cfg),
-      connection_observer_factory_(connection_observer_factory),
-      peer_connection_factory_(peer_connection_factory),
-      network_thread_(std::move(network_thread)),
-      worker_thread_(std::move(worker_thread)),
-      signal_thread_(std::move(signal_thread)),
-      ws_observer_(new WsObserver(this)) {}
+struct HardwareDescriptor {
+  int cpus;
+  int memory_mb;
+};
 
-std::shared_ptr<VideoSink> StreamerImpl::AddDisplay(const std::string& label,
+// TODO (jemoreira): move to a place in common with the signaling server
+struct OperatorServerConfig {
+  std::vector<webrtc::PeerConnectionInterface::IceServer> servers;
+};
+
+}  // namespace
+
+struct Streamer::Impl {
+  // All accesses to these variables happen from the signal_thread_, so there is
+  // no need for extra synchronization mechanisms (mutex)
+  StreamerConfig config;
+  OperatorServerConfig operator_config;
+  std::shared_ptr<WsConnection> server_connection;
+  std::shared_ptr<ConnectionObserverFactory> connection_observer_factory;
+  rtc::scoped_refptr<webrtc::PeerConnectionFactoryInterface>
+      peer_connection_factory;
+  std::unique_ptr<rtc::Thread> network_thread;
+  std::unique_ptr<rtc::Thread> worker_thread;
+  std::unique_ptr<rtc::Thread> signal_thread;
+  std::map<std::string, DisplayDescriptor> displays;
+  std::map<int, std::shared_ptr<ClientHandler>> clients;
+  std::shared_ptr<WsObserver> ws_observer;
+  std::weak_ptr<OperatorObserver> operator_observer;
+  HardwareDescriptor hardware;
+};
+
+Streamer::Streamer(std::unique_ptr<Streamer::Impl> impl)
+    : impl_(std::move(impl)) {
+}
+
+Streamer::~Streamer() = default;
+
+/* static */
+std::unique_ptr<Streamer> Streamer::Create(
+    const StreamerConfig& cfg,
+    std::shared_ptr<ConnectionObserverFactory> connection_observer_factory) {
+  std::unique_ptr<Streamer::Impl> impl;
+  impl->config = cfg;
+  impl->connection_observer_factory = connection_observer_factory;
+
+  impl->network_thread = CreateAndStartThread("network-thread");
+  impl-> worker_thread = CreateAndStartThread("work-thread");
+  impl-> signal_thread = CreateAndStartThread("signal-thread");
+  if (!impl->network_thread || !impl->worker_thread || !impl->signal_thread) {
+    return nullptr;
+  }
+
+  impl->peer_connection_factory = webrtc::CreatePeerConnectionFactory(
+      impl->network_thread.get(),
+      impl->worker_thread.get(),
+      impl->signal_thread.get(),
+      nullptr /* default_adm */ ,
+      webrtc::CreateBuiltinAudioEncoderFactory(),
+      webrtc::CreateBuiltinAudioDecoderFactory(),
+      std::make_unique<VP8OnlyEncoderFactory>(
+          webrtc::CreateBuiltinVideoEncoderFactory()),
+      webrtc::CreateBuiltinVideoDecoderFactory(),
+      nullptr /* audio_mixer */,
+      nullptr /* audio_processing */);
+
+  if (!impl->peer_connection_factory) {
+    LOG(ERROR) << "Failed to create peer connection factory";
+    return nullptr;
+  }
+
+  webrtc::PeerConnectionFactoryInterface::Options options;
+  // By default the loopback network is ignored, but generating candidates for
+  // it is useful when using TCP port forwarding.
+  options.network_ignore_mask = 0;
+  impl->peer_connection_factory->SetOptions(options);
+
+  std::unique_ptr<Streamer> streamer(new Streamer(std::move(impl)));
+  streamer->impl_->ws_observer = std::make_shared<WsObserver>(streamer.get());
+
+  return streamer;
+}
+
+std::shared_ptr<VideoSink> Streamer::AddDisplay(const std::string& label,
                                                 int width, int height, int dpi,
                                                 bool touch_enabled) {
   // Usually called from an application thread
-  return signal_thread_->Invoke<std::shared_ptr<VideoSink>>(
+  return impl_->signal_thread->Invoke<std::shared_ptr<VideoSink>>(
       RTC_FROM_HERE,
       [this, &label, width, height, dpi,
        touch_enabled]() -> std::shared_ptr<VideoSink> {
-        if (displays_.count(label)) {
+        if (impl_->displays.count(label)) {
           LOG(ERROR) << "Display with same label already exists: " << label;
           return nullptr;
         }
         rtc::scoped_refptr<VideoTrackSourceImpl> source(
             new rtc::RefCountedObject<VideoTrackSourceImpl>(width, height));
-        displays_[label] = {width, height, dpi, touch_enabled, source};
+        impl_->displays[label] = {width, height, dpi, touch_enabled, source};
         return std::shared_ptr<VideoSink>(
             new VideoTrackSourceImplSinkWrapper(source));
       });
 }
 
-void StreamerImpl::SetHardwareSpecs(int cpus, int memory_mb) {
-  hardware_.cpus = cpus;
-  hardware_.memory_mb = memory_mb;
+void Streamer::SetHardwareSpecs(int cpus, int memory_mb) {
+  impl_->hardware.cpus = cpus;
+  impl_->hardware.memory_mb = memory_mb;
 }
 
-void StreamerImpl::AddAudio(const std::string& label) {
+void Streamer::AddAudio(const std::string& label) {
   // Usually called from an application thread
   // TODO (b/128328845): audio support. Use signal_thread_->Invoke<>();
 }
 
-void StreamerImpl::Register(std::weak_ptr<OperatorObserver> observer) {
+void Streamer::Register(std::weak_ptr<OperatorObserver> observer) {
   // Usually called from an application thread
   // No need to block the calling thread on this, the observer will be notified
   // when the connection is established.
-  signal_thread_->PostTask(RTC_FROM_HERE, [this, observer]() {
-    operator_observer_ = observer;
+  impl_->signal_thread->PostTask(RTC_FROM_HERE, [this, observer]() {
+    impl_->operator_observer = observer;
     // This can be a local variable since the connection object will keep a
     // reference to it.
     auto ws_context = WsConnectionContext::Create();
     CHECK(ws_context) << "Failed to create websocket context";
-    server_connection_ = ws_context->CreateConnection(
-        config_.operator_server.port, config_.operator_server.addr,
-        config_.operator_server.path, config_.operator_server.security,
-        ws_observer_);
+    impl_->server_connection = ws_context->CreateConnection(
+        impl_->config.operator_server.port, impl_->config.operator_server.addr,
+        impl_->config.operator_server.path, impl_->config.operator_server.security,
+        impl_->ws_observer);
 
-    CHECK(server_connection_) << "Unable to create websocket connection object";
+    CHECK(impl_->server_connection) << "Unable to create websocket connection object";
 
-    server_connection_->Connect();
+    impl_->server_connection->Connect();
   });
 }
 
-void StreamerImpl::Unregister() {
+void Streamer::Unregister() {
   // Usually called from an application thread.
-  signal_thread_->PostTask(RTC_FROM_HERE,
-                           [this]() { server_connection_.reset(); });
+  impl_->signal_thread->PostTask(RTC_FROM_HERE,
+                                 [this]() { impl_->server_connection.reset(); });
 }
 
-void StreamerImpl::OnOpen() {
+void Streamer::OnOpen() {
   // Called from the websocket thread.
   // Connected to operator.
-  signal_thread_->PostTask(RTC_FROM_HERE, [this]() {
+  impl_->signal_thread->PostTask(RTC_FROM_HERE, [this]() {
     Json::Value register_obj;
     register_obj[cuttlefish::webrtc_signaling::kTypeField] =
         cuttlefish::webrtc_signaling::kRegisterType;
     register_obj[cuttlefish::webrtc_signaling::kDeviceIdField] =
-        config_.device_id;
+        impl_->config.device_id;
 
     Json::Value device_info;
     Json::Value displays(Json::ValueType::arrayValue);
     // No need to synchronize with other accesses to display_ because all
     // happens on signal_thread.
-    for (auto& entry : displays_) {
+    for (auto& entry : impl_->displays) {
       Json::Value display;
       display[kStreamIdField] = entry.first;
       display[kXResField] = entry.second.width;
@@ -263,51 +251,51 @@ void StreamerImpl::OnOpen() {
     }
     device_info[kDisplaysField] = displays;
     Json::Value hardware;
-    hardware[kCpusField] = hardware_.cpus;
-    hardware[kMemoryMbField] = hardware_.memory_mb;
+    hardware[kCpusField] = impl_->hardware.cpus;
+    hardware[kMemoryMbField] = impl_->hardware.memory_mb;
     device_info[kHardwareField] = hardware;
     register_obj[cuttlefish::webrtc_signaling::kDeviceInfoField] = device_info;
-    SendJson(server_connection_.get(), register_obj);
+    SendJson(impl_->server_connection.get(), register_obj);
     // Do this last as OnRegistered() is user code and may take some time to
     // complete (although it shouldn't...)
-    auto observer = operator_observer_.lock();
+    auto observer = impl_->operator_observer.lock();
     if (observer) {
       observer->OnRegistered();
     }
   });
 }
 
-void StreamerImpl::OnClose() {
+void Streamer::OnClose() {
   // Called from websocket thread
   // The operator shouldn't close the connection with the client, it's up to the
   // device to decide when to disconnect.
   LOG(WARNING) << "Websocket closed unexpectedly";
-  signal_thread_->PostTask(RTC_FROM_HERE, [this]() {
-    auto observer = operator_observer_.lock();
+  impl_->signal_thread->PostTask(RTC_FROM_HERE, [this]() {
+    auto observer = impl_->operator_observer.lock();
     if (observer) {
       observer->OnClose();
     }
   });
 }
 
-void StreamerImpl::OnError(const std::string& error) {
+void Streamer::OnError(const std::string& error) {
   // Called from websocket thread.
   LOG(ERROR) << "Error on connection with the operator: " << error;
-  signal_thread_->PostTask(RTC_FROM_HERE, [this]() {
-    auto observer = operator_observer_.lock();
+  impl_->signal_thread->PostTask(RTC_FROM_HERE, [this]() {
+    auto observer = impl_->operator_observer.lock();
     if (observer) {
       observer->OnError();
     }
   });
 }
 
-void StreamerImpl::HandleConfigMessage(const Json::Value& server_message) {
-  CHECK(signal_thread_->IsCurrent())
+void Streamer::HandleConfigMessage(const Json::Value& server_message) {
+  CHECK(impl_->signal_thread->IsCurrent())
       << __FUNCTION__ << " called from the wrong thread";
   if (server_message.isMember("ice_servers") &&
       server_message["ice_servers"].isArray()) {
     auto servers = server_message["ice_servers"];
-    operator_config_.servers.clear();
+    impl_->operator_config.servers.clear();
     for (int server_idx = 0; server_idx < servers.size(); server_idx++) {
       auto server = servers[server_idx];
       webrtc::PeerConnectionInterface::IceServer ice_server;
@@ -333,14 +321,14 @@ void StreamerImpl::HandleConfigMessage(const Json::Value& server_message) {
         if (server.isMember("username") && server["username"].isString()) {
           ice_server.username = server["username"].asString();
         }
-        operator_config_.servers.push_back(ice_server);
+        impl_->operator_config.servers.push_back(ice_server);
       }
     }
   }
 }
 
-void StreamerImpl::HandleClientMessage(const Json::Value& server_message) {
-  CHECK(signal_thread_->IsCurrent())
+void Streamer::HandleClientMessage(const Json::Value& server_message) {
+  CHECK(impl_->signal_thread->IsCurrent())
       << __FUNCTION__ << " called from the wrong thread";
   if (!server_message.isMember(cuttlefish::webrtc_signaling::kClientIdField) ||
       !server_message[cuttlefish::webrtc_signaling::kClientIdField].isInt()) {
@@ -355,21 +343,21 @@ void StreamerImpl::HandleClientMessage(const Json::Value& server_message) {
   }
   auto client_message =
       server_message[cuttlefish::webrtc_signaling::kPayloadField];
-  if (clients_.count(client_id) == 0) {
+  if (impl_->clients.count(client_id) == 0) {
     auto client_handler = CreateClientHandler(client_id);
     if (!client_handler) {
       LOG(ERROR) << "Failed to create a new client handler";
       return;
     }
-    clients_.emplace(client_id, client_handler);
+    impl_->clients.emplace(client_id, client_handler);
   }
 
-  auto client_handler = clients_[client_id];
+  auto client_handler = impl_->clients[client_id];
 
   client_handler->HandleMessage(client_message);
 }
 
-void StreamerImpl::OnReceive(const uint8_t* msg, size_t length, bool is_binary) {
+void Streamer::OnReceive(const uint8_t* msg, size_t length, bool is_binary) {
   // Usually called from websocket thread.
   Json::Value server_message;
   // Once OnReceive returns the buffer can be destroyed/recycled at any time, so
@@ -382,7 +370,7 @@ void StreamerImpl::OnReceive(const uint8_t* msg, size_t length, bool is_binary) 
     return;
   }
   // Transition to the signal thread before member variables are accessed.
-  signal_thread_->PostTask(RTC_FROM_HERE, [this, server_message]() {
+  impl_->signal_thread->PostTask(RTC_FROM_HERE, [this, server_message]() {
     if (!server_message.isMember(cuttlefish::webrtc_signaling::kTypeField) ||
         !server_message[cuttlefish::webrtc_signaling::kTypeField].isString()) {
       LOG(ERROR) << "No message_type field from server";
@@ -407,10 +395,10 @@ void StreamerImpl::OnReceive(const uint8_t* msg, size_t length, bool is_binary) 
   });
 }
 
-std::shared_ptr<ClientHandler> StreamerImpl::CreateClientHandler(int client_id) {
-  CHECK(signal_thread_->IsCurrent())
+std::shared_ptr<ClientHandler> Streamer::CreateClientHandler(int client_id) {
+  CHECK(impl_->signal_thread->IsCurrent())
       << __FUNCTION__ << " called from the wrong thread";
-  auto observer = connection_observer_factory_->CreateObserver();
+  auto observer = impl_->connection_observer_factory->CreateObserver();
 
   auto client_handler = ClientHandler::Create(
       client_id, observer,
@@ -422,14 +410,16 @@ std::shared_ptr<ClientHandler> StreamerImpl::CreateClientHandler(int client_id) 
   webrtc::PeerConnectionInterface::RTCConfiguration config;
   config.sdp_semantics = webrtc::SdpSemantics::kUnifiedPlan;
   config.enable_dtls_srtp = true;
-  config.servers.insert(config.servers.end(), operator_config_.servers.begin(),
-                        operator_config_.servers.end());
+  config.servers.insert(config.servers.end(),
+                        impl_->operator_config.servers.begin(),
+                        impl_->operator_config.servers.end());
   webrtc::PeerConnectionDependencies dependencies(client_handler.get());
   // PortRangeSocketFactory's super class' constructor needs to be called on the
   // network thread or have it as a parameter
   dependencies.packet_socket_factory.reset(new PortRangeSocketFactory(
-      network_thread_.get(), config_.udp_port_range, config_.tcp_port_range));
-  auto peer_connection = peer_connection_factory_->CreatePeerConnection(
+      impl_->network_thread.get(), impl_->config.udp_port_range,
+      impl_->config.tcp_port_range));
+  auto peer_connection = impl_->peer_connection_factory->CreatePeerConnection(
       config, std::move(dependencies));
 
   if (!peer_connection) {
@@ -441,21 +431,21 @@ std::shared_ptr<ClientHandler> StreamerImpl::CreateClientHandler(int client_id) 
     return nullptr;
   }
 
-  for (auto& entry : displays_) {
+  for (auto& entry : impl_->displays) {
     auto& label = entry.first;
     auto& video_source = entry.second.source;
 
     auto video_track =
-        peer_connection_factory_->CreateVideoTrack(label, video_source.get());
+        impl_->peer_connection_factory->CreateVideoTrack(label, video_source.get());
     client_handler->AddDisplay(video_track, label);
   }
 
   return client_handler;
 }
 
-void StreamerImpl::SendMessageToClient(int client_id, const Json::Value& msg) {
+void Streamer::SendMessageToClient(int client_id, const Json::Value& msg) {
   LOG(VERBOSE) << "Sending to client: " << msg.toStyledString();
-  CHECK(signal_thread_->IsCurrent())
+  CHECK(impl_->signal_thread->IsCurrent())
       << __FUNCTION__ << " called from the wrong thread";
   Json::Value wrapper;
   wrapper[cuttlefish::webrtc_signaling::kPayloadField] = msg;
@@ -464,13 +454,13 @@ void StreamerImpl::SendMessageToClient(int client_id, const Json::Value& msg) {
   wrapper[cuttlefish::webrtc_signaling::kClientIdField] = client_id;
   // This is safe to call from the webrtc threads because
   // WsConnection is thread safe
-  SendJson(server_connection_.get(), wrapper);
+  SendJson(impl_->server_connection.get(), wrapper);
 }
 
-void StreamerImpl::DestroyClientHandler(int client_id) {
+void Streamer::DestroyClientHandler(int client_id) {
   // Usually called from signal thread, could be called from websocket thread or
   // an application thread.
-  signal_thread_->PostTask(RTC_FROM_HERE, [this, client_id]() {
+  impl_->signal_thread->PostTask(RTC_FROM_HERE, [this, client_id]() {
     // This needs to be 'posted' to the thread instead of 'invoked'
     // immediately for two reasons:
     // * The client handler is destroyed by this code, it's generally a
@@ -479,46 +469,8 @@ void StreamerImpl::DestroyClientHandler(int client_id) {
     // * The client handler may call this from within a peer connection
     // observer callback, destroying the client handler there leads to a
     // deadlock.
-    clients_.erase(client_id);
+    impl_->clients.erase(client_id);
   });
-}
-
-}  // namespace
-
-/* static */
-std::shared_ptr<Streamer> Streamer::Create(
-    const StreamerConfig& cfg,
-    std::shared_ptr<ConnectionObserverFactory> connection_observer_factory) {
-  auto network_thread = CreateAndStartThread("network-thread");
-  auto worker_thread = CreateAndStartThread("work-thread");
-  auto signal_thread = CreateAndStartThread("signal-thread");
-  if (!network_thread || !worker_thread || !signal_thread) {
-    return nullptr;
-  }
-
-  auto pc_factory = webrtc::CreatePeerConnectionFactory(
-      network_thread.get(), worker_thread.get(), signal_thread.get(),
-      nullptr /* default_adm */, webrtc::CreateBuiltinAudioEncoderFactory(),
-      webrtc::CreateBuiltinAudioDecoderFactory(),
-      std::make_unique<VP8OnlyEncoderFactory>(
-          webrtc::CreateBuiltinVideoEncoderFactory()),
-      webrtc::CreateBuiltinVideoDecoderFactory(), nullptr /* audio_mixer */,
-      nullptr /* audio_processing */);
-
-  if (!pc_factory) {
-    LOG(ERROR) << "Failed to create peer connection factory";
-    return nullptr;
-  }
-
-  webrtc::PeerConnectionFactoryInterface::Options options;
-  // By default the loopback network is ignored, but generating candidates for
-  // it is useful when using TCP port forwarding.
-  options.network_ignore_mask = 0;
-  pc_factory->SetOptions(options);
-
-  return std::shared_ptr<Streamer>(new StreamerImpl(
-      cfg, pc_factory, std::move(network_thread), std::move(worker_thread),
-      std::move(signal_thread), connection_observer_factory));
 }
 
 }  // namespace webrtc_streaming

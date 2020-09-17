@@ -27,6 +27,10 @@
 #include "host/frontend/webrtc/lib/video_sink.h"
 #include "host/frontend/webrtc/lib/ws_connection.h"
 
+namespace Json {
+class Value;
+} // namespace Json
+
 namespace cuttlefish {
 namespace webrtc_streaming {
 
@@ -61,31 +65,70 @@ class OperatorObserver {
 };
 
 class Streamer {
- public:
+public:
   // The observer_factory will be used to create an observer for every new
   // client connection. Unregister() needs to be called to stop accepting
   // connections.
-  static std::shared_ptr<Streamer> Create(
+  static std::unique_ptr<Streamer> Create(
       const StreamerConfig& cfg,
       std::shared_ptr<ConnectionObserverFactory> factory);
-  virtual ~Streamer() = default;
+  ~Streamer();
 
-  virtual std::shared_ptr<VideoSink> AddDisplay(const std::string& label,
-                                                int width, int height, int dpi,
-                                                bool touch_enabled) = 0;
+  std::shared_ptr<VideoSink> AddDisplay(const std::string& label, int width,
+                                        int height, int dpi,
+                                        bool touch_enabled);
 
-  virtual void SetHardwareSpecs(int cpus, int memory_mb) = 0;
+  void SetHardwareSpecs(int cpus, int memory_mb);
 
   // TODO (b/128328845): Implement audio, return a shared_ptr to a class
   // equivalent to webrtc::AudioSinkInterface.
-  virtual void AddAudio(const std::string& label) = 0;
+  void AddAudio(const std::string& label);
 
   // Register with the operator.
-  virtual void Register(std::weak_ptr<OperatorObserver> operator_observer) = 0;
-  virtual void Unregister() = 0;
+  void Register(std::weak_ptr<OperatorObserver> operator_observer);
+  void Unregister();
+private:
+  /*
+   * Private Implementation idiom.
+   * https://en.cppreference.com/w/cpp/language/pimpl
+   */
+  struct Impl;
 
- protected:
-  Streamer() = default;
+  class WsObserver : public WsConnectionObserver {
+  public:
+    WsObserver(Streamer* streamer) : streamer_(streamer) {}
+    ~WsObserver() override = default;
+
+    void OnOpen() override { streamer_->OnOpen(); }
+    void OnClose() override { streamer_->OnClose(); }
+    void OnError(const std::string& error) override {
+      streamer_->OnError(error);
+    }
+    void OnReceive(const uint8_t* msg, size_t length, bool is_binary) override {
+      streamer_->OnReceive(msg, length, is_binary);
+    }
+
+  private:
+    Streamer* streamer_;
+  };
+
+  Streamer(std::unique_ptr<Impl> impl);
+
+  std::shared_ptr<ClientHandler> CreateClientHandler(int client_id);
+
+  void SendMessageToClient(int client_id, const Json::Value& msg);
+  void DestroyClientHandler(int client_id);
+
+  // For use by WsObserver
+  void OnOpen();
+  void OnClose();
+  void OnError(const std::string& error);
+  void OnReceive(const uint8_t* msg, size_t length, bool is_binary);
+
+  void HandleConfigMessage(const Json::Value& msg);
+  void HandleClientMessage(const Json::Value& server_message);
+
+  std::unique_ptr<Impl> impl_;
 };
 
 }  // namespace webrtc_streaming
