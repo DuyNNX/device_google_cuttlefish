@@ -489,7 +489,11 @@ int main(int argc, char** argv) {
   LOG(INFO) << "  Kernel log: " << instance.PerInstancePath("kernel.log");
   LOG(INFO) << "  Instance configuration: " << GetConfigFilePath(*config);
   LOG(INFO) << "  Instance environment: " << config->cuttlefish_env_path();
-  LOG(INFO) << "To access the console run: screen " << instance.console_path();
+  if (config->console()) {
+    LOG(INFO) << "To access the console run: screen " << instance.console_path();
+  } else {
+    LOG(INFO) << "Serial console is disabled; use -console=true to enable it";
+  }
 
   auto launcher_monitor_path = instance.launcher_monitor_socket_path();
   auto launcher_monitor_socket = cuttlefish::SharedFD::SocketLocalServer(
