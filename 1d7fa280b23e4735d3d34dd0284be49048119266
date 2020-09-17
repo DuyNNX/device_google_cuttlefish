@@ -26,6 +26,33 @@
       "revId": "1d7fa280b23e4735d3d34dd0284be49048119266",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005002532",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1430168?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "30db847b_18fedc45",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-09-17T15:46:11Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details.",
+      "range": {
+        "startLine": 484,
+        "startChar": 31,
+        "endLine": 484,
+        "endChar": 40
+      },
+      "revId": "1d7fa280b23e4735d3d34dd0284be49048119266",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
