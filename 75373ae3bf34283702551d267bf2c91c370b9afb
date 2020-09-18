@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "675e3154_822be084",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1363994
+      },
+      "writtenOn": "2020-09-18T10:56:26Z",
+      "side": 1,
+      "message": "Hey Cody and Shawn,\n\nI\u0027m not sure whether my changes are adequate for a proper KeyMint implementation on Cuttlefish. The goal was to make KeyAttestationTest pass on Cuttlefish, allowing the team to test additional changes in KeyMint.\n\nKind regards,\nBram",
+      "revId": "75373ae3bf34283702551d267bf2c91c370b9afb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
