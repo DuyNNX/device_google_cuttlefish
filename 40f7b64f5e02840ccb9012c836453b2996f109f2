@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e6e3bf1_1cfb8db8",
+        "filename": "host/commands/assemble_cvd/super_image_mixer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1061057
+      },
+      "writtenOn": "2020-09-18T06:11:03Z",
+      "side": 1,
+      "message": "I\u0027m sure there\u0027ll be a better way to do this but for now, I think the new partitions also need to be listed here so that they will be in misc_info and then get packed in super.img later.",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 0
+      },
+      "revId": "40f7b64f5e02840ccb9012c836453b2996f109f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
