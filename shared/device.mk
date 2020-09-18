@@ -156,7 +156,12 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     libEGL_swiftshader \
     libGLESv1_CM_swiftshader \
-    libGLESv2_swiftshader
+    libGLESv2_swiftshader \
+    libEGL_angle \
+    libGLESv1_CM_angle \
+    libGLESv2_angle \
+    libfeature_support_angle.so
+
 
 # GL implementation for virgl
 PRODUCT_PACKAGES += \
