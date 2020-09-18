@@ -22,6 +22,30 @@
       "revId": "e570850755c32e1aca3d2ee85166d2fb553c596e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8c48724_40053860",
+        "filename": "host/frontend/webrtc/lib/streamer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-09-18T03:18:43Z",
+      "side": 1,
+      "message": "Moved to Streamer::Impl. Also combined WsObserver into Streamer::Impl.",
+      "parentUuid": "44f6af98_254be1e5",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 0
+      },
+      "revId": "e570850755c32e1aca3d2ee85166d2fb553c596e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
