@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "062dcbba_2ec3ea6b",
+        "filename": "host/commands/assemble_cvd/super_image_mixer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2020-09-18T06:28:22Z",
+      "side": 1,
+      "message": "Nit: Could change this from std::vector\u003c\u003e to std::set\u003c\u003e to further simplify.",
+      "range": {
+        "startLine": 137,
+        "startChar": 2,
+        "endLine": 137,
+        "endChar": 31
+      },
+      "revId": "7dacddab64b32856a2e43479bb6e9ff58ef209a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
