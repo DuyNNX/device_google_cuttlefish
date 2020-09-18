@@ -100,7 +100,7 @@ std::vector<std::string> CrosvmManager::ConfigureGpu(const std::string& gpu_mode
     return {
         "androidboot.hardware.gralloc=minigbm",
         "androidboot.hardware.hwcomposer=cutf",
-        "androidboot.hardware.egl=swiftshader",
+        "androidboot.hardware.egl=angle",
         "androidboot.hardware.vulkan=pastel",
     };
   }
@@ -291,8 +291,8 @@ std::vector<cuttlefish::Command> CrosvmManager::StartCommands() {
     auto gnss_in_pipe_name = instance.gnss_in_pipe_name();
     auto gnss_out_pipe_name = instance.gnss_out_pipe_name();
 
-   
- 
+
+
     crosvm_cmd.AddParameter("--serial=hardware=serial,num=4,type=file,path=",
                         gnss_out_pipe_name,
                         ",input=", gnss_in_pipe_name);
