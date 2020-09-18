@@ -16,6 +16,7 @@
 #include "host/commands/secure_env/tpm_keymaster_enforcement.h"
 
 #include <android-base/logging.h>
+#include <sys/endian.h> // for be64toh
 
 #include "host/commands/secure_env/primary_key_builder.h"
 #include "host/commands/secure_env/tpm_hmac.h"
