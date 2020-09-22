@@ -272,6 +272,9 @@ DEFINE_bool(console, false, "Enable the serial console");
 
 DEFINE_bool(vhost_net, false, "Enable vhost acceleration of networking");
 
+DEFINE_bool(record_screen, false, "Enable screen recording. "
+                                  "Requires --start_webrtc");
+
 DEFINE_int32(vsock_guest_cid,
              cuttlefish::GetDefaultVsockCid(),
              "Override vsock cid with this option if vsock cid the instance should be"
@@ -565,6 +568,7 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
   tmp_config_obj.set_enable_minimal_mode(FLAGS_enable_minimal_mode);
 
   tmp_config_obj.set_vhost_net(FLAGS_vhost_net);
+  tmp_config_obj.set_record_screen(FLAGS_record_screen);
 
   std::vector<int> num_instances;
   for (int i = 0; i < FLAGS_num_instances; i++) {
@@ -972,6 +976,7 @@ const cuttlefish::CuttlefishConfig* InitFilesystemAndCreateConfig(
       preserving.insert("gatekeeper_insecure");
       preserving.insert("modem_nvram.json");
       preserving.insert("disk_config.txt");
+      preserving.insert("recording");
       std::stringstream ss;
       for (int i = 0; i < FLAGS_modem_simulator_count; i++) {
         ss.clear();
@@ -1026,6 +1031,15 @@ const cuttlefish::CuttlefishConfig* InitFilesystemAndCreateConfig(
            && errno != EEXIST) {
           LOG(ERROR) << "Failed to create internal instance directory: "
                     << internal_dir << ". Error: " << errno;
+          exit(AssemblerExitCodes::kInstanceDirCreationError);
+        }
+      }
+      auto recording_dir = instance.instance_dir() + "/recording";
+      if (!cuttlefish::DirectoryExists(recording_dir)) {
+        if (mkdir(recording_dir.c_str(), S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH) < 0
+           && errno != EEXIST) {
+          LOG(ERROR) << "Failed to create recording instance directory: "
+                    << recording_dir << ". Error: " << errno;
           exit(AssemblerExitCodes::kInstanceDirCreationError);
         }
       }

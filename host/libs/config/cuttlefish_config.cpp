@@ -165,6 +165,7 @@ const char* kConsole = "console";
 const char* kHostToolsVersion = "host_tools_version";
 
 const char* kVhostNet = "vhost_net";
+const char* kRecordScreen = "record_screen";
 
 }  // namespace
 
@@ -773,6 +774,13 @@ void CuttlefishConfig::set_vhost_net(bool vhost_net) {
 }
 bool CuttlefishConfig::vhost_net() const {
   return (*dictionary_)[kVhostNet].asBool();
+}
+
+void CuttlefishConfig::set_record_screen(bool record_screen) {
+  (*dictionary_)[kRecordScreen] = record_screen;
+}
+bool CuttlefishConfig::record_screen() const {
+  return (*dictionary_)[kRecordScreen].asBool();
 }
 
 // Creates the (initially empty) config object and populates it with values from

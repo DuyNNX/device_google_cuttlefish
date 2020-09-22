@@ -313,6 +313,9 @@ class CuttlefishConfig {
   void set_vhost_net(bool vhost_net);
   bool vhost_net() const;
 
+  void set_record_screen(bool record_screen);
+  bool record_screen() const;
+
   class InstanceSpecific;
   class MutableInstanceSpecific;
 
