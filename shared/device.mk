@@ -505,3 +505,6 @@ NATIVE_COVERAGE_PATHS := \
 
 
 PRODUCT_PACKAGES += com.android.gki.kmi_5_4_android12_0
+PRODUCT_PRODUCT_PROPERTIES += \
+  ro.build.ab_update.gki.prevent_downgrade_version=true \
+  ro.build.ab_update.gki.prevent_downgrade_spl=true \
