@@ -29,6 +29,7 @@
 #include "common/libs/fs/shared_fd.h"
 #include "host/frontend/webrtc/connection_observer.h"
 #include "host/frontend/webrtc/display_handler.h"
+#include "host/frontend/webrtc/lib/local_recorder.h"
 #include "host/frontend/webrtc/lib/streamer.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/logging.h"
@@ -42,6 +43,7 @@ DEFINE_bool(write_virtio_input, false,
 
 using cuttlefish::CfConnectionObserverFactory;
 using cuttlefish::DisplayHandler;
+using cuttlefish::webrtc_streaming::LocalRecorder;
 using cuttlefish::webrtc_streaming::Streamer;
 using cuttlefish::webrtc_streaming::StreamerConfig;
 
@@ -140,7 +142,11 @@ int main(int argc, char **argv) {
   auto observer_factory = std::make_shared<CfConnectionObserverFactory>(
       touch_client, keyboard_client);
 
-  auto streamer = Streamer::Create(streamer_config, observer_factory);
+  auto local_recorder = LocalRecorder::Create("recording.mkv");
+  CHECK(local_recorder) << "Could not create local recorder";
+
+  auto streamer = Streamer::Create(
+      streamer_config, observer_factory, *local_recorder);
   CHECK(streamer) << "Could not create streamer";
 
   auto display_0 = streamer->AddDisplay(

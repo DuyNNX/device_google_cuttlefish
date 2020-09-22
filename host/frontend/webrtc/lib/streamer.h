@@ -24,6 +24,7 @@
 #include <vector>
 
 #include "host/frontend/webrtc/lib/connection_observer.h"
+#include "host/frontend/webrtc/lib/local_recorder.h"
 #include "host/frontend/webrtc/lib/video_sink.h"
 #include "host/frontend/webrtc/lib/ws_connection.h"
 
@@ -71,7 +72,8 @@ class Streamer {
   // connections.
   static std::unique_ptr<Streamer> Create(
       const StreamerConfig& cfg,
-      std::shared_ptr<ConnectionObserverFactory> factory);
+      std::shared_ptr<ConnectionObserverFactory> factory,
+      LocalRecorder& recorder);
   ~Streamer() = default;
 
   std::shared_ptr<VideoSink> AddDisplay(const std::string& label, int width,
