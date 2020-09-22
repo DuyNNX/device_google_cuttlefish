@@ -101,6 +101,8 @@ struct OperatorServerConfig {
 
 class Streamer::Impl : public WsConnectionObserver {
 public:
+  Impl(LocalRecorder& recorder) : recorder_(recorder) {}
+
   std::shared_ptr<ClientHandler> CreateClientHandler(int client_id);
 
   void SendMessageToClient(int client_id, const Json::Value& msg);
@@ -130,6 +132,7 @@ public:
   std::map<int, std::shared_ptr<ClientHandler>> clients_;
   std::weak_ptr<OperatorObserver> operator_observer_;
   HardwareDescriptor hardware_;
+  LocalRecorder& recorder_;
 };
 
 Streamer::Streamer(std::unique_ptr<Streamer::Impl> impl)
@@ -139,8 +142,9 @@ Streamer::Streamer(std::unique_ptr<Streamer::Impl> impl)
 /* static */
 std::unique_ptr<Streamer> Streamer::Create(
     const StreamerConfig& cfg,
-    std::shared_ptr<ConnectionObserverFactory> connection_observer_factory) {
-  std::unique_ptr<Streamer::Impl> impl(new Streamer::Impl);
+    std::shared_ptr<ConnectionObserverFactory> connection_observer_factory,
+    LocalRecorder& recorder) {
+  std::unique_ptr<Streamer::Impl> impl(new Streamer::Impl(recorder));
   impl->config_ = cfg;
   impl->connection_observer_factory_ = connection_observer_factory;
 
@@ -193,6 +197,15 @@ std::shared_ptr<VideoSink> Streamer::AddDisplay(const std::string& label,
         rtc::scoped_refptr<VideoTrackSourceImpl> source(
             new rtc::RefCountedObject<VideoTrackSourceImpl>(width, height));
         impl_->displays_[label] = {width, height, dpi, touch_enabled, source};
+
+        rtc::scoped_refptr<VideoTrackSourceImpl> source_copy = source;
+        auto deleter = [](VideoTrackSourceImpl* source) {
+          source->Release();
+        };
+        std::shared_ptr<VideoTrackSourceImpl> source_shared(
+            source_copy.release(), deleter);
+        impl_->recorder_.AddDisplay(width, height, source_shared);
+
         return std::shared_ptr<VideoSink>(
             new VideoTrackSourceImplSinkWrapper(source));
       });
