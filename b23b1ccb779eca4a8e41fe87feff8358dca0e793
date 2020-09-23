@@ -26,6 +26,33 @@
       "revId": "b23b1ccb779eca4a8e41fe87feff8358dca0e793",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005101671",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1434796?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a1bc42bd_cb1ad205",
+        "filename": "host/frontend/webrtc/lib/local_recorder.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-09-23T01:41:57Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary/secondary\u0027 or \u0027manager/worker\u0027; see https://source.android.com/setup/contribute/respectful-code for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 206,
+        "startChar": 60,
+        "endLine": 206,
+        "endChar": 66
+      },
+      "revId": "b23b1ccb779eca4a8e41fe87feff8358dca0e793",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
