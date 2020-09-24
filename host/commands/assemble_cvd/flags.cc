@@ -481,19 +481,20 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
         // it on QEMU so that the ISA serial ports aren't claimed by ACPI, so
         // we can use serdev with platform devices instead
         vm_manager_cmdline += " pnpacpi=off";
-
-        // crosvm sets up the ramoops.xx= flags for us, but QEMU does not.
-        // See external/crosvm/x86_64/src/lib.rs
-        // this feature is not supported on aarch64
-        vm_manager_cmdline += " ramoops.mem_address=0x100000000";
-        vm_manager_cmdline += " ramoops.mem_size=0x200000";
-        vm_manager_cmdline += " ramoops.console_size=0x80000";
-        vm_manager_cmdline += " ramoops.record_size=0x80000";
-        vm_manager_cmdline += " ramoops.dump_oops=1";
       } else {
         // crosvm requires these additional parameters on x86_64 in bootloader mode
         vm_manager_cmdline += " pci=noacpi reboot=k";
       }
+
+      // crosvm sets up the ramoops.xx= flags for us in kernel startup mode,
+      // but QEMU and the bootloader startup flow on crosvm do not.
+      // See external/crosvm/x86_64/src/lib.rs
+      // this feature is not supported on aarch64
+      vm_manager_cmdline += " ramoops.mem_address=0x100000000";
+      vm_manager_cmdline += " ramoops.mem_size=0x200000";
+      vm_manager_cmdline += " ramoops.console_size=0x80000";
+      vm_manager_cmdline += " ramoops.record_size=0x80000";
+      vm_manager_cmdline += " ramoops.dump_oops=1";
     }
   }
 
