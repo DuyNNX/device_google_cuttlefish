@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3be763af_4352966d",
+        "filename": "AndroidProducts.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-09-25T18:34:11Z",
+      "side": 1,
+      "message": "What\u0027s the implication of calling the target \"only_phone\"?",
+      "range": {
+        "startLine": 28,
+        "startChar": 13,
+        "endLine": 28,
+        "endChar": 23
+      },
+      "revId": "3a70043a48491e1d1feda8fbc4b49731e577f592",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
