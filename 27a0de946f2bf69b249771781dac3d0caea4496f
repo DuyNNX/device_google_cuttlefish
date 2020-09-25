@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b54e178_fe655fcf",
+        "filename": "common/libs/utils/tee_logging.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-09-25T19:40:39Z",
+      "side": 1,
+      "message": "The only thing I can think of is to call find(\u0027\\033\u0027), send a string_view or the no colors intervals into the stream and advance beginning of interval to the result of find(\u0027m\u0027) in a loop. But I don\u0027t expect it\u0027ll make much of a difference in performance and will be less readable.",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 49
+      },
+      "revId": "27a0de946f2bf69b249771781dac3d0caea4496f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
