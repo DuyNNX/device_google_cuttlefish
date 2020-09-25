@@ -16,6 +16,23 @@
       "revId": "ee0c527ffd6b29a1ea0dc9f5946e7f40ed562348",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ec06473e_107d3c25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-09-25T20:06:11Z",
+      "side": 1,
+      "message": "I think this CL is unnecessary. The downstream includer of this file can simply override the variable again with :\u003d after the include to reset it. This kind of encapsulation is only necessary in other cases because we want to modify e.g. PRODUCT_PACKAGES rather than wholly override it.",
+      "revId": "ee0c527ffd6b29a1ea0dc9f5946e7f40ed562348",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
