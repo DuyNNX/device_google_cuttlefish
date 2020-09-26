@@ -46,6 +46,21 @@ function ConnectToDevice(device_id) {
     logcatBtn.remove();
   };
 
+  function onControlMessage(message) {
+    let message_data = JSON.parse(message['data']);
+    console.log(message_data)
+    let metadata = message_data['metadata']
+    if (message_data['event'] == 'VIRTUAL_DEVICE_SCREEN_CHANGED') {
+      if (metadata.rotation == 1 || metadata.rotation == 3) {
+        document.getElementById('device_view').classList.add('landscape');
+        document.getElementById('deviceScreen').classList.add('landscape');
+      } else {
+        document.getElementById('device_view').classList.remove('landscape');
+        document.getElementById('deviceScreen').classList.remove('landscape');
+      }
+    }
+  }
+
   function createControlPanelButton(command, title, icon_name) {
     let button = document.createElement('button');
     document.getElementById('control_panel').appendChild(button);
@@ -92,6 +107,7 @@ function ConnectToDevice(device_id) {
       // TODO(b/163080005): Call updateDeviceDetails for any dynamic device
       // details that may change after this initial connection.
       updateDeviceDetails(deviceConnection.description);
+      deviceConnection.onControlMessage(msg => onControlMessage(msg));
   });
 
   function updateDeviceDetails(deviceInfo) {
