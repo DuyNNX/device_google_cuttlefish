@@ -156,7 +156,7 @@ std::vector<cuttlefish::SharedFD> LaunchKernelLogMonitor(
     for (unsigned int i = 0; i < number_of_event_pipes; ++i) {
       cuttlefish::SharedFD event_pipe_write_end, event_pipe_read_end;
       if (!cuttlefish::SharedFD::Pipe(&event_pipe_read_end, &event_pipe_write_end)) {
-        LOG(ERROR) << "Unable to create boot events pipe: " << strerror(errno);
+        LOG(ERROR) << "Unable to create kernel events pipe: " << strerror(errno);
         std::exit(RunnerExitCodes::kPipeIOError);
       }
       if (i > 0) {
