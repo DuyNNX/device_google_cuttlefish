@@ -23,6 +23,7 @@ cc_binary {
     shared_libs: [
         "libcuttlefish_fs",
         "libcuttlefish_utils",
+	"libcuttlefish_kernel_log_monitor_utils",
         "libbase",
         "libjsoncpp",
         "libnl",

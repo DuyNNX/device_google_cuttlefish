@@ -66,9 +66,10 @@ cc_binary_host {
     srcs: [
         "adb_handler.cpp",
         "connection_observer.cpp",
-        "display_handler.cpp",
-        "main.cpp",
         "cvd_video_frame_buffer.cpp",
+        "display_handler.cpp",
+	"kernel_log_handler.cpp",
+        "main.cpp",
     ],
     header_libs: [
       "webrtc_signaling_headers",
@@ -111,6 +112,7 @@ cc_binary_host {
         "libbase",
         "libcrypto",
         "libcuttlefish_fs",
+        "libcuttlefish_kernel_log_monitor_utils",
         "libjsoncpp",
         "libopus",
         "libssl",
