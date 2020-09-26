@@ -86,6 +86,18 @@ cvd_host_shared_libraries := \
     libsparse-host.so \
     libcrypto-host.so \
     libcrypto_utils.so \
+<<<<<<< HEAD   (9c343f Adds a MENU key to the control panel.)
+=======
+    libcutils.so \
+    libcuttlefish_allocd_utils.so \
+    libcuttlefish_device_config.so \
+    libcuttlefish_fs.so \
+    libcuttlefish_kernel_log_monitor_utils.so \
+    libcuttlefish_security.so \
+    libcuttlefish_utils.so \
+    libdrm.so \
+    libepoxy.so \
+>>>>>>> CHANGE (55be4c Listens and reacts to screen changed events in WebRTC.)
     libext4_utils.so \
     libz-host.so \
     libicuuc-host.so \

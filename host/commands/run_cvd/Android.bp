@@ -27,6 +27,7 @@ cc_binary_host {
     shared_libs: [
         "libcuttlefish_fs",
         "libcuttlefish_utils",
+        "libcuttlefish_kernel_log_monitor_utils",
         "libbase",
         "libjsoncpp",
         "libnl",
@@ -37,5 +38,12 @@ cc_binary_host {
         "libcuttlefish_vm_manager",
         "libgflags",
     ],
+<<<<<<< HEAD   (9c343f Adds a MENU key to the control panel.)
     defaults: ["cuttlefish_host_only", "cuttlefish_libicuuc"],
+=======
+    defaults: [
+        "cuttlefish_host_and_guest",
+        "cuttlefish_libicuuc",
+    ],
+>>>>>>> CHANGE (55be4c Listens and reacts to screen changed events in WebRTC.)
 }

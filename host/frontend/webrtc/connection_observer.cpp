@@ -28,6 +28,7 @@
 
 #include "common/libs/fs/shared_buf.h"
 #include "host/frontend/webrtc/adb_handler.h"
+#include "host/frontend/webrtc/kernel_log_events_handler.h"
 #include "host/frontend/webrtc/lib/utils.h"
 #include "host/libs/config/cuttlefish_config.h"
 
@@ -78,11 +79,21 @@ std::unique_ptr<InputEventBuffer> GetEventBuffer() {
 class ConnectionObserverImpl
     : public cuttlefish::webrtc_streaming::ConnectionObserver {
  public:
+<<<<<<< HEAD   (9c343f Adds a MENU key to the control panel.)
   ConnectionObserverImpl(cuttlefish::SharedFD touch_fd,
                          cuttlefish::SharedFD keyboard_fd,
+=======
+  ConnectionObserverImpl(cuttlefish::InputSockets& input_sockets,
+                         cuttlefish::SharedFD kernel_log_events_fd,
+>>>>>>> CHANGE (55be4c Listens and reacts to screen changed events in WebRTC.)
                          std::weak_ptr<DisplayHandler> display_handler)
+<<<<<<< HEAD   (9c343f Adds a MENU key to the control panel.)
       : touch_client_(touch_fd),
         keyboard_client_(keyboard_fd),
+=======
+      : input_sockets_(input_sockets),
+        kernel_log_events_client_(kernel_log_events_fd),
+>>>>>>> CHANGE (55be4c Listens and reacts to screen changed events in WebRTC.)
         weak_display_handler_(display_handler) {}
   virtual ~ConnectionObserverImpl() = default;
 
@@ -140,6 +151,13 @@ class ConnectionObserverImpl
   void OnAdbMessage(const uint8_t *msg, size_t size) override {
     adb_handler_->handleMessage(msg, size);
   }
+  void OnControlChannelOpen(std::function<bool(const Json::Value)>
+                            control_message_sender) override {
+    LOG(VERBOSE) << "Control Channel open";
+    kernel_log_events_handler_.reset(new cuttlefish::webrtc_streaming::KernelLogEventsHandler(
+        kernel_log_events_client_,
+        control_message_sender));
+  }
   void OnControlMessage(const uint8_t* msg, size_t size) override {
     Json::Value evt;
     Json::Reader json_reader;
@@ -180,20 +198,38 @@ class ConnectionObserverImpl
   }
 
  private:
+<<<<<<< HEAD   (9c343f Adds a MENU key to the control panel.)
   cuttlefish::SharedFD touch_client_;
   cuttlefish::SharedFD keyboard_client_;
+=======
+  cuttlefish::InputSockets& input_sockets_;
+  cuttlefish::SharedFD kernel_log_events_client_;
+>>>>>>> CHANGE (55be4c Listens and reacts to screen changed events in WebRTC.)
   std::shared_ptr<cuttlefish::webrtc_streaming::AdbHandler> adb_handler_;
+  std::shared_ptr<cuttlefish::webrtc_streaming::KernelLogEventsHandler> kernel_log_events_handler_;
   std::weak_ptr<DisplayHandler> weak_display_handler_;
 };
 
 CfConnectionObserverFactory::CfConnectionObserverFactory(
+<<<<<<< HEAD   (9c343f Adds a MENU key to the control panel.)
     cuttlefish::SharedFD touch_fd, cuttlefish::SharedFD keyboard_fd)
     : touch_fd_(touch_fd), keyboard_fd_(keyboard_fd) {}
+=======
+    cuttlefish::InputSockets& input_sockets,
+    cuttlefish::SharedFD kernel_log_events_fd)
+    : input_sockets_(input_sockets),
+      kernel_log_events_fd_(kernel_log_events_fd) {}
+>>>>>>> CHANGE (55be4c Listens and reacts to screen changed events in WebRTC.)
 
 std::shared_ptr<cuttlefish::webrtc_streaming::ConnectionObserver>
 CfConnectionObserverFactory::CreateObserver() {
   return std::shared_ptr<cuttlefish::webrtc_streaming::ConnectionObserver>(
+<<<<<<< HEAD   (9c343f Adds a MENU key to the control panel.)
       new ConnectionObserverImpl(touch_fd_, keyboard_fd_,
+=======
+      new ConnectionObserverImpl(input_sockets_,
+                                 kernel_log_events_fd_,
+>>>>>>> CHANGE (55be4c Listens and reacts to screen changed events in WebRTC.)
                                  weak_display_handler_));
 }
 

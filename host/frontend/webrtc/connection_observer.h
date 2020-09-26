@@ -27,8 +27,13 @@ namespace cuttlefish {
 class CfConnectionObserverFactory
     : public cuttlefish::webrtc_streaming::ConnectionObserverFactory {
  public:
+<<<<<<< HEAD   (9c343f Adds a MENU key to the control panel.)
   CfConnectionObserverFactory(cuttlefish::SharedFD touch_fd,
                               cuttlefish::SharedFD keyboard_fd);
+=======
+  CfConnectionObserverFactory(cuttlefish::InputSockets& input_sockets,
+                              cuttlefish::SharedFD kernel_log_events_fd);
+>>>>>>> CHANGE (55be4c Listens and reacts to screen changed events in WebRTC.)
   ~CfConnectionObserverFactory() override = default;
 
   std::shared_ptr<cuttlefish::webrtc_streaming::ConnectionObserver> CreateObserver()
@@ -37,8 +42,13 @@ class CfConnectionObserverFactory
   void SetDisplayHandler(std::weak_ptr<DisplayHandler> display_handler);
 
  private:
+<<<<<<< HEAD   (9c343f Adds a MENU key to the control panel.)
   cuttlefish::SharedFD touch_fd_;
   cuttlefish::SharedFD keyboard_fd_;
+=======
+  cuttlefish::InputSockets& input_sockets_;
+  cuttlefish::SharedFD kernel_log_events_fd_;
+>>>>>>> CHANGE (55be4c Listens and reacts to screen changed events in WebRTC.)
   std::weak_ptr<DisplayHandler> weak_display_handler_;
 };
 
