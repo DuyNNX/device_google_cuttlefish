@@ -32,25 +32,26 @@ static const std::map<std::string, std::string> kInformationalPatterns = {
     {"GUEST_BUILD_FINGERPRINT: ", "GUEST_BUILD_FINGERPRINT: "},
 };
 
-static const std::map<std::string, monitor::BootEvent> kStageToEventMap = {
-    {cuttlefish::kBootStartedMessage, monitor::BootEvent::BootStarted},
-    {cuttlefish::kBootCompletedMessage, monitor::BootEvent::BootCompleted},
-    {cuttlefish::kBootFailedMessage, monitor::BootEvent::BootFailed},
+static const std::map<std::string, monitor::Event> kStageToEventMap = {
+    {cuttlefish::kBootStartedMessage, monitor::Event::BootStarted},
+    {cuttlefish::kBootCompletedMessage, monitor::Event::BootCompleted},
+    {cuttlefish::kBootFailedMessage, monitor::Event::BootFailed},
     {cuttlefish::kMobileNetworkConnectedMessage,
-     monitor::BootEvent::MobileNetworkConnected},
-    {cuttlefish::kWifiConnectedMessage, monitor::BootEvent::WifiNetworkConnected},
+     monitor::Event::MobileNetworkConnected},
+    {cuttlefish::kWifiConnectedMessage, monitor::Event::WifiNetworkConnected},
     // TODO(b/131864854): Replace this with a string less likely to change
-    {"init: starting service 'adbd'", monitor::BootEvent::AdbdStarted},
+    {"init: starting service 'adbd'", monitor::Event::AdbdStarted},
+    {cuttlefish::kScreenChangedMessage, monitor::Event::ScreenChanged},
 };
 
 void ProcessSubscriptions(
-    monitor::BootEvent evt,
-    std::vector<monitor::BootEventCallback>* subscribers) {
+    Json::Value message,
+    std::vector<monitor::EventCallback>* subscribers) {
   auto active_subscription_count = subscribers->size();
   std::size_t idx = 0;
   while (idx < active_subscription_count) {
     // Call the callback
-    auto action = (*subscribers)[idx](evt);
+    auto action = (*subscribers)[idx](message);
     if (action == monitor::SubscriptionAction::ContinueSubscription) {
       ++idx;
     } else {
@@ -83,8 +84,7 @@ void KernelLogServer::AfterSelect(const cuttlefish::SharedFDSet& fd_read) {
   }
 }
 
-void KernelLogServer::SubscribeToBootEvents(
-    monitor::BootEventCallback callback) {
+void KernelLogServer::SubscribeToEvents(monitor::EventCallback callback) {
   subscribers_.push_back(callback);
 }
 
@@ -120,7 +120,9 @@ bool KernelLogServer::HandleIncomingMessage() {
         if (std::string::npos != line_.find(stage)) {
           // Log the stage
           LOG(INFO) << stage;
-          ProcessSubscriptions(event, &subscribers_);
+          Json::Value message;
+          message["event"] = event;
+          ProcessSubscriptions(message, &subscribers_);
           //TODO(b/69417553) Remove this when our clients have transitioned to the
           // new boot completed
           if (deprecated_boot_completed_) {

@@ -60,7 +60,7 @@ void WaitForAdbdToBeStarted(int events_fd) {
   auto evt_shared_fd = cuttlefish::SharedFD::Dup(events_fd);
   close(events_fd);
   while (evt_shared_fd->IsOpen()) {
-    monitor::BootEvent event;
+    monitor::Event event;
     auto bytes_read = evt_shared_fd->Read(&event, sizeof(event));
     if (bytes_read != sizeof(event)) {
       LOG(ERROR) << "Fail to read a complete event, read " << bytes_read
@@ -69,7 +69,7 @@ void WaitForAdbdToBeStarted(int events_fd) {
       // connect
       return;
     }
-    if (event == monitor::BootEvent::AdbdStarted) {
+    if (event == monitor::Event::AdbdStarted) {
       LOG(DEBUG) << "Adbd has started in the guest, connecting adb";
       return;
     }

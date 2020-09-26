@@ -35,9 +35,10 @@
 #include <thread>
 #include <vector>
 
+#include <android-base/logging.h>
 #include <android-base/strings.h>
 #include <gflags/gflags.h>
-#include <android-base/logging.h>
+#include <json/json.h>
 
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
@@ -87,21 +88,47 @@ class CvdBootStateMachine {
 
   // Returns true if the machine is left in a final state
   bool OnBootEvtReceived(cuttlefish::SharedFD boot_events_pipe) {
-    monitor::BootEvent evt;
-    auto bytes_read = boot_events_pipe->Read(&evt, sizeof(evt));
-    if (bytes_read != sizeof(evt)) {
-      LOG(ERROR) << "Fail to read a complete event, read " << bytes_read
-                 << " bytes only instead of the expected " << sizeof(evt);
+    LOG(WARNING) << "Boot event received";
+    size_t length;
+    ssize_t bytes_read = boot_events_pipe->Read(&length, sizeof(length));
+    if (bytes_read <= 0) {
+      LOG(ERROR) << "Fail to read a complete event";
       state_ |= kGuestBootFailed;
-    } else if (evt == monitor::BootEvent::BootCompleted) {
-      LOG(INFO) << "Virtual device booted successfully";
-      state_ |= kGuestBootCompleted;
-    } else if (evt == monitor::BootEvent::BootFailed) {
-      LOG(ERROR) << "Virtual device failed to boot";
-      state_ |= kGuestBootFailed;
-    }  // Ignore the other signals
+      return MaybeWriteToForegroundLauncher();
+    }
 
-    return MaybeWriteToForegroundLauncher();
+    LOG(WARNING) << "Read length: " << length;
+    char* buf = (char*) malloc(length * sizeof(char));
+    if (buf == nullptr) {
+      LOG(ERROR) << "Fail to allocate event buffer.";
+      state_ |= kGuestBootFailed;
+      return MaybeWriteToForegroundLauncher();
+    }
+    bytes_read = cuttlefish::ReadExact(boot_events_pipe, buf, length);
+
+    if (bytes_read <= 0) {
+      LOG(ERROR) << "Fail to read a complete event";
+      state_ |= kGuestBootFailed;
+    } else {
+      LOG(WARNING) << "Read buf: " << buf;
+      Json::Value message;
+      Json::Reader reader;
+      reader.parse(buf, buf+length, message);
+      LOG(WARNING) << "Parsed message: " << message.toStyledString();
+      monitor::Event evt = static_cast<monitor::Event>(message["event"].asInt());
+      LOG(WARNING) << "Event: " << evt;
+      if (evt == monitor::Event::BootCompleted) {
+        LOG(INFO) << "Virtual device booted successfully";
+        state_ |= kGuestBootCompleted;
+      } else if (evt == monitor::Event::BootFailed) {
+        LOG(ERROR) << "Virtual device failed to boot";
+        state_ |= kGuestBootFailed;
+      }  // Ignore the other signals
+    }
+
+    bool result = MaybeWriteToForegroundLauncher();
+    LOG(WARNING) << "result: " << result;
+    return result;
   }
 
   bool BootCompleted() const {
@@ -120,18 +147,22 @@ class CvdBootStateMachine {
     fg_launcher_pipe_->Close();
   }
   bool MaybeWriteToForegroundLauncher() {
+    LOG(WARNING) << "A";
     if (fg_launcher_pipe_->IsOpen()) {
+      LOG(WARNING) << "B";
       if (BootCompleted()) {
         SendExitCode(cuttlefish::RunnerExitCodes::kSuccess);
       } else if (state_ & kGuestBootFailed) {
         SendExitCode(cuttlefish::RunnerExitCodes::kVirtualDeviceBootFailed);
       } else {
+        LOG(WARNING) << "C";
         // No final state was reached
         return false;
       }
     }
     // Either we sent the code before or just sent it, in any case the state is
     // final
+    LOG(WARNING) << "D";
     return true;
   }
 
