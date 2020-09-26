@@ -34,6 +34,9 @@ DEFINE_int32(log_pipe_fd, -1,
              "A file descriptor representing a (UNIX) socket from which to "
              "read the logs. If -1 is given the socket is created according to "
              "the instance configuration");
+// TODO boot_subscriber_fds and info subscribers?
+// or just always send entire message to all subscribers (remove 'boot' from
+// comments)?
 DEFINE_string(subscriber_fds, "",
              "A comma separated list of file descriptors (most likely pipes) to"
              " send boot events to.");

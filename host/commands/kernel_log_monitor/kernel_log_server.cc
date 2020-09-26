@@ -41,6 +41,8 @@ static const std::map<std::string, monitor::BootEvent> kStageToEventMap = {
     {cuttlefish::kWifiConnectedMessage, monitor::BootEvent::WifiNetworkConnected},
     // TODO(b/131864854): Replace this with a string less likely to change
     {"init: starting service 'adbd'", monitor::BootEvent::AdbdStarted},
+    // TODO this should be an informational pattern
+    {cuttlefish::kScreenChangedMessage, monitor::BootEvent::ScreenChanged},
 };
 
 void ProcessSubscriptions(

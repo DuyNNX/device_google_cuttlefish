@@ -41,6 +41,7 @@ public class BootReporter extends JobBase {
     private static final String VIRTUAL_DEVICE_BOOT_PENDING = "VIRTUAL_DEVICE_BOOT_PENDING";
     private static final String VIRTUAL_DEVICE_BOOT_COMPLETED = "VIRTUAL_DEVICE_BOOT_COMPLETED";
     private static final String VIRTUAL_DEVICE_BOOT_FAILED = "VIRTUAL_DEVICE_BOOT_FAILED";
+    private static final String VIRTUAL_DEVICE_SCREEN_CHANGED = "VIRTUAL_DEVICE_SCREEN_CHANGED";
     private FileOutputStream mKmsgStream = null;
     private PrintWriter mKmsgWriter = null;
     private List<String> mMessageList = new ArrayList<String>();
@@ -120,6 +121,11 @@ public class BootReporter extends JobBase {
 
     public void reportBootStarted() {
         reportMessage(VIRTUAL_DEVICE_BOOT_STARTED);
+    }
+
+    public void reportScreenChanged(int width, int height, int rotation) {
+        reportMessage(String.format("%s: %d,%d,%d", VIRTUAL_DEVICE_SCREEN_CHANGED,
+              width, height, rotation));
     }
 
     /** Get the list of reported messages so far.

@@ -23,9 +23,13 @@ import android.bluetooth.BluetoothAdapter;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.res.Configuration;
+import android.graphics.Point;
 import android.net.ConnectivityManager;
 import android.util.Log;
 import android.os.IBinder;
+import android.view.Display;
+import android.view.WindowManager;
 import java.io.FileDescriptor;
 import java.io.PrintWriter;
 import java.util.List;
@@ -52,6 +56,8 @@ public class GceService extends Service {
     private ConnectivityChecker mConnChecker;
     private GceWifiManager mWifiManager = null;
     private String mMostRecentAction = null;
+    private WindowManager mWindowManager;
+
 
     public GceService() {}
 
@@ -63,6 +69,7 @@ public class GceService extends Service {
             mBootReporter.reportBootStarted();
             registerBroadcastReceivers();
 
+            mWindowManager = (WindowManager) getSystemService(WINDOW_SERVICE);
             mConnChecker = new ConnectivityChecker(this, mBootReporter);
             mWifiManager = new GceWifiManager(this, mBootReporter, mExecutor);
 
@@ -105,6 +112,17 @@ public class GceService extends Service {
         this.registerReceiver(mBroadcastReceiver, filter);
     }
 
+    @Override
+    public void onConfigurationChanged(Configuration config) {
+        super.onConfigurationChanged(config);
+        Display display = mWindowManager.getDefaultDisplay();
+        Point screenBounds = new Point();
+        display.getRealSize(screenBounds);
+        int width = screenBounds.x;
+        int height = screenBounds.y;
+        mBootReporter.reportScreenChanged(width, height, display.getRotation());
+    }
+
 
     /** StartService entry point.
      */
@@ -137,8 +155,6 @@ public class GceService extends Service {
             mExecutor.schedule(mBluetoothChecker);
         }
 
-        stopForeground(Service.STOP_FOREGROUND_DETACH);
-
         /* If anything goes wrong, make sure we receive intent again. */
         return Service.START_STICKY;
     }
@@ -152,7 +168,7 @@ public class GceService extends Service {
      */
     @Override
     protected void dump(FileDescriptor fd, PrintWriter pw, String[] args) {
-        pw.println("Boot reporter:");
+        pw.println("Virtual Device reporter:");
         List<String> messageList = mBootReporter.getMessageList();
         for (int i = 0; i < messageList.size(); i++) {
             pw.println("  " + messageList.get(i));
