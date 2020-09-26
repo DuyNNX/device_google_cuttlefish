@@ -1,0 +1,31 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005191871",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1439592?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "88b67f6e_9eb3f4d0",
+        "filename": "guest/monitoring/cuttlefish_service/java/com/android/google/gce/gceservice/GceService.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-09-26T00:05:02Z",
+      "side": 1,
+      "message": "Prefer to use getSystemService(WindowManager.class) instead to avoid the cast.",
+      "range": {
+        "startLine": 72,
+        "startChar": 29,
+        "endLine": 72,
+        "endChar": 62
+      },
+      "revId": "1f09b2c7950f78be472ce774f27239f03b2574a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
