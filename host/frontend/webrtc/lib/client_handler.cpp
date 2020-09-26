@@ -279,6 +279,10 @@ ControlChannelHandler::ControlChannelHandler(
     std::shared_ptr<ConnectionObserver> observer)
     : control_channel_(control_channel), observer_(observer) {
   control_channel->RegisterObserver(this);
+  observer_->OnControlChannelOpen([this](const uint8_t *msg, size_t size) {
+    this->Send(msg, size, /*binary=*/false);
+    return true;
+  });
 }
 
 ControlChannelHandler::~ControlChannelHandler() {

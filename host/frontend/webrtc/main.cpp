@@ -33,6 +33,7 @@
 DEFINE_int32(touch_fd, -1, "An fd to listen on for touch connections.");
 DEFINE_int32(keyboard_fd, -1, "An fd to listen on for keyboard connections.");
 DEFINE_int32(frame_server_fd, -1, "An fd to listen on for frame updates");
+DEFINE_int32(kernel_log_events_fd, -1, "An fd to listen on for kernel log events.");
 DEFINE_bool(write_virtio_input, false,
             "Whether to send input events in virtio format.");
 
@@ -61,8 +62,10 @@ int main(int argc, char **argv) {
 
   auto touch_server = cuttlefish::SharedFD::Dup(FLAGS_touch_fd);
   auto keyboard_server = cuttlefish::SharedFD::Dup(FLAGS_keyboard_fd);
+  auto kernel_log_events_server = cuttlefish::SharedFD::Dup(FLAGS_kernel_log_events_fd);
   close(FLAGS_touch_fd);
   close(FLAGS_keyboard_fd);
+  close(FLAGS_kernel_log_events_fd);
   // Accepting on these sockets here means the device won't register with the
   // operator as soon as it could, but rather wait until crosvm's input display
   // devices have been initialized. That's OK though, because without those
@@ -70,6 +73,8 @@ int main(int argc, char **argv) {
   // device.
   auto touch_client = cuttlefish::SharedFD::Accept(*touch_server);
   auto keyboard_client = cuttlefish::SharedFD::Accept(*keyboard_server);
+  auto kernel_log_events_client = cuttlefish::SharedFD::Accept(*kernel_log_events_server);
+  LOG(WARNING) << "daniel " << FLAGS_kernel_log_events_fd;
 
   auto cvd_config = cuttlefish::CuttlefishConfig::Get();
   auto screen_connector = cuttlefish::ScreenConnector::Get(FLAGS_frame_server_fd);
@@ -89,7 +94,7 @@ int main(int argc, char **argv) {
           : WsConnection::Security::kAllowSelfSigned;
 
   auto observer_factory = std::make_shared<CfConnectionObserverFactory>(
-      touch_client, keyboard_client);
+      touch_client, keyboard_client, kernel_log_events_client);
 
   auto streamer = Streamer::Create(streamer_config, observer_factory);
 
