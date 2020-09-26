@@ -35,9 +35,10 @@
 #include <thread>
 #include <vector>
 
+#include <android-base/logging.h>
 #include <android-base/strings.h>
 #include <gflags/gflags.h>
-#include <android-base/logging.h>
+#include <json/json.h>
 
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
@@ -55,6 +56,7 @@
 #include "host/libs/config/data_image.h"
 #include "host/libs/config/kernel_args.h"
 #include "host/commands/kernel_log_monitor/kernel_log_server.h"
+#include "host/commands/kernel_log_monitor/utils.h"
 #include <host/libs/vm_manager/crosvm_manager.h>
 #include "host/libs/vm_manager/vm_manager.h"
 #include "host/libs/vm_manager/qemu_manager.h"
@@ -87,16 +89,18 @@ class CvdBootStateMachine {
 
   // Returns true if the machine is left in a final state
   bool OnBootEvtReceived(cuttlefish::SharedFD boot_events_pipe) {
-    monitor::BootEvent evt;
-    auto bytes_read = boot_events_pipe->Read(&evt, sizeof(evt));
-    if (bytes_read != sizeof(evt)) {
-      LOG(ERROR) << "Fail to read a complete event, read " << bytes_read
-                 << " bytes only instead of the expected " << sizeof(evt);
+    monitor::Event evt;
+    Json::Value metadata;
+    if (!monitor::ReadEvent(boot_events_pipe, &evt, &metadata)) {
+      LOG(ERROR) << "Failed to read a complete event.";
       state_ |= kGuestBootFailed;
-    } else if (evt == monitor::BootEvent::BootCompleted) {
+      return MaybeWriteToForegroundLauncher();
+    }
+
+    if (evt == monitor::Event::BootCompleted) {
       LOG(INFO) << "Virtual device booted successfully";
       state_ |= kGuestBootCompleted;
-    } else if (evt == monitor::BootEvent::BootFailed) {
+    } else if (evt == monitor::Event::BootFailed) {
       LOG(ERROR) << "Virtual device failed to boot";
       state_ |= kGuestBootFailed;
     }  // Ignore the other signals
