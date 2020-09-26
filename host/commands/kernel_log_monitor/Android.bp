@@ -31,3 +31,17 @@ cc_binary {
     ],
     defaults: ["cuttlefish_host_and_guest"],
 }
+
+cc_library {
+    name: "libcuttlefish_kernel_log_monitor_utils",
+    srcs: [
+        "utils.cc",
+    ],
+    shared_libs: [
+        "libcuttlefish_fs",
+        "libcuttlefish_utils",
+        "libbase",
+        "libjsoncpp",
+    ],
+    defaults: ["cuttlefish_host_and_guest"],
+}

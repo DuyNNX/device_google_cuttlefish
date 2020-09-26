@@ -20,10 +20,13 @@
 #include <string>
 #include <vector>
 
+#include <android-base/logging.h>
 #include <android-base/strings.h>
 #include <gflags/gflags.h>
-#include <android-base/logging.h>
+#include <json/json.h>
+#include <json/writer.h>
 
+#include <common/libs/fs/shared_buf.h>
 #include <common/libs/fs/shared_fd.h>
 #include <common/libs/fs/shared_select.h>
 #include <host/libs/config/cuttlefish_config.h>
@@ -36,7 +39,7 @@ DEFINE_int32(log_pipe_fd, -1,
              "the instance configuration");
 DEFINE_string(subscriber_fds, "",
              "A comma separated list of file descriptors (most likely pipes) to"
-             " send boot events to.");
+             " send kernel events to.");
 
 std::vector<cuttlefish::SharedFD> SubscribersFromCmdline() {
   // Validate the parameter
@@ -97,9 +100,17 @@ int main(int argc, char** argv) {
 
   for (auto subscriber_fd: subscriber_fds) {
     if (subscriber_fd->IsOpen()) {
-      klog.SubscribeToBootEvents([subscriber_fd](monitor::BootEvent evt) {
-        int retval = subscriber_fd->Write(&evt, sizeof(evt));
-        if (retval < 0) {
+      klog.SubscribeToEvents([subscriber_fd](Json::Value message) {
+        Json::FastWriter writer;
+        std::string message_string = writer.write(message);
+        size_t length = message_string.length();
+        LOG(WARNING) << "Writing length: " << length;
+        ssize_t retval = subscriber_fd->Write(&length, sizeof(size_t));
+        if (retval > 0) {
+          LOG(WARNING) << "Writing message: " << message_string;
+          retval = cuttlefish::WriteAll(subscriber_fd, message_string);
+        }
+        if (retval <= 0) {
           if (subscriber_fd->GetErrno() != EPIPE) {
             LOG(ERROR) << "Error while writing to pipe: "
                        << subscriber_fd->StrError();
