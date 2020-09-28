@@ -33,6 +33,24 @@
       "revId": "ee0c527ffd6b29a1ea0dc9f5946e7f40ed562348",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21ec5b48_8613d80f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1715090
+      },
+      "writtenOn": "2020-09-28T09:30:39Z",
+      "side": 1,
+      "message": "Hi Alistair,\n\nI agree that overriding the variable is preferable. \nBut, unfortunately, this approach does not work at the moment. When adding BOARD_VENDOR_RAMDISK_KERNEL_MODULES :\u003d $(wildcard device/google/XXX-kernel/5.4-arm64/*.ko) to makefile that inherits device/google/cuttlefish/vsoc_arm64/auto/aosp_cf.mk the following error is reported:\n\n[100% 202/202] writing build rules ...\nFAILED: \nbuild/make/core/Makefile:888: error: overriding commands for target `out/target/product/vsoc_arm64/obj/PACKAGING/depmod_vendor_ramdisk_stripped_intermediates/virtio_blk.ko\u0027, previously defined at build/make/core\n/Makefile:888\n11:23:49 ckati failed with: exit status 1",
+      "parentUuid": "ec06473e_107d3c25",
+      "revId": "ee0c527ffd6b29a1ea0dc9f5946e7f40ed562348",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
