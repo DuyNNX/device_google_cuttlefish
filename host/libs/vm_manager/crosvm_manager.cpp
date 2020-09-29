@@ -124,7 +124,7 @@ std::vector<std::string> CrosvmManager::ConfigureGpu(const std::string& gpu_mode
     return {
         "androidboot.hardware.gralloc=minigbm",
         "androidboot.hardware.hwcomposer=drm_minigbm",
-        "androidboot.hardware.egl=emulation",
+        "androidboot.hardware.egl=angle",
         "androidboot.hardware.vulkan=ranchu",
         "androidboot.hardware.gltransport=virtio-gpu-asg",
     };
