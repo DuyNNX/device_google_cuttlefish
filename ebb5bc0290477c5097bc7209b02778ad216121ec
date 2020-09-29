@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8841f784_c6495b89",
+        "filename": "host/frontend/webrtc/lib/streamer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-09-29T03:16:24Z",
+      "side": 1,
+      "message": "Can this be a std::map\u003cstd::string, std::string\u003e throughout?",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 66
+      },
+      "revId": "ebb5bc0290477c5097bc7209b02778ad216121ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
