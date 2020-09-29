@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fe48479c_3e41742a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-09-29T18:05:19Z",
+      "side": 1,
+      "message": "The main use case for this is to pass an auth token as an http header. I chose to use a file to avoid exposing those tokens in the cmdline (anyone can see a process\u0027s command line, but files are protected by permissions).\nI can add another flag to launch_cvd if needed, just lmk.",
+      "parentUuid": "b02ffe48_5b719252",
+      "revId": "ebb5bc0290477c5097bc7209b02778ad216121ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8841f784_c6495b89",
         "filename": "host/frontend/webrtc/lib/streamer.h",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "ebb5bc0290477c5097bc7209b02778ad216121ec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f605808_91e52938",
+        "filename": "host/frontend/webrtc/lib/streamer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-09-29T18:05:19Z",
+      "side": 1,
+      "message": "No, a map wouldn\u0027t preserve order and force each header name to be unique.\n\nAccording to https://www.w3.org/Protocols/rfc2616/rfc2616-sec4.html, ordering headers is not mandatory, but there are some best practices to follow and the same header name in multiple lines is permitted.",
+      "parentUuid": "8841f784_c6495b89",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 66
+      },
+      "revId": "ebb5bc0290477c5097bc7209b02778ad216121ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
