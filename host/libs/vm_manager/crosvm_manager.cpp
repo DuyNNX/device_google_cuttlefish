@@ -154,7 +154,7 @@ std::vector<std::string> CrosvmManager::ConfigureGpuMode(
         "androidboot.cpuvulkan.version=0",
         "androidboot.hardware.gralloc=minigbm",
         "androidboot.hardware.hwcomposer=drm_minigbm",
-        "androidboot.hardware.egl=emulation",
+        "androidboot.hardware.egl=angle",
         "androidboot.hardware.vulkan=ranchu",
         "androidboot.hardware.gltransport=virtio-gpu-asg",
     };
@@ -220,13 +220,14 @@ std::vector<Command> CrosvmManager::StartCommands(
 
   if (gpu_mode == kGpuModeGuestSwiftshader) {
     crosvm_cmd.AddParameter("--gpu=2D,",
-                            "width=", config.x_res(), ",",
-                            "height=", config.y_res());
+                            "width=", config_->x_res(), ",",
+                            "height=", config_->y_res());
   } else if (gpu_mode == kGpuModeDrmVirgl || gpu_mode == kGpuModeGfxStream) {
-    crosvm_cmd.AddParameter(gpu_mode == kGpuModeGfxStream ?
-                                "--gpu=gfxstream," : "--gpu=",
-                            "width=", config.x_res(), ",",
-                            "height=", config.y_res(), ",",
+    crosvm_cmd.AddParameter("--gpu=",
+                            gpu_mode == kGpuModeGfxStream ? "gfxstream," : "",
+                            gpu_mode == kGpuModeGfxStream ? "angle=true," : "",
+                            "width=", config_->x_res(), ",",
+                            "height=", config_->y_res(), ",",
                             "egl=true,surfaceless=true,glx=false,gles=true");
     crosvm_cmd.AddParameter("--wayland-sock=", instance.frames_socket_path());
   }
