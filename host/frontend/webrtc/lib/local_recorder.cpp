@@ -204,8 +204,11 @@ void LocalRecorder::Display::EncoderLoop() {
     std::unique_ptr<webrtc::VideoFrame> frame;
     {
       std::unique_lock queue_lock(encode_queue_mutex_);
-      while (encode_queue_.size() == 0) {
+      while (encode_queue_.size() == 0 && encoder_running_) {
         encoder_queue_signal_.wait(queue_lock);
+      }
+      if (!encoder_running_) {
+        break;
       }
       frame = std::make_unique<webrtc::VideoFrame>(
           std::move(encode_queue_.front()));
@@ -222,6 +225,7 @@ void LocalRecorder::Display::EncoderLoop() {
 
 void LocalRecorder::Display::Stop() {
   encoder_running_ = false;
+  encoder_queue_signal_.notify_all();
   if (encoder_thread_.joinable()) {
     encoder_thread_.join();
   }

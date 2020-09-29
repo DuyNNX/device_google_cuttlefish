@@ -173,15 +173,17 @@ int main(int argc, char **argv) {
   while ((read_ret = control_socket->Read(message, sizeof(message))) > 0) {
     LOG(ERROR) << "read_ret: " << read_ret << ", " << control_socket->StrError();
     if (message[0] == 'C') {
+      LOG(ERROR) << "Attempting to exit";
       break;
     }
   }
 
-  display_handler->StopLoop();
-
+  //display_handler->StopLoop();
   local_recorder->Stop();
 
-  std::exit(0);
+  LOG(INFO) << "Successfully exited.";
+
+  abort();
 
   return 0;
 }

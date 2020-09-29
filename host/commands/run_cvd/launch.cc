@@ -321,7 +321,7 @@ StreamerLaunchResult LaunchWebRTC(cuttlefish::ProcessMonitor* process_monitor,
     struct timeval timeout;
     timeout.tv_sec = 5;
     timeout.tv_usec = 0;
-    CHECK(host_socket->SetSockOpt(SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout)))
+    CHECK(host_socket->SetSockOpt(SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout)) == 0)
         << "Could not set receive timeout";
 
     cuttlefish::WriteAll(host_socket, "C");
@@ -337,7 +337,7 @@ StreamerLaunchResult LaunchWebRTC(cuttlefish::ProcessMonitor* process_monitor,
   cuttlefish::Command webrtc(cuttlefish::WebRtcBinary(),
                              cuttlefish::SubprocessStopper(stopper));
 
-  webrtc.AddParameter("--control_socket=", client_socket);
+  webrtc.AddParameter("--control_fd=", client_socket);
 
   auto server_ret = CreateStreamerServers(&webrtc, config);
 
