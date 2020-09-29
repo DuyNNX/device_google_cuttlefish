@@ -124,7 +124,7 @@ std::vector<std::string> CrosvmManager::ConfigureGpu(const std::string& gpu_mode
     return {
         "androidboot.hardware.gralloc=minigbm",
         "androidboot.hardware.hwcomposer=drm_minigbm",
-        "androidboot.hardware.egl=emulation",
+        "androidboot.hardware.egl=angle",
         "androidboot.hardware.vulkan=ranchu",
         "androidboot.hardware.gltransport=virtio-gpu-asg",
     };
@@ -165,8 +165,9 @@ std::vector<cuttlefish::Command> CrosvmManager::StartCommands() {
                             "height=", config_->y_res());
   } else if (gpu_mode == cuttlefish::kGpuModeDrmVirgl ||
              gpu_mode == cuttlefish::kGpuModeGfxStream) {
-    crosvm_cmd.AddParameter(gpu_mode == cuttlefish::kGpuModeGfxStream ?
-                                "--gpu=gfxstream," : "--gpu=",
+    crosvm_cmd.AddParameter("--gpu=",
+                            gpu_mode == cuttlefish::kGpuModeGfxStream ? "gfxstream," : "",
+                            gpu_mode == cuttlefish::kGpuModeGfxStream ? "angle=true," : "",
                             "width=", config_->x_res(), ",",
                             "height=", config_->y_res(), ",",
                             "egl=true,surfaceless=true,glx=false,gles=true");
