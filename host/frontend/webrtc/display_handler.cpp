@@ -26,31 +26,43 @@ DisplayHandler::DisplayHandler(
     ScreenConnector* screen_connector)
     : display_sink_(display_sink), screen_connector_(screen_connector) {}
 
-[[noreturn]] void DisplayHandler::Loop() {
-  std::uint32_t frame_num = 0;
-  for (;;) {
-    auto have_frame = screen_connector_->OnFrameAfter(
-        frame_num, [&frame_num, this](std::uint32_t fn, std::uint8_t* frame) {
-          frame_num = fn;
-          std::shared_ptr<CvdVideoFrameBuffer> buffer(
-              new CvdVideoFrameBuffer(screen_connector_->ScreenWidth(),
-                                      screen_connector_->ScreenHeight()));
-          libyuv::ABGRToI420(frame, screen_connector_->ScreenStride(),
-                             buffer->DataY(), buffer->StrideY(),
-                             buffer->DataU(), buffer->StrideU(),
-                             buffer->DataV(), buffer->StrideV(),
-                             screen_connector_->ScreenWidth(),
-                             screen_connector_->ScreenHeight());
-          {
-            std::lock_guard<std::mutex> lock(last_buffer_mutex_);
-            last_buffer_ =
-                std::static_pointer_cast<webrtc_streaming::VideoFrameBuffer>(buffer);
-          }
-        });
-    if (have_frame) {
-      SendLastFrame();
+void DisplayHandler::StartLoop() {
+  running_ = true;
+  loop_thread_ = std::thread([this]() {
+    std::uint32_t frame_num = 0;
+    while (running_) {
+      auto have_frame = screen_connector_->OnFrameAfter(
+          frame_num, [&frame_num, this](std::uint32_t fn, std::uint8_t* frame) {
+            frame_num = fn;
+            std::shared_ptr<CvdVideoFrameBuffer> buffer(
+                new CvdVideoFrameBuffer(screen_connector_->ScreenWidth(),
+                                        screen_connector_->ScreenHeight()));
+            libyuv::ABGRToI420(frame, screen_connector_->ScreenStride(),
+                              buffer->DataY(), buffer->StrideY(),
+                              buffer->DataU(), buffer->StrideU(),
+                              buffer->DataV(), buffer->StrideV(),
+                              screen_connector_->ScreenWidth(),
+                              screen_connector_->ScreenHeight());
+            {
+              std::lock_guard<std::mutex> lock(last_buffer_mutex_);
+              last_buffer_ =
+                  std::static_pointer_cast<webrtc_streaming::VideoFrameBuffer>(buffer);
+            }
+          });
+      if (have_frame) {
+        SendLastFrame();
+      }
     }
+  });
+}
+
+void DisplayHandler::StopLoop() {
+  running_ = false;
+  SendLastFrame(); // Attempt to force an iteration of the loop
+  if (!loop_thread_.joinable()) {
+    return;
   }
+  loop_thread_.join();
 }
 
 void DisplayHandler::SendLastFrame() {

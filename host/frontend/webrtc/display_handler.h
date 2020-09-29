@@ -16,7 +16,9 @@
 
 #pragma once
 
+#include <atomic>
 #include <mutex>
+#include <thread>
 
 #include "host/frontend/webrtc/cvd_video_frame_buffer.h"
 #include "host/frontend/webrtc/lib/video_sink.h"
@@ -30,10 +32,14 @@ class DisplayHandler {
       ScreenConnector* screen_connector);
   ~DisplayHandler() = default;
 
-  [[noreturn]] void Loop();
+  void StartLoop();
+  void StopLoop();
+
   void SendLastFrame();
 
  private:
+  std::atomic_bool running_;
+  std::thread loop_thread_;
   std::shared_ptr<webrtc_streaming::VideoSink> display_sink_;
   ScreenConnector* screen_connector_;
   std::shared_ptr<webrtc_streaming::VideoFrameBuffer> last_buffer_;

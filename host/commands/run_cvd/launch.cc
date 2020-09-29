@@ -5,6 +5,7 @@
 
 #include <android-base/logging.h>
 
+#include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/size_utils.h"
@@ -310,7 +311,33 @@ StreamerLaunchResult LaunchWebRTC(cuttlefish::ProcessMonitor* process_monitor,
   // when connecting to the websocket, so it shouldn't be an issue most of the
   // time.
 
-  cuttlefish::Command webrtc(cuttlefish::WebRtcBinary());
+  cuttlefish::SharedFD client_socket;
+  cuttlefish::SharedFD host_socket;
+  CHECK(cuttlefish::SharedFD::SocketPair(AF_LOCAL, SOCK_STREAM, 0,
+                                         &client_socket, &host_socket))
+      << "Could not open control socket for webRTC";
+
+  auto stopper = [host_socket = std::move(host_socket)](cuttlefish::Subprocess* proc) {
+    struct timeval timeout;
+    timeout.tv_sec = 5;
+    timeout.tv_usec = 0;
+    CHECK(host_socket->SetSockOpt(SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout)))
+        << "Could not set receive timeout";
+
+    cuttlefish::WriteAll(host_socket, "C");
+    char response[1];
+    int read_ret = host_socket->Read(response, sizeof(response));
+    if (read_ret == 0) {
+      return true; // Child exited successfully
+    }
+    cuttlefish::KillSubprocess(proc);
+    return true;
+  };
+
+  cuttlefish::Command webrtc(cuttlefish::WebRtcBinary(),
+                             cuttlefish::SubprocessStopper(stopper));
+
+  webrtc.AddParameter("--control_socket=", client_socket);
 
   auto server_ret = CreateStreamerServers(&webrtc, config);
 

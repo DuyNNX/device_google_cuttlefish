@@ -38,6 +38,7 @@
 DEFINE_int32(touch_fd, -1, "An fd to listen on for touch connections.");
 DEFINE_int32(keyboard_fd, -1, "An fd to listen on for keyboard connections.");
 DEFINE_int32(frame_server_fd, -1, "An fd to listen on for frame updates");
+DEFINE_int32(control_fd, -1, "An fd to listen to for control messages");
 DEFINE_bool(write_virtio_input, false,
             "Whether to send input events in virtio format.");
 
@@ -107,8 +108,10 @@ int main(int argc, char **argv) {
 
   auto touch_server = cuttlefish::SharedFD::Dup(FLAGS_touch_fd);
   auto keyboard_server = cuttlefish::SharedFD::Dup(FLAGS_keyboard_fd);
+  auto control_socket = cuttlefish::SharedFD::Dup(FLAGS_control_fd);
   close(FLAGS_touch_fd);
   close(FLAGS_keyboard_fd);
+  close(FLAGS_control_fd);
   // Accepting on these sockets here means the device won't register with the
   // operator as soon as it could, but rather wait until crosvm's input display
   // devices have been initialized. That's OK though, because without those
@@ -163,7 +166,22 @@ int main(int argc, char **argv) {
       new CfOperatorObserver());
   streamer->Register(operator_observer);
 
-  display_handler->Loop();
+  display_handler->StartLoop();
+
+  char message[1];
+  int read_ret;
+  while ((read_ret = control_socket->Read(message, sizeof(message))) > 0) {
+    LOG(ERROR) << "read_ret: " << read_ret << ", " << control_socket->StrError();
+    if (message[0] == 'C') {
+      break;
+    }
+  }
+
+  display_handler->StopLoop();
+
+  local_recorder->Stop();
+
+  std::exit(0);
 
   return 0;
 }
