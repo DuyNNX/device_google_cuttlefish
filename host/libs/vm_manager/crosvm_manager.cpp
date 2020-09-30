@@ -26,6 +26,8 @@
 #include <android-base/strings.h>
 #include <android-base/logging.h>
 
+#include "common/libs/fs/shared_buf.h"
+#include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/environment.h"
 #include "common/libs/utils/network.h"
 #include "common/libs/utils/subprocess.h"
@@ -77,14 +79,26 @@ bool ReleaseDhcpLeases(const std::string& lease_path, cuttlefish::SharedFD tap_f
 }
 
 bool Stop() {
-  auto config = cuttlefish::CuttlefishConfig::Get();
-  cuttlefish::Command command(config->crosvm_binary());
-  command.AddParameter("stop");
-  command.AddParameter(GetControlSocketPath(config));
+  // TODO(schuffelen): Put timeouts on these operations.
+  auto config = CuttlefishConfig::Get();
+  auto instance = config->ForDefaultInstance();
+  auto cid = instance.vsock_guest_cid();
 
-  auto process = command.Start();
+  std::string to_write = "shutdown";
+  auto client = SharedFD::VsockClient(cid, 2345, SOCK_STREAM);
+  if (!client->IsOpen()) {
+    LOG(ERROR) << "Failed to open shutdown request channel";
+    return false;
+  }
+  int written = cuttlefish::WriteAll(client, to_write);
+  client->Close();
 
-  return process.Wait() == 0;
+  if (written != to_write.size()) {
+    LOG(ERROR) << "Failed to send shutdown request";
+    return false;
+  }
+
+  return true;
 }
 
 }  // namespace
