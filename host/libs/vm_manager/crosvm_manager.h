@@ -30,15 +30,16 @@ namespace vm_manager {
 // qemu-cli capability (for network only).
 class CrosvmManager : public VmManager {
  public:
-  static const std::string name();
-  static bool EnsureInstanceDirExists(const std::string& instance_dir);
-  static std::vector<std::string> ConfigureGpu(const std::string& gpu_mode);
-  static std::vector<std::string> ConfigureBootDevices();
+  static std::string name();
+  static std::unique_ptr<VmManagerBuilder> Builder();
 
-  CrosvmManager(const cuttlefish::CuttlefishConfig* config);
   virtual ~CrosvmManager() = default;
 
   std::vector<cuttlefish::Command> StartCommands() override;
+ private:
+  class BuilderImpl;
+
+  CrosvmManager(const cuttlefish::CuttlefishConfig* config);
 };
 
 } // namespace vm_manager
