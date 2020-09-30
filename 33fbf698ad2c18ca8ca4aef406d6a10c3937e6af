@@ -16,6 +16,24 @@
       "revId": "33fbf698ad2c18ca8ca4aef406d6a10c3937e6af",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18733a0c_a3ac4583",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-09-30T23:22:23Z",
+      "side": 1,
+      "message": "You\u0027re right, any of the tests that are failing now would be a good candidate for that.\n\nThe one caveat is: cuttlefish doesn\u0027t really support reboot, it works now \u0027by accident\u0027. What I mean is that Cuttlefish by default restarts any host process that it detects has exited, which includes the VMM. Crosvm just happens to exit if the guest reboots. The combination of those 2 things is what makes Cuttlefish appear to support reboots.",
+      "parentUuid": "68755343_f56d06b9",
+      "revId": "33fbf698ad2c18ca8ca4aef406d6a10c3937e6af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
