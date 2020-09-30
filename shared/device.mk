@@ -114,6 +114,7 @@ PRODUCT_PACKAGES += \
     vsoc_input_service \
     rename_netiface \
     setup_wifi \
+    shutdown_helper \
     tombstone_transmit \
     tombstone_producer \
     suspend_blocker \
