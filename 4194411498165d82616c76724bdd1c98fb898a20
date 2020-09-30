@@ -16,6 +16,23 @@
       "revId": "4194411498165d82616c76724bdd1c98fb898a20",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "024865e1_f50c0a06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-09-30T19:59:44Z",
+      "side": 1,
+      "message": "I\u0027m not a big fan of adding more vsocks to implement custom device functions. It would be better, IMO, to wire this up to acpi power button or some other input event that could be injected into the guest.",
+      "revId": "4194411498165d82616c76724bdd1c98fb898a20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
