@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68755343_f56d06b9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2020-09-30T23:01:01Z",
+      "side": 1,
+      "message": "IIRC this is not the first time we\u0027ve had an issue where a cuttlefish change broke reboots.  Should there be a presubmit test that covers reboots?",
+      "revId": "33fbf698ad2c18ca8ca4aef406d6a10c3937e6af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
