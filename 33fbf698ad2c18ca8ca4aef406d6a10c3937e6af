@@ -34,6 +34,24 @@
       "revId": "33fbf698ad2c18ca8ca4aef406d6a10c3937e6af",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbeca4f9_8a14d34e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2020-09-30T23:27:34Z",
+      "side": 1,
+      "message": "I was thinking something more targeted, something like reboot the VM 5 times and make sure it comes up each time.  It wouldn\u0027t even have to boot Android, just something that shows the VM works.\n\nThere are lots of tests that reboot the VM to test boot behaviors, so reboot support is a de facto feature at this point.",
+      "parentUuid": "18733a0c_a3ac4583",
+      "revId": "33fbf698ad2c18ca8ca4aef406d6a10c3937e6af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
