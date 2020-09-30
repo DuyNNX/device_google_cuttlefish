@@ -1,0 +1,11 @@
+Verified+1: Dan Shi <dshi@google.com>
+Autosubmit+1: Dan Shi <dshi@google.com>
+Presubmit-Ready+1: Dan Shi <dshi@google.com>
+Presubmit-Ready+1: Colin Cross <ccross@android.com>
+Code-Review+2: Jorge Moreira Broche <jemoreira@google.com>
+Bypass-Presubmit+1: Colin Cross <ccross@android.com>
+Submitted-by: Colin Cross <ccross@android.com>
+Submitted-at: Wed, 30 Sep 2020 23:04:14 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/google/cuttlefish/+/1443145
+Project: device/google/cuttlefish
+Branch: refs/heads/master
