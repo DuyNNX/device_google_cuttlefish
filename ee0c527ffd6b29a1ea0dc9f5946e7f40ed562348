@@ -51,6 +51,24 @@
       "revId": "ee0c527ffd6b29a1ea0dc9f5946e7f40ed562348",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "df4f4601_f9b9ae9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-09-30T19:57:17Z",
+      "side": 1,
+      "message": "Does it work if you -include this file, rather than inherit-product it? I don\u0027t see how it could fail.",
+      "parentUuid": "21ec5b48_8613d80f",
+      "revId": "ee0c527ffd6b29a1ea0dc9f5946e7f40ed562348",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
