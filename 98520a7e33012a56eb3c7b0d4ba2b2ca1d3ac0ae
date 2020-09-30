@@ -1,0 +1,48 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005258102",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1439592?revision\u003d7",
+      "fixSuggestions": [
+        {
+          "fixId": "9fec539c_d79566ac",
+          "description": "Change to \"host/commands/kernel_log_monitor/utils.cc\"",
+          "replacements": [
+            {
+              "path": "host/commands/kernel_log_monitor/utils.cc",
+              "range": {
+                "startLine": 46,
+                "startChar": 62,
+                "endLine": 46,
+                "endChar": 70
+              },
+              "replacement": "Formatted"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "8ea26575_2fbd4bf3",
+        "filename": "host/commands/kernel_log_monitor/utils.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-09-30T01:02:02Z",
+      "side": 1,
+      "message": "Common typo found: \"Formated\" -- should it be \"Formatted\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027NO_TYPO_CHECK\u003d\u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 46,
+        "startChar": 62,
+        "endLine": 46,
+        "endChar": 70
+      },
+      "revId": "98520a7e33012a56eb3c7b0d4ba2b2ca1d3ac0ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
