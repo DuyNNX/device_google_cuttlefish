@@ -89,57 +89,74 @@ bool Stop() {
 
 }  // namespace
 
-const std::string CrosvmManager::name() { return "crosvm"; }
+/* static */ std::string CrosvmManager::name() { return "crosvm"; }
 
-std::vector<std::string> CrosvmManager::ConfigureGpu(const std::string& gpu_mode) {
-  // Override the default HAL search paths in all cases. We do this because
-  // the HAL search path allows for fallbacks, and fallbacks in conjunction
-  // with properities lead to non-deterministic behavior while loading the
-  // HALs.
-  if (gpu_mode == cuttlefish::kGpuModeGuestSwiftshader) {
-    return {
-        "androidboot.hardware.gralloc=minigbm",
-        "androidboot.hardware.hwcomposer=cutf",
-        "androidboot.hardware.egl=swiftshader",
-        "androidboot.hardware.vulkan=pastel",
-    };
+class CrosvmManager::BuilderImpl : public VmManagerBuilder {
+public:
+  virtual std::unique_ptr<VmManager> Build(
+      const cuttlefish::CuttlefishConfig* config) override {
+    return std::unique_ptr<VmManager>(new CrosvmManager(config));
   }
 
-  // Try to load the Nvidia modeset kernel module. Running Crosvm with Nvidia's EGL library on a
-  // fresh machine after a boot will fail because the Nvidia EGL library will fork to run the
-  // nvidia-modprobe command and the main Crosvm process will abort after receiving the exit signal
-  // of the forked child which is interpreted as a failure.
-  cuttlefish::Command modprobe_cmd("/usr/bin/nvidia-modprobe");
-  modprobe_cmd.AddParameter("--modeset");
-  modprobe_cmd.Start().Wait();
-
-  if (gpu_mode == cuttlefish::kGpuModeDrmVirgl) {
-    return {
-      "androidboot.hardware.gralloc=minigbm",
-      "androidboot.hardware.hwcomposer=drm_minigbm",
-      "androidboot.hardware.egl=mesa",
-    };
+  virtual bool IsSupported() override {
+    return HostSupportsQemuCli();
   }
-  if (gpu_mode == cuttlefish::kGpuModeGfxStream) {
-    return {
+
+  virtual std::vector<std::string> ConfigureGpuMode(
+      const std::string& gpu_mode) override {
+    // Override the default HAL search paths in all cases. We do this because
+    // the HAL search path allows for fallbacks, and fallbacks in conjunction
+    // with properities lead to non-deterministic behavior while loading the
+    // HALs.
+    if (gpu_mode == cuttlefish::kGpuModeGuestSwiftshader) {
+      return {
+          "androidboot.hardware.gralloc=minigbm",
+          "androidboot.hardware.hwcomposer=cutf",
+          "androidboot.hardware.egl=swiftshader",
+          "androidboot.hardware.vulkan=pastel",
+      };
+    }
+
+    // Try to load the Nvidia modeset kernel module. Running Crosvm with Nvidia's EGL library on a
+    // fresh machine after a boot will fail because the Nvidia EGL library will fork to run the
+    // nvidia-modprobe command and the main Crosvm process will abort after receiving the exit signal
+    // of the forked child which is interpreted as a failure.
+    cuttlefish::Command modprobe_cmd("/usr/bin/nvidia-modprobe");
+    modprobe_cmd.AddParameter("--modeset");
+    modprobe_cmd.Start().Wait();
+
+    if (gpu_mode == cuttlefish::kGpuModeDrmVirgl) {
+      return {
         "androidboot.hardware.gralloc=minigbm",
         "androidboot.hardware.hwcomposer=drm_minigbm",
-        "androidboot.hardware.egl=emulation",
-        "androidboot.hardware.vulkan=ranchu",
-        "androidboot.hardware.gltransport=virtio-gpu-asg",
-    };
+        "androidboot.hardware.egl=mesa",
+      };
+    }
+    if (gpu_mode == cuttlefish::kGpuModeGfxStream) {
+      return {
+          "androidboot.hardware.gralloc=minigbm",
+          "androidboot.hardware.hwcomposer=drm_minigbm",
+          "androidboot.hardware.egl=emulation",
+          "androidboot.hardware.vulkan=ranchu",
+          "androidboot.hardware.gltransport=virtio-gpu-asg",
+      };
+    }
+    return {};
   }
-  return {};
-}
 
-std::vector<std::string> CrosvmManager::ConfigureBootDevices() {
-  // TODO There is no way to control this assignment with crosvm (yet)
-  if (cuttlefish::HostArch() == "x86_64") {
-    // PCI domain 0, bus 0, device 4, function 0
-    return { "androidboot.boot_devices=pci0000:00/0000:00:04.0" };
-  } else {
-    return { "androidboot.boot_devices=10000.pci" };
+  virtual std::vector<std::string> ConfigureBootDevices() override {
+    // TODO There is no way to control this assignment with crosvm (yet)
+    if (cuttlefish::HostArch() == "x86_64") {
+      // PCI domain 0, bus 0, device 4, function 0
+      return { "androidboot.boot_devices=pci0000:00/0000:00:04.0" };
+    } else {
+      return { "androidboot.boot_devices=10000.pci" };
+    }
   }
+};
+
+/* static */ std::unique_ptr<VmManagerBuilder> CrosvmManager::Builder() {
+  return std::unique_ptr<VmManagerBuilder>(new BuilderImpl());
 }
 
 CrosvmManager::CrosvmManager(const cuttlefish::CuttlefishConfig* config)

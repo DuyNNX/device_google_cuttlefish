@@ -61,7 +61,7 @@
 
 using cuttlefish::ForCurrentInstance;
 using cuttlefish::RunnerExitCodes;
-using cuttlefish::vm_manager::VmManager;
+using cuttlefish::vm_manager::GetVmManagerBuilder;
 
 namespace {
 
@@ -480,7 +480,7 @@ int main(int argc, char** argv) {
     return RunnerExitCodes::kTapDeviceInUse;
   }
 
-  auto vm_manager = VmManager::Get(config->vm_manager(), config);
+  auto vm_manager = GetVmManagerBuilder(config->vm_manager())->Build(config);
 
   // Check host configuration
   std::vector<std::string> config_commands;

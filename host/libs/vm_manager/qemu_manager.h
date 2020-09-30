@@ -29,14 +29,16 @@ namespace vm_manager {
 // package to support the qemu-cli capability.
 class QemuManager : public VmManager {
  public:
-  static const std::string name();
-  static std::vector<std::string> ConfigureGpu(const std::string& gpu_mode);
-  static std::vector<std::string> ConfigureBootDevices();
+  static std::string name();
+  static std::unique_ptr<VmManagerBuilder> Builder();
 
-  QemuManager(const cuttlefish::CuttlefishConfig* config);
   virtual ~QemuManager() = default;
 
   std::vector<cuttlefish::Command> StartCommands() override;
+ private:
+  class BuilderImpl;
+
+  QemuManager(const cuttlefish::CuttlefishConfig* config);
 };
 
 } // namespace vm_manager
