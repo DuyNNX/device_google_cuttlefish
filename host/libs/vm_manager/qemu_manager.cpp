@@ -86,36 +86,55 @@ bool Stop() {
 
 }  // namespace
 
-const std::string QemuManager::name() { return "qemu_cli"; }
-
-std::vector<std::string> QemuManager::ConfigureGpu(const std::string& gpu_mode) {
-  if (gpu_mode == cuttlefish::kGpuModeGuestSwiftshader) {
-    // Override the default HAL search paths in all cases. We do this because
-    // the HAL search path allows for fallbacks, and fallbacks in conjunction
-    // with properities lead to non-deterministic behavior while loading the
-    // HALs.
-    return {
-      "androidboot.hardware.gralloc=minigbm",
-      "androidboot.hardware.hwcomposer=cutf",
-      "androidboot.hardware.egl=swiftshader",
-      "androidboot.hardware.vulkan=pastel",
-    };
+class QemuManager::BuilderImpl : public VmManagerBuilder {
+public:
+  virtual std::unique_ptr<VmManager> Build(
+      const cuttlefish::CuttlefishConfig* config) override {
+    return std::unique_ptr<QemuManager>(new QemuManager(config));
   }
 
-  if (gpu_mode == cuttlefish::kGpuModeDrmVirgl) {
-    return {
-      "androidboot.hardware.gralloc=minigbm",
-      "androidboot.hardware.hwcomposer=drm_minigbm",
-      "androidboot.hardware.egl=mesa",
-    };
+  virtual bool IsSupported() override {
+    return HostSupportsQemuCli();
   }
 
-  return {};
-}
+  virtual std::vector<std::string> ConfigureGpuMode(
+      const std::string& gpu_mode) override {
+    if (gpu_mode == cuttlefish::kGpuModeGuestSwiftshader) {
+      // Override the default HAL search paths in all cases. We do this because
+      // the HAL search path allows for fallbacks, and fallbacks in conjunction
+      // with properities lead to non-deterministic behavior while loading the
+      // HALs.
+      return {
+        "androidboot.hardware.gralloc=minigbm",
+        "androidboot.hardware.hwcomposer=cutf",
+        "androidboot.hardware.egl=swiftshader",
+        "androidboot.hardware.vulkan=pastel",
+      };
+    }
 
-std::vector<std::string> QemuManager::ConfigureBootDevices() {
-  // PCI domain 0, bus 0, device 5, function 0
-  return { "androidboot.boot_devices=pci0000:00/0000:00:05.0" };
+    if (gpu_mode == cuttlefish::kGpuModeDrmVirgl) {
+      return {
+        "androidboot.hardware.gralloc=minigbm",
+        "androidboot.hardware.hwcomposer=drm_minigbm",
+        "androidboot.hardware.egl=mesa",
+      };
+    }
+
+    return {};
+  }
+
+  virtual std::vector<std::string> ConfigureBootDevices() override {
+    // PCI domain 0, bus 0, device 5, function 0
+    return { "androidboot.boot_devices=pci0000:00/0000:00:05.0" };
+  }
+};
+
+/* static */
+std::string QemuManager::name() { return "qemu_cli"; }
+
+/* static */
+std::unique_ptr<VmManagerBuilder> QemuManager::Builder() {
+  return std::unique_ptr<VmManagerBuilder>(new BuilderImpl());
 }
 
 QemuManager::QemuManager(const cuttlefish::CuttlefishConfig* config)
