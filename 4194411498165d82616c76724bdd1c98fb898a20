@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0a62112_1f169bb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463276
+      },
+      "writtenOn": "2020-09-30T15:39:34Z",
+      "side": 1,
+      "message": "Thanks for getting this change in, Cody. This should definitely help us in ensuring a cleaner shutdown of the virtual device.",
+      "revId": "4194411498165d82616c76724bdd1c98fb898a20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
