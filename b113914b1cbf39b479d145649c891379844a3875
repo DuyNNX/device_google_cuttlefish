@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c9c443f_b1976e96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000866
+      },
+      "writtenOn": "2020-10-01T19:50:07Z",
+      "side": 1,
+      "message": "Jorge, my previous fix was bad.  PTAL.",
+      "revId": "b113914b1cbf39b479d145649c891379844a3875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
