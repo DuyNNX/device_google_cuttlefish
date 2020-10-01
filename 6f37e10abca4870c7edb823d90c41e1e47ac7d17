@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "0af986b6_40645002",
+        "filename": "host/commands/kernel_log_monitor/utils.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-01T22:59:10Z",
+      "side": 1,
+      "message": "Creating a std::string with the desired length and then using the std::string variant of cuttlefish::ReadExact would help with this.",
+      "parentUuid": "1c8ac80e_270a783b",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 52
+      },
+      "revId": "6f37e10abca4870c7edb823d90c41e1e47ac7d17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a79c2ebe_7e00537c",
         "filename": "host/commands/kernel_log_monitor/utils.cc",
         "patchSetId": 12
