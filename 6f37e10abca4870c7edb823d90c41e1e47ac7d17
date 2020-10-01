@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3c743926_071ea845",
+        "filename": "host/commands/kernel_log_monitor/kernel_log_server.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-01T22:57:31Z",
+      "side": 1,
+      "message": "Can this check and the one below log on invalid inputs so the inputs aren\u0027t dropped silently?",
+      "range": {
+        "startLine": 132,
+        "startChar": 12,
+        "endLine": 132,
+        "endChar": 40
+      },
+      "revId": "6f37e10abca4870c7edb823d90c41e1e47ac7d17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "544f72b9_34193cde",
+        "filename": "host/commands/kernel_log_monitor/utils.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-01T22:57:31Z",
+      "side": 1,
+      "message": "This should use ReadExact as well.",
+      "range": {
+        "startLine": 27,
+        "startChar": 27,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "6f37e10abca4870c7edb823d90c41e1e47ac7d17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c8ac80e_270a783b",
+        "filename": "host/commands/kernel_log_monitor/utils.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-01T22:57:31Z",
+      "side": 1,
+      "message": "This memory is leaked.",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 52
+      },
+      "revId": "6f37e10abca4870c7edb823d90c41e1e47ac7d17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a79c2ebe_7e00537c",
+        "filename": "host/commands/kernel_log_monitor/utils.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-01T22:57:31Z",
+      "side": 1,
+      "message": "This should use WriteAll as well.",
+      "range": {
+        "startLine": 59,
+        "startChar": 23,
+        "endLine": 59,
+        "endChar": 28
+      },
+      "revId": "6f37e10abca4870c7edb823d90c41e1e47ac7d17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c41b5a9f_858fe287",
+        "filename": "host/commands/kernel_log_monitor/utils.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-01T22:57:31Z",
+      "side": 1,
+      "message": "Is this stream ever written to a human-readable text file? Ideally we don\u0027t want null characters appearing in the kernel.log file.\n\nWriting it as a fixed-size decimal string would solve this problem.",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 54
+      },
+      "revId": "6f37e10abca4870c7edb823d90c41e1e47ac7d17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f93649be_4cf140af",
+        "filename": "host/commands/kernel_log_monitor/utils.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-01T22:57:31Z",
+      "side": 1,
+      "message": "Considering accepting `event` and `metadata` as mutable references instead, to avoid null arguments being passed in.\n\nThis is allowed by a relatively recent change to the style guide, see https://groups.google.com/a/google.com/g/c-announce/c/rpYirB7TMJU/m/HfZh3WrUBwAJ",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 55
+      },
+      "revId": "6f37e10abca4870c7edb823d90c41e1e47ac7d17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
