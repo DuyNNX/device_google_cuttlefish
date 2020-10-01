@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82329d58_68c9eea5",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-10-01T00:32:20Z",
+      "side": 1,
+      "message": "just \u0027override\u0027 is enough, not need to also specify \u0027virtual\u0027\n\nsame in the two functions below",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 9
+      },
+      "revId": "77565633dd5330366df470cd8195a9f6bbcbc641",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
