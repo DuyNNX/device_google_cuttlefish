@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "587493fd_b92f1f96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-01T01:11:53Z",
+      "side": 1,
+      "message": "Updated to combined VmManagerBuilder and VmManager.",
+      "revId": "8fe88c6f63ff2ac1a086dffd8589571cb5027f14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
