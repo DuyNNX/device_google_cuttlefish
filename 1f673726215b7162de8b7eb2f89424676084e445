@@ -1,0 +1,58 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005286294",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1443486?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "edbb753a_582b2eee",
+        "filename": "host/libs/graphics_detector/include/KHR/khrplatform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-10-01T06:57:45Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027primary/secondary\u0027 or \u0027manager/worker\u0027; see https://source.android.com/setup/contribute/respectful-code for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 29,
+        "startChar": 7,
+        "endLine": 29,
+        "endChar": 13
+      },
+      "revId": "1f673726215b7162de8b7eb2f89424676084e445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005286294",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1443486?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0ea1c591_a0bf5cf3",
+        "filename": "host/libs/graphics_detector/include/KHR/khrplatform.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-10-01T06:57:45Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027complex\u0027, \u0027unexpected\u0027, or \u0027placeholder\u0027; see https://developers.google.com/style/inclusive-documentation#ableist-language for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 272,
+        "startChar": 3,
+        "endLine": 272,
+        "endChar": 8
+      },
+      "revId": "1f673726215b7162de8b7eb2f89424676084e445",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
