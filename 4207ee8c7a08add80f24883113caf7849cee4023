@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "979b0256_218d541c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-10-01T23:37:34Z",
+      "side": 1,
+      "message": "Forrest run completed successfully: https://android-build.googleplex.com/builds/forrest/run/L88900000705901471",
+      "revId": "4207ee8c7a08add80f24883113caf7849cee4023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
