@@ -1,0 +1,48 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005306335",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1437274?revision\u003d3",
+      "fixSuggestions": [
+        {
+          "fixId": "10979ac1_240ba789",
+          "description": "Change to \"guest/hals/ril/reference-libril/RilSapSocket.h\"",
+          "replacements": [
+            {
+              "path": "guest/hals/ril/reference-libril/RilSapSocket.h",
+              "range": {
+                "startLine": 40,
+                "startChar": 17,
+                "endLine": 40,
+                "endChar": 25
+              },
+              "replacement": "Currently"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "af1ee0ef_5624b1a8",
+        "filename": "guest/hals/ril/reference-libril/RilSapSocket.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-10-02T05:34:32Z",
+      "side": 1,
+      "message": "Common typo found: \"Currenty\" -- should it be \"Currently\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027NO_TYPO_CHECK\u003d\u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 40,
+        "startChar": 17,
+        "endLine": 40,
+        "endChar": 25
+      },
+      "revId": "56e408d98633bbc33504fc94f98ee9977cdd094e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
