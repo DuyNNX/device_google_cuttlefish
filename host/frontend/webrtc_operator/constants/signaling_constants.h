@@ -37,6 +37,7 @@ constexpr auto kConnectType = "connect";
 constexpr auto kDeviceInfoType = "device_info";
 constexpr auto kClientMessageType = "client_msg";
 constexpr auto kDeviceMessageType = "device_msg";
+constexpr auto kDisconnectMessagePayload = "disconnect";
 
 }  // namespace webrtc_signaling
 }  // namespace cuttlefish

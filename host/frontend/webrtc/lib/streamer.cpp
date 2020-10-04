@@ -363,6 +363,11 @@ void StreamerImpl::HandleClientMessage(const Json::Value& server_message) {
     }
     clients_.emplace(client_id, client_handler);
   }
+  else if (client_message == cuttlefish::webrtc_signaling::kDisconnectMessagePayload) {
+	LOG(INFO) << "Client " << client_id << " has disconnected.";
+	DestroyClientHandler(client_id);
+	return;
+  }
 
   auto client_handler = clients_[client_id];
 
