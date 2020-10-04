@@ -96,8 +96,7 @@ void DeviceHandler::HandleForward(const Json::Value& message) {
   auto client_index = client_id - 1;
   auto client_handler = clients_[client_index].lock();
   if (!client_handler) {
-    LogAndReplyError("Forward failed: Client " + std::to_string(client_id) +
-                     " disconnected");
+    SendClientDisconnectMessage(client_id);
     return;
   }
   client_handler->SendDeviceMessage(message[webrtc_signaling::kPayloadField]);
@@ -113,6 +112,14 @@ void DeviceHandler::SendClientMessage(size_t client_id,
   Reply(msg);
 }
 
+void DeviceHandler::SendClientDisconnectMessage(size_t client_id) {
+  Json::Value msg;
+  msg[webrtc_signaling::kTypeField] = webrtc_signaling::kClientMessageType;
+  msg[webrtc_signaling::kClientIdField] = static_cast<Json::UInt>(client_id);
+  msg[webrtc_signaling::kPayloadField] = webrtc_signaling::kDisconnectMessagePayload;
+  Reply(msg);
+}
+
 DeviceHandlerFactory::DeviceHandlerFactory(DeviceRegistry* registry,
                                            const ServerConfig& server_config)
   : registry_(registry),
@@ -122,4 +129,5 @@ std::shared_ptr<WebSocketHandler> DeviceHandlerFactory::Build(struct lws* wsi) {
   return std::shared_ptr<WebSocketHandler>(
       new DeviceHandler(wsi, registry_, server_config_));
 }
+
 }  // namespace cuttlefish
