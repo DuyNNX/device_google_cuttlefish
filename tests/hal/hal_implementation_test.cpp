@@ -102,6 +102,11 @@ static const std::set<std::string> kKnownMissingAidl = {
     // by the Identity Credential AIDL HAL. Remove this when fully porting
     // KeyMaster to AIDL.
     "android.hardware.keymaster.",
+
+    // Temporarily add the keystore2 interface. The service implemention is
+    // in full swing but we cannot register the service by default just yet.
+    // b/170144267
+    "android.system.keystore2.",
 };
 
 // AOSP packages which are never considered
