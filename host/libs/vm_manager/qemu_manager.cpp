@@ -31,7 +31,12 @@
 #include <vector>
 
 #include <android-base/strings.h>
+<<<<<<< HEAD   (0bdce8 Add PRODUCT_MANUFACTURER to cf lunch targets)
 #include <glog/logging.h>
+=======
+#include <android-base/logging.h>
+#include <vulkan/vulkan.h>
+>>>>>>> CHANGE (52aa5f Specify ro.cpuvulkan.version when using SwiftShader)
 
 #include "common/libs/fs/shared_select.h"
 #include "common/libs/utils/files.h"
@@ -87,6 +92,7 @@ bool Stop() {
 
 const std::string QemuManager::name() { return "qemu_cli"; }
 
+<<<<<<< HEAD   (0bdce8 Add PRODUCT_MANUFACTURER to cf lunch targets)
 std::vector<std::string> QemuManager::ConfigureGpu(const std::string& gpu_mode) {
   if (gpu_mode != cuttlefish::kGpuModeGuestSwiftshader) {
     return {};
@@ -96,11 +102,42 @@ std::vector<std::string> QemuManager::ConfigureGpu(const std::string& gpu_mode) 
   // with properities lead to non-deterministic behavior while loading the
   // HALs.
   return {
+=======
+bool QemuManager::IsSupported() {
+  return HostSupportsQemuCli();
+}
+
+std::vector<std::string> QemuManager::ConfigureGpuMode(
+    const std::string& gpu_mode) {
+  if (gpu_mode == cuttlefish::kGpuModeGuestSwiftshader) {
+    // Override the default HAL search paths in all cases. We do this because
+    // the HAL search path allows for fallbacks, and fallbacks in conjunction
+    // with properities lead to non-deterministic behavior while loading the
+    // HALs.
+    return {
+      "androidboot.cpuvulkan.version=" + std::to_string(VK_API_VERSION_1_1),
+>>>>>>> CHANGE (52aa5f Specify ro.cpuvulkan.version when using SwiftShader)
       "androidboot.hardware.gralloc=minigbm",
       "androidboot.hardware.hwcomposer=cutf",
       "androidboot.hardware.egl=swiftshader",
       "androidboot.hardware.vulkan=pastel",
+<<<<<<< HEAD   (0bdce8 Add PRODUCT_MANUFACTURER to cf lunch targets)
   };
+=======
+    };
+  }
+
+  if (gpu_mode == cuttlefish::kGpuModeDrmVirgl) {
+    return {
+      "androidboot.cpuvulkan.version=0",
+      "androidboot.hardware.gralloc=minigbm",
+      "androidboot.hardware.hwcomposer=drm_minigbm",
+      "androidboot.hardware.egl=mesa",
+    };
+  }
+
+  return {};
+>>>>>>> CHANGE (52aa5f Specify ro.cpuvulkan.version when using SwiftShader)
 }
 
 std::vector<std::string> QemuManager::ConfigureBootDevices() {
