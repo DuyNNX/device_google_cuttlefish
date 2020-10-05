@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "521fad68_ce61e3ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000866
+      },
+      "writtenOn": "2020-10-05T01:00:33Z",
+      "side": 1,
+      "message": "Actually not ready yet.",
+      "revId": "0d8763d35c1980d2965cde472708d395f63d17db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
