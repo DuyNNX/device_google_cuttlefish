@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7699c1a8_688dd831",
+        "filename": "build/cvd-host-package.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2020-10-05T19:50:01Z",
+      "side": 1,
+      "message": "AddVariationDependencies(nil, ...)",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 18
+      },
+      "revId": "741f1baf761574d2c1acd1c0fae31483a7a97062",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "728f9e6f_8ba133ac",
+        "filename": "build/cvd-host-package.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2020-10-05T19:50:01Z",
+      "side": 1,
+      "message": "A lot of this seems pretty generic.  I wonder if instead of exposing FilesToInstall outside the android package you should create a generic HostPackager that you could embed here.  In DepsMutator you could call HostPackager.AddPackageDependency(variations, name, pathInPackage), which would encode pathInPackage into the dependency tag, and then in GenerateAndroidBuildActions you could call HostPackager.Package(outputFile).",
+      "revId": "741f1baf761574d2c1acd1c0fae31483a7a97062",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "206f9472_850c4c10",
+        "filename": "build/cvd-host-package.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2020-10-05T19:50:01Z",
+      "side": 1,
+      "message": "return false?",
+      "range": {
+        "startLine": 86,
+        "startChar": 3,
+        "endLine": 86,
+        "endChar": 14
+      },
+      "revId": "741f1baf761574d2c1acd1c0fae31483a7a97062",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1dd4aaee_1d93c4f2",
+        "filename": "build/cvd-host-package.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2020-10-05T19:50:01Z",
+      "side": 1,
+      "message": "Could you store common vs. arch-specific on the dependency tag instead of trying to reconstruct it from the path?",
+      "revId": "741f1baf761574d2c1acd1c0fae31483a7a97062",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    }
+  ]
+}
