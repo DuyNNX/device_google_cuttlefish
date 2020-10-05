@@ -21,7 +21,11 @@ cc_library_host_static {
         "vm_manager.cpp",
     ],
     header_libs: [
+<<<<<<< HEAD   (0bdce8 Add PRODUCT_MANUFACTURER to cf lunch targets)
         "cuttlefish_glog",
+=======
+        "vulkan_headers",
+>>>>>>> CHANGE (52aa5f Specify ro.cpuvulkan.version when using SwiftShader)
     ],
     shared_libs: [
         "libcuttlefish_fs",
