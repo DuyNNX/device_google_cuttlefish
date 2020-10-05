@@ -16,6 +16,52 @@
       "revId": "9df48f5b648520949f698d59251ea8223b87330a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0a53d31c_c4c258a5",
+        "filename": "host/frontend/webrtc/lib/streamer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-10-05T18:59:02Z",
+      "side": 1,
+      "message": "nit: spaces",
+      "range": {
+        "startLine": 367,
+        "startChar": 0,
+        "endLine": 367,
+        "endChar": 4
+      },
+      "revId": "9df48f5b648520949f698d59251ea8223b87330a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ab36b1c_306873fb",
+        "filename": "host/frontend/webrtc_operator/Readme.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-10-05T18:59:02Z",
+      "side": 1,
+      "message": "Consider introducing another message type here, something like \u0027client_disconnected\u0027, then it only needs to have the client_id and no payload. Handling of these messages should be simpler in the device as a result.\n\nAlternatively, consider making the payload an object with a message type and handle that message in client_handler.cpp. DestroyClientHandler is safe to call from the ClientHandler because the actual task gets \u0027posted\u0027 for later.\n\nThe design idea for these messages is for everything marked \u0027client_msg\u0027 to be coming from the client (forwarded by the operator) and should be handled in client_handler.cpp. Every other type of message comes from the operator itself and should be handled in streamer.cpp. A \u0027client disconnected\u0027 message could fit both, but I\u0027d prefer to keep the consistency in how those are handled.",
+      "range": {
+        "startLine": 35,
+        "startChar": 20,
+        "endLine": 35,
+        "endChar": 30
+      },
+      "revId": "9df48f5b648520949f698d59251ea8223b87330a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
     }
   ]
 }
