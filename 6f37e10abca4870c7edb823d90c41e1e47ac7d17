@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "71bc383a_0e957d56",
+        "filename": "host/commands/kernel_log_monitor/kernel_log_server.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-10-05T20:48:58Z",
+      "side": 1,
+      "message": "Done.\nAdded a DEBUG if the log message has no space-separate fields (most don\u0027t currently), and a WARNING if it does have fields but the field isn\u0027t key\u003dvalue format.",
+      "parentUuid": "3c743926_071ea845",
+      "range": {
+        "startLine": 132,
+        "startChar": 12,
+        "endLine": 132,
+        "endChar": 40
+      },
+      "revId": "6f37e10abca4870c7edb823d90c41e1e47ac7d17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "544f72b9_34193cde",
         "filename": "host/commands/kernel_log_monitor/utils.cc",
         "patchSetId": 12
@@ -45,6 +69,30 @@
       "revId": "6f37e10abca4870c7edb823d90c41e1e47ac7d17",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17d79452_9e7e11b2",
+        "filename": "host/commands/kernel_log_monitor/utils.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-10-05T20:48:58Z",
+      "side": 1,
+      "message": "I updated to use ReadExactBinary and WriteAllBinary for this size_t length value, it looked like it handled the casting to char* automatically (vs doing myself then calling ReadExact/WriteAll).\n\nPlease LMK if that\u0027s not the intended use of these functions.",
+      "parentUuid": "544f72b9_34193cde",
+      "range": {
+        "startLine": 27,
+        "startChar": 27,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "6f37e10abca4870c7edb823d90c41e1e47ac7d17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     },
     {
       "key": {
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "2c16d494_ebeff099",
+        "filename": "host/commands/kernel_log_monitor/utils.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-10-05T20:48:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0af986b6_40645002",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 52
+      },
+      "revId": "6f37e10abca4870c7edb823d90c41e1e47ac7d17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a79c2ebe_7e00537c",
         "filename": "host/commands/kernel_log_monitor/utils.cc",
         "patchSetId": 12
@@ -141,6 +213,54 @@
     },
     {
       "key": {
+        "uuid": "05e3fec6_b29bc0e8",
+        "filename": "host/commands/kernel_log_monitor/utils.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-10-05T20:48:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a79c2ebe_7e00537c",
+      "range": {
+        "startLine": 59,
+        "startChar": 23,
+        "endLine": 59,
+        "endChar": 28
+      },
+      "revId": "6f37e10abca4870c7edb823d90c41e1e47ac7d17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cde25c44_46101c44",
+        "filename": "host/commands/kernel_log_monitor/utils.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-10-05T20:48:58Z",
+      "side": 1,
+      "message": "Not currently. Reading/writing on these fds is only between this kernel log monitor (which listens for certain kernel log messages) and its subscribers, which all check for then possibly act on events. The kernel log file itself is untouched.\n\nI put this ReadMethod in a utils class like this so that subscribers would have an API they follow for subscribing, rather than treating it like a true fd that might point to a file with regular text contents. (Also, WriteEvent doesn\u0027t need to be here, only the kernel_log_monitor binary itself uses it, but having it here helps keep the methods in sync.)",
+      "parentUuid": "c41b5a9f_858fe287",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 54
+      },
+      "revId": "6f37e10abca4870c7edb823d90c41e1e47ac7d17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f93649be_4cf140af",
         "filename": "host/commands/kernel_log_monitor/utils.h",
         "patchSetId": 12
@@ -161,6 +281,30 @@
       "revId": "6f37e10abca4870c7edb823d90c41e1e47ac7d17",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3f89a1c_757a6e19",
+        "filename": "host/commands/kernel_log_monitor/utils.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-10-05T20:48:58Z",
+      "side": 1,
+      "message": "Thanks for the link! I went with an alternate suggestion in that guide of using optional\u003cstruct\u003e instead. I think it looks a lot cleaner now. LMK if you want any more adjustments.",
+      "parentUuid": "f93649be_4cf140af",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 55
+      },
+      "revId": "6f37e10abca4870c7edb823d90c41e1e47ac7d17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
     }
   ]
 }
