@@ -78,8 +78,15 @@ function adbOpenConnection() {
     adb_ws.send(arrayBuffer);
 }
 
-function adbOpenChannel() {
+function adbOpenLogcatChannel() {
     let destination = utf8Encoder.encode("shell:logcat");
+
+    let arrayBuffer = createAdbMessage(A_OPEN, kLocalChannelId, 0, destination);
+    adb_ws.send(arrayBuffer);
+}
+
+function adbShell(command) {
+    let destination = utf8Encoder.encode("shell:" + command);
 
     let arrayBuffer = createAdbMessage(A_OPEN, kLocalChannelId, 0, destination);
     adb_ws.send(arrayBuffer);
@@ -132,7 +139,8 @@ function adbOnMessage(arrayBuffer) {
 
         if (payloadChecksum != checksum) {
             console.log("adb message checksum mismatch.");
-            return;
+            // This can happen if a shell command executes while the logcat
+            // channel is receiving data.
         }
 
         switch (command) {
@@ -140,7 +148,7 @@ function adbOnMessage(arrayBuffer) {
             {
                 console.log("connected.");
 
-                adbOpenChannel();
+                adbOpenLogcatChannel();
                 break;
             }
 
@@ -170,14 +178,13 @@ function adbOnMessage(arrayBuffer) {
     }
 }
 
-function init_logcat(devConn) {
+function init_adb(devConn) {
     adb_ws = {
       send: function(buffer) {
         devConn.sendAdbMessage(buffer);
       }
     };
 
-    logcat.style.display = "initial";
     devConn.onAdbMessage(msg => adbOnMessage(msg));
 
     adbOpenConnection();
