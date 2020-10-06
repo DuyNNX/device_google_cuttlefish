@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "7699c1a8_688dd831",
         "filename": "build/cvd-host-package.go",
@@ -20,10 +21,34 @@
         "endChar": 18
       },
       "revId": "741f1baf761574d2c1acd1c0fae31483a7a97062",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1a8fbf6_c4cfa534",
+        "filename": "build/cvd-host-package.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2020-10-06T09:15:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7699c1a8_688dd831",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 18
+      },
+      "revId": "741f1baf761574d2c1acd1c0fae31483a7a97062",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "728f9e6f_8ba133ac",
         "filename": "build/cvd-host-package.go",
@@ -37,10 +62,28 @@
       "side": 1,
       "message": "A lot of this seems pretty generic.  I wonder if instead of exposing FilesToInstall outside the android package you should create a generic HostPackager that you could embed here.  In DepsMutator you could call HostPackager.AddPackageDependency(variations, name, pathInPackage), which would encode pathInPackage into the dependency tag, and then in GenerateAndroidBuildActions you could call HostPackager.Package(outputFile).",
       "revId": "741f1baf761574d2c1acd1c0fae31483a7a97062",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e6cde9e_21249808",
+        "filename": "build/cvd-host-package.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2020-10-06T09:15:13Z",
+      "side": 1,
+      "message": "Ok, that sounds good. Hopefully, then we can reuse HostPackager for other similar purposes. Can I do the refactoring after we figure out how to solve the issues that I replied?\n\nHowever, I am not sure about pathInPackage because the path can be best determined by the individual modules, not by HostPackager (or its subclass). For example, we don\u0027t know if \"foo\" is a shared lib that needs to be installed to lib64 while \"bar\" is an executable that should be installed to bin. That info is encoded in the module types of foo and bar. We could have separate properties (binaries, shared_libs, etc.) for each types, but we still can\u0027t set the path for transitive dependencies.\n\nFurthermore, we have to take care of properties like sub_dir. That should be respected when modules are packaged. But paths generated from PathForModuleInstall don\u0027t let us know the relative path from out/soong/host/\u003cos\u003e-\u003carch\u003e.",
+      "parentUuid": "728f9e6f_8ba133ac",
+      "revId": "741f1baf761574d2c1acd1c0fae31483a7a97062",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "206f9472_850c4c10",
         "filename": "build/cvd-host-package.go",
@@ -60,10 +103,34 @@
         "endChar": 14
       },
       "revId": "741f1baf761574d2c1acd1c0fae31483a7a97062",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4ec185d_7ce048bd",
+        "filename": "build/cvd-host-package.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2020-10-06T09:15:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "206f9472_850c4c10",
+      "range": {
+        "startLine": 86,
+        "startChar": 3,
+        "endLine": 86,
+        "endChar": 14
+      },
+      "revId": "741f1baf761574d2c1acd1c0fae31483a7a97062",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "1dd4aaee_1d93c4f2",
         "filename": "build/cvd-host-package.go",
@@ -77,8 +144,25 @@
       "side": 1,
       "message": "Could you store common vs. arch-specific on the dependency tag instead of trying to reconstruct it from the path?",
       "revId": "741f1baf761574d2c1acd1c0fae31483a7a97062",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa45d419_703655a9",
+        "filename": "build/cvd-host-package.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2020-10-06T09:15:13Z",
+      "side": 1,
+      "message": "I considered that, but that won\u0027t work for indirect deps. To make things worse, an arch-specific dep might have a common dep. So we can\u0027t infer arch vs. common by looking at the dependency tag of the parent module.\n\nI wish PathForModuleInstall() returns a path that is relative to out/soong/host/\u003cos\u003e-\u003carch\u003e for host, and out/soong/target/product/\u003cdev\u003e/\u003cpart\u003e for target. Then we won\u0027t need these tests. We could just group the paths by their \u0027base\u0027 paths.",
+      "parentUuid": "1dd4aaee_1d93c4f2",
+      "revId": "741f1baf761574d2c1acd1c0fae31483a7a97062",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
