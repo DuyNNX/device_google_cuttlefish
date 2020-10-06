@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "7e9605ce_b2cddf70",
+        "filename": "host/commands/kernel_log_monitor/utils.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-06T01:49:45Z",
+      "side": 1,
+      "message": "Looks good, thanks.",
+      "parentUuid": "17d79452_9e7e11b2",
+      "range": {
+        "startLine": 27,
+        "startChar": 27,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "6f37e10abca4870c7edb823d90c41e1e47ac7d17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c8ac80e_270a783b",
         "filename": "host/commands/kernel_log_monitor/utils.cc",
         "patchSetId": 12
@@ -261,6 +285,30 @@
     },
     {
       "key": {
+        "uuid": "62319d33_bff8b7c7",
+        "filename": "host/commands/kernel_log_monitor/utils.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-06T01:49:45Z",
+      "side": 1,
+      "message": "Thanks for the explanation!",
+      "parentUuid": "cde25c44_46101c44",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 54
+      },
+      "revId": "6f37e10abca4870c7edb823d90c41e1e47ac7d17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f93649be_4cf140af",
         "filename": "host/commands/kernel_log_monitor/utils.h",
         "patchSetId": 12
@@ -296,6 +344,30 @@
       "side": 1,
       "message": "Thanks for the link! I went with an alternate suggestion in that guide of using optional\u003cstruct\u003e instead. I think it looks a lot cleaner now. LMK if you want any more adjustments.",
       "parentUuid": "f93649be_4cf140af",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 55
+      },
+      "revId": "6f37e10abca4870c7edb823d90c41e1e47ac7d17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "db9de8ef_fc33dc74",
+        "filename": "host/commands/kernel_log_monitor/utils.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-06T01:49:45Z",
+      "side": 1,
+      "message": "Looks good, thanks.",
+      "parentUuid": "d3f89a1c_757a6e19",
       "range": {
         "startLine": 27,
         "startChar": 0,
