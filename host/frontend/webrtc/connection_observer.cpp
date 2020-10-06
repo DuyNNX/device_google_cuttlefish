@@ -175,6 +175,9 @@ class ConnectionObserverImpl
       OnKeyboardEvent(KEY_HOMEPAGE, state == "down");
     } else if (command == "menu") {
       OnKeyboardEvent(KEY_MENU, state == "down");
+    } else if (command == "rotate") {
+      std::string message = "shell:/vendor/bin/cuttlefish_rotate landscape";
+      //OnAdbMessage(reinterpret_cast<const uint8_t*>(message.c_str()), message.length());
     } else if (command == "volumemute") {
       OnKeyboardEvent(KEY_MUTE, state == "down");
     } else if (command == "volumedown") {
