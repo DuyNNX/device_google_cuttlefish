@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "4a830a67_471aa512",
         "filename": "/PATCHSET_LEVEL",
@@ -14,10 +15,27 @@
       "side": 1,
       "message": "Good to go now.",
       "revId": "9df48f5b648520949f698d59251ea8223b87330a",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4983227_7ed6e0ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000866
+      },
+      "writtenOn": "2020-10-06T17:47:00Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ll add the new message type.",
+      "revId": "9df48f5b648520949f698d59251ea8223b87330a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "0a53d31c_c4c258a5",
         "filename": "host/frontend/webrtc/lib/streamer.cpp",
@@ -37,10 +55,10 @@
         "endChar": 4
       },
       "revId": "9df48f5b648520949f698d59251ea8223b87330a",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "7ab36b1c_306873fb",
         "filename": "host/frontend/webrtc_operator/Readme.md",
@@ -60,8 +78,31 @@
         "endChar": 30
       },
       "revId": "9df48f5b648520949f698d59251ea8223b87330a",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e436c694_d0bd91ea",
+        "filename": "host/frontend/webrtc_operator/Readme.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000866
+      },
+      "writtenOn": "2020-10-06T17:47:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7ab36b1c_306873fb",
+      "range": {
+        "startLine": 35,
+        "startChar": 20,
+        "endLine": 35,
+        "endChar": 30
+      },
+      "revId": "9df48f5b648520949f698d59251ea8223b87330a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
