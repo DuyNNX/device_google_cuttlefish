@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3eb8c3cb_d9f175b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-10-06T16:50:48Z",
+      "side": 1,
+      "message": "There\u0027s likely a collision between where Uboot puts the kernel and the location of the pstore that crosvm sets up. I\u0027ll need to do a bit of work to figure out what the memory map looks like to figure out if that\u0027s the root cause of this degradation post boot time.",
+      "revId": "e87c8fd6b67c702503533c2f3af1df762ab32bdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
+      "unresolved": false
+    }
+  ]
+}
