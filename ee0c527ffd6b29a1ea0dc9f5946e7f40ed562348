@@ -104,6 +104,23 @@
       "message": "Alistair, can you PTAL again? Looks like Misha is running into issues w/ your suggestion.",
       "revId": "ee0c527ffd6b29a1ea0dc9f5946e7f40ed562348",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2bd0b52_bc11d45a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-10-07T18:20:08Z",
+      "side": 1,
+      "message": "This change should be reverted once the kernel is released and we have reconciled the problems.",
+      "revId": "ee0c527ffd6b29a1ea0dc9f5946e7f40ed562348",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
