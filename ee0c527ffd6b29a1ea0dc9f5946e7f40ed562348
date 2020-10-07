@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "b394777f_bb116b91",
         "filename": "/PATCHSET_LEVEL",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "Looks like this is failing to cherry-pick to internal master; I\u0027ll take a look",
       "revId": "ee0c527ffd6b29a1ea0dc9f5946e7f40ed562348",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "ec06473e_107d3c25",
         "filename": "/PATCHSET_LEVEL",
@@ -31,10 +32,10 @@
       "side": 1,
       "message": "I think this CL is unnecessary. The downstream includer of this file can simply override the variable again with :\u003d after the include to reset it. This kind of encapsulation is only necessary in other cases because we want to modify e.g. PRODUCT_PACKAGES rather than wholly override it.",
       "revId": "ee0c527ffd6b29a1ea0dc9f5946e7f40ed562348",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "21ec5b48_8613d80f",
         "filename": "/PATCHSET_LEVEL",
@@ -49,10 +50,10 @@
       "message": "Hi Alistair,\n\nI agree that overriding the variable is preferable. \nBut, unfortunately, this approach does not work at the moment. When adding BOARD_VENDOR_RAMDISK_KERNEL_MODULES :\u003d $(wildcard device/google/XXX-kernel/5.4-arm64/*.ko) to makefile that inherits device/google/cuttlefish/vsoc_arm64/auto/aosp_cf.mk the following error is reported:\n\n[100% 202/202] writing build rules ...\nFAILED: \nbuild/make/core/Makefile:888: error: overriding commands for target `out/target/product/vsoc_arm64/obj/PACKAGING/depmod_vendor_ramdisk_stripped_intermediates/virtio_blk.ko\u0027, previously defined at build/make/core\n/Makefile:888\n11:23:49 ckati failed with: exit status 1",
       "parentUuid": "ec06473e_107d3c25",
       "revId": "ee0c527ffd6b29a1ea0dc9f5946e7f40ed562348",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "df4f4601_f9b9ae9e",
         "filename": "/PATCHSET_LEVEL",
@@ -67,10 +68,10 @@
       "message": "Does it work if you -include this file, rather than inherit-product it? I don\u0027t see how it could fail.",
       "parentUuid": "21ec5b48_8613d80f",
       "revId": "ee0c527ffd6b29a1ea0dc9f5946e7f40ed562348",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "169ab28f_d5778849",
         "filename": "/PATCHSET_LEVEL",
@@ -85,8 +86,24 @@
       "message": "Unfortunately, yes. Sample config:\n\n-include device/google/cuttlefish/vsoc_arm64/auto/aosp_cf.mk\n\nBOARD_VENDOR_RAMDISK_KERNEL_MODULES :\u003d $(wildcard device/google/xxx-kernel/5.4-arm64/*.ko)\n\nwhere $ ls xxx-kernel/5.4-arm64/\n-rw-rw-r-- 1 mgo mgo 225K Oct  2 16:00 ac97_bus.ko\n-rw-rw-r-- 1 mgo mgo  26M Oct  2 15:56 Image\n-rw-rw-r-- 1 mgo mgo  14M Oct  2 15:56 kernel-headers.tar.gz\n-rw-rw-r-- 1 mgo mgo 1.4M Oct  2 15:56 kernel-uapi-headers.tar.gz\n-rw-rw-r-- 1 mgo mgo 8.9M Oct  2 15:56 System.map\n\nwill generate error\n\nFAILED: \nbuild/make/core/Makefile:888: error: overriding commands for target `out/target/product/vsoc_arm64/obj/PACKAGING/depmod_vendor_ramdisk_stripped_intermediates/ac97_bus.ko\u0027, previously defined at build/make/core/Makefile:888",
       "parentUuid": "df4f4601_f9b9ae9e",
       "revId": "ee0c527ffd6b29a1ea0dc9f5946e7f40ed562348",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bab0881_9773198f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2020-10-07T18:15:33Z",
+      "side": 1,
+      "message": "Alistair, can you PTAL again? Looks like Misha is running into issues w/ your suggestion.",
+      "revId": "ee0c527ffd6b29a1ea0dc9f5946e7f40ed562348",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
