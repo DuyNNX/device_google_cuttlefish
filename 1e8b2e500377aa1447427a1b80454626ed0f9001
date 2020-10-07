@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df3dc62e_952aea39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-07T23:13:33Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "1e8b2e500377aa1447427a1b80454626ed0f9001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ac2e758_9ed81800",
@@ -14,6 +31,30 @@
       "writtenOn": "2020-10-07T23:10:24Z",
       "side": 1,
       "message": "What\u0027s the point of putting all of this in it\u0027s own namespace within the cuttlefish namespace?",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 11
+      },
+      "revId": "1e8b2e500377aa1447427a1b80454626ed0f9001",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f06f6e1e_06e4cabd",
+        "filename": "host/libs/config/kernel_args.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-07T23:13:33Z",
+      "side": 1,
+      "message": "It has the same effect as declaring functions static in C: they can only be accessed from the current file. See \"unnamed namespace\" on https://en.cppreference.com/w/cpp/language/namespace",
+      "parentUuid": "5ac2e758_9ed81800",
       "range": {
         "startLine": 36,
         "startChar": 0,
