@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "61767cd3_b02ca0e0",
         "filename": "guest/hals/ril/Android.bp",
@@ -20,8 +21,31 @@
         "endChar": 29
       },
       "revId": "acc3864dbb54106f63d4dbe011184b734a7fa742",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "374be60c_094f3051",
+        "filename": "guest/hals/ril/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-10-07T15:50:25Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ll check and remove it in a follow-up.",
+      "parentUuid": "61767cd3_b02ca0e0",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 29
+      },
+      "revId": "acc3864dbb54106f63d4dbe011184b734a7fa742",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
