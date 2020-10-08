@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e71fa028_1f9eaea1",
+        "filename": "host/commands/secure_env/device_tpm.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-10-08T23:32:22Z",
+      "side": 1,
+      "message": "I think this can be written as:\n\nif (finalize_fn !\u003d nullptr) {\n    finalize_fn(tcti_context);\n}\ndelete[] (char*) tcti_context;",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 32
+      },
+      "revId": "96e76da9c876454da9f96690da489705d890787c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2ccefd2_7e8c397b",
+        "filename": "host/commands/secure_env/in_process_tpm.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-10-08T23:32:22Z",
+      "side": 1,
+      "message": "nit: include the name of the arg commented out",
+      "range": {
+        "startLine": 62,
+        "startChar": 66,
+        "endLine": 62,
+        "endChar": 74
+      },
+      "revId": "96e76da9c876454da9f96690da489705d890787c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
