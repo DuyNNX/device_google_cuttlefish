@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31c0f0f7_9d0dd40e",
+        "filename": "host/frontend/webrtc_operator/assets/js/logcat.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-10-08T19:36:34Z",
+      "side": 1,
+      "message": "this file is doing more than just logcat now, consider renaming it to adb.js",
+      "revId": "e526f4d5051ed1cff166edce87d7aaabed558637",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6ce40ca_f1c3e83f",
+        "filename": "host/frontend/webrtc_operator/assets/js/logcat.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-10-08T19:36:34Z",
+      "side": 1,
+      "message": "looks like this function could just call adbShell(\"logcat\");",
+      "range": {
+        "startLine": 82,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 29
+      },
+      "revId": "e526f4d5051ed1cff166edce87d7aaabed558637",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54954144_0cc24968",
+        "filename": "host/frontend/webrtc_operator/assets/js/logcat.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-10-08T19:36:34Z",
+      "side": 1,
+      "message": "IIUC with this change logcat output is being transmitted all the time and the user can only control whether it\u0027s shown or not by clicking the button. That\u0027s not right, it would waste resources unnecessarily.\n\nIn fact, the whole logcat thing has very little use other than as an example of how to use adb. Now that we have the rotation commands using adb it may be a good idea to remove the logcat functionality.",
+      "range": {
+        "startLine": 151,
+        "startChar": 15,
+        "endLine": 151,
+        "endChar": 39
+      },
+      "revId": "e526f4d5051ed1cff166edce87d7aaabed558637",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
