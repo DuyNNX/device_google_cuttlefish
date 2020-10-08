@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2971256d_6128e385",
+        "filename": "guest/commands/rotate/main.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-08T23:33:16Z",
+      "side": 1,
+      "message": "Can this and the other LOG(FATAL) errors log the error code returned by the sensors HAL? That will give some extra information if this process ever fails.",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 45,
+        "endChar": 77
+      },
+      "revId": "d25d162ab98e24f9dc4eef32f659fd30c2edb8c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3044ece7_74b2033b",
+        "filename": "shared/sepolicy/vendor/cuttlefish_rotate.te",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-08T23:33:16Z",
+      "side": 1,
+      "message": "I\u0027m surprised these are necessary: if adb is managing the shell, my assumption is that the cuttlefish_rotate process only needs to communicate with bash through stdin and stdout, and adb does a copy to the data transport to the host.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 55
+      },
+      "revId": "d25d162ab98e24f9dc4eef32f659fd30c2edb8c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
