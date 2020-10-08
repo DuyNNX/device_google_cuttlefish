@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7e5d34b_126d10fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-10-08T05:28:41Z",
+      "side": 1,
+      "message": "Removed incorrect use of platform certificate. Presubmit should pass now.",
+      "revId": "c6411c53b13f2fac5eef3f009795cb023e505c18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
