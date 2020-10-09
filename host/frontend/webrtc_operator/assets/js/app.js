@@ -60,6 +60,23 @@ function ConnectToDevice(device_id) {
         document.getElementById('deviceScreen').classList.remove('landscape');
       }
 
+      let originalWidth = deviceScreen.videoWidth;
+      let originalHeight = deviceScreen.videoHeight;
+      let newWidth = metadata.width;
+      let newHeight = metadata.height;
+      if (originalWidth && originalHeight) {
+        if ((newWidth == originalWidth && newHeight == originalHeight) ||
+            (newWidth == originalHeight && newHeight == originalWidth)) {
+          console.log('Original screen size detected. Resetting screen size.');
+          deviceScreen.style.width = null;
+          deviceScreen.style.height = null;
+        } else {
+          console.log('Screen size change detected. Updating screen size.');
+          deviceScreen.style.width = newWidth;
+          deviceScreen.style.height = newHeight;
+        }
+      }
+
       updateDeviceDisplayDetails({
         dpi: metadata.dpi,
         x_res: metadata.width,
@@ -253,8 +270,10 @@ function ConnectToDevice(device_id) {
     // height of the device's screen, so turn every click into a click at 0x0.
     // A click at that position is not more dangerous than anywhere else since
     // the user is clicking blind anyways.
-    const videoWidth = deviceScreen.videoWidth? deviceScreen.videoWidth: 1;
-    const videoHeight = deviceScreen.videoHeight? deviceScreen.videoHeight: 1;
+    const videoWidth = deviceScreen.style.width? parseInt(deviceScreen.style.width, 10) :
+        deviceScreen.videoWidth? deviceScreen.videoWidth: 1;
+    const videoHeight = deviceScreen.style.height? parseInt(deviceScreen.style.height, 10):
+        deviceScreen.videoHeight? deviceScreen.videoHeight: 1;
     const elementWidth = deviceScreen.offsetWidth? deviceScreen.offsetWidth: 1;
     const elementHeight = deviceScreen.offsetHeight? deviceScreen.offsetHeight: 1;
 
