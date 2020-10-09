@@ -93,6 +93,30 @@
       },
       "revId": "d25d162ab98e24f9dc4eef32f659fd30c2edb8c4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "868f1799_23e2ee9e",
+        "filename": "shared/sepolicy/vendor/cuttlefish_rotate.te",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-09T01:20:16Z",
+      "side": 1,
+      "message": "Thanks for the clarification!",
+      "parentUuid": "716baaff_4731f2fc",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 55
+      },
+      "revId": "d25d162ab98e24f9dc4eef32f659fd30c2edb8c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
