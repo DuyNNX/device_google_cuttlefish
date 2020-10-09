@@ -60,6 +60,23 @@ function ConnectToDevice(device_id) {
         document.getElementById('deviceScreen').classList.remove('landscape');
       }
 
+      let originalWidth = deviceScreen.videoWidth;
+      let originalHeight = deviceScreen.videoHeight;
+      let newWidth = metadata.width;
+      let newHeight = metadata.height;
+      if (originalWidth && originalHeight) {
+        if ((newWidth == originalWidth && newHeight == originalHeight) ||
+            (newWidth == originalHeight && newHeight == originalWidth)) {
+          console.log('Original screen size detected. Resetting screen size.');
+          deviceScreen.style.width = null;
+          deviceScreen.style.height = null;
+        } else {
+          console.log('Screen size change detected. Updating screen size.');
+          deviceScreen.style.width = newWidth;
+          deviceScreen.style.height = newHeight;
+        }
+      }
+
       updateDeviceDisplayDetails({
         dpi: metadata.dpi,
         x_res: metadata.width,
@@ -253,10 +270,28 @@ function ConnectToDevice(device_id) {
     // height of the device's screen, so turn every click into a click at 0x0.
     // A click at that position is not more dangerous than anywhere else since
     // the user is clicking blind anyways.
-    const videoWidth = deviceScreen.videoWidth? deviceScreen.videoWidth: 1;
-    const videoHeight = deviceScreen.videoHeight? deviceScreen.videoHeight: 1;
-    const elementWidth = deviceScreen.offsetWidth? deviceScreen.offsetWidth: 1;
-    const elementHeight = deviceScreen.offsetHeight? deviceScreen.offsetHeight: 1;
+    let videoWidth, videoHeight, elementWidth, elementHeight;
+    if (deviceScreen.style.width) {
+      videoWidth = deviceScreen.videoWidth;
+      videoHeight = deviceScreen.videoHeight;
+      elementWidth = parseInt(deviceScreen.style.width, 10);
+      elementHeight = parseInt(deviceScreen.style.height, 10);
+
+      let scaling = videoWidth / elementWidth;
+      x = x * videoWidth / elementWidth;
+      y = y * scaling + (videoHeight - elementHeight * scaling) / 2
+
+      deviceConnection.sendMousePosition(
+        {x: Math.trunc(x),
+         y: Math.trunc(y),
+         down, display_label});
+      return;
+    } else {
+      videoWidth = deviceScreen.videoWidth? deviceScreen.videoWidth: 1;
+      videoHeight = deviceScreen.videoHeight? deviceScreen.videoHeight: 1;
+      elementWidth = deviceScreen.offsetWidth? deviceScreen.offsetWidth: 1;
+      elementHeight = deviceScreen.offsetHeight? deviceScreen.offsetHeight: 1;
+    }
 
     // vh*ew > eh*vw? then scale h instead of w
     const scaleHeight = videoHeight * elementWidth > videoWidth * elementHeight;
