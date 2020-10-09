@@ -75,6 +75,7 @@ body {
     touch-action: none;
     transform-origin: bottom left;
     transition: transform 1s;
+    object-fit: cover;
 }
 #deviceScreen.landscape {
     transform: rotateZ(90deg) translateX(-100vh);
