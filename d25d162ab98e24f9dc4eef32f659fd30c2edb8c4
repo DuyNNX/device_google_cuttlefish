@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcbd9169_35459b50",
+        "filename": "guest/commands/rotate/main.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-10-09T00:12:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2971256d_6128e385",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 45,
+        "endChar": 77
+      },
+      "revId": "d25d162ab98e24f9dc4eef32f659fd30c2edb8c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3044ece7_74b2033b",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-10-08T23:33:16Z",
       "side": 1,
       "message": "I\u0027m surprised these are necessary: if adb is managing the shell, my assumption is that the cuttlefish_rotate process only needs to communicate with bash through stdin and stdout, and adb does a copy to the data transport to the host.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 55
+      },
+      "revId": "d25d162ab98e24f9dc4eef32f659fd30c2edb8c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "716baaff_4731f2fc",
+        "filename": "shared/sepolicy/vendor/cuttlefish_rotate.te",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-10-09T00:12:15Z",
+      "side": 1,
+      "message": "As an SELinux noob: I agree with what you said, it doesn\u0027t make sense why this is ADB that needs access too. Maybe adb doesn\u0027t fully transfer domain to shell? :/\n\nWithout these (and selinux permissive) I get:\n\n[   79.542344] type\u003d1400 audit(1602176898.180:125): avc: denied { use } for comm\u003d\"cuttlefish_rota\" path\u003d\"/dev/pts/1\" dev\u003d\"devpts\" ino\u003d4 scontext\u003du:r:cuttlefish_rotate:s0 tcontext\u003du:r:adbd:s0 tclass\u003dfd permissive\u003d1\n[   79.542895] type\u003d1400 audit(1602176898.180:125): avc: denied { read write } for comm\u003d\"cuttlefish_rota\" path\u003d\"/dev/pts/1\" dev\u003d\"devpts\" ino\u003d4 scontext\u003du:r:cuttlefish_rotate:s0 tcontext\u003du:object_r:devpts:s0 tclass\u003dchr_file permissive\u003d1\n[   79.543371] type\u003d1400 audit(1602176898.180:125): avc: denied { read write } for comm\u003d\"cuttlefish_rota\" path\u003d\"socket:[15132]\" dev\u003d\"sockfs\" ino\u003d15132 scontext\u003du:r:cuttlefish_rotate:s0 tcontext\u003du:r:adbd:s0 tclass\u003dunix_stream_socket permissive\u003d1",
+      "parentUuid": "3044ece7_74b2033b",
       "range": {
         "startLine": 8,
         "startChar": 0,
