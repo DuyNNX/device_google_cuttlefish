@@ -455,8 +455,7 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
   // 3. If using a ramdisk or kernel besides the one in the boot.img - The boot.img
   //    doesn't get repackaged in this scenario currently. Once it does, bootloader
   //    boot will suppprt runtime selected kernels and/or ramdisks.
-  if (FLAGS_vm_manager == QemuManager::name() || cuttlefish::HostArch() == "aarch64" ||
-      foreign_ramdisk.size() || foreign_kernel.size()) {
+  if (FLAGS_vm_manager == QemuManager::name() || cuttlefish::HostArch() == "aarch64") {
     SetCommandLineOptionWithMode("use_bootloader", "false",
         google::FlagSettingMode::SET_FLAGS_DEFAULT);
   }
