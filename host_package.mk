@@ -46,6 +46,7 @@ cvd_host_executables := \
     lz4 \
     make_f2fs \
     metrics \
+    mkbootimg \
     mkenvimage \
     modem_simulator \
     ms-tpm-20-ref \

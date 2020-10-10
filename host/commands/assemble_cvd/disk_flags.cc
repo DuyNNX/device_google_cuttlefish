@@ -379,7 +379,19 @@ void CreateDynamicDiskFiles(const cuttlefish::FetcherConfig& fetcher_config,
   std::string foreign_kernel = FLAGS_kernel_path.size() ? FLAGS_kernel_path : discovered_kernel;
   std::string discovered_ramdisk = fetcher_config.FindCvdFileWithSuffix(kInitramfsImg);
   std::string foreign_ramdisk = FLAGS_initramfs_path.size () ? FLAGS_initramfs_path : discovered_ramdisk;
-  if(!foreign_kernel.size() || foreign_ramdisk.size()) {
+  if(FLAGS_use_bootloader) {
+    if(foreign_kernel.size()) {
+      repack_boot_image(foreign_kernel, FLAGS_boot_image, new_boot_image_location);
+    }
+    if(foreign_ramdisk.size()) {
+      repack_vendor_boot_image(foreign_ramdisk, FLAGS_vendor_boot_image,
+                               new_vendor_boot_image_location);
+    }
+    if(foreign_kernel.size() && !foreign_ramdisk.size()) {
+      repack_vendor_boot_image_with_empty_ramdisk(FLAGS_vendor_boot_image,
+                                                  new_vendor_boot_image_location);
+    }
+  } else if(!foreign_kernel.size() || foreign_ramdisk.size()) {
     const std::string& vendor_ramdisk_path =
       config->initramfs_path().size() ? config->initramfs_path()
                                       : config->vendor_ramdisk_image_path();
