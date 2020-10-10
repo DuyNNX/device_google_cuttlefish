@@ -870,6 +870,19 @@ int GetInstance() {
   return instance_id;
 }
 
+int GetDefaultVsockCid() {
+  static const int default_vsock_cid = [](const char* vsock_cid_str) {
+    // from environment variable, then GetInstance()
+    if (vsock_cid_str) {
+      return std::atoi(vsock_cid_str);
+    }
+    return GetInstance();
+  }(std::getenv("CUTTLEFISH_VSOCK_CID"));
+
+  // we assume that this function is used to configure CuttlefishConfig once
+  return default_vsock_cid;
+}
+
 std::string GetGlobalConfigFileLink() {
   return cuttlefish::StringFromEnv("HOME", ".") + "/.cuttlefish_config.json";
 }

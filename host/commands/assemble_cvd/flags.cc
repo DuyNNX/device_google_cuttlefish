@@ -272,6 +272,10 @@ DEFINE_bool(console, false, "Enable the serial console");
 
 DEFINE_bool(vhost_net, false, "Enable vhost acceleration of networking");
 
+DEFINE_int32(vsock_guest_cid,
+             cuttlefish::GetDefaultVsockCid(),
+             "override if vsock cid of the instance should be separated from"
+             "the instance number: e.g. cuttlefish instance inside a container.");
 namespace {
 
 const std::string kKernelDefaultPath = "kernel";
@@ -560,13 +564,16 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
 
   tmp_config_obj.set_vhost_net(FLAGS_vhost_net);
 
-  std::vector<int> instance_nums;
+  const auto vsock_guest_cid_base = FLAGS_vsock_guest_cid;
+  std::vector<std::pair<int, int>> instance_num_n_cids;
   for (int i = 0; i < FLAGS_num_instances; i++) {
-    instance_nums.push_back(cuttlefish::GetInstance() + i);
+    instance_num_n_cids.emplace_back(cuttlefish::GetInstance() + i, vsock_guest_cid_base + i);
   }
 
   bool is_first_instance = true;
-  for (const auto& num : instance_nums) {
+  for (const auto& pair : instance_num_n_cids) {
+    const auto num = pair.first;
+    const auto vsock_guest_cid = pair.second;
     auto iface_opt = AcquireIfaces(num);
     if (!iface_opt.has_value()) {
       LOG(FATAL) << "Failed to acquire network interfaces";
@@ -594,7 +601,7 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
 
     instance.set_wifi_tap_name(iface_config.wireless_tap.name);
 
-    instance.set_vsock_guest_cid(3 + num - 1);
+    instance.set_vsock_guest_cid(3 + vsock_guest_cid - 1);
 
     instance.set_uuid(FLAGS_uuid);
 
