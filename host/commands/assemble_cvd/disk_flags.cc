@@ -31,6 +31,7 @@
 #include "host/commands/assemble_cvd/assembler_defs.h"
 #include "host/commands/assemble_cvd/boot_config.h"
 #include "host/commands/assemble_cvd/boot_image_unpacker.h"
+#include "host/commands/assemble_cvd/boot_image_utils.h"
 #include "host/commands/assemble_cvd/image_aggregator.h"
 #include "host/commands/assemble_cvd/super_image_mixer.h"
 
@@ -362,24 +363,49 @@ void CreateDynamicDiskFiles(const cuttlefish::FetcherConfig& fetcher_config,
     exit(AssemblerExitCodes::kBootImageUnpackError);
   }
 
-  // TODO(134522463) as part of the bootloader refactor, repack the vendor boot
-  // image and use the bootloader to load both the boot and vendor ramdisk.
-  // Until then, this hack to get gki modules into cuttlefish will suffice.
-
-  // If a vendor ramdisk comes in via this mechanism, let it supersede the one
-  // in the vendor boot image. This flag is what kernel presubmit testing uses
-  // to pass in the kernel ramdisk.
-
-  // If no kernel is passed in or an initramfs is made available, the default
-  // vendor boot ramdisk or the initramfs provided should be appended to the
-  // boot ramdisk. If a kernel IS provided with no initramfs, it is safe to
-  // safe to assume that the kernel was built with no modules and expects no
-  // modules for cf to run properly.
   std::string discovered_kernel = fetcher_config.FindCvdFileWithSuffix(kKernelDefaultPath);
   std::string foreign_kernel = FLAGS_kernel_path.size() ? FLAGS_kernel_path : discovered_kernel;
   std::string discovered_ramdisk = fetcher_config.FindCvdFileWithSuffix(kInitramfsImg);
   std::string foreign_ramdisk = FLAGS_initramfs_path.size () ? FLAGS_initramfs_path : discovered_ramdisk;
-  if(!foreign_kernel.size() || foreign_ramdisk.size()) {
+  std::string new_boot_image_path = config->AssemblyPath("boot_repacked.img");
+  std::string new_vendor_boot_image_path = config->AssemblyPath("vendor_boot_repacked.img");
+  if(FLAGS_use_bootloader) {
+    // Repack the boot images if kernels and/or ramdisks are passed in.
+    if(foreign_kernel.size()) {
+      if(cuttlefish::RepackBootImage(foreign_kernel, FLAGS_boot_image, new_boot_image_path,
+          config->assembly_dir())) {
+        SetCommandLineOptionWithMode("boot_image", new_boot_image_path.c_str(),
+                                     google::FlagSettingMode::SET_FLAGS_DEFAULT);
+      } else {
+        LOG(ERROR) << "Failed to regenerate the boot image with the new kernel";
+	exit(AssemblerExitCodes::kBootImgRepackError);
+      }
+    }
+    if(foreign_ramdisk.size()) {
+      if(cuttlefish::RepackVendorBootImage(foreign_ramdisk, FLAGS_vendor_boot_image,
+                            new_vendor_boot_image_path, config->assembly_dir())) {
+        SetCommandLineOptionWithMode("vendor_boot_image", new_vendor_boot_image_path.c_str(),
+                                     google::FlagSettingMode::SET_FLAGS_DEFAULT);
+      } else {
+        LOG(ERROR) << "Failed to regenerate the vendor boot image with the new ramdisk";
+	exit(AssemblerExitCodes::kBootImgRepackError);
+      }
+    }
+    if(foreign_kernel.size() && !foreign_ramdisk.size()) {
+      if(cuttlefish::RepackVendorBootImageWithEmptyRamdisk(FLAGS_vendor_boot_image,
+          new_vendor_boot_image_path, config->assembly_dir())) {
+        SetCommandLineOptionWithMode("vendor_boot_image", new_vendor_boot_image_path.c_str(),
+                                     google::FlagSettingMode::SET_FLAGS_DEFAULT);
+      } else {
+        LOG(ERROR) << "Failed to regenerate the vendor boot image without a ramdisk";
+	exit(AssemblerExitCodes::kBootImgRepackError);
+      }
+    }
+  } else if(!foreign_kernel.size() || foreign_ramdisk.size()) {
+    // This code path is taken when the virtual device kernel is launched
+    // directly by the hypervisor instead of the bootloader.
+    // This code path takes care of all the ramdisk processing that the
+    // bootloader normally does.
     const std::string& vendor_ramdisk_path =
       config->initramfs_path().size() ? config->initramfs_path()
                                       : config->vendor_ramdisk_image_path();
