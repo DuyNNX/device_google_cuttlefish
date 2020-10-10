@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dadc25ff_0ea23e7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-10-10T23:25:50Z",
+      "side": 1,
+      "message": "Hi Cody, could you review this change?\n\nIt is to separate vsock cid optionally. If nothing is given, vsock cid would be the same as before. If the CUTTLEFISH_VSOCK_CID env is given, it\u0027s taken instead, and used as if the old \"num.\" If --vsock_guest_cid is given, that value will override everything and be used as the old \"num.\" ",
+      "revId": "be269b8130bdc600683bbee92003066b7760b108",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
