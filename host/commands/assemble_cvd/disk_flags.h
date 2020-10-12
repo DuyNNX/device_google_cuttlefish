@@ -25,7 +25,7 @@
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/fetcher_config.h"
 
-bool ResolveInstanceFiles();
+bool ResolveInstanceFiles(bool is_qemu);
 std::unique_ptr<cuttlefish::BootImageUnpacker> CreateBootImageUnpacker();
 bool ShouldCreateAllCompositeDisks(const cuttlefish::CuttlefishConfig& config);
 void CreateDynamicDiskFiles(const cuttlefish::FetcherConfig& fetcher_config,
