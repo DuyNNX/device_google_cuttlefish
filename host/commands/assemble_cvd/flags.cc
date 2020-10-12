@@ -455,14 +455,12 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
   std::string foreign_ramdisk = FLAGS_initramfs_path.size () ? FLAGS_initramfs_path : discovered_ramdisk;
 
   // TODO(rammuthiah) Bootloader boot doesn't work in the following scenarions
-  // 1. QEMU - our config of uboot doesn't currently support QEMU firmware. We need to
-  //    add a new bootloader binary for QEMU.
-  // 2. Arm64 - a arm64 confir of uboot is in progress. This will be fixed when that is
-  //    ready.
-  // 3. If using a ramdisk or kernel besides the one in the boot.img - The boot.img
+  // 1. Arm64 - U-Boot for arm64 currently does not work with crosvm. This is a work
+  //    in progress and will be fixed when the changes are ready.
+  // 2. If using a ramdisk or kernel besides the one in the boot.img - The boot.img
   //    doesn't get repackaged in this scenario currently. Once it does, bootloader
   //    boot will suppprt runtime selected kernels and/or ramdisks.
-  if (FLAGS_vm_manager == QemuManager::name() || cuttlefish::HostArch() == "aarch64" ||
+  if ((FLAGS_vm_manager == CrosvmManager::name() && cuttlefish::HostArch() == "aarch64") ||
       foreign_ramdisk.size() || foreign_kernel.size()) {
     SetCommandLineOptionWithMode("use_bootloader", "false",
         google::FlagSettingMode::SET_FLAGS_DEFAULT);
@@ -757,8 +755,10 @@ void SetDefaultFlagsForCrosvm() {
 bool ParseCommandLineFlags(int* argc, char*** argv) {
   google::ParseCommandLineNonHelpFlags(argc, argv, true);
   bool invalid_manager = false;
+  bool is_qemu = false;
   if (FLAGS_vm_manager == QemuManager::name()) {
     SetDefaultFlagsForQemu();
+    is_qemu = true;
   } else if (FLAGS_vm_manager == CrosvmManager::name()) {
     SetDefaultFlagsForCrosvm();
   } else {
@@ -784,7 +784,7 @@ bool ParseCommandLineFlags(int* argc, char*** argv) {
   // Set the env variable to empty (in case the caller passed a value for it).
   unsetenv(cuttlefish::kCuttlefishConfigEnvVarName);
 
-  return ResolveInstanceFiles();
+  return ResolveInstanceFiles(is_qemu);
 }
 
 bool CleanPriorFiles(const std::string& path, const std::set<std::string>& preserving) {

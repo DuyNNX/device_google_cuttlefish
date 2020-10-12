@@ -78,7 +78,7 @@ DECLARE_string(initramfs_path);
 DECLARE_string(kernel_path);
 DECLARE_bool(resume);
 
-bool ResolveInstanceFiles() {
+bool ResolveInstanceFiles(bool is_qemu) {
   if (FLAGS_system_image_dir.empty()) {
     LOG(ERROR) << "--system_image_dir must be specified.";
     return false;
@@ -117,7 +117,13 @@ bool ResolveInstanceFiles() {
   SetCommandLineOptionWithMode("vbmeta_system_image",
                                default_vbmeta_system_image.c_str(),
                                google::FlagSettingMode::SET_FLAGS_DEFAULT);
-  std::string default_bootloader = FLAGS_system_image_dir + "/bootloader";
+
+  std::string default_bootloader = FLAGS_system_image_dir;
+  if (is_qemu) {
+    default_bootloader += "/bootloader.qemu";
+  } else {
+    default_bootloader += "/bootloader";
+  }
   SetCommandLineOptionWithMode("bootloader",
                                default_bootloader.c_str(),
                                google::FlagSettingMode::SET_FLAGS_DEFAULT);
