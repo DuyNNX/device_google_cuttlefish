@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f282045_ca981962",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-10-12T21:51:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b2cb9eba_1b6250f0",
+      "range": {
+        "startLine": 278,
+        "startChar": 13,
+        "endLine": 278,
+        "endChar": 82
+      },
+      "revId": "be269b8130bdc600683bbee92003066b7760b108",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ab19f6f_ab6cc186",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-10-12T20:33:33Z",
       "side": 1,
       "message": "Rather than create a std::vector\u003cstd::pair\u003cint, int\u003e\u003e, what do you think of modifying the code instead to be more like\n\n  for (int i \u003d 0; i \u003c FLAGS_num_instances; i++) {\n    int port_base \u003d cuttlefish::GetInstance() + i;\n    ... usages of `num` replaced with `port_base` ...\n    instance.set_vsock_guest_cid(vsock_guest_cid + i);\n    ... usages of `num` replaced with `port_base` ...\n    instance.set_tombstone_receiver_port(6600 + port_base - 1);\n    ... usages of `num` replaced with `port_base` ...\n  }",
+      "range": {
+        "startLine": 574,
+        "startChar": 2,
+        "endLine": 576,
+        "endChar": 45
+      },
+      "revId": "be269b8130bdc600683bbee92003066b7760b108",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09b6a223_6f475c3f",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-10-12T21:51:17Z",
+      "side": 1,
+      "message": "As the formula is the same, I think for now we could just use vsock_guest_cid + num. However, later on, I\u0027d separate the vsock_guest_cid loop. As vsock_guest_cid was intended to be manually managed by the users, giving N consecutive numbers from vsock_guest_cid would make sense regardless how \"num\" is determined.",
+      "parentUuid": "2ab19f6f_ab6cc186",
       "range": {
         "startLine": 574,
         "startChar": 2,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "163044b9_9d7dedba",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-10-12T21:51:17Z",
+      "side": 1,
+      "message": "Thank you! Fixed. The default is GetInstance() + 2. Or, it is overridden as given.",
+      "parentUuid": "c665afce_99b424f1",
+      "range": {
+        "startLine": 604,
+        "startChar": 37,
+        "endLine": 604,
+        "endChar": 52
+      },
+      "revId": "be269b8130bdc600683bbee92003066b7760b108",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88c828c9_f70f2e67",
@@ -100,6 +172,30 @@
       "writtenOn": "2020-10-12T20:33:33Z",
       "side": 1,
       "message": "New environment variables are kind of hard to discover for users, while launch_cvd flags are automatically visible when running `launch_cvd --help`. Can the calling code use something based on GetInstance to avoid increasing the set of environment variables?",
+      "range": {
+        "startLine": 880,
+        "startChar": 17,
+        "endLine": 880,
+        "endChar": 37
+      },
+      "revId": "be269b8130bdc600683bbee92003066b7760b108",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e173ed7_ee5a0d44",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-10-12T21:51:17Z",
+      "side": 1,
+      "message": "Thank you! I was initially thinking about env variable to make docker run easier. However, as we have the cmd line option, the docker container user could just add it via the script, etc. I guess it might not be a big deal.",
+      "parentUuid": "88c828c9_f70f2e67",
       "range": {
         "startLine": 880,
         "startChar": 17,
