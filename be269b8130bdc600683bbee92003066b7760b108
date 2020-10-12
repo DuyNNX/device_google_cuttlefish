@@ -161,6 +161,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f6565f80_1c3847cf",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-12T23:45:10Z",
+      "side": 1,
+      "message": "Writing it as `FLAGS_vsock_guest_cid + num` still conflicts with the other goal of making `--vsock_guest_cid` match the cid that is actually used with the VM.\n\nAs implemented here it has the following behavior:\n\n  --base_instance_num\u003d1 --vsock_guest_cid\u003d3 -\u003e cid\u003d4\n  --base_instance_num\u003d1 --vsock_guest_cid\u003d4 -\u003e cid\u003d5\n  --base_instance_num\u003d10 --vsock_guest_cid\u003d3 -\u003e cid\u003d13\n  --base_instance_num\u003d10 --vsock_guest_cid\u003d4 -\u003e cid\u003d14\n\nIt is a niche use case, but the motivation here is that a cid can only be used by a single VM, and if a developer is using other non-cuttlefish virtual machines with vsock then we should try to give precise / intuitive control over which cids cuttlefish uses.\n\nThis formula would solve that problem:\n\n  instance.set_vsock_guest_cid(FLAGS_vsock_guest_cid + num - cuttlefish::GetInstance());",
+      "parentUuid": "163044b9_9d7dedba",
+      "range": {
+        "startLine": 604,
+        "startChar": 37,
+        "endLine": 604,
+        "endChar": 52
+      },
+      "revId": "be269b8130bdc600683bbee92003066b7760b108",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "88c828c9_f70f2e67",
         "filename": "host/libs/config/cuttlefish_config.cpp",
         "patchSetId": 1
