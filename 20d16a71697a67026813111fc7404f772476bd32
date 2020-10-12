@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbd15fbb_42739c86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2020-10-12T22:32:17Z",
+      "side": 1,
+      "message": "TH: SyncTimeoutError: Sync operation timed out after 3600 second",
+      "revId": "20d16a71697a67026813111fc7404f772476bd32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
