@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9563ef6a_e685d536",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2020-10-12T04:36:16Z",
+      "side": 1,
+      "message": "Colin, could you check my earlier response? ",
+      "revId": "90864081843f6d8af4f088a8c8915a2792d062c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bba4f63_e83a35ff",
@@ -14,6 +31,30 @@
       "writtenOn": "2020-10-08T15:31:14Z",
       "side": 1,
       "message": "Can we make these filegroups and keep them in an auto-generated Android.bp under crosvm? The number and names of the files changes over time and this is currently handled in the crosvm makefile generator. That would restore parity with the .mk system used at the moment.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 1
+      },
+      "revId": "90864081843f6d8af4f088a8c8915a2792d062c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af422e44_37776f16",
+        "filename": "build/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2020-10-12T04:36:16Z",
+      "side": 1,
+      "message": "These are not file names, but module names. So we can\u0027t use filegroups. Moving this list to crosvm/seccomp is of course preferred but I don\u0027t know how.\n\nIdeally, I think we will remove the mk and the shell script for generating Android.bp files. We could define a custom Soong module type which abstracts the multiple policy files into a one logical entity. For example,\n\ncrosvm_seccomp_policy_files {\n  name: \"crosvm.seccomp\",\n  arch: {\n    x86_64: {\n      srcs: [\"x86_64/*.policy\"],\n    },\n    arm64: {...}\n  },\n}\n\nThe module type also knows where to install the policy files. So, relative_install_paths doesn\u0027t need to be manually set in the bp file.",
+      "parentUuid": "1bba4f63_e83a35ff",
       "range": {
         "startLine": 79,
         "startChar": 0,
