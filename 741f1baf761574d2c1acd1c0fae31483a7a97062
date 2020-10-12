@@ -83,6 +83,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a814a31d_63a9151d",
+        "filename": "build/cvd-host-package.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2020-10-12T21:32:01Z",
+      "side": 1,
+      "message": "Ack, seems solvable in the android package, but fine for now.",
+      "parentUuid": "5e6cde9e_21249808",
+      "revId": "741f1baf761574d2c1acd1c0fae31483a7a97062",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "206f9472_850c4c10",
@@ -161,6 +179,24 @@
       "side": 1,
       "message": "I considered that, but that won\u0027t work for indirect deps. To make things worse, an arch-specific dep might have a common dep. So we can\u0027t infer arch vs. common by looking at the dependency tag of the parent module.\n\nI wish PathForModuleInstall() returns a path that is relative to out/soong/host/\u003cos\u003e-\u003carch\u003e for host, and out/soong/target/product/\u003cdev\u003e/\u003cpart\u003e for target. Then we won\u0027t need these tests. We could just group the paths by their \u0027base\u0027 paths.",
       "parentUuid": "1dd4aaee_1d93c4f2",
+      "revId": "741f1baf761574d2c1acd1c0fae31483a7a97062",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b420151d_fc6062e7",
+        "filename": "build/cvd-host-package.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2020-10-12T21:32:01Z",
+      "side": 1,
+      "message": "Ack.  InstallPath is its own type, it should be possible to store whatever information you want on it and add a method to retrieve it.",
+      "parentUuid": "aa45d419_703655a9",
       "revId": "741f1baf761574d2c1acd1c0fae31483a7a97062",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
