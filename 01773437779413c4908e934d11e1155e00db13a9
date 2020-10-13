@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "969c6766_409c1175",
         "filename": "tests/hal/hal_implementation_test.cpp",
@@ -20,10 +21,34 @@
         "endChar": 49
       },
       "revId": "01773437779413c4908e934d11e1155e00db13a9",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb424cb4_d35c274e",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-10-13T07:26:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "969c6766_409c1175",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 49
+      },
+      "revId": "01773437779413c4908e934d11e1155e00db13a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "b1696e4a_9facee61",
         "filename": "tests/hal/hal_implementation_test.cpp",
@@ -37,8 +62,25 @@
       "side": 1,
       "message": "please add comment w/ follow-up bug",
       "revId": "01773437779413c4908e934d11e1155e00db13a9",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "102f5385_213279cf",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1306837
+      },
+      "writtenOn": "2020-10-13T07:26:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1696e4a_9facee61",
+      "revId": "01773437779413c4908e934d11e1155e00db13a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
