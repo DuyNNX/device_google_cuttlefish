@@ -52,12 +52,17 @@ function ConnectToDevice(device_id) {
     }
     if (message_data.event == 'VIRTUAL_DEVICE_SCREEN_CHANGED') {
       // TODO(b/165944524) Support all orientations.
-      if (metadata.rotation == 3) {
-        document.getElementById('device_view').classList.add('landscape');
-        document.getElementById('deviceScreen').classList.add('landscape');
+      let deviceView = document.getElementById('device_view');
+      let screenWidth = deviceScreen.style.width ? deviceScreen.style.width :
+            deviceScreen.offsetWidth;
+      let screenHeight = deviceScreen.style.height ? deviceScreen.style.height :
+            deviceScreen.offsetHeight;
+      if (metadata.rotation == 1) {
+        deviceScreen.style.transform = `rotateZ(-90deg) translateY(-${screenWidth}px)`;
+        deviceView.style.width = screenHeight;
       } else {
-        document.getElementById('device_view').classList.remove('landscape');
-        document.getElementById('deviceScreen').classList.remove('landscape');
+        deviceScreen.style.transform = '';
+        deviceView.style.width = '';
       }
 
       updateDeviceDisplayDetails({
