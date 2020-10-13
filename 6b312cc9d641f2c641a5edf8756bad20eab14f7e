@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc97d4dc_88325be1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-10-13T01:13:09Z",
+      "side": 1,
+      "message": "Thank you! It\u0027s fixed, and running presubmit test. ",
+      "revId": "6b312cc9d641f2c641a5edf8756bad20eab14f7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
