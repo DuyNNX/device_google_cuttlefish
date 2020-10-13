@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fc788a7_734fd436",
+        "filename": "shared/config/fstab.ext4",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1042276
+      },
+      "writtenOn": "2020-10-13T21:49:35Z",
+      "side": 0,
+      "message": "For ext4, I recall we didn\u0027t enable this automatically.  The original topic (see below) was abandoned due to some kernel still not having fs-verity enabled.  We can probably revive the patches now.\n\nhttps://android-review.googlesource.com/q/topic:%2522ext4-fsverity%2522",
+      "range": {
+        "startLine": 5,
+        "startChar": 117,
+        "endLine": 5,
+        "endChar": 125
+      },
+      "revId": "8d49c2000a9a2f9c43e2ddcfa1d9eef69ef78cbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
