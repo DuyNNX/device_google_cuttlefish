@@ -16,6 +16,29 @@
       "message": "Could anybody review this? It\u0027s cherry picking vsock_guest_cid. ",
       "revId": "dcaad2a8f25778da89dca17b6bdb690274e3f8c1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5108532_34afd4c1",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-10-13T22:36:54Z",
+      "side": 1,
+      "message": "Looks like there are some conflicts to resolve. You can do it from the gerritui with the \"Edit\" button.",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 7
+      },
+      "revId": "dcaad2a8f25778da89dca17b6bdb690274e3f8c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
