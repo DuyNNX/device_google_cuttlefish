@@ -40,6 +40,8 @@ function ConnectToDevice(device_id) {
   let mouseIsDown = false;
   let deviceConnection;
 
+  let rotation = 0;
+  let screenHasBeenResized = false;
   function onControlMessage(message) {
     let message_data = JSON.parse(message.data);
     console.log(message_data)
@@ -51,13 +53,38 @@ function ConnectToDevice(device_id) {
       init_adb(deviceConnection);
     }
     if (message_data.event == 'VIRTUAL_DEVICE_SCREEN_CHANGED') {
-      // TODO(b/165944524) Support all orientations.
-      if (metadata.rotation == 3) {
-        document.getElementById('device_view').classList.add('landscape');
-        document.getElementById('deviceScreen').classList.add('landscape');
+      let deviceView = document.getElementById('device_view');
+      if (metadata.rotation == rotation) {
+        // Screen resized.
+        screenHasBeenResized = true;
+        deviceScreen.style.width = rotation == 0 ? metadata.width : metadata.height;
+        deviceScreen.style.height = rotation == 0 ? metadata.height : metadata.width;
+        deviceView.style.width = metadata.width;
+        console.log('Screen size change detected. Updating screen size.' + deviceScreen.style.width
+            + 'x' + deviceScreen.style.height + ' ' + deviceView.style.width);
       } else {
-        document.getElementById('device_view').classList.remove('landscape');
-        document.getElementById('deviceScreen').classList.remove('landscape');
+        // Screen rotated.
+        rotation = metadata.rotation;
+        // If the screen has been manually resized before, then we lose
+        // auto-scaling of screen size based on window size.
+        let screenWidth = screenHasBeenResized ?
+            parseInt(deviceScreen.style.width, 10) :
+            deviceScreen.offsetWidth;
+        let screenHeight = screenHasBeenResized ?
+            parseInt(deviceScreen.style.height, 10) :
+            deviceScreen.offsetHeight;
+        console.log('Rotation. ' + rotation + ' ' + screenHasBeenResized + ' ' + screenWidth + 'x' + screenHeight);
+        if (rotation == 0) {
+          deviceScreen.style.transform = null;
+          deviceView.style.width = screenHasBeenResized ? screenWidth : null;
+        } else if (rotation == 1) {
+          deviceScreen.style.transform = `rotateZ(-90deg) translateY(-${screenWidth}px)`;
+          // TODO issue with deviceView width when w>h ? e.g. 800x400
+          deviceView.style.width = screenHeight;
+        } else {
+          // TODO(b/165944524) Support all orientations.
+          console.log('Unsupported rotation: ' + rotation);
+        }
       }
 
       updateDeviceDisplayDetails({
@@ -67,6 +94,12 @@ function ConnectToDevice(device_id) {
       });
     }
   }
+  function onRotateButton(e) {
+    if (e.type == 'mousedown') {
+      adbShell('/vendor/bin/cuttlefish_rotate ' + (rotation == 0 ? 'landscape' : 'portrait'))
+    }
+  }
+
 
   function createControlPanelButton(command, title, icon_name,
       listener=onControlPanelButton) {
@@ -85,11 +118,13 @@ function ConnectToDevice(device_id) {
     // and https://material.io/resources/icons
     button.classList.add('material-icons');
     button.innerHTML = icon_name;
+    return button;
   }
   createControlPanelButton('power', 'Power', 'power_settings_new');
   createControlPanelButton('home', 'Home', 'home');
   createControlPanelButton('menu', 'Menu', 'menu');
-  createControlPanelButton('rotate', 'Rotate', 'screen_rotation', onRotateButton);
+  let rotateButton =
+      createControlPanelButton('rotate', 'Rotate', 'screen_rotation', onRotateButton);
   createControlPanelButton('volumemute', 'Volume Mute', 'volume_mute');
   createControlPanelButton('volumedown', 'Volume Down', 'volume_down');
   createControlPanelButton('volumeup', 'Volume Up', 'volume_up');
@@ -160,18 +195,6 @@ function ConnectToDevice(device_id) {
       command: e.target.dataset.command,
       state: e.type == 'mousedown' ? "down" : "up",
     }));
-  }
-
-  let orientation = 'portrait';
-  function onRotateButton(e) {
-    if (e.type == 'mousedown') {
-      if (orientation == 'portrait') {
-        orientation = 'landscape';
-      } else {
-        orientation = 'portrait';
-      }
-      adbShell('/vendor/bin/cuttlefish_rotate ' + orientation)
-    }
   }
 
   function startMouseTracking() {
@@ -255,30 +278,27 @@ function ConnectToDevice(device_id) {
     // the user is clicking blind anyways.
     const videoWidth = deviceScreen.videoWidth? deviceScreen.videoWidth: 1;
     const videoHeight = deviceScreen.videoHeight? deviceScreen.videoHeight: 1;
-    const elementWidth = deviceScreen.offsetWidth? deviceScreen.offsetWidth: 1;
-    const elementHeight = deviceScreen.offsetHeight? deviceScreen.offsetHeight: 1;
+    let elementWidth, elementHeight;
+    if (screenHasBeenResized) {
+      elementWidth = parseInt(deviceScreen.style.width, 10);
+      elementHeight = parseInt(deviceScreen.style.height, 10);
+    } else {
+      elementWidth = deviceScreen.offsetWidth? deviceScreen.offsetWidth: 1;
+      elementHeight = deviceScreen.offsetHeight? deviceScreen.offsetHeight: 1;
+    }
 
     // vh*ew > eh*vw? then scale h instead of w
     const scaleHeight = videoHeight * elementWidth > videoWidth * elementHeight;
-    var elementScaling = 0, videoScaling = 0;
+    // TODO some comments to explain any of this
     if (scaleHeight) {
-      elementScaling = elementHeight;
-      videoScaling = videoHeight;
+      let scaling = videoWidth / elementWidth;
+      x = x * scaling;
+      y = y * scaling + (videoHeight - elementHeight * scaling) / 2;
     } else {
-      elementScaling = elementWidth;
-      videoScaling = videoWidth;
+      let scaling = videoHeight / elementHeight;
+      x = x * scaling + (videoWidth - elementWidth * scaling) / 2;
+      y = y * scaling;
     }
-
-    // Substract the offset produced by the difference in aspect ratio if any.
-    if (scaleHeight) {
-      x -= (elementWidth - elementScaling * videoWidth / videoScaling) / 2;
-    } else {
-      y -= (elementHeight - elementScaling * videoHeight / videoScaling) / 2;
-    }
-
-    // Convert to coordinates relative to the video
-    x = videoScaling * x / elementScaling;
-    y = videoScaling * y / elementScaling;
 
     deviceConnection.sendMousePosition(
         {x: Math.trunc(x), y: Math.trunc(y), down, display_label});
