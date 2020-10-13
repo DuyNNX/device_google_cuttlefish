@@ -199,6 +199,24 @@
       "parentUuid": "aa45d419_703655a9",
       "revId": "741f1baf761574d2c1acd1c0fae31483a7a97062",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "040f4522_a54c6973",
+        "filename": "build/cvd-host-package.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2020-10-13T05:45:07Z",
+      "side": 1,
+      "message": "Yes, that\u0027s what I am planning to.",
+      "parentUuid": "b420151d_fc6062e7",
+      "revId": "741f1baf761574d2c1acd1c0fae31483a7a97062",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
