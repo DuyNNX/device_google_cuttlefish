@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0692b453_392974c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-10-13T01:12:37Z",
+      "side": 1,
+      "message": "Thank you! It\u0027s fixed as well as the help message. ",
+      "revId": "8b0e586779d5eca48075b69aa7ba662b25218e7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
