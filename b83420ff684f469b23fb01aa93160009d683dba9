@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "459ac5e8_e339fbb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-10-13T21:29:08Z",
+      "side": 1,
+      "message": "Question for you Cody. I\u0027m running into a scenario where the composite disk doesn\u0027t update from using the repacked boot images to using the default boot images. Do you have any insight to why that is?\n\nScenario as follows\n1. clean build \u0026 launch_cvd - boots with default kernel\n2. launch_cvd w/ new kernel + ramdisk (-kernel_path, -initramfs_path) - boots with input kernel\n3. launch_cvd - boots with input kernel from step #2 and not the default - sadness",
+      "revId": "b83420ff684f469b23fb01aa93160009d683dba9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
