@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35fa1d01_e72347fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-10-13T02:17:53Z",
+      "side": 1,
+      "message": "I guess there\u0027s a typo in adb_connector. MakeDisconnectMessage is actually making \"connect,\" not \"disconnect.\" Could you review this change? ",
+      "revId": "56b949bfcc3f133a4cf341f79d3b443215605801",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
