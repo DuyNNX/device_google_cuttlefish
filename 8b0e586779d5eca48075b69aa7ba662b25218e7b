@@ -16,6 +16,24 @@
       "message": "Thank you! It\u0027s fixed as well as the help message. ",
       "revId": "8b0e586779d5eca48075b69aa7ba662b25218e7b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b70480a_83e591bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-13T01:13:52Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "0692b453_392974c4",
+      "revId": "8b0e586779d5eca48075b69aa7ba662b25218e7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
