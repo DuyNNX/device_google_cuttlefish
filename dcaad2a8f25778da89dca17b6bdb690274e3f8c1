@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4e570d5_f4db5b30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-10-13T22:46:14Z",
+      "side": 1,
+      "message": "Resolved the conflict",
+      "revId": "dcaad2a8f25778da89dca17b6bdb690274e3f8c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5108532_34afd4c1",
