@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8793e7b8_99034d4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2020-10-14T02:30:37Z",
+      "side": 1,
+      "message": "The presubmit failure is an unrelated KI. b/169792793",
+      "revId": "1a3c7ba564ac886ef4573472af842f3a35152366",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
