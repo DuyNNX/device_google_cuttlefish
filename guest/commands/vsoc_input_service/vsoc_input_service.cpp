@@ -61,14 +61,18 @@ bool VSoCInputService::SetUpDevices() {
     return false;
   }
 
-  auto config = cuttlefish::DeviceConfig::Get();
-  if (!config) {
+  auto config_helper = cuttlefish::DeviceConfigHelper::Get();
+  if (!config_helper) {
     LOG(ERROR) << "Failed to open device config";
     return false;
   }
 
+  const auto& display_config =
+    config_helper->GetDeviceConfig().display_config(0);
+
   virtual_touchscreen_.reset(
-      new VirtualTouchScreen(config->screen_x_res(), config->screen_y_res()));
+      new VirtualTouchScreen(display_config.width(),
+                             display_config.height()));
   if (!virtual_touchscreen_->SetUp()) {
     return false;
   }
