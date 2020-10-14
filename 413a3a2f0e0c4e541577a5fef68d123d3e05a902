@@ -46,6 +46,30 @@
       },
       "revId": "413a3a2f0e0c4e541577a5fef68d123d3e05a902",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0308c413_81bf709f",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-10-14T21:26:55Z",
+      "side": 1,
+      "message": "Adding it in https://android-review.googlesource.com/c/device/google/cuttlefish/+/1461483.",
+      "parentUuid": "a59b12a1_fc49616b",
+      "range": {
+        "startLine": 91,
+        "startChar": 25,
+        "endLine": 92,
+        "endChar": 75
+      },
+      "revId": "413a3a2f0e0c4e541577a5fef68d123d3e05a902",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
