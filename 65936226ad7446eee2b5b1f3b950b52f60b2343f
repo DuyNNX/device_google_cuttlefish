@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "066ddaa9_f3833f0c",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-10-14T23:59:29Z",
+      "side": 1,
+      "message": "The existing code was not setting the mouse location correctly after a screen resize. I made this new version from data collection, trial \u0026 error, and lots of crossing-out and simplification (not some pre-known formula). It seems to handle all use cases I\u0027ve thrown at it regarding resizing, rotation, resizing while rotated, rotating while resized, etc.",
+      "range": {
+        "startLine": 289,
+        "startChar": 0,
+        "endLine": 289,
+        "endChar": 0
+      },
+      "revId": "65936226ad7446eee2b5b1f3b950b52f60b2343f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
