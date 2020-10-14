@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be8cd82a_dee1063b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2020-10-14T22:19:10Z",
+      "side": 1,
+      "message": "Please check the updated commit message.  This actually only affects `launch_cvd -data_policy always_create`.",
+      "revId": "6ca2378b21d8ca82ebcf890f9d24ab2d22f76b5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
