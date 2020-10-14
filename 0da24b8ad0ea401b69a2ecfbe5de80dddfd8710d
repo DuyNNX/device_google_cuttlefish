@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4fc3720_f911248f",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1131915
+      },
+      "writtenOn": "2020-10-14T20:12:13Z",
+      "side": 1,
+      "message": "Is it worth doing the file comparison? The delete/rename should be pretty quick",
+      "revId": "0da24b8ad0ea401b69a2ecfbe5de80dddfd8710d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b9d5b9a_574a2a46",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1131915
+      },
+      "writtenOn": "2020-10-14T20:12:13Z",
+      "side": 1,
+      "message": "suggest new rather than foreign here, to be consistent with new_*_boot_image_path",
+      "range": {
+        "startLine": 21,
+        "startChar": 33,
+        "endLine": 21,
+        "endChar": 52
+      },
+      "revId": "0da24b8ad0ea401b69a2ecfbe5de80dddfd8710d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
