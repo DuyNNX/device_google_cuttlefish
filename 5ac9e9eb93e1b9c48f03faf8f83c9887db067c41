@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05bf01c3_65737869",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-10-15T03:22:49Z",
+      "side": 1,
+      "message": "\u003e Please remove the trailing whitespace.\n\nPlease fix.",
+      "parentUuid": "f5d127f2_c2d52d36",
+      "range": {
+        "startLine": 274,
+        "startChar": 76,
+        "endLine": 274,
+        "endChar": 77
+      },
+      "revId": "5ac9e9eb93e1b9c48f03faf8f83c9887db067c41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

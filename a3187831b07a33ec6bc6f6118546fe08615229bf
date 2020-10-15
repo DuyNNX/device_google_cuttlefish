@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dac14630_2b15f140",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-10-15T03:22:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1563b2c3_9c1f950d",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 30
+      },
+      "revId": "a3187831b07a33ec6bc6f6118546fe08615229bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b8d6975_781fd19e",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-10-15T00:06:07Z",
       "side": 1,
       "message": "nit: Please use `const std::string\u0026` for the arguments.",
+      "range": {
+        "startLine": 33,
+        "startChar": 25,
+        "endLine": 33,
+        "endChar": 67
+      },
+      "revId": "a3187831b07a33ec6bc6f6118546fe08615229bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea12cac9_2e0ca1d2",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-10-15T03:22:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b8d6975_781fd19e",
       "range": {
         "startLine": 33,
         "startChar": 25,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e70404a_58a575a4",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-10-15T03:22:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d2ac5ac_859935b6",
+      "range": {
+        "startLine": 52,
+        "startChar": 31,
+        "endLine": 52,
+        "endChar": 42
+      },
+      "revId": "a3187831b07a33ec6bc6f6118546fe08615229bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3556294a_eb5401eb",
@@ -100,6 +172,30 @@
       "writtenOn": "2020-10-15T00:06:07Z",
       "side": 1,
       "message": "nit: The style guide mandates a space between the `if` and the opening parenthesis.\n\nSee https://google.github.io/styleguide/cppguide.html#Conditionals",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 5
+      },
+      "revId": "a3187831b07a33ec6bc6f6118546fe08615229bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "366ea2ee_37c9ae76",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-10-15T03:22:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3556294a_eb5401eb",
       "range": {
         "startLine": 53,
         "startChar": 4,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47a88d50_0dad9a79",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-10-15T03:22:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d80ffd17_791ba6ba",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 18
+      },
+      "revId": "a3187831b07a33ec6bc6f6118546fe08615229bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffaf3cbc_d026b48a",
@@ -146,6 +266,30 @@
       "writtenOn": "2020-10-15T00:06:07Z",
       "side": 1,
       "message": "nit: Please add \"// namespace\" to signal the \"namespace {\" block is ending. These are harder to keep track of otherwise as they are not indented.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 1
+      },
+      "revId": "a3187831b07a33ec6bc6f6118546fe08615229bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61548369_e4e175d7",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-10-15T03:22:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffaf3cbc_d026b48a",
       "range": {
         "startLine": 67,
         "startChar": 0,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbb1ad92_18c7041e",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-10-15T03:22:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10b84e61_881b8bd0",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 1
+      },
+      "revId": "a3187831b07a33ec6bc6f6118546fe08615229bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1653ded_29b53d91",
@@ -202,6 +370,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "940c5f4c_4f329f4c",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-10-15T03:22:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1653ded_29b53d91",
+      "range": {
+        "startLine": 21,
+        "startChar": 21,
+        "endLine": 21,
+        "endChar": 32
+      },
+      "revId": "a3187831b07a33ec6bc6f6118546fe08615229bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7093f26c_074584bc",
@@ -215,6 +407,30 @@
       "writtenOn": "2020-10-15T00:06:07Z",
       "side": 1,
       "message": "nit: The style guide says to use spaces, but there are mixed tabs and spaces here.\n\nhttps://google.github.io/styleguide/cppguide.html#Spaces_vs._Tabs",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 1
+      },
+      "revId": "a3187831b07a33ec6bc6f6118546fe08615229bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da5cf4df_9da16a0f",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-10-15T03:22:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7093f26c_074584bc",
       "range": {
         "startLine": 24,
         "startChar": 0,
@@ -271,6 +487,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8013a369_420d83f2",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-10-15T03:22:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a7a31f6_f437d0a2",
+      "range": {
+        "startLine": 274,
+        "startChar": 4,
+        "endLine": 274,
+        "endChar": 7
+      },
+      "revId": "a3187831b07a33ec6bc6f6118546fe08615229bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "631f457b_b13c26b5",
@@ -284,6 +524,30 @@
       "writtenOn": "2020-10-15T00:06:07Z",
       "side": 1,
       "message": "nit: tabs",
+      "range": {
+        "startLine": 413,
+        "startChar": 0,
+        "endLine": 413,
+        "endChar": 1
+      },
+      "revId": "a3187831b07a33ec6bc6f6118546fe08615229bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "416e4faf_39a44f8d",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-10-15T03:22:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "631f457b_b13c26b5",
       "range": {
         "startLine": 413,
         "startChar": 0,
