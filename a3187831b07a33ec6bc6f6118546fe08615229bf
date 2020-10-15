@@ -1,0 +1,297 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5a6e96c_a2514869",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-15T00:06:07Z",
+      "side": 1,
+      "message": "Mostly nitpicks.",
+      "revId": "a3187831b07a33ec6bc6f6118546fe08615229bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1563b2c3_9c1f950d",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-15T00:06:07Z",
+      "side": 1,
+      "message": "nit: Can this be a const char[] rather than a preprocessor declaration?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 30
+      },
+      "revId": "a3187831b07a33ec6bc6f6118546fe08615229bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b8d6975_781fd19e",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-15T00:06:07Z",
+      "side": 1,
+      "message": "nit: Please use `const std::string\u0026` for the arguments.",
+      "range": {
+        "startLine": 33,
+        "startChar": 25,
+        "endLine": 33,
+        "endChar": 67
+      },
+      "revId": "a3187831b07a33ec6bc6f6118546fe08615229bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d2ac5ac_859935b6",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-15T00:06:07Z",
+      "side": 1,
+      "message": "nit: Please use `const std::string\u0026` for the arguments.",
+      "range": {
+        "startLine": 52,
+        "startChar": 31,
+        "endLine": 52,
+        "endChar": 42
+      },
+      "revId": "a3187831b07a33ec6bc6f6118546fe08615229bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3556294a_eb5401eb",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-15T00:06:07Z",
+      "side": 1,
+      "message": "nit: The style guide mandates a space between the `if` and the opening parenthesis.\n\nSee https://google.github.io/styleguide/cppguide.html#Conditionals",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 5
+      },
+      "revId": "a3187831b07a33ec6bc6f6118546fe08615229bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d80ffd17_791ba6ba",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-15T00:06:07Z",
+      "side": 1,
+      "message": "nit: Since this code is inside a \"namespace cuttlefish\" block, it doesn\u0027t need the \"cuttlefish::\" prefix.",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 18
+      },
+      "revId": "a3187831b07a33ec6bc6f6118546fe08615229bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffaf3cbc_d026b48a",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-15T00:06:07Z",
+      "side": 1,
+      "message": "nit: Please add \"// namespace\" to signal the \"namespace {\" block is ending. These are harder to keep track of otherwise as they are not indented.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 1
+      },
+      "revId": "a3187831b07a33ec6bc6f6118546fe08615229bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10b84e61_881b8bd0",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-15T00:06:07Z",
+      "side": 1,
+      "message": "nit: tabs, here and below",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 1
+      },
+      "revId": "a3187831b07a33ec6bc6f6118546fe08615229bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1653ded_29b53d91",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-15T00:06:07Z",
+      "side": 1,
+      "message": "nit: Please use `const std::string\u0026` when the implementation doesn\u0027t modify the arguments, here and below.",
+      "range": {
+        "startLine": 21,
+        "startChar": 21,
+        "endLine": 21,
+        "endChar": 32
+      },
+      "revId": "a3187831b07a33ec6bc6f6118546fe08615229bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7093f26c_074584bc",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-15T00:06:07Z",
+      "side": 1,
+      "message": "nit: The style guide says to use spaces, but there are mixed tabs and spaces here.\n\nhttps://google.github.io/styleguide/cppguide.html#Spaces_vs._Tabs",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 1
+      },
+      "revId": "a3187831b07a33ec6bc6f6118546fe08615229bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6b347d0_af9a3a9d",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-15T00:06:07Z",
+      "side": 1,
+      "message": "Question: This looks like it mostly duplicates the information in the composite.img file; is this to have a secondary file that works for both crosvm and QEMU? If that\u0027s the motivation, please clarify it in a comment here.",
+      "range": {
+        "startLine": 267,
+        "startChar": 2,
+        "endLine": 269,
+        "endChar": 3
+      },
+      "revId": "a3187831b07a33ec6bc6f6118546fe08615229bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a7a31f6_f437d0a2",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-15T00:06:07Z",
+      "side": 1,
+      "message": "nit: \"if (\"\n\nhttps://google.github.io/styleguide/cppguide.html#Conditionals",
+      "range": {
+        "startLine": 274,
+        "startChar": 4,
+        "endLine": 274,
+        "endChar": 7
+      },
+      "revId": "a3187831b07a33ec6bc6f6118546fe08615229bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "631f457b_b13c26b5",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-15T00:06:07Z",
+      "side": 1,
+      "message": "nit: tabs",
+      "range": {
+        "startLine": 413,
+        "startChar": 0,
+        "endLine": 413,
+        "endChar": 1
+      },
+      "revId": "a3187831b07a33ec6bc6f6118546fe08615229bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
