@@ -45,6 +45,29 @@
       },
       "revId": "65936226ad7446eee2b5b1f3b950b52f60b2343f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a20176f1_23389e41",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-10-15T19:22:33Z",
+      "side": 1,
+      "message": "these look inverted to me:\nscaleHeight \u003d\u003d true means the scaling is done using the heights of the video and element (instead of width) to calculate the scaling ratio, which means there will a column at each side of the video element where there is no actual content being displayed, so in that case you need to subtract the width of the column at the left from the coordinates relative to the element to obtain coordinates relative to the actual video content. In short, when scaleHeight is true, you need to modify the x, not the y.\nTo test this you need to launch cuttlefish with a crazy resolution like 2000x500 or 500x2000 and click around before resizing the screen. This will work just fine after resizing because the offset becomes zero when the element size matches the video size.\n\nI also don\u0027t see anything taking into account the screen rotation, but I\u0027d expect that the element\u0027s X axis becomes the screen\u0027s Y axis when the screen is rotated (an odd multiple of) 90 degrees. Is that taken into account elsewhere? or not needed for some reason?",
+      "range": {
+        "startLine": 300,
+        "startChar": 5,
+        "endLine": 302,
+        "endChar": 53
+      },
+      "revId": "65936226ad7446eee2b5b1f3b950b52f60b2343f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
