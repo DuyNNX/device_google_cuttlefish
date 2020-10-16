@@ -68,6 +68,30 @@
       },
       "revId": "65936226ad7446eee2b5b1f3b950b52f60b2343f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d64b6ff3_71d0bc51",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-10-16T00:44:10Z",
+      "side": 1,
+      "message": "Right. I tried to add some more comments here to better describe what\u0027s happening.\nThe root of the difference is that I\u0027m now using \u0027object-fit: cover\u0027 for the video screen to perform the scaling. This always fills the content while maintaining aspect ratio, with bars of excess content either top/bottom or left/right. I\u0027ve updated to using \u0027scaleWidth\u0027 to be more accurate to what\u0027s being done.\n\nAlso, rotation is automatically handled because I use CSS transforms, which also transform the click location. I\u0027ll add a comment for this in the next patchset...\n\nI\u0027ve tried launching with those crazy resolutions, rotating, manually setting resolution, and rotating again. Clicking is all accurate. The only issue I\u0027m finding now (which I believe was present ever since I added rotation) is rotating a wide aspect ratio (e.g. 2000x1000) before updating window size. The auto-scaling is messing with the transform positioning. I\u0027ll see if I can resolve that...",
+      "parentUuid": "a20176f1_23389e41",
+      "range": {
+        "startLine": 300,
+        "startChar": 5,
+        "endLine": 302,
+        "endChar": 53
+      },
+      "revId": "65936226ad7446eee2b5b1f3b950b52f60b2343f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
