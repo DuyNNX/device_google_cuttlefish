@@ -16,6 +16,29 @@
       "message": "Sorry, had to update for a merge conflict",
       "revId": "03fd18bf834df097eba24e88099a167ce166768f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae05b7ff_9d1a3ad5",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-10-16T20:41:00Z",
+      "side": 1,
+      "message": "This is a new bit of code. Should it be here if this is purely to remove the cuttlefish namespace?",
+      "range": {
+        "startLine": 92,
+        "startChar": 12,
+        "endLine": 92,
+        "endChar": 42
+      },
+      "revId": "03fd18bf834df097eba24e88099a167ce166768f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
