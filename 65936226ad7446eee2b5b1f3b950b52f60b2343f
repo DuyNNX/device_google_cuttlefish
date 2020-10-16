@@ -92,6 +92,30 @@
       },
       "revId": "65936226ad7446eee2b5b1f3b950b52f60b2343f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9521363f_7137306c",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-10-16T20:00:21Z",
+      "side": 1,
+      "message": "Done.\n\nI\u0027ve scrapped using half-CSS and half-JS for autoscaling, and just went all JS. Trying to use CSS was too flaky esp. regarding the transform, since transform just changes how things \"look\" but now how other elements on the screen calculate their position.\n\nThis has worked for every test I\u0027ve tried; boot with default size, boot with 1000x2000, boot with 2000x1000. Resize window, rotate, resize window, rotate. Resize device screen with `wm` commands, resize window, rotate, resize window, rotate.",
+      "parentUuid": "d64b6ff3_71d0bc51",
+      "range": {
+        "startLine": 300,
+        "startChar": 5,
+        "endLine": 302,
+        "endChar": 53
+      },
+      "revId": "65936226ad7446eee2b5b1f3b950b52f60b2343f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
