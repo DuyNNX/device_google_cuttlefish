@@ -39,6 +39,30 @@
       },
       "revId": "03fd18bf834df097eba24e88099a167ce166768f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9592d4eb_7ddc5e36",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-16T20:58:52Z",
+      "side": 1,
+      "message": "New code was added in aosp/1458806 and aosp/1461483, some of which caused merge conflicts with this CL, so this CL had to be updated. That\u0027s why the code looks new here.",
+      "parentUuid": "ae05b7ff_9d1a3ad5",
+      "range": {
+        "startLine": 92,
+        "startChar": 12,
+        "endLine": 92,
+        "endChar": 42
+      },
+      "revId": "03fd18bf834df097eba24e88099a167ce166768f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
