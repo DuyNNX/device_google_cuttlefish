@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abacdf6e_2f92ebc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345967
+      },
+      "writtenOn": "2020-10-19T21:59:20Z",
+      "side": 1,
+      "message": "There\u0027s a merge conflict in git_master. Does this also need to be submitted there as well, using DO NOT MERGE for this change?",
+      "revId": "e33a1a5d033a893c3cb8491bd2bcc9f72199f5ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
