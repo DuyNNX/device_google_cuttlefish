@@ -16,6 +16,23 @@
       "message": "+1 for the DAP changes.",
       "revId": "1986e8ac1c743496b24d36987d31b363cb6a98e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55b21d82_b203e4d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-10-19T20:40:52Z",
+      "side": 1,
+      "message": "Reducing my +2 to +1 so Cody gets a chance to review this. Thinking about possible issues with build mixing with fetch_cvd.",
+      "revId": "1986e8ac1c743496b24d36987d31b363cb6a98e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
