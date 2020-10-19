@@ -16,6 +16,24 @@
       "message": "Seems like a good idea to me, but maybe we try a 5/1 split for now; the things driving this massive super image size are java coverage / NATIVE_COVERAGE, Auto (they don\u0027t utilize product properly) and ASAN builds; our vendor images are around 256MB on the regular build, so I think 1GB would be plenty.",
       "revId": "215ea5c2a75f75df42e25c764042db44fb019ddc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b371ebcd_afa88ac1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-10-19T20:33:57Z",
+      "side": 1,
+      "message": "Done. In practice, I find the internal cf target currently have 3.5G system images and 0.5G vendor images.",
+      "parentUuid": "dede21a4_018c20c0",
+      "revId": "215ea5c2a75f75df42e25c764042db44fb019ddc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
