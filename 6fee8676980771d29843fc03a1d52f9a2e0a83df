@@ -22,6 +22,30 @@
       },
       "revId": "6fee8676980771d29843fc03a1d52f9a2e0a83df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8871c6f5_0efc2090",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-10-20T19:18:26Z",
+      "side": 1,
+      "message": "Not as-is because I resize the element. You can see the results in the video I sent in chat.\n\nAt least early-on in this change, `object-fit:cover`+resize element was the option I found that kept aspect ratio and didn\u0027t have any extra or missing pixels. I haven\u0027t tried reverting it since to see what using the default (fill) or another value (e.g. contain). would do.",
+      "parentUuid": "c46ff450_8284e034",
+      "range": {
+        "startLine": 321,
+        "startChar": 22,
+        "endLine": 321,
+        "endChar": 43
+      },
+      "revId": "6fee8676980771d29843fc03a1d52f9a2e0a83df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
