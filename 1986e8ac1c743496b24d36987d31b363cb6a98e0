@@ -50,6 +50,23 @@
       "message": "Removing +1; see my comment in the other CL in the topic.",
       "revId": "1986e8ac1c743496b24d36987d31b363cb6a98e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "289189d0_03dafa00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-20T20:24:26Z",
+      "side": 1,
+      "message": "This change causes some updates to META/misc_info.txt :\n\ndiff from current latest aosp-master misc_info.txt to the one in this presubmit:\n\n\u003c dynamic_partition_list\u003dodm product system system_ext vendor vendor_dlkm odm_dlkm\n\u003c super_partition_groups\u003dgoogle_dynamic_partitions\n\u003c super_google_dynamic_partitions_group_size\u003d6442450944\n\u003c super_google_dynamic_partitions_partition_list\u003dodm product system system_ext vendor vendor_dlkm odm_dlkm\n---\n\u003e dynamic_partition_list\u003dproduct system system_ext odm vendor vendor_dlkm odm_dlkm\n\u003e super_partition_groups\u003dgoogle_system_dynamic_partitions google_vendor_dynamic_partitions\n\u003e super_google_system_dynamic_partitions_group_size\u003d5368709120\n\u003e super_google_system_dynamic_partitions_partition_list\u003dproduct system system_ext\n\u003e super_google_vendor_dynamic_partitions_group_size\u003d1073741824\n\u003e super_google_vendor_dynamic_partitions_partition_list\u003dodm vendor vendor_dlkm odm_dlkm\n\nThe super image rebuilder depends on both \"dynamic_partition_list\" and \"super_google_dynamic_partitions_partition_list\". However, \"super_google_dynamic_partitions_partition_list\" is now split into system and vendor parts.\n\nIf I remember correctly, this is to work better with GSI images which may contribute a different set of logical partitions than the base image expects, i.e. just \"system\" rather than \"system system_ext product\". Should the super image combiner now grab the \"super_google_vendor_dynamic_partitions_partition_list\" from the base/vendor build and the \"super_google_system_dynamic_partitions_partition_list\" from the system build side?",
+      "revId": "1986e8ac1c743496b24d36987d31b363cb6a98e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
