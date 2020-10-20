@@ -22,6 +22,144 @@
       },
       "revId": "ec1caf3cb78d3943f5903ae3da92173e596d151f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "330254c2_a48db665",
+        "filename": "common/libs/device_config/device_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-20T21:33:49Z",
+      "side": 1,
+      "message": "Can we use proto3?",
+      "range": {
+        "startLine": 17,
+        "startChar": 10,
+        "endLine": 17,
+        "endChar": 16
+      },
+      "revId": "ec1caf3cb78d3943f5903ae3da92173e596d151f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c543e6be_652c37cf",
+        "filename": "common/libs/fs/shared_fd_stream.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-20T21:33:49Z",
+      "side": 1,
+      "message": "WriteAll can also return 0 if the other side of the FD has closed, maybe return EOF when the return value isn\u0027t 1?",
+      "range": {
+        "startLine": 80,
+        "startChar": 10,
+        "endLine": 80,
+        "endChar": 18
+      },
+      "revId": "ec1caf3cb78d3943f5903ae3da92173e596d151f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b47d41e0_5d62715a",
+        "filename": "common/libs/fs/shared_fd_stream.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-20T21:33:49Z",
+      "side": 1,
+      "message": "Thanks, this is really useful to have!",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 23
+      },
+      "revId": "ec1caf3cb78d3943f5903ae3da92173e596d151f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e92697d1_66c485d9",
+        "filename": "common/libs/fs/shared_fd_stream.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-20T21:33:49Z",
+      "side": 1,
+      "message": "Based on https://en.cppreference.com/w/cpp/io/basic_streambuf/pbackfail which says\n\n  The default base class version of this function does nothing and returns Traits::eof() in all situations. This function is overridden by the derived classes: basic_stringbuf::pbackfail, basic_filebuf::pbackfail, strstreambuf::pbackfail, and is expected to be overridden by user-defined and third-party library stream classes.\n\nIs it possible to implement this here, at least to handle the \"putback a different character from the one retrieved earlier\" case? It may be possible to handle the \"back up the get area by one character\" case as well by attempting to use lseek and returning EOF when lseek is unavailable / returns an error.",
+      "range": {
+        "startLine": 32,
+        "startChar": 38,
+        "endLine": 32,
+        "endChar": 47
+      },
+      "revId": "ec1caf3cb78d3943f5903ae3da92173e596d151f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c45e6b8_893ae84d",
+        "filename": "guest/commands/vsoc_input_service/vsoc_input_service.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-20T21:33:49Z",
+      "side": 1,
+      "message": "Please check the size first, https://developers.google.com/protocol-buffers/docs/reference/cpp-generated#repeatedmessage says\n\n  const Bar\u0026 foo(int index) const: Returns the element at the given zero-based index. Calling this method with index outside of [0, foo_size()) yields undefined behavior.\n\nThough [0, 0) doesn\u0027t seem like a well-defined range in the documentation...",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 55
+      },
+      "revId": "ec1caf3cb78d3943f5903ae3da92173e596d151f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4db3ceab_4f249cf7",
+        "filename": "guest/hals/hwcomposer/vsocket_screen_view.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-20T21:33:49Z",
+      "side": 1,
+      "message": "Please check the size first, https://developers.google.com/protocol-buffers/docs/reference/cpp-generated#repeatedmessage says\n\n  const Bar\u0026 foo(int index) const: Returns the element at the given zero-based index. Calling this method with index outside of [0, foo_size()) yields undefined behavior.\n\nThough [0, 0) doesn\u0027t seem like a well-defined range in the documentation...",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 62
+      },
+      "revId": "ec1caf3cb78d3943f5903ae3da92173e596d151f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
