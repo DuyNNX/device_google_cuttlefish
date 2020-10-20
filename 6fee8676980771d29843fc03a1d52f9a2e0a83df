@@ -70,6 +70,30 @@
       },
       "revId": "6fee8676980771d29843fc03a1d52f9a2e0a83df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee351f50_27a55572",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-10-20T22:43:38Z",
+      "side": 1,
+      "message": "It\u0027s a bit confusing, I added a lengthy comment to hopefully clarify a bit.\n\ntl;dr:\n- Screen not resized? Scaling needed because element size is some scaled version of video size.\n- Screen resize? Scaling needed because WindowManager does not update the max size on `wm size` commands, so even though element size \u003d\u003d perceived device size, the device is still expecting touch events to be scaled to the original video size.\n\nFor both these scaling scenarios it does matter whether width or height is scaled.\n\nI also added the rotation comment as I said I would (but forgot to earlier!)",
+      "parentUuid": "d9e4e91d_f9708bf8",
+      "range": {
+        "startLine": 321,
+        "startChar": 22,
+        "endLine": 321,
+        "endChar": 43
+      },
+      "revId": "6fee8676980771d29843fc03a1d52f9a2e0a83df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
