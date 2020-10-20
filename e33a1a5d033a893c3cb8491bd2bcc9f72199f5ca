@@ -16,6 +16,23 @@
       "message": "There\u0027s a merge conflict in git_master. Does this also need to be submitted there as well, using DO NOT MERGE for this change?",
       "revId": "e33a1a5d033a893c3cb8491bd2bcc9f72199f5ca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ca6c34b_3475e9d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-10-20T00:31:55Z",
+      "side": 1,
+      "message": "Sure, you can submit on git_master and then use \"Merged-In: \u003csamechangeid\u003e\" to merge this one successfully.",
+      "revId": "e33a1a5d033a893c3cb8491bd2bcc9f72199f5ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
