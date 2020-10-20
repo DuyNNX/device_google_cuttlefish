@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c46ff450_8284e034",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-10-20T19:12:41Z",
+      "side": 1,
+      "message": "maybe I\u0027m missing something here, but won\u0027t parts of the screen be missing if the screen aspect ratio doesn\u0027t match the element\u0027s when using \u0027object-fit: cover\u0027? (according to https://developer.mozilla.org/en-US/docs/Web/CSS/object-fit)",
+      "range": {
+        "startLine": 321,
+        "startChar": 22,
+        "endLine": 321,
+        "endChar": 43
+      },
+      "revId": "6fee8676980771d29843fc03a1d52f9a2e0a83df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
