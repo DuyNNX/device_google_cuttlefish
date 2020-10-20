@@ -1,0 +1,6 @@
+Build-Cop-Override+1: Jerome Gaillard <jgaillard@google.com>
+Submitted-by: Jerome Gaillard <jgaillard@google.com>
+Submitted-at: Tue, 20 Oct 2020 13:43:40 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/google/cuttlefish/+/1465647
+Project: device/google/cuttlefish
+Branch: refs/heads/master
