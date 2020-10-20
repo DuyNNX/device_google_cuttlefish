@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9c01f98_32c4cb3c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-10-20T21:33:12Z",
+      "side": 1,
+      "message": "Would it be better to put all the display related parameters into a single flag? Something like --displays\u003d\"WxHxdpixHz,...\"\nUnfortunately, we can\u0027t delete --x_res and the like now, but we can keep it (modifying the first display only) and force its presence to be \u0027either or\u0027 related to the --displays flag.\nWDYT?",
+      "range": {
+        "startLine": 14,
+        "startChar": 17,
+        "endLine": 14,
+        "endChar": 52
+      },
+      "revId": "ec1caf3cb78d3943f5903ae3da92173e596d151f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
