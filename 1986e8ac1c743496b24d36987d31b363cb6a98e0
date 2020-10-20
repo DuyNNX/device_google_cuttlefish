@@ -67,6 +67,24 @@
       "message": "This change causes some updates to META/misc_info.txt :\n\ndiff from current latest aosp-master misc_info.txt to the one in this presubmit:\n\n\u003c dynamic_partition_list\u003dodm product system system_ext vendor vendor_dlkm odm_dlkm\n\u003c super_partition_groups\u003dgoogle_dynamic_partitions\n\u003c super_google_dynamic_partitions_group_size\u003d6442450944\n\u003c super_google_dynamic_partitions_partition_list\u003dodm product system system_ext vendor vendor_dlkm odm_dlkm\n---\n\u003e dynamic_partition_list\u003dproduct system system_ext odm vendor vendor_dlkm odm_dlkm\n\u003e super_partition_groups\u003dgoogle_system_dynamic_partitions google_vendor_dynamic_partitions\n\u003e super_google_system_dynamic_partitions_group_size\u003d5368709120\n\u003e super_google_system_dynamic_partitions_partition_list\u003dproduct system system_ext\n\u003e super_google_vendor_dynamic_partitions_group_size\u003d1073741824\n\u003e super_google_vendor_dynamic_partitions_partition_list\u003dodm vendor vendor_dlkm odm_dlkm\n\nThe super image rebuilder depends on both \"dynamic_partition_list\" and \"super_google_dynamic_partitions_partition_list\". However, \"super_google_dynamic_partitions_partition_list\" is now split into system and vendor parts.\n\nIf I remember correctly, this is to work better with GSI images which may contribute a different set of logical partitions than the base image expects, i.e. just \"system\" rather than \"system system_ext product\". Should the super image combiner now grab the \"super_google_vendor_dynamic_partitions_partition_list\" from the base/vendor build and the \"super_google_system_dynamic_partitions_partition_list\" from the system build side?",
       "revId": "1986e8ac1c743496b24d36987d31b363cb6a98e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cce0f260_aa7f3420",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-20T20:25:35Z",
+      "side": 1,
+      "message": "Relevant code for the super image mixer:\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/assemble_cvd/misc_info.cc;l\u003d73;drc\u003d5580ef3f8e85083f5259c95cdc662948f2a59107\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/assemble_cvd/super_image_mixer.cc;l\u003d145;drc\u003d7dacddab64b32856a2e43479bb6e9ff58ef209a9",
+      "parentUuid": "289189d0_03dafa00",
+      "revId": "1986e8ac1c743496b24d36987d31b363cb6a98e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
