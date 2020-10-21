@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "247f5f9e_9b2850ed",
+        "filename": "host/commands/assemble_cvd/misc_info.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-21T23:49:35Z",
+      "side": 1,
+      "message": "Sorry to nitpick on this, but CF and GSI have different objectives, so I don\u0027t think this is on the roadmap:\n\nCF is focused on exercising as many new features as possible as a framework testing platform, but GSI is focused on compatibility and therefore is itself missing some features like system_ext or product partitions. This incompatibility makes it unlikely that CF will launch GSI images by default in the near future.",
+      "parentUuid": "c4bf09fc_7d224016",
+      "range": {
+        "startLine": 106,
+        "startChar": 21,
+        "endLine": 107,
+        "endChar": 48
+      },
+      "revId": "ead7ac4d50c451f78230268ea589a38a7b8380aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c3a64f0_cee2bfd7",
         "filename": "host/commands/assemble_cvd/super_image_mixer.cc",
         "patchSetId": 7
