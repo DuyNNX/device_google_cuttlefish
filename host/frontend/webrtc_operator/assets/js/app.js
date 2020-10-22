@@ -23,7 +23,6 @@ function ConnectToDevice(device_id) {
 
   const deviceScreen = document.getElementById('deviceScreen');
   deviceScreen.addEventListener('click', onInitialClick);
-  const deviceView = document.getElementById('device_view');
 
   function onInitialClick(e) {
     // This stupid thing makes sure that we disable controls after the first
@@ -40,9 +39,9 @@ function ConnectToDevice(device_id) {
   let display_label;
   let mouseIsDown = false;
   let deviceConnection;
+  let touchIdSlotMap = new Map();
+  let touchSlots = new Array();
 
-  let rotation = 0;
-  let screenHasBeenResized = false;
   function onControlMessage(message) {
     let message_data = JSON.parse(message.data);
     console.log(message_data)
@@ -54,18 +53,14 @@ function ConnectToDevice(device_id) {
       init_adb(deviceConnection);
     }
     if (message_data.event == 'VIRTUAL_DEVICE_SCREEN_CHANGED') {
-      if (metadata.rotation == rotation) {
-        // Screen resized.
-        // Set height and width directly to provided pixel values.
-        screenHasBeenResized = true;
-        deviceScreen.style.width = rotation == 0 ? metadata.width : metadata.height;
-        deviceScreen.style.height = rotation == 0 ? metadata.height : metadata.width;
+      // TODO(b/165944524) Support all orientations.
+      if (metadata.rotation == 3) {
+        document.getElementById('device_view').classList.add('landscape');
+        document.getElementById('deviceScreen').classList.add('landscape');
       } else {
-        // Screen rotated.
-        rotation = metadata.rotation;
+        document.getElementById('device_view').classList.remove('landscape');
+        document.getElementById('deviceScreen').classList.remove('landscape');
       }
-
-      resizeDeviceView();
 
       updateDeviceDisplayDetails({
         dpi: metadata.dpi,
@@ -74,42 +69,6 @@ function ConnectToDevice(device_id) {
       });
     }
   }
-
-  function resizeDeviceView() {
-    if (screenHasBeenResized) {
-      // If the screen has been manually resized before, then we lose
-      // auto-scaling of screen size based on window size.
-      if (rotation == 0) {
-        deviceScreen.style.transform = null;
-      } else if (rotation == 1) {
-        deviceScreen.style.transform = `rotateZ(-90deg) translateY(-${deviceScreen.style.width})`;
-      }
-    } else {
-      // Auto-scale the screen based on window size.
-      // Max window width of 70%, allowing space for the control panel.
-      let ww = window.innerWidth * 0.7;
-      let wh = window.innerHeight;
-      let vw = rotation == 0 ? deviceScreen.videoWidth : deviceScreen.videoHeight;
-      let vh = rotation == 0 ? deviceScreen.videoHeight : deviceScreen.videoWidth;
-      let scaling = vw * wh > vh * ww ? ww / vw : wh / vh;
-      if (rotation == 0) {
-        deviceScreen.style.transform = null;
-        deviceScreen.style.width = vw * scaling;
-        deviceScreen.style.height = vh * scaling;
-      } else if (rotation == 1) {
-        deviceScreen.style.transform =
-            `rotateZ(-90deg) translateY(-${vh * scaling}px)`;
-        // When rotated, w and h are swapped.
-        deviceScreen.style.width = vh * scaling;
-        deviceScreen.style.height = vw * scaling;
-      }
-    }
-    // Set the deviceView size so that the control panel positions itself next
-    // to the screen correctly.
-    deviceView.style.width = rotation == 0 ? deviceScreen.style.width : deviceScreen.style.height;
-    deviceView.style.height= rotation == 0 ? deviceScreen.style.height : deviceScreen.style.width;
-  }
-  window.onresize = resizeDeviceView;
 
   function createControlPanelButton(command, title, icon_name,
       listener=onControlPanelButton) {
@@ -159,12 +118,6 @@ function ConnectToDevice(device_id) {
       updateDeviceHardwareDetails(deviceConnection.description.hardware);
       updateDeviceDisplayDetails(deviceConnection.description.displays[0]);
       deviceConnection.onControlMessage(msg => onControlMessage(msg));
-      // Start the screen as hidden. Only show when data is ready.
-      deviceScreen.style.visibility = 'hidden';
-      deviceScreen.addEventListener('loadeddata', (evt) => {
-        resizeDeviceView();
-        deviceScreen.style.visibility = 'visible';
-      });
   });
 
   let hardwareDetails = '';
@@ -211,12 +164,15 @@ function ConnectToDevice(device_id) {
     }));
   }
 
+  let orientation = 'portrait';
   function onRotateButton(e) {
-    // Attempt to init adb again, in case the initial connection failed.
-    // This succeeds immediately if already connected.
-    init_adb(deviceConnection);
     if (e.type == 'mousedown') {
-      adbShell('/vendor/bin/cuttlefish_rotate ' + (rotation == 0 ? 'landscape' : 'portrait'))
+      if (orientation == 'portrait') {
+        orientation = 'landscape';
+      } else {
+        orientation = 'portrait';
+      }
+      adbShell('/vendor/bin/cuttlefish_rotate ' + orientation)
     }
   }
 
@@ -292,66 +248,172 @@ function ConnectToDevice(device_id) {
 
   function sendMouseUpdate(down, e) {
     console.assert(deviceConnection, 'Can\'t send mouse update without device');
-    var x = e.offsetX;
-    var y = e.offsetY;
+    var eventType = e.type.substring(0, 5);
 
-    let elementWidth, elementHeight;
-    if (screenHasBeenResized) {
-      elementWidth = parseInt(deviceScreen.style.width, 10);
-      elementHeight = parseInt(deviceScreen.style.height, 10);
-    } else {
-      // Before the first video frame arrives there is no way to know width and
-      // height of the device's screen, so turn every click into a click at 0x0.
-      // A click at that position is not more dangerous than anywhere else since
-      // the user is clicking blind anyways.
-      elementWidth = deviceScreen.offsetWidth? deviceScreen.offsetWidth: 1;
-      elementHeight = deviceScreen.offsetHeight? deviceScreen.offsetHeight: 1;
-    }
+    // Before the first video frame arrives there is no way to know width and
+    // height of the device's screen, so turn every click into a click at 0x0.
+    // A click at that position is not more dangerous than anywhere else since
+    // the user is clicking blind anyways.
     const videoWidth = deviceScreen.videoWidth? deviceScreen.videoWidth: 1;
     const videoHeight = deviceScreen.videoHeight? deviceScreen.videoHeight: 1;
+    const elementWidth = deviceScreen.offsetWidth? deviceScreen.offsetWidth: 1;
+    const elementHeight = deviceScreen.offsetHeight? deviceScreen.offsetHeight: 1;
 
-    // The screen uses the 'object-fit: cover' property in order to completely
-    // fill the element while maintaining the screen content's aspect ratio.
-    // Therefore:
-    // - If vh*ew > eh*vw, w is scaled so that content width == element width
-    // - Otherwise,        h is scaled so that content height == element height
-    const scaleWidth = videoHeight * elementWidth > videoWidth * elementHeight;
-
-    // Convert to coordinates relative to the video by scaling.
-    // (This matches the scaling used by 'object-fit: cover'.)
-    //
-    // This scaling is needed to translate from the in-browser x/y to the
-    // on-device x/y.
-    //   - When the device screen has not been resized, this is simple: scale
-    //     the coordinates based on the ratio between the input video size and
-    //     the in-browser size.
-    //   - When the device screen has been resized, this scaling is still needed
-    //     even though the in-browser size and device size are identical. This
-    //     is due to the way WindowManager handles a resized screen, resized via
-    //     `adb shell wm size`:
-    //       - The ABS_X and ABS_Y max values of the screen retain their
-    //         original values equal to the value set when launching the device
-    //         (which equals the video size here).
-    //       - The sent ABS_X and ABS_Y values need to be scaled based on the
-    //         ratio between the max size (video size) and in-browser size.
-    const scaling = scaleWidth ? videoWidth / elementWidth : videoHeight / elementHeight;
-    x = x * scaling;
-    y = y * scaling;
-
-    // Substract the offset produced by the difference in aspect ratio, if any.
-    if (scaleWidth) {
-      // Width was scaled, leaving excess content height, so subtract from y.
-      y -= (elementHeight * scaling - videoHeight) / 2;
+    // vh*ew > eh*vw? then scale h instead of w
+    const scaleHeight = videoHeight * elementWidth > videoWidth * elementHeight;
+    var elementScaling = 0, videoScaling = 0;
+    if (scaleHeight) {
+      elementScaling = elementHeight;
+      videoScaling = videoHeight;
     } else {
-      // Height was scaled, leaving excess content width, so subtract from x.
-      x -= (elementWidth * scaling - videoWidth) / 2;
+      elementScaling = elementWidth;
+      videoScaling = videoWidth;
     }
 
-    // NOTE: Rotation is handled automatically because the CSS rotation through
-    // transforms also rotates the coordinates of events on the object.
+    var xArr = [];
+    var yArr = [];
+    var idArr = [];
+    var slotArr = [];
 
-    deviceConnection.sendMousePosition(
-        {x: Math.trunc(x), y: Math.trunc(y), down, display_label});
+    console.log('e.type: ' + e.type);
+    if (eventType == "mouse" || eventType == "point") {
+      xArr.push(e.offsetX);
+      yArr.push(e.offsetY);
+
+      let thisId = -1;
+      if (eventType == "point") {
+        thisId = e.pointerId;
+      }
+
+      if (true) {
+        slotArr.push(0);
+        idArr.push(thisId);
+      } else {
+        // NOTE: used for testing multi-touch with mouse
+        if (e.type == 'mousedown' || e.type == 'pointerdown') {
+          if (touchIdSlotMap.has(thisId)) {
+            console.error('mousedown/pointerdown when already have slot');
+            return;
+          }
+          let slot = -1;
+          for (var j=0; j < touchSlots.length; j++) {
+            if (!touchSlots[j]) {
+              slot = j;
+              touchSlots[j] = true;
+              break;
+            }
+          }
+          if (slot == -1) {
+            slot = touchSlots.length;
+            touchSlots.push(true);
+          }
+          slotArr.push(slot);
+          touchIdSlotMap.set(thisId, slot);
+          idArr.push(thisId);
+          // console.log('down [' + slot + ']: ' + thisId);
+        } else if (e.type == 'mousemove' || e.type == 'pointermove') {
+          if (!touchIdSlotMap.has(thisId)) {
+            // error
+            console.error('mousemove/pointermove when no slot');
+            return;
+          }
+          let slot = touchIdSlotMap.get(thisId);
+          slotArr.push(slot);
+          idArr.push(thisId);
+          // console.log('move [' + slot + ']: ' + thisId);
+        } else if (e.type == 'mouseup' || e.type == 'pointerup') {
+          if (!touchIdSlotMap.has(thisId)) {
+              // error
+              console.error('mouseup/pointerup when no slot');
+            return;
+          }
+          let slot = touchIdSlotMap.get(thisId);
+          slotArr.push(slot);
+          touchSlots[slot] = false;
+          touchIdSlotMap.delete(thisId);
+          idArr.push(-1);
+          // console.log('up [' + slot + ']: ' + thisId);
+        }
+      }
+    } else if (eventType == "touch") {
+      // touchstart: list of touch points that became active
+      // touchmove: list of touch points that changed
+      // touchend: list of touch points that were removed
+      var changes = e.changedTouches;
+      var rect = e.target.getBoundingClientRect();
+      for (var i=0; i < changes.length; i++) {
+        xArr.push(changes[i].pageX - rect.left);
+        yArr.push(changes[i].pageY - rect.top);
+        idArr.push(changes[i].identifier);
+        if (touchIdSlotMap.has(changes[i].identifier)) {
+          let slot = touchIdSlotMap.get(changes[i].identifier);
+
+          slotArr.push(slot);
+          if (e.type == 'touchstart') {
+            // error
+            console.error('touchstart when already have slot');
+            return;
+          } else if (e.type == 'touchmove') {
+            idArr.push(changes[i].identifier);
+          } else if (e.type == 'touchend') {
+            touchSlots[slot] = false;
+            touchIdSlotMap.delete(changes[i].identifier);
+            idArr.push(-1);
+          }
+        } else {
+          if (e.type == 'touchstart') {
+            let slot = -1;
+            for (var j=0; j < touchSlots.length; j++) {
+              if (!touchSlots[j]) {
+                slot = j;
+                break;
+              }
+            }
+            if (slot == -1) {
+              slot = touchSlots.length;
+              touchSlots.push(true);
+            }
+            slotArr.push(slot);
+            touchSlots[slot] = true;
+            touchIdSlotMap.set(changes[i].identifier, slot);
+            idArr.push(changes[i].identifier);
+          } else if (e.type == 'touchmove') {
+            // error
+            console.error('touchmove when no slot');
+            return;
+          } else if (e.type == 'touchend') {
+            // error
+            console.error('touchend when no slot');
+            return;
+          }
+        }
+        // console.log("changedTouches[" + i + "].identifier = " + changes[i].identifier);
+      }
+    }
+
+		for (var i=0; i < xArr.length; i++) {
+			// Subtract the offset produced by the difference in aspect ratio if any.
+			if (scaleHeight) {
+				xArr[i] -= (elementWidth - elementScaling * videoWidth / videoScaling) / 2;
+			} else {
+				yArr[i] -= (elementHeight - elementScaling * videoHeight / videoScaling) / 2;
+			}
+
+			// Convert to coordinates relative to the video
+			xArr[i] = videoScaling * xArr[i] / elementScaling;
+			yArr[i] = videoScaling * yArr[i] / elementScaling;
+
+			xArr[i] = Math.trunc(xArr[i]);
+			yArr[i] = Math.trunc(yArr[i]);
+		}
+
+		if (false) {
+	    deviceConnection.sendMousePosition(
+	        {x: xArr[0], y: yArr[0], down, display_label});
+		} else {
+	    deviceConnection.sendMultiTouch(
+				  {idArr, xArr, yArr, down, slotArr, display_label});
+		}
   }
 
   function onKeyEvent(e) {

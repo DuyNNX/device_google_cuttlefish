@@ -14,20 +14,23 @@
  * limitations under the License.
  */
 
+#define LOG_TAG "ClientHandler"
+//#define LOG_NDEBUG 0
+
 #include "host/frontend/webrtc/lib/client_handler.h"
 
+#include <optional>
 #include <vector>
 
 #include <json/json.h>
-#include <json/writer.h>
 #include <netdb.h>
 #include <openssl/rand.h>
 
 #include <android-base/logging.h>
 
 #include "host/frontend/webrtc/lib/keyboard.h"
-#include "host/frontend/webrtc/lib/utils.h"
 #include "host/libs/config/cuttlefish_config.h"
+#include "https/SafeCallbackable.h"
 
 namespace cuttlefish {
 namespace webrtc_streaming {
@@ -36,6 +39,42 @@ namespace {
 
 static constexpr auto kInputChannelLabel = "input-channel";
 static constexpr auto kAdbChannelLabel = "adb-channel";
+
+class ValidationResult {
+ public:
+  ValidationResult() = default;
+  ValidationResult(const std::string &error) : error_(error) {}
+
+  bool ok() const { return !error_.has_value(); }
+  std::string error() const { return error_.value_or(""); }
+
+ private:
+  std::optional<std::string> error_;
+};
+
+// helper method to ensure a json object has the required fields convertible
+// to the appropriate types.
+ValidationResult validateJsonObject(
+    const Json::Value &obj, const std::string &type,
+    const std::map<std::string, Json::ValueType> &fields) {
+  for (const auto &field_spec : fields) {
+    const auto &field_name = field_spec.first;
+    auto field_type = field_spec.second;
+    if (!(obj.isMember(field_name) &&
+          obj[field_name].isConvertibleTo(field_type))) {
+      std::string error_msg = "Expected a field named '";
+      error_msg += field_name + "' of type '";
+      error_msg += std::to_string(field_type);
+      error_msg += "'";
+      if (!type.empty()) {
+        error_msg += " in message of type '" + type + "'";
+      }
+      error_msg += ".";
+      return {error_msg};
+    }
+  }
+  return {};
+}
 
 class CvdCreateSessionDescriptionObserver
     : public webrtc::CreateSessionDescriptionObserver {
@@ -98,73 +137,23 @@ class CvdOnSetRemoteDescription
 
 }  // namespace
 
-class InputChannelHandler : public webrtc::DataChannelObserver {
- public:
-  InputChannelHandler(
-      rtc::scoped_refptr<webrtc::DataChannelInterface> input_channel,
-      std::shared_ptr<ConnectionObserver> observer);
-  ~InputChannelHandler() override;
-
-  void OnStateChange() override;
-  void OnMessage(const webrtc::DataBuffer &msg) override;
-
- private:
-  rtc::scoped_refptr<webrtc::DataChannelInterface> input_channel_;
-  std::shared_ptr<ConnectionObserver> observer_;
-};
-
-class AdbChannelHandler : public webrtc::DataChannelObserver {
- public:
-  AdbChannelHandler(
-      rtc::scoped_refptr<webrtc::DataChannelInterface> adb_channel,
-      std::shared_ptr<ConnectionObserver> observer);
-  ~AdbChannelHandler() override;
-
-  void OnStateChange() override;
-  void OnMessage(const webrtc::DataBuffer &msg) override;
-
- private:
-  rtc::scoped_refptr<webrtc::DataChannelInterface> adb_channel_;
-  std::shared_ptr<ConnectionObserver> observer_;
-  bool channel_open_reported_ = false;
-};
-
-class ControlChannelHandler : public webrtc::DataChannelObserver {
- public:
-  ControlChannelHandler(
-      rtc::scoped_refptr<webrtc::DataChannelInterface> control_channel,
-      std::shared_ptr<ConnectionObserver> observer);
-  ~ControlChannelHandler() override;
-
-  void OnStateChange() override;
-  void OnMessage(const webrtc::DataBuffer &msg) override;
-
-  void Send(const Json::Value& message);
-  void Send(const uint8_t *msg, size_t size, bool binary);
-
- private:
-  rtc::scoped_refptr<webrtc::DataChannelInterface> control_channel_;
-  std::shared_ptr<ConnectionObserver> observer_;
-};
-
-InputChannelHandler::InputChannelHandler(
+ClientHandler::InputHandler::InputHandler(
     rtc::scoped_refptr<webrtc::DataChannelInterface> input_channel,
     std::shared_ptr<ConnectionObserver> observer)
     : input_channel_(input_channel), observer_(observer) {
   input_channel->RegisterObserver(this);
 }
-
-InputChannelHandler::~InputChannelHandler() {
+ClientHandler::InputHandler::~InputHandler() {
   input_channel_->UnregisterObserver();
 }
-
-void InputChannelHandler::OnStateChange() {
+void ClientHandler::InputHandler::OnStateChange() {
   LOG(VERBOSE) << "Input channel state changed to "
                << webrtc::DataChannelInterface::DataStateString(
                       input_channel_->state());
 }
 
-void InputChannelHandler::OnMessage(const webrtc::DataBuffer &msg) {
+void ClientHandler::InputHandler::OnMessage(const webrtc::DataBuffer &msg) {
+	LOG(VERBOSE) << "Received message";
   if (msg.binary) {
     // TODO (jemoreira) consider binary protocol to avoid JSON parsing overhead
     LOG(ERROR) << "Received invalid (binary) data on input channel";
@@ -185,9 +174,12 @@ void InputChannelHandler::OnMessage(const webrtc::DataBuffer &msg) {
     return;
   }
   auto event_type = evt["type"].asString();
+
+	LOG(VERBOSE) << "Received message: " << event_type;
+
   if (event_type == "mouse") {
     auto result =
-        ValidationResult::ValidateJsonObject(evt, "mouse",
+        validateJsonObject(evt, "mouse",
                            {{"down", Json::ValueType::intValue},
                             {"x", Json::ValueType::intValue},
                             {"y", Json::ValueType::intValue},
@@ -204,28 +196,32 @@ void InputChannelHandler::OnMessage(const webrtc::DataBuffer &msg) {
     observer_->OnTouchEvent(label, x, y, down);
   } else if (event_type == "multi-touch") {
     auto result =
-        ValidationResult::ValidateJsonObject(evt, "multi-touch",
-                           {{"id", Json::ValueType::intValue},
-                            {"initialDown", Json::ValueType::intValue},
-                            {"x", Json::ValueType::intValue},
-                            {"y", Json::ValueType::intValue},
-                            {"slot", Json::ValueType::intValue},
+        validateJsonObject(evt, "multi-touch",
+                           {{"id", Json::ValueType::arrayValue},
+                            {"down", Json::ValueType::intValue},
+                            {"x", Json::ValueType::arrayValue},
+                            {"y", Json::ValueType::arrayValue},
+                            {"slot", Json::ValueType::arrayValue},
                             {"display_label", Json::ValueType::stringValue}});
     if (!result.ok()) {
       LOG(ERROR) << result.error();
       return;
     }
-    auto label = evt["display_label"].asString();
-    int32_t id = evt["id"].asInt();
-    int32_t initialDown = evt["initialDown"].asInt();
-    int32_t x = evt["x"].asInt();
-    int32_t y = evt["y"].asInt();
-    int32_t slot = evt["slot"].asInt();
 
-    observer_->OnMultiTouchEvent(label, id, slot, x, y, initialDown);
+    auto label = evt["display_label"].asString();
+    auto idArr = evt["id"];
+    int32_t down = evt["down"].asInt();
+    auto xArr = evt["x"];
+    auto yArr = evt["y"];
+    auto slotArr = evt["slot"];
+    int size = evt["id"].size();
+
+		LOG(VERBOSE) << "Sending multi-touch event";
+
+    observer_->OnMultiTouchEvent(label, idArr, slotArr, xArr, yArr, down, size);
   } else if (event_type == "keyboard") {
     auto result =
-        ValidationResult::ValidateJsonObject(evt, "keyboard",
+        validateJsonObject(evt, "keyboard",
                            {{"event_type", Json::ValueType::stringValue},
                             {"keycode", Json::ValueType::stringValue}});
     if (!result.ok()) {
@@ -241,22 +237,22 @@ void InputChannelHandler::OnMessage(const webrtc::DataBuffer &msg) {
   }
 }
 
-AdbChannelHandler::AdbChannelHandler(
+ClientHandler::AdbHandler::AdbHandler(
     rtc::scoped_refptr<webrtc::DataChannelInterface> adb_channel,
     std::shared_ptr<ConnectionObserver> observer)
     : adb_channel_(adb_channel), observer_(observer) {
   adb_channel->RegisterObserver(this);
 }
 
-AdbChannelHandler::~AdbChannelHandler() { adb_channel_->UnregisterObserver(); }
+ClientHandler::AdbHandler::~AdbHandler() { adb_channel_->UnregisterObserver(); }
 
-void AdbChannelHandler::OnStateChange() {
-  LOG(VERBOSE) << "Adb channel state changed to "
+void ClientHandler::AdbHandler::OnStateChange() {
+  LOG(VERBOSE) << "Input channel state changed to "
                << webrtc::DataChannelInterface::DataStateString(
                       adb_channel_->state());
 }
 
-void AdbChannelHandler::OnMessage(const webrtc::DataBuffer &msg) {
+void ClientHandler::AdbHandler::OnMessage(const webrtc::DataBuffer &msg) {
   // Report the adb channel as open on the first message received instead of at
   // channel open, this avoids unnecessarily connecting to the adb daemon for
   // clients that don't use ADB.
@@ -274,43 +270,6 @@ void AdbChannelHandler::OnMessage(const webrtc::DataBuffer &msg) {
     channel_open_reported_ = true;
   }
   observer_->OnAdbMessage(msg.data.cdata(), msg.size());
-}
-
-ControlChannelHandler::ControlChannelHandler(
-    rtc::scoped_refptr<webrtc::DataChannelInterface> control_channel,
-    std::shared_ptr<ConnectionObserver> observer)
-    : control_channel_(control_channel), observer_(observer) {
-  control_channel->RegisterObserver(this);
-  observer_->OnControlChannelOpen([this](const Json::Value& message) {
-    this->Send(message);
-    return true;
-  });
-}
-
-ControlChannelHandler::~ControlChannelHandler() {
-  control_channel_->UnregisterObserver();
-}
-
-void ControlChannelHandler::OnStateChange() {
-  LOG(VERBOSE) << "Control channel state changed to "
-               << webrtc::DataChannelInterface::DataStateString(
-                      control_channel_->state());
-}
-
-void ControlChannelHandler::OnMessage(const webrtc::DataBuffer &msg) {
-  observer_->OnControlMessage(msg.data.cdata(), msg.size());
-}
-
-void ControlChannelHandler::Send(const Json::Value& message) {
-  Json::FastWriter writer;
-  std::string message_string = writer.write(message);
-  Send(reinterpret_cast<const uint8_t*>(message_string.c_str()),
-       message_string.size(), /*binary=*/false);
-}
-
-void ControlChannelHandler::Send(const uint8_t *msg, size_t size, bool binary) {
-  webrtc::DataBuffer buffer(rtc::CopyOnWriteBuffer(msg, size), binary);
-  control_channel_->Send(buffer);
 }
 
 std::shared_ptr<ClientHandler> ClientHandler::Create(
@@ -340,16 +299,17 @@ bool ClientHandler::SetPeerConnection(
     rtc::scoped_refptr<webrtc::PeerConnectionInterface> peer_connection) {
   peer_connection_ = peer_connection;
 
-  // At least one data channel needs to be created on the side that makes the
-  // SDP offer (the device) for data channels to be enabled at all.
-  // This channel is meant to carry control commands from the client.
+  // If no channel is created on the peer connection the generated offer won't
+  // have an entry for data channels which breaks input and adb.
+  // This channel has no use now, but could be used in the future to exchange
+  // control data between client and device without going through the signaling
+  // server.
   auto control_channel = peer_connection_->CreateDataChannel(
       "device-control", nullptr /* config */);
   if (!control_channel) {
     LOG(ERROR) << "Failed to create control data channel";
     return false;
   }
-  control_handler_.reset(new ControlChannelHandler(control_channel, observer_));
   return true;
 }
 
@@ -394,18 +354,15 @@ void ClientHandler::OnCreateSDPSuccess(
   reply["type"] = "offer";
   reply["sdp"] = offer_str;
 
-  state_ = State::kAwaitingAnswer;
   send_to_client_(reply);
 }
 
 void ClientHandler::OnCreateSDPFailure(webrtc::RTCError error) {
-  state_ = State::kFailed;
   LogAndReplyError(error.message());
   Close();
 }
 
 void ClientHandler::OnSetSDPFailure(webrtc::RTCError error) {
-  state_ = State::kFailed;
   LogAndReplyError(error.message());
   LOG(ERROR) << "Error setting local description: Either there is a bug in "
                 "libwebrtc or the local description was (incorrectly) modified "
@@ -415,7 +372,7 @@ void ClientHandler::OnSetSDPFailure(webrtc::RTCError error) {
 
 void ClientHandler::HandleMessage(const Json::Value &message) {
   {
-    auto result = ValidationResult::ValidateJsonObject(message, "",
+    auto result = validateJsonObject(message, "",
                                      {{"type", Json::ValueType::stringValue}});
     if (!result.ok()) {
       LogAndReplyError(result.error());
@@ -424,14 +381,6 @@ void ClientHandler::HandleMessage(const Json::Value &message) {
   }
   auto type = message["type"].asString();
   if (type == "request-offer") {
-    // Can't check for state being different that kNew because renegotiation can
-    // start in any state after the answer is returned.
-    if (state_ == State::kCreatingOffer) {
-      // An offer has been requested already
-      LogAndReplyError("Multiple requests for offer received from single client");
-      return;
-    }
-    state_ = State::kCreatingOffer;
     peer_connection_->CreateOffer(
         // No memory leak here because this is a ref counted objects and the
         // peer connection immediately wraps it with a scoped_refptr
@@ -441,11 +390,7 @@ void ClientHandler::HandleMessage(const Json::Value &message) {
     // The created offer wil be sent to the client on
     // OnSuccess(webrtc::SessionDescriptionInterface* desc)
   } else if (type == "answer") {
-    if (state_ != State::kAwaitingAnswer) {
-      LogAndReplyError("Received unexpected SDP answer");
-      return;
-    }
-    auto result = ValidationResult::ValidateJsonObject(message, type,
+    auto result = validateJsonObject(message, type,
                                      {{"sdp", Json::ValueType::stringValue}});
     if (!result.ok()) {
       LogAndReplyError(result.error());
@@ -469,11 +414,10 @@ void ClientHandler::HandleMessage(const Json::Value &message) {
               }
             }));
     peer_connection_->SetRemoteDescription(std::move(remote_desc), observer);
-    state_ = State::kConnecting;
 
   } else if (type == "ice-candidate") {
     {
-      auto result = ValidationResult::ValidateJsonObject(
+      auto result = validateJsonObject(
           message, type, {{"candidate", Json::ValueType::objectValue}});
       if (!result.ok()) {
         LogAndReplyError(result.error());
@@ -483,8 +427,7 @@ void ClientHandler::HandleMessage(const Json::Value &message) {
     auto candidate_json = message["candidate"];
     {
       auto result =
-          ValidationResult::ValidateJsonObject(candidate_json,
-                                               "ice-candidate/candidate",
+          validateJsonObject(candidate_json, "ice-candidate/candidate",
                              {
                                  {"sdpMid", Json::ValueType::stringValue},
                                  {"candidate", Json::ValueType::stringValue},
@@ -537,12 +480,7 @@ void ClientHandler::OnConnectionChange(
       break;
     case webrtc::PeerConnectionInterface::PeerConnectionState::kConnected:
       LOG(VERBOSE) << "Client " << client_id_ << ": WebRTC connected";
-      state_ = State::kConnected;
-      observer_->OnConnected(
-          [this](const uint8_t *msg, size_t size, bool binary) {
-            control_handler_->Send(msg, size, binary);
-            return true;
-          });
+      observer_->OnConnected();
       break;
     case webrtc::PeerConnectionInterface::PeerConnectionState::kDisconnected:
       LOG(VERBOSE) << "Client " << client_id_ << ": Connection disconnected";
@@ -579,9 +517,9 @@ void ClientHandler::OnDataChannel(
     rtc::scoped_refptr<webrtc::DataChannelInterface> data_channel) {
   auto label = data_channel->label();
   if (label == kInputChannelLabel) {
-    input_handler_.reset(new InputChannelHandler(data_channel, observer_));
+    input_handler_.reset(new InputHandler(data_channel, observer_));
   } else if (label == kAdbChannelLabel) {
-    adb_handler_.reset(new AdbChannelHandler(data_channel, observer_));
+    adb_handler_.reset(new AdbHandler(data_channel, observer_));
   } else {
     LOG(VERBOSE) << "Data channel connected: " << label;
     data_channels_.push_back(data_channel);
@@ -589,7 +527,6 @@ void ClientHandler::OnDataChannel(
 }
 
 void ClientHandler::OnRenegotiationNeeded() {
-  state_ = State::kNew;
   LOG(VERBOSE) << "Client " << client_id_ << " needs renegotiation";
 }
 
@@ -651,7 +588,6 @@ void ClientHandler::OnStandardizedIceConnectionChange(
       LOG(DEBUG) << "ICE connection state: Completed";
       break;
     case webrtc::PeerConnectionInterface::kIceConnectionFailed:
-      state_ = State::kFailed;
       LOG(DEBUG) << "ICE connection state: Failed";
       break;
     case webrtc::PeerConnectionInterface::kIceConnectionDisconnected:
