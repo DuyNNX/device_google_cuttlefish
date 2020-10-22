@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54b0cc20_3809f8e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-10-22T16:49:17Z",
+      "side": 1,
+      "message": "Yes, my goal is to do exactly what you have suggested!",
+      "parentUuid": "d9c01f98_32c4cb3c",
+      "range": {
+        "startLine": 14,
+        "startChar": 17,
+        "endLine": 14,
+        "endChar": 52
+      },
+      "revId": "ec1caf3cb78d3943f5903ae3da92173e596d151f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "330254c2_a48db665",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dfb3131_f08ccb28",
+        "filename": "common/libs/device_config/device_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-10-22T16:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "330254c2_a48db665",
+      "range": {
+        "startLine": 17,
+        "startChar": 10,
+        "endLine": 17,
+        "endChar": 16
+      },
+      "revId": "ec1caf3cb78d3943f5903ae3da92173e596d151f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c543e6be_652c37cf",
@@ -60,6 +108,30 @@
       "writtenOn": "2020-10-20T21:33:49Z",
       "side": 1,
       "message": "WriteAll can also return 0 if the other side of the FD has closed, maybe return EOF when the return value isn\u0027t 1?",
+      "range": {
+        "startLine": 80,
+        "startChar": 10,
+        "endLine": 80,
+        "endChar": 18
+      },
+      "revId": "ec1caf3cb78d3943f5903ae3da92173e596d151f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec5dc88e_85a96db1",
+        "filename": "common/libs/fs/shared_fd_stream.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-10-22T16:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c543e6be_652c37cf",
       "range": {
         "startLine": 80,
         "startChar": 10,
@@ -116,6 +188,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da9dd4d1_8f23b5ff",
+        "filename": "common/libs/fs/shared_fd_stream.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-10-22T16:49:17Z",
+      "side": 1,
+      "message": "Added. PTAL!",
+      "parentUuid": "e92697d1_66c485d9",
+      "range": {
+        "startLine": 32,
+        "startChar": 38,
+        "endLine": 32,
+        "endChar": 47
+      },
+      "revId": "ec1caf3cb78d3943f5903ae3da92173e596d151f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c45e6b8_893ae84d",
@@ -139,6 +235,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a26c3175_ecf57622",
+        "filename": "guest/commands/vsoc_input_service/vsoc_input_service.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-10-22T16:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c45e6b8_893ae84d",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 55
+      },
+      "revId": "ec1caf3cb78d3943f5903ae3da92173e596d151f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4db3ceab_4f249cf7",
@@ -152,6 +272,30 @@
       "writtenOn": "2020-10-20T21:33:49Z",
       "side": 1,
       "message": "Please check the size first, https://developers.google.com/protocol-buffers/docs/reference/cpp-generated#repeatedmessage says\n\n  const Bar\u0026 foo(int index) const: Returns the element at the given zero-based index. Calling this method with index outside of [0, foo_size()) yields undefined behavior.\n\nThough [0, 0) doesn\u0027t seem like a well-defined range in the documentation...",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 62
+      },
+      "revId": "ec1caf3cb78d3943f5903ae3da92173e596d151f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "495ebf19_65cbea76",
+        "filename": "guest/hals/hwcomposer/vsocket_screen_view.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-10-22T16:49:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4db3ceab_4f249cf7",
       "range": {
         "startLine": 57,
         "startChar": 4,
