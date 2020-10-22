@@ -482,3 +482,6 @@ PRODUCT_SOONG_NAMESPACES += external/mesa3d
 # with HW VSYNC
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.surface_flinger.running_without_sync_framework=true
 
+
+
+PRODUCT_PACKAGES += com.android.gki.kmi_5_4_android12_0_test_prebuilt
