@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bff685ac_ee3b967d",
+        "filename": "host/commands/assemble_cvd/misc_info.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2020-10-22T00:02:00Z",
+      "side": 1,
+      "message": "I just deleted the wording. There was a plan for Pixels to use unified images though. Maybe cf will make the same change when that happens.",
+      "parentUuid": "247f5f9e_9b2850ed",
+      "range": {
+        "startLine": 106,
+        "startChar": 21,
+        "endLine": 107,
+        "endChar": 48
+      },
+      "revId": "ead7ac4d50c451f78230268ea589a38a7b8380aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c3a64f0_cee2bfd7",
         "filename": "host/commands/assemble_cvd/super_image_mixer.cc",
         "patchSetId": 7
