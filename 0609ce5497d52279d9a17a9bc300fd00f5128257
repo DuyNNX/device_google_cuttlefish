@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ac36ae8_1489be4c",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-10-22T15:28:12Z",
+      "side": 1,
+      "message": "android.hardware.keymint.\n\n(you can run locally with `atest hal_implementation_test` if you have a cuttlefish instance up)",
+      "range": {
+        "startLine": 110,
+        "startChar": 13,
+        "endLine": 110,
+        "endChar": 19
+      },
+      "revId": "0609ce5497d52279d9a17a9bc300fd00f5128257",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
