@@ -474,6 +474,9 @@ endif
 
 ifdef TARGET_DEDICATED_RECOVERY
 PRODUCT_BUILD_RECOVERY_IMAGE := true
+PRODUCT_PACKAGES += shell_and_utilities_vendor_ramdisk
+else
+PRODUCT_PACKAGES += shell_and_utilities_recovery
 endif
 
 #
