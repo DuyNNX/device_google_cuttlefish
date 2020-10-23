@@ -158,6 +158,9 @@ function ConnectToDevice(device_id) {
       startMouseTracking();  // TODO stopMouseTracking() when disconnected
       updateDeviceHardwareDetails(deviceConnection.description.hardware);
       updateDeviceDisplayDetails(deviceConnection.description.displays[0]);
+      for (const button of deviceConnection.description.custom_control_panel_buttons) {
+        createControlPanelButton(button.command, button.title, button.icon_name);
+      }
       deviceConnection.onControlMessage(msg => onControlMessage(msg));
       // Start the screen as hidden. Only show when data is ready.
       deviceScreen.style.visibility = 'hidden';
