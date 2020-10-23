@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e83db909_47660f34",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-10-23T19:33:17Z",
+      "side": 0,
+      "message": "is deleting this intentional?",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 45,
+        "endChar": 35
+      },
+      "revId": "94bb73f2adbada5679a0db130379c74fb9c98836",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
