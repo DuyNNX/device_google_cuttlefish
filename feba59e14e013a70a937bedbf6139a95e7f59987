@@ -16,6 +16,24 @@
       "message": "I\u0027m not sure about this change. Won\u0027t many sysfs files that didn\u0027t before be considered \"sysfs_gpu\"? That\u0027s not what we want, as it erodes security and would prevent future relabeling of the same filenames with different groups.",
       "revId": "feba59e14e013a70a937bedbf6139a95e7f59987",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e5ba3dd_94c7dcc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-23T05:27:38Z",
+      "side": 1,
+      "message": "Yeah, you\u0027re right, sorry about that. I\u0027ve left the virtio-net files as the regex is more precise and the two values of the pci index and virtio number make it harder to write m4 macros for.\n\nThe gpu rules should be just as precise as before but with less repetition now.",
+      "parentUuid": "65d92c58_f679298d",
+      "revId": "feba59e14e013a70a937bedbf6139a95e7f59987",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
