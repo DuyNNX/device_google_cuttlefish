@@ -1,0 +1,18 @@
+cc_binary_host {
+    name: "cuttlefish_example_action_server",
+    srcs: ["main.cpp"],
+    defaults: [
+        "cuttlefish_host_only",
+    ],
+    shared_libs: [
+        "libbase",
+        "liblog",
+        "libutils",
+        "libjsoncpp",
+        "libcuttlefish_fs",
+        "libcuttlefish_utils",
+    ],
+    static_libs: [
+        "libcuttlefish_host_config",
+    ],
+}
