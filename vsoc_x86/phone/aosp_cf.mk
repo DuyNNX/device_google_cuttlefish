@@ -46,6 +46,9 @@ $(call inherit-product, device/google/cuttlefish/vsoc_x86_64/kernel.mk)
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/aosp_excluded_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/aosp_excluded_hardware.xml
 
+CVD_CUSTOM_ACTION_SERVERS += cuttlefish_example_action_server
+CVD_CUSTOM_ACTION_CONFIG := device/google/cuttlefish/host/example_custom_actions/custom_action_config.json
+
 PRODUCT_NAME := aosp_cf_x86_phone
 PRODUCT_DEVICE := vsoc_x86
 PRODUCT_MANUFACTURER := Google

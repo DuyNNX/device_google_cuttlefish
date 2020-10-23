@@ -316,6 +316,8 @@ StreamerLaunchResult LaunchWebRTC(cuttlefish::ProcessMonitor* process_monitor,
   auto server_ret = CreateStreamerServers(&webrtc, config);
   webrtc.AddParameter("-kernel_log_events_fd=", kernel_log_events_pipe);
 
+  LaunchCustomActionServers(process_monitor, config);
+
   // TODO get from launcher params
   process_monitor->StartSubprocess(std::move(webrtc),
                                    GetOnSubprocessExitCallback(config));
@@ -515,6 +517,24 @@ void LaunchSecureEnvironment(cuttlefish::ProcessMonitor* process_monitor,
   command.AddParameter("-gatekeeper_fd=", gatekeeper_server);
   process_monitor->StartSubprocess(std::move(command),
                                    GetOnSubprocessExitCallback(config));
+}
+
+void LaunchCustomActionServers(cuttlefish::ProcessMonitor* process_monitor,
+                               const cuttlefish::CuttlefishConfig& config) {
+  for (const auto& custom_action : config.custom_actions()) {
+    if (custom_action.server) {
+      std::string binary = "bin/" + *(custom_action.server);
+      std::string socket = *(custom_action.server) + ".sock";
+      cuttlefish::Command command(cuttlefish::DefaultHostArtifactsPath(binary));
+      // Each custom action server is given the path to its socket as its only
+      // argument when launched. This socket is used for communication between
+      // WebRTC and the action server.
+      command.AddParameter(
+          config.ForDefaultInstance().PerInstancePath(socket.c_str()));
+      process_monitor->StartSubprocess(std::move(command),
+                                       GetOnSubprocessExitCallback(config));
+    }
+  }
 }
 
 void LaunchVerhicleHalServerIfEnabled(const cuttlefish::CuttlefishConfig& config,
