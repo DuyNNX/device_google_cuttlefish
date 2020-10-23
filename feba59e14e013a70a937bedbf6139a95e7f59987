@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65d92c58_f679298d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-10-23T01:44:48Z",
+      "side": 1,
+      "message": "I\u0027m not sure about this change. Won\u0027t many sysfs files that didn\u0027t before be considered \"sysfs_gpu\"? That\u0027s not what we want, as it erodes security and would prevent future relabeling of the same filenames with different groups.",
+      "revId": "feba59e14e013a70a937bedbf6139a95e7f59987",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
