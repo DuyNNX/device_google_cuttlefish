@@ -238,6 +238,9 @@ DEFINE_string(tpm_device, "", "A host TPM device to pass through commands to.");
 DEFINE_bool(restart_subprocesses, true, "Restart any crashed host process");
 DEFINE_bool(enable_vehicle_hal_grpc_server, true, "Enables the vehicle HAL "
             "emulation gRPC server on the host");
+DEFINE_string(custom_action_config, "",
+              "Path to a custom action config JSON. Defaults to the value of "
+              "build variable CVD_CUSTOM_ACTION_CONFIG");
 DEFINE_bool(use_bootloader, true, "Boots the device using a bootloader");
 DEFINE_string(bootloader, "", "Bootloader binary path");
 DEFINE_string(boot_slot, "", "Force booting into the given slot. If empty, "
@@ -544,6 +547,19 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
   tmp_config_obj.set_enable_vehicle_hal_grpc_server(FLAGS_enable_vehicle_hal_grpc_server);
   tmp_config_obj.set_vehicle_hal_grpc_server_binary(
       cuttlefish::DefaultHostArtifactsPath("bin/android.hardware.automotive.vehicle@2.0-virtualization-grpc-server"));
+
+  if (!FLAGS_custom_action_config.empty()) {
+    tmp_config_obj.set_custom_actions(
+        cuttlefish::AbsolutePath(FLAGS_custom_action_config));
+  } else {
+    // Load the custom action config JSON if it is non-empty.
+    std::string custom_action_config_json =
+        cuttlefish::DefaultHostArtifactsPath(
+            "etc/custom_action_config/custom_action_config.json");
+    if (cuttlefish::FileHasContent(custom_action_config_json)) {
+      tmp_config_obj.set_custom_actions(custom_action_config_json);
+    }
+  }
 
   tmp_config_obj.set_use_bootloader(FLAGS_use_bootloader);
   tmp_config_obj.set_bootloader(FLAGS_bootloader);

@@ -117,6 +117,15 @@ const char* kWebRTCEnableADBWebSocket = "webrtc_enable_adb_websocket";
 const char* kEnableVehicleHalServer = "enable_vehicle_hal_server";
 const char* kVehicleHalServerBinary = "vehicle_hal_server_binary";
 
+const char* kCustomActions = "custom_actions";
+const char* kCustomActionShellCommand = "shell_command";
+const char* kCustomActionServer = "server";
+const char* kCustomActionButton = "button";
+const char* kCustomActionButtons = "buttons";
+const char* kCustomActionButtonCommand = "command";
+const char* kCustomActionButtonTitle = "title";
+const char* kCustomActionButtonIconName = "icon_name";
+
 const char* kRestartSubprocesses = "restart_subprocesses";
 const char* kRunAdbConnector = "run_adb_connector";
 
@@ -446,6 +455,52 @@ void CuttlefishConfig::set_vehicle_hal_grpc_server_binary(const std::string& veh
 
 std::string CuttlefishConfig::vehicle_hal_grpc_server_binary() const {
   return (*dictionary_)[kVehicleHalServerBinary].asString();
+}
+
+
+void CuttlefishConfig::set_custom_actions(const std::string& config_path) {
+  Json::Reader reader;
+  std::ifstream ifs(config_path);
+  if (!reader.parse(ifs, (*dictionary_)[kCustomActions])) {
+    LOG(ERROR) << "Could not read custom actions config file " << config_path
+               << ": " << reader.getFormattedErrorMessages();
+  }
+}
+
+std::vector<CuttlefishConfig::CustomActionConfig>
+CuttlefishConfig::custom_actions() const {
+  std::vector<CuttlefishConfig::CustomActionConfig> result;
+  for (Json::Value custom_action : (*dictionary_)[kCustomActions]) {
+    if (custom_action.isMember(kCustomActionShellCommand)) {
+      // Shell command with one button.
+      Json::Value button_entry = custom_action[kCustomActionButton];
+      std::vector<CuttlefishConfig::ControlPanelButton> buttons = {
+          {button_entry[kCustomActionButtonCommand].asString(),
+           button_entry[kCustomActionButtonTitle].asString(),
+           button_entry[kCustomActionButtonIconName].asString()}};
+      CuttlefishConfig::CustomActionConfig custom_action_config = {
+          buttons, custom_action[kCustomActionShellCommand].asString(),
+          std::nullopt};
+      result.push_back(custom_action_config);
+    } else if (custom_action.isMember(kCustomActionServer)) {
+      // Action server with possibly multiple buttons.
+      std::vector<CuttlefishConfig::ControlPanelButton> buttons;
+      for (const Json::Value& button_entry :
+           custom_action[kCustomActionButtons]) {
+        CuttlefishConfig::ControlPanelButton button = {
+            button_entry[kCustomActionButtonCommand].asString(),
+            button_entry[kCustomActionButtonTitle].asString(),
+            button_entry[kCustomActionButtonIconName].asString()};
+        buttons.push_back(button);
+      }
+      CuttlefishConfig::CustomActionConfig custom_action_config = {
+          buttons, std::nullopt, custom_action[kCustomActionServer].asString()};
+      result.push_back(custom_action_config);
+    } else {
+      LOG(ERROR) << "Unknown custom action format.";
+    }
+  }
+  return result;
 }
 
 void CuttlefishConfig::set_webrtc_assets_dir(const std::string& webrtc_assets_dir) {
