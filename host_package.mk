@@ -16,6 +16,7 @@ lib_path := $(notdir $(HOST_OUT_SHARED_LIBRARIES))
 tests_path := $(notdir $(HOST_OUT_NATIVE_TESTS))
 webrtc_files_path := usr/share/webrtc
 modem_simulator_path := etc/modem_simulator
+custom_action_config_path := etc/custom_action_config/custom_action_config.json
 
 cvd_host_executables := \
     aarch64-linux-gnu/crosvm \
@@ -73,6 +74,19 @@ cvd_host_executables := \
 ifneq ($(wildcard device/google/trout),)
     cvd_host_executables += android.hardware.automotive.vehicle@2.0-virtualization-grpc-server
 endif
+
+cvd_custom_action_config := $(HOST_OUT)/$(custom_action_config_path)
+ifneq ($(CVD_CUSTOM_ACTION_CONFIG),)
+cvd_host_executables += $(CVD_CUSTOM_ACTION_SERVERS)
+
+$(cvd_custom_action_config):
+	$(hide) cp $(CVD_CUSTOM_ACTION_CONFIG) $@
+
+else
+$(cvd_custom_action_config):
+	$(hide) rm -f $@ && touch $@
+
+endif # CVD_CUSTOM_ACTION_CONFIG
 
 cvd_host_tests := \
     cuttlefish_net_tests \
@@ -164,6 +178,7 @@ cvd_host_package_files := \
      $(foreach test,$(cvd_host_tests), ${tests_path}/$(test)/$(test)) \
      $(addprefix $(webrtc_files_path)/,$(cvd_host_webrtc_files)) \
      $(addprefix $(modem_simulator_path)/files/,$(modem_simulator_files)) \
+     $(custom_action_config_path) \
      $(crosvm_inline_seccomp_policy_x86_64) \
      $(crosvm_inline_seccomp_policy_aarch64) \
 
