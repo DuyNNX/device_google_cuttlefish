@@ -56,6 +56,7 @@ func (c *cvdHostPackage) DepsMutator(ctx android.BottomUpMutatorContext) {
 			ctx.AddVariationDependencies(nil, cvdHostPackageDependencyTag, dep)
 		}
 	}
+
 	variations := []blueprint.Variation{
 		{Mutator: "os", Variation: ctx.Target().Os.String()},
 		{Mutator: "arch", Variation: android.Common.String()},
@@ -63,6 +64,19 @@ func (c *cvdHostPackage) DepsMutator(ctx android.BottomUpMutatorContext) {
 	for _, dep := range c.properties.CommonDeps {
 		if ctx.OtherModuleExists(dep) {
 			ctx.AddFarVariationDependencies(variations, cvdHostPackageDependencyTag, dep)
+		}
+	}
+
+	// If CVD_CUSTOM_ACTION_CONFIG is set, include custom action servers in the
+	// host package as specified by CVD_CUSTOM_ACTION_SERVERS.
+	customActionConfig := ctx.DeviceConfig().CvdCustomActionConfig()
+	if customActionConfig != "" && ctx.OtherModuleExists(customActionConfig) {
+		ctx.AddVariationDependencies(variations, cvdHostPackageDependencyTag,
+			customActionConfig)
+		for _, dep := range ctx.DeviceConfig().CvdCustomActionServers() {
+			if ctx.OtherModuleExists(dep) {
+				ctx.AddVariationDependencies(nil, cvdHostPackageDependencyTag, dep)
+			}
 		}
 	}
 }
@@ -85,12 +99,28 @@ func (c *cvdHostPackage) GenerateAndroidBuildActions(ctx android.ModuleContext) 
 	var inputs []android.Path
 	var commonInputs []android.Path
 
+	// Special handling for the CVD_CUSTOM_ACTION_CONFIG file.
+	customActionConfig := ctx.DeviceConfig().CvdCustomActionConfig()
+	var customActionConfigPath android.Path
+
 	ctx.WalkDeps(func(child android.Module, parent android.Module) bool {
 		files := child.FilesToInstall()
 		// the different arch is not included. This can happen via rust.proc_macros
 		myArch := ctx.Arch().ArchType
 		childArch := child.Target().Arch.ArchType
 		if childArch != android.Common && childArch != myArch {
+			return false
+		}
+
+		// Do not directly include the custom action config in inputs.
+		// This file will be renamed to the value expected by launch_cvd.
+		if ctx.OtherModuleName(child) == customActionConfig {
+			if len(files) != 1 {
+				ctx.ModuleErrorf(
+					"Expected one output file for CVD custom action config '%s', found %d",
+					customActionConfig, len(files))
+			}
+			customActionConfigPath = files[0]
 			return false
 		}
 
@@ -108,6 +138,20 @@ func (c *cvdHostPackage) GenerateAndroidBuildActions(ctx android.ModuleContext) 
 	commonInputs = android.SortedUniquePaths(commonInputs)
 
 	builder := android.NewRuleBuilder()
+
+	// Write the custom action config to a file with the path expected by
+	// launch_cvd. If the config is not provided then the file will be empty.
+	customActionConfigOutput := commonBaseDir.Join(ctx, "etc",
+		"custom_action_config", "custom_action_config.json")
+	builder.Command().Textf("mkdir -p $(dirname %s)", customActionConfigOutput.String())
+	if customActionConfigPath != nil {
+		builder.Command().Text("cp").Input(customActionConfigPath).Output(customActionConfigOutput)
+	} else {
+		builder.Command().Text("rm -f").Text(customActionConfigOutput.String())
+		builder.Command().Text("touch").Output(customActionConfigOutput)
+	}
+	// Include the rewritten file in the host package.
+	inputs = append(inputs, customActionConfigOutput)
 
 	tempZip := android.PathForModuleOut(ctx, "package.zip")
 	builder.Command().BuiltTool(ctx, "soong_zip").
