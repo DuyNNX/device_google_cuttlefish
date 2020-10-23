@@ -174,6 +174,36 @@ int main(int argc, char **argv) {
 
   streamer->SetHardwareSpecs(cvd_config->cpus(), cvd_config->memory_mb());
 
+  for (const auto& custom_action : cvd_config->custom_actions()) {
+    if (custom_action.shell_command) {
+      if (custom_action.buttons.size() != 1) {
+        LOG(FATAL) << "Expected exactly one button for custom action command: " << *(custom_action.shell_command);
+      }
+      const auto button = custom_action.buttons[0];
+      streamer->AddCustomControlPanelButton(button.command, button.title, button.icon_name,
+                                            custom_action.shell_command);
+    }
+    if (custom_action.action_server) {
+      LOG(INFO) << "Connecting to custom action server: " << *(custom_action.action_server);
+      std::string socket_name = *(custom_action.action_server) + ".sock";
+      cuttlefish::SharedFD socket =
+        cuttlefish::SharedFD::SocketLocalServer(cvd_config->ForDefaultInstance().PerInstancePath(
+          socket_name.c_str()), false, SOCK_STREAM, 0666);
+      cuttlefish::SharedFD custom_action_server = cuttlefish::SharedFD::Accept(*socket);
+      if (custom_action_server->IsOpen()) {
+        std::vector<std::string> commands_for_this_server;
+        for (const auto& button : custom_action.buttons) {
+          streamer->AddCustomControlPanelButton(button.command, button.title, button.icon_name);
+          commands_for_this_server.push_back(button.command);
+        }
+        observer_factory->AddCustomActionServer(custom_action_server, commands_for_this_server);
+      } else {
+        LOG(ERROR) << "Error connecting to custom action server: " <<
+                   *(custom_action.action_server);
+      }
+    }
+  }
+
   std::shared_ptr<cuttlefish::webrtc_streaming::OperatorObserver> operator_observer(
       new CfOperatorObserver());
   streamer->Register(operator_observer);

@@ -19,6 +19,7 @@
 #include <functional>
 #include <memory>
 #include <mutex>
+#include <optional>
 #include <string>
 #include <utility>
 #include <vector>
@@ -79,6 +80,10 @@ class Streamer {
                                         bool touch_enabled);
 
   void SetHardwareSpecs(int cpus, int memory_mb);
+  void AddCustomControlPanelButton(const std::string& command,
+                                   const std::string& title,
+                                   const std::string& icon_name,
+                                   const std::optional<std::string>& shell_command = std::nullopt);
 
   // TODO (b/128328845): Implement audio, return a shared_ptr to a class
   // equivalent to webrtc::AudioSinkInterface.
