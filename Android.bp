@@ -137,3 +137,9 @@ java_test_host {
 
     test_suites: ["general-tests"],
 }
+
+prebuilt_etc_host {
+  name: "sample_config.json",
+  src: "sample_config.json",
+  sub_dir: "custom_action_config",
+}
