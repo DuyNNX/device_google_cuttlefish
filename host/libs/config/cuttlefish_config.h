@@ -20,6 +20,7 @@
 #include <cstdint>
 #include <map>
 #include <memory>
+#include <optional>
 #include <string>
 #include <set>
 #include <vector>
@@ -188,6 +189,19 @@ class CuttlefishConfig {
 
   void set_vehicle_hal_grpc_server_binary(const std::string& vhal_server_binary);
   std::string vehicle_hal_grpc_server_binary() const;
+
+  struct ControlPanelButton {
+    std::string command;
+    std::string title;
+    std::string icon_name;
+  };
+  struct CustomActionConfig {
+    std::vector<ControlPanelButton> buttons;
+    std::optional<std::string> shell_command;
+    std::optional<std::string> server;
+  };
+  void set_custom_actions(const std::string& config_path);
+  std::vector<CustomActionConfig> custom_actions() const;
 
   void set_restart_subprocesses(bool restart_subprocesses);
   bool restart_subprocesses() const;
