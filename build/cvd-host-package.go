@@ -56,6 +56,7 @@ func (c *cvdHostPackage) DepsMutator(ctx android.BottomUpMutatorContext) {
 			ctx.AddVariationDependencies(nil, cvdHostPackageDependencyTag, dep)
 		}
 	}
+
 	variations := []blueprint.Variation{
 		{Mutator: "os", Variation: ctx.Target().Os.String()},
 		{Mutator: "arch", Variation: android.Common.String()},
@@ -63,6 +64,19 @@ func (c *cvdHostPackage) DepsMutator(ctx android.BottomUpMutatorContext) {
 	for _, dep := range c.properties.CommonDeps {
 		if ctx.OtherModuleExists(dep) {
 			ctx.AddFarVariationDependencies(variations, cvdHostPackageDependencyTag, dep)
+		}
+	}
+
+	// If CVD_CUSTOM_ACTION_CONFIG is set, include custom action servers in the
+	// host package as specified by CVD_CUSTOM_ACTION_SERVERS.
+	customActionConfig := ctx.DeviceConfig().CvdCustomActionConfig()
+	if customActionConfig != "" && ctx.OtherModuleExists(customActionConfig) {
+		ctx.AddVariationDependencies(variations, cvdHostPackageDependencyTag,
+			customActionConfig)
+		for _, dep := range ctx.DeviceConfig().CvdCustomActionServers() {
+			if ctx.OtherModuleExists(dep) {
+				ctx.AddVariationDependencies(nil, cvdHostPackageDependencyTag, dep)
+			}
 		}
 	}
 }
