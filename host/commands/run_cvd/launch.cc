@@ -3,7 +3,12 @@
 #include <sys/stat.h>
 #include <sys/types.h>
 
+<<<<<<< HEAD   (eb4b92 Only sends SCREEN_CHANGED events when size/rotation/dpi chan)
 #include <glog/logging.h>
+=======
+#include <android-base/logging.h>
+#include <android-base/strings.h>
+>>>>>>> CHANGE (cf20a4 Adds support for custom actions.)
 
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/files.h"
@@ -315,6 +320,8 @@ StreamerLaunchResult LaunchWebRTC(cuttlefish::ProcessMonitor* process_monitor,
   auto server_ret = CreateStreamerServers(&webrtc, config);
   webrtc.AddParameter("-kernel_log_events_fd=", kernel_log_events_pipe);
 
+  LaunchCustomActionServers(webrtc, process_monitor, config);
+
   // TODO get from launcher params
   process_monitor->StartSubprocess(std::move(webrtc),
                                    GetOnSubprocessExitCallback(config));
@@ -441,6 +448,136 @@ void LaunchSocketVsockProxyIfEnabled(cuttlefish::ProcessMonitor* process_monitor
   }
 }
 
+<<<<<<< HEAD   (eb4b92 Only sends SCREEN_CHANGED events when size/rotation/dpi chan)
+=======
+void LaunchMetrics(cuttlefish::ProcessMonitor* process_monitor,
+                   const cuttlefish::CuttlefishConfig& config) {
+  cuttlefish::Command metrics(cuttlefish::MetricsBinary());
+
+  process_monitor->StartSubprocess(std::move(metrics),
+                                   GetOnSubprocessExitCallback(config));
+}
+
+void LaunchGnssGrpcProxyServerIfEnabled(const cuttlefish::CuttlefishConfig& config,
+                                        cuttlefish::ProcessMonitor* process_monitor) {
+    if (!config.enable_gnss_grpc_proxy() ||
+        !cuttlefish::FileExists(cuttlefish::GnssGrpcProxyBinary())) {
+        return;
+    }
+
+    cuttlefish::Command gnss_grpc_proxy_cmd(cuttlefish::GnssGrpcProxyBinary());
+    auto instance = config.ForDefaultInstance();
+
+    auto gnss_in_pipe_name = instance.gnss_in_pipe_name();
+    if (mkfifo(gnss_in_pipe_name.c_str(), 0600) != 0) {
+      auto error = errno;
+      LOG(ERROR) << "Failed to create gnss input fifo for crosvm: "
+                << strerror(error);
+      return;
+    }
+
+    auto gnss_out_pipe_name = instance.gnss_out_pipe_name();
+    if (mkfifo(gnss_out_pipe_name.c_str(), 0660) != 0) {
+      auto error = errno;
+      LOG(ERROR) << "Failed to create gnss output fifo for crosvm: "
+                << strerror(error);
+      return;
+    }
+
+    // These fds will only be read from or written to, but open them with
+    // read and write access to keep them open in case the subprocesses exit
+    cuttlefish::SharedFD gnss_grpc_proxy_in_wr =
+        cuttlefish::SharedFD::Open(gnss_in_pipe_name.c_str(), O_RDWR);
+    if (!gnss_grpc_proxy_in_wr->IsOpen()) {
+      LOG(ERROR) << "Failed to open gnss_grpc_proxy input fifo for writes: "
+                << gnss_grpc_proxy_in_wr->StrError();
+      return;
+    }
+
+    cuttlefish::SharedFD gnss_grpc_proxy_out_rd =
+        cuttlefish::SharedFD::Open(gnss_out_pipe_name.c_str(), O_RDWR);
+    if (!gnss_grpc_proxy_out_rd->IsOpen()) {
+      LOG(ERROR) << "Failed to open gnss_grpc_proxy output fifo for reads: "
+                << gnss_grpc_proxy_out_rd->StrError();
+      return;
+    }
+
+    const unsigned gnss_grpc_proxy_server_port = instance.gnss_grpc_proxy_server_port();
+    gnss_grpc_proxy_cmd.AddParameter("--gnss_in_fd=", gnss_grpc_proxy_in_wr);
+    gnss_grpc_proxy_cmd.AddParameter("--gnss_out_fd=", gnss_grpc_proxy_out_rd);
+    gnss_grpc_proxy_cmd.AddParameter("--gnss_grpc_port=", gnss_grpc_proxy_server_port);
+    process_monitor->StartSubprocess(std::move(gnss_grpc_proxy_cmd),
+                                     GetOnSubprocessExitCallback(config));
+}
+
+void LaunchSecureEnvironment(cuttlefish::ProcessMonitor* process_monitor,
+                             const cuttlefish::CuttlefishConfig& config) {
+  auto instance = config.ForDefaultInstance();
+  std::vector<std::string> fifo_paths = {
+    instance.PerInstanceInternalPath("keymaster_fifo_vm.in"),
+    instance.PerInstanceInternalPath("keymaster_fifo_vm.out"),
+    instance.PerInstanceInternalPath("gatekeeper_fifo_vm.in"),
+    instance.PerInstanceInternalPath("gatekeeper_fifo_vm.out"),
+  };
+  std::vector<cuttlefish::SharedFD> fifos;
+  for (const auto& path : fifo_paths) {
+    unlink(path.c_str());
+    if (mkfifo(path.c_str(), 0600) < 0) {
+      PLOG(ERROR) << "Could not create " << path;
+      return;
+    }
+    auto fd = cuttlefish::SharedFD::Open(path, O_RDWR);
+    if (!fd->IsOpen()) {
+      LOG(ERROR) << "Could not open " << path << ": " << fd->StrError();
+      return;
+    }
+    fifos.push_back(fd);
+  }
+
+  cuttlefish::Command command(cuttlefish::DefaultHostArtifactsPath("bin/secure_env"));
+  command.AddParameter("-keymaster_fd_out=", fifos[0]);
+  command.AddParameter("-keymaster_fd_in=", fifos[1]);
+  command.AddParameter("-gatekeeper_fd_out=", fifos[2]);
+  command.AddParameter("-gatekeeper_fd_in=", fifos[3]);
+  process_monitor->StartSubprocess(std::move(command),
+                                   GetOnSubprocessExitCallback(config));
+}
+
+void LaunchCustomActionServers(cuttlefish::Command& webrtc_cmd,
+                               cuttlefish::ProcessMonitor* process_monitor,
+                               const cuttlefish::CuttlefishConfig& config) {
+  bool first = true;
+  for (const auto& custom_action : config.custom_actions()) {
+    if (custom_action.server) {
+      // Create a socket pair that will be used for communication between
+      // WebRTC and the action server.
+      cuttlefish::SharedFD webrtc_socket, action_server_socket;
+      if (!cuttlefish::SharedFD::SocketPair(AF_LOCAL, SOCK_STREAM, 0,
+                                            &webrtc_socket, &action_server_socket)) {
+        LOG(ERROR) << "Unable to create custom action server socket pair: "
+                   << strerror(errno);
+        continue;
+      }
+
+      // Launch the action server, providing its socket pair fd as the only argument.
+      std::string binary = "bin/" + *(custom_action.server);
+      cuttlefish::Command command(cuttlefish::DefaultHostArtifactsPath(binary));
+      command.AddParameter(action_server_socket);
+      process_monitor->StartSubprocess(std::move(command),
+                                       GetOnSubprocessExitCallback(config));
+
+      // Pass the WebRTC socket pair fd to WebRTC.
+      if (first) {
+        first = false;
+        webrtc_cmd.AddParameter("-action_servers=", *custom_action.server, ":", webrtc_socket);
+      } else {
+        webrtc_cmd.AppendToLastParameter(",", *custom_action.server, ":", webrtc_socket);
+      }
+    }
+  }
+}
+
+>>>>>>> CHANGE (cf20a4 Adds support for custom actions.)
 void LaunchVerhicleHalServerIfEnabled(const cuttlefish::CuttlefishConfig& config,
                                                         cuttlefish::ProcessMonitor* process_monitor) {
     if (!config.enable_vehicle_hal_grpc_server() ||
