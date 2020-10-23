@@ -56,6 +56,14 @@ func (c *cvdHostPackage) DepsMutator(ctx android.BottomUpMutatorContext) {
 			ctx.AddVariationDependencies(nil, cvdHostPackageDependencyTag, dep)
 		}
 	}
+	// Include custom action servers in the host package, as specified by
+	// CVD_CUSTOM_ACTION_SERVERS.
+	for _, dep := range ctx.DeviceConfig().CvdCustomActionServers() {
+		if ctx.OtherModuleExists(dep) {
+			ctx.AddVariationDependencies(nil, cvdHostPackageDependencyTag, dep)
+		}
+	}
+
 	variations := []blueprint.Variation{
 		{Mutator: "os", Variation: ctx.Target().Os.String()},
 		{Mutator: "arch", Variation: android.Common.String()},
@@ -108,6 +116,22 @@ func (c *cvdHostPackage) GenerateAndroidBuildActions(ctx android.ModuleContext) 
 	commonInputs = android.SortedUniquePaths(commonInputs)
 
 	builder := android.NewRuleBuilder()
+
+	// Include the custom action config in the host package, as specified by
+	// CVD_CUSTOM_ACTION_CONFIG. If this var is not set then the config file
+	// will be empty.
+	actionConfigOutput := commonBaseDir.Join(ctx, "etc", "custom_action_config",
+		"custom_action_config.json")
+	builder.Command().Textf("mkdir -p $(dirname %s)", actionConfigOutput.String())
+	if ctx.DeviceConfig().CvdCustomActionConfig() != "" {
+		actionConfigInput := android.PathForSource(ctx,
+			ctx.DeviceConfig().CvdCustomActionConfig())
+		builder.Command().Text("cp").Input(actionConfigInput).Output(actionConfigOutput)
+	} else {
+		builder.Command().Text("rm -f").Text(actionConfigOutput.String())
+		builder.Command().Text("touch").Output(actionConfigOutput)
+	}
+	inputs = append(inputs, actionConfigOutput)
 
 	tempZip := android.PathForModuleOut(ctx, "package.zip")
 	builder.Command().BuiltTool(ctx, "soong_zip").
