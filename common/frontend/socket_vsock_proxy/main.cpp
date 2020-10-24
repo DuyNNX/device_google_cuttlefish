@@ -13,13 +13,14 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
+#include <netinet/in.h>
 #include <set>
 #include <thread>
 #include <android-base/logging.h>
 #include <gflags/gflags.h>
 
 #include "common/libs/fs/shared_fd.h"
+#include "host/commands/kernel_log_monitor/utils.h"
 
 #ifdef CUTTLEFISH_HOST
 #include "host/libs/config/logging.h"
@@ -34,6 +35,9 @@ DEFINE_string(server, "",
 DEFINE_uint32(tcp_port, 0, "TCP port");
 DEFINE_uint32(vsock_port, 0, "vsock port");
 DEFINE_uint32(vsock_cid, 0, "Vsock cid to initiate connections to");
+DEFINE_int32(adbd_events_fd, -1, "A file descriptor. If set it will wait for "
+                                 "AdbdStarted boot event from the kernel log "
+                                 "monitor before trying to connect adb");
 
 namespace {
 // Sends packets, Shutdown(SHUT_WR) on destruction
@@ -139,10 +143,37 @@ void HandleConnection(cuttlefish::SharedFD vsock,
   socket_to_vsock.join();
 }
 
+void WaitForAdbdToBeStarted(int events_fd) {
+  auto evt_shared_fd = cuttlefish::SharedFD::Dup(events_fd);
+  close(events_fd);
+  while (evt_shared_fd->IsOpen()) {
+    std::optional<monitor::ReadEventResult> read_result =
+        monitor::ReadEvent(evt_shared_fd);
+    if (!read_result) {
+      LOG(ERROR) << "Failed to read a complete kernel log adb event.";
+      // The file descriptor can't be trusted anymore, stop waiting and try to
+      // connect
+      return;
+    }
+
+    if (read_result->event == monitor::Event::AdbdStarted) {
+      LOG(DEBUG) << "Adbd has started in the guest, connecting adb";
+      return;
+    }
+  }
+}
+
 [[noreturn]] void TcpServer() {
   LOG(DEBUG) << "starting TCP server on " << FLAGS_tcp_port
              << " for vsock port " << FLAGS_vsock_port;
-  auto server = cuttlefish::SharedFD::SocketLocalServer(FLAGS_tcp_port, SOCK_STREAM);
+
+  if (FLAGS_adbd_events_fd >= 0) {
+    WaitForAdbdToBeStarted(FLAGS_adbd_events_fd);
+  }
+
+  auto server =
+      cuttlefish::SharedFD::SocketLocalServer(FLAGS_tcp_port, SOCK_STREAM);
+
   CHECK(server->IsOpen()) << "Could not start server on " << FLAGS_tcp_port;
   LOG(DEBUG) << "Accepting client connections";
   int last_failure_reason = 0;
@@ -172,7 +203,9 @@ void HandleConnection(cuttlefish::SharedFD vsock,
 
 cuttlefish::SharedFD OpenSocketConnection() {
   while (true) {
-    auto sock = cuttlefish::SharedFD::SocketLocalClient(FLAGS_tcp_port, SOCK_STREAM);
+    auto sock =
+        cuttlefish::SharedFD::SocketLocalClient(FLAGS_tcp_port, SOCK_STREAM);
+
     if (sock->IsOpen()) {
       return sock;
     }
