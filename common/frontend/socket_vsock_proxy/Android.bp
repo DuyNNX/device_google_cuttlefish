@@ -30,6 +30,7 @@ cc_binary {
     target: {
         host: {
             shared_libs: [
+                "libcuttlefish_kernel_log_monitor_utils",
                 "libjsoncpp",
             ],
             static_libs: [
