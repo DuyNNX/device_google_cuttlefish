@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce1590ed_b6e8022e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-10-25T02:21:14Z",
+      "side": 1,
+      "message": "Could you review this 0.0.0.0 change? Intended to change 127.0.0.1/LOOPBACK to 0.0.0.0/ANY.\n\nThank you!",
+      "revId": "a51209029db08f0cdb5f53a2c39a1c0b79db74d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
