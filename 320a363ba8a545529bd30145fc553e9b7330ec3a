@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0357ddd_096a95c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-26T09:43:43Z",
+      "side": 1,
+      "message": "Maybe a static function to create a new eventfd SharedFD would be useful as well with these?",
+      "revId": "320a363ba8a545529bd30145fc553e9b7330ec3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
