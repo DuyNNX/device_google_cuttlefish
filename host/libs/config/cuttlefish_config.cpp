@@ -916,10 +916,7 @@ std::string DefaultGuestImagePath(const std::string& file_name) {
 }
 
 bool HostSupportsQemuCli() {
-  static bool supported =
-      std::system(
-          "/usr/lib/cuttlefish-common/bin/capability_query.py qemu_cli") == 0;
-  return supported;
+  return true;
 }
 
 bool HostSupportsVsock() {
