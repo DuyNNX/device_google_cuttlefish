@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "addce5f0_fddad11e",
+        "filename": "common/frontend/socket_vsock_proxy/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-10-26T21:00:54Z",
+      "side": 1,
+      "message": "this library should be added for both host and guest, so it should go in the shared_libs entry in line 21.",
+      "range": {
+        "startLine": 33,
+        "startChar": 17,
+        "endLine": 33,
+        "endChar": 55
+      },
+      "revId": "cfea2fb5e79511364203db702f006db518805341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a82fb49c_91ddf43a",
         "filename": "common/frontend/socket_vsock_proxy/main.cpp",
         "patchSetId": 1
