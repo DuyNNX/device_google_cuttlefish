@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e7c1ced_d1318267",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-10-26T17:27:23Z",
+      "side": 1,
+      "message": "Why not? :) We don\u0027t really want to support multiple paths going forward; once we have the bootloader debugged and landed everywhere, we\u0027ll probably remove support for booting without, or at least make it an unsupported debug option.",
+      "parentUuid": "0826de4d_60ab312f",
+      "revId": "70f75351521aaa11a6c93c4be9a694ee95c2a21b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dbad7c73_589ae632",
         "filename": "vsoc_x86_only/phone/aosp_cf.mk",
         "patchSetId": 5
