@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bff98bc_45753334",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-10-26T17:29:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e7c1ced_d1318267",
+      "revId": "70f75351521aaa11a6c93c4be9a694ee95c2a21b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbad7c73_589ae632",
@@ -49,6 +67,30 @@
       "writtenOn": "2020-10-26T17:23:49Z",
       "side": 1,
       "message": "Uboot isn\u0027t capable of building a 64 bit bootloader of x86 currently. http://u-boot.10912.n7.nabble.com/64-bit-x86-U-Boot-td244620.html add this if you want to keep the fixme?",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 80
+      },
+      "revId": "70f75351521aaa11a6c93c4be9a694ee95c2a21b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3df62176_63fac066",
+        "filename": "vsoc_x86_only/phone/aosp_cf.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-10-26T17:29:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbad7c73_589ae632",
       "range": {
         "startLine": 45,
         "startChar": 0,
