@@ -1,13 +1,22 @@
 # GceService app
-type gceservice, domain;
+type gceservice, domain, mlstrustedsubject;
 app_domain(gceservice)
 
 # Use system services exposed as part of Android framework public API
 allow gceservice app_api_service:service_manager find;
 
 # Read and write /data/data subdirectory (for its app-private persistent data).
-allow gceservice app_data_file:dir create_dir_perms;
-allow gceservice app_data_file:{ file lnk_file } create_file_perms;
+# A custom label is used because mlstrustedsubject blocks access to app_data_file.
+allow gceservice gceservice_data_file:dir create_dir_perms;
+allow gceservice gceservice_data_file:{ file lnk_file } create_file_perms;
+
+allow zygote gceservice_data_file:dir getattr;
+allow installd gceservice_data_file:dir { create_dir_perms relabelfrom relabelto };
+allow installd gceservice_data_file:notdevfile_class_set { create_file_perms relabelfrom relabelto };
+allow system_server gceservice_data_file:dir { read getattr search };
+allow system_server gceservice_data_file:file { read write getattr append map };
+allow iorap_inode2filename gceservice_data_file:dir { getattr open read search };
+allow iorap_inode2filename gceservice_data_file:file { getattr };
 
 # Write to kernel log (/dev/kmsg)
 allow gceservice kmsg_device:chr_file w_file_perms;
