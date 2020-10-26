@@ -411,6 +411,12 @@ PRODUCT_PACKAGES += \
     $(LOCAL_KEYMASTER_PRODUCT_PACKAGE)
 
 #
+# ConfirmationUI HAL
+#
+PRODUCT_PACKAGES += \
+     android.hardware.confirmationui@1.0-service.cuttlefish
+
+#
 # Power HAL
 #
 PRODUCT_PACKAGES += \
