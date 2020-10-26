@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef1ca025_f888339c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-10-26T20:32:28Z",
+      "side": 1,
+      "message": "nit: spaces",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 3
+      },
+      "revId": "3795202b20efc29f70984021340fe9587baf22da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b66688c6_a18a4f02",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-10-26T20:32:28Z",
+      "side": 1,
+      "message": "could you use cuttlefish::DefaultHostArtifactsPath(\"etc/custom_action_config/custom_action_config.json\") here?\nThat would be more user friendly, though it will force you to handle the empty string case differently than the default (empty string would mean the user actually wrote --custom_action_config\u003d\"\", looks like in this case that could be a fatal error, or you could just assume an empty config in that case)",
+      "range": {
+        "startLine": 241,
+        "startChar": 36,
+        "endLine": 241,
+        "endChar": 38
+      },
+      "revId": "3795202b20efc29f70984021340fe9587baf22da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d385cdd9_10c34e0c",
+        "filename": "host/example_custom_actions/README.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-10-26T20:32:28Z",
+      "side": 1,
+      "message": "this file should also contain:\n- the size of each message on the socket\n- the format of such messages",
+      "revId": "3795202b20efc29f70984021340fe9587baf22da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f16b4b3_7db974f2",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-10-26T20:32:28Z",
+      "side": 1,
+      "message": "There is a subtle race here:\nThere is no guarantee that the custom action server will attempt to connect to this socket *after* the socket was created.\nInstead of passing the path to both processes, you should pass the fd with the server already created to webrtc and, as long as you create the server before starting the action server, you can continue to pass the path to the action server. Take a look at how the input sockets are handled in launch.cc.\nGiven that this communication is actually point to point and not truly client-server (because there are only two sides on each socket) you should consider using socket pair or pipes (depending on whether you want full duplex or not) for this instead and pass the fd to both processes.",
+      "range": {
+        "startLine": 192,
+        "startChar": 6,
+        "endLine": 194,
+        "endChar": 36
+      },
+      "revId": "3795202b20efc29f70984021340fe9587baf22da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e78eb8b_69ad7c01",
+        "filename": "host_package.mk",
+        "patchSetId": 9
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-10-26T20:32:28Z",
+      "side": 1,
+      "message": "Where are these 2 variables supposed to come from?\nIf they need to be defined in this file, it would be very helpful to define them empty and have a comment directing the reader to add their custom stuff there.\nIf they are supposed to be defined elsewhere then a comment right before their first usage would be nice.",
+      "range": {
+        "startLine": 79,
+        "startChar": 9,
+        "endLine": 79,
+        "endChar": 33
+      },
+      "revId": "3795202b20efc29f70984021340fe9587baf22da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
