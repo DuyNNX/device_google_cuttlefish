@@ -16,6 +16,29 @@
       "message": "Could you review this change? It is intended to change the adb_connector and socket_vsock_proxy for adb with docker container. ",
       "revId": "cfea2fb5e79511364203db702f006db518805341",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a82fb49c_91ddf43a",
+        "filename": "common/frontend/socket_vsock_proxy/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-10-26T20:45:21Z",
+      "side": 1,
+      "message": "there is no need to guard this by being in the host or being a tcp server. You could simply wait for the event every time the flag is a valid fd. An then it\u0027ll just work because the command is only started with that flag set on the host.",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 6
+      },
+      "revId": "cfea2fb5e79511364203db702f006db518805341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
