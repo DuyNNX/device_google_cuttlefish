@@ -39,6 +39,29 @@
       },
       "revId": "cfea2fb5e79511364203db702f006db518805341",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2edd5f6_7adf40c8",
+        "filename": "common/libs/utils/environment.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-10-26T20:55:45Z",
+      "side": 1,
+      "message": "looks like this function is never called, delete it?\nIt bothers me that this is very specific to docker and won\u0027t work if someone tries to use a different containerization tool (though unlikely). Can you just trust that the caller will disable adb_connector when running in any container? (you may need to add a flag to disable adb_connector without changing the --adb_tunnel)",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 1
+      },
+      "revId": "cfea2fb5e79511364203db702f006db518805341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
