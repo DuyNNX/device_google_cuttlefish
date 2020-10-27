@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7af2c862_b6c9c20b",
+        "filename": "common/frontend/socket_vsock_proxy/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-10-27T01:18:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "addce5f0_fddad11e",
+      "range": {
+        "startLine": 33,
+        "startChar": 17,
+        "endLine": 33,
+        "endChar": 55
+      },
+      "revId": "cfea2fb5e79511364203db702f006db518805341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a82fb49c_91ddf43a",
@@ -77,6 +101,30 @@
       "writtenOn": "2020-10-26T20:55:45Z",
       "side": 1,
       "message": "looks like this function is never called, delete it?\nIt bothers me that this is very specific to docker and won\u0027t work if someone tries to use a different containerization tool (though unlikely). Can you just trust that the caller will disable adb_connector when running in any container? (you may need to add a flag to disable adb_connector without changing the --adb_tunnel)",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 1
+      },
+      "revId": "cfea2fb5e79511364203db702f006db518805341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bbcdf32_f4b12607",
+        "filename": "common/libs/utils/environment.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-10-27T01:18:13Z",
+      "side": 1,
+      "message": "I think this is discussed. I believe many users would possibly make a mistake not to give --norun_adb_connector even if we documents somewhere. We\u0027d introduce IsRunningInContainer(), which currently checks if running inside docker. We could extend it when we support more containers.",
+      "parentUuid": "f2edd5f6_7adf40c8",
       "range": {
         "startLine": 86,
         "startChar": 0,
