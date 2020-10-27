@@ -16,6 +16,23 @@
       "message": "Alistair, this is a CP from internal master.",
       "revId": "e299dea1bffcc725ac0a884a1b2414ae1be118ca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f713927_6503d175",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-10-27T17:08:10Z",
+      "side": 1,
+      "message": "Thanks for cherry-picking this interface to AOSP.",
+      "revId": "e299dea1bffcc725ac0a884a1b2414ae1be118ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
