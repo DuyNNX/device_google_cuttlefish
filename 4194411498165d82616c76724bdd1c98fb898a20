@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": false,
       "key": {
         "uuid": "f0a62112_1f169bb4",
         "filename": "/PATCHSET_LEVEL",
@@ -14,10 +15,10 @@
       "side": 1,
       "message": "Thanks for getting this change in, Cody. This should definitely help us in ensuring a cleaner shutdown of the virtual device.",
       "revId": "4194411498165d82616c76724bdd1c98fb898a20",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "024865e1_f50c0a06",
         "filename": "/PATCHSET_LEVEL",
@@ -31,8 +32,25 @@
       "side": 1,
       "message": "I\u0027m not a big fan of adding more vsocks to implement custom device functions. It would be better, IMO, to wire this up to acpi power button or some other input event that could be injected into the guest.",
       "revId": "4194411498165d82616c76724bdd1c98fb898a20",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d2ff46c_43551d47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-27T01:44:20Z",
+      "side": 1,
+      "message": "Implemented using a dedicated virtio-console device.",
+      "parentUuid": "024865e1_f50c0a06",
+      "revId": "4194411498165d82616c76724bdd1c98fb898a20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
