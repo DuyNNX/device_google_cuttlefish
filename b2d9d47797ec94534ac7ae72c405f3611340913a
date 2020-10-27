@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbba6d51_9c8134c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-10-27T17:46:46Z",
+      "side": 1,
+      "message": "I am sorry for this. Out of curiosity, I push the \"Code Review +2\" button. It seems that I lost the button, and I can\u0027t submit the change. Jorge\u0027s code review +1 is gone.",
+      "revId": "b2d9d47797ec94534ac7ae72c405f3611340913a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
