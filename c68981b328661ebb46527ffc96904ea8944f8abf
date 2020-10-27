@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd45c9a5_8d096fa9",
+        "filename": "guest/hals/hwcomposer/gralloc_utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-10-27T22:48:29Z",
+      "side": 1,
+      "message": "couldn\u0027t you use swap here too?",
+      "range": {
+        "startLine": 488,
+        "startChar": 2,
+        "endLine": 489,
+        "endChar": 32
+      },
+      "revId": "c68981b328661ebb46527ffc96904ea8944f8abf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
