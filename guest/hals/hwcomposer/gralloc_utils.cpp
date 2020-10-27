@@ -486,6 +486,7 @@ GrallocBufferView::GrallocBufferView(GrallocBufferView&& rhs) {
 
 GrallocBufferView& GrallocBufferView::operator=(GrallocBufferView&& rhs) {
   gralloc_buffer_ = rhs.gralloc_buffer_;
+  rhs.gralloc_buffer_ = nullptr;
   locked_.swap(rhs.locked_);
   locked_ycbcr_.swap(rhs.locked_ycbcr_);
   return *this;
