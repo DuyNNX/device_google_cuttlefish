@@ -49,6 +49,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20be2cf2_234dd066",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-27T21:00:28Z",
+      "side": 1,
+      "message": "In addition to jemoreira@\u0027s comment in host/frontend/webrtc/main.cpp, if you choose to keep this as a unix socket server rather than a socketpair please create new files inside the \"internal runtime directory\", i.e. config.ForDefaultInstance().PerInstanceInternalPath(...).\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/config/cuttlefish_config.h;l\u003d386;drc\u003d6b312cc9d641f2c641a5edf8756bad20eab14f7e",
+      "range": {
+        "startLine": 527,
+        "startChar": 6,
+        "endLine": 527,
+        "endChar": 61
+      },
+      "revId": "3795202b20efc29f70984021340fe9587baf22da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d385cdd9_10c34e0c",
         "filename": "host/example_custom_actions/README.txt",
         "patchSetId": 9
@@ -60,6 +83,52 @@
       "writtenOn": "2020-10-26T20:32:28Z",
       "side": 1,
       "message": "this file should also contain:\n- the size of each message on the socket\n- the format of such messages",
+      "revId": "3795202b20efc29f70984021340fe9587baf22da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5fb1feb_db941919",
+        "filename": "host/example_custom_actions/main.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-27T21:00:28Z",
+      "side": 1,
+      "message": "This example would break if the user has more than one device connected over adb. Though if the intent is to not expose the config to the action server, I\u0027m not sure how to implement this either...",
+      "range": {
+        "startLine": 54,
+        "startChar": 16,
+        "endLine": 54,
+        "endChar": 33
+      },
+      "revId": "3795202b20efc29f70984021340fe9587baf22da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fe4776f_499fe043",
+        "filename": "host/example_custom_actions/main.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-27T21:00:28Z",
+      "side": 1,
+      "message": "There may be another \"adb\" executable in the PATH that can conflict with the \"adb\" executable bundled with cuttlefish. Consider using DefaultHostArtifactsPath.",
+      "range": {
+        "startLine": 56,
+        "startChar": 27,
+        "endLine": 56,
+        "endChar": 30
+      },
       "revId": "3795202b20efc29f70984021340fe9587baf22da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -82,6 +151,99 @@
         "startChar": 6,
         "endLine": 194,
         "endChar": 36
+      },
+      "revId": "3795202b20efc29f70984021340fe9587baf22da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd9ac72c_ee8208c0",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-27T21:00:28Z",
+      "side": 1,
+      "message": "A lot of our existing implementation passes file descriptor numbers as integer arguments, but if you\u0027re set on using a string, it\u0027s also possible to use /dev/fd/NNNN as an argument if you think it will be more convenient / familiar for vendors to receive a string path.",
+      "parentUuid": "3f16b4b3_7db974f2",
+      "range": {
+        "startLine": 192,
+        "startChar": 6,
+        "endLine": 194,
+        "endChar": 36
+      },
+      "revId": "3795202b20efc29f70984021340fe9587baf22da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "084b7ec1_d3a85eb9",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-27T21:00:28Z",
+      "side": 1,
+      "message": "Consider moving these type definitions to their own file, and defining a constructor that accepts a Json::Value input and a member function that produces a Json::Value for conversion from / to json.",
+      "range": {
+        "startLine": 193,
+        "startChar": 2,
+        "endLine": 202,
+        "endChar": 4
+      },
+      "revId": "3795202b20efc29f70984021340fe9587baf22da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04892d1a_f5abd530",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-27T21:00:28Z",
+      "side": 1,
+      "message": "Please separate out the logic of parsing CustomActionConfig values out of a file. For all other config parameters there is a paired get/set with only the parameter type.",
+      "range": {
+        "startLine": 203,
+        "startChar": 2,
+        "endLine": 203,
+        "endChar": 58
+      },
+      "revId": "3795202b20efc29f70984021340fe9587baf22da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "648ba558_a5652c22",
+        "filename": "host_package.mk",
+        "patchSetId": 9
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-27T21:00:28Z",
+      "side": 1,
+      "message": "FYI: jiyong@ has been reimplementing the functionality of this file in Soong:\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/build/cvd-host-package.go;drc\u003d69918ccd6362cc5e5c6b9ba9476872121a360062\n\nThere\u0027s an outstanding change to switch over to this new mechanism in aosp/1465866. Is it possible to implement this functionality in the new build system as well?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 79
       },
       "revId": "3795202b20efc29f70984021340fe9587baf22da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
