@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daf20956_fd22242e",
+        "filename": "host/libs/websocket/websocket_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-10-27T19:19:55Z",
+      "side": 1,
+      "message": "Consider renaming this to Serve or ServerLoop. \u0027Start\u0027 looks more like it will start the server (in a thread) and return immediately.",
+      "range": {
+        "startLine": 96,
+        "startChar": 22,
+        "endLine": 96,
+        "endChar": 27
+      },
+      "revId": "28855e69575f8e408e4a4038f434843f9eb4d8ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "614a762b_59c44071",
+        "filename": "host/libs/websocket/websocket_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-10-27T19:19:55Z",
+      "side": 1,
+      "message": "nit: 80 columns",
+      "range": {
+        "startLine": 105,
+        "startChar": 100,
+        "endLine": 105,
+        "endChar": 115
+      },
+      "revId": "28855e69575f8e408e4a4038f434843f9eb4d8ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaa3adce_43d40874",
+        "filename": "host/libs/websocket/websocket_server.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-10-27T19:19:55Z",
+      "side": 1,
+      "message": "nit: 80 columns",
+      "range": {
+        "startLine": 45,
+        "startChar": 100,
+        "endLine": 45,
+        "endChar": 102
+      },
+      "revId": "28855e69575f8e408e4a4038f434843f9eb4d8ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
