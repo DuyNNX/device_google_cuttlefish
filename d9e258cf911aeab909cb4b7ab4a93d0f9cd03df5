@@ -1,0 +1,520 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005798256",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1479396?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "432466a3_cefb185f",
+          "description": "Change to \"host/libs/audio_connector/shm_layout.h\"",
+          "replacements": [
+            {
+              "path": "host/libs/audio_connector/shm_layout.h",
+              "range": {
+                "startLine": 23,
+                "startChar": 8,
+                "endLine": 23,
+                "endChar": 15
+              },
+              "replacement": "ASSERT"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "741bc3ff_756f15a0",
+        "filename": "host/libs/audio_connector/shm_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-10-28T23:12:15Z",
+      "side": 1,
+      "message": "Common typo found: \"ASSSERT\" -- should it be \"ASSERT\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027NO_TYPO_CHECK\u003d\u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 15
+      },
+      "revId": "d9e258cf911aeab909cb4b7ab4a93d0f9cd03df5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005798256",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1479396?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "41133b46_842f4df3",
+          "description": "Change to \"host/libs/audio_connector/shm_layout.h\"",
+          "replacements": [
+            {
+              "path": "host/libs/audio_connector/shm_layout.h",
+              "range": {
+                "startLine": 30,
+                "startChar": 34,
+                "endLine": 30,
+                "endChar": 43
+              },
+              "replacement": "targeted"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "ddad4876_b0f7d68f",
+        "filename": "host/libs/audio_connector/shm_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-10-28T23:12:15Z",
+      "side": 1,
+      "message": "Common typo found: \"targetted\" -- should it be \"targeted\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027NO_TYPO_CHECK\u003d\u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 30,
+        "startChar": 34,
+        "endLine": 30,
+        "endChar": 43
+      },
+      "revId": "d9e258cf911aeab909cb4b7ab4a93d0f9cd03df5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005798256",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1479396?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "a02f81d0_a3034d75",
+          "description": "Change to \"host/libs/audio_connector/shm_layout.h\"",
+          "replacements": [
+            {
+              "path": "host/libs/audio_connector/shm_layout.h",
+              "range": {
+                "startLine": 39,
+                "startChar": 0,
+                "endLine": 39,
+                "endChar": 7
+              },
+              "replacement": "ASSERT"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "8efbc293_c0ffe6eb",
+        "filename": "host/libs/audio_connector/shm_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-10-28T23:12:15Z",
+      "side": 1,
+      "message": "Common typo found: \"ASSSERT\" -- should it be \"ASSERT\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027NO_TYPO_CHECK\u003d\u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 7
+      },
+      "revId": "d9e258cf911aeab909cb4b7ab4a93d0f9cd03df5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005798256",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1479396?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "c43b5b72_39359255",
+          "description": "Change to \"host/libs/audio_connector/shm_layout.h\"",
+          "replacements": [
+            {
+              "path": "host/libs/audio_connector/shm_layout.h",
+              "range": {
+                "startLine": 67,
+                "startChar": 0,
+                "endLine": 67,
+                "endChar": 7
+              },
+              "replacement": "ASSERT"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "1656e116_6e5e87dc",
+        "filename": "host/libs/audio_connector/shm_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-10-28T23:12:15Z",
+      "side": 1,
+      "message": "Common typo found: \"ASSSERT\" -- should it be \"ASSERT\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027NO_TYPO_CHECK\u003d\u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 7
+      },
+      "revId": "d9e258cf911aeab909cb4b7ab4a93d0f9cd03df5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005798256",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1479396?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "f04c58df_7b3c1ea2",
+          "description": "Change to \"host/libs/audio_connector/shm_layout.h\"",
+          "replacements": [
+            {
+              "path": "host/libs/audio_connector/shm_layout.h",
+              "range": {
+                "startLine": 73,
+                "startChar": 0,
+                "endLine": 73,
+                "endChar": 7
+              },
+              "replacement": "ASSERT"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "641d189f_32700e6f",
+        "filename": "host/libs/audio_connector/shm_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-10-28T23:12:15Z",
+      "side": 1,
+      "message": "Common typo found: \"ASSSERT\" -- should it be \"ASSERT\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027NO_TYPO_CHECK\u003d\u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 7
+      },
+      "revId": "d9e258cf911aeab909cb4b7ab4a93d0f9cd03df5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005798256",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1479396?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "40a29df3_e039e98c",
+          "description": "Change to \"host/libs/audio_connector/shm_layout.h\"",
+          "replacements": [
+            {
+              "path": "host/libs/audio_connector/shm_layout.h",
+              "range": {
+                "startLine": 81,
+                "startChar": 0,
+                "endLine": 81,
+                "endChar": 7
+              },
+              "replacement": "ASSERT"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "fc92ca0d_61c02277",
+        "filename": "host/libs/audio_connector/shm_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-10-28T23:12:15Z",
+      "side": 1,
+      "message": "Common typo found: \"ASSSERT\" -- should it be \"ASSERT\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027NO_TYPO_CHECK\u003d\u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 7
+      },
+      "revId": "d9e258cf911aeab909cb4b7ab4a93d0f9cd03df5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005798256",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1479396?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "012b005a_c2292454",
+          "description": "Change to \"host/libs/audio_connector/shm_layout.h\"",
+          "replacements": [
+            {
+              "path": "host/libs/audio_connector/shm_layout.h",
+              "range": {
+                "startLine": 86,
+                "startChar": 0,
+                "endLine": 86,
+                "endChar": 7
+              },
+              "replacement": "ASSERT"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "9e1e0a83_cccc6546",
+        "filename": "host/libs/audio_connector/shm_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-10-28T23:12:15Z",
+      "side": 1,
+      "message": "Common typo found: \"ASSSERT\" -- should it be \"ASSERT\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027NO_TYPO_CHECK\u003d\u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 7
+      },
+      "revId": "d9e258cf911aeab909cb4b7ab4a93d0f9cd03df5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005798256",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1479396?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "858d469a_edb41950",
+          "description": "Change to \"host/libs/audio_connector/shm_layout.h\"",
+          "replacements": [
+            {
+              "path": "host/libs/audio_connector/shm_layout.h",
+              "range": {
+                "startLine": 99,
+                "startChar": 0,
+                "endLine": 99,
+                "endChar": 7
+              },
+              "replacement": "ASSERT"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "82dc892a_34d3038c",
+        "filename": "host/libs/audio_connector/shm_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-10-28T23:12:15Z",
+      "side": 1,
+      "message": "Common typo found: \"ASSSERT\" -- should it be \"ASSERT\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027NO_TYPO_CHECK\u003d\u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 7
+      },
+      "revId": "d9e258cf911aeab909cb4b7ab4a93d0f9cd03df5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005798256",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1479396?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "6414af26_ca3df94f",
+          "description": "Change to \"host/libs/audio_connector/shm_layout.h\"",
+          "replacements": [
+            {
+              "path": "host/libs/audio_connector/shm_layout.h",
+              "range": {
+                "startLine": 116,
+                "startChar": 0,
+                "endLine": 116,
+                "endChar": 7
+              },
+              "replacement": "ASSERT"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "600eea5f_7e772fc1",
+        "filename": "host/libs/audio_connector/shm_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-10-28T23:12:15Z",
+      "side": 1,
+      "message": "Common typo found: \"ASSSERT\" -- should it be \"ASSERT\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027NO_TYPO_CHECK\u003d\u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 7
+      },
+      "revId": "d9e258cf911aeab909cb4b7ab4a93d0f9cd03df5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005798256",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1479396?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "40ad6208_be713f3d",
+          "description": "Change to \"host/libs/audio_connector/shm_layout.h\"",
+          "replacements": [
+            {
+              "path": "host/libs/audio_connector/shm_layout.h",
+              "range": {
+                "startLine": 121,
+                "startChar": 0,
+                "endLine": 121,
+                "endChar": 7
+              },
+              "replacement": "ASSERT"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "380daa2a_5e4b9663",
+        "filename": "host/libs/audio_connector/shm_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-10-28T23:12:15Z",
+      "side": 1,
+      "message": "Common typo found: \"ASSSERT\" -- should it be \"ASSERT\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027NO_TYPO_CHECK\u003d\u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 7
+      },
+      "revId": "d9e258cf911aeab909cb4b7ab4a93d0f9cd03df5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005798256",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1479396?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "490e45a4_0f195545",
+          "description": "Change to \"host/libs/audio_connector/shm_layout.h\"",
+          "replacements": [
+            {
+              "path": "host/libs/audio_connector/shm_layout.h",
+              "range": {
+                "startLine": 127,
+                "startChar": 0,
+                "endLine": 127,
+                "endChar": 7
+              },
+              "replacement": "ASSERT"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "2b0d607d_e440a796",
+        "filename": "host/libs/audio_connector/shm_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-10-28T23:12:15Z",
+      "side": 1,
+      "message": "Common typo found: \"ASSSERT\" -- should it be \"ASSERT\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027NO_TYPO_CHECK\u003d\u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 7
+      },
+      "revId": "d9e258cf911aeab909cb4b7ab4a93d0f9cd03df5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000005798256",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1479396?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "74ad44a9_e9005520",
+          "description": "Change to \"host/libs/audio_connector/shm_layout.h\"",
+          "replacements": [
+            {
+              "path": "host/libs/audio_connector/shm_layout.h",
+              "range": {
+                "startLine": 136,
+                "startChar": 0,
+                "endLine": 136,
+                "endChar": 7
+              },
+              "replacement": "ASSERT"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "f40ba546_2729c2f8",
+        "filename": "host/libs/audio_connector/shm_layout.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-10-28T23:12:15Z",
+      "side": 1,
+      "message": "Common typo found: \"ASSSERT\" -- should it be \"ASSERT\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027NO_TYPO_CHECK\u003d\u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 7
+      },
+      "revId": "d9e258cf911aeab909cb4b7ab4a93d0f9cd03df5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
