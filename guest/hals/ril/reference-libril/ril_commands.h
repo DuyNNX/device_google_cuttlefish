@@ -174,4 +174,5 @@
     {RIL_REQUEST_CDMA_SEND_SMS_EXPECT_MORE, radio_1_6::sendCdmaSmsExpectMoreResponse},
     {RIL_REQUEST_GET_BARRING_INFO, radio_1_6::getBarringInfoResponse},
     {RIL_REQUEST_ENABLE_NR_DUAL_CONNECTIVITY, radio_1_6::enableNrDualConnectivityResponse},
-    {RIL_REQUEST_IS_NR_DUAL_CONNECTIVITY_ENABLED, radio_1_6::isNrDualConnectivityEnabledResponse}
+    {RIL_REQUEST_IS_NR_DUAL_CONNECTIVITY_ENABLED, radio_1_6::isNrDualConnectivityEnabledResponse},
+    {RIL_REQUEST_SET_ALLOWED_NETWORK_TYPE_BITMAP, radio_1_6::setAllowedNetworkTypeBitmapResponse}
