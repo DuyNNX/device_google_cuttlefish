@@ -601,8 +601,9 @@ struct RadioImpl_1_6 : public V1_6::IRadio {
             const hidl_vec<hidl_string>& dnses);
     Return<void> sendSms_1_6(int32_t serial, const GsmSmsMessage& message);
     Return<void> sendSMSExpectMore_1_6(int32_t serial, const GsmSmsMessage& message);
-    Return<void> sendCdmaSms_1_6(int32_t serial, const CdmaSmsMessage& sms);
-    Return<void> sendCdmaSmsExpectMore_1_6(int32_t serial, const CdmaSmsMessage& sms);
+    Return<void> sendCdmaSms_1_6(int32_t serial, const CdmaSmsMessage& sms, bool isRetry);
+    Return<void> sendCdmaSmsExpectMore_1_6(int32_t serial, const CdmaSmsMessage& sms,
+            bool isRetry);
     Return<void> setRadioPower_1_6(int32_t serial, bool powerOn, bool forEmergencyCall,
             bool preferredForEmergencyCall);
 };
@@ -1987,7 +1988,8 @@ Return<void> RadioImpl_1_6::sendCdmaSms(int32_t serial, const CdmaSmsMessage& sm
     return Void();
 }
 
-Return<void> RadioImpl_1_6::sendCdmaSms_1_6(int32_t serial, const CdmaSmsMessage& sms) {
+Return<void> RadioImpl_1_6::sendCdmaSms_1_6(int32_t serial, const CdmaSmsMessage& sms,
+        bool isRetry) {
 #if VDBG
     RLOGD("sendCdmaSms: serial %d", serial);
 #endif
@@ -4335,7 +4337,8 @@ Return<void> RadioImpl_1_6::sendCdmaSmsExpectMore(int32_t serial, const CdmaSmsM
     return Void();
 }
 
-Return<void> RadioImpl_1_6::sendCdmaSmsExpectMore_1_6(int32_t serial, const CdmaSmsMessage& sms) {
+Return<void> RadioImpl_1_6::sendCdmaSmsExpectMore_1_6(int32_t serial, const CdmaSmsMessage& sms,
+        bool isRetry) {
 #if VDBG
     RLOGD("sendCdmaSmsExpectMore: serial %d", serial);
 #endif
