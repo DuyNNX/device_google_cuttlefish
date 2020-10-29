@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96b31155_957407b1",
+        "filename": "tests/powerwash/src/com/android/cuttlefish/tests/PowerwashTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2020-10-29T21:53:51Z",
+      "side": 1,
+      "message": "Is there a better way to confirm powerwash is performed?",
+      "range": {
+        "startLine": 47,
+        "startChar": 36,
+        "endLine": 47,
+        "endChar": 53
+      },
+      "revId": "5847ef8a4d22fe41dc27a232fbdb27e00cc91291",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
