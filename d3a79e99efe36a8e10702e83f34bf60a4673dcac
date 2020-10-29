@@ -16,6 +16,23 @@
       "message": "PTAL - kmsg change is now merged.",
       "revId": "d3a79e99efe36a8e10702e83f34bf60a4673dcac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7141f1e8_c6f442ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1060831
+      },
+      "writtenOn": "2020-10-29T13:57:08Z",
+      "side": 1,
+      "message": "Ping?",
+      "revId": "d3a79e99efe36a8e10702e83f34bf60a4673dcac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
