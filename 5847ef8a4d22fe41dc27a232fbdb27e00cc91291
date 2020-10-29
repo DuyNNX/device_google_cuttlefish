@@ -70,6 +70,30 @@
       },
       "revId": "5847ef8a4d22fe41dc27a232fbdb27e00cc91291",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5b8204e_17fe10b8",
+        "filename": "tests/powerwash/src/com/android/cuttlefish/tests/PowerwashTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-29T23:30:04Z",
+      "side": 1,
+      "message": "I don\u0027t think a reboot would have any noticeable change after a powerwash: the \"files lost on stop_cvd\" problem is due to cached / uncommitted writes for the kernel inside the virtual machine, while powerwash shuts down the virtual machine and wipes any change to the virtual hard drive / storage media.",
+      "parentUuid": "bf88c5e6_7ea267f3",
+      "range": {
+        "startLine": 47,
+        "startChar": 36,
+        "endLine": 47,
+        "endChar": 53
+      },
+      "revId": "5847ef8a4d22fe41dc27a232fbdb27e00cc91291",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
