@@ -272,7 +272,8 @@ bool IsValidComposition(hwc_composer_device_1_t* dev, int num_layers,
 
 // return 0 for successful
 // return < 0 if failed
-int GetExternalDisplayConfigs(std::vector<struct external_display_config_t>* configs) {
+int GetExternalDisplayConfigsFromProp(
+    std::vector<struct external_display_config_t>* configs) {
   // this guest property, hwservicemanager.external.displays,
   // specifies multi-display info, with comma (,) as separator
   // each display has the following info:
@@ -365,7 +366,7 @@ static int cvd_hwc_set(hwc_composer_device_1_t* dev, size_t numDisplays,
     }
     retval =
         reinterpret_cast<cvd_hwc_composer_device_1_t*>(dev)->composer->SetLayers(
-            contents->numHwLayers, layers);
+            disp, contents->numHwLayers, layers);
     if (retval != 0) break;
 
     int closedFds = 0;
@@ -395,11 +396,14 @@ static void cvd_hwc_register_procs(hwc_composer_device_1_t* dev,
   pdev->vsync_data.procs = procs;
   if (procs) {
       std::vector<struct external_display_config_t> configs;
-      int res = GetExternalDisplayConfigs(&configs);
+      int res = GetExternalDisplayConfigsFromProp(&configs);
       if (res == 0 && !configs.empty()) {
           // configs will be used in the future
           procs->hotplug(procs, HWC_DISPLAY_EXTERNAL, 1);
+          return;
       }
+
+      res = GetExternalDisplayConfigsFromDeviceConfig(&configs);
   }
 }
 
@@ -443,7 +447,9 @@ static void cvd_hwc_dump(hwc_composer_device_1_t* dev, char* buff, int buff_len)
 
 static int cvd_hwc_get_display_configs(hwc_composer_device_1_t* /*dev*/, int disp,
                                        uint32_t* configs, size_t* numConfigs) {
-  if (*numConfigs == 0) return 0;
+  if (*numConfigs == 0) {
+    return 0;
+  }
 
   if (IS_PRIMARY_DISPLAY(disp) || IS_EXTERNAL_DISPLAY(disp)) {
     configs[0] = 0;
@@ -455,25 +461,34 @@ static int cvd_hwc_get_display_configs(hwc_composer_device_1_t* /*dev*/, int dis
 }
 
 static int32_t cvd_hwc_attribute(struct cvd_hwc_composer_device_1_t* pdev,
+                                 int display_number,
                                  const uint32_t attribute) {
   switch (attribute) {
-    case HWC_DISPLAY_VSYNC_PERIOD:
+    case HWC_DISPLAY_VSYNC_PERIOD: {
       return pdev->vsync_data.vsync_period_ns;
-    case HWC_DISPLAY_WIDTH:
-      return pdev->composer->x_res();
-    case HWC_DISPLAY_HEIGHT:
-      return pdev->composer->y_res();
-    case HWC_DISPLAY_DPI_X:
-      ALOGI("Reporting DPI_X of %d", pdev->composer->dpi());
+    }
+    case HWC_DISPLAY_WIDTH: {
+      return cuttlefish::ScreenView::ScreenWidth(display_number);
+    }
+    case HWC_DISPLAY_HEIGHT: {
+      return cuttlefish::ScreenView::ScreenHeight(display_number);
+    }
+    case HWC_DISPLAY_DPI_X: {
+      int32_t dpi = cuttlefish::ScreenView::ScreenDPI(display_number);
+      ALOGI("Reporting DPI_X of %d", dpi);
       // The number of pixels per thousand inches
-      return pdev->composer->dpi() * 1000;
-    case HWC_DISPLAY_DPI_Y:
-      ALOGI("Reporting DPI_Y of %d", pdev->composer->dpi());
+      return dpi * 1000;
+    }
+    case HWC_DISPLAY_DPI_Y: {
+      int32_t dpi = cuttlefish::ScreenView::ScreenDPI(display_number);
+      ALOGI("Reporting DPI_Y of %d", dpi);
       // The number of pixels per thousand inches
-      return pdev->composer->dpi() * 1000;
-    default:
+      return dpi * 1000;
+    }
+    default: {
       ALOGE("unknown display attribute %u", attribute);
       return -EINVAL;
+    }
   }
 }
 
@@ -489,7 +504,7 @@ static int cvd_hwc_get_display_attributes(hwc_composer_device_1_t* dev, int disp
   }
 
   for (int i = 0; attributes[i] != HWC_DISPLAY_NO_ATTRIBUTE; i++) {
-    values[i] = cvd_hwc_attribute(pdev, attributes[i]);
+    values[i] = cvd_hwc_attribute(pdev, disp, attributes[i]);
   }
 
   return 0;
@@ -529,7 +544,8 @@ int cvd_hwc_open(std::unique_ptr<ScreenView> screen_view,
           strerror(errno));
   }
   dev->vsync_data.vsync_base_timestamp = int64_t(rt.tv_sec) * 1e9 + rt.tv_nsec;
-  dev->vsync_data.vsync_period_ns = 1e9 / screen_view->refresh_rate();
+  dev->vsync_data.vsync_period_ns =
+    1e9 / cuttlefish::ScreenView::ScreenRefreshRateHz(0);
 
   dev->base.common.tag = HARDWARE_DEVICE_TAG;
   dev->base.common.version = HWC_DEVICE_API_VERSION_1_1;
