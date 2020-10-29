@@ -22,6 +22,30 @@
       },
       "revId": "5847ef8a4d22fe41dc27a232fbdb27e00cc91291",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc179e1e_f98a72f9",
+        "filename": "tests/powerwash/src/com/android/cuttlefish/tests/PowerwashTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-10-29T23:13:18Z",
+      "side": 1,
+      "message": "It might be valuable to do an adb reboot first and check that the file persists after the adb reboot. The original motivation for aosp/1442073 was noticing that some files didn\u0027t persist after `stop_cvd` but that an `adb reboot` did cause them to persist, as the orderly shutdown forced any outstanding filesystem changes to be fully applied to disk.",
+      "parentUuid": "96b31155_957407b1",
+      "range": {
+        "startLine": 47,
+        "startChar": 36,
+        "endLine": 47,
+        "endChar": 53
+      },
+      "revId": "5847ef8a4d22fe41dc27a232fbdb27e00cc91291",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
