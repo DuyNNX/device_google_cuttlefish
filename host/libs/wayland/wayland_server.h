@@ -30,7 +30,8 @@ namespace internal {
 struct WaylandServerState;
 }  // namespace internal
 
-using FrameCallback = std::function<void(std::uint32_t /*frame_number*/,
+using FrameCallback = std::function<void(std::uint32_t /*display_number*/,
+                                         std::uint32_t /*frame_number*/,
                                          std::uint8_t* /*frame_pixels*/)>;
 
 // A Wayland compositing server that provides an interface for receiving frame
@@ -51,7 +52,8 @@ class WaylandServer {
 
     // Registers a callback to run on the next frame available after the given
     // frame number.
-    std::future<void> OnFrameAfter(std::uint32_t frame_number,
+    std::future<void> OnFrameAfter(std::uint32_t display_number,
+                                   std::uint32_t frame_number,
                                    const FrameCallback& frame_callback);
 
   private:

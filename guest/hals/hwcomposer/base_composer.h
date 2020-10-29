@@ -16,6 +16,7 @@
 
 #pragma once
 
+#include <cstdint>
 #include <memory>
 
 #include "guest/hals/hwcomposer/gralloc_utils.h"
@@ -30,17 +31,17 @@ class BaseComposer {
   virtual ~BaseComposer() = default;
 
   virtual bool IsValidLayer(const hwc_layer_1_t& layer);
+
   // Sets the composition type of each layer and returns the number of layers
   // to be composited by the hwcomposer.
-  virtual int PrepareLayers(size_t num_layers, hwc_layer_1_t* layers);
-  // Returns 0 if successful.
-  virtual int SetLayers(size_t num_layers, hwc_layer_1_t* layers);
-  virtual void Dump(char* buff, int buff_len);
+  virtual int PrepareLayers(std::size_t num_layers, hwc_layer_1_t* layers);
 
-  int32_t x_res() { return screen_view_->x_res(); }
-  int32_t y_res() { return screen_view_->y_res(); }
-  int32_t dpi() { return screen_view_->dpi(); }
-  int32_t refresh_rate() { return screen_view_->refresh_rate(); }
+  // Returns 0 if successful.
+  virtual int SetLayers(std::uint32_t display_number,
+                        std::size_t num_layers,
+                        hwc_layer_1_t* layers);
+
+  virtual void Dump(char* buff, int buff_len);
 
  protected:
   std::unique_ptr<ScreenView> screen_view_;
@@ -48,6 +49,8 @@ class BaseComposer {
 
  private:
   // Returns buffer offset or negative on error.
-  int PostFrameBufferTarget(buffer_handle_t handle);
+  int PostFrameBufferTarget(std::uint32_t display_number,
+                            buffer_handle_t handle);
 };
+
 }  // namespace cuttlefish
