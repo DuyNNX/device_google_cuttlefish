@@ -16,8 +16,10 @@
 #pragma once
 
 #include <condition_variable>
+#include <deque>
 #include <functional>
 #include <mutex>
+#include <optional>
 #include <thread>
 #include <vector>
 
@@ -31,34 +33,62 @@ class VsocketScreenView : public ScreenView {
   VsocketScreenView();
   virtual ~VsocketScreenView();
 
-  void Broadcast(int buffer_id,
-                 const CompositionStats* stats = nullptr) override;
-  void* GetBuffer(int fb_index) override;
+  std::uint8_t* AcquireNextBuffer(std::uint32_t display_number) override;
 
-  int32_t x_res() const override;
-  int32_t y_res() const override;
-  int32_t dpi() const override;
-  int32_t refresh_rate() const override;
-
-  int num_buffers() const override;
+  void PresentAcquiredBuffer(std::uint32_t display_number) override;
 
  private:
   bool ConnectToScreenServer();
-  void GetScreenParameters();
+
   void BroadcastLoop();
 
-  std::vector<char> inner_buffer_;
+  class DisplayHelper {
+   public:
+    DisplayHelper(std::uint32_t display_number);
+
+    DisplayHelper(const DisplayHelper&) = delete;
+    DisplayHelper& operator=(const DisplayHelper&) = delete;
+
+    DisplayHelper(DisplayHelper&&) = delete;
+    DisplayHelper& operator=(DisplayHelper&&) = delete;
+
+    std::uint8_t* AcquireNextBuffer();
+
+    void PresentAcquiredBuffer();
+
+    // Returns true if this display has a new frame ready to be sent.
+    bool HasPresentBuffer();
+
+    void ProcessPresentBuffer(
+      std::function<void(std::uint32_t /*display_number*/,
+                         std::size_t /*frame_size_bytes*/,
+                         std::uint8_t* /*frame_bytes*/)> callback);
+
+   private:
+    std::uint8_t* GetBuffer(std::uint32_t index);
+
+    static constexpr std::uint32_t kNumBuffersPerDisplay = 8;
+
+    std::uint32_t display_number_ = 0;
+
+    std::size_t buffer_size_ = 0;
+    std::vector<std::uint8_t> buffers_;
+
+    std::mutex acquire_mutex_;
+    std::deque<std::uint32_t> acquirable_buffers_indexes_;
+    std::optional<std::uint32_t> acquired_buffer_index_;
+
+    std::mutex present_mutex_;
+    std::optional<std::uint32_t> present_buffer_index_;
+  };
+
+  std::vector<std::unique_ptr<DisplayHelper>> display_helpers_;
+
   cuttlefish::SharedFD screen_server_;
   std::thread broadcast_thread_;
-  int current_offset_ = 0;
-  int current_seq_ = 0;
   std::mutex mutex_;
   std::condition_variable cond_var_;
   bool running_ = true;
-  int32_t x_res_{720};
-  int32_t y_res_{1280};
-  int32_t dpi_{160};
-  int32_t refresh_rate_{60};
 };
 
 }  // namespace cuttlefish

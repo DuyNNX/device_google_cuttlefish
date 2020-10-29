@@ -190,7 +190,8 @@ void compositor_create_surface(wl_client* client,
                << " compositor=" << compositor
                << " id=" << id;
 
-  Surface* surface = GetUserData<Surface>(compositor);
+  Surfaces* surfaces = GetUserData<Surfaces>(compositor);
+  Surface* surface = surfaces->GetOrCreateSurface(id);
 
   wl_resource* surface_resource = wl_resource_create(
       client, &wl_surface_interface, wl_resource_get_version(compositor), id);
@@ -239,9 +240,9 @@ void bind_compositor(wl_client* client,
 
 }  // namespace
 
-void BindCompositorInterface(wl_display* display, Surface* surface) {
+void BindCompositorInterface(wl_display* display, Surfaces* surfaces) {
   wl_global_create(display, &wl_compositor_interface, kCompositorVersion,
-                   surface, bind_compositor);
+                   surfaces, bind_compositor);
 }
 
 }  // namespace wayland
