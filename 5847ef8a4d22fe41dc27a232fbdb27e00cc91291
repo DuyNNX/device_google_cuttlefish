@@ -46,6 +46,30 @@
       },
       "revId": "5847ef8a4d22fe41dc27a232fbdb27e00cc91291",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf88c5e6_7ea267f3",
+        "filename": "tests/powerwash/src/com/android/cuttlefish/tests/PowerwashTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2020-10-29T23:26:07Z",
+      "side": 1,
+      "message": "Sounds like powerwash is better to follow up with a device reboot, should we just add the action to powerwashGce?",
+      "parentUuid": "fc179e1e_f98a72f9",
+      "range": {
+        "startLine": 47,
+        "startChar": 36,
+        "endLine": 47,
+        "endChar": 53
+      },
+      "revId": "5847ef8a4d22fe41dc27a232fbdb27e00cc91291",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
