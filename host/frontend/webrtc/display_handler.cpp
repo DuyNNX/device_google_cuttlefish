@@ -34,7 +34,12 @@ DisplayHandler::DisplayHandler(
   std::uint32_t frame_num = 0;
   for (;;) {
     auto have_frame = screen_connector_->OnFrameAfter(
-        frame_num, [&, this](std::uint32_t fn, std::uint8_t* frame) {
+        display_num,
+        frame_num,
+        [&, this](
+            std::uint32_t /*display_number*/,
+            std::uint32_t fn,
+            std::uint8_t* frame) {
           frame_num = fn;
           std::shared_ptr<CvdVideoFrameBuffer> buffer(
               new CvdVideoFrameBuffer(display_w, display_h));

@@ -217,6 +217,13 @@ void CuttlefishConfig::set_memory_mb(int memory_mb) {
 int CuttlefishConfig::dpi() const { return (*dictionary_)[kDpi].asInt(); }
 void CuttlefishConfig::set_dpi(int dpi) { (*dictionary_)[kDpi] = dpi; }
 
+int CuttlefishConfig::refresh_rate_hz() const {
+  return (*dictionary_)[kRefreshRateHz].asInt();
+}
+void CuttlefishConfig::set_refresh_rate_hz(int refresh_rate_hz) {
+  (*dictionary_)[kRefreshRateHz] = refresh_rate_hz;
+}
+
 std::vector<CuttlefishConfig::DisplayConfig>
 CuttlefishConfig::display_configs() const {
   std::vector<DisplayConfig> display_configs;
@@ -240,13 +247,6 @@ void CuttlefishConfig::set_display_configs(
   }
 
   (*dictionary_)[kDisplayConfigs] = display_configs_json;
-}
-
-int CuttlefishConfig::refresh_rate_hz() const {
-  return (*dictionary_)[kRefreshRateHz].asInt();
-}
-void CuttlefishConfig::set_refresh_rate_hz(int refresh_rate_hz) {
-  (*dictionary_)[kRefreshRateHz] = refresh_rate_hz;
 }
 
 std::string CuttlefishConfig::kernel_image_path() const {

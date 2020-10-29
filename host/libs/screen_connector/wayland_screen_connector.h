@@ -28,7 +28,8 @@ class WaylandScreenConnector : public ScreenConnector {
  public:
   WaylandScreenConnector(int frames_fd);
 
-  bool OnFrameAfter(std::uint32_t frame_number,
+  bool OnFrameAfter(std::uint32_t display_number,
+  									std::uint32_t frame_number,
                     const FrameCallback& frame_callback) override;
 
  private:

@@ -153,27 +153,17 @@ class WrappedScreenView : public ScreenView {
       : screen_view_(std::move(screen_view)), stats_getter_(stats_getter) {}
   virtual ~WrappedScreenView() = default;
 
-  void Broadcast(int buffer_id, const CompositionStats*) override {
+  std::uint8_t* AcquireNextBuffer(std::uint32_t display_number) override {
+    return screen_view_->AcquireNextBuffer(display_number);
+  }
+
+  void PresentAcquiredBuffer(std::uint32_t display_number) override {
     // The composer object in stats_keeper produces null stats, use the ones
     // provided by the stats_keeper instead.
     CompositionStats stats;
     stats_getter_(&stats);
-    return screen_view_->Broadcast(buffer_id, &stats);
+    return screen_view_->PresentAcquiredBuffer(display_number);
   }
-
-  void* GetBuffer(int buffer_id) override {
-    return screen_view_->GetBuffer(buffer_id);
-  }
-
-  int32_t x_res() const override { return screen_view_->x_res(); }
-
-  int32_t y_res() const override { return screen_view_->y_res(); }
-
-  int32_t dpi() const override { return screen_view_->dpi(); }
-
-  int32_t refresh_rate() const override { return screen_view_->refresh_rate(); }
-
-  int num_buffers() const override { return screen_view_->num_buffers(); }
 
  private:
   std::unique_ptr<ScreenView> screen_view_;
@@ -202,7 +192,9 @@ class StatsKeepingComposer : public BaseComposer {
     return num_hwc_layers;
   }
 
-  int SetLayers(size_t num_layers, hwc_layer_1_t* layers) override {
+  int SetLayers(std::uint32_t /*display_number*/,
+                std::size_t num_layers,
+                hwc_layer_1_t* layers) override {
     stats_keeper_.RecordSetStart();
     return composer_.SetLayers(num_layers, layers);
   }

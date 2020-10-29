@@ -24,7 +24,8 @@
 
 namespace cuttlefish {
 
-using FrameCallback = std::function<void(std::uint32_t /*frame_number*/,
+using FrameCallback = std::function<void(std::uint32_t /*display_number*/,
+                                         std::uint32_t /*frame_number*/,
                                          std::uint8_t* /*frame_pixels*/)>;
 
 class ScreenConnector {
@@ -35,7 +36,8 @@ class ScreenConnector {
 
   // Runs the given callback on the next available frame after the given
   // frame number and returns true if successful.
-  virtual bool OnFrameAfter(std::uint32_t frame_number,
+  virtual bool OnFrameAfter(std::uint32_t display_number,
+                            std::uint32_t frame_number,
                             const FrameCallback& frame_callback) = 0;
 
   // Let the screen connector know when there are clients connected

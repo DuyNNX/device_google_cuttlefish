@@ -26,6 +26,6 @@
 namespace wayland {
 
 // Binds the compositor interface to the given wayland server.
-void BindCompositorInterface(wl_display* display, Surface* surface);
+void BindCompositorInterface(wl_display* display, Surfaces* surface);
 
 }  // namespace wayland
