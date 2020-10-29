@@ -94,6 +94,30 @@
       },
       "revId": "5847ef8a4d22fe41dc27a232fbdb27e00cc91291",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d215f33_dba12b8c",
+        "filename": "tests/powerwash/src/com/android/cuttlefish/tests/PowerwashTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2020-10-29T23:39:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5b8204e_17fe10b8",
+      "range": {
+        "startLine": 47,
+        "startChar": 36,
+        "endLine": 47,
+        "endChar": 53
+      },
+      "revId": "5847ef8a4d22fe41dc27a232fbdb27e00cc91291",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
