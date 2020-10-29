@@ -17,10 +17,13 @@
 
 #pragma once
 
+#include <future>
+#include <memory>
+#include <mutex>
 #include <optional>
 #include <stdint.h>
 #include <thread>
-#include <future>
+#include <unordered_map>
 
 #include <wayland-server-core.h>
 
@@ -29,7 +32,7 @@ namespace wayland {
 // Tracks the buffer associated with a Wayland surface.
 class Surface {
  public:
-  Surface() = default;
+  Surface(std::uint32_t id);
   virtual ~Surface() = default;
 
   Surface(const Surface& rhs) = delete;
@@ -54,7 +57,8 @@ class Surface {
   void Commit();
 
   using FrameCallbackPackaged =
-    std::packaged_task<void(std::uint32_t /*frame_number*/,
+    std::packaged_task<void(std::uint32_t /*display_number*/,
+                            std::uint32_t /*frame_number*/,
                             std::uint8_t* /*frame_pixels*/)>;
 
   // Registers a callback that should be invoked on the first frame after
@@ -63,6 +67,8 @@ class Surface {
                     FrameCallbackPackaged frame_callback);
 
  private:
+  std::uint32_t id_;
+
   struct State {
     uint32_t current_frame_number = 0;
 
@@ -87,6 +93,24 @@ class Surface {
 
   std::mutex callback_mutex_;
   std::optional<PendingFrameCallback> callback_;
+};
+
+class Surfaces {
+ public:
+  Surfaces() = default;
+  virtual ~Surfaces() = default;
+
+  Surfaces(const Surfaces& rhs) = delete;
+  Surfaces& operator=(const Surfaces& rhs) = delete;
+
+  Surfaces(Surfaces&& rhs) = delete;
+  Surfaces& operator=(Surfaces&& rhs) = delete;
+
+  Surface* GetOrCreateSurface(std::uint32_t id);
+
+ private:
+  std::mutex surfaces_mutex_;
+  std::unordered_map<std::uint32_t, std::unique_ptr<Surface>> surfaces_;
 };
 
 }  // namespace wayland

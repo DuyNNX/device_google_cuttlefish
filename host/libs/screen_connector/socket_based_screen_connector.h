@@ -33,28 +33,54 @@ class SocketBasedScreenConnector : public ScreenConnector {
  public:
   explicit SocketBasedScreenConnector(int frames_fd);
 
-  bool OnFrameAfter(std::uint32_t frame_number,
+  bool OnFrameAfter(std::uint32_t display_number,
+                    std::uint32_t frame_number,
                     const FrameCallback& frame_callback) override;
 
   void ReportClientsConnected(bool have_clients) override;
 
  private:
-  static constexpr int NUM_BUFFERS_ = 4;
-
-  int WaitForNewFrameSince(std::uint32_t* seq_num);
-  void* GetBuffer(int buffer_idx);
   void ServerLoop(int frames_fd);
-  void BroadcastNewFrame(int buffer_idx);
 
-  std::vector<std::uint8_t> buffer_ =
-      std::vector<std::uint8_t>(NUM_BUFFERS_ * ScreenSizeInBytes());
-  std::uint32_t seq_num_{0};
-  int newest_buffer_ = 0;
-  std::condition_variable new_frame_cond_var_;
-  std::mutex new_frame_mtx_;
+  class DisplayHelper {
+   public:
+    DisplayHelper(std::uint32_t display_number);
+
+    DisplayHelper(const DisplayHelper&) = delete;
+    DisplayHelper& operator=(const DisplayHelper&) = delete;
+
+    DisplayHelper(DisplayHelper&&) = delete;
+    DisplayHelper& operator=(DisplayHelper&&) = delete;
+
+    bool OnFrameAfter(std::uint32_t frame_number,
+                      const FrameCallback& frame_callback);
+
+    std::uint8_t* GetReceiveBuffer();
+
+    void BroadcastFrameReceived();
+
+   private:
+    std::uint8_t* GetBuffer(std::uint32_t index);
+
+    static constexpr std::uint32_t kNumBuffersPerDisplay = 4;
+
+    std::uint32_t display_number_ = 0;
+
+    std::size_t buffer_size_ = 0;
+    std::vector<std::uint8_t> buffers_;
+
+    std::uint32_t receive_buffer_index_ = 0;
+
+    std::mutex latest_frame_mutex_;
+    std::condition_variable latest_frame_condition_;
+    std::uint32_t latest_frame_number_ = 0;
+    std::uint32_t latest_frame_buffer_index_ = 0;
+  };
+
   std::thread screen_server_thread_;
   cuttlefish::SharedFD client_connection_;
   bool have_clients_ = false;
+  std::vector<std::unique_ptr<DisplayHelper>> display_helpers_;
 };
 
 } // namespace cuttlefish
