@@ -88,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c96ef45b_4d195e9a",
+        "filename": "common/frontend/socket_vsock_proxy/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-10-29T18:10:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a82fb49c_91ddf43a",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 6
+      },
+      "revId": "cfea2fb5e79511364203db702f006db518805341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2edd5f6_7adf40c8",
