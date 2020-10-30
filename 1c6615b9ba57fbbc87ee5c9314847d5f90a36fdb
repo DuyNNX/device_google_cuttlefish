@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "282d5171_ca508b9d",
         "filename": "shared/BoardConfig.mk",
@@ -20,10 +21,10 @@
         "endChar": 43
       },
       "revId": "1c6615b9ba57fbbc87ee5c9314847d5f90a36fdb",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "4629e4e6_f4aeda28",
         "filename": "shared/BoardConfig.mk",
@@ -44,10 +45,34 @@
         "endChar": 43
       },
       "revId": "1c6615b9ba57fbbc87ee5c9314847d5f90a36fdb",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fa87e61_a9677f8e",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1703091
+      },
+      "writtenOn": "2020-10-30T05:42:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4629e4e6_f4aeda28",
+      "range": {
+        "startLine": 25,
+        "startChar": 38,
+        "endLine": 25,
+        "endChar": 43
+      },
+      "revId": "1c6615b9ba57fbbc87ee5c9314847d5f90a36fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "11cc35db_4d797456",
         "filename": "shared/BoardConfig.mk",
@@ -67,10 +92,10 @@
         "endChar": 43
       },
       "revId": "1c6615b9ba57fbbc87ee5c9314847d5f90a36fdb",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
       "key": {
         "uuid": "346e6f5c_f7604459",
         "filename": "shared/BoardConfig.mk",
@@ -91,8 +116,7 @@
         "endChar": 43
       },
       "revId": "1c6615b9ba57fbbc87ee5c9314847d5f90a36fdb",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

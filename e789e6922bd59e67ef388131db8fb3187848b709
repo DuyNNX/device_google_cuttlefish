@@ -50,6 +50,23 @@
       "message": "ping...",
       "revId": "e789e6922bd59e67ef388131db8fb3187848b709",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1e443b6_f08e9ad2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1703091
+      },
+      "writtenOn": "2020-10-30T05:42:02Z",
+      "side": 1,
+      "message": "(close previous solved comments...sorry)",
+      "revId": "e789e6922bd59e67ef388131db8fb3187848b709",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
