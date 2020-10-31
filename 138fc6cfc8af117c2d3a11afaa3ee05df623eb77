@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa698020_db7b116e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2020-10-31T13:40:37Z",
+      "side": 1,
+      "message": "This is a clean relanding. A forward fix is at aosp/1483237",
+      "revId": "138fc6cfc8af117c2d3a11afaa3ee05df623eb77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
