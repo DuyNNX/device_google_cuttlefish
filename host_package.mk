@@ -4,14 +4,20 @@ ifeq ($(HOST_CROSS_OS)_$(HOST_CROSS_ARCH),linux_bionic_arm64)
 endif
 cvd_host_package_tar := $(soong_host_out)/cvd-host_package.tar.gz
 
+cvd_host_package_tar_legacy := $(HOST_OUT)/cvd-host_package.tar.gz
+
+$(cvd_host_package_tar_legacy): $(cvd_host_package_tar)
+	$(copy-file-to-target)
+
 .PHONY: hosttar
-hosttar: $(cvd_host_package_tar)
+hosttar: $(cvd_host_package_tar) $(cvd_host_package_tar_legacy)
 
 # Build this by default when a developer types make
-droidcore: $(cvd_host_package_tar)
+droidcore: $(cvd_host_package_tar) $(cvd_host_package_tar_legacy)
 
 # Dist
 $(call dist-for-goals, dist_files,$(cvd_host_package_tar))
 
 cvd_host_package_tar :=
+cvd_host_package_tar_legacy :=
 soong_host_out :=
