@@ -16,6 +16,23 @@
       "message": "Hi Steven,\n\nIt looks like you (or your script?) is using the old path out/host/linux-x86/cvd-host_package.tar.gz, which was changed to out/\"soong\"/host/... Could you confirm that?\n\nIf so, could you change it to point to the new path? In fact, you are encouraged to use out/dist/cvd-host_package.tar.gz and to do the `m dist` build.\n\nI am sending this patch with the assumption that it might be difficult for you to make the suggested change soon. But I wish I could revert this because this is creating same files across out/host and out/soong/host, which is simply a waste.",
       "revId": "81e987f72696887a3c35add04b6dd3099270e952",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8655069f_457fa450",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2020-11-01T00:19:40Z",
+      "side": 1,
+      "message": "Unrelated failures. Retrying.",
+      "revId": "81e987f72696887a3c35add04b6dd3099270e952",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
