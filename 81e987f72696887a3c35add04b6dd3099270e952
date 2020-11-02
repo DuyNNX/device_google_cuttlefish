@@ -51,6 +51,24 @@
       "parentUuid": "85e96184_f5e843a9",
       "revId": "81e987f72696887a3c35add04b6dd3099270e952",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59f94374_0c14e77e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-11-02T20:02:22Z",
+      "side": 1,
+      "message": "Andrew saw the same thing in b/172065015, so I think there is a deeper issue with the reverted CL here, and Steve\u0027s workflow is fine.",
+      "parentUuid": "73682f81_08b83437",
+      "revId": "81e987f72696887a3c35add04b6dd3099270e952",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
