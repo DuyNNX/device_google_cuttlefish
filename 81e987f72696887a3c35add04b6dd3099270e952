@@ -33,6 +33,24 @@
       "message": "Unrelated failures. Retrying.",
       "revId": "81e987f72696887a3c35add04b6dd3099270e952",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73682f81_08b83437",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131915
+      },
+      "writtenOn": "2020-11-02T17:14:32Z",
+      "side": 1,
+      "message": "I\u0027ll have to defer to the cuttlefish team here. I just did a clean build of aosp_cf_x86_phone-userdebug on a freshly synced tree, and when I ran launch_cvd to start cuttlefish to test something, it died because a number of host binaries hadn\u0027t been generated.",
+      "parentUuid": "85e96184_f5e843a9",
+      "revId": "81e987f72696887a3c35add04b6dd3099270e952",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
