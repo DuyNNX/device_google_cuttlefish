@@ -61,7 +61,7 @@ cvd_host_shared_libraries := \
     cuttlefish_net.so \
     liblog.so \
     libnl.so \
-    libc++.so \
+    libc++.so 1\
     libicuuc-host.so \
     libicui18n-host.so \
     libandroidicu-host.so \
