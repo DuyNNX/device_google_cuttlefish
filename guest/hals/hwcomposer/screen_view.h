@@ -22,14 +22,11 @@
 namespace cuttlefish {
 
 struct CompositionStats {
-  uint32_t num_prepare_calls;
   uint16_t num_layers;
   uint16_t num_hwcomposited_layers;
   timespec last_vsync;
-  timespec prepare_start;
-  timespec prepare_end;
-  timespec set_start;
-  timespec set_end;
+  timespec compose_layers_start;
+  timespec compose_layers_end;
 };
 
 class ScreenView {
