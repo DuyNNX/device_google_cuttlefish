@@ -1,0 +1,9 @@
+Autosubmit+1: Powei Feng <powei@google.com>
+Code-Review+2: Alistair Delva <adelva@google.com>
+DrNo-Review+1: Alistair Delva <adelva@google.com>
+Presubmit-Verified+1: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-by: Treehugger Robot <treehugger-gerrit@google.com>
+Submitted-at: Tue, 03 Nov 2020 08:14:12 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/google/cuttlefish/+/1485318
+Project: device/google/cuttlefish
+Branch: refs/heads/android10-gsi
