@@ -13,7 +13,7 @@
 // limitations under the License.
 
 cc_library_shared {
-    name: "hwcomposer.cutf",
+    name: "hwcomposer.cutf.old",
     relative_install_path: "hw",
     defaults: ["cuttlefish_guest_only"],
     vendor: true,
@@ -39,6 +39,63 @@ cc_library_shared {
         "gralloc_utils.cpp",
         "HWC2.cpp",
         "hwcomposer.cpp",
+        "MiniFence.cpp",
+        "screen_view.cpp",
+        "stats_keeper.cpp",
+        "vsocket_screen_view.cpp",
+    ],
+
+    include_dirs: [
+        "device/google/cuttlefish",
+    ],
+
+    export_include_dirs: ["."],
+
+    header_libs: ["libhardware_headers"],
+
+    static_libs: [
+        "libyuv_static",
+    ],
+
+    shared_libs: [
+        "android.hardware.graphics.mapper@4.0",
+        "libbase",
+        "libcutils",
+        "libcuttlefish_device_config",
+        "libcuttlefish_device_config_proto",
+        "libcuttlefish_utils",
+        "libcuttlefish_fs",
+        "libdrm",
+        "libgralloctypes",
+        "libhardware",
+        "libhidlbase",
+        "libjpeg",
+        "liblog",
+        "libsync",
+        "libutils",
+    ],
+}
+
+cc_library_shared {
+    name: "hwcomposer.cutf",
+    relative_install_path: "hw",
+    defaults: ["cuttlefish_guest_only"],
+    vendor: true,
+
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+
+    srcs: [
+        "base_composer.cpp",
+        "cpu_composer.cpp",
+        "drm_utils.cpp",
+        "geometry_utils.cpp",
+        "gralloc_utils.cpp",
+        "hwcomposer_2.cpp",
+        "hwcomposer_2_display.cpp",
+        "hwcomposer_2_layer.cpp",
         "MiniFence.cpp",
         "screen_view.cpp",
         "stats_keeper.cpp",
