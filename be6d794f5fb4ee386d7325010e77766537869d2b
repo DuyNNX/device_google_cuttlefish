@@ -34,6 +34,24 @@
       "parentUuid": "4e8d8720_94b1bfcb",
       "revId": "be6d794f5fb4ee386d7325010e77766537869d2b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6736e8e8_556c81f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-11-03T20:23:58Z",
+      "side": 1,
+      "message": "I can confirm that recovery boots normally with this change.",
+      "parentUuid": "ac5e1f1c_456026be",
+      "revId": "be6d794f5fb4ee386d7325010e77766537869d2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
