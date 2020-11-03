@@ -16,6 +16,24 @@
       "message": "We don\u0027t need this for the Soong-generated package because transitive dependencies are automatically tracked. However, since we are not using it right now (reverted for another reason), this is fine and needed.",
       "revId": "ab5a1f821aeca66c5b6ae1053ceed44e6ec973d5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22f1ac24_87346879",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-11-03T00:58:27Z",
+      "side": 1,
+      "message": "Thanks for checking!",
+      "parentUuid": "31c41339_58bcab0e",
+      "revId": "ab5a1f821aeca66c5b6ae1053ceed44e6ec973d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
