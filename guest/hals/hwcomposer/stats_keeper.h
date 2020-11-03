@@ -30,47 +30,33 @@ namespace cuttlefish {
 
 class CompositionData {
  public:
-  CompositionData(cuttlefish::time::MonotonicTimePoint time_point, int num_prepares,
+  CompositionData(cuttlefish::time::MonotonicTimePoint time_point,
                   int num_layers, int num_hwcomposited_layers,
-                  cuttlefish::time::Nanoseconds prepare_time,
-                  cuttlefish::time::Nanoseconds set_calls_time)
+                  cuttlefish::time::Nanoseconds compose_layers_calls_time)
       : time_point_(time_point),
-        num_prepare_calls_(num_prepares),
         num_layers_(num_layers),
         num_hwcomposited_layers_(num_hwcomposited_layers),
-        prepare_time_(prepare_time),
-        set_calls_time_(set_calls_time) {}
+        compose_layers_calls_time_(compose_layers_calls_time) {}
 
   cuttlefish::time::MonotonicTimePoint time_point() const { return time_point_; }
-
-  int num_prepare_calls() const { return num_prepare_calls_; }
 
   int num_layers() const { return num_layers_; }
 
   int num_hwcomposited_layers() const { return num_hwcomposited_layers_; }
 
-  cuttlefish::time::Nanoseconds prepare_time() const { return prepare_time_; }
-
-  cuttlefish::time::Nanoseconds set_calls_time() const { return set_calls_time_; }
+  cuttlefish::time::Nanoseconds compose_layers_calls_time() const { return compose_layers_calls_time_; }
 
  private:
   cuttlefish::time::MonotonicTimePoint time_point_;
-  int num_prepare_calls_;
   int num_layers_;
   int num_hwcomposited_layers_;
-  cuttlefish::time::Nanoseconds prepare_time_;
-  cuttlefish::time::Nanoseconds set_calls_time_;
+  cuttlefish::time::Nanoseconds compose_layers_calls_time_;
 };
 
 struct HWCCompositionStats {
-  cuttlefish::time::MonotonicTimePoint prepare_start;
-  cuttlefish::time::MonotonicTimePoint prepare_end;
-  cuttlefish::time::MonotonicTimePoint set_start;
-  cuttlefish::time::MonotonicTimePoint set_end;
+  cuttlefish::time::MonotonicTimePoint compose_layers_start;
+  cuttlefish::time::MonotonicTimePoint compose_layers_end;
   cuttlefish::time::MonotonicTimePoint last_vsync;
-  // There may be more than one call to prepare, the timestamps are with regards
-  // to the last one (the one that precedes the set call)
-  int num_prepare_calls;
   int num_layers;
   // The number of layers composed by the hwcomposer
   int num_hwc_layers;
@@ -85,14 +71,8 @@ class StatsKeeper {
   StatsKeeper();
   ~StatsKeeper();
 
-  // Record the time at which a call to prepare was made, takes the number of
-  // layers received (excluding the framebuffer) as a parameter.
-  void RecordPrepareStart(int num_layers);
-  // Record the time at which a call to prepare (was about to) returned, takes
-  // the number of layers marked for hardware composition as a parameter.
-  void RecordPrepareEnd(int num_hwcomposited_layers);
-  void RecordSetStart();
-  void RecordSetEnd() EXCLUDES(mutex_);
+  void RecordComposeLayersStart();
+  void RecordComposeLayersEnd() EXCLUDES(mutex_);
 
   void GetLastCompositionStats(CompositionStats* stats_p);
 
@@ -119,17 +99,14 @@ class StatsKeeper {
   // be able to discard old values from the aggregated data.
   int num_layers_ GUARDED_BY(mutex_);
   int num_hwcomposited_layers_ GUARDED_BY(mutex_);
-  int num_prepare_calls_ GUARDED_BY(mutex_);
-  int num_set_calls_ GUARDED_BY(mutex_);
-  cuttlefish::time::Nanoseconds prepare_call_total_time_ GUARDED_BY(mutex_);
-  cuttlefish::time::Nanoseconds set_call_total_time_ GUARDED_BY(mutex_);
+  int num_compose_layers_calls_ GUARDED_BY(mutex_);
+  cuttlefish::time::Nanoseconds compose_layers_call_total_time_ GUARDED_BY(mutex_);
   // These are kept in multisets to be able to calculate mins and maxs of
   // changing sets of (not necessarily different) values.
-  std::multiset<int> prepare_calls_per_set_calls_ GUARDED_BY(mutex_);
+  std::multiset<int> compose_layers_calls_per_set_calls_ GUARDED_BY(mutex_);
   std::multiset<int> layers_per_compositions_ GUARDED_BY(mutex_);
-  std::multiset<cuttlefish::time::Nanoseconds> prepare_call_times_ GUARDED_BY(mutex_);
-  std::multiset<cuttlefish::time::Nanoseconds> set_call_times_ GUARDED_BY(mutex_);
-  std::multiset<int64_t> set_call_times_per_hwcomposited_layer_ns_
+  std::multiset<cuttlefish::time::Nanoseconds> compose_layers_call_times_ GUARDED_BY(mutex_);
+  std::multiset<int64_t> compose_layers_call_times_per_hwcomposited_layer_ns_
       GUARDED_BY(mutex_);
 
   // Time-ordered list of compositions, used to update the global aggregated
@@ -185,26 +162,15 @@ class StatsKeepingComposer : public BaseComposer {
                       vsync_base_timestamp, 1e9 / composer_.refresh_rate()) {}
   virtual ~StatsKeepingComposer() = default;
 
-  int PrepareLayers(size_t num_layers, hwc_layer_1_t* layers) override {
-    stats_keeper_.RecordPrepareStart(num_layers);
-    int num_hwc_layers = composer_.PrepareLayers(num_layers, layers);
-    stats_keeper_.RecordPrepareEnd(num_hwc_layers);
-    return num_hwc_layers;
-  }
-
-  int SetLayers(std::uint32_t /*display_number*/,
-                std::size_t num_layers,
-                hwc_layer_1_t* layers) override {
-    stats_keeper_.RecordSetStart();
-    return composer_.SetLayers(num_layers, layers);
-  }
-
-  void Dump(char* buff, int buff_len) override {
-    stats_keeper_.SynchronizedDump(buff, buff_len);
+  bool ComposeLayers(std::uint32_t display_number,
+                             const std::vector<CuttlefishHwcLayer*>& layers) override {
+    stats_keeper_.RecordComposeLayersStart();
+    bool ret = composer_.ComposeLayers(display_number, layers);
+    stats_keeper_.RecordComposeLayersEnd();
+    return ret;
   }
 
   void FinalizeStatsAndGet(CompositionStats* stats) {
-    stats_keeper_.RecordSetEnd();
     stats_keeper_.GetLastCompositionStats(stats);
   }
 
