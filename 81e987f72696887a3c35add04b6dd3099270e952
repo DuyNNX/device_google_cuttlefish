@@ -69,6 +69,24 @@
       "parentUuid": "73682f81_08b83437",
       "revId": "81e987f72696887a3c35add04b6dd3099270e952",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33e180f7_40b8bc28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2020-11-03T05:48:24Z",
+      "side": 1,
+      "message": "Ok. Thanks for checking that. So, it\u0027s not the script problem. I have a fix in https://android-review.googlesource.com/q/topic:%22cvd_host_package_relanding%22+(status:open%20OR%20status:merged)",
+      "parentUuid": "59f94374_0c14e77e",
+      "revId": "81e987f72696887a3c35add04b6dd3099270e952",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
