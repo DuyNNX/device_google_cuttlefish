@@ -22,14 +22,6 @@ cc_library_shared {
         "-Wall",
         "-Werror",
     ],
-    cppflags: [
-        "-Wextra",
-        "-Wunused",
-        "-Wunreachable-code",
-
-        // Disabling warning specific to hwc2on1adapter code
-        "-Wno-sign-compare",
-    ],
 
     srcs: [
         "base_composer.cpp",
@@ -37,9 +29,9 @@ cc_library_shared {
         "drm_utils.cpp",
         "geometry_utils.cpp",
         "gralloc_utils.cpp",
-        "HWC2.cpp",
-        "hwcomposer.cpp",
-        "MiniFence.cpp",
+        "hwcomposer_2.cpp",
+        "hwcomposer_2_display.cpp",
+        "hwcomposer_2_layer.cpp",
         "screen_view.cpp",
         "stats_keeper.cpp",
         "vsocket_screen_view.cpp",
