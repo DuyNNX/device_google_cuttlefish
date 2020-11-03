@@ -16,6 +16,24 @@
       "message": "Can you test recovery boots as normal with this change? Less importantly, can you also confirm that if you set TARGET_DEDICATED_RECOVERY, a cf recovery image is built?",
       "revId": "be6d794f5fb4ee386d7325010e77766537869d2b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac5e1f1c_456026be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-11-03T20:04:59Z",
+      "side": 1,
+      "message": "\u003e Can you test recovery boots as normal with this change? \n\nI\u0027ll do it and report results here.\n\n\u003e Less importantly, can you also confirm that if you set TARGET_DEDICATED_RECOVERY, a cf recovery image is built?\n\nI can confirm this works. Note that TARGET_DEDICATED_RECOVERY only builds the recovery image, but with it, recovery mode is not bootable because there are no corresponding bootloader changes for this. I am only using this to test builds.",
+      "parentUuid": "4e8d8720_94b1bfcb",
+      "revId": "be6d794f5fb4ee386d7325010e77766537869d2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
