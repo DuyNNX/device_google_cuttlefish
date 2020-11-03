@@ -31,23 +31,23 @@ class CpuComposer : public BaseComposer {
   CpuComposer(std::unique_ptr<ScreenView> screen_view);
   virtual ~CpuComposer() = default;
 
-  int PrepareLayers(size_t num_layers, hwc_layer_1_t* layers) override;
-
-  int SetLayers(std::uint32_t display_number,
-                std::size_t num_layers,
-                hwc_layer_1_t* layers) override;
+  bool ComposeLayers(std::uint32_t display_number,
+                     const std::vector<CuttlefishHwcLayer*>& layers) override;
 
  protected:
-  static const int kNumTmpBufferPieces;
+  bool ComposeLayer(CuttlefishHwcLayer* src_layer,
+                    std::uint8_t* dst_buffer,
+                    std::uint32_t dst_width,
+                    std::uint32_t dst_height,
+                    std::uint32_t dst_stride_bytes);
+
+  static constexpr const int kNumTmpBufferPieces = 2;
   uint8_t* GetRotatingTmpBuffer(std::size_t needed_size,
                                 std::uint32_t order);
   uint8_t* GetSpecialTmpBuffer(std::size_t needed_size);
-  bool CanCompositeLayer(const hwc_layer_1_t& layer);
-  void CompositeLayer(hwc_layer_1_t* src_layer,
-                      std::uint8_t* dst_buffer,
-                      std::uint32_t dst_width,
-                      std::uint32_t dst_height,
-                      std::uint32_t dst_stride_bytes);
+
+
+
   std::vector<uint8_t> tmp_buffer_;
   std::vector<uint8_t> special_tmp_buffer_;
 };
