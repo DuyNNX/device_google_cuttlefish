@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e8d8720_94b1bfcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-11-03T19:59:55Z",
+      "side": 1,
+      "message": "Can you test recovery boots as normal with this change? Less importantly, can you also confirm that if you set TARGET_DEDICATED_RECOVERY, a cf recovery image is built?",
+      "revId": "be6d794f5fb4ee386d7325010e77766537869d2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
