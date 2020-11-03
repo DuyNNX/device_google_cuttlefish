@@ -22,8 +22,6 @@
 #include <vector>
 
 #include <drm_fourcc.h>
-#include <hardware/hwcomposer.h>
-#include <hardware/hwcomposer_defs.h>
 #include <libyuv.h>
 #include <log/log.h>
 
@@ -32,29 +30,31 @@
 #include "guest/hals/hwcomposer/geometry_utils.h"
 
 namespace cuttlefish {
-
 namespace {
 
-bool LayerNeedsScaling(const hwc_layer_1_t& layer) {
-  int from_w = layer.sourceCrop.right - layer.sourceCrop.left;
-  int from_h = layer.sourceCrop.bottom - layer.sourceCrop.top;
-  int to_w = layer.displayFrame.right - layer.displayFrame.left;
-  int to_h = layer.displayFrame.bottom - layer.displayFrame.top;
+bool LayerNeedsScaling(const CuttlefishHwcLayer& layer) {
+    hwc_rect_t crop = layer.GetSourceCropInt();
+    hwc_rect_t frame = layer.GetDisplayFrame();
 
-  bool not_rot_scale = from_w != to_w || from_h != to_h;
-  bool rot_scale = from_w != to_h || from_h != to_w;
+    int from_w = crop.right - crop.left;
+    int from_h = crop.bottom - crop.top;
+    int to_w = frame.right - frame.left;
+    int to_h = frame.bottom - frame.top;
 
-  bool needs_rot = layer.transform & HAL_TRANSFORM_ROT_90;
+    bool not_rot_scale = from_w != to_w || from_h != to_h;
+    bool rot_scale = from_w != to_h || from_h != to_w;
 
-  return needs_rot ? rot_scale : not_rot_scale;
+    bool needs_rot = layer.GetTransform() & HAL_TRANSFORM_ROT_90;
+
+    return needs_rot ? rot_scale : not_rot_scale;
 }
 
-bool LayerNeedsBlending(const hwc_layer_1_t& layer) {
-  return layer.blending != HWC_BLENDING_NONE;
+bool LayerNeedsBlending(const CuttlefishHwcLayer& layer) {
+    return layer.GetBlendMode() != HWC2::BlendMode::None;
 }
 
-bool LayerNeedsAttenuation(const hwc_layer_1_t& layer) {
-  return layer.blending == HWC_BLENDING_COVERAGE;
+bool LayerNeedsAttenuation(const CuttlefishHwcLayer& layer) {
+    return layer.GetBlendMode() == HWC2::BlendMode::Coverage;
 }
 
 struct BufferSpec;
@@ -372,343 +372,241 @@ std::optional<BufferSpec> GetBufferSpec(
 
 }  // namespace
 
-bool CpuComposer::CanCompositeLayer(const hwc_layer_1_t& layer) {
-  buffer_handle_t buffer_handle = layer.handle;
-  if (buffer_handle == nullptr) {
-    ALOGW("%s received a layer with a null handle", __FUNCTION__);
-    return false;
-  }
-
-  auto buffer_opt = gralloc_.Import(buffer_handle);
-  if (!buffer_opt) {
-    ALOGE("Failed to import layer buffer.");
-    return false;
-  }
-  GrallocBuffer& buffer = *buffer_opt;
-
-  auto buffer_format_opt = buffer.GetDrmFormat();
-  if (!buffer_format_opt) {
-    ALOGE("Failed to get layer buffer format.");
-    return false;
-  }
-  uint32_t buffer_format = *buffer_format_opt;
-
-  if (!IsDrmFormatSupported(buffer_format)) {
-    ALOGD("Unsupported pixel format: 0x%x, doing software composition instead",
-          buffer_format);
-    return false;
-  }
-  return true;
-}
-
-void CpuComposer::CompositeLayer(hwc_layer_1_t* src_layer,
-                                 std::uint8_t* dst_buffer,
-                                 std::uint32_t dst_width,
-                                 std::uint32_t dst_height,
-                                 std::uint32_t dst_stride_bytes,
-                                 std::uint32_t dst_bpp) {
-  libyuv::RotationMode rotation =
-      GetRotationFromTransform(src_layer->transform);
-
-  auto src_imported_buffer_opt = gralloc_.Import(src_layer->handle);
-  if (!src_imported_buffer_opt) {
-    ALOGE("Failed to import layer buffer.");
-    return;
-  }
-  GrallocBuffer& src_imported_buffer = *src_imported_buffer_opt;
-
-  auto src_imported_buffer_view_opt = src_imported_buffer.Lock();
-  if (!src_imported_buffer_view_opt) {
-    ALOGE("Failed to lock import layer buffer.");
-    return;
-  }
-  GrallocBufferView& src_imported_buffer_view = *src_imported_buffer_view_opt;
-
-  auto src_layer_spec_opt = GetBufferSpec(src_imported_buffer,
-                                          src_imported_buffer_view,
-                                          src_layer->sourceCrop);
-  if (!src_layer_spec_opt) {
-    return;
-  }
-  BufferSpec src_layer_spec = *src_layer_spec_opt;
-
-  // TODO(jemoreira): Remove the hardcoded fomat.
-  bool needs_conversion = src_layer_spec.drm_format != DRM_FORMAT_XBGR8888;
-  bool needs_scaling = LayerNeedsScaling(*src_layer);
-  bool needs_rotation = rotation != libyuv::kRotate0;
-  bool needs_transpose = needs_rotation && rotation != libyuv::kRotate180;
-  bool needs_vflip = GetVFlipFromTransform(src_layer->transform);
-  bool needs_attenuation = LayerNeedsAttenuation(*src_layer);
-  bool needs_blending = LayerNeedsBlending(*src_layer);
-  bool needs_copy = !(needs_conversion || needs_scaling || needs_rotation ||
-                      needs_vflip || needs_attenuation || needs_blending);
-
-  BufferSpec dst_layer_spec(
-      dst_buffer,
-      /*buffer_ycbcr=*/std::nullopt,
-      dst_width,
-      dst_height,
-      src_layer->displayFrame.left,
-      src_layer->displayFrame.top,
-      src_layer->displayFrame.right - src_layer->displayFrame.left,
-      src_layer->displayFrame.bottom - src_layer->displayFrame.top,
-      DRM_FORMAT_XBGR8888,
-      dst_stride_bytes,
-      4);
-
-  // Add the destination layer to the bottom of the buffer stack
-  std::vector<BufferSpec> dest_buffer_stack(1, dst_layer_spec);
-
-  // If more than operation is to be performed, a temporary buffer is needed for
-  // each additional operation
-
-  // N operations need N destination buffers, the destination layer (the
-  // framebuffer) is one of them, so only N-1 temporary buffers are needed.
-  // Vertical flip is not taken into account because it can be done together
-  // with any other operation.
-  int needed_tmp_buffers = (needs_conversion ? 1 : 0) +
-                           (needs_scaling ? 1 : 0) + (needs_rotation ? 1 : 0) +
-                           (needs_attenuation ? 1 : 0) +
-                           (needs_blending ? 1 : 0) + (needs_copy ? 1 : 0) - 1;
-
-  int tmp_buffer_width =
-      src_layer->displayFrame.right - src_layer->displayFrame.left;
-  int tmp_buffer_height =
-      src_layer->displayFrame.bottom - src_layer->displayFrame.top;
-  int tmp_buffer_stride_bytes =
-      cuttlefish::AlignToPowerOf2(tmp_buffer_width * dst_bpp, 4);
-  int tmp_buffer_size_bytes =
-      tmp_buffer_height * tmp_buffer_stride_bytes;
-
-  for (int i = 0; i < needed_tmp_buffers; i++) {
-    BufferSpec tmp_buffer_spec(
-        GetRotatingTmpBuffer(tmp_buffer_size_bytes, i),
-        tmp_buffer_width,
-        tmp_buffer_height,
-        tmp_buffer_stride_bytes);
-    dest_buffer_stack.push_back(tmp_buffer_spec);
-  }
-
-  // Conversion and scaling should always be the first operations, so that every
-  // other operation works on equally sized frames (garanteed to fit in the tmp
-  // buffers)
-
-  // TODO(jemoreira): We are converting to ARGB as the first step under the
-  // assumption that scaling ARGB is faster than scaling I420 (the most common).
-  // This should be confirmed with testing.
-  if (needs_conversion) {
-    BufferSpec& dst_buffer_spec = dest_buffer_stack.back();
-    if (needs_scaling || needs_transpose) {
-      // If a rotation or a scaling operation are needed the dimensions at the
-      // top of the buffer stack are wrong (wrong sizes for scaling, swapped
-      // width and height for 90 and 270 rotations).
-      // Make width and height match the crop sizes on the source
-      int src_width = src_layer_spec.crop_width;
-      int src_height = src_layer_spec.crop_height;
-      int dst_stride_bytes =
-          cuttlefish::AlignToPowerOf2(src_width * dst_bpp, 4);
-      size_t needed_size = dst_stride_bytes * src_height;
-      dst_buffer_spec.width = src_width;
-      dst_buffer_spec.height = src_height;
-      // Adjust the stride accordingly
-      dst_buffer_spec.stride_bytes = dst_stride_bytes;
-      // Crop sizes also need to be adjusted
-      dst_buffer_spec.crop_width = src_width;
-      dst_buffer_spec.crop_height = src_height;
-      // crop_x and y are fine at 0, format is already set to match destination
-
-      // In case of a scale, the source frame may be bigger than the default tmp
-      // buffer size
-      if (needed_size > tmp_buffer_.size() / kNumTmpBufferPieces) {
-        dst_buffer_spec.buffer = GetSpecialTmpBuffer(needed_size);
-      }
-    }
-
-    int retval = DoConversion(src_layer_spec, dst_buffer_spec, needs_vflip);
-    if (retval) {
-      ALOGE("Got error code %d from DoConversion function", retval);
-    }
-    needs_vflip = false;
-    src_layer_spec = dst_buffer_spec;
-    dest_buffer_stack.pop_back();
-  }
-
-  if (needs_scaling) {
-    BufferSpec& dst_buffer_spec = dest_buffer_stack.back();
-    if (needs_transpose) {
-      // If a rotation is needed, the temporary buffer has the correct size but
-      // needs to be transposed and have its stride updated accordingly. The
-      // crop sizes also needs to be transposed, but not the x and y since they
-      // are both zero in a temporary buffer (and it is a temporary buffer
-      // because a rotation will be performed next).
-      std::swap(dst_buffer_spec.width, dst_buffer_spec.height);
-      std::swap(dst_buffer_spec.crop_width, dst_buffer_spec.crop_height);
-      // TODO (jemoreira): Aligment (To align here may cause the needed size to
-      // be bigger than the buffer, so care should be taken)
-      dst_buffer_spec.stride_bytes = dst_buffer_spec.width * dst_bpp;
-    }
-    int retval = DoScaling(src_layer_spec, dst_buffer_spec, needs_vflip);
-    needs_vflip = false;
-    if (retval) {
-      ALOGE("Got error code %d from DoScaling function", retval);
-    }
-    src_layer_spec = dst_buffer_spec;
-    dest_buffer_stack.pop_back();
-  }
-
-  if (needs_rotation) {
-    int retval = DoRotation(src_layer_spec, dest_buffer_stack.back(), rotation,
-                            needs_vflip);
-    needs_vflip = false;
-    if (retval) {
-      ALOGE("Got error code %d from DoTransform function", retval);
-    }
-    src_layer_spec = dest_buffer_stack.back();
-    dest_buffer_stack.pop_back();
-  }
-
-  if (needs_attenuation) {
-    int retval = DoAttenuation(src_layer_spec, dest_buffer_stack.back(),
-                               needs_vflip);
-    needs_vflip = false;
-    if (retval) {
-      ALOGE("Got error code %d from DoBlending function", retval);
-    }
-    src_layer_spec = dest_buffer_stack.back();
-    dest_buffer_stack.pop_back();
-  }
-
-  if (needs_copy) {
-    int retval = DoCopy(src_layer_spec, dest_buffer_stack.back(), needs_vflip);
-    needs_vflip = false;
-    if (retval) {
-      ALOGE("Got error code %d from DoBlending function", retval);
-    }
-    src_layer_spec = dest_buffer_stack.back();
-    dest_buffer_stack.pop_back();
-  }
-
-  // Blending (if needed) should always be the last operation, so that it reads
-  // and writes in the destination layer and not some temporary buffer.
-  if (needs_blending) {
-    int retval = DoBlending(src_layer_spec, dest_buffer_stack.back(),
-                            needs_vflip);
-    needs_vflip = false;
-    if (retval) {
-      ALOGE("Got error code %d from DoBlending function", retval);
-    }
-    // Don't need to assign destination to source in the last one
-    dest_buffer_stack.pop_back();
-  }
-}
-
-/* static */ const int CpuComposer::kNumTmpBufferPieces = 2;
-
 CpuComposer::CpuComposer(std::unique_ptr<ScreenView> screen_view)
     : BaseComposer(std::move(screen_view)) {}
 
-int CpuComposer::PrepareLayers(size_t num_layers, hwc_layer_1_t* layers) {
-  int composited_layers_count = 0;
+bool CpuComposer::CanComposeLayer(CuttlefishHwcLayer* layer) {
+    buffer_handle_t buffer_handle = layer->GetBuffer();
+    if (buffer_handle == nullptr) {
+        ALOGW("%s received a layer with a null handle", __FUNCTION__);
+        return false;
+    }
 
-  // Loop over layers in inverse order of z-index
-  for (size_t layer_index = num_layers; layer_index > 0;) {
-    // Decrement here to be able to compare unsigned integer with 0 in the
-    // loop condition
-    --layer_index;
-    if (IS_TARGET_FRAMEBUFFER(layers[layer_index].compositionType)) {
-      continue;
+    auto buffer_opt = gralloc_.Import(buffer_handle);
+    if (!buffer_opt) {
+        ALOGE("Failed to import layer buffer.");
+        return false;
     }
-    if (layers[layer_index].flags & HWC_SKIP_LAYER) {
-      continue;
+    GrallocBuffer& buffer = *buffer_opt;
+
+    auto buffer_format_opt = buffer.GetDrmFormat();
+    if (!buffer_format_opt) {
+        ALOGE("Failed to get layer buffer format.");
+        return false;
     }
-    if (layers[layer_index].compositionType == HWC_BACKGROUND) {
-      layers[layer_index].compositionType = HWC_FRAMEBUFFER;
-      continue;
+    uint32_t buffer_format = *buffer_format_opt;
+
+    if (!IsDrmFormatSupported(buffer_format)) {
+        ALOGD("Unsupported pixel format: 0x%x, doing software composition instead", buffer_format);
+        return false;
     }
-    layers[layer_index].compositionType = HWC_OVERLAY;
-    // Hwcomposer cannot draw below software-composed layers, so we need
-    // to mark those HWC_FRAMEBUFFER as well.
-    for (size_t top_idx = layer_index + 1; top_idx < num_layers; ++top_idx) {
-      // layers marked as skip are in a state that makes them unreliable to
-      // read, so it's best to assume they cover the whole screen
-      if (layers[top_idx].flags & HWC_SKIP_LAYER ||
-          (layers[top_idx].compositionType == HWC_FRAMEBUFFER &&
-           LayersOverlap(layers[layer_index], layers[top_idx]))) {
-        layers[layer_index].compositionType = HWC_FRAMEBUFFER;
-        break;
-      }
-    }
-    if (layers[layer_index].compositionType == HWC_OVERLAY &&
-        !CanCompositeLayer(layers[layer_index])) {
-      layers[layer_index].compositionType = HWC_FRAMEBUFFER;
-    }
-    if (layers[layer_index].compositionType == HWC_OVERLAY) {
-      ++composited_layers_count;
-    }
-  }
-  return composited_layers_count;
+    return true;
 }
 
-int CpuComposer::SetLayers(size_t num_layers, hwc_layer_1_t* layers) {
-  int targetFbs = 0;
+bool CpuComposer::ComposeLayer(CuttlefishHwcLayer* src_layer, std::uint8_t* dst_buffer,
+                               std::uint32_t dst_width, std::uint32_t dst_height,
+                               std::uint32_t dst_stride_bytes, std::uint32_t dst_bpp) {
+    libyuv::RotationMode rotation = GetRotationFromTransform(src_layer->GetTransform());
 
-  const std::uint32_t display_number = 0;
-  std::uint8_t* dst_buffer = screen_view_->AcquireNextBuffer(display_number);
-  std::uint32_t dst_width = ScreenView::ScreenWidth(display_number);
-  std::uint32_t dst_height = ScreenView::ScreenHeight(display_number);
-  std::uint32_t dst_stride_bytes = ScreenView::ScreenStrideBytes(display_number);
-  std::uint32_t dst_bpp = ScreenView::ScreenBytesPerPixel();
+    auto src_imported_buffer_opt = gralloc_.Import(src_layer->WaitGetBuffer());
+    if (!src_imported_buffer_opt) {
+        ALOGE("Failed to import layer buffer.");
+        return false;
+    }
+    GrallocBuffer& src_imported_buffer = *src_imported_buffer_opt;
 
-  // The framebuffer target layer should be composed if at least one layers was
-  // marked HWC_FRAMEBUFFER or if it's the only layer in the composition
-  // (unlikely)
-  bool fb_target = true;
-  for (size_t idx = 0; idx < num_layers; idx++) {
-    if (layers[idx].compositionType == HWC_FRAMEBUFFER) {
-      // At least one was found
-      fb_target = true;
-      break;
+    auto src_imported_buffer_view_opt = src_imported_buffer.Lock();
+    if (!src_imported_buffer_view_opt) {
+        ALOGE("Failed to lock import layer buffer.");
+        return false;
     }
-    if (layers[idx].compositionType == HWC_OVERLAY) {
-      // Not the only layer in the composition
-      fb_target = false;
-    }
-  }
+    GrallocBufferView& src_imported_buffer_view = *src_imported_buffer_view_opt;
 
-  // When the framebuffer target needs to be composed, it has to go first.
-  if (fb_target) {
-    for (size_t idx = 0; idx < num_layers; idx++) {
-      if (IS_TARGET_FRAMEBUFFER(layers[idx].compositionType)) {
-        CompositeLayer(&layers[idx],
-                       dst_buffer,
-                       dst_width,
-                       dst_height,
-                       dst_stride_bytes,
-                       dst_bpp);
-        break;
-      }
-    }
-  }
+    hwc_rect_t src_layer_crop = src_layer->GetSourceCropInt();
+    hwc_rect_t src_layer_display_frame = src_layer->GetDisplayFrame();
 
-  for (size_t idx = 0; idx < num_layers; idx++) {
-    if (IS_TARGET_FRAMEBUFFER(layers[idx].compositionType)) {
-      ++targetFbs;
+    auto src_layer_spec_opt =
+            GetBufferSpec(src_imported_buffer, src_imported_buffer_view, src_layer_crop);
+    if (!src_layer_spec_opt) {
+        return false;
     }
-    if (layers[idx].compositionType == HWC_OVERLAY &&
-        !(layers[idx].flags & HWC_SKIP_LAYER)) {
-      CompositeLayer(&layers[idx],
-                       dst_buffer,
-                       dst_width,
-                       dst_height,
-                       dst_stride_bytes,
-                       dst_bpp);
+    BufferSpec src_layer_spec = *src_layer_spec_opt;
+
+    // TODO(jemoreira): Remove the hardcoded fomat.
+    bool needs_conversion = src_layer_spec.drm_format != DRM_FORMAT_XBGR8888;
+    bool needs_scaling = LayerNeedsScaling(*src_layer);
+    bool needs_rotation = rotation != libyuv::kRotate0;
+    bool needs_transpose = needs_rotation && rotation != libyuv::kRotate180;
+    bool needs_vflip = GetVFlipFromTransform(src_layer->GetTransform());
+    bool needs_attenuation = LayerNeedsAttenuation(*src_layer);
+    bool needs_blending = LayerNeedsBlending(*src_layer);
+    bool needs_copy = !(needs_conversion || needs_scaling || needs_rotation || needs_vflip ||
+                        needs_attenuation || needs_blending);
+
+    BufferSpec dst_layer_spec(dst_buffer,
+                              /*buffer_ycbcr=*/std::nullopt, dst_width, dst_height,
+                              src_layer_display_frame.left, src_layer_display_frame.top,
+                              src_layer_display_frame.right - src_layer_display_frame.left,
+                              src_layer_display_frame.bottom - src_layer_display_frame.top,
+                              DRM_FORMAT_XBGR8888, dst_stride_bytes, dst_bpp);
+
+    // Add the destination layer to the bottom of the buffer stack
+    std::vector<BufferSpec> dest_buffer_stack(1, dst_layer_spec);
+
+    // If more than operation is to be performed, a temporary buffer is needed for
+    // each additional operation
+
+    // N operations need N destination buffers, the destination layer (the
+    // framebuffer) is one of them, so only N-1 temporary buffers are needed.
+    // Vertical flip is not taken into account because it can be done together
+    // with any other operation.
+    int needed_tmp_buffers = (needs_conversion ? 1 : 0) + (needs_scaling ? 1 : 0) +
+                             (needs_rotation ? 1 : 0) + (needs_attenuation ? 1 : 0) +
+                             (needs_blending ? 1 : 0) + (needs_copy ? 1 : 0) - 1;
+
+    int tmp_buffer_width = src_layer_display_frame.right - src_layer_display_frame.left;
+    int tmp_buffer_height = src_layer_display_frame.bottom - src_layer_display_frame.top;
+    int tmp_buffer_stride_bytes = cuttlefish::AlignToPowerOf2(tmp_buffer_width * dst_bpp, 4);
+    int tmp_buffer_size_bytes = tmp_buffer_height * tmp_buffer_stride_bytes;
+
+    for (int i = 0; i < needed_tmp_buffers; i++) {
+        BufferSpec tmp_buffer_spec(GetRotatingTmpBuffer(tmp_buffer_size_bytes, i), tmp_buffer_width,
+                                   tmp_buffer_height, tmp_buffer_stride_bytes);
+        dest_buffer_stack.push_back(tmp_buffer_spec);
     }
-  }
-  if (targetFbs != 1) {
-    ALOGW("Saw %zu layers, posted=%d", num_layers, targetFbs);
-  }
-  screen_view_->PresentAcquiredBuffer(display_number);
-  return 0;
+
+    // Conversion and scaling should always be the first operations, so that every
+    // other operation works on equally sized frames (guaranteed to fit in the tmp
+    // buffers)
+
+    // TODO(jemoreira): We are converting to ARGB as the first step under the
+    // assumption that scaling ARGB is faster than scaling I420 (the most common).
+    // This should be confirmed with testing.
+    if (needs_conversion) {
+        BufferSpec& dst_buffer_spec = dest_buffer_stack.back();
+        if (needs_scaling || needs_transpose) {
+            // If a rotation or a scaling operation are needed the dimensions at the
+            // top of the buffer stack are wrong (wrong sizes for scaling, swapped
+            // width and height for 90 and 270 rotations).
+            // Make width and height match the crop sizes on the source
+            int src_width = src_layer_spec.crop_width;
+            int src_height = src_layer_spec.crop_height;
+            int dst_stride_bytes = cuttlefish::AlignToPowerOf2(src_width * dst_bpp, 4);
+            size_t needed_size = dst_stride_bytes * src_height;
+            dst_buffer_spec.width = src_width;
+            dst_buffer_spec.height = src_height;
+            // Adjust the stride accordingly
+            dst_buffer_spec.stride_bytes = dst_stride_bytes;
+            // Crop sizes also need to be adjusted
+            dst_buffer_spec.crop_width = src_width;
+            dst_buffer_spec.crop_height = src_height;
+            // crop_x and y are fine at 0, format is already set to match destination
+
+            // In case of a scale, the source frame may be bigger than the default tmp
+            // buffer size
+            if (needed_size > tmp_buffer_.size() / kNumTmpBufferPieces) {
+                dst_buffer_spec.buffer = GetSpecialTmpBuffer(needed_size);
+            }
+        }
+
+        int retval = DoConversion(src_layer_spec, dst_buffer_spec, needs_vflip);
+        if (retval) {
+            ALOGE("Got error code %d from DoConversion function", retval);
+        }
+        needs_vflip = false;
+        src_layer_spec = dst_buffer_spec;
+        dest_buffer_stack.pop_back();
+    }
+
+    if (needs_scaling) {
+        BufferSpec& dst_buffer_spec = dest_buffer_stack.back();
+        if (needs_transpose) {
+            // If a rotation is needed, the temporary buffer has the correct size but
+            // needs to be transposed and have its stride updated accordingly. The
+            // crop sizes also needs to be transposed, but not the x and y since they
+            // are both zero in a temporary buffer (and it is a temporary buffer
+            // because a rotation will be performed next).
+            std::swap(dst_buffer_spec.width, dst_buffer_spec.height);
+            std::swap(dst_buffer_spec.crop_width, dst_buffer_spec.crop_height);
+            // TODO (jemoreira): Aligment (To align here may cause the needed size to
+            // be bigger than the buffer, so care should be taken)
+            dst_buffer_spec.stride_bytes = dst_buffer_spec.width * dst_bpp;
+        }
+        int retval = DoScaling(src_layer_spec, dst_buffer_spec, needs_vflip);
+        needs_vflip = false;
+        if (retval) {
+            ALOGE("Got error code %d from DoScaling function", retval);
+        }
+        src_layer_spec = dst_buffer_spec;
+        dest_buffer_stack.pop_back();
+    }
+
+    if (needs_rotation) {
+        int retval = DoRotation(src_layer_spec, dest_buffer_stack.back(), rotation, needs_vflip);
+        needs_vflip = false;
+        if (retval) {
+            ALOGE("Got error code %d from DoTransform function", retval);
+        }
+        src_layer_spec = dest_buffer_stack.back();
+        dest_buffer_stack.pop_back();
+    }
+
+    if (needs_attenuation) {
+        int retval = DoAttenuation(src_layer_spec, dest_buffer_stack.back(), needs_vflip);
+        needs_vflip = false;
+        if (retval) {
+            ALOGE("Got error code %d from DoBlending function", retval);
+        }
+        src_layer_spec = dest_buffer_stack.back();
+        dest_buffer_stack.pop_back();
+    }
+
+    if (needs_copy) {
+        int retval = DoCopy(src_layer_spec, dest_buffer_stack.back(), needs_vflip);
+        needs_vflip = false;
+        if (retval) {
+            ALOGE("Got error code %d from DoBlending function", retval);
+        }
+        src_layer_spec = dest_buffer_stack.back();
+        dest_buffer_stack.pop_back();
+    }
+
+    // Blending (if needed) should always be the last operation, so that it reads
+    // and writes in the destination layer and not some temporary buffer.
+    if (needs_blending) {
+        int retval = DoBlending(src_layer_spec, dest_buffer_stack.back(), needs_vflip);
+        needs_vflip = false;
+        if (retval) {
+            ALOGE("Got error code %d from DoBlending function", retval);
+        }
+        // Don't need to assign destination to source in the last one
+        dest_buffer_stack.pop_back();
+    }
+
+    return true;
+}
+
+bool CpuComposer::ComposeLayers(std::uint32_t display_number,
+                                const std::vector<CuttlefishHwcLayer*>& layers) {
+    std::uint8_t* dst_buffer = screen_view_->AcquireNextBuffer(display_number);
+    std::uint32_t dst_width = ScreenView::ScreenWidth(display_number);
+    std::uint32_t dst_height = ScreenView::ScreenHeight(display_number);
+    std::uint32_t dst_stride_bytes = ScreenView::ScreenStrideBytes(display_number);
+    std::uint32_t dst_bpp = ScreenView::ScreenBytesPerPixel();
+
+    for (CuttlefishHwcLayer* layer : layers) {
+        if (layer->GetCompositionType() != HWC2::Composition::Device) {
+            continue;
+        }
+
+        if (!ComposeLayer(layer, dst_buffer, dst_width, dst_height, dst_stride_bytes, dst_bpp)) {
+            ALOGE("%s: Failed to compose layer.", __FUNCTION__);
+            return false;
+        }
+    }
+
+    screen_view_->PresentAcquiredBuffer(display_number);
+    return true;
 }
 
 uint8_t* CpuComposer::GetRotatingTmpBuffer(std::size_t needed_size,
