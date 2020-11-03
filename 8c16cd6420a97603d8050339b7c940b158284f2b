@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3be585f5_694aae9e",
+        "filename": "tests/recovery/src/com/android/cuttlefish/tests/RecoveryTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-11-03T21:14:21Z",
+      "side": 1,
+      "message": "How does this verify that the device has booted into recovery? I think that call just issues an adb reboot recovery but I\u0027m guessing it\u0027s nontrivial to verify the device actually rebooted after this call.",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 41
+      },
+      "revId": "8c16cd6420a97603d8050339b7c940b158284f2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
