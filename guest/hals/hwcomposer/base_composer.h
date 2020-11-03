@@ -20,6 +20,7 @@
 
 #include "guest/hals/hwcomposer/gralloc_utils.h"
 #include "guest/hals/hwcomposer/hwcomposer.h"
+#include "guest/hals/hwcomposer/hwcomposer_2_layer.h"
 #include "guest/hals/hwcomposer/screen_view.h"
 
 namespace cuttlefish {
@@ -29,21 +30,13 @@ class BaseComposer {
   BaseComposer(std::unique_ptr<ScreenView> screen_view);
   virtual ~BaseComposer() = default;
 
-  virtual bool IsValidLayer(const hwc_layer_1_t& layer);
-  // Sets the composition type of each layer and returns the number of layers
-  // to be composited by the hwcomposer.
-  virtual int PrepareLayers(size_t num_layers, hwc_layer_1_t* layers);
-  // Returns 0 if successful.
-  virtual int SetLayers(size_t num_layers, hwc_layer_1_t* layers);
-  virtual void Dump(char* buff, int buff_len);
+  virtual bool ComposeLayers(std::uint32_t display_number,
+                             const std::vector<CuttlefishHwcLayer*>& layers);
 
  protected:
   std::uint32_t screen_view_buffer_size_;
   std::unique_ptr<ScreenView> screen_view_;
   Gralloc gralloc_;
-
- private:
-  // Returns buffer offset or negative on error.
-  int PostFrameBufferTarget(buffer_handle_t handle);
 };
+
 }  // namespace cuttlefish
