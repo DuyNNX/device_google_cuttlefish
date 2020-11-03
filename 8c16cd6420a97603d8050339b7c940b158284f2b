@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26ad5472_23c17281",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-11-03T21:15:03Z",
+      "side": 1,
+      "message": "Can this also be added to the Test Mapping file as a postsubmit test (located at device/google/cuttlefish root)?",
+      "revId": "8c16cd6420a97603d8050339b7c940b158284f2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3be585f5_694aae9e",
