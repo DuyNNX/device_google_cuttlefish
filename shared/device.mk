@@ -466,6 +466,8 @@ PRODUCT_PACKAGES += \
 
 # GKI APEX
 PRODUCT_PACKAGES += com.android.gki.kmi_5_4_android12_0
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.build.ab_update.gki.revert_on_reset=true \
 
 # WLAN driver configuration files
 PRODUCT_COPY_FILES += \
