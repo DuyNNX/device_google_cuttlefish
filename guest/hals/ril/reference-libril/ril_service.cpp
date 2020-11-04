@@ -130,6 +130,9 @@ void convertRilDataCallToHal(RIL_Data_Call_Response_v11 *dcResponse,
 void convertRilDataCallToHal(RIL_Data_Call_Response_v12 *dcResponse,
         ::android::hardware::radio::V1_5::SetupDataCallResult& dcResult);
 
+void convertRilDataCallToHal(RIL_Data_Call_Response_v12 *dcResponse,
+        ::android::hardware::radio::V1_6::SetupDataCallResult& dcResult);
+
 void convertRilDataCallListToHal(void *response, size_t responseLen,
         hidl_vec<SetupDataCallResult>& dcResultList);
 
@@ -6337,7 +6340,30 @@ int radio_1_6::setupDataCallResponse(int slotId,
 #if VDBG
     RLOGD("setupDataCallResponse: serial %d", serial);
 #endif
-    if (radioService[slotId]->mRadioResponseV1_5 != NULL) {
+    if (radioService[slotId]->mRadioResponseV1_6 != NULL) {
+        RadioResponseInfo responseInfo = {};
+        populateResponseInfo(responseInfo, serial, responseType, e);
+        ::android::hardware::radio::V1_6::SetupDataCallResult result;
+        if (response == NULL || (responseLen % sizeof(RIL_Data_Call_Response_v11)) != 0) {
+            if (response != NULL) {
+                RLOGE("setupDataCallResponse_1_6: Invalid response");
+                if (e == RIL_E_SUCCESS) responseInfo.error = RadioError::INVALID_RESPONSE;
+            }
+            result.cause = ::android::hardware::radio::V1_4::DataCallFailCause::ERROR_UNSPECIFIED;
+            result.type = ::android::hardware::radio::V1_4::PdpProtocolType::UNKNOWN;
+            result.ifname = hidl_string();
+            result.addresses = hidl_vec<::android::hardware::radio::V1_5::LinkAddress>();
+            result.dnses = hidl_vec<hidl_string>();
+            result.gateways = hidl_vec<hidl_string>();
+            result.pcscf = hidl_vec<hidl_string>();
+        } else {
+            convertRilDataCallToHal((RIL_Data_Call_Response_v12 *) response, result);
+        }
+
+        Return<void> retStatus = radioService[slotId]->mRadioResponseV1_6->setupDataCallResponse_1_6(
+                responseInfo, result);
+        radioService[slotId]->checkReturnStatus(retStatus);
+    } else if (radioService[slotId]->mRadioResponseV1_5 != NULL) {
         RadioResponseInfo responseInfo = {};
         populateResponseInfo(responseInfo, serial, responseType, e);
         ::android::hardware::radio::V1_5::SetupDataCallResult result;
@@ -9985,6 +10011,71 @@ void convertRilDataCallToHal(RIL_Data_Call_Response_v12 *dcResponse,
     dcResult.mtuV6 = dcResponse->mtuV6;
 }
 
+void convertRilDataCallToHal(RIL_Data_Call_Response_v12 *dcResponse,
+        ::android::hardware::radio::V1_6::SetupDataCallResult& dcResult) {
+    dcResult.cause = (::android::hardware::radio::V1_4::DataCallFailCause) dcResponse->status;
+    dcResult.suggestedRetryTime = dcResponse->suggestedRetryTime;
+    dcResult.cid = dcResponse->cid;
+    dcResult.active = (::android::hardware::radio::V1_4::DataConnActiveStatus)dcResponse->active;
+    dcResult.type = convertToPdpProtocolType(convertCharPtrToHidlString(dcResponse->type));
+    dcResult.ifname = convertCharPtrToHidlString(dcResponse->ifname);
+
+    std::vector<::android::hardware::radio::V1_5::LinkAddress> linkAddresses;
+    std::stringstream ss(static_cast<std::string>(dcResponse->addresses));
+    std::string tok;
+    while(getline(ss, tok, ' ')) {
+        ::android::hardware::radio::V1_5::LinkAddress la;
+        la.address = hidl_string(tok);
+        la.properties = 0;
+        la.deprecationTime = 0;
+        la.expirationTime = 0;
+        linkAddresses.push_back(la);
+    }
+
+    dcResult.addresses = linkAddresses;
+    dcResult.dnses = split(convertCharPtrToHidlString(dcResponse->dnses));
+    dcResult.gateways = split(convertCharPtrToHidlString(dcResponse->gateways));
+    dcResult.pcscf = split(convertCharPtrToHidlString(dcResponse->pcscf));
+    dcResult.mtuV4 = dcResponse->mtuV4;
+    dcResult.mtuV6 = dcResponse->mtuV6;
+
+    dcResult.mtuV4 = 1200;
+    dcResult.mtuV6 = 1300;
+    dcResult.defaultQos.eps.qci = 4;
+    dcResult.defaultQos.eps.downlink.maxBitrateKbps = 4;
+    dcResult.defaultQos.eps.downlink.guaranteedBitrateKbps = 7;
+    dcResult.defaultQos.eps.uplink.maxBitrateKbps = 5;
+    dcResult.defaultQos.eps.uplink.guaranteedBitrateKbps = 8;
+
+    std::vector<::android::hardware::radio::V1_6::QosFilter> qosFilters;
+
+    ::android::hardware::radio::V1_6::QosSession qosSession;
+    ::android::hardware::radio::V1_6::QosFilter qosFilter;
+
+    qosFilter.localAddresses = split(convertCharPtrToHidlString("122.22.22.22"));
+    qosFilter.remoteAddresses = split(convertCharPtrToHidlString("144.44.44.44"));
+    qosFilter.localPort.range.start = 123;
+    qosFilter.localPort.range.end = 123;
+    qosFilter.remotePort.range.start = 223;
+    qosFilter.remotePort.range.end = 223;
+    qosFilter.protocol = 17;
+    qosFilter.tos.value = 431;
+    qosFilter.flowLabel.value = 987;
+    qosFilter.spi.value = 678;
+    qosFilter.direction = 2;
+    qosFilter.precedence = 45;
+    qosFilters.push_back(qosFilter);
+
+    qosSession.qosSessionId = 1234;
+    qosSession.eps.qci = 4;
+    qosSession.eps.downlink.maxBitrateKbps = 4;
+    qosSession.eps.downlink.guaranteedBitrateKbps = 7;
+    qosSession.eps.uplink.maxBitrateKbps = 5;
+    qosSession.eps.uplink.guaranteedBitrateKbps = 8;
+    qosSession.qosFilters.push_back(qosFilters);
+
+    dcResult.qosSessions.push_back(qosSession);
+}
 
 void convertRilDataCallListToHal(void *response, size_t responseLen,
         hidl_vec<SetupDataCallResult>& dcResultList) {
