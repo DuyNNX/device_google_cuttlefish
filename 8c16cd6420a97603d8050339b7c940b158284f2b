@@ -81,6 +81,30 @@
       },
       "revId": "8c16cd6420a97603d8050339b7c940b158284f2b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4238e65_dc2694fc",
+        "filename": "tests/recovery/src/com/android/cuttlefish/tests/RecoveryTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-11-04T00:42:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "19f5b49a_c957007d",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 41
+      },
+      "revId": "8c16cd6420a97603d8050339b7c940b158284f2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
