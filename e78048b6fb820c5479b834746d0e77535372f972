@@ -22,6 +22,30 @@
       },
       "revId": "e78048b6fb820c5479b834746d0e77535372f972",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04b7c401_0b7ea206",
+        "filename": "guest/monitoring/cuttlefish_service/java/com/android/google/gce/gceservice/GceService.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-11-04T19:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3afa3384_fd616bec",
+      "range": {
+        "startLine": 143,
+        "startChar": 8,
+        "endLine": 152,
+        "endChar": 27
+      },
+      "revId": "e78048b6fb820c5479b834746d0e77535372f972",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
