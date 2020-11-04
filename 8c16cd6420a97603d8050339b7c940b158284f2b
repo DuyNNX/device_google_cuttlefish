@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc3cca16_c6352866",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-11-04T00:41:47Z",
+      "side": 1,
+      "message": "dshi@ mentioned that PowerwashTest is added to some gcl file, not TEST_MAPPING, because the test should only be running in lab.\n\nSimilar for this test. This test should only run on devices that supports `adb reboot recovery`, but not all devices. Though it probably works on other devices too, I didn\u0027t personally verify them. I didn\u0027t put it in TEST_MAPPING so that it won\u0027t accidentally run on other devices. \n\ndshi@ am I understanding it correctly?",
+      "parentUuid": "26ad5472_23c17281",
+      "revId": "8c16cd6420a97603d8050339b7c940b158284f2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3be585f5_694aae9e",
         "filename": "tests/recovery/src/com/android/cuttlefish/tests/RecoveryTest.java",
         "patchSetId": 2
@@ -31,6 +49,30 @@
       "writtenOn": "2020-11-03T21:14:21Z",
       "side": 1,
       "message": "How does this verify that the device has booted into recovery? I think that call just issues an adb reboot recovery but I\u0027m guessing it\u0027s nontrivial to verify the device actually rebooted after this call.",
+      "range": {
+        "startLine": 30,
+        "startChar": 8,
+        "endLine": 30,
+        "endChar": 41
+      },
+      "revId": "8c16cd6420a97603d8050339b7c940b158284f2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19f5b49a_c957007d",
+        "filename": "tests/recovery/src/com/android/cuttlefish/tests/RecoveryTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-11-04T00:41:47Z",
+      "side": 1,
+      "message": "AFAIK It blocks until it finishes booting into recovery, and throws DeviceNotAvailableException if it doesn\u0027t come up in some wait time.",
+      "parentUuid": "3be585f5_694aae9e",
       "range": {
         "startLine": 30,
         "startChar": 8,
