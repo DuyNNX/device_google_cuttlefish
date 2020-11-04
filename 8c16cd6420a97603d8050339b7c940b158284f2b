@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9ff3f3d_5d0bbf07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-11-04T00:48:13Z",
+      "side": 1,
+      "message": "This cl is a reference on how to add the test to  TEST_MAPPING as a postsubmit  test.",
+      "parentUuid": "e7449f27_c3692ff5",
+      "revId": "8c16cd6420a97603d8050339b7c940b158284f2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3be585f5_694aae9e",
         "filename": "tests/recovery/src/com/android/cuttlefish/tests/RecoveryTest.java",
         "patchSetId": 2
