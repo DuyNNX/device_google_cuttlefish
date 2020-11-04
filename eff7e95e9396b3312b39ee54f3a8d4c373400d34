@@ -46,6 +46,30 @@
       },
       "revId": "eff7e95e9396b3312b39ee54f3a8d4c373400d34",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4a16c47_6401a4ae",
+        "filename": "shared/config/fstab.ext4",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-11-04T21:27:24Z",
+      "side": 1,
+      "message": "Thanks for the clarification!",
+      "parentUuid": "081d8647_7abb176c",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 50
+      },
+      "revId": "eff7e95e9396b3312b39ee54f3a8d4c373400d34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
