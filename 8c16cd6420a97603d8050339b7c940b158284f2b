@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "08424482_63819fd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2020-11-04T00:49:32Z",
+      "side": 1,
+      "message": "powerwash requires a specific api, that\u0027s why it\u0027s only for cuttlefish in the lab. More importantly, powerwash wipes out all existing device setting, which might break other tests. That\u0027s why it\u0027s not part of test mapping suite.\n\nFor this test, rebootIntoRecovery is a common method on NativeDevice class, so it should work for other devices too. \n\nCurrently we only run general test mapping suite on cuttlefish and couple pixel devices.",
+      "parentUuid": "bc3cca16_c6352866",
+      "revId": "8c16cd6420a97603d8050339b7c940b158284f2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3be585f5_694aae9e",
         "filename": "tests/recovery/src/com/android/cuttlefish/tests/RecoveryTest.java",
         "patchSetId": 2
