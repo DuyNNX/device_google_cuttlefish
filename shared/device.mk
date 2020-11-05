@@ -482,6 +482,10 @@ ifdef TARGET_DEDICATED_RECOVERY
 PRODUCT_BUILD_RECOVERY_IMAGE := true
 endif
 
+ifdef TARGET_DEDICATED_RECOVERY
+PRODUCT_BUILD_RECOVERY_IMAGE := true
+endif
+
 #
 # Shell script Vendor Module Loading
 #
