@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa0d564c_ee00b6eb",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-11-05T21:10:53Z",
+      "side": 1,
+      "message": "Either \n some random fd being the same number as std{in, out, err} is not a problem and then this is \n unneeded\nor\n other fds being passed to webrtc (input servers, for example) may take the numbers assign to \n std ones and there is still a problem.\n\nI don\u0027t think this fd being less than 3 will cause any problem, so SharedFD::UNMANAGED_Dup() should work for you here.",
+      "range": {
+        "startLine": 560,
+        "startChar": 15,
+        "endLine": 560,
+        "endChar": 48
+      },
+      "revId": "5cee5a46c1b9faa4ae2316a8cdb5a527a24472ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af2566d7_c3d7b76e",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-11-05T21:10:53Z",
+      "side": 1,
+      "message": "Don\u0027t use this tmp vector with raw file descriptors.\n\nThere is some additional magic that happens when you add a SharedFD as a parameter to a command , for example: \nall SharedFDs have the CLOEXEC flag and it\u0027s removed between the fork and the exec\nwhen a SharedFD is added to a Command, it\u0027s aware of its existence and kept around until the command object is destroyed. It guarantees that every execution of the command receives the a file descriptor for the same resource. To achieve that with this implementation you need to not close the raw fd, but that means it will never be closed because the Command object is not aware of it, so it leaks.\n\nI think the best way to implement this is\n```\nbool first \u003d true;\nfor (action : custom_actions()) {\n\n\t// Create the socket pair, add one end to the action command, etc\n\t\n\tif (first) {\n\t\tfirst \u003d false;\n\t\twebrtc_cmd-\u003eAddParameter(\"-action_servers\u003d\", *custom_action_server,  \":\", webrtc_socket);\n\t} else {\n\t\twebrtc_cmd-\u003eAddParameter(\",\", *custom_action_server,  \":\", webrtc_socket);\n\t}\n}\n```",
+      "range": {
+        "startLine": 566,
+        "startChar": 6,
+        "endLine": 566,
+        "endChar": 89
+      },
+      "revId": "5cee5a46c1b9faa4ae2316a8cdb5a527a24472ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01b31f0f_43309da2",
+        "filename": "host/commands/run_cvd/launch.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-11-05T21:10:53Z",
+      "side": 1,
+      "message": "nit: the style guide now allows you to pass this as a non-const reference",
+      "range": {
+        "startLine": 49,
+        "startChar": 31,
+        "endLine": 49,
+        "endChar": 52
+      },
+      "revId": "5cee5a46c1b9faa4ae2316a8cdb5a527a24472ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
