@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87a17100_7381a75d",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-11-05T22:48:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fa0d564c_ee00b6eb",
+      "range": {
+        "startLine": 560,
+        "startChar": 15,
+        "endLine": 560,
+        "endChar": 48
+      },
+      "revId": "5cee5a46c1b9faa4ae2316a8cdb5a527a24472ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af2566d7_c3d7b76e",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6f7a717_df617cf4",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-11-05T22:48:07Z",
+      "side": 1,
+      "message": "Done.\n\nI had to add a new `AppendToLastParameter` function for Command, since AddParameter doesn\u0027t append the new args to the existing flag; it treats it as a new parameter/flag.",
+      "parentUuid": "af2566d7_c3d7b76e",
+      "range": {
+        "startLine": 566,
+        "startChar": 6,
+        "endLine": 566,
+        "endChar": 89
+      },
+      "revId": "5cee5a46c1b9faa4ae2316a8cdb5a527a24472ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01b31f0f_43309da2",
@@ -60,6 +108,30 @@
       "writtenOn": "2020-11-05T21:10:53Z",
       "side": 1,
       "message": "nit: the style guide now allows you to pass this as a non-const reference",
+      "range": {
+        "startLine": 49,
+        "startChar": 31,
+        "endLine": 49,
+        "endChar": 52
+      },
+      "revId": "5cee5a46c1b9faa4ae2316a8cdb5a527a24472ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c08038b_0034fedf",
+        "filename": "host/commands/run_cvd/launch.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-11-05T22:48:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01b31f0f_43309da2",
       "range": {
         "startLine": 49,
         "startChar": 31,
