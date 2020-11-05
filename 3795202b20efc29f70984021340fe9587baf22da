@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47f2dd54_8dcd3385",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-11-05T01:07:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef1ca025_f888339c",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 3
+      },
+      "revId": "3795202b20efc29f70984021340fe9587baf22da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b66688c6_a18a4f02",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-10-26T20:32:28Z",
       "side": 1,
       "message": "could you use cuttlefish::DefaultHostArtifactsPath(\"etc/custom_action_config/custom_action_config.json\") here?\nThat would be more user friendly, though it will force you to handle the empty string case differently than the default (empty string would mean the user actually wrote --custom_action_config\u003d\"\", looks like in this case that could be a fatal error, or you could just assume an empty config in that case)",
+      "range": {
+        "startLine": 241,
+        "startChar": 36,
+        "endLine": 241,
+        "endChar": 38
+      },
+      "revId": "3795202b20efc29f70984021340fe9587baf22da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11138719_abc68ac5",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-11-05T01:07:48Z",
+      "side": 1,
+      "message": "Done. Assuming empty config if the user passes \"\"",
+      "parentUuid": "b66688c6_a18a4f02",
       "range": {
         "startLine": 241,
         "startChar": 36,
@@ -110,6 +158,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40b7ba2e_08041b4b",
+        "filename": "host/example_custom_actions/main.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-11-05T01:07:48Z",
+      "side": 1,
+      "message": "Yeah. I suppose we could also pass the device serial id to the action servers (e.g. this binary) from launch_cvd and let it use that, but I\u0027m not sure if the complication is worth it until someone expresses interest.\n\nAt the moment I\u0027m not sure the size of the overlap between multi-tenancy users and custom action config webrtc users.",
+      "parentUuid": "a5fb1feb_db941919",
+      "range": {
+        "startLine": 54,
+        "startChar": 16,
+        "endLine": 54,
+        "endChar": 33
+      },
+      "revId": "3795202b20efc29f70984021340fe9587baf22da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fe4776f_499fe043",
@@ -123,6 +195,30 @@
       "writtenOn": "2020-10-27T21:00:28Z",
       "side": 1,
       "message": "There may be another \"adb\" executable in the PATH that can conflict with the \"adb\" executable bundled with cuttlefish. Consider using DefaultHostArtifactsPath.",
+      "range": {
+        "startLine": 56,
+        "startChar": 27,
+        "endLine": 56,
+        "endChar": 30
+      },
+      "revId": "3795202b20efc29f70984021340fe9587baf22da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e980eb67_2176c604",
+        "filename": "host/example_custom_actions/main.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-11-05T01:07:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fe4776f_499fe043",
       "range": {
         "startLine": 56,
         "startChar": 27,
