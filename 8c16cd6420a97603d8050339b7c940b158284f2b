@@ -202,6 +202,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b512c4c_4f4a6567",
+        "filename": "tests/recovery/src/com/android/cuttlefish/tests/RecoveryTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-11-05T19:47:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c21a7d5_40a6843c",
+      "range": {
+        "startLine": 18,
+        "startChar": 36,
+        "endLine": 18,
+        "endChar": 46
+      },
+      "revId": "8c16cd6420a97603d8050339b7c940b158284f2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccb0dc1b_df19704e",
@@ -263,6 +287,30 @@
       "side": 1,
       "message": "https://source.android.com/devices/tech/test_infra/tradefed/testing/through-tf/host-driven-test",
       "parentUuid": "23adb741_502a2bf0",
+      "range": {
+        "startLine": 28,
+        "startChar": 34,
+        "endLine": 28,
+        "endChar": 48
+      },
+      "revId": "8c16cd6420a97603d8050339b7c940b158284f2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e17b9fe_d2bf0326",
+        "filename": "tests/recovery/src/com/android/cuttlefish/tests/RecoveryTest.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-11-05T19:47:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "636530d4_a53ab95b",
       "range": {
         "startLine": 28,
         "startChar": 34,
