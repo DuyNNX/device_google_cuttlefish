@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b872d006_83c58a62",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-11-05T23:35:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cc8bc2e9_431915d6",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 26
+      },
+      "revId": "f77c4da110fbd85d25114dff26c655def299be17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90c76532_8690c622",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-11-05T20:05:30Z",
       "side": 1,
       "message": "not needed anymore",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 6
+      },
+      "revId": "f77c4da110fbd85d25114dff26c655def299be17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7153cc56_8b7b2bfc",
+        "filename": "tests/recovery/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-11-05T23:35:36Z",
+      "side": 1,
+      "message": "Ack, it doesn\u0027t hurt tho",
+      "parentUuid": "90c76532_8690c622",
       "range": {
         "startLine": 23,
         "startChar": 4,
