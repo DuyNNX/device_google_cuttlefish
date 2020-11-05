@@ -135,6 +135,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1e78122_ce0b0887",
+        "filename": "host/example_custom_actions/README.txt",
+        "patchSetId": 9
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-11-05T18:36:42Z",
+      "side": 1,
+      "message": "(See other comment regarding build/README.md. I\u0027ll be including this info in the SAC documentation.)",
+      "parentUuid": "d385cdd9_10c34e0c",
+      "revId": "3795202b20efc29f70984021340fe9587baf22da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5fb1feb_db941919",
@@ -430,6 +448,30 @@
       "writtenOn": "2020-10-26T20:32:28Z",
       "side": 1,
       "message": "Where are these 2 variables supposed to come from?\nIf they need to be defined in this file, it would be very helpful to define them empty and have a comment directing the reader to add their custom stuff there.\nIf they are supposed to be defined elsewhere then a comment right before their first usage would be nice.",
+      "range": {
+        "startLine": 79,
+        "startChar": 9,
+        "endLine": 79,
+        "endChar": 33
+      },
+      "revId": "3795202b20efc29f70984021340fe9587baf22da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17fd1ba8_35ec7c53",
+        "filename": "host_package.mk",
+        "patchSetId": 9
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-11-05T18:36:42Z",
+      "side": 1,
+      "message": "I added a comment in a new build/README.md that mentions this config var, and suggests the user checks the (upcoming) source.android.com documentation. I think keeping all the detailed documentation on SAC rather than a mix of in-code and SAC will be easiest to manage.",
+      "parentUuid": "3e78eb8b_69ad7c01",
       "range": {
         "startLine": 79,
         "startChar": 9,
