@@ -1,1 +1,2 @@
 allow dumpstate hal_neuralnetworks_sample:process signal;
+allow dumpstate sysfs_block_stat:file r_file_perms;

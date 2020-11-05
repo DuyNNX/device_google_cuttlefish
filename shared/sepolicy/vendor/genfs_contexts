@@ -60,3 +60,26 @@ genfscon sysfs /devices/platform/rtc-test.0/rtc u:object_r:sysfs_rtc:s0
 genfscon sysfs /devices/platform/rtc-test.1/rtc u:object_r:sysfs_rtc:s0
 genfscon sysfs /devices/platform/rtc-test.2/rtc u:object_r:sysfs_rtc:s0
 genfscon sysfs /bus/iio/devices u:object_r:sysfs_iio_devices:s0
+
+# x86
+genfscon sysfs /devices/pci0000:00/0000:00:06.0/virtio5/block/vda/stat u:object_r:sysfs_block_stat:s0
+genfscon sysfs /devices/pci0000:00/0000:00:06.0/virtio5/block/vda/vda1/stat u:object_r:sysfs_block_stat:s0
+genfscon sysfs /devices/pci0000:00/0000:00:06.0/virtio5/block/vda/vda2/stat u:object_r:sysfs_block_stat:s0
+genfscon sysfs /devices/pci0000:00/0000:00:06.0/virtio5/block/vda/vda3/stat u:object_r:sysfs_block_stat:s0
+genfscon sysfs /devices/pci0000:00/0000:00:06.0/virtio5/block/vda/vda4/stat u:object_r:sysfs_block_stat:s0
+genfscon sysfs /devices/pci0000:00/0000:00:06.0/virtio5/block/vda/vda5/stat u:object_r:sysfs_block_stat:s0
+genfscon sysfs /devices/pci0000:00/0000:00:06.0/virtio5/block/vda/vda6/stat u:object_r:sysfs_block_stat:s0
+genfscon sysfs /devices/pci0000:00/0000:00:06.0/virtio5/block/vda/vda7/stat u:object_r:sysfs_block_stat:s0
+genfscon sysfs /devices/pci0000:00/0000:00:06.0/virtio5/block/vda/vda8/stat u:object_r:sysfs_block_stat:s0
+genfscon sysfs /devices/pci0000:00/0000:00:06.0/virtio5/block/vda/vda9/stat u:object_r:sysfs_block_stat:s0
+genfscon sysfs /devices/pci0000:00/0000:00:06.0/virtio5/block/vda/vda10/stat u:object_r:sysfs_block_stat:s0
+genfscon sysfs /devices/pci0000:00/0000:00:06.0/virtio5/block/vda/vda11/stat u:object_r:sysfs_block_stat:s0
+genfscon sysfs /devices/pci0000:00/0000:00:06.0/virtio5/block/vda/vda12/stat u:object_r:sysfs_block_stat:s0
+genfscon sysfs /devices/pci0000:00/0000:00:06.0/virtio5/block/vda/vda13/stat u:object_r:sysfs_block_stat:s0
+genfscon sysfs /devices/pci0000:00/0000:00:06.0/virtio5/block/vda/vda14/stat u:object_r:sysfs_block_stat:s0
+genfscon sysfs /devices/pci0000:00/0000:00:06.0/virtio5/block/vda/vda15/stat u:object_r:sysfs_block_stat:s0
+genfscon sysfs /devices/pci0000:00/0000:00:07.0/virtio6/block/vdb/stat u:object_r:sysfs_block_stat:s0
+genfscon sysfs /devices/pci0000:00/0000:00:07.0/virtio6/block/vdb/vdb1/stat u:object_r:sysfs_block_stat:s0
+genfscon sysfs /devices/pci0000:00/0000:00:08.0/virtio7/block/vdb/stat u:object_r:sysfs_block_stat:s0
+genfscon sysfs /devices/pci0000:00/0000:00:08.0/virtio7/block/vdb/vdb1/stat u:object_r:sysfs_block_stat:s0
+genfscon sysfs /devices/pci0000:00/0000:00:08.0/virtio7/ndbus0/region0/namespace0.0/block/pmem0/stat u:object_r:sysfs_block_stat:s0
