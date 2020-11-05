@@ -118,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23a9d010_2e5aa17b",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-11-05T20:35:16Z",
+      "side": 1,
+      "message": "(No longer relevant after switching to SocketPair)",
+      "parentUuid": "20be2cf2_234dd066",
+      "range": {
+        "startLine": 527,
+        "startChar": 6,
+        "endLine": 527,
+        "endChar": 61
+      },
+      "revId": "3795202b20efc29f70984021340fe9587baf22da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d385cdd9_10c34e0c",
@@ -284,6 +308,30 @@
       "side": 1,
       "message": "A lot of our existing implementation passes file descriptor numbers as integer arguments, but if you\u0027re set on using a string, it\u0027s also possible to use /dev/fd/NNNN as an argument if you think it will be more convenient / familiar for vendors to receive a string path.",
       "parentUuid": "3f16b4b3_7db974f2",
+      "range": {
+        "startLine": 192,
+        "startChar": 6,
+        "endLine": 194,
+        "endChar": 36
+      },
+      "revId": "3795202b20efc29f70984021340fe9587baf22da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "927aa3db_778ff4b7",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-11-05T20:35:16Z",
+      "side": 1,
+      "message": "Done.\n\nlaunch.cc now creates the SocketPair, which is passed to WebRTC\u0027s main.cpp via a flag.",
+      "parentUuid": "bd9ac72c_ee8208c0",
       "range": {
         "startLine": 192,
         "startChar": 6,
