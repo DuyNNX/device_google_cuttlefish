@@ -299,6 +299,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c69769b_79b845cb",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-11-05T18:15:02Z",
+      "side": 1,
+      "message": "Thanks for the idea, this does make the cuttlefish_config change much simpler.",
+      "parentUuid": "084b7ec1_d3a85eb9",
+      "range": {
+        "startLine": 193,
+        "startChar": 2,
+        "endLine": 202,
+        "endChar": 4
+      },
+      "revId": "3795202b20efc29f70984021340fe9587baf22da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04892d1a_f5abd530",
@@ -312,6 +336,30 @@
       "writtenOn": "2020-10-27T21:00:28Z",
       "side": 1,
       "message": "Please separate out the logic of parsing CustomActionConfig values out of a file. For all other config parameters there is a paired get/set with only the parameter type.",
+      "range": {
+        "startLine": 203,
+        "startChar": 2,
+        "endLine": 203,
+        "endChar": 58
+      },
+      "revId": "3795202b20efc29f70984021340fe9587baf22da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6f037b4_3d30d2cd",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-11-05T18:15:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04892d1a_f5abd530",
       "range": {
         "startLine": 203,
         "startChar": 2,
