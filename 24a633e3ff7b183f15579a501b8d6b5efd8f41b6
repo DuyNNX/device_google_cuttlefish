@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "444f24cc_ae43e09e",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-11-05T18:46:23Z",
+      "side": 0,
+      "message": "This change looses the exit codes. this should be\nif (!Ensure...) exit(exit_code);",
+      "range": {
+        "startLine": 885,
+        "startChar": 8,
+        "endLine": 885,
+        "endChar": 60
+      },
+      "revId": "24a633e3ff7b183f15579a501b8d6b5efd8f41b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
