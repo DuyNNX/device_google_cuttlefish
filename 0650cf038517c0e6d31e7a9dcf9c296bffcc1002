@@ -22,6 +22,30 @@
       },
       "revId": "0650cf038517c0e6d31e7a9dcf9c296bffcc1002",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ecd3176_d1dff2ca",
+        "filename": "build/cvd-host-package.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-11-06T19:23:07Z",
+      "side": 1,
+      "message": "Done. CVD_CUSTOM_ACTION_CONFIG should now be set to the name of a prebuilt_etc_host module.\n\nThis file still has the logic that rewrites the provided config module to a constant defined name \u0026 location. This is because launch_cvd locally can only read files from out/*, not from the host package tar.gz:\n- If we expanded launch_cvd to look for a wildcard *.JSON path in out/soong/host/etc, then it would break if users rename their file without deleting out/ (as now there will be 2 copies).\n- A similar issue would occur if the user unsets the CVD_CUSTOM_ACTION_CONFIG variable. The config JSON still exists in out/, so launch_cvd wouldn\u0027t know to ignore it.\n\nThis rewrite logic handles those use cases (until we change launch_cvd to pull all inputs from the host package and not out/).",
+      "parentUuid": "56177d62_ad85aafb",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 44
+      },
+      "revId": "0650cf038517c0e6d31e7a9dcf9c296bffcc1002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
