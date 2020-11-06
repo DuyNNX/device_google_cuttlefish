@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56177d62_ad85aafb",
+        "filename": "build/cvd-host-package.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2020-11-06T00:58:04Z",
+      "side": 1,
+      "message": "I think it\u0027s better to have the json file as a prebuilt_etc module and let CvdCustomActionConfig be the name of the module, not the path to the file. Then you just need to add a dependency to the module.",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 44
+      },
+      "revId": "0650cf038517c0e6d31e7a9dcf9c296bffcc1002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
