@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a94c631_ef168c52",
+        "filename": "common/libs/utils/subprocess.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-11-06T00:22:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfacf60a_6f17b73b",
+      "range": {
+        "startLine": 193,
+        "startChar": 47,
+        "endLine": 193,
+        "endChar": 54
+      },
+      "revId": "01a314e29505d297211193f10251fd2856d39dee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae04aaa7_daf38017",
@@ -54,6 +78,30 @@
       "writtenOn": "2020-11-05T23:19:48Z",
       "side": 1,
       "message": "nit: please use curly brackets with if statements.",
+      "range": {
+        "startLine": 15,
+        "startChar": 17,
+        "endLine": 15,
+        "endChar": 26
+      },
+      "revId": "01a314e29505d297211193f10251fd2856d39dee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05253430_575ad4d6",
+        "filename": "host/example_custom_actions/main.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-11-06T00:22:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae04aaa7_daf38017",
       "range": {
         "startLine": 15,
         "startChar": 17,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d614d0e_3a85fb86",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-11-06T00:22:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b20331f5_ac0ea48c",
+      "range": {
+        "startLine": 184,
+        "startChar": 31,
+        "endLine": 184,
+        "endChar": 40
+      },
+      "revId": "01a314e29505d297211193f10251fd2856d39dee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f021263_18743566",
@@ -100,6 +172,30 @@
       "writtenOn": "2020-11-05T23:19:48Z",
       "side": 1,
       "message": "nit: please structure this as\n\n  namespace cuttlefish {\n  namespace {\n  \n  const char* kConstant \u003d \"...\";\n  \n  } // namespace\n  \n  // other functions\n  \n  } // namespace cuttlefish\n\nThis makes the constants scoped to only the current file, and lets them use definitions inside the cuttlefish namespace if necessary later.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 22
+      },
+      "revId": "01a314e29505d297211193f10251fd2856d39dee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c823861_82e9eda7",
+        "filename": "host/libs/config/custom_actions.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-11-06T00:22:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f021263_18743566",
       "range": {
         "startLine": 27,
         "startChar": 0,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a24aa16c_e06fb893",
+        "filename": "host/libs/config/custom_actions.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-11-06T00:22:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20f6ddd6_53de44fe",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 55
+      },
+      "revId": "01a314e29505d297211193f10251fd2856d39dee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "911ba536_1e08a434",
@@ -156,6 +276,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bbf06b0_bbc6596c",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-11-06T00:22:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "911ba536_1e08a434",
+      "range": {
+        "startLine": 454,
+        "startChar": 22,
+        "endLine": 454,
+        "endChar": 34
+      },
+      "revId": "01a314e29505d297211193f10251fd2856d39dee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a81e13d_cd30b782",
@@ -169,6 +313,30 @@
       "writtenOn": "2020-11-05T23:19:48Z",
       "side": 1,
       "message": "nit: the namespace prefix is redundant here and in the method.",
+      "range": {
+        "startLine": 462,
+        "startChar": 12,
+        "endLine": 462,
+        "endChar": 24
+      },
+      "revId": "01a314e29505d297211193f10251fd2856d39dee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dd30793_a1044139",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 17
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-11-06T00:22:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a81e13d_cd30b782",
       "range": {
         "startLine": 462,
         "startChar": 12,
