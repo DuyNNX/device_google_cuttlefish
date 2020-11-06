@@ -71,8 +71,6 @@ DEFINE_int32(blank_metadata_image_mb, 16,
 DEFINE_int32(blank_sdcard_image_mb, 2048,
              "The size of the blank sdcard image to generate, MB.");
 
-DECLARE_string(initramfs_path);
-DECLARE_string(kernel_path);
 DECLARE_bool(resume);
 
 bool ResolveInstanceFiles() {
@@ -387,17 +385,15 @@ void CreateDynamicDiskFiles(const cuttlefish::FetcherConfig& fetcher_config,
     CHECK(success) << "Failed to unpack boot image";
   }
 
-  std::string discovered_kernel = fetcher_config.FindCvdFileWithSuffix(kKernelDefaultPath);
-  std::string foreign_kernel = FLAGS_kernel_path.size() ? FLAGS_kernel_path : discovered_kernel;
-  std::string discovered_ramdisk = fetcher_config.FindCvdFileWithSuffix(kInitramfsImg);
-  std::string foreign_ramdisk = FLAGS_initramfs_path.size () ? FLAGS_initramfs_path : discovered_ramdisk;
+  bool substitute_kernel = config->use_unpacked_kernel();
+  bool substitute_ramdisk = config->initramfs_path().size() > 0;
   std::string new_boot_image_path = config->AssemblyPath("boot_repacked.img");
   std::string new_vendor_boot_image_path = config->AssemblyPath("vendor_boot_repacked.img");
-  if (config->use_bootloader() && (foreign_kernel.size() || foreign_ramdisk.size())) {
+  if (config->use_bootloader() && (substitute_kernel || substitute_ramdisk)) {
     // Repack the boot images if kernels and/or ramdisks are passed in.
-    if (foreign_kernel.size()) {
+    if (substitute_kernel) {
       bool success = cuttlefish::RepackBootImage(
-          foreign_kernel,
+          config->kernel_image_path(),
           FLAGS_boot_image,
           new_boot_image_path,
           config->assembly_dir());
@@ -405,9 +401,9 @@ void CreateDynamicDiskFiles(const cuttlefish::FetcherConfig& fetcher_config,
       SetCommandLineOptionWithMode("boot_image", new_boot_image_path.c_str(),
                                     google::FlagSettingMode::SET_FLAGS_DEFAULT);
     }
-    if (foreign_ramdisk.size()) {
+    if (substitute_ramdisk) {
       bool success = cuttlefish::RepackVendorBootImage(
-          foreign_ramdisk,
+          config->initramfs_path(),
           FLAGS_vendor_boot_image,
           new_vendor_boot_image_path,
           config->assembly_dir());
@@ -415,8 +411,8 @@ void CreateDynamicDiskFiles(const cuttlefish::FetcherConfig& fetcher_config,
       SetCommandLineOptionWithMode("vendor_boot_image", new_vendor_boot_image_path.c_str(),
                                    google::FlagSettingMode::SET_FLAGS_DEFAULT);
     }
-    if (foreign_kernel.size() && !foreign_ramdisk.size()) {
-      bool success =  cuttlefish::RepackVendorBootImageWithEmptyRamdisk(
+    if (substitute_kernel && !substitute_ramdisk) {
+      bool success = cuttlefish::RepackVendorBootImageWithEmptyRamdisk(
           FLAGS_vendor_boot_image,
           new_vendor_boot_image_path,
           config->assembly_dir());
@@ -424,7 +420,7 @@ void CreateDynamicDiskFiles(const cuttlefish::FetcherConfig& fetcher_config,
       SetCommandLineOptionWithMode("vendor_boot_image", new_vendor_boot_image_path.c_str(),
                                    google::FlagSettingMode::SET_FLAGS_DEFAULT);
     }
-  } else if (!config->use_bootloader() && (!foreign_kernel.size() || foreign_ramdisk.size())) {
+  } else if (!config->use_bootloader() && (!substitute_kernel || substitute_ramdisk)) {
     // This code path is taken when the virtual device kernel is launched
     // directly by the hypervisor instead of the bootloader.
     // This code path takes care of all the ramdisk processing that the
