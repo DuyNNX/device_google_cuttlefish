@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8393232_c468e500",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1703091
+      },
+      "writtenOn": "2020-11-06T20:40:21Z",
+      "side": 1,
+      "message": "Thanks, just saw this, I\u0027m not quite sure what\u0027s going on with Android S.\nI\u0027m fine with the modification.",
+      "revId": "95d475ad700e44195b7d2fae5d200d65f0c6abf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
