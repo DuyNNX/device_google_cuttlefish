@@ -71,8 +71,6 @@ DEFINE_int32(blank_metadata_image_mb, 16,
 DEFINE_int32(blank_sdcard_image_mb, 2048,
              "The size of the blank sdcard image to generate, MB.");
 
-DECLARE_string(bootloader);
-DECLARE_bool(use_bootloader);
 DECLARE_string(initramfs_path);
 DECLARE_string(kernel_path);
 DECLARE_bool(resume);
@@ -143,6 +141,7 @@ static bool DecompressKernel(const std::string& src, const std::string& dst) {
 }
 
 std::vector<ImagePartition> disk_config(
+    const cuttlefish::CuttlefishConfig& config,
     const cuttlefish::CuttlefishConfig::InstanceSpecific& instance) {
   std::vector<ImagePartition> partitions;
 
@@ -157,10 +156,10 @@ std::vector<ImagePartition> disk_config(
     .label = "misc",
     .image_file_path = FLAGS_misc_image,
   });
-  if (FLAGS_use_bootloader) {
+  if (config.use_bootloader()) {
     partitions.push_back(ImagePartition {
       .label = "bootloader",
-      .image_file_path = FLAGS_bootloader,
+      .image_file_path = config.bootloader(),
     });
   }
   partitions.push_back(ImagePartition {
@@ -215,9 +214,10 @@ std::vector<ImagePartition> disk_config(
 }
 
 static std::chrono::system_clock::time_point LastUpdatedInputDisk(
+    const cuttlefish::CuttlefishConfig& config,
     const cuttlefish::CuttlefishConfig::InstanceSpecific& instance) {
   std::chrono::system_clock::time_point ret;
-  for (auto& partition : disk_config(instance)) {
+  for (auto& partition : disk_config(config, instance)) {
     auto partition_mod_time = cuttlefish::FileModificationTime(partition.image_file_path);
     if (partition_mod_time > ret) {
       ret = partition_mod_time;
@@ -228,7 +228,7 @@ static std::chrono::system_clock::time_point LastUpdatedInputDisk(
 
 bool ShouldCreateAllCompositeDisks(const cuttlefish::CuttlefishConfig& config) {
   std::chrono::system_clock::time_point youngest_disk_img;
-  for (auto& partition : disk_config(config.ForDefaultInstance())) {
+  for (auto& partition : disk_config(config, config.ForDefaultInstance())) {
     if (partition.label == "uboot_env") {
       continue;
     }
@@ -254,11 +254,12 @@ bool ShouldCreateAllCompositeDisks(const cuttlefish::CuttlefishConfig& config) {
 }
 
 bool DoesCompositeMatchCurrentDiskConfig(
+    const cuttlefish::CuttlefishConfig& config,
     const cuttlefish::CuttlefishConfig::InstanceSpecific& instance) {
   std::string prior_disk_config_path = instance.PerInstancePath("disk_config.txt");
   std::string current_disk_config_path = instance.PerInstancePath("disk_config.txt.tmp");
   std::ostringstream disk_conf;
-  for (auto& partition : disk_config(instance)) {
+  for (auto& partition : disk_config(config, instance)) {
     disk_conf << partition.image_file_path << "\n";
   }
 
@@ -283,13 +284,15 @@ bool DoesCompositeMatchCurrentDiskConfig(
   }
 }
 
-bool ShouldCreateCompositeDisk(const cuttlefish::CuttlefishConfig::InstanceSpecific& instance) {
+bool ShouldCreateCompositeDisk(
+    const cuttlefish::CuttlefishConfig& config,
+    const cuttlefish::CuttlefishConfig::InstanceSpecific& instance) {
   if (!cuttlefish::FileExists(instance.composite_disk_path())) {
     return true;
   }
 
   auto composite_age = cuttlefish::FileModificationTime(instance.composite_disk_path());
-  return composite_age < LastUpdatedInputDisk(instance);
+  return composite_age < LastUpdatedInputDisk(config, instance);
 }
 
 static bool ConcatRamdisks(
@@ -350,12 +353,13 @@ bool CreateCompositeDisk(const cuttlefish::CuttlefishConfig& config,
     }
     std::string header_path = instance.PerInstancePath("gpt_header.img");
     std::string footer_path = instance.PerInstancePath("gpt_footer.img");
-    CreateCompositeDisk(disk_config(instance), header_path, footer_path,
+    CreateCompositeDisk(disk_config(config, instance), header_path, footer_path,
                         instance.composite_disk_path());
   } else {
     // If this doesn't fit into the disk, it will fail while aggregating. The
     // aggregator doesn't maintain any sparse attributes.
-    AggregateImage(disk_config(instance), instance.composite_disk_path());
+    AggregateImage(disk_config(config, instance),
+                   instance.composite_disk_path());
   }
   return true;
 }
@@ -374,7 +378,7 @@ void CreateDynamicDiskFiles(const cuttlefish::FetcherConfig& fetcher_config,
   CHECK(cuttlefish::FileHasContent(FLAGS_vendor_boot_image))
       << "File not found: " << FLAGS_vendor_boot_image;
 
-  if (!FLAGS_use_bootloader) {
+  if (!config->use_bootloader()) {
     auto success =
         boot_img_unpacker->Unpack(
             config->ramdisk_image_path(),
@@ -389,7 +393,7 @@ void CreateDynamicDiskFiles(const cuttlefish::FetcherConfig& fetcher_config,
   std::string foreign_ramdisk = FLAGS_initramfs_path.size () ? FLAGS_initramfs_path : discovered_ramdisk;
   std::string new_boot_image_path = config->AssemblyPath("boot_repacked.img");
   std::string new_vendor_boot_image_path = config->AssemblyPath("vendor_boot_repacked.img");
-  if (FLAGS_use_bootloader && (foreign_kernel.size() || foreign_ramdisk.size())) {
+  if (config->use_bootloader() && (foreign_kernel.size() || foreign_ramdisk.size())) {
     // Repack the boot images if kernels and/or ramdisks are passed in.
     if (foreign_kernel.size()) {
       bool success = cuttlefish::RepackBootImage(
@@ -420,7 +424,7 @@ void CreateDynamicDiskFiles(const cuttlefish::FetcherConfig& fetcher_config,
       SetCommandLineOptionWithMode("vendor_boot_image", new_vendor_boot_image_path.c_str(),
                                    google::FlagSettingMode::SET_FLAGS_DEFAULT);
     }
-  } else if (!FLAGS_use_bootloader && (!foreign_kernel.size() || foreign_ramdisk.size())) {
+  } else if (!config->use_bootloader() && (!foreign_kernel.size() || foreign_ramdisk.size())) {
     // This code path is taken when the virtual device kernel is launched
     // directly by the hypervisor instead of the bootloader.
     // This code path takes care of all the ramdisk processing that the
@@ -484,9 +488,9 @@ void CreateDynamicDiskFiles(const cuttlefish::FetcherConfig& fetcher_config,
     }
   }
 
-  if (FLAGS_use_bootloader) {
-    CHECK(cuttlefish::FileHasContent(FLAGS_bootloader))
-        << "File not found: " << FLAGS_bootloader;
+  if (config->use_bootloader()) {
+    CHECK(cuttlefish::FileHasContent(config->bootloader()))
+        << "File not found: " << config->bootloader();
   }
 
   if (SuperImageNeedsRebuilding(fetcher_config, *config)) {
@@ -497,8 +501,9 @@ void CreateDynamicDiskFiles(const cuttlefish::FetcherConfig& fetcher_config,
   bool newDataImage = dataImageResult == DataImageResult::FileUpdated;
 
   for (auto instance : config->Instances()) {
-    bool compositeMatchesDiskConfig = DoesCompositeMatchCurrentDiskConfig(instance);
-    bool oldCompositeDisk = ShouldCreateCompositeDisk(instance);
+    bool compositeMatchesDiskConfig =
+        DoesCompositeMatchCurrentDiskConfig(*config, instance);
+    bool oldCompositeDisk = ShouldCreateCompositeDisk(*config, instance);
     auto overlay_path = instance.PerInstancePath("overlay.img");
     bool missingOverlay = !cuttlefish::FileExists(overlay_path);
     bool newOverlay = cuttlefish::FileModificationTime(overlay_path)
