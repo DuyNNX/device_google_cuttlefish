@@ -46,6 +46,30 @@
       },
       "revId": "0650cf038517c0e6d31e7a9dcf9c296bffcc1002",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8ccda8d_bc596a83",
+        "filename": "build/cvd-host-package.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-11-06T20:09:17Z",
+      "side": 1,
+      "message": "Update: After discussing with Jorge we\u0027ve decided to just ask users to delete the output file from out/soong/host if they want to remove custom actions or change to a differently-named config file. This simplifies this file at the cost of a tiny user inconvenience.",
+      "parentUuid": "1ecd3176_d1dff2ca",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 44
+      },
+      "revId": "0650cf038517c0e6d31e7a9dcf9c296bffcc1002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
