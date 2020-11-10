@@ -280,6 +280,8 @@ DEFINE_int32(vsock_guest_cid,
              "the vsock cid of the i th instance would be C + i where i is in [1, N]"
              "If --num_instances is not given, the default value of N is used.");
 
+DEFINE_bool(ethernet, false, "Enable Ethernet network interface");
+
 DECLARE_string(system_image_dir);
 
 namespace {
@@ -562,6 +564,8 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
 
   tmp_config_obj.set_vhost_net(FLAGS_vhost_net);
 
+  tmp_config_obj.set_ethernet(FLAGS_ethernet);
+
   std::vector<int> num_instances;
   for (int i = 0; i < FLAGS_num_instances; i++) {
     num_instances.push_back(cuttlefish::GetInstance() + i);
@@ -593,8 +597,8 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
 
     instance.set_mobile_bridge_name(StrForInstance("cvd-mbr-", num));
     instance.set_mobile_tap_name(iface_config.mobile_tap.name);
-
     instance.set_wifi_tap_name(iface_config.wireless_tap.name);
+    instance.set_ethernet_tap_name(iface_config.ethernet_tap.name);
 
     instance.set_vsock_guest_cid(FLAGS_vsock_guest_cid + num - cuttlefish::GetInstance());
 
@@ -1075,6 +1079,10 @@ std::optional<IfaceConfig> AcquireIfaces(int num) {
     config.wireless_tap.name = StrForInstance("cvd-wtap-", num);
     config.wireless_tap.resource_id = 0;
     config.wireless_tap.session_id = 0;
+
+    config.ethernet_tap.name = StrForInstance("cvd-etap-", num);
+    config.ethernet_tap.resource_id = 0;
+    config.ethernet_tap.session_id = 0;
     return config;
   }
   return RequestIfaces();
@@ -1140,7 +1148,8 @@ std::optional<IfaceConfig> RequestIfaces() {
 
   Json::Value resp_list = resp["response_list"];
   Json::Value mtap_resp;
-  Json::Value wifi_resp;
+  Json::Value wtap_resp;
+  Json::Value etap_resp;
   for (Json::Value::ArrayIndex i = 0; i != resp_list.size(); ++i) {
     auto ty = cuttlefish::StrToIfaceTy(resp_list[i]["iface_type"].asString());
 
@@ -1150,7 +1159,11 @@ std::optional<IfaceConfig> RequestIfaces() {
         break;
       }
       case cuttlefish::IfaceType::wtap: {
-        wifi_resp = resp_list[i];
+        wtap_resp = resp_list[i];
+        break;
+      }
+      case cuttlefish::IfaceType::etap: {
+        etap_resp = resp_list[i];
         break;
       }
       default: {
@@ -1163,8 +1176,12 @@ std::optional<IfaceConfig> RequestIfaces() {
     LOG(ERROR) << "Missing mtap response from allocd";
     return std::nullopt;
   }
-  if (!wifi_resp.isMember("iface_type")) {
+  if (!wtap_resp.isMember("iface_type")) {
     LOG(ERROR) << "Missing wtap response from allocd";
+    return std::nullopt;
+  }
+  if (!etap_resp.isMember("iface_type")) {
+    LOG(ERROR) << "Missing etap response from allocd";
     return std::nullopt;
   }
 
@@ -1172,9 +1189,13 @@ std::optional<IfaceConfig> RequestIfaces() {
   config.mobile_tap.resource_id = mtap_resp["resource_id"].asUInt();
   config.mobile_tap.session_id = session_id;
 
-  config.wireless_tap.name = wifi_resp["iface_name"].asString();
-  config.wireless_tap.resource_id = wifi_resp["resource_id"].asUInt();
+  config.wireless_tap.name = wtap_resp["iface_name"].asString();
+  config.wireless_tap.resource_id = wtap_resp["resource_id"].asUInt();
   config.wireless_tap.session_id = session_id;
+
+  config.ethernet_tap.name = etap_resp["iface_name"].asString();
+  config.ethernet_tap.resource_id = etap_resp["resource_id"].asUInt();
+  config.ethernet_tap.session_id = session_id;
 
   return config;
 }

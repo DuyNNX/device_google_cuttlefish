@@ -19,6 +19,7 @@ struct IfaceData {
 struct IfaceConfig {
   IfaceData mobile_tap;
   IfaceData wireless_tap;
+  IfaceData ethernet_tap;
 };
 
 // Acquires interfaces from the resource allocator daemon if it is enabled, 
