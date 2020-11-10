@@ -20,6 +20,7 @@
 #include <string.h>
 #include <unistd.h>
 
+#include <fstream>
 #include <sstream>
 
 #include <android-base/logging.h>
@@ -28,6 +29,9 @@
 #include "common/libs/utils/subprocess.h"
 
 const char TMP_EXTENSION[] = ".tmp";
+const char CPIO_EXT[] = ".cpio";
+const char TMP_RD_DIR[] = "stripped_ramdisk_dir";
+const char STRIPPED_RD[] = "stripped_ramdisk";
 namespace cuttlefish {
 namespace {
 std::string ExtractValue(const std::string& dictionary, const std::string& key) {
@@ -63,6 +67,62 @@ bool DeleteTmpFileIfNotChanged(const std::string& tmp_file, const std::string& c
   }
 
   return true;
+}
+
+void RepackVendorRamdisk(const std::string& kernel_modules_ramdisk_path,
+                         const std::string& original_ramdisk_path,
+                         const std::string& new_ramdisk_path,
+                         const std::string& build_dir) {
+  int success = execute({"/bin/bash", "-c", DefaultHostArtifactsPath("bin/lz4") + " -c -d -l " +
+                        original_ramdisk_path + " > " + original_ramdisk_path + CPIO_EXT});
+  if (success != 0) {
+    LOG(FATAL) << "Unable to run lz4. Exited with status " << success;
+  }
+
+  if(mkdir((build_dir + "/" + TMP_RD_DIR).c_str(), S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH) < 0) {
+    LOG(FATAL) << "Could not mkdir \"" << TMP_RD_DIR << "\", error was " << strerror(errno);
+  }
+
+  const std::string cur_dir = CurrentDirectory();
+  if(chdir((build_dir + "/" + TMP_RD_DIR).c_str())  < 0) {
+    LOG(FATAL) << "Could not chdir \"" << TMP_RD_DIR << "\", error was " << strerror(errno);
+  }
+
+  success = execute({"/bin/bash", "-c", "(while /usr/bin/cpio -id ; do :; done) < " +
+                    original_ramdisk_path + CPIO_EXT});
+  if (success != 0) {
+    LOG(FATAL) << "Unable to run cpio. Exited with status " << success;
+  }
+
+  success = execute({"/bin/bash", "-c", "rm -rf " + build_dir + "/" + TMP_RD_DIR + "/lib/modules"});
+  if (success != 0) {
+    LOG(FATAL) << "Could not rmdir \"lib/modules\" in TMP_RD_DIR. Exited with status " << success;
+  }
+
+  const std::string stripped_ramdisk_path = build_dir + "/" + STRIPPED_RD;
+  success = execute({"/bin/bash", "-c", "find . | /usr/bin/cpio -H newc -o --quiet > " +
+                     stripped_ramdisk_path + CPIO_EXT});
+  if (success != 0) {
+    LOG(FATAL) << "Unable to run cpio. Exited with status " << success;
+  }
+
+  success = execute({"/bin/bash", "-c", DefaultHostArtifactsPath("bin/lz4") +
+                     " -c -l -12 --favor-decSpeed " + stripped_ramdisk_path + CPIO_EXT + " > " +
+                     stripped_ramdisk_path});
+  if (success != 0) {
+    LOG(FATAL) << "Unable to run lz4. Exited with status " << success;
+  }
+
+  // Need to change path back to cur dir in case the path of the input ramdisk is a relative path
+  if(chdir(cur_dir.c_str())  < 0) {
+    LOG(FATAL) << "Could not chdir \"" << cur_dir<< "\", error was " << strerror(errno);
+  }
+
+  // Concatenates the stripped ramdisk and input ramdisk and places the result at new_ramdisk_path
+  std::ofstream final_rd(new_ramdisk_path, std::ios_base::binary | std::ios_base::trunc);
+  std::ifstream ramdisk_a(stripped_ramdisk_path, std::ios_base::binary);
+  std::ifstream ramdisk_b(kernel_modules_ramdisk_path, std::ios_base::binary);
+  final_rd << ramdisk_a.rdbuf() << ramdisk_b.rdbuf();
 }
 } // namespace
 
@@ -102,7 +162,7 @@ bool RepackBootImage(const std::string& new_kernel_path,
   return DeleteTmpFileIfNotChanged(tmp_boot_image_path, new_boot_image_path);
 }
 
-bool RepackVendorBootImage(const std::string& new_ramdisk_path,
+bool RepackVendorBootImage(const std::string& kernel_modules_ramdisk_path,
                            const std::string& vendor_boot_image_path,
                            const std::string& new_vendor_boot_image_path,
                            const std::string& build_dir) {
@@ -125,6 +185,10 @@ bool RepackVendorBootImage(const std::string& new_ramdisk_path,
     LOG(ERROR) << "Unable to run unpack_bootimg. Exited with status " << success;
     return false;
   }
+
+  std::string new_ramdisk_path = build_dir + "/vendor_ramdisk_repacked";
+  RepackVendorRamdisk(kernel_modules_ramdisk_path, build_dir + "/vendor_ramdisk",
+                      new_ramdisk_path, build_dir);
 
   std::string vendor_boot_params = ReadFile(build_dir + "/vendor_boot_params");
   auto kernel_cmdline = "\"" + ExtractValue(vendor_boot_params, "vendor command line args: ") + "\"";
