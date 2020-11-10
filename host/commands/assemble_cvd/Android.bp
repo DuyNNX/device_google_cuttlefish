@@ -65,5 +65,9 @@ cc_binary {
         "libcuttlefish_vm_manager",
         "libgflags",
     ],
+    required: [
+        "cpio",
+        "lz4",
+    ],
     defaults: ["cuttlefish_host_and_guest", "cuttlefish_libicuuc"],
 }
