@@ -1,0 +1,47 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000006048808",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1493276?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "5b3ce50f_1c0af34d",
+          "description": "Change to \"guest/hals/hwcomposer/hwcomposer_2.cpp\"",
+          "replacements": [
+            {
+              "path": "guest/hals/hwcomposer/hwcomposer_2.cpp",
+              "range": {
+                "startLine": 406,
+                "startChar": 7,
+                "endLine": 406,
+                "endChar": 15
+              },
+              "replacement": "several"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "918a5bd8_381e5f75",
+        "filename": "guest/hals/hwcomposer/hwcomposer_2.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-11-10T19:03:20Z",
+      "side": 1,
+      "message": "Common typo found: \"serveral\" -- should it be \"several\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027NO_TYPO_CHECK\u003d\u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 406,
+        "startChar": 7,
+        "endLine": 406,
+        "endChar": 15
+      },
+      "revId": "cd40af6e16b5c71e4c4ade0f3a240ebfcd7f2f01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
