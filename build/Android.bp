@@ -20,6 +20,7 @@ cvd_host_tools = [
     "allocd",
     "allocd_client",
     "assemble_cvd",
+    "cpio",
     "common_crosvm",
     "config_server",
     "console_forwarder",
