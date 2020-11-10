@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34c44d12_bd538445",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-11-10T18:15:33Z",
+      "side": 1,
+      "message": "cuttlefish-common PR is here: https://github.com/google/android-cuttlefish/pull/82",
+      "revId": "e3d6071ca06cf1fd7873764a430965f6c73a0b47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
