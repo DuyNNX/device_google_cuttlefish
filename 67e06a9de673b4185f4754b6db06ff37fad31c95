@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4402b461_a9178015",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-11-10T20:16:54Z",
+      "side": 1,
+      "message": "Currently change is broken due to errors in command shell\u0027s env not finding lz4. WIP to fix this.",
+      "revId": "67e06a9de673b4185f4754b6db06ff37fad31c95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
