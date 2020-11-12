@@ -37,13 +37,8 @@
 #include "host/libs/vm_manager/qemu_manager.h"
 #include "host/libs/vm_manager/vm_manager.h"
 
-using cuttlefish::CreateBlankImage;
-using cuttlefish::DataImageResult;
-using cuttlefish::ForCurrentInstance;
-using cuttlefish::RandomSerialNumber;
-using cuttlefish::vm_manager::CrosvmManager;
-using cuttlefish::vm_manager::QemuManager;
-using cuttlefish::vm_manager::GetVmManager;
+using cuttlefish::DefaultHostArtifactsPath;
+using cuttlefish::StringFromEnv;
 
 DEFINE_int32(cpus, 2, "Virtual CPU count.");
 DEFINE_string(data_policy, "use_existing", "How to handle userdata partition."
@@ -75,18 +70,16 @@ DEFINE_bool(guest_force_normal_boot, true,
             "Whether to force the boot sequence to skip recovery.");
 DEFINE_int32(memory_mb, 2048,
              "Total amount of memory available for guest, MB.");
-DEFINE_string(serial_number, ForCurrentInstance("CUTTLEFISHCVD"),
+DEFINE_string(serial_number, cuttlefish::ForCurrentInstance("CUTTLEFISHCVD"),
               "Serial number to use for the device");
 DEFINE_bool(use_random_serial, false,
             "Whether to use random serial for the device.");
-DEFINE_string(assembly_dir,
-              cuttlefish::StringFromEnv("HOME", ".") + "/cuttlefish_assembly",
+DEFINE_string(assembly_dir, StringFromEnv("HOME", ".") + "/cuttlefish_assembly",
               "A directory to put generated files common between instances");
-DEFINE_string(instance_dir,
-              cuttlefish::StringFromEnv("HOME", ".") + "/cuttlefish_runtime",
+DEFINE_string(instance_dir, StringFromEnv("HOME", ".") + "/cuttlefish_runtime",
               "A directory to put all instance specific files");
 DEFINE_string(
-    vm_manager, CrosvmManager::name(),
+    vm_manager, cuttlefish::vm_manager::CrosvmManager::name(),
     "What virtual machine manager to use, one of {qemu_cli, crosvm}");
 DEFINE_string(gpu_mode, cuttlefish::kGpuModeAuto,
               "What gpu configuration to use, one of {auto, drm_virgl, "
@@ -132,20 +125,17 @@ DEFINE_bool(enable_sandbox,
 
 static const std::string kSeccompDir =
     std::string("usr/share/crosvm/") + cuttlefish::HostArch() + "-linux-gnu/seccomp";
-DEFINE_string(seccomp_policy_dir,
-              cuttlefish::DefaultHostArtifactsPath(kSeccompDir),
+DEFINE_string(seccomp_policy_dir, DefaultHostArtifactsPath(kSeccompDir),
               "With sandbox'ed crosvm, overrieds the security comp policy directory");
 
 DEFINE_bool(start_webrtc, false, "Whether to start the webrtc process.");
 
 DEFINE_string(
-        webrtc_assets_dir,
-        cuttlefish::DefaultHostArtifactsPath("usr/share/webrtc/assets"),
+        webrtc_assets_dir, DefaultHostArtifactsPath("usr/share/webrtc/assets"),
         "[Experimental] Path to WebRTC webpage assets.");
 
 DEFINE_string(
-        webrtc_certs_dir,
-        cuttlefish::DefaultHostArtifactsPath("usr/share/webrtc/certs"),
+        webrtc_certs_dir, DefaultHostArtifactsPath("usr/share/webrtc/certs"),
         "[Experimental] Path to WebRTC certificates directory.");
 
 DEFINE_string(
@@ -227,8 +217,7 @@ DEFINE_string(setupwizard_mode, "DISABLED",
 DEFINE_string(qemu_binary,
               "/usr/bin/qemu-system-x86_64",
               "The qemu binary to use");
-DEFINE_string(crosvm_binary,
-              cuttlefish::DefaultHostArtifactsPath("bin/crosvm"),
+DEFINE_string(crosvm_binary, DefaultHostArtifactsPath("bin/crosvm"),
               "The Crosvm binary to use");
 DEFINE_string(tpm_binary, "",
               "The TPM simulator to use. Disabled if empty.");
@@ -286,6 +275,12 @@ DEFINE_bool(ethernet, false, "Enable Ethernet network interface");
 
 DECLARE_string(system_image_dir);
 
+namespace cuttlefish {
+
+using vm_manager::CrosvmManager;
+using vm_manager::QemuManager;
+using vm_manager::GetVmManager;
+
 namespace {
 
 const std::string kKernelDefaultPath = "kernel";
@@ -305,7 +300,7 @@ std::pair<uint16_t, uint16_t> ParsePortRange(const std::string& flag) {
   return port_range;
 }
 
-std::string GetLegacyConfigFilePath(const cuttlefish::CuttlefishConfig& config) {
+std::string GetLegacyConfigFilePath(const CuttlefishConfig& config) {
   return config.ForDefaultInstance().PerInstancePath("cuttlefish_config.json");
 }
 
@@ -320,52 +315,51 @@ std::string StrForInstance(const std::string& prefix, int num) {
   return stream.str();
 }
 
-bool ShouldEnableAcceleratedRendering(
-    const cuttlefish::GraphicsAvailability& availability) {
+bool ShouldEnableAcceleratedRendering(const GraphicsAvailability& availability) {
   return availability.has_egl &&
          availability.has_egl_surfaceless_with_gles &&
          availability.has_discrete_gpu;
 }
 
-// Runs cuttlefish::GetGraphicsAvailability() inside of a subprocess to ensure
-// that cuttlefish::GetGraphicsAvailability() can complete successfully without
-// crashing assemble_cvd. Configurations such as GCE instances without a GPU
-// but with GPU drivers for example have seen crashes.
-cuttlefish::GraphicsAvailability GetGraphicsAvailabilityWithSubprocessCheck() {
+// Runs GetGraphicsAvailability() inside of a subprocess to ensure that
+// GetGraphicsAvailability() can complete successfully without crashing
+// assemble_cvd. Configurations such as GCE instances without a GPU but with GPU
+// drivers for example have seen crashes.
+GraphicsAvailability GetGraphicsAvailabilityWithSubprocessCheck() {
   const std::string detect_graphics_bin =
-    cuttlefish::DefaultHostArtifactsPath("bin/detect_graphics");
+      DefaultHostArtifactsPath("bin/detect_graphics");
 
-  cuttlefish::Command detect_graphics_cmd(detect_graphics_bin);
+  Command detect_graphics_cmd(detect_graphics_bin);
 
-  cuttlefish::SubprocessOptions detect_graphics_options;
+  SubprocessOptions detect_graphics_options;
   detect_graphics_options.Verbose(false);
 
   std::string detect_graphics_output;
   std::string detect_graphics_error;
-  int ret = cuttlefish::RunWithManagedStdio(std::move(detect_graphics_cmd),
-                                            nullptr,
-                                            &detect_graphics_output,
-                                            &detect_graphics_error,
-                                            detect_graphics_options);
+  int ret = RunWithManagedStdio(std::move(detect_graphics_cmd),
+                                nullptr,
+                                &detect_graphics_output,
+                                &detect_graphics_error,
+                                detect_graphics_options);
   if (ret == 0) {
-    return cuttlefish::GetGraphicsAvailability();
+    return GetGraphicsAvailability();
   }
   LOG(VERBOSE) << "Subprocess for detect_graphics failed with "
                << ret
                << " : "
                << detect_graphics_output;
-  return cuttlefish::GraphicsAvailability{};
+  return GraphicsAvailability{};
 }
 
 // Initializes the config object and saves it to file. It doesn't return it, all
 // further uses of the config should happen through the singleton
-cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
-    const cuttlefish::BootImageUnpacker& boot_image_unpacker,
-    const cuttlefish::FetcherConfig& fetcher_config) {
+CuttlefishConfig InitializeCuttlefishConfiguration(
+    const BootImageUnpacker& boot_image_unpacker,
+    const FetcherConfig& fetcher_config) {
   // At most one streamer can be started.
   CHECK(NumStreamers() <= 1);
 
-  cuttlefish::CuttlefishConfig tmp_config_obj;
+  CuttlefishConfig tmp_config_obj;
   tmp_config_obj.set_assembly_dir(FLAGS_assembly_dir);
   auto vmm = GetVmManager(FLAGS_vm_manager);
   if (!vmm) {
@@ -373,31 +367,31 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
   }
   tmp_config_obj.set_vm_manager(FLAGS_vm_manager);
 
-  const cuttlefish::GraphicsAvailability graphics_availability =
+  const GraphicsAvailability graphics_availability =
     GetGraphicsAvailabilityWithSubprocessCheck();
 
   LOG(VERBOSE) << GetGraphicsAvailabilityString(graphics_availability);
 
   tmp_config_obj.set_gpu_mode(FLAGS_gpu_mode);
-  if (tmp_config_obj.gpu_mode() == cuttlefish::kGpuModeAuto) {
+  if (tmp_config_obj.gpu_mode() == kGpuModeAuto) {
     if (ShouldEnableAcceleratedRendering(graphics_availability)) {
         LOG(INFO) << "GPU auto mode: detected prerequisites for accelerated "
                      "rendering support.";
       if (FLAGS_vm_manager == QemuManager::name()) {
         LOG(INFO) << "Enabling --gpu_mode=drm_virgl.";
-        tmp_config_obj.set_gpu_mode(cuttlefish::kGpuModeDrmVirgl);
+        tmp_config_obj.set_gpu_mode(kGpuModeDrmVirgl);
       } else {
         LOG(INFO) << "Enabling --gpu_mode=gfxstream.";
-        tmp_config_obj.set_gpu_mode(cuttlefish::kGpuModeGfxStream);
+        tmp_config_obj.set_gpu_mode(kGpuModeGfxStream);
       }
     } else {
       LOG(INFO) << "GPU auto mode: did not detect prerequisites for "
                    "accelerated rendering support, enabling "
                    "--gpu_mode=guest_swiftshader.";
-      tmp_config_obj.set_gpu_mode(cuttlefish::kGpuModeGuestSwiftshader);
+      tmp_config_obj.set_gpu_mode(kGpuModeGuestSwiftshader);
     }
-  } else if (tmp_config_obj.gpu_mode() == cuttlefish::kGpuModeGfxStream ||
-             tmp_config_obj.gpu_mode() == cuttlefish::kGpuModeDrmVirgl) {
+  } else if (tmp_config_obj.gpu_mode() == kGpuModeGfxStream ||
+             tmp_config_obj.gpu_mode() == kGpuModeDrmVirgl) {
     if (!ShouldEnableAcceleratedRendering(graphics_availability)) {
       LOG(ERROR) << "--gpu_mode="
                  << tmp_config_obj.gpu_mode()
@@ -409,7 +403,7 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
   }
   // Sepolicy rules need to be updated to support gpu mode. Temporarily disable
   // auto-enabling sandbox when gpu is enabled (b/152323505).
-  if (tmp_config_obj.gpu_mode() != cuttlefish::kGpuModeGuestSwiftshader) {
+  if (tmp_config_obj.gpu_mode() != kGpuModeGuestSwiftshader) {
     SetCommandLineOptionWithMode("enable_sandbox", "false",
                                  google::FlagSettingMode::SET_FLAGS_DEFAULT);
   }
@@ -458,7 +452,7 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
 
   // TODO(rammuthiah) Bootloader boot doesn't work in the following scenarios:
   // 1. Arm64 - On Crosvm, we have no implementation currently.
-  if (FLAGS_vm_manager == CrosvmManager::name() && cuttlefish::HostArch() == "aarch64") {
+  if (FLAGS_vm_manager == CrosvmManager::name() && HostArch() == "aarch64") {
     SetCommandLineOptionWithMode("use_bootloader", "false",
         google::FlagSettingMode::SET_FLAGS_DEFAULT);
   }
@@ -494,7 +488,7 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
     }
   }
 
-  tmp_config_obj.set_host_tools_version(cuttlefish::HostToolsCrc());
+  tmp_config_obj.set_host_tools_version(HostToolsCrc());
 
   tmp_config_obj.set_deprecated_boot_completed(FLAGS_deprecated_boot_completed);
 
@@ -543,16 +537,16 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
 
   tmp_config_obj.set_enable_vehicle_hal_grpc_server(FLAGS_enable_vehicle_hal_grpc_server);
   tmp_config_obj.set_vehicle_hal_grpc_server_binary(
-      cuttlefish::DefaultHostArtifactsPath("bin/android.hardware.automotive.vehicle@2.0-virtualization-grpc-server"));
+      DefaultHostArtifactsPath("bin/android.hardware.automotive.vehicle@2.0-virtualization-grpc-server"));
 
   std::string custom_action_config;
   if (!FLAGS_custom_action_config.empty()) {
     custom_action_config = FLAGS_custom_action_config;
   } else {
     std::string custom_action_config_dir =
-        cuttlefish::DefaultHostArtifactsPath("etc/cvd_custom_action_config");
-    if (cuttlefish::DirectoryExists(custom_action_config_dir)) {
-      auto custom_action_configs = cuttlefish::DirectoryContents(
+        DefaultHostArtifactsPath("etc/cvd_custom_action_config");
+    if (DirectoryExists(custom_action_config_dir)) {
+      auto custom_action_configs = DirectoryContents(
           custom_action_config_dir);
       // Two entries are always . and ..
       if (custom_action_configs.size() > 3) {
@@ -576,9 +570,9 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
       LOG(ERROR) << "Could not read custom actions config file " << custom_action_config
                  << ": " << reader.getFormattedErrorMessages();
     }
-    std::vector<cuttlefish::CustomActionConfig> custom_actions;
+    std::vector<CustomActionConfig> custom_actions;
     for (Json::Value custom_action : dictionary) {
-      custom_actions.push_back(cuttlefish::CustomActionConfig(custom_action));
+      custom_actions.push_back(CustomActionConfig(custom_action));
     }
     tmp_config_obj.set_custom_actions(custom_actions);
   }
@@ -604,7 +598,7 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
 
   std::vector<int> num_instances;
   for (int i = 0; i < FLAGS_num_instances; i++) {
-    num_instances.push_back(cuttlefish::GetInstance() + i);
+    num_instances.push_back(GetInstance() + i);
   }
 
   bool is_first_instance = true;
@@ -622,7 +616,7 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
 
     auto instance = tmp_config_obj.ForInstance(num);
     auto const_instance =
-        const_cast<const cuttlefish::CuttlefishConfig&>(tmp_config_obj)
+        const_cast<const CuttlefishConfig&>(tmp_config_obj)
             .ForInstance(num);
     // Set this first so that calls to PerInstancePath below are correct
     instance.set_instance_dir(FLAGS_instance_dir + "." + std::to_string(num));
@@ -641,7 +635,7 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
     instance.set_wifi_tap_name(iface_config.wireless_tap.name);
     instance.set_ethernet_tap_name(iface_config.ethernet_tap.name);
 
-    instance.set_vsock_guest_cid(FLAGS_vsock_guest_cid + num - cuttlefish::GetInstance());
+    instance.set_vsock_guest_cid(FLAGS_vsock_guest_cid + num - GetInstance());
 
     instance.set_uuid(FLAGS_uuid);
 
@@ -653,8 +647,8 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
     instance.set_audiocontrol_server_port(9410);  /* OK to use the same port number across instances */
     instance.set_config_server_port(6800 + num - 1);
 
-    if (FLAGS_gpu_mode != cuttlefish::kGpuModeDrmVirgl &&
-        FLAGS_gpu_mode != cuttlefish::kGpuModeGfxStream) {
+    if (FLAGS_gpu_mode != kGpuModeDrmVirgl &&
+        FLAGS_gpu_mode != kGpuModeGfxStream) {
       instance.set_frames_server_port(6900 + num - 1);
       if (FLAGS_vm_manager == QemuManager::name()) {
         instance.set_keyboard_server_port(7000 + num - 1);
@@ -717,9 +711,9 @@ cuttlefish::CuttlefishConfig InitializeCuttlefishConfiguration(
   return tmp_config_obj;
 }
 
-bool SaveConfig(const cuttlefish::CuttlefishConfig& tmp_config_obj) {
+bool SaveConfig(const CuttlefishConfig& tmp_config_obj) {
   auto config_file = GetConfigFilePath(tmp_config_obj);
-  auto config_link = cuttlefish::GetGlobalConfigFileLink();
+  auto config_link = GetGlobalConfigFileLink();
   // Save the config object before starting any host process
   if (!tmp_config_obj.SaveToFile(config_file)) {
     LOG(ERROR) << "Unable to save config object";
@@ -730,7 +724,7 @@ bool SaveConfig(const cuttlefish::CuttlefishConfig& tmp_config_obj) {
     LOG(ERROR) << "Unable to save legacy config object";
     return false;
   }
-  setenv(cuttlefish::kCuttlefishConfigEnvVarName, config_file.c_str(), true);
+  setenv(kCuttlefishConfigEnvVarName, config_file.c_str(), true);
   if (symlink(config_file.c_str(), config_link.c_str()) != 0) {
     LOG(ERROR) << "Failed to create symlink to config file at " << config_link
                << ": " << strerror(errno);
@@ -742,7 +736,7 @@ bool SaveConfig(const cuttlefish::CuttlefishConfig& tmp_config_obj) {
 
 void SetDefaultFlagsForQemu() {
   // for now, we don't set non-default options for QEMU
-  if (FLAGS_gpu_mode == cuttlefish::kGpuModeGuestSwiftshader &&
+  if (FLAGS_gpu_mode == kGpuModeGuestSwiftshader &&
       NumStreamers() == 0) {
     // This makes WebRTC the default streamer unless the user requests
     // another via a --star_<streamer> flag, while at the same time it's
@@ -757,7 +751,7 @@ void SetDefaultFlagsForQemu() {
 }
 
 bool EnsureDirectoryExists(const std::string& directory_path) {
-  if (!cuttlefish::DirectoryExists(directory_path)) {
+  if (!DirectoryExists(directory_path)) {
     LOG(DEBUG) << "Setting up " << directory_path;
     if (mkdir(directory_path.c_str(), S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH) < 0
         && errno != EEXIST) {
@@ -780,15 +774,13 @@ void SetDefaultFlagsForCrosvm() {
   // for now, we support only x86_64 by default
   bool default_enable_sandbox = false;
   std::set<const std::string> supported_archs{std::string("x86_64")};
-  if (supported_archs.find(cuttlefish::HostArch()) != supported_archs.end()) {
-    if (cuttlefish::DirectoryExists(cuttlefish::kCrosvmVarEmptyDir)) {
-      default_enable_sandbox =
-          cuttlefish::IsDirectoryEmpty(cuttlefish::kCrosvmVarEmptyDir);
-    } else if (cuttlefish::FileExists(cuttlefish::kCrosvmVarEmptyDir)) {
+  if (supported_archs.find(HostArch()) != supported_archs.end()) {
+    if (DirectoryExists(kCrosvmVarEmptyDir)) {
+      default_enable_sandbox = IsDirectoryEmpty(kCrosvmVarEmptyDir);
+    } else if (FileExists(kCrosvmVarEmptyDir)) {
       default_enable_sandbox = false;
     } else {
-      default_enable_sandbox =
-          EnsureDirectoryExists(cuttlefish::kCrosvmVarEmptyDir);
+      default_enable_sandbox = EnsureDirectoryExists(kCrosvmVarEmptyDir);
     }
   }
 
@@ -799,7 +791,7 @@ void SetDefaultFlagsForCrosvm() {
   // Crosvm requires a specific setting for kernel decompression; it must be
   // on for aarch64 and off for x86, no other mode is supported.
   bool decompress_kernel = false;
-  if (cuttlefish::HostArch() == "aarch64") {
+  if (HostArch() == "aarch64") {
     decompress_kernel = true;
   }
   SetCommandLineOptionWithMode("decompress_kernel",
@@ -825,7 +817,7 @@ bool ParseCommandLineFlags(int* argc, char*** argv) {
     invalid_manager = true;
   }
   // Various temporary workarounds for aarch64
-  if (cuttlefish::HostArch() == "aarch64") {
+  if (HostArch() == "aarch64") {
     SetCommandLineOptionWithMode("tpm_binary",
                                  "",
                                  google::FlagSettingMode::SET_FLAGS_DEFAULT);
@@ -840,14 +832,14 @@ bool ParseCommandLineFlags(int* argc, char*** argv) {
     return false;
   }
   // Set the env variable to empty (in case the caller passed a value for it).
-  unsetenv(cuttlefish::kCuttlefishConfigEnvVarName);
+  unsetenv(kCuttlefishConfigEnvVarName);
 
   return ResolveInstanceFiles();
 }
 
-void ValidateAdbModeFlag(const cuttlefish::CuttlefishConfig& config) {
+void ValidateAdbModeFlag(const CuttlefishConfig& config) {
   auto adb_modes = config.adb_mode();
-  adb_modes.erase(cuttlefish::AdbMode::Unknown);
+  adb_modes.erase(AdbMode::Unknown);
   if (adb_modes.size() < 1) {
     LOG(INFO) << "ADB not enabled";
   }
@@ -859,11 +851,11 @@ void ValidateAdbModeFlag(const cuttlefish::CuttlefishConfig& config) {
 # define O_TMPFILE (020000000 | O_DIRECTORY)
 #endif
 
-const cuttlefish::CuttlefishConfig* InitFilesystemAndCreateConfig(
-    int* argc, char*** argv, cuttlefish::FetcherConfig fetcher_config) {
+const CuttlefishConfig* InitFilesystemAndCreateConfig(
+    int* argc, char*** argv, FetcherConfig fetcher_config) {
   CHECK(ParseCommandLineFlags(argc, argv)) << "Failed to parse arguments";
 
-  std::string assembly_dir_parent = cuttlefish::AbsolutePath(FLAGS_assembly_dir);
+  std::string assembly_dir_parent = AbsolutePath(FLAGS_assembly_dir);
   while (assembly_dir_parent[assembly_dir_parent.size() - 1] == '/') {
     assembly_dir_parent =
         assembly_dir_parent.substr(0, FLAGS_assembly_dir.rfind('/'));
@@ -871,7 +863,7 @@ const cuttlefish::CuttlefishConfig* InitFilesystemAndCreateConfig(
   assembly_dir_parent =
       assembly_dir_parent.substr(0, FLAGS_assembly_dir.rfind('/'));
   auto log =
-      cuttlefish::SharedFD::Open(
+      SharedFD::Open(
           assembly_dir_parent,
           O_WRONLY | O_TMPFILE,
           S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP);
@@ -879,9 +871,9 @@ const cuttlefish::CuttlefishConfig* InitFilesystemAndCreateConfig(
     LOG(ERROR) << "Could not open O_TMPFILE precursor to assemble_cvd.log: "
                << log->StrError();
   } else {
-    android::base::SetLogger(cuttlefish::TeeLogger({
-      {cuttlefish::ConsoleSeverity(), cuttlefish::SharedFD::Dup(2)},
-      {cuttlefish::LogFileSeverity(), log},
+    android::base::SetLogger(TeeLogger({
+      {ConsoleSeverity(), SharedFD::Dup(2)},
+      {LogFileSeverity(), log},
     }));
   }
 
@@ -936,20 +928,20 @@ const cuttlefish::CuttlefishConfig* InitFilesystemAndCreateConfig(
     for (const auto& instance : config.Instances()) {
       // Create instance directory if it doesn't exist.
       CHECK(EnsureDirectoryExists(instance.instance_dir()));
-      auto internal_dir = instance.instance_dir() + "/" + cuttlefish::kInternalDirName;
+      auto internal_dir = instance.instance_dir() + "/" + kInternalDirName;
       CHECK(EnsureDirectoryExists(internal_dir));
-      auto shared_dir = instance.instance_dir() + "/" + cuttlefish::kSharedDirName;
+      auto shared_dir = instance.instance_dir() + "/" + kSharedDirName;
       CHECK(EnsureDirectoryExists(shared_dir));
     }
     CHECK(SaveConfig(config)) << "Failed to initialize configuration";
   }
 
-  std::string first_instance = FLAGS_instance_dir + "." + std::to_string(cuttlefish::GetInstance());
+  std::string first_instance = FLAGS_instance_dir + "." + std::to_string(GetInstance());
   CHECK_EQ(symlink(first_instance.c_str(), FLAGS_instance_dir.c_str()), 0)
       << "Could not symlink \"" << first_instance << "\" to \"" << FLAGS_instance_dir << "\"";
 
   // Do this early so that the config object is ready for anything that needs it
-  auto config = cuttlefish::CuttlefishConfig::Get();
+  auto config = CuttlefishConfig::Get();
   CHECK(config) << "Failed to obtain config singleton";
 
   ValidateAdbModeFlag(*config);
@@ -959,10 +951,12 @@ const cuttlefish::CuttlefishConfig* InitFilesystemAndCreateConfig(
   return config;
 }
 
-std::string GetConfigFilePath(const cuttlefish::CuttlefishConfig& config) {
+std::string GetConfigFilePath(const CuttlefishConfig& config) {
   return config.AssemblyPath("cuttlefish_config.json");
 }
 
 std::string GetCuttlefishEnvPath() {
-  return cuttlefish::StringFromEnv("HOME", ".") + "/.cuttlefish.sh";
+  return StringFromEnv("HOME", ".") + "/.cuttlefish.sh";
 }
+
+} // namespace cuttlefish
