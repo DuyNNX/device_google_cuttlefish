@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18668959_328d8bb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-11-13T05:20:40Z",
+      "side": 1,
+      "message": "Thanks for the early feedback Cody. I\u0027ve incorporated all of it here. I worked around the chdir by running the cd in a subshell using parens which should mitigate the thread safety issue you mentioned.",
+      "revId": "670dbd2848de62a61a9067e46b34fd2c7ac1748c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
