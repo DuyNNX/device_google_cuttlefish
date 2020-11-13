@@ -16,6 +16,52 @@
       "message": "Thanks for the early feedback Cody. I\u0027ve incorporated all of it here. I worked around the chdir by running the cd in a subshell using parens which should mitigate the thread safety issue you mentioned.",
       "revId": "670dbd2848de62a61a9067e46b34fd2c7ac1748c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18886cda_d44d45b2",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-11-13T23:48:13Z",
+      "side": 1,
+      "message": "nit: CHECK(success \u003e\u003d 0) seems a bit more intuitive than CHECK(!success)",
+      "range": {
+        "startLine": 78,
+        "startChar": 8,
+        "endLine": 78,
+        "endChar": 16
+      },
+      "revId": "670dbd2848de62a61a9067e46b34fd2c7ac1748c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9087776e_99d85194",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-11-13T23:48:13Z",
+      "side": 1,
+      "message": "Please save this in a std::string variable first, I\u0027m not sure the temporary expression lives long enough to pass the c_str() value to a function.",
+      "range": {
+        "startLine": 80,
+        "startChar": 18,
+        "endLine": 80,
+        "endChar": 48
+      },
+      "revId": "670dbd2848de62a61a9067e46b34fd2c7ac1748c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

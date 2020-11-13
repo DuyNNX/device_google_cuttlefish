@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "223e3779_f01f8658",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-11-13T23:48:13Z",
+      "side": 1,
+      "message": "Thanks for replacing the chdir logic!",
+      "range": {
+        "startLine": 87,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 58
+      },
+      "revId": "4ccc4fd6bcfd22979d7078d1bbb17c67586c1f8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
