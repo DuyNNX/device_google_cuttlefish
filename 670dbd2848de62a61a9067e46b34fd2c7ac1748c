@@ -110,6 +110,30 @@
       },
       "revId": "670dbd2848de62a61a9067e46b34fd2c7ac1748c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "580b7e43_b39db7e4",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-11-14T03:18:35Z",
+      "side": 1,
+      "message": "https://en.cppreference.com/w/cpp/language/lifetime#Temporary_object_lifetime\n\n\u003e All temporary objects are destroyed as the last step in evaluating the full-expression that (lexically) contains the point where they were created, and if multiple temporary objects were created, they are destroyed in the order opposite to the order of creation. This is true even if that evaluation ends in throwing an exception.",
+      "parentUuid": "e9a34dce_db6d10e3",
+      "range": {
+        "startLine": 80,
+        "startChar": 18,
+        "endLine": 80,
+        "endChar": 48
+      },
+      "revId": "670dbd2848de62a61a9067e46b34fd2c7ac1748c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
