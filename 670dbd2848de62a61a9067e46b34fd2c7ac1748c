@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ff1e9d9_e24dd7a4",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-11-14T03:15:03Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "18886cda_d44d45b2",
+      "range": {
+        "startLine": 78,
+        "startChar": 8,
+        "endLine": 78,
+        "endChar": 16
+      },
+      "revId": "670dbd2848de62a61a9067e46b34fd2c7ac1748c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9087776e_99d85194",
         "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
         "patchSetId": 6
@@ -54,6 +78,30 @@
       "writtenOn": "2020-11-13T23:48:13Z",
       "side": 1,
       "message": "Please save this in a std::string variable first, I\u0027m not sure the temporary expression lives long enough to pass the c_str() value to a function.",
+      "range": {
+        "startLine": 80,
+        "startChar": 18,
+        "endLine": 80,
+        "endChar": 48
+      },
+      "revId": "670dbd2848de62a61a9067e46b34fd2c7ac1748c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9a34dce_db6d10e3",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-11-14T03:15:03Z",
+      "side": 1,
+      "message": "This is fine because temp objects aren\u0027t freed until the whole expression is evaluated.",
+      "parentUuid": "9087776e_99d85194",
       "range": {
         "startLine": 80,
         "startChar": 18,
