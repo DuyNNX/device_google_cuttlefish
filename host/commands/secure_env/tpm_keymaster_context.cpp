@@ -79,6 +79,14 @@ void TpmKeymasterContext::GetSystemVersion(
   *os_patchlevel = os_patchlevel_;
 }
 
+void TpmKeymasterContext::SetKeyMintVersion(uint32_t version) {
+    keymint_version_ = version;
+}
+
+uint32_t TpmKeymasterContext::GetKeyMintVersion() const {
+    return keymint_version_;
+}
+
 const KeyFactory* TpmKeymasterContext::GetKeyFactory(
     keymaster_algorithm_t algorithm) const {
   auto it = key_factories_.find(algorithm);
@@ -298,7 +306,9 @@ keymaster_error_t TpmKeymasterContext::GenerateAttestation(
   }
 
   return keymaster::generate_attestation(
-      asymmetric_key, attest_params,
+      asymmetric_key,
+      keymint_version_,
+      attest_params,
       *attestation_chain,
       *attestation_key,
       *attestation_context_,

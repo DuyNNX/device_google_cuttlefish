@@ -43,6 +43,8 @@ private:
   std::vector<keymaster_algorithm_t> supported_algorithms_;
   uint32_t os_version_;
   uint32_t os_patchlevel_;
+  uint32_t keymint_version_;
+
 public:
   TpmKeymasterContext(TpmResourceManager&, keymaster::KeymasterEnforcement&);
   ~TpmKeymasterContext() = default;
@@ -51,6 +53,9 @@ public:
       uint32_t os_version, uint32_t os_patchlevel) override;
   void GetSystemVersion(
       uint32_t* os_version, uint32_t* os_patchlevel) const override;
+
+  void SetKeyMintVersion(uint32_t version) override;
+  uint32_t GetKeyMintVersion() const override;
 
   const keymaster::KeyFactory* GetKeyFactory(
       keymaster_algorithm_t algorithm) const override;
