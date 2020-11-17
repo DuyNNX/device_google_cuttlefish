@@ -73,7 +73,8 @@ class ClientSocket {
 
 class ServerSocket {
  public:
-  explicit ServerSocket(int port);
+  using LocalAddr = decltype(INADDR_ANY);
+  explicit ServerSocket(int port, LocalAddr local_addr = INADDR_ANY);
 
   ServerSocket(const ServerSocket&) = delete;
   ServerSocket& operator=(const ServerSocket&) = delete;

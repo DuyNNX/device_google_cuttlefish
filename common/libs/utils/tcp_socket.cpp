@@ -90,8 +90,8 @@ ssize_t ClientSocket::SendNoSignal(const Message& message) {
   return SendNoSignal(&message[0], message.size());
 }
 
-ServerSocket::ServerSocket(int port)
-    : fd_{SharedFD::SocketLocalServer(port, SOCK_STREAM)} {
+ServerSocket::ServerSocket(int port, LocalAddr local_addr)
+    : fd_{SharedFD::SocketLocalServer(port, SOCK_STREAM, local_addr)} {
   if (!fd_->IsOpen()) {
     LOG(FATAL) << "Couldn't open streaming server on port " << port;
   }

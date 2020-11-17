@@ -16,6 +16,7 @@
 
 #include <set>
 #include <thread>
+#include <netinet/in.h>
 #include <android-base/logging.h>
 #include <gflags/gflags.h>
 
@@ -169,7 +170,7 @@ void WaitForAdbdToBeStarted(int events_fd) {
 [[noreturn]] void TcpServer() {
   LOG(DEBUG) << "starting TCP server on " << FLAGS_tcp_port
              << " for vsock port " << FLAGS_vsock_port;
-  auto server = cuttlefish::SharedFD::SocketLocalServer(FLAGS_tcp_port, SOCK_STREAM);
+  auto server = cuttlefish::SharedFD::SocketLocalServer(FLAGS_tcp_port, SOCK_STREAM, INADDR_ANY);
   CHECK(server->IsOpen()) << "Could not start server on " << FLAGS_tcp_port;
   LOG(DEBUG) << "Accepting client connections";
   int last_failure_reason = 0;

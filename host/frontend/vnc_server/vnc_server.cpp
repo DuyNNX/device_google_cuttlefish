@@ -16,6 +16,7 @@
 
 #include "host/frontend/vnc_server/vnc_server.h"
 
+#include <netinet/in.h>
 #include <android-base/logging.h>
 #include "common/libs/utils/tcp_socket.h"
 #include "host/frontend/vnc_server/blackboard.h"
@@ -28,7 +29,7 @@
 using cuttlefish::vnc::VncServer;
 
 VncServer::VncServer(int port, bool aggressive)
-    : server_(port),
+    : server_(port, INADDR_ANY),
     virtual_inputs_(VirtualInputs::Get()),
     frame_buffer_watcher_{&bb_},
     aggressive_{aggressive} {}
