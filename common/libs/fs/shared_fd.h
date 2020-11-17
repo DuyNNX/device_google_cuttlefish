@@ -41,6 +41,8 @@
 #include <termios.h>
 #include <unistd.h>
 
+#include <netinet/in.h>
+
 #include "vm_sockets.h"
 
 /**
@@ -130,10 +132,11 @@ class SharedFD {
   static SharedFD Socket(int domain, int socket_type, int protocol);
   static SharedFD SocketLocalClient(const std::string& name, bool is_abstract,
                                     int in_type);
-  static SharedFD SocketLocalClient(int port, int type);
+  using LocalAddr = decltype(INADDR_LOOPBACK);
+  static SharedFD SocketLocalClient(int port, int type, LocalAddr local_addr = INADDR_LOOPBACK);
   static SharedFD SocketLocalServer(const std::string& name, bool is_abstract,
                                     int in_type, mode_t mode);
-  static SharedFD SocketLocalServer(int port, int type);
+  static SharedFD SocketLocalServer(int port, int type, LocalAddr local_addr = INADDR_LOOPBACK);
   static SharedFD VsockServer(unsigned int port, int type);
   static SharedFD VsockServer(int type);
   static SharedFD VsockClient(unsigned int cid, unsigned int port, int type);

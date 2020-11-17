@@ -292,11 +292,11 @@ SharedFD SharedFD::SocketLocalClient(const std::string& name, bool abstract,
   return rval;
 }
 
-SharedFD SharedFD::SocketLocalClient(int port, int type) {
+SharedFD SharedFD::SocketLocalClient(int port, int type, LocalAddr local_addr) {
   sockaddr_in addr{};
   addr.sin_family = AF_INET;
   addr.sin_port = htons(port);
-  addr.sin_addr.s_addr = htonl(INADDR_ANY);
+  addr.sin_addr.s_addr = htonl(local_addr);
   SharedFD rval = SharedFD::Socket(AF_INET, type, 0);
   if (!rval->IsOpen()) {
     return rval;
@@ -308,12 +308,12 @@ SharedFD SharedFD::SocketLocalClient(int port, int type) {
   return rval;
 }
 
-SharedFD SharedFD::SocketLocalServer(int port, int type) {
+SharedFD SharedFD::SocketLocalServer(int port, int type, LocalAddr local_addr) {
   struct sockaddr_in addr;
   memset(&addr, 0, sizeof(addr));
   addr.sin_family = AF_INET;
   addr.sin_port = htons(port);
-  addr.sin_addr.s_addr = htonl(INADDR_ANY);
+  addr.sin_addr.s_addr = htonl(local_addr);
   SharedFD rval = SharedFD::Socket(AF_INET, type, 0);
   if(!rval->IsOpen()) {
     return rval;
