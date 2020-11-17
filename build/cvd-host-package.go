@@ -123,10 +123,10 @@ func (c *cvdHostPackage) GenerateAndroidBuildActions(ctx android.ModuleContext) 
 	inputs = android.SortedUniquePaths(inputs)
 	commonInputs = android.SortedUniquePaths(commonInputs)
 
-	builder := android.NewRuleBuilder()
+	builder := android.NewRuleBuilder(pctx, ctx)
 
 	tempZip := android.PathForModuleOut(ctx, "package.zip")
-	builder.Command().BuiltTool(ctx, "soong_zip").
+	builder.Command().BuiltTool("soong_zip").
 		FlagWithArg("-symlinks", "=false"). // do follow symlinks because cc_prebuilt_* have symlinks pointing the source path
 		FlagWithOutput("-o ", tempZip).
 		FlagWithArg("-C ", baseDir.String()).
@@ -137,7 +137,7 @@ func (c *cvdHostPackage) GenerateAndroidBuildActions(ctx android.ModuleContext) 
 	// convert zip to tar.gz by unzipping it to a temp dir and gzipping the directory
 	c.output = android.PathForModuleOut(ctx, "package.tar.gz").OutputPath
 	tempDir := android.PathForModuleOut(ctx, ".temp").OutputPath
-	builder.Command().BuiltTool(ctx, "zipsync").
+	builder.Command().BuiltTool("zipsync").
 		FlagWithArg("-d ", tempDir.String()).
 		Input(tempZip)
 	builder.Command().Text("tar Scfzh").
@@ -149,7 +149,7 @@ func (c *cvdHostPackage) GenerateAndroidBuildActions(ctx android.ModuleContext) 
 	builder.Temporary(tempZip)
 	builder.DeleteTemporaryFiles()
 
-	builder.Build(pctx, ctx, "cvd_host_package", fmt.Sprintf("Packaging %s", c.BaseModuleName()))
+	builder.Build("cvd_host_package", fmt.Sprintf("Packaging %s", c.BaseModuleName()))
 
 	ctx.InstallFile(baseDir, c.BaseModuleName()+".tar.gz", c.output)
 }
