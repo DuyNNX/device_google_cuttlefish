@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ed66831_4cef392d",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-11-18T21:11:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ff1e9d9_e24dd7a4",
+      "range": {
+        "startLine": 78,
+        "startChar": 8,
+        "endLine": 78,
+        "endChar": 16
+      },
+      "revId": "670dbd2848de62a61a9067e46b34fd2c7ac1748c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9087776e_99d85194",
