@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc9854c0_33c4f945",
+        "filename": "shared/config/fstab-erofs.f2fs",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1703091
+      },
+      "writtenOn": "2020-11-18T02:40:36Z",
+      "side": 1,
+      "message": "looks good to me, I will check why vendor_dlkm/odm_dlkm fail to build as EROFS.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 99
+      },
+      "revId": "97f4abb39b55e6e39a41d0c9f4d6699bb9877340",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
