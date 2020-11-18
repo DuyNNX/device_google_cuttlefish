@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4dde426_015bda8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1639124
+      },
+      "writtenOn": "2020-11-18T08:34:11Z",
+      "side": 1,
+      "message": "Hi Alistair,\n\nUpdate: It seems on EROFS side, nothing is wrong at all...\n-rw-rw-r-- 1 hsiangkao hsiangkao 4096 11月 18 14:55 out/target/product/vsoc_x86_64/odm_dlkm.img\n-rw-rw-r-- 1 hsiangkao hsiangkao 4096 11月 18 14:55 out/target/product/vsoc_x86_64/vendor_dlkm.img\nand unsparsed size is 4k (which is fs-block aligned, because all small files are inlined.)\n\nand these images itself are ok, e.g. odm_dlkm.img\ntotal 8\n-rw-r--r--. 1 root root 943 11月 18 14:55 build.prop\n-rw-r--r--. 1 root root   0 11月 18 14:55 fs_config_dirs\n-rw-r--r--. 1 root root   0 11月 18 14:55 fs_config_files\n-rw-r--r--. 1 root root  75 11月 18 14:55 NOTICE.xml.gz\n\nand md5\n1b382458fbb7d098fbceafed7351fad9  etc/build.prop\nd41d8cd98f00b204e9800998ecf8427e  etc/fs_config_dirs\nd41d8cd98f00b204e9800998ecf8427e  etc/fs_config_files\ndefb098829c564881cee44f6ce793788  etc/NOTICE.xml.gz\n\nSo I think it might be an issue related to avbtool\nverity_utils.BuildVerityImageError: Failed to add AVB footer: /media/hsiangkao/e3c3d2a3-f06b-4d9d-a413-6b5741fcc6a0/aosp-master/out/host/linux-x86/bin/avbtool: Adding hashtree_footer failed: local variab\nle \u0027level_output\u0027 referenced before assignment.\n\nI have no better idea since I\u0027m not familiar with such code, but it has no barrier to convert to EROFS on the filesystem side. So I think if needed, maybe some verified boot guys can look into that as well.\n\nThanks,\nGao Xiang",
+      "revId": "97f4abb39b55e6e39a41d0c9f4d6699bb9877340",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc9854c0_33c4f945",
