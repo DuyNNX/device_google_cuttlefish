@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e14bf1c_42f2e4e9",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-11-18T04:35:36Z",
+      "side": 1,
+      "message": "Done in aosp/1502169.",
+      "parentUuid": "dc0ca253_3026f8e0",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 37
+      },
+      "revId": "1c6368aae722873a979d0a4c158298d186cd567c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d8f7e69_e378ba71",
@@ -37,6 +61,24 @@
       "writtenOn": "2020-11-17T19:40:47Z",
       "side": 1,
       "message": "Could this be called in the main() function?\n\nIt looks like this is here to ensure it\u0027s done before the FLAGS_* variables below are accessed, but see my other comment on that.",
+      "revId": "1c6368aae722873a979d0a4c158298d186cd567c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61320476_8a4789f6",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-11-18T04:35:36Z",
+      "side": 1,
+      "message": "Done in aosp/1502169.",
+      "parentUuid": "6d8f7e69_e378ba71",
       "revId": "1c6368aae722873a979d0a4c158298d186cd567c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
