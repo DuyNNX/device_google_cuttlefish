@@ -15,6 +15,8 @@
 
 #include <keymaster/attestation_record.h>
 
+constexpr uint32_t kKeymasterVersion = 41;
+
 class TpmAttestationRecordContext : public keymaster::AttestationRecordContext {
 public:
   TpmAttestationRecordContext() = default;
@@ -31,4 +33,5 @@ public:
       keymaster_blob_t*,
       keymaster_verified_boot_t*,
       bool*) const override;
+  uint32_t GetKeymasterVersion() const override { return kKeymasterVersion; }
 };
