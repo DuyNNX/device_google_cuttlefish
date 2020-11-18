@@ -1,5 +1,7 @@
 on early-init
     setprop ro.setupwizard.mode ${ro.boot.setupwizard_mode}
+    # Star suspend_blocker early so that it doesn't get killed during userspace reboot.
+    start suspend_blocker
 
 service tombstone_transmit /product/bin/tombstone_transmit
     # Start tombstone_transmit after /data is mounted.
@@ -12,3 +14,4 @@ service suspend_blocker /product/bin/suspend_blocker
     class main
     group system
     user root
+    disabled # do not start with main class
