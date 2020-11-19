@@ -18,6 +18,8 @@
 
 #include "guest/hals/hwcomposer/vsocket_screen_view.h"
 
+#include <algorithm>
+
 #include <android-base/logging.h>
 #include <cutils/properties.h>
 #include <log/log.h>
@@ -74,17 +76,13 @@ void VsocketScreenView::BroadcastLoop() {
   while (true) {
     {
       std::unique_lock<std::mutex> lock(mutex_);
+
       while (running_) {
-        bool any_display_ready_for_send = false;
-
-        for (auto& display_helper_ptr : display_helpers_) {
-          if (display_helper_ptr->HasPresentBuffer()) {
-            any_display_ready_for_send = true;
-            break;
-          }
-        }
-
-        if (send_frames_ && any_display_ready_for_send) {
+        if (std::any_of(display_helpers_.begin(),
+                        display_helpers_.end(),
+                        [](const auto& display_helper) {
+                          return display_helper->HasPresentBuffer();
+                        })) {
           break;
         }
 
@@ -96,25 +94,11 @@ void VsocketScreenView::BroadcastLoop() {
       }
     }
 
-    for (auto& display_helper_ptr : display_helpers_) {
-      display_helper_ptr->ProcessPresentBuffer(
-        [&](std::uint32_t display_number,
-            std::size_t frame_size_bytes,
-            std::uint8_t* frame_bytes) {
-          if (WriteAllBinary(screen_server_, &display_number) <= 0) {
-            ALOGE("Broadcaster thread failed to write: %s", strerror(errno));
-            return;
-          }
-          if (WriteAllBinary(screen_server_, &frame_size_bytes) <= 0) {
-            ALOGE("Broadcaster thread failed to write: %s", strerror(errno));
-            return;
-          }
-          auto* raw = reinterpret_cast<const char*>(frame_bytes);
-          if (WriteAll(screen_server_, raw, frame_size_bytes) <= 0) {
-            ALOGE("Broadcaster thread failed to write: %s", strerror(errno));
-            return;
-          }
-        });
+    for (auto& display_helper : display_helpers_) {
+      if (!display_helper->SendPresentBuffer(&screen_server_)) {
+        ALOGE("Broadcaster thread failed to send frame. Exiting...");
+        return;
+      }
     }
   }
 }
@@ -151,10 +135,8 @@ void VsocketScreenView::PresentAcquiredBuffer(std::uint32_t display_number) {
   CHECK_GE(display_helpers_.size(), display_number);
   display_helpers_[display_number]->PresentAcquiredBuffer();
 
-  {
-    std::lock_guard<std::mutex> lock(mutex_);
-    cond_var_.notify_all();
-  }
+  std::lock_guard<std::mutex> lock(mutex_);
+  cond_var_.notify_all();
 }
 
 VsocketScreenView::DisplayHelper::DisplayHelper(
@@ -205,10 +187,9 @@ bool VsocketScreenView::DisplayHelper::HasPresentBuffer() {
   return present_buffer_index_.has_value();
 }
 
-void VsocketScreenView::DisplayHelper::ProcessPresentBuffer(
-    std::function<void(std::uint32_t /*display_number*/,
-                       std::size_t /*frame_size_bytes*/,
-                       std::uint8_t* /*frame_bytes*/)> callback) {
+
+bool VsocketScreenView::DisplayHelper::SendPresentBuffer(
+    cuttlefish::SharedFD* connection) {
   {
     std::lock_guard<std::mutex> present_lock(present_mutex_);
 
@@ -217,7 +198,20 @@ void VsocketScreenView::DisplayHelper::ProcessPresentBuffer(
       std::uint8_t* frame_bytes = GetBuffer(frame_buffer_index);
       std::size_t frame_size_bytes = buffer_size_;
 
-      callback(display_number_, frame_size_bytes, frame_bytes);
+      if (WriteAllBinary(*connection, &display_number_) <= 0) {
+        ALOGE("Failed to write: %s", strerror(errno));
+        return false;
+      }
+      int32_t size = static_cast<int32_t>(frame_size_bytes);
+      if (WriteAllBinary(*connection, &size) <= 0) {
+        ALOGE("Failed to write: %s", strerror(errno));
+        return false;
+      }
+      auto* raw = reinterpret_cast<const char*>(frame_bytes);
+      if (WriteAll(*connection, raw, frame_size_bytes) <= 0) {
+        ALOGE("Failed to write: %s", strerror(errno));
+        return false;
+      }
 
       {
         std::lock_guard<std::mutex> acquire_lock(acquire_mutex_);
@@ -226,6 +220,8 @@ void VsocketScreenView::DisplayHelper::ProcessPresentBuffer(
 
       present_buffer_index_.reset();
     }
+
+    return true;
   }
 }
 
