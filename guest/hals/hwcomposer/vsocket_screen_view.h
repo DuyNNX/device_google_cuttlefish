@@ -58,13 +58,8 @@ class VsocketScreenView : public ScreenView {
 
     void PresentAcquiredBuffer();
 
-    // Returns true if this display has a new frame ready to be sent.
     bool HasPresentBuffer();
-
-    void ProcessPresentBuffer(
-      std::function<void(std::uint32_t /*display_number*/,
-                         std::size_t /*frame_size_bytes*/,
-                         std::uint8_t* /*frame_bytes*/)> callback);
+    bool SendPresentBuffer(cuttlefish::SharedFD* connection);
 
    private:
     std::uint8_t* GetBuffer(std::uint32_t index);
