@@ -16,6 +16,47 @@
       "message": "Should I introduce another macro for this?",
       "revId": "cd901ff3db57f5f668f1be0a98df0a08e44ef661",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45335ad0_3691398a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-11-19T00:51:28Z",
+      "side": 1,
+      "message": "Yeah please, if the qemu/x86 environment was intended to be consecutive. Otherwise the logic could get convoluted.\n\nm4 supports arithmetic and fixed-string-width results that should help with formatting:\nhttps://www.gnu.org/software/m4/manual/m4-1.4.15/html_node/Eval.html#Eval",
+      "parentUuid": "4397d216_e73dddaa",
+      "revId": "cd901ff3db57f5f668f1be0a98df0a08e44ef661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07ce34e8_c87bcdd1",
+        "filename": "shared/sepolicy/vendor/genfs_contexts",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-11-19T00:51:28Z",
+      "side": 1,
+      "message": "The other environments have consecutive devices but this one skips a few pci slots, what makes qemu/x86 different?",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 104
+      },
+      "revId": "cd901ff3db57f5f668f1be0a98df0a08e44ef661",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
