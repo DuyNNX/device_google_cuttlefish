@@ -619,6 +619,7 @@ struct RadioImpl_1_6 : public V1_6::IRadio {
             V1_6::DataThrottlingAction dataThrottlingAction,
             int32_t completionWindow);
     Return<void> getSystemSelectionChannels(int32_t serial);
+            int64_t completionDurationMillis);
 };
 
 struct OemHookImpl : public IOemHook {
@@ -4474,12 +4475,12 @@ Return<void> RadioImpl_1_6::cancelHandover(int32_t serial, int32_t callId) {
 }
 
 
-Return<void> RadioImpl_1_6::setDataThrottling(int32_t serial, V1_6::DataThrottlingAction dataThrottlingAction, int32_t completionWindow) {
+Return<void> RadioImpl_1_6::setDataThrottling(int32_t serial, V1_6::DataThrottlingAction dataThrottlingAction, int64_t completionDurationMillis) {
    #if VDBG
        RLOGD("OemHookImpl::sendRequestRaw: serial %d", serial);
    #endif
        dispatchInts(serial, mSlotId, RIL_REQUEST_SET_DATA_THROTTLING, 2,
-          dataThrottlingAction, completionWindow);
+          dataThrottlingAction, completionDurationMillis);
        return Void();
 }
 
