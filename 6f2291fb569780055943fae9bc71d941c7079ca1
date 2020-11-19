@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f358c9e7_25784f6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1589008
+      },
+      "writtenOn": "2020-11-19T06:27:22Z",
+      "side": 1,
+      "message": "Rewrote this to route version though context.",
+      "revId": "6f2291fb569780055943fae9bc71d941c7079ca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75d49261_987169ec",
@@ -14,6 +31,30 @@
       "writtenOn": "2020-11-17T18:55:31Z",
       "side": 1,
       "message": "I don\u0027t think this makes sense, per the other CLs.",
+      "range": {
+        "startLine": 81,
+        "startChar": 16,
+        "endLine": 81,
+        "endChar": 31
+      },
+      "revId": "6f2291fb569780055943fae9bc71d941c7079ca1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0342d79d_520a4a17",
+        "filename": "host/commands/secure_env/tpm_keymaster_context.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1589008
+      },
+      "writtenOn": "2020-11-19T06:27:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75d49261_987169ec",
       "range": {
         "startLine": 81,
         "startChar": 16,
