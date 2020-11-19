@@ -94,24 +94,19 @@ void WaylandServer::ServerLoop(int fd) {
   wl_display_destroy(server_state_->display_);
 }
 
-std::future<void> WaylandServer::OnFrameAfter(
-    uint32_t display_number,
-    uint32_t frame_number,
+std::future<void> WaylandServer::OnNextFrame(
     const FrameCallback& frame_callback) {
   // Wraps the given callback in a callback that can be waited on using
   // std::future.
-  Surface::FrameCallbackPackaged packaged(
+  Surfaces::FrameCallbackPackaged packaged(
     [&frame_callback](std::uint32_t display_number,
-                      std::uint32_t frame_number,
                       std::uint8_t* frame_pixels){
-    frame_callback(display_number, frame_number, frame_pixels);
+    frame_callback(display_number, frame_pixels);
   });
 
   std::future<void> frame_callback_complete = packaged.get_future();
 
-  Surfaces& surfaces = server_state_->surfaces_;
-  Surface* surface = surfaces.GetOrCreateSurface(display_number);
-  surface->OnFrameAfter(frame_number, std::move(packaged));
+  server_state_->surfaces_.OnNextFrame(std::move(packaged));
 
   return frame_callback_complete;
 }

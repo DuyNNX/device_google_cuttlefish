@@ -35,12 +35,9 @@ WaylandScreenConnector::WaylandScreenConnector(int frames_fd) {
   server_.reset(new wayland::WaylandServer(wayland_fd));
 }
 
-bool WaylandScreenConnector::OnFrameAfter(
-    std::uint32_t display_number,
-    std::uint32_t frame_number,
-    const FrameCallback& frame_callback) {
+bool WaylandScreenConnector::OnNextFrame(const FrameCallback& frame_callback) {
   std::future<void> frame_callback_completed_future =
-      server_->OnFrameAfter(display_number, frame_number, frame_callback);
+      server_->OnNextFrame(frame_callback);
 
   frame_callback_completed_future.get();
 

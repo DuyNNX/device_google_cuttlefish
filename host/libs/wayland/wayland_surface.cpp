@@ -21,7 +21,8 @@
 
 namespace wayland {
 
-Surface::Surface(std::uint32_t id) : id_(id) {}
+Surface::Surface(std::uint32_t display_number, Surfaces& surfaces)
+  : display_number_(display_number), surfaces_(surfaces) {}
 
 void Surface::SetRegion(const Region& region) {
   std::unique_lock<std::mutex> lock(state_mutex_);
@@ -38,42 +39,28 @@ void Surface::Commit() {
   state_.current_buffer = state_.pending_buffer;
   state_.pending_buffer = nullptr;
 
-  {
-    std::unique_lock<std::mutex> lock(callback_mutex_);
-    if (callback_ && callback_->frame_number < state_.current_frame_number) {
-      struct wl_shm_buffer* shm_buffer =
-          wl_shm_buffer_get(state_.current_buffer);
-      CHECK(shm_buffer != nullptr);
+  struct wl_shm_buffer* shm_buffer = wl_shm_buffer_get(state_.current_buffer);
+  CHECK(shm_buffer != nullptr);
 
-      wl_shm_buffer_begin_access(shm_buffer);
+  wl_shm_buffer_begin_access(shm_buffer);
 
-      const int32_t buffer_w = wl_shm_buffer_get_width(shm_buffer);
-      CHECK(buffer_w == state_.region.w);
-      const int32_t buffer_h = wl_shm_buffer_get_height(shm_buffer);
-      CHECK(buffer_h == state_.region.h);
+  const int32_t buffer_w = wl_shm_buffer_get_width(shm_buffer);
+  CHECK(buffer_w == state_.region.w);
+  const int32_t buffer_h = wl_shm_buffer_get_height(shm_buffer);
+  CHECK(buffer_h == state_.region.h);
 
-      uint8_t* buffer_pixels =
-          reinterpret_cast<uint8_t*>(wl_shm_buffer_get_data(shm_buffer));
+  uint8_t* buffer_pixels =
+      reinterpret_cast<uint8_t*>(wl_shm_buffer_get_data(shm_buffer));
 
-      callback_->frame_callback(id_, state_.current_frame_number, buffer_pixels);
-      callback_.reset();
+  surfaces_.HandleSurfaceFrame(display_number_, buffer_pixels);
 
-      wl_shm_buffer_end_access(shm_buffer);
-    }
-  }
+  wl_shm_buffer_end_access(shm_buffer);
 
   wl_buffer_send_release(state_.current_buffer);
   wl_client_flush(wl_resource_get_client(state_.current_buffer));
 
   state_.current_buffer = nullptr;
   state_.current_frame_number++;
-}
-
-void Surface::OnFrameAfter(uint32_t frame_number,
-                           FrameCallbackPackaged frame_callback) {
-  std::unique_lock<std::mutex> lock(callback_mutex_);
-  callback_.emplace(PendingFrameCallback{frame_number,
-                                         std::move(frame_callback)});
 }
 
 Surface* Surfaces::GetOrCreateSurface(std::uint32_t id) {
@@ -83,9 +70,22 @@ Surface* Surfaces::GetOrCreateSurface(std::uint32_t id) {
 
   std::unique_ptr<Surface>& surface_ptr = it->second;
   if (inserted) {
-    surface_ptr.reset(new Surface(id));
+    surface_ptr.reset(new Surface(id, *this));
   }
   return surface_ptr.get();
+}
+
+void Surfaces::OnNextFrame(FrameCallbackPackaged frame_callback) {
+  std::unique_lock<std::mutex> lock(callback_mutex_);
+  callback_.emplace(std::move(frame_callback));
+}
+
+void Surfaces::HandleSurfaceFrame(std::uint32_t display_number,
+                                  std::uint8_t* frame_bytes) {
+  std::unique_lock<std::mutex> lock(callback_mutex_);
+  if (callback_) {
+    (*callback_)(display_number, frame_bytes);
+  }
 }
 
 }  // namespace wayland

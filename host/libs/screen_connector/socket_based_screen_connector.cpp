@@ -35,53 +35,91 @@ SocketBasedScreenConnector::DisplayHelper::DisplayHelper(
     std::uint32_t display_number) : display_number_(display_number) {
   buffer_size_ = ScreenSizeInBytes(display_number);
   buffers_.resize(kNumBuffersPerDisplay * buffer_size_);
+
+  for (std::uint32_t i = 0; i < kNumBuffersPerDisplay; i++) {
+    acquirable_buffers_indexes_.push_back(i);
+  }
 }
 
-std::uint8_t* SocketBasedScreenConnector::DisplayHelper::GetReceiveBuffer() {
-  return GetBuffer(receive_buffer_index_);
+std::uint8_t* SocketBasedScreenConnector::DisplayHelper::AcquireNextBuffer() {
+  std::uint32_t acquired = 0;
+  {
+    std::lock_guard<std::mutex> lock(acquire_mutex_);
+
+    CHECK(!acquirable_buffers_indexes_.empty());
+    CHECK(!acquired_buffer_index_.has_value());
+
+    acquired = acquirable_buffers_indexes_.front();
+    acquirable_buffers_indexes_.pop_front();
+    acquired_buffer_index_ = acquired;
+  }
+
+  return GetBuffer(acquired);
+}
+
+void SocketBasedScreenConnector::DisplayHelper::PresentAcquiredBuffer() {
+  {
+    std::lock_guard<std::mutex> present_lock(present_mutex_);
+    {
+      std::lock_guard<std::mutex> acquire_lock(acquire_mutex_);
+      CHECK(acquired_buffer_index_.has_value());
+
+      if (present_buffer_index_) {
+        acquirable_buffers_indexes_.push_back(*present_buffer_index_);
+      }
+
+      present_buffer_index_ = *acquired_buffer_index_;
+      acquired_buffer_index_.reset();
+    }
+  }
+}
+
+bool SocketBasedScreenConnector::DisplayHelper::ProcessPresentBuffer(
+    const FrameCallback& frame_callback) {
+  {
+    std::lock_guard<std::mutex> present_lock(present_mutex_);
+
+    if (present_buffer_index_) {
+      std::uint32_t frame_buffer_index = *present_buffer_index_;
+      std::uint8_t* frame_bytes = GetBuffer(frame_buffer_index);
+      frame_callback(display_number_, frame_bytes);
+
+      {
+        std::lock_guard<std::mutex> acquire_lock(acquire_mutex_);
+        acquirable_buffers_indexes_.push_back(frame_buffer_index);
+      }
+
+      present_buffer_index_.reset();
+      return true;
+    } else {
+      return false;
+    }
+  }
 }
 
 std::uint8_t* SocketBasedScreenConnector::DisplayHelper::GetBuffer(
     std::uint32_t buffer_index) {
-  buffer_index %= kNumBuffersPerDisplay;
   return &buffers_[buffer_index * buffer_size_];
 }
 
-bool SocketBasedScreenConnector::DisplayHelper::OnFrameAfter(
-    std::uint32_t frame_number,
-    const FrameCallback& frame_callback) {
-  std::unique_lock<std::mutex> lock(latest_frame_mutex_);
-  while (latest_frame_number_ <= frame_number) {
-    latest_frame_condition_.wait(lock);
+bool SocketBasedScreenConnector::OnNextFrame(const FrameCallback& frame_callback) {
+  while (true) {
+    std::unique_lock<std::mutex> lock(frame_available_mutex_);
+
+    for (std::size_t i = 0; i < display_helpers_.size(); i++) {
+      auto& display_helper = display_helpers_[frame_available_display_index];
+      if (display_helper->ProcessPresentBuffer(frame_callback)) {
+        return true;
+      }
+
+      frame_available_display_index =
+        (frame_available_display_index + 1) % display_helpers_.size();
+    }
+
+    frame_available_cond_var_.wait(lock);
   }
 
-  std::uint8_t* latest_frame_buffer = GetBuffer(latest_frame_buffer_index_);
-  frame_callback(display_number_, latest_frame_number_, latest_frame_buffer);
-  return true;
-}
-
-void SocketBasedScreenConnector::DisplayHelper::BroadcastFrameReceived() {
-  {
-    std::lock_guard<std::mutex> lock(latest_frame_mutex_);
-    latest_frame_buffer_index_ = receive_buffer_index_;
-    latest_frame_number_++;
-
-    receive_buffer_index_ = (receive_buffer_index_ + 1) % kNumBuffersPerDisplay;
-  }
-  latest_frame_condition_.notify_all();
-}
-
-
-bool SocketBasedScreenConnector::OnFrameAfter(
-    std::uint32_t display_number,
-    std::uint32_t frame_number,
-    const FrameCallback& frame_callback) {
-  CHECK_GE(display_helpers_.size(), display_number);
-
-  std::unique_ptr<DisplayHelper>& display_helper =
-    display_helpers_[display_number];
-
-  return display_helper->OnFrameAfter(frame_number, frame_callback);
+  return false;
 }
 
 void SocketBasedScreenConnector::ServerLoop(int frames_fd) {
@@ -117,10 +155,9 @@ void SocketBasedScreenConnector::ServerLoop(int frames_fd) {
         break;
       }
 
-      std::unique_ptr<DisplayHelper>& display_helper =
-        display_helpers_[display_number];
+      auto& display_helper = display_helpers_[display_number];
 
-      std::uint8_t* buff = display_helper->GetReceiveBuffer();
+      std::uint8_t* buff = display_helper->AcquireNextBuffer();
       while (size > 0) {
         auto read = client_connection_->Read(buff, size);
         if (read < 0) {
@@ -132,7 +169,9 @@ void SocketBasedScreenConnector::ServerLoop(int frames_fd) {
         buff += read;
       }
 
-      display_helper->BroadcastFrameReceived();
+
+      display_helper->PresentAcquiredBuffer();
+      frame_available_cond_var_.notify_all();
     }
   }
 }

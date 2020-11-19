@@ -33,9 +33,7 @@ class SocketBasedScreenConnector : public ScreenConnector {
  public:
   explicit SocketBasedScreenConnector(int frames_fd);
 
-  bool OnFrameAfter(std::uint32_t display_number,
-                    std::uint32_t frame_number,
-                    const FrameCallback& frame_callback) override;
+  bool OnNextFrame(const FrameCallback& frame_callback) override;
 
   void ReportClientsConnected(bool have_clients) override;
 
@@ -52,12 +50,11 @@ class SocketBasedScreenConnector : public ScreenConnector {
     DisplayHelper(DisplayHelper&&) = delete;
     DisplayHelper& operator=(DisplayHelper&&) = delete;
 
-    bool OnFrameAfter(std::uint32_t frame_number,
-                      const FrameCallback& frame_callback);
+    std::uint8_t* AcquireNextBuffer();
 
-    std::uint8_t* GetReceiveBuffer();
+    void PresentAcquiredBuffer();
 
-    void BroadcastFrameReceived();
+    bool ProcessPresentBuffer(const FrameCallback& frame_callback);
 
    private:
     std::uint8_t* GetBuffer(std::uint32_t index);
@@ -69,18 +66,22 @@ class SocketBasedScreenConnector : public ScreenConnector {
     std::size_t buffer_size_ = 0;
     std::vector<std::uint8_t> buffers_;
 
-    std::uint32_t receive_buffer_index_ = 0;
+    std::mutex acquire_mutex_;
+    std::deque<std::uint32_t> acquirable_buffers_indexes_;
+    std::optional<std::uint32_t> acquired_buffer_index_;
 
-    std::mutex latest_frame_mutex_;
-    std::condition_variable latest_frame_condition_;
-    std::uint32_t latest_frame_number_ = 0;
-    std::uint32_t latest_frame_buffer_index_ = 0;
+    std::mutex present_mutex_;
+    std::optional<std::uint32_t> present_buffer_index_;
   };
 
   std::thread screen_server_thread_;
   cuttlefish::SharedFD client_connection_;
   bool have_clients_ = false;
   std::vector<std::unique_ptr<DisplayHelper>> display_helpers_;
+
+  std::mutex frame_available_mutex_;
+  std::condition_variable frame_available_cond_var_;
+  std::size_t frame_available_display_index = 0;
 };
 
 } // namespace cuttlefish

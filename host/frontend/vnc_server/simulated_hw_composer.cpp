@@ -73,7 +73,7 @@ void SimulatedHWComposer::EraseHalfOfElements(
 }
 
 void SimulatedHWComposer::MakeStripes() {
-  std::uint32_t previous_frame_number = 0;
+  std::uint32_t frame_number = 0;
   const std::uint32_t display_number = 0;
   const std::uint32_t display_w =
       ScreenConnector::ScreenWidth(display_number);
@@ -90,7 +90,6 @@ void SimulatedHWComposer::MakeStripes() {
   std::uint64_t stripe_seq_num = 1;
 
   const FrameCallback frame_callback = [&](uint32_t /*display_number*/,
-                                           uint32_t frame_number,
                                            uint8_t* frame_pixels) {
     raw_screen.assign(frame_pixels,
                       frame_pixels + display_size_bytes);
@@ -124,13 +123,13 @@ void SimulatedHWComposer::MakeStripes() {
       stripes_.Push(std::move(s));
     }
 
-    previous_frame_number = frame_number;
+    ++frame_number;
   };
 
   while (!closed()) {
     bb_->WaitForAtLeastOneClientConnection();
 
-    screen_connector_->OnFrameAfter(display_number, previous_frame_number, frame_callback);
+    screen_connector_->OnNextFrame(frame_callback);
   }
 }
 
