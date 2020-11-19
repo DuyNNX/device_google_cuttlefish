@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8f68c3a_3f034ad4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1043663
+      },
+      "writtenOn": "2020-11-19T16:22:14Z",
+      "side": 1,
+      "message": "I want this done a bit differently, and it also needs to integrate Bram\u0027s similar changes.  Rather than spending time going back and forth on how to integrate and do all of this, I\u0027m uploading a set of CLs that do it.  You\u0027ll want to abandon this.",
+      "revId": "f8e10534486b5f8e1d7faa644a7517396dd7c258",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
