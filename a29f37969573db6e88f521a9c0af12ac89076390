@@ -22,6 +22,30 @@
       },
       "revId": "a29f37969573db6e88f521a9c0af12ac89076390",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccfd08fa_ef0c7010",
+        "filename": "host/commands/secure_env/tpm_attestation_record.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1043663
+      },
+      "writtenOn": "2020-11-20T15:57:05Z",
+      "side": 1,
+      "message": "I looked through the TPM KM code and it looks like they\u0027re still using 4.0, not 4.1.",
+      "parentUuid": "c6a95a07_0c742c73",
+      "range": {
+        "startLine": 23,
+        "startChar": 46,
+        "endLine": 23,
+        "endChar": 57
+      },
+      "revId": "a29f37969573db6e88f521a9c0af12ac89076390",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
