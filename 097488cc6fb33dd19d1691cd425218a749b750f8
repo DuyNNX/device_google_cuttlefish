@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f18a833_57fbc192",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2020-11-20T05:56:03Z",
+      "side": 1,
+      "message": "This CL doesn\u0027t need to be merged because the sysprop owner enforcement won\u0027t land on R. But anyway LGTM.",
+      "revId": "097488cc6fb33dd19d1691cd425218a749b750f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
