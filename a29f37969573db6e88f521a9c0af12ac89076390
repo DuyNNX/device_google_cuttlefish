@@ -46,6 +46,30 @@
       },
       "revId": "a29f37969573db6e88f521a9c0af12ac89076390",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7b082f8_077c5783",
+        "filename": "host/commands/secure_env/tpm_attestation_record.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-11-21T00:08:28Z",
+      "side": 1,
+      "message": "It\u0027s intended to be 4.1 as it passes the DeviceLocked and EarlyBootEnded messages through (aosp/1326147). Is something else missing?",
+      "parentUuid": "ccfd08fa_ef0c7010",
+      "range": {
+        "startLine": 23,
+        "startChar": 46,
+        "endLine": 23,
+        "endChar": 57
+      },
+      "revId": "a29f37969573db6e88f521a9c0af12ac89076390",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
