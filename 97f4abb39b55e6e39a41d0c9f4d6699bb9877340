@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00f4894e_94fdfbbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1703091
+      },
+      "writtenOn": "2020-11-23T02:59:04Z",
+      "side": 1,
+      "message": "It\u0027s not related to filesystem for sure, currently I\u0027m facing a image of 4k size but it reports\n\nverity_utils.BuildVerityImageError: Failed to add AVB footer: /media/hsiangkao/e3c3d2a3-f06b-4d9d-a413-6b5741fcc6a0/aosp-master/out/host/linux-x86/bin/avbtool: Adding hashtree_footer failed: local variab\nle \u0027level_output\u0027 referenced before assignment.\n\nsee Alistair\u0027s email reply of \"Re: erofs default for cuttlefish\n\" as well.\n\nThanks,\nGao Xiang",
+      "parentUuid": "56c3288e_3cbe3b19",
+      "revId": "97f4abb39b55e6e39a41d0c9f4d6699bb9877340",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc9854c0_33c4f945",
