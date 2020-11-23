@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55aa58f3_3b1cd446",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2020-11-23T05:26:55Z",
+      "side": 1,
+      "message": "Patchset 2 contains the forward fix. I\u0027ve verified that the dist build works correctly via https://android-build.googleplex.com/builds/forrest/run/L95300000751691235",
+      "revId": "d94a050e213377aed61dc325bdc412a71bfff788",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
