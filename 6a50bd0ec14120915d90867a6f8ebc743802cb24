@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c2591ab_773e1fa3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-11-23T20:01:03Z",
+      "side": 1,
+      "message": "no bug number?",
+      "revId": "6a50bd0ec14120915d90867a6f8ebc743802cb24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7c387e50_ab178a9f",
@@ -14,6 +31,167 @@
       "writtenOn": "2020-11-20T00:25:48Z",
       "side": 1,
       "message": "Bump",
+      "revId": "6a50bd0ec14120915d90867a6f8ebc743802cb24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05c4ee53_edd2d03f",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-11-23T20:01:03Z",
+      "side": 1,
+      "message": "I understand this is useful when debugging, but it\u0027s too verbose even for LOG(VERBOSE). DEBUG logs in android used to be completely disabled by default via a macro (ALOGD) and only enabled when specifically requested, I don\u0027t know if that\u0027s how LOG(DEBUG) works, but that\u0027s how these logs should behave. Otherwise we may end up with several hundreds of megabytes long log files.\nOr you can just delete this line altogether...",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 0
+      },
+      "revId": "6a50bd0ec14120915d90867a6f8ebc743802cb24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f8f1c31_eb3ee192",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-11-23T20:01:03Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 154,
+        "startChar": 5,
+        "endLine": 166,
+        "endChar": 17
+      },
+      "revId": "6a50bd0ec14120915d90867a6f8ebc743802cb24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3fc9531_9c940458",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-11-23T20:01:03Z",
+      "side": 1,
+      "message": "If you are going to handle multitouch in this function you should rename it, it\u0027s no longer just sending mouse updates.\n\nMy personal preference would be to use a different function for handling mouse than the one handling multi touch and have the mouse-handling function call the multi-touch handling one.",
+      "range": {
+        "startLine": 321,
+        "startChar": 11,
+        "endLine": 321,
+        "endChar": 26
+      },
+      "revId": "6a50bd0ec14120915d90867a6f8ebc743802cb24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46cbcc94_d04f9946",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-11-23T20:01:03Z",
+      "side": 1,
+      "message": "you should remove this and delete the dead code in the else clause",
+      "range": {
+        "startLine": 386,
+        "startChar": 6,
+        "endLine": 386,
+        "endChar": 17
+      },
+      "revId": "6a50bd0ec14120915d90867a6f8ebc743802cb24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80d67eb5_b29f8836",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-11-23T20:01:03Z",
+      "side": 1,
+      "message": "nit: let/const is the new way in JS.",
+      "range": {
+        "startLine": 440,
+        "startChar": 6,
+        "endLine": 440,
+        "endChar": 9
+      },
+      "revId": "6a50bd0ec14120915d90867a6f8ebc743802cb24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2939a33a_4dd126de",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-11-23T20:01:03Z",
+      "side": 1,
+      "message": "this should be deleted",
+      "range": {
+        "startLine": 488,
+        "startChar": 8,
+        "endLine": 488,
+        "endChar": 90
+      },
+      "revId": "6a50bd0ec14120915d90867a6f8ebc743802cb24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37ac1448_c5bc7969",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-11-23T20:01:03Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 512,
+        "startChar": 4,
+        "endLine": 512,
+        "endChar": 16
+      },
       "revId": "6a50bd0ec14120915d90867a6f8ebc743802cb24",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
