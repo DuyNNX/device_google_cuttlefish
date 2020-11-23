@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56c3288e_3cbe3b19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080813
+      },
+      "writtenOn": "2020-11-23T02:19:44Z",
+      "side": 1,
+      "message": "IIRC, avbtool isn\u0027t related to file-system, so it should work.\nLet me know if you hit any issue at avbtool side.",
+      "parentUuid": "9eb1a93d_33133143",
+      "revId": "97f4abb39b55e6e39a41d0c9f4d6699bb9877340",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc9854c0_33c4f945",
