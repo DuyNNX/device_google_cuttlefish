@@ -1,0 +1,10 @@
+Lint+1: Lint 🤖 <ayeaye-gerrit@google.com>
+Presubmit-Ready+1: Treehugger Robot <treehugger-gerrit@google.com>
+Autosubmit+1: Jason Macnak <natsu@google.com>
+Bypass-Presubmit+1: Jason Macnak <natsu@google.com>
+Build-Cop-Override+1: Jason Macnak <natsu@google.com>
+Submitted-by: Jason Macnak <natsu@google.com>
+Submitted-at: Wed, 25 Nov 2020 18:49:55 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/google/cuttlefish/+/1511192
+Project: device/google/cuttlefish
+Branch: refs/heads/master
