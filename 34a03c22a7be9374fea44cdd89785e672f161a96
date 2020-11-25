@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99da8a69_6f9cd592",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1074038
+      },
+      "writtenOn": "2020-11-25T14:52:33Z",
+      "side": 1,
+      "message": "You also need to run VtsHalSensorsV2_0TargetTest as 2.1 HALs must pass 2.0 VTS.",
+      "range": {
+        "startLine": 13,
+        "startChar": 12,
+        "endLine": 13,
+        "endChar": 39
+      },
+      "revId": "34a03c22a7be9374fea44cdd89785e672f161a96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "110fe7fa_dd66aa97",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1074038
+      },
+      "writtenOn": "2020-11-25T14:52:33Z",
+      "side": 1,
+      "message": "Based on the bugs, the HAL impl needs to pass all CTS tests right? Can you do a run of all of our test cases and make sure they pass?",
+      "range": {
+        "startLine": 14,
+        "startChar": 12,
+        "endLine": 14,
+        "endChar": 30
+      },
+      "revId": "34a03c22a7be9374fea44cdd89785e672f161a96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0efdf343_c25cf72d",
+        "filename": "guest/hals/sensors/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1074038
+      },
+      "writtenOn": "2020-11-25T14:52:33Z",
+      "side": 1,
+      "message": "WDYT about moving this to where the existing default HAL is and removing the existing impl there? That way a second HAL instance doesn\u0027t have to be maintained - http://cs/android/hardware/interfaces/sensors/2.1/default/",
+      "revId": "34a03c22a7be9374fea44cdd89785e672f161a96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fa099a2_c2a77e9b",
+        "filename": "guest/hals/sensors/Sensor.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1074038
+      },
+      "writtenOn": "2020-11-25T14:52:33Z",
+      "side": 1,
+      "message": "This should be enforced by your minDelay already.",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 79
+      },
+      "revId": "34a03c22a7be9374fea44cdd89785e672f161a96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
