@@ -39,15 +39,15 @@ class SocketBasedScreenConnector : public ScreenConnector {
   void ReportClientsConnected(bool have_clients) override;
 
  private:
-  static constexpr std::uint32_t kNumBuffersPerDisplay = 4;
+  static constexpr int NUM_BUFFERS_ = 4;
 
   int WaitForNewFrameSince(std::uint32_t* seq_num);
   void* GetBuffer(int buffer_idx);
   void ServerLoop(int frames_fd);
   void BroadcastNewFrame(int buffer_idx);
 
-  std::size_t buffer_size_ = 0;
-  std::vector<std::uint8_t> buffer_;
+  std::vector<std::uint8_t> buffer_ =
+      std::vector<std::uint8_t>(NUM_BUFFERS_ * ScreenSizeInBytes());
   std::uint32_t seq_num_{0};
   int newest_buffer_ = 0;
   std::condition_variable new_frame_cond_var_;
