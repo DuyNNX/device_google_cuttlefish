@@ -82,6 +82,7 @@ class CuttlefishConfig {
 
   std::string AssemblyPath(const std::string&) const;
 
+  std::unique_ptr<std::string> vm_manager_ptr() const;
   std::string vm_manager() const;
   void set_vm_manager(const std::string& name);
 
@@ -498,7 +499,11 @@ class CuttlefishConfig {
 
   CuttlefishConfig(const CuttlefishConfig&) = delete;
   CuttlefishConfig& operator=(const CuttlefishConfig&) = delete;
+
+  friend std::unique_ptr<CuttlefishConfig> CuttlefishConfigFfiGet();
 };
+
+std::unique_ptr<CuttlefishConfig> CuttlefishConfigFfiGet();
 
 // Returns the instance number as obtained from the CUTTLEFISH_INSTANCE
 // environment variable or the username.

@@ -190,6 +190,9 @@ void CuttlefishConfig::set_assembly_dir(const std::string& assembly_dir) {
   (*dictionary_)[kAssemblyDir] = assembly_dir;
 }
 
+std::unique_ptr<std::string> CuttlefishConfig::vm_manager_ptr() const {
+  return std::make_unique<std::string>(vm_manager());
+}
 std::string CuttlefishConfig::vm_manager() const {
   return (*dictionary_)[kVmManager].asString();
 }
@@ -833,6 +836,10 @@ bool CuttlefishConfig::ethernet() const {
 /*static*/ const CuttlefishConfig* CuttlefishConfig::Get() {
   static std::shared_ptr<CuttlefishConfig> config(BuildConfigImpl());
   return config.get();
+}
+
+std::unique_ptr<CuttlefishConfig> CuttlefishConfigFfiGet() {
+  return std::unique_ptr<CuttlefishConfig>(CuttlefishConfig::BuildConfigImpl());
 }
 
 /*static*/ bool CuttlefishConfig::ConfigExists() {

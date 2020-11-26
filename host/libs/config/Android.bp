@@ -37,3 +37,50 @@ cc_library_static {
     ],
     defaults: ["cuttlefish_host_and_guest"],
 }
+
+rust_library {
+    name: "libcuttlefish_host_config_rs",
+    edition: "2018",
+    crate_name: "cuttlefish_host_config",
+    srcs: ["config.rs"],
+    rlibs: ["libcxx"],
+    proc_macros: ["libcxxbridge_macro"],
+    static_libs: ["libcuttlefish_host_config"],
+    host_supported: true,
+    // TODO(schuffelen): Fix error:
+    // dependency "libcuttlefish_host_config" of "libcuttlefish_host_config_rs" missing variant:
+    //   os:android, image:, arch:x86_64_silvermont, sdk:, link:static
+    device_supported: false,
+    defaults: ["cuttlefish_host_and_guest"],
+}
+
+genrule {
+    name: "libcuttlefish_host_config_rs_bridge_header",
+    tools: ["cxxbridge"],
+    cmd: "$(location cxxbridge) $(in) --header > $(out)",
+    srcs: ["cuttlefish_config.rs"],
+    out: ["cuttlefish_config.rs.h"],
+}
+
+genrule {
+    name: "libcuttlefish_host_config_rs_bridge_code",
+    tools: ["cxxbridge"],
+    cmd: "$(location cxxbridge) $(in) >> $(out)",
+    srcs: ["cuttlefish_config.rs"],
+    out: ["cuttlefish_config_generated.cc"],
+}
+
+cc_library_static {
+    name: "libcuttlefish_host_config_rs_bridge",
+    shared_libs: ["libjsoncpp"],
+    generated_headers: [
+        "libcuttlefish_host_config_rs_bridge_header",
+        "cxx-bridge-header"
+    ],
+    generated_sources: ["libcuttlefish_host_config_rs_bridge_code"],
+    // TODO(schuffelen): Fix error:
+    // dependency "libcuttlefish_host_config" of "libcuttlefish_host_config_rs" missing variant:
+    //   os:android, image:, arch:x86_64_silvermont, sdk:, link:static
+    defaults: ["cuttlefish_host_and_guest"],
+    device_supported: false,
+}
