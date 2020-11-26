@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7867602_d433d389",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1273909
+      },
+      "writtenOn": "2020-11-26T05:31:23Z",
+      "side": 1,
+      "message": "Well, there\u0027s b/174220637 from yesterday, if you want a real bug.\n\n(linters requiring Bug: and Test: headers are so annoying)",
+      "revId": "5446468adc07745864d7c1e8d604c10fedb2d03c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
