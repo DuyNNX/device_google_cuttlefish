@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b1420c0_77ee5e25",
+        "filename": "guest/hals/sensors/CuttlefishSensorsSubHal.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2020-11-26T04:33:48Z",
+      "side": 1,
+      "message": "This value passes SingleSensorTests#testSensorProperties.",
+      "range": {
+        "startLine": 32,
+        "startChar": 17,
+        "endLine": 32,
+        "endChar": 26
+      },
+      "revId": "9c89117ff0e70e0f0d3b095a6aace4fdc60eb50e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
