@@ -84,3 +84,28 @@ cc_library_static {
     defaults: ["cuttlefish_host_and_guest"],
     device_supported: false,
 }
+
+rust_binary {
+    name: "rust_cuttlefish_config_test",
+    edition: "2018",
+    rlibs: ["libcuttlefish_host_config_rs"],
+    srcs: ["config_test.rs"],
+    static_libs: [
+        "libcuttlefish_host_config_rs_bridge",
+        "libcuttlefish_host_config",
+        "libcuttlefish_fs",
+        "libcuttlefish_utils",
+        "libbase",
+        "liblog",
+        "libgflags",
+        "libjsoncpp",
+        "libxml2",
+        "libz",
+    ],
+    host_supported: true,
+    // TODO(schuffelen): Fix error:
+    // dependency "libcuttlefish_host_config" of "libcuttlefish_host_config_rs" missing variant:
+    //   os:android, image:, arch:x86_64_silvermont, sdk:, link:static
+    device_supported: false,
+    defaults: ["cuttlefish_host_and_guest"],
+}
