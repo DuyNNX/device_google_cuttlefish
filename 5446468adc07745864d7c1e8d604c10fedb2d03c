@@ -16,6 +16,24 @@
       "message": "Well, there\u0027s b/174220637 from yesterday, if you want a real bug.\n\n(linters requiring Bug: and Test: headers are so annoying)",
       "revId": "5446468adc07745864d7c1e8d604c10fedb2d03c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67e8812e_38f08f2d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2020-11-30T14:46:14Z",
+      "side": 1,
+      "message": "Thanks. Added to the bug.",
+      "parentUuid": "f7867602_d433d389",
+      "revId": "5446468adc07745864d7c1e8d604c10fedb2d03c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
