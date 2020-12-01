@@ -19,7 +19,7 @@ cc_library_headers {
     defaults: ["cuttlefish_host_and_guest"],
 }
 
-cc_library_static {
+cc_library {
     name: "libcuttlefish_graphics_detector",
     srcs: [
         "graphics_detector.cpp",

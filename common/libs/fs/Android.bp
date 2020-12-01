@@ -42,7 +42,7 @@ cc_library {
     defaults: ["cuttlefish_host_and_guest"],
 }
 
-cc_library_static {
+cc_library {
     name: "libcuttlefish_fs_product",
     srcs: [
         "shared_buf.cc",
