@@ -16,6 +16,23 @@
       "message": "If this is just parsing some JSON, have you considered parsing the JSON directly in Rust rather than using FFI?",
       "revId": "04a7fc8b8078758d057a012d2eec41f58372243f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc93a199_bea6b877",
+        "filename": "host/libs/config/cuttlefish_config.rs",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2020-12-01T12:13:23Z",
+      "side": 1,
+      "message": "Does a declaration need to be added here for each function in the C++ class?",
+      "revId": "04a7fc8b8078758d057a012d2eec41f58372243f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
