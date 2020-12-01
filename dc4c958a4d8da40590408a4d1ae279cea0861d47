@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39f5c889_41821b5e",
+        "filename": "shared/sepolicy/vendor/genfs_contexts",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-01T23:55:35Z",
+      "side": 1,
+      "message": "Can this be a local variable with pushdef at the beginning of the macro and popdef at the end?\n\nhttps://mbreen.com/m4.html#toc15",
+      "range": {
+        "startLine": 14,
+        "startChar": 26,
+        "endLine": 14,
+        "endChar": 41
+      },
+      "revId": "dc4c958a4d8da40590408a4d1ae279cea0861d47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
