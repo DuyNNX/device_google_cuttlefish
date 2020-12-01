@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5c33b65_eaf5ec4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2020-12-01T12:08:44Z",
+      "side": 1,
+      "message": "If this is just parsing some JSON, have you considered parsing the JSON directly in Rust rather than using FFI?",
+      "revId": "04a7fc8b8078758d057a012d2eec41f58372243f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
