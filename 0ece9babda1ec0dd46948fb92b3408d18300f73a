@@ -16,6 +16,24 @@
       "message": "I\u0027m okay with this, but I think the test team / Treble team have to approve.",
       "revId": "0ece9babda1ec0dd46948fb92b3408d18300f73a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11ce6efd_49f5a263",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-12-01T01:12:34Z",
+      "side": 1,
+      "message": "What happened was that another CL was tested against a LKGB that is older than when the HAL was added, but (somehow?) included the updated test. So it appeared that a keymint instance was installed on cuttlefish. Actually though, the test was getting old data.\n\nA keymint instance should still be installed on cuttlefish (and b/171846203 is for this), but it might make sense to abandon this CL until then.",
+      "parentUuid": "f0fb9cd6_8125a241",
+      "revId": "0ece9babda1ec0dd46948fb92b3408d18300f73a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
