@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "002b0767_08ae08a3",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-12-02T22:17:07Z",
+      "side": 1,
+      "message": "the Subprocess class already has a control socket, could that one be used instead?",
+      "range": {
+        "startLine": 305,
+        "startChar": 2,
+        "endLine": 308,
+        "endChar": 71
+      },
+      "revId": "2b8c392cc7698fe6e9ed52352ce1ed75196403dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fd4964e_cd370089",
+        "filename": "host/frontend/webrtc/lib/local_recorder.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-12-02T22:17:07Z",
+      "side": 1,
+      "message": "I don\u0027t think this mutex is needed:\nIt\u0027s acquired from AddDisplay() and Stop() only, but AddDisplay() is only called from RecordDisplays(), which in turn is called before the thread that monitors the socket and eventually calls Stop() is ever created, so there is no chance for AddDisplay() and Stop() to be called concurrently.",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 24
+      },
+      "revId": "2b8c392cc7698fe6e9ed52352ce1ed75196403dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06435534_bbea2faa",
+        "filename": "host/frontend/webrtc/lib/local_recorder.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-12-02T22:17:07Z",
+      "side": 1,
+      "message": "This should be set to true in the thread that starts this thread (~ line 156). There is no guarantee this thread will start execution immediately, if Stop() is called before this gets the chance to execute, the assignment to false in Stop() will be lost and the thread won\u0027t stop.\nThe chances of this happening are very slim, but non-zero nonetheless.",
+      "range": {
+        "startLine": 198,
+        "startChar": 2,
+        "endLine": 198,
+        "endChar": 26
+      },
+      "revId": "2b8c392cc7698fe6e9ed52352ce1ed75196403dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb769caf_0d73107c",
+        "filename": "host/frontend/webrtc/lib/local_recorder.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-12-02T22:17:07Z",
+      "side": 1,
+      "message": "IIUC this is encoding the raw video frames. Is it possible to use the same encoded frames produced by webrtc to be sent over the network?",
+      "range": {
+        "startLine": 215,
+        "startChar": 4,
+        "endLine": 215,
+        "endChar": 53
+      },
+      "revId": "2b8c392cc7698fe6e9ed52352ce1ed75196403dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
