@@ -23,11 +23,11 @@ cc_binary {
         "libcuttlefish_fs",
         "libcuttlefish_utils",
         "libcuttlefish_allocd_utils",
+        "libcuttlefish_vm_manager",
         "libjsoncpp",
     ],
     static_libs: [
         "libcuttlefish_host_config",
-        "libcuttlefish_vm_manager",
         "libgflags",
     ],
     defaults: ["cuttlefish_host_and_guest", "cuttlefish_libicuuc"],

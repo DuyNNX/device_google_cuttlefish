@@ -21,6 +21,7 @@ cc_binary {
     shared_libs: [
         "libcuttlefish_fs",
         "libcuttlefish_utils",
+        "libcuttlefish_vm_manager",
         "libbase",
         "libjsoncpp",
         "libnl",
@@ -28,7 +29,6 @@ cc_binary {
     static_libs: [
         "libgflags",
         "libcuttlefish_host_config",
-        "libcuttlefish_vm_manager",
     ],
     defaults: ["cuttlefish_host_and_guest", "cuttlefish_libicuuc"],
 }
