@@ -66,7 +66,10 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/emulated_storage.mk)
 PRODUCT_PRODUCT_PROPERTIES += \
     persist.adb.tcp.port=5555 \
     ro.com.google.locationfeatures=1 \
-    persist.sys.fuse.passthrough.enable=true \
+    persist.sys.fuse.passthrough.enable=true
+
+PRODUCT_SYSTEM_PROPERTIES += \
+    ro.android.security.keystore2.enable=true
 
 # Storage: for factory reset protection feature
 PRODUCT_PROPERTY_OVERRIDES += \
