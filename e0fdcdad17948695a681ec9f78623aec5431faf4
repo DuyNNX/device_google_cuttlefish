@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5a0672a_77da6d2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-12-02T21:02:41Z",
+      "side": 1,
+      "message": "Can you sanity check to make sure that foreign kernel/ramdisk startup work as expected after this change?",
+      "revId": "e0fdcdad17948695a681ec9f78623aec5431faf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
