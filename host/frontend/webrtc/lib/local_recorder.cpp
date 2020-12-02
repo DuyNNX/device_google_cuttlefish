@@ -20,6 +20,7 @@
 #include <chrono>
 #include <list>
 #include <mutex>
+#include <sstream>
 #include <thread>
 #include <vector>
 
@@ -60,6 +61,7 @@ public:
   std::shared_ptr<webrtc::VideoTrackSourceInterface> source_;
   std::unique_ptr<webrtc::VideoEncoder> video_encoder_;
   uint64_t video_track_number_;
+  uint64_t frame_counter_track_number_;
   std::chrono::time_point<std::chrono::steady_clock> start_timestamp_;
 
   // TODO(schuffelen): Use a WebRTC task queue?
@@ -167,6 +169,18 @@ void LocalRecorder::AddDisplay(
     return;
   }
 
+  auto frame_counter_track = impl_->segment_.AddTrack(0);
+  if (frame_counter_track == nullptr) {
+    LOG(ERROR) << "Failed to add frame counter subtitle track";
+    return;
+  }
+  LOG(INFO) << "Frame counter is " << frame_counter_track;
+  frame_counter_track->set_type(0x11); // WebVTT SUBTITLES and CAPTIONS
+  frame_counter_track->set_codec_id(mkvmuxer::Tracks::kWebVttSubtitlesId);
+  frame_counter_track->set_name("Frame Counter");
+  frame_counter_track->set_language("English");
+  display->frame_counter_track_number_ = frame_counter_track->number();
+
   impl_->displays_.emplace_back(std::move(display));
 }
 
@@ -227,6 +241,18 @@ void LocalRecorder::Display::Stop() {
   }
 }
 
+template<typename Rep, typename Period>
+static std::string TimeToHourMinuteSecond(std::chrono::duration<Rep, Period> time_diff) {
+  auto hours = std::chrono::floor<std::chrono::hours>(time_diff);
+  auto minutes = std::chrono::floor<std::chrono::minutes>(time_diff - hours);
+  auto nanos =
+      std::chrono::duration_cast<std::chrono::nanoseconds>(time_diff - hours - minutes);
+  std::stringstream hms;
+  hms << hours.count() << ":" << minutes.count() << ":";
+  hms << ((double) nanos.count()) / 1000000000.;
+  return hms.str();
+}
+
 webrtc::EncodedImageCallback::Result LocalRecorder::Display::OnEncodedImage(
     const webrtc::EncodedImage& encoded_image,
     const webrtc::CodecSpecificInfo* codec_specific_info,
@@ -243,6 +269,28 @@ webrtc::EncodedImageCallback::Result LocalRecorder::Display::OnEncodedImage(
       video_track_number_,
       timestamp_diff,
       /* is_key */ false);
+
+  static uint64_t frame_num = 0;
+  frame_num++;
+
+  std::stringstream frame_data;
+  frame_data << TimeToHourMinuteSecond(std::chrono::nanoseconds(timestamp_diff));
+  frame_data << " --> ";
+  frame_data << TimeToHourMinuteSecond(std::chrono::nanoseconds(timestamp_diff) + std::chrono::seconds(1));
+  frame_data << "\n\n";
+  frame_data << "Frame " << std::to_string(frame_num) << "\n";
+  auto frame_data_str = frame_data.str();
+  success = success && impl_.segment_.AddFrame(
+      (uint8_t*) frame_data_str.c_str(),
+      frame_data_str.size(),
+      frame_counter_track_number_,
+      timestamp_diff,
+      /* is_key */ false);
+
+  LOG(INFO) << frame_data_str;
+
+  success = success && impl_.segment_.AddCuePoint(
+      timestamp_diff, frame_counter_track_number_);
 
   webrtc::EncodedImageCallback::Result result(
       success
