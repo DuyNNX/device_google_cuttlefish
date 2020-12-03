@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b0af362_952ed07a",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-03T01:23:33Z",
+      "side": 1,
+      "message": "My understanding of the subprocess built-in control socket is that it\u0027s used to track when the subprocess exits: if the subprocess knows which FD the control socket is on, it could intentionally or unintentionally corrupt that information.\n\nIf the subprocess control socket was passed on to another process it could live too long, or if it was closed early it could force the subprocess restarter to wait for the process though it hasn\u0027t exited yet.\n\nDoes it help to rename this to \"command socket\" to distinguish it?",
+      "parentUuid": "002b0767_08ae08a3",
+      "range": {
+        "startLine": 305,
+        "startChar": 2,
+        "endLine": 308,
+        "endChar": 71
+      },
+      "revId": "2b8c392cc7698fe6e9ed52352ce1ed75196403dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fd4964e_cd370089",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-12-02T22:17:07Z",
       "side": 1,
       "message": "I don\u0027t think this mutex is needed:\nIt\u0027s acquired from AddDisplay() and Stop() only, but AddDisplay() is only called from RecordDisplays(), which in turn is called before the thread that monitors the socket and eventually calls Stop() is ever created, so there is no chance for AddDisplay() and Stop() to be called concurrently.",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 24
+      },
+      "revId": "2b8c392cc7698fe6e9ed52352ce1ed75196403dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86217708_5158014e",
+        "filename": "host/frontend/webrtc/lib/local_recorder.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-03T01:23:33Z",
+      "side": 1,
+      "message": "It\u0027s also acquired from LocalRecorder::Display::OnEncodedImage which adds more frames to the mkv structure, which can conflict with LocalRecorder::Stop trying to finalize the mkv file.",
+      "parentUuid": "3fd4964e_cd370089",
       "range": {
         "startLine": 78,
         "startChar": 2,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d7db446_81e55c86",
+        "filename": "host/frontend/webrtc/lib/local_recorder.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-03T01:23:33Z",
+      "side": 1,
+      "message": "Good catch! Fixed.",
+      "parentUuid": "06435534_bbea2faa",
+      "range": {
+        "startLine": 198,
+        "startChar": 2,
+        "endLine": 198,
+        "endChar": 26
+      },
+      "revId": "2b8c392cc7698fe6e9ed52352ce1ed75196403dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb769caf_0d73107c",
@@ -83,6 +155,30 @@
       "writtenOn": "2020-12-02T22:17:07Z",
       "side": 1,
       "message": "IIUC this is encoding the raw video frames. Is it possible to use the same encoded frames produced by webrtc to be sent over the network?",
+      "range": {
+        "startLine": 215,
+        "startChar": 4,
+        "endLine": 215,
+        "endChar": 53
+      },
+      "revId": "2b8c392cc7698fe6e9ed52352ce1ed75196403dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b20c783b_2e2035f8",
+        "filename": "host/frontend/webrtc/lib/local_recorder.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-03T01:23:33Z",
+      "side": 1,
+      "message": "The integration point here is that it works as another remote client. Every new browser client receives the VideoTrackSourceInterface in Streamer::Impl::CreateClientHandler, so this is another way that it is consumed. My understanding is each client already ends up with its own video encoder to accommodate issues like bandwidth and dropped frames which varies by client.",
+      "parentUuid": "fb769caf_0d73107c",
       "range": {
         "startLine": 215,
         "startChar": 4,
