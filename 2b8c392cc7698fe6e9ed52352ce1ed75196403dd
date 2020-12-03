@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a75d3c45_894c9f93",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-12-03T22:38:19Z",
+      "side": 1,
+      "message": "I\u0027m aware of all those issues with the control socket, but not using it isn\u0027t really avoiding them:\n- The fd could still be closed by the subprocess (if it were to, for example, close all fds but a select few)\n- If the subprocess spawns yet more subprocesses the fd will be shared as well\n\nI don\u0027t see a way to avoid this issues around using a fd and I don\u0027t know of a better solution than the fd.\n\nGiven that we need the subprocess to behave I believe the best way to ensure this is to make the subprocess aware of that fd so that it doesn\u0027t do anything forbidden with it. I\u0027m thinking of having some sort of object that wraps the fd and provides an api for receiving commands from the parent. That object that takes control of the fd could in turn make the fd CLOEXEC and avoid one of the issues outlined above.\n\nI like the command socket name better too. It would still apply to this case given that you\u0027re only using it to request the subprocess to stop.\n\nI realize this is a somewhat big change, so it\u0027s fine if this is done in a different CL.",
+      "parentUuid": "4b0af362_952ed07a",
+      "range": {
+        "startLine": 305,
+        "startChar": 2,
+        "endLine": 308,
+        "endChar": 71
+      },
+      "revId": "2b8c392cc7698fe6e9ed52352ce1ed75196403dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3fd4964e_cd370089",
         "filename": "host/frontend/webrtc/lib/local_recorder.cpp",
         "patchSetId": 8
