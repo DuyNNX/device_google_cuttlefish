@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "819b200c_1a0d1ffc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-12-03T19:59:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c2591ab_773e1fa3",
+      "revId": "6a50bd0ec14120915d90867a6f8ebc743802cb24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7c387e50_ab178a9f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -58,6 +76,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d61d1500_2d87ecb6",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-12-03T19:59:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05c4ee53_edd2d03f",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 0
+      },
+      "revId": "6a50bd0ec14120915d90867a6f8ebc743802cb24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f8f1c31_eb3ee192",
@@ -71,6 +113,30 @@
       "writtenOn": "2020-11-23T20:01:03Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 154,
+        "startChar": 5,
+        "endLine": 166,
+        "endChar": 17
+      },
+      "revId": "6a50bd0ec14120915d90867a6f8ebc743802cb24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bef5f22_34847056",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-12-03T19:59:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f8f1c31_eb3ee192",
       "range": {
         "startLine": 154,
         "startChar": 5,
@@ -106,6 +172,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f1589f4_636aa749",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-12-03T19:59:18Z",
+      "side": 1,
+      "message": "Renamed it; there\u0027s more in common between the two than there are differences. I can pull out common pieces if you prefer, but I\u0027ll end up passing around a huge amount of context. Let me know what you think.",
+      "parentUuid": "b3fc9531_9c940458",
+      "range": {
+        "startLine": 321,
+        "startChar": 11,
+        "endLine": 321,
+        "endChar": 26
+      },
+      "revId": "6a50bd0ec14120915d90867a6f8ebc743802cb24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "46cbcc94_d04f9946",
         "filename": "host/frontend/webrtc_operator/assets/js/app.js",
         "patchSetId": 3
@@ -117,6 +207,30 @@
       "writtenOn": "2020-11-23T20:01:03Z",
       "side": 1,
       "message": "you should remove this and delete the dead code in the else clause",
+      "range": {
+        "startLine": 386,
+        "startChar": 6,
+        "endLine": 386,
+        "endChar": 17
+      },
+      "revId": "6a50bd0ec14120915d90867a6f8ebc743802cb24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab369524_b0b34765",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-12-03T19:59:18Z",
+      "side": 1,
+      "message": "This was here for testing a mouse event as a multi-touch event. I should\u0027ve made it more explicit, that\u0027s done now.",
+      "parentUuid": "46cbcc94_d04f9946",
       "range": {
         "startLine": 386,
         "startChar": 6,
@@ -150,6 +264,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "943908db_f948bfc6",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-12-03T19:59:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80d67eb5_b29f8836",
+      "range": {
+        "startLine": 440,
+        "startChar": 6,
+        "endLine": 440,
+        "endChar": 9
+      },
+      "revId": "6a50bd0ec14120915d90867a6f8ebc743802cb24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2939a33a_4dd126de",
@@ -173,6 +311,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c382e5a_dd299e98",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-12-03T19:59:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2939a33a_4dd126de",
+      "range": {
+        "startLine": 488,
+        "startChar": 8,
+        "endLine": 488,
+        "endChar": 90
+      },
+      "revId": "6a50bd0ec14120915d90867a6f8ebc743802cb24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37ac1448_c5bc7969",
@@ -186,6 +348,30 @@
       "writtenOn": "2020-11-23T20:01:03Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 512,
+        "startChar": 4,
+        "endLine": 512,
+        "endChar": 16
+      },
+      "revId": "6a50bd0ec14120915d90867a6f8ebc743802cb24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "157858d2_185f2529",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-12-03T19:59:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37ac1448_c5bc7969",
       "range": {
         "startLine": 512,
         "startChar": 4,
