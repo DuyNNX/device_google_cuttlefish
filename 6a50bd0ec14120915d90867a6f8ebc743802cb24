@@ -243,6 +243,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b4622499_09e83a6a",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-12-03T22:54:13Z",
+      "side": 1,
+      "message": "This doesn\u0027t change the fact that it\u0027s dead code. If you got multitouch to work correctly I don\u0027t think you\u0027ll need this anymore, just delete it.",
+      "parentUuid": "ab369524_b0b34765",
+      "range": {
+        "startLine": 386,
+        "startChar": 6,
+        "endLine": 386,
+        "endChar": 17
+      },
+      "revId": "6a50bd0ec14120915d90867a6f8ebc743802cb24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80d67eb5_b29f8836",
         "filename": "host/frontend/webrtc_operator/assets/js/app.js",
         "patchSetId": 3
