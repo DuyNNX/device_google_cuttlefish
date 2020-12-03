@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d870ee0_75a03bf1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-12-03T03:49:08Z",
+      "side": 1,
+      "message": "before this is submitted, please remember to remove the feature xml files for the sensors you don\u0027t plan to support.",
+      "revId": "f5d207fd0a66447cf3268693fd1cacce51cee06b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
