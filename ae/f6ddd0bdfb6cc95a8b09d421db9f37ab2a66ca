@@ -1,0 +1,10 @@
+Code-Review+2: Mikhail Naganov <mnaganov@google.com>
+Code-Review+2: Alistair Delva <adelva@google.com>
+Lint+1: Lint 🤖 <ayeaye-gerrit@google.com>
+Presubmit-Verified-1: Treehugger Robot <treehugger-gerrit@google.com>
+Bypass-Presubmit+1: Alistair Delva <adelva@google.com>
+Submitted-by: Alistair Delva <adelva@google.com>
+Submitted-at: Thu, 03 Dec 2020 03:10:32 +0000
+Reviewed-on: https://android-review.googlesource.com/c/device/google/cuttlefish/+/1515232
+Project: device/google/cuttlefish
+Branch: refs/heads/master
