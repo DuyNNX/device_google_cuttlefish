@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c836d26c_1978f920",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2020-12-03T20:07:19Z",
+      "side": 1,
+      "message": "Noop cross-project refactor, using Global-Approval+1.",
+      "revId": "d9281c3bba2884765eb44d12bf55ce59a8436d99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
