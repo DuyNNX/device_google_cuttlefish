@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15d6c6cc_15430b33",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-03T23:48:26Z",
+      "side": 1,
+      "message": "Thanks for the explanation! Documented the issue in b/174794655.",
+      "parentUuid": "a75d3c45_894c9f93",
+      "range": {
+        "startLine": 305,
+        "startChar": 2,
+        "endLine": 308,
+        "endChar": 71
+      },
+      "revId": "2b8c392cc7698fe6e9ed52352ce1ed75196403dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fd4964e_cd370089",
