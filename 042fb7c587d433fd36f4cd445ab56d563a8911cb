@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e652b85e_789e5e7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-04T19:36:13Z",
+      "side": 1,
+      "message": "Looks good to me. I intended to do only code review +1 (LGTM), so Jorge could do the final review \u0026 vote. ",
+      "revId": "042fb7c587d433fd36f4cd445ab56d563a8911cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
