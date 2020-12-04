@@ -16,6 +16,29 @@
       "message": "Looks good to me. I intended to do only code review +1 (LGTM), so Jorge could do the final review \u0026 vote. ",
       "revId": "042fb7c587d433fd36f4cd445ab56d563a8911cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c22d64d_ae7a5476",
+        "filename": "guest/hals/hwcomposer/cpu_composer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-12-04T20:01:39Z",
+      "side": 1,
+      "message": "nit",
+      "range": {
+        "startLine": 658,
+        "startChar": 70,
+        "endLine": 658,
+        "endChar": 71
+      },
+      "revId": "042fb7c587d433fd36f4cd445ab56d563a8911cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
