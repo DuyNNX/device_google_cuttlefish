@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "916169c0_324c4521",
+        "filename": "guest/hals/hwcomposer/vsocket_screen_view.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-12-05T01:26:31Z",
+      "side": 1,
+      "message": "the loop above is exited from when at least one display \u0027HasPresentBuffer\u0027, however all displays are asked to SendPresentBuffer. Shouldn\u0027t it be just the ones that have a present buffer?",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 5
+      },
+      "revId": "214e726869525fc09f226be830507227341e04b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
