@@ -22,6 +22,30 @@
       },
       "revId": "214e726869525fc09f226be830507227341e04b8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a75bd5c_1a09015a",
+        "filename": "guest/hals/hwcomposer/vsocket_screen_view.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-12-06T20:54:34Z",
+      "side": 1,
+      "message": "Updated the method name to have \u0027IfAvailable\u0027 to point out that it does not do anything if it does not have a present buffer.\n\nAnother possible option is returning an \u0027enum class SendResult { kSent, kNothingToSend, kFailedToSend };\u0027, but then here would have an empty `if (result \u003d\u003d SendResult::kNothingToSend) { // pass }`. WDYT?",
+      "parentUuid": "916169c0_324c4521",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 5
+      },
+      "revId": "214e726869525fc09f226be830507227341e04b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
