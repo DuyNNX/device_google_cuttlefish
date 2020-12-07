@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59fdb61a_cd3666dd",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-07T23:47:20Z",
+      "side": 1,
+      "message": "nit: maybe tmp_artifact_parent_dir? Since a new directory is created underneath the directory given as an argument.",
+      "range": {
+        "startLine": 36,
+        "startChar": 44,
+        "endLine": 36,
+        "endChar": 60
+      },
+      "revId": "6b1637581a2ab5830e5733f15940fd4e5152bd36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
