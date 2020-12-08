@@ -22,6 +22,30 @@
       },
       "revId": "6b1637581a2ab5830e5733f15940fd4e5152bd36",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41b422fc_c224fd6e",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-12-08T01:12:10Z",
+      "side": 1,
+      "message": "Your suggestion makes sense. However, this function also creates some intermediate artifacts in the passed in directory (tmp_artifact_dir) such as cpio archives and a ramdisk. So there\u0027s a combo of files and a directory resulting from this function. Given that, I\u0027ll keep to the current name.\n\nThanks for reviewing!",
+      "parentUuid": "59fdb61a_cd3666dd",
+      "range": {
+        "startLine": 36,
+        "startChar": 44,
+        "endLine": 36,
+        "endChar": 60
+      },
+      "revId": "6b1637581a2ab5830e5733f15940fd4e5152bd36",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
