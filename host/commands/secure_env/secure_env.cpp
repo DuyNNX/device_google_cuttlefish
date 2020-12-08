@@ -28,6 +28,7 @@
 #include "host/commands/secure_env/device_tpm.h"
 #include "host/commands/secure_env/fragile_tpm_storage.h"
 #include "host/commands/secure_env/gatekeeper_responder.h"
+#include "host/commands/secure_env/host_keymaster_logger.h"
 #include "host/commands/secure_env/insecure_fallback_storage.h"
 #include "host/commands/secure_env/in_process_tpm.h"
 #include "host/commands/secure_env/keymaster_responder.h"
@@ -61,6 +62,7 @@ DEFINE_string(gatekeeper_impl,
 int main(int argc, char** argv) {
   cuttlefish::DefaultSubprocessLogging(argv);
   gflags::ParseCommandLineFlags(&argc, &argv, true);
+  HostKeymasterLogger logger;
 
   std::unique_ptr<Tpm> tpm;
   if (FLAGS_tpm_impl == "in_memory") {
