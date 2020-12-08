@@ -34,4 +34,5 @@ public:
       keymaster_blob_t*,
       keymaster_verified_boot_t*,
       bool*) const override;
+  keymaster_error_t GetDebugStatus(keymaster::EatDebugStatus*) const override;
 };

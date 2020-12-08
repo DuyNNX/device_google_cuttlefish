@@ -18,6 +18,7 @@
 #include <android-base/logging.h>
 
 using keymaster::AuthorizationSet;
+using keymaster::EatDebugStatus;
 
 keymaster_security_level_t TpmAttestationRecordContext::GetSecurityLevel() const {
   return KM_SECURITY_LEVEL_TRUSTED_ENVIRONMENT;
@@ -59,5 +60,9 @@ keymaster_error_t TpmAttestationRecordContext::GetVerifiedBootParams(
   *verified_boot_hash = {fake_vb_key, sizeof(fake_vb_key)};
   *verified_boot_state = KM_VERIFIED_BOOT_VERIFIED;
   *device_locked = true;
+  return KM_ERROR_OK;
+}
+keymaster_error_t TpmAttestationRecordContext::GetDebugStatus(EatDebugStatus* debug_status) const {
+  *debug_status = EatDebugStatus::DISABLED_PERMANENTLY;
   return KM_ERROR_OK;
 }
