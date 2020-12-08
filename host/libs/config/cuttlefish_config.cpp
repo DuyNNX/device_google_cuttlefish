@@ -131,8 +131,11 @@ const char* kVehicleHalServerPort = "vehicle_hal_server_port";
 
 const char* kAudioControlServerPort = "audiocontrol_server_port";
 
+<<<<<<< TARGET BRANCH (fc9c82 Remove Soundtrigger HIDL interface from cuttlefish)
 const char* kCustomActions = "custom_actions";
 
+=======
+>>>>>>> SOURCE BRANCH (bc1ea1 Snap for 6948038 from b14b98276eabf3382beb4e2c55028199917c78)
 const char* kRestartSubprocesses = "restart_subprocesses";
 const char* kRunAdbConnector = "run_adb_connector";
 const char* kAdbConnectorBinary = "adb_connector_binary";
