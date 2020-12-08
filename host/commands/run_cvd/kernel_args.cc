@@ -98,12 +98,15 @@ std::vector<std::string> KernelCommandLineFromConfig(const cuttlefish::Cuttlefis
     kernel_cmdline.push_back(concat("androidboot.vendor.audiocontrol.server.port=", instance.audiocontrol_server_port()));
   }
 
+<<<<<<< HEAD   (fc9c82 Remove Soundtrigger HIDL interface from cuttlefish)
   if (config.enable_modem_simulator() &&
       instance.modem_simulator_ports() != "") {
     kernel_cmdline.push_back(concat("androidboot.modem_simulator_ports=",
                                     instance.modem_simulator_ports()));
   }
 
+=======
+>>>>>>> BRANCH (bc1ea1 Snap for 6948038 from b14b98276eabf3382beb4e2c55028199917c78)
   // TODO(b/158131610): Set this in crosvm instead
   kernel_cmdline.push_back(concat("androidboot.wifi_mac_address=",
                                   mac_to_str(instance.wifi_mac_address())));

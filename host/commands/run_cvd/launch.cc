@@ -444,6 +444,7 @@ void LaunchSocketVsockProxyIfEnabled(cuttlefish::ProcessMonitor* process_monitor
   }
 }
 
+<<<<<<< HEAD   (fc9c82 Remove Soundtrigger HIDL interface from cuttlefish)
 void LaunchCustomActionServers(cuttlefish::Command& webrtc_cmd,
                                cuttlefish::ProcessMonitor* process_monitor,
                                const cuttlefish::CuttlefishConfig& config) {
@@ -482,6 +483,12 @@ void LaunchVerhicleHalServerIfEnabled(const cuttlefish::CuttlefishConfig& config
                                                         cuttlefish::ProcessMonitor* process_monitor) {
     if (!config.enable_vehicle_hal_grpc_server() ||
         !cuttlefish::FileExists(config.vehicle_hal_grpc_server_binary())) {
+=======
+void LaunchVerhicleHalServerIfEnabled(const vsoc::CuttlefishConfig& config,
+                                                        cvd::ProcessMonitor* process_monitor) {
+    if (!config.enable_vehicle_hal_grpc_server() &&
+        !cvd::FileExists(config.vehicle_hal_grpc_server_binary())) {
+>>>>>>> BRANCH (bc1ea1 Snap for 6948038 from b14b98276eabf3382beb4e2c55028199917c78)
         return;
     }
 
