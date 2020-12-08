@@ -16,6 +16,24 @@
       "message": "Or you add just these two lines.\n\ndiff --git a/host/commands/secure_env/secure_env.cpp b/host/commands/secure_env/secure_env.cpp\nindex fd108519..a191cfb7 100644\n--- a/host/commands/secure_env/secure_env.cpp\n+++ b/host/commands/secure_env/secure_env.cpp\n@@ -18,6 +18,7 @@\n #include \u003candroid-base/logging.h\u003e\n #include \u003cgflags/gflags.h\u003e\n #include \u003ckeymaster/android_keymaster.h\u003e\n+#include \u003ckeymaster/soft_keymaster_logger.h\u003e\n #include \u003ckeymaster/contexts/pure_soft_keymaster_context.h\u003e\n #include \u003ctss2/tss2_esys.h\u003e\n #include \u003ctss2/tss2_rc.h\u003e\n@@ -61,7 +62,8 @@ DEFINE_string(gatekeeper_impl,\n int main(int argc, char** argv) {\n   cuttlefish::DefaultSubprocessLogging(argv);\n   gflags::ParseCommandLineFlags(\u0026argc, \u0026argv, true);\n+  keymaster::SoftKeymasterLogger km_logger;\n \n   std::unique_ptr\u003cTpm\u003e tpm;\n   if (FLAGS_tpm_impl \u003d\u003d \"in_memory\") {\n     tpm.reset(new InProcessTpm());",
       "revId": "36ff73b03d218bd4957629c173c41aadae5ac714",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe446cab_da142c7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-08T21:39:28Z",
+      "side": 1,
+      "message": "Good point, thanks!",
+      "parentUuid": "b248bb7f_2a90f2e4",
+      "revId": "36ff73b03d218bd4957629c173c41aadae5ac714",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
