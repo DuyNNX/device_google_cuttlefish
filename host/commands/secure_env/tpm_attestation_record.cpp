@@ -44,7 +44,8 @@ keymaster_error_t TpmAttestationRecordContext::GetVerifiedBootParams(
     keymaster_blob_t* verified_boot_key,
     keymaster_blob_t* verified_boot_hash,
     keymaster_verified_boot_t* verified_boot_state,
-    bool* device_locked) const {
+    bool* device_locked,
+    bool* debug_permanent_disabled) const {
   LOG(DEBUG) << "TODO(schuffelen): Implement GetVerifiedBootParams";
   // TODO(schuffelen): Get this data out of vbmeta
   static uint8_t fake_vb_key[32];
@@ -59,5 +60,6 @@ keymaster_error_t TpmAttestationRecordContext::GetVerifiedBootParams(
   *verified_boot_hash = {fake_vb_key, sizeof(fake_vb_key)};
   *verified_boot_state = KM_VERIFIED_BOOT_VERIFIED;
   *device_locked = true;
+  *debug_permanent_disabled = true;
   return KM_ERROR_OK;
 }

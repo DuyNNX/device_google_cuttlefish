@@ -33,5 +33,6 @@ public:
       keymaster_blob_t*,
       keymaster_blob_t*,
       keymaster_verified_boot_t*,
+      bool*,
       bool*) const override;
 };
