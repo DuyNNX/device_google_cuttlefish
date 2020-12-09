@@ -24,7 +24,7 @@ def upload_artifacts(args):
   finally:
     os.chdir(dir)
 
-  host_package = os.path.join(args.host_dir, 'cvd-host_package.tar.gz')
+  host_package = os.path.join(args.host_dir, 'out/soong/host/linux_bionic-arm64', 'cvd-host_package.tar.gz')
   # host_package
   subprocess.check_call(
       'ssh %s@%s -- tar -x -z -f - < %s' % (
@@ -58,7 +58,7 @@ def main():
   parser.add_argument(
       '-host_dir',
       type=str,
-      default=os.environ.get('ANDROID_SOONG_HOST_OUT', '.'),
+      default=os.environ.get('ANDROID_BUILD_TOP', '.'),
       help='path to soong host out directory')
   parser.add_argument(
       '-image_dir',
