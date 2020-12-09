@@ -67,6 +67,7 @@ DEFINE_int32(blank_sdcard_image_mb, 2048,
              "The size of the blank sdcard image to generate, MB.");
 
 DECLARE_string(bootloader);
+DECLARE_string(grub);
 DECLARE_bool(use_bootloader);
 DECLARE_string(initramfs_path);
 DECLARE_string(kernel_path);
@@ -160,6 +161,12 @@ std::vector<ImagePartition> disk_config(
     partitions.push_back(ImagePartition {
       .label = "bootloader",
       .image_file_path = FLAGS_bootloader,
+    });
+  }
+  if (!FLAGS_grub.empty()) {
+    partitions.push_back(ImagePartition {
+      .label = "grub",
+      .image_file_path = FLAGS_grub,
     });
   }
   partitions.push_back(ImagePartition {
@@ -499,6 +506,11 @@ void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
   if (FLAGS_use_bootloader) {
     CHECK(FileHasContent(FLAGS_bootloader))
         << "File not found: " << FLAGS_bootloader;
+  }
+
+  if (!FLAGS_grub.empty()) {
+    CHECK(FileHasContent(FLAGS_grub))
+        << "File not found: " << FLAGS_grub;
   }
 
   if (SuperImageNeedsRebuilding(fetcher_config, *config)) {
