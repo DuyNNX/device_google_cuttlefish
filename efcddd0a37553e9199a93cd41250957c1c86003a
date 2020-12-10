@@ -1,0 +1,30 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000006696075",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1524481?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a0d4d7cf_ebfd7374",
+        "filename": "host/commands/metrics/proto/cf_metrics_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-12-10T22:28:51Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027deny list\u0027 or \u0027allow list\u0027; see https://developers.google.com/style/word-list#blacklist for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 107,
+        "startChar": 9,
+        "endLine": 107,
+        "endChar": 18
+      },
+      "revId": "efcddd0a37553e9199a93cd41250957c1c86003a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
