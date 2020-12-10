@@ -16,6 +16,23 @@
       "message": "vsoc_x86:/ # gunzip -c /proc/config.gz |grep CGROUP\nCONFIG_CGROUPS\u003dy\n# CONFIG_BLK_CGROUP is not set \u003c\u003c\u003c\u003c\u003c\u003c\u003c\u003c\u003c\u003c\u003c\u003c\u003c\u003c\u003c\u003c\u003c\u003c\u003c\u003c\u003c\u003c",
       "revId": "4168e9a12e421bcc472bb0fda4f875729b148d26",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1941370_9a4b9b81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-12-10T17:37:50Z",
+      "side": 1,
+      "message": "Wei: Thanks for investigating.\n\nSuren: Should we enable CONFIG_BLK_CGROUP in GKI? Seems like the ref task_profiles needs it.",
+      "revId": "4168e9a12e421bcc472bb0fda4f875729b148d26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
