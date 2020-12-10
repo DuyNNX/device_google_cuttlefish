@@ -69,6 +69,24 @@
       "parentUuid": "c1941370_9a4b9b81",
       "revId": "4168e9a12e421bcc472bb0fda4f875729b148d26",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b62f3c5e_44e8d14f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157738
+      },
+      "writtenOn": "2020-12-10T18:57:50Z",
+      "side": 1,
+      "message": "After talking to Wei, CONFIG_BLK_CGROUP is enabled in GKI but is missing in CF defconfigs. I think the right thing would be to enable it in CF as well so that it\u0027s as close as possible to GKI. I\u0027ll post the change to add them.\n\nPlease don\u0027t merge this change until we try that road and if that works we can abandon this change.",
+      "parentUuid": "c8d8967f_5c8f040c",
+      "revId": "4168e9a12e421bcc472bb0fda4f875729b148d26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
