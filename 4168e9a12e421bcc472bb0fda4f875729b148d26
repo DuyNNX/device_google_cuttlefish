@@ -51,6 +51,24 @@
       "parentUuid": "c1941370_9a4b9b81",
       "revId": "4168e9a12e421bcc472bb0fda4f875729b148d26",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8d8967f_5c8f040c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105075
+      },
+      "writtenOn": "2020-12-10T18:54:09Z",
+      "side": 1,
+      "message": "CONFIG_BLK_CGROUP exists in GKI but missing in cuttlefish config I think.",
+      "parentUuid": "c1941370_9a4b9b81",
+      "revId": "4168e9a12e421bcc472bb0fda4f875729b148d26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
