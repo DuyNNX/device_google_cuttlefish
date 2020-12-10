@@ -87,6 +87,24 @@
       "parentUuid": "c8d8967f_5c8f040c",
       "revId": "4168e9a12e421bcc472bb0fda4f875729b148d26",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c33611b_4a6dad8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105075
+      },
+      "writtenOn": "2020-12-10T18:58:49Z",
+      "side": 1,
+      "message": "can someone point me where the cuttlefish config is? or maybe just post a change for me? \n\nI checked the config exists in both mainline and 5.4 GKI config",
+      "parentUuid": "c8d8967f_5c8f040c",
+      "revId": "4168e9a12e421bcc472bb0fda4f875729b148d26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
