@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f0fefa2_14475d4a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2020-12-10T18:46:09Z",
+      "side": 1,
+      "message": "can you change this to \"Add keymint implementation\"\n\nI would actually recommend splitting this out, just because you wouldn\u0027t want to revert this whole topic if there was any problem on CF, and if there is a problem, by splitting it out, you would have a clear path to fixing any P0s (revert the add only, but not the rename)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 42
+      },
+      "revId": "6a2ba28c33a904f77dce3a679897442dc1d850fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
