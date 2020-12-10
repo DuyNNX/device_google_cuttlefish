@@ -46,6 +46,29 @@
       },
       "revId": "da0494063f905116292bfcc2381ffc4556ef16e2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56f40224_4d6fe37c",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1589008
+      },
+      "writtenOn": "2020-12-10T20:47:00Z",
+      "side": 0,
+      "message": "I remember some aidl tests will fail if you remove this line.",
+      "range": {
+        "startLine": 113,
+        "startChar": 22,
+        "endLine": 113,
+        "endChar": 29
+      },
+      "revId": "da0494063f905116292bfcc2381ffc4556ef16e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
