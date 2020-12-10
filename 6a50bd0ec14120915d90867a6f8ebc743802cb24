@@ -265,6 +265,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43fb2c70_5d523887",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-12-10T07:29:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4622499_09e83a6a",
+      "range": {
+        "startLine": 386,
+        "startChar": 6,
+        "endLine": 386,
+        "endChar": 17
+      },
+      "revId": "6a50bd0ec14120915d90867a6f8ebc743802cb24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80d67eb5_b29f8836",
