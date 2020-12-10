@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07b208f3_1a18c521",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1105075
+      },
+      "writtenOn": "2020-12-10T03:28:55Z",
+      "side": 1,
+      "message": "vsoc_x86:/ # gunzip -c /proc/config.gz |grep CGROUP\nCONFIG_CGROUPS\u003dy\n# CONFIG_BLK_CGROUP is not set \u003c\u003c\u003c\u003c\u003c\u003c\u003c\u003c\u003c\u003c\u003c\u003c\u003c\u003c\u003c\u003c\u003c\u003c\u003c\u003c\u003c\u003c",
+      "revId": "4168e9a12e421bcc472bb0fda4f875729b148d26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
