@@ -33,6 +33,24 @@
       "message": "Wei: Thanks for investigating.\n\nSuren: Should we enable CONFIG_BLK_CGROUP in GKI? Seems like the ref task_profiles needs it.",
       "revId": "4168e9a12e421bcc472bb0fda4f875729b148d26",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01e74a91_f6f15d67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157738
+      },
+      "writtenOn": "2020-12-10T18:53:43Z",
+      "side": 1,
+      "message": "Let me syncup with Wei. IIURC some time ago this config was enabled and then rolled back due to some perf regression? Let me double check.",
+      "parentUuid": "c1941370_9a4b9b81",
+      "revId": "4168e9a12e421bcc472bb0fda4f875729b148d26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
