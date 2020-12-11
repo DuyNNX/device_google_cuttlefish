@@ -16,6 +16,29 @@
       "message": "Can you verify this change is tested to ensure the custom kernels/ramdisks functionality on cf x86 and cf arm64 are still working? You can use the same forrest run I used last time as an example for this test.",
       "revId": "a231527170d7322184eefe0be414793d8545bc30",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd7ae551_290290da",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1060959
+      },
+      "writtenOn": "2020-12-11T14:07:49Z",
+      "side": 1,
+      "message": "Is there anything that can be cleaned up/removed at the same time (or is everything here new)?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 69
+      },
+      "revId": "a231527170d7322184eefe0be414793d8545bc30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
