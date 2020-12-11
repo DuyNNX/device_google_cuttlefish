@@ -80,6 +80,16 @@ body {
     color: white;
 }
 
+#error_message {
+    padding: 10px;
+    /* White text on dark red background. */
+    font-family: 'Open Sans', sans-serif;
+    color: white;
+    background-color: #900000;
+    /* Hidden by default. */
+    display: none;
+}
+
 #control_panel button {
     height: 60px;
     min-width: 60px;

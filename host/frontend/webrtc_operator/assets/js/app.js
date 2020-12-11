@@ -24,6 +24,7 @@ function ConnectToDevice(device_id) {
   const deviceScreen = document.getElementById('deviceScreen');
   deviceScreen.addEventListener('click', onInitialClick);
   const deviceView = document.getElementById('device_view');
+  const errorMessage = document.getElementById('error_message');
 
   function onInitialClick(e) {
     // This stupid thing makes sure that we disable controls after the first
@@ -195,6 +196,16 @@ function ConnectToDevice(device_id) {
       deviceScreen.addEventListener('loadeddata', (evt) => {
         resizeDeviceView();
         deviceScreen.style.visibility = 'visible';
+      });
+      // Show error messages on failed WebRTC connection state.
+      deviceConnection.onConnectionStateChange(state => {
+        if (state == 'disconnected' || state == 'failed') {
+          errorMessage.textContent =
+              'Device disconnected. Please attempt to launch the device again.'
+          errorMessage.style.display = 'block';
+        } else {
+          errorMessage.style.display = 'none';
+        }
       });
   });
 
