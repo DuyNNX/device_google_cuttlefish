@@ -10,6 +10,7 @@ service tombstone_transmit /product/bin/tombstone_transmit
     class late_start
     group system
     user root
+<<<<<<< HEAD   (6e698e [automerger skipped] Snap for 6948038 from b14b98276eabf3382)
     disabled
 
 # TODO: disable this service once cuttlefish implements system suspend
@@ -17,3 +18,5 @@ service suspend_blocker /product/bin/suspend_blocker
     class main
     group system
     user root
+=======
+>>>>>>> CHANGE (6ca23b Move suspend_blocker to system_ext)
