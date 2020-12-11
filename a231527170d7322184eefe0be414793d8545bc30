@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cf4ba33_1eaeb036",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2020-12-11T00:45:15Z",
+      "side": 1,
+      "message": "Can you verify this change is tested to ensure the custom kernels/ramdisks functionality on cf x86 and cf arm64 are still working? You can use the same forrest run I used last time as an example for this test.",
+      "revId": "a231527170d7322184eefe0be414793d8545bc30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
