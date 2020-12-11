@@ -80,6 +80,17 @@ body {
     color: white;
 }
 
+#webrtc_status_message {
+    padding: 30px;
+    /* White text on dark red background. */
+    font-family: 'Open Sans', sans-serif;
+    text-align: center;
+    color: white;
+    background-color: #900000;
+    /* Hidden by default. */
+    display: none;
+}
+
 #control_panel button {
     height: 60px;
     min-width: 60px;
