@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae47cbe9_aa47124c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-12-11T20:26:24Z",
+      "side": 1,
+      "message": "Sure. By the way, this change only affects build time checks. Nothing should be changed at runtime.",
+      "parentUuid": "7cf4ba33_1eaeb036",
+      "revId": "a231527170d7322184eefe0be414793d8545bc30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd7ae551_290290da",
