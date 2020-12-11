@@ -69,6 +69,30 @@
       },
       "revId": "da0494063f905116292bfcc2381ffc4556ef16e2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22564489_b9567728",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1043663
+      },
+      "writtenOn": "2020-12-11T11:31:24Z",
+      "side": 0,
+      "message": "No, it works.",
+      "parentUuid": "56f40224_4d6fe37c",
+      "range": {
+        "startLine": 113,
+        "startChar": 22,
+        "endLine": 113,
+        "endChar": 29
+      },
+      "revId": "da0494063f905116292bfcc2381ffc4556ef16e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
