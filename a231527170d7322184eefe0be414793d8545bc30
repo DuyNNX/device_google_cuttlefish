@@ -39,6 +39,30 @@
       },
       "revId": "a231527170d7322184eefe0be414793d8545bc30",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3d97ae4_a78e2ba1",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2020-12-11T20:23:54Z",
+      "side": 1,
+      "message": "No. However, nothing is new here. \n\ninit_first_stage are included via base_system.mk.\n\nuserdebug_plat_sepolicy.cil are required by selinux_policy_nonsystem which is included via base_vendor.mk.",
+      "parentUuid": "cd7ae551_290290da",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 69
+      },
+      "revId": "a231527170d7322184eefe0be414793d8545bc30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
