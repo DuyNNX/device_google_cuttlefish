@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a7c00d7_0e3b0e97",
+        "filename": "host/commands/metrics/proto/cf_proto_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-12T00:03:53Z",
+      "side": 1,
+      "message": "nit: This comment looks like it applies to the pragma in cf_proto_header.h, rather than the `#pragma once` line below.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 73
+      },
+      "revId": "0186fca0b5df30e087ba56237e9d6905fe9881ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5710fd4_7b11db70",
+        "filename": "host/commands/metrics/proto/cf_proto_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-12T00:03:53Z",
+      "side": 1,
+      "message": "There\u0027s some discussion in go/proto-codelab-cpp#protocol-buffer-syntax and https://yaqs.corp.google.com/eng/q/6197891808624640 on wrapping protocol buffers with c++ classes.\n\nThe issue is that code is duplicated between the generated protocol buffer and the wrapper class. The generated proto classes already offers setters and getter on all of their members. The wrapper class can offer extra utility methods, but as mentioned in the YAQS answer, utility methods could just as easily be freestanding methods. The wrapping class also can\u0027t enforce any more invariants on the class internals, as proto instances that are deserialized from external data could fail the invariants.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 30
+      },
+      "revId": "0186fca0b5df30e087ba56237e9d6905fe9881ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ffe3e59_1f2badcb",
+        "filename": "host/commands/metrics/proto/cf_proto_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-12T00:03:53Z",
+      "side": 1,
+      "message": "If these are intended to be owning pointers, please use std::unique_ptr.\n\nhttps://google.github.io/styleguide/cppguide.html#Ownership_and_Smart_Pointers",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 12
+      },
+      "revId": "0186fca0b5df30e087ba56237e9d6905fe9881ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a45935ba_657bd0fc",
+        "filename": "host/commands/metrics/proto/cf_proto_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-12T00:03:53Z",
+      "side": 1,
+      "message": "It looks like the implementation is allocating instances using new internally here. Please return a std::unique_ptr to make memory management simpler for the caller.\n\nhttps://google.github.io/styleguide/cppguide.html#Ownership_and_Smart_Pointers",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 63
+      },
+      "revId": "0186fca0b5df30e087ba56237e9d6905fe9881ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
