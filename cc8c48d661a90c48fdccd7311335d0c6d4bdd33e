@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f445d7af_4828d3e3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-12T00:01:52Z",
+      "side": 1,
+      "message": "Optional: To make an interface matching c++ RAII semantics, an alternative here is to create a class that holds the `msgid` returned from msg_queue_create, and match the lifetime of the message queue to the lifetime of the object. The interface would look like:\n\n  class SysVMessageQueue {\n  public:\n    std::unique_ptr\u003cSysVMessageQueue\u003e Create(const std::string\u0026 path, char proj_id); // Effectively msg_queue_create\n    ~SysVMessageQueue(); // Effectively msg_queue_destroy\n    \n    int Send(void* data, size_t size, bool block);\n    ssize_t Receive(void* data, size_t size, long msgtyp, bool block);\n  private:\n    SysVMessageQueue(int mgsid); \n    int msgid;\n  };\n\nSysVMessageQueue::Create would return an empty/null std::unique_ptr if initialization failed.\n\nhttps://en.cppreference.com/w/cpp/language/raii",
+      "range": {
+        "startLine": 10,
+        "startChar": 12,
+        "endLine": 10,
+        "endChar": 48
+      },
+      "revId": "cc8c48d661a90c48fdccd7311335d0c6d4bdd33e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "844dbf69_6f667aa9",
+        "filename": "host/libs/msg_queue/msg_queue.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-12T00:01:52Z",
+      "side": 1,
+      "message": "nit: This should be the first include, included as \"host/libs/msg_queue/msg_queue.h\"\n\nhttps://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 22
+      },
+      "revId": "cc8c48d661a90c48fdccd7311335d0c6d4bdd33e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39a10349_5f7758a1",
+        "filename": "host/libs/msg_queue/msg_queue.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-12T00:01:52Z",
+      "side": 1,
+      "message": "Please use two-space indentation, see https://google.github.io/styleguide/cppguide.html#Spaces_vs._Tabs",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 1
+      },
+      "revId": "cc8c48d661a90c48fdccd7311335d0c6d4bdd33e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0cd34cd_eb672408",
+        "filename": "host/libs/msg_queue/msg_queue.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-12T00:01:52Z",
+      "side": 1,
+      "message": "Please LOG(ERROR) a message including strerror(errno) to help debug when this situation happens, e.g.\n\n  #include \u003candroid-base/logging.h\u003e\n  ...\n  if (key \u003c 0) {\n    int error_num \u003d errno;\n    LOG(ERROR) \u003c\u003c \"Could not ftok to create IPC key: \" \u003c\u003c strerror(error_num);\n  }",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 15
+      },
+      "revId": "cc8c48d661a90c48fdccd7311335d0c6d4bdd33e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb19a189_17c2d4eb",
+        "filename": "host/libs/msg_queue/msg_queue.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-12T00:01:52Z",
+      "side": 1,
+      "message": "Please log errno if this fails.",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 31
+      },
+      "revId": "cc8c48d661a90c48fdccd7311335d0c6d4bdd33e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae6275ee_e597e435",
+        "filename": "host/libs/msg_queue/msg_queue.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-12T00:01:52Z",
+      "side": 1,
+      "message": "nit: The manual page is a bit unclear here, saying \"If IPC_NOWAIT is specified in msgflg, then the call instead fails with the error EAGAIN.\"\n\nGiven that every other \"fails with\" line references errno, this one probably uses it as well.",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 11
+      },
+      "revId": "cc8c48d661a90c48fdccd7311335d0c6d4bdd33e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "124d6a5b_5689212e",
+        "filename": "host/libs/msg_queue/msg_queue.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-12T00:01:52Z",
+      "side": 1,
+      "message": "Please don\u0027t use \"using namespace\" directives, see https://google.github.io/styleguide/cppguide.html#Namespaces\n\nStatements like `using std::string;` are fine, but only in source files, not header files.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 20
+      },
+      "revId": "cc8c48d661a90c48fdccd7311335d0c6d4bdd33e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abc0e044_bbd62b81",
+        "filename": "host/libs/msg_queue/msg_queue.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-12T00:01:52Z",
+      "side": 1,
+      "message": "Please name functions as UpperCamelCase:\n\nhttps://google.github.io/styleguide/cppguide.html#Function_Names",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 21
+      },
+      "revId": "cc8c48d661a90c48fdccd7311335d0c6d4bdd33e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ab5099f_4a6c2345",
+        "filename": "host/libs/msg_queue/msg_queue.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-12T00:01:52Z",
+      "side": 1,
+      "message": "nit: please don\u0027t indent the contents of \"namespace {}\" blocks.\n\nhttps://google.github.io/styleguide/cppguide.html#Namespaces",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 1
+      },
+      "revId": "cc8c48d661a90c48fdccd7311335d0c6d4bdd33e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a86ca32a_c6e26737",
+        "filename": "host/libs/msg_queue/msg_queue.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-12T00:01:52Z",
+      "side": 1,
+      "message": "nit: const std::string\u0026\n\nSee https://google.github.io/styleguide/cppguide.html#Use_of_const",
+      "range": {
+        "startLine": 23,
+        "startChar": 22,
+        "endLine": 23,
+        "endChar": 28
+      },
+      "revId": "cc8c48d661a90c48fdccd7311335d0c6d4bdd33e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
