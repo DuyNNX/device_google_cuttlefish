@@ -16,6 +16,29 @@
       "message": "Screenshot: https://screenshot.googleplex.com/Bm7BBiMhiFwZyNE.png",
       "revId": "df499dbdf0696b4fd071492b75c1e3ebbbeb75cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f9ffbfc_3f08a551",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-12-12T00:08:55Z",
+      "side": 1,
+      "message": "I think this should also be done if the promise returned by connect (see line 156) is rejected. \n\nIIRC if webrtc never connects in the first place this code won\u0027t run because the promise of devConn is never resolved.",
+      "range": {
+        "startLine": 200,
+        "startChar": 6,
+        "endLine": 209,
+        "endChar": 9
+      },
+      "revId": "df499dbdf0696b4fd071492b75c1e3ebbbeb75cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
