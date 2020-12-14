@@ -17,6 +17,8 @@
 #include "host/frontend/webrtc/display_handler.h"
 
 #include <chrono>
+#include <functional>
+#include <memory>
 
 #include <libyuv.h>
 
@@ -24,38 +26,47 @@ namespace cuttlefish {
 DisplayHandler::DisplayHandler(
     std::shared_ptr<webrtc_streaming::VideoSink> display_sink,
     ScreenConnector* screen_connector)
-    : display_sink_(display_sink), screen_connector_(screen_connector) {}
+    : display_sink_(display_sink), screen_connector_(screen_connector) {
+  screen_connector_->SetCallback(std::move(GetScreenConnectorCallback()));
+}
+
+GenerateProcessedFrameCallback<WebRtcScMsg> DisplayHandler::GetScreenConnectorCallback() {
+  // only to tell the producer how to create a Msg to cache into the queue
+  GenerateProcessedFrameCallback<WebRtcScMsg> callback =
+      [](std::uint32_t display_number, std::uint8_t* frame,
+         WebRtcScMsg& msg) {
+        // TODO(171305898): handle multiple displays.
+        if (display_number != 0) {
+          msg.is_success_ = false;
+          return;
+        }
+        const int display_w = ScreenConnectorInfo::ScreenWidth(display_number);
+        const int display_h = ScreenConnectorInfo::ScreenHeight(display_number);
+        const int display_stride_bytes = ScreenConnectorInfo::ScreenStrideBytes(display_number);
+        msg.display_num_ = display_number;
+        msg.buf_ = std::make_shared<CvdVideoFrameBuffer>(display_w, display_h);
+        libyuv::ABGRToI420(frame, display_stride_bytes,
+                           msg.buf_->DataY(), msg.buf_->StrideY(),
+                           msg.buf_->DataU(), msg.buf_->StrideU(),
+                           msg.buf_->DataV(), msg.buf_->StrideV(),
+                           display_w,
+                           display_h);
+        msg.is_success_ = true;
+      };
+  return callback;
+}
 
 [[noreturn]] void DisplayHandler::Loop() {
-  const std::uint32_t display_num = 0;
-  const int display_w = screen_connector_->ScreenWidth(display_num);
-  const int display_h = screen_connector_->ScreenHeight(display_num);
-  const int display_stride_bytes = screen_connector_->ScreenStrideBytes(display_num);
-
   for (;;) {
-    auto have_frame = screen_connector_->OnNextFrame(
-        [&, this](
-            std::uint32_t display_number,
-            std::uint8_t* frame) {
-          // TODO(171305898): handle multiple displays.
-          if (display_number != 0) {
-            return;
-          }
-          std::shared_ptr<CvdVideoFrameBuffer> buffer(
-              new CvdVideoFrameBuffer(display_w, display_h));
-          libyuv::ABGRToI420(frame, display_stride_bytes,
-                             buffer->DataY(), buffer->StrideY(),
-                             buffer->DataU(), buffer->StrideU(),
-                             buffer->DataV(), buffer->StrideV(),
-                             display_w,
-                             display_h);
-          {
-            std::lock_guard<std::mutex> lock(last_buffer_mutex_);
-            last_buffer_ =
-                std::static_pointer_cast<webrtc_streaming::VideoFrameBuffer>(buffer);
-          }
-        });
-    if (have_frame) {
+    auto processed_frame = screen_connector_->OnNextFrame();
+    // processed_frame has display number from the guest
+    {
+      std::lock_guard<std::mutex> lock(last_buffer_mutex_);
+      auto buffer = std::move(processed_frame.buf_);
+      last_buffer_ =
+          std::static_pointer_cast<webrtc_streaming::VideoFrameBuffer>(buffer);
+    }
+    if (processed_frame.is_success_) {
       SendLastFrame();
     }
   }
