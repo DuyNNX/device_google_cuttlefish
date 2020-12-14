@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46aad8fc_b4cfd74a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-14T07:28:12Z",
+      "side": 1,
+      "message": "Now, a new thread will keep on calling wayland/socket-based OnFrameNext, and cache the processed frames. VNC/WebRTC calling OnFrameNext will pop-front the processed frame. Later on, another queue and orchestration logic for confirmation UI queue + thread will be added. ",
+      "revId": "44df13b4364353dbf5f56db5da4ebaaae49676fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
