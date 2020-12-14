@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64c297fe_65c525b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561651
+      },
+      "writtenOn": "2020-12-14T10:49:58Z",
+      "side": 1,
+      "message": "The Gerrit UI does not seem to render this change correctly (I believe this is https://bugs.chromium.org/p/gerrit/issues/detail?id\u003d1573). This changes the regular rustfmt.toml file into a symlink to build/soong/scripts/rustfmt.toml. This can be checked by downloading the change locally.",
+      "revId": "06c423d665f000c732a7b3dd1d5fa68664056467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
