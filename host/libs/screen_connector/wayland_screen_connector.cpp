@@ -33,7 +33,7 @@ WaylandScreenConnector::WaylandScreenConnector(int frames_fd) {
   server_.reset(new wayland::WaylandServer(wayland_fd));
 }
 
-bool WaylandScreenConnector::OnNextFrame(const FrameCallback& frame_callback) {
+bool WaylandScreenConnector::OnNextFrame(const GenerateProcessedFrameCallbackImpl& frame_callback) {
   server_->OnNextFrame(frame_callback);
   return true;
 }
