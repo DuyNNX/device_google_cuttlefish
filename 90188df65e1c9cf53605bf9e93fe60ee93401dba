@@ -1,0 +1,133 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000006744002",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1527802?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "724baeef_4dee38e7",
+          "description": "Change to \"host/frontend/vnc_server/simulated_hw_composer.h\"",
+          "replacements": [
+            {
+              "path": "host/frontend/vnc_server/simulated_hw_composer.h",
+              "range": {
+                "startLine": 43,
+                "startChar": 13,
+                "endLine": 43,
+                "endChar": 20
+              },
+              "replacement": "default"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "1eaaa742_1e8a5f7a",
+        "filename": "host/frontend/vnc_server/simulated_hw_composer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-12-14T07:14:27Z",
+      "side": 1,
+      "message": "Common typo found: \"defauly\" -- should it be \"default\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027NO_TYPO_CHECK\u003d\u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 43,
+        "startChar": 13,
+        "endLine": 43,
+        "endChar": 20
+      },
+      "revId": "90188df65e1c9cf53605bf9e93fe60ee93401dba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000006744002",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1527802?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "098f6a1e_47c45916",
+          "description": "Change to \"host/frontend/webrtc/display_handler.h\"",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc/display_handler.h",
+              "range": {
+                "startLine": 34,
+                "startChar": 13,
+                "endLine": 34,
+                "endChar": 20
+              },
+              "replacement": "default"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "50e9270d_cddfb61f",
+        "filename": "host/frontend/webrtc/display_handler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-12-14T07:14:27Z",
+      "side": 1,
+      "message": "Common typo found: \"defauly\" -- should it be \"default\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027NO_TYPO_CHECK\u003d\u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 34,
+        "startChar": 13,
+        "endLine": 34,
+        "endChar": 20
+      },
+      "revId": "90188df65e1c9cf53605bf9e93fe60ee93401dba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000006744002",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1527802?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "39e0bd68_955767ab",
+          "description": "Change to \"host/libs/screen_connector/screen_connector_queue.h\"",
+          "replacements": [
+            {
+              "path": "host/libs/screen_connector/screen_connector_queue.h",
+              "range": {
+                "startLine": 106,
+                "startChar": 13,
+                "endLine": 106,
+                "endChar": 21
+              },
+              "replacement": "acquiring"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "674bca71_691a05e4",
+        "filename": "host/libs/screen_connector/screen_connector_queue.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-12-14T07:14:27Z",
+      "side": 1,
+      "message": "Common typo found: \"aquiring\" -- should it be \"acquiring\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027NO_TYPO_CHECK\u003d\u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 106,
+        "startChar": 13,
+        "endLine": 106,
+        "endChar": 21
+      },
+      "revId": "90188df65e1c9cf53605bf9e93fe60ee93401dba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
