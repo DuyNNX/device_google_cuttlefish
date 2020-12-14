@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include "host/libs/screen_connector/screen_connector_common.h"
 #include "host/libs/screen_connector/socket_based_screen_connector.h"
 
 #include <android-base/logging.h>
@@ -23,7 +24,7 @@
 namespace cuttlefish {
 
 SocketBasedScreenConnector::SocketBasedScreenConnector(int frames_fd) {
-  for (std::uint32_t i = 0; i < ScreenCount(); i++) {
+  for (std::uint32_t i = 0; i < ScreenConnectorInfo::ScreenCount(); i++) {
     display_helpers_.emplace_back(new DisplayHelper(i));
   }
 
@@ -33,7 +34,7 @@ SocketBasedScreenConnector::SocketBasedScreenConnector(int frames_fd) {
 
 SocketBasedScreenConnector::DisplayHelper::DisplayHelper(
     std::uint32_t display_number) : display_number_(display_number) {
-  buffer_size_ = ScreenSizeInBytes(display_number);
+  buffer_size_ = ScreenConnectorInfo::ScreenSizeInBytes(display_number);
   buffers_.resize(kNumBuffersPerDisplay * buffer_size_);
 
   for (std::uint32_t i = 0; i < kNumBuffersPerDisplay; i++) {
@@ -75,7 +76,7 @@ void SocketBasedScreenConnector::DisplayHelper::PresentAcquiredBuffer() {
 }
 
 bool SocketBasedScreenConnector::DisplayHelper::ConsumePresentBuffer(
-    const FrameCallback& frame_callback) {
+    const ImplFrameCallback& frame_callback) {
   {
     std::lock_guard<std::mutex> present_lock(present_mutex_);
 
@@ -102,7 +103,7 @@ std::uint8_t* SocketBasedScreenConnector::DisplayHelper::GetBuffer(
   return &buffers_[buffer_index * buffer_size_];
 }
 
-bool SocketBasedScreenConnector::OnNextFrame(const FrameCallback& frame_callback) {
+bool SocketBasedScreenConnector::OnNextFrame(const ImplFrameCallback& frame_callback) {
   while (true) {
     std::unique_lock<std::mutex> lock(frame_available_mutex_);
 

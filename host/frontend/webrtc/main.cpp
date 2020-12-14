@@ -148,7 +148,7 @@ int main(int argc, char **argv) {
 
   auto cvd_config = cuttlefish::CuttlefishConfig::Get();
   auto instance = cvd_config->ForDefaultInstance();
-  auto screen_connector = cuttlefish::ScreenConnector::Get(FLAGS_frame_server_fd);
+  auto screen_connector = cuttlefish::DisplayHandler::ScreenConnector::Get(FLAGS_frame_server_fd);
 
   StreamerConfig streamer_config;
 
