@@ -22,16 +22,43 @@
 #include <random>
 #endif
 #include <thread>
+#include <deque>
+#include <type_traits>
 
 #include "common/libs/thread_safe_queue/thread_safe_queue.h"
 #include "common/libs/threads/thread_annotations.h"
 #include "host/frontend/vnc_server/blackboard.h"
 #include "host/libs/screen_connector/screen_connector.h"
+#include "host/frontend/vnc_server/vnc_utils.h"
+#include "host/libs/config/cuttlefish_config.h"
 
 namespace cuttlefish {
 namespace vnc {
+/**
+ * ScreenConnectorImpl will generate this, and enqueue
+ *
+ * It's basically a (processed) frame, so it:
+ *   must be efficiently std::move-able
+ * Also, for the sake of algorithm simplicity:
+ *   must be default-constructable & assignable
+ *
+ */
+struct VncScMsg : public ScreenConnectorFrameInfo {
+  VncScMsg() = default;
+  VncScMsg(VncScMsg&&) = default;
+  VncScMsg(const VncScMsg&) = default;
+  VncScMsg& operator=(VncScMsg&&) = default;
+  VncScMsg& operator=(const VncScMsg&) = default;
+  ~VncScMsg() = default;
+  Message raw_screen_;
+  std::deque<Stripe> stripes_;
+};
+static_assert(cuttlefish::is_movable<VncScMsg>::value,
+              "VncMsg should be std::move-able.");
+
 class SimulatedHWComposer {
  public:
+  using ScreenConnector = ScreenConnectorProxy<VncScMsg>;
   SimulatedHWComposer(BlackBoard* bb);
   SimulatedHWComposer(const SimulatedHWComposer&) = delete;
   SimulatedHWComposer& operator=(const SimulatedHWComposer&) = delete;
@@ -49,6 +76,7 @@ class SimulatedHWComposer {
   void close();
   static void EraseHalfOfElements(ThreadSafeQueue<Stripe>::QueueImpl* q);
   void MakeStripes();
+  cuttlefish::FrameCallback<cuttlefish::vnc::VncScMsg> GetScreenConnectorCallback();
 
 #ifdef FUZZ_TEST_VNC
   std::default_random_engine engine_;
