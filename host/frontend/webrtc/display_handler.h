@@ -17,14 +17,33 @@
 #pragma once
 
 #include <mutex>
+#include <memory>
+#include <type_traits>
 
 #include "host/frontend/webrtc/cvd_video_frame_buffer.h"
 #include "host/frontend/webrtc/lib/video_sink.h"
 #include "host/libs/screen_connector/screen_connector.h"
 
 namespace cuttlefish {
+/**
+ * ScreenConnectorImpl will generate this, and enqueue
+ *
+ * It's basically a (processed) frame, so it:
+ *   must be efficiently std::move-able
+ * Also, for the sake of algorithm simplicity:
+ *   must be defauly-constructable & assignable
+ *
+ */
+struct WebRtcScMsg : ScreenConnectorFrameInfo {
+  // must support move semantic
+  std::shared_ptr<CvdVideoFrameBuffer> buf_;
+};
+static_assert(cuttlefish::is_movable<WebRtcScMsg>::value,
+              "WebRtcMsg should be std::move-able.");
+
 class DisplayHandler {
  public:
+  using ScreenConnector = cuttlefish::ScreenConnectorProxy<WebRtcScMsg>;
   DisplayHandler(
       std::shared_ptr<webrtc_streaming::VideoSink> display_sink,
       ScreenConnector* screen_connector);
@@ -37,6 +56,7 @@ class DisplayHandler {
   void DecClientCount();
 
  private:
+  FrameCallback<WebRtcScMsg> GetScreenConnectorCallback();
   std::shared_ptr<webrtc_streaming::VideoSink> display_sink_;
   ScreenConnector* screen_connector_;
   std::shared_ptr<webrtc_streaming::VideoFrameBuffer> last_buffer_;

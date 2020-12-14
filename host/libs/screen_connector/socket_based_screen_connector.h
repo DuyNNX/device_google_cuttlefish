@@ -16,7 +16,7 @@
 
 #pragma once
 
-#include "host/libs/screen_connector/screen_connector.h"
+#include "host/libs/screen_connector/screen_connector_common.h"
 
 #include <atomic>
 #include <cinttypes>
@@ -29,13 +29,13 @@
 
 namespace cuttlefish {
 
-class SocketBasedScreenConnector : public ScreenConnector {
+class SocketBasedScreenConnector : public ScreenConnectorImpl {
  public:
   explicit SocketBasedScreenConnector(int frames_fd);
 
-  bool OnNextFrame(const FrameCallback& frame_callback) override;
+  bool OnNextFrame(const ImplFrameCallback& frame_callback) override;
 
-  void ReportClientsConnected(bool have_clients) override;
+  virtual void ReportClientsConnected(bool have_clients) override;
 
  private:
   void ServerLoop(int frames_fd);
@@ -54,7 +54,7 @@ class SocketBasedScreenConnector : public ScreenConnector {
 
     void PresentAcquiredBuffer();
 
-    bool ConsumePresentBuffer(const FrameCallback& frame_callback);
+    bool ConsumePresentBuffer(const ImplFrameCallback& frame_callback);
 
    private:
     std::uint8_t* GetBuffer(std::uint32_t index);
