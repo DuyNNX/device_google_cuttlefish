@@ -16,16 +16,16 @@
 
 #include "guest/hals/hwcomposer/base_composer.h"
 
-#include <string.h>
-
 #include <cutils/properties.h>
 #include <log/log.h>
+#include <string.h>
 
 namespace cuttlefish {
 
 BaseComposer::BaseComposer(std::unique_ptr<ScreenView> screen_view)
     : screen_view_buffer_size_(ScreenView::ScreenSizeBytes(0)),
-      screen_view_(std::move(screen_view)), gralloc_() {}
+      screen_view_(std::move(screen_view)),
+      gralloc_() {}
 
 void BaseComposer::Dump(char* buff __unused, int buff_len __unused) {}
 
@@ -90,8 +90,12 @@ bool BaseComposer::IsValidLayer(const hwc_layer_1_t& layer) {
         "%s: Invalid sourceCrop for buffer handle: sourceCrop = [left = %d, "
         "right = %d, top = %d, bottom = %d], handle = [width = %d, height = "
         "%d]",
-        __FUNCTION__, layer.sourceCrop.left, layer.sourceCrop.right,
-        layer.sourceCrop.top, layer.sourceCrop.bottom, buffer_width,
+        __FUNCTION__,
+        layer.sourceCrop.left,
+        layer.sourceCrop.right,
+        layer.sourceCrop.top,
+        layer.sourceCrop.bottom,
+        buffer_width,
         buffer_height);
     return false;
   }

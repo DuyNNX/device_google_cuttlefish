@@ -75,14 +75,11 @@ void SimulatedHWComposer::EraseHalfOfElements(
 void SimulatedHWComposer::MakeStripes() {
   std::uint32_t frame_number = 0;
   const std::uint32_t display_number = 0;
-  const std::uint32_t display_w =
-      ScreenConnector::ScreenWidth(display_number);
-  const std::uint32_t display_h =
-      ScreenConnector::ScreenHeight(display_number);
+  const std::uint32_t display_w = ScreenConnector::ScreenWidth(display_number);
+  const std::uint32_t display_h = ScreenConnector::ScreenHeight(display_number);
   const std::uint32_t display_stride_bytes =
       ScreenConnector::ScreenStrideBytes(display_number);
-  const std::uint32_t display_bpp =
-      ScreenConnector::BytesPerPixel();
+  const std::uint32_t display_bpp = ScreenConnector::BytesPerPixel();
   const std::uint32_t display_size_bytes =
       ScreenConnector::ScreenSizeInBytes(display_number);
 
@@ -96,8 +93,7 @@ void SimulatedHWComposer::MakeStripes() {
       return;
     }
 
-    raw_screen.assign(frame_pixels,
-                      frame_pixels + display_size_bytes);
+    raw_screen.assign(frame_pixels, frame_pixels + display_size_bytes);
 
     for (int i = 0; i < kNumStripes; ++i) {
       ++stripe_seq_num;
@@ -105,8 +101,7 @@ void SimulatedHWComposer::MakeStripes() {
 
       // Last frames on the right and/or bottom handle extra pixels
       // when a screen dimension is not evenly divisible by Frame::kNumSlots.
-      std::uint16_t height =
-          display_h / kNumStripes +
+      std::uint16_t height = display_h / kNumStripes +
           (i + 1 == kNumStripes ? display_h % kNumStripes : 0);
       const auto* raw_start = &raw_screen[y * display_w * display_bpp];
       const auto* raw_end = raw_start + (height * display_w * display_bpp);

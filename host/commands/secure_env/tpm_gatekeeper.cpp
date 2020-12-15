@@ -15,14 +15,14 @@
 
 #include "tpm_gatekeeper.h"
 
-#include <algorithm>
-#include <optional>
-#include <vector>
-
 #include <android-base/logging.h>
 #include <tss2/tss2_esys.h>
 #include <tss2/tss2_mu.h>
 #include <tss2/tss2_rc.h>
+
+#include <algorithm>
+#include <optional>
+#include <vector>
 
 #include "host/commands/secure_env/primary_key_builder.h"
 #include "host/commands/secure_env/tpm_auth.h"
@@ -33,10 +33,9 @@ TpmGatekeeper::TpmGatekeeper(
     TpmResourceManager& resource_manager,
     GatekeeperStorage& secure_storage,
     GatekeeperStorage& insecure_storage)
-    : resource_manager_(resource_manager)
-    , secure_storage_(secure_storage)
-    , insecure_storage_(insecure_storage) {
-}
+    : resource_manager_(resource_manager),
+      secure_storage_(secure_storage),
+      insecure_storage_(insecure_storage) {}
 
 /*
  * The reinterpret_cast and kPasswordUnique data is combined together with TPM
@@ -101,13 +100,12 @@ void TpmGatekeeper::ComputeSignature(
     LOG(ERROR) << "Unable to load signing key into TPM memory";
     return;
   }
-  auto calculated_signature =
-      TpmHmac(
-          resource_manager_,
-          key_slot->get(),
-          TpmAuth(ESYS_TR_PASSWORD),
-          message,
-          length);
+  auto calculated_signature = TpmHmac(
+      resource_manager_,
+      key_slot->get(),
+      TpmAuth(ESYS_TR_PASSWORD),
+      message,
+      length);
   if (!calculated_signature) {
     LOG(ERROR) << "Failure in calculating signature";
     return;
@@ -115,7 +113,7 @@ void TpmGatekeeper::ComputeSignature(
   memcpy(
       signature,
       calculated_signature->buffer,
-      std::min((int) calculated_signature->size, (int) signature_length));
+      std::min((int)calculated_signature->size, (int)signature_length));
 }
 
 uint64_t TpmGatekeeper::GetMillisecondsSinceBoot() const {
@@ -127,10 +125,10 @@ uint64_t TpmGatekeeper::GetMillisecondsSinceBoot() const {
 
 gatekeeper::failure_record_t DefaultRecord(
     gatekeeper::secure_id_t secure_user_id) {
-  return (gatekeeper::failure_record_t) {
-    .secure_user_id = secure_user_id,
-    .last_checked_timestamp = 0,
-    .failure_counter = 0,
+  return (gatekeeper::failure_record_t){
+      .secure_user_id = secure_user_id,
+      .last_checked_timestamp = 0,
+      .failure_counter = 0,
   };
 }
 
@@ -158,8 +156,9 @@ static bool GetFailureRecordImpl(
     GatekeeperStorage& storage,
     uint32_t uid,
     gatekeeper::secure_id_t secure_user_id,
-    gatekeeper::failure_record_t *record) {
-  Json::Value key{std::to_string(uid)}; // jsoncpp integer comparisons are janky
+    gatekeeper::failure_record_t* record) {
+  Json::Value key{
+      std::to_string(uid)};  // jsoncpp integer comparisons are janky
   if (!storage.HasKey(key)) {
     if (!storage.Allocate(key, sizeof(gatekeeper::failure_record_t))) {
       LOG(ERROR) << "Allocation failed for user " << uid;
@@ -198,7 +197,7 @@ static bool GetFailureRecordImpl(
 bool TpmGatekeeper::GetFailureRecord(
     uint32_t uid,
     gatekeeper::secure_id_t secure_user_id,
-    gatekeeper::failure_record_t *record,
+    gatekeeper::failure_record_t* record,
     bool secure) {
   GatekeeperStorage& storage = secure ? secure_storage_ : insecure_storage_;
   return GetFailureRecordImpl(storage, uid, secure_user_id, record);
@@ -208,7 +207,8 @@ static bool WriteFailureRecordImpl(
     GatekeeperStorage& storage,
     uint32_t uid,
     gatekeeper::failure_record_t* record) {
-  Json::Value key{std::to_string(uid)}; // jsoncpp integer comparisons are janky
+  Json::Value key{
+      std::to_string(uid)};  // jsoncpp integer comparisons are janky
   if (!storage.HasKey(key)) {
     if (!storage.Allocate(key, sizeof(gatekeeper::failure_record_t))) {
       LOG(ERROR) << "Allocation failed for user " << uid;
@@ -231,12 +231,9 @@ bool TpmGatekeeper::ClearFailureRecord(
 }
 
 bool TpmGatekeeper::WriteFailureRecord(
-    uint32_t uid, gatekeeper::failure_record_t *record, bool secure) {
+    uint32_t uid, gatekeeper::failure_record_t* record, bool secure) {
   GatekeeperStorage& storage = secure ? secure_storage_ : insecure_storage_;
   return WriteFailureRecordImpl(storage, uid, record);
 }
 
-bool TpmGatekeeper::IsHardwareBacked() const {
-  return true;
-}
-
+bool TpmGatekeeper::IsHardwareBacked() const { return true; }

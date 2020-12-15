@@ -15,11 +15,11 @@
 
 #include "tpm_key_blob_maker.h"
 
-#include <vector>
-
 #include <android-base/logging.h>
 #include <tss2/tss2_mu.h>
 #include <tss2/tss2_rc.h>
+
+#include <vector>
 
 #include "host/commands/secure_env/composite_serialization.h"
 #include "host/commands/secure_env/encrypted_serializable.h"
@@ -90,10 +90,8 @@ static KeymasterKeyBlob SerializableToKeyBlob(
   return KeymasterKeyBlob(data.data(), buf - data.data());
 }
 
-
 TpmKeyBlobMaker::TpmKeyBlobMaker(TpmResourceManager& resource_manager)
-    : resource_manager_(resource_manager) {
-}
+    : resource_manager_(resource_manager) {}
 
 keymaster_error_t TpmKeyBlobMaker::CreateKeyBlob(
     const AuthorizationSet& key_description,
@@ -103,18 +101,17 @@ keymaster_error_t TpmKeyBlobMaker::CreateKeyBlob(
     AuthorizationSet* hw_enforced,
     AuthorizationSet* sw_enforced) const {
   std::set<keymaster_tag_t> protected_tags = {
-    KM_TAG_ROOT_OF_TRUST,
-    KM_TAG_ORIGIN,
-    KM_TAG_OS_VERSION,
-    KM_TAG_OS_PATCHLEVEL,
+      KM_TAG_ROOT_OF_TRUST,
+      KM_TAG_ORIGIN,
+      KM_TAG_OS_VERSION,
+      KM_TAG_OS_PATCHLEVEL,
   };
   for (auto tag : protected_tags) {
     if (key_description.Contains(tag)) {
       return KM_ERROR_INVALID_TAG;
     }
   }
-  auto rc =
-      SplitEnforcedProperties(key_description, hw_enforced, sw_enforced);
+  auto rc = SplitEnforcedProperties(key_description, hw_enforced, sw_enforced);
   if (rc != KM_ERROR_OK) {
     return rc;
   }

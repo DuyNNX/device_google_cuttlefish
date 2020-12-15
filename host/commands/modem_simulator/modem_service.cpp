@@ -23,27 +23,36 @@
 
 namespace cuttlefish {
 
-const std::string ModemService::kCmeErrorOperationNotAllowed      = "+CME ERROR: 3";
-const std::string ModemService::kCmeErrorOperationNotSupported    = "+CME ERROR: 4";
-const std::string ModemService::kCmeErrorSimNotInserted           = "+CME ERROR: 10";
-const std::string ModemService::kCmeErrorSimPinRequired           = "+CME ERROR: 11";
-const std::string ModemService::kCmeErrorSimPukRequired           = "+CME ERROR: 12";
-const std::string ModemService::kCmeErrorSimBusy                  = "+CME ERROR: 14";
-const std::string ModemService::kCmeErrorIncorrectPassword        = "+CME ERROR: 16";
-const std::string ModemService::kCmeErrorMemoryFull               = "+CME ERROR: 20";
-const std::string ModemService::kCmeErrorInvalidIndex             = "+CME ERROR: 21";
-const std::string ModemService::kCmeErrorNotFound                 = "+CME ERROR: 22";
-const std::string ModemService::kCmeErrorInvalidCharactersInTextString = "+CME ERROR: 27";
-const std::string ModemService::kCmeErrorNoNetworkService         = "+CME ERROR: 30";
-const std::string ModemService::kCmeErrorNetworkNotAllowedEmergencyCallsOnly = "+CME ERROR: 32";
-const std::string ModemService::kCmeErrorInCorrectParameters      = "+CME ERROR: 50";
-const std::string ModemService::kCmeErrorNetworkNotAttachedDueToMTFunctionalRestrictions = "+CME ERROR: 53";
-const std::string ModemService::kCmeErrorFixedDialNumberOnlyAllowed = "+CME ERROR: 56";
+const std::string ModemService::kCmeErrorOperationNotAllowed = "+CME ERROR: 3";
+const std::string ModemService::kCmeErrorOperationNotSupported =
+    "+CME ERROR: 4";
+const std::string ModemService::kCmeErrorSimNotInserted = "+CME ERROR: 10";
+const std::string ModemService::kCmeErrorSimPinRequired = "+CME ERROR: 11";
+const std::string ModemService::kCmeErrorSimPukRequired = "+CME ERROR: 12";
+const std::string ModemService::kCmeErrorSimBusy = "+CME ERROR: 14";
+const std::string ModemService::kCmeErrorIncorrectPassword = "+CME ERROR: 16";
+const std::string ModemService::kCmeErrorMemoryFull = "+CME ERROR: 20";
+const std::string ModemService::kCmeErrorInvalidIndex = "+CME ERROR: 21";
+const std::string ModemService::kCmeErrorNotFound = "+CME ERROR: 22";
+const std::string ModemService::kCmeErrorInvalidCharactersInTextString =
+    "+CME ERROR: 27";
+const std::string ModemService::kCmeErrorNoNetworkService = "+CME ERROR: 30";
+const std::string ModemService::kCmeErrorNetworkNotAllowedEmergencyCallsOnly =
+    "+CME ERROR: 32";
+const std::string ModemService::kCmeErrorInCorrectParameters = "+CME ERROR: 50";
+const std::string
+    ModemService::kCmeErrorNetworkNotAttachedDueToMTFunctionalRestrictions =
+        "+CME ERROR: 53";
+const std::string ModemService::kCmeErrorFixedDialNumberOnlyAllowed =
+    "+CME ERROR: 56";
 
-const std::string ModemService::kCmsErrorOperationNotAllowed      = "+CMS ERROR: 302";
-const std::string ModemService::kCmsErrorOperationNotSupported    = "+CMS ERROR: 303";
-const std::string ModemService::kCmsErrorInvalidPDUModeParam      = "+CMS ERROR: 304";
-const std::string ModemService::kCmsErrorSCAddressUnknown         = "+CMS ERROR: 304";
+const std::string ModemService::kCmsErrorOperationNotAllowed =
+    "+CMS ERROR: 302";
+const std::string ModemService::kCmsErrorOperationNotSupported =
+    "+CMS ERROR: 303";
+const std::string ModemService::kCmsErrorInvalidPDUModeParam =
+    "+CMS ERROR: 304";
+const std::string ModemService::kCmsErrorSCAddressUnknown = "+CMS ERROR: 304";
 
 const std::pair<int, int> ModemService::kRemotePortRange =
     std::make_pair(6520, 6527);
@@ -61,15 +70,16 @@ CommandHandler::CommandHandler(const std::string& command, p_func handler)
 int CommandHandler::Compare(const std::string& command) const {
   int result = -1;
   if (match_mode == PARTIAL_MATCH) {
-    result = command.compare(2, command_prefix.size(), command_prefix);  // skip "AT"
+    result =
+        command.compare(2, command_prefix.size(), command_prefix);  // skip "AT"
   } else {
     result = command.compare(2, command.size(), command_prefix);
   }
   return result;
 }
 
-void CommandHandler::HandleCommand(const Client& client,
-                                   std::string& command) const {
+void CommandHandler::HandleCommand(
+    const Client& client, std::string& command) const {
   if (match_mode == PARTIAL_MATCH && p_command_handler != nullptr) {
     (*p_command_handler)(client, command);
   } else if (match_mode == FULL_MATCH && f_command_handler != nullptr) {
@@ -79,17 +89,18 @@ void CommandHandler::HandleCommand(const Client& client,
   }
 }
 
-ModemService::ModemService(int32_t service_id,
-                           std::vector<CommandHandler> command_handlers,
-                           ChannelMonitor* channel_monitor,
-                           ThreadLooper* thread_looper)
+ModemService::ModemService(
+    int32_t service_id,
+    std::vector<CommandHandler> command_handlers,
+    ChannelMonitor* channel_monitor,
+    ThreadLooper* thread_looper)
     : service_id_(service_id),
       command_handlers_(command_handlers),
       thread_looper_(thread_looper),
       channel_monitor_(channel_monitor) {}
 
-bool ModemService::HandleModemCommand(const Client& client,
-                                      std::string command) {
+bool ModemService::HandleModemCommand(
+    const Client& client, std::string command) {
   for (auto& handler : command_handlers_) {
     if (handler.Compare(command) == 0) {
       handler.HandleCommand(client, command);
@@ -123,7 +134,8 @@ cuttlefish::SharedFD ModemService::ConnectToRemoteCvd(std::string port) {
   return remote_sock;
 }
 
-void ModemService::SendCommandToRemote(cuttlefish::SharedFD remote_client, std::string response) {
+void ModemService::SendCommandToRemote(
+    cuttlefish::SharedFD remote_client, std::string response) {
   if (channel_monitor_) {
     channel_monitor_->SendRemoteCommand(remote_client, response);
     ;

@@ -16,10 +16,9 @@
 
 #pragma once
 
-#include "host/libs/screen_connector/screen_connector.h"
-
 #include <memory>
 
+#include "host/libs/screen_connector/screen_connector.h"
 #include "host/libs/wayland/wayland_server.h"
 
 namespace cuttlefish {
@@ -34,4 +33,4 @@ class WaylandScreenConnector : public ScreenConnector {
   std::unique_ptr<wayland::WaylandServer> server_;
 };
 
-}
+}  // namespace cuttlefish

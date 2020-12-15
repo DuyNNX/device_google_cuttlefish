@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+#include <cutils/properties.h>
+#include <gflags/gflags.h>
 #include <linux/rtnetlink.h>
 #include <net/if.h>
 
@@ -24,9 +26,6 @@
 #include <string>
 
 #include "android-base/logging.h"
-#include <cutils/properties.h>
-#include <gflags/gflags.h>
-
 #include "common/libs/net/netlink_client.h"
 #include "common/libs/net/netlink_request.h"
 #include "common/libs/net/network_interface.h"
@@ -46,8 +45,8 @@ static std::array<unsigned char, 6> str_to_mac(const std::string& mac_str) {
   return mac;
 }
 
-int CreateWifiWrapper(const std::string& source,
-                      const std::string& destination) {
+int CreateWifiWrapper(
+    const std::string& source, const std::string& destination) {
   auto factory = cuttlefish::NetlinkClientFactory::Default();
   std::unique_ptr<cuttlefish::NetlinkClient> nl(factory->New(NETLINK_ROUTE));
 
@@ -59,10 +58,10 @@ int CreateWifiWrapper(const std::string& source,
   // Setting the address seems to work better on the underlying ethernet device,
   // and this mac address is inherited by the virt_wifi device.
   cuttlefish::NetlinkRequest fix_mac_request(
-      RTM_SETLINK, NLM_F_REQUEST|NLM_F_ACK|0x600);
-  fix_mac_request.Append(ifinfomsg {
-    .ifi_index = index,
-    .ifi_change = 0xFFFFFFFF,
+      RTM_SETLINK, NLM_F_REQUEST | NLM_F_ACK | 0x600);
+  fix_mac_request.Append(ifinfomsg{
+      .ifi_index = index,
+      .ifi_change = 0xFFFFFFFF,
   });
   fix_mac_request.AddMacAddress(str_to_mac(FLAGS_mac_address));
   bool fix_mac = nl->Send(fix_mac_request);
@@ -72,10 +71,10 @@ int CreateWifiWrapper(const std::string& source,
   }
 
   // http://maz-programmersdiary.blogspot.com/2011/09/netlink-sockets.html
-  cuttlefish::NetlinkRequest link_add_request(RTM_NEWLINK,
-                                       NLM_F_REQUEST|NLM_F_ACK|0x600);
-  link_add_request.Append(ifinfomsg {
-    .ifi_change = 0xFFFFFFFF,
+  cuttlefish::NetlinkRequest link_add_request(
+      RTM_NEWLINK, NLM_F_REQUEST | NLM_F_ACK | 0x600);
+  link_add_request.Append(ifinfomsg{
+      .ifi_change = 0xFFFFFFFF,
   });
   if (index == 0) {
     LOG(ERROR) << "setup_network: invalid interface name '" << source << "'\n";
@@ -96,12 +95,12 @@ int CreateWifiWrapper(const std::string& source,
     return -3;
   }
 
-  cuttlefish::NetlinkRequest bring_up_backing_request(RTM_SETLINK,
-                                               NLM_F_REQUEST|NLM_F_ACK|0x600);
-  bring_up_backing_request.Append(ifinfomsg {
-    .ifi_index = index,
-    .ifi_flags = IFF_UP,
-    .ifi_change = 0xFFFFFFFF,
+  cuttlefish::NetlinkRequest bring_up_backing_request(
+      RTM_SETLINK, NLM_F_REQUEST | NLM_F_ACK | 0x600);
+  bring_up_backing_request.Append(ifinfomsg{
+      .ifi_index = index,
+      .ifi_flags = IFF_UP,
+      .ifi_change = 0xFFFFFFFF,
   });
 
   bool link_backing_up = nl->Send(bring_up_backing_request);
@@ -114,8 +113,8 @@ int CreateWifiWrapper(const std::string& source,
 }
 
 int RenameNetwork(const std::string& name, const std::string& new_name) {
-  static auto net_manager =
-      cuttlefish::NetworkInterfaceManager::New(cuttlefish::NetlinkClientFactory::Default());
+  static auto net_manager = cuttlefish::NetworkInterfaceManager::New(
+      cuttlefish::NetlinkClientFactory::Default());
   auto connection = net_manager->Open(name, "ignore");
   if (!connection) {
     LOG(ERROR) << "setup_network: could not open " << name << " on device.";
@@ -134,8 +133,8 @@ int main(int argc, char** argv) {
   char wifi_address[PROPERTY_VALUE_MAX + 1];
   property_get("ro.boot.wifi_mac_address", wifi_address, "");
 
-  SetCommandLineOptionWithMode("mac_address", wifi_address,
-                               google::FlagSettingMode::SET_FLAGS_DEFAULT);
+  SetCommandLineOptionWithMode(
+      "mac_address", wifi_address, google::FlagSettingMode::SET_FLAGS_DEFAULT);
 
   gflags::ParseCommandLineFlags(&argc, &argv, true);
 

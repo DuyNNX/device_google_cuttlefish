@@ -16,6 +16,8 @@
 
 #include "host/libs/vm_manager/qemu_manager.h"
 
+#include <android-base/logging.h>
+#include <android-base/strings.h>
 #include <string.h>
 #include <sys/socket.h>
 #include <sys/stat.h>
@@ -23,16 +25,13 @@
 #include <sys/un.h>
 #include <sys/wait.h>
 #include <unistd.h>
+#include <vulkan/vulkan.h>
 
 #include <cstdlib>
 #include <sstream>
 #include <string>
 #include <thread>
 #include <vector>
-
-#include <android-base/strings.h>
-#include <android-base/logging.h>
-#include <vulkan/vulkan.h>
 
 #include "common/libs/fs/shared_select.h"
 #include "common/libs/utils/files.h"
@@ -46,8 +45,8 @@ namespace vm_manager {
 namespace {
 
 std::string GetMonitorPath(const CuttlefishConfig& config) {
-  return config.ForDefaultInstance()
-      .PerInstanceInternalPath("qemu_monitor.sock");
+  return config.ForDefaultInstance().PerInstanceInternalPath(
+      "qemu_monitor.sock");
 }
 
 void LogAndSetEnv(const char* key, const std::string& value) {
@@ -58,8 +57,8 @@ void LogAndSetEnv(const char* key, const std::string& value) {
 bool Stop() {
   auto config = CuttlefishConfig::Get();
   auto monitor_path = GetMonitorPath(*config);
-  auto monitor_sock = SharedFD::SocketLocalClient(
-      monitor_path.c_str(), false, SOCK_STREAM);
+  auto monitor_sock =
+      SharedFD::SocketLocalClient(monitor_path.c_str(), false, SOCK_STREAM);
 
   if (!monitor_sock->IsOpen()) {
     LOG(ERROR) << "The connection to qemu is closed, is it still running?";
@@ -89,9 +88,7 @@ bool Stop() {
 
 /* static */ std::string QemuManager::name() { return "qemu_cli"; }
 
-bool QemuManager::IsSupported() {
-  return HostSupportsQemuCli();
-}
+bool QemuManager::IsSupported() { return HostSupportsQemuCli(); }
 
 std::vector<std::string> QemuManager::ConfigureGpuMode(
     const std::string& gpu_mode) {
@@ -101,20 +98,20 @@ std::vector<std::string> QemuManager::ConfigureGpuMode(
     // with properities lead to non-deterministic behavior while loading the
     // HALs.
     return {
-      "androidboot.cpuvulkan.version=" + std::to_string(VK_API_VERSION_1_1),
-      "androidboot.hardware.gralloc=minigbm",
-      "androidboot.hardware.hwcomposer=cutf",
-      "androidboot.hardware.egl=swiftshader",
-      "androidboot.hardware.vulkan=pastel",
+        "androidboot.cpuvulkan.version=" + std::to_string(VK_API_VERSION_1_1),
+        "androidboot.hardware.gralloc=minigbm",
+        "androidboot.hardware.hwcomposer=cutf",
+        "androidboot.hardware.egl=swiftshader",
+        "androidboot.hardware.vulkan=pastel",
     };
   }
 
   if (gpu_mode == kGpuModeDrmVirgl) {
     return {
-      "androidboot.cpuvulkan.version=0",
-      "androidboot.hardware.gralloc=minigbm",
-      "androidboot.hardware.hwcomposer=drm_minigbm",
-      "androidboot.hardware.egl=mesa",
+        "androidboot.cpuvulkan.version=0",
+        "androidboot.hardware.gralloc=minigbm",
+        "androidboot.hardware.hwcomposer=drm_minigbm",
+        "androidboot.hardware.egl=mesa",
     };
   }
 
@@ -123,7 +120,7 @@ std::vector<std::string> QemuManager::ConfigureGpuMode(
 
 std::vector<std::string> QemuManager::ConfigureBootDevices() {
   // PCI domain 0, bus 0, device 7, function 0
-  return { "androidboot.boot_devices=pci0000:00/0000:00:07.0" };
+  return {"androidboot.boot_devices=pci0000:00/0000:00:07.0"};
 }
 
 std::vector<Command> QemuManager::StartCommands(
@@ -136,7 +133,7 @@ std::vector<Command> QemuManager::StartCommands(
       return true;
     }
     LOG(WARNING) << "Failed to stop VMM nicely, "
-                  << "attempting to KILL";
+                 << "attempting to KILL";
     return KillSubprocess(proc);
   };
 
@@ -144,40 +141,41 @@ std::vector<Command> QemuManager::StartCommands(
 
   auto access_kregistry_size_bytes = FileSize(instance.access_kregistry_path());
   if (access_kregistry_size_bytes & (1024 * 1024 - 1)) {
-      LOG(FATAL) << instance.access_kregistry_path() <<  " file size ("
-                 << access_kregistry_size_bytes << ") not a multiple of 1MB";
-      return {};
+    LOG(FATAL) << instance.access_kregistry_path() << " file size ("
+               << access_kregistry_size_bytes << ") not a multiple of 1MB";
+    return {};
   }
 
   auto pstore_size_bytes = FileSize(instance.pstore_path());
   if (pstore_size_bytes & (1024 * 1024 - 1)) {
-      LOG(FATAL) << instance.pstore_path() <<  " file size ("
-                 << pstore_size_bytes << ") not a multiple of 1MB";
-      return {};
+    LOG(FATAL) << instance.pstore_path() << " file size (" << pstore_size_bytes
+               << ") not a multiple of 1MB";
+    return {};
   }
 
   Command qemu_cmd(config.qemu_binary(), stop);
   qemu_cmd.AddParameter("-name");
-  qemu_cmd.AddParameter("guest=", instance.instance_name(), ",debug-threads=on");
+  qemu_cmd.AddParameter(
+      "guest=", instance.instance_name(), ",debug-threads=on");
 
   qemu_cmd.AddParameter("-machine");
-  auto machine = is_arm ? "virt,gic-version=2" : "pc-i440fx-2.8,accel=kvm,nvdimm=on";
+  auto machine =
+      is_arm ? "virt,gic-version=2" : "pc-i440fx-2.8,accel=kvm,nvdimm=on";
   qemu_cmd.AddParameter(machine, ",usb=off,dump-guest-core=off");
 
   qemu_cmd.AddParameter("-m");
-  auto maxmem = config.memory_mb() +
-                access_kregistry_size_bytes / 1024 / 1024 +
-                (is_arm ? 0 : pstore_size_bytes / 1024 / 1024);
+  auto maxmem = config.memory_mb() + access_kregistry_size_bytes / 1024 / 1024 +
+      (is_arm ? 0 : pstore_size_bytes / 1024 / 1024);
   auto slots = is_arm ? "" : ",slots=2";
-  qemu_cmd.AddParameter("size=", config.memory_mb(), "M",
-                        ",maxmem=", maxmem, "M", slots);
+  qemu_cmd.AddParameter(
+      "size=", config.memory_mb(), "M", ",maxmem=", maxmem, "M", slots);
 
   qemu_cmd.AddParameter("-overcommit");
   qemu_cmd.AddParameter("mem-lock=off");
 
   qemu_cmd.AddParameter("-smp");
-  qemu_cmd.AddParameter(config.cpus(), ",sockets=", config.cpus(),
-                        ",cores=1,threads=1");
+  qemu_cmd.AddParameter(
+      config.cpus(), ",sockets=", config.cpus(), ",cores=1,threads=1");
 
   qemu_cmd.AddParameter("-uuid");
   qemu_cmd.AddParameter(instance.uuid());
@@ -204,8 +202,8 @@ std::vector<Command> QemuManager::StartCommands(
   }
 
   qemu_cmd.AddParameter("-chardev");
-  qemu_cmd.AddParameter("socket,id=charmonitor,path=", GetMonitorPath(config),
-                        ",server,nowait");
+  qemu_cmd.AddParameter(
+      "socket,id=charmonitor,path=", GetMonitorPath(config), ",server,nowait");
 
   qemu_cmd.AddParameter("-mon");
   qemu_cmd.AddParameter("chardev=charmonitor,id=monitor,mode=control");
@@ -214,8 +212,10 @@ std::vector<Command> QemuManager::StartCommands(
   // dmesg will go there instead of the kernel.log
   if (!(config.console() && (config.kgdb() || config.use_bootloader()))) {
     qemu_cmd.AddParameter("-chardev");
-    qemu_cmd.AddParameter("file,id=earlycon,path=",
-                          instance.kernel_log_pipe_name(), ",append=on");
+    qemu_cmd.AddParameter(
+        "file,id=earlycon,path=",
+        instance.kernel_log_pipe_name(),
+        ",append=on");
 
     // On ARM, -serial will imply an AMBA pl011 serial port. On x86, -serial
     // will imply an ISA serial port. We have set up earlycon for each of these
@@ -228,11 +228,12 @@ std::vector<Command> QemuManager::StartCommands(
   // logging. This will take over the earlycon logging when the module is
   // loaded. Give it the first nr, so it gets /dev/hvc0.
   qemu_cmd.AddParameter("-chardev");
-  qemu_cmd.AddParameter("file,id=hvc0,path=",
-                        instance.kernel_log_pipe_name(), ",append=on");
+  qemu_cmd.AddParameter(
+      "file,id=hvc0,path=", instance.kernel_log_pipe_name(), ",append=on");
 
   qemu_cmd.AddParameter("-device");
-  qemu_cmd.AddParameter("virtio-serial-pci-non-transitional,max_ports=1,id=virtio-serial0");
+  qemu_cmd.AddParameter(
+      "virtio-serial-pci-non-transitional,max_ports=1,id=virtio-serial0");
 
   qemu_cmd.AddParameter("-device");
   qemu_cmd.AddParameter("virtconsole,bus=virtio-serial0.0,chardev=hvc0");
@@ -242,11 +243,12 @@ std::vector<Command> QemuManager::StartCommands(
   if (config.console()) {
     if (config.kgdb() || config.use_bootloader()) {
       qemu_cmd.AddParameter("-chardev");
-      qemu_cmd.AddParameter("pipe,id=earlycon,path=", instance.console_pipe_prefix());
+      qemu_cmd.AddParameter(
+          "pipe,id=earlycon,path=", instance.console_pipe_prefix());
 
       // On ARM, -serial will imply an AMBA pl011 serial port. On x86, -serial
-      // will imply an ISA serial port. We have set up earlycon for each of these
-      // port types, so the setting here should match
+      // will imply an ISA serial port. We have set up earlycon for each of
+      // these port types, so the setting here should match
       qemu_cmd.AddParameter("-serial");
       qemu_cmd.AddParameter("chardev:earlycon");
 
@@ -259,7 +261,8 @@ std::vector<Command> QemuManager::StartCommands(
       qemu_cmd.AddParameter("null,id=hvc1");
     } else {
       qemu_cmd.AddParameter("-chardev");
-      qemu_cmd.AddParameter("pipe,id=hvc1,path=", instance.console_pipe_prefix());
+      qemu_cmd.AddParameter(
+          "pipe,id=hvc1,path=", instance.console_pipe_prefix());
     }
   } else {
     // as above, create a fake virtio-console 'sink' port when the serial
@@ -270,48 +273,54 @@ std::vector<Command> QemuManager::StartCommands(
   }
 
   qemu_cmd.AddParameter("-device");
-  qemu_cmd.AddParameter("virtio-serial-pci-non-transitional,max_ports=1,id=virtio-serial1");
+  qemu_cmd.AddParameter(
+      "virtio-serial-pci-non-transitional,max_ports=1,id=virtio-serial1");
 
   qemu_cmd.AddParameter("-device");
   qemu_cmd.AddParameter("virtconsole,bus=virtio-serial1.0,chardev=hvc1");
 
   if (config.enable_gnss_grpc_proxy()) {
-      qemu_cmd.AddParameter("-chardev");
-      qemu_cmd.AddParameter("pipe,id=gnss,path=", instance.gnss_pipe_prefix());
+    qemu_cmd.AddParameter("-chardev");
+    qemu_cmd.AddParameter("pipe,id=gnss,path=", instance.gnss_pipe_prefix());
 
-      qemu_cmd.AddParameter("-serial");
-      qemu_cmd.AddParameter("chardev:gnss");
+    qemu_cmd.AddParameter("-serial");
+    qemu_cmd.AddParameter("chardev:gnss");
   }
 
   // If configured, this handles logcat forwarding to the host via serial
   // (instead of vsocket) - /dev/hvc2
 
   qemu_cmd.AddParameter("-chardev");
-  qemu_cmd.AddParameter("file,id=hvc2,path=",
-                        instance.logcat_pipe_name(), ",append=on");
+  qemu_cmd.AddParameter(
+      "file,id=hvc2,path=", instance.logcat_pipe_name(), ",append=on");
 
   qemu_cmd.AddParameter("-device");
-  qemu_cmd.AddParameter("virtio-serial-pci-non-transitional,max_ports=1,id=virtio-serial2");
+  qemu_cmd.AddParameter(
+      "virtio-serial-pci-non-transitional,max_ports=1,id=virtio-serial2");
 
   qemu_cmd.AddParameter("-device");
   qemu_cmd.AddParameter("virtconsole,bus=virtio-serial2.0,chardev=hvc2");
 
   qemu_cmd.AddParameter("-chardev");
-  qemu_cmd.AddParameter("pipe,id=hvc3,path=",
-                        instance.PerInstanceInternalPath("keymaster_fifo_vm"));
+  qemu_cmd.AddParameter(
+      "pipe,id=hvc3,path=",
+      instance.PerInstanceInternalPath("keymaster_fifo_vm"));
 
   qemu_cmd.AddParameter("-device");
-  qemu_cmd.AddParameter("virtio-serial-pci-non-transitional,max_ports=1,id=virtio-serial3");
+  qemu_cmd.AddParameter(
+      "virtio-serial-pci-non-transitional,max_ports=1,id=virtio-serial3");
 
   qemu_cmd.AddParameter("-device");
   qemu_cmd.AddParameter("virtconsole,bus=virtio-serial3.0,chardev=hvc3");
 
   qemu_cmd.AddParameter("-chardev");
-  qemu_cmd.AddParameter("pipe,id=hvc4,path=",
-                        instance.PerInstanceInternalPath("gatekeeper_fifo_vm"));
+  qemu_cmd.AddParameter(
+      "pipe,id=hvc4,path=",
+      instance.PerInstanceInternalPath("gatekeeper_fifo_vm"));
 
   qemu_cmd.AddParameter("-device");
-  qemu_cmd.AddParameter("virtio-serial-pci-non-transitional,max_ports=1,id=virtio-serial4");
+  qemu_cmd.AddParameter(
+      "virtio-serial-pci-non-transitional,max_ports=1,id=virtio-serial4");
 
   qemu_cmd.AddParameter("-device");
   qemu_cmd.AddParameter("virtconsole,bus=virtio-serial4.0,chardev=hvc4");
@@ -321,11 +330,20 @@ std::vector<Command> QemuManager::StartCommands(
     auto format = i == 0 ? "" : ",format=raw";
     auto disk = instance.virtual_disk_paths()[i];
     qemu_cmd.AddParameter("-drive");
-    qemu_cmd.AddParameter("file=", disk, ",if=none,id=drive-virtio-disk", i,
-                          ",aio=threads", format);
+    qemu_cmd.AddParameter(
+        "file=",
+        disk,
+        ",if=none,id=drive-virtio-disk",
+        i,
+        ",aio=threads",
+        format);
     qemu_cmd.AddParameter("-device");
-    qemu_cmd.AddParameter("virtio-blk-pci-non-transitional,scsi=off,drive=drive-virtio-disk", i,
-                          ",id=virtio-disk", i, bootindex);
+    qemu_cmd.AddParameter(
+        "virtio-blk-pci-non-transitional,scsi=off,drive=drive-virtio-disk",
+        i,
+        ",id=virtio-disk",
+        i,
+        bootindex);
   }
 
   if (config.gpu_mode() == kGpuModeDrmVirgl) {
@@ -344,8 +362,11 @@ std::vector<Command> QemuManager::StartCommands(
     // As we will pass this to ramoops, define this region first so it is always
     // located at this address. This is currently x86 only.
     qemu_cmd.AddParameter("-object");
-    qemu_cmd.AddParameter("memory-backend-file,id=objpmem0,share,mem-path=",
-                          instance.pstore_path(), ",size=", pstore_size_bytes);
+    qemu_cmd.AddParameter(
+        "memory-backend-file,id=objpmem0,share,mem-path=",
+        instance.pstore_path(),
+        ",size=",
+        pstore_size_bytes);
 
     qemu_cmd.AddParameter("-device");
     qemu_cmd.AddParameter("nvdimm,memdev=objpmem0,id=ramoops");
@@ -355,20 +376,24 @@ std::vector<Command> QemuManager::StartCommands(
   // when the device has been added
   if (!is_arm) {
     qemu_cmd.AddParameter("-object");
-    qemu_cmd.AddParameter("memory-backend-file,id=objpmem1,share,mem-path=",
-                          instance.access_kregistry_path(), ",size=",
-                          access_kregistry_size_bytes);
+    qemu_cmd.AddParameter(
+        "memory-backend-file,id=objpmem1,share,mem-path=",
+        instance.access_kregistry_path(),
+        ",size=",
+        access_kregistry_size_bytes);
 
     qemu_cmd.AddParameter("-device");
-    qemu_cmd.AddParameter("virtio-pmem-pci,disable-legacy=on,memdev=objpmem1,id=pmem0");
+    qemu_cmd.AddParameter(
+        "virtio-pmem-pci,disable-legacy=on,memdev=objpmem1,id=pmem0");
   }
 
   qemu_cmd.AddParameter("-object");
   qemu_cmd.AddParameter("rng-random,id=objrng0,filename=/dev/urandom");
 
   qemu_cmd.AddParameter("-device");
-  qemu_cmd.AddParameter("virtio-rng-pci-non-transitional,rng=objrng0,id=rng0,",
-                        "max-bytes=1024,period=2000");
+  qemu_cmd.AddParameter(
+      "virtio-rng-pci-non-transitional,rng=objrng0,id=rng0,",
+      "max-bytes=1024,period=2000");
 
   qemu_cmd.AddParameter("-device");
   qemu_cmd.AddParameter("virtio-mouse-pci");
@@ -382,18 +407,26 @@ std::vector<Command> QemuManager::StartCommands(
   qemu_cmd.AddParameter("virtio-balloon-pci-non-transitional,id=balloon0");
 
   qemu_cmd.AddParameter("-netdev");
-  qemu_cmd.AddParameter("tap,id=hostnet0,ifname=", instance.wifi_tap_name(),
-                        ",script=no,downscript=no", vhost_net);
+  qemu_cmd.AddParameter(
+      "tap,id=hostnet0,ifname=",
+      instance.wifi_tap_name(),
+      ",script=no,downscript=no",
+      vhost_net);
 
   qemu_cmd.AddParameter("-device");
-  qemu_cmd.AddParameter("virtio-net-pci-non-transitional,netdev=hostnet0,id=net0");
+  qemu_cmd.AddParameter(
+      "virtio-net-pci-non-transitional,netdev=hostnet0,id=net0");
 
   qemu_cmd.AddParameter("-netdev");
-  qemu_cmd.AddParameter("tap,id=hostnet1,ifname=", instance.mobile_tap_name(),
-                        ",script=no,downscript=no", vhost_net);
+  qemu_cmd.AddParameter(
+      "tap,id=hostnet1,ifname=",
+      instance.mobile_tap_name(),
+      ",script=no,downscript=no",
+      vhost_net);
 
   qemu_cmd.AddParameter("-device");
-  qemu_cmd.AddParameter("virtio-net-pci-non-transitional,netdev=hostnet1,id=net1");
+  qemu_cmd.AddParameter(
+      "virtio-net-pci-non-transitional,netdev=hostnet1,id=net1");
 
   qemu_cmd.AddParameter("-device");
   qemu_cmd.AddParameter("virtio-gpu-pci,id=gpu0");
@@ -405,8 +438,9 @@ std::vector<Command> QemuManager::StartCommands(
   qemu_cmd.AddParameter("timestamp=on");
 
   qemu_cmd.AddParameter("-device");
-  qemu_cmd.AddParameter("vhost-vsock-pci-non-transitional,guest-cid=",
-                        instance.vsock_guest_cid());
+  qemu_cmd.AddParameter(
+      "vhost-vsock-pci-non-transitional,guest-cid=",
+      instance.vsock_guest_cid());
 
   qemu_cmd.AddParameter("-device");
   qemu_cmd.AddParameter("AC97");
@@ -415,11 +449,15 @@ std::vector<Command> QemuManager::StartCommands(
   // unconditional and moved up to the other network devices area
   if (config.ethernet()) {
     qemu_cmd.AddParameter("-netdev");
-    qemu_cmd.AddParameter("tap,id=hostnet2,ifname=", instance.ethernet_tap_name(),
-                          ",script=no,downscript=no", vhost_net);
+    qemu_cmd.AddParameter(
+        "tap,id=hostnet2,ifname=",
+        instance.ethernet_tap_name(),
+        ",script=no,downscript=no",
+        vhost_net);
 
     qemu_cmd.AddParameter("-device");
-    qemu_cmd.AddParameter("virtio-net-pci-non-transitional,netdev=hostnet2,id=net2");
+    qemu_cmd.AddParameter(
+        "virtio-net-pci-non-transitional,netdev=hostnet2,id=net2");
   }
 
   qemu_cmd.AddParameter("-device");
@@ -442,6 +480,5 @@ std::vector<Command> QemuManager::StartCommands(
   return ret;
 }
 
-} // namespace vm_manager
-} // namespace cuttlefish
-
+}  // namespace vm_manager
+}  // namespace cuttlefish

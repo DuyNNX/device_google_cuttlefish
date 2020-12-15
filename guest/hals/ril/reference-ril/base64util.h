@@ -21,9 +21,9 @@ extern "C" {
 #endif
 
 /** decode base64, returns the encoded output */
-int base64_decode(const char *base64, unsigned char *bindata);
+int base64_decode(const char* base64, unsigned char* bindata);
 /** encode base64, returns the number of bytes decoded */
-char *base64_encode(const unsigned char *bindata, char *base64, int binlength);
+char* base64_encode(const unsigned char* bindata, char* base64, int binlength);
 #ifdef __cplusplus
 }
 #endif

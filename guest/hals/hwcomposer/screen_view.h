@@ -16,8 +16,9 @@
 
 #pragma once
 
-#include <cstdint>
 #include <sys/time.h>
+
+#include <cstdint>
 
 namespace cuttlefish {
 

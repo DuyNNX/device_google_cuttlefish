@@ -18,8 +18,8 @@
 using keymaster::Serializable;
 
 CompositeSerializable::CompositeSerializable(
-    const std::vector<Serializable*>& members) : members_(members) {
-}
+    const std::vector<Serializable*>& members)
+    : members_(members) {}
 
 size_t CompositeSerializable::SerializedSize() const {
   size_t sum = 0;

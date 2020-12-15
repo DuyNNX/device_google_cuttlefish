@@ -16,38 +16,42 @@
 
 #pragma once
 
-#include <string>
-#include <unordered_map>
-
 #include <android-base/logging.h>
+#include <host/libs/websocket/websocket_handler.h>
 #include <libwebsockets.h>
 
-#include <host/libs/websocket/websocket_handler.h>
+#include <string>
+#include <unordered_map>
 
 namespace cuttlefish {
 class WebSocketServer {
  public:
   WebSocketServer(
-    const char* protocol_name,
-    const std::string &certs_dir,
-    const std::string &assets_dir,
-    int port);
+      const char* protocol_name,
+      const std::string& certs_dir,
+      const std::string& assets_dir,
+      int port);
   ~WebSocketServer() = default;
 
   void RegisterHandlerFactory(
-    const std::string &path,
-    std::unique_ptr<WebSocketHandlerFactory> handler_factory_p);
+      const std::string& path,
+      std::unique_ptr<WebSocketHandlerFactory> handler_factory_p);
   void Serve();
 
-
  private:
-  static std::unordered_map<struct lws*, std::shared_ptr<WebSocketHandler>> handlers_;
-  static std::unordered_map<std::string, std::unique_ptr<WebSocketHandlerFactory>>
-      handler_factories_;
+  static std::unordered_map<struct lws*, std::shared_ptr<WebSocketHandler>>
+      handlers_;
+  static std::
+      unordered_map<std::string, std::unique_ptr<WebSocketHandlerFactory>>
+          handler_factories_;
 
   static std::string GetPath(struct lws* wsi);
-  static int ServerCallback(struct lws* wsi, enum lws_callback_reasons reason,
-                            void* user, void* in, size_t len);
+  static int ServerCallback(
+      struct lws* wsi,
+      enum lws_callback_reasons reason,
+      void* user,
+      void* in,
+      size_t len);
   static std::shared_ptr<WebSocketHandler> InstantiateHandler(
       const std::string& uri_path, struct lws* wsi);
 

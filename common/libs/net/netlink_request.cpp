@@ -31,9 +31,7 @@ namespace {
 uint32_t kRequestSequenceNumber = 0;
 }  // namespace
 
-uint32_t NetlinkRequest::SeqNo() const {
-  return header_->nlmsg_seq;
-}
+uint32_t NetlinkRequest::SeqNo() const { return header_->nlmsg_seq; }
 
 void* NetlinkRequest::AppendRaw(const void* data, size_t length) {
   auto* output = static_cast<char*>(ReserveRaw(length));
@@ -95,7 +93,8 @@ void NetlinkRequest::AddAddrInfo(int32_t if_index, int prefix_len) {
   ad_info->ifa_index = if_index;
 }
 
-void NetlinkRequest::AddMacAddress(const std::array<unsigned char, 6>& address) {
+void NetlinkRequest::AddMacAddress(
+    const std::array<unsigned char, 6>& address) {
   AppendTag(IFLA_ADDRESS, address.data(), 6);
 }
 
@@ -122,8 +121,6 @@ void* NetlinkRequest::RequestData() const {
   return header_;
 }
 
-size_t NetlinkRequest::RequestLength() const {
-  return request_.size();
-}
+size_t NetlinkRequest::RequestLength() const { return request_.size(); }
 
 }  // namespace cuttlefish

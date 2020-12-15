@@ -39,10 +39,10 @@ void Surfaces::OnNextFrame(const FrameCallback& frame_callback) {
   // Wraps the given callback in a std::package_task that can be waited upon
   // for completion.
   Surfaces::FrameCallbackPackaged frame_callback_packaged(
-    [&frame_callback](std::uint32_t display_number,
-                      std::uint8_t* frame_pixels){
-    frame_callback(display_number, frame_pixels);
-  });
+      [&frame_callback](
+          std::uint32_t display_number, std::uint8_t* frame_pixels) {
+        frame_callback(display_number, frame_pixels);
+      });
 
   {
     std::unique_lock<std::mutex> lock(callback_mutex_);
@@ -53,8 +53,8 @@ void Surfaces::OnNextFrame(const FrameCallback& frame_callback) {
   frame_callback_packaged.get_future().get();
 }
 
-void Surfaces::HandleSurfaceFrame(std::uint32_t display_number,
-                                  std::uint8_t* frame_bytes) {
+void Surfaces::HandleSurfaceFrame(
+    std::uint32_t display_number, std::uint8_t* frame_bytes) {
   std::unique_lock<std::mutex> lock(callback_mutex_);
   if (callback_) {
     (*callback_.value())(display_number, frame_bytes);

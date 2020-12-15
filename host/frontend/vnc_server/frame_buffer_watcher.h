@@ -36,8 +36,8 @@ class FrameBufferWatcher {
   FrameBufferWatcher& operator=(const FrameBufferWatcher&) = delete;
   ~FrameBufferWatcher();
 
-  StripePtrVec StripesNewerThan(ScreenOrientation orientation,
-                                const SeqNumberVec& seq_num) const;
+  StripePtrVec StripesNewerThan(
+      ScreenOrientation orientation, const SeqNumberVec& seq_num) const;
   void IncClientCount();
   void DecClientCount();
 

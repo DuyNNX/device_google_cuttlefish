@@ -16,7 +16,6 @@
  * limitations under the License.
  */
 
-
 #include <condition_variable>
 #include <memory>
 #include <mutex>
@@ -76,8 +75,8 @@ class BlackBoard {
 
   void FrameBufferUpdateRequestReceived(const VncClientConnection* conn);
   // Setting orientation implies needing the entire screen
-  void SetOrientation(const VncClientConnection* conn,
-                      ScreenOrientation orientation);
+  void SetOrientation(
+      const VncClientConnection* conn, ScreenOrientation orientation);
   void SignalClientNeedsEntireScreen(const VncClientConnection* conn);
 
   void StopWaiting(const VncClientConnection* conn);

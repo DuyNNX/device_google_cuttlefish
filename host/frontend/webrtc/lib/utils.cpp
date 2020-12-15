@@ -16,18 +16,19 @@
 
 #include "host/frontend/webrtc/lib/utils.h"
 
-#include <map>
-
 #include <json/json.h>
+
+#include <map>
 
 namespace cuttlefish {
 namespace webrtc_streaming {
 
 ValidationResult ValidationResult::ValidateJsonObject(
-    const Json::Value &obj, const std::string &type,
-    const std::map<std::string, Json::ValueType> &fields) {
-  for (const auto &field_spec : fields) {
-    const auto &field_name = field_spec.first;
+    const Json::Value& obj,
+    const std::string& type,
+    const std::map<std::string, Json::ValueType>& fields) {
+  for (const auto& field_spec : fields) {
+    const auto& field_name = field_spec.first;
     auto field_type = field_spec.second;
     if (!(obj.isMember(field_name) &&
           obj[field_name].isConvertibleTo(field_type))) {

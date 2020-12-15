@@ -45,8 +45,10 @@ std::vector<DnsmasqDhcp4Lease> ParseDnsmasqLeases(SharedFD lease_file);
 std::ostream& operator<<(std::ostream&, const DnsmasqDhcp4Lease&);
 
 // Sends a DHCPRELEASE message over the socket;
-bool ReleaseDhcp4(SharedFD tap, const std::uint8_t mac_address[6],
-                  const std::uint8_t ip_address[4],
-                  const std::uint8_t dhcp_server_ip[4]);
+bool ReleaseDhcp4(
+    SharedFD tap,
+    const std::uint8_t mac_address[6],
+    const std::uint8_t ip_address[4],
+    const std::uint8_t dhcp_server_ip[4]);
 
-}
+}  // namespace cuttlefish

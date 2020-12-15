@@ -40,8 +40,8 @@ bool DoIoctl(int fd, int request, const uint32_t value) {
 
 }  // namespace
 
-VirtualDeviceBase::VirtualDeviceBase(const char* device_name,
-                                     uint16_t product_id)
+VirtualDeviceBase::VirtualDeviceBase(
+    const char* device_name, uint16_t product_id)
     : device_name_(device_name),
       bus_type_(BUS_USB),
       vendor_id_(0x6006),
@@ -110,9 +110,8 @@ bool VirtualDeviceBase::SetUp() {
   return true;
 }
 
-bool VirtualDeviceBase::EmitEvent(uint16_t type,
-                                  uint16_t code,
-                                  uint32_t value) {
+bool VirtualDeviceBase::EmitEvent(
+    uint16_t type, uint16_t code, uint32_t value) {
   struct input_event event {};
   event.type = type;
   event.code = code;

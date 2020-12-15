@@ -19,27 +19,26 @@
 #ifndef CUTTLEFISH_COMMON_COMMON_LIBS_FS_SHARED_FD_H_
 #define CUTTLEFISH_COMMON_COMMON_LIBS_FS_SHARED_FD_H_
 
+#include <errno.h>
+#include <fcntl.h>
+#include <string.h>
 #include <sys/epoll.h>
 #include <sys/eventfd.h>
 #include <sys/ioctl.h>
 #include <sys/mman.h>
 #include <sys/select.h>
 #include <sys/socket.h>
-#include <sys/types.h>
 #include <sys/stat.h>
 #include <sys/time.h>
 #include <sys/timerfd.h>
+#include <sys/types.h>
 #include <sys/uio.h>
 #include <sys/un.h>
+#include <termios.h>
+#include <unistd.h>
 
 #include <memory>
 #include <sstream>
-
-#include <errno.h>
-#include <fcntl.h>
-#include <string.h>
-#include <termios.h>
-#include <unistd.h>
 
 #include "vm_sockets.h"
 
@@ -114,8 +113,8 @@ class SharedFD {
   inline SharedFD();
   SharedFD(const std::shared_ptr<FileInstance>& in) : value_(in) {}
   // Reference the listener as a FileInstance to make this FD type agnostic.
-  static SharedFD Accept(const FileInstance& listener, struct sockaddr* addr,
-                         socklen_t* addrlen);
+  static SharedFD Accept(
+      const FileInstance& listener, struct sockaddr* addr, socklen_t* addrlen);
   static SharedFD Accept(const FileInstance& listener);
   static SharedFD Dup(int unmanaged_fd);
   // All SharedFDs have the O_CLOEXEC flag after creation. To remove use the
@@ -125,14 +124,14 @@ class SharedFD {
   static bool Pipe(SharedFD* fd0, SharedFD* fd1);
   static SharedFD Event(int initval = 0, int flags = 0);
   static SharedFD MemfdCreate(const std::string& name, unsigned int flags = 0);
-  static bool SocketPair(int domain, int type, int protocol, SharedFD* fd0,
-                         SharedFD* fd1);
+  static bool SocketPair(
+      int domain, int type, int protocol, SharedFD* fd0, SharedFD* fd1);
   static SharedFD Socket(int domain, int socket_type, int protocol);
-  static SharedFD SocketLocalClient(const std::string& name, bool is_abstract,
-                                    int in_type);
+  static SharedFD SocketLocalClient(
+      const std::string& name, bool is_abstract, int in_type);
   static SharedFD SocketLocalClient(int port, int type);
-  static SharedFD SocketLocalServer(const std::string& name, bool is_abstract,
-                                    int in_type, mode_t mode);
+  static SharedFD SocketLocalServer(
+      const std::string& name, bool is_abstract, int in_type, mode_t mode);
   static SharedFD SocketLocalServer(int port, int type);
   static SharedFD VsockServer(unsigned int port, int type);
   static SharedFD VsockServer(int type);
@@ -273,8 +272,8 @@ class FileInstance {
     std::string name = "/proc/self/fd/";
     name += std::to_string(fd_);
     errno = 0;
-    int rval = linkat(
-        -1, name.c_str(), AT_FDCWD, path.c_str(), AT_SYMLINK_FOLLOW);
+    int rval =
+        linkat(-1, name.c_str(), AT_FDCWD, path.c_str(), AT_SYMLINK_FOLLOW);
     errno_ = errno;
     return rval;
   }

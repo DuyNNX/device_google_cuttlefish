@@ -18,25 +18,33 @@
 #include <android-base/logging.h>
 namespace cuttlefish {
 
-StkService::StkService(int32_t service_id, ChannelMonitor* channel_monitor,
-                       ThreadLooper* thread_looper)
-    : ModemService(service_id, this->InitializeCommandHandlers(),
-                   channel_monitor, thread_looper) {}
+StkService::StkService(
+    int32_t service_id,
+    ChannelMonitor* channel_monitor,
+    ThreadLooper* thread_looper)
+    : ModemService(
+          service_id,
+          this->InitializeCommandHandlers(),
+          channel_monitor,
+          thread_looper) {}
 
 std::vector<CommandHandler> StkService::InitializeCommandHandlers() {
   std::vector<CommandHandler> command_handlers = {
-      CommandHandler("+CUSATD?",
-                     [this](const Client& client) {
-                       this->HandleReportStkServiceIsRunning(client);
-                     }),
-      CommandHandler("+CUSATE=",
-                     [this](const Client& client, std::string& cmd) {
-                       this->HandleSendEnvelope(client, cmd);
-                     }),
-      CommandHandler("+CUSATT=",
-                     [this](const Client& client, std::string& cmd) {
-                       this->HandleSendTerminalResponseToSim(client, cmd);
-                     }),
+      CommandHandler(
+          "+CUSATD?",
+          [this](const Client& client) {
+            this->HandleReportStkServiceIsRunning(client);
+          }),
+      CommandHandler(
+          "+CUSATE=",
+          [this](const Client& client, std::string& cmd) {
+            this->HandleSendEnvelope(client, cmd);
+          }),
+      CommandHandler(
+          "+CUSATT=",
+          [this](const Client& client, std::string& cmd) {
+            this->HandleSendTerminalResponseToSim(client, cmd);
+          }),
   };
   return (command_handlers);
 }
@@ -45,8 +53,8 @@ void StkService::SetupDependency(SimService* sim) { sim_service_ = sim; }
 
 /**
  * AT+CUSATD
- *   This command determines if, and optionally which profile should be downloaded
- * to the UICC automatically upon start-up.
+ *   This command determines if, and optionally which profile should be
+ * downloaded to the UICC automatically upon start-up.
  *
  * Command                             Possible response(s)
  * +CUSATD=[<download>[,<reporting>]]  +CME ERROR: <err>
@@ -68,10 +76,10 @@ void StkService::HandleReportStkServiceIsRunning(const Client& client) {
 
   if (!sim_service_) return;
 
-  XMLElement *root = sim_service_->GetIccProfile();
+  XMLElement* root = sim_service_->GetIccProfile();
   if (!root) return;
 
-  XMLElement *setup_menu = root->FirstChildElement("SETUPMENU");
+  XMLElement* setup_menu = root->FirstChildElement("SETUPMENU");
   auto text = setup_menu->FindAttribute("text");
 
   std::string unsol_command = "+CUSATP:";
@@ -93,13 +101,13 @@ void StkService::HandleReportStkServiceIsRunning(const Client& client) {
  * <busy>: integer type.
  *   0   UICC indicated normal ending of the command.
  *   1   UICC responded with USAT is busy, no retry by the MT.
- *   2   UICC responded with USAT is busy even after one or more retries by the MT.
- * <sw1>: integer type.
- * <sw2>: integer type.
+ *   2   UICC responded with USAT is busy even after one or more retries by the
+ * MT. <sw1>: integer type. <sw2>: integer type.
  *
  * see RIL_REQUEST_STK_SEND_ENVELOPE_COMMAND in RIL
  */
-void StkService::HandleSendEnvelope(const Client& client , std::string& command) {
+void StkService::HandleSendEnvelope(
+    const Client& client, std::string& command) {
   std::vector<std::string> response = {{"+CUSATE: 0"}, {"OK"}};
   client.SendCommandResponse(response);
 
@@ -110,10 +118,10 @@ void StkService::HandleSendEnvelope(const Client& client , std::string& command)
   auto data = cmd.GetNextStr();
   std::string menu_id(data.substr(data.size() - 2));  // get the last two char
 
-  XMLElement *root = sim_service_->GetIccProfile();
+  XMLElement* root = sim_service_->GetIccProfile();
   if (!root) return;
 
-  XMLElement *setup_menu = root->FirstChildElement("SETUPMENU");
+  XMLElement* setup_menu = root->FirstChildElement("SETUPMENU");
   if (!setup_menu) return;
 
   auto select_item = setup_menu->FirstChildElement("SELECTITEM");
@@ -157,7 +165,8 @@ void StkService::HandleSendEnvelope(const Client& client , std::string& command)
  *
  * see RIL_REQUEST_STK_SEND_TERMINAL_RESPONSE in RIL
  */
-void StkService::HandleSendTerminalResponseToSim(const Client& client, std::string& command) {
+void StkService::HandleSendTerminalResponseToSim(
+    const Client& client, std::string& command) {
   std::vector<std::string> response = {{"+CUSATT: 0"}, {"OK"}};
   client.SendCommandResponse(response);
 
@@ -167,13 +176,13 @@ void StkService::HandleSendTerminalResponseToSim(const Client& client, std::stri
 XMLElement* StkService::GetCurrentSelectItem() {
   if (!sim_service_) return nullptr;
 
-  XMLElement *root = sim_service_->GetIccProfile();
+  XMLElement* root = sim_service_->GetIccProfile();
   if (!root) {
     current_select_item_menu_ids_.clear();
     return nullptr;
   }
 
-  XMLElement *menu = root->FirstChildElement("SETUPMENU");
+  XMLElement* menu = root->FirstChildElement("SETUPMENU");
   if (!menu) {
     current_select_item_menu_ids_.clear();
     return nullptr;
@@ -221,7 +230,7 @@ void StkService::OnUnsolicitedCommandForTR(std::string& command) {
     return;
   }
 
-  XMLElement *select_item = GetCurrentSelectItem();
+  XMLElement* select_item = GetCurrentSelectItem();
   if (!select_item) {
     current_select_item_menu_ids_.clear();
     SendUnsolicitedCommand("+CUSATEND");

@@ -16,10 +16,10 @@
 
 #pragma once
 
+#include <json/json.h>
+
 #include <memory>
 #include <thread>
-
-#include <json/json.h>
 
 #include "common/libs/fs/shared_fd.h"
 
@@ -28,13 +28,13 @@ namespace webrtc_streaming {
 
 // Listen to kernel log events and report them to clients.
 struct KernelLogEventsHandler {
-  explicit KernelLogEventsHandler(SharedFD kernel_log_fd,
+  explicit KernelLogEventsHandler(
+      SharedFD kernel_log_fd,
       std::function<void(const Json::Value&)> send_to_client);
 
   ~KernelLogEventsHandler();
 
  private:
-
   std::function<void(const Json::Value&)> send_to_client_;
 
   void ReadLoop();

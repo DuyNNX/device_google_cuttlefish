@@ -14,21 +14,19 @@
  * limitations under the License.
  */
 
+#include <android-base/logging.h>
+#include <host/libs/websocket/websocket_handler.h>
 #include <host/libs/websocket/websocket_server.h>
+#include <libwebsockets.h>
 
 #include <string>
 #include <unordered_map>
 
-#include <android-base/logging.h>
-#include <libwebsockets.h>
-
-#include <host/libs/websocket/websocket_handler.h>
-
 namespace cuttlefish {
 WebSocketServer::WebSocketServer(
     const char* protocol_name,
-    const std::string &certs_dir,
-    const std::string &assets_dir,
+    const std::string& certs_dir,
+    const std::string& assets_dir,
     int server_port) {
   std::string cert_file = certs_dir + "/server.crt";
   std::string key_file = certs_dir + "/server.key";
@@ -63,11 +61,12 @@ WebSocketServer::WebSocketServer(
   };
 
   struct lws_context_creation_info info;
-  headers_ = {NULL, NULL,
-    "content-security-policy:",
-      "default-src 'self'; "
-      "style-src 'self' https://fonts.googleapis.com/; "
-      "font-src  https://fonts.gstatic.com/; "};
+  headers_ = {NULL,
+              NULL,
+              "content-security-policy:",
+              "default-src 'self'; "
+              "style-src 'self' https://fonts.googleapis.com/; "
+              "font-src  https://fonts.gstatic.com/; "};
 
   memset(&info, 0, sizeof info);
   info.port = server_port;
@@ -88,7 +87,7 @@ WebSocketServer::WebSocketServer(
 }
 
 void WebSocketServer::RegisterHandlerFactory(
-    const std::string &path,
+    const std::string& path,
     std::unique_ptr<WebSocketHandlerFactory> handler_factory_p) {
   handler_factories_[path] = std::move(handler_factory_p);
 }
@@ -101,7 +100,8 @@ void WebSocketServer::Serve() {
   lws_context_destroy(context_);
 }
 
-std::unordered_map<struct lws*, std::shared_ptr<WebSocketHandler>> WebSocketServer::handlers_ = {};
+std::unordered_map<struct lws*, std::shared_ptr<WebSocketHandler>>
+    WebSocketServer::handlers_ = {};
 std::unordered_map<std::string, std::unique_ptr<WebSocketHandlerFactory>>
     WebSocketServer::handler_factories_ = {};
 
@@ -116,8 +116,12 @@ std::string WebSocketServer::GetPath(struct lws* wsi) {
   return path;
 }
 
-int WebSocketServer::ServerCallback(struct lws* wsi, enum lws_callback_reasons reason,
-                                    void* user, void* in, size_t len) {
+int WebSocketServer::ServerCallback(
+    struct lws* wsi,
+    enum lws_callback_reasons reason,
+    void* user,
+    void* in,
+    size_t len) {
   switch (reason) {
     case LWS_CALLBACK_ESTABLISHED: {
       auto path = GetPath(wsi);
@@ -156,8 +160,10 @@ int WebSocketServer::ServerCallback(struct lws* wsi, enum lws_callback_reasons r
     case LWS_CALLBACK_RECEIVE: {
       auto handler = handlers_[wsi];
       if (handler) {
-        handler->OnReceive(reinterpret_cast<const uint8_t*>(in), len,
-                           lws_frame_is_binary(wsi));
+        handler->OnReceive(
+            reinterpret_cast<const uint8_t*>(in),
+            len,
+            lws_frame_is_binary(wsi));
       } else {
         LOG(WARNING) << "Unkwnown wsi sent data";
       }

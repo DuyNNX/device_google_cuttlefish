@@ -64,8 +64,8 @@ class VideoTrackSourceImplSinkWrapper : public VideoSink {
   VideoTrackSourceImplSinkWrapper(rtc::scoped_refptr<VideoTrackSourceImpl> obj)
       : track_source_impl_(obj) {}
 
-  void OnFrame(std::shared_ptr<VideoFrameBuffer> frame,
-               int64_t timestamp_us) override {
+  void OnFrame(
+      std::shared_ptr<VideoFrameBuffer> frame, int64_t timestamp_us) override {
     track_source_impl_->OnFrame(frame, timestamp_us);
   }
 

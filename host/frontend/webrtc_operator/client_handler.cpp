@@ -22,8 +22,10 @@
 
 namespace cuttlefish {
 
-ClientHandler::ClientHandler(struct lws* wsi, DeviceRegistry* registry,
-                             const ServerConfig& server_config)
+ClientHandler::ClientHandler(
+    struct lws* wsi,
+    DeviceRegistry* registry,
+    const ServerConfig& server_config)
     : SignalHandler(wsi, registry, server_config),
       device_handler_(),
       client_id_(0) {}
@@ -37,8 +39,8 @@ void ClientHandler::SendDeviceMessage(const Json::Value& device_message) {
   Reply(message);
 }
 
-void ClientHandler::handleMessage(const std::string& type,
-                                  const Json::Value& message) {
+void ClientHandler::handleMessage(
+    const std::string& type, const Json::Value& message) {
   if (type == webrtc_signaling::kConnectType) {
     handleConnectionRequest(message);
   } else if (type == webrtc_signaling::kForwardType) {
@@ -69,8 +71,8 @@ void ClientHandler::handleConnectionRequest(const Json::Value& message) {
 
   auto device_handler = registry_->GetDevice(device_id);
   if (!device_handler) {
-    LogAndReplyError("Connection failed: Device not found: '" + device_id +
-                     "'");
+    LogAndReplyError(
+        "Connection failed: Device not found: '" + device_id + "'");
     Close();
     return;
   }
@@ -103,14 +105,13 @@ void ClientHandler::handleForward(const Json::Value& message) {
     Close();
     return;
   }
-  device_handler->SendClientMessage(client_id_,
-                                    message[webrtc_signaling::kPayloadField]);
+  device_handler->SendClientMessage(
+      client_id_, message[webrtc_signaling::kPayloadField]);
 }
 
-ClientHandlerFactory::ClientHandlerFactory(DeviceRegistry* registry,
-                                           const ServerConfig& server_config)
-  : registry_(registry),
-    server_config_(server_config) {}
+ClientHandlerFactory::ClientHandlerFactory(
+    DeviceRegistry* registry, const ServerConfig& server_config)
+    : registry_(registry), server_config_(server_config) {}
 
 std::shared_ptr<WebSocketHandler> ClientHandlerFactory::Build(struct lws* wsi) {
   return std::shared_ptr<WebSocketHandler>(

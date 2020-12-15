@@ -15,10 +15,10 @@
 
 #include "host/commands/secure_env/fragile_tpm_storage.h"
 
-#include <fstream>
-
 #include <android-base/logging.h>
 #include <tss2/tss2_rc.h>
+
+#include <fstream>
 
 #include "host/commands/secure_env/json_serializable.h"
 #include "host/commands/secure_env/tpm_random_source.h"
@@ -31,8 +31,8 @@ FragileTpmStorage::FragileTpmStorage(
     TpmResourceManager& resource_manager, const std::string& index_file)
     : resource_manager_(resource_manager), index_file_(index_file) {
   index_ = ReadProtectedJsonFromFile(resource_manager_, index_file);
-  if (!index_.isMember(kEntries)
-      || index_[kEntries].type() != Json::arrayValue) {
+  if (!index_.isMember(kEntries) ||
+      index_[kEntries].type() != Json::arrayValue) {
     if (index_.empty()) {
       LOG(DEBUG) << "Initializing secure index file";
     } else {
@@ -69,27 +69,26 @@ bool FragileTpmStorage::Allocate(const Json::Value& key, uint16_t size) {
   for (int i = 0; i < MAX_HANDLE_ATTEMPTS; i++) {
     handle = GenerateRandomHandle();
     TPM2B_NV_PUBLIC public_info = {
-      .size = 0,
-      .nvPublic = {
-        .nvIndex = handle,
-        .nameAlg = TPM2_ALG_SHA1,
-        .attributes = TPMA_NV_AUTHWRITE | TPMA_NV_AUTHREAD,
-        .authPolicy = { .size = 0, .buffer = {} },
-        .dataSize = size,
-      }
-    };
-    TPM2B_AUTH auth = { .size = 0, .buffer = {} };
+        .size = 0,
+        .nvPublic = {
+            .nvIndex = handle,
+            .nameAlg = TPM2_ALG_SHA1,
+            .attributes = TPMA_NV_AUTHWRITE | TPMA_NV_AUTHREAD,
+            .authPolicy = {.size = 0, .buffer = {}},
+            .dataSize = size,
+        }};
+    TPM2B_AUTH auth = {.size = 0, .buffer = {}};
     Esys_TR_SetAuth(resource_manager_.Esys(), ESYS_TR_RH_OWNER, &auth);
     ESYS_TR nv_handle;
     auto rc = Esys_NV_DefineSpace(
-      /* esysContext */ resource_manager_.Esys(),
-      /* authHandle */ ESYS_TR_RH_OWNER,
-      /* shandle1 */ ESYS_TR_PASSWORD,
-      /* shandle2 */ ESYS_TR_NONE,
-      /* shandle3 */ ESYS_TR_NONE,
-      /* auth */ &auth,
-      /* publicInfo */ &public_info,
-      /* nvHandle */ &nv_handle);
+        /* esysContext */ resource_manager_.Esys(),
+        /* authHandle */ ESYS_TR_RH_OWNER,
+        /* shandle1 */ ESYS_TR_PASSWORD,
+        /* shandle2 */ ESYS_TR_NONE,
+        /* shandle3 */ ESYS_TR_NONE,
+        /* auth */ &auth,
+        /* publicInfo */ &public_info,
+        /* nvHandle */ &nv_handle);
     if (rc == TPM2_RC_NV_DEFINED) {
       LOG(VERBOSE) << "Esys_NV_DefineSpace failed with TPM2_RC_NV_DEFINED";
       continue;
@@ -159,7 +158,7 @@ std::unique_ptr<TPM2B_MAX_NV_BUFFER> FragileTpmStorage::Read(
                << Tss2_RC_Decode(rc);
     return {};
   }
-  TPM2B_AUTH auth = { .size = 0, .buffer = {} };
+  TPM2B_AUTH auth = {.size = 0, .buffer = {}};
   Esys_TR_SetAuth(resource_manager_.Esys(), *nv_handle, &auth);
 
   TPM2B_NV_PUBLIC* public_area;
@@ -176,8 +175,8 @@ std::unique_ptr<TPM2B_MAX_NV_BUFFER> FragileTpmStorage::Read(
                << Tss2_RC_Decode(rc);
     return {};
   }
-  std::unique_ptr<TPM2B_NV_PUBLIC, decltype(Esys_Free)*>
-      public_deleter(public_area, Esys_Free);
+  std::unique_ptr<TPM2B_NV_PUBLIC, decltype(Esys_Free)*> public_deleter(
+      public_area, Esys_Free);
   TPM2B_MAX_NV_BUFFER* buffer = nullptr;
   rc = Esys_NV_Read(
       /* esysContext */ resource_manager_.Esys(),
@@ -190,8 +189,8 @@ std::unique_ptr<TPM2B_MAX_NV_BUFFER> FragileTpmStorage::Read(
       /* offset */ 0,
       /* data */ &buffer);
   if (rc != TSS2_RC_SUCCESS || buffer == nullptr) {
-    LOG(ERROR) << "Esys_NV_Read failed with return code " << rc
-               << " (" << Tss2_RC_Decode(rc) << ")";
+    LOG(ERROR) << "Esys_NV_Read failed with return code " << rc << " ("
+               << Tss2_RC_Decode(rc) << ")";
     return {};
   }
   auto ret = std::make_unique<TPM2B_MAX_NV_BUFFER>(*buffer);
@@ -218,7 +217,7 @@ bool FragileTpmStorage::Write(
                << Tss2_RC_Decode(rc);
     return false;
   }
-  TPM2B_AUTH auth = { .size = 0, .buffer = {} };
+  TPM2B_AUTH auth = {.size = 0, .buffer = {}};
   Esys_TR_SetAuth(resource_manager_.Esys(), nv_handle, &auth);
 
   rc = Esys_NV_Write(
@@ -232,8 +231,8 @@ bool FragileTpmStorage::Write(
       /* offset */ 0);
   Esys_TR_Close(resource_manager_.Esys(), &nv_handle);
   if (rc != TSS2_RC_SUCCESS) {
-    LOG(ERROR) << "Esys_NV_Write failed with return code " << rc
-               << " (" << Tss2_RC_Decode(rc) << ")";
+    LOG(ERROR) << "Esys_NV_Write failed with return code " << rc << " ("
+               << Tss2_RC_Decode(rc) << ")";
     return false;
   }
   return true;

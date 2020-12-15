@@ -30,8 +30,9 @@ namespace cuttlefish {
 bool ResolveInstanceFiles();
 std::unique_ptr<BootImageUnpacker> CreateBootImageUnpacker();
 bool ShouldCreateAllCompositeDisks(const CuttlefishConfig& config);
-void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
-                            const CuttlefishConfig* config,
-                            BootImageUnpacker* boot_img_unpacker);
+void CreateDynamicDiskFiles(
+    const FetcherConfig& fetcher_config,
+    const CuttlefishConfig* config,
+    BootImageUnpacker* boot_img_unpacker);
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

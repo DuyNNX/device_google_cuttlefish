@@ -26,7 +26,7 @@
  * system/keymaster/include/keymaster/keymaster_enforcement.h
  */
 class TpmKeymasterEnforcement : public keymaster::KeymasterEnforcement {
-public:
+ public:
   TpmKeymasterEnforcement(
       TpmResourceManager& resource_manager, TpmGatekeeper& gatekeeper);
   ~TpmKeymasterEnforcement();
@@ -41,7 +41,7 @@ public:
   bool ValidateTokenSignature(const hw_auth_token_t& token) const override;
 
   keymaster_error_t GetHmacSharingParameters(
-        keymaster::HmacSharingParameters* params) override;
+      keymaster::HmacSharingParameters* params) override;
   keymaster_error_t ComputeSharedHmac(
       const keymaster::HmacSharingParametersArray& params_array,
       keymaster::KeymasterBlob* sharingCheck) override;
@@ -53,7 +53,7 @@ public:
       const keymaster_key_blob_t& key_blob,
       keymaster::km_id_t* keyid) const override;
 
-private:
+ private:
   TpmResourceManager& resource_manager_;
   TpmGatekeeper& gatekeeper_;
   bool have_saved_params_ = false;

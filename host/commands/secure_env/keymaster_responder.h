@@ -20,12 +20,14 @@
 #include "common/libs/security/keymaster_channel.h"
 
 class KeymasterResponder {
-private:
+ private:
   cuttlefish::KeymasterChannel& channel_;
   keymaster::AndroidKeymaster& keymaster_;
-public:
-  KeymasterResponder(cuttlefish::KeymasterChannel& channel,
-                     keymaster::AndroidKeymaster& keymaster);
+
+ public:
+  KeymasterResponder(
+      cuttlefish::KeymasterChannel& channel,
+      keymaster::AndroidKeymaster& keymaster);
 
   bool ProcessMessage();
 };

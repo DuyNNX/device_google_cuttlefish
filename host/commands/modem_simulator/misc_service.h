@@ -19,14 +19,17 @@
 
 namespace cuttlefish {
 
-class MiscService : public ModemService, public std::enable_shared_from_this<MiscService>  {
+class MiscService : public ModemService,
+                    public std::enable_shared_from_this<MiscService> {
  public:
-  MiscService(int32_t service_id, ChannelMonitor* channel_monitor,
-              ThreadLooper* thread_looper);
+  MiscService(
+      int32_t service_id,
+      ChannelMonitor* channel_monitor,
+      ThreadLooper* thread_looper);
   ~MiscService() = default;
 
-  MiscService(const MiscService &) = delete;
-  MiscService &operator=(const MiscService &) = delete;
+  MiscService(const MiscService&) = delete;
+  MiscService& operator=(const MiscService&) = delete;
 
   void HandleGetIMEI(const Client& client, std::string& command);
 

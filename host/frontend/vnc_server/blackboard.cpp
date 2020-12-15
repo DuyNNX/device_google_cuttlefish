@@ -16,17 +16,18 @@
 
 #include "host/frontend/vnc_server/blackboard.h"
 
+#include <android-base/logging.h>
+#include <gflags/gflags.h>
+
 #include <algorithm>
 #include <utility>
 
-#include <gflags/gflags.h>
-#include <android-base/logging.h>
 #include "host/frontend/vnc_server/frame_buffer_watcher.h"
 
-DEFINE_bool(debug_blackboard, false,
-            "Turn on detailed logging for the blackboard");
+DEFINE_bool(
+    debug_blackboard, false, "Turn on detailed logging for the blackboard");
 
-#define DLOG(LEVEL)                                 \
+#define DLOG(LEVEL) \
   if (FLAGS_debug_blackboard) LOG(LEVEL)
 
 using cuttlefish::vnc::BlackBoard;
@@ -67,7 +68,8 @@ bool BlackBoard::NoNewStripesFor(const SeqNumberVec& seq_nums) const {
   CHECK(seq_nums.size() == most_recent_stripe_seq_nums_.size());
   for (auto state_seq_num = seq_nums.begin(),
             held_seq_num = most_recent_stripe_seq_nums_.begin();
-       state_seq_num != seq_nums.end(); ++state_seq_num, ++held_seq_num) {
+       state_seq_num != seq_nums.end();
+       ++state_seq_num, ++held_seq_num) {
     if (*state_seq_num < *held_seq_num) {
       return false;
     }
@@ -101,8 +103,8 @@ void BlackBoard::WaitForAtLeastOneClientConnection() {
   }
 }
 
-void BlackBoard::SetOrientation(const VncClientConnection* conn,
-                                ScreenOrientation orientation) {
+void BlackBoard::SetOrientation(
+    const VncClientConnection* conn, ScreenOrientation orientation) {
   std::lock_guard<std::mutex> guard(m_);
   auto& state = GetStateForClient(conn);
   state.orientation = orientation;

@@ -15,12 +15,12 @@
  */
 #pragma once
 
+#include <common/libs/utils/subprocess.h>
+
 #include <memory>
 #include <mutex>
 #include <thread>
 #include <vector>
-
-#include <common/libs/utils/subprocess.h>
 
 namespace cuttlefish {
 
@@ -45,8 +45,10 @@ class ProcessMonitor {
   // longer be monitored.
   void StartSubprocess(Command cmd, OnSocketReadyCb on_control_socket_ready_cb);
   // Monitors an already started subprocess
-  void MonitorExistingSubprocess(Command cmd, Subprocess sub_process,
-                                 OnSocketReadyCb on_control_socket_ready_cb);
+  void MonitorExistingSubprocess(
+      Command cmd,
+      Subprocess sub_process,
+      OnSocketReadyCb on_control_socket_ready_cb);
   // Stops all monitored subprocesses.
   bool StopMonitoredProcesses();
   static bool RestartOnExitCb(MonitorEntry* entry);

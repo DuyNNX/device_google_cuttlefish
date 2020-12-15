@@ -14,20 +14,19 @@
  * limitations under the License.
  */
 
-#include <sys/types.h>
-#include <sys/wait.h>
+#include "host/commands/run_cvd/process_monitor.h"
 
+#include <android-base/logging.h>
 #include <assert.h>
 #include <errno.h>
 #include <signal.h>
 #include <stdio.h>
+#include <sys/types.h>
+#include <sys/wait.h>
 
 #include <map>
 
-#include <android-base/logging.h>
-
 #include "common/libs/fs/shared_select.h"
-#include "host/commands/run_cvd/process_monitor.h"
 
 namespace cuttlefish {
 
@@ -58,8 +57,12 @@ void ConsumeNotifications(SharedFD fd) {
 }  // namespace
 
 ProcessMonitor::ProcessMonitor() {
-  if (!SharedFD::SocketPair(AF_LOCAL, SOCK_STREAM, 0, &thread_comm_main_,
-                            &thread_comm_monitor_)) {
+  if (!SharedFD::SocketPair(
+          AF_LOCAL,
+          SOCK_STREAM,
+          0,
+          &thread_comm_main_,
+          &thread_comm_monitor_)) {
     LOG(ERROR) << "Unable to create restarter communication socket pair: "
                << strerror(errno);
     return;
@@ -79,8 +82,8 @@ void ProcessMonitor::StartSubprocess(Command cmd, OnSocketReadyCb callback) {
   MonitorExistingSubprocess(std::move(cmd), std::move(proc), callback);
 }
 
-void ProcessMonitor::MonitorExistingSubprocess(Command cmd, Subprocess proc,
-                                               OnSocketReadyCb callback) {
+void ProcessMonitor::MonitorExistingSubprocess(
+    Command cmd, Subprocess proc, OnSocketReadyCb callback) {
   {
     std::lock_guard<std::mutex> lock(processes_mutex_);
     monitored_processes_.push_back(MonitorEntry());
@@ -104,7 +107,8 @@ bool ProcessMonitor::StopMonitoredProcesses() {
   // Processes were started in the order they appear in the vector, stop them in
   // reverse order for symmetry.
   for (auto entry_it = monitored_processes_.rbegin();
-       entry_it != monitored_processes_.rend(); ++entry_it) {
+       entry_it != monitored_processes_.rend();
+       ++entry_it) {
     auto& entry = *entry_it;
     result = result && entry.proc->Stop();
   }

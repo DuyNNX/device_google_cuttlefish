@@ -24,7 +24,8 @@ namespace webrtc_streaming {
 namespace {
 
 std::pair<uint16_t, uint16_t> IntersectPortRanges(
-    std::pair<uint16_t, uint16_t> own_range, uint16_t min_port,
+    std::pair<uint16_t, uint16_t> own_range,
+    uint16_t min_port,
     uint16_t max_port) {
   if (own_range.first == own_range.second && own_range.first == 0) {
     // No range configured
@@ -49,14 +50,16 @@ std::pair<uint16_t, uint16_t> IntersectPortRanges(
 }  // namespace
 
 PortRangeSocketFactory::PortRangeSocketFactory(
-    rtc::Thread* thread, std::pair<uint16_t, uint16_t> udp_port_range,
+    rtc::Thread* thread,
+    std::pair<uint16_t, uint16_t> udp_port_range,
     std::pair<uint16_t, uint16_t> tcp_port_range)
     : rtc::BasicPacketSocketFactory(thread),
       udp_port_range_(udp_port_range),
       tcp_port_range_(tcp_port_range) {}
 
 rtc::AsyncPacketSocket* PortRangeSocketFactory::CreateUdpSocket(
-    const rtc::SocketAddress& local_address, uint16_t min_port,
+    const rtc::SocketAddress& local_address,
+    uint16_t min_port,
     uint16_t max_port) {
   auto port_range = IntersectPortRanges(udp_port_range_, min_port, max_port);
   if (port_range.second < port_range.first) {
@@ -68,8 +71,10 @@ rtc::AsyncPacketSocket* PortRangeSocketFactory::CreateUdpSocket(
 }
 
 rtc::AsyncPacketSocket* PortRangeSocketFactory::CreateServerTcpSocket(
-    const rtc::SocketAddress& local_address, uint16_t min_port,
-    uint16_t max_port, int opts) {
+    const rtc::SocketAddress& local_address,
+    uint16_t min_port,
+    uint16_t max_port,
+    int opts) {
   auto port_range = IntersectPortRanges(tcp_port_range_, min_port, max_port);
   if (port_range.second < port_range.first) {
     // Own range doesn't intersect with requested range

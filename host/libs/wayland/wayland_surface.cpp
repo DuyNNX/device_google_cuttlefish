@@ -24,7 +24,7 @@
 namespace wayland {
 
 Surface::Surface(std::uint32_t display_number, Surfaces& surfaces)
-  : display_number_(display_number), surfaces_(surfaces) {}
+    : display_number_(display_number), surfaces_(surfaces) {}
 
 void Surface::SetRegion(const Region& region) {
   std::unique_lock<std::mutex> lock(state_mutex_);

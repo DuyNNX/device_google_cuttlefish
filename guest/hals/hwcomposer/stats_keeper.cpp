@@ -17,6 +17,7 @@
 #include "guest/hals/hwcomposer/stats_keeper.h"
 
 #include <inttypes.h>
+#include <log/log.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -25,8 +26,6 @@
 #include <mutex>
 #include <utility>
 #include <vector>
-
-#include <log/log.h>
 
 #include "guest/hals/hwcomposer/geometry_utils.h"
 
@@ -64,16 +63,18 @@ void TimeDifferenceToTimeSpec(const TimeDifference& td, timespec* ts) {
 
 void StatsKeeper::GetLastCompositionStats(CompositionStats* stats_p) {
   if (stats_p) {
-    TimeDifferenceToTimeSpec(last_composition_stats_.prepare_start.SinceEpoch(),
-                             &stats_p->prepare_start);
-    TimeDifferenceToTimeSpec(last_composition_stats_.prepare_end.SinceEpoch(),
-                             &stats_p->prepare_end);
-    TimeDifferenceToTimeSpec(last_composition_stats_.set_start.SinceEpoch(),
-                             &stats_p->set_start);
-    TimeDifferenceToTimeSpec(last_composition_stats_.set_end.SinceEpoch(),
-                             &stats_p->set_end);
-    TimeDifferenceToTimeSpec(last_composition_stats_.last_vsync.SinceEpoch(),
-                             &stats_p->last_vsync);
+    TimeDifferenceToTimeSpec(
+        last_composition_stats_.prepare_start.SinceEpoch(),
+        &stats_p->prepare_start);
+    TimeDifferenceToTimeSpec(
+        last_composition_stats_.prepare_end.SinceEpoch(),
+        &stats_p->prepare_end);
+    TimeDifferenceToTimeSpec(
+        last_composition_stats_.set_start.SinceEpoch(), &stats_p->set_start);
+    TimeDifferenceToTimeSpec(
+        last_composition_stats_.set_end.SinceEpoch(), &stats_p->set_end);
+    TimeDifferenceToTimeSpec(
+        last_composition_stats_.last_vsync.SinceEpoch(), &stats_p->last_vsync);
 
     stats_p->num_prepare_calls = last_composition_stats_.num_prepare_calls;
     stats_p->num_layers = last_composition_stats_.num_layers;
@@ -81,8 +82,8 @@ void StatsKeeper::GetLastCompositionStats(CompositionStats* stats_p) {
   }
 }
 
-StatsKeeper::StatsKeeper(TimeDifference timespan, int64_t vsync_base,
-                         int32_t vsync_period)
+StatsKeeper::StatsKeeper(
+    TimeDifference timespan, int64_t vsync_base, int32_t vsync_period)
     : period_length_(timespan, 1),
       vsync_base_(vsync_base),
       vsync_period_(vsync_period),
@@ -129,7 +130,7 @@ void StatsKeeper::RecordSetEnd() {
   num_set_calls_++;
   while (!raw_composition_data_.empty() &&
          period_length_ < last_composition_stats_.set_end -
-                              raw_composition_data_.front().time_point()) {
+                 raw_composition_data_.front().time_point()) {
     const CompositionData& front = raw_composition_data_.front();
 
     num_prepare_calls_ -= front.num_prepare_calls();
@@ -153,16 +154,18 @@ void StatsKeeper::RecordSetEnd() {
 
     raw_composition_data_.pop_front();
   }
-  Nanoseconds last_prepare_call_time_(last_composition_stats_.prepare_end -
-                                      last_composition_stats_.prepare_start);
-  Nanoseconds last_set_call_total_time_(last_composition_stats_.set_end -
-                                        last_composition_stats_.set_start);
-  raw_composition_data_.push_back(
-      CompositionData(last_composition_stats_.set_end,
-                      last_composition_stats_.num_prepare_calls,
-                      last_composition_stats_.num_layers,
-                      last_composition_stats_.num_hwc_layers,
-                      last_prepare_call_time_, last_set_call_total_time_));
+  Nanoseconds last_prepare_call_time_(
+      last_composition_stats_.prepare_end -
+      last_composition_stats_.prepare_start);
+  Nanoseconds last_set_call_total_time_(
+      last_composition_stats_.set_end - last_composition_stats_.set_start);
+  raw_composition_data_.push_back(CompositionData(
+      last_composition_stats_.set_end,
+      last_composition_stats_.num_prepare_calls,
+      last_composition_stats_.num_layers,
+      last_composition_stats_.num_hwc_layers,
+      last_prepare_call_time_,
+      last_set_call_total_time_));
 
   // There may be several calls to prepare before a call to set, but the only
   // valid call is the last one, so we need to compute these here:
@@ -191,27 +194,31 @@ void StatsKeeper::SynchronizedDump(char* buffer, int buffer_size) const {
   std::lock_guard lock(mutex_);
   int chars_written = 0;
 // Make sure there is enough space to write the next line
-#define bprintf(...)                                                           \
-  (chars_written += (chars_written < buffer_size)                              \
-                        ? (snprintf(&buffer[chars_written],                    \
-                                    buffer_size - chars_written, __VA_ARGS__)) \
-                        : 0)
+#define bprintf(...)                              \
+  (chars_written += (chars_written < buffer_size) \
+       ? (snprintf(                               \
+             &buffer[chars_written],              \
+             buffer_size - chars_written,         \
+             __VA_ARGS__))                        \
+       : 0)
 
-  bprintf("HWComposer stats from the %" PRId64
-          " seconds just before the last call to "
-          "set() (which happended %" PRId64 " seconds ago):\n",
-          Seconds(period_length_).count(),
-          Seconds(MonotonicTimePoint::Now() - last_composition_stats_.set_end)
-              .count());
+  bprintf(
+      "HWComposer stats from the %" PRId64
+      " seconds just before the last call to "
+      "set() (which happended %" PRId64 " seconds ago):\n",
+      Seconds(period_length_).count(),
+      Seconds(MonotonicTimePoint::Now() - last_composition_stats_.set_end)
+          .count());
   bprintf("  Layer count: %d\n", num_layers_);
 
   if (num_layers_ == 0 || num_prepare_calls_ == 0 || num_set_calls_ == 0) {
     return;
   }
 
-  bprintf("  Layers composited by hwcomposer: %d (%d%%)\n",
-          num_hwcomposited_layers_,
-          100 * num_hwcomposited_layers_ / num_layers_);
+  bprintf(
+      "  Layers composited by hwcomposer: %d (%d%%)\n",
+      num_hwcomposited_layers_,
+      100 * num_hwcomposited_layers_ / num_layers_);
   bprintf("  Number of calls to prepare(): %d\n", num_prepare_calls_);
   bprintf("  Number of calls to set(): %d\n", num_set_calls_);
   if (num_set_calls_ > 0) {
@@ -220,21 +227,22 @@ void StatsKeeper::SynchronizedDump(char* buffer, int buffer_size) const {
         "%d\n",
         MultisetMax(prepare_calls_per_set_calls_));
   }
-  bprintf("  Time spent on prepare() (in microseconds):\n    max: %" PRId64
-          "\n    "
-          "average: %" PRId64 "\n    min: %" PRId64 "\n    total: %" PRId64
-          "\n",
-          Microseconds(MultisetMax(prepare_call_times_)).count(),
-          Microseconds(prepare_call_total_time_).count() / num_prepare_calls_,
-          Microseconds(MultisetMin(prepare_call_times_)).count(),
-          Microseconds(prepare_call_total_time_).count());
-  bprintf("  Time spent on set() (in microseconds):\n    max: %" PRId64
-          "\n    average: "
-          "%" PRId64 "\n    min: %" PRId64 "\n    total: %" PRId64 "\n",
-          Microseconds(MultisetMax(set_call_times_)).count(),
-          Microseconds(set_call_total_time_).count() / num_set_calls_,
-          Microseconds(MultisetMin(set_call_times_)).count(),
-          Microseconds(set_call_total_time_).count());
+  bprintf(
+      "  Time spent on prepare() (in microseconds):\n    max: %" PRId64
+      "\n    "
+      "average: %" PRId64 "\n    min: %" PRId64 "\n    total: %" PRId64 "\n",
+      Microseconds(MultisetMax(prepare_call_times_)).count(),
+      Microseconds(prepare_call_total_time_).count() / num_prepare_calls_,
+      Microseconds(MultisetMin(prepare_call_times_)).count(),
+      Microseconds(prepare_call_total_time_).count());
+  bprintf(
+      "  Time spent on set() (in microseconds):\n    max: %" PRId64
+      "\n    average: "
+      "%" PRId64 "\n    min: %" PRId64 "\n    total: %" PRId64 "\n",
+      Microseconds(MultisetMax(set_call_times_)).count(),
+      Microseconds(set_call_total_time_).count() / num_set_calls_,
+      Microseconds(MultisetMin(set_call_times_)).count(),
+      Microseconds(set_call_total_time_).count());
   if (num_hwcomposited_layers_ > 0) {
     bprintf(
         "  Per layer compostition time:\n    max: %" PRId64
@@ -252,7 +260,8 @@ void StatsKeeper::SynchronizedDump(char* buffer, int buffer_size) const {
   if (total_layers_area != 0) {
     bprintf(
         "  Total invisible area: %" PRId64 " square pixels, %" PRId64 "%%\n",
-        total_invisible_area, 100 * total_invisible_area / total_layers_area);
+        total_invisible_area,
+        100 * total_invisible_area / total_layers_area);
   }
 #undef bprintf
 }

@@ -16,21 +16,20 @@
 
 #include "host/libs/vm_manager/crosvm_manager.h"
 
+#include <android-base/logging.h>
+#include <android-base/strings.h>
 #include <sys/stat.h>
 #include <sys/types.h>
+#include <vulkan/vulkan.h>
 
 #include <cassert>
 #include <string>
 #include <vector>
 
-#include <android-base/strings.h>
-#include <android-base/logging.h>
-#include <vulkan/vulkan.h>
-
 #include "common/libs/utils/environment.h"
+#include "common/libs/utils/files.h"
 #include "common/libs/utils/network.h"
 #include "common/libs/utils/subprocess.h"
-#include "common/libs/utils/files.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/known_paths.h"
 #include "host/libs/vm_manager/qemu_manager.h"
@@ -41,12 +40,11 @@ namespace vm_manager {
 namespace {
 
 std::string GetControlSocketPath(const CuttlefishConfig& config) {
-  return config.ForDefaultInstance()
-      .PerInstanceInternalPath("crosvm_control.sock");
+  return config.ForDefaultInstance().PerInstanceInternalPath(
+      "crosvm_control.sock");
 }
 
-SharedFD AddTapFdParameter(Command* crosvm_cmd,
-                                const std::string& tap_name) {
+SharedFD AddTapFdParameter(Command* crosvm_cmd, const std::string& tap_name) {
   auto tap_fd = OpenTapInterface(tap_name);
   if (tap_fd->IsOpen()) {
     crosvm_cmd->AddParameter("--tap-fd=", tap_fd);
@@ -66,8 +64,10 @@ bool ReleaseDhcpLeases(const std::string& lease_path, SharedFD tap_fd) {
   bool success = true;
   auto dhcp_leases = ParseDnsmasqLeases(lease_file_fd);
   for (auto& lease : dhcp_leases) {
-    std::uint8_t dhcp_server_ip[] = {192, 168, 96, (std::uint8_t) (ForCurrentInstance(1) * 4 - 3)};
-    if (!ReleaseDhcp4(tap_fd, lease.mac_address, lease.ip_address, dhcp_server_ip)) {
+    std::uint8_t dhcp_server_ip[] = {
+        192, 168, 96, (std::uint8_t)(ForCurrentInstance(1) * 4 - 3)};
+    if (!ReleaseDhcp4(
+            tap_fd, lease.mac_address, lease.ip_address, dhcp_server_ip)) {
       LOG(ERROR) << "Failed to release " << lease;
       success = false;
     } else {
@@ -92,9 +92,7 @@ bool Stop() {
 
 /* static */ std::string CrosvmManager::name() { return "crosvm"; }
 
-bool CrosvmManager::IsSupported() {
-  return HostSupportsQemuCli();
-}
+bool CrosvmManager::IsSupported() { return HostSupportsQemuCli(); }
 
 std::vector<std::string> CrosvmManager::ConfigureGpuMode(
     const std::string& gpu_mode) {
@@ -114,10 +112,10 @@ std::vector<std::string> CrosvmManager::ConfigureGpuMode(
 
   if (gpu_mode == kGpuModeDrmVirgl) {
     return {
-      "androidboot.cpuvulkan.version=0",
-      "androidboot.hardware.gralloc=minigbm",
-      "androidboot.hardware.hwcomposer=drm_minigbm",
-      "androidboot.hardware.egl=mesa",
+        "androidboot.cpuvulkan.version=0",
+        "androidboot.hardware.gralloc=minigbm",
+        "androidboot.hardware.hwcomposer=drm_minigbm",
+        "androidboot.hardware.egl=mesa",
     };
   }
   if (gpu_mode == kGpuModeGfxStream) {
@@ -137,9 +135,9 @@ std::vector<std::string> CrosvmManager::ConfigureBootDevices() {
   // TODO There is no way to control this assignment with crosvm (yet)
   if (HostArch() == "x86_64") {
     // PCI domain 0, bus 0, device 6, function 0
-    return { "androidboot.boot_devices=pci0000:00/0000:00:06.0" };
+    return {"androidboot.boot_devices=pci0000:00/0000:00:06.0"};
   } else {
-    return { "androidboot.boot_devices=10000.pci" };
+    return {"androidboot.boot_devices=10000.pci"};
   }
 }
 
@@ -163,15 +161,23 @@ std::vector<Command> CrosvmManager::StartCommands(
   auto gpu_mode = config.gpu_mode();
 
   if (gpu_mode == kGpuModeGuestSwiftshader) {
-    crosvm_cmd.AddParameter("--gpu=2D,",
-                            "width=", display_config.width, ",",
-                            "height=", display_config.height);
+    crosvm_cmd.AddParameter(
+        "--gpu=2D,",
+        "width=",
+        display_config.width,
+        ",",
+        "height=",
+        display_config.height);
   } else if (gpu_mode == kGpuModeDrmVirgl || gpu_mode == kGpuModeGfxStream) {
-    crosvm_cmd.AddParameter(gpu_mode == kGpuModeGfxStream ?
-                                "--gpu=gfxstream," : "--gpu=",
-                            "width=", display_config.width, ",",
-                            "height=", display_config.height, ",",
-                            "egl=true,surfaceless=true,glx=false,gles=true");
+    crosvm_cmd.AddParameter(
+        gpu_mode == kGpuModeGfxStream ? "--gpu=gfxstream," : "--gpu=",
+        "width=",
+        display_config.width,
+        ",",
+        "height=",
+        display_config.height,
+        ",",
+        "egl=true,surfaceless=true,glx=false,gles=true");
     crosvm_cmd.AddParameter("--wayland-sock=", instance.frames_socket_path());
   }
   if (!config.use_bootloader() && !config.final_ramdisk_path().empty()) {
@@ -187,18 +193,26 @@ std::vector<Command> CrosvmManager::StartCommands(
   crosvm_cmd.AddParameter("--socket=", GetControlSocketPath(config));
 
   if (config.enable_vnc_server() || config.enable_webrtc()) {
-    crosvm_cmd.AddParameter("--single-touch=", instance.touch_socket_path(),
-                            ":", display_config.width,
-                            ":", display_config.height);
+    crosvm_cmd.AddParameter(
+        "--single-touch=",
+        instance.touch_socket_path(),
+        ":",
+        display_config.width,
+        ":",
+        display_config.height);
     crosvm_cmd.AddParameter("--keyboard=", instance.keyboard_socket_path());
   }
 
   auto wifi_tap = AddTapFdParameter(&crosvm_cmd, instance.wifi_tap_name());
   AddTapFdParameter(&crosvm_cmd, instance.mobile_tap_name());
 
-  crosvm_cmd.AddParameter("--rw-pmem-device=", instance.access_kregistry_path());
-  crosvm_cmd.AddParameter("--pstore=path=", instance.pstore_path(), ",size=",
-                          FileSize(instance.pstore_path()));
+  crosvm_cmd.AddParameter(
+      "--rw-pmem-device=", instance.access_kregistry_path());
+  crosvm_cmd.AddParameter(
+      "--pstore=path=",
+      instance.pstore_path(),
+      ",size=",
+      FileSize(instance.pstore_path()));
 
   if (config.enable_sandbox()) {
     const bool seccomp_exists = DirectoryExists(config.seccomp_policy_dir());
@@ -210,7 +224,8 @@ std::vector<Command> CrosvmManager::StartCommands(
                  << " does not exist " << std::endl;
       return {};
     }
-    crosvm_cmd.AddParameter("--seccomp-policy-dir=", config.seccomp_policy_dir());
+    crosvm_cmd.AddParameter(
+        "--seccomp-policy-dir=", config.seccomp_policy_dir());
   } else {
     crosvm_cmd.AddParameter("--disable-sandbox");
   }
@@ -224,35 +239,45 @@ std::vector<Command> CrosvmManager::StartCommands(
   // In kgdb mode, earlycon is an interactive console, and so early
   // dmesg will go there instead of the kernel.log
   if (!(config.console() && (config.use_bootloader() || config.kgdb()))) {
-    crosvm_cmd.AddParameter("--serial=hardware=serial,num=1,type=file,path=",
-                            instance.kernel_log_pipe_name(), ",earlycon=true");
+    crosvm_cmd.AddParameter(
+        "--serial=hardware=serial,num=1,type=file,path=",
+        instance.kernel_log_pipe_name(),
+        ",earlycon=true");
   }
 
   // Use a virtio-console instance for the main kernel console. All
   // messages will switch from earlycon to virtio-console after the driver
   // is loaded, and crosvm will append to the kernel log automatically
-  crosvm_cmd.AddParameter("--serial=hardware=virtio-console,num=1,type=file,path=",
-                          instance.kernel_log_pipe_name(), ",console=true");
+  crosvm_cmd.AddParameter(
+      "--serial=hardware=virtio-console,num=1,type=file,path=",
+      instance.kernel_log_pipe_name(),
+      ",console=true");
 
   if (config.console()) {
-    // stdin is the only currently supported way to write data to a serial port in
-    // crosvm. A file (named pipe) is used here instead of stdout to ensure only
-    // the serial port output is received by the console forwarder as crosvm may
-    // print other messages to stdout.
+    // stdin is the only currently supported way to write data to a serial port
+    // in crosvm. A file (named pipe) is used here instead of stdout to ensure
+    // only the serial port output is received by the console forwarder as
+    // crosvm may print other messages to stdout.
     if (config.kgdb() || config.use_bootloader()) {
-      crosvm_cmd.AddParameter("--serial=hardware=serial,num=1,type=file,path=",
-                              instance.console_out_pipe_name(), ",input=",
-                              instance.console_in_pipe_name(), ",earlycon=true");
+      crosvm_cmd.AddParameter(
+          "--serial=hardware=serial,num=1,type=file,path=",
+          instance.console_out_pipe_name(),
+          ",input=",
+          instance.console_in_pipe_name(),
+          ",earlycon=true");
       // In kgdb mode, we have the interactive console on ttyS0 (both Android's
       // console and kdb), so we can disable the virtio-console port usually
       // allocated to Android's serial console, and redirect it to a sink. This
       // ensures that that the PCI device assignments (and thus sepolicy) don't
       // have to change
-      crosvm_cmd.AddParameter("--serial=hardware=virtio-console,num=2,type=sink");
+      crosvm_cmd.AddParameter(
+          "--serial=hardware=virtio-console,num=2,type=sink");
     } else {
-      crosvm_cmd.AddParameter("--serial=hardware=virtio-console,num=2,type=file,path=",
-                              instance.console_out_pipe_name(), ",input=",
-                              instance.console_in_pipe_name());
+      crosvm_cmd.AddParameter(
+          "--serial=hardware=virtio-console,num=2,type=file,path=",
+          instance.console_out_pipe_name(),
+          ",input=",
+          instance.console_in_pipe_name());
     }
   } else {
     // as above, create a fake virtio-console 'sink' port when the serial
@@ -262,9 +287,11 @@ std::vector<Command> CrosvmManager::StartCommands(
   }
 
   if (config.enable_gnss_grpc_proxy()) {
-    crosvm_cmd.AddParameter("--serial=hardware=serial,num=2,type=file,path=",
-                            instance.gnss_out_pipe_name(), ",input=",
-                            instance.gnss_in_pipe_name());
+    crosvm_cmd.AddParameter(
+        "--serial=hardware=serial,num=2,type=file,path=",
+        instance.gnss_out_pipe_name(),
+        ",input=",
+        instance.gnss_in_pipe_name());
   }
 
   SharedFD log_out_rd, log_out_wr;
@@ -281,15 +308,22 @@ std::vector<Command> CrosvmManager::StartCommands(
   log_tee_cmd.AddParameter("--log_fd_in=", log_out_rd);
 
   // Serial port for logcat, redirected to a pipe
-  crosvm_cmd.AddParameter("--serial=hardware=virtio-console,num=3,type=file,path=",
-                          instance.logcat_pipe_name());
+  crosvm_cmd.AddParameter(
+      "--serial=hardware=virtio-console,num=3,type=file,path=",
+      instance.logcat_pipe_name());
 
-  crosvm_cmd.AddParameter("--serial=hardware=virtio-console,num=4,type=file,",
-                          "path=", instance.PerInstanceInternalPath("keymaster_fifo_vm.out"),
-                          ",input=", instance.PerInstanceInternalPath("keymaster_fifo_vm.in"));
-  crosvm_cmd.AddParameter("--serial=hardware=virtio-console,num=5,type=file,",
-                          "path=", instance.PerInstanceInternalPath("gatekeeper_fifo_vm.out"),
-                          ",input=", instance.PerInstanceInternalPath("gatekeeper_fifo_vm.in"));
+  crosvm_cmd.AddParameter(
+      "--serial=hardware=virtio-console,num=4,type=file,",
+      "path=",
+      instance.PerInstanceInternalPath("keymaster_fifo_vm.out"),
+      ",input=",
+      instance.PerInstanceInternalPath("keymaster_fifo_vm.in"));
+  crosvm_cmd.AddParameter(
+      "--serial=hardware=virtio-console,num=5,type=file,",
+      "path=",
+      instance.PerInstanceInternalPath("gatekeeper_fifo_vm.out"),
+      ",input=",
+      instance.PerInstanceInternalPath("gatekeeper_fifo_vm.in"));
 
   // TODO(b/172286896): This is temporarily optional, but should be made
   // unconditional and moved up to the other network devices area
@@ -297,11 +331,14 @@ std::vector<Command> CrosvmManager::StartCommands(
     AddTapFdParameter(&crosvm_cmd, instance.ethernet_tap_name());
   }
 
-  // TODO(b/162071003): virtiofs crashes without sandboxing, this should be fixed
+  // TODO(b/162071003): virtiofs crashes without sandboxing, this should be
+  // fixed
   if (config.enable_sandbox()) {
     // Set up directory shared with virtiofs
-    crosvm_cmd.AddParameter("--shared-dir=", instance.PerInstancePath(kSharedDirName),
-                            ":shared:type=fs");
+    crosvm_cmd.AddParameter(
+        "--shared-dir=",
+        instance.PerInstancePath(kSharedDirName),
+        ":shared:type=fs");
   }
 
   // This needs to be the last parameter
@@ -324,8 +361,9 @@ std::vector<Command> CrosvmManager::StartCommands(
     auto lease_file =
         ForCurrentInstance("/var/run/cuttlefish-dnsmasq-cvd-wbr-") + ".leases";
     if (!ReleaseDhcpLeases(lease_file, wifi_tap)) {
-      LOG(ERROR) << "Failed to release wifi DHCP leases. Connecting to the wifi "
-                 << "network may not work.";
+      LOG(ERROR)
+          << "Failed to release wifi DHCP leases. Connecting to the wifi "
+          << "network may not work.";
     }
   }
 
@@ -335,6 +373,5 @@ std::vector<Command> CrosvmManager::StartCommands(
   return ret;
 }
 
-} // namespace vm_manager
-} // namespace cuttlefish
-
+}  // namespace vm_manager
+}  // namespace cuttlefish

@@ -15,12 +15,14 @@
  */
 #pragma once
 
-#include <string>
 #include <host/libs/config/cuttlefish_config.h>
+
+#include <string>
 
 namespace cuttlefish {
 
-bool InitBootloaderEnvPartition(const CuttlefishConfig& config,
-                                const CuttlefishConfig::InstanceSpecific& instance);
+bool InitBootloaderEnvPartition(
+    const CuttlefishConfig& config,
+    const CuttlefishConfig::InstanceSpecific& instance);
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

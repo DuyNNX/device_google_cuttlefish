@@ -25,8 +25,8 @@ static const int64_t kNanosecondsPerSecond = 1000000000;
 
 class TimeDifference {
  public:
-  TimeDifference(time_t seconds, long nanoseconds, int64_t scale) :
-      scale_(scale), truncated_(false) {
+  TimeDifference(time_t seconds, long nanoseconds, int64_t scale)
+      : scale_(scale), truncated_(false) {
     ts_.tv_sec = seconds;
     ts_.tv_nsec = nanoseconds;
     if (scale_ == kNanosecondsPerSecond) {
@@ -35,8 +35,8 @@ class TimeDifference {
     }
   }
 
-  TimeDifference(const TimeDifference& in, int64_t scale) :
-      scale_(scale), truncated_(false) {
+  TimeDifference(const TimeDifference& in, int64_t scale)
+      : scale_(scale), truncated_(false) {
     ts_ = in.GetTS();
     if (scale_ == kNanosecondsPerSecond) {
       truncated_ = true;
@@ -47,8 +47,8 @@ class TimeDifference {
     }
   }
 
-  TimeDifference(const struct timespec& in, int64_t scale) :
-      ts_(in), scale_(scale), truncated_(false) { }
+  TimeDifference(const struct timespec& in, int64_t scale)
+      : ts_(in), scale_(scale), truncated_(false) {}
 
   TimeDifference operator*(const uint32_t factor) {
     TimeDifference rval = *this;
@@ -68,8 +68,8 @@ class TimeDifference {
     struct timespec ret = ts_;
     ret.tv_nsec = (ts_.tv_nsec + other.ts_.tv_nsec) % 1000000000;
     ret.tv_sec = (ts_.tv_sec + other.ts_.tv_sec) +
-                  (ts_.tv_nsec + other.ts_.tv_nsec) / 1000000000;
-    return TimeDifference(ret, scale_ < other.scale_ ? scale_: other.scale_);
+        (ts_.tv_nsec + other.ts_.tv_nsec) / 1000000000;
+    return TimeDifference(ret, scale_ < other.scale_ ? scale_ : other.scale_);
   }
 
   TimeDifference operator-(const TimeDifference& other) const {
@@ -78,22 +78,20 @@ class TimeDifference {
     // seconds.
     ret.tv_nsec = (1000000000 + ts_.tv_nsec - other.ts_.tv_nsec) % 1000000000;
     ret.tv_sec = (ts_.tv_sec - other.ts_.tv_sec) -
-                  (ts_.tv_nsec < other.ts_.tv_nsec ? 1 : 0);
-    return TimeDifference(ret, scale_ < other.scale_ ? scale_: other.scale_);
+        (ts_.tv_nsec < other.ts_.tv_nsec ? 1 : 0);
+    return TimeDifference(ret, scale_ < other.scale_ ? scale_ : other.scale_);
   }
 
   bool operator<(const TimeDifference& other) const {
     return ts_.tv_sec < other.ts_.tv_sec ||
-           (ts_.tv_sec == other.ts_.tv_sec && ts_.tv_nsec < other.ts_.tv_nsec);
+        (ts_.tv_sec == other.ts_.tv_sec && ts_.tv_nsec < other.ts_.tv_nsec);
   }
 
   int64_t count() const {
     return ts_.tv_sec * (kNanosecondsPerSecond / scale_) + ts_.tv_nsec / scale_;
   }
 
-  time_t seconds() const {
-    return ts_.tv_sec;
-  }
+  time_t seconds() const { return ts_.tv_sec; }
 
   long subseconds_in_ns() const {
     if (!truncated_) {
@@ -105,7 +103,7 @@ class TimeDifference {
 
   struct timespec GetTS() const {
     // We can't assume C++11, so avoid extended initializer lists.
-    struct timespec rval = { ts_.tv_sec, subseconds_in_ns()};
+    struct timespec rval = {ts_.tv_sec, subseconds_in_ns()};
     return rval;
   }
 
@@ -141,13 +139,9 @@ class MonotonicTimePoint {
     ts_.tv_nsec = 0;
   }
 
-  explicit MonotonicTimePoint(const struct timespec& ts) {
-    ts_ = ts;
-  }
+  explicit MonotonicTimePoint(const struct timespec& ts) { ts_ = ts; }
 
-  TimeDifference SinceEpoch() const {
-    return TimeDifference(ts_, 1);
-  }
+  TimeDifference SinceEpoch() const { return TimeDifference(ts_, 1); }
 
   TimeDifference operator-(const MonotonicTimePoint& other) const {
     struct timespec rval;
@@ -182,8 +176,7 @@ class MonotonicTimePoint {
 
   bool operator<(const MonotonicTimePoint& other) const {
     return ((ts_.tv_sec - other.ts_.tv_sec) < 0) ||
-        ((ts_.tv_sec == other.ts_.tv_sec) &&
-         (ts_.tv_nsec < other.ts_.tv_nsec));
+        ((ts_.tv_sec == other.ts_.tv_sec) && (ts_.tv_nsec < other.ts_.tv_nsec));
   }
 
   bool operator>(const MonotonicTimePoint& other) const {
@@ -218,9 +211,7 @@ class MonotonicTimePoint {
     return *this;
   }
 
-  void ToTimespec(struct timespec* dest) const {
-    *dest = ts_;
-  }
+  void ToTimespec(struct timespec* dest) const { *dest = ts_; }
 
  protected:
   struct timespec ts_;
@@ -228,20 +219,20 @@ class MonotonicTimePoint {
 
 class Seconds : public TimeDifference {
  public:
-  explicit Seconds(const TimeDifference& difference) :
-      TimeDifference(difference, kNanosecondsPerSecond) { }
+  explicit Seconds(const TimeDifference& difference)
+      : TimeDifference(difference, kNanosecondsPerSecond) {}
 
-  Seconds(int64_t seconds) :
-      TimeDifference(seconds, 0, kNanosecondsPerSecond) { }
+  Seconds(int64_t seconds)
+      : TimeDifference(seconds, 0, kNanosecondsPerSecond) {}
 };
 
 class Milliseconds : public TimeDifference {
  public:
-  explicit Milliseconds(const TimeDifference& difference) :
-      TimeDifference(difference, kScale) { }
+  explicit Milliseconds(const TimeDifference& difference)
+      : TimeDifference(difference, kScale) {}
 
-  Milliseconds(int64_t ms) : TimeDifference(
-      ms / 1000, (ms % 1000) * kScale, kScale) { }
+  Milliseconds(int64_t ms)
+      : TimeDifference(ms / 1000, (ms % 1000) * kScale, kScale) {}
 
  protected:
   static const int kScale = kNanosecondsPerSecond / 1000;
@@ -249,11 +240,11 @@ class Milliseconds : public TimeDifference {
 
 class Microseconds : public TimeDifference {
  public:
-  explicit Microseconds(const TimeDifference& difference) :
-      TimeDifference(difference, kScale) { }
+  explicit Microseconds(const TimeDifference& difference)
+      : TimeDifference(difference, kScale) {}
 
-  Microseconds(int64_t micros) : TimeDifference(
-      micros / 1000000, (micros % 1000000) * kScale, kScale) { }
+  Microseconds(int64_t micros)
+      : TimeDifference(micros / 1000000, (micros % 1000000) * kScale, kScale) {}
 
  protected:
   static const int kScale = kNanosecondsPerSecond / 1000000;
@@ -261,10 +252,11 @@ class Microseconds : public TimeDifference {
 
 class Nanoseconds : public TimeDifference {
  public:
-  explicit Nanoseconds(const TimeDifference& difference) :
-      TimeDifference(difference, 1) { }
-  Nanoseconds(int64_t ns) : TimeDifference(ns / kNanosecondsPerSecond,
-                                           ns % kNanosecondsPerSecond, 1) { }
+  explicit Nanoseconds(const TimeDifference& difference)
+      : TimeDifference(difference, 1) {}
+  Nanoseconds(int64_t ns)
+      : TimeDifference(
+            ns / kNanosecondsPerSecond, ns % kNanosecondsPerSecond, 1) {}
 };
 
 }  // namespace time
@@ -277,5 +269,6 @@ static const int64_t kSecsToUsecs = static_cast<int64_t>(1000) * 1000;
 
 static inline int64_t get_monotonic_usecs() {
   return cuttlefish::time::Microseconds(
-      cuttlefish::time::MonotonicTimePoint::Now().SinceEpoch()).count();
+             cuttlefish::time::MonotonicTimePoint::Now().SinceEpoch())
+      .count();
 }

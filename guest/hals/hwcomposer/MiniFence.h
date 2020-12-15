@@ -25,35 +25,34 @@ namespace android {
  * avoid linking the HWC2on1Adapter to libui and satisfy Treble requirements.
  */
 class MiniFence : public LightRefBase<MiniFence> {
-public:
-    static const sp<MiniFence> NO_FENCE;
+ public:
+  static const sp<MiniFence> NO_FENCE;
 
-    // Construct a new MiniFence object with an invalid file descriptor.
-    MiniFence();
+  // Construct a new MiniFence object with an invalid file descriptor.
+  MiniFence();
 
-    // Construct a new MiniFence object to manage a given fence file descriptor.
-    // When the new MiniFence object is destructed the file descriptor will be
-    // closed.
-    explicit MiniFence(int fenceFd);
+  // Construct a new MiniFence object to manage a given fence file descriptor.
+  // When the new MiniFence object is destructed the file descriptor will be
+  // closed.
+  explicit MiniFence(int fenceFd);
 
-    // Not copyable or movable.
-    MiniFence(const MiniFence& rhs) = delete;
-    MiniFence& operator=(const MiniFence& rhs) = delete;
-    MiniFence(MiniFence&& rhs) = delete;
-    MiniFence& operator=(MiniFence&& rhs) = delete;
+  // Not copyable or movable.
+  MiniFence(const MiniFence& rhs) = delete;
+  MiniFence& operator=(const MiniFence& rhs) = delete;
+  MiniFence(MiniFence&& rhs) = delete;
+  MiniFence& operator=(MiniFence&& rhs) = delete;
 
-    // Return a duplicate of the fence file descriptor. The caller is
-    // responsible for closing the returned file descriptor. On error, -1 will
-    // be returned and errno will indicate the problem.
-    int dup() const;
+  // Return a duplicate of the fence file descriptor. The caller is
+  // responsible for closing the returned file descriptor. On error, -1 will
+  // be returned and errno will indicate the problem.
+  int dup() const;
 
-private:
-    // Only allow instantiation using ref counting.
-    friend class LightRefBase<MiniFence>;
-    ~MiniFence();
+ private:
+  // Only allow instantiation using ref counting.
+  friend class LightRefBase<MiniFence>;
+  ~MiniFence();
 
-    int mFenceFd;
-
+  int mFenceFd;
 };
-}
-#endif //MINIFENCE_H
+}  // namespace android
+#endif  // MINIFENCE_H

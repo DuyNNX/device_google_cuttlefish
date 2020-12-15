@@ -73,8 +73,8 @@ void ModemSimulator::RegisterModemService() {
   auto supservice = std::make_unique<SupService>(
       modem_id_, channel_monitor_.get(), thread_looper_.get());
 
-  networkservice->SetupDependency(miscservice.get(), simservice.get(),
-                                  dataservice.get());
+  networkservice->SetupDependency(
+      miscservice.get(), simservice.get(), dataservice.get());
   simservice->SetupDependency(networkservice.get());
   callservice->SetupDependency(simservice.get(), networkservice.get());
   stkservice->SetupDependency(simservice.get());
@@ -94,7 +94,8 @@ void ModemSimulator::RegisterModemService() {
   modem_services_[kMiscService] = std::move(miscservice);
 }
 
-void ModemSimulator::DispatchCommand(const Client& client, std::string& command) {
+void ModemSimulator::DispatchCommand(
+    const Client& client, std::string& command) {
   if (sms_service_) {
     if (sms_service_->IsWaitingSmsPdu()) {
       sms_service_->HandleSendSMSPDU(client, command);
@@ -139,8 +140,8 @@ void ModemSimulator::SaveModemState() {
 
 bool ModemSimulator::IsWaitingSmsPdu() {
   if (sms_service_) {
-    return (sms_service_->IsWaitingSmsPdu() |
-            sms_service_->IsWaitingSmsToSim());
+    return (
+        sms_service_->IsWaitingSmsPdu() | sms_service_->IsWaitingSmsToSim());
   }
   return false;
 }

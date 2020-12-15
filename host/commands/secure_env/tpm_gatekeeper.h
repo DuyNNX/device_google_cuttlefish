@@ -16,17 +16,16 @@
 #pragma once
 
 #include "gatekeeper/gatekeeper.h"
-#include "tss2/tss2_esys.h"
-
 #include "host/commands/secure_env/gatekeeper_storage.h"
 #include "host/commands/secure_env/tpm_resource_manager.h"
+#include "tss2/tss2_esys.h"
 
 /**
  * See method descriptions for this class in
  * system/gatekeeper/include/gatekeeper/gatekeeper.h
  */
 class TpmGatekeeper : public gatekeeper::GateKeeper {
-public:
+ public:
   TpmGatekeeper(
       TpmResourceManager& resource_manager,
       GatekeeperStorage& secure_storage,
@@ -66,17 +65,18 @@ public:
   bool GetFailureRecord(
       uint32_t uid,
       gatekeeper::secure_id_t user_id,
-      gatekeeper::failure_record_t *record,
+      gatekeeper::failure_record_t* record,
       bool secure) override;
 
   bool ClearFailureRecord(
       uint32_t uid, gatekeeper::secure_id_t user_id, bool secure) override;
 
   bool WriteFailureRecord(
-      uint32_t uid, gatekeeper::failure_record_t *record, bool secure) override;
+      uint32_t uid, gatekeeper::failure_record_t* record, bool secure) override;
 
   bool IsHardwareBacked() const override;
-private:
+
+ private:
   TpmResourceManager& resource_manager_;
   GatekeeperStorage& secure_storage_;
   GatekeeperStorage& insecure_storage_;

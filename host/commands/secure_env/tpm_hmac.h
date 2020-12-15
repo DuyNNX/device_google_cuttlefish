@@ -15,9 +15,9 @@
 
 #pragma once
 
-#include <memory>
-
 #include <tss2/tss2_esys.h>
+
+#include <memory>
 
 #include "host/commands/secure_env/tpm_auth.h"
 
@@ -27,7 +27,7 @@ struct EsysDeleter {
   void operator()(void* data) { Esys_Free(data); }
 };
 
-template<typename T>
+template <typename T>
 using UniqueEsysPtr = std::unique_ptr<T, EsysDeleter>;
 
 /**

@@ -18,14 +18,13 @@
 
 #include "host/frontend/webrtc/lib/client_handler.h"
 
-#include <vector>
-
+#include <android-base/logging.h>
 #include <json/json.h>
 #include <json/writer.h>
 #include <netdb.h>
 #include <openssl/rand.h>
 
-#include <android-base/logging.h>
+#include <vector>
 
 #include "host/frontend/webrtc/lib/keyboard.h"
 #include "host/frontend/webrtc/lib/utils.h"
@@ -46,7 +45,7 @@ class CvdCreateSessionDescriptionObserver
       std::weak_ptr<ClientHandler> client_handler)
       : client_handler_(client_handler) {}
 
-  void OnSuccess(webrtc::SessionDescriptionInterface *desc) override {
+  void OnSuccess(webrtc::SessionDescriptionInterface* desc) override {
     auto client_handler = client_handler_.lock();
     if (client_handler) {
       client_handler->OnCreateSDPSuccess(desc);
@@ -108,7 +107,7 @@ class InputChannelHandler : public webrtc::DataChannelObserver {
   ~InputChannelHandler() override;
 
   void OnStateChange() override;
-  void OnMessage(const webrtc::DataBuffer &msg) override;
+  void OnMessage(const webrtc::DataBuffer& msg) override;
 
  private:
   rtc::scoped_refptr<webrtc::DataChannelInterface> input_channel_;
@@ -123,7 +122,7 @@ class AdbChannelHandler : public webrtc::DataChannelObserver {
   ~AdbChannelHandler() override;
 
   void OnStateChange() override;
-  void OnMessage(const webrtc::DataBuffer &msg) override;
+  void OnMessage(const webrtc::DataBuffer& msg) override;
 
  private:
   rtc::scoped_refptr<webrtc::DataChannelInterface> adb_channel_;
@@ -139,10 +138,10 @@ class ControlChannelHandler : public webrtc::DataChannelObserver {
   ~ControlChannelHandler() override;
 
   void OnStateChange() override;
-  void OnMessage(const webrtc::DataBuffer &msg) override;
+  void OnMessage(const webrtc::DataBuffer& msg) override;
 
   void Send(const Json::Value& message);
-  void Send(const uint8_t *msg, size_t size, bool binary);
+  void Send(const uint8_t* msg, size_t size, bool binary);
 
  private:
   rtc::scoped_refptr<webrtc::DataChannelInterface> control_channel_;
@@ -166,7 +165,7 @@ void InputChannelHandler::OnStateChange() {
                       input_channel_->state());
 }
 
-void InputChannelHandler::OnMessage(const webrtc::DataBuffer &msg) {
+void InputChannelHandler::OnMessage(const webrtc::DataBuffer& msg) {
   if (msg.binary) {
     // TODO (jemoreira) consider binary protocol to avoid JSON parsing overhead
     LOG(ERROR) << "Received invalid (binary) data on input channel";
@@ -188,12 +187,13 @@ void InputChannelHandler::OnMessage(const webrtc::DataBuffer &msg) {
   }
   auto event_type = evt["type"].asString();
   if (event_type == "mouse") {
-    auto result =
-        ValidationResult::ValidateJsonObject(evt, "mouse",
-                           {{"down", Json::ValueType::intValue},
-                            {"x", Json::ValueType::intValue},
-                            {"y", Json::ValueType::intValue},
-                            {"display_label", Json::ValueType::stringValue}});
+    auto result = ValidationResult::ValidateJsonObject(
+        evt,
+        "mouse",
+        {{"down", Json::ValueType::intValue},
+         {"x", Json::ValueType::intValue},
+         {"y", Json::ValueType::intValue},
+         {"display_label", Json::ValueType::stringValue}});
     if (!result.ok()) {
       LOG(ERROR) << result.error();
       return;
@@ -205,14 +205,15 @@ void InputChannelHandler::OnMessage(const webrtc::DataBuffer &msg) {
 
     observer_->OnTouchEvent(label, x, y, down);
   } else if (event_type == "multi-touch") {
-    auto result =
-        ValidationResult::ValidateJsonObject(evt, "multi-touch",
-                           {{"id", Json::ValueType::arrayValue},
-                            {"down", Json::ValueType::intValue},
-                            {"x", Json::ValueType::arrayValue},
-                            {"y", Json::ValueType::arrayValue},
-                            {"slot", Json::ValueType::arrayValue},
-                            {"display_label", Json::ValueType::stringValue}});
+    auto result = ValidationResult::ValidateJsonObject(
+        evt,
+        "multi-touch",
+        {{"id", Json::ValueType::arrayValue},
+         {"down", Json::ValueType::intValue},
+         {"x", Json::ValueType::arrayValue},
+         {"y", Json::ValueType::arrayValue},
+         {"slot", Json::ValueType::arrayValue},
+         {"display_label", Json::ValueType::stringValue}});
     if (!result.ok()) {
       LOG(ERROR) << result.error();
       return;
@@ -228,10 +229,11 @@ void InputChannelHandler::OnMessage(const webrtc::DataBuffer &msg) {
 
     observer_->OnMultiTouchEvent(label, idArr, slotArr, xArr, yArr, down, size);
   } else if (event_type == "keyboard") {
-    auto result =
-        ValidationResult::ValidateJsonObject(evt, "keyboard",
-                           {{"event_type", Json::ValueType::stringValue},
-                            {"keycode", Json::ValueType::stringValue}});
+    auto result = ValidationResult::ValidateJsonObject(
+        evt,
+        "keyboard",
+        {{"event_type", Json::ValueType::stringValue},
+         {"keycode", Json::ValueType::stringValue}});
     if (!result.ok()) {
       LOG(ERROR) << result.error();
       return;
@@ -260,14 +262,14 @@ void AdbChannelHandler::OnStateChange() {
                       adb_channel_->state());
 }
 
-void AdbChannelHandler::OnMessage(const webrtc::DataBuffer &msg) {
+void AdbChannelHandler::OnMessage(const webrtc::DataBuffer& msg) {
   // Report the adb channel as open on the first message received instead of at
   // channel open, this avoids unnecessarily connecting to the adb daemon for
   // clients that don't use ADB.
   if (!channel_open_reported_) {
-    observer_->OnAdbChannelOpen([this](const uint8_t *msg, size_t size) {
-      webrtc::DataBuffer buffer(rtc::CopyOnWriteBuffer(msg, size),
-                                true /*binary*/);
+    observer_->OnAdbChannelOpen([this](const uint8_t* msg, size_t size) {
+      webrtc::DataBuffer buffer(
+          rtc::CopyOnWriteBuffer(msg, size), true /*binary*/);
       // TODO (jemoreira): When the SCTP channel is congested data channel
       // messages are buffered up to 16MB, when the buffer is full the channel
       // is abruptly closed. Keep track of the buffered data to avoid losing the
@@ -301,33 +303,37 @@ void ControlChannelHandler::OnStateChange() {
                       control_channel_->state());
 }
 
-void ControlChannelHandler::OnMessage(const webrtc::DataBuffer &msg) {
+void ControlChannelHandler::OnMessage(const webrtc::DataBuffer& msg) {
   observer_->OnControlMessage(msg.data.cdata(), msg.size());
 }
 
 void ControlChannelHandler::Send(const Json::Value& message) {
   Json::FastWriter writer;
   std::string message_string = writer.write(message);
-  Send(reinterpret_cast<const uint8_t*>(message_string.c_str()),
-       message_string.size(), /*binary=*/false);
+  Send(
+      reinterpret_cast<const uint8_t*>(message_string.c_str()),
+      message_string.size(),
+      /*binary=*/false);
 }
 
-void ControlChannelHandler::Send(const uint8_t *msg, size_t size, bool binary) {
+void ControlChannelHandler::Send(const uint8_t* msg, size_t size, bool binary) {
   webrtc::DataBuffer buffer(rtc::CopyOnWriteBuffer(msg, size), binary);
   control_channel_->Send(buffer);
 }
 
 std::shared_ptr<ClientHandler> ClientHandler::Create(
-    int client_id, std::shared_ptr<ConnectionObserver> observer,
-    std::function<void(const Json::Value &)> send_to_client_cb,
+    int client_id,
+    std::shared_ptr<ConnectionObserver> observer,
+    std::function<void(const Json::Value&)> send_to_client_cb,
     std::function<void()> on_connection_closed_cb) {
   return std::shared_ptr<ClientHandler>(new ClientHandler(
       client_id, observer, send_to_client_cb, on_connection_closed_cb));
 }
 
 ClientHandler::ClientHandler(
-    int client_id, std::shared_ptr<ConnectionObserver> observer,
-    std::function<void(const Json::Value &)> send_to_client_cb,
+    int client_id,
+    std::shared_ptr<ConnectionObserver> observer,
+    std::function<void(const Json::Value&)> send_to_client_cb,
     std::function<void()> on_connection_closed_cb)
     : client_id_(client_id),
       observer_(observer),
@@ -335,7 +341,7 @@ ClientHandler::ClientHandler(
       on_connection_closed_cb_(on_connection_closed_cb) {}
 
 ClientHandler::~ClientHandler() {
-  for (auto &data_channel : data_channels_) {
+  for (auto& data_channel : data_channels_) {
     data_channel->UnregisterObserver();
   }
 }
@@ -359,7 +365,7 @@ bool ClientHandler::SetPeerConnection(
 
 bool ClientHandler::AddDisplay(
     rtc::scoped_refptr<webrtc::VideoTrackInterface> video_track,
-    const std::string &label) {
+    const std::string& label) {
   // Send each track as part of a different stream with the label as id
   auto err_or_sender =
       peer_connection_->AddTrack(video_track, {label} /* stream_id */);
@@ -372,7 +378,7 @@ bool ClientHandler::AddDisplay(
   return true;
 }
 
-void ClientHandler::LogAndReplyError(const std::string &error_msg) const {
+void ClientHandler::LogAndReplyError(const std::string& error_msg) const {
   LOG(ERROR) << error_msg;
   Json::Value reply;
   reply["type"] = "error";
@@ -381,7 +387,7 @@ void ClientHandler::LogAndReplyError(const std::string &error_msg) const {
 }
 
 void ClientHandler::OnCreateSDPSuccess(
-    webrtc::SessionDescriptionInterface *desc) {
+    webrtc::SessionDescriptionInterface* desc) {
   std::string offer_str;
   desc->ToString(&offer_str);
   peer_connection_->SetLocalDescription(
@@ -417,10 +423,10 @@ void ClientHandler::OnSetSDPFailure(webrtc::RTCError error) {
   Close();
 }
 
-void ClientHandler::HandleMessage(const Json::Value &message) {
+void ClientHandler::HandleMessage(const Json::Value& message) {
   {
-    auto result = ValidationResult::ValidateJsonObject(message, "",
-                                     {{"type", Json::ValueType::stringValue}});
+    auto result = ValidationResult::ValidateJsonObject(
+        message, "", {{"type", Json::ValueType::stringValue}});
     if (!result.ok()) {
       LogAndReplyError(result.error());
       return;
@@ -432,7 +438,8 @@ void ClientHandler::HandleMessage(const Json::Value &message) {
     // start in any state after the answer is returned.
     if (state_ == State::kCreatingOffer) {
       // An offer has been requested already
-      LogAndReplyError("Multiple requests for offer received from single client");
+      LogAndReplyError(
+          "Multiple requests for offer received from single client");
       return;
     }
     state_ = State::kCreatingOffer;
@@ -449,8 +456,8 @@ void ClientHandler::HandleMessage(const Json::Value &message) {
       LogAndReplyError("Received unexpected SDP answer");
       return;
     }
-    auto result = ValidationResult::ValidateJsonObject(message, type,
-                                     {{"sdp", Json::ValueType::stringValue}});
+    auto result = ValidationResult::ValidateJsonObject(
+        message, type, {{"sdp", Json::ValueType::stringValue}});
     if (!result.ok()) {
       LogAndReplyError(result.error());
       return;
@@ -486,14 +493,14 @@ void ClientHandler::HandleMessage(const Json::Value &message) {
     }
     auto candidate_json = message["candidate"];
     {
-      auto result =
-          ValidationResult::ValidateJsonObject(candidate_json,
-                                               "ice-candidate/candidate",
-                             {
-                                 {"sdpMid", Json::ValueType::stringValue},
-                                 {"candidate", Json::ValueType::stringValue},
-                                 {"sdpMLineIndex", Json::ValueType::intValue},
-                             });
+      auto result = ValidationResult::ValidateJsonObject(
+          candidate_json,
+          "ice-candidate/candidate",
+          {
+              {"sdpMid", Json::ValueType::stringValue},
+              {"candidate", Json::ValueType::stringValue},
+              {"sdpMLineIndex", Json::ValueType::intValue},
+          });
       if (!result.ok()) {
         LogAndReplyError(result.error());
         return;
@@ -504,18 +511,18 @@ void ClientHandler::HandleMessage(const Json::Value &message) {
     auto line_index = candidate_json["sdpMLineIndex"].asInt();
 
     std::unique_ptr<webrtc::IceCandidateInterface> candidate(
-        webrtc::CreateIceCandidate(mid, line_index, candidate_sdp,
-                                   nullptr /*error*/));
+        webrtc::CreateIceCandidate(
+            mid, line_index, candidate_sdp, nullptr /*error*/));
     if (!candidate) {
       LogAndReplyError("Failed to parse ICE candidate");
       return;
     }
-    peer_connection_->AddIceCandidate(std::move(candidate),
-                                      [this](webrtc::RTCError error) {
-                                        if (!error.ok()) {
-                                          LogAndReplyError(error.message());
-                                        }
-                                      });
+    peer_connection_->AddIceCandidate(
+        std::move(candidate), [this](webrtc::RTCError error) {
+          if (!error.ok()) {
+            LogAndReplyError(error.message());
+          }
+        });
   } else {
     LogAndReplyError("Unknown client message type: " + type);
     return;
@@ -543,7 +550,7 @@ void ClientHandler::OnConnectionChange(
       LOG(VERBOSE) << "Client " << client_id_ << ": WebRTC connected";
       state_ = State::kConnected;
       observer_->OnConnected(
-          [this](const uint8_t *msg, size_t size, bool binary) {
+          [this](const uint8_t* msg, size_t size, bool binary) {
             control_handler_->Send(msg, size, binary);
             return true;
           });
@@ -564,7 +571,7 @@ void ClientHandler::OnConnectionChange(
 }
 
 void ClientHandler::OnIceCandidate(
-    const webrtc::IceCandidateInterface *candidate) {
+    const webrtc::IceCandidateInterface* candidate) {
   std::string candidate_sdp;
   candidate->ToString(&candidate_sdp);
   auto sdp_mid = candidate->sdp_mid();
@@ -619,17 +626,22 @@ void ClientHandler::OnIceGatheringChange(
                << ": ICE Gathering state set to: " << state_str;
 }
 
-void ClientHandler::OnIceCandidateError(const std::string &host_candidate,
-                                        const std::string &url, int error_code,
-                                        const std::string &error_text) {
+void ClientHandler::OnIceCandidateError(
+    const std::string& host_candidate,
+    const std::string& url,
+    int error_code,
+    const std::string& error_text) {
   LOG(VERBOSE) << "Gathering of an ICE candidate (host candidate: "
                << host_candidate << ", url: " << url
                << ") failed: " << error_text;
 }
 
-void ClientHandler::OnIceCandidateError(const std::string &address, int port,
-                                        const std::string &url, int error_code,
-                                        const std::string &error_text) {
+void ClientHandler::OnIceCandidateError(
+    const std::string& address,
+    int port,
+    const std::string& url,
+    int error_code,
+    const std::string& error_text) {
   LOG(VERBOSE) << "Gathering of an ICE candidate (address: " << address
                << ", port: " << port << ", url: " << url
                << ") failed: " << error_text;
@@ -670,7 +682,7 @@ void ClientHandler::OnStandardizedIceConnectionChange(
   }
 }
 void ClientHandler::OnIceCandidatesRemoved(
-    const std::vector<cricket::Candidate> &candidates) {
+    const std::vector<cricket::Candidate>& candidates) {
   // ignore
 }
 void ClientHandler::OnTrack(

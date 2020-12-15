@@ -24,8 +24,8 @@ const size_t WebSocketHandler::WsBuffer::kLwsPre = LWS_PRE;
 
 WebSocketHandler::WebSocketHandler(struct lws* wsi) : wsi_(wsi) {}
 
-void WebSocketHandler::EnqueueMessage(const uint8_t* data, size_t len,
-                                      bool binary) {
+void WebSocketHandler::EnqueueMessage(
+    const uint8_t* data, size_t len, bool binary) {
   std::vector<uint8_t> buffer(LWS_PRE + len, 0);
   std::copy(data, data + len, buffer.begin() + LWS_PRE);
   buffer_queue_.emplace_front(std::move(buffer), binary);
@@ -39,8 +39,11 @@ bool WebSocketHandler::WriteWsBuffer(WebSocketHandler::WsBuffer& ws_buffer) {
   auto len = ws_buffer.data.size() - ws_buffer.start;
   auto flags = lws_write_ws_flags(
       ws_buffer.binary ? LWS_WRITE_BINARY : LWS_WRITE_TEXT, true, true);
-  auto res = lws_write(wsi_, &ws_buffer.data[ws_buffer.start], len,
-                       static_cast<enum lws_write_protocol>(flags));
+  auto res = lws_write(
+      wsi_,
+      &ws_buffer.data[ws_buffer.start],
+      len,
+      static_cast<enum lws_write_protocol>(flags));
   if (res < 0) {
     // This shouldn't happen since this function is called in response to a
     // LWS_CALLBACK_SERVER_WRITEABLE call.

@@ -16,13 +16,12 @@
 
 #include "common/libs/utils/tcp_socket.h"
 
+#include <android-base/logging.h>
 #include <netinet/in.h>
 #include <sys/socket.h>
 #include <sys/types.h>
 
 #include <cerrno>
-
-#include <android-base/logging.h>
 
 namespace cuttlefish {
 
@@ -131,4 +130,4 @@ void AppendInNetworkByteOrder(Message* msg, const std::string& str) {
   msg->insert(msg->end(), str.begin(), str.end());
 }
 
-}
+}  // namespace cuttlefish

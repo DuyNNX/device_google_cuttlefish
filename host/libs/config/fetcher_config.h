@@ -47,8 +47,11 @@ struct CvdFile {
   std::string file_path;
 
   CvdFile();
-  CvdFile(const FileSource& source, const std::string& build_id,
-          const std::string& build_target, const std::string& file_path);
+  CvdFile(
+      const FileSource& source,
+      const std::string& build_id,
+      const std::string& build_target,
+      const std::string& file_path);
 };
 
 std::ostream& operator<<(std::ostream&, const CvdFile&);
@@ -66,7 +69,8 @@ std::ostream& operator<<(std::ostream&, const CvdFile&);
  */
 class FetcherConfig {
   std::unique_ptr<Json::Value> dictionary_;
-public:
+
+ public:
   FetcherConfig();
   FetcherConfig(FetcherConfig&&);
   ~FetcherConfig();
@@ -83,4 +87,4 @@ public:
   std::string FindCvdFileWithSuffix(const std::string& suffix) const;
 };
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

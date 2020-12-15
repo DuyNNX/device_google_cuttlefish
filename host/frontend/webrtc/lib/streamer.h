@@ -76,9 +76,12 @@ class Streamer {
       std::shared_ptr<ConnectionObserverFactory> factory);
   ~Streamer() = default;
 
-  std::shared_ptr<VideoSink> AddDisplay(const std::string& label, int width,
-                                        int height, int dpi,
-                                        bool touch_enabled);
+  std::shared_ptr<VideoSink> AddDisplay(
+      const std::string& label,
+      int width,
+      int height,
+      int dpi,
+      bool touch_enabled);
 
   void SetHardwareSpecs(int cpus, int memory_mb);
 
@@ -86,7 +89,8 @@ class Streamer {
   //   If this button should be handled by an action server, use nullopt (the
   //   default) for shell_command.
   void AddCustomControlPanelButton(
-      const std::string& command, const std::string& title,
+      const std::string& command,
+      const std::string& title,
       const std::string& icon_name,
       const std::optional<std::string>& shell_command = std::nullopt);
 
@@ -99,6 +103,7 @@ class Streamer {
   void Unregister();
 
   void RecordDisplays(LocalRecorder& recorder);
+
  private:
   /*
    * Private Implementation idiom.

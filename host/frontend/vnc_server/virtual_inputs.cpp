@@ -15,29 +15,32 @@
  */
 
 #include "host/frontend/vnc_server/virtual_inputs.h"
-#include <gflags/gflags.h>
+
 #include <android-base/logging.h>
+#include <common/libs/fs/shared_select.h>
+#include <gflags/gflags.h>
+#include <host/libs/config/cuttlefish_config.h>
 #include <linux/input.h>
 #include <linux/uinput.h>
 
 #include <cstdint>
 #include <mutex>
 #include <thread>
-#include "keysyms.h"
 
-#include <common/libs/fs/shared_select.h>
-#include <host/libs/config/cuttlefish_config.h>
+#include "keysyms.h"
 
 using cuttlefish::vnc::VirtualInputs;
 
-DEFINE_int32(touch_fd, -1,
-             "A fd for a socket where to accept touch connections");
+DEFINE_int32(
+    touch_fd, -1, "A fd for a socket where to accept touch connections");
 
-DEFINE_int32(keyboard_fd, -1,
-             "A fd for a socket where to accept keyboard connections");
+DEFINE_int32(
+    keyboard_fd, -1, "A fd for a socket where to accept keyboard connections");
 
-DEFINE_bool(write_virtio_input, false,
-            "Whether to write the virtio_input struct over the socket");
+DEFINE_bool(
+    write_virtio_input,
+    false,
+    "Whether to write the virtio_input struct over the socket");
 
 namespace {
 // Necessary to define here as the virtio_input.h header is not available
@@ -237,8 +240,8 @@ void AddKeyMappings(std::map<uint32_t, uint16_t>* key_mapping) {
   (*key_mapping)[cuttlefish::xk::VNCMenu] = KEY_MENU;
 }
 
-void InitInputEvent(struct input_event* evt, uint16_t type, uint16_t code,
-                    int32_t value) {
+void InitInputEvent(
+    struct input_event* evt, uint16_t type, uint16_t code, int32_t value) {
   evt->type = type;
   evt->code = code;
   evt->value = value;
@@ -279,8 +282,10 @@ class SocketVirtualInputs : public VirtualInputs {
   }
 
  private:
-  template<size_t num_events>
-  void SendEvents(cuttlefish::SharedFD socket, struct input_event (&event_buffer)[num_events]) {
+  template <size_t num_events>
+  void SendEvents(
+      cuttlefish::SharedFD socket,
+      struct input_event (&event_buffer)[num_events]) {
     std::lock_guard<std::mutex> lock(socket_mutex_);
     if (!socket->IsOpen()) {
       // This is unlikely as it would only happen between the start of the vnc
@@ -293,10 +298,10 @@ class SocketVirtualInputs : public VirtualInputs {
     if (FLAGS_write_virtio_input) {
       struct virtio_input_event virtio_events[num_events];
       for (size_t i = 0; i < num_events; i++) {
-        virtio_events[i] = (struct virtio_input_event) {
-          .type = event_buffer[i].type,
-          .code = event_buffer[i].code,
-          .value = event_buffer[i].value,
+        virtio_events[i] = (struct virtio_input_event){
+            .type = event_buffer[i].type,
+            .code = event_buffer[i].code,
+            .value = event_buffer[i].value,
         };
       }
       auto ret = socket->Write(virtio_events, sizeof(virtio_events));
@@ -347,6 +352,4 @@ class SocketVirtualInputs : public VirtualInputs {
 
 VirtualInputs::VirtualInputs() { AddKeyMappings(&keymapping_); }
 
-VirtualInputs* VirtualInputs::Get() {
-  return new SocketVirtualInputs();
-}
+VirtualInputs* VirtualInputs::Get() { return new SocketVirtualInputs(); }

@@ -63,9 +63,12 @@ bool BringUpIface(const std::string& name) {
   return status == 0;
 }
 
-bool CreateEthernetIface(const std::string& name, const std::string& bridge_name,
-                         bool has_ipv4_bridge, bool has_ipv6_bridge,
-                         bool use_ebtables_legacy) {
+bool CreateEthernetIface(
+    const std::string& name,
+    const std::string& bridge_name,
+    bool has_ipv4_bridge,
+    bool has_ipv6_bridge,
+    bool use_ebtables_legacy) {
   // assume bridge exists
 
   EthernetNetworkConfig config{false, false, false};
@@ -106,15 +109,15 @@ std::string MobileGatewayName(const std::string& ipaddr, uint16_t id) {
   return ss.str();
 }
 
-std::string MobileNetworkName(const std::string& ipaddr,
-                              const std::string& netmask, uint16_t id) {
+std::string MobileNetworkName(
+    const std::string& ipaddr, const std::string& netmask, uint16_t id) {
   std::stringstream ss;
   ss << ipaddr << "." << (4 * id) << netmask;
   return ss.str();
 }
 
-bool CreateMobileIface(const std::string& name, uint16_t id,
-                       const std::string& ipaddr) {
+bool CreateMobileIface(
+    const std::string& name, uint16_t id, const std::string& ipaddr) {
   if (id > kMaxIfaceNameId) {
     LOG(ERROR) << "ID exceeds maximum value to assign a netmask: " << id;
     return false;
@@ -141,8 +144,8 @@ bool CreateMobileIface(const std::string& name, uint16_t id,
   return true;
 }
 
-bool DestroyMobileIface(const std::string& name, uint16_t id,
-                        const std::string& ipaddr) {
+bool DestroyMobileIface(
+    const std::string& name, uint16_t id, const std::string& ipaddr) {
   if (id > 63) {
     LOG(ERROR) << "ID exceeds maximum value to assign a netmask: " << id;
     return false;
@@ -157,8 +160,10 @@ bool DestroyMobileIface(const std::string& name, uint16_t id,
   return DestroyIface(name);
 }
 
-bool AddGateway(const std::string& name, const std::string& gateway,
-                const std::string& netmask) {
+bool AddGateway(
+    const std::string& name,
+    const std::string& gateway,
+    const std::string& netmask) {
   std::stringstream ss;
   ss << "ip addr add " << gateway << netmask << " broadcast + dev " << name;
   auto command = ss.str();
@@ -168,8 +173,10 @@ bool AddGateway(const std::string& name, const std::string& gateway,
   return status == 0;
 }
 
-bool DestroyGateway(const std::string& name, const std::string& gateway,
-                    const std::string& netmask) {
+bool DestroyGateway(
+    const std::string& name,
+    const std::string& gateway,
+    const std::string& netmask) {
   std::stringstream ss;
   ss << "ip addr del " << gateway << netmask << " broadcast + dev " << name;
   auto command = ss.str();
@@ -179,8 +186,11 @@ bool DestroyGateway(const std::string& name, const std::string& gateway,
   return status == 0;
 }
 
-bool DestroyEthernetIface(const std::string& name, bool has_ipv4_bridge,
-                          bool has_ipv6_bridge, bool use_ebtables_legacy) {
+bool DestroyEthernetIface(
+    const std::string& name,
+    bool has_ipv4_bridge,
+    bool has_ipv6_bridge,
+    bool use_ebtables_legacy) {
   if (!has_ipv6_bridge) {
     DestroyEbtables(name, false, use_ebtables_legacy);
   }
@@ -192,8 +202,8 @@ bool DestroyEthernetIface(const std::string& name, bool has_ipv4_bridge,
   return DestroyIface(name);
 }
 
-void CleanupEthernetIface(const std::string& name,
-                          const EthernetNetworkConfig& config) {
+void CleanupEthernetIface(
+    const std::string& name, const EthernetNetworkConfig& config) {
   if (config.has_broute_ipv6) {
     DestroyEbtables(name, false, config.use_ebtables_legacy);
   }
@@ -207,20 +217,23 @@ void CleanupEthernetIface(const std::string& name,
   }
 }
 
-bool CreateEbtables(const std::string& name, bool use_ipv4,
-                    bool use_ebtables_legacy) {
+bool CreateEbtables(
+    const std::string& name, bool use_ipv4, bool use_ebtables_legacy) {
   return EbtablesBroute(name, use_ipv4, true, use_ebtables_legacy) &&
-         EbtablesFilter(name, use_ipv4, true, use_ebtables_legacy);
+      EbtablesFilter(name, use_ipv4, true, use_ebtables_legacy);
 }
 
-bool DestroyEbtables(const std::string& name, bool use_ipv4,
-                     bool use_ebtables_legacy) {
+bool DestroyEbtables(
+    const std::string& name, bool use_ipv4, bool use_ebtables_legacy) {
   return EbtablesBroute(name, use_ipv4, false, use_ebtables_legacy) &&
-         EbtablesFilter(name, use_ipv4, false, use_ebtables_legacy);
+      EbtablesFilter(name, use_ipv4, false, use_ebtables_legacy);
 }
 
-bool EbtablesBroute(const std::string& name, bool use_ipv4, bool add,
-                    bool use_ebtables_legacy) {
+bool EbtablesBroute(
+    const std::string& name,
+    bool use_ipv4,
+    bool add,
+    bool use_ebtables_legacy) {
   std::stringstream ss;
   // we don't know the name of the ebtables program, but since we're going to
   // exec this program name, make sure they can only choose between the two
@@ -239,8 +252,11 @@ bool EbtablesBroute(const std::string& name, bool use_ipv4, bool add,
   return status == 0;
 }
 
-bool EbtablesFilter(const std::string& name, bool use_ipv4, bool add,
-                    bool use_ebtables_legacy) {
+bool EbtablesFilter(
+    const std::string& name,
+    bool use_ipv4,
+    bool add,
+    bool use_ebtables_legacy) {
   std::stringstream ss;
   if (use_ebtables_legacy) {
     ss << kEbtablesLegacyName;
@@ -256,8 +272,8 @@ bool EbtablesFilter(const std::string& name, bool use_ipv4, bool add,
   return status == 0;
 }
 
-bool LinkTapToBridge(const std::string& tap_name,
-                     const std::string& bridge_name) {
+bool LinkTapToBridge(
+    const std::string& tap_name, const std::string& bridge_name) {
   std::stringstream ss;
   ss << "ip link set dev " << tap_name << " master " << bridge_name;
   auto command = ss.str();
@@ -335,8 +351,8 @@ bool CreateBridge(const std::string& name) {
 
 bool DestroyBridge(const std::string& name) { return DeleteIface(name); }
 
-bool SetupBridgeGateway(const std::string& bridge_name,
-                        const std::string& ipaddr) {
+bool SetupBridgeGateway(
+    const std::string& bridge_name, const std::string& ipaddr) {
   GatewayConfig config{false, false, false};
   auto gateway = ipaddr + ".1";
   auto netmask = "/24";
@@ -365,8 +381,10 @@ bool SetupBridgeGateway(const std::string& bridge_name,
   return ret;
 }
 
-void CleanupBridgeGateway(const std::string& name, const std::string& ipaddr,
-                          const GatewayConfig& config) {
+void CleanupBridgeGateway(
+    const std::string& name,
+    const std::string& ipaddr,
+    const GatewayConfig& config) {
   auto gateway = ipaddr + ".1";
   auto netmask = "/24";
   auto network = ipaddr + ".0" + netmask;
@@ -385,8 +403,10 @@ void CleanupBridgeGateway(const std::string& name, const std::string& ipaddr,
   }
 }
 
-bool StartDnsmasq(const std::string& bridge_name, const std::string& gateway,
-                  const std::string& dhcp_range) {
+bool StartDnsmasq(
+    const std::string& bridge_name,
+    const std::string& gateway,
+    const std::string& dhcp_range) {
   auto dns_servers = "8.8.8.8,8.8.4.4";
   auto dns6_servers = "2001:4860:4860::8888,2001:4860:4860::8844";
   std::stringstream ss;
@@ -454,8 +474,8 @@ bool IptableConfig(const std::string& network, bool add) {
   return status == 0;
 }
 
-bool CreateEthernetBridgeIface(const std::string& name,
-                               const std::string& ipaddr) {
+bool CreateEthernetBridgeIface(
+    const std::string& name, const std::string& ipaddr) {
   if (!CreateBridge(name)) {
     return false;
   }
@@ -468,8 +488,8 @@ bool CreateEthernetBridgeIface(const std::string& name,
   return true;
 }
 
-bool DestroyEthernetBridgeIface(const std::string& name,
-                                const std::string& ipaddr) {
+bool DestroyEthernetBridgeIface(
+    const std::string& name, const std::string& ipaddr) {
   GatewayConfig config{true, true, true};
 
   // Don't need to check if removing some part of the config failed, we need to

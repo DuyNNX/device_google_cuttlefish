@@ -34,7 +34,6 @@ bool TpmEncrypt(
     uint8_t* data_out,
     size_t data_size);
 
-
 /**
  * Decrypt `data_in` to `data_out`, which are both buffers of size `data_size`.
  *

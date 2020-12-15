@@ -16,19 +16,18 @@
 
 #include "common/libs/utils/network.h"
 
+#include <android-base/strings.h>
 #include <arpa/inet.h>
 #include <linux/if.h>
+#include <linux/if_packet.h>
 #include <linux/if_tun.h>
 #include <linux/types.h>
-#include <linux/if_packet.h>
+#include <netinet/ether.h>
 #include <netinet/ip.h>
 #include <netinet/udp.h>
-#include <netinet/ether.h>
 #include <string.h>
 
-#include <android-base/strings.h>
 #include "android-base/logging.h"
-
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/utils/environment.h"
 #include "common/libs/utils/subprocess.h"
@@ -37,9 +36,8 @@ namespace cuttlefish {
 namespace {
 
 static std::string DefaultHostArtifactsPath(const std::string& file_name) {
-  return (StringFromEnv("ANDROID_HOST_OUT", StringFromEnv("HOME", ".")) +
-          "/") +
-         file_name;
+  return (StringFromEnv("ANDROID_HOST_OUT", StringFromEnv("HOME", ".")) + "/") +
+      file_name;
 }
 
 // This should be the size of virtio_net_hdr_v1, from linux/virtio_net.h, but
@@ -57,8 +55,12 @@ static std::string DefaultHostArtifactsPath(const std::string& file_name) {
 // };
 static constexpr int SIZE_OF_VIRTIO_NET_HDR_V1 = 12;
 
-bool ParseAddress(const std::string& address, const std::string& separator,
-                  const std::size_t expected_size, int base, std::uint8_t* out) {
+bool ParseAddress(
+    const std::string& address,
+    const std::string& separator,
+    const std::size_t expected_size,
+    int base,
+    std::uint8_t* out) {
   auto components = android::base::Split(address, separator);
   if (components.size() != expected_size) {
     LOG(ERROR) << "Address \"" << address << "\" had wrong number of parts. "
@@ -72,7 +74,7 @@ bool ParseAddress(const std::string& address, const std::string& separator,
                  << "): outside range [0,255]";
       return false;
     }
-    out[i] = (std::uint8_t) out_part;
+    out[i] = (std::uint8_t)out_part;
   }
   return true;
 }
@@ -123,11 +125,12 @@ SharedFD OpenTapInterface(const std::string& interface_name) {
 
     // The interface's configuration may have been modified or just not set
     // correctly on creation. While qemu checks this and enforces the right
-    // configuration, crosvm does not, so it needs to be set before it's passed to
-    // it.
-    tap_fd->Ioctl(TUNSETOFFLOAD,
-                  reinterpret_cast<void*>(TUN_F_CSUM | TUN_F_UFO | TUN_F_TSO4 |
-                                        TUN_F_TSO6));
+    // configuration, crosvm does not, so it needs to be set before it's passed
+    // to it.
+    tap_fd->Ioctl(
+        TUNSETOFFLOAD,
+        reinterpret_cast<void*>(
+            TUN_F_CSUM | TUN_F_UFO | TUN_F_TSO4 | TUN_F_TSO6));
     int len = SIZE_OF_VIRTIO_NET_HDR_V1;
     tap_fd->Ioctl(TUNSETVNETHDRSZ, &len);
   }
@@ -196,13 +199,13 @@ std::ostream& operator<<(std::ostream& out, const DnsmasqDhcp4Lease& lease) {
   out << "DnsmasqDhcp4Lease(lease_time = \"" << std::dec << lease.expiry
       << ", mac_address = \"" << std::hex;
   for (int i = 0; i < 5; i++) {
-    out << (int) lease.mac_address[i] << ":";
+    out << (int)lease.mac_address[i] << ":";
   }
-  out << (int) lease.mac_address[5] << "\", ip_address = \"" << std::dec;
+  out << (int)lease.mac_address[5] << "\", ip_address = \"" << std::dec;
   for (int i = 0; i < 3; i++) {
-    out << (int) lease.ip_address[i] << ".";
+    out << (int)lease.ip_address[i] << ".";
   }
-  return out << (int) lease.ip_address[3] << "\", hostname = \""
+  return out << (int)lease.ip_address[3] << "\", hostname = \""
              << lease.hostname << "\", client_id = \"" << lease.client_id
              << "\")";
 }
@@ -248,47 +251,49 @@ struct __attribute__((packed)) CompleteReleaseFrame {
   Dhcp4ReleaseMessage dhcp;
 };
 
-static std::uint16_t ip_checksum(std::uint16_t *buf, std::size_t size) {
+static std::uint16_t ip_checksum(std::uint16_t* buf, std::size_t size) {
   std::uint32_t sum = 0;
   for (std::size_t i = 0; i < size; i++) {
     sum += buf[i];
   }
   sum = (sum >> 16) + (sum & 0xFFFF);
   sum += sum >> 16;
-  return (std::uint16_t) ~sum;
+  return (std::uint16_t)~sum;
 }
 
-bool ReleaseDhcp4(SharedFD tap, const std::uint8_t mac_address[6],
-                  const std::uint8_t ip_address[4],
-                  const std::uint8_t dhcp_server_ip[4]) {
+bool ReleaseDhcp4(
+    SharedFD tap,
+    const std::uint8_t mac_address[6],
+    const std::uint8_t ip_address[4],
+    const std::uint8_t dhcp_server_ip[4]) {
   CompleteReleaseFrame frame = {};
-  *reinterpret_cast<std::uint16_t*>(&frame.vnet[2]) = // hdr_len, little-endian
+  *reinterpret_cast<std::uint16_t*>(&frame.vnet[2]) =  // hdr_len, little-endian
       htole16(sizeof(ether_header) + sizeof(iphdr) + sizeof(udphdr));
 
   memcpy(frame.eth.ether_shost, mac_address, 6);
-  memset(frame.eth.ether_dhost, 255, 6); // Broadcast
+  memset(frame.eth.ether_dhost, 255, 6);  // Broadcast
   frame.eth.ether_type = htobe16(ETH_P_IP);
 
   frame.ip.ihl = 5;
   frame.ip.version = 4;
   frame.ip.id = 0;
-  frame.ip.ttl = 64; // hops
-  frame.ip.protocol = 17; // UDP
-  memcpy((std::uint8_t*) &frame.ip.saddr, ip_address, 4);
-  frame.ip.daddr = *(std::uint32_t*) dhcp_server_ip;
-  frame.ip.tot_len = htobe16(sizeof(frame.ip) + sizeof(frame.udp)
-                             + sizeof(frame.dhcp));
-  iphdr ip_copy = frame.ip; // original, it's in a packed struct
-  frame.ip.check = ip_checksum((unsigned short*) &ip_copy,
-                               sizeof(ip_copy) / sizeof(short));
+  frame.ip.ttl = 64;       // hops
+  frame.ip.protocol = 17;  // UDP
+  memcpy((std::uint8_t*)&frame.ip.saddr, ip_address, 4);
+  frame.ip.daddr = *(std::uint32_t*)dhcp_server_ip;
+  frame.ip.tot_len =
+      htobe16(sizeof(frame.ip) + sizeof(frame.udp) + sizeof(frame.dhcp));
+  iphdr ip_copy = frame.ip;  // original, it's in a packed struct
+  frame.ip.check =
+      ip_checksum((unsigned short*)&ip_copy, sizeof(ip_copy) / sizeof(short));
 
   frame.udp.source = htobe16(68);
   frame.udp.dest = htobe16(67);
   frame.udp.len = htobe16(sizeof(frame.udp) + sizeof(frame.dhcp));
 
-  frame.dhcp.op = 1; /* bootrequest */
-  frame.dhcp.htype = 1; // Ethernet
-  frame.dhcp.hlen = 6; /* mac address length */
+  frame.dhcp.op = 1;     /* bootrequest */
+  frame.dhcp.htype = 1;  // Ethernet
+  frame.dhcp.hlen = 6;   /* mac address length */
   frame.dhcp.xid = rand();
   frame.dhcp.secs = htobe16(3);
   frame.dhcp.flags = 0;
@@ -296,13 +301,13 @@ bool ReleaseDhcp4(SharedFD tap, const std::uint8_t mac_address[6],
   memcpy(frame.dhcp.client_harware_address, mac_address, 6);
   std::uint8_t magic_cookie[4] = {99, 130, 83, 99};
   memcpy(frame.dhcp.magic_cookie, magic_cookie, sizeof(magic_cookie));
-  frame.dhcp.message_type = { .code = 53, .len = 1, .message_type = 7 };
+  frame.dhcp.message_type = {.code = 53, .len = 1, .message_type = 7};
   frame.dhcp.server_identifier.code = 54;
   frame.dhcp.server_identifier.len = 4;
   memcpy(frame.dhcp.server_identifier.server_ip, dhcp_server_ip, 4);
   frame.dhcp.end_code = 255;
 
-  if (tap->Write((void*) &frame, sizeof(frame)) != sizeof(frame)) {
+  if (tap->Write((void*)&frame, sizeof(frame)) != sizeof(frame)) {
     LOG(ERROR) << "Could not write dhcprelease frame: \"" << tap->StrError()
                << "\". Connecting to wifi will likely not work.";
     return false;

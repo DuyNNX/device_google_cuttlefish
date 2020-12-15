@@ -17,6 +17,7 @@
 #include "host/frontend/vnc_server/vnc_server.h"
 
 #include <android-base/logging.h>
+
 #include "common/libs/utils/tcp_socket.h"
 #include "host/frontend/vnc_server/blackboard.h"
 #include "host/frontend/vnc_server/frame_buffer_watcher.h"
@@ -29,9 +30,9 @@ using cuttlefish::vnc::VncServer;
 
 VncServer::VncServer(int port, bool aggressive)
     : server_(port),
-    virtual_inputs_(VirtualInputs::Get()),
-    frame_buffer_watcher_{&bb_},
-    aggressive_{aggressive} {}
+      virtual_inputs_(VirtualInputs::Get()),
+      frame_buffer_watcher_{&bb_},
+      aggressive_{aggressive} {}
 
 void VncServer::MainLoop() {
   while (true) {
@@ -54,8 +55,8 @@ void VncServer::StartClientThread(ClientSocket sock) {
   // clients still running, the clients will all be left with dangling
   // pointers.
   frame_buffer_watcher_.IncClientCount();
-  VncClientConnection client(std::move(sock), virtual_inputs_, &bb_,
-                             aggressive_);
+  VncClientConnection client(
+      std::move(sock), virtual_inputs_, &bb_, aggressive_);
   client.StartSession();
   frame_buffer_watcher_.DecClientCount();
 }

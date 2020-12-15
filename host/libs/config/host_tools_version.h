@@ -23,4 +23,4 @@ namespace cuttlefish {
 
 std::map<std::string, uint32_t> HostToolsCrc();
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

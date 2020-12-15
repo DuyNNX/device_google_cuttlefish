@@ -19,4 +19,4 @@ namespace cuttlefish {
 
 void DefaultSubprocessLogging(char* argv[]);
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

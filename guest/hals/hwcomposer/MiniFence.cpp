@@ -22,21 +22,15 @@ namespace android {
 
 const sp<MiniFence> MiniFence::NO_FENCE = sp<MiniFence>(new MiniFence);
 
-MiniFence::MiniFence() :
-    mFenceFd(-1) {
-}
+MiniFence::MiniFence() : mFenceFd(-1) {}
 
-MiniFence::MiniFence(int fenceFd) :
-    mFenceFd(fenceFd) {
-}
+MiniFence::MiniFence(int fenceFd) : mFenceFd(fenceFd) {}
 
 MiniFence::~MiniFence() {
-    if (mFenceFd != -1) {
-        close(mFenceFd);
-    }
+  if (mFenceFd != -1) {
+    close(mFenceFd);
+  }
 }
 
-int MiniFence::dup() const {
-    return ::dup(mFenceFd);
-}
-}
+int MiniFence::dup() const { return ::dup(mFenceFd); }
+}  // namespace android

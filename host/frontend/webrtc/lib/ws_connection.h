@@ -15,6 +15,7 @@
 
 #pragma once
 
+#include <libwebsockets.h>
 #include <string.h>
 
 #include <deque>
@@ -25,8 +26,6 @@
 #include <string>
 #include <thread>
 #include <vector>
-
-#include <libwebsockets.h>
 
 class WsConnectionObserver {
  public:
@@ -62,7 +61,9 @@ class WsConnectionContext {
   virtual ~WsConnectionContext() = default;
 
   virtual std::shared_ptr<WsConnection> CreateConnection(
-      int port, const std::string& addr, const std::string& path,
+      int port,
+      const std::string& addr,
+      const std::string& path,
       WsConnection::Security secure,
       std::weak_ptr<WsConnectionObserver> observer,
       const std::vector<std::pair<std::string, std::string>>& headers = {}) = 0;

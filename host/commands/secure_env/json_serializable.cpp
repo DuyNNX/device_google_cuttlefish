@@ -15,10 +15,10 @@
 
 #include "host/commands/secure_env/json_serializable.h"
 
-#include <fstream>
-
 #include <android-base/logging.h>
 #include <keymaster/serializable.h>
+
+#include <fstream>
 
 #include "host/commands/secure_env/encrypted_serializable.h"
 #include "host/commands/secure_env/hmac_serializable.h"
@@ -27,7 +27,7 @@
 static constexpr char kUniqueKey[] = "JsonSerializable";
 
 class JsonSerializable : public keymaster::Serializable {
-public:
+ public:
   JsonSerializable(Json::Value& json);
 
   size_t SerializedSize() const override;
@@ -35,7 +35,8 @@ public:
   uint8_t* Serialize(uint8_t* buf, const uint8_t* end) const override;
 
   bool Deserialize(const uint8_t** buf_ptr, const uint8_t* buf_end) override;
-private:
+
+ private:
   Json::Value& json_;
 };
 

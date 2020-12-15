@@ -18,8 +18,8 @@
 #include <android-base/logging.h>
 #include <keymaster/contexts/soft_attestation_cert.h>
 #include <keymaster/km_openssl/aes_key.h>
-#include <keymaster/km_openssl/attestation_utils.h>
 #include <keymaster/km_openssl/asymmetric_key.h>
+#include <keymaster/km_openssl/attestation_utils.h>
 #include <keymaster/km_openssl/ec_key_factory.h>
 #include <keymaster/km_openssl/hmac_key.h>
 #include <keymaster/km_openssl/rsa_key_factory.h>
@@ -27,22 +27,22 @@
 #include <keymaster/km_openssl/triple_des_key.h>
 
 #include "host/commands/secure_env/tpm_attestation_record.h"
-#include "host/commands/secure_env/tpm_random_source.h"
 #include "host/commands/secure_env/tpm_key_blob_maker.h"
+#include "host/commands/secure_env/tpm_random_source.h"
 
 using keymaster::AuthorizationSet;
-using keymaster::KeymasterKeyBlob;
 using keymaster::KeyFactory;
+using keymaster::KeymasterKeyBlob;
 using keymaster::OperationFactory;
 
 TpmKeymasterContext::TpmKeymasterContext(
     TpmResourceManager& resource_manager,
     keymaster::KeymasterEnforcement& enforcement)
-    : resource_manager_(resource_manager)
-    , enforcement_(enforcement)
-    , key_blob_maker_(new TpmKeyBlobMaker(resource_manager_))
-    , random_source_(new TpmRandomSource(resource_manager_.Esys()))
-    , attestation_context_(new TpmAttestationRecordContext()) {
+    : resource_manager_(resource_manager),
+      enforcement_(enforcement),
+      key_blob_maker_(new TpmKeyBlobMaker(resource_manager_)),
+      random_source_(new TpmRandomSource(resource_manager_.Esys())),
+      attestation_context_(new TpmAttestationRecordContext()) {
   key_factories_.emplace(
       KM_ALGORITHM_RSA, new keymaster::RsaKeyFactory(key_blob_maker_.get()));
   key_factories_.emplace(
@@ -94,7 +94,7 @@ const OperationFactory* TpmKeymasterContext::GetOperationFactory(
   auto key_factory = GetKeyFactory(algorithm);
   if (key_factory == nullptr) {
     LOG(ERROR) << "Tried to get operation factory for " << purpose
-              << " for invalid algorithm " << algorithm;
+               << " for invalid algorithm " << algorithm;
     return nullptr;
   }
   auto operation_factory = key_factory->GetOperationFactory(purpose);
@@ -106,12 +106,13 @@ const OperationFactory* TpmKeymasterContext::GetOperationFactory(
 }
 
 const keymaster_algorithm_t* TpmKeymasterContext::GetSupportedAlgorithms(
-      size_t* algorithms_count) const {
+    size_t* algorithms_count) const {
   *algorithms_count = supported_algorithms_.size();
   return supported_algorithms_.data();
 }
 
-// Based on https://cs.android.com/android/platform/superproject/+/master:system/keymaster/key_blob_utils/software_keyblobs.cpp;l=44;drc=master
+// Based on
+// https://cs.android.com/android/platform/superproject/+/master:system/keymaster/key_blob_utils/software_keyblobs.cpp;l=44;drc=master
 
 static bool UpgradeIntegerTag(
     keymaster_tag_t tag,
@@ -139,7 +140,8 @@ static bool UpgradeIntegerTag(
   return true;
 }
 
-// Based on https://cs.android.com/android/platform/superproject/+/master:system/keymaster/key_blob_utils/software_keyblobs.cpp;l=310;drc=master
+// Based on
+// https://cs.android.com/android/platform/superproject/+/master:system/keymaster/key_blob_utils/software_keyblobs.cpp;l=310;drc=master
 
 keymaster_error_t TpmKeymasterContext::UpgradeKeyBlob(
     const KeymasterKeyBlob& blob_to_upgrade,
@@ -219,12 +221,8 @@ keymaster_error_t TpmKeymasterContext::ParseKeyBlob(
   keymaster::AuthorizationSet sw_enforced;
   keymaster::KeymasterKeyBlob key_material;
 
-  auto rc =
-      key_blob_maker_->UnwrapKeyBlob(
-          blob,
-          &hw_enforced,
-          &sw_enforced,
-          &key_material);
+  auto rc = key_blob_maker_->UnwrapKeyBlob(
+      blob, &hw_enforced, &sw_enforced, &key_material);
   if (rc != KM_ERROR_OK) {
     LOG(ERROR) << "Failed to unwrap key: " << rc;
     return rc;
@@ -242,13 +240,12 @@ keymaster_error_t TpmKeymasterContext::ParseKeyBlob(
     LOG(ERROR) << "Unable to find key factory for " << algorithm;
     return KM_ERROR_UNSUPPORTED_ALGORITHM;
   }
-  rc =
-      factory->LoadKey(
-          std::move(key_material),
-          additional_params,
-          std::move(hw_enforced),
-          std::move(sw_enforced),
-          key);
+  rc = factory->LoadKey(
+      std::move(key_material),
+      additional_params,
+      std::move(hw_enforced),
+      std::move(sw_enforced),
+      key);
   if (rc != KM_ERROR_OK) {
     LOG(ERROR) << "Unable to load unwrapped key: " << rc;
   }
@@ -264,7 +261,8 @@ keymaster::KeymasterEnforcement* TpmKeymasterContext::enforcement_policy() {
   return &enforcement_;
 }
 
-// Based on https://cs.android.com/android/platform/superproject/+/master:system/keymaster/contexts/pure_soft_keymaster_context.cpp;l=261;drc=8367d5351c4d417a11f49b12394b63a413faa02d
+// Based on
+// https://cs.android.com/android/platform/superproject/+/master:system/keymaster/contexts/pure_soft_keymaster_context.cpp;l=261;drc=8367d5351c4d417a11f49b12394b63a413faa02d
 
 keymaster_error_t TpmKeymasterContext::GenerateAttestation(
     const keymaster::Key& key,
@@ -273,7 +271,8 @@ keymaster_error_t TpmKeymasterContext::GenerateAttestation(
   LOG(INFO) << "TODO(b/155697200): Link attestation back to the TPM";
   keymaster_error_t error = KM_ERROR_OK;
   keymaster_algorithm_t key_algorithm;
-  if (!key.authorizations().GetTagValue(keymaster::TAG_ALGORITHM, &key_algorithm)) {
+  if (!key.authorizations().GetTagValue(
+          keymaster::TAG_ALGORITHM, &key_algorithm)) {
     return KM_ERROR_UNKNOWN_ERROR;
   }
 
@@ -287,7 +286,8 @@ keymaster_error_t TpmKeymasterContext::GenerateAttestation(
   const keymaster::AsymmetricKey& asymmetric_key =
       static_cast<const keymaster::AsymmetricKey&>(key);
 
-  auto attestation_chain = keymaster::getAttestationChain(key_algorithm, &error);
+  auto attestation_chain =
+      keymaster::getAttestationChain(key_algorithm, &error);
   if (error != KM_ERROR_OK) {
     return error;
   }
@@ -298,7 +298,8 @@ keymaster_error_t TpmKeymasterContext::GenerateAttestation(
   }
 
   return keymaster::generate_attestation(
-      asymmetric_key, attest_params,
+      asymmetric_key,
+      attest_params,
       *attestation_chain,
       *attestation_key,
       *attestation_context_,

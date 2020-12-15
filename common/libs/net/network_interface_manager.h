@@ -39,8 +39,8 @@ class NetworkInterfaceManager {
   // Open existing network interface.
   //
   // NOTE: this method does not fill in any NetworkInterface details yet.
-  std::unique_ptr<NetworkInterface> Open(const std::string& if_name,
-                                         const std::string& if_name_alt);
+  std::unique_ptr<NetworkInterface> Open(
+      const std::string& if_name, const std::string& if_name_alt);
 
   // Apply changes made to existing network interface.
   // This method cannot be used to instantiate new network interfaces.
@@ -48,8 +48,8 @@ class NetworkInterfaceManager {
 
   // Create new connected pair of virtual (veth) interfaces.
   // Supplied pair of interfaces describe both endpoints' properties.
-  bool CreateVethPair(const NetworkInterface& first,
-                      const NetworkInterface& second);
+  bool CreateVethPair(
+      const NetworkInterface& first, const NetworkInterface& second);
 
   // Creates new NetworkInterfaceManager.
   static std::unique_ptr<NetworkInterfaceManager> New(
@@ -64,7 +64,7 @@ class NetworkInterfaceManager {
   std::unique_ptr<NetlinkClient> nl_client_;
 
   NetworkInterfaceManager(const NetworkInterfaceManager&);
-  NetworkInterfaceManager& operator= (const NetworkInterfaceManager&);
+  NetworkInterfaceManager& operator=(const NetworkInterfaceManager&);
 };
 
 }  // namespace cuttlefish

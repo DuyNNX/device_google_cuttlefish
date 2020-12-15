@@ -13,11 +13,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include <iostream>
-
-#include <android-base/strings.h>
 #include <android-base/logging.h>
+#include <android-base/strings.h>
 #include <gflags/gflags.h>
+
+#include <iostream>
 
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
@@ -31,17 +31,26 @@
 
 using cuttlefish::StringFromEnv;
 
-DEFINE_string(assembly_dir, StringFromEnv("HOME", ".") + "/cuttlefish_assembly",
-              "A directory to put generated files common between instances");
-DEFINE_string(instance_dir, StringFromEnv("HOME", ".") + "/cuttlefish_runtime",
-              "A directory to put all instance specific files");
-DEFINE_bool(resume, true, "Resume using the disk from the last session, if "
-                          "possible. i.e., if --noresume is passed, the disk "
-                          "will be reset to the state it was initially launched "
-                          "in. This flag is ignored if the underlying partition "
-                          "images have been updated since the first launch.");
-DEFINE_int32(modem_simulator_count, 1,
-             "Modem simulator count corresponding to maximum sim number");
+DEFINE_string(
+    assembly_dir,
+    StringFromEnv("HOME", ".") + "/cuttlefish_assembly",
+    "A directory to put generated files common between instances");
+DEFINE_string(
+    instance_dir,
+    StringFromEnv("HOME", ".") + "/cuttlefish_runtime",
+    "A directory to put all instance specific files");
+DEFINE_bool(
+    resume,
+    true,
+    "Resume using the disk from the last session, if "
+    "possible. i.e., if --noresume is passed, the disk "
+    "will be reset to the state it was initially launched "
+    "in. This flag is ignored if the underlying partition "
+    "images have been updated since the first launch.");
+DEFINE_int32(
+    modem_simulator_count,
+    1,
+    "Modem simulator count corresponding to maximum sim number");
 
 namespace cuttlefish {
 namespace {
@@ -98,7 +107,7 @@ void ValidateAdbModeFlag(const CuttlefishConfig& config) {
 }
 
 #ifndef O_TMPFILE
-# define O_TMPFILE (020000000 | O_DIRECTORY)
+#define O_TMPFILE (020000000 | O_DIRECTORY)
 #endif
 
 const CuttlefishConfig* InitFilesystemAndCreateConfig(
@@ -110,18 +119,17 @@ const CuttlefishConfig* InitFilesystemAndCreateConfig(
   }
   assembly_dir_parent =
       assembly_dir_parent.substr(0, FLAGS_assembly_dir.rfind('/'));
-  auto log =
-      SharedFD::Open(
-          assembly_dir_parent,
-          O_WRONLY | O_TMPFILE,
-          S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP);
+  auto log = SharedFD::Open(
+      assembly_dir_parent,
+      O_WRONLY | O_TMPFILE,
+      S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP);
   if (!log->IsOpen()) {
     LOG(ERROR) << "Could not open O_TMPFILE precursor to assemble_cvd.log: "
                << log->StrError();
   } else {
     android::base::SetLogger(TeeLogger({
-      {ConsoleSeverity(), SharedFD::Dup(2)},
-      {LogFileSeverity(), log},
+        {ConsoleSeverity(), SharedFD::Dup(2)},
+        {LogFileSeverity(), log},
     }));
   }
 
@@ -139,9 +147,10 @@ const CuttlefishConfig* InitFilesystemAndCreateConfig(
         fetcher_config);
     std::set<std::string> preserving;
     if (FLAGS_resume && ShouldCreateAllCompositeDisks(config)) {
-      LOG(INFO) << "Requested resuming a previous session (the default behavior) "
-                << "but the base images have changed under the overlay, making the "
-                << "overlay incompatible. Wiping the overlay files.";
+      LOG(INFO)
+          << "Requested resuming a previous session (the default behavior) "
+          << "but the base images have changed under the overlay, making the "
+          << "overlay incompatible. Wiping the overlay files.";
     } else if (FLAGS_resume && !ShouldCreateAllCompositeDisks(config)) {
       preserving.insert("overlay.img");
       preserving.insert("gpt_header.img");
@@ -174,8 +183,8 @@ const CuttlefishConfig* InitFilesystemAndCreateConfig(
     CHECK(EnsureDirectoryExists(FLAGS_assembly_dir));
     if (log->LinkAtCwd(config.AssemblyPath("assemble_cvd.log"))) {
       LOG(ERROR) << "Unable to persist assemble_cvd log at "
-                  << config.AssemblyPath("assemble_cvd.log")
-                  << ": " << log->StrError();
+                 << config.AssemblyPath("assemble_cvd.log") << ": "
+                 << log->StrError();
     }
     std::string disk_hole_dir = FLAGS_assembly_dir + "/disk_hole";
     CHECK(EnsureDirectoryExists(disk_hole_dir));
@@ -192,9 +201,11 @@ const CuttlefishConfig* InitFilesystemAndCreateConfig(
     CHECK(SaveConfig(config)) << "Failed to initialize configuration";
   }
 
-  std::string first_instance = FLAGS_instance_dir + "." + std::to_string(GetInstance());
+  std::string first_instance =
+      FLAGS_instance_dir + "." + std::to_string(GetInstance());
   CHECK_EQ(symlink(first_instance.c_str(), FLAGS_instance_dir.c_str()), 0)
-      << "Could not symlink \"" << first_instance << "\" to \"" << FLAGS_instance_dir << "\"";
+      << "Could not symlink \"" << first_instance << "\" to \""
+      << FLAGS_instance_dir << "\"";
 
   // Do this early so that the config object is ready for anything that needs it
   auto config = CuttlefishConfig::Get();
@@ -207,7 +218,7 @@ const CuttlefishConfig* InitFilesystemAndCreateConfig(
   return config;
 }
 
-} // namespace
+}  // namespace
 
 int AssembleCvdMain(int argc, char** argv) {
   setenv("ANDROID_LOG_TAGS", "*:v", /* overwrite */ 0);
@@ -215,21 +226,22 @@ int AssembleCvdMain(int argc, char** argv) {
 
   int tty = isatty(0);
   int error_num = errno;
-  CHECK_EQ(tty, 0)
-      << "stdin was a tty, expected to be passed the output of a previous stage. "
-      << "Did you mean to run launch_cvd?";
-  CHECK(error_num != EBADF)
-      << "stdin was not a valid file descriptor, expected to be passed the output "
-      << "of launch_cvd. Did you mean to run launch_cvd?";
+  CHECK_EQ(tty, 0) << "stdin was a tty, expected to be passed the output of a "
+                      "previous stage. "
+                   << "Did you mean to run launch_cvd?";
+  CHECK(error_num != EBADF) << "stdin was not a valid file descriptor, "
+                               "expected to be passed the output "
+                            << "of launch_cvd. Did you mean to run launch_cvd?";
 
   std::string input_files_str;
   {
     auto input_fd = SharedFD::Dup(0);
     auto bytes_read = ReadAll(input_fd, &input_files_str);
-    CHECK(bytes_read >= 0)
-        << "Failed to read input files. Error was \"" << input_fd->StrError() << "\"";
+    CHECK(bytes_read >= 0) << "Failed to read input files. Error was \""
+                           << input_fd->StrError() << "\"";
   }
-  std::vector<std::string> input_files = android::base::Split(input_files_str, "\n");
+  std::vector<std::string> input_files =
+      android::base::Split(input_files_str, "\n");
 
   CHECK(ParseCommandLineFlags(&argc, &argv)) << "Failed to parse arguments";
 
@@ -241,7 +253,7 @@ int AssembleCvdMain(int argc, char** argv) {
   return 0;
 }
 
-} // namespace cuttlefish
+}  // namespace cuttlefish
 
 int main(int argc, char** argv) {
   return cuttlefish::AssembleCvdMain(argc, argv);

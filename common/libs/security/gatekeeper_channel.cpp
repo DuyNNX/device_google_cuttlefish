@@ -16,12 +16,12 @@
 
 #include "common/libs/security/gatekeeper_channel.h"
 
+#include <android-base/logging.h>
+
 #include <cstdlib>
 
-#include <android-base/logging.h>
-#include "keymaster/android_keymaster_utils.h"
-
 #include "common/libs/fs/shared_buf.h"
+#include "keymaster/android_keymaster_utils.h"
 
 namespace cuttlefish {
 
@@ -36,15 +36,12 @@ ManagedGatekeeperMessage CreateGatekeeperMessage(
 }
 
 void GatekeeperCommandDestroyer::operator()(GatekeeperRawMessage* ptr) {
-  {
-    keymaster::Eraser(ptr, sizeof(GatekeeperRawMessage) + ptr->payload_size);
-  }
+  { keymaster::Eraser(ptr, sizeof(GatekeeperRawMessage) + ptr->payload_size); }
   std::free(ptr);
 }
 
 GatekeeperChannel::GatekeeperChannel(SharedFD input, SharedFD output)
-    : input_(input), output_(output) {
-}
+    : input_(input), output_(output) {}
 
 bool GatekeeperChannel::SendRequest(
     uint32_t command, const gatekeeper::GateKeeperMessage& message) {
@@ -83,9 +80,10 @@ ManagedGatekeeperMessage GatekeeperChannel::ReceiveMessage() {
     return {};
   }
   LOG(DEBUG) << "Received message with id: " << message_header.cmd;
-  auto message = CreateGatekeeperMessage(message_header.cmd,
-                                         message_header.is_response,
-                                         message_header.payload_size);
+  auto message = CreateGatekeeperMessage(
+      message_header.cmd,
+      message_header.is_response,
+      message_header.payload_size);
   auto message_bytes = reinterpret_cast<char*>(message->payload);
   read = ReadExact(input_, message_bytes, message->payload_size);
   if (read != message->payload_size) {
@@ -95,4 +93,4 @@ ManagedGatekeeperMessage GatekeeperChannel::ReceiveMessage() {
   return message;
 }
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

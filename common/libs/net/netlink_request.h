@@ -45,8 +45,8 @@ class NetlinkRequest {
   // Add an IFLA tag followed by an integer.
   template <typename T>
   void AddInt(uint16_t type, T value) {
-    static_assert(std::is_integral<T>::value,
-                  "AddInt must be used on integer types.");
+    static_assert(
+        std::is_integral<T>::value, "AddInt must be used on integer types.");
     AppendTag(type, &value, sizeof(value));
   }
 
@@ -89,12 +89,14 @@ class NetlinkRequest {
   void* ReserveRaw(size_t length);
 
   // Append specialized data.
-  template <typename T> T* Append(const T& data) {
+  template <typename T>
+  T* Append(const T& data) {
     return static_cast<T*>(AppendRaw(&data, sizeof(T)));
   }
 
   // Reserve specialized data.
-  template <typename T> T* Reserve() {
+  template <typename T>
+  T* Reserve() {
     return static_cast<T*>(ReserveRaw(sizeof(T)));
   }
 
@@ -106,7 +108,7 @@ class NetlinkRequest {
   nlmsghdr* header_;
 
   NetlinkRequest(const NetlinkRequest&) = delete;
-  NetlinkRequest& operator= (const NetlinkRequest&) = delete;
+  NetlinkRequest& operator=(const NetlinkRequest&) = delete;
 };
 }  // namespace cuttlefish
 #endif  // COMMON_LIBS_NET_NETLINK_REQUEST_H_

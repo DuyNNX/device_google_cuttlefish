@@ -16,13 +16,6 @@
 
 #include "host/frontend/webrtc/lib/local_recorder.h"
 
-#include <atomic>
-#include <chrono>
-#include <list>
-#include <mutex>
-#include <thread>
-#include <vector>
-
 #include <android-base/logging.h>
 #include <api/media_stream_interface.h>
 #include <api/rtp_parameters.h>
@@ -35,6 +28,13 @@
 #include <mkvmuxer/mkvwriter.h>
 #include <system_wrappers/include/clock.h>
 
+#include <atomic>
+#include <chrono>
+#include <list>
+#include <mutex>
+#include <thread>
+#include <vector>
+
 namespace cuttlefish {
 namespace webrtc_streaming {
 
@@ -44,9 +44,9 @@ constexpr double kRtpTicksPerUs = kRtpTicksPerMs / 1000.;
 constexpr double kRtpTicksPerNs = kRtpTicksPerUs / 1000.;
 
 class LocalRecorder::Display
-    : public webrtc::EncodedImageCallback
-    , public rtc::VideoSinkInterface<webrtc::VideoFrame> {
-public:
+    : public webrtc::EncodedImageCallback,
+      public rtc::VideoSinkInterface<webrtc::VideoFrame> {
+ public:
   Display(LocalRecorder::Impl& impl);
 
   void EncoderLoop();
@@ -75,7 +75,7 @@ public:
 };
 
 class LocalRecorder::Impl {
-public:
+ public:
   mkvmuxer::MkvWriter file_writer_;
   mkvmuxer::Segment segment_;
   std::unique_ptr<webrtc::VideoEncoderFactory> encoder_factory_;
@@ -111,8 +111,7 @@ std::unique_ptr<LocalRecorder> LocalRecorder::Create(
 }
 
 LocalRecorder::LocalRecorder(std::unique_ptr<LocalRecorder::Impl> impl)
-    : impl_(std::move(impl)) {
-}
+    : impl_(std::move(impl)) {}
 
 LocalRecorder::~LocalRecorder() = default;
 
@@ -123,8 +122,8 @@ void LocalRecorder::AddDisplay(
   std::unique_ptr<Display> display(new Display(*impl_));
   display->source_ = source;
 
-  display->video_encoder_ =
-      impl_->encoder_factory_->CreateVideoEncoder(webrtc::SdpVideoFormat("VP8"));
+  display->video_encoder_ = impl_->encoder_factory_->CreateVideoEncoder(
+      webrtc::SdpVideoFormat("VP8"));
   if (!display->video_encoder_) {
     LOG(ERROR) << "Could not create vp8 video encoder";
     return;
@@ -137,17 +136,17 @@ void LocalRecorder::AddDisplay(
   }
   source->AddOrUpdateSink(display.get(), rtc::VideoSinkWants{});
 
-  webrtc::VideoCodec codec {};
+  webrtc::VideoCodec codec{};
   memset(&codec, 0, sizeof(codec));
   codec.codecType = webrtc::kVideoCodecVP8;
   codec.width = width;
   codec.height = height;
-  codec.startBitrate = 1000; // kilobits/sec
+  codec.startBitrate = 1000;  // kilobits/sec
   codec.maxBitrate = 2000;
   codec.minBitrate = 0;
   codec.maxFramerate = 60;
   codec.active = true;
-  codec.qpMax = 56; // kDefaultMaxQp from simulcast_encoder_adapter.cc
+  codec.qpMax = 56;  // kDefaultMaxQp from simulcast_encoder_adapter.cc
   codec.mode = webrtc::VideoCodecMode::kScreensharing;
   codec.expect_encode_from_texture = false;
   *codec.VP8() = webrtc::VideoEncoder::GetDefaultVp8Settings();
@@ -162,9 +161,8 @@ void LocalRecorder::AddDisplay(
   }
 
   display->encoder_running_ = true;
-  display->encoder_thread_ = std::thread([](Display* display) {
-    display->EncoderLoop();
-  }, display.get());
+  display->encoder_thread_ = std::thread(
+      [](Display* display) { display->EncoderLoop(); }, display.get());
 
   std::lock_guard lock(impl_->mkv_mutex_);
   display->video_track_number_ =
@@ -187,8 +185,7 @@ void LocalRecorder::Stop() {
   impl_->segment_.Finalize();
 }
 
-LocalRecorder::Display::Display(LocalRecorder::Impl& impl) : impl_(impl) {
-}
+LocalRecorder::Display::Display(LocalRecorder::Impl& impl) : impl_(impl) {}
 
 void LocalRecorder::Display::OnFrame(const webrtc::VideoFrame& frame) {
   std::lock_guard queue_lock(encode_queue_mutex_);
@@ -224,9 +221,8 @@ void LocalRecorder::Display::EncoderLoop() {
     if (start_timestamp.time_since_epoch().count() == 0) {
       start_timestamp = now;
     }
-    auto timestamp_diff =
-        std::chrono::duration_cast<std::chrono::microseconds>(
-              now - start_timestamp);
+    auto timestamp_diff = std::chrono::duration_cast<std::chrono::microseconds>(
+        now - start_timestamp);
     frame->set_timestamp_us(timestamp_diff.count());
     frame->set_timestamp(timestamp_diff.count() * kRtpTicksPerUs);
 
@@ -273,9 +269,8 @@ webrtc::EncodedImageCallback::Result LocalRecorder::Display::OnEncodedImage(
       is_key);
 
   webrtc::EncodedImageCallback::Result result(
-      success
-          ? webrtc::EncodedImageCallback::Result::Error::OK
-          : webrtc::EncodedImageCallback::Result::Error::ERROR_SEND_FAILED);
+      success ? webrtc::EncodedImageCallback::Result::Error::OK
+              : webrtc::EncodedImageCallback::Result::Error::ERROR_SEND_FAILED);
 
   if (success) {
     result.frame_id = encoded_image.Timestamp();
@@ -283,6 +278,5 @@ webrtc::EncodedImageCallback::Result LocalRecorder::Display::OnEncodedImage(
   return result;
 }
 
-} // namespace webrtc_streaming
-} // namespace cuttlefish
-
+}  // namespace webrtc_streaming
+}  // namespace cuttlefish

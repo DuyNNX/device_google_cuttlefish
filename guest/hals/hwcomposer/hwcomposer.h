@@ -15,10 +15,10 @@
  */
 #pragma once
 
-#include <memory>
-
 #include <hardware/hwcomposer.h>
 #include <hardware/hwcomposer_defs.h>
+
+#include <memory>
 
 #include "guest/hals/hwcomposer/screen_view.h"
 
@@ -27,7 +27,9 @@
 #define IS_EXTERNAL_DISPLAY(x) ((x) == HWC_DISPLAY_EXTERNAL)
 
 namespace cuttlefish {
-int cvd_hwc_open(std::unique_ptr<ScreenView> screen_view,
-                 const struct hw_module_t* module, const char* name,
-                 struct hw_device_t** device);
+int cvd_hwc_open(
+    std::unique_ptr<ScreenView> screen_view,
+    const struct hw_module_t* module,
+    const char* name,
+    struct hw_device_t** device);
 }  // namespace cuttlefish

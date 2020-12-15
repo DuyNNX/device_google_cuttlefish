@@ -1,10 +1,9 @@
 #include "host/commands/run_cvd/launch.h"
 
-#include <sys/stat.h>
-#include <sys/types.h>
-
 #include <android-base/logging.h>
 #include <android-base/strings.h>
+#include <sys/stat.h>
+#include <sys/types.h>
 
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
@@ -29,7 +28,7 @@ std::string GetAdbConnectorTcpArg(const CuttlefishConfig& config) {
 std::string GetAdbConnectorVsockArg(const CuttlefishConfig& config) {
   auto instance = config.ForDefaultInstance();
   return std::string{"vsock:"} + std::to_string(instance.vsock_guest_cid()) +
-         std::string{":5555"};
+      std::string{":5555"};
 }
 
 bool AdbModeEnabled(const CuttlefishConfig& config, AdbMode mode) {
@@ -39,13 +38,13 @@ bool AdbModeEnabled(const CuttlefishConfig& config, AdbMode mode) {
 bool AdbVsockTunnelEnabled(const CuttlefishConfig& config) {
   auto instance = config.ForDefaultInstance();
   return instance.vsock_guest_cid() > 2 &&
-         AdbModeEnabled(config, AdbMode::VsockTunnel);
+      AdbModeEnabled(config, AdbMode::VsockTunnel);
 }
 
 bool AdbVsockHalfTunnelEnabled(const CuttlefishConfig& config) {
   auto instance = config.ForDefaultInstance();
   return instance.vsock_guest_cid() > 2 &&
-         AdbModeEnabled(config, AdbMode::VsockHalfTunnel);
+      AdbModeEnabled(config, AdbMode::VsockHalfTunnel);
 }
 
 bool AdbTcpConnectorEnabled(const CuttlefishConfig& config) {
@@ -56,7 +55,7 @@ bool AdbTcpConnectorEnabled(const CuttlefishConfig& config) {
 
 bool AdbVsockConnectorEnabled(const CuttlefishConfig& config) {
   return config.run_adb_connector() &&
-         AdbModeEnabled(config, AdbMode::NativeVsock);
+      AdbModeEnabled(config, AdbMode::NativeVsock);
 }
 
 OnSocketReadyCb GetOnSubprocessExitCallback(const CuttlefishConfig& config) {
@@ -87,10 +86,10 @@ void CreateStreamerServers(Command* cmd, const CuttlefishConfig& config) {
   if (config.vm_manager() == QemuManager::name()) {
     cmd->AddParameter("-write_virtio_input");
 
-    touch_server = SharedFD::VsockServer(instance.touch_server_port(),
-                                         SOCK_STREAM);
-    keyboard_server = SharedFD::VsockServer(instance.keyboard_server_port(),
-                                            SOCK_STREAM);
+    touch_server =
+        SharedFD::VsockServer(instance.touch_server_port(), SOCK_STREAM);
+    keyboard_server =
+        SharedFD::VsockServer(instance.keyboard_server_port(), SOCK_STREAM);
   } else {
     touch_server = CreateUnixInputServer(instance.touch_socket_path());
     keyboard_server = CreateUnixInputServer(instance.keyboard_socket_path());
@@ -113,8 +112,8 @@ void CreateStreamerServers(Command* cmd, const CuttlefishConfig& config) {
       config.gpu_mode() == kGpuModeGfxStream) {
     frames_server = CreateUnixInputServer(instance.frames_socket_path());
   } else {
-    frames_server = SharedFD::VsockServer(instance.frames_server_port(),
-                                          SOCK_STREAM);
+    frames_server =
+        SharedFD::VsockServer(instance.frames_server_port(), SOCK_STREAM);
   }
   if (!frames_server->IsOpen()) {
     LOG(ERROR) << "Could not open frames server: " << frames_server->StrError();
@@ -126,7 +125,8 @@ void CreateStreamerServers(Command* cmd, const CuttlefishConfig& config) {
 }  // namespace
 
 std::vector<SharedFD> LaunchKernelLogMonitor(
-    const CuttlefishConfig& config, ProcessMonitor* process_monitor,
+    const CuttlefishConfig& config,
+    ProcessMonitor* process_monitor,
     unsigned int number_of_event_pipes) {
   auto instance = config.ForDefaultInstance();
   auto log_name = instance.kernel_log_pipe_name();
@@ -152,7 +152,8 @@ std::vector<SharedFD> LaunchKernelLogMonitor(
     for (unsigned int i = 0; i < number_of_event_pipes; ++i) {
       SharedFD event_pipe_write_end, event_pipe_read_end;
       if (!SharedFD::Pipe(&event_pipe_read_end, &event_pipe_write_end)) {
-        LOG(ERROR) << "Unable to create kernel log events pipe: " << strerror(errno);
+        LOG(ERROR) << "Unable to create kernel log events pipe: "
+                   << strerror(errno);
         std::exit(RunnerExitCodes::kPipeIOError);
       }
       if (i > 0) {
@@ -164,14 +165,14 @@ std::vector<SharedFD> LaunchKernelLogMonitor(
     param_builder.Build();
   }
 
-  process_monitor->StartSubprocess(std::move(command),
-                                   GetOnSubprocessExitCallback(config));
+  process_monitor->StartSubprocess(
+      std::move(command), GetOnSubprocessExitCallback(config));
 
   return ret;
 }
 
-void LaunchLogcatReceiver(const CuttlefishConfig& config,
-                          ProcessMonitor* process_monitor) {
+void LaunchLogcatReceiver(
+    const CuttlefishConfig& config, ProcessMonitor* process_monitor) {
   auto instance = config.ForDefaultInstance();
   auto log_name = instance.logcat_pipe_name();
   if (mkfifo(log_name.c_str(), 0600) != 0) {
@@ -188,13 +189,13 @@ void LaunchLogcatReceiver(const CuttlefishConfig& config,
   Command command(LogcatReceiverBinary());
   command.AddParameter("-log_pipe_fd=", pipe);
 
-  process_monitor->StartSubprocess(std::move(command),
-                                   GetOnSubprocessExitCallback(config));
+  process_monitor->StartSubprocess(
+      std::move(command), GetOnSubprocessExitCallback(config));
   return;
 }
 
-void LaunchConfigServer(const CuttlefishConfig& config,
-                        ProcessMonitor* process_monitor) {
+void LaunchConfigServer(
+    const CuttlefishConfig& config, ProcessMonitor* process_monitor) {
   auto instance = config.ForDefaultInstance();
   auto port = instance.config_server_port();
   auto socket = SharedFD::VsockServer(port, SOCK_STREAM);
@@ -205,13 +206,13 @@ void LaunchConfigServer(const CuttlefishConfig& config,
   }
   Command cmd(ConfigServerBinary());
   cmd.AddParameter("-server_fd=", socket);
-  process_monitor->StartSubprocess(std::move(cmd),
-                                   GetOnSubprocessExitCallback(config));
+  process_monitor->StartSubprocess(
+      std::move(cmd), GetOnSubprocessExitCallback(config));
   return;
 }
 
-void LaunchTombstoneReceiver(const CuttlefishConfig& config,
-                             ProcessMonitor* process_monitor) {
+void LaunchTombstoneReceiver(
+    const CuttlefishConfig& config, ProcessMonitor* process_monitor) {
   auto instance = config.ForDefaultInstance();
 
   std::string tombstoneDir = instance.PerInstancePath("tombstones");
@@ -238,13 +239,14 @@ void LaunchTombstoneReceiver(const CuttlefishConfig& config,
   cmd.AddParameter("-server_fd=", socket);
   cmd.AddParameter("-tombstone_dir=", tombstoneDir);
 
-  process_monitor->StartSubprocess(std::move(cmd),
-                                   GetOnSubprocessExitCallback(config));
+  process_monitor->StartSubprocess(
+      std::move(cmd), GetOnSubprocessExitCallback(config));
   return;
 }
 
 void LaunchVNCServer(
-    const CuttlefishConfig& config, ProcessMonitor* process_monitor,
+    const CuttlefishConfig& config,
+    ProcessMonitor* process_monitor,
     std::function<bool(MonitorEntry*)> callback) {
   auto instance = config.ForDefaultInstance();
   // Launch the vnc server, don't wait for it to complete
@@ -257,8 +259,8 @@ void LaunchVNCServer(
   process_monitor->StartSubprocess(std::move(vnc_server), callback);
 }
 
-void LaunchAdbConnectorIfEnabled(ProcessMonitor* process_monitor,
-                                 const CuttlefishConfig& config) {
+void LaunchAdbConnectorIfEnabled(
+    ProcessMonitor* process_monitor, const CuttlefishConfig& config) {
   Command adb_connector(AdbConnectorBinary());
   std::set<std::string> addresses;
 
@@ -276,14 +278,15 @@ void LaunchAdbConnectorIfEnabled(ProcessMonitor* process_monitor,
     }
     address_arg.pop_back();
     adb_connector.AddParameter(address_arg);
-    process_monitor->StartSubprocess(std::move(adb_connector),
-                                     GetOnSubprocessExitCallback(config));
+    process_monitor->StartSubprocess(
+        std::move(adb_connector), GetOnSubprocessExitCallback(config));
   }
 }
 
-void LaunchWebRTC(ProcessMonitor* process_monitor,
-                  const CuttlefishConfig& config,
-                  SharedFD kernel_log_events_pipe) {
+void LaunchWebRTC(
+    ProcessMonitor* process_monitor,
+    const CuttlefishConfig& config,
+    SharedFD kernel_log_events_pipe) {
   if (config.ForDefaultInstance().start_webrtc_sig_server()) {
     Command sig_server(WebRtcSigServerBinary());
     sig_server.AddParameter("-assets_dir=", config.webrtc_assets_dir());
@@ -291,8 +294,8 @@ void LaunchWebRTC(ProcessMonitor* process_monitor,
       sig_server.AddParameter("-certs_dir=", config.webrtc_certs_dir());
     }
     sig_server.AddParameter("-http_server_port=", config.sig_server_port());
-    process_monitor->StartSubprocess(std::move(sig_server),
-                                     GetOnSubprocessExitCallback(config));
+    process_monitor->StartSubprocess(
+        std::move(sig_server), GetOnSubprocessExitCallback(config));
   }
 
   // Currently there is no way to ensure the signaling server will already have
@@ -304,16 +307,18 @@ void LaunchWebRTC(ProcessMonitor* process_monitor,
   // time.
   cuttlefish::SharedFD client_socket;
   cuttlefish::SharedFD host_socket;
-  CHECK(cuttlefish::SharedFD::SocketPair(AF_LOCAL, SOCK_STREAM, 0,
-                                         &client_socket, &host_socket))
+  CHECK(cuttlefish::SharedFD::SocketPair(
+      AF_LOCAL, SOCK_STREAM, 0, &client_socket, &host_socket))
       << "Could not open command socket for webRTC";
 
-  auto stopper = [host_socket = std::move(host_socket)](cuttlefish::Subprocess* proc) {
+  auto stopper = [host_socket =
+                      std::move(host_socket)](cuttlefish::Subprocess* proc) {
     struct timeval timeout;
     timeout.tv_sec = 3;
     timeout.tv_usec = 0;
-    CHECK(host_socket->SetSockOpt(SOL_SOCKET, SO_RCVTIMEO, &timeout,
-                                  sizeof(timeout)) == 0)
+    CHECK(
+        host_socket->SetSockOpt(
+            SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout)) == 0)
         << "Could not set receive timeout";
 
     cuttlefish::WriteAll(host_socket, "C");
@@ -326,8 +331,8 @@ void LaunchWebRTC(ProcessMonitor* process_monitor,
     return true;
   };
 
-  cuttlefish::Command webrtc(cuttlefish::WebRtcBinary(),
-                             cuttlefish::SubprocessStopper(stopper));
+  cuttlefish::Command webrtc(
+      cuttlefish::WebRtcBinary(), cuttlefish::SubprocessStopper(stopper));
 
   CreateStreamerServers(&webrtc, config);
 
@@ -338,8 +343,8 @@ void LaunchWebRTC(ProcessMonitor* process_monitor,
   LaunchCustomActionServers(webrtc, process_monitor, config);
 
   // TODO get from launcher params
-  process_monitor->StartSubprocess(std::move(webrtc),
-                                   GetOnSubprocessExitCallback(config));
+  process_monitor->StartSubprocess(
+      std::move(webrtc), GetOnSubprocessExitCallback(config));
 }
 
 bool StopModemSimulator() {
@@ -378,8 +383,7 @@ bool StopModemSimulator() {
 }
 
 void LaunchModemSimulatorIfEnabled(
-    const CuttlefishConfig& config,
-    ProcessMonitor* process_monitor) {
+    const CuttlefishConfig& config, ProcessMonitor* process_monitor) {
   if (!config.enable_modem_simulator()) {
     LOG(DEBUG) << "Modem simulator not enabled";
     return;
@@ -392,16 +396,15 @@ void LaunchModemSimulatorIfEnabled(
     return;
   }
 
-  Command cmd(
-      ModemSimulatorBinary(), [](Subprocess* proc) {
-        auto stopped = StopModemSimulator();
-        if (stopped) {
-          return true;
-        }
-        LOG(WARNING) << "Failed to stop modem simulator nicely, "
-                     << "attempting to KILL";
-        return KillSubprocess(proc);
-      });
+  Command cmd(ModemSimulatorBinary(), [](Subprocess* proc) {
+    auto stopped = StopModemSimulator();
+    if (stopped) {
+      return true;
+    }
+    LOG(WARNING) << "Failed to stop modem simulator nicely, "
+                 << "attempting to KILL";
+    return KillSubprocess(proc);
+  });
 
   auto sim_type = config.modem_simulator_sim_type();
   cmd.AddParameter(std::string{"-sim_type="} + std::to_string(sim_type));
@@ -429,108 +432,112 @@ void LaunchModemSimulatorIfEnabled(
   }
   param_builder.Build();
 
-  process_monitor->StartSubprocess(std::move(cmd),
-                                   GetOnSubprocessExitCallback(config));
+  process_monitor->StartSubprocess(
+      std::move(cmd), GetOnSubprocessExitCallback(config));
 }
 
-void LaunchSocketVsockProxyIfEnabled(ProcessMonitor* process_monitor,
-                                     const CuttlefishConfig& config,
-                                     SharedFD adbd_events_pipe) {
+void LaunchSocketVsockProxyIfEnabled(
+    ProcessMonitor* process_monitor,
+    const CuttlefishConfig& config,
+    SharedFD adbd_events_pipe) {
   auto instance = config.ForDefaultInstance();
   if (AdbVsockTunnelEnabled(config)) {
     Command adb_tunnel(SocketVsockProxyBinary());
     adb_tunnel.AddParameter("-adbd_events_fd=", adbd_events_pipe);
     adb_tunnel.AddParameter("--server=tcp");
     adb_tunnel.AddParameter("--vsock_port=6520");
-    adb_tunnel.AddParameter(std::string{"--tcp_port="} +
-                            std::to_string(instance.host_port()));
-    adb_tunnel.AddParameter(std::string{"--vsock_cid="} +
-                            std::to_string(instance.vsock_guest_cid()));
-    process_monitor->StartSubprocess(std::move(adb_tunnel),
-                                     GetOnSubprocessExitCallback(config));
+    adb_tunnel.AddParameter(
+        std::string{"--tcp_port="} + std::to_string(instance.host_port()));
+    adb_tunnel.AddParameter(
+        std::string{"--vsock_cid="} +
+        std::to_string(instance.vsock_guest_cid()));
+    process_monitor->StartSubprocess(
+        std::move(adb_tunnel), GetOnSubprocessExitCallback(config));
   }
   if (AdbVsockHalfTunnelEnabled(config)) {
     Command adb_tunnel(SocketVsockProxyBinary());
     adb_tunnel.AddParameter("-adbd_events_fd=", adbd_events_pipe);
     adb_tunnel.AddParameter("--server=tcp");
     adb_tunnel.AddParameter("--vsock_port=5555");
-    adb_tunnel.AddParameter(std::string{"--tcp_port="} +
-                            std::to_string(instance.host_port()));
-    adb_tunnel.AddParameter(std::string{"--vsock_cid="} +
-                            std::to_string(instance.vsock_guest_cid()));
-    process_monitor->StartSubprocess(std::move(adb_tunnel),
-                                     GetOnSubprocessExitCallback(config));
+    adb_tunnel.AddParameter(
+        std::string{"--tcp_port="} + std::to_string(instance.host_port()));
+    adb_tunnel.AddParameter(
+        std::string{"--vsock_cid="} +
+        std::to_string(instance.vsock_guest_cid()));
+    process_monitor->StartSubprocess(
+        std::move(adb_tunnel), GetOnSubprocessExitCallback(config));
   }
 }
 
-void LaunchMetrics(ProcessMonitor* process_monitor,
-                   const CuttlefishConfig& config) {
+void LaunchMetrics(
+    ProcessMonitor* process_monitor, const CuttlefishConfig& config) {
   Command metrics(MetricsBinary());
 
-  process_monitor->StartSubprocess(std::move(metrics),
-                                   GetOnSubprocessExitCallback(config));
+  process_monitor->StartSubprocess(
+      std::move(metrics), GetOnSubprocessExitCallback(config));
 }
 
-void LaunchGnssGrpcProxyServerIfEnabled(const CuttlefishConfig& config,
-                                        ProcessMonitor* process_monitor) {
-    if (!config.enable_gnss_grpc_proxy() ||
-        !FileExists(GnssGrpcProxyBinary())) {
-        return;
-    }
+void LaunchGnssGrpcProxyServerIfEnabled(
+    const CuttlefishConfig& config, ProcessMonitor* process_monitor) {
+  if (!config.enable_gnss_grpc_proxy() || !FileExists(GnssGrpcProxyBinary())) {
+    return;
+  }
 
-    Command gnss_grpc_proxy_cmd(GnssGrpcProxyBinary());
-    auto instance = config.ForDefaultInstance();
+  Command gnss_grpc_proxy_cmd(GnssGrpcProxyBinary());
+  auto instance = config.ForDefaultInstance();
 
-    auto gnss_in_pipe_name = instance.gnss_in_pipe_name();
-    if (mkfifo(gnss_in_pipe_name.c_str(), 0600) != 0) {
-      auto error = errno;
-      LOG(ERROR) << "Failed to create gnss input fifo for crosvm: "
-                << strerror(error);
-      return;
-    }
+  auto gnss_in_pipe_name = instance.gnss_in_pipe_name();
+  if (mkfifo(gnss_in_pipe_name.c_str(), 0600) != 0) {
+    auto error = errno;
+    LOG(ERROR) << "Failed to create gnss input fifo for crosvm: "
+               << strerror(error);
+    return;
+  }
 
-    auto gnss_out_pipe_name = instance.gnss_out_pipe_name();
-    if (mkfifo(gnss_out_pipe_name.c_str(), 0660) != 0) {
-      auto error = errno;
-      LOG(ERROR) << "Failed to create gnss output fifo for crosvm: "
-                << strerror(error);
-      return;
-    }
+  auto gnss_out_pipe_name = instance.gnss_out_pipe_name();
+  if (mkfifo(gnss_out_pipe_name.c_str(), 0660) != 0) {
+    auto error = errno;
+    LOG(ERROR) << "Failed to create gnss output fifo for crosvm: "
+               << strerror(error);
+    return;
+  }
 
-    // These fds will only be read from or written to, but open them with
-    // read and write access to keep them open in case the subprocesses exit
-    SharedFD gnss_grpc_proxy_in_wr =
-        SharedFD::Open(gnss_in_pipe_name.c_str(), O_RDWR);
-    if (!gnss_grpc_proxy_in_wr->IsOpen()) {
-      LOG(ERROR) << "Failed to open gnss_grpc_proxy input fifo for writes: "
-                << gnss_grpc_proxy_in_wr->StrError();
-      return;
-    }
+  // These fds will only be read from or written to, but open them with
+  // read and write access to keep them open in case the subprocesses exit
+  SharedFD gnss_grpc_proxy_in_wr =
+      SharedFD::Open(gnss_in_pipe_name.c_str(), O_RDWR);
+  if (!gnss_grpc_proxy_in_wr->IsOpen()) {
+    LOG(ERROR) << "Failed to open gnss_grpc_proxy input fifo for writes: "
+               << gnss_grpc_proxy_in_wr->StrError();
+    return;
+  }
 
-    SharedFD gnss_grpc_proxy_out_rd =
-        SharedFD::Open(gnss_out_pipe_name.c_str(), O_RDWR);
-    if (!gnss_grpc_proxy_out_rd->IsOpen()) {
-      LOG(ERROR) << "Failed to open gnss_grpc_proxy output fifo for reads: "
-                << gnss_grpc_proxy_out_rd->StrError();
-      return;
-    }
+  SharedFD gnss_grpc_proxy_out_rd =
+      SharedFD::Open(gnss_out_pipe_name.c_str(), O_RDWR);
+  if (!gnss_grpc_proxy_out_rd->IsOpen()) {
+    LOG(ERROR) << "Failed to open gnss_grpc_proxy output fifo for reads: "
+               << gnss_grpc_proxy_out_rd->StrError();
+    return;
+  }
 
-    const unsigned gnss_grpc_proxy_server_port = instance.gnss_grpc_proxy_server_port();
-    gnss_grpc_proxy_cmd.AddParameter("--gnss_in_fd=", gnss_grpc_proxy_in_wr);
-    gnss_grpc_proxy_cmd.AddParameter("--gnss_out_fd=", gnss_grpc_proxy_out_rd);
-    gnss_grpc_proxy_cmd.AddParameter("--gnss_grpc_port=", gnss_grpc_proxy_server_port);
-    process_monitor->StartSubprocess(std::move(gnss_grpc_proxy_cmd),
-                                     GetOnSubprocessExitCallback(config));
+  const unsigned gnss_grpc_proxy_server_port =
+      instance.gnss_grpc_proxy_server_port();
+  gnss_grpc_proxy_cmd.AddParameter("--gnss_in_fd=", gnss_grpc_proxy_in_wr);
+  gnss_grpc_proxy_cmd.AddParameter("--gnss_out_fd=", gnss_grpc_proxy_out_rd);
+  gnss_grpc_proxy_cmd.AddParameter(
+      "--gnss_grpc_port=", gnss_grpc_proxy_server_port);
+  process_monitor->StartSubprocess(
+      std::move(gnss_grpc_proxy_cmd), GetOnSubprocessExitCallback(config));
 }
 
-void LaunchSecureEnvironment(ProcessMonitor* process_monitor,
-                             const CuttlefishConfig& config) {
+void LaunchSecureEnvironment(
+    ProcessMonitor* process_monitor, const CuttlefishConfig& config) {
   auto instance = config.ForDefaultInstance();
   std::vector<std::string> fifo_paths = {
-    instance.PerInstanceInternalPath("keymaster_fifo_vm.in"),
-    instance.PerInstanceInternalPath("keymaster_fifo_vm.out"),
-    instance.PerInstanceInternalPath("gatekeeper_fifo_vm.in"),
-    instance.PerInstanceInternalPath("gatekeeper_fifo_vm.out"),
+      instance.PerInstanceInternalPath("keymaster_fifo_vm.in"),
+      instance.PerInstanceInternalPath("keymaster_fifo_vm.out"),
+      instance.PerInstanceInternalPath("gatekeeper_fifo_vm.in"),
+      instance.PerInstanceInternalPath("gatekeeper_fifo_vm.out"),
   };
   std::vector<SharedFD> fifos;
   for (const auto& path : fifo_paths) {
@@ -552,48 +559,56 @@ void LaunchSecureEnvironment(ProcessMonitor* process_monitor,
   command.AddParameter("-keymaster_fd_in=", fifos[1]);
   command.AddParameter("-gatekeeper_fd_out=", fifos[2]);
   command.AddParameter("-gatekeeper_fd_in=", fifos[3]);
-  process_monitor->StartSubprocess(std::move(command),
-                                   GetOnSubprocessExitCallback(config));
+  process_monitor->StartSubprocess(
+      std::move(command), GetOnSubprocessExitCallback(config));
 }
 
-void LaunchCustomActionServers(Command& webrtc_cmd,
-                               ProcessMonitor* process_monitor,
-                               const CuttlefishConfig& config) {
+void LaunchCustomActionServers(
+    Command& webrtc_cmd,
+    ProcessMonitor* process_monitor,
+    const CuttlefishConfig& config) {
   bool first = true;
   for (const auto& custom_action : config.custom_actions()) {
     if (custom_action.server) {
       // Create a socket pair that will be used for communication between
       // WebRTC and the action server.
       SharedFD webrtc_socket, action_server_socket;
-      if (!SharedFD::SocketPair(AF_LOCAL, SOCK_STREAM, 0,
-                                &webrtc_socket, &action_server_socket)) {
+      if (!SharedFD::SocketPair(
+              AF_LOCAL,
+              SOCK_STREAM,
+              0,
+              &webrtc_socket,
+              &action_server_socket)) {
         LOG(ERROR) << "Unable to create custom action server socket pair: "
                    << strerror(errno);
         continue;
       }
 
-      // Launch the action server, providing its socket pair fd as the only argument.
+      // Launch the action server, providing its socket pair fd as the only
+      // argument.
       std::string binary = "bin/" + *(custom_action.server);
       Command command(DefaultHostArtifactsPath(binary));
       command.AddParameter(action_server_socket);
-      process_monitor->StartSubprocess(std::move(command),
-                                       GetOnSubprocessExitCallback(config));
+      process_monitor->StartSubprocess(
+          std::move(command), GetOnSubprocessExitCallback(config));
 
       // Pass the WebRTC socket pair fd to WebRTC.
       if (first) {
         first = false;
-        webrtc_cmd.AddParameter("-action_servers=", *custom_action.server, ":", webrtc_socket);
+        webrtc_cmd.AddParameter(
+            "-action_servers=", *custom_action.server, ":", webrtc_socket);
       } else {
-        webrtc_cmd.AppendToLastParameter(",", *custom_action.server, ":", webrtc_socket);
+        webrtc_cmd.AppendToLastParameter(
+            ",", *custom_action.server, ":", webrtc_socket);
       }
     }
   }
 }
 
-void LaunchVehicleHalServerIfEnabled(const CuttlefishConfig& config,
-                                      ProcessMonitor* process_monitor) {
+void LaunchVehicleHalServerIfEnabled(
+    const CuttlefishConfig& config, ProcessMonitor* process_monitor) {
   if (!config.enable_vehicle_hal_grpc_server() ||
-    !FileExists(config.vehicle_hal_grpc_server_binary())) {
+      !FileExists(config.vehicle_hal_grpc_server_binary())) {
     return;
   }
 
@@ -610,14 +625,14 @@ void LaunchVehicleHalServerIfEnabled(const CuttlefishConfig& config,
   grpc_server.AddParameter("--server_cid=", vhal_server_cid);
   grpc_server.AddParameter("--server_port=", vhal_server_port);
   grpc_server.AddParameter("--power_state_file=", vhal_server_power_state_file);
-  grpc_server.AddParameter("--power_state_socket=", vhal_server_power_state_socket);
-  process_monitor->StartSubprocess(std::move(grpc_server),
-                                   GetOnSubprocessExitCallback(config));
+  grpc_server.AddParameter(
+      "--power_state_socket=", vhal_server_power_state_socket);
+  process_monitor->StartSubprocess(
+      std::move(grpc_server), GetOnSubprocessExitCallback(config));
 }
 
-void LaunchConsoleForwarderIfEnabled(const CuttlefishConfig& config,
-                                     ProcessMonitor* process_monitor)
-{
+void LaunchConsoleForwarderIfEnabled(
+    const CuttlefishConfig& config, ProcessMonitor* process_monitor) {
   if (!config.console()) {
     return;
   }
@@ -659,11 +674,12 @@ void LaunchConsoleForwarderIfEnabled(const CuttlefishConfig& config,
     return;
   }
 
-  console_forwarder_cmd.AddParameter("--console_in_fd=", console_forwarder_in_wr);
-  console_forwarder_cmd.AddParameter("--console_out_fd=", console_forwarder_out_rd);
-  process_monitor->StartSubprocess(std::move(console_forwarder_cmd),
-                                   GetOnSubprocessExitCallback(config));
-
+  console_forwarder_cmd.AddParameter(
+      "--console_in_fd=", console_forwarder_in_wr);
+  console_forwarder_cmd.AddParameter(
+      "--console_out_fd=", console_forwarder_out_rd);
+  process_monitor->StartSubprocess(
+      std::move(console_forwarder_cmd), GetOnSubprocessExitCallback(config));
 }
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

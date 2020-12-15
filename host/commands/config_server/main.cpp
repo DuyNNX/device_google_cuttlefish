@@ -14,16 +14,17 @@
  * limitations under the License.
  */
 
+#include <android-base/logging.h>
 #include <common/libs/device_config/device_config.h>
 #include <gflags/gflags.h>
-#include <android-base/logging.h>
 
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/tee_logging.h"
 #include "host/libs/config/logging.h"
 
 DEFINE_int32(
-    server_fd, -1,
+    server_fd,
+    -1,
     "File descriptor to an already created vsock server. Must be specified.");
 
 int main(int argc, char** argv) {
@@ -36,8 +37,8 @@ int main(int argc, char** argv) {
 
   cuttlefish::SharedFD server_fd = cuttlefish::SharedFD::Dup(FLAGS_server_fd);
 
-  CHECK(server_fd->IsOpen()) << "Inheriting logcat server: "
-                             << server_fd->StrError();
+  CHECK(server_fd->IsOpen())
+      << "Inheriting logcat server: " << server_fd->StrError();
 
   // Server loop
   while (true) {

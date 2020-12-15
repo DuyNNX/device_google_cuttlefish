@@ -33,13 +33,18 @@ namespace vnc {
 // old buffer if libjpeg-turbo silently discards it.
 class JpegCompressor {
  public:
-  Message Compress(const Message& frame, int jpeg_quality, std::uint16_t x,
-                   std::uint16_t y, std::uint16_t width, std::uint16_t height,
-                   int screen_width);
+  Message Compress(
+      const Message& frame,
+      int jpeg_quality,
+      std::uint16_t x,
+      std::uint16_t y,
+      std::uint16_t width,
+      std::uint16_t height,
+      int screen_width);
 
  private:
-  void UpdateBuffer(std::uint8_t* compression_buffer,
-                    unsigned long compression_buffer_size);
+  void UpdateBuffer(
+      std::uint8_t* compression_buffer, unsigned long compression_buffer_size);
   struct Freer {
     void operator()(void* p) const { std::free(p); }
   };

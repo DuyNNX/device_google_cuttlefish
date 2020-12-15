@@ -15,13 +15,13 @@
 
 #pragma once
 
+#include <json/json.h>
+#include <tss2/tss2_esys.h>
+#include <tss2/tss2_tpm2_types.h>
+
 #include <memory>
 #include <string>
 #include <vector>
-
-#include <tss2/tss2_esys.h>
-#include <tss2/tss2_tpm2_types.h>
-#include <json/json.h>
 
 #include "host/commands/secure_env/gatekeeper_storage.h"
 #include "host/commands/secure_env/tpm_resource_manager.h"
@@ -40,17 +40,18 @@
  * is going to be used from multiple threads.
  */
 class FragileTpmStorage : public GatekeeperStorage {
-public:
+ public:
   FragileTpmStorage(TpmResourceManager&, const std::string& index_file);
   ~FragileTpmStorage() = default;
 
   bool Allocate(const Json::Value& key, uint16_t size) override;
   bool HasKey(const Json::Value& key) const override;
 
-  std::unique_ptr<TPM2B_MAX_NV_BUFFER> Read(const Json::Value& key) const
-      override;
+  std::unique_ptr<TPM2B_MAX_NV_BUFFER> Read(
+      const Json::Value& key) const override;
   bool Write(const Json::Value& key, const TPM2B_MAX_NV_BUFFER& data) override;
-private:
+
+ private:
   TPM2_HANDLE GetHandle(const Json::Value& key) const;
   TPM2_HANDLE GenerateRandomHandle();
 

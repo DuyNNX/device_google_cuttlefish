@@ -16,11 +16,11 @@
  * limitations under the License.
  */
 
-#include <mutex>
 #include <condition_variable>
 #include <deque>
-#include <utility>
 #include <iterator>
+#include <mutex>
+#include <utility>
 
 namespace cuttlefish {
 // Simple queue with Push and Pop capabilities.
@@ -35,8 +35,9 @@ class ThreadSafeQueue {
  public:
   using QueueImpl = std::deque<T>;
   ThreadSafeQueue() = default;
-  explicit ThreadSafeQueue(std::size_t max_elements,
-                           std::function<void(QueueImpl*)> max_elements_handler)
+  explicit ThreadSafeQueue(
+      std::size_t max_elements,
+      std::function<void(QueueImpl*)> max_elements_handler)
       : max_elements_{max_elements},
         max_elements_handler_{std::move(max_elements_handler)} {}
 

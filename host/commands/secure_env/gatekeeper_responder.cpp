@@ -20,8 +20,7 @@
 
 GatekeeperResponder::GatekeeperResponder(
     cuttlefish::GatekeeperChannel& channel, gatekeeper::GateKeeper& gatekeeper)
-    : channel_(channel), gatekeeper_(gatekeeper) {
-}
+    : channel_(channel), gatekeeper_(gatekeeper) {}
 
 bool GatekeeperResponder::ProcessMessage() {
   auto request = channel_.ReceiveMessage();
@@ -31,7 +30,7 @@ bool GatekeeperResponder::ProcessMessage() {
   }
   const uint8_t* buffer = request->payload;
   const uint8_t* buffer_end = request->payload + request->payload_size;
-  switch(request->cmd) {
+  switch (request->cmd) {
     using namespace gatekeeper;
     case ENROLL: {
       EnrollRequest enroll_request;

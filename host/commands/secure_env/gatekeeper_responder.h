@@ -20,12 +20,14 @@
 #include "common/libs/security/gatekeeper_channel.h"
 
 class GatekeeperResponder {
-private:
+ private:
   cuttlefish::GatekeeperChannel& channel_;
   gatekeeper::GateKeeper& gatekeeper_;
-public:
-  GatekeeperResponder(cuttlefish::GatekeeperChannel& channel,
-                      gatekeeper::GateKeeper& gatekeeper);
+
+ public:
+  GatekeeperResponder(
+      cuttlefish::GatekeeperChannel& channel,
+      gatekeeper::GateKeeper& gatekeeper);
 
   bool ProcessMessage();
 };

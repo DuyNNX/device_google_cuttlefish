@@ -75,8 +75,8 @@ uint32_t ResourceManager::AllocateSessionID() {
   return session_id_.fetch_add(1, std::memory_order_relaxed);
 }
 
-bool ResourceManager::AddInterface(const std::string& iface, IfaceType ty,
-                                   uint32_t resource_id, uid_t uid) {
+bool ResourceManager::AddInterface(
+    const std::string& iface, IfaceType ty, uint32_t resource_id, uid_t uid) {
   bool allocatedIface = false;
   std::shared_ptr<StaticResource> res = nullptr;
 
@@ -86,8 +86,8 @@ bool ResourceManager::AddInterface(const std::string& iface, IfaceType ty,
     int small_id = atoi(idp);
     switch (ty) {
       case IfaceType::mtap:
-        res = std::make_shared<MobileIface>(iface, uid, small_id, resource_id,
-                                            kMobileIp);
+        res = std::make_shared<MobileIface>(
+            iface, uid, small_id, resource_id, kMobileIp);
         allocatedIface = res->AcquireResource();
         pending_add_.insert({resource_id, res});
         break;
@@ -96,9 +96,8 @@ bool ResourceManager::AddInterface(const std::string& iface, IfaceType ty,
         // debian package, this is required since the number of wireless
         // bridges provided by the debian package has gone from 10 down to
         // 1, but our debian packages in cloudtop are not up to date
-        auto w = std::make_shared<EthernetIface>(iface, uid, small_id,
-                                                 resource_id, "cvd-wbr-01",
-                                                 kWirelessIp);
+        auto w = std::make_shared<EthernetIface>(
+            iface, uid, small_id, resource_id, "cvd-wbr-01", kWirelessIp);
         w->SetUseEbtablesLegacy(use_ebtables_legacy_);
         w->SetHasIpv4(use_ipv4_bridge_);
         w->SetHasIpv6(use_ipv6_bridge_);
@@ -108,9 +107,8 @@ bool ResourceManager::AddInterface(const std::string& iface, IfaceType ty,
         break;
       }
       case IfaceType::etap: {
-        auto w = std::make_shared<EthernetIface>(iface, uid, small_id,
-                                                 resource_id, "cvd-ebr",
-                                                 kEthernetIp);
+        auto w = std::make_shared<EthernetIface>(
+            iface, uid, small_id, resource_id, "cvd-ebr", kEthernetIp);
         w->SetUseEbtablesLegacy(use_ebtables_legacy_);
         w->SetHasIpv4(use_ipv4_bridge_);
         w->SetHasIpv6(use_ipv6_bridge_);
@@ -227,8 +225,8 @@ bool ResourceManager::ValidateRequest(const Json::Value& request) {
 
 void ResourceManager::JsonServer() {
   LOG(INFO) << "Starting server on " << kDefaultLocation;
-  auto server = SharedFD::SocketLocalServer(kDefaultLocation, false,
-                                            SOCK_STREAM, kSocketMode);
+  auto server = SharedFD::SocketLocalServer(
+      kDefaultLocation, false, SOCK_STREAM, kSocketMode);
   CHECK(server->IsOpen()) << "Could not start server at " << kDefaultLocation;
   LOG(INFO) << "Accepting client connections";
 
@@ -240,8 +238,8 @@ void ResourceManager::JsonServer() {
     timeout.tv_sec = 10;
     timeout.tv_usec = 0;
 
-    int err = client_socket->SetSockOpt(SOL_SOCKET, SO_RCVTIMEO, &timeout,
-                                        sizeof(timeout));
+    int err = client_socket->SetSockOpt(
+        SOL_SOCKET, SO_RCVTIMEO, &timeout, sizeof(timeout));
     if (err < 0) {
       LOG(WARNING) << "Could not set socket timeout";
       continue;
@@ -342,8 +340,8 @@ void ResourceManager::JsonServer() {
     if (!transaction_failed) {
       auto session_id = AllocateSessionID();
       config_response["session_id"] = session_id;
-      auto s = std::make_shared<Session>(session_id,
-                                         GetUserIDFromSock(client_socket));
+      auto s = std::make_shared<Session>(
+          session_id, GetUserIDFromSock(client_socket));
 
       // commit the resources
       s->Insert(pending_add_);
@@ -519,8 +517,8 @@ Json::Value ResourceManager::JsonHandleDestroyInterfaceRequest(
   auto sess_opt = FindSession(session_id);
   if (!sess_opt) {
     auto msg = "Interface " + iface_name +
-               " was not managed in session: " + std::to_string(session_id) +
-               " with resource_id: " + std::to_string(resource_id);
+        " was not managed in session: " + std::to_string(session_id) +
+        " with resource_id: " + std::to_string(resource_id);
     LOG(WARNING) << msg;
     resp["error"] = msg;
     return resp;
@@ -541,8 +539,8 @@ Json::Value ResourceManager::JsonHandleDestroyInterfaceRequest(
     resp["request_status"] = StatusToStr(RequestStatus::Success);
   } else {
     auto msg = "Interface " + iface_name +
-               " was not managed in session: " + std::to_string(session_id) +
-               " with resource_id: " + std::to_string(resource_id);
+        " was not managed in session: " + std::to_string(session_id) +
+        " with resource_id: " + std::to_string(resource_id);
     LOG(WARNING) << msg;
     resp["error"] = msg;
   }
@@ -575,7 +573,7 @@ Json::Value ResourceManager::JsonHandleStopSessionRequest(
 
   if (it->second->GetUID() != uid) {
     auto msg = "Effective user ID does not match session owner. socket uid: " +
-               std::to_string(uid);
+        std::to_string(uid);
     LOG(WARNING) << msg;
     resp["error"] = msg;
     return resp;

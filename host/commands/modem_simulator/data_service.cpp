@@ -21,55 +21,70 @@
 
 namespace cuttlefish {
 
-DataService::DataService(int32_t service_id, ChannelMonitor* channel_monitor,
-                         ThreadLooper* thread_looper)
-    : ModemService(service_id, this->InitializeCommandHandlers(),
-                   channel_monitor, thread_looper) {
+DataService::DataService(
+    int32_t service_id,
+    ChannelMonitor* channel_monitor,
+    ThreadLooper* thread_looper)
+    : ModemService(
+          service_id,
+          this->InitializeCommandHandlers(),
+          channel_monitor,
+          thread_looper) {
   InitializeServiceState();
 }
 
 std::vector<CommandHandler> DataService::InitializeCommandHandlers() {
   std::vector<CommandHandler> command_handlers = {
-      CommandHandler("+CGACT=",
-                     [this](const Client& client, std::string& cmd) {
-                       this->HandleActivateDataCall(client, cmd);
-                     }),
-      CommandHandler("+CGACT?",
-                     [this](const Client& client) {
-                       this->HandleQueryDataCallList(client);
-                     }),
-      CommandHandler("+CGDCONT=",
-                     [this](const Client& client, std::string& cmd) {
-                       this->HandlePDPContext(client, cmd);
-                     }),
-      CommandHandler("+CGDCONT?",
-                     [this](const Client& client) {
-                       this->HandleQueryPDPContextList(client);
-                     }),
-      CommandHandler("+CGQREQ=1",
-                     [this](const Client& client) {
-                       this->HandleCommandDefaultSupported(client);
-                     }),
-      CommandHandler("+CGQMIN=1",
-                     [this](const Client& client) {
-                       this->HandleCommandDefaultSupported(client);
-                     }),
-      CommandHandler("+CGEREP=1,0",
-                     [this](const Client& client) {
-                       this->HandleCommandDefaultSupported(client);
-                     }),
-      CommandHandler("+CGDATA",
-                     [this](const Client& client, std::string& cmd) {
-                       this->HandleEnterDataState(client, cmd);
-                     }),
-      CommandHandler("D*99***1#",
-                     [this](const Client& client) {
-                       this->HandleCommandDefaultSupported(client);
-                     }),
-      CommandHandler("+CGCONTRDP",
-                     [this](const Client& client, std::string& cmd) {
-                       this->HandleReadDynamicParam(client, cmd);
-                     }),
+      CommandHandler(
+          "+CGACT=",
+          [this](const Client& client, std::string& cmd) {
+            this->HandleActivateDataCall(client, cmd);
+          }),
+      CommandHandler(
+          "+CGACT?",
+          [this](const Client& client) {
+            this->HandleQueryDataCallList(client);
+          }),
+      CommandHandler(
+          "+CGDCONT=",
+          [this](const Client& client, std::string& cmd) {
+            this->HandlePDPContext(client, cmd);
+          }),
+      CommandHandler(
+          "+CGDCONT?",
+          [this](const Client& client) {
+            this->HandleQueryPDPContextList(client);
+          }),
+      CommandHandler(
+          "+CGQREQ=1",
+          [this](const Client& client) {
+            this->HandleCommandDefaultSupported(client);
+          }),
+      CommandHandler(
+          "+CGQMIN=1",
+          [this](const Client& client) {
+            this->HandleCommandDefaultSupported(client);
+          }),
+      CommandHandler(
+          "+CGEREP=1,0",
+          [this](const Client& client) {
+            this->HandleCommandDefaultSupported(client);
+          }),
+      CommandHandler(
+          "+CGDATA",
+          [this](const Client& client, std::string& cmd) {
+            this->HandleEnterDataState(client, cmd);
+          }),
+      CommandHandler(
+          "D*99***1#",
+          [this](const Client& client) {
+            this->HandleCommandDefaultSupported(client);
+          }),
+      CommandHandler(
+          "+CGCONTRDP",
+          [this](const Client& client, std::string& cmd) {
+            this->HandleReadDynamicParam(client, cmd);
+          }),
   };
   return (command_handlers);
 }
@@ -95,8 +110,8 @@ void DataService::InitializeServiceState() {
  *
  * see RIL_REQUEST_SETUP_DATA_CALL in RIL
  */
-void DataService::HandleActivateDataCall(const Client& client,
-                                         const std::string& /*command*/) {
+void DataService::HandleActivateDataCall(
+    const Client& client, const std::string& /*command*/) {
   client.SendCommandResponse("OK");
 }
 
@@ -146,8 +161,8 @@ void DataService::HandleQueryDataCallList(const Client& client) {
  *
  * see RIL_REQUEST_SETUP_DATA_CALL in RIL
  */
-void DataService::HandlePDPContext(const Client& client,
-                                   const std::string& command) {
+void DataService::HandlePDPContext(
+    const Client& client, const std::string& command) {
   CommandParser cmd(command);
   cmd.SkipPrefix(); /* skip +CGDCONT= */
   int cid = cmd.GetNextInt();
@@ -192,8 +207,8 @@ void DataService::HandleQueryPDPContextList(const Client& client) {
   std::stringstream ss;
   for (auto it = pdp_context_.begin(); it != pdp_context_.end(); ++it) {
     std::stringstream ss;
-    ss << "+CGDCONT: " << it->cid << "," << it->conn_types << ","
-       << it->apn << "," << it->addresses << ",0,0";
+    ss << "+CGDCONT: " << it->cid << "," << it->conn_types << "," << it->apn
+       << "," << it->addresses << ",0,0";
     responses.push_back(ss.str());
   }
   responses.push_back("OK");
@@ -218,8 +233,8 @@ void DataService::HandleQueryPDPContextList(const Client& client) {
  *
  * see RIL_REQUEST_SETUP_DATA_CALL in RIL
  */
-void DataService::HandleEnterDataState(const Client& client,
-                                       const std::string& command) {
+void DataService::HandleEnterDataState(
+    const Client& client, const std::string& command) {
   std::string response;
 
   CommandParser cmd(command);
@@ -252,7 +267,8 @@ void DataService::HandleEnterDataState(const Client& client,
  * +CGCONTRDP[=<cid>]                 [+CGCONTRDP: <cid>,<bearer_id>,<apn>
  *                                    [,<local_addr and subnet_mask>[,<gw_addr>
  *                                    [,<DNS_prim_addr>[<DNS_sec_addr>[...]]]]]]
- *                                    [<CR><LF>+CGCONTRDP: <cid>,<bearer_id>,<apn>
+ *                                    [<CR><LF>+CGCONTRDP:
+ * <cid>,<bearer_id>,<apn>
  *                                    [,<local_addr and subnet_mask>[,<gw_addr>
  *                                    [,<DNS_prim_addr>[<DNS_sec_addr>[...]]]]]]
  *
@@ -264,13 +280,14 @@ void DataService::HandleEnterDataState(const Client& client,
  * <gw_addr>: string type; shows the Gateway Address of the MT. The string is
  *            given as dot-separated numeric (0-255) parameters.
  * <DNS_prim_addr>: string type; shows the IP address of the primary DNS server.
- * <DNS_sec_addr>: string type; shows the IP address of the secondary DNS server.
+ * <DNS_sec_addr>: string type; shows the IP address of the secondary DNS
+ * server.
  *
  *
  * see RIL_REQUEST_SETUP_DATA_CALL in RIL
  */
-void DataService::HandleReadDynamicParam(const Client& client,
-                                         const std::string& command) {
+void DataService::HandleReadDynamicParam(
+    const Client& client, const std::string& command) {
   std::vector<std::string> responses;
 
   CommandParser cmd(command);
@@ -288,12 +305,8 @@ void DataService::HandleReadDynamicParam(const Client& client,
     responses.push_back(kCmeErrorInvalidIndex);  // number
   } else {
     std::stringstream ss;
-    ss << "+CGCONTRDP: "
-       << iter->cid << ",5,"
-       << iter->apn << ","
-       << iter->addresses << ","
-       << iter->gateways << ","
-       << iter->dnses;
+    ss << "+CGCONTRDP: " << iter->cid << ",5," << iter->apn << ","
+       << iter->addresses << "," << iter->gateways << "," << iter->dnses;
     responses.push_back(ss.str());
     responses.push_back("OK");
   }
@@ -301,22 +314,21 @@ void DataService::HandleReadDynamicParam(const Client& client,
   client.SendCommandResponse(responses);
 }
 
-void DataService::sendOnePhysChanCfgUpdate(int status, int bandwidth, int rat,
-                                           int freq, int id) {
+void DataService::sendOnePhysChanCfgUpdate(
+    int status, int bandwidth, int rat, int freq, int id) {
   std::stringstream ss;
   ss << "%CGFPCCFG: " << status << "," << bandwidth << "," << rat << "," << freq
      << "," << id;
   SendUnsolicitedCommand(ss.str());
 }
 
-void DataService::onUpdatePhysicalChannelconfigs(int modem_tech, int freq,
-                                                 int cellBandwidthDownlink) {
+void DataService::onUpdatePhysicalChannelconfigs(
+    int modem_tech, int freq, int cellBandwidthDownlink) {
   updatePhysicalChannelconfigs(modem_tech, freq, cellBandwidthDownlink, 3);
 }
 
-void DataService::updatePhysicalChannelconfigs(int modem_tech, int freq,
-                                               int cellBandwidthDownlink,
-                                               int count) {
+void DataService::updatePhysicalChannelconfigs(
+    int modem_tech, int freq, int cellBandwidthDownlink, int count) {
   if (count <= 0) {
     return;
   }
@@ -326,10 +338,10 @@ void DataService::updatePhysicalChannelconfigs(int modem_tech, int freq,
 
   for (const auto& iter : pdp_context_) {
     if (iter.state == PDPContext::ACTIVE) {
-      sendOnePhysChanCfgUpdate(PRIMARY_SERVING, cellBandwidthDownlink,
-                               modem_tech, freq, iter.cid);
-      sendOnePhysChanCfgUpdate(SECONDARY_SERVING, cellBandwidthDownlink,
-                               modem_tech, freq, iter.cid);
+      sendOnePhysChanCfgUpdate(
+          PRIMARY_SERVING, cellBandwidthDownlink, modem_tech, freq, iter.cid);
+      sendOnePhysChanCfgUpdate(
+          SECONDARY_SERVING, cellBandwidthDownlink, modem_tech, freq, iter.cid);
     }
   }
 
@@ -337,8 +349,13 @@ void DataService::updatePhysicalChannelconfigs(int modem_tech, int freq,
   count--;
   thread_looper_->PostWithDelay(
       std::chrono::seconds(1),
-      makeSafeCallback(this, &DataService::updatePhysicalChannelconfigs,
-                       modem_tech, freq, cellBandwidthDownlink, count));
+      makeSafeCallback(
+          this,
+          &DataService::updatePhysicalChannelconfigs,
+          modem_tech,
+          freq,
+          cellBandwidthDownlink,
+          count));
 }
 
 }  // namespace cuttlefish

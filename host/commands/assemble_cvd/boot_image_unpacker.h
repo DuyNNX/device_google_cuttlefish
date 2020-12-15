@@ -30,8 +30,8 @@ class BootImageUnpacker {
   // Reads header section of boot image at path and returns a BootImageUnpacker
   // preloaded with all the metadata.
   static std::unique_ptr<BootImageUnpacker> FromImages(
-    const std::string& boot_image_path,
-    const std::string& vendor_boot_image_path);
+      const std::string& boot_image_path,
+      const std::string& vendor_boot_image_path);
 
   ~BootImageUnpacker() = default;
 
@@ -41,17 +41,22 @@ class BootImageUnpacker {
   bool HasRamdiskImage() const { return ramdisk_image_size_ > 0; }
   bool HasVendorRamdiskImage() const { return vendor_ramdisk_image_size_ > 0; }
 
-  bool Unpack(const std::string& ramdisk_image_path,
-              const std::string& vendor_ramdisk_image_path,
-              const std::string& kernel_image_path);
+  bool Unpack(
+      const std::string& ramdisk_image_path,
+      const std::string& vendor_ramdisk_image_path,
+      const std::string& kernel_image_path);
 
  private:
-  BootImageUnpacker(SharedFD boot_image, const std::string& cmdline,
-                    uint32_t kernel_image_size, uint32_t kernel_image_offset,
-                    uint32_t ramdisk_image_size, uint32_t ramdisk_image_offset,
-                    SharedFD vendor_boot_image,
-                    uint32_t vendor_ramdisk_image_size,
-                    uint32_t vendor_ramdisk_image_offset)
+  BootImageUnpacker(
+      SharedFD boot_image,
+      const std::string& cmdline,
+      uint32_t kernel_image_size,
+      uint32_t kernel_image_offset,
+      uint32_t ramdisk_image_size,
+      uint32_t ramdisk_image_offset,
+      SharedFD vendor_boot_image,
+      uint32_t vendor_ramdisk_image_size,
+      uint32_t vendor_ramdisk_image_offset)
       : boot_image_(boot_image),
         vendor_boot_image_(vendor_boot_image),
         kernel_cmdline_(cmdline),

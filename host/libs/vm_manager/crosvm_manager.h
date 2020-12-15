@@ -18,10 +18,9 @@
 #include <string>
 #include <vector>
 
-#include "host/libs/vm_manager/vm_manager.h"
-
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/subprocess.h"
+#include "host/libs/vm_manager/vm_manager.h"
 
 namespace cuttlefish {
 namespace vm_manager {
@@ -43,6 +42,5 @@ class CrosvmManager : public VmManager {
       const std::string& kernel_cmdline) override;
 };
 
-} // namespace vm_manager
-} // namespace cuttlefish
-
+}  // namespace vm_manager
+}  // namespace cuttlefish

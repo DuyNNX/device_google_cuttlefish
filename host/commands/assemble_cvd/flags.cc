@@ -36,69 +36,101 @@ using cuttlefish::vm_manager::CrosvmManager;
 using google::FlagSettingMode::SET_FLAGS_DEFAULT;
 
 DEFINE_int32(cpus, 2, "Virtual CPU count.");
-DEFINE_string(data_policy, "use_existing", "How to handle userdata partition."
-            " Either 'use_existing', 'create_if_missing', 'resize_up_to', or "
-            "'always_create'.");
-DEFINE_int32(blank_data_image_mb, 0,
-             "The size of the blank data image to generate, MB.");
-DEFINE_string(blank_data_image_fmt, "f2fs",
-              "The fs format for the blank data image. Used with mkfs.");
-DEFINE_string(qemu_gdb, "",
-              "Debug flag to pass to qemu. e.g. -qemu_gdb=tcp::1234");
+DEFINE_string(
+    data_policy,
+    "use_existing",
+    "How to handle userdata partition."
+    " Either 'use_existing', 'create_if_missing', 'resize_up_to', or "
+    "'always_create'.");
+DEFINE_int32(
+    blank_data_image_mb,
+    0,
+    "The size of the blank data image to generate, MB.");
+DEFINE_string(
+    blank_data_image_fmt,
+    "f2fs",
+    "The fs format for the blank data image. Used with mkfs.");
+DEFINE_string(
+    qemu_gdb, "", "Debug flag to pass to qemu. e.g. -qemu_gdb=tcp::1234");
 
 DEFINE_int32(x_res, 720, "Width of the screen in pixels");
 DEFINE_int32(y_res, 1280, "Height of the screen in pixels");
 DEFINE_int32(dpi, 160, "Pixels per inch for the screen");
 DEFINE_int32(refresh_rate_hz, 60, "Screen refresh rate in Hertz");
-DEFINE_string(kernel_path, "",
-              "Path to the kernel. Overrides the one from the boot image");
-DEFINE_string(initramfs_path, "", "Path to the initramfs");
-DEFINE_bool(decompress_kernel, false,
-            "Whether to decompress the kernel image.");
-DEFINE_string(extra_kernel_cmdline, "",
-              "Additional flags to put on the kernel command line");
-DEFINE_bool(guest_enforce_security, true,
-            "Whether to run in enforcing mode (non permissive).");
-DEFINE_bool(guest_audit_security, true,
-            "Whether to log security audits.");
-DEFINE_bool(guest_force_normal_boot, true,
-            "Whether to force the boot sequence to skip recovery.");
-DEFINE_int32(memory_mb, 2048,
-             "Total amount of memory available for guest, MB.");
-DEFINE_string(serial_number, cuttlefish::ForCurrentInstance("CUTTLEFISHCVD"),
-              "Serial number to use for the device");
-DEFINE_bool(use_random_serial, false,
-            "Whether to use random serial for the device.");
 DEFINE_string(
-    vm_manager, CrosvmManager::name(),
+    kernel_path,
+    "",
+    "Path to the kernel. Overrides the one from the boot image");
+DEFINE_string(initramfs_path, "", "Path to the initramfs");
+DEFINE_bool(
+    decompress_kernel, false, "Whether to decompress the kernel image.");
+DEFINE_string(
+    extra_kernel_cmdline,
+    "",
+    "Additional flags to put on the kernel command line");
+DEFINE_bool(
+    guest_enforce_security,
+    true,
+    "Whether to run in enforcing mode (non permissive).");
+DEFINE_bool(guest_audit_security, true, "Whether to log security audits.");
+DEFINE_bool(
+    guest_force_normal_boot,
+    true,
+    "Whether to force the boot sequence to skip recovery.");
+DEFINE_int32(
+    memory_mb, 2048, "Total amount of memory available for guest, MB.");
+DEFINE_string(
+    serial_number,
+    cuttlefish::ForCurrentInstance("CUTTLEFISHCVD"),
+    "Serial number to use for the device");
+DEFINE_bool(
+    use_random_serial, false, "Whether to use random serial for the device.");
+DEFINE_string(
+    vm_manager,
+    CrosvmManager::name(),
     "What virtual machine manager to use, one of {qemu_cli, crosvm}");
-DEFINE_string(gpu_mode, cuttlefish::kGpuModeAuto,
-              "What gpu configuration to use, one of {auto, drm_virgl, "
-              "gfxstream, guest_swiftshader}");
+DEFINE_string(
+    gpu_mode,
+    cuttlefish::kGpuModeAuto,
+    "What gpu configuration to use, one of {auto, drm_virgl, "
+    "gfxstream, guest_swiftshader}");
 
-DEFINE_bool(deprecated_boot_completed, false, "Log boot completed message to"
-            " host kernel. This is only used during transition of our clients."
-            " Will be deprecated soon.");
-DEFINE_bool(start_vnc_server, false, "Whether to start the vnc server process. "
-                                     "The VNC server runs at port 6443 + i for "
-                                     "the vsoc-i user or CUTTLEFISH_INSTANCE=i, "
-                                     "starting from 1.");
-DEFINE_bool(use_allocd, false,
-            "Acquire static resources from the resource allocator daemon.");
-DEFINE_bool(enable_minimal_mode, false,
-            "Only enable the minimum features to boot a cuttlefish device and "
-            "support minimal UI interactions.\nNote: Currently only supports "
-            "handheld/phone targets");
-DEFINE_bool(pause_in_bootloader, false,
-            "Stop the bootflow in u-boot. You can continue the boot by connecting "
-            "to the device console and typing in \"boot\".");
+DEFINE_bool(
+    deprecated_boot_completed,
+    false,
+    "Log boot completed message to"
+    " host kernel. This is only used during transition of our clients."
+    " Will be deprecated soon.");
+DEFINE_bool(
+    start_vnc_server,
+    false,
+    "Whether to start the vnc server process. "
+    "The VNC server runs at port 6443 + i for "
+    "the vsoc-i user or CUTTLEFISH_INSTANCE=i, "
+    "starting from 1.");
+DEFINE_bool(
+    use_allocd,
+    false,
+    "Acquire static resources from the resource allocator daemon.");
+DEFINE_bool(
+    enable_minimal_mode,
+    false,
+    "Only enable the minimum features to boot a cuttlefish device and "
+    "support minimal UI interactions.\nNote: Currently only supports "
+    "handheld/phone targets");
+DEFINE_bool(
+    pause_in_bootloader,
+    false,
+    "Stop the bootflow in u-boot. You can continue the boot by connecting "
+    "to the device console and typing in \"boot\".");
 
 /**
  *
  * crosvm sandbox feature requires /var/empty and seccomp directory
  *
  * --enable-sandbox: will enforce the sandbox feature
- *                   failing to meet the requirements result in assembly_cvd termination
+ *                   failing to meet the requirements result in assembly_cvd
+ * termination
  *
  * --enable-sandbox=no, etc: will disable sandbox
  *
@@ -110,159 +142,216 @@ DEFINE_bool(pause_in_bootloader, false,
  * See SetDefaultFlagsForCrosvm()
  *
  */
-DEFINE_bool(enable_sandbox,
-            false,
-            "Enable crosvm sandbox. Use this when you are sure about what you are doing.");
+DEFINE_bool(
+    enable_sandbox,
+    false,
+    "Enable crosvm sandbox. Use this when you are sure about what you are "
+    "doing.");
 
-static const std::string kSeccompDir =
-    std::string("usr/share/crosvm/") + cuttlefish::HostArch() + "-linux-gnu/seccomp";
-DEFINE_string(seccomp_policy_dir, DefaultHostArtifactsPath(kSeccompDir),
-              "With sandbox'ed crosvm, overrieds the security comp policy directory");
+static const std::string kSeccompDir = std::string("usr/share/crosvm/") +
+    cuttlefish::HostArch() + "-linux-gnu/seccomp";
+DEFINE_string(
+    seccomp_policy_dir,
+    DefaultHostArtifactsPath(kSeccompDir),
+    "With sandbox'ed crosvm, overrieds the security comp policy directory");
 
 DEFINE_bool(start_webrtc, false, "Whether to start the webrtc process.");
 
 DEFINE_string(
-        webrtc_assets_dir, DefaultHostArtifactsPath("usr/share/webrtc/assets"),
-        "[Experimental] Path to WebRTC webpage assets.");
+    webrtc_assets_dir,
+    DefaultHostArtifactsPath("usr/share/webrtc/assets"),
+    "[Experimental] Path to WebRTC webpage assets.");
 
 DEFINE_string(
-        webrtc_certs_dir, DefaultHostArtifactsPath("usr/share/webrtc/certs"),
-        "[Experimental] Path to WebRTC certificates directory.");
+    webrtc_certs_dir,
+    DefaultHostArtifactsPath("usr/share/webrtc/certs"),
+    "[Experimental] Path to WebRTC certificates directory.");
 
 DEFINE_string(
-        webrtc_public_ip,
-        "0.0.0.0",
-        "[Deprecated] Ignored, webrtc can figure out its IP address");
+    webrtc_public_ip,
+    "0.0.0.0",
+    "[Deprecated] Ignored, webrtc can figure out its IP address");
 
 DEFINE_bool(
-        webrtc_enable_adb_websocket,
-        false,
-        "[Experimental] If enabled, exposes local adb service through a websocket.");
+    webrtc_enable_adb_websocket,
+    false,
+    "[Experimental] If enabled, exposes local adb service through a "
+    "websocket.");
 
 DEFINE_bool(
-    start_webrtc_sig_server, false,
+    start_webrtc_sig_server,
+    false,
     "Whether to start the webrtc signaling server. This option only applies to "
     "the first instance, if multiple instances are launched they'll share the "
     "same signaling server, which is owned by the first one.");
 
-DEFINE_string(webrtc_sig_server_addr, "0.0.0.0",
-              "The address of the webrtc signaling server.");
+DEFINE_string(
+    webrtc_sig_server_addr,
+    "0.0.0.0",
+    "The address of the webrtc signaling server.");
 
 DEFINE_int32(
-    webrtc_sig_server_port, 443,
+    webrtc_sig_server_port,
+    443,
     "The port of the signaling server if started outside of this launch. If "
     "-start_webrtc_sig_server is given it will choose 8443+instance_num1-1 and "
     "this parameter is ignored.");
 
 // TODO (jemoreira): We need a much bigger range to reliably support several
 // simultaneous connections.
-DEFINE_string(tcp_port_range, "15550:15558",
-              "The minimum and maximum TCP port numbers to allocate for ICE "
-              "candidates as 'min:max'. To use any port just specify '0:0'");
-
-DEFINE_string(udp_port_range, "15550:15558",
-              "The minimum and maximum UDP port numbers to allocate for ICE "
-              "candidates as 'min:max'. To use any port just specify '0:0'");
-
-DEFINE_string(webrtc_sig_server_path, "/register_device",
-              "The path section of the URL where the device should be "
-              "registered with the signaling server.");
-
-DEFINE_bool(verify_sig_server_certificate, false,
-            "Whether to verify the signaling server's certificate with a "
-            "trusted signing authority (Disallow self signed certificates).");
-
-DEFINE_string(sig_server_headers_file, "",
-              "Path to a file containing HTTP headers to be included in the "
-              "connection to the signaling server. Each header should be on a "
-              "line by itself in the form <name>: <value>");
+DEFINE_string(
+    tcp_port_range,
+    "15550:15558",
+    "The minimum and maximum TCP port numbers to allocate for ICE "
+    "candidates as 'min:max'. To use any port just specify '0:0'");
 
 DEFINE_string(
-    webrtc_device_id, "cvd-{num}",
+    udp_port_range,
+    "15550:15558",
+    "The minimum and maximum UDP port numbers to allocate for ICE "
+    "candidates as 'min:max'. To use any port just specify '0:0'");
+
+DEFINE_string(
+    webrtc_sig_server_path,
+    "/register_device",
+    "The path section of the URL where the device should be "
+    "registered with the signaling server.");
+
+DEFINE_bool(
+    verify_sig_server_certificate,
+    false,
+    "Whether to verify the signaling server's certificate with a "
+    "trusted signing authority (Disallow self signed certificates).");
+
+DEFINE_string(
+    sig_server_headers_file,
+    "",
+    "Path to a file containing HTTP headers to be included in the "
+    "connection to the signaling server. Each header should be on a "
+    "line by itself in the form <name>: <value>");
+
+DEFINE_string(
+    webrtc_device_id,
+    "cvd-{num}",
     "The for the device to register with the signaling server. Every "
     "appearance of the substring '{num}' in the device id will be substituted "
     "with the instance number to support multiple instances");
 
-DEFINE_string(adb_mode, "vsock_half_tunnel",
-              "Mode for ADB connection."
-              "'vsock_tunnel' for a TCP connection tunneled through vsock, "
-              "'native_vsock' for a  direct connection to the guest ADB over "
-              "vsock, 'vsock_half_tunnel' for a TCP connection forwarded to "
-              "the guest ADB server, or a comma separated list of types as in "
-              "'native_vsock,vsock_half_tunnel'");
-DEFINE_bool(run_adb_connector, !cuttlefish::IsRunningInContainer(),
-            "Maintain adb connection by sending 'adb connect' commands to the "
-            "server. Only relevant with -adb_mode=tunnel or vsock_tunnel");
+DEFINE_string(
+    adb_mode,
+    "vsock_half_tunnel",
+    "Mode for ADB connection."
+    "'vsock_tunnel' for a TCP connection tunneled through vsock, "
+    "'native_vsock' for a  direct connection to the guest ADB over "
+    "vsock, 'vsock_half_tunnel' for a TCP connection forwarded to "
+    "the guest ADB server, or a comma separated list of types as in "
+    "'native_vsock,vsock_half_tunnel'");
+DEFINE_bool(
+    run_adb_connector,
+    !cuttlefish::IsRunningInContainer(),
+    "Maintain adb connection by sending 'adb connect' commands to the "
+    "server. Only relevant with -adb_mode=tunnel or vsock_tunnel");
 
-DEFINE_string(uuid, cuttlefish::ForCurrentInstance(cuttlefish::kDefaultUuidPrefix),
-              "UUID to use for the device. Random if not specified");
-DEFINE_bool(daemon, false,
-            "Run cuttlefish in background, the launcher exits on boot "
-            "completed/failed");
+DEFINE_string(
+    uuid,
+    cuttlefish::ForCurrentInstance(cuttlefish::kDefaultUuidPrefix),
+    "UUID to use for the device. Random if not specified");
+DEFINE_bool(
+    daemon,
+    false,
+    "Run cuttlefish in background, the launcher exits on boot "
+    "completed/failed");
 
-DEFINE_string(device_title, "", "Human readable name for the instance, "
-              "used by the vnc_server for its server title");
-DEFINE_string(setupwizard_mode, "DISABLED",
-            "One of DISABLED,OPTIONAL,REQUIRED");
+DEFINE_string(
+    device_title,
+    "",
+    "Human readable name for the instance, "
+    "used by the vnc_server for its server title");
+DEFINE_string(
+    setupwizard_mode, "DISABLED", "One of DISABLED,OPTIONAL,REQUIRED");
 
-DEFINE_string(qemu_binary,
-              "/usr/bin/qemu-system-x86_64",
-              "The qemu binary to use");
-DEFINE_string(crosvm_binary, DefaultHostArtifactsPath("bin/crosvm"),
-              "The Crosvm binary to use");
+DEFINE_string(
+    qemu_binary, "/usr/bin/qemu-system-x86_64", "The qemu binary to use");
+DEFINE_string(
+    crosvm_binary,
+    DefaultHostArtifactsPath("bin/crosvm"),
+    "The Crosvm binary to use");
 DEFINE_string(tpm_device, "", "A host TPM device to pass through commands to.");
 DEFINE_bool(restart_subprocesses, true, "Restart any crashed host process");
-DEFINE_bool(enable_vehicle_hal_grpc_server, true, "Enables the vehicle HAL "
-            "emulation gRPC server on the host");
-DEFINE_string(custom_action_config, "",
-              "Path to a custom action config JSON. Defaults to the file provided by "
-              "build variable CVD_CUSTOM_ACTION_CONFIG. If this build variable "
-              "is empty then the custom action config will be empty as well.");
+DEFINE_bool(
+    enable_vehicle_hal_grpc_server,
+    true,
+    "Enables the vehicle HAL "
+    "emulation gRPC server on the host");
+DEFINE_string(
+    custom_action_config,
+    "",
+    "Path to a custom action config JSON. Defaults to the file provided by "
+    "build variable CVD_CUSTOM_ACTION_CONFIG. If this build variable "
+    "is empty then the custom action config will be empty as well.");
 DEFINE_bool(use_bootloader, true, "Boots the device using a bootloader");
 DEFINE_string(bootloader, "", "Bootloader binary path");
-DEFINE_string(boot_slot, "", "Force booting into the given slot. If empty, "
-             "the slot will be chosen based on the misc partition if using a "
-             "bootloader. It will default to 'a' if empty and not using a "
-             "bootloader.");
+DEFINE_string(
+    boot_slot,
+    "",
+    "Force booting into the given slot. If empty, "
+    "the slot will be chosen based on the misc partition if using a "
+    "bootloader. It will default to 'a' if empty and not using a "
+    "bootloader.");
 DEFINE_int32(num_instances, 1, "Number of Android guests to launch");
-DEFINE_string(report_anonymous_usage_stats, "", "Report anonymous usage "
-            "statistics for metrics collection and analysis.");
+DEFINE_string(
+    report_anonymous_usage_stats,
+    "",
+    "Report anonymous usage "
+    "statistics for metrics collection and analysis.");
 DEFINE_string(ril_dns, "8.8.8.8", "DNS address of mobile network (RIL)");
-DEFINE_bool(kgdb, false, "Configure the virtual device for debugging the kernel "
-                         "with kgdb/kdb. The kernel must have been built with "
-                         "kgdb support, and serial console must be enabled.");
+DEFINE_bool(
+    kgdb,
+    false,
+    "Configure the virtual device for debugging the kernel "
+    "with kgdb/kdb. The kernel must have been built with "
+    "kgdb support, and serial console must be enabled.");
 
 DEFINE_bool(start_gnss_proxy, false, "Whether to start the gnss proxy.");
 
 // by default, this modem-simulator is disabled
-DEFINE_bool(enable_modem_simulator, true,
-            "Enable the modem simulator to process RILD AT commands");
+DEFINE_bool(
+    enable_modem_simulator,
+    true,
+    "Enable the modem simulator to process RILD AT commands");
 // modem_simulator_sim_type=2 for test CtsCarrierApiTestCases
-DEFINE_int32(modem_simulator_sim_type, 1,
-             "Sim type: 1 for normal, 2 for CtsCarrierApiTestCases");
+DEFINE_int32(
+    modem_simulator_sim_type,
+    1,
+    "Sim type: 1 for normal, 2 for CtsCarrierApiTestCases");
 
 DEFINE_bool(console, false, "Enable the serial console");
 
 DEFINE_bool(vhost_net, false, "Enable vhost acceleration of networking");
 
-DEFINE_bool(record_screen, false, "Enable screen recording. "
-                                  "Requires --start_webrtc");
+DEFINE_bool(
+    record_screen,
+    false,
+    "Enable screen recording. "
+    "Requires --start_webrtc");
 
-DEFINE_int32(vsock_guest_cid,
-             cuttlefish::GetDefaultVsockCid(),
-             "Override vsock cid with this option if vsock cid the instance should be"
-             "separated from the instance number: e.g. cuttlefish instance inside a container."
-             "If --vsock_guest_cid=C --num_instances=N are given,"
-             "the vsock cid of the i th instance would be C + i where i is in [1, N]"
-             "If --num_instances is not given, the default value of N is used.");
+DEFINE_int32(
+    vsock_guest_cid,
+    cuttlefish::GetDefaultVsockCid(),
+    "Override vsock cid with this option if vsock cid the instance should be"
+    "separated from the instance number: e.g. cuttlefish instance inside a "
+    "container."
+    "If --vsock_guest_cid=C --num_instances=N are given,"
+    "the vsock cid of the i th instance would be C + i where i is in [1, N]"
+    "If --num_instances is not given, the default value of N is used.");
 
 DEFINE_bool(ethernet, false, "Enable Ethernet network interface");
 
 DECLARE_string(system_image_dir);
 
 namespace cuttlefish {
-using vm_manager::QemuManager;
 using vm_manager::GetVmManager;
+using vm_manager::QemuManager;
 
 namespace {
 
@@ -294,10 +383,10 @@ std::string StrForInstance(const std::string& prefix, int num) {
   return stream.str();
 }
 
-bool ShouldEnableAcceleratedRendering(const GraphicsAvailability& availability) {
-  return availability.has_egl &&
-         availability.has_egl_surfaceless_with_gles &&
-         availability.has_discrete_gpu;
+bool ShouldEnableAcceleratedRendering(
+    const GraphicsAvailability& availability) {
+  return availability.has_egl && availability.has_egl_surfaceless_with_gles &&
+      availability.has_discrete_gpu;
 }
 
 // Runs GetGraphicsAvailability() inside of a subprocess to ensure that
@@ -315,22 +404,21 @@ GraphicsAvailability GetGraphicsAvailabilityWithSubprocessCheck() {
 
   std::string detect_graphics_output;
   std::string detect_graphics_error;
-  int ret = RunWithManagedStdio(std::move(detect_graphics_cmd),
-                                nullptr,
-                                &detect_graphics_output,
-                                &detect_graphics_error,
-                                detect_graphics_options);
+  int ret = RunWithManagedStdio(
+      std::move(detect_graphics_cmd),
+      nullptr,
+      &detect_graphics_output,
+      &detect_graphics_error,
+      detect_graphics_options);
   if (ret == 0) {
     return GetGraphicsAvailability();
   }
-  LOG(VERBOSE) << "Subprocess for detect_graphics failed with "
-               << ret
-               << " : "
+  LOG(VERBOSE) << "Subprocess for detect_graphics failed with " << ret << " : "
                << detect_graphics_output;
   return GraphicsAvailability{};
 }
 
-} // namespace
+}  // namespace
 
 CuttlefishConfig InitializeCuttlefishConfiguration(
     const std::string& assembly_dir,
@@ -350,15 +438,15 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   tmp_config_obj.set_vm_manager(FLAGS_vm_manager);
 
   const GraphicsAvailability graphics_availability =
-    GetGraphicsAvailabilityWithSubprocessCheck();
+      GetGraphicsAvailabilityWithSubprocessCheck();
 
   LOG(VERBOSE) << GetGraphicsAvailabilityString(graphics_availability);
 
   tmp_config_obj.set_gpu_mode(FLAGS_gpu_mode);
   if (tmp_config_obj.gpu_mode() == kGpuModeAuto) {
     if (ShouldEnableAcceleratedRendering(graphics_availability)) {
-        LOG(INFO) << "GPU auto mode: detected prerequisites for accelerated "
-                     "rendering support.";
+      LOG(INFO) << "GPU auto mode: detected prerequisites for accelerated "
+                   "rendering support.";
       if (FLAGS_vm_manager == QemuManager::name()) {
         LOG(INFO) << "Enabling --gpu_mode=drm_virgl.";
         tmp_config_obj.set_gpu_mode(kGpuModeDrmVirgl);
@@ -372,11 +460,11 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
                    "--gpu_mode=guest_swiftshader.";
       tmp_config_obj.set_gpu_mode(kGpuModeGuestSwiftshader);
     }
-  } else if (tmp_config_obj.gpu_mode() == kGpuModeGfxStream ||
-             tmp_config_obj.gpu_mode() == kGpuModeDrmVirgl) {
+  } else if (
+      tmp_config_obj.gpu_mode() == kGpuModeGfxStream ||
+      tmp_config_obj.gpu_mode() == kGpuModeDrmVirgl) {
     if (!ShouldEnableAcceleratedRendering(graphics_availability)) {
-      LOG(ERROR) << "--gpu_mode="
-                 << tmp_config_obj.gpu_mode()
+      LOG(ERROR) << "--gpu_mode=" << tmp_config_obj.gpu_mode()
                  << " was requested but the prerequisites for accelerated "
                     "rendering were not detected so the device may not "
                     "function correctly. Please consider switching to "
@@ -390,8 +478,8 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   }
 
   if (vmm->ConfigureGpuMode(tmp_config_obj.gpu_mode()).empty()) {
-    LOG(FATAL) << "Invalid gpu_mode=" << FLAGS_gpu_mode <<
-               " does not work with vm_manager=" << FLAGS_vm_manager;
+    LOG(FATAL) << "Invalid gpu_mode=" << FLAGS_gpu_mode
+               << " does not work with vm_manager=" << FLAGS_vm_manager;
   }
 
   tmp_config_obj.set_cpus(FLAGS_cpus);
@@ -400,8 +488,8 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   tmp_config_obj.set_setupwizard_mode(FLAGS_setupwizard_mode);
 
   std::vector<cuttlefish::CuttlefishConfig::DisplayConfig> display_configs = {{
-    .width = FLAGS_x_res,
-    .height = FLAGS_y_res,
+      .width = FLAGS_x_res,
+      .height = FLAGS_y_res,
   }};
   tmp_config_obj.set_display_configs(display_configs);
   tmp_config_obj.set_dpi(FLAGS_dpi);
@@ -410,8 +498,10 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   tmp_config_obj.set_gdb_flag(FLAGS_qemu_gdb);
   std::vector<std::string> adb = android::base::Split(FLAGS_adb_mode, ",");
   tmp_config_obj.set_adb_mode(std::set<std::string>(adb.begin(), adb.end()));
-  std::string discovered_kernel = fetcher_config.FindCvdFileWithSuffix(kKernelDefaultPath);
-  std::string foreign_kernel = FLAGS_kernel_path.size() ? FLAGS_kernel_path : discovered_kernel;
+  std::string discovered_kernel =
+      fetcher_config.FindCvdFileWithSuffix(kKernelDefaultPath);
+  std::string foreign_kernel =
+      FLAGS_kernel_path.size() ? FLAGS_kernel_path : discovered_kernel;
   if (foreign_kernel.size()) {
     tmp_config_obj.set_kernel_image_path(foreign_kernel);
     tmp_config_obj.set_use_unpacked_kernel(false);
@@ -433,8 +523,10 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
     LOG(FATAL) << "A ramdisk is required, but the boot image did not have one.";
   }
 
-  std::string discovered_ramdisk = fetcher_config.FindCvdFileWithSuffix(kInitramfsImg);
-  std::string foreign_ramdisk = FLAGS_initramfs_path.size () ? FLAGS_initramfs_path : discovered_ramdisk;
+  std::string discovered_ramdisk =
+      fetcher_config.FindCvdFileWithSuffix(kInitramfsImg);
+  std::string foreign_ramdisk =
+      FLAGS_initramfs_path.size() ? FLAGS_initramfs_path : discovered_ramdisk;
 
   // TODO(rammuthiah) Bootloader boot doesn't work in the following scenarios:
   // 1. Arm64 - On Crosvm, we have no implementation currently.
@@ -442,7 +534,8 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
     SetCommandLineOptionWithMode("use_bootloader", "false", SET_FLAGS_DEFAULT);
   }
 
-  tmp_config_obj.set_boot_image_kernel_cmdline(boot_image_unpacker.kernel_cmdline());
+  tmp_config_obj.set_boot_image_kernel_cmdline(
+      boot_image_unpacker.kernel_cmdline());
   tmp_config_obj.set_guest_enforce_security(FLAGS_guest_enforce_security);
   tmp_config_obj.set_guest_audit_security(FLAGS_guest_audit_security);
   tmp_config_obj.set_guest_force_normal_boot(FLAGS_guest_force_normal_boot);
@@ -467,7 +560,7 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
     tmp_config_obj.set_final_ramdisk_path(ramdisk_path);
   } else {
     tmp_config_obj.set_final_ramdisk_path(ramdisk_path + kRamdiskConcatExt);
-    if(foreign_ramdisk.size()) {
+    if (foreign_ramdisk.size()) {
       tmp_config_obj.set_initramfs_path(foreign_ramdisk);
     }
   }
@@ -494,18 +587,18 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   tmp_config_obj.set_sig_server_strict(FLAGS_verify_sig_server_certificate);
   tmp_config_obj.set_sig_server_headers_path(FLAGS_sig_server_headers_file);
 
-  auto tcp_range  = ParsePortRange(FLAGS_tcp_port_range);
+  auto tcp_range = ParsePortRange(FLAGS_tcp_port_range);
   tmp_config_obj.set_webrtc_tcp_port_range(tcp_range);
-  auto udp_range  = ParsePortRange(FLAGS_udp_port_range);
+  auto udp_range = ParsePortRange(FLAGS_udp_port_range);
   tmp_config_obj.set_webrtc_udp_port_range(udp_range);
 
-  tmp_config_obj.set_enable_modem_simulator(FLAGS_enable_modem_simulator &&
-                                            !FLAGS_enable_minimal_mode);
+  tmp_config_obj.set_enable_modem_simulator(
+      FLAGS_enable_modem_simulator && !FLAGS_enable_minimal_mode);
   tmp_config_obj.set_modem_simulator_instance_number(modem_simulator_count);
   tmp_config_obj.set_modem_simulator_sim_type(FLAGS_modem_simulator_sim_type);
 
   tmp_config_obj.set_webrtc_enable_adb_websocket(
-          FLAGS_webrtc_enable_adb_websocket);
+      FLAGS_webrtc_enable_adb_websocket);
 
   tmp_config_obj.set_restart_subprocesses(FLAGS_restart_subprocesses);
   tmp_config_obj.set_run_adb_connector(FLAGS_run_adb_connector);
@@ -517,9 +610,11 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
 
   tmp_config_obj.set_enable_gnss_grpc_proxy(FLAGS_start_gnss_proxy);
 
-  tmp_config_obj.set_enable_vehicle_hal_grpc_server(FLAGS_enable_vehicle_hal_grpc_server);
-  tmp_config_obj.set_vehicle_hal_grpc_server_binary(
-      DefaultHostArtifactsPath("bin/android.hardware.automotive.vehicle@2.0-virtualization-grpc-server"));
+  tmp_config_obj.set_enable_vehicle_hal_grpc_server(
+      FLAGS_enable_vehicle_hal_grpc_server);
+  tmp_config_obj.set_vehicle_hal_grpc_server_binary(DefaultHostArtifactsPath(
+      "bin/"
+      "android.hardware.automotive.vehicle@2.0-virtualization-grpc-server"));
 
   std::string custom_action_config;
   if (!FLAGS_custom_action_config.empty()) {
@@ -528,8 +623,7 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
     std::string custom_action_config_dir =
         DefaultHostArtifactsPath("etc/cvd_custom_action_config");
     if (DirectoryExists(custom_action_config_dir)) {
-      auto custom_action_configs = DirectoryContents(
-          custom_action_config_dir);
+      auto custom_action_configs = DirectoryContents(custom_action_config_dir);
       // Two entries are always . and ..
       if (custom_action_configs.size() > 3) {
         LOG(ERROR) << "Expected at most one custom action config in "
@@ -549,8 +643,9 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
     std::ifstream ifs(custom_action_config);
     Json::Value dictionary;
     if (!reader.parse(ifs, dictionary)) {
-      LOG(ERROR) << "Could not read custom actions config file " << custom_action_config
-                 << ": " << reader.getFormattedErrorMessages();
+      LOG(ERROR) << "Could not read custom actions config file "
+                 << custom_action_config << ": "
+                 << reader.getFormattedErrorMessages();
     }
     std::vector<CustomActionConfig> custom_actions;
     for (Json::Value custom_action : dictionary) {
@@ -565,7 +660,7 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   tmp_config_obj.set_enable_metrics(FLAGS_report_anonymous_usage_stats);
 
   if (!FLAGS_boot_slot.empty()) {
-      tmp_config_obj.set_boot_slot(FLAGS_boot_slot);
+    tmp_config_obj.set_boot_slot(FLAGS_boot_slot);
   }
 
   tmp_config_obj.set_cuttlefish_env_path(GetCuttlefishEnvPath());
@@ -599,8 +694,7 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
 
     auto instance = tmp_config_obj.ForInstance(num);
     auto const_instance =
-        const_cast<const CuttlefishConfig&>(tmp_config_obj)
-            .ForInstance(num);
+        const_cast<const CuttlefishConfig&>(tmp_config_obj).ForInstance(num);
     // Set this first so that calls to PerInstancePath below are correct
     instance.set_instance_dir(instance_dir + "." + std::to_string(num));
     instance.set_use_allocd(FLAGS_use_allocd);
@@ -627,7 +721,8 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
     instance.set_adb_ip_and_port("0.0.0.0:" + std::to_string(6520 + num - 1));
     instance.set_tombstone_receiver_port(6600 + num - 1);
     instance.set_vehicle_hal_server_port(9210 + num - 1);
-    instance.set_audiocontrol_server_port(9410);  /* OK to use the same port number across instances */
+    instance.set_audiocontrol_server_port(
+        9410); /* OK to use the same port number across instances */
     instance.set_config_server_port(6800 + num - 1);
 
     if (FLAGS_gpu_mode != kGpuModeDrmVirgl &&
@@ -639,17 +734,17 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
       }
     }
 
-    instance.set_gnss_grpc_proxy_server_port(7200 + num -1);
+    instance.set_gnss_grpc_proxy_server_port(7200 + num - 1);
 
     instance.set_device_title(FLAGS_device_title);
 
     instance.set_virtual_disk_paths({
-      const_instance.PerInstancePath("overlay.img"),
-      const_instance.sdcard_path(),
+        const_instance.PerInstancePath("overlay.img"),
+        const_instance.sdcard_path(),
     });
 
     std::array<unsigned char, 6> mac_address;
-    mac_address[0] = 1 << 6; // locally administered
+    mac_address[0] = 1 << 6;  // locally administered
     // TODO(schuffelen): Randomize these and preserve the state.
     for (int i = 1; i < 5; i++) {
       mac_address[i] = i;
@@ -703,8 +798,8 @@ void SetDefaultFlagsForQemu() {
     SetCommandLineOptionWithMode("start_webrtc", "true", SET_FLAGS_DEFAULT);
   }
   std::string default_bootloader = FLAGS_system_image_dir + "/bootloader.qemu";
-  SetCommandLineOptionWithMode("bootloader", default_bootloader.c_str(),
-                               SET_FLAGS_DEFAULT);
+  SetCommandLineOptionWithMode(
+      "bootloader", default_bootloader.c_str(), SET_FLAGS_DEFAULT);
 }
 
 void SetDefaultFlagsForCrosvm() {
@@ -728,9 +823,10 @@ void SetDefaultFlagsForCrosvm() {
     }
   }
 
-  SetCommandLineOptionWithMode("enable_sandbox",
-                               (default_enable_sandbox ? "true" : "false"),
-                               SET_FLAGS_DEFAULT);
+  SetCommandLineOptionWithMode(
+      "enable_sandbox",
+      (default_enable_sandbox ? "true" : "false"),
+      SET_FLAGS_DEFAULT);
 
   // Crosvm requires a specific setting for kernel decompression; it must be
   // on for aarch64 and off for x86, no other mode is supported.
@@ -738,13 +834,14 @@ void SetDefaultFlagsForCrosvm() {
   if (HostArch() == "aarch64") {
     decompress_kernel = true;
   }
-  SetCommandLineOptionWithMode("decompress_kernel",
-                               (decompress_kernel ? "true" : "false"),
-                               SET_FLAGS_DEFAULT);
+  SetCommandLineOptionWithMode(
+      "decompress_kernel",
+      (decompress_kernel ? "true" : "false"),
+      SET_FLAGS_DEFAULT);
 
   std::string default_bootloader = FLAGS_system_image_dir + "/bootloader";
-  SetCommandLineOptionWithMode("bootloader", default_bootloader.c_str(),
-                               SET_FLAGS_DEFAULT);
+  SetCommandLineOptionWithMode(
+      "bootloader", default_bootloader.c_str(), SET_FLAGS_DEFAULT);
 }
 
 bool ParseCommandLineFlags(int* argc, char*** argv) {
@@ -761,9 +858,10 @@ bool ParseCommandLineFlags(int* argc, char*** argv) {
   }
   // The default for starting signaling server is whether or not webrt is to be
   // started.
-  SetCommandLineOptionWithMode("start_webrtc_sig_server",
-                               FLAGS_start_webrtc ? "true" : "false",
-                               SET_FLAGS_DEFAULT);
+  SetCommandLineOptionWithMode(
+      "start_webrtc_sig_server",
+      FLAGS_start_webrtc ? "true" : "false",
+      SET_FLAGS_DEFAULT);
   google::HandleCommandLineHelpFlags();
   if (invalid_manager) {
     return false;
@@ -782,4 +880,4 @@ std::string GetCuttlefishEnvPath() {
   return StringFromEnv("HOME", ".") + "/.cuttlefish.sh";
 }
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

@@ -15,11 +15,11 @@
 
 #pragma once
 
+#include <json/json.h>
+
 #include <memory>
 #include <string>
 #include <vector>
-
-#include <json/json.h>
 
 #include "host/frontend/webrtc_operator/device_registry.h"
 #include "host/frontend/webrtc_operator/server_config.h"
@@ -33,8 +33,10 @@ class ClientHandler;
 class DeviceHandler : public SignalHandler,
                       public std::enable_shared_from_this<DeviceHandler> {
  public:
-  DeviceHandler(struct lws* wsi, DeviceRegistry* registry,
-                const ServerConfig& server_config);
+  DeviceHandler(
+      struct lws* wsi,
+      DeviceRegistry* registry,
+      const ServerConfig& server_config);
 
   Json::Value device_info() const { return device_info_; }
 
@@ -44,8 +46,8 @@ class DeviceHandler : public SignalHandler,
   void OnClosed() override;
 
  protected:
-  void handleMessage(const std::string& type,
-                    const Json::Value& message) override;
+  void handleMessage(
+      const std::string& type, const Json::Value& message) override;
 
  private:
   void HandleRegistrationRequest(const Json::Value& message);
@@ -58,8 +60,8 @@ class DeviceHandler : public SignalHandler,
 
 class DeviceHandlerFactory : public WebSocketHandlerFactory {
  public:
-  DeviceHandlerFactory(DeviceRegistry* registry,
-                       const ServerConfig& server_config);
+  DeviceHandlerFactory(
+      DeviceRegistry* registry, const ServerConfig& server_config);
   std::shared_ptr<WebSocketHandler> Build(struct lws* wsi) override;
 
  private:

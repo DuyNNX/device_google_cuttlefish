@@ -32,8 +32,8 @@ ScreenConnector* ScreenConnector::Get(int frames_fd) {
   } else if (config->gpu_mode() == cuttlefish::kGpuModeGuestSwiftshader) {
     return new SocketBasedScreenConnector(frames_fd);
   } else {
-      LOG(ERROR) << "Invalid gpu mode: " << config->gpu_mode();
-      return nullptr;
+    LOG(ERROR) << "Invalid gpu mode: " << config->gpu_mode();
+    return nullptr;
   }
 }
 
@@ -65,12 +65,12 @@ std::uint32_t ScreenConnector::ScreenWidth(std::uint32_t display_number) {
 
 /*static*/
 std::uint32_t ScreenConnector::ScreenStrideBytes(std::uint32_t display_number) {
-    return AlignToPowerOf2(ScreenWidth(display_number) * BytesPerPixel(), 4);
+  return AlignToPowerOf2(ScreenWidth(display_number) * BytesPerPixel(), 4);
 }
 
 /*static*/
 std::uint32_t ScreenConnector::ScreenSizeInBytes(std::uint32_t display_num) {
-    return ScreenStrideBytes(display_num) * ScreenHeight(display_num);
+  return ScreenStrideBytes(display_num) * ScreenHeight(display_num);
 }
 
 }  // namespace cuttlefish

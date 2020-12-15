@@ -16,6 +16,8 @@
 
 #include "host/frontend/vnc_server/vnc_client_connection.h"
 
+#include <android-base/logging.h>
+#include <gflags/gflags.h>
 #include <netinet/in.h>
 #include <sys/time.h>
 
@@ -30,8 +32,6 @@
 #include <utility>
 #include <vector>
 
-#include <gflags/gflags.h>
-#include <android-base/logging.h>
 #include "common/libs/utils/tcp_socket.h"
 #include "host/frontend/vnc_server/keysyms.h"
 #include "host/frontend/vnc_server/mocks.h"
@@ -117,37 +117,41 @@ std::int32_t int32_tAt(const void* p) {
 
 std::uint32_t RedVal(std::uint32_t pixel) {
   return (pixel >> ScreenRegionView::kRedShift) &
-         ((0x1 << ScreenRegionView::kRedBits) - 1);
+      ((0x1 << ScreenRegionView::kRedBits) - 1);
 }
 
 std::uint32_t BlueVal(std::uint32_t pixel) {
   return (pixel >> ScreenRegionView::kBlueShift) &
-         ((0x1 << ScreenRegionView::kBlueBits) - 1);
+      ((0x1 << ScreenRegionView::kBlueBits) - 1);
 }
 
 std::uint32_t GreenVal(std::uint32_t pixel) {
   return (pixel >> ScreenRegionView::kGreenShift) &
-         ((0x1 << ScreenRegionView::kGreenBits) - 1);
+      ((0x1 << ScreenRegionView::kGreenBits) - 1);
 }
 }  // namespace
 namespace cuttlefish {
 namespace vnc {
-bool operator==(const VncClientConnection::FrameBufferUpdateRequest& lhs,
-                const VncClientConnection::FrameBufferUpdateRequest& rhs) {
+bool operator==(
+    const VncClientConnection::FrameBufferUpdateRequest& lhs,
+    const VncClientConnection::FrameBufferUpdateRequest& rhs) {
   return lhs.x_pos == rhs.x_pos && lhs.y_pos == rhs.y_pos &&
-         lhs.width == rhs.width && lhs.height == rhs.height;
+      lhs.width == rhs.width && lhs.height == rhs.height;
 }
 
-bool operator!=(const VncClientConnection::FrameBufferUpdateRequest& lhs,
-                const VncClientConnection::FrameBufferUpdateRequest& rhs) {
+bool operator!=(
+    const VncClientConnection::FrameBufferUpdateRequest& lhs,
+    const VncClientConnection::FrameBufferUpdateRequest& rhs) {
   return !(lhs == rhs);
 }
 }  // namespace vnc
 }  // namespace cuttlefish
 
 VncClientConnection::VncClientConnection(
-    ClientSocket client, std::shared_ptr<VirtualInputs> virtual_inputs,
-    BlackBoard* bb, bool aggressive)
+    ClientSocket client,
+    std::shared_ptr<VirtualInputs> virtual_inputs,
+    BlackBoard* bb,
+    bool aggressive)
     : client_{std::move(client)}, virtual_inputs_{virtual_inputs}, bb_{bb} {
   frame_buffer_request_handler_tid_ = std::thread(
       &VncClientConnection::FrameBufferUpdateRequestHandler, this, aggressive);
@@ -197,18 +201,20 @@ void VncClientConnection::SetupProtocol() {
   static constexpr char kRFBVersion[] = "RFB 003.008\n";
   static constexpr char kRFBVersionOld[] = "RFB 003.003\n";
   static constexpr auto kVersionLen = (sizeof kRFBVersion) - 1;
-  client_.SendNoSignal(reinterpret_cast<const std::uint8_t*>(kRFBVersion),
-                       kVersionLen);
+  client_.SendNoSignal(
+      reinterpret_cast<const std::uint8_t*>(kRFBVersion), kVersionLen);
   auto client_protocol = client_.Recv(kVersionLen);
-  if (std::memcmp(&client_protocol[0], kRFBVersion,
-                  std::min(kVersionLen, client_protocol.size())) != 0) {
+  if (std::memcmp(
+          &client_protocol[0],
+          kRFBVersion,
+          std::min(kVersionLen, client_protocol.size())) != 0) {
     if (!std::memcmp(
-                &client_protocol[0],
-                kRFBVersionOld,
-                std::min(kVersionLen, client_protocol.size()))) {
-        // We'll deal with V3.3 as well.
-        client_is_old_ = true;
-        return;
+            &client_protocol[0],
+            kRFBVersionOld,
+            std::min(kVersionLen, client_protocol.size()))) {
+      // We'll deal with V3.3 as well.
+      client_is_old_ = true;
+      return;
     }
 
     client_protocol.push_back('\0');
@@ -219,18 +225,19 @@ void VncClientConnection::SetupProtocol() {
 
 void VncClientConnection::SetupSecurityType() {
   if (client_is_old_) {
-    static constexpr std::uint8_t kVNCSecurity[4] = { 0x00, 0x00, 0x00, 0x02 };
+    static constexpr std::uint8_t kVNCSecurity[4] = {0x00, 0x00, 0x00, 0x02};
     client_.SendNoSignal(kVNCSecurity);
 
-    static constexpr std::uint8_t kChallenge[16] =
-        { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+    static constexpr std::uint8_t kChallenge[16] = {
+        0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 
     client_.SendNoSignal(kChallenge);
 
     auto clientResponse = client_.Recv(16);
-    (void)clientResponse;  // Accept any response, we're not interested in actual security.
+    (void)clientResponse;  // Accept any response, we're not interested in
+                           // actual security.
 
-    static constexpr std::uint8_t kSuccess[4] = { 0x00, 0x00, 0x00, 0x00 };
+    static constexpr std::uint8_t kSuccess[4] = {0x00, 0x00, 0x00, 0x00};
     client_.SendNoSignal(kSuccess);
     return;
   }
@@ -260,60 +267,75 @@ void VncClientConnection::SendServerInit() {
   std::lock_guard<std::mutex> guard(m_);
   auto server_init = cuttlefish::CreateMessage(
       static_cast<std::uint16_t>(ScreenWidth()),
-      static_cast<std::uint16_t>(ScreenHeight()), pixel_format_.bits_per_pixel,
-      pixel_format_.depth, pixel_format_.big_endian, pixel_format_.true_color,
-      pixel_format_.red_max, pixel_format_.green_max, pixel_format_.blue_max,
-      pixel_format_.red_shift, pixel_format_.green_shift,
-      pixel_format_.blue_shift, std::uint16_t{},  // padding
-      std::uint8_t{},                             // padding
-      static_cast<std::uint32_t>(server_name.size()), server_name);
+      static_cast<std::uint16_t>(ScreenHeight()),
+      pixel_format_.bits_per_pixel,
+      pixel_format_.depth,
+      pixel_format_.big_endian,
+      pixel_format_.true_color,
+      pixel_format_.red_max,
+      pixel_format_.green_max,
+      pixel_format_.blue_max,
+      pixel_format_.red_shift,
+      pixel_format_.green_shift,
+      pixel_format_.blue_shift,
+      std::uint16_t{},  // padding
+      std::uint8_t{},   // padding
+      static_cast<std::uint32_t>(server_name.size()),
+      server_name);
   client_.SendNoSignal(server_init);
 }
 
 Message VncClientConnection::MakeFrameBufferUpdateHeader(
     std::uint16_t num_stripes) {
-  return cuttlefish::CreateMessage(std::uint8_t{0},  // message-type
-                            std::uint8_t{},   // padding
-                            std::uint16_t{num_stripes});
+  return cuttlefish::CreateMessage(
+      std::uint8_t{0},  // message-type
+      std::uint8_t{},   // padding
+      std::uint16_t{num_stripes});
 }
 
-void VncClientConnection::AppendRawStripeHeader(Message* frame_buffer_update,
-                                                const Stripe& stripe) {
+void VncClientConnection::AppendRawStripeHeader(
+    Message* frame_buffer_update, const Stripe& stripe) {
   static constexpr int32_t kRawEncoding = 0;
-  cuttlefish::AppendToMessage(frame_buffer_update, std::uint16_t{stripe.x},
-                       std::uint16_t{stripe.y}, std::uint16_t{stripe.width},
-                       std::uint16_t{stripe.height}, kRawEncoding);
+  cuttlefish::AppendToMessage(
+      frame_buffer_update,
+      std::uint16_t{stripe.x},
+      std::uint16_t{stripe.y},
+      std::uint16_t{stripe.width},
+      std::uint16_t{stripe.height},
+      kRawEncoding);
 }
 
-void VncClientConnection::AppendJpegSize(Message* frame_buffer_update,
-                                         size_t jpeg_size) {
+void VncClientConnection::AppendJpegSize(
+    Message* frame_buffer_update, size_t jpeg_size) {
   constexpr size_t kJpegSizeOneByteMax = 127;
   constexpr size_t kJpegSizeTwoByteMax = 16383;
   constexpr size_t kJpegSizeThreeByteMax = 4194303;
 
   if (jpeg_size <= kJpegSizeOneByteMax) {
-    cuttlefish::AppendToMessage(frame_buffer_update,
-                         static_cast<std::uint8_t>(jpeg_size));
+    cuttlefish::AppendToMessage(
+        frame_buffer_update, static_cast<std::uint8_t>(jpeg_size));
   } else if (jpeg_size <= kJpegSizeTwoByteMax) {
     auto sz = static_cast<std::uint32_t>(jpeg_size);
-    cuttlefish::AppendToMessage(frame_buffer_update,
-                         static_cast<std::uint8_t>((sz & 0x7F) | 0x80),
-                         static_cast<std::uint8_t>((sz >> 7) & 0xFF));
+    cuttlefish::AppendToMessage(
+        frame_buffer_update,
+        static_cast<std::uint8_t>((sz & 0x7F) | 0x80),
+        static_cast<std::uint8_t>((sz >> 7) & 0xFF));
   } else {
     if (jpeg_size > kJpegSizeThreeByteMax) {
       LOG(FATAL) << "jpeg size is too big: " << jpeg_size << " must be under "
                  << kJpegSizeThreeByteMax;
     }
     const auto sz = static_cast<std::uint32_t>(jpeg_size);
-    cuttlefish::AppendToMessage(frame_buffer_update,
-                         static_cast<std::uint8_t>((sz & 0x7F) | 0x80),
-                         static_cast<std::uint8_t>(((sz >> 7) & 0x7F) | 0x80),
-                         static_cast<std::uint8_t>((sz >> 14) & 0xFF));
+    cuttlefish::AppendToMessage(
+        frame_buffer_update,
+        static_cast<std::uint8_t>((sz & 0x7F) | 0x80),
+        static_cast<std::uint8_t>(((sz >> 7) & 0x7F) | 0x80),
+        static_cast<std::uint8_t>((sz >> 14) & 0xFF));
   }
 }
 
-void VncClientConnection::AppendRawStripe(Message* frame_buffer_update,
-                                          const Stripe& stripe) const {
+void VncClientConnection::AppendRawStripe(
+    Message* frame_buffer_update, const Stripe& stripe) const {
   using Pixel = ScreenRegionView::Pixel;
   auto& fbu = *frame_buffer_update;
   AppendRawStripeHeader(&fbu, stripe);
@@ -327,8 +349,8 @@ void VncClientConnection::AppendRawStripe(Message* frame_buffer_update,
     auto green = GreenVal(raw_pixel);
     auto blue = BlueVal(raw_pixel);
     Pixel pixel = Pixel{red} << pixel_format_.red_shift |
-                  Pixel{blue} << pixel_format_.blue_shift |
-                  Pixel{green} << pixel_format_.green_shift;
+        Pixel{blue} << pixel_format_.blue_shift |
+        Pixel{green} << pixel_format_.green_shift;
 
     if (bool(pixel_format_.big_endian) != ImBigEndian()) {
       // flip them bits (refactor into function)
@@ -350,19 +372,27 @@ Message VncClientConnection::MakeRawFrameBufferUpdate(
   return fbu;
 }
 
-void VncClientConnection::AppendJpegStripeHeader(Message* frame_buffer_update,
-                                                 const Stripe& stripe) {
+void VncClientConnection::AppendJpegStripeHeader(
+    Message* frame_buffer_update, const Stripe& stripe) {
   static constexpr std::uint8_t kJpegEncoding = 0x90;
-  cuttlefish::AppendToMessage(frame_buffer_update, stripe.x, stripe.y, stripe.width,
-                       stripe.height, kTightEncoding, kJpegEncoding);
+  cuttlefish::AppendToMessage(
+      frame_buffer_update,
+      stripe.x,
+      stripe.y,
+      stripe.width,
+      stripe.height,
+      kTightEncoding,
+      kJpegEncoding);
   AppendJpegSize(frame_buffer_update, stripe.jpeg_data.size());
 }
 
-void VncClientConnection::AppendJpegStripe(Message* frame_buffer_update,
-                                           const Stripe& stripe) {
+void VncClientConnection::AppendJpegStripe(
+    Message* frame_buffer_update, const Stripe& stripe) {
   AppendJpegStripeHeader(frame_buffer_update, stripe);
-  frame_buffer_update->insert(frame_buffer_update->end(),
-                              stripe.jpeg_data.begin(), stripe.jpeg_data.end());
+  frame_buffer_update->insert(
+      frame_buffer_update->end(),
+      stripe.jpeg_data.begin(),
+      stripe.jpeg_data.end());
 }
 
 Message VncClientConnection::MakeJpegFrameBufferUpdate(
@@ -415,15 +445,17 @@ void VncClientConnection::SendDesktopSizeUpdate() {
       std::uint8_t{0},   // message-type,
       std::uint8_t{},    // padding
       std::uint16_t{1},  // one pseudo rectangle
-      std::uint16_t{0}, std::uint16_t{0},
+      std::uint16_t{0},
+      std::uint16_t{0},
       static_cast<std::uint16_t>(ScreenWidth()),
-      static_cast<std::uint16_t>(ScreenHeight()), kDesktopSizeEncoding));
+      static_cast<std::uint16_t>(ScreenHeight()),
+      kDesktopSizeEncoding));
 }
 
 bool VncClientConnection::IsUrgent(
     const FrameBufferUpdateRequest& update_request) const {
   return !update_request.incremental ||
-         update_request != previous_update_request_;
+      update_request != previous_update_request_;
 }
 
 void VncClientConnection::HandleFramebufferUpdateRequest() {
@@ -431,8 +463,10 @@ void VncClientConnection::HandleFramebufferUpdateRequest() {
   if (msg.size() != kFramebufferUpdateRequestLength) {
     return;
   }
-  FrameBufferUpdateRequest fbur{msg[1] == 0, uint16_tAt(&msg[1]),
-                                uint16_tAt(&msg[3]), uint16_tAt(&msg[5]),
+  FrameBufferUpdateRequest fbur{msg[1] == 0,
+                                uint16_tAt(&msg[1]),
+                                uint16_tAt(&msg[3]),
+                                uint16_tAt(&msg[5]),
                                 uint16_tAt(&msg[7])};
   if (IsUrgent(fbur)) {
     bb_->SignalClientNeedsEntireScreen(this);
@@ -510,8 +544,8 @@ void VncClientConnection::HandlePointerEvent() {
   virtual_inputs_->HandlePointerEvent(button_mask, x_pos, y_pos);
 }
 
-void VncClientConnection::UpdateAccelerometer(float /*x*/, float /*y*/,
-                                              float /*z*/) {
+void VncClientConnection::UpdateAccelerometer(
+    float /*x*/, float /*y*/, float /*z*/) {
   // TODO(jemoreira): Implement when vsoc sensor hal is updated
 }
 
@@ -534,14 +568,14 @@ VncClientConnection::Coordinates VncClientConnection::CoordinatesForOrientation(
 
 int VncClientConnection::ScreenWidth() const {
   return current_orientation_ == ScreenOrientation::Portrait
-             ? ScreenConnector::ScreenWidth(0)
-             : ScreenConnector::ScreenHeight(0);
+      ? ScreenConnector::ScreenWidth(0)
+      : ScreenConnector::ScreenHeight(0);
 }
 
 int VncClientConnection::ScreenHeight() const {
   return current_orientation_ == ScreenOrientation::Portrait
-             ? ScreenConnector::ScreenHeight(0)
-             : ScreenConnector::ScreenWidth(0);
+      ? ScreenConnector::ScreenHeight(0)
+      : ScreenConnector::ScreenWidth(0);
 }
 
 void VncClientConnection::SetScreenOrientation(ScreenOrientation orientation) {

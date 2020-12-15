@@ -14,17 +14,16 @@
  * limitations under the License.
  */
 
+#include <android-base/logging.h>
+#include <android-base/strings.h>
+#include <gflags/gflags.h>
+#include <libyuv.h>
 #include <linux/input.h>
 
 #include <memory>
 #include <string>
 #include <utility>
 #include <vector>
-
-#include <android-base/logging.h>
-#include <android-base/strings.h>
-#include <gflags/gflags.h>
-#include <libyuv.h>
 
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
@@ -40,13 +39,18 @@
 DEFINE_int32(touch_fd, -1, "An fd to listen on for touch connections.");
 DEFINE_int32(keyboard_fd, -1, "An fd to listen on for keyboard connections.");
 DEFINE_int32(frame_server_fd, -1, "An fd to listen on for frame updates");
-DEFINE_int32(kernel_log_events_fd, -1, "An fd to listen on for kernel log events.");
+DEFINE_int32(
+    kernel_log_events_fd, -1, "An fd to listen on for kernel log events.");
 DEFINE_int32(command_fd, -1, "An fd to listen to for control messages");
-DEFINE_string(action_servers, "",
-              "A comma-separated list of server_name:fd pairs, "
-              "where each entry corresponds to one custom action server.");
-DEFINE_bool(write_virtio_input, false,
-            "Whether to send input events in virtio format.");
+DEFINE_string(
+    action_servers,
+    "",
+    "A comma-separated list of server_name:fd pairs, "
+    "where each entry corresponds to one custom action server.");
+DEFINE_bool(
+    write_virtio_input,
+    false,
+    "Whether to send input events in virtio format.");
 
 using cuttlefish::CfConnectionObserverFactory;
 using cuttlefish::DisplayHandler;
@@ -54,7 +58,8 @@ using cuttlefish::webrtc_streaming::LocalRecorder;
 using cuttlefish::webrtc_streaming::Streamer;
 using cuttlefish::webrtc_streaming::StreamerConfig;
 
-class CfOperatorObserver : public cuttlefish::webrtc_streaming::OperatorObserver {
+class CfOperatorObserver
+    : public cuttlefish::webrtc_streaming::OperatorObserver {
  public:
   virtual ~CfOperatorObserver() = default;
   virtual void OnRegistered() override {
@@ -99,7 +104,7 @@ static std::vector<std::pair<std::string, std::string>> ParseHttpHeaders(
       eol_pos = raw_headers.size();
     }
     // If the file uses \r\n as line delimiters exclude the \r too.
-    auto eov_pos = raw_headers[eol_pos - 1] == '\r'? eol_pos - 1: eol_pos;
+    auto eov_pos = raw_headers[eol_pos - 1] == '\r' ? eol_pos - 1 : eol_pos;
     headers.emplace_back(
         raw_headers.substr(raw_index, colon_pos + 1 - raw_index),
         raw_headers.substr(colon_pos + 1, eov_pos - colon_pos - 1));
@@ -108,7 +113,7 @@ static std::vector<std::pair<std::string, std::string>> ParseHttpHeaders(
   return headers;
 }
 
-int main(int argc, char **argv) {
+int main(int argc, char** argv) {
   cuttlefish::DefaultSubprocessLogging(argv);
   ::gflags::ParseCommandLineFlags(&argc, &argv, true);
 
@@ -130,25 +135,27 @@ int main(int argc, char **argv) {
   input_sockets.keyboard_client =
       cuttlefish::SharedFD::Accept(*input_sockets.keyboard_server);
 
-  std::thread touch_accepter([&input_sockets](){
+  std::thread touch_accepter([&input_sockets]() {
     for (;;) {
       input_sockets.touch_client =
           cuttlefish::SharedFD::Accept(*input_sockets.touch_server);
     }
   });
-  std::thread keyboard_accepter([&input_sockets](){
+  std::thread keyboard_accepter([&input_sockets]() {
     for (;;) {
       input_sockets.keyboard_client =
           cuttlefish::SharedFD::Accept(*input_sockets.keyboard_server);
     }
   });
 
-  auto kernel_log_events_client = cuttlefish::SharedFD::Dup(FLAGS_kernel_log_events_fd);
+  auto kernel_log_events_client =
+      cuttlefish::SharedFD::Dup(FLAGS_kernel_log_events_fd);
   close(FLAGS_kernel_log_events_fd);
 
   auto cvd_config = cuttlefish::CuttlefishConfig::Get();
   auto instance = cvd_config->ForDefaultInstance();
-  auto screen_connector = cuttlefish::ScreenConnector::Get(FLAGS_frame_server_fd);
+  auto screen_connector =
+      cuttlefish::ScreenConnector::Get(FLAGS_frame_server_fd);
 
   StreamerConfig streamer_config;
 
@@ -158,10 +165,9 @@ int main(int argc, char **argv) {
   streamer_config.operator_server.addr = cvd_config->sig_server_address();
   streamer_config.operator_server.port = cvd_config->sig_server_port();
   streamer_config.operator_server.path = cvd_config->sig_server_path();
-  streamer_config.operator_server.security =
-      cvd_config->sig_server_strict()
-          ? WsConnection::Security::kStrict
-          : WsConnection::Security::kAllowSelfSigned;
+  streamer_config.operator_server.security = cvd_config->sig_server_strict()
+      ? WsConnection::Security::kStrict
+      : WsConnection::Security::kAllowSelfSigned;
 
   if (!cvd_config->sig_server_headers_path().empty()) {
     streamer_config.operator_server.http_headers =
@@ -175,8 +181,11 @@ int main(int argc, char **argv) {
   CHECK(streamer) << "Could not create streamer";
 
   auto display_0 = streamer->AddDisplay(
-      "display_0", screen_connector->ScreenWidth(0),
-      screen_connector->ScreenHeight(0), cvd_config->dpi(), true);
+      "display_0",
+      screen_connector->ScreenWidth(0),
+      screen_connector->ScreenHeight(0),
+      cvd_config->dpi(),
+      true);
   auto display_handler =
       std::make_shared<DisplayHandler>(display_0, screen_connector);
 
@@ -203,12 +212,15 @@ int main(int argc, char **argv) {
 
   // Parse the -action_servers flag, storing a map of action server name -> fd
   std::map<std::string, int> action_server_fds;
-  for (const std::string& action_server : android::base::Split(FLAGS_action_servers, ",")) {
+  for (const std::string& action_server :
+       android::base::Split(FLAGS_action_servers, ",")) {
     if (action_server.empty()) {
       continue;
     }
-    const std::vector<std::string> server_and_fd = android::base::Split(action_server, ":");
-    CHECK(server_and_fd.size() == 2) << "Wrong format for action server flag: " << action_server;
+    const std::vector<std::string> server_and_fd =
+        android::base::Split(action_server, ":");
+    CHECK(server_and_fd.size() == 2)
+        << "Wrong format for action server flag: " << action_server;
     std::string server = server_and_fd[0];
     int fd = std::stoi(server_and_fd[1]);
     action_server_fds[server] = fd;
@@ -221,9 +233,11 @@ int main(int argc, char **argv) {
                    << *(custom_action.shell_command);
       }
       const auto button = custom_action.buttons[0];
-      streamer->AddCustomControlPanelButton(button.command, button.title,
-                                            button.icon_name,
-                                            custom_action.shell_command);
+      streamer->AddCustomControlPanelButton(
+          button.command,
+          button.title,
+          button.icon_name,
+          custom_action.shell_command);
     }
     if (custom_action.server) {
       if (action_server_fds.find(*(custom_action.server)) !=
@@ -232,18 +246,19 @@ int main(int argc, char **argv) {
                   << *(custom_action.server);
 
         int fd = action_server_fds[*(custom_action.server)];
-        cuttlefish::SharedFD custom_action_server = cuttlefish::SharedFD::Dup(fd);
+        cuttlefish::SharedFD custom_action_server =
+            cuttlefish::SharedFD::Dup(fd);
         close(fd);
 
         if (custom_action_server->IsOpen()) {
           std::vector<std::string> commands_for_this_server;
           for (const auto& button : custom_action.buttons) {
-            streamer->AddCustomControlPanelButton(button.command, button.title,
-                                                  button.icon_name);
+            streamer->AddCustomControlPanelButton(
+                button.command, button.title, button.icon_name);
             commands_for_this_server.push_back(button.command);
           }
-          observer_factory->AddCustomActionServer(custom_action_server,
-                                                  commands_for_this_server);
+          observer_factory->AddCustomActionServer(
+              custom_action_server, commands_for_this_server);
         } else {
           LOG(ERROR) << "Error connecting to custom action server: "
                      << *(custom_action.server);
@@ -255,8 +270,8 @@ int main(int argc, char **argv) {
     }
   }
 
-  std::shared_ptr<cuttlefish::webrtc_streaming::OperatorObserver> operator_observer(
-      new CfOperatorObserver());
+  std::shared_ptr<cuttlefish::webrtc_streaming::OperatorObserver>
+      operator_observer(new CfOperatorObserver());
   streamer->Register(operator_observer);
 
   std::thread control_thread([control_socket, &local_recorder]() {

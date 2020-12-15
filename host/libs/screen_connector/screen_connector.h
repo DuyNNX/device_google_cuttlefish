@@ -24,8 +24,8 @@
 
 namespace cuttlefish {
 
-using FrameCallback = std::function<void(std::uint32_t /*display_number*/,
-                                         std::uint8_t* /*frame_pixels*/)>;
+using FrameCallback = std::function<void(
+    std::uint32_t /*display_number*/, std::uint8_t* /*frame_pixels*/)>;
 
 class ScreenConnector {
  public:

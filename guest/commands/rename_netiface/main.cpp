@@ -14,27 +14,28 @@
  * limitations under the License.
  */
 
+#include <net/if.h>
+
+#include <cstdio>
+
 #include "common/libs/net/netlink_client.h"
 #include "common/libs/net/network_interface.h"
 #include "common/libs/net/network_interface_manager.h"
 
-#include <net/if.h>
-#include <cstdio>
-
 // This command can only rename network interfaces that are *DOWN*
 
-int main(int argc, char *argv[]) {
+int main(int argc, char* argv[]) {
   if (argc != 3) {
     fprintf(stderr, "usage: %s [ethA] [ethB]\n", argv[0]);
     return -1;
   }
-  const char *const name = argv[1];
+  const char* const name = argv[1];
   int32_t index = if_nametoindex(name);
   if (index == 0) {
     fprintf(stderr, "%s: invalid interface name '%s'\n", argv[0], name);
     return -2;
   }
-  const char *const new_name = argv[2];
+  const char* const new_name = argv[2];
   auto factory = cuttlefish::NetlinkClientFactory::Default();
   std::unique_ptr<cuttlefish::NetlinkClient> nl(factory->New(NETLINK_ROUTE));
   std::unique_ptr<cuttlefish::NetworkInterfaceManager> nm(

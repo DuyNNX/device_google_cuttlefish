@@ -18,10 +18,11 @@
 
 namespace cuttlefish {
 
-bool SuperImageNeedsRebuilding(const FetcherConfig& fetcher_config,
-                               const CuttlefishConfig& config);
-bool RebuildSuperImage(const FetcherConfig& fetcher_config,
-                       const CuttlefishConfig& config,
-                       const std::string& output_path);
+bool SuperImageNeedsRebuilding(
+    const FetcherConfig& fetcher_config, const CuttlefishConfig& config);
+bool RebuildSuperImage(
+    const FetcherConfig& fetcher_config,
+    const CuttlefishConfig& config,
+    const std::string& output_path);
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

@@ -20,51 +20,65 @@
 
 namespace cuttlefish {
 
-MiscService::MiscService(int32_t service_id, ChannelMonitor* channel_monitor,
-                         ThreadLooper* thread_looper)
-    : ModemService(service_id, this->InitializeCommandHandlers(),
-                   channel_monitor, thread_looper) {}
+MiscService::MiscService(
+    int32_t service_id,
+    ChannelMonitor* channel_monitor,
+    ThreadLooper* thread_looper)
+    : ModemService(
+          service_id,
+          this->InitializeCommandHandlers(),
+          channel_monitor,
+          thread_looper) {}
 
 std::vector<CommandHandler> MiscService::InitializeCommandHandlers() {
   std::vector<CommandHandler> command_handlers = {
       /* initializeCallback */
-      CommandHandler("E0Q0V1",
-                     [this](const Client& client) {
-                       this->HandleCommandDefaultSupported(client);
-                     }),
-      CommandHandler("S0=0",
-                     [this](const Client& client) {
-                       this->HandleCommandDefaultSupported(client);
-                     }),
-      CommandHandler("+CMEE=1",
-                     [this](const Client& client) {
-                       this->HandleCommandDefaultSupported(client);
-                     }),
-      CommandHandler("+CMOD=0",
-                     [this](const Client& client) {
-                       this->HandleCommandDefaultSupported(client);
-                     }),
-      CommandHandler("+CSSN=0,1",
-                     [this](const Client& client) {
-                       this->HandleCommandDefaultSupported(client);
-                     }),
-      CommandHandler("+COLP=0",
-                     [this](const Client& client) {
-                       this->HandleCommandDefaultSupported(client);
-                     }),
-      CommandHandler("+CSCS=\"HEX\"",
-                     [this](const Client& client) {
-                       this->HandleCommandDefaultSupported(client);
-                     }),
-      CommandHandler("+CMGF=0",
-                     [this](const Client& client) {
-                       this->HandleCommandDefaultSupported(client);
-                     }),
+      CommandHandler(
+          "E0Q0V1",
+          [this](const Client& client) {
+            this->HandleCommandDefaultSupported(client);
+          }),
+      CommandHandler(
+          "S0=0",
+          [this](const Client& client) {
+            this->HandleCommandDefaultSupported(client);
+          }),
+      CommandHandler(
+          "+CMEE=1",
+          [this](const Client& client) {
+            this->HandleCommandDefaultSupported(client);
+          }),
+      CommandHandler(
+          "+CMOD=0",
+          [this](const Client& client) {
+            this->HandleCommandDefaultSupported(client);
+          }),
+      CommandHandler(
+          "+CSSN=0,1",
+          [this](const Client& client) {
+            this->HandleCommandDefaultSupported(client);
+          }),
+      CommandHandler(
+          "+COLP=0",
+          [this](const Client& client) {
+            this->HandleCommandDefaultSupported(client);
+          }),
+      CommandHandler(
+          "+CSCS=\"HEX\"",
+          [this](const Client& client) {
+            this->HandleCommandDefaultSupported(client);
+          }),
+      CommandHandler(
+          "+CMGF=0",
+          [this](const Client& client) {
+            this->HandleCommandDefaultSupported(client);
+          }),
 
-      CommandHandler("+CGSN",
-                     [this](const Client& client, std::string& cmd) {
-                       this->HandleGetIMEI(client, cmd);
-                     }),
+      CommandHandler(
+          "+CGSN",
+          [this](const Client& client, std::string& cmd) {
+            this->HandleGetIMEI(client, cmd);
+          }),
   };
   return (command_handlers);
 }
@@ -117,15 +131,14 @@ void MiscService::TimeUpdate() {
   auto tzdiff = (int)std::difftime(t_local_time, t_gm_time) / (60 * 60);
 
   std::stringstream ss;
-  ss << "%CTZV: \"" << std::setfill('0') << std::setw(2) << local_time.tm_year % 100 << "/"
-                    << std::setfill('0') << std::setw(2) << local_time.tm_mon + 1 << "/"
-                    << std::setfill('0') << std::setw(2) << local_time.tm_mday << ","
-                    << std::setfill('0') << std::setw(2) << local_time.tm_hour << ":"
-                    << std::setfill('0') << std::setw(2) << local_time.tm_min << ":"
-                    << std::setfill('0') << std::setw(2) << local_time.tm_sec
-                    << (tzdiff >= 0 ? '+' : '-')
-                    << (tzdiff >= 0 ? tzdiff : -tzdiff) << ":"
-                    << local_time.tm_isdst << "\"";
+  ss << "%CTZV: \"" << std::setfill('0') << std::setw(2)
+     << local_time.tm_year % 100 << "/" << std::setfill('0') << std::setw(2)
+     << local_time.tm_mon + 1 << "/" << std::setfill('0') << std::setw(2)
+     << local_time.tm_mday << "," << std::setfill('0') << std::setw(2)
+     << local_time.tm_hour << ":" << std::setfill('0') << std::setw(2)
+     << local_time.tm_min << ":" << std::setfill('0') << std::setw(2)
+     << local_time.tm_sec << (tzdiff >= 0 ? '+' : '-')
+     << (tzdiff >= 0 ? tzdiff : -tzdiff) << ":" << local_time.tm_isdst << "\"";
 
   SendUnsolicitedCommand(ss.str());
 }

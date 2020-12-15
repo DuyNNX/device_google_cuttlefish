@@ -15,13 +15,12 @@
  */
 #pragma once
 
+#include <json/json.h>
 #include <stdint.h>
 
 #include <functional>
 #include <string>
 #include <vector>
-
-#include <json/json.h>
 
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/fs/shared_select.h"
@@ -50,9 +49,10 @@ using EventCallback = std::function<SubscriptionAction(Json::Value)>;
 // Only accept one connection.
 class KernelLogServer {
  public:
-  KernelLogServer(cuttlefish::SharedFD pipe_fd,
-                  const std::string& log_name,
-                  bool deprecated_boot_completed);
+  KernelLogServer(
+      cuttlefish::SharedFD pipe_fd,
+      const std::string& log_name,
+      bool deprecated_boot_completed);
 
   ~KernelLogServer() = default;
 

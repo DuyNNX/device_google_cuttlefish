@@ -16,11 +16,10 @@
 
 #pragma once
 
-#include "gatekeeper/gatekeeper_messages.h"
+#include <memory>
 
 #include "common/libs/fs/shared_fd.h"
-
-#include <memory>
+#include "gatekeeper/gatekeeper_messages.h"
 
 namespace gatekeeper {
 
@@ -32,13 +31,13 @@ namespace gatekeeper {
  * @payload: start of the serialized command specific payload
  */
 struct GatekeeperRawMessage {
-    uint32_t cmd : 31;
-    bool is_response : 1;
-    uint32_t payload_size;
-    uint8_t payload[0];
+  uint32_t cmd : 31;
+  bool is_response : 1;
+  uint32_t payload_size;
+  uint8_t payload[0];
 };
 
-} // namespace gatekeeper
+}  // namespace gatekeeper
 
 namespace cuttlefish {
 
@@ -46,10 +45,11 @@ using gatekeeper::GatekeeperRawMessage;
 
 /**
  * A destroyer for GatekeeperRawMessage instances created with
- * CreateGatekeeperMessage. Wipes memory from the GatekeeperRawMessage instances.
+ * CreateGatekeeperMessage. Wipes memory from the GatekeeperRawMessage
+ * instances.
  */
 class GatekeeperCommandDestroyer {
-public:
+ public:
   void operator()(GatekeeperRawMessage* ptr);
 };
 
@@ -65,23 +65,26 @@ ManagedGatekeeperMessage CreateGatekeeperMessage(
     uint32_t command, bool is_response, size_t payload_size);
 
 /*
- * Interface for communication channels that synchronously communicate Gatekeeper
- * IPC/RPC calls. Sends messages over a file descriptor.
+ * Interface for communication channels that synchronously communicate
+ * Gatekeeper IPC/RPC calls. Sends messages over a file descriptor.
  */
 class GatekeeperChannel {
-public:
+ public:
   GatekeeperChannel(SharedFD input, SharedFD output);
 
-  bool SendRequest(uint32_t command,
-                   const gatekeeper::GateKeeperMessage& message);
-  bool SendResponse(uint32_t command,
-                    const gatekeeper::GateKeeperMessage& message);
+  bool SendRequest(
+      uint32_t command, const gatekeeper::GateKeeperMessage& message);
+  bool SendResponse(
+      uint32_t command, const gatekeeper::GateKeeperMessage& message);
   ManagedGatekeeperMessage ReceiveMessage();
-private:
+
+ private:
   SharedFD input_;
   SharedFD output_;
-  bool SendMessage(uint32_t command, bool response,
-                   const gatekeeper::GateKeeperMessage& message);
+  bool SendMessage(
+      uint32_t command,
+      bool response,
+      const gatekeeper::GateKeeperMessage& message);
 };
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

@@ -16,43 +16,41 @@
 
 #include "common/libs/utils/archive.h"
 
+#include <android-base/logging.h>
+#include <android-base/strings.h>
+
 #include <string>
 #include <vector>
-
-#include <android-base/strings.h>
-#include <android-base/logging.h>
 
 #include "common/libs/utils/subprocess.h"
 
 namespace cuttlefish {
 
-Archive::Archive(const std::string& file) : file(file) {
-}
+Archive::Archive(const std::string& file) : file(file) {}
 
-Archive::~Archive() {
-}
+Archive::~Archive() {}
 
 std::vector<std::string> Archive::Contents() {
   Command bsdtar_cmd("/usr/bin/bsdtar");
   bsdtar_cmd.AddParameter("-tf");
   bsdtar_cmd.AddParameter(file);
   std::string bsdtar_input, bsdtar_output;
-  auto bsdtar_ret = RunWithManagedStdio(std::move(bsdtar_cmd), &bsdtar_input,
-                                             &bsdtar_output, nullptr);
+  auto bsdtar_ret = RunWithManagedStdio(
+      std::move(bsdtar_cmd), &bsdtar_input, &bsdtar_output, nullptr);
   if (bsdtar_ret != 0) {
     LOG(ERROR) << "`bsdtar -tf \"" << file << "\"` returned " << bsdtar_ret;
   }
-  return bsdtar_ret == 0
-      ? android::base::Split(bsdtar_output, "\n")
-      : std::vector<std::string>();
+  return bsdtar_ret == 0 ? android::base::Split(bsdtar_output, "\n")
+                         : std::vector<std::string>();
 }
 
 bool Archive::ExtractAll(const std::string& target_directory) {
   return ExtractFiles({}, target_directory);
 }
 
-bool Archive::ExtractFiles(const std::vector<std::string>& to_extract,
-                           const std::string& target_directory) {
+bool Archive::ExtractFiles(
+    const std::vector<std::string>& to_extract,
+    const std::string& target_directory) {
   Command bsdtar_cmd("/usr/bin/bsdtar");
   bsdtar_cmd.AddParameter("-x");
   bsdtar_cmd.AddParameter("-v");
@@ -64,11 +62,12 @@ bool Archive::ExtractFiles(const std::vector<std::string>& to_extract,
   for (const auto& extract : to_extract) {
     bsdtar_cmd.AddParameter(extract);
   }
-  bsdtar_cmd.RedirectStdIO(Subprocess::StdIOChannel::kStdOut,
-                           Subprocess::StdIOChannel::kStdErr);
+  bsdtar_cmd.RedirectStdIO(
+      Subprocess::StdIOChannel::kStdOut, Subprocess::StdIOChannel::kStdErr);
   auto bsdtar_ret = bsdtar_cmd.Start().Wait();
   if (bsdtar_ret != 0) {
-    LOG(ERROR) << "bsdtar extraction on \"" << file << "\" returned " << bsdtar_ret;
+    LOG(ERROR) << "bsdtar extraction on \"" << file << "\" returned "
+               << bsdtar_ret;
   }
   return bsdtar_ret == 0;
 }
@@ -80,8 +79,8 @@ std::string Archive::ExtractToMemory(const std::string& path) {
   bsdtar_cmd.AddParameter("-O");
   bsdtar_cmd.AddParameter(path);
   std::string stdout, stderr;
-  auto ret = RunWithManagedStdio(std::move(bsdtar_cmd), nullptr, &stdout,
-                                 nullptr);
+  auto ret =
+      RunWithManagedStdio(std::move(bsdtar_cmd), nullptr, &stdout, nullptr);
   if (ret != 0) {
     LOG(ERROR) << "Could not extract \"" << path << "\" from \"" << file
                << "\" to memory.";
@@ -90,4 +89,4 @@ std::string Archive::ExtractToMemory(const std::string& path) {
   return stdout;
 }
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

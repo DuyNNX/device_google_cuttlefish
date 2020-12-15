@@ -15,14 +15,13 @@
 
 #pragma once
 
-#include <cinttypes>
+#include <json/json.h>
 
+#include <cinttypes>
 #include <map>
 #include <memory>
 #include <string>
 #include <vector>
-
-#include <json/json.h>
 
 namespace cuttlefish {
 
@@ -30,8 +29,9 @@ class DeviceHandler;
 
 class DeviceRegistry {
  public:
-  bool RegisterDevice(const std::string& device_id,
-                      std::weak_ptr<DeviceHandler> device_handler);
+  bool RegisterDevice(
+      const std::string& device_id,
+      std::weak_ptr<DeviceHandler> device_handler);
   void UnRegisterDevice(const std::string& device_id);
 
   std::shared_ptr<DeviceHandler> GetDevice(const std::string& device_id);

@@ -18,16 +18,14 @@
 
 #include "host/frontend/webrtc/connection_observer.h"
 
+#include <android-base/logging.h>
+#include <gflags/gflags.h>
+#include <json/json.h>
 #include <linux/input.h>
 
 #include <map>
 #include <thread>
 #include <vector>
-
-#include <json/json.h>
-
-#include <android-base/logging.h>
-#include <gflags/gflags.h>
 
 #include "common/libs/fs/shared_buf.h"
 #include "host/frontend/webrtc/adb_handler.h"
@@ -57,7 +55,7 @@ struct InputEventBuffer {
   virtual ~InputEventBuffer() = default;
   virtual void AddEvent(uint16_t type, uint16_t code, int32_t value) = 0;
   virtual size_t size() const = 0;
-  virtual const void *data() const = 0;
+  virtual const void* data() const = 0;
 };
 
 template <typename T>
@@ -68,15 +66,16 @@ struct InputEventBufferImpl : public InputEventBuffer {
   void AddEvent(uint16_t type, uint16_t code, int32_t value) override {
     buffer_.push_back({.type = type, .code = code, .value = value});
   }
-  T *data() { return buffer_.data(); }
-  const void *data() const override { return buffer_.data(); }
+  T* data() { return buffer_.data(); }
+  const void* data() const override { return buffer_.data(); }
   std::size_t size() const override { return buffer_.size() * sizeof(T); }
 
  private:
   std::vector<T> buffer_;
 };
 
-// TODO: we could add an arg here to specify whether we want the multitouch buffer?
+// TODO: we could add an arg here to specify whether we want the multitouch
+// buffer?
 std::unique_ptr<InputEventBuffer> GetEventBuffer() {
   if (FLAGS_write_virtio_input) {
     return std::unique_ptr<InputEventBuffer>(
@@ -90,11 +89,12 @@ std::unique_ptr<InputEventBuffer> GetEventBuffer() {
 class ConnectionObserverImpl
     : public cuttlefish::webrtc_streaming::ConnectionObserver {
  public:
-  ConnectionObserverImpl(cuttlefish::InputSockets& input_sockets,
-                         cuttlefish::SharedFD kernel_log_events_fd,
-                         std::map<std::string, cuttlefish::SharedFD>
-                             commands_to_custom_action_servers,
-                         std::weak_ptr<DisplayHandler> display_handler)
+  ConnectionObserverImpl(
+      cuttlefish::InputSockets& input_sockets,
+      cuttlefish::SharedFD kernel_log_events_fd,
+      std::map<std::string, cuttlefish::SharedFD>
+          commands_to_custom_action_servers,
+      std::weak_ptr<DisplayHandler> display_handler)
       : input_sockets_(input_sockets),
         kernel_log_events_client_(kernel_log_events_fd),
         commands_to_custom_action_servers_(commands_to_custom_action_servers),
@@ -106,7 +106,7 @@ class ConnectionObserverImpl
     }
   }
 
-  void OnConnected(std::function<void(const uint8_t *, size_t, bool)>
+  void OnConnected(std::function<void(const uint8_t*, size_t, bool)>
                    /*ctrl_msg_sender*/) override {
     auto display_handler = weak_display_handler_.lock();
     if (display_handler) {
@@ -118,9 +118,8 @@ class ConnectionObserverImpl
     }
   }
 
-  void OnTouchEvent(const std::string & /*display_label*/, int x, int y,
-                    bool down) override {
-
+  void OnTouchEvent(
+      const std::string& /*display_label*/, int x, int y, bool down) override {
     auto buffer = GetEventBuffer();
     if (!buffer) {
       LOG(ERROR) << "Failed to allocate event buffer";
@@ -130,14 +129,20 @@ class ConnectionObserverImpl
     buffer->AddEvent(EV_ABS, ABS_Y, y);
     buffer->AddEvent(EV_KEY, BTN_TOUCH, down);
     buffer->AddEvent(EV_SYN, SYN_REPORT, 0);
-    cuttlefish::WriteAll(input_sockets_.touch_client,
-                         reinterpret_cast<const char *>(buffer->data()),
-                         buffer->size());
+    cuttlefish::WriteAll(
+        input_sockets_.touch_client,
+        reinterpret_cast<const char*>(buffer->data()),
+        buffer->size());
   }
 
-  void OnMultiTouchEvent(const std::string & /*display_label*/, Json::Value id,
-                         Json::Value slot, Json::Value x, Json::Value y,
-                         bool down, int size) override {
+  void OnMultiTouchEvent(
+      const std::string& /*display_label*/,
+      Json::Value id,
+      Json::Value slot,
+      Json::Value x,
+      Json::Value y,
+      bool down,
+      int size) override {
     static bool button_touch = false;
     static bool finger = false;
 
@@ -152,7 +157,7 @@ class ConnectionObserverImpl
       finger = true;
     }
 
-    for (int i=0; i<size; i++) {
+    for (int i = 0; i < size; i++) {
       buffer->AddEvent(EV_ABS, ABS_MT_SLOT, slot[i].asInt());
 
       auto thisId = id[i].asInt();
@@ -171,8 +176,8 @@ class ConnectionObserverImpl
       }
 
       if ((!button_touch && down) || (button_touch && !down)) {
-        // BTN_TOUCH must be used to report when a touch is active on the screen.
-        // BTN_TOUCH: Indicates whether the tool is touching the device.
+        // BTN_TOUCH must be used to report when a touch is active on the
+        // screen. BTN_TOUCH: Indicates whether the tool is touching the device.
         buffer->AddEvent(EV_KEY, BTN_TOUCH, down);
         LOG(VERBOSE) << "BTN_TOUCH " << down;
         button_touch = !button_touch;
@@ -180,9 +185,10 @@ class ConnectionObserverImpl
     }
 
     buffer->AddEvent(EV_SYN, SYN_REPORT, 0);
-    cuttlefish::WriteAll(input_sockets_.touch_client,
-    reinterpret_cast<const char *>(buffer->data()),
-    buffer->size());
+    cuttlefish::WriteAll(
+        input_sockets_.touch_client,
+        reinterpret_cast<const char*>(buffer->data()),
+        buffer->size());
   }
 
   void OnKeyboardEvent(uint16_t code, bool down) override {
@@ -193,13 +199,14 @@ class ConnectionObserverImpl
     }
     buffer->AddEvent(EV_KEY, code, down);
     buffer->AddEvent(EV_SYN, SYN_REPORT, 0);
-    cuttlefish::WriteAll(input_sockets_.keyboard_client,
-                         reinterpret_cast<const char *>(buffer->data()),
-                         buffer->size());
+    cuttlefish::WriteAll(
+        input_sockets_.keyboard_client,
+        reinterpret_cast<const char*>(buffer->data()),
+        buffer->size());
   }
 
-  void OnAdbChannelOpen(std::function<bool(const uint8_t *, size_t)>
-                            adb_message_sender) override {
+  void OnAdbChannelOpen(
+      std::function<bool(const uint8_t*, size_t)> adb_message_sender) override {
     LOG(VERBOSE) << "Adb Channel open";
     adb_handler_.reset(new cuttlefish::webrtc_streaming::AdbHandler(
         cuttlefish::CuttlefishConfig::Get()
@@ -207,29 +214,31 @@ class ConnectionObserverImpl
             .adb_ip_and_port(),
         adb_message_sender));
   }
-  void OnAdbMessage(const uint8_t *msg, size_t size) override {
+  void OnAdbMessage(const uint8_t* msg, size_t size) override {
     adb_handler_->handleMessage(msg, size);
   }
-  void OnControlChannelOpen(std::function<bool(const Json::Value)>
-                            control_message_sender) override {
+  void OnControlChannelOpen(
+      std::function<bool(const Json::Value)> control_message_sender) override {
     LOG(VERBOSE) << "Control Channel open";
-    kernel_log_events_handler_.reset(new cuttlefish::webrtc_streaming::KernelLogEventsHandler(
-        kernel_log_events_client_,
-        control_message_sender));
+    kernel_log_events_handler_.reset(
+        new cuttlefish::webrtc_streaming::KernelLogEventsHandler(
+            kernel_log_events_client_, control_message_sender));
   }
   void OnControlMessage(const uint8_t* msg, size_t size) override {
     Json::Value evt;
     Json::Reader json_reader;
-    if (!json_reader.parse(reinterpret_cast<const char*>(msg),
-                           reinterpret_cast<const char*>(msg + size),
-                           evt) < 0) {
+    if (!json_reader.parse(
+            reinterpret_cast<const char*>(msg),
+            reinterpret_cast<const char*>(msg + size),
+            evt) < 0) {
       LOG(ERROR) << "Received invalid JSON object over control channel";
       return;
     }
-    auto result =
-        webrtc_streaming::ValidationResult::ValidateJsonObject(evt, "command",
-                           {{"command", Json::ValueType::stringValue},
-                            {"state", Json::ValueType::stringValue}});
+    auto result = webrtc_streaming::ValidationResult::ValidateJsonObject(
+        evt,
+        "command",
+        {{"command", Json::ValueType::stringValue},
+         {"state", Json::ValueType::stringValue}});
     if (!result.ok()) {
       LOG(ERROR) << result.error();
       return;
@@ -250,17 +259,21 @@ class ConnectionObserverImpl
       OnKeyboardEvent(KEY_VOLUMEDOWN, state == "down");
     } else if (command == "volumeup") {
       OnKeyboardEvent(KEY_VOLUMEUP, state == "down");
-    } else if (commands_to_custom_action_servers_.find(command) !=
-               commands_to_custom_action_servers_.end()) {
+    } else if (
+        commands_to_custom_action_servers_.find(command) !=
+        commands_to_custom_action_servers_.end()) {
       // Simple protocol for commands forwarded to action servers:
       //   - Always 128 bytes
       //   - Format:   command:state
       //   - Example:  my_button:down
       std::string action_server_message = command + ":" + state;
-      cuttlefish::WriteAll(commands_to_custom_action_servers_[command],
-                           action_server_message.c_str(), 128);
+      cuttlefish::WriteAll(
+          commands_to_custom_action_servers_[command],
+          action_server_message.c_str(),
+          128);
     } else {
-      LOG(WARNING) << "Unsupported control command: " << command << " (" << state << ")";
+      LOG(WARNING) << "Unsupported control command: " << command << " ("
+                   << state << ")";
       // TODO(b/163081337): Handle custom commands.
     }
   }
@@ -269,8 +282,10 @@ class ConnectionObserverImpl
   cuttlefish::InputSockets& input_sockets_;
   cuttlefish::SharedFD kernel_log_events_client_;
   std::shared_ptr<cuttlefish::webrtc_streaming::AdbHandler> adb_handler_;
-  std::shared_ptr<cuttlefish::webrtc_streaming::KernelLogEventsHandler> kernel_log_events_handler_;
-  std::map<std::string, cuttlefish::SharedFD> commands_to_custom_action_servers_;
+  std::shared_ptr<cuttlefish::webrtc_streaming::KernelLogEventsHandler>
+      kernel_log_events_handler_;
+  std::map<std::string, cuttlefish::SharedFD>
+      commands_to_custom_action_servers_;
   std::weak_ptr<DisplayHandler> weak_display_handler_;
 };
 
@@ -283,10 +298,11 @@ CfConnectionObserverFactory::CfConnectionObserverFactory(
 std::shared_ptr<cuttlefish::webrtc_streaming::ConnectionObserver>
 CfConnectionObserverFactory::CreateObserver() {
   return std::shared_ptr<cuttlefish::webrtc_streaming::ConnectionObserver>(
-      new ConnectionObserverImpl(input_sockets_,
-                                 kernel_log_events_fd_,
-                                 commands_to_custom_action_servers_,
-                                 weak_display_handler_));
+      new ConnectionObserverImpl(
+          input_sockets_,
+          kernel_log_events_fd_,
+          commands_to_custom_action_servers_,
+          weak_display_handler_));
 }
 
 void CfConnectionObserverFactory::AddCustomActionServer(

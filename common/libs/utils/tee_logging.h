@@ -15,10 +15,10 @@
 
 #pragma once
 
+#include <android-base/logging.h>
+
 #include <string>
 #include <vector>
-
-#include <android-base/logging.h>
 
 #include "common/libs/fs/shared_fd.h"
 
@@ -33,9 +33,10 @@ struct SeverityTarget {
 };
 
 class TeeLogger {
-private:
+ private:
   std::vector<SeverityTarget> destinations_;
-public:
+
+ public:
   TeeLogger(const std::vector<SeverityTarget>& destinations);
   ~TeeLogger() = default;
 
@@ -51,4 +52,4 @@ public:
 TeeLogger LogToFiles(const std::vector<std::string>& files);
 TeeLogger LogToStderrAndFiles(const std::vector<std::string>& files);
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

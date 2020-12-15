@@ -16,6 +16,8 @@
 
 #include "host/frontend/vnc_server/frame_buffer_watcher.h"
 
+#include <android-base/logging.h>
+
 #include <algorithm>
 #include <cstdint>
 #include <cstring>
@@ -25,7 +27,6 @@
 #include <thread>
 #include <utility>
 
-#include <android-base/logging.h>
 #include "host/frontend/vnc_server/vnc_utils.h"
 #include "host/libs/screen_connector/screen_connector.h"
 
@@ -34,9 +35,10 @@ using cuttlefish::vnc::FrameBufferWatcher;
 FrameBufferWatcher::FrameBufferWatcher(BlackBoard* bb)
     : bb_{bb}, hwcomposer{bb_} {
   for (auto& stripes_vec : stripes_) {
-    std::generate_n(std::back_inserter(stripes_vec),
-                    SimulatedHWComposer::NumberOfStripes(),
-                    std::make_shared<Stripe>);
+    std::generate_n(
+        std::back_inserter(stripes_vec),
+        SimulatedHWComposer::NumberOfStripes(),
+        std::make_shared<Stripe>);
   }
   bb_->set_frame_buffer_watcher(this);
   auto num_workers = std::max(std::thread::hardware_concurrency(), 1u);
@@ -99,10 +101,13 @@ cuttlefish::vnc::StripePtrVec FrameBufferWatcher::StripesNewerThan(
   CHECK(seq_numbers.size() == stripes.size());
   StripePtrVec new_stripes;
   auto seq_number_it = seq_numbers.begin();
-  std::copy_if(stripes.begin(), stripes.end(), std::back_inserter(new_stripes),
-               [seq_number_it](const StripePtrVec::value_type& s) mutable {
-                 return *(seq_number_it++) < s->seq_number;
-               });
+  std::copy_if(
+      stripes.begin(),
+      stripes.end(),
+      std::back_inserter(new_stripes),
+      [seq_number_it](const StripePtrVec::value_type& s) mutable {
+        return *(seq_number_it++) < s->seq_number;
+      });
   return new_stripes;
 }
 
@@ -136,11 +141,16 @@ bool FrameBufferWatcher::UpdateStripeIfStripeIsNew(
   return false;
 }
 
-void FrameBufferWatcher::CompressStripe(JpegCompressor* jpeg_compressor,
-                                        Stripe* stripe) {
+void FrameBufferWatcher::CompressStripe(
+    JpegCompressor* jpeg_compressor, Stripe* stripe) {
   stripe->jpeg_data = jpeg_compressor->Compress(
-      stripe->raw_data, bb_->jpeg_quality_level(), 0, 0, stripe->width,
-      stripe->height, stripe->stride);
+      stripe->raw_data,
+      bb_->jpeg_quality_level(),
+      0,
+      0,
+      stripe->width,
+      stripe->height,
+      stripe->stride);
 }
 
 void FrameBufferWatcher::Worker() {

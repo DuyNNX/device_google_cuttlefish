@@ -14,6 +14,12 @@
  * limitations under the License.
  */
 
+#include <android-base/logging.h>
+#include <gflags/gflags.h>
+#include <host/commands/kernel_log_monitor/kernel_log_server.h>
+#include <host/commands/kernel_log_monitor/utils.h>
+#include <unistd.h>
+
 #include <algorithm>
 #include <iterator>
 #include <limits>
@@ -21,20 +27,16 @@
 #include <thread>
 #include <vector>
 
-#include <android-base/logging.h>
-#include <gflags/gflags.h>
-
-#include <unistd.h>
-#include <host/commands/kernel_log_monitor/kernel_log_server.h>
-#include <host/commands/kernel_log_monitor/utils.h>
-
 #include "common/libs/fs/shared_fd.h"
 #include "host/frontend/adb_connector/adb_connection_maintainer.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/logging.h"
 
-DEFINE_string(addresses, "", "Comma-separated list of addresses to "
-                             "'adb connect' to");
+DEFINE_string(
+    addresses,
+    "",
+    "Comma-separated list of addresses to "
+    "'adb connect' to");
 
 namespace {
 void LaunchConnectionMaintainerThread(const std::string& address) {

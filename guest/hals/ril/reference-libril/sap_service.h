@@ -17,17 +17,17 @@
 #ifndef SAP_SERVICE_H
 #define SAP_SERVICE_H
 
-#include <telephony/ril.h>
-#include <ril_internal.h>
 #include <RilSapSocket.h>
 #include <hardware/ril/librilutils/proto/sap-api.pb.h>
+#include <ril_internal.h>
+#include <telephony/ril.h>
 
 namespace sap {
 
-void registerService(const RIL_RadioFunctions *callbacks);
-void processResponse(MsgHeader *rsp, RilSapSocket *sapSocket);
-void processUnsolResponse(MsgHeader *rsp, RilSapSocket *sapSocket);
+void registerService(const RIL_RadioFunctions* callbacks);
+void processResponse(MsgHeader* rsp, RilSapSocket* sapSocket);
+void processUnsolResponse(MsgHeader* rsp, RilSapSocket* sapSocket);
 
-}   // namespace android
+}  // namespace sap
 
 #endif  // RIL_SERVICE_H

@@ -25,18 +25,17 @@ namespace storage {
 namespace V1_0 {
 namespace implementation {
 
-Return<void> Storage::garbageCollect(uint64_t /*timeoutSeconds*/,
-                                     const sp<IGarbageCollectCallback>& cb) {
-    LOG(INFO) << "IStorage::garbageCollect() is called. Nothing to do.";
-    if (cb != nullptr) {
-        auto ret = cb->onFinish(Result::SUCCESS);
-        if (!ret.isOk()) {
-            LOG(WARNING) << "Cannot return result to callback: " << ret.description();
-        }
+Return<void> Storage::garbageCollect(
+    uint64_t /*timeoutSeconds*/, const sp<IGarbageCollectCallback>& cb) {
+  LOG(INFO) << "IStorage::garbageCollect() is called. Nothing to do.";
+  if (cb != nullptr) {
+    auto ret = cb->onFinish(Result::SUCCESS);
+    if (!ret.isOk()) {
+      LOG(WARNING) << "Cannot return result to callback: " << ret.description();
     }
-    return Void();
+  }
+  return Void();
 }
-
 
 }  // namespace implementation
 }  // namespace V1_0

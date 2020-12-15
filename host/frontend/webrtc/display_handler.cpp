@@ -16,9 +16,9 @@
 
 #include "host/frontend/webrtc/display_handler.h"
 
-#include <chrono>
-
 #include <libyuv.h>
+
+#include <chrono>
 
 namespace cuttlefish {
 DisplayHandler::DisplayHandler(
@@ -30,29 +30,34 @@ DisplayHandler::DisplayHandler(
   const std::uint32_t display_num = 0;
   const int display_w = screen_connector_->ScreenWidth(display_num);
   const int display_h = screen_connector_->ScreenHeight(display_num);
-  const int display_stride_bytes = screen_connector_->ScreenStrideBytes(display_num);
+  const int display_stride_bytes =
+      screen_connector_->ScreenStrideBytes(display_num);
 
   for (;;) {
     auto have_frame = screen_connector_->OnNextFrame(
-        [&, this](
-            std::uint32_t display_number,
-            std::uint8_t* frame) {
+        [&, this](std::uint32_t display_number, std::uint8_t* frame) {
           // TODO(171305898): handle multiple displays.
           if (display_number != 0) {
             return;
           }
           std::shared_ptr<CvdVideoFrameBuffer> buffer(
               new CvdVideoFrameBuffer(display_w, display_h));
-          libyuv::ABGRToI420(frame, display_stride_bytes,
-                             buffer->DataY(), buffer->StrideY(),
-                             buffer->DataU(), buffer->StrideU(),
-                             buffer->DataV(), buffer->StrideV(),
-                             display_w,
-                             display_h);
+          libyuv::ABGRToI420(
+              frame,
+              display_stride_bytes,
+              buffer->DataY(),
+              buffer->StrideY(),
+              buffer->DataU(),
+              buffer->StrideU(),
+              buffer->DataV(),
+              buffer->StrideV(),
+              display_w,
+              display_h);
           {
             std::lock_guard<std::mutex> lock(last_buffer_mutex_);
             last_buffer_ =
-                std::static_pointer_cast<webrtc_streaming::VideoFrameBuffer>(buffer);
+                std::static_pointer_cast<webrtc_streaming::VideoFrameBuffer>(
+                    buffer);
           }
         });
     if (have_frame) {

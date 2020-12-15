@@ -15,11 +15,11 @@
 
 #include "misc_info.h"
 
-#include <algorithm>
-
 #include <android-base/logging.h>
 #include <android-base/stringprintf.h>
 #include <android-base/strings.h>
+
+#include <algorithm>
 
 namespace cuttlefish {
 
@@ -68,8 +68,8 @@ std::vector<std::string> SuperPartitionComponents(const MiscInfo& info) {
   for (auto& component : components) {
     component = android::base::Trim(component);
   }
-  components.erase(std::remove(components.begin(), components.end(), ""),
-                   components.end());
+  components.erase(
+      std::remove(components.begin(), components.end(), ""), components.end());
   return components;
 }
 
@@ -77,8 +77,8 @@ static constexpr const char* kGoogleDynamicPartitions =
     "google_dynamic_partitions";
 static constexpr const char* kSuperPartitionGroups = "super_partition_groups";
 
-bool SetSuperPartitionComponents(const std::vector<std::string>& components,
-                                 MiscInfo* misc_info) {
+bool SetSuperPartitionComponents(
+    const std::vector<std::string>& components, MiscInfo* misc_info) {
   auto super_partition_groups = misc_info->find(kSuperPartitionGroups);
   if (super_partition_groups == misc_info->end()) {
     LOG(ERROR) << "Failed to find super partition groups in misc_info";
@@ -89,8 +89,8 @@ bool SetSuperPartitionComponents(const std::vector<std::string>& components,
   auto update_groups =
       android::base::Split(super_partition_groups->second, " ");
   for (const auto& group_name : update_groups) {
-    auto partition_list = android::base::StringPrintf("super_%s_partition_list",
-                                                      group_name.c_str());
+    auto partition_list = android::base::StringPrintf(
+        "super_%s_partition_list", group_name.c_str());
     auto partition_size =
         android::base::StringPrintf("super_%s_group_size", group_name.c_str());
     for (const auto& key : {partition_list, partition_size}) {
@@ -124,4 +124,4 @@ bool SetSuperPartitionComponents(const std::vector<std::string>& components,
   return true;
 }
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

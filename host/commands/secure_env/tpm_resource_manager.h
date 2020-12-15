@@ -15,11 +15,11 @@
 
 #pragma once
 
+#include <tss2/tss2_esys.h>
+
 #include <cstdint>
 #include <memory>
 #include <set>
-
-#include <tss2/tss2_esys.h>
 
 /**
  * Object slot manager for TPM memory. The TPM can only hold a fixed number of
@@ -31,16 +31,17 @@
  * caching to avoid re-loading often-used resources.
  */
 class TpmResourceManager {
-public:
+ public:
   class ObjectSlot {
-  public:
+   public:
     friend class TpmResourceManager;
 
     ~ObjectSlot();
 
     ESYS_TR get();
     void set(ESYS_TR resource);
-  private:
+
+   private:
     ObjectSlot(TpmResourceManager* resource_manager);
     ObjectSlot(TpmResourceManager* resource_manager, ESYS_TR resource);
 
@@ -53,7 +54,8 @@ public:
 
   ESYS_CONTEXT* Esys();
   std::shared_ptr<ObjectSlot> ReserveSlot();
-private:
+
+ private:
   ESYS_CONTEXT* esys_;
   const std::uint32_t maximum_object_slots_;
   std::atomic<std::uint32_t> used_slots_;

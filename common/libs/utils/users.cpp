@@ -16,31 +16,30 @@
 
 #include "common/libs/utils/users.h"
 
-#include <cerrno>
-#include <cstring>
+#include <android-base/logging.h>
+#include <grp.h>
 #include <sys/types.h>
 #include <unistd.h>
-#include <grp.h>
 
 #include <algorithm>
+#include <cerrno>
+#include <cstring>
 #include <vector>
-
-#include <android-base/logging.h>
 
 namespace cuttlefish {
 namespace {
 gid_t GroupIdFromName(const std::string& group_name) {
-  struct group grp{};
+  struct group grp {};
   struct group* grp_p{};
   std::vector<char> buffer(100);
   int result = 0;
-  while(true) {
-    result = getgrnam_r(group_name.c_str(), &grp, buffer.data(), buffer.size(),
-                        &grp_p);
+  while (true) {
+    result = getgrnam_r(
+        group_name.c_str(), &grp, buffer.data(), buffer.size(), &grp_p);
     if (result != ERANGE) {
       break;
     }
-    buffer.resize(2*buffer.size());
+    buffer.resize(2 * buffer.size());
   }
   if (result == 0) {
     if (grp_p != nullptr) {
@@ -92,4 +91,4 @@ bool InGroup(const std::string& group) {
   return false;
 }
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

@@ -27,4 +27,4 @@ bool CleanPriorFiles(
 
 bool EnsureDirectoryExists(const std::string& directory_path);
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

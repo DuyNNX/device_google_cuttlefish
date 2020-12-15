@@ -23,7 +23,7 @@
 
 extern "C" {
 
-int base64_decode(const char *base64input, unsigned char *bindata) {
+int base64_decode(const char* base64input, unsigned char* bindata) {
   if (!base64input || !bindata) {
     return 0;
   }
@@ -34,13 +34,13 @@ int base64_decode(const char *base64input, unsigned char *bindata) {
   if (!success) {
     return 0;
   }
-  memcpy(bindata, reinterpret_cast<unsigned char *>(output.data()),
-         output.size());
+  memcpy(
+      bindata, reinterpret_cast<unsigned char*>(output.data()), output.size());
   return output.size();
 }
 
-char *base64_encode(const unsigned char *bindata, char *base64output,
-                    int binlength) {
+char* base64_encode(
+    const unsigned char* bindata, char* base64output, int binlength) {
   if (!base64output || !bindata || binlength <= 0) {
     return NULL;
   }

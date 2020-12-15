@@ -36,7 +36,8 @@ class Artifact {
   std::string revision;
   unsigned long creation_time;
   unsigned int crc32;
-public:
+
+ public:
   Artifact(const Json::Value&);
   Artifact(const std::string& name) : name(name) {}
 
@@ -65,8 +66,8 @@ std::ostream& operator<<(std::ostream&, const DeviceBuild&);
 
 struct DirectoryBuild {
   // TODO(schuffelen): Support local builds other than "eng"
-  DirectoryBuild(const std::vector<std::string>& paths,
-                 const std::string& target);
+  DirectoryBuild(
+      const std::vector<std::string>& paths, const std::string& target);
 
   std::vector<std::string> paths;
   std::string target;
@@ -85,12 +86,13 @@ class BuildApi {
   std::unique_ptr<CredentialSource> credential_source;
 
   std::vector<std::string> Headers();
-public:
+
+ public:
   BuildApi(std::unique_ptr<CredentialSource> credential_source);
   ~BuildApi() = default;
 
-  std::string LatestBuildId(const std::string& branch,
-                            const std::string& target);
+  std::string LatestBuildId(
+      const std::string& branch, const std::string& target);
 
   std::string BuildStatus(const DeviceBuild&);
 
@@ -98,28 +100,38 @@ public:
 
   std::vector<Artifact> Artifacts(const DeviceBuild&);
 
-  bool ArtifactToFile(const DeviceBuild& build, const std::string& artifact,
-                      const std::string& path);
+  bool ArtifactToFile(
+      const DeviceBuild& build,
+      const std::string& artifact,
+      const std::string& path);
 
   std::vector<Artifact> Artifacts(const DirectoryBuild&);
 
-  bool ArtifactToFile(const DirectoryBuild& build, const std::string& artifact,
-                      const std::string& path);
+  bool ArtifactToFile(
+      const DirectoryBuild& build,
+      const std::string& artifact,
+      const std::string& path);
 
   std::vector<Artifact> Artifacts(const Build& build) {
     return std::visit([this](auto&& arg) { return Artifacts(arg); }, build);
   }
 
-  bool ArtifactToFile(const Build& build, const std::string& artifact,
-                      const std::string& path) {
-    return std::visit([this, &artifact, &path](auto&& arg) {
-      return ArtifactToFile(arg, artifact, path);
-    }, build);
+  bool ArtifactToFile(
+      const Build& build,
+      const std::string& artifact,
+      const std::string& path) {
+    return std::visit(
+        [this, &artifact, &path](auto&& arg) {
+          return ArtifactToFile(arg, artifact, path);
+        },
+        build);
   }
 };
 
-Build ArgumentToBuild(BuildApi* api, const std::string& arg,
-                      const std::string& default_build_target,
-                      const std::chrono::seconds& retry_period);
+Build ArgumentToBuild(
+    BuildApi* api,
+    const std::string& arg,
+    const std::string& default_build_target,
+    const std::chrono::seconds& retry_period);
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

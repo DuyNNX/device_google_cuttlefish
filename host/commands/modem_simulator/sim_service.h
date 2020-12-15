@@ -25,14 +25,17 @@ using namespace tinyxml2;
 
 class NetworkService;
 
-class SimService : public ModemService, public std::enable_shared_from_this<SimService> {
+class SimService : public ModemService,
+                   public std::enable_shared_from_this<SimService> {
  public:
-  SimService(int32_t service_id, ChannelMonitor* channel_monitor,
-             ThreadLooper* thread_looper);
+  SimService(
+      int32_t service_id,
+      ChannelMonitor* channel_monitor,
+      ThreadLooper* thread_looper);
   ~SimService() = default;
 
-  SimService(const SimService &) = delete;
-  SimService &operator=(const SimService &) = delete;
+  SimService(const SimService&) = delete;
+  SimService& operator=(const SimService&) = delete;
 
   void SetupDependency(NetworkService* net);
 
@@ -43,20 +46,20 @@ class SimService : public ModemService, public std::enable_shared_from_this<SimS
   void HandleGetIMSI(const Client& client);
   void HandleGetIccId(const Client& client);
   void HandleFacilityLock(const Client& client, const std::string& command);
-  void HandleOpenLogicalChannel(const Client& client,
-                                const std::string& command);
-  void HandleCloseLogicalChannel(const Client& client,
-                                 const std::string& command);
-  void HandleTransmitLogicalChannel(const Client& client,
-                                    const std::string& command);
+  void HandleOpenLogicalChannel(
+      const Client& client, const std::string& command);
+  void HandleCloseLogicalChannel(
+      const Client& client, const std::string& command);
+  void HandleTransmitLogicalChannel(
+      const Client& client, const std::string& command);
   void HandleChangePassword(const Client& client, const std::string& command);
   void HandleQueryRemainTimes(const Client& client, const std::string& command);
-  void HandleCdmaSubscriptionSource(const Client& client,
-                                    const std::string& command);
-  void HandleCdmaRoamingPreference(const Client& client,
-                                   const std::string& command);
-  void HandleSimAuthentication(const Client& client,
-                                   const std::string& command);
+  void HandleCdmaSubscriptionSource(
+      const Client& client, const std::string& command);
+  void HandleCdmaRoamingPreference(
+      const Client& client, const std::string& command);
+  void HandleSimAuthentication(
+      const Client& client, const std::string& command);
 
   void SavePinStateToIccProfile();
   void SaveFacilityLockToIccProfile();
@@ -90,7 +93,7 @@ class SimService : public ModemService, public std::enable_shared_from_this<SimS
 
   /* SimFileSystem */
   struct SimFileSystem {
-    enum EFId: int32_t {
+    enum EFId : int32_t {
       EF_ADN = 0x6F3A,
       EF_FDN = 0x6F3B,
       EF_GID1 = 0x6F3E,
@@ -100,7 +103,7 @@ class SimService : public ModemService, public std::enable_shared_from_this<SimS
       EF_EXT2 = 0x6F4B,
       EF_EXT3 = 0x6F4C,
       EF_EXT5 = 0x6F4E,
-      EF_EXT6 = 0x6FC8,   // Ext record for EF[MBDN]
+      EF_EXT6 = 0x6FC8,  // Ext record for EF[MBDN]
       EF_MWIS = 0x6FCA,
       EF_MBDN = 0x6FC7,
       EF_PNN = 0x6FC5,
@@ -131,20 +134,20 @@ class SimService : public ModemService, public std::enable_shared_from_this<SimS
 
       // CDMA RUIM file ids from 3GPP2 C.S0023-0
       EF_CST = 0x6F32,
-      EF_RUIM_SPN =0x6F41,
+      EF_RUIM_SPN = 0x6F41,
 
       // ETSI TS.102.221
       EF_PL = 0x2F05,
       // 3GPP2 C.S0065
       EF_CSIM_LI = 0x6F3A,
-      EF_CSIM_SPN =0x6F41,
+      EF_CSIM_SPN = 0x6F41,
       EF_CSIM_MDN = 0x6F44,
       EF_CSIM_IMSIM = 0x6F22,
       EF_CSIM_CDMAHOME = 0x6F28,
       EF_CSIM_EPRL = 0x6F5A,
       EF_CSIM_MIPUPP = 0x6F4D,
 
-      //ISIM access
+      // ISIM access
       EF_IMPU = 0x6F04,
       EF_IMPI = 0x6F02,
       EF_DOMAIN = 0x6F03,
@@ -152,19 +155,19 @@ class SimService : public ModemService, public std::enable_shared_from_this<SimS
       EF_PCSCF = 0x6F09,
       EF_PSI = 0x6FE5,
 
-      //PLMN Selection Information w/ Access Technology TS 131.102
+      // PLMN Selection Information w/ Access Technology TS 131.102
       EF_PLMN_W_ACT = 0x6F60,
       EF_OPLMN_W_ACT = 0x6F61,
       EF_HPLMN_W_ACT = 0x6F62,
 
-      //Equivalent Home and Forbidden PLMN Lists TS 131.102
+      // Equivalent Home and Forbidden PLMN Lists TS 131.102
       EF_EHPLMN = 0x6FD9,
       EF_FPLMN = 0x6F7B,
 
       // Last Roaming Selection Indicator
       EF_LRPLMNSI = 0x6FDC,
 
-      //Search interval for higher priority PLMNs
+      // Search interval for higher priority PLMNs
       EF_HPPLMN = 0x6F31,
     };
 
@@ -173,23 +176,23 @@ class SimService : public ModemService, public std::enable_shared_from_this<SimS
     static std::string GetCommonIccEFPath(EFId efid);
     static std::string GetUsimEFPath(EFId efid);
 
-    static XMLElement *FindAttribute(XMLElement* parent,
-                                     const std::string& attr_name,
-                                     const std::string& attr_value);
+    static XMLElement* FindAttribute(
+        XMLElement* parent,
+        const std::string& attr_name,
+        const std::string& attr_value);
 
     XMLElement* AppendNewElement(XMLElement* parent, const char* name);
-    XMLElement* AppendNewElementWithText(XMLElement* parent, const char* name,
-                                         const char* text);
+    XMLElement* AppendNewElementWithText(
+        XMLElement* parent, const char* name, const char* text);
 
     XMLDocument doc;
     std::string file_path;
   };
   SimFileSystem sim_file_system_;
 
-
   /* PinStatus */
   struct PinStatus {
-    enum ChangeMode {WITH_PIN, WITH_PUK};
+    enum ChangeMode { WITH_PIN, WITH_PUK };
 
     std::string pin_;
     std::string puk_;
@@ -200,30 +203,33 @@ class SimService : public ModemService, public std::enable_shared_from_this<SimS
 
     bool VerifyPIN(const std::string_view pin);
     bool VerifyPUK(const std::string_view puk);
-    bool ChangePIN(ChangeMode mode, const std::string_view pin_or_puk,
-                   const std::string_view new_pin);
+    bool ChangePIN(
+        ChangeMode mode,
+        const std::string_view pin_or_puk,
+        const std::string_view new_pin);
     bool ChangePUK(const std::string_view puk, const std::string_view new_puk);
   };
   PinStatus pin1_status_;
   PinStatus pin2_status_;
 
   bool checkPin1AndAdjustSimStatus(std::string_view password);
-  bool ChangePin1AndAdjustSimStatus(PinStatus::ChangeMode mode,
-                                    std::string_view pin,
-                                    std::string_view new_pin);
+  bool ChangePin1AndAdjustSimStatus(
+      PinStatus::ChangeMode mode,
+      std::string_view pin,
+      std::string_view new_pin);
 
   /*  FacilityLock */
   struct FacilityLock {
     enum LockType {
-      AO = 1,  // Barr all outgoing calls
-      OI = 2,  // Barr all outgoing international calls
-      OX = 3,  // Barr all outgoing international calls, except to Home Country
-      AI = 4,  // Barr all incoming calls
-      IR = 5,  // Barr all call, when roaming outside Home Country
-      AB = 6,  // All barring services
-      AG = 7,  // All outgoing barring services
-      AC = 8,  // All incoming barring services
-      SC = 9,  // PIN enable/disable
+      AO = 1,   // Barr all outgoing calls
+      OI = 2,   // Barr all outgoing international calls
+      OX = 3,   // Barr all outgoing international calls, except to Home Country
+      AI = 4,   // Barr all incoming calls
+      IR = 5,   // Barr all call, when roaming outside Home Country
+      AB = 6,   // All barring services
+      AG = 7,   // All outgoing barring services
+      AC = 8,   // All incoming barring services
+      SC = 9,   // PIN enable/disable
       FD = 10,  // SIM fixed FDN dialing lock, PIN2 is required as a password
     };
 
@@ -234,11 +240,11 @@ class SimService : public ModemService, public std::enable_shared_from_this<SimS
     };
 
     enum Class : int32_t {
-      DEFAULT = 7,      // all classes
-      VOICE = 1 << 0,   // telephony
-      DATA = 1 << 1,    // to all bear service
-      FAX = 1 << 2,     // facsimile services
-      SMS = 1 << 3,     // short message services
+      DEFAULT = 7,     // all classes
+      VOICE = 1 << 0,  // telephony
+      DATA = 1 << 1,   // to all bear service
+      FAX = 1 << 2,    // facsimile services
+      SMS = 1 << 3,    // short message services
     };
 
     enum LockStatus {
@@ -258,8 +264,8 @@ class SimService : public ModemService, public std::enable_shared_from_this<SimS
     bool is_open;
     int session_id;
 
-    LogicalChannel(int session_id) :
-      df_name(""), is_open(false), session_id(session_id) {};
+    LogicalChannel(int session_id)
+        : df_name(""), is_open(false), session_id(session_id){};
   };
   std::vector<LogicalChannel> logical_channels_;
   std::string last_file_id_;

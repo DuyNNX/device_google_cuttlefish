@@ -14,36 +14,39 @@
  * limitations under the License.
  */
 
+#include <android-base/logging.h>
+#include <android-base/strings.h>
+#include <common/libs/fs/shared_fd.h>
+#include <common/libs/fs/shared_select.h>
+#include <gflags/gflags.h>
+#include <host/libs/config/cuttlefish_config.h>
+#include <host/libs/config/logging.h>
+#include <json/json.h>
 #include <signal.h>
 #include <unistd.h>
 
 #include <string>
 #include <vector>
 
-#include <android-base/logging.h>
-#include <android-base/strings.h>
-#include <gflags/gflags.h>
-#include <json/json.h>
-
-#include <common/libs/fs/shared_fd.h>
-#include <common/libs/fs/shared_select.h>
-#include <host/libs/config/cuttlefish_config.h>
-#include <host/libs/config/logging.h>
 #include "host/commands/kernel_log_monitor/kernel_log_server.h"
 #include "host/commands/kernel_log_monitor/utils.h"
 
-DEFINE_int32(log_pipe_fd, -1,
-             "A file descriptor representing a (UNIX) socket from which to "
-             "read the logs. If -1 is given the socket is created according to "
-             "the instance configuration");
-DEFINE_string(subscriber_fds, "",
-             "A comma separated list of file descriptors (most likely pipes) to"
-             " send kernel log events to.");
+DEFINE_int32(
+    log_pipe_fd,
+    -1,
+    "A file descriptor representing a (UNIX) socket from which to "
+    "read the logs. If -1 is given the socket is created according to "
+    "the instance configuration");
+DEFINE_string(
+    subscriber_fds,
+    "",
+    "A comma separated list of file descriptors (most likely pipes) to"
+    " send kernel log events to.");
 
 std::vector<cuttlefish::SharedFD> SubscribersFromCmdline() {
   // Validate the parameter
   std::string fd_list = FLAGS_subscriber_fds;
-  for (auto c: fd_list) {
+  for (auto c : fd_list) {
     if (c != ',' && (c < '0' || c > '9')) {
       LOG(ERROR) << "Invalid file descriptor list: " << fd_list;
       std::exit(1);
@@ -52,7 +55,7 @@ std::vector<cuttlefish::SharedFD> SubscribersFromCmdline() {
 
   auto fds = android::base::Split(FLAGS_subscriber_fds, ",");
   std::vector<cuttlefish::SharedFD> shared_fds;
-  for (auto& fd_str: fds) {
+  for (auto& fd_str : fds) {
     auto fd = std::stoi(fd_str);
     auto shared_fd = cuttlefish::SharedFD::Dup(fd);
     close(fd);
@@ -94,10 +97,11 @@ int main(int argc, char** argv) {
     return 2;
   }
 
-  monitor::KernelLogServer klog{pipe, instance.PerInstancePath("kernel.log"),
+  monitor::KernelLogServer klog{pipe,
+                                instance.PerInstancePath("kernel.log"),
                                 config->deprecated_boot_completed()};
 
-  for (auto subscriber_fd: subscriber_fds) {
+  for (auto subscriber_fd : subscriber_fds) {
     if (subscriber_fd->IsOpen()) {
       klog.SubscribeToEvents([subscriber_fd](Json::Value message) {
         if (!monitor::WriteEvent(subscriber_fd, message)) {

@@ -33,8 +33,8 @@ enum class ResourceType {
 class StaticResource {
  public:
   StaticResource() = default;
-  StaticResource(const std::string& name, uid_t uid, ResourceType ty,
-                 uint32_t global_id)
+  StaticResource(
+      const std::string& name, uid_t uid, ResourceType ty, uint32_t global_id)
       : name_(name), uid_(uid), global_id_(global_id), ty_(ty){};
   virtual ~StaticResource() = default;
   virtual bool ReleaseResource() = 0;
@@ -56,8 +56,12 @@ class MobileIface : public StaticResource {
  public:
   MobileIface() = default;
   ~MobileIface() = default;
-  MobileIface(const std::string& name, uid_t uid, uint16_t iface_id,
-              uint32_t global_id, std::string ipaddr)
+  MobileIface(
+      const std::string& name,
+      uid_t uid,
+      uint16_t iface_id,
+      uint32_t global_id,
+      std::string ipaddr)
       : StaticResource(name, uid, ResourceType::MobileIface, global_id),
         iface_id_(iface_id),
         ipaddr_(ipaddr) {}
@@ -80,9 +84,13 @@ class EthernetIface : public StaticResource {
   EthernetIface() = default;
   ~EthernetIface() = default;
 
-  EthernetIface(const std::string& name, uid_t uid, uint16_t iface_id,
-                uint32_t global_id, std::string bridge_name,
-                std::string ipaddr)
+  EthernetIface(
+      const std::string& name,
+      uid_t uid,
+      uint16_t iface_id,
+      uint32_t global_id,
+      std::string bridge_name,
+      std::string ipaddr)
       : StaticResource(name, uid, ResourceType::MobileIface, global_id),
         iface_id_(iface_id),
         bridge_name_(bridge_name),

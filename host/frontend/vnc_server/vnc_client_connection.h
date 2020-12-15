@@ -16,15 +16,14 @@
  * limitations under the License.
  */
 
-#include "common/libs/fs/shared_fd.h"
-#include "common/libs/threads/thread_annotations.h"
-
 #include <cstdint>
 #include <memory>
 #include <mutex>
 #include <thread>
 #include <vector>
 
+#include "common/libs/fs/shared_fd.h"
+#include "common/libs/threads/thread_annotations.h"
 #include "common/libs/utils/tcp_socket.h"
 #include "host/frontend/vnc_server/blackboard.h"
 #include "host/frontend/vnc_server/virtual_inputs.h"
@@ -35,9 +34,11 @@ namespace vnc {
 
 class VncClientConnection {
  public:
-  VncClientConnection(ClientSocket client,
-                      std::shared_ptr<VirtualInputs> virtual_inputs,
-                      BlackBoard* bb, bool aggressive);
+  VncClientConnection(
+      ClientSocket client,
+      std::shared_ptr<VirtualInputs> virtual_inputs,
+      BlackBoard* bb,
+      bool aggressive);
   VncClientConnection(const VncClientConnection&) = delete;
   VncClientConnection& operator=(const VncClientConnection&) = delete;
   ~VncClientConnection();
@@ -66,10 +67,10 @@ class VncClientConnection {
     std::uint16_t height;
   };
 
-  friend bool operator==(const FrameBufferUpdateRequest&,
-                         const FrameBufferUpdateRequest&);
-  friend bool operator!=(const FrameBufferUpdateRequest&,
-                         const FrameBufferUpdateRequest&);
+  friend bool operator==(
+      const FrameBufferUpdateRequest&, const FrameBufferUpdateRequest&);
+  friend bool operator!=(
+      const FrameBufferUpdateRequest&, const FrameBufferUpdateRequest&);
 
   bool closed();
   void SetupProtocol();
@@ -80,18 +81,18 @@ class VncClientConnection {
   void SendServerInit() EXCLUDES(m_);
   static Message MakeFrameBufferUpdateHeader(std::uint16_t num_stripes);
 
-  static void AppendRawStripeHeader(Message* frame_buffer_update,
-                                    const Stripe& stripe);
+  static void AppendRawStripeHeader(
+      Message* frame_buffer_update, const Stripe& stripe);
   void AppendRawStripe(Message* frame_buffer_update, const Stripe& stripe) const
       REQUIRES(m_);
   Message MakeRawFrameBufferUpdate(const StripePtrVec& stripes) const
       REQUIRES(m_);
 
   static void AppendJpegSize(Message* frame_buffer_update, size_t jpeg_size);
-  static void AppendJpegStripeHeader(Message* frame_buffer_update,
-                                     const Stripe& stripe);
-  static void AppendJpegStripe(Message* frame_buffer_update,
-                               const Stripe& stripe);
+  static void AppendJpegStripeHeader(
+      Message* frame_buffer_update, const Stripe& stripe);
+  static void AppendJpegStripe(
+      Message* frame_buffer_update, const Stripe& stripe);
   static Message MakeJpegFrameBufferUpdate(const StripePtrVec& stripes);
 
   Message MakeFrameBufferUpdate(const StripePtrVec& frame) REQUIRES(m_);
@@ -151,12 +152,13 @@ class VncClientConnection {
 
   PixelFormat pixel_format_ GUARDED_BY(m_) = {
       std::uint8_t{32},  // bits per pixel
-      std::uint8_t{24},   // depth
-      std::uint8_t{0},    // big_endian
-      std::uint8_t{1},    // true_color
-      std::uint16_t{0xff},   // red_max, (maxes not used when true color flag is 0)
-      std::uint16_t{0xff},   // green_max
-      std::uint16_t{0xff},   // blue_max
+      std::uint8_t{24},  // depth
+      std::uint8_t{0},   // big_endian
+      std::uint8_t{1},   // true_color
+      std::uint16_t{
+          0xff},  // red_max, (maxes not used when true color flag is 0)
+      std::uint16_t{0xff},  // green_max
+      std::uint16_t{0xff},  // blue_max
       std::uint8_t{0},  // red_shift (shifts not used when true color flag is 0)
       std::uint8_t{8},  // green_shift
       std::uint8_t{16},  // blue_shift

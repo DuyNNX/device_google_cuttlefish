@@ -34,8 +34,9 @@ struct ImagePartition {
  * `output_path`. The raw disk file will have a GUID Partition Table and copy in
  * the contents of the files mentioned in `partitions`.
  */
-void AggregateImage(const std::vector<ImagePartition>& partitions,
-                    const std::string& output_path);
+void AggregateImage(
+    const std::vector<ImagePartition>& partitions,
+    const std::string& output_path);
 
 /**
  * Generate the files necessary for booting with a Composite Disk.
@@ -49,10 +50,11 @@ void AggregateImage(const std::vector<ImagePartition>& partitions,
  * then the specification file containing the file paths and offsets is saved to
  * `output_composite_path`.
  */
-void CreateCompositeDisk(std::vector<ImagePartition> partitions,
-                         const std::string& header_file,
-                         const std::string& footer_file,
-                         const std::string& output_composite_path);
+void CreateCompositeDisk(
+    std::vector<ImagePartition> partitions,
+    const std::string& header_file,
+    const std::string& footer_file,
+    const std::string& output_composite_path);
 
 /**
  * Generate a qcow overlay backed by a given implementation file.
@@ -67,8 +69,9 @@ void CreateCompositeDisk(std::vector<ImagePartition> partitions,
  * `output_overlay_path` that functions as an overlay on the file at
  * `backing_file`.
  */
-void CreateQcowOverlay(const std::string& crosvm_path,
-                       const std::string& backing_file,
-                       const std::string& output_overlay_path);
+void CreateQcowOverlay(
+    const std::string& crosvm_path,
+    const std::string& backing_file,
+    const std::string& output_overlay_path);
 
-}
+}  // namespace cuttlefish

@@ -19,8 +19,8 @@
 
 namespace cuttlefish {
 
-std::string StringFromEnv(const std::string& varname,
-                          const std::string& defval);
+std::string StringFromEnv(
+    const std::string& varname, const std::string& defval);
 
 std::string HostArch();
 

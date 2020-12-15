@@ -15,16 +15,17 @@
 
 #pragma once
 
-#include <string>
-
 #include <curl/curl.h>
 #include <json/json.h>
+
+#include <string>
 
 namespace cuttlefish {
 
 class CurlWrapper {
   CURL* curl;
-public:
+
+ public:
   CurlWrapper();
   ~CurlWrapper();
   CurlWrapper(const CurlWrapper&) = delete;
@@ -32,14 +33,16 @@ public:
   CurlWrapper(CurlWrapper&&) = default;
 
   bool DownloadToFile(const std::string& url, const std::string& path);
-  bool DownloadToFile(const std::string& url, const std::string& path,
-                      const std::vector<std::string>& headers);
+  bool DownloadToFile(
+      const std::string& url,
+      const std::string& path,
+      const std::vector<std::string>& headers);
   std::string DownloadToString(const std::string& url);
-  std::string DownloadToString(const std::string& url,
-                               const std::vector<std::string>& headers);
+  std::string DownloadToString(
+      const std::string& url, const std::vector<std::string>& headers);
   Json::Value DownloadToJson(const std::string& url);
-  Json::Value DownloadToJson(const std::string& url,
-                             const std::vector<std::string>& headers);
+  Json::Value DownloadToJson(
+      const std::string& url, const std::vector<std::string>& headers);
 };
 
-}
+}  // namespace cuttlefish

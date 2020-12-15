@@ -14,17 +14,19 @@
  * limitations under the License.
  */
 
+#include <android-base/logging.h>
+#include <fcntl.h>
+#include <gflags/gflags.h>
 #include <inttypes.h>
 #include <limits.h>
-#include <stdio.h>
-#include <stdint.h>
-#include <stdlib.h>
-#include <sys/types.h>
-#include <sys/stat.h>
-#include <sys/wait.h>
-#include <fcntl.h>
-#include <unistd.h>
 #include <signal.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <sys/stat.h>
+#include <sys/types.h>
+#include <sys/wait.h>
+#include <unistd.h>
 
 #include <algorithm>
 #include <cstdlib>
@@ -35,9 +37,6 @@
 #include <string>
 #include <vector>
 
-#include <gflags/gflags.h>
-#include <android-base/logging.h>
-
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/fs/shared_select.h"
 #include "common/libs/utils/environment.h"
@@ -45,9 +44,11 @@
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/vm_manager/vm_manager.h"
 
-DEFINE_int32(wait_for_launcher, 5,
-             "How many seconds to wait for the launcher to respond to the status "
-             "command. A value of zero means wait indefinetly");
+DEFINE_int32(
+    wait_for_launcher,
+    5,
+    "How many seconds to wait for the launcher to respond to the status "
+    "command. A value of zero means wait indefinetly");
 
 int main(int argc, char** argv) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);
@@ -65,8 +66,8 @@ int main(int argc, char** argv) {
     LOG(ERROR) << "No path to launcher monitor found";
     return 2;
   }
-  auto monitor_socket = cuttlefish::SharedFD::SocketLocalClient(monitor_path.c_str(),
-                                                         false, SOCK_STREAM);
+  auto monitor_socket = cuttlefish::SharedFD::SocketLocalClient(
+      monitor_path.c_str(), false, SOCK_STREAM);
   if (!monitor_socket->IsOpen()) {
     LOG(ERROR) << "Unable to connect to launcher monitor at " << monitor_path
                << ": " << monitor_socket->StrError();
@@ -83,9 +84,12 @@ int main(int argc, char** argv) {
   cuttlefish::SharedFDSet read_set;
   read_set.Set(monitor_socket);
   struct timeval timeout = {FLAGS_wait_for_launcher, 0};
-  int selected = cuttlefish::Select(&read_set, nullptr, nullptr,
-                             FLAGS_wait_for_launcher <= 0 ? nullptr : &timeout);
-  if (selected < 0){
+  int selected = cuttlefish::Select(
+      &read_set,
+      nullptr,
+      nullptr,
+      FLAGS_wait_for_launcher <= 0 ? nullptr : &timeout);
+  if (selected < 0) {
     LOG(ERROR) << "Failed communication with the launcher monitor: "
                << strerror(errno);
     return 5;

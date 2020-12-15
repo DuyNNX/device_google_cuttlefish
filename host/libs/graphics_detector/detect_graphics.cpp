@@ -14,10 +14,9 @@
  * limitations under the License.
  */
 
+#include <gflags/gflags.h>
 
 #include <string>
-
-#include <gflags/gflags.h>
 
 #include "android-base/logging.h"
 #include "host/libs/graphics_detector/graphics_detector.h"
@@ -27,7 +26,7 @@ int main(int argc, char* argv[]) {
   ::gflags::ParseCommandLineFlags(&argc, &argv, true);
 
   const cuttlefish::GraphicsAvailability graphics_availability =
-  	cuttlefish::GetGraphicsAvailability();
+      cuttlefish::GetGraphicsAvailability();
 
   LOG(INFO) << GetGraphicsAvailabilityString(graphics_availability);
 }

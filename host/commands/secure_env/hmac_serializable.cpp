@@ -24,12 +24,11 @@ HmacSerializable::HmacSerializable(
     TpmResourceManager& resource_manager,
     std::function<TpmObjectSlot(TpmResourceManager&)> signing_key_fn,
     uint32_t digest_size,
-    Serializable* wrapped) :
-    resource_manager_(resource_manager),
-    signing_key_fn_(signing_key_fn),
-    digest_size_(digest_size),
-    wrapped_(wrapped) {
-}
+    Serializable* wrapped)
+    : resource_manager_(resource_manager),
+      signing_key_fn_(signing_key_fn),
+      digest_size_(digest_size),
+      wrapped_(wrapped) {}
 
 size_t HmacSerializable::SerializedSize() const {
   auto digest_size = sizeof(uint32_t) + digest_size_;
@@ -51,13 +50,12 @@ uint8_t* HmacSerializable::Serialize(uint8_t* buf, const uint8_t* end) const {
     LOG(ERROR) << "Could not retrieve key";
     return buf;
   }
-  auto hmac_data =
-    TpmHmac(
-        resource_manager_,
-        key->get(),
-        TpmAuth(ESYS_TR_PASSWORD),
-        signed_data,
-        wrapped_size);
+  auto hmac_data = TpmHmac(
+      resource_manager_,
+      key->get(),
+      TpmAuth(ESYS_TR_PASSWORD),
+      signed_data,
+      wrapped_size);
   if (!hmac_data) {
     LOG(ERROR) << "Failed to produce hmac";
     return buf;
@@ -71,21 +69,20 @@ uint8_t* HmacSerializable::Serialize(uint8_t* buf, const uint8_t* end) const {
       buf, end, hmac_data->buffer, digest_size_);
 }
 
-bool HmacSerializable::Deserialize(const uint8_t** buf_ptr, const uint8_t* end) {
+bool HmacSerializable::Deserialize(
+    const uint8_t** buf_ptr, const uint8_t* end) {
   size_t signed_data_size;
   keymaster::UniquePtr<uint8_t[]> signed_data;
-  bool success =
-      keymaster::copy_size_and_data_from_buf(
-          buf_ptr, end, &signed_data_size, &signed_data);
+  bool success = keymaster::copy_size_and_data_from_buf(
+      buf_ptr, end, &signed_data_size, &signed_data);
   if (!success) {
     LOG(ERROR) << "Failed to retrieve signed data";
     return false;
   }
   size_t signature_size;
   keymaster::UniquePtr<uint8_t[]> signature;
-  success =
-      keymaster::copy_size_and_data_from_buf(
-          buf_ptr, end, &signature_size, &signature);
+  success = keymaster::copy_size_and_data_from_buf(
+      buf_ptr, end, &signature_size, &signature);
   if (!success) {
     LOG(ERROR) << "Failed to retrieve signature";
     return false;
@@ -99,13 +96,12 @@ bool HmacSerializable::Deserialize(const uint8_t** buf_ptr, const uint8_t* end) 
     LOG(ERROR) << "Could not retrieve key";
     return false;
   }
-  auto hmac_check =
-    TpmHmac(
-        resource_manager_,
-        key->get(),
-        TpmAuth(ESYS_TR_PASSWORD),
-        signed_data.get(),
-        signed_data_size);
+  auto hmac_check = TpmHmac(
+      resource_manager_,
+      key->get(),
+      TpmAuth(ESYS_TR_PASSWORD),
+      signed_data.get(),
+      signed_data_size);
   if (!hmac_check) {
     LOG(ERROR) << "Unable to calculate signature check";
     return false;
@@ -119,7 +115,8 @@ bool HmacSerializable::Deserialize(const uint8_t** buf_ptr, const uint8_t* end) 
     LOG(ERROR) << "Signature check did not match original signature.";
     return false;
   }
-  // Now that we've validated integrity on the data, do the inner deserialization
+  // Now that we've validated integrity on the data, do the inner
+  // deserialization
   auto inner_buf = signed_data.get();
   auto inner_buf_end = inner_buf + signed_data_size;
   return wrapped_->Deserialize(

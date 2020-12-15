@@ -31,13 +31,13 @@ bool MobileIface::ReleaseResource() {
 }
 
 bool EthernetIface::AcquireResource() {
-  return CreateEthernetIface(GetName(), GetBridgeName(), has_ipv4_, has_ipv6_,
-                             use_ebtables_legacy_);
+  return CreateEthernetIface(
+      GetName(), GetBridgeName(), has_ipv4_, has_ipv6_, use_ebtables_legacy_);
 }
 
 bool EthernetIface::ReleaseResource() {
-  return DestroyEthernetIface(GetName(), has_ipv4_, has_ipv6_,
-                              use_ebtables_legacy_);
+  return DestroyEthernetIface(
+      GetName(), has_ipv4_, has_ipv6_, use_ebtables_legacy_);
 }
 
 }  // namespace cuttlefish

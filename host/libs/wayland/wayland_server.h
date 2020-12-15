@@ -35,31 +35,31 @@ struct WaylandServerState;
 // A Wayland compositing server that provides an interface for receiving frame
 // updates from a connected client.
 class WaylandServer {
-  public:
-    // Creates a Wayland compositing server. If specified, uses the given
-    // socket file descriptor to connect with clients. If provided, this
-    // server will close the file descriptor upon exit.
-    WaylandServer(int wayland_socket_fd = -1);
-    virtual ~WaylandServer();
+ public:
+  // Creates a Wayland compositing server. If specified, uses the given
+  // socket file descriptor to connect with clients. If provided, this
+  // server will close the file descriptor upon exit.
+  WaylandServer(int wayland_socket_fd = -1);
+  virtual ~WaylandServer();
 
-    WaylandServer(const WaylandServer& rhs) = delete;
-    WaylandServer& operator=(const WaylandServer& rhs) = delete;
+  WaylandServer(const WaylandServer& rhs) = delete;
+  WaylandServer& operator=(const WaylandServer& rhs) = delete;
 
-    WaylandServer(WaylandServer&& rhs) = delete;
-    WaylandServer& operator=(WaylandServer&& rhs) = delete;
+  WaylandServer(WaylandServer&& rhs) = delete;
+  WaylandServer& operator=(WaylandServer&& rhs) = delete;
 
-    // Blocks until the given callback is run on the next frame available.
-    void OnNextFrame(const Surfaces::FrameCallback& callback);
+  // Blocks until the given callback is run on the next frame available.
+  void OnNextFrame(const Surfaces::FrameCallback& callback);
 
-  private:
-    void ServerLoop(int wayland_socket_fd);
+ private:
+  void ServerLoop(int wayland_socket_fd);
 
-    bool server_ready_ = false;
-    std::mutex server_ready_mutex_;
-    std::condition_variable server_ready_cv_;
+  bool server_ready_ = false;
+  std::mutex server_ready_mutex_;
+  std::condition_variable server_ready_cv_;
 
-    std::thread server_thread_;
-    std::unique_ptr<internal::WaylandServerState> server_state_;
+  std::thread server_thread_;
+  std::unique_ptr<internal::WaylandServerState> server_state_;
 };
 
 }  // namespace wayland

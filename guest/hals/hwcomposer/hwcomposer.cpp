@@ -27,8 +27,15 @@
 
 #include "guest/hals/hwcomposer/hwcomposer.h"
 
+#include <cutils/compiler.h>
+#include <cutils/properties.h>
 #include <errno.h>
 #include <fcntl.h>
+#include <hardware/gralloc.h>
+#include <hardware/hardware.h>
+#include <hardware/hwcomposer.h>
+#include <hardware/hwcomposer_defs.h>
+#include <log/log.h>
 #include <math.h>
 #include <poll.h>
 #include <pthread.h>
@@ -37,20 +44,12 @@
 #include <sync/sync.h>
 #include <sys/resource.h>
 #include <sys/time.h>
+#include <utils/String8.h>
+#include <utils/Vector.h>
 
 #include <sstream>
 #include <string>
 #include <vector>
-
-#include <cutils/compiler.h>
-#include <cutils/properties.h>
-#include <hardware/gralloc.h>
-#include <hardware/hardware.h>
-#include <hardware/hwcomposer.h>
-#include <hardware/hwcomposer_defs.h>
-#include <log/log.h>
-#include <utils/String8.h>
-#include <utils/Vector.h>
 
 #include "guest/hals/hwcomposer/base_composer.h"
 #include "guest/hals/hwcomposer/cpu_composer.h"
@@ -101,14 +100,17 @@ void* hwc_vsync_thread(void* data) {
   while (true) {
     struct timespec rt;
     if (clock_gettime(CLOCK_MONOTONIC, &rt) == -1) {
-      LOG_ALWAYS_FATAL("%s:%d error in vsync thread clock_gettime: %s",
-                       __FILE__, __LINE__, strerror(errno));
+      LOG_ALWAYS_FATAL(
+          "%s:%d error in vsync thread clock_gettime: %s",
+          __FILE__,
+          __LINE__,
+          strerror(errno));
     }
 
     int64_t timestamp = int64_t(rt.tv_sec) * 1e9 + rt.tv_nsec;
     // Given now's timestamp calculate the time of the next timestamp.
     timestamp += pdev->vsync_period_ns -
-                 (timestamp - base_timestamp) % pdev->vsync_period_ns;
+        (timestamp - base_timestamp) % pdev->vsync_period_ns;
 
     rt.tv_sec = timestamp / 1e9;
     rt.tv_nsec = timestamp % static_cast<int32_t>(1e9);
@@ -191,8 +193,11 @@ bool IsValidLayer(hwc_composer_device_1_t* dev, const hwc_layer_1_t& layer) {
     ALOGE(
         "%s: Malformed rectangle (displayFrame): [left = %d, right = %d, top = "
         "%d, bottom = %d]",
-        __FUNCTION__, layer.displayFrame.left, layer.displayFrame.right,
-        layer.displayFrame.top, layer.displayFrame.bottom);
+        __FUNCTION__,
+        layer.displayFrame.left,
+        layer.displayFrame.right,
+        layer.displayFrame.top,
+        layer.displayFrame.bottom);
     return false;
   }
   // Check sourceCrop
@@ -201,8 +206,11 @@ bool IsValidLayer(hwc_composer_device_1_t* dev, const hwc_layer_1_t& layer) {
     ALOGE(
         "%s: Malformed rectangle (sourceCrop): [left = %d, right = %d, top = "
         "%d, bottom = %d]",
-        __FUNCTION__, layer.sourceCrop.left, layer.sourceCrop.right,
-        layer.sourceCrop.top, layer.sourceCrop.bottom);
+        __FUNCTION__,
+        layer.sourceCrop.left,
+        layer.sourceCrop.right,
+        layer.sourceCrop.top,
+        layer.sourceCrop.bottom);
     return false;
   }
 
@@ -210,8 +218,11 @@ bool IsValidLayer(hwc_composer_device_1_t* dev, const hwc_layer_1_t& layer) {
   return cvd_hwc_dev->composer->IsValidLayer(layer);
 }
 
-bool IsValidComposition(hwc_composer_device_1_t* dev, int num_layers,
-                        hwc_layer_1_t* layers, bool on_set) {
+bool IsValidComposition(
+    hwc_composer_device_1_t* dev,
+    int num_layers,
+    hwc_layer_1_t* layers,
+    bool on_set) {
   if (num_layers == 0) {
     ALOGE("Composition requested with 0 layers");
     return false;
@@ -272,80 +283,92 @@ bool IsValidComposition(hwc_composer_device_1_t* dev, int num_layers,
 
 // return 0 for successful
 // return < 0 if failed
-int GetExternalDisplayConfigs(std::vector<struct external_display_config_t>* configs) {
+int GetExternalDisplayConfigs(
+    std::vector<struct external_display_config_t>* configs) {
   // this guest property, hwservicemanager.external.displays,
   // specifies multi-display info, with comma (,) as separator
   // each display has the following info:
   //   physicalId,width,height,dpi,flags
   // several displays can be provided, e.g., following has 2 displays:
-  // setprop hwservicemanager.external.displays 1,1200,800,120,0,2,1200,800,120,0
+  // setprop hwservicemanager.external.displays
+  // 1,1200,800,120,0,2,1200,800,120,0
   std::vector<uint64_t> values;
   char displays_value[PROPERTY_VALUE_MAX] = "";
   property_get(EXTERANL_DISPLAY_PROP, displays_value, "");
   bool valid = displays_value[0] != '\0';
   if (valid) {
-      char *p = displays_value;
-      while (*p) {
-          if (!isdigit(*p) && *p != ',' && *p != ' ') {
-              valid = false;
-              break;
-          }
-          p++;
+    char* p = displays_value;
+    while (*p) {
+      if (!isdigit(*p) && *p != ',' && *p != ' ') {
+        valid = false;
+        break;
       }
+      p++;
+    }
   }
   if (!valid) {
-      // no external displays are specified
-      ALOGE("%s: Invalid syntax for the value of system prop: %s, value: %s",
-          __FUNCTION__, EXTERANL_DISPLAY_PROP, displays_value);
-      return 0;
+    // no external displays are specified
+    ALOGE(
+        "%s: Invalid syntax for the value of system prop: %s, value: %s",
+        __FUNCTION__,
+        EXTERANL_DISPLAY_PROP,
+        displays_value);
+    return 0;
   }
   // parse all int values to a vector
   std::istringstream stream(displays_value);
   for (uint64_t id; stream >> id;) {
-      values.push_back(id);
-      if (stream.peek() == ',')
-          stream.ignore();
+    values.push_back(id);
+    if (stream.peek() == ',') stream.ignore();
   }
   // each display has 5 values
   if ((values.size() % 5) != 0) {
-      ALOGE("%s: Invalid value for system property: %s", __FUNCTION__, EXTERANL_DISPLAY_PROP);
-      return -1;
+    ALOGE(
+        "%s: Invalid value for system property: %s",
+        __FUNCTION__,
+        EXTERANL_DISPLAY_PROP);
+    return -1;
   }
   while (!values.empty()) {
-      struct external_display_config_t config;
-      config.physicalId = values[0];
-      config.width = values[1];
-      config.height = values[2];
-      config.dpi = values[3];
-      config.flags = values[4];
-      values.erase(values.begin(), values.begin() + 5);
-      configs->push_back(config);
+    struct external_display_config_t config;
+    config.physicalId = values[0];
+    config.width = values[1];
+    config.height = values[2];
+    config.dpi = values[3];
+    config.flags = values[4];
+    values.erase(values.begin(), values.begin() + 5);
+    configs->push_back(config);
   }
   return 0;
 }
 
 }  // namespace
 
-static int cvd_hwc_prepare(hwc_composer_device_1_t* dev, size_t numDisplays,
-                           hwc_display_contents_1_t** displays) {
+static int cvd_hwc_prepare(
+    hwc_composer_device_1_t* dev,
+    size_t numDisplays,
+    hwc_display_contents_1_t** displays) {
   if (!numDisplays || !displays) return 0;
 
   for (int disp = 0; disp < numDisplays; ++disp) {
     hwc_display_contents_1_t* list = displays[disp];
 
     if (!list) return 0;
-    if (!IsValidComposition(dev, list->numHwLayers, &list->hwLayers[0], false)) {
+    if (!IsValidComposition(
+            dev, list->numHwLayers, &list->hwLayers[0], false)) {
       LOG_ALWAYS_FATAL("%s: Invalid composition requested", __FUNCTION__);
       return -1;
     }
-    reinterpret_cast<cvd_hwc_composer_device_1_t*>(dev)->composer->PrepareLayers(
-      list->numHwLayers, &list->hwLayers[0]);
+    reinterpret_cast<cvd_hwc_composer_device_1_t*>(dev)
+        ->composer->PrepareLayers(list->numHwLayers, &list->hwLayers[0]);
   }
   return 0;
 }
 
-static int cvd_hwc_set(hwc_composer_device_1_t* dev, size_t numDisplays,
-                       hwc_display_contents_1_t** displays) {
+static int cvd_hwc_set(
+    hwc_composer_device_1_t* dev,
+    size_t numDisplays,
+    hwc_display_contents_1_t** displays) {
   if (!numDisplays || !displays) return 0;
 
   int retval = -1;
@@ -355,7 +378,7 @@ static int cvd_hwc_set(hwc_composer_device_1_t* dev, size_t numDisplays,
 
     hwc_layer_1_t* layers = &contents->hwLayers[0];
     if (contents->numHwLayers == 1 &&
-      layers[0].compositionType == HWC_FRAMEBUFFER_TARGET) {
+        layers[0].compositionType == HWC_FRAMEBUFFER_TARGET) {
       ALOGW("Received request for empty composition, treating as valid noop");
       return 0;
     }
@@ -363,9 +386,8 @@ static int cvd_hwc_set(hwc_composer_device_1_t* dev, size_t numDisplays,
       LOG_ALWAYS_FATAL("%s: Invalid composition requested", __FUNCTION__);
       return -1;
     }
-    retval =
-        reinterpret_cast<cvd_hwc_composer_device_1_t*>(dev)->composer->SetLayers(
-            contents->numHwLayers, layers);
+    retval = reinterpret_cast<cvd_hwc_composer_device_1_t*>(dev)
+                 ->composer->SetLayers(contents->numHwLayers, layers);
     if (retval != 0) break;
 
     int closedFds = 0;
@@ -388,18 +410,18 @@ static int cvd_hwc_set(hwc_composer_device_1_t* dev, size_t numDisplays,
   return retval;
 }
 
-static void cvd_hwc_register_procs(hwc_composer_device_1_t* dev,
-                                   const hwc_procs_t* procs) {
+static void cvd_hwc_register_procs(
+    hwc_composer_device_1_t* dev, const hwc_procs_t* procs) {
   struct cvd_hwc_composer_device_1_t* pdev =
       (struct cvd_hwc_composer_device_1_t*)dev;
   pdev->vsync_data.procs = procs;
   if (procs) {
-      std::vector<struct external_display_config_t> configs;
-      int res = GetExternalDisplayConfigs(&configs);
-      if (res == 0 && !configs.empty()) {
-          // configs will be used in the future
-          procs->hotplug(procs, HWC_DISPLAY_EXTERNAL, 1);
-      }
+    std::vector<struct external_display_config_t> configs;
+    int res = GetExternalDisplayConfigs(&configs);
+    if (res == 0 && !configs.empty()) {
+      // configs will be used in the future
+      procs->hotplug(procs, HWC_DISPLAY_EXTERNAL, 1);
+    }
   }
 }
 
@@ -423,26 +445,31 @@ static int cvd_hwc_query(hwc_composer_device_1_t* dev, int what, int* value) {
   return 0;
 }
 
-static int cvd_hwc_event_control(hwc_composer_device_1_t* /*dev*/, int /*dpy*/,
-                                 int event, int /*enabled*/) {
+static int cvd_hwc_event_control(
+    hwc_composer_device_1_t* /*dev*/, int /*dpy*/, int event, int /*enabled*/) {
   if (event == HWC_EVENT_VSYNC) {
     return 0;
   }
   return -EINVAL;
 }
 
-static int cvd_hwc_blank(hwc_composer_device_1_t* /*dev*/, int disp, int /*blank*/) {
+static int cvd_hwc_blank(
+    hwc_composer_device_1_t* /*dev*/, int disp, int /*blank*/) {
   if (!IS_PRIMARY_DISPLAY(disp) && !IS_EXTERNAL_DISPLAY(disp)) return -EINVAL;
   return 0;
 }
 
-static void cvd_hwc_dump(hwc_composer_device_1_t* dev, char* buff, int buff_len) {
-  reinterpret_cast<cvd_hwc_composer_device_1_t*>(dev)->composer->Dump(buff,
-                                                                      buff_len);
+static void cvd_hwc_dump(
+    hwc_composer_device_1_t* dev, char* buff, int buff_len) {
+  reinterpret_cast<cvd_hwc_composer_device_1_t*>(dev)->composer->Dump(
+      buff, buff_len);
 }
 
-static int cvd_hwc_get_display_configs(hwc_composer_device_1_t* /*dev*/, int disp,
-                                       uint32_t* configs, size_t* numConfigs) {
+static int cvd_hwc_get_display_configs(
+    hwc_composer_device_1_t* /*dev*/,
+    int disp,
+    uint32_t* configs,
+    size_t* numConfigs) {
   if (*numConfigs == 0) return 0;
 
   if (IS_PRIMARY_DISPLAY(disp) || IS_EXTERNAL_DISPLAY(disp)) {
@@ -454,9 +481,9 @@ static int cvd_hwc_get_display_configs(hwc_composer_device_1_t* /*dev*/, int dis
   return -EINVAL;
 }
 
-static int32_t cvd_hwc_attribute(struct cvd_hwc_composer_device_1_t* pdev,
-                                 const uint32_t attribute) {
-switch (attribute) {
+static int32_t cvd_hwc_attribute(
+    struct cvd_hwc_composer_device_1_t* pdev, const uint32_t attribute) {
+  switch (attribute) {
     case HWC_DISPLAY_VSYNC_PERIOD: {
       return pdev->vsync_data.vsync_period_ns;
     }
@@ -485,10 +512,12 @@ switch (attribute) {
   }
 }
 
-static int cvd_hwc_get_display_attributes(hwc_composer_device_1_t* dev, int disp,
-                                          uint32_t config __unused,
-                                          const uint32_t* attributes,
-                                          int32_t* values) {
+static int cvd_hwc_get_display_attributes(
+    hwc_composer_device_1_t* dev,
+    int disp,
+    uint32_t config __unused,
+    const uint32_t* attributes,
+    int32_t* values) {
   struct cvd_hwc_composer_device_1_t* pdev =
       (struct cvd_hwc_composer_device_1_t*)dev;
   if (!IS_PRIMARY_DISPLAY(disp) && !IS_EXTERNAL_DISPLAY(disp)) {
@@ -516,9 +545,11 @@ static int cvd_hwc_close(hw_device_t* device) {
 
 namespace cuttlefish {
 
-int cvd_hwc_open(std::unique_ptr<ScreenView> screen_view,
-                 const struct hw_module_t* module, const char* name,
-                 struct hw_device_t** device) {
+int cvd_hwc_open(
+    std::unique_ptr<ScreenView> screen_view,
+    const struct hw_module_t* module,
+    const char* name,
+    struct hw_device_t** device) {
   ALOGI("%s", __FUNCTION__);
   if (strcmp(name, HWC_HARDWARE_COMPOSER)) {
     ALOGE("%s called with bad name %s", __FUNCTION__, name);
@@ -533,8 +564,11 @@ int cvd_hwc_open(std::unique_ptr<ScreenView> screen_view,
 
   struct timespec rt;
   if (clock_gettime(CLOCK_MONOTONIC, &rt) == -1) {
-    ALOGE("%s:%d error in vsync thread clock_gettime: %s", __FILE__, __LINE__,
-          strerror(errno));
+    ALOGE(
+        "%s:%d error in vsync thread clock_gettime: %s",
+        __FILE__,
+        __LINE__,
+        strerror(errno));
   }
   dev->vsync_data.vsync_base_timestamp = int64_t(rt.tv_sec) * 1e9 + rt.tv_nsec;
   dev->vsync_data.vsync_period_ns =
@@ -566,8 +600,8 @@ int cvd_hwc_open(std::unique_ptr<ScreenView> screen_view,
     delete dev;
     return -1;
   }
-  int ret = pthread_create(&dev->vsync_data.vsync_thread, NULL,
-                           hwc_vsync_thread, &dev->vsync_data);
+  int ret = pthread_create(
+      &dev->vsync_data.vsync_thread, NULL, hwc_vsync_thread, &dev->vsync_data);
   if (ret) {
     ALOGE("failed to start vsync thread: %s", strerror(ret));
     ret = -ret;

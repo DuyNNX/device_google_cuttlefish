@@ -23,15 +23,17 @@ namespace cuttlefish {
 // Operations on archive files
 class Archive {
   std::string file;
-public:
+
+ public:
   Archive(const std::string& file);
   ~Archive();
 
   std::vector<std::string> Contents();
   bool ExtractAll(const std::string& target_directory = ".");
-  bool ExtractFiles(const std::vector<std::string>& files,
-                    const std::string& target_directory = ".");
+  bool ExtractFiles(
+      const std::vector<std::string>& files,
+      const std::string& target_directory = ".");
   std::string ExtractToMemory(const std::string& path);
 };
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

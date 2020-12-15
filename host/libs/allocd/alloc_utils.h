@@ -77,50 +77,63 @@ bool DeleteIface(const std::string& name);
 bool CreateBridge(const std::string& name);
 bool DestroyBridge(const std::string& name);
 
-bool CreateEbtables(const std::string& name, bool use_ipv,
-                    bool use_ebtables_legacy);
-bool DestroyEbtables(const std::string& name, bool use_ipv4,
-                     bool use_ebtables_legacy);
-bool EbtablesBroute(const std::string& name, bool use_ipv4, bool add,
-                    bool use_ebtables_legacy);
-bool EbtablesFilter(const std::string& name, bool use_ipv4, bool add,
-                    bool use_ebtables_legacy);
+bool CreateEbtables(
+    const std::string& name, bool use_ipv, bool use_ebtables_legacy);
+bool DestroyEbtables(
+    const std::string& name, bool use_ipv4, bool use_ebtables_legacy);
+bool EbtablesBroute(
+    const std::string& name, bool use_ipv4, bool add, bool use_ebtables_legacy);
+bool EbtablesFilter(
+    const std::string& name, bool use_ipv4, bool add, bool use_ebtables_legacy);
 
-bool CreateMobileIface(const std::string& name, uint16_t id,
-                       const std::string& ipaddr);
-bool DestroyMobileIface(const std::string& name, uint16_t id,
-                        const std::string& ipaddr);
+bool CreateMobileIface(
+    const std::string& name, uint16_t id, const std::string& ipaddr);
+bool DestroyMobileIface(
+    const std::string& name, uint16_t id, const std::string& ipaddr);
 
-bool CreateEthernetIface(const std::string& name, const std::string& bridge_name,
-                         bool has_ipv4_bridge, bool has_ipv6_bridge,
-                         bool use_ebtables_legacy);
-bool DestroyEthernetIface(const std::string& name,
-                          bool has_ipv4_bridge, bool use_ipv6,
-                          bool use_ebtables_legacy);
-void CleanupEthernetIface(const std::string& name,
-                          const EthernetNetworkConfig& config);
+bool CreateEthernetIface(
+    const std::string& name,
+    const std::string& bridge_name,
+    bool has_ipv4_bridge,
+    bool has_ipv6_bridge,
+    bool use_ebtables_legacy);
+bool DestroyEthernetIface(
+    const std::string& name,
+    bool has_ipv4_bridge,
+    bool use_ipv6,
+    bool use_ebtables_legacy);
+void CleanupEthernetIface(
+    const std::string& name, const EthernetNetworkConfig& config);
 
 bool IptableConfig(const std::string& network, bool add);
 
-bool LinkTapToBridge(const std::string& tap_name,
-                     const std::string& bridge_name);
+bool LinkTapToBridge(
+    const std::string& tap_name, const std::string& bridge_name);
 
 bool SetupBridgeGateway(const std::string& name, const std::string& ipaddr);
-void CleanupBridgeGateway(const std::string& name, const std::string& ipaddr,
-                          const GatewayConfig& config);
+void CleanupBridgeGateway(
+    const std::string& name,
+    const std::string& ipaddr,
+    const GatewayConfig& config);
 
-bool CreateEthernetBridgeIface(const std::string& name,
-                               const std::string &ipaddr);
-bool DestroyEthernetBridgeIface(const std::string& name,
-                                const std::string &ipaddr);
+bool CreateEthernetBridgeIface(
+    const std::string& name, const std::string& ipaddr);
+bool DestroyEthernetBridgeIface(
+    const std::string& name, const std::string& ipaddr);
 
-bool AddGateway(const std::string& name, const std::string& gateway,
-                const std::string& netmask);
-bool DestroyGateway(const std::string& name, const std::string& gateway,
-                    const std::string& netmask);
+bool AddGateway(
+    const std::string& name,
+    const std::string& gateway,
+    const std::string& netmask);
+bool DestroyGateway(
+    const std::string& name,
+    const std::string& gateway,
+    const std::string& netmask);
 
-bool StartDnsmasq(const std::string& bridge_name, const std::string& gateway,
-                  const std::string& dhcp_range);
+bool StartDnsmasq(
+    const std::string& bridge_name,
+    const std::string& gateway,
+    const std::string& dhcp_range);
 bool StopDnsmasq(const std::string& name);
 
 }  // namespace cuttlefish

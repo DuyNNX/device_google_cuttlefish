@@ -15,12 +15,12 @@
 
 #include "tpm_encrypt_decrypt.h"
 
+#include <android-base/logging.h>
+#include <tss2/tss2_rc.h>
+
 #include <algorithm>
 #include <cstring>
 #include <vector>
-
-#include <android-base/logging.h>
-#include <tss2/tss2_rc.h>
 
 using keymaster::KeymasterBlob;
 
@@ -36,13 +36,12 @@ static bool TpmEncryptDecrypt(
   // the initialization vector logic.
   std::vector<unsigned char> converted(data_size);
   // malloc for parity with Esys_EncryptDecrypt2
-  TPM2B_IV* init_vector_in = (TPM2B_IV*) malloc(sizeof(TPM2B_IV));
+  TPM2B_IV* init_vector_in = (TPM2B_IV*)malloc(sizeof(TPM2B_IV));
   *init_vector_in = {};
   init_vector_in->size = 16;
   for (auto processed = 0; processed < data_size;) {
     TPM2B_MAX_BUFFER in_data;
-    in_data.size =
-        std::min(data_size - processed, sizeof(in_data.buffer));
+    in_data.size = std::min(data_size - processed, sizeof(in_data.buffer));
     std::memcpy(in_data.buffer, &data_in[processed], in_data.size);
     TPM2B_IV* init_vector_out = nullptr;
     TPM2B_MAX_BUFFER* out_data = nullptr;
@@ -59,8 +58,8 @@ static bool TpmEncryptDecrypt(
         &out_data,
         &init_vector_out);
     if (rc != TPM2_RC_SUCCESS) {
-      LOG(ERROR) << "Esys_EncryptDecrypt2 failed: " << Tss2_RC_Decode(rc)
-                 << "(" << rc << ")";
+      LOG(ERROR) << "Esys_EncryptDecrypt2 failed: " << Tss2_RC_Decode(rc) << "("
+                 << rc << ")";
       Esys_Free(init_vector_in);
       return false;
     }

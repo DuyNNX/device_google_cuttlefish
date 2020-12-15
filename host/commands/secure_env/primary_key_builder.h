@@ -15,15 +15,15 @@
 
 #pragma once
 
+#include <tss2/tss2_esys.h>
+
 #include <functional>
 #include <string>
-
-#include <tss2/tss2_esys.h>
 
 #include "host/commands/secure_env/tpm_resource_manager.h"
 
 class PrimaryKeyBuilder {
-public:
+ public:
   PrimaryKeyBuilder();
 
   void SigningKey();
@@ -31,12 +31,13 @@ public:
   void UniqueData(const std::string&);
 
   TpmObjectSlot CreateKey(TpmResourceManager&);
-private:
+
+ private:
   TPMT_PUBLIC public_area_;
 };
 
-std::function<TpmObjectSlot(TpmResourceManager&)>
-SigningKeyCreator(const std::string& unique);
+std::function<TpmObjectSlot(TpmResourceManager&)> SigningKeyCreator(
+    const std::string& unique);
 
-std::function<TpmObjectSlot(TpmResourceManager&)>
-ParentKeyCreator(const std::string& unique);
+std::function<TpmObjectSlot(TpmResourceManager&)> ParentKeyCreator(
+    const std::string& unique);

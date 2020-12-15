@@ -30,8 +30,8 @@ struct InputEvent {
   uint32_t value;
 };
 
-} // namespace input_events
-} // namespace cuttlefish
+}  // namespace input_events
+}  // namespace cuttlefish
 
 namespace cuttlefish_input_service {
 

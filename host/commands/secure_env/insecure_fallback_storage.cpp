@@ -15,10 +15,10 @@
 
 #include "host/commands/secure_env/insecure_fallback_storage.h"
 
-#include <fstream>
-
 #include <android-base/logging.h>
 #include <tss2/tss2_rc.h>
+
+#include <fstream>
 
 #include "host/commands/secure_env/json_serializable.h"
 #include "host/commands/secure_env/tpm_random_source.h"
@@ -31,8 +31,8 @@ InsecureFallbackStorage::InsecureFallbackStorage(
     TpmResourceManager& resource_manager, const std::string& index_file)
     : resource_manager_(resource_manager), index_file_(index_file) {
   index_ = ReadProtectedJsonFromFile(resource_manager_, index_file);
-  if (!index_.isMember(kEntries)
-      || index_[kEntries].type() != Json::arrayValue) {
+  if (!index_.isMember(kEntries) ||
+      index_[kEntries].type() != Json::arrayValue) {
     if (index_.empty()) {
       LOG(DEBUG) << "Initializing secure index file";
     } else {

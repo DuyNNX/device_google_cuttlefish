@@ -29,7 +29,9 @@ class WsConnectionImpl : public WsConnection,
   };
 
   WsConnectionImpl(
-      int port, const std::string& addr, const std::string& path,
+      int port,
+      const std::string& addr,
+      const std::string& path,
       Security secure,
       const std::vector<std::pair<std::string, std::string>>& headers,
       std::weak_ptr<WsConnectionObserver> observer,
@@ -93,7 +95,9 @@ class WsConnectionContextImpl
   ~WsConnectionContextImpl() override;
 
   std::shared_ptr<WsConnection> CreateConnection(
-      int port, const std::string& addr, const std::string& path,
+      int port,
+      const std::string& addr,
+      const std::string& path,
       WsConnection::Security secure,
       std::weak_ptr<WsConnectionObserver> observer,
       const std::vector<std::pair<std::string, std::string>>& headers) override;
@@ -115,8 +119,12 @@ class WsConnectionContextImpl
   std::thread message_loop_;
 };
 
-int LwsCallback(struct lws* wsi, enum lws_callback_reasons reason, void* user,
-                void* in, size_t len);
+int LwsCallback(
+    struct lws* wsi,
+    enum lws_callback_reasons reason,
+    void* user,
+    void* in,
+    size_t len);
 void CreateConnectionCallback(lws_sorted_usec_list_t* sul);
 
 namespace {
@@ -179,7 +187,9 @@ void WsConnectionContextImpl::Start() {
 }
 
 std::shared_ptr<WsConnection> WsConnectionContextImpl::CreateConnection(
-    int port, const std::string& addr, const std::string& path,
+    int port,
+    const std::string& addr,
+    const std::string& path,
     WsConnection::Security security,
     std::weak_ptr<WsConnectionObserver> observer,
     const std::vector<std::pair<std::string, std::string>>& headers) {
@@ -216,7 +226,9 @@ void WsConnectionContextImpl::ForgetConnection(void* raw) {
 }
 
 WsConnectionImpl::WsConnectionImpl(
-    int port, const std::string& addr, const std::string& path,
+    int port,
+    const std::string& addr,
+    const std::string& path,
     Security security,
     const std::vector<std::pair<std::string, std::string>>& headers,
     std::weak_ptr<WsConnectionObserver> observer,
@@ -239,18 +251,25 @@ WsConnectionImpl::~WsConnectionImpl() {
 void WsConnectionImpl::Connect() {
   memset(&extended_sul_.sul, 0, sizeof(extended_sul_.sul));
   extended_sul_.weak_this = weak_from_this();
-  lws_sul_schedule(context_->lws_context(), 0, &extended_sul_.sul,
-                   CreateConnectionCallback, 1);
+  lws_sul_schedule(
+      context_->lws_context(),
+      0,
+      &extended_sul_.sul,
+      CreateConnectionCallback,
+      1);
 }
 
-void WsConnectionImpl::AddHttpHeaders(unsigned char** p,
-                                      unsigned char* end) const {
-  for (const auto& header_entry: headers_) {
+void WsConnectionImpl::AddHttpHeaders(
+    unsigned char** p, unsigned char* end) const {
+  for (const auto& header_entry : headers_) {
     const auto& name = header_entry.first;
     const auto& value = header_entry.second;
     auto res = lws_add_http_header_by_name(
-        wsi_, reinterpret_cast<const unsigned char*>(name.c_str()),
-        reinterpret_cast<const unsigned char*>(value.c_str()), value.size(), p,
+        wsi_,
+        reinterpret_cast<const unsigned char*>(name.c_str()),
+        reinterpret_cast<const unsigned char*>(value.c_str()),
+        value.size(),
+        p,
         end);
     if (res != 0) {
       LOG(ERROR) << "Unable to add header: " << name;
@@ -268,8 +287,8 @@ void WsConnectionImpl::OnError(const std::string& error) {
     observer->OnError(error);
   }
 }
-void WsConnectionImpl::OnReceive(const uint8_t* data, size_t len,
-                                 bool is_binary) {
+void WsConnectionImpl::OnReceive(
+    const uint8_t* data, size_t len, bool is_binary) {
   auto observer = observer_.lock();
   if (observer) {
     observer->OnReceive(data, len, is_binary);
@@ -300,8 +319,8 @@ void WsConnectionImpl::OnWriteable() {
   }
   auto flags = lws_write_ws_flags(
       buffer.is_binary() ? LWS_WRITE_BINARY : LWS_WRITE_TEXT, true, true);
-  auto res = lws_write(wsi_, buffer.data(), buffer.size(),
-                       (enum lws_write_protocol)flags);
+  auto res = lws_write(
+      wsi_, buffer.data(), buffer.size(), (enum lws_write_protocol)flags);
   if (res != buffer.size()) {
     LOG(WARNING) << "Unable to send the entire message!";
   }
@@ -322,8 +341,12 @@ bool WsConnectionImpl::Send(const uint8_t* data, size_t len, bool binary) {
   return true;
 }
 
-int LwsCallback(struct lws* wsi, enum lws_callback_reasons reason, void* user,
-                void* in, size_t len) {
+int LwsCallback(
+    struct lws* wsi,
+    enum lws_callback_reasons reason,
+    void* user,
+    void* in,
+    size_t len) {
   constexpr int DROP = -1;
   constexpr int OK = 0;
 
@@ -351,8 +374,8 @@ int LwsCallback(struct lws* wsi, enum lws_callback_reasons reason, void* user,
     case LWS_CALLBACK_CLIENT_RECEIVE:
       return with_connection(
           [in, len, wsi](std::shared_ptr<WsConnectionImpl> connection) {
-            connection->OnReceive((const uint8_t*)in, len,
-                                  lws_frame_is_binary(wsi));
+            connection->OnReceive(
+                (const uint8_t*)in, len, lws_frame_is_binary(wsi));
           });
 
     case LWS_CALLBACK_CLIENT_ESTABLISHED:
@@ -416,8 +439,7 @@ void WsConnectionImpl::ConnectInner() {
   switch (security_) {
     case Security::kAllowSelfSigned:
       connect_info.ssl_connection = LCCSCF_ALLOW_SELFSIGNED |
-                                    LCCSCF_SKIP_SERVER_CERT_HOSTNAME_CHECK |
-                                    LCCSCF_USE_SSL;
+          LCCSCF_SKIP_SERVER_CERT_HOSTNAME_CHECK | LCCSCF_USE_SSL;
       break;
     case Security::kStrict:
       connect_info.ssl_connection = LCCSCF_USE_SSL;

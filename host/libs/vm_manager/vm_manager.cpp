@@ -16,13 +16,13 @@
 
 #include "host/libs/vm_manager/vm_manager.h"
 
-#include <memory>
-
 #include <android-base/logging.h>
 
+#include <memory>
+
 #include "host/libs/config/cuttlefish_config.h"
-#include "host/libs/vm_manager/qemu_manager.h"
 #include "host/libs/vm_manager/crosvm_manager.h"
+#include "host/libs/vm_manager/qemu_manager.h"
 
 namespace cuttlefish {
 namespace vm_manager {
@@ -45,6 +45,5 @@ std::unique_ptr<VmManager> GetVmManager(const std::string& name) {
   return vmm;
 }
 
-} // namespace vm_manager
-} // namespace cuttlefish
-
+}  // namespace vm_manager
+}  // namespace cuttlefish

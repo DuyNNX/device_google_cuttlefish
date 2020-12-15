@@ -16,12 +16,13 @@
 
 #include "host/commands/kernel_log_monitor/kernel_log_server.h"
 
-#include <map>
-#include <utility>
-
 #include <android-base/logging.h>
 #include <android-base/strings.h>
 #include <netinet/in.h>
+
+#include <map>
+#include <utility>
+
 #include "common/libs/fs/shared_select.h"
 #include "host/libs/config/cuttlefish_config.h"
 
@@ -41,15 +42,15 @@ static const std::map<std::string, monitor::Event> kStageToEventMap = {
     {cuttlefish::kMobileNetworkConnectedMessage,
      monitor::Event::MobileNetworkConnected},
     {cuttlefish::kWifiConnectedMessage, monitor::Event::WifiNetworkConnected},
-    {cuttlefish::kEthernetConnectedMessage, monitor::Event::EthernetNetworkConnected},
+    {cuttlefish::kEthernetConnectedMessage,
+     monitor::Event::EthernetNetworkConnected},
     // TODO(b/131864854): Replace this with a string less likely to change
     {"init: starting service 'adbd'...", monitor::Event::AdbdStarted},
     {cuttlefish::kScreenChangedMessage, monitor::Event::ScreenChanged},
 };
 
 void ProcessSubscriptions(
-    Json::Value message,
-    std::vector<monitor::EventCallback>* subscribers) {
+    Json::Value message, std::vector<monitor::EventCallback>* subscribers) {
   auto active_subscription_count = subscribers->size();
   std::size_t idx = 0;
   while (idx < active_subscription_count) {
@@ -70,11 +71,13 @@ void ProcessSubscriptions(
 }  // namespace
 
 namespace monitor {
-KernelLogServer::KernelLogServer(cuttlefish::SharedFD pipe_fd,
-                                 const std::string& log_name,
-                                 bool deprecated_boot_completed)
+KernelLogServer::KernelLogServer(
+    cuttlefish::SharedFD pipe_fd,
+    const std::string& log_name,
+    bool deprecated_boot_completed)
     : pipe_fd_(pipe_fd),
-      log_fd_(cuttlefish::SharedFD::Open(log_name.c_str(), O_CREAT | O_RDWR | O_APPEND, 0666)),
+      log_fd_(cuttlefish::SharedFD::Open(
+          log_name.c_str(), O_CREAT | O_RDWR | O_APPEND, 0666)),
       deprecated_boot_completed_(deprecated_boot_completed) {}
 
 void KernelLogServer::BeforeSelect(cuttlefish::SharedFDSet* fd_read) const {
@@ -107,7 +110,7 @@ bool KernelLogServer::HandleIncomingMessage() {
   }
 
   // Detect VIRTUAL_DEVICE_BOOT_*
-  for (ssize_t i=0; i<ret; i++) {
+  for (ssize_t i = 0; i < ret; i++) {
     if ('\n' == buf[i]) {
       for (auto& info_kv : kInformationalPatterns) {
         auto& match = info_kv.first;
@@ -129,8 +132,8 @@ bool KernelLogServer::HandleIncomingMessage() {
           message["event"] = event;
           Json::Value metadata;
           // Expect space-separated key=value pairs in the log message.
-          const auto& fields = android::base::Split(
-              line_.substr(pos + stage.size()), " ");
+          const auto& fields =
+              android::base::Split(line_.substr(pos + stage.size()), " ");
           for (std::string field : fields) {
             field = android::base::Trim(field);
             if (field.empty()) {
@@ -149,7 +152,8 @@ bool KernelLogServer::HandleIncomingMessage() {
           message["metadata"] = metadata;
           ProcessSubscriptions(message, &subscribers_);
 
-          //TODO(b/69417553) Remove this when our clients have transitioned to the
+          // TODO(b/69417553) Remove this when our clients have transitioned to
+          // the
           // new boot completed
           if (deprecated_boot_completed_) {
             // Write to host kernel log

@@ -15,12 +15,12 @@
 
 #include "host/libs/config/host_tools_version.h"
 
+#include <zlib.h>
+
 #include <algorithm>
 #include <fstream>
 #include <future>
 #include <vector>
-
-#include <zlib.h>
 
 #include "common/libs/utils/files.h"
 #include "host/libs/config/cuttlefish_config.h"
@@ -30,12 +30,12 @@ using std::uint32_t;
 namespace cuttlefish {
 
 static uint32_t FileCrc(const std::string& path) {
-  uint32_t crc = crc32(0, (unsigned char*) path.c_str(), path.size());
+  uint32_t crc = crc32(0, (unsigned char*)path.c_str(), path.size());
   std::ifstream file_stream(path, std::ifstream::binary);
   std::vector<char> data(1024, 0);
   while (file_stream) {
     file_stream.read(data.data(), data.size());
-    crc = crc32(crc, (unsigned char*) data.data(), file_stream.gcount());
+    crc = crc32(crc, (unsigned char*)data.data(), file_stream.gcount());
   }
   return crc;
 }
@@ -55,7 +55,7 @@ static std::map<std::string, uint32_t> DirectoryCrc(const std::string& path) {
   }
   std::vector<std::future<uint32_t>> calculations;
   for (auto& file : files) {
-    file = path + "/" + file; // mutate in place in files vector
+    file = path + "/" + file;  // mutate in place in files vector
     calculations.emplace_back(
         std::async(FileCrc, DefaultHostArtifactsPath(file)));
   }
@@ -79,4 +79,4 @@ std::map<std::string, uint32_t> HostToolsCrc() {
   return all_crcs;
 }
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

@@ -19,14 +19,17 @@
 
 namespace cuttlefish {
 
-class DataService : public ModemService, public std::enable_shared_from_this<DataService> {
+class DataService : public ModemService,
+                    public std::enable_shared_from_this<DataService> {
  public:
-  DataService(int32_t service_id, ChannelMonitor* channel_monitor,
-              ThreadLooper* thread_looper);
+  DataService(
+      int32_t service_id,
+      ChannelMonitor* channel_monitor,
+      ThreadLooper* thread_looper);
   ~DataService() = default;
 
-  DataService(const DataService &) = delete;
-  DataService &operator=(const DataService &) = delete;
+  DataService(const DataService&) = delete;
+  DataService& operator=(const DataService&) = delete;
 
   void HandleActivateDataCall(const Client& client, const std::string& command);
   void HandleQueryDataCallList(const Client& client);
@@ -35,19 +38,19 @@ class DataService : public ModemService, public std::enable_shared_from_this<Dat
   void HandleEnterDataState(const Client& client, const std::string& command);
   void HandleReadDynamicParam(const Client& client, const std::string& command);
 
-  void onUpdatePhysicalChannelconfigs(int modem_tech, int freq,
-                                      int cellBandwidthDownlink);
+  void onUpdatePhysicalChannelconfigs(
+      int modem_tech, int freq, int cellBandwidthDownlink);
 
  private:
   std::vector<CommandHandler> InitializeCommandHandlers();
   void InitializeServiceState();
-  void sendOnePhysChanCfgUpdate(int status, int bandwidth, int rat, int freq,
-                                int id);
-  void updatePhysicalChannelconfigs(int modem_tech, int freq,
-                                    int cellBandwidthDownlink, int count);
+  void sendOnePhysChanCfgUpdate(
+      int status, int bandwidth, int rat, int freq, int id);
+  void updatePhysicalChannelconfigs(
+      int modem_tech, int freq, int cellBandwidthDownlink, int count);
 
   struct PDPContext {
-    enum CidState {ACTIVE, NO_ACTIVE};
+    enum CidState { ACTIVE, NO_ACTIVE };
 
     int cid;
     CidState state;

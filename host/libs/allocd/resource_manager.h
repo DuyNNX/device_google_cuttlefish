@@ -108,8 +108,8 @@ struct ResourceManager {
   uint32_t AllocateResourceID();
   uint32_t AllocateSessionID();
 
-  bool AddInterface(const std::string& iface, IfaceType ty, uint32_t id,
-                    uid_t uid);
+  bool AddInterface(
+      const std::string& iface, IfaceType ty, uint32_t id, uid_t uid);
 
   bool RemoveInterface(const std::string& iface, IfaceType ty);
 
@@ -123,13 +123,13 @@ struct ResourceManager {
 
   Json::Value JsonHandleShutdownRequest(SharedFD client_socket);
 
-  Json::Value JsonHandleCreateInterfaceRequest(SharedFD client_socket,
-                                               const Json::Value& request);
+  Json::Value JsonHandleCreateInterfaceRequest(
+      SharedFD client_socket, const Json::Value& request);
 
   Json::Value JsonHandleDestroyInterfaceRequest(const Json::Value& request);
 
-  Json::Value JsonHandleStopSessionRequest(const Json::Value& request,
-                                           uid_t uid);
+  Json::Value JsonHandleStopSessionRequest(
+      const Json::Value& request, uid_t uid);
 
   bool CheckCredentials(SharedFD client_socket, uid_t uid);
 

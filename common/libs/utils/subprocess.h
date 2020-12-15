@@ -15,6 +15,8 @@
  */
 #pragma once
 
+#include <android-base/logging.h>
+#include <common/libs/fs/shared_fd.h>
 #include <sys/types.h>
 
 #include <functional>
@@ -22,10 +24,6 @@
 #include <sstream>
 #include <string>
 #include <vector>
-
-#include <android-base/logging.h>
-
-#include <common/libs/fs/shared_fd.h>
 
 namespace cuttlefish {
 class Command;
@@ -45,7 +43,8 @@ class Subprocess {
     kStdErr = 2,
   };
 
-  Subprocess(pid_t pid, SharedFD control, SubprocessStopper stopper = KillSubprocess)
+  Subprocess(
+      pid_t pid, SharedFD control, SubprocessStopper stopper = KillSubprocess)
       : pid_(pid),
         started_(pid > 0),
         control_socket_(control),
@@ -85,25 +84,22 @@ class SubprocessOptions {
   bool verbose_;
   bool exit_with_parent_;
   bool in_group_;
-public:
-  SubprocessOptions() : with_control_socket_(false), verbose_(true),
-                        exit_with_parent_(true) {}
+
+ public:
+  SubprocessOptions()
+      : with_control_socket_(false), verbose_(true), exit_with_parent_(true) {}
 
   // If with_control_socket is true the Subprocess instance will have a SharedFD
   // that enables communication with the child process.
   void WithControlSocket(bool with_control_socket) {
     with_control_socket_ = with_control_socket;
   }
-  void Verbose(bool verbose) {
-    verbose_ = verbose;
-  }
+  void Verbose(bool verbose) { verbose_ = verbose; }
   void ExitWithParent(bool exit_with_parent) {
     exit_with_parent_ = exit_with_parent;
   }
   // The subprocess runs as head of its own process group.
-  void InGroup(bool in_group) {
-    in_group_ = in_group;
-  }
+  void InGroup(bool in_group) { in_group_ = in_group; }
 
   bool WithControlSocket() const { return with_control_socket_; }
   bool Verbose() const { return verbose_; }
@@ -152,8 +148,8 @@ class Command {
   // Constructs a command object from the path to an executable binary and an
   // optional subprocess stopper. When not provided, stopper defaults to sending
   // SIGKILL to the subprocess.
-  Command(const std::string& executable,
-          SubprocessStopper stopper = KillSubprocess)
+  Command(
+      const std::string& executable, SubprocessStopper stopper = KillSubprocess)
       : subprocess_stopper_(stopper) {
     command_.push_back(executable);
   }
@@ -195,7 +191,7 @@ class Command {
     }
     std::stringstream ss;
     if (BuildParameter(&ss, args...)) {
-      command_[command_.size()-1] += ss.str();
+      command_[command_.size() - 1] += ss.str();
       return true;
     }
     return false;
@@ -205,8 +201,9 @@ class Command {
 
   // Redirects the standard IO of the command.
   bool RedirectStdIO(Subprocess::StdIOChannel channel, SharedFD shared_fd);
-  bool RedirectStdIO(Subprocess::StdIOChannel subprocess_channel,
-                     Subprocess::StdIOChannel parent_channel);
+  bool RedirectStdIO(
+      Subprocess::StdIOChannel subprocess_channel,
+      Subprocess::StdIOChannel parent_channel);
 
   // Starts execution of the command. This method can be called multiple times,
   // effectively staring multiple (possibly concurrent) instances.
@@ -239,16 +236,20 @@ class Command {
  * If some setup fails, `command` fails to start, or `command` exits due to a
  * signal, the return value will be negative.
  */
-int RunWithManagedStdio(Command&& command, const std::string* stdin,
-                        std::string* stdout, std::string* stderr,
-                        SubprocessOptions options = SubprocessOptions());
+int RunWithManagedStdio(
+    Command&& command,
+    const std::string* stdin,
+    std::string* stdout,
+    std::string* stderr,
+    SubprocessOptions options = SubprocessOptions());
 
 // Convenience wrapper around Command and Subprocess class, allows to easily
 // execute a command and wait for it to complete. The version without the env
 // parameter starts the command with the same environment as the parent. Returns
 // zero if the command completed successfully, non zero otherwise.
-int execute(const std::vector<std::string>& command,
-            const std::vector<std::string>& env);
+int execute(
+    const std::vector<std::string>& command,
+    const std::vector<std::string>& env);
 int execute(const std::vector<std::string>& command);
 
 }  // namespace cuttlefish

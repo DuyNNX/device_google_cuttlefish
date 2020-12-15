@@ -22,8 +22,10 @@
 
 namespace cuttlefish {
 
-SignalHandler::SignalHandler(struct lws* wsi, DeviceRegistry* registry,
-                             const ServerConfig& server_config)
+SignalHandler::SignalHandler(
+    struct lws* wsi,
+    DeviceRegistry* registry,
+    const ServerConfig& server_config)
     : WebSocketHandler(wsi),
       registry_(registry),
       server_config_(server_config) {}
@@ -47,8 +49,8 @@ void SignalHandler::OnReceive(const uint8_t* msg, size_t len, bool binary) {
   }
   if (!json_message.isMember(webrtc_signaling::kTypeField) ||
       !json_message[webrtc_signaling::kTypeField].isString()) {
-    LogAndReplyError("Invalid message format: '" + std::string(msg, msg + len) +
-                     "'");
+    LogAndReplyError(
+        "Invalid message format: '" + std::string(msg, msg + len) + "'");
     // Rate limiting would be a good idea here
     Close();
     return;

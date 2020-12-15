@@ -15,12 +15,12 @@
  */
 #define LOG_TAG "android.hardware.health@2.1-service.cuttlefish"
 
-#include <memory>
-#include <string_view>
-
 #include <android-base/logging.h>
 #include <health/utils.h>
 #include <health2impl/Health.h>
+
+#include <memory>
+#include <string_view>
 
 using ::android::sp;
 using ::android::hardware::Return;
@@ -37,19 +37,21 @@ namespace health {
 namespace V2_1 {
 namespace implementation {
 
-// Health HAL implementation for cuttlefish. Note that in this implementation, cuttlefish
-// pretends to be a device with a battery being charged. Implementations on real devices
-// should not insert these fake values. For example, a battery-less device should report
-// batteryPresent = false and batteryStatus = UNKNOWN.
+// Health HAL implementation for cuttlefish. Note that in this implementation,
+// cuttlefish pretends to be a device with a battery being charged.
+// Implementations on real devices should not insert these fake values. For
+// example, a battery-less device should report batteryPresent = false and
+// batteryStatus = UNKNOWN.
 
 class HealthImpl : public Health {
  public:
   HealthImpl(std::unique_ptr<healthd_config>&& config)
-    : Health(std::move(config)) {}
-    Return<void> getChargeCounter(getChargeCounter_cb _hidl_cb) override;
-    Return<void> getCurrentNow(getCurrentNow_cb _hidl_cb) override;
-    Return<void> getCapacity(getCapacity_cb _hidl_cb) override;
-    Return<void> getChargeStatus(getChargeStatus_cb _hidl_cb) override;
+      : Health(std::move(config)) {}
+  Return<void> getChargeCounter(getChargeCounter_cb _hidl_cb) override;
+  Return<void> getCurrentNow(getCurrentNow_cb _hidl_cb) override;
+  Return<void> getCapacity(getCapacity_cb _hidl_cb) override;
+  Return<void> getChargeStatus(getChargeStatus_cb _hidl_cb) override;
+
  protected:
   void UpdateHealthInfo(HealthInfo* health_info) override;
 };
@@ -100,11 +102,10 @@ Return<void> HealthImpl::getChargeStatus(getChargeStatus_cb _hidl_cb) {
 }  // namespace hardware
 }  // namespace android
 
-
 extern "C" IHealth* HIDL_FETCH_IHealth(const char* instance) {
   using ::android::hardware::health::V2_1::implementation::HealthImpl;
   if (instance != "default"sv) {
-      return nullptr;
+    return nullptr;
   }
   auto config = std::make_unique<healthd_config>();
   InitHealthdConfig(config.get());
