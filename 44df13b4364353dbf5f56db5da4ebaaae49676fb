@@ -16,6 +16,230 @@
       "message": "Now, a new thread will keep on calling wayland/socket-based OnFrameNext, and cache the processed frames. VNC/WebRTC calling OnFrameNext will pop-front the processed frame. Later on, another queue and orchestration logic for confirmation UI queue + thread will be added. ",
       "revId": "44df13b4364353dbf5f56db5da4ebaaae49676fb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13088e43_9771078f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-12-15T18:19:37Z",
+      "side": 1,
+      "message": "Overall looks pretty good!",
+      "revId": "44df13b4364353dbf5f56db5da4ebaaae49676fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a113cc4b_c5641e3d",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-12-15T18:19:37Z",
+      "side": 1,
+      "message": "Instead of making this a public struct and putting static_assert(is_movable\u003cMsgT\u003e) in both the webrtc and vnc headers, could we just put this inside of ScreenConnectorProxy?\n\ntemplate \u003ctypename MsgT\u003e\nclass ScreenConnectorProxy {\n  public:\n    static_assert(std::is_move_assignable\u003cMsgT\u003e \u0026\u0026 std::is_move_constructible_v\u003cMsgT\u003e, \"MsgT must be movable.\");\n};",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 2
+      },
+      "revId": "44df13b4364353dbf5f56db5da4ebaaae49676fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61170348_e8c2b1f7",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-12-15T18:19:37Z",
+      "side": 1,
+      "message": "Can we rename MsgT to something along the lines of CachedFrameType/ProcessedFrameType/QueueFrameType? \n\nIf you agree with the above, could we also rename FrameCallback to something along the lines of GenerateCachedFrameCallback/GenerateProcessedFrameCallback/GenerateQueuedFrameCallback?\n\nMsgT is a very generic name and it required a bit of a scan through this change to understand what the message was.",
+      "range": {
+        "startLine": 46,
+        "startChar": 18,
+        "endLine": 46,
+        "endChar": 22
+      },
+      "revId": "44df13b4364353dbf5f56db5da4ebaaae49676fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6bf1580_ea3aecfc",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-12-15T18:19:37Z",
+      "side": 1,
+      "message": "Can you add a comment on why this class is templated instead of just having a\n\nstruct GenericMovableFramebuffer {\n  std::uint32_t frame_number;\n  std::unique_ptr\u003cstd::uint8_t*\u003e frame_bytes;\n};\n\nclass ScreenConnector {\n  public:\n    std::optional\u003cGenericMovableFramebuffer\u003e OnNextFrame();\n};\n\n? Is there a benefit of moving the initial frame processing into the FrameFetchingLoop() instead of having the Webrtc/Vnc thread processing do the conversion?",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 52,
+        "endChar": 26
+      },
+      "revId": "44df13b4364353dbf5f56db5da4ebaaae49676fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fd98f70_ae8556c1",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-12-15T18:19:37Z",
+      "side": 1,
+      "message": "Can you update this comment? IIUC, this should be something along the lines of \"Blocks until the next processed/queued/cached frame is available.\"",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 16
+      },
+      "revId": "44df13b4364353dbf5f56db5da4ebaaae49676fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89e575f6_c9823957",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-12-15T18:19:37Z",
+      "side": 1,
+      "message": "Can we update this to be std::optional\u003cMsgT\u003e ? I think the recommendation in general is to avoid std::pair and std::tuple as you can\u0027t give meaningful names to each member. In this case however, I think std::optional encapsulates the success/no-success of a frame being available nicely.",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 24
+      },
+      "revId": "44df13b4364353dbf5f56db5da4ebaaae49676fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f47a2a6_1ae1b2ed",
+        "filename": "host/libs/screen_connector/screen_connector_ctrl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-12-15T18:19:37Z",
+      "side": 1,
+      "message": "q_not_empty_mtx_ (underscore name for member)",
+      "range": {
+        "startLine": 92,
+        "startChar": 30,
+        "endLine": 92,
+        "endChar": 41
+      },
+      "revId": "44df13b4364353dbf5f56db5da4ebaaae49676fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ad4e4e6_6dfea0c0",
+        "filename": "host/libs/screen_connector/screen_connector_ctrl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-12-15T18:19:37Z",
+      "side": 1,
+      "message": "Is there a reason these have to be std::shared_ptr? AFAICT, these can just be std::mutx.",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 39
+      },
+      "revId": "44df13b4364353dbf5f56db5da4ebaaae49676fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5027930_c133c35b",
+        "filename": "host/libs/screen_connector/screen_connector_ctrl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-12-15T18:19:37Z",
+      "side": 1,
+      "message": "mode_mtx_ (with underscore)",
+      "range": {
+        "startLine": 93,
+        "startChar": 30,
+        "endLine": 93,
+        "endChar": 38
+      },
+      "revId": "44df13b4364353dbf5f56db5da4ebaaae49676fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b931182c_c5e4cc59",
+        "filename": "host/libs/screen_connector/screen_connector_queue.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2020-12-15T18:19:37Z",
+      "side": 1,
+      "message": "IIUC, this might be one difference from the existing behavior? With PushBack() waiting on Full(), if the webrtc/vnc streamer thread gets staled or can\u0027t process the frames fast enough for some reason, this queue will become full and the ScreenConnectorProxy::FrameFetchingLoop() will get stuck. Perhaps we want to replace having a queue with having a mailbox (having a single variable for the latest frame, drop the previous frame if a newer frame becomes available even if the previous frame has not yet been processed)? WDYT?",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 5
+      },
+      "revId": "44df13b4364353dbf5f56db5da4ebaaae49676fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
