@@ -15,23 +15,23 @@
 
 #pragma once
 
+#include <keymaster/attestation_context.h>
 #include <keymaster/attestation_record.h>
 
-class TpmAttestationRecordContext : public keymaster::AttestationRecordContext {
-public:
-  TpmAttestationRecordContext() : keymaster::AttestationRecordContext(
-      ::keymaster::KmVersion::KEYMASTER_4_1) {}
-  ~TpmAttestationRecordContext() = default;
+class TpmAttestationRecordContext : public keymaster::AttestationContext {
+  public:
+    TpmAttestationRecordContext()
+        : keymaster::AttestationContext(::keymaster::KmVersion::KEYMASTER_4_1) {}
+    ~TpmAttestationRecordContext() = default;
 
-  keymaster_security_level_t GetSecurityLevel() const override;
-  keymaster_error_t VerifyAndCopyDeviceIds(
-      const keymaster::AuthorizationSet&,
-      keymaster::AuthorizationSet*) const override;
-  keymaster_error_t GenerateUniqueId(
-      uint64_t, const keymaster_blob_t&, bool, keymaster::Buffer*) const override;
-  keymaster_error_t GetVerifiedBootParams(
-      keymaster_blob_t*,
-      keymaster_blob_t*,
-      keymaster_verified_boot_t*,
-      bool*) const override;
+    keymaster_security_level_t GetSecurityLevel() const override;
+    keymaster_error_t VerifyAndCopyDeviceIds(const keymaster::AuthorizationSet&,
+                                             keymaster::AuthorizationSet*) const override;
+    keymaster::Buffer GenerateUniqueId(uint64_t, const keymaster_blob_t&, bool,
+                                       keymaster_error_t*) const override;
+    const VerifiedBootParams* GetVerifiedBootParams(keymaster_error_t* error) const override;
+    const keymaster_key_blob_t* GetAttestationKey(keymaster_algorithm_t algorithm,
+                                                  keymaster_error_t* error) const override;
+    keymaster::CertificateChain GetAttestationChain(keymaster_algorithm_t algorithm,
+                                                    keymaster_error_t* error) const override;
 };

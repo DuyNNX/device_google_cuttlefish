@@ -17,6 +17,10 @@
 
 #include <android-base/logging.h>
 
+#include <keymaster/contexts/soft_attestation_cert.h>
+#include <keymaster/km_openssl/asymmetric_key.h>
+#include <keymaster/km_openssl/attestation_utils.h>
+
 using keymaster::AuthorizationSet;
 
 keymaster_security_level_t TpmAttestationRecordContext::GetSecurityLevel() const {
@@ -35,18 +39,18 @@ keymaster_error_t TpmAttestationRecordContext::VerifyAndCopyDeviceIds(
   return KM_ERROR_OK;
 }
 
-keymaster_error_t TpmAttestationRecordContext::GenerateUniqueId(
-    uint64_t, const keymaster_blob_t&, bool, keymaster::Buffer*) const {
+keymaster::Buffer TpmAttestationRecordContext::GenerateUniqueId(
+    uint64_t, const keymaster_blob_t&, bool, keymaster_error_t* error) const {
   LOG(ERROR) << "TODO(schuffelen): Implement GenerateUniqueId";
-  return KM_ERROR_UNIMPLEMENTED;
+  *error = KM_ERROR_UNIMPLEMENTED;
+  return {};
 }
-keymaster_error_t TpmAttestationRecordContext::GetVerifiedBootParams(
-    keymaster_blob_t* verified_boot_key,
-    keymaster_blob_t* verified_boot_hash,
-    keymaster_verified_boot_t* verified_boot_state,
-    bool* device_locked) const {
+
+const keymaster::AttestationContext::VerifiedBootParams*
+TpmAttestationRecordContext::GetVerifiedBootParams(keymaster_error_t* error) const {
   LOG(DEBUG) << "TODO(schuffelen): Implement GetVerifiedBootParams";
   // TODO(schuffelen): Get this data out of vbmeta
+  static keymaster::AttestationContext::VerifiedBootParams params;
   static uint8_t fake_vb_key[32];
   static bool fake_vb_key_initialized = false;
   if (!fake_vb_key_initialized) {
@@ -55,9 +59,22 @@ keymaster_error_t TpmAttestationRecordContext::GetVerifiedBootParams(
     }
     fake_vb_key_initialized = true;
   }
-  *verified_boot_key = {fake_vb_key, sizeof(fake_vb_key)};
-  *verified_boot_hash = {fake_vb_key, sizeof(fake_vb_key)};
-  *verified_boot_state = KM_VERIFIED_BOOT_VERIFIED;
-  *device_locked = true;
-  return KM_ERROR_OK;
+  params.verified_boot_key = {fake_vb_key, sizeof(fake_vb_key)};
+  params.verified_boot_hash = {fake_vb_key, sizeof(fake_vb_key)};
+  params.verified_boot_state = KM_VERIFIED_BOOT_VERIFIED;
+  params.device_locked = true;
+  *error = KM_ERROR_OK;
+  return &params;
+}
+
+const keymaster_key_blob_t*
+TpmAttestationRecordContext::GetAttestationKey(keymaster_algorithm_t algorithm,
+                                               keymaster_error_t* error) const {
+  return keymaster::getAttestationKey(algorithm, error);
+}
+
+keymaster::CertificateChain
+TpmAttestationRecordContext::GetAttestationChain(keymaster_algorithm_t algorithm,
+                                                 keymaster_error_t* error) const {
+  return keymaster::getAttestationChain(algorithm, error);
 }
