@@ -27,7 +27,7 @@ MiscInfo ParseMiscInfo(const std::string& file_contents);
 std::string WriteMiscInfo(const MiscInfo& info);
 
 std::vector<std::string> SuperPartitionComponents(const MiscInfo&);
-bool SetSuperPartitionComponents(const std::vector<std::string>& components,
-                                 MiscInfo* misc_info);
+bool SetSuperPartitionComponents(
+    const std::vector<std::string>& components, MiscInfo* misc_info);
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

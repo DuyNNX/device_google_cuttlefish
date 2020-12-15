@@ -20,30 +20,29 @@
 
 #include "host/commands/assemble_cvd/image_aggregator.h"
 
-#include <sys/types.h>
-#include <sys/stat.h>
+#include <android-base/logging.h>
 #include <fcntl.h>
+#include <google/protobuf/text_format.h>
+#include <json/json.h>
+#include <sparse/sparse.h>
 #include <stdio.h>
+#include <sys/stat.h>
+#include <sys/types.h>
+#include <uuid.h>
+#include <zlib.h>
 
 #include <fstream>
 #include <string>
 #include <vector>
-
-#include <android-base/logging.h>
-#include <json/json.h>
-#include <google/protobuf/text_format.h>
-#include <sparse/sparse.h>
-#include <uuid.h>
-#include <zlib.h>
 
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/size_utils.h"
 #include "common/libs/utils/subprocess.h"
+#include "device/google/cuttlefish/host/commands/assemble_cvd/cdisk_spec.pb.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/mbr.h"
-#include "device/google/cuttlefish/host/commands/assemble_cvd/cdisk_spec.pb.h"
 
 namespace cuttlefish {
 namespace {
@@ -64,12 +63,12 @@ constexpr int GPT_NUM_PARTITIONS = 128;
  */
 MasterBootRecord ProtectiveMbr(std::uint64_t size) {
   MasterBootRecord mbr = {
-    .partitions =  {{
-      .partition_type = 0xEE,
-      .first_lba = 1,
-      .num_sectors = (std::uint32_t) size / SECTOR_SIZE,
-    }},
-    .boot_signature = { 0x55, 0xAA },
+      .partitions = {{
+          .partition_type = 0xEE,
+          .first_lba = 1,
+          .num_sectors = (std::uint32_t)size / SECTOR_SIZE,
+      }},
+      .boot_signature = {0x55, 0xAA},
   };
   return mbr;
 }
@@ -99,7 +98,7 @@ struct __attribute__((packed)) GptPartitionEntry {
   std::uint64_t first_lba;
   std::uint64_t last_lba;
   std::uint64_t attributes;
-  std::uint16_t partition_name[36]; // UTF-16LE
+  std::uint16_t partition_name[36];  // UTF-16LE
 };
 
 static_assert(sizeof(GptPartitionEntry) == 128);
@@ -141,8 +140,7 @@ struct PartitionInfo {
  */
 std::uint64_t UnsparsedSize(const std::string& file_path) {
   auto fd = open(file_path.c_str(), O_RDONLY);
-  CHECK(fd >= 0) << "Could not open \"" << file_path << "\""
-                 << strerror(errno);
+  CHECK(fd >= 0) << "Could not open \"" << file_path << "\"" << strerror(errno);
   auto sparse = sparse_file_import(fd, /* verbose */ false, /* crc */ false);
   auto size =
       sparse ? sparse_file_len(sparse, false, true) : FileSize(file_path);
@@ -170,22 +168,23 @@ void u16cpy(std::uint16_t* dest, std::uint16_t* src, std::size_t size) {
  * one-by-one, then produce specification files
  */
 class CompositeDiskBuilder {
-private:
+ private:
   std::vector<PartitionInfo> partitions_;
   std::uint64_t next_disk_offset_;
-public:
+
+ public:
   CompositeDiskBuilder() : next_disk_offset_(sizeof(GptBeginning)) {}
 
   void AppendDisk(ImagePartition source) {
-    auto size = AlignToPowerOf2(UnsparsedSize(source.image_file_path),
-                                PARTITION_SIZE_SHIFT);
-    partitions_.push_back(PartitionInfo {
-      .source = source,
-      .size = size,
-      .offset = next_disk_offset_,
+    auto size = AlignToPowerOf2(
+        UnsparsedSize(source.image_file_path), PARTITION_SIZE_SHIFT);
+    partitions_.push_back(PartitionInfo{
+        .source = source,
+        .size = size,
+        .offset = next_disk_offset_,
     });
-    next_disk_offset_ = AlignToPowerOf2(next_disk_offset_ + size,
-                                        PARTITION_SIZE_SHIFT);
+    next_disk_offset_ =
+        AlignToPowerOf2(next_disk_offset_ + size, PARTITION_SIZE_SHIFT);
   }
 
   std::uint64_t DiskSize() const {
@@ -198,8 +197,8 @@ public:
    * and `footer_file` will be populated with the contents of `Beginning()` and
    * `End()`.
    */
-  CompositeDisk MakeCompositeDiskSpec(const std::string& header_file,
-                                      const std::string& footer_file) const {
+  CompositeDisk MakeCompositeDiskSpec(
+      const std::string& header_file, const std::string& footer_file) const {
     CompositeDisk disk;
     disk.set_version(1);
     disk.set_length(DiskSize());
@@ -235,46 +234,54 @@ public:
       return {};
     }
     GptBeginning gpt = {
-      .protective_mbr = ProtectiveMbr(DiskSize()),
-      .header = {
-        .signature = {'E', 'F', 'I', ' ', 'P', 'A', 'R', 'T'},
-        .revision = {0, 0, 1, 0},
-        .header_size = sizeof(GptHeader),
-        .current_lba = 1,
-        .backup_lba = (next_disk_offset_ + sizeof(GptEnd)) / SECTOR_SIZE - 1,
-        .first_usable_lba = sizeof(GptBeginning) / SECTOR_SIZE,
-        .last_usable_lba = (next_disk_offset_ - SECTOR_SIZE) / SECTOR_SIZE,
-        .partition_entries_lba = 2,
-        .num_partition_entries = GPT_NUM_PARTITIONS,
-        .partition_entry_size = sizeof(GptPartitionEntry),
-      },
+        .protective_mbr = ProtectiveMbr(DiskSize()),
+        .header =
+            {
+                .signature = {'E', 'F', 'I', ' ', 'P', 'A', 'R', 'T'},
+                .revision = {0, 0, 1, 0},
+                .header_size = sizeof(GptHeader),
+                .current_lba = 1,
+                .backup_lba =
+                    (next_disk_offset_ + sizeof(GptEnd)) / SECTOR_SIZE - 1,
+                .first_usable_lba = sizeof(GptBeginning) / SECTOR_SIZE,
+                .last_usable_lba =
+                    (next_disk_offset_ - SECTOR_SIZE) / SECTOR_SIZE,
+                .partition_entries_lba = 2,
+                .num_partition_entries = GPT_NUM_PARTITIONS,
+                .partition_entry_size = sizeof(GptPartitionEntry),
+            },
     };
     uuid_generate(gpt.header.disk_guid);
     for (std::size_t i = 0; i < partitions_.size(); i++) {
       const auto& partition = partitions_[i];
-      gpt.entries[i] = GptPartitionEntry {
-        .first_lba = partition.offset / SECTOR_SIZE,
-        .last_lba = (partition.offset + partition.size) / SECTOR_SIZE - 1,
+      gpt.entries[i] = GptPartitionEntry{
+          .first_lba = partition.offset / SECTOR_SIZE,
+          .last_lba = (partition.offset + partition.size) / SECTOR_SIZE - 1,
       };
       uuid_generate(gpt.entries[i].unique_partition_guid);
       // The right uuid is technically 0FC63DAF-8483-4772-8E79-3D69D8477DE4.
-      // Due to some endianness mismatch in e2fsprogs uuid vs GPT, this rearranged
-      // one makes the right uuid type appear in gdisk.
-      if (uuid_parse("AF3DC60F-8384-7247-8E79-3D69D8477DE4", // linux_fs
-                    gpt.entries[i].partition_type_guid)) {
+      // Due to some endianness mismatch in e2fsprogs uuid vs GPT, this
+      // rearranged one makes the right uuid type appear in gdisk.
+      if (uuid_parse(
+              "AF3DC60F-8384-7247-8E79-3D69D8477DE4",  // linux_fs
+              gpt.entries[i].partition_type_guid)) {
         LOG(FATAL) << "Could not parse linux_fs uuid";
       }
-      std::u16string wide_name(partitions_[i].source.label.begin(),
-                              partitions_[i].source.label.end());
-      u16cpy((std::uint16_t*) gpt.entries[i].partition_name,
-            (std::uint16_t*) wide_name.c_str(), 36);
+      std::u16string wide_name(
+          partitions_[i].source.label.begin(),
+          partitions_[i].source.label.end());
+      u16cpy(
+          (std::uint16_t*)gpt.entries[i].partition_name,
+          (std::uint16_t*)wide_name.c_str(),
+          36);
     }
     // Not sure these are right, but it works for bpttool
-    gpt.header.partition_entries_crc32 =
-        crc32(0, (std::uint8_t*) gpt.entries,
-              GPT_NUM_PARTITIONS * sizeof(GptPartitionEntry));
+    gpt.header.partition_entries_crc32 = crc32(
+        0,
+        (std::uint8_t*)gpt.entries,
+        GPT_NUM_PARTITIONS * sizeof(GptPartitionEntry));
     gpt.header.header_crc32 =
-        crc32(0, (std::uint8_t*) &gpt.header, sizeof(GptHeader));
+        crc32(0, (std::uint8_t*)&gpt.header, sizeof(GptHeader));
     return gpt;
   }
 
@@ -283,19 +290,19 @@ public:
    */
   GptEnd End(const GptBeginning& head) const {
     GptEnd gpt;
-    std::memcpy((void*) gpt.entries, (void*) head.entries, 128 * 128);
+    std::memcpy((void*)gpt.entries, (void*)head.entries, 128 * 128);
     gpt.footer = head.header;
     gpt.footer.partition_entries_lba = next_disk_offset_ / SECTOR_SIZE;
     std::swap(gpt.footer.current_lba, gpt.footer.backup_lba);
     gpt.footer.header_crc32 = 0;
     gpt.footer.header_crc32 =
-        crc32(0, (std::uint8_t*) &gpt.footer, sizeof(GptHeader));
+        crc32(0, (std::uint8_t*)&gpt.footer, sizeof(GptHeader));
     return gpt;
   }
 };
 
 bool WriteBeginning(SharedFD out, const GptBeginning& beginning) {
-  std::string begin_str((const char*) &beginning, sizeof(GptBeginning));
+  std::string begin_str((const char*)&beginning, sizeof(GptBeginning));
   if (WriteAll(out, begin_str) != begin_str.size()) {
     LOG(ERROR) << "Could not write GPT beginning: " << out->StrError();
     return false;
@@ -304,7 +311,7 @@ bool WriteBeginning(SharedFD out, const GptBeginning& beginning) {
 }
 
 bool WriteEnd(SharedFD out, const GptEnd& end, std::int64_t padding) {
-  std::string end_str((const char*) &end, sizeof(GptEnd));
+  std::string end_str((const char*)&end, sizeof(GptEnd));
   end_str.resize(end_str.size() + padding, '\0');
   if (WriteAll(out, end_str) != end_str.size()) {
     LOG(ERROR) << "Could not write GPT end: " << out->StrError();
@@ -339,13 +346,19 @@ void DeAndroidSparse(const std::vector<ImagePartition>& partitions) {
     }
     LOG(INFO) << "Desparsing " << partition.image_file_path;
     std::string out_file_name = partition.image_file_path + ".desparse";
-    auto write_fd = open(out_file_name.c_str(), O_RDWR | O_CREAT | O_TRUNC,
-                         S_IRUSR | S_IWUSR | S_IRGRP);
+    auto write_fd = open(
+        out_file_name.c_str(),
+        O_RDWR | O_CREAT | O_TRUNC,
+        S_IRUSR | S_IWUSR | S_IRGRP);
     if (write_fd < 0) {
       PLOG(FATAL) << "Could not open " << out_file_name;
     }
-    int write_status = sparse_file_write(sparse, write_fd, /* gz */ false,
-                                         /* sparse */ false, /* crc */ false);
+    int write_status = sparse_file_write(
+        sparse,
+        write_fd,
+        /* gz */ false,
+        /* sparse */ false,
+        /* crc */ false);
     if (write_status < 0) {
       LOG(FATAL) << "Failed to desparse \"" << partition.image_file_path
                  << "\": " << write_status;
@@ -361,10 +374,11 @@ void DeAndroidSparse(const std::vector<ImagePartition>& partitions) {
   }
 }
 
-} // namespace
+}  // namespace
 
-void AggregateImage(const std::vector<ImagePartition>& partitions,
-                    const std::string& output_path) {
+void AggregateImage(
+    const std::vector<ImagePartition>& partitions,
+    const std::string& output_path) {
   DeAndroidSparse(partitions);
   CompositeDiskBuilder builder;
   for (auto& disk : partitions) {
@@ -401,10 +415,11 @@ void AggregateImage(const std::vector<ImagePartition>& partitions,
   }
 };
 
-void CreateCompositeDisk(std::vector<ImagePartition> partitions,
-                         const std::string& header_file,
-                         const std::string& footer_file,
-                         const std::string& output_composite_path) {
+void CreateCompositeDisk(
+    std::vector<ImagePartition> partitions,
+    const std::string& header_file,
+    const std::string& footer_file,
+    const std::string& output_composite_path) {
   CompositeDiskBuilder builder;
   for (auto& disk : partitions) {
     builder.AppendDisk(disk);
@@ -422,25 +437,28 @@ void CreateCompositeDisk(std::vector<ImagePartition> partitions,
     LOG(FATAL) << "Could not write GPT end to \"" << footer_file
                << "\": " << footer->StrError();
   }
-  auto composite_proto = builder.MakeCompositeDiskSpec(header_file, footer_file);
-  std::ofstream composite(output_composite_path.c_str(),
-                          std::ios::binary | std::ios::trunc);
+  auto composite_proto =
+      builder.MakeCompositeDiskSpec(header_file, footer_file);
+  std::ofstream composite(
+      output_composite_path.c_str(), std::ios::binary | std::ios::trunc);
   composite << "composite_disk\x1d";
   composite_proto.SerializeToOstream(&composite);
   composite.flush();
 }
 
-void CreateQcowOverlay(const std::string& crosvm_path,
-                       const std::string& backing_file,
-                       const std::string& output_overlay_path) {
+void CreateQcowOverlay(
+    const std::string& crosvm_path,
+    const std::string& backing_file,
+    const std::string& output_overlay_path) {
   Command crosvm_qcow2_cmd(crosvm_path);
   crosvm_qcow2_cmd.AddParameter("create_qcow2");
   crosvm_qcow2_cmd.AddParameter("--backing_file=", backing_file);
   crosvm_qcow2_cmd.AddParameter(output_overlay_path);
   int success = crosvm_qcow2_cmd.Start().Wait();
   if (success != 0) {
-    LOG(FATAL) << "Unable to run crosvm create_qcow2. Exited with status " << success;
+    LOG(FATAL) << "Unable to run crosvm create_qcow2. Exited with status "
+               << success;
   }
 }
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

@@ -21,4 +21,4 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
 std::string GetConfigFilePath(const CuttlefishConfig& config);
 std::string GetCuttlefishEnvPath();
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

@@ -16,13 +16,12 @@
 
 #include "host/commands/assemble_cvd/boot_image_unpacker.h"
 
+#include <android-base/logging.h>
+#include <bootimg.h>
 #include <string.h>
 #include <unistd.h>
 
 #include <sstream>
-
-#include <bootimg.h>
-#include <android-base/logging.h>
 
 #include "common/libs/utils/subprocess.h"
 
@@ -32,8 +31,8 @@ namespace {
 
 // Extracts size bytes from file, starting at offset bytes from the beginning to
 // path.
-bool ExtractFile(SharedFD source, off_t offset, size_t size,
-                 const std::string& path) {
+bool ExtractFile(
+    SharedFD source, off_t offset, size_t size, const std::string& path) {
   auto dest = SharedFD::Open(path.c_str(), O_CREAT | O_RDWR, 0755);
   if (!dest->IsOpen()) {
     LOG(ERROR) << "Unable to open " << path;
@@ -64,8 +63,8 @@ std::unique_ptr<BootImageUnpacker> BootImageUnpacker::FromImages(
     return nullptr;
   }
 
-  auto vendor_boot_img = SharedFD::Open(vendor_boot_image_path.c_str(),
-                                        O_RDONLY);
+  auto vendor_boot_img =
+      SharedFD::Open(vendor_boot_image_path.c_str(), O_RDONLY);
   if (!vendor_boot_img->IsOpen()) {
     LOG(ERROR) << "Unable to open vendor boot image (" << vendor_boot_image_path
                << "): " << vendor_boot_img->StrError();
@@ -89,17 +88,23 @@ std::unique_ptr<BootImageUnpacker> BootImageUnpacker::FromImages(
   // See system/tools/mkbootimg/include/bootimg/bootimg.h for the origin of
   // these offset calculations
   uint32_t kernel_offset = page_size;
-  uint32_t ramdisk_offset =
-      kernel_offset +
+  uint32_t ramdisk_offset = kernel_offset +
       ((header.kernel_size + page_size - 1) / page_size) * page_size;
   uint32_t vendor_ramdisk_offset =
-      ((vboot_header.header_size + vboot_header.page_size - 1) / vboot_header.page_size) *
+      ((vboot_header.header_size + vboot_header.page_size - 1) /
+       vboot_header.page_size) *
       vboot_header.page_size;
 
   std::unique_ptr<BootImageUnpacker> ret(new BootImageUnpacker(
-      boot_img, cmdline.str(), header.kernel_size, kernel_offset,
-      header.ramdisk_size, ramdisk_offset, vendor_boot_img,
-      vboot_header.vendor_ramdisk_size, vendor_ramdisk_offset));
+      boot_img,
+      cmdline.str(),
+      header.kernel_size,
+      kernel_offset,
+      header.ramdisk_size,
+      ramdisk_offset,
+      vendor_boot_img,
+      vboot_header.vendor_ramdisk_size,
+      vendor_ramdisk_offset));
 
   return ret;
 }
@@ -110,23 +115,28 @@ std::string BootImageUnpacker::kernel_cmdline() const {
 
 bool BootImageUnpacker::ExtractKernelImage(const std::string& path) const {
   if (kernel_image_size_ == 0) return false;
-  return ExtractFile(boot_image_, kernel_image_offset_, kernel_image_size_,
-                     path);
+  return ExtractFile(
+      boot_image_, kernel_image_offset_, kernel_image_size_, path);
 }
 bool BootImageUnpacker::ExtractRamdiskImage(const std::string& path) const {
   if (ramdisk_image_size_ == 0) return false;
-  return ExtractFile(boot_image_, ramdisk_image_offset_, ramdisk_image_size_,
-                     path);
+  return ExtractFile(
+      boot_image_, ramdisk_image_offset_, ramdisk_image_size_, path);
 }
-bool BootImageUnpacker::ExtractVendorRamdiskImage(const std::string& path) const {
+bool BootImageUnpacker::ExtractVendorRamdiskImage(
+    const std::string& path) const {
   if (vendor_ramdisk_image_size_ == 0) return false;
-  return ExtractFile(vendor_boot_image_, vendor_ramdisk_image_offset_,
-                     vendor_ramdisk_image_size_, path);
+  return ExtractFile(
+      vendor_boot_image_,
+      vendor_ramdisk_image_offset_,
+      vendor_ramdisk_image_size_,
+      path);
 }
 
-bool BootImageUnpacker::Unpack(const std::string& ramdisk_image_path,
-                               const std::string& vendor_ramdisk_image_path,
-                               const std::string& kernel_image_path) {
+bool BootImageUnpacker::Unpack(
+    const std::string& ramdisk_image_path,
+    const std::string& vendor_ramdisk_image_path,
+    const std::string& kernel_image_path) {
   if (HasRamdiskImage()) {
     if (!ExtractRamdiskImage(ramdisk_image_path)) {
       LOG(ERROR) << "Error extracting ramdisk from boot image";
