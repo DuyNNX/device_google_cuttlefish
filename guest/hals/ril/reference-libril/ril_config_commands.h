@@ -14,10 +14,13 @@
 ** See the License for the specific language governing permissions and
 ** limitations under the License.
 */
-    {0, NULL},                   // none
+{0, NULL},  // none
     {RIL_REQUEST_CONFIG_GET_SLOT_STATUS, radio_1_6::getSimSlotsStatusResponse},
-    {RIL_REQUEST_CONFIG_SET_SLOT_MAPPING, radio_1_6::setSimSlotsMappingResponse},
-    {RIL_REQUEST_CONFIG_GET_PHONE_CAPABILITY, radio_1_6::getPhoneCapabilityResponse},
-    {RIL_REQUEST_CONFIG_SET_PREFER_DATA_MODEM, radio_1_6::setPreferredDataModemResponse},
+    {RIL_REQUEST_CONFIG_SET_SLOT_MAPPING,
+     radio_1_6::setSimSlotsMappingResponse},
+    {RIL_REQUEST_CONFIG_GET_PHONE_CAPABILITY,
+     radio_1_6::getPhoneCapabilityResponse},
+    {RIL_REQUEST_CONFIG_SET_PREFER_DATA_MODEM,
+     radio_1_6::setPreferredDataModemResponse},
     {RIL_REQUEST_CONFIG_SET_MODEM_CONFIG, radio_1_6::setModemsConfigResponse},
     {RIL_REQUEST_CONFIG_GET_MODEM_CONFIG, radio_1_6::getModemsConfigResponse},

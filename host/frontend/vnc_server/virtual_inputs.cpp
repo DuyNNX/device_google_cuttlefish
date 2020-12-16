@@ -15,18 +15,19 @@
  */
 
 #include "host/frontend/vnc_server/virtual_inputs.h"
-#include <gflags/gflags.h>
+
 #include <android-base/logging.h>
+#include <common/libs/fs/shared_select.h>
+#include <gflags/gflags.h>
+#include <host/libs/config/cuttlefish_config.h>
 #include <linux/input.h>
 #include <linux/uinput.h>
 
 #include <cstdint>
 #include <mutex>
 #include <thread>
-#include "keysyms.h"
 
-#include <common/libs/fs/shared_select.h>
-#include <host/libs/config/cuttlefish_config.h>
+#include "keysyms.h"
 
 using cuttlefish::vnc::VirtualInputs;
 
@@ -279,8 +280,9 @@ class SocketVirtualInputs : public VirtualInputs {
   }
 
  private:
-  template<size_t num_events>
-  void SendEvents(cuttlefish::SharedFD socket, struct input_event (&event_buffer)[num_events]) {
+  template <size_t num_events>
+  void SendEvents(cuttlefish::SharedFD socket,
+                  struct input_event (&event_buffer)[num_events]) {
     std::lock_guard<std::mutex> lock(socket_mutex_);
     if (!socket->IsOpen()) {
       // This is unlikely as it would only happen between the start of the vnc
@@ -293,10 +295,10 @@ class SocketVirtualInputs : public VirtualInputs {
     if (FLAGS_write_virtio_input) {
       struct virtio_input_event virtio_events[num_events];
       for (size_t i = 0; i < num_events; i++) {
-        virtio_events[i] = (struct virtio_input_event) {
-          .type = event_buffer[i].type,
-          .code = event_buffer[i].code,
-          .value = event_buffer[i].value,
+        virtio_events[i] = (struct virtio_input_event){
+            .type = event_buffer[i].type,
+            .code = event_buffer[i].code,
+            .value = event_buffer[i].value,
         };
       }
       auto ret = socket->Write(virtio_events, sizeof(virtio_events));
@@ -347,6 +349,4 @@ class SocketVirtualInputs : public VirtualInputs {
 
 VirtualInputs::VirtualInputs() { AddKeyMappings(&keymapping_); }
 
-VirtualInputs* VirtualInputs::Get() {
-  return new SocketVirtualInputs();
-}
+VirtualInputs* VirtualInputs::Get() { return new SocketVirtualInputs(); }

@@ -35,12 +35,12 @@ using vm_manager::QemuManager;
 
 namespace {
 
-template<typename T>
+template <typename T>
 void AppendVector(std::vector<T>* destination, const std::vector<T>& source) {
   destination->insert(destination->end(), source.begin(), source.end());
 }
 
-template<typename S, typename T>
+template <typename S, typename T>
 std::string concat(const S& s, const T& t) {
   std::ostringstream os;
   os << s << t;
@@ -49,27 +49,28 @@ std::string concat(const S& s, const T& t) {
 
 std::string mac_to_str(const std::array<unsigned char, 6>& mac) {
   std::ostringstream stream;
-  stream << std::hex << (int) mac[0];
+  stream << std::hex << (int)mac[0];
   for (int i = 1; i < 6; i++) {
-    stream << ":" << std::hex << (int) mac[i];
+    stream << ":" << std::hex << (int)mac[i];
   }
   return stream.str();
 }
 
 // TODO(schuffelen): Move more of this into host/libs/vm_manager, as a
 // substitute for the vm_manager comparisons.
-std::vector<std::string> VmManagerKernelCmdline(const CuttlefishConfig& config) {
+std::vector<std::string> VmManagerKernelCmdline(
+    const CuttlefishConfig& config) {
   std::vector<std::string> vm_manager_cmdline;
   if (config.vm_manager() == QemuManager::name() || config.use_bootloader()) {
-    // crosvm sets up the console= earlycon= panic= flags for us if booting straight to
-    // the kernel, but QEMU and the bootloader via crosvm does not.
+    // crosvm sets up the console= earlycon= panic= flags for us if booting
+    // straight to the kernel, but QEMU and the bootloader via crosvm does not.
     AppendVector(&vm_manager_cmdline, {"console=hvc0", "panic=-1"});
     if (HostArch() == "aarch64") {
       if (config.vm_manager() == QemuManager::name()) {
         // To update the pl011 address:
-        // $ qemu-system-aarch64 -machine virt -cpu cortex-a57 -machine dumpdtb=virt.dtb
-        // $ dtc -O dts -o virt.dts -I dtb virt.dtb
-        // In the virt.dts file, look for a uart node
+        // $ qemu-system-aarch64 -machine virt -cpu cortex-a57 -machine
+        // dumpdtb=virt.dtb $ dtc -O dts -o virt.dts -I dtb virt.dtb In the
+        // virt.dts file, look for a uart node
         vm_manager_cmdline.push_back(" earlycon=pl011,mmio32,0x9000000");
       } else {
         // Crosvm ARM only supports earlycon uart over mmio.
@@ -96,7 +97,8 @@ std::vector<std::string> VmManagerKernelCmdline(const CuttlefishConfig& config) 
         vm_manager_cmdline.push_back("ramoops.record_size=0x80000");
         vm_manager_cmdline.push_back("ramoops.dump_oops=1");
       } else {
-        // crosvm requires these additional parameters on x86_64 in bootloader mode
+        // crosvm requires these additional parameters on x86_64 in bootloader
+        // mode
         AppendVector(&vm_manager_cmdline, {"pci=noacpi", "reboot=k"});
       }
     }
@@ -106,13 +108,14 @@ std::vector<std::string> VmManagerKernelCmdline(const CuttlefishConfig& config) 
     std::string console_dev;
     auto can_use_virtio_console = !config.kgdb() && !config.use_bootloader();
     if (can_use_virtio_console) {
-      // If kgdb and the bootloader are disabled, the Android serial console spawns on a
-      // virtio-console port. If the bootloader is enabled, virtio console can't be used
-      // since uboot doesn't support it.
+      // If kgdb and the bootloader are disabled, the Android serial console
+      // spawns on a virtio-console port. If the bootloader is enabled, virtio
+      // console can't be used since uboot doesn't support it.
       console_dev = "hvc1";
     } else {
       // crosvm ARM does not support ttyAMA. ttyAMA is a part of ARM arch.
-      if (HostArch() == "aarch64" && config.vm_manager() != CrosvmManager::name()) {
+      if (HostArch() == "aarch64" &&
+          config.vm_manager() != CrosvmManager::name()) {
         console_dev = "ttyAMA0";
       } else {
         console_dev = "ttyS0";
@@ -121,9 +124,8 @@ std::vector<std::string> VmManagerKernelCmdline(const CuttlefishConfig& config) 
 
     vm_manager_cmdline.push_back("androidboot.console=" + console_dev);
     if (config.kgdb()) {
-      AppendVector(
-          &vm_manager_cmdline,
-          {"kgdboc_earlycon", "kgdbcon", "kgdboc=" + console_dev});
+      AppendVector(&vm_manager_cmdline,
+                   {"kgdboc_earlycon", "kgdbcon", "kgdboc=" + console_dev});
     }
   } else {
     // Specify an invalid path under /dev, so the init process will disable the
@@ -138,7 +140,7 @@ std::vector<std::string> VmManagerKernelCmdline(const CuttlefishConfig& config) 
   return vm_manager_cmdline;
 }
 
-} // namespace
+}  // namespace
 
 std::vector<std::string> KernelCommandLineFromConfig(
     const CuttlefishConfig& config,
@@ -152,15 +154,17 @@ std::vector<std::string> KernelCommandLineFromConfig(
   AppendVector(&kernel_cmdline, vmm->ConfigureBootDevices());
 
   if (config.enable_gnss_grpc_proxy()) {
-    kernel_cmdline.push_back("gnss_cmdline.serdev=serial8250/serial0/serial0-0");
+    kernel_cmdline.push_back(
+        "gnss_cmdline.serdev=serial8250/serial0/serial0-0");
     kernel_cmdline.push_back("gnss_cmdline.type=0");
     kernel_cmdline.push_back("serdev_ttyport.pdev_tty_port=ttyS1");
   }
 
-  kernel_cmdline.push_back(concat("androidboot.serialno=", instance.serial_number()));
+  kernel_cmdline.push_back(
+      concat("androidboot.serialno=", instance.serial_number()));
   kernel_cmdline.push_back(concat("androidboot.lcd_density=", config.dpi()));
-  kernel_cmdline.push_back(concat(
-      "androidboot.setupwizard_mode=", config.setupwizard_mode()));
+  kernel_cmdline.push_back(
+      concat("androidboot.setupwizard_mode=", config.setupwizard_mode()));
   if (!config.use_bootloader()) {
     std::string slot_suffix;
     if (config.boot_slot().empty()) {
@@ -183,35 +187,49 @@ std::vector<std::string> KernelCommandLineFromConfig(
   }
 
   if (instance.tombstone_receiver_port()) {
-    kernel_cmdline.push_back(concat("androidboot.vsock_tombstone_port=", instance.tombstone_receiver_port()));
+    kernel_cmdline.push_back(concat("androidboot.vsock_tombstone_port=",
+                                    instance.tombstone_receiver_port()));
   }
 
   if (instance.config_server_port()) {
-    kernel_cmdline.push_back(concat("androidboot.cuttlefish_config_server_port=", instance.config_server_port()));
+    kernel_cmdline.push_back(
+        concat("androidboot.cuttlefish_config_server_port=",
+               instance.config_server_port()));
   }
 
   if (instance.keyboard_server_port()) {
-    kernel_cmdline.push_back(concat("androidboot.vsock_keyboard_port=", instance.keyboard_server_port()));
+    kernel_cmdline.push_back(concat("androidboot.vsock_keyboard_port=",
+                                    instance.keyboard_server_port()));
   }
 
   if (instance.touch_server_port()) {
-    kernel_cmdline.push_back(concat("androidboot.vsock_touch_port=", instance.touch_server_port()));
+    kernel_cmdline.push_back(
+        concat("androidboot.vsock_touch_port=", instance.touch_server_port()));
   }
 
-  if (config.enable_vehicle_hal_grpc_server() && instance.vehicle_hal_server_port() &&
+  if (config.enable_vehicle_hal_grpc_server() &&
+      instance.vehicle_hal_server_port() &&
       FileExists(config.vehicle_hal_grpc_server_binary())) {
     constexpr int vehicle_hal_server_cid = 2;
-    kernel_cmdline.push_back(concat("androidboot.vendor.vehiclehal.server.cid=", vehicle_hal_server_cid));
-    kernel_cmdline.push_back(concat("androidboot.vendor.vehiclehal.server.port=", instance.vehicle_hal_server_port()));
+    kernel_cmdline.push_back(concat("androidboot.vendor.vehiclehal.server.cid=",
+                                    vehicle_hal_server_cid));
+    kernel_cmdline.push_back(
+        concat("androidboot.vendor.vehiclehal.server.port=",
+               instance.vehicle_hal_server_port()));
   }
 
   if (instance.audiocontrol_server_port()) {
-    kernel_cmdline.push_back(concat("androidboot.vendor.audiocontrol.server.cid=", instance.vsock_guest_cid()));
-    kernel_cmdline.push_back(concat("androidboot.vendor.audiocontrol.server.port=", instance.audiocontrol_server_port()));
+    kernel_cmdline.push_back(
+        concat("androidboot.vendor.audiocontrol.server.cid=",
+               instance.vsock_guest_cid()));
+    kernel_cmdline.push_back(
+        concat("androidboot.vendor.audiocontrol.server.port=",
+               instance.audiocontrol_server_port()));
   }
 
   if (instance.frames_server_port()) {
-    kernel_cmdline.push_back(concat("androidboot.vsock_frames_port=", instance.frames_server_port()));
+    kernel_cmdline.push_back(concat("androidboot.vsock_frames_port=",
+                                    instance.frames_server_port()));
   }
 
   if (config.enable_modem_simulator() &&
@@ -231,4 +249,4 @@ std::vector<std::string> KernelCommandLineFromConfig(
   return kernel_cmdline;
 }
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

@@ -15,10 +15,10 @@
 
 #pragma once
 
+#include <json/json.h>
+
 #include <string>
 #include <vector>
-
-#include <json/json.h>
 
 namespace cuttlefish {
 class ServerConfig {

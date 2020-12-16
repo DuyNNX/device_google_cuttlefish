@@ -36,7 +36,8 @@ class Artifact {
   std::string revision;
   unsigned long creation_time;
   unsigned int crc32;
-public:
+
+ public:
   Artifact(const Json::Value&);
   Artifact(const std::string& name) : name(name) {}
 
@@ -85,7 +86,8 @@ class BuildApi {
   std::unique_ptr<CredentialSource> credential_source;
 
   std::vector<std::string> Headers();
-public:
+
+ public:
   BuildApi(std::unique_ptr<CredentialSource> credential_source);
   ~BuildApi() = default;
 
@@ -112,9 +114,11 @@ public:
 
   bool ArtifactToFile(const Build& build, const std::string& artifact,
                       const std::string& path) {
-    return std::visit([this, &artifact, &path](auto&& arg) {
-      return ArtifactToFile(arg, artifact, path);
-    }, build);
+    return std::visit(
+        [this, &artifact, &path](auto&& arg) {
+          return ArtifactToFile(arg, artifact, path);
+        },
+        build);
   }
 };
 
@@ -122,4 +126,4 @@ Build ArgumentToBuild(BuildApi* api, const std::string& arg,
                       const std::string& default_build_target,
                       const std::chrono::seconds& retry_period);
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

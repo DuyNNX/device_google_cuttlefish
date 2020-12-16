@@ -16,15 +16,15 @@
 
 #pragma once
 
-#include <memory>
-#include <optional>
-#include <vector>
-
 #include <aidl/android/hardware/graphics/common/PlaneLayout.h>
 #include <android/hardware/graphics/mapper/4.0/IMapper.h>
 #include <hardware/gralloc.h>
 #include <system/graphics.h>
 #include <utils/StrongPointer.h>
+
+#include <memory>
+#include <optional>
+#include <vector>
 
 namespace cuttlefish {
 
@@ -91,7 +91,7 @@ class GrallocBuffer {
   void Unlock();
 
   std::optional<
-    std::vector<aidl::android::hardware::graphics::common::PlaneLayout>>
+      std::vector<aidl::android::hardware::graphics::common::PlaneLayout>>
   GetPlaneLayouts();
 
   void Release();
@@ -138,7 +138,7 @@ class Gralloc {
 
   // See GrallocBuffer::GetPlaneLayouts.
   std::optional<
-    std::vector<aidl::android::hardware::graphics::common::PlaneLayout>>
+      std::vector<aidl::android::hardware::graphics::common::PlaneLayout>>
   GetPlaneLayouts(buffer_handle_t buffer);
 
   // Returns the stride of the buffer if it is a single plane buffer or fails
@@ -147,9 +147,9 @@ class Gralloc {
 
   // See GrallocBuffer::GetMetadata.
   android::hardware::graphics::mapper::V4_0::Error GetMetadata(
-    buffer_handle_t buffer,
-    android::hardware::graphics::mapper::V4_0::IMapper::MetadataType type,
-    android::hardware::hidl_vec<uint8_t>* metadata);
+      buffer_handle_t buffer,
+      android::hardware::graphics::mapper::V4_0::IMapper::MetadataType type,
+      android::hardware::hidl_vec<uint8_t>* metadata);
 
   android::sp<android::hardware::graphics::mapper::V4_0::IMapper> gralloc4_;
 };

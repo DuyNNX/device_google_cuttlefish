@@ -28,7 +28,7 @@
  * class decrypts it again for use in Keymaster and other HAL API calls.
  */
 class TpmKeyBlobMaker : public keymaster::SoftwareKeyBlobMaker {
-public:
+ public:
   TpmKeyBlobMaker(TpmResourceManager& resource_manager);
 
   keymaster_error_t CreateKeyBlob(
@@ -56,8 +56,10 @@ public:
       keymaster::AuthorizationSet* sw_enforced,
       keymaster::KeymasterKeyBlob* key_material) const;
 
-  keymaster_error_t SetSystemVersion(uint32_t os_version, uint32_t os_patchlevel);
-private:
+  keymaster_error_t SetSystemVersion(uint32_t os_version,
+                                     uint32_t os_patchlevel);
+
+ private:
   TpmResourceManager& resource_manager_;
   uint32_t os_version_;
   uint32_t os_patchlevel_;

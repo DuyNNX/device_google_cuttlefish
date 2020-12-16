@@ -15,10 +15,10 @@
 
 #pragma once
 
+#include <json/json.h>
+
 #include <memory>
 #include <string>
-
-#include <json/json.h>
 
 #include "host/frontend/webrtc_operator/device_registry.h"
 #include "host/frontend/webrtc_operator/server_config.h"
@@ -30,6 +30,7 @@ class SignalHandler : public WebSocketHandler {
  public:
   void OnReceive(const uint8_t* msg, size_t len, bool binary) override;
   void OnConnected() override;
+
  protected:
   SignalHandler(struct lws* wsi, DeviceRegistry* registry,
                 const ServerConfig& server_config);

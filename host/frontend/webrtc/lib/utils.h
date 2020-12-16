@@ -16,10 +16,10 @@
 
 #pragma once
 
+#include <json/json.h>
+
 #include <map>
 #include <optional>
-
-#include <json/json.h>
 
 namespace cuttlefish {
 namespace webrtc_streaming {
@@ -32,8 +32,8 @@ class ValidationResult {
   // Helper method to ensure a json object has the required fields convertible
   // to the appropriate types.
   static ValidationResult ValidateJsonObject(
-    const Json::Value &obj, const std::string &type,
-    const std::map<std::string, Json::ValueType> &fields);
+      const Json::Value &obj, const std::string &type,
+      const std::map<std::string, Json::ValueType> &fields);
 
   bool ok() const { return !error_.has_value(); }
   std::string error() const { return error_.value_or(""); }

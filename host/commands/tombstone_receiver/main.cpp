@@ -14,16 +14,16 @@
  * limitations under the License.
  */
 
-#include <gflags/gflags.h>
 #include <android-base/logging.h>
+#include <gflags/gflags.h>
 
 #include <chrono>
 #include <fstream>
 #include <iomanip>
 #include <sstream>
 
-#include "host/libs/config/logging.h"
 #include "common/libs/fs/shared_fd.h"
+#include "host/libs/config/logging.h"
 
 DEFINE_int32(
     server_fd, -1,
@@ -35,14 +35,15 @@ static uint num_tombstones_in_last_second = 0;
 static std::string last_tombstone_name = "";
 
 static std::string next_tombstone_path() {
-  auto in_time_t = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
+  auto in_time_t =
+      std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
   std::stringstream ss;
-  ss << FLAGS_tombstone_dir << "/tombstone_" <<
-    std::put_time(std::gmtime(&in_time_t), "%Y-%m-%d-%H%M%S");
+  ss << FLAGS_tombstone_dir << "/tombstone_"
+     << std::put_time(std::gmtime(&in_time_t), "%Y-%m-%d-%H%M%S");
   auto retval = ss.str();
 
   // Gives tombstones unique names
-  if(retval == last_tombstone_name) {
+  if (retval == last_tombstone_name) {
     num_tombstones_in_last_second++;
     retval += "_" + std::to_string(num_tombstones_in_last_second);
   } else {
@@ -62,8 +63,8 @@ int main(int argc, char** argv) {
   cuttlefish::SharedFD server_fd = cuttlefish::SharedFD::Dup(FLAGS_server_fd);
   close(FLAGS_server_fd);
 
-  CHECK(server_fd->IsOpen()) << "Error inheriting tombstone server: "
-                             << server_fd->StrError();
+  CHECK(server_fd->IsOpen())
+      << "Error inheriting tombstone server: " << server_fd->StrError();
   LOG(DEBUG) << "Host is starting server on port "
              << server_fd->VsockServerPort();
 

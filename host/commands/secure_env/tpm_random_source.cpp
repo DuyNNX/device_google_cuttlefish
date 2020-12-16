@@ -16,11 +16,11 @@
 #include "tpm_random_source.h"
 
 #include <android-base/logging.h>
+
 #include "tss2/tss2_esys.h"
 #include "tss2/tss2_rc.h"
 
-TpmRandomSource::TpmRandomSource(ESYS_CONTEXT* esys) : esys_(esys) {
-}
+TpmRandomSource::TpmRandomSource(ESYS_CONTEXT* esys) : esys_(esys) {}
 
 keymaster_error_t TpmRandomSource::GenerateRandom(
     uint8_t* random, size_t requested_length) const {
@@ -30,9 +30,8 @@ keymaster_error_t TpmRandomSource::GenerateRandom(
   // TODO(b/158790549): Pipeline these calls.
   TPM2B_DIGEST* generated = nullptr;
   while (requested_length > sizeof(generated->buffer)) {
-    auto rc = Esys_GetRandom(esys_, ESYS_TR_NONE, ESYS_TR_NONE,
-                             ESYS_TR_NONE, sizeof(generated->buffer),
-                             &generated);
+    auto rc = Esys_GetRandom(esys_, ESYS_TR_NONE, ESYS_TR_NONE, ESYS_TR_NONE,
+                             sizeof(generated->buffer), &generated);
     if (rc != TSS2_RC_SUCCESS) {
       LOG(ERROR) << "Esys_GetRandom failed with " << rc << " ("
                  << Tss2_RC_Decode(rc) << ")";
@@ -40,15 +39,15 @@ keymaster_error_t TpmRandomSource::GenerateRandom(
       return KM_ERROR_UNKNOWN_ERROR;
     }
     memcpy(random, generated->buffer, sizeof(generated->buffer));
-    random = (uint8_t*) random + sizeof(generated->buffer);
+    random = (uint8_t*)random + sizeof(generated->buffer);
     requested_length -= sizeof(generated->buffer);
     Esys_Free(generated);
   }
-  auto rc = Esys_GetRandom(esys_, ESYS_TR_NONE, ESYS_TR_NONE,
-                           ESYS_TR_NONE, requested_length, &generated);
+  auto rc = Esys_GetRandom(esys_, ESYS_TR_NONE, ESYS_TR_NONE, ESYS_TR_NONE,
+                           requested_length, &generated);
   if (rc != TSS2_RC_SUCCESS) {
     LOG(ERROR) << "Esys_GetRandom failed with " << rc << " ("
-                << Tss2_RC_Decode(rc) << ")";
+               << Tss2_RC_Decode(rc) << ")";
     // TODO(b/158790404): Return a better error code.
     return KM_ERROR_UNKNOWN_ERROR;
   }
@@ -60,20 +59,16 @@ keymaster_error_t TpmRandomSource::GenerateRandom(
 // From TPM2_StirRandom specification.
 static int MAX_STIR_RANDOM_BUFFER_SIZE = 128;
 
-keymaster_error_t TpmRandomSource::AddRngEntropy(
-    const uint8_t* buffer, size_t size) const {
+keymaster_error_t TpmRandomSource::AddRngEntropy(const uint8_t* buffer,
+                                                 size_t size) const {
   TPM2B_SENSITIVE_DATA in_data;
   while (size > MAX_STIR_RANDOM_BUFFER_SIZE) {
     memcpy(in_data.buffer, buffer, MAX_STIR_RANDOM_BUFFER_SIZE);
     in_data.size = MAX_STIR_RANDOM_BUFFER_SIZE;
     buffer += MAX_STIR_RANDOM_BUFFER_SIZE;
     size -= MAX_STIR_RANDOM_BUFFER_SIZE;
-    auto rc = Esys_StirRandom(
-        esys_,
-        ESYS_TR_NONE,
-        ESYS_TR_NONE,
-        ESYS_TR_NONE,
-        &in_data);
+    auto rc = Esys_StirRandom(esys_, ESYS_TR_NONE, ESYS_TR_NONE, ESYS_TR_NONE,
+                              &in_data);
     if (rc != TSS2_RC_SUCCESS) {
       LOG(ERROR) << "Esys_StirRandom failed with " << rc << "("
                  << Tss2_RC_Decode(rc) << ")";
@@ -84,15 +79,11 @@ keymaster_error_t TpmRandomSource::AddRngEntropy(
     return KM_ERROR_OK;
   }
   memcpy(in_data.buffer, buffer, size);
-  auto rc = Esys_StirRandom(
-      esys_,
-      ESYS_TR_NONE,
-      ESYS_TR_NONE,
-      ESYS_TR_NONE,
-      &in_data);
+  auto rc = Esys_StirRandom(esys_, ESYS_TR_NONE, ESYS_TR_NONE, ESYS_TR_NONE,
+                            &in_data);
   if (rc != TSS2_RC_SUCCESS) {
     LOG(ERROR) << "Esys_StirRandom failed with " << rc << "("
-                << Tss2_RC_Decode(rc) << ")";
+               << Tss2_RC_Decode(rc) << ")";
     return KM_ERROR_UNKNOWN_ERROR;
   }
   return KM_ERROR_OK;

@@ -18,12 +18,8 @@
 #include <recovery_ui/ethernet_ui.h>
 
 class CuttlefishRecoveryUI : public EthernetRecoveryUI {
-  public:
-    bool IsUsbConnected() override {
-      return true;
-    }
+ public:
+  bool IsUsbConnected() override { return true; }
 };
 
-Device* make_device() {
-    return new EthernetDevice(new CuttlefishRecoveryUI);
-}
+Device* make_device() { return new EthernetDevice(new CuttlefishRecoveryUI); }

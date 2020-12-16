@@ -55,20 +55,14 @@ const std::map<std::string, RequestType> StrToRequestTyMap = {
     {"invalid", RequestType::Invalid}};
 
 const std::map<std::string, IfaceType> StrToIfaceTyMap = {
-    {"invalid", IfaceType::Invalid},
-    {"mtap", IfaceType::mtap},
-    {"wtap", IfaceType::wtap},
-    {"etap", IfaceType::etap},
-    {"wbr", IfaceType::wbr},
-    {"ebr", IfaceType::ebr}};
+    {"invalid", IfaceType::Invalid}, {"mtap", IfaceType::mtap},
+    {"wtap", IfaceType::wtap},       {"etap", IfaceType::etap},
+    {"wbr", IfaceType::wbr},         {"ebr", IfaceType::ebr}};
 
 const std::map<IfaceType, std::string> IfaceTyToStrMap = {
-    {IfaceType::Invalid, "invalid"},
-    {IfaceType::mtap, "mtap"},
-    {IfaceType::wtap, "wtap"},
-    {IfaceType::etap, "etap"},
-    {IfaceType::wbr, "wbr"},
-    {IfaceType::ebr, "ebr"}};
+    {IfaceType::Invalid, "invalid"}, {IfaceType::mtap, "mtap"},
+    {IfaceType::wtap, "wtap"},       {IfaceType::etap, "etap"},
+    {IfaceType::wbr, "wbr"},         {IfaceType::ebr, "ebr"}};
 
 const std::map<RequestStatus, std::string> ReqStatusToStrMap = {
     {RequestStatus::Invalid, "invalid"},

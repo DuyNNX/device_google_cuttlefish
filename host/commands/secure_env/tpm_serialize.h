@@ -15,14 +15,14 @@
 
 #pragma once
 
+#include <android-base/logging.h>
+
 #include <cstddef>
 
 #include "keymaster/serializable.h"
 #include "tss2/tss2_mu.h"
 #include "tss2/tss2_rc.h"
 #include "tss2/tss2_tpm2_types.h"
-
-#include <android-base/logging.h>
 
 /**
  * An implementation of a keymaster::Serializable type that refers to a TPM type
@@ -36,15 +36,16 @@
  * file for the TPM types necessary to serialize as part of larger Keymaster
  * serializable types.
  */
-template<typename Type>
+template <typename Type>
 class TpmSerializable : public keymaster::Serializable {
-public:
+ public:
   TpmSerializable(Type*);
 
   size_t SerializedSize() const override;
   uint8_t* Serialize(uint8_t* buf, const uint8_t* end) const override;
   bool Deserialize(const uint8_t** buf_ptr, const uint8_t* end) override;
-private:
+
+ private:
   Type* instance_;
 };
 

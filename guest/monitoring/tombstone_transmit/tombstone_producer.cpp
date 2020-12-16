@@ -15,6 +15,4 @@
  */
 #include <stdlib.h>
 
-int __attribute__((noreturn)) main() {
-  abort();
-}
+int __attribute__((noreturn)) main() { abort(); }

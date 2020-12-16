@@ -71,4 +71,4 @@ void CreateQcowOverlay(const std::string& crosvm_path,
                        const std::string& backing_file,
                        const std::string& output_overlay_path);
 
-}
+}  // namespace cuttlefish

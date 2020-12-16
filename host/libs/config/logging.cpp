@@ -40,4 +40,4 @@ void DefaultSubprocessLogging(char* argv[]) {
   }
 }
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

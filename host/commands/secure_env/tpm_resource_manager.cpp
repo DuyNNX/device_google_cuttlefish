@@ -19,8 +19,7 @@
 #include <tss2/tss2_rc.h>
 
 TpmResourceManager::ObjectSlot::ObjectSlot(TpmResourceManager* resource_manager)
-    : ObjectSlot(resource_manager, ESYS_TR_NONE) {
-}
+    : ObjectSlot(resource_manager, ESYS_TR_NONE) {}
 
 TpmResourceManager::ObjectSlot::ObjectSlot(TpmResourceManager* resource_manager,
                                            ESYS_TR resource)
@@ -33,8 +32,8 @@ TpmResourceManager::ObjectSlot::~ObjectSlot() {
     LOG(VERBOSE) << "Freeing resource";
     auto rc = Esys_FlushContext(resource_manager_->esys_, resource_);
     if (rc != TPM2_RC_SUCCESS) {
-      LOG(ERROR) << "Esys_FlushContext failed: " << Tss2_RC_Decode(rc)
-                << "(" << rc << ")";
+      LOG(ERROR) << "Esys_FlushContext failed: " << Tss2_RC_Decode(rc) << "("
+                 << rc << ")";
     }
   } else {
     LOG(VERBOSE) << "Resource is NONE";
@@ -42,9 +41,7 @@ TpmResourceManager::ObjectSlot::~ObjectSlot() {
   resource_manager_->used_slots_--;
 }
 
-ESYS_TR TpmResourceManager::ObjectSlot::get() {
-  return resource_;
-}
+ESYS_TR TpmResourceManager::ObjectSlot::get() { return resource_; }
 
 void TpmResourceManager::ObjectSlot::set(ESYS_TR resource) {
   resource_ = resource;
@@ -63,15 +60,13 @@ TpmResourceManager::~TpmResourceManager() {
   }
 }
 
-ESYS_CONTEXT* TpmResourceManager::Esys() {
-  return esys_;
-}
+ESYS_CONTEXT* TpmResourceManager::Esys() { return esys_; }
 
 TpmObjectSlot TpmResourceManager::ReserveSlot() {
   auto slot_num = used_slots_.fetch_add(1);
   if (slot_num >= maximum_object_slots_) {
-      used_slots_--;
-      return nullptr;
+    used_slots_--;
+    return nullptr;
   }
   return TpmObjectSlot{new ObjectSlot(this)};
 }

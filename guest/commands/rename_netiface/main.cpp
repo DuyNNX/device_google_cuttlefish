@@ -14,12 +14,13 @@
  * limitations under the License.
  */
 
+#include <net/if.h>
+
+#include <cstdio>
+
 #include "common/libs/net/netlink_client.h"
 #include "common/libs/net/network_interface.h"
 #include "common/libs/net/network_interface_manager.h"
-
-#include <net/if.h>
-#include <cstdio>
 
 // This command can only rename network interfaces that are *DOWN*
 

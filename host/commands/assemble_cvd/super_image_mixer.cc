@@ -15,6 +15,8 @@
 
 #include "super_image_mixer.h"
 
+#include <android-base/logging.h>
+#include <android-base/strings.h>
 #include <errno.h>
 #include <sys/stat.h>
 
@@ -22,9 +24,6 @@
 #include <cstdio>
 #include <functional>
 #include <memory>
-
-#include <android-base/strings.h>
-#include <android-base/logging.h>
 
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/utils/archive.h"
@@ -55,21 +54,15 @@ std::string TargetFilesZip(const FetcherConfig& fetcher_config,
 
 const std::string kMiscInfoPath = "META/misc_info.txt";
 const std::set<std::string> kDefaultTargetImages = {
-  "IMAGES/boot.img",
-  "IMAGES/cache.img",
-  "IMAGES/odm.img",
-  "IMAGES/odm_dlkm.img",
-  "IMAGES/recovery.img",
-  "IMAGES/userdata.img",
-  "IMAGES/vbmeta.img",
-  "IMAGES/vendor.img",
-  "IMAGES/vendor_dlkm.img",
+    "IMAGES/boot.img",     "IMAGES/cache.img",    "IMAGES/odm.img",
+    "IMAGES/odm_dlkm.img", "IMAGES/recovery.img", "IMAGES/userdata.img",
+    "IMAGES/vbmeta.img",   "IMAGES/vendor.img",   "IMAGES/vendor_dlkm.img",
 };
 const std::set<std::string> kDefaultTargetBuildProp = {
-  "ODM/build.prop",
-  "ODM/etc/build.prop",
-  "VENDOR/build.prop",
-  "VENDOR/etc/build.prop",
+    "ODM/build.prop",
+    "ODM/etc/build.prop",
+    "VENDOR/build.prop",
+    "VENDOR/etc/build.prop",
 };
 
 void FindImports(Archive* archive, const std::string& build_prop_file) {
@@ -109,13 +102,13 @@ bool CombineTargetZipFiles(const std::string& default_target_zip,
     return false;
   }
 
-  if (std::find(default_target_contents.begin(), default_target_contents.end(), kMiscInfoPath)
-      == default_target_contents.end()) {
+  if (std::find(default_target_contents.begin(), default_target_contents.end(),
+                kMiscInfoPath) == default_target_contents.end()) {
     LOG(ERROR) << "Default target files zip does not have " << kMiscInfoPath;
     return false;
   }
-  if (std::find(system_target_contents.begin(), system_target_contents.end(), kMiscInfoPath)
-      == system_target_contents.end()) {
+  if (std::find(system_target_contents.begin(), system_target_contents.end(),
+                kMiscInfoPath) == system_target_contents.end()) {
     LOG(ERROR) << "System target files zip does not have " << kMiscInfoPath;
     return false;
   }
@@ -135,7 +128,8 @@ bool CombineTargetZipFiles(const std::string& default_target_zip,
   auto system_super_partitions = SuperPartitionComponents(system_misc);
   // Ensure specific skipped partitions end up in the misc_info.txt
   for (auto partition : {"odm", "odm_dlkm", "vendor", "vendor_dlkm"}) {
-    if (std::find(system_super_partitions.begin(), system_super_partitions.end(),
+    if (std::find(system_super_partitions.begin(),
+                  system_super_partitions.end(),
                   partition) == system_super_partitions.end()) {
       system_super_partitions.push_back(partition);
     }
@@ -146,8 +140,7 @@ bool CombineTargetZipFiles(const std::string& default_target_zip,
   }
 
   auto misc_output_path = output_path + "/" + kMiscInfoPath;
-  SharedFD misc_output_file =
-      SharedFD::Creat(misc_output_path.c_str(), 0644);
+  SharedFD misc_output_file = SharedFD::Creat(misc_output_path.c_str(), 0644);
   if (!misc_output_file->IsOpen()) {
     LOG(ERROR) << "Failed to open output misc file: "
                << misc_output_file->StrError();
@@ -169,7 +162,8 @@ bool CombineTargetZipFiles(const std::string& default_target_zip,
     }
     LOG(INFO) << "Writing " << name;
     if (!default_target_archive.ExtractFiles({name}, output_path)) {
-      LOG(ERROR) << "Failed to extract " << name << " from the default target zip";
+      LOG(ERROR) << "Failed to extract " << name
+                 << " from the default target zip";
       return false;
     }
   }
@@ -182,7 +176,8 @@ bool CombineTargetZipFiles(const std::string& default_target_zip,
     FindImports(&default_target_archive, name);
     LOG(INFO) << "Writing " << name;
     if (!default_target_archive.ExtractFiles({name}, output_path)) {
-      LOG(ERROR) << "Failed to extract " << name << " from the default target zip";
+      LOG(ERROR) << "Failed to extract " << name
+                 << " from the default target zip";
       return false;
     }
   }
@@ -197,7 +192,8 @@ bool CombineTargetZipFiles(const std::string& default_target_zip,
     }
     LOG(INFO) << "Writing " << name;
     if (!system_target_archive.ExtractFiles({name}, output_path)) {
-      LOG(ERROR) << "Failed to extract " << name << " from the system target zip";
+      LOG(ERROR) << "Failed to extract " << name
+                 << " from the system target zip";
       return false;
     }
   }
@@ -210,7 +206,8 @@ bool CombineTargetZipFiles(const std::string& default_target_zip,
     FindImports(&system_target_archive, name);
     LOG(INFO) << "Writing " << name;
     if (!system_target_archive.ExtractFiles({name}, output_path)) {
-      LOG(ERROR) << "Failed to extract " << name << " from the default target zip";
+      LOG(ERROR) << "Failed to extract " << name
+                 << " from the default target zip";
       return false;
     }
   }
@@ -235,14 +232,14 @@ bool BuildSuperImage(const std::string& combined_target_zip,
     return false;
   }
   return execute({
-    build_super_image_binary,
-    "--path=" + otatools_path,
-    combined_target_zip,
-    output_path,
-  }) == 0;
+             build_super_image_binary,
+             "--path=" + otatools_path,
+             combined_target_zip,
+             output_path,
+         }) == 0;
 }
 
-} // namespace
+}  // namespace
 
 bool SuperImageNeedsRebuilding(const FetcherConfig& fetcher_config,
                                const CuttlefishConfig&) {
@@ -275,7 +272,8 @@ bool RebuildSuperImage(const FetcherConfig& fetcher_config,
   }
   auto instance = config.ForDefaultInstance();
   // TODO(schuffelen): Use cuttlefish_assembly
-  std::string combined_target_path = instance.PerInstanceInternalPath("target_combined");
+  std::string combined_target_path =
+      instance.PerInstanceInternalPath("target_combined");
   // TODO(schuffelen): Use otatools/bin/merge_target_files
   if (!CombineTargetZipFiles(default_target_zip, system_target_zip,
                              combined_target_path)) {
@@ -289,4 +287,4 @@ bool RebuildSuperImage(const FetcherConfig& fetcher_config,
   return success;
 }
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

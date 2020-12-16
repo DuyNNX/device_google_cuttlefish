@@ -22,8 +22,8 @@
 
 std::vector<std::string> SplitString(const std::string &s, char c);
 
-std::vector<std::string> SplitString(
-        const std::string &s, const std::string &separator);
+std::vector<std::string> SplitString(const std::string &s,
+                                     const std::string &separator);
 
 bool StartsWith(const std::string &s, const std::string &prefix);
 

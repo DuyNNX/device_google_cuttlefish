@@ -15,54 +15,53 @@
 
 #include "tee_logging.h"
 
-#include <stdlib.h>
-#include <inttypes.h>
-
 #include <android-base/stringprintf.h>
 #include <android-base/strings.h>
 #include <android-base/threads.h>
+#include <inttypes.h>
+#include <stdlib.h>
 
 #include "common/libs/fs/shared_buf.h"
 
-using android::base::GetThreadId;
 using android::base::FATAL;
+using android::base::GetThreadId;
 using android::base::LogSeverity;
 using android::base::StringPrintf;
 
 namespace cuttlefish {
 
-static LogSeverity GuessSeverity(
-    const std::string& env_var, LogSeverity default_value) {
-  using android::base::VERBOSE;
+static LogSeverity GuessSeverity(const std::string& env_var,
+                                 LogSeverity default_value) {
   using android::base::DEBUG;
-  using android::base::INFO;
-  using android::base::WARNING;
   using android::base::ERROR;
-  using android::base::FATAL_WITHOUT_ABORT;
   using android::base::FATAL;
+  using android::base::FATAL_WITHOUT_ABORT;
+  using android::base::INFO;
+  using android::base::VERBOSE;
+  using android::base::WARNING;
   char* env_cstr = getenv(env_var.c_str());
   std::string env_value(env_cstr == nullptr ? "" : env_cstr);
   using android::base::EqualsIgnoreCase;
-  if (EqualsIgnoreCase(env_value, "VERBOSE")
-      || env_value == std::to_string((int) VERBOSE)) {
+  if (EqualsIgnoreCase(env_value, "VERBOSE") ||
+      env_value == std::to_string((int)VERBOSE)) {
     return VERBOSE;
-  } else if (EqualsIgnoreCase(env_value, "DEBUG")
-      || env_value == std::to_string((int) DEBUG)) {
+  } else if (EqualsIgnoreCase(env_value, "DEBUG") ||
+             env_value == std::to_string((int)DEBUG)) {
     return DEBUG;
-  } else if (EqualsIgnoreCase(env_value, "INFO")
-      || env_value == std::to_string((int) INFO)) {
+  } else if (EqualsIgnoreCase(env_value, "INFO") ||
+             env_value == std::to_string((int)INFO)) {
     return INFO;
-  } else if (EqualsIgnoreCase(env_value, "WARNING")
-      || env_value == std::to_string((int) WARNING)) {
+  } else if (EqualsIgnoreCase(env_value, "WARNING") ||
+             env_value == std::to_string((int)WARNING)) {
     return WARNING;
-  } else if (EqualsIgnoreCase(env_value, "ERROR")
-      || env_value == std::to_string((int) ERROR)) {
+  } else if (EqualsIgnoreCase(env_value, "ERROR") ||
+             env_value == std::to_string((int)ERROR)) {
     return ERROR;
-  } else if (EqualsIgnoreCase(env_value, "FATAL_WITHOUT_ABORT")
-      || env_value == std::to_string((int) FATAL_WITHOUT_ABORT)) {
+  } else if (EqualsIgnoreCase(env_value, "FATAL_WITHOUT_ABORT") ||
+             env_value == std::to_string((int)FATAL_WITHOUT_ABORT)) {
     return FATAL_WITHOUT_ABORT;
-  } else if (EqualsIgnoreCase(env_value, "FATAL")
-      || env_value == std::to_string((int) FATAL)) {
+  } else if (EqualsIgnoreCase(env_value, "FATAL") ||
+             env_value == std::to_string((int)FATAL)) {
     return FATAL;
   } else {
     return default_value;
@@ -78,8 +77,7 @@ LogSeverity LogFileSeverity() {
 }
 
 TeeLogger::TeeLogger(const std::vector<SeverityTarget>& destinations)
-    : destinations_(destinations) {
-}
+    : destinations_(destinations) {}
 
 // Copied from system/libbase/logging_splitters.h
 static std::pair<int, int> CountSizeAndNewLines(const char* message) {
@@ -96,10 +94,12 @@ static std::pair<int, int> CountSizeAndNewLines(const char* message) {
 }
 
 // Copied from system/libbase/logging_splitters.h
-// This splits the message up line by line, by calling log_function with a pointer to the start of
-// each line and the size up to the newline character.  It sends size = -1 for the final line.
+// This splits the message up line by line, by calling log_function with a
+// pointer to the start of each line and the size up to the newline character.
+// It sends size = -1 for the final line.
 template <typename F, typename... Args>
-static void SplitByLines(const char* msg, const F& log_function, Args&&... args) {
+static void SplitByLines(const char* msg, const F& log_function,
+                         Args&&... args) {
   const char* newline = strchr(msg, '\n');
   while (newline != nullptr) {
     log_function(msg, newline - msg, args...);
@@ -111,11 +111,13 @@ static void SplitByLines(const char* msg, const F& log_function, Args&&... args)
 }
 
 // Copied from system/libbase/logging_splitters.h
-// This adds the log header to each line of message and returns it as a string intended to be
-// written to stderr.
-static std::string StderrOutputGenerator(const struct tm& now, int pid, uint64_t tid,
-                                         LogSeverity severity, const char* tag, const char* file,
-                                         unsigned int line, const char* message) {
+// This adds the log header to each line of message and returns it as a string
+// intended to be written to stderr.
+static std::string StderrOutputGenerator(const struct tm& now, int pid,
+                                         uint64_t tid, LogSeverity severity,
+                                         const char* tag, const char* file,
+                                         unsigned int line,
+                                         const char* message) {
   char timestamp[32];
   strftime(timestamp, sizeof(timestamp), "%m-%d %H:%M:%S", &now);
 
@@ -125,11 +127,13 @@ static std::string StderrOutputGenerator(const struct tm& now, int pid, uint64_t
   char severity_char = log_characters[severity];
   std::string line_prefix;
   if (file != nullptr) {
-    line_prefix = StringPrintf("%s %c %s %5d %5" PRIu64 " %s:%u] ", tag ? tag : "nullptr",
-                               severity_char, timestamp, pid, tid, file, line);
+    line_prefix =
+        StringPrintf("%s %c %s %5d %5" PRIu64 " %s:%u] ", tag ? tag : "nullptr",
+                     severity_char, timestamp, pid, tid, file, line);
   } else {
-    line_prefix = StringPrintf("%s %c %s %5d %5" PRIu64 " ", tag ? tag : "nullptr", severity_char,
-                               timestamp, pid, tid);
+    line_prefix =
+        StringPrintf("%s %c %s %5d %5" PRIu64 " ", tag ? tag : "nullptr",
+                     severity_char, timestamp, pid, tid);
   }
 
   auto [size, new_lines] = CountSizeAndNewLines(message);
@@ -167,19 +171,15 @@ static std::string StripColorCodes(const std::string& str) {
   return sstream.str();
 }
 
-void TeeLogger::operator()(
-    android::base::LogId,
-    android::base::LogSeverity severity,
-    const char* tag,
-    const char* file,
-    unsigned int line,
-    const char* message) {
+void TeeLogger::operator()(android::base::LogId,
+                           android::base::LogSeverity severity, const char* tag,
+                           const char* file, unsigned int line,
+                           const char* message) {
   struct tm now;
   time_t t = time(nullptr);
   localtime_r(&t, &now);
-  auto output_string =
-      StderrOutputGenerator(
-          now, getpid(), GetThreadId(), severity, tag, file, line, message);
+  auto output_string = StderrOutputGenerator(
+      now, getpid(), GetThreadId(), severity, tag, file, line, message);
   for (const auto& destination : destinations_) {
     if (severity >= destination.severity) {
       if (destination.target->IsATTY()) {
@@ -195,15 +195,12 @@ static std::vector<SeverityTarget> SeverityTargetsForFiles(
     const std::vector<std::string>& files) {
   std::vector<SeverityTarget> log_severities;
   for (const auto& file : files) {
-    auto log_file_fd =
-        SharedFD::Open(
-          file,
-          O_CREAT | O_WRONLY | O_APPEND,
-          S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP);
+    auto log_file_fd = SharedFD::Open(file, O_CREAT | O_WRONLY | O_APPEND,
+                                      S_IRUSR | S_IWUSR | S_IRGRP | S_IWGRP);
     if (!log_file_fd->IsOpen()) {
       LOG(FATAL) << "Failed to create log file: " << log_file_fd->StrError();
     }
-    log_severities.push_back(SeverityTarget {LogFileSeverity(), log_file_fd});
+    log_severities.push_back(SeverityTarget{LogFileSeverity(), log_file_fd});
   }
   return log_severities;
 }
@@ -215,8 +212,8 @@ TeeLogger LogToFiles(const std::vector<std::string>& files) {
 TeeLogger LogToStderrAndFiles(const std::vector<std::string>& files) {
   std::vector<SeverityTarget> log_severities = SeverityTargetsForFiles(files);
   log_severities.push_back(
-      SeverityTarget {ConsoleSeverity(), SharedFD::Dup(/* stderr */ 2)});
+      SeverityTarget{ConsoleSeverity(), SharedFD::Dup(/* stderr */ 2)});
   return TeeLogger(log_severities);
 }
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

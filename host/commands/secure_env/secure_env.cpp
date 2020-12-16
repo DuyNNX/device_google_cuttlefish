@@ -13,8 +13,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include <thread>
-
 #include <android-base/logging.h>
 #include <gflags/gflags.h>
 #include <keymaster/android_keymaster.h>
@@ -22,14 +20,16 @@
 #include <tss2/tss2_esys.h>
 #include <tss2/tss2_rc.h>
 
+#include <thread>
+
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/security/gatekeeper_channel.h"
 #include "common/libs/security/keymaster_channel.h"
 #include "host/commands/secure_env/device_tpm.h"
 #include "host/commands/secure_env/fragile_tpm_storage.h"
 #include "host/commands/secure_env/gatekeeper_responder.h"
-#include "host/commands/secure_env/insecure_fallback_storage.h"
 #include "host/commands/secure_env/in_process_tpm.h"
+#include "host/commands/secure_env/insecure_fallback_storage.h"
 #include "host/commands/secure_env/keymaster_responder.h"
 #include "host/commands/secure_env/soft_gatekeeper.h"
 #include "host/commands/secure_env/tpm_gatekeeper.h"
@@ -46,16 +46,13 @@ DEFINE_int32(keymaster_fd_out, -1, "A pipe for keymaster communication");
 DEFINE_int32(gatekeeper_fd_in, -1, "A pipe for gatekeeper communication");
 DEFINE_int32(gatekeeper_fd_out, -1, "A pipe for gatekeeper communication");
 
-DEFINE_string(tpm_impl,
-              "in_memory",
+DEFINE_string(tpm_impl, "in_memory",
               "The TPM implementation. \"in_memory\" or \"host_device\"");
 
-DEFINE_string(keymaster_impl,
-              "tpm",
+DEFINE_string(keymaster_impl, "tpm",
               "The keymaster implementation. \"tpm\" or \"software\"");
 
-DEFINE_string(gatekeeper_impl,
-              "software",
+DEFINE_string(gatekeeper_impl, "software",
               "The gatekeeper implementation. \"tpm\" or \"software\"");
 
 int main(int argc, char** argv) {
@@ -76,14 +73,14 @@ int main(int argc, char** argv) {
   }
 
   std::unique_ptr<TpmResourceManager> resource_manager;
-  std::unique_ptr<ESYS_CONTEXT, void(*)(ESYS_CONTEXT*)> esys(
+  std::unique_ptr<ESYS_CONTEXT, void (*)(ESYS_CONTEXT*)> esys(
       nullptr, [](ESYS_CONTEXT* esys) { Esys_Finalize(&esys); });
   if (FLAGS_keymaster_impl == "tpm" || FLAGS_gatekeeper_impl == "tpm") {
     ESYS_CONTEXT* esys_ptr = nullptr;
     auto rc = Esys_Initialize(&esys_ptr, tpm->TctiContext(), nullptr);
     if (rc != TPM2_RC_SUCCESS) {
-      LOG(FATAL) << "Could not initialize esys: " << Tss2_RC_Decode(rc)
-                 << " (" << rc << ")";
+      LOG(FATAL) << "Could not initialize esys: " << Tss2_RC_Decode(rc) << " ("
+                 << rc << ")";
     }
     esys.reset(esys_ptr);
     resource_manager.reset(new TpmResourceManager(esys.get()));
@@ -102,8 +99,8 @@ int main(int argc, char** argv) {
         new FragileTpmStorage(*resource_manager, "gatekeeper_secure"));
     insecure_storage.reset(
         new InsecureFallbackStorage(*resource_manager, "gatekeeper_insecure"));
-    TpmGatekeeper* tpm_gatekeeper =
-        new TpmGatekeeper(*resource_manager, *secure_storage, *insecure_storage);
+    TpmGatekeeper* tpm_gatekeeper = new TpmGatekeeper(
+        *resource_manager, *secure_storage, *insecure_storage);
     gatekeeper.reset(tpm_gatekeeper);
     keymaster_enforcement.reset(
         new TpmKeymasterEnforcement(*resource_manager, *tpm_gatekeeper));
@@ -114,9 +111,8 @@ int main(int argc, char** argv) {
   keymaster::KeymasterContext* keymaster_context;
   if (FLAGS_keymaster_impl == "software") {
     // TODO: See if this is the right KM version.
-    keymaster_context =
-        new keymaster::PureSoftKeymasterContext(keymaster::KmVersion::KEYMASTER_4,
-                                                KM_SECURITY_LEVEL_SOFTWARE);
+    keymaster_context = new keymaster::PureSoftKeymasterContext(
+        keymaster::KmVersion::KEYMASTER_4, KM_SECURITY_LEVEL_SOFTWARE);
   } else if (FLAGS_keymaster_impl == "tpm") {
     keymaster_context =
         new TpmKeymasterContext(*resource_manager, *keymaster_enforcement);
@@ -124,37 +120,36 @@ int main(int argc, char** argv) {
     LOG(FATAL) << "Unknown keymaster implementation " << FLAGS_keymaster_impl;
     return -1;
   }
-  keymaster::AndroidKeymaster keymaster{
-      keymaster_context, kOperationTableSize};
+  keymaster::AndroidKeymaster keymaster{keymaster_context, kOperationTableSize};
 
   CHECK(FLAGS_keymaster_fd_in != -1);
   auto keymaster_in = cuttlefish::SharedFD::Dup(FLAGS_keymaster_fd_in);
-  CHECK(keymaster_in->IsOpen()) << "Could not dup input fd: "
-                                << keymaster_in->StrError();
+  CHECK(keymaster_in->IsOpen())
+      << "Could not dup input fd: " << keymaster_in->StrError();
   close(FLAGS_keymaster_fd_in);
 
   CHECK(FLAGS_keymaster_fd_out != -1);
   auto keymaster_out = cuttlefish::SharedFD::Dup(FLAGS_keymaster_fd_out);
-  CHECK(keymaster_out->IsOpen()) << "Could not dup output fd: "
-                                 << keymaster_out->StrError();
+  CHECK(keymaster_out->IsOpen())
+      << "Could not dup output fd: " << keymaster_out->StrError();
   close(FLAGS_keymaster_fd_out);
 
   CHECK(FLAGS_gatekeeper_fd_in != -1);
   auto gatekeeper_in = cuttlefish::SharedFD::Dup(FLAGS_gatekeeper_fd_in);
-  CHECK(gatekeeper_in->IsOpen()) << "Could not dup input fd: "
-                                << gatekeeper_in->StrError();
+  CHECK(gatekeeper_in->IsOpen())
+      << "Could not dup input fd: " << gatekeeper_in->StrError();
   close(FLAGS_gatekeeper_fd_in);
 
   CHECK(FLAGS_gatekeeper_fd_out != -1);
   auto gatekeeper_out = cuttlefish::SharedFD::Dup(FLAGS_gatekeeper_fd_out);
-  CHECK(gatekeeper_out->IsOpen()) << "Could not dup output fd: "
-                                  << keymaster_out->StrError();
+  CHECK(gatekeeper_out->IsOpen())
+      << "Could not dup output fd: " << keymaster_out->StrError();
   close(FLAGS_gatekeeper_fd_out);
 
   std::thread keymaster_thread([keymaster_in, keymaster_out, &keymaster]() {
     while (true) {
-      cuttlefish::KeymasterChannel keymaster_channel(
-          keymaster_in, keymaster_out);
+      cuttlefish::KeymasterChannel keymaster_channel(keymaster_in,
+                                                     keymaster_out);
 
       KeymasterResponder keymaster_responder(keymaster_channel, keymaster);
 
@@ -165,8 +160,8 @@ int main(int argc, char** argv) {
 
   std::thread gatekeeper_thread([gatekeeper_in, gatekeeper_out, &gatekeeper]() {
     while (true) {
-      cuttlefish::GatekeeperChannel gatekeeper_channel(
-          gatekeeper_in, gatekeeper_out);
+      cuttlefish::GatekeeperChannel gatekeeper_channel(gatekeeper_in,
+                                                       gatekeeper_out);
 
       GatekeeperResponder gatekeeper_responder(gatekeeper_channel, *gatekeeper);
 

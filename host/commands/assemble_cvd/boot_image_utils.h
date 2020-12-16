@@ -34,4 +34,4 @@ void RepackVendorRamdisk(const std::string& kernel_modules_ramdisk_path,
                          const std::string& original_ramdisk_path,
                          const std::string& new_ramdisk_path,
                          const std::string& tmp_artifact_dir);
-}
+}  // namespace cuttlefish

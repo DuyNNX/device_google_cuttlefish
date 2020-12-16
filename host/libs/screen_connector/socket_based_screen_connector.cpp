@@ -28,11 +28,12 @@ SocketBasedScreenConnector::SocketBasedScreenConnector(int frames_fd) {
   }
 
   screen_server_thread_ =
-    std::thread([this, frames_fd]() { ServerLoop(frames_fd); });
+      std::thread([this, frames_fd]() { ServerLoop(frames_fd); });
 }
 
 SocketBasedScreenConnector::DisplayHelper::DisplayHelper(
-    std::uint32_t display_number) : display_number_(display_number) {
+    std::uint32_t display_number)
+    : display_number_(display_number) {
   buffer_size_ = ScreenSizeInBytes(display_number);
   buffers_.resize(kNumBuffersPerDisplay * buffer_size_);
 
@@ -102,7 +103,8 @@ std::uint8_t* SocketBasedScreenConnector::DisplayHelper::GetBuffer(
   return &buffers_[buffer_index * buffer_size_];
 }
 
-bool SocketBasedScreenConnector::OnNextFrame(const FrameCallback& frame_callback) {
+bool SocketBasedScreenConnector::OnNextFrame(
+    const FrameCallback& frame_callback) {
   while (true) {
     std::unique_lock<std::mutex> lock(frame_available_mutex_);
 
@@ -113,7 +115,7 @@ bool SocketBasedScreenConnector::OnNextFrame(const FrameCallback& frame_callback
       }
 
       frame_available_display_index =
-        (frame_available_display_index + 1) % display_helpers_.size();
+          (frame_available_display_index + 1) % display_helpers_.size();
     }
 
     frame_available_cond_var_.wait(lock);
@@ -144,14 +146,17 @@ void SocketBasedScreenConnector::ServerLoop(int frames_fd) {
     ReportClientsConnected(have_clients_);
     while (client_connection_->IsOpen()) {
       uint32_t display_number = 0;
-      if (client_connection_->Read(&display_number, sizeof(display_number)) < 0) {
-        LOG(ERROR) << "Failed to read from hwcomposer: " << client_connection_->StrError();
+      if (client_connection_->Read(&display_number, sizeof(display_number)) <
+          0) {
+        LOG(ERROR) << "Failed to read from hwcomposer: "
+                   << client_connection_->StrError();
         break;
       }
 
       int32_t size = 0;
       if (client_connection_->Read(&size, sizeof(size)) < 0) {
-        LOG(ERROR) << "Failed to read from hwcomposer: " << client_connection_->StrError();
+        LOG(ERROR) << "Failed to read from hwcomposer: "
+                   << client_connection_->StrError();
         break;
       }
 
@@ -161,14 +166,14 @@ void SocketBasedScreenConnector::ServerLoop(int frames_fd) {
       while (size > 0) {
         auto read = client_connection_->Read(buff, size);
         if (read < 0) {
-          LOG(ERROR) << "Failed to read from hwcomposer: " << client_connection_->StrError();
+          LOG(ERROR) << "Failed to read from hwcomposer: "
+                     << client_connection_->StrError();
           client_connection_->Close();
           break;
         }
         size -= read;
         buff += read;
       }
-
 
       display_helper->PresentAcquiredBuffer();
       frame_available_cond_var_.notify_all();
@@ -182,4 +187,4 @@ void SocketBasedScreenConnector::ReportClientsConnected(bool have_clients) {
   (void)client_connection_->Write(&buffer, sizeof(buffer));
 }
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

@@ -69,7 +69,8 @@ ChannelMonitor::ChannelMonitor(ModemSimulator* modem,
     monitor_thread_ = std::thread([this]() { MonitorLoop(); });
 }
 
-void ChannelMonitor::SetRemoteClient(cuttlefish::SharedFD client, bool is_accepted) {
+void ChannelMonitor::SetRemoteClient(cuttlefish::SharedFD client,
+                                     bool is_accepted) {
   auto remote_client = std::make_unique<Client>(client, Client::REMOTE);
 
   if (is_accepted) {
@@ -91,15 +92,17 @@ void ChannelMonitor::SetRemoteClient(cuttlefish::SharedFD client, bool is_accept
 }
 
 void ChannelMonitor::AcceptIncomingConnection() {
-  auto client_fd  = cuttlefish::SharedFD::Accept(*server_);
+  auto client_fd = cuttlefish::SharedFD::Accept(*server_);
   if (!client_fd->IsOpen()) {
-    LOG(ERROR) << "Error accepting connection on socket: " << client_fd->StrError();
+    LOG(ERROR) << "Error accepting connection on socket: "
+               << client_fd->StrError();
   } else {
     auto client = std::make_unique<Client>(client_fd);
     LOG(DEBUG) << "added one RIL client";
     clients_.push_back(std::move(client));
     if (clients_.size() == 1) {
-      // The first connected client default to be the unsolicited commands channel
+      // The first connected client default to be the unsolicited commands
+      // channel
       modem_->OnFirstClientConnected();
     }
   }
@@ -112,10 +115,11 @@ void ChannelMonitor::ReadCommand(Client& client) {
     if (errno == EAGAIN && client.type == Client::REMOTE &&
         client.first_read_command_) {
       LOG(ERROR) << "After read 'REM' from remote client, and before select "
-          "no new data come.";
+                    "no new data come.";
       return;
     }
-    LOG(ERROR) << "Error reading from client fd: " << client.client_fd->StrError();
+    LOG(ERROR) << "Error reading from client fd: "
+               << client.client_fd->StrError();
     client.client_fd->Close();  // Ignore errors here
     // Erase client from the vector clients
     auto& clients = client.type == Client::REMOTE ? remote_clients_ : clients_;
@@ -153,7 +157,7 @@ void ChannelMonitor::ReadCommand(Client& client) {
         LOG(DEBUG) << "AT> " << command;
         modem_->DispatchCommand(client, command);
       }
-      pos = r_pos + 1;  // Skip '\r'
+      pos = r_pos + 1;                     // Skip '\r'
     } else if (pos < commands.length()) {  // Incomplete command
       incomplete_command = commands.substr(pos);
       LOG(DEBUG) << "incomplete command: " << incomplete_command;
@@ -171,7 +175,8 @@ void ChannelMonitor::SendUnsolicitedCommand(std::string& response) {
   }
 }
 
-void ChannelMonitor::SendRemoteCommand(cuttlefish::SharedFD client, std::string& response) {
+void ChannelMonitor::SendRemoteCommand(cuttlefish::SharedFD client,
+                                       std::string& response) {
   auto iter = remote_clients_.begin();
   for (; iter != remote_clients_.end(); ++iter) {
     if (iter->get()->client_fd == client) {
@@ -213,7 +218,8 @@ ChannelMonitor::~ChannelMonitor() {
   }
 }
 
-static void removeInvalidClients(std::vector<std::unique_ptr<Client>>& clients) {
+static void removeInvalidClients(
+    std::vector<std::unique_ptr<Client>>& clients) {
   auto iter = clients.begin();
   for (; iter != clients.end();) {
     if (iter->get()->is_valid) {
@@ -230,10 +236,10 @@ void ChannelMonitor::MonitorLoop() {
     cuttlefish::SharedFDSet read_set;
     read_set.Set(server_);
     read_set.Set(read_pipe_);
-    for (auto& client: clients_) {
+    for (auto& client : clients_) {
       if (client->is_valid) read_set.Set(client->client_fd);
     }
-    for (auto& client: remote_clients_) {
+    for (auto& client : remote_clients_) {
       if (client->is_valid) read_set.Set(client->client_fd);
     }
     int num_fds = cuttlefish::Select(&read_set, nullptr, nullptr, nullptr);

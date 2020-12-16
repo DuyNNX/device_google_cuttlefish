@@ -17,14 +17,15 @@
 #include "keymaster_channel.h"
 
 #include <android-base/logging.h>
-#include "keymaster/android_keymaster_utils.h"
 
 #include "common/libs/fs/shared_buf.h"
+#include "keymaster/android_keymaster_utils.h"
 
 namespace cuttlefish {
 
-ManagedKeymasterMessage CreateKeymasterMessage(
-    AndroidKeymasterCommand command, bool is_response, size_t payload_size) {
+ManagedKeymasterMessage CreateKeymasterMessage(AndroidKeymasterCommand command,
+                                               bool is_response,
+                                               size_t payload_size) {
   auto memory = new uint8_t[payload_size + sizeof(keymaster_message)];
   auto message = reinterpret_cast<keymaster_message*>(memory);
   message->cmd = command;
@@ -34,33 +35,29 @@ ManagedKeymasterMessage CreateKeymasterMessage(
 }
 
 void KeymasterCommandDestroyer::operator()(keymaster_message* ptr) {
-  {
-    keymaster::Eraser(ptr, sizeof(keymaster_message) + ptr->payload_size);
-  }
+  { keymaster::Eraser(ptr, sizeof(keymaster_message) + ptr->payload_size); }
   delete reinterpret_cast<uint8_t*>(ptr);
 }
 
 KeymasterChannel::KeymasterChannel(SharedFD input, SharedFD output)
-    : input_(input), output_(output) {
-}
+    : input_(input), output_(output) {}
 
-bool KeymasterChannel::SendRequest(
-    AndroidKeymasterCommand command, const keymaster::Serializable& message) {
+bool KeymasterChannel::SendRequest(AndroidKeymasterCommand command,
+                                   const keymaster::Serializable& message) {
   return SendMessage(command, false, message);
 }
 
-bool KeymasterChannel::SendResponse(
-    AndroidKeymasterCommand command, const keymaster::Serializable& message) {
+bool KeymasterChannel::SendResponse(AndroidKeymasterCommand command,
+                                    const keymaster::Serializable& message) {
   return SendMessage(command, true, message);
 }
 
-bool KeymasterChannel::SendMessage(
-    AndroidKeymasterCommand command,
-    bool is_response,
-    const keymaster::Serializable& message) {
+bool KeymasterChannel::SendMessage(AndroidKeymasterCommand command,
+                                   bool is_response,
+                                   const keymaster::Serializable& message) {
   auto payload_size = message.SerializedSize();
-  LOG(DEBUG) << "Sending message with id: " << command
-             << " and size " << payload_size;
+  LOG(DEBUG) << "Sending message with id: " << command << " and size "
+             << payload_size;
   auto to_send = CreateKeymasterMessage(command, is_response, payload_size);
   message.Serialize(to_send->payload, to_send->payload + payload_size);
   auto write_size = payload_size + sizeof(keymaster_message);
@@ -83,9 +80,9 @@ ManagedKeymasterMessage KeymasterChannel::ReceiveMessage() {
   }
   LOG(DEBUG) << "Received message with id: " << message_header.cmd
              << " and size " << message_header.payload_size;
-  auto message = CreateKeymasterMessage(message_header.cmd,
-                                        message_header.is_response,
-                                        message_header.payload_size);
+  auto message =
+      CreateKeymasterMessage(message_header.cmd, message_header.is_response,
+                             message_header.payload_size);
   auto message_bytes = reinterpret_cast<char*>(message->payload);
   read = ReadExact(input_, message_bytes, message->payload_size);
   if (read != message->payload_size) {
@@ -95,4 +92,4 @@ ManagedKeymasterMessage KeymasterChannel::ReceiveMessage() {
   return message;
 }
 
-}
+}  // namespace cuttlefish

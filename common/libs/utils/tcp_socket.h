@@ -16,14 +16,14 @@
  * limitations under the License.
  */
 
-#include "common/libs/fs/shared_fd.h"
-
 #include <unistd.h>
 
 #include <cstddef>
 #include <cstdint>
 #include <mutex>
 #include <vector>
+
+#include "common/libs/fs/shared_fd.h"
 
 namespace cuttlefish {
 using Message = std::vector<std::uint8_t>;

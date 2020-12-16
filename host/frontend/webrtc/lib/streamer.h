@@ -99,6 +99,7 @@ class Streamer {
   void Unregister();
 
   void RecordDisplays(LocalRecorder& recorder);
+
  private:
   /*
    * Private Implementation idiom.

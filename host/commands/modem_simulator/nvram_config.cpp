@@ -27,19 +27,19 @@
 
 namespace cuttlefish {
 
-const char* kInstances            = "instances";
+const char* kInstances = "instances";
 const char* kNetworkSelectionMode = "network_selection_mode";
-const char* kOperatorNumeric      = "operator_numeric";
-const char* kModemTechnoloy       = "modem_technoloy";
+const char* kOperatorNumeric = "operator_numeric";
+const char* kModemTechnoloy = "modem_technoloy";
 const char* kPreferredNetworkMode = "preferred_network_mode";
-const char* kEmergencyMode        = "emergency_mode";
-const char* kSimType              = "sim_type";
+const char* kEmergencyMode = "emergency_mode";
+const char* kSimType = "sim_type";
 
-const int   kDefaultNetworkSelectionMode  = 0;     // AUTOMATIC
+const int kDefaultNetworkSelectionMode = 0;  // AUTOMATIC
 const std::string kDefaultOperatorNumeric = "";
-const int   kDefaultModemTechnoloy        = 0x10;  // LTE
-const int   kDefaultPreferredNetworkMode  = 0x13;  // LTE | WCDMA | GSM
-const bool  kDefaultEmergencyMode         = false;
+const int kDefaultModemTechnoloy = 0x10;        // LTE
+const int kDefaultPreferredNetworkMode = 0x13;  // LTE | WCDMA | GSM
+const bool kDefaultEmergencyMode = false;
 
 /**
  * Creates the (initially empty) config object and populates it with values from
@@ -164,7 +164,8 @@ std::string NvramConfig::InstanceSpecific::operator_numeric() const {
   return (*Dictionary())[kOperatorNumeric].asString();
 }
 
-void NvramConfig::InstanceSpecific::set_operator_numeric(std::string& operator_numeric) {
+void NvramConfig::InstanceSpecific::set_operator_numeric(
+    std::string& operator_numeric) {
   (*Dictionary())[kOperatorNumeric] = operator_numeric;
 }
 
@@ -192,8 +193,6 @@ void NvramConfig::InstanceSpecific::set_emergency_mode(bool mode) {
   (*Dictionary())[kEmergencyMode] = mode;
 }
 
-int NvramConfig::sim_type() const {
-  return sim_type_;
-}
+int NvramConfig::sim_type() const { return sim_type_; }
 
 }  // namespace cuttlefish

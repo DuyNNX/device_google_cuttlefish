@@ -15,11 +15,11 @@
 
 #include "tpm_key_blob_maker.h"
 
-#include <vector>
-
 #include <android-base/logging.h>
 #include <tss2/tss2_mu.h>
 #include <tss2/tss2_rc.h>
+
+#include <vector>
 
 #include "host/commands/secure_env/composite_serialization.h"
 #include "host/commands/secure_env/encrypted_serializable.h"
@@ -90,31 +90,25 @@ static KeymasterKeyBlob SerializableToKeyBlob(
   return KeymasterKeyBlob(data.data(), buf - data.data());
 }
 
-
 TpmKeyBlobMaker::TpmKeyBlobMaker(TpmResourceManager& resource_manager)
-    : resource_manager_(resource_manager) {
-}
+    : resource_manager_(resource_manager) {}
 
 keymaster_error_t TpmKeyBlobMaker::CreateKeyBlob(
-    const AuthorizationSet& key_description,
-    keymaster_key_origin_t origin,
-    const KeymasterKeyBlob& key_material,
-    KeymasterKeyBlob* blob,
-    AuthorizationSet* hw_enforced,
-    AuthorizationSet* sw_enforced) const {
+    const AuthorizationSet& key_description, keymaster_key_origin_t origin,
+    const KeymasterKeyBlob& key_material, KeymasterKeyBlob* blob,
+    AuthorizationSet* hw_enforced, AuthorizationSet* sw_enforced) const {
   std::set<keymaster_tag_t> protected_tags = {
-    KM_TAG_ROOT_OF_TRUST,
-    KM_TAG_ORIGIN,
-    KM_TAG_OS_VERSION,
-    KM_TAG_OS_PATCHLEVEL,
+      KM_TAG_ROOT_OF_TRUST,
+      KM_TAG_ORIGIN,
+      KM_TAG_OS_VERSION,
+      KM_TAG_OS_PATCHLEVEL,
   };
   for (auto tag : protected_tags) {
     if (key_description.Contains(tag)) {
       return KM_ERROR_INVALID_TAG;
     }
   }
-  auto rc =
-      SplitEnforcedProperties(key_description, hw_enforced, sw_enforced);
+  auto rc = SplitEnforcedProperties(key_description, hw_enforced, sw_enforced);
   if (rc != KM_ERROR_OK) {
     return rc;
   }
@@ -124,16 +118,16 @@ keymaster_error_t TpmKeyBlobMaker::CreateKeyBlob(
   hw_enforced->push_back(keymaster::TAG_OS_VERSION, os_version_);
   hw_enforced->push_back(keymaster::TAG_OS_PATCHLEVEL, os_patchlevel_);
 
-  keymaster::Buffer key_material_buffer(
-      key_material.key_material, key_material.key_material_size);
+  keymaster::Buffer key_material_buffer(key_material.key_material,
+                                        key_material.key_material_size);
   CompositeSerializable sensitive_material(
       {&key_material_buffer, hw_enforced, sw_enforced});
   auto parent_key_fn = ParentKeyCreator(kUniqueKey);
-  EncryptedSerializable encryption(
-      resource_manager_, parent_key_fn, sensitive_material);
+  EncryptedSerializable encryption(resource_manager_, parent_key_fn,
+                                   sensitive_material);
   auto signing_key_fn = SigningKeyCreator(kUniqueKey);
-  HmacSerializable sign_check(
-      resource_manager_, signing_key_fn, TPM2_SHA256_DIGEST_SIZE, &encryption);
+  HmacSerializable sign_check(resource_manager_, signing_key_fn,
+                              TPM2_SHA256_DIGEST_SIZE, &encryption);
   auto generated_blob = SerializableToKeyBlob(sign_check);
   LOG(DEBUG) << "Keymaster key size: " << generated_blob.key_material_size;
   if (generated_blob.key_material_size != 0) {
@@ -145,19 +139,17 @@ keymaster_error_t TpmKeyBlobMaker::CreateKeyBlob(
 }
 
 keymaster_error_t TpmKeyBlobMaker::UnwrapKeyBlob(
-    const keymaster_key_blob_t& blob,
-    AuthorizationSet* hw_enforced,
-    AuthorizationSet* sw_enforced,
-    KeymasterKeyBlob* key_material) const {
+    const keymaster_key_blob_t& blob, AuthorizationSet* hw_enforced,
+    AuthorizationSet* sw_enforced, KeymasterKeyBlob* key_material) const {
   keymaster::Buffer key_material_buffer(blob.key_material_size);
   CompositeSerializable sensitive_material(
       {&key_material_buffer, hw_enforced, sw_enforced});
   auto parent_key_fn = ParentKeyCreator(kUniqueKey);
-  EncryptedSerializable encryption(
-      resource_manager_, parent_key_fn, sensitive_material);
+  EncryptedSerializable encryption(resource_manager_, parent_key_fn,
+                                   sensitive_material);
   auto signing_key_fn = SigningKeyCreator(kUniqueKey);
-  HmacSerializable sign_check(
-      resource_manager_, signing_key_fn, TPM2_SHA256_DIGEST_SIZE, &encryption);
+  HmacSerializable sign_check(resource_manager_, signing_key_fn,
+                              TPM2_SHA256_DIGEST_SIZE, &encryption);
   auto buf = blob.key_material;
   auto buf_end = buf + blob.key_material_size;
   if (!sign_check.Deserialize(&buf, buf_end)) {
@@ -168,13 +160,13 @@ keymaster_error_t TpmKeyBlobMaker::UnwrapKeyBlob(
     LOG(ERROR) << "Key material was corrupted and the size was too large";
     return KM_ERROR_UNKNOWN_ERROR;
   }
-  *key_material = KeymasterKeyBlob(
-      key_material_buffer.peek_read(), key_material_buffer.available_read());
+  *key_material = KeymasterKeyBlob(key_material_buffer.peek_read(),
+                                   key_material_buffer.available_read());
   return KM_ERROR_OK;
 }
 
-keymaster_error_t TpmKeyBlobMaker::SetSystemVersion(
-    uint32_t os_version, uint32_t os_patchlevel) {
+keymaster_error_t TpmKeyBlobMaker::SetSystemVersion(uint32_t os_version,
+                                                    uint32_t os_patchlevel) {
   // TODO(b/155697375): Only accept new values of these from the bootloader
   os_version_ = os_version;
   os_patchlevel_ = os_patchlevel;

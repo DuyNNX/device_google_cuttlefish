@@ -24,7 +24,7 @@
 namespace cuttlefish {
 
 SharedFDStreambuf::SharedFDStreambuf(SharedFD shared_fd)
-  : shared_fd_(shared_fd) {}
+    : shared_fd_(shared_fd) {}
 
 int SharedFDStreambuf::underflow() {
   if (gptr() < egptr()) {
@@ -38,16 +38,13 @@ int SharedFDStreambuf::underflow() {
   } else {
     unget_size = std::min(gptr() - eback(), kUngetSize);
     std::memcpy(read_buffer_.get(),
-                read_buffer_.get() + kBufferSize - unget_size,
-                unget_size);
+                read_buffer_.get() + kBufferSize - unget_size, unget_size);
   }
 
-  ssize_t bytes_read = ReadExact(shared_fd_,
-                                 read_buffer_.get() + unget_size,
-                                 bytes_to_read);
+  ssize_t bytes_read =
+      ReadExact(shared_fd_, read_buffer_.get() + unget_size, bytes_to_read);
 
-  setg(read_buffer_.get(),
-       read_buffer_.get() + unget_size,
+  setg(read_buffer_.get(), read_buffer_.get() + unget_size,
        read_buffer_.get() + unget_size + bytes_read);
 
   if (bytes_read <= 0 || in_avail() == 0) {
@@ -76,10 +73,10 @@ std::streamsize SharedFDStreambuf::xsgetn(char* dst, std::streamsize count) {
 
 int SharedFDStreambuf::overflow(int c) {
   if (c != EOF) {
-      char z = c;
-      if (WriteAll(shared_fd_, &z, 1) != 1) {
-          return EOF;
-      }
+    char z = c;
+    if (WriteAll(shared_fd_, &z, 1) != 1) {
+      return EOF;
+    }
   }
   return c;
 }
@@ -87,7 +84,7 @@ int SharedFDStreambuf::overflow(int c) {
 std::streamsize SharedFDStreambuf::xsputn(const char* src,
                                           std::streamsize count) {
   return static_cast<std::streamsize>(
-    WriteAll(shared_fd_, src, static_cast<std::size_t>(count)));
+      WriteAll(shared_fd_, src, static_cast<std::size_t>(count)));
 }
 
 int SharedFDStreambuf::pbackfail(int c) {
@@ -102,9 +99,13 @@ int SharedFDStreambuf::pbackfail(int c) {
 }
 
 SharedFDOstream::SharedFDOstream(SharedFD shared_fd)
-  : std::ostream(nullptr), buf_(shared_fd) { rdbuf(&buf_); }
+    : std::ostream(nullptr), buf_(shared_fd) {
+  rdbuf(&buf_);
+}
 
 SharedFDIstream::SharedFDIstream(SharedFD shared_fd)
-  : std::istream(nullptr), buf_(shared_fd) { rdbuf(&buf_); }
+    : std::istream(nullptr), buf_(shared_fd) {
+  rdbuf(&buf_);
+}
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

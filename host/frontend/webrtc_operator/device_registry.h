@@ -15,14 +15,13 @@
 
 #pragma once
 
-#include <cinttypes>
+#include <json/json.h>
 
+#include <cinttypes>
 #include <map>
 #include <memory>
 #include <string>
 #include <vector>
-
-#include <json/json.h>
 
 namespace cuttlefish {
 

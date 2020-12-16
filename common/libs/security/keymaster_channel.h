@@ -16,12 +16,11 @@
 
 #pragma once
 
-#include "keymaster/android_keymaster_messages.h"
-#include "keymaster/serializable.h"
+#include <memory>
 
 #include "common/libs/fs/shared_fd.h"
-
-#include <memory>
+#include "keymaster/android_keymaster_messages.h"
+#include "keymaster/serializable.h"
 
 namespace keymaster {
 
@@ -31,13 +30,13 @@ namespace keymaster {
  * @payload: start of the serialized command specific payload
  */
 struct keymaster_message {
-    AndroidKeymasterCommand cmd : 31;
-    bool is_response : 1;
-    uint32_t payload_size;
-    uint8_t payload[0];
+  AndroidKeymasterCommand cmd : 31;
+  bool is_response : 1;
+  uint32_t payload_size;
+  uint8_t payload[0];
 };
 
-} // namespace keymaster
+}  // namespace keymaster
 
 namespace cuttlefish {
 
@@ -49,7 +48,7 @@ using keymaster::keymaster_message;
  * CreateKeymasterMessage. Wipes memory from the keymaster_message instances.
  */
 class KeymasterCommandDestroyer {
-public:
+ public:
   void operator()(keymaster_message* ptr);
 };
 
@@ -61,15 +60,16 @@ using ManagedKeymasterMessage =
  * Allocates memory for a keymaster_message carrying a message of size
  * `payload_size`.
  */
-ManagedKeymasterMessage CreateKeymasterMessage(
-    AndroidKeymasterCommand command, bool is_response, size_t payload_size);
+ManagedKeymasterMessage CreateKeymasterMessage(AndroidKeymasterCommand command,
+                                               bool is_response,
+                                               size_t payload_size);
 
 /*
  * Interface for communication channels that synchronously communicate Keymaster
  * IPC/RPC calls. Sends messages over a file descriptor.
  */
 class KeymasterChannel {
-public:
+ public:
   KeymasterChannel(SharedFD input, SharedFD output);
 
   bool SendRequest(AndroidKeymasterCommand command,
@@ -77,11 +77,12 @@ public:
   bool SendResponse(AndroidKeymasterCommand command,
                     const keymaster::Serializable& message);
   ManagedKeymasterMessage ReceiveMessage();
-private:
+
+ private:
   SharedFD input_;
   SharedFD output_;
   bool SendMessage(AndroidKeymasterCommand command, bool response,
                    const keymaster::Serializable& message);
 };
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

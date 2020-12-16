@@ -63,9 +63,9 @@ bool BringUpIface(const std::string& name) {
   return status == 0;
 }
 
-bool CreateEthernetIface(const std::string& name, const std::string& bridge_name,
-                         bool has_ipv4_bridge, bool has_ipv6_bridge,
-                         bool use_ebtables_legacy) {
+bool CreateEthernetIface(const std::string& name,
+                         const std::string& bridge_name, bool has_ipv4_bridge,
+                         bool has_ipv6_bridge, bool use_ebtables_legacy) {
   // assume bridge exists
 
   EthernetNetworkConfig config{false, false, false};

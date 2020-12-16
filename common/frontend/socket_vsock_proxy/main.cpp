@@ -14,32 +14,35 @@
  * limitations under the License.
  */
 
-#include <set>
-#include <thread>
 #include <android-base/logging.h>
 #include <gflags/gflags.h>
+
+#include <set>
+#include <thread>
 
 #include "common/libs/fs/shared_fd.h"
 #include "host/commands/kernel_log_monitor/utils.h"
 
 #ifdef CUTTLEFISH_HOST
 #include "host/libs/config/logging.h"
-#endif // CUTTLEFISH_HOST
+#endif  // CUTTLEFISH_HOST
 
 constexpr std::size_t kMaxPacketSize = 8192;
 
-DEFINE_string(server, "",
-              "The type of server to host, `vsock` or `tcp`. When hosting a server "
-              "of one type, the proxy will take inbound connections of this type and "
-              "make outbound connections of the other type.");
+DEFINE_string(
+    server, "",
+    "The type of server to host, `vsock` or `tcp`. When hosting a server "
+    "of one type, the proxy will take inbound connections of this type and "
+    "make outbound connections of the other type.");
 DEFINE_uint32(tcp_port, 0, "TCP port");
 DEFINE_uint32(vsock_port, 0, "vsock port");
 DEFINE_uint32(vsock_cid, 0, "Vsock cid to initiate connections to");
-DEFINE_int32(adbd_events_fd, -1, "A file descriptor. If set it will wait for "
-                                 "AdbdStarted boot event from the kernel log "
-                                 "monitor before creating a tcp-vsock tunnel."
-                                 "This option is used by --server=tcp only "
-                                 "when socket_vsock_proxy runs as a host service");
+DEFINE_int32(adbd_events_fd, -1,
+             "A file descriptor. If set it will wait for "
+             "AdbdStarted boot event from the kernel log "
+             "monitor before creating a tcp-vsock tunnel."
+             "This option is used by --server=tcp only "
+             "when socket_vsock_proxy runs as a host service");
 
 namespace {
 // Sends packets, Shutdown(SHUT_WR) on destruction
@@ -66,8 +69,7 @@ class SocketSender {
         return -1;
       }
       auto just_written =
-          socket_->Send(packet + written,
-                        length - written, MSG_NOSIGNAL);
+          socket_->Send(packet + written, length - written, MSG_NOSIGNAL);
       if (just_written <= 0) {
         LOG(WARNING) << "Couldn't write to client: "
                      << strerror(socket_->GetErrno());
@@ -106,8 +108,7 @@ class SocketReceiver {
   cuttlefish::SharedFD socket_;
 };
 
-void SocketToVsock(SocketReceiver socket_receiver,
-                   SocketSender vsock_sender) {
+void SocketToVsock(SocketReceiver socket_receiver, SocketSender vsock_sender) {
   char packet[kMaxPacketSize] = {};
 
   while (true) {
@@ -119,8 +120,7 @@ void SocketToVsock(SocketReceiver socket_receiver,
   LOG(DEBUG) << "Socket to vsock exiting";
 }
 
-void VsockToSocket(SocketSender socket_sender,
-                   SocketReceiver vsock_receiver) {
+void VsockToSocket(SocketSender socket_sender, SocketReceiver vsock_receiver) {
   char packet[kMaxPacketSize] = {};
 
   while (true) {
@@ -137,8 +137,7 @@ void VsockToSocket(SocketSender socket_sender,
 
 // One thread for reading from shm and writing into a socket.
 // One thread for reading from a socket and writing into shm.
-void HandleConnection(cuttlefish::SharedFD vsock,
-                      cuttlefish::SharedFD socket) {
+void HandleConnection(cuttlefish::SharedFD vsock, cuttlefish::SharedFD socket) {
   auto socket_to_vsock =
       std::thread(SocketToVsock, SocketReceiver{socket}, SocketSender{vsock});
   VsockToSocket(SocketSender{socket}, SocketReceiver{vsock});
@@ -169,7 +168,8 @@ void WaitForAdbdToBeStarted(int events_fd) {
 [[noreturn]] void TcpServer() {
   LOG(DEBUG) << "starting TCP server on " << FLAGS_tcp_port
              << " for vsock port " << FLAGS_vsock_port;
-  auto server = cuttlefish::SharedFD::SocketLocalServer(FLAGS_tcp_port, SOCK_STREAM);
+  auto server =
+      cuttlefish::SharedFD::SocketLocalServer(FLAGS_tcp_port, SOCK_STREAM);
   CHECK(server->IsOpen()) << "Could not start server on " << FLAGS_tcp_port;
   LOG(DEBUG) << "Accepting client connections";
   int last_failure_reason = 0;
@@ -199,7 +199,8 @@ void WaitForAdbdToBeStarted(int events_fd) {
 
 cuttlefish::SharedFD OpenSocketConnection() {
   while (true) {
-    auto sock = cuttlefish::SharedFD::SocketLocalClient(FLAGS_tcp_port, SOCK_STREAM);
+    auto sock =
+        cuttlefish::SharedFD::SocketLocalClient(FLAGS_tcp_port, SOCK_STREAM);
     if (sock->IsOpen()) {
       return sock;
     }

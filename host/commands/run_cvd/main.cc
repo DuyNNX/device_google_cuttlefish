@@ -14,30 +14,30 @@
  * limitations under the License.
  */
 
+#include <android-base/logging.h>
+#include <android-base/strings.h>
+#include <fcntl.h>
+#include <gflags/gflags.h>
+#include <host/libs/vm_manager/crosvm_manager.h>
 #include <limits.h>
 #include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <sys/types.h>
 #include <sys/stat.h>
+#include <sys/types.h>
 #include <sys/wait.h>
-#include <fcntl.h>
 #include <unistd.h>
 
 #include <algorithm>
-#include <functional>
-#include <iostream>
 #include <fstream>
+#include <functional>
 #include <iomanip>
+#include <iostream>
 #include <memory>
 #include <sstream>
 #include <string>
 #include <thread>
 #include <vector>
-
-#include <android-base/logging.h>
-#include <android-base/strings.h>
-#include <gflags/gflags.h>
 
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
@@ -45,21 +45,20 @@
 #include "common/libs/utils/environment.h"
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/network.h"
-#include "common/libs/utils/subprocess.h"
 #include "common/libs/utils/size_utils.h"
+#include "common/libs/utils/subprocess.h"
 #include "common/libs/utils/tee_logging.h"
+#include "host/commands/kernel_log_monitor/kernel_log_server.h"
+#include "host/commands/kernel_log_monitor/utils.h"
 #include "host/commands/run_cvd/launch.h"
-#include "host/commands/run_cvd/runner_defs.h"
 #include "host/commands/run_cvd/process_monitor.h"
+#include "host/commands/run_cvd/runner_defs.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/data_image.h"
 #include "host/libs/config/kernel_args.h"
-#include "host/commands/kernel_log_monitor/kernel_log_server.h"
-#include "host/commands/kernel_log_monitor/utils.h"
-#include <host/libs/vm_manager/crosvm_manager.h>
 #include "host/libs/vm_manager/host_configuration.h"
-#include "host/libs/vm_manager/vm_manager.h"
 #include "host/libs/vm_manager/qemu_manager.h"
+#include "host/libs/vm_manager/vm_manager.h"
 
 DEFINE_int32(powerwash_notification_fd, -1,
              "A file descriptor to notify when boot completes.");
@@ -89,9 +88,9 @@ class CvdBootStateMachine {
  public:
   CvdBootStateMachine(SharedFD fg_launcher_pipe,
                       SharedFD powerwash_notification)
-      : fg_launcher_pipe_(fg_launcher_pipe)
-      , powerwash_notification_(powerwash_notification)
-      , state_(kBootStarted) {}
+      : fg_launcher_pipe_(fg_launcher_pipe),
+        powerwash_notification_(powerwash_notification),
+        state_(kBootStarted) {}
 
   // Returns true if the machine is left in a final state
   bool OnBootEvtReceived(SharedFD boot_events_pipe) {
@@ -114,13 +113,9 @@ class CvdBootStateMachine {
     return MaybeWriteNotification();
   }
 
-  bool BootCompleted() const {
-    return state_ & kGuestBootCompleted;
-  }
+  bool BootCompleted() const { return state_ & kGuestBootCompleted; }
 
-  bool BootFailed() const {
-    return state_ & kGuestBootFailed;
-  }
+  bool BootFailed() const { return state_ & kGuestBootFailed; }
 
  private:
   void SendExitCode(RunnerExitCodes exit_code, SharedFD fd) {
@@ -190,7 +185,7 @@ SharedFD DaemonizeLauncher(const CuttlefishConfig& config) {
   SharedFD read_end, write_end;
   if (!SharedFD::Pipe(&read_end, &write_end)) {
     LOG(ERROR) << "Unable to create pipe";
-    return {}; // a closed FD
+    return {};  // a closed FD
   }
   auto pid = fork();
   if (pid) {
@@ -263,7 +258,8 @@ bool CreateQcowOverlay(const std::string& crosvm_path,
   crosvm_qcow2_cmd.AddParameter(output_overlay_path);
   int success = crosvm_qcow2_cmd.Start().Wait();
   if (success != 0) {
-    LOG(ERROR) << "Unable to run crosvm create_qcow2. Exited with status " << success;
+    LOG(ERROR) << "Unable to run crosvm create_qcow2. Exited with status "
+               << success;
     return false;
   }
   return true;
@@ -279,20 +275,20 @@ bool PowerwashFiles() {
 
   // TODO(schuffelen): Create these FIFOs in assemble_cvd instead of run_cvd.
   std::vector<std::string> pipes = {
-    instance.kernel_log_pipe_name(),
-    instance.console_in_pipe_name(),
-    instance.console_out_pipe_name(),
-    instance.logcat_pipe_name(),
-    instance.PerInstanceInternalPath("keymaster_fifo_vm.in"),
-    instance.PerInstanceInternalPath("keymaster_fifo_vm.out"),
-    instance.PerInstanceInternalPath("gatekeeper_fifo_vm.in"),
-    instance.PerInstanceInternalPath("gatekeeper_fifo_vm.out"),
+      instance.kernel_log_pipe_name(),
+      instance.console_in_pipe_name(),
+      instance.console_out_pipe_name(),
+      instance.logcat_pipe_name(),
+      instance.PerInstanceInternalPath("keymaster_fifo_vm.in"),
+      instance.PerInstanceInternalPath("keymaster_fifo_vm.out"),
+      instance.PerInstanceInternalPath("gatekeeper_fifo_vm.in"),
+      instance.PerInstanceInternalPath("gatekeeper_fifo_vm.out"),
   };
   for (const auto& pipe : pipes) {
     unlink(pipe.c_str());
   }
 
-// TODO(schuffelen): Clean up duplication with assemble_cvd
+  // TODO(schuffelen): Clean up duplication with assemble_cvd
   auto kregistry_path = instance.access_kregistry_path();
   unlink(kregistry_path.c_str());
   CreateBlankImage(kregistry_path, 2 /* mb */, "none");
@@ -311,8 +307,8 @@ bool PowerwashFiles() {
 
   auto overlay_path = instance.PerInstancePath("overlay.img");
   unlink(overlay_path.c_str());
-  if (!CreateQcowOverlay(
-      config->crosvm_binary(), instance.composite_disk_path(), overlay_path)) {
+  if (!CreateQcowOverlay(config->crosvm_binary(),
+                         instance.composite_disk_path(), overlay_path)) {
     LOG(ERROR) << "CreateQcowOverlay failed";
     return false;
   }
@@ -423,13 +419,15 @@ int RunCvdMain(int argc, char** argv) {
   google::ParseCommandLineFlags(&argc, &argv, false);
 
   if (isatty(0)) {
-    LOG(FATAL) << "stdin was a tty, expected to be passed the output of a previous stage. "
+    LOG(FATAL) << "stdin was a tty, expected to be passed the output of a "
+                  "previous stage. "
                << "Did you mean to run launch_cvd?";
     return RunnerExitCodes::kInvalidHostConfiguration;
   } else {
     int error_num = errno;
     if (error_num == EBADF) {
-      LOG(FATAL) << "stdin was not a valid file descriptor, expected to be passed the output "
+      LOG(FATAL) << "stdin was not a valid file descriptor, expected to be "
+                    "passed the output "
                  << "of assemble_cvd. Did you mean to run launch_cvd?";
       return RunnerExitCodes::kInvalidHostConfiguration;
     }
@@ -440,10 +438,12 @@ int RunCvdMain(int argc, char** argv) {
     auto input_fd = SharedFD::Dup(0);
     auto bytes_read = ReadAll(input_fd, &input_files_str);
     if (bytes_read < 0) {
-      LOG(FATAL) << "Failed to read input files. Error was \"" << input_fd->StrError() << "\"";
+      LOG(FATAL) << "Failed to read input files. Error was \""
+                 << input_fd->StrError() << "\"";
     }
   }
-  std::vector<std::string> input_files = android::base::Split(input_files_str, "\n");
+  std::vector<std::string> input_files =
+      android::base::Split(input_files_str, "\n");
   bool found_config = false;
   for (const auto& file : input_files) {
     if (file.find("cuttlefish_config.json") != std::string::npos) {
@@ -528,8 +528,7 @@ int RunCvdMain(int argc, char** argv) {
   LOG(INFO) << kGreenColor
             << "The following files contain useful debugging information:"
             << kResetColor;
-  LOG(INFO) << kGreenColor
-            << "  Launcher log: " << instance.launcher_log_path()
+  LOG(INFO) << kGreenColor << "  Launcher log: " << instance.launcher_log_path()
             << kResetColor;
   LOG(INFO) << kGreenColor
             << "  Android's logcat output: " << instance.logcat_path()
@@ -576,9 +575,8 @@ int RunCvdMain(int argc, char** argv) {
     close(FLAGS_powerwash_notification_fd);
   }
 
-  auto boot_state_machine =
-      std::make_shared<CvdBootStateMachine>(
-          foreground_launcher_pipe, powerwash_notification);
+  auto boot_state_machine = std::make_shared<CvdBootStateMachine>(
+      foreground_launcher_pipe, powerwash_notification);
 
   // Monitor and restart host processes supporting the CVD
   ProcessMonitor process_monitor;
@@ -588,8 +586,7 @@ int RunCvdMain(int argc, char** argv) {
   }
   LaunchModemSimulatorIfEnabled(*config, &process_monitor);
 
-  auto event_pipes =
-      LaunchKernelLogMonitor(*config, &process_monitor, 3);
+  auto event_pipes = LaunchKernelLogMonitor(*config, &process_monitor, 3);
   SharedFD boot_events_pipe = event_pipes[0];
   SharedFD adbd_events_pipe = event_pipes[1];
   SharedFD webrtc_events_pipe = event_pipes[2];
@@ -609,8 +606,8 @@ int RunCvdMain(int argc, char** argv) {
   // The streamer needs to launch before the VMM because it serves on several
   // sockets (input devices, vsock frame server) when using crosvm.
   if (config->enable_vnc_server()) {
-    LaunchVNCServer(
-        *config, &process_monitor, GetOnSubprocessExitCallback(*config));
+    LaunchVNCServer(*config, &process_monitor,
+                    GetOnSubprocessExitCallback(*config));
   }
   if (config->enable_webrtc()) {
     LaunchWebRTC(&process_monitor, *config, webrtc_events_pipe);
@@ -620,9 +617,9 @@ int RunCvdMain(int argc, char** argv) {
       KernelCommandLineFromConfig(*config, config->ForDefaultInstance());
 
   // Start the guest VM
-  auto vmm_commands = vm_manager->StartCommands(
-      *config, android::base::Join(kernel_args, " "));
-  for (auto& vmm_cmd: vmm_commands) {
+  auto vmm_commands =
+      vm_manager->StartCommands(*config, android::base::Join(kernel_args, " "));
+  for (auto& vmm_cmd : vmm_commands) {
     process_monitor.StartSubprocess(std::move(vmm_cmd),
                                     GetOnSubprocessExitCallback(*config));
   }
@@ -631,13 +628,11 @@ int RunCvdMain(int argc, char** argv) {
   LaunchSocketVsockProxyIfEnabled(&process_monitor, *config, adbd_events_pipe);
   LaunchAdbConnectorIfEnabled(&process_monitor, *config);
 
-  ServerLoop(launcher_monitor_socket, &process_monitor); // Should not return
+  ServerLoop(launcher_monitor_socket, &process_monitor);  // Should not return
   LOG(ERROR) << "The server loop returned, it should never happen!!";
   return RunnerExitCodes::kServerError;
 }
 
-} // namespace cuttlefish
+}  // namespace cuttlefish
 
-int main(int argc, char** argv) {
-  return cuttlefish::RunCvdMain(argc, argv);
-}
+int main(int argc, char** argv) { return cuttlefish::RunCvdMain(argc, argv); }

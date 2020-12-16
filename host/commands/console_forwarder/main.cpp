@@ -14,28 +14,24 @@
  * limitations under the License.
  */
 
-#include <termios.h>
-#include <stdlib.h>
+#include <android-base/logging.h>
+#include <common/libs/fs/shared_fd.h>
+#include <common/libs/fs/shared_select.h>
+#include <gflags/gflags.h>
+#include <host/libs/config/cuttlefish_config.h>
+#include <host/libs/config/logging.h>
 #include <signal.h>
+#include <stdlib.h>
+#include <termios.h>
 #include <unistd.h>
 
 #include <deque>
 #include <thread>
 #include <vector>
 
-#include <gflags/gflags.h>
-#include <android-base/logging.h>
-
-#include <common/libs/fs/shared_fd.h>
-#include <common/libs/fs/shared_select.h>
-#include <host/libs/config/cuttlefish_config.h>
-#include <host/libs/config/logging.h>
-
-DEFINE_int32(console_in_fd,
-             -1,
+DEFINE_int32(console_in_fd, -1,
              "File descriptor for the console's input channel");
-DEFINE_int32(console_out_fd,
-             -1,
+DEFINE_int32(console_out_fd, -1,
              "File descriptor for the console's output channel");
 
 // Handles forwarding the serial console to a pseudo-terminal (PTY)
@@ -49,14 +45,13 @@ DEFINE_int32(console_out_fd,
 // protected by a mutex.
 class ConsoleForwarder {
  public:
-  ConsoleForwarder(std::string console_path,
-                   cuttlefish::SharedFD console_in,
+  ConsoleForwarder(std::string console_path, cuttlefish::SharedFD console_in,
                    cuttlefish::SharedFD console_out,
-                   cuttlefish::SharedFD console_log) :
-                                                console_path_(console_path),
-                                                console_in_(console_in),
-                                                console_out_(console_out),
-                                                console_log_(console_log) {}
+                   cuttlefish::SharedFD console_log)
+      : console_path_(console_path),
+        console_in_(console_in),
+        console_out_(console_out),
+        console_log_(console_log) {}
   [[noreturn]] void StartServer() {
     // Create a new thread to handle writes to the console
     writer_thread_ = std::thread([this]() { WriteLoop(); });
@@ -64,14 +59,14 @@ class ConsoleForwarder {
     // reading the console's output and input from the client.
     ReadLoop();
   }
- private:
 
+ private:
   cuttlefish::SharedFD OpenPTY() {
     // Remove any stale symlink to a pts device
     auto ret = unlink(console_path_.c_str());
     if (ret < 0 && errno != ENOENT) {
-      LOG(ERROR) << "Failed to unlink " << console_path_.c_str()
-                 << ": " << strerror(errno);
+      LOG(ERROR) << "Failed to unlink " << console_path_.c_str() << ": "
+                 << strerror(errno);
       std::exit(-5);
     }
 
@@ -119,7 +114,8 @@ class ConsoleForwarder {
     return pty_shared_fd;
   }
 
-  void EnqueueWrite(std::shared_ptr<std::vector<char>> buf_ptr, cuttlefish::SharedFD fd) {
+  void EnqueueWrite(std::shared_ptr<std::vector<char>> buf_ptr,
+                    cuttlefish::SharedFD fd) {
     std::lock_guard<std::mutex> lock(write_queue_mutex_);
     write_queue_.emplace_back(fd, buf_ptr);
     condvar_.notify_one();
@@ -146,8 +142,9 @@ class ConsoleForwarder {
           bytes_written =
               fd->Write(buf_ptr->data() + bytes_written, bytes_to_write);
           if (bytes_written < 0) {
-            // It is expected for writes to the PTY to fail if nothing is connected
-            if(fd->GetErrno() != EAGAIN) {
+            // It is expected for writes to the PTY to fail if nothing is
+            // connected
+            if (fd->GetErrno() != EAGAIN) {
               LOG(ERROR) << "Error writing to fd: " << fd->StrError();
             }
 
@@ -182,7 +179,8 @@ class ConsoleForwarder {
 
       cuttlefish::Select(&read_set, nullptr, nullptr, nullptr);
       if (read_set.IsSet(console_out_)) {
-        std::shared_ptr<std::vector<char>> buf_ptr = std::make_shared<std::vector<char>>(4096);
+        std::shared_ptr<std::vector<char>> buf_ptr =
+            std::make_shared<std::vector<char>>(4096);
         auto bytes_read = console_out_->Read(buf_ptr->data(), buf_ptr->size());
         if (bytes_read <= 0) {
           LOG(ERROR) << "Error reading from console output: "
@@ -197,7 +195,8 @@ class ConsoleForwarder {
         }
       }
       if (read_set.IsSet(client_fd)) {
-        std::shared_ptr<std::vector<char>> buf_ptr = std::make_shared<std::vector<char>>(4096);
+        std::shared_ptr<std::vector<char>> buf_ptr =
+            std::make_shared<std::vector<char>>(4096);
         auto bytes_read = client_fd->Read(buf_ptr->data(), buf_ptr->size());
         if (bytes_read <= 0) {
           // If this happens, it's usually because the PTY controller went away
@@ -221,7 +220,9 @@ class ConsoleForwarder {
   std::thread writer_thread_;
   std::mutex write_queue_mutex_;
   std::condition_variable condvar_;
-  std::deque<std::pair<cuttlefish::SharedFD, std::shared_ptr<std::vector<char>>>> write_queue_;
+  std::deque<
+      std::pair<cuttlefish::SharedFD, std::shared_ptr<std::vector<char>>>>
+      write_queue_;
 };
 
 int main(int argc, char** argv) {
@@ -260,8 +261,10 @@ int main(int argc, char** argv) {
   auto instance = config->ForDefaultInstance();
   auto console_path = instance.console_path();
   auto console_log = instance.PerInstancePath("console_log");
-  auto console_log_fd = cuttlefish::SharedFD::Open(console_log.c_str(), O_CREAT | O_APPEND | O_WRONLY, 0666);
-  ConsoleForwarder console_forwarder(console_path, console_in, console_out, console_log_fd);
+  auto console_log_fd = cuttlefish::SharedFD::Open(
+      console_log.c_str(), O_CREAT | O_APPEND | O_WRONLY, 0666);
+  ConsoleForwarder console_forwarder(console_path, console_in, console_out,
+                                     console_log_fd);
 
   // Don't get a SIGPIPE from the clients
   if (sigaction(SIGPIPE, nullptr, nullptr) != 0) {

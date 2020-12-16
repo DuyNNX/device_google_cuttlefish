@@ -28,7 +28,7 @@
  * authorizations concisely and enforcing that the constraints are met.
  */
 class TpmAuth {
-public:
+ public:
   TpmAuth(ESYS_TR auth1);
   TpmAuth(ESYS_TR auth1, ESYS_TR auth2);
   TpmAuth(ESYS_TR auth1, ESYS_TR auth2, ESYS_TR auth3);
@@ -36,7 +36,8 @@ public:
   ESYS_TR auth1() const;
   ESYS_TR auth2() const;
   ESYS_TR auth3() const;
-private:
+
+ private:
   ESYS_TR auth1_;
   ESYS_TR auth2_;
   ESYS_TR auth3_;

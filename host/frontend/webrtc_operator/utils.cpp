@@ -17,60 +17,60 @@
 #include "host/frontend/webrtc_operator/utils.h"
 
 std::vector<std::string> SplitString(const std::string &s, char c) {
-    return SplitString(s, std::string(1 /* count */, c));
+  return SplitString(s, std::string(1 /* count */, c));
 }
 
-std::vector<std::string> SplitString(
-        const std::string &s, const std::string &separator) {
-    std::vector<std::string> pieces;
+std::vector<std::string> SplitString(const std::string &s,
+                                     const std::string &separator) {
+  std::vector<std::string> pieces;
 
-    size_t startPos = 0;
-    size_t matchPos;
-    while ((matchPos = s.find(separator, startPos)) != std::string::npos) {
-        pieces.push_back(std::string(s, startPos, matchPos - startPos));
-        startPos = matchPos + separator.size();
-    }
+  size_t startPos = 0;
+  size_t matchPos;
+  while ((matchPos = s.find(separator, startPos)) != std::string::npos) {
+    pieces.push_back(std::string(s, startPos, matchPos - startPos));
+    startPos = matchPos + separator.size();
+  }
 
-    if (startPos < s.size()) {
-        pieces.push_back(std::string(s, startPos));
-    }
+  if (startPos < s.size()) {
+    pieces.push_back(std::string(s, startPos));
+  }
 
-    return pieces;
+  return pieces;
 }
 
 bool StartsWith(const std::string &s, const std::string &prefix) {
-    return s.find(prefix) == 0;
+  return s.find(prefix) == 0;
 }
 
 std::string StringPrintf(const char *format, ...) {
-    va_list ap;
-    va_start(ap, format);
+  va_list ap;
+  va_start(ap, format);
 
-    char *buffer;
-    (void)vasprintf(&buffer, format, ap);
+  char *buffer;
+  (void)vasprintf(&buffer, format, ap);
 
-    va_end(ap);
+  va_end(ap);
 
-    std::string result(buffer);
+  std::string result(buffer);
 
-    free(buffer);
-    buffer = NULL;
+  free(buffer);
+  buffer = NULL;
 
-    return result;
+  return result;
 }
 
 void SET_U16(void *_dst, uint16_t x) {
-    uint8_t *dst = static_cast<uint8_t *>(_dst);
-    dst[0] = x >> 8;
-    dst[1] = x & 0xff;
+  uint8_t *dst = static_cast<uint8_t *>(_dst);
+  dst[0] = x >> 8;
+  dst[1] = x & 0xff;
 }
 
 void SET_U32(void *_dst, uint32_t x) {
-    uint8_t *dst = static_cast<uint8_t *>(_dst);
-    dst[0] = x >> 24;
-    dst[1] = (x >> 16) & 0xff;
-    dst[2] = (x >> 8) & 0xff;
-    dst[3] = x & 0xff;
+  uint8_t *dst = static_cast<uint8_t *>(_dst);
+  dst[0] = x >> 24;
+  dst[1] = (x >> 16) & 0xff;
+  dst[2] = (x >> 8) & 0xff;
+  dst[3] = x & 0xff;
 }
 
 static const uint32_t crc32_tab[] = {
@@ -116,18 +116,17 @@ static const uint32_t crc32_tab[] = {
     0x40df0b66, 0x37d83bf0, 0xa9bcae53, 0xdebb9ec5, 0x47b2cf7f, 0x30b5ffe9,
     0xbdbdf21c, 0xcabac28a, 0x53b39330, 0x24b4a3a6, 0xbad03605, 0xcdd70693,
     0x54de5729, 0x23d967bf, 0xb3667a2e, 0xc4614ab8, 0x5d681b02, 0x2a6f2b94,
-    0xb40bbe37, 0xc30c8ea1, 0x5a05df1b, 0x2d02ef8d
-};
+    0xb40bbe37, 0xc30c8ea1, 0x5a05df1b, 0x2d02ef8d};
 
 uint32_t computeCrc32(const void *_data, size_t size) {
-    const uint8_t *data = static_cast<const uint8_t *>(_data);
+  const uint8_t *data = static_cast<const uint8_t *>(_data);
 
-    uint32_t crc = 0xffffffff;
+  uint32_t crc = 0xffffffff;
 
-    for (size_t i = 0; i < size; ++i) {
-        uint32_t lkp = crc32_tab[(crc ^ data[i]) & 0xFF];
-        crc =  lkp ^ (crc >> 8);
-    }
+  for (size_t i = 0; i < size; ++i) {
+    uint32_t lkp = crc32_tab[(crc ^ data[i]) & 0xFF];
+    crc = lkp ^ (crc >> 8);
+  }
 
-    return crc ^ 0xffffffff;
+  return crc ^ 0xffffffff;
 }

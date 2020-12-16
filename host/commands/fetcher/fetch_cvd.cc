@@ -13,25 +13,22 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include <android-base/logging.h>
+#include <sys/stat.h>
+#include <unistd.h>
+
 #include <iostream>
 #include <iterator>
 #include <string>
 
-#include <sys/stat.h>
-#include <unistd.h>
-
-#include "gflags/gflags.h"
-#include <android-base/logging.h>
-
+#include "build_api.h"
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/archive.h"
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/subprocess.h"
-
-#include "host/libs/config/fetcher_config.h"
-
-#include "build_api.h"
 #include "credential_source.h"
+#include "gflags/gflags.h"
+#include "host/libs/config/fetcher_config.h"
 #include "install_zip.h"
 
 namespace {
@@ -39,7 +36,7 @@ namespace {
 const std::string DEFAULT_BRANCH = "aosp-master";
 const std::string DEFAULT_BUILD_TARGET = "aosp_cf_x86_phone-userdebug";
 
-}
+}  // namespace
 
 using cuttlefish::CurrentDirectory;
 
@@ -51,15 +48,19 @@ DEFINE_string(bootloader_build, "", "source for the bootloader target");
 DEFINE_string(otatools_build, "", "source for the host ota tools");
 
 DEFINE_bool(download_img_zip, true, "Whether to fetch the -img-*.zip file.");
-DEFINE_bool(download_target_files_zip, false, "Whether to fetch the "
-                                              "-target_files-*.zip file.");
+DEFINE_bool(download_target_files_zip, false,
+            "Whether to fetch the "
+            "-target_files-*.zip file.");
 
 DEFINE_string(credential_source, "", "Build API credential source");
-DEFINE_string(directory, CurrentDirectory(), "Target directory to fetch "
-                                             "files into");
-DEFINE_bool(run_next_stage, false, "Continue running the device through the next stage.");
-DEFINE_string(wait_retry_period, "20", "Retry period for pending builds given "
-                                       "in seconds. Set to 0 to not wait.");
+DEFINE_string(directory, CurrentDirectory(),
+              "Target directory to fetch "
+              "files into");
+DEFINE_bool(run_next_stage, false,
+            "Continue running the device through the next stage.");
+DEFINE_string(wait_retry_period, "20",
+              "Retry period for pending builds given "
+              "in seconds. Set to 0 to not wait.");
 
 namespace cuttlefish {
 namespace {
@@ -76,7 +77,8 @@ const std::string OTA_TOOLS_DIR = "/otatools/";
 std::string TargetBuildZipFromArtifacts(
     const Build& build, const std::string& name,
     const std::vector<Artifact>& artifacts) {
-  std::string product = std::visit([](auto&& arg) { return arg.product; }, build);
+  std::string product =
+      std::visit([](auto&& arg) { return arg.product; }, build);
   auto id = std::visit([](auto&& arg) { return arg.id; }, build);
   auto match = product + "-" + name + "-" + id;
   for (const auto& artifact : artifacts) {
@@ -87,24 +89,26 @@ std::string TargetBuildZipFromArtifacts(
   return "";
 }
 
-std::vector<std::string> download_images(BuildApi* build_api,
-                                         const Build& build,
-                                         const std::string& target_directory,
-                                         const std::vector<std::string>& images) {
+std::vector<std::string> download_images(
+    BuildApi* build_api, const Build& build,
+    const std::string& target_directory,
+    const std::vector<std::string>& images) {
   auto artifacts = build_api->Artifacts(build);
-  std::string img_zip_name = TargetBuildZipFromArtifacts(build, "img", artifacts);
+  std::string img_zip_name =
+      TargetBuildZipFromArtifacts(build, "img", artifacts);
   if (img_zip_name.size() == 0) {
     LOG(ERROR) << "Target " << build << " did not have an img zip";
     return {};
   }
   std::string local_path = target_directory + "/" + img_zip_name;
   if (!build_api->ArtifactToFile(build, img_zip_name, local_path)) {
-    LOG(ERROR) << "Unable to download " << build << ":" << img_zip_name << " to "
-               << local_path;
+    LOG(ERROR) << "Unable to download " << build << ":" << img_zip_name
+               << " to " << local_path;
     return {};
   }
 
-  std::vector<std::string> files = ExtractImages(local_path, target_directory, images);
+  std::vector<std::string> files =
+      ExtractImages(local_path, target_directory, images);
   if (files.empty()) {
     LOG(ERROR) << "Could not extract " << local_path;
     return {};
@@ -121,11 +125,12 @@ std::vector<std::string> download_images(BuildApi* build_api,
   return download_images(build_api, build, target_directory, {});
 }
 
-std::vector<std::string> download_target_files(BuildApi* build_api,
-                                               const Build& build,
-                                               const std::string& target_directory) {
+std::vector<std::string> download_target_files(
+    BuildApi* build_api, const Build& build,
+    const std::string& target_directory) {
   auto artifacts = build_api->Artifacts(build);
-  std::string target_zip = TargetBuildZipFromArtifacts(build, "target_files", artifacts);
+  std::string target_zip =
+      TargetBuildZipFromArtifacts(build, "target_files", artifacts);
   if (target_zip.size() == 0) {
     LOG(ERROR) << "Target " << build << " did not have a target files zip";
     return {};
@@ -139,9 +144,9 @@ std::vector<std::string> download_target_files(BuildApi* build_api,
   return {local_path};
 }
 
-std::vector<std::string> download_host_package(BuildApi* build_api,
-                                               const Build& build,
-                                               const std::string& target_directory) {
+std::vector<std::string> download_host_package(
+    BuildApi* build_api, const Build& build,
+    const std::string& target_directory) {
   auto artifacts = build_api->Artifacts(build);
   bool has_host_package = false;
   for (const auto& artifact : artifacts) {
@@ -175,9 +180,9 @@ std::vector<std::string> download_host_package(BuildApi* build_api,
   return files;
 }
 
-std::vector<std::string> download_ota_tools(BuildApi* build_api,
-                                            const Build& build,
-                                            const std::string& target_directory) {
+std::vector<std::string> download_ota_tools(
+    BuildApi* build_api, const Build& build,
+    const std::string& target_directory) {
   auto artifacts = build_api->Artifacts(build);
   bool has_host_package = false;
   for (const auto& artifact : artifacts) {
@@ -191,12 +196,13 @@ std::vector<std::string> download_ota_tools(BuildApi* build_api,
 
   if (!build_api->ArtifactToFile(build, OTA_TOOLS, local_path)) {
     LOG(ERROR) << "Unable to download " << build << ":" << OTA_TOOLS << " to "
-        << local_path;
+               << local_path;
     return {};
   }
 
   std::string otatools_dir = target_directory + OTA_TOOLS_DIR;
-  if (!DirectoryExists(otatools_dir) && mkdir(otatools_dir.c_str(), 0777) != 0) {
+  if (!DirectoryExists(otatools_dir) &&
+      mkdir(otatools_dir.c_str(), 0777) != 0) {
     LOG(ERROR) << "Could not create " << otatools_dir;
     return {};
   }
@@ -214,8 +220,8 @@ std::vector<std::string> download_ota_tools(BuildApi* build_api,
 }
 
 void AddFilesToConfig(FileSource purpose, const Build& build,
-                      const std::vector<std::string>& paths, FetcherConfig* config,
-                      bool override_entry = false) {
+                      const std::vector<std::string>& paths,
+                      FetcherConfig* config, bool override_entry = false) {
   for (const std::string& path : paths) {
     // TODO(schuffelen): Do better for local builds here.
     auto id = std::visit([](auto&& arg) { return arg.id; }, build);
@@ -234,12 +240,14 @@ std::string USAGE_MESSAGE =
     "<flags>\n"
     "\n"
     "\"*_build\" flags accept values in the following format:\n"
-    "\"branch/build_target\" - latest build of \"branch\" for \"build_target\"\n"
+    "\"branch/build_target\" - latest build of \"branch\" for "
+    "\"build_target\"\n"
     "\"build_id/build_target\" - build \"build_id\" for \"build_target\"\n"
-    "\"branch\" - latest build of \"branch\" for \"aosp_cf_x86_phone-userdebug\"\n"
+    "\"branch\" - latest build of \"branch\" for "
+    "\"aosp_cf_x86_phone-userdebug\"\n"
     "\"build_id\" - build \"build_id\" for \"aosp_cf_x86_phone-userdebug\"\n";
 
-} // namespace
+}  // namespace
 
 int FetchCvdMain(int argc, char** argv) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);
@@ -266,17 +274,18 @@ int FetchCvdMain(int argc, char** argv) {
     BuildApi build_api(std::move(credential_source));
 
     auto default_build = ArgumentToBuild(&build_api, FLAGS_default_build,
-                                         DEFAULT_BUILD_TARGET,
-                                         retry_period);
+                                         DEFAULT_BUILD_TARGET, retry_period);
 
     std::vector<std::string> host_package_files =
         download_host_package(&build_api, default_build, target_dir);
     if (host_package_files.empty()) {
       LOG(FATAL) << "Could not download host package for " << default_build;
     }
-    AddFilesToConfig(FileSource::DEFAULT_BUILD, default_build, host_package_files, &config);
+    AddFilesToConfig(FileSource::DEFAULT_BUILD, default_build,
+                     host_package_files, &config);
 
-    if (FLAGS_system_build != "" || FLAGS_kernel_build != "" || FLAGS_otatools_build != "") {
+    if (FLAGS_system_build != "" || FLAGS_kernel_build != "" ||
+        FLAGS_otatools_build != "") {
       auto ota_build = default_build;
       if (FLAGS_otatools_build != "") {
         ota_build = ArgumentToBuild(&build_api, FLAGS_otatools_build,
@@ -287,7 +296,8 @@ int FetchCvdMain(int argc, char** argv) {
       if (ota_tools_files.empty()) {
         LOG(FATAL) << "Could not download ota tools for " << ota_build;
       }
-      AddFilesToConfig(FileSource::DEFAULT_BUILD, default_build, ota_tools_files, &config);
+      AddFilesToConfig(FileSource::DEFAULT_BUILD, default_build,
+                       ota_tools_files, &config);
     }
     if (FLAGS_download_img_zip) {
       std::vector<std::string> image_files =
@@ -299,11 +309,13 @@ int FetchCvdMain(int argc, char** argv) {
       for (auto& file : image_files) {
         LOG(INFO) << file;
       }
-      AddFilesToConfig(FileSource::DEFAULT_BUILD, default_build, image_files, &config);
+      AddFilesToConfig(FileSource::DEFAULT_BUILD, default_build, image_files,
+                       &config);
     }
     if (FLAGS_system_build != "" || FLAGS_download_target_files_zip) {
       std::string default_target_dir = target_dir + "/default";
-      if (mkdir(default_target_dir.c_str(), S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH) < 0) {
+      if (mkdir(default_target_dir.c_str(),
+                S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH) < 0) {
         LOG(FATAL) << "Could not create " << default_target_dir;
       }
       std::vector<std::string> target_files =
@@ -312,22 +324,23 @@ int FetchCvdMain(int argc, char** argv) {
         LOG(FATAL) << "Could not download target files for " << default_build;
       }
       LOG(INFO) << "Adding target files for default build";
-      AddFilesToConfig(FileSource::DEFAULT_BUILD, default_build, target_files, &config);
+      AddFilesToConfig(FileSource::DEFAULT_BUILD, default_build, target_files,
+                       &config);
     }
 
     if (FLAGS_system_build != "") {
       auto system_build = ArgumentToBuild(&build_api, FLAGS_system_build,
-                                          DEFAULT_BUILD_TARGET,
-                                          retry_period);
+                                          DEFAULT_BUILD_TARGET, retry_period);
       bool system_in_img_zip = true;
       if (FLAGS_download_img_zip) {
         std::vector<std::string> image_files =
             download_images(&build_api, system_build, target_dir,
                             {"system.img", "product.img"});
         if (image_files.empty()) {
-          LOG(INFO) << "Could not find system image for " << system_build
-                    << "in the img zip. Assuming a super image build, which will "
-                    << "get the system image from the target zip.";
+          LOG(INFO)
+              << "Could not find system image for " << system_build
+              << "in the img zip. Assuming a super image build, which will "
+              << "get the system image from the target zip.";
           system_in_img_zip = false;
         } else {
           LOG(INFO) << "Adding img-zip files for system build";
@@ -336,7 +349,8 @@ int FetchCvdMain(int argc, char** argv) {
         }
       }
       std::string system_target_dir = target_dir + "/system";
-      if (mkdir(system_target_dir.c_str(), S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH) < 0) {
+      if (mkdir(system_target_dir.c_str(),
+                S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH) < 0) {
         LOG(FATAL) << "Could not create " << system_target_dir;
       }
       std::vector<std::string> target_files =
@@ -345,10 +359,11 @@ int FetchCvdMain(int argc, char** argv) {
         LOG(FATAL) << "Could not download target files for " << system_build;
         return -1;
       }
-      AddFilesToConfig(FileSource::SYSTEM_BUILD, system_build, target_files, &config);
+      AddFilesToConfig(FileSource::SYSTEM_BUILD, system_build, target_files,
+                       &config);
       if (!system_in_img_zip) {
-        if (ExtractImages(target_files[0], target_dir, {"IMAGES/system.img"})
-            != std::vector<std::string>{}) {
+        if (ExtractImages(target_files[0], target_dir, {"IMAGES/system.img"}) !=
+            std::vector<std::string>{}) {
           std::string extracted_system = target_dir + "/IMAGES/system.img";
           std::string target_system = target_dir + "/system.img";
           if (rename(extracted_system.c_str(), target_system.c_str())) {
@@ -357,12 +372,13 @@ int FetchCvdMain(int argc, char** argv) {
                        << strerror(error_num);
             return -1;
           }
-	} else {
+        } else {
           LOG(FATAL) << "Could not get system.img from the target zip";
           return -1;
         }
-	if (ExtractImages(target_files[0], target_dir, {"IMAGES/product.img"})
-	  != std::vector<std::string>{}) {
+        if (ExtractImages(target_files[0], target_dir,
+                          {"IMAGES/product.img"}) !=
+            std::vector<std::string>{}) {
           std::string extracted_product = target_dir + "/IMAGES/product.img";
           std::string target_product = target_dir + "/product.img";
           if (rename(extracted_product.c_str(), target_product.c_str())) {
@@ -371,10 +387,12 @@ int FetchCvdMain(int argc, char** argv) {
                        << strerror(error_num);
             return -1;
           }
-	}
-        if (ExtractImages(target_files[0], target_dir, {"IMAGES/system_ext.img"})
-            != std::vector<std::string>{}) {
-          std::string extracted_system_ext = target_dir + "/IMAGES/system_ext.img";
+        }
+        if (ExtractImages(target_files[0], target_dir,
+                          {"IMAGES/system_ext.img"}) !=
+            std::vector<std::string>{}) {
+          std::string extracted_system_ext =
+              target_dir + "/IMAGES/system_ext.img";
           std::string target_system_ext = target_dir + "/system_ext.img";
           if (rename(extracted_system_ext.c_str(), target_system_ext.c_str())) {
             int error_num = errno;
@@ -383,20 +401,25 @@ int FetchCvdMain(int argc, char** argv) {
             return -1;
           }
         }
-        if (ExtractImages(target_files[0], target_dir, {"IMAGES/vbmeta_system.img"})
-            != std::vector<std::string>{}) {
-          std::string extracted_vbmeta_system = target_dir + "/IMAGES/vbmeta_system.img";
+        if (ExtractImages(target_files[0], target_dir,
+                          {"IMAGES/vbmeta_system.img"}) !=
+            std::vector<std::string>{}) {
+          std::string extracted_vbmeta_system =
+              target_dir + "/IMAGES/vbmeta_system.img";
           std::string target_vbmeta_system = target_dir + "/vbmeta_system.img";
-          if (rename(extracted_vbmeta_system.c_str(), target_vbmeta_system.c_str())) {
+          if (rename(extracted_vbmeta_system.c_str(),
+                     target_vbmeta_system.c_str())) {
             int error_num = errno;
-            LOG(FATAL) << "Could not move vbmeta_system.img in target directory: "
-                       << strerror(error_num);
+            LOG(FATAL)
+                << "Could not move vbmeta_system.img in target directory: "
+                << strerror(error_num);
             return -1;
           }
         }
-        // This should technically call AddFilesToConfig with the produced files,
-        // but it will conflict with the ones produced from the default system image
-        // and pie doesn't care about the produced file list anyway.
+        // This should technically call AddFilesToConfig with the produced
+        // files, but it will conflict with the ones produced from the default
+        // system image and pie doesn't care about the produced file list
+        // anyway.
       }
     }
 
@@ -406,12 +429,14 @@ int FetchCvdMain(int argc, char** argv) {
 
       std::string local_path = target_dir + "/kernel";
       if (build_api.ArtifactToFile(kernel_build, "bzImage", local_path)) {
-        AddFilesToConfig(FileSource::KERNEL_BUILD, kernel_build, {local_path}, &config);
+        AddFilesToConfig(FileSource::KERNEL_BUILD, kernel_build, {local_path},
+                         &config);
       } else {
         LOG(FATAL) << "Could not download " << kernel_build << ":bzImage to "
-            << local_path;
+                   << local_path;
       }
-      std::vector<Artifact> kernel_artifacts = build_api.Artifacts(kernel_build);
+      std::vector<Artifact> kernel_artifacts =
+          build_api.Artifacts(kernel_build);
       for (const auto& artifact : kernel_artifacts) {
         if (artifact.Name() != "initramfs.img") {
           continue;
@@ -419,8 +444,8 @@ int FetchCvdMain(int argc, char** argv) {
         bool downloaded = build_api.ArtifactToFile(
             kernel_build, "initramfs.img", target_dir + "/initramfs.img");
         if (!downloaded) {
-          LOG(FATAL) << "Could not download " << kernel_build << ":initramfs.img to "
-                     << target_dir + "/initramfs.img";
+          LOG(FATAL) << "Could not download " << kernel_build
+                     << ":initramfs.img to " << target_dir + "/initramfs.img";
         }
         AddFilesToConfig(FileSource::KERNEL_BUILD, kernel_build,
                          {target_dir + "/initramfs.img"}, &config);
@@ -428,24 +453,26 @@ int FetchCvdMain(int argc, char** argv) {
     }
 
     if (FLAGS_bootloader_build != "") {
-      auto bootloader_build = ArgumentToBuild(&build_api,
-                                              FLAGS_bootloader_build,
-                                              "u-boot_crosvm_x86_64",
-					      retry_period);
+      auto bootloader_build =
+          ArgumentToBuild(&build_api, FLAGS_bootloader_build,
+                          "u-boot_crosvm_x86_64", retry_period);
 
       std::string local_path = target_dir + "/bootloader";
-      if (build_api.ArtifactToFile(bootloader_build, "u-boot.rom", local_path)) {
-        AddFilesToConfig(FileSource::BOOTLOADER_BUILD, bootloader_build, {local_path}, &config, true);
+      if (build_api.ArtifactToFile(bootloader_build, "u-boot.rom",
+                                   local_path)) {
+        AddFilesToConfig(FileSource::BOOTLOADER_BUILD, bootloader_build,
+                         {local_path}, &config, true);
       } else {
-        LOG(FATAL) << "Could not download " << bootloader_build << ":u-boot.rom to "
-            << local_path;
+        LOG(FATAL) << "Could not download " << bootloader_build
+                   << ":u-boot.rom to " << local_path;
       }
     }
   }
   curl_global_cleanup();
 
-  // Due to constraints of the build system, artifacts intentionally cannot determine
-  // their own build id. So it's unclear which build number fetch_cvd itself was built at.
+  // Due to constraints of the build system, artifacts intentionally cannot
+  // determine their own build id. So it's unclear which build number fetch_cvd
+  // itself was built at.
   // https://android.googlesource.com/platform/build/+/979c9f3/Changes.md#build_number
   std::string fetcher_path = target_dir + "/fetcher_config.json";
   AddFilesToConfig(GENERATED, DeviceBuild("", ""), {fetcher_path}, &config);
@@ -461,7 +488,8 @@ int FetchCvdMain(int argc, char** argv) {
   }
 
   // Ignore return code. We want to make sure there is no running instance,
-  // and stop_cvd will exit with an error code if there is already no running instance.
+  // and stop_cvd will exit with an error code if there is already no running
+  // instance.
   Command stop_cmd(target_dir + "/bin/stop_cvd");
   stop_cmd.RedirectStdIO(Subprocess::StdIOChannel::kStdOut,
                          Subprocess::StdIOChannel::kStdErr);
@@ -473,30 +501,36 @@ int FetchCvdMain(int argc, char** argv) {
   auto filelist_fd = SharedFD::MemfdCreate("files_list");
   if (!filelist_fd->IsOpen()) {
     LOG(FATAL) << "Unable to create temp file to write file list. "
-               << filelist_fd->StrError() << " (" << filelist_fd->GetErrno() << ")";
+               << filelist_fd->StrError() << " (" << filelist_fd->GetErrno()
+               << ")";
   }
 
   for (const auto& file : config.get_cvd_files()) {
     std::string file_entry = file.second.file_path + "\n";
-    auto chars_written = filelist_fd->Write(file_entry.c_str(), file_entry.size());
+    auto chars_written =
+        filelist_fd->Write(file_entry.c_str(), file_entry.size());
     if (chars_written != file_entry.size()) {
       LOG(FATAL) << "Unable to write entry to file list. Expected to write "
                  << file_entry.size() << " but wrote " << chars_written << ". "
-                 << filelist_fd->StrError() << " (" << filelist_fd->GetErrno() << ")";
+                 << filelist_fd->StrError() << " (" << filelist_fd->GetErrno()
+                 << ")";
     }
   }
   auto seek_result = filelist_fd->LSeek(0, SEEK_SET);
   if (seek_result != 0) {
-    LOG(FATAL) << "Unable to seek on file list file. Expected 0, received " << seek_result
-               << filelist_fd->StrError() << " (" << filelist_fd->GetErrno() << ")";
+    LOG(FATAL) << "Unable to seek on file list file. Expected 0, received "
+               << seek_result << filelist_fd->StrError() << " ("
+               << filelist_fd->GetErrno() << ")";
   }
 
   if (filelist_fd->UNMANAGED_Dup2(0) == -1) {
     LOG(FATAL) << "Unable to set file list to stdin. "
-               << filelist_fd->StrError() << " (" << filelist_fd->GetErrno() << ")";
+               << filelist_fd->StrError() << " (" << filelist_fd->GetErrno()
+               << ")";
   }
 
-  // TODO(b/139199114): Go into assemble_cvd when the interface is stable and implemented.
+  // TODO(b/139199114): Go into assemble_cvd when the interface is stable and
+  // implemented.
 
   std::string next_stage = target_dir + "/bin/launch_cvd";
   std::vector<const char*> next_stage_argv = {"launch_cvd"};
@@ -513,8 +547,6 @@ int FetchCvdMain(int argc, char** argv) {
   return -1;
 }
 
-} // namespace cuttlefish
+}  // namespace cuttlefish
 
-int main(int argc, char** argv) {
-  return cuttlefish::FetchCvdMain(argc, argv);
-}
+int main(int argc, char** argv) { return cuttlefish::FetchCvdMain(argc, argv); }

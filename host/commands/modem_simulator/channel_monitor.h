@@ -35,7 +35,8 @@ enum ModemSimulatorExitCodes : int {
  * Client object managed by ChannelMonitor, contains two types, the RIL client
  * and the remote client of other cuttlefish instance.
  * Due to std::mutex does not implement its copy and operate= constructors, it
- * cann't be stored in standard contains (vector, map), so use the point instead.
+ * cann't be stored in standard contains (vector, map), so use the point
+ * instead.
  */
 class Client {
  public:
@@ -71,7 +72,7 @@ class ChannelMonitor {
   ChannelMonitor(const ChannelMonitor&) = delete;
   ChannelMonitor& operator=(const ChannelMonitor&) = delete;
 
-  void SetRemoteClient(cuttlefish::SharedFD client,  bool is_accepted);
+  void SetRemoteClient(cuttlefish::SharedFD client, bool is_accepted);
   void SendRemoteCommand(cuttlefish::SharedFD client, std::string& response);
   void CloseRemoteConnection(cuttlefish::SharedFD client);
 

@@ -15,6 +15,8 @@
  */
 #pragma once
 
+#include <android-base/logging.h>
+#include <common/libs/fs/shared_fd.h>
 #include <sys/types.h>
 
 #include <functional>
@@ -22,10 +24,6 @@
 #include <sstream>
 #include <string>
 #include <vector>
-
-#include <android-base/logging.h>
-
-#include <common/libs/fs/shared_fd.h>
 
 namespace cuttlefish {
 class Command;
@@ -45,7 +43,8 @@ class Subprocess {
     kStdErr = 2,
   };
 
-  Subprocess(pid_t pid, SharedFD control, SubprocessStopper stopper = KillSubprocess)
+  Subprocess(pid_t pid, SharedFD control,
+             SubprocessStopper stopper = KillSubprocess)
       : pid_(pid),
         started_(pid > 0),
         control_socket_(control),
@@ -85,25 +84,22 @@ class SubprocessOptions {
   bool verbose_;
   bool exit_with_parent_;
   bool in_group_;
-public:
-  SubprocessOptions() : with_control_socket_(false), verbose_(true),
-                        exit_with_parent_(true) {}
+
+ public:
+  SubprocessOptions()
+      : with_control_socket_(false), verbose_(true), exit_with_parent_(true) {}
 
   // If with_control_socket is true the Subprocess instance will have a SharedFD
   // that enables communication with the child process.
   void WithControlSocket(bool with_control_socket) {
     with_control_socket_ = with_control_socket;
   }
-  void Verbose(bool verbose) {
-    verbose_ = verbose;
-  }
+  void Verbose(bool verbose) { verbose_ = verbose; }
   void ExitWithParent(bool exit_with_parent) {
     exit_with_parent_ = exit_with_parent;
   }
   // The subprocess runs as head of its own process group.
-  void InGroup(bool in_group) {
-    in_group_ = in_group;
-  }
+  void InGroup(bool in_group) { in_group_ = in_group; }
 
   bool WithControlSocket() const { return with_control_socket_; }
   bool Verbose() const { return verbose_; }
@@ -195,7 +191,7 @@ class Command {
     }
     std::stringstream ss;
     if (BuildParameter(&ss, args...)) {
-      command_[command_.size()-1] += ss.str();
+      command_[command_.size() - 1] += ss.str();
       return true;
     }
     return false;

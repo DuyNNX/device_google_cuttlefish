@@ -19,7 +19,6 @@
 #include <android/hardware/gatekeeper/1.0/IGatekeeper.h>
 #include <cutils/properties.h>
 #include <gflags/gflags.h>
-
 #include <hidl/LegacySupport.h>
 
 #include "common/libs/fs/shared_fd.h"
@@ -43,17 +42,18 @@ int main(int argc, char** argv) {
   }
 
   if (fd->SetTerminalRaw() < 0) {
-    LOG(FATAL) << "Could not make " << device << " a raw terminal: "
-                << fd->StrError();
+    LOG(FATAL) << "Could not make " << device
+               << " a raw terminal: " << fd->StrError();
   }
 
   cuttlefish::GatekeeperChannel gatekeeperChannel(fd, fd);
 
   android::sp<RemoteGateKeeperDevice> gatekeeper(
-    new RemoteGateKeeperDevice(&gatekeeperChannel));
+      new RemoteGateKeeperDevice(&gatekeeperChannel));
   auto status = gatekeeper->registerAsService();
   if (status != android::OK) {
-    LOG(FATAL) << "Could not register service for Gatekeeper 1.0 (remote) (" << status << ")";
+    LOG(FATAL) << "Could not register service for Gatekeeper 1.0 (remote) ("
+               << status << ")";
   }
 
   android::hardware::joinRpcThreadpool();

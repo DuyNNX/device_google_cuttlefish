@@ -30,8 +30,8 @@ class BootImageUnpacker {
   // Reads header section of boot image at path and returns a BootImageUnpacker
   // preloaded with all the metadata.
   static std::unique_ptr<BootImageUnpacker> FromImages(
-    const std::string& boot_image_path,
-    const std::string& vendor_boot_image_path);
+      const std::string& boot_image_path,
+      const std::string& vendor_boot_image_path);
 
   ~BootImageUnpacker() = default;
 

@@ -16,12 +16,12 @@
 
 #include "host/libs/vm_manager/host_configuration.h"
 
+#include <android-base/logging.h>
+#include <sys/utsname.h>
+
 #include <string>
 #include <utility>
 #include <vector>
-
-#include <android-base/logging.h>
-#include <sys/utsname.h>
 
 #include "common/libs/utils/users.h"
 
@@ -40,9 +40,9 @@ bool UserInGroup(const std::string& group,
   return true;
 }
 
-constexpr std::pair<int,int> invalid_linux_version = std::pair<int,int>();
+constexpr std::pair<int, int> invalid_linux_version = std::pair<int, int>();
 
-std::pair<int,int> GetLinuxVersion() {
+std::pair<int, int> GetLinuxVersion() {
   struct utsname info;
   if (!uname(&info)) {
     char* digit = strtok(info.release, "+.-");
@@ -50,7 +50,7 @@ std::pair<int,int> GetLinuxVersion() {
     if (digit) {
       digit = strtok(NULL, "+.-");
       int minor = atoi(digit);
-      return std::pair<int,int>{major, minor};
+      return std::pair<int, int>{major, minor};
     }
   }
   LOG(ERROR) << "Failed to detect Linux kernel version";
@@ -58,8 +58,8 @@ std::pair<int,int> GetLinuxVersion() {
 }
 
 bool LinuxVersionAtLeast(std::vector<std::string>* config_commands,
-                         const std::pair<int,int>& version,
-                         int major, int minor) {
+                         const std::pair<int, int>& version, int major,
+                         int minor) {
   if (version.first > major ||
       (version.first == major && version.second >= minor)) {
     return true;
@@ -67,13 +67,13 @@ bool LinuxVersionAtLeast(std::vector<std::string>* config_commands,
 
   LOG(ERROR) << "Kernel version must be >=" << major << "." << minor
              << ", have " << version.first << "." << version.second;
-  config_commands->push_back("# Please upgrade your kernel to >=" +
-                             std::to_string(major) + "." +
-                             std::to_string(minor));
+  config_commands->push_back(
+      "# Please upgrade your kernel to >=" + std::to_string(major) + "." +
+      std::to_string(minor));
   return false;
 }
 
-} // namespace
+}  // namespace
 
 bool ValidateHostConfiguration(std::vector<std::string>* config_commands) {
   // if we can't detect the kernel version, just fail
@@ -102,6 +102,5 @@ bool ValidateHostConfiguration(std::vector<std::string>* config_commands) {
   }
 }
 
-} // namespace vm_manager
-} // namespace cuttlefish
-
+}  // namespace vm_manager
+}  // namespace cuttlefish

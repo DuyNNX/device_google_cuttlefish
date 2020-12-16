@@ -16,6 +16,8 @@
 
 #include "host/frontend/vnc_server/vnc_client_connection.h"
 
+#include <android-base/logging.h>
+#include <gflags/gflags.h>
 #include <netinet/in.h>
 #include <sys/time.h>
 
@@ -30,8 +32,6 @@
 #include <utility>
 #include <vector>
 
-#include <gflags/gflags.h>
-#include <android-base/logging.h>
 #include "common/libs/utils/tcp_socket.h"
 #include "host/frontend/vnc_server/keysyms.h"
 #include "host/frontend/vnc_server/mocks.h"
@@ -202,13 +202,11 @@ void VncClientConnection::SetupProtocol() {
   auto client_protocol = client_.Recv(kVersionLen);
   if (std::memcmp(&client_protocol[0], kRFBVersion,
                   std::min(kVersionLen, client_protocol.size())) != 0) {
-    if (!std::memcmp(
-                &client_protocol[0],
-                kRFBVersionOld,
-                std::min(kVersionLen, client_protocol.size()))) {
-        // We'll deal with V3.3 as well.
-        client_is_old_ = true;
-        return;
+    if (!std::memcmp(&client_protocol[0], kRFBVersionOld,
+                     std::min(kVersionLen, client_protocol.size()))) {
+      // We'll deal with V3.3 as well.
+      client_is_old_ = true;
+      return;
     }
 
     client_protocol.push_back('\0');
@@ -219,18 +217,19 @@ void VncClientConnection::SetupProtocol() {
 
 void VncClientConnection::SetupSecurityType() {
   if (client_is_old_) {
-    static constexpr std::uint8_t kVNCSecurity[4] = { 0x00, 0x00, 0x00, 0x02 };
+    static constexpr std::uint8_t kVNCSecurity[4] = {0x00, 0x00, 0x00, 0x02};
     client_.SendNoSignal(kVNCSecurity);
 
-    static constexpr std::uint8_t kChallenge[16] =
-        { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+    static constexpr std::uint8_t kChallenge[16] = {0, 0, 0, 0, 0, 0, 0, 0,
+                                                    0, 0, 0, 0, 0, 0, 0, 0};
 
     client_.SendNoSignal(kChallenge);
 
     auto clientResponse = client_.Recv(16);
-    (void)clientResponse;  // Accept any response, we're not interested in actual security.
+    (void)clientResponse;  // Accept any response, we're not interested in
+                           // actual security.
 
-    static constexpr std::uint8_t kSuccess[4] = { 0x00, 0x00, 0x00, 0x00 };
+    static constexpr std::uint8_t kSuccess[4] = {0x00, 0x00, 0x00, 0x00};
     client_.SendNoSignal(kSuccess);
     return;
   }
@@ -273,16 +272,16 @@ void VncClientConnection::SendServerInit() {
 Message VncClientConnection::MakeFrameBufferUpdateHeader(
     std::uint16_t num_stripes) {
   return cuttlefish::CreateMessage(std::uint8_t{0},  // message-type
-                            std::uint8_t{},   // padding
-                            std::uint16_t{num_stripes});
+                                   std::uint8_t{},   // padding
+                                   std::uint16_t{num_stripes});
 }
 
 void VncClientConnection::AppendRawStripeHeader(Message* frame_buffer_update,
                                                 const Stripe& stripe) {
   static constexpr int32_t kRawEncoding = 0;
-  cuttlefish::AppendToMessage(frame_buffer_update, std::uint16_t{stripe.x},
-                       std::uint16_t{stripe.y}, std::uint16_t{stripe.width},
-                       std::uint16_t{stripe.height}, kRawEncoding);
+  cuttlefish::AppendToMessage(
+      frame_buffer_update, std::uint16_t{stripe.x}, std::uint16_t{stripe.y},
+      std::uint16_t{stripe.width}, std::uint16_t{stripe.height}, kRawEncoding);
 }
 
 void VncClientConnection::AppendJpegSize(Message* frame_buffer_update,
@@ -293,22 +292,22 @@ void VncClientConnection::AppendJpegSize(Message* frame_buffer_update,
 
   if (jpeg_size <= kJpegSizeOneByteMax) {
     cuttlefish::AppendToMessage(frame_buffer_update,
-                         static_cast<std::uint8_t>(jpeg_size));
+                                static_cast<std::uint8_t>(jpeg_size));
   } else if (jpeg_size <= kJpegSizeTwoByteMax) {
     auto sz = static_cast<std::uint32_t>(jpeg_size);
     cuttlefish::AppendToMessage(frame_buffer_update,
-                         static_cast<std::uint8_t>((sz & 0x7F) | 0x80),
-                         static_cast<std::uint8_t>((sz >> 7) & 0xFF));
+                                static_cast<std::uint8_t>((sz & 0x7F) | 0x80),
+                                static_cast<std::uint8_t>((sz >> 7) & 0xFF));
   } else {
     if (jpeg_size > kJpegSizeThreeByteMax) {
       LOG(FATAL) << "jpeg size is too big: " << jpeg_size << " must be under "
                  << kJpegSizeThreeByteMax;
     }
     const auto sz = static_cast<std::uint32_t>(jpeg_size);
-    cuttlefish::AppendToMessage(frame_buffer_update,
-                         static_cast<std::uint8_t>((sz & 0x7F) | 0x80),
-                         static_cast<std::uint8_t>(((sz >> 7) & 0x7F) | 0x80),
-                         static_cast<std::uint8_t>((sz >> 14) & 0xFF));
+    cuttlefish::AppendToMessage(
+        frame_buffer_update, static_cast<std::uint8_t>((sz & 0x7F) | 0x80),
+        static_cast<std::uint8_t>(((sz >> 7) & 0x7F) | 0x80),
+        static_cast<std::uint8_t>((sz >> 14) & 0xFF));
   }
 }
 
@@ -353,8 +352,9 @@ Message VncClientConnection::MakeRawFrameBufferUpdate(
 void VncClientConnection::AppendJpegStripeHeader(Message* frame_buffer_update,
                                                  const Stripe& stripe) {
   static constexpr std::uint8_t kJpegEncoding = 0x90;
-  cuttlefish::AppendToMessage(frame_buffer_update, stripe.x, stripe.y, stripe.width,
-                       stripe.height, kTightEncoding, kJpegEncoding);
+  cuttlefish::AppendToMessage(frame_buffer_update, stripe.x, stripe.y,
+                              stripe.width, stripe.height, kTightEncoding,
+                              kJpegEncoding);
   AppendJpegSize(frame_buffer_update, stripe.jpeg_data.size());
 }
 

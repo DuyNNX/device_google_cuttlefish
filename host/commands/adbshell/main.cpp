@@ -16,7 +16,8 @@
 
 /* Utility that uses an adb connection as the login shell. */
 
-#include "host/libs/config/cuttlefish_config.h"
+#include <errno.h>
+#include <unistd.h>
 
 #include <array>
 #include <cassert>
@@ -26,8 +27,7 @@
 #include <string>
 #include <vector>
 
-#include <errno.h>
-#include <unistd.h>
+#include "host/libs/config/cuttlefish_config.h"
 
 // Many of our users interact with CVDs via ssh. They expect to be able to
 // get an Android shell (as opposed to the host shell) with a single command.
@@ -76,15 +76,16 @@ std::string CuttlefishFindAdb() {
 }
 
 void SetCuttlefishConfigEnv() {
-  setenv(cuttlefish::kCuttlefishConfigEnvVarName, CuttlefishConfigLocation().c_str(),
-         true);
+  setenv(cuttlefish::kCuttlefishConfigEnvVarName,
+         CuttlefishConfigLocation().c_str(), true);
 }
 }  // namespace
 
 int main(int argc, char* argv[]) {
   SetCuttlefishConfigEnv();
   auto instance = cuttlefish::CuttlefishConfig::Get()
-      ->ForDefaultInstance().adb_device_name();
+                      ->ForDefaultInstance()
+                      .adb_device_name();
   std::string adb_path = CuttlefishFindAdb();
 
   std::vector<char*> new_argv = {

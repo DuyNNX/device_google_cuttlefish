@@ -16,11 +16,10 @@
 
 #pragma once
 
-#include <memory>
-
 #include <android-base/logging.h>
-
 #include <wayland-server-core.h>
+
+#include <memory>
 
 namespace wayland {
 

@@ -23,6 +23,5 @@ namespace vm_manager {
 
 bool ValidateHostConfiguration(std::vector<std::string>* config_commands);
 
-} // namespace vm_manager
-} // namespace cuttlefish
-
+}  // namespace vm_manager
+}  // namespace cuttlefish

@@ -22,7 +22,7 @@ using android::base::StartsWith;
 namespace cuttlefish {
 
 namespace {
-  constexpr auto kStunPrefix = "stun:";
+constexpr auto kStunPrefix = "stun:";
 }
 
 ServerConfig::ServerConfig(const std::vector<std::string>& stuns)
@@ -33,7 +33,7 @@ Json::Value ServerConfig::ToJson() const {
   for (const auto& str : stun_servers_) {
     Json::Value server;
     Json::Value urls(Json::ValueType::arrayValue);
-    urls.append(StartsWith(str, kStunPrefix)? str: kStunPrefix + str);
+    urls.append(StartsWith(str, kStunPrefix) ? str : kStunPrefix + str);
     server["urls"] = urls;
     ice_servers.append(server);
   }

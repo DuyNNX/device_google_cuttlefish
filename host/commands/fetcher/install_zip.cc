@@ -15,13 +15,12 @@
 
 #include "install_zip.h"
 
+#include <android-base/logging.h>
+#include <android-base/strings.h>
 #include <stdlib.h>
 
 #include <string>
 #include <vector>
-
-#include <android-base/strings.h>
-#include <android-base/logging.h>
 
 #include "common/libs/utils/archive.h"
 #include "common/libs/utils/subprocess.h"
@@ -30,10 +29,9 @@ std::vector<std::string> ExtractImages(const std::string& archive_file,
                                        const std::string& target_directory,
                                        const std::vector<std::string>& images) {
   cuttlefish::Archive archive(archive_file);
-  bool extracted =
-      images.size() > 0
-          ? archive.ExtractFiles(images, target_directory)
-          : archive.ExtractAll(target_directory);
+  bool extracted = images.size() > 0
+                       ? archive.ExtractFiles(images, target_directory)
+                       : archive.ExtractAll(target_directory);
   if (!extracted) {
     LOG(ERROR) << "Unable to extract images.";
     return {};

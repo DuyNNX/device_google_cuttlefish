@@ -16,7 +16,6 @@
  * limitations under the License.
  */
 
-
 #include <condition_variable>
 #include <memory>
 #include <mutex>

@@ -17,8 +17,6 @@
 #include "host/frontend/webrtc/lib/streamer.h"
 
 #include <android-base/logging.h>
-#include <json/json.h>
-
 #include <api/audio_codecs/audio_decoder_factory.h>
 #include <api/audio_codecs/audio_encoder_factory.h>
 #include <api/audio_codecs/builtin_audio_decoder_factory.h>
@@ -29,14 +27,15 @@
 #include <api/video_codecs/builtin_video_encoder_factory.h>
 #include <api/video_codecs/video_decoder_factory.h>
 #include <api/video_codecs/video_encoder_factory.h>
+#include <json/json.h>
 #include <media/base/video_broadcaster.h>
 #include <pc/video_track_source.h>
 
-#include "host/frontend/webrtc_operator/constants/signaling_constants.h"
 #include "host/frontend/webrtc/lib/client_handler.h"
 #include "host/frontend/webrtc/lib/port_range_socket_factory.h"
 #include "host/frontend/webrtc/lib/video_track_source_impl.h"
 #include "host/frontend/webrtc/lib/vp8only_encoder_factory.h"
+#include "host/frontend/webrtc_operator/constants/signaling_constants.h"
 
 namespace cuttlefish {
 namespace webrtc_streaming {
@@ -112,7 +111,7 @@ struct OperatorServerConfig {
 }  // namespace
 
 class Streamer::Impl : public WsConnectionObserver {
-public:
+ public:
   std::shared_ptr<ClientHandler> CreateClientHandler(int client_id);
 
   void SendMessageToClient(int client_id, const Json::Value& msg);
@@ -146,8 +145,7 @@ public:
 };
 
 Streamer::Streamer(std::unique_ptr<Streamer::Impl> impl)
-    : impl_(std::move(impl)) {
-}
+    : impl_(std::move(impl)) {}
 
 /* static */
 std::unique_ptr<Streamer> Streamer::Create(
@@ -160,21 +158,19 @@ std::unique_ptr<Streamer> Streamer::Create(
   impl->network_thread_ = CreateAndStartThread("network-thread");
   impl->worker_thread_ = CreateAndStartThread("work-thread");
   impl->signal_thread_ = CreateAndStartThread("signal-thread");
-  if (!impl->network_thread_ || !impl->worker_thread_ || !impl->signal_thread_) {
+  if (!impl->network_thread_ || !impl->worker_thread_ ||
+      !impl->signal_thread_) {
     return nullptr;
   }
 
   impl->peer_connection_factory_ = webrtc::CreatePeerConnectionFactory(
-      impl->network_thread_.get(),
-      impl->worker_thread_.get(),
-      impl->signal_thread_.get(),
-      nullptr /* default_adm */ ,
+      impl->network_thread_.get(), impl->worker_thread_.get(),
+      impl->signal_thread_.get(), nullptr /* default_adm */,
       webrtc::CreateBuiltinAudioEncoderFactory(),
       webrtc::CreateBuiltinAudioDecoderFactory(),
       std::make_unique<VP8OnlyEncoderFactory>(
           webrtc::CreateBuiltinVideoEncoderFactory()),
-      webrtc::CreateBuiltinVideoDecoderFactory(),
-      nullptr /* audio_mixer */,
+      webrtc::CreateBuiltinVideoDecoderFactory(), nullptr /* audio_mixer */,
       nullptr /* audio_processing */);
 
   if (!impl->peer_connection_factory_) {
@@ -241,11 +237,14 @@ void Streamer::Register(std::weak_ptr<OperatorObserver> observer) {
     auto ws_context = WsConnectionContext::Create();
     CHECK(ws_context) << "Failed to create websocket context";
     impl_->server_connection_ = ws_context->CreateConnection(
-        impl_->config_.operator_server.port, impl_->config_.operator_server.addr,
-        impl_->config_.operator_server.path, impl_->config_.operator_server.security,
-        impl_, impl_->config_.operator_server.http_headers);
+        impl_->config_.operator_server.port,
+        impl_->config_.operator_server.addr,
+        impl_->config_.operator_server.path,
+        impl_->config_.operator_server.security, impl_,
+        impl_->config_.operator_server.http_headers);
 
-    CHECK(impl_->server_connection_) << "Unable to create websocket connection object";
+    CHECK(impl_->server_connection_)
+        << "Unable to create websocket connection object";
 
     impl_->server_connection_->Connect();
   });
@@ -253,13 +252,14 @@ void Streamer::Register(std::weak_ptr<OperatorObserver> observer) {
 
 void Streamer::Unregister() {
   // Usually called from an application thread.
-  impl_->signal_thread_->PostTask(RTC_FROM_HERE,
-                                  [this]() { impl_->server_connection_.reset(); });
+  impl_->signal_thread_->PostTask(
+      RTC_FROM_HERE, [this]() { impl_->server_connection_.reset(); });
 }
 
 void Streamer::RecordDisplays(LocalRecorder& recorder) {
   for (auto& [key, display] : impl_->displays_) {
-    rtc::scoped_refptr<webrtc::VideoTrackSourceInterface> source = display.source;
+    rtc::scoped_refptr<webrtc::VideoTrackSourceInterface> source =
+        display.source;
     auto deleter = [](webrtc::VideoTrackSourceInterface* source) {
       source->Release();
     };
@@ -412,8 +412,8 @@ void Streamer::Impl::HandleClientMessage(const Json::Value& server_message) {
   client_handler->HandleMessage(client_message);
 }
 
-void Streamer::Impl::OnReceive(
-    const uint8_t* msg, size_t length, bool is_binary) {
+void Streamer::Impl::OnReceive(const uint8_t* msg, size_t length,
+                               bool is_binary) {
   // Usually called from websocket thread.
   Json::Value server_message;
   // Once OnReceive returns the buffer can be destroyed/recycled at any time, so
@@ -467,8 +467,7 @@ std::shared_ptr<ClientHandler> Streamer::Impl::CreateClientHandler(
   webrtc::PeerConnectionInterface::RTCConfiguration config;
   config.sdp_semantics = webrtc::SdpSemantics::kUnifiedPlan;
   config.enable_dtls_srtp = true;
-  config.servers.insert(config.servers.end(),
-                        operator_config_.servers.begin(),
+  config.servers.insert(config.servers.end(), operator_config_.servers.begin(),
                         operator_config_.servers.end());
   webrtc::PeerConnectionDependencies dependencies(client_handler.get());
   // PortRangeSocketFactory's super class' constructor needs to be called on the
@@ -499,7 +498,8 @@ std::shared_ptr<ClientHandler> Streamer::Impl::CreateClientHandler(
   return client_handler;
 }
 
-void Streamer::Impl::SendMessageToClient(int client_id, const Json::Value& msg) {
+void Streamer::Impl::SendMessageToClient(int client_id,
+                                         const Json::Value& msg) {
   LOG(VERBOSE) << "Sending to client: " << msg.toStyledString();
   CHECK(signal_thread_->IsCurrent())
       << __FUNCTION__ << " called from the wrong thread";

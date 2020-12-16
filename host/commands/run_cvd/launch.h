@@ -12,8 +12,7 @@
 namespace cuttlefish {
 
 std::vector<SharedFD> LaunchKernelLogMonitor(
-    const CuttlefishConfig& config,
-    ProcessMonitor* process_monitor,
+    const CuttlefishConfig& config, ProcessMonitor* process_monitor,
     unsigned int number_of_event_pipes);
 void LaunchAdbConnectorIfEnabled(ProcessMonitor* process_monitor,
                                  const CuttlefishConfig& config);
@@ -23,10 +22,9 @@ void LaunchSocketVsockProxyIfEnabled(ProcessMonitor* process_monitor,
 void LaunchModemSimulatorIfEnabled(const CuttlefishConfig& config,
                                    ProcessMonitor* process_monitor);
 
-void LaunchVNCServer(
-    const CuttlefishConfig& config,
-    ProcessMonitor* process_monitor,
-    std::function<bool(MonitorEntry*)> callback);
+void LaunchVNCServer(const CuttlefishConfig& config,
+                     ProcessMonitor* process_monitor,
+                     std::function<bool(MonitorEntry*)> callback);
 
 void LaunchTombstoneReceiver(const CuttlefishConfig& config,
                              ProcessMonitor* process_monitor);
@@ -58,4 +56,4 @@ void LaunchVehicleHalServerIfEnabled(const CuttlefishConfig& config,
 void LaunchConsoleForwarderIfEnabled(const CuttlefishConfig& config,
                                      ProcessMonitor* process_monitor);
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

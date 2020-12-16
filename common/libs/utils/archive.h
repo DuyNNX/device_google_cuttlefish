@@ -23,7 +23,8 @@ namespace cuttlefish {
 // Operations on archive files
 class Archive {
   std::string file;
-public:
+
+ public:
   Archive(const std::string& file);
   ~Archive();
 
@@ -34,4 +35,4 @@ public:
   std::string ExtractToMemory(const std::string& path);
 };
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

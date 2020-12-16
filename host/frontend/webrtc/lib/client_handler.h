@@ -16,17 +16,16 @@
 
 #pragma once
 
+#include <api/peer_connection_interface.h>
+#include <json/json.h>
+#include <pc/video_track_source.h>
+
 #include <functional>
 #include <memory>
 #include <optional>
 #include <sstream>
 #include <string>
 #include <vector>
-
-#include <json/json.h>
-
-#include <api/peer_connection_interface.h>
-#include <pc/video_track_source.h>
 
 #include "host/frontend/webrtc/lib/connection_observer.h"
 
@@ -94,12 +93,12 @@ class ClientHandler : public webrtc::PeerConnectionObserver,
 
  private:
   enum class State {
-      kNew,
-      kCreatingOffer,
-      kAwaitingAnswer,
-      kConnecting,
-      kConnected,
-      kFailed,
+    kNew,
+    kCreatingOffer,
+    kAwaitingAnswer,
+    kConnecting,
+    kConnected,
+    kFailed,
   };
   ClientHandler(int client_id, std::shared_ptr<ConnectionObserver> observer,
                 std::function<void(const Json::Value&)> send_client_cb,

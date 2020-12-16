@@ -64,7 +64,7 @@ class NetworkInterfaceManager {
   std::unique_ptr<NetlinkClient> nl_client_;
 
   NetworkInterfaceManager(const NetworkInterfaceManager&);
-  NetworkInterfaceManager& operator= (const NetworkInterfaceManager&);
+  NetworkInterfaceManager& operator=(const NetworkInterfaceManager&);
 };
 
 }  // namespace cuttlefish

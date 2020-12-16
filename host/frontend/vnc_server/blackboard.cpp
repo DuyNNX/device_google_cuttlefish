@@ -16,17 +16,18 @@
 
 #include "host/frontend/vnc_server/blackboard.h"
 
+#include <android-base/logging.h>
+#include <gflags/gflags.h>
+
 #include <algorithm>
 #include <utility>
 
-#include <gflags/gflags.h>
-#include <android-base/logging.h>
 #include "host/frontend/vnc_server/frame_buffer_watcher.h"
 
 DEFINE_bool(debug_blackboard, false,
             "Turn on detailed logging for the blackboard");
 
-#define DLOG(LEVEL)                                 \
+#define DLOG(LEVEL) \
   if (FLAGS_debug_blackboard) LOG(LEVEL)
 
 using cuttlefish::vnc::BlackBoard;

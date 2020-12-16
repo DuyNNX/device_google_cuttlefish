@@ -14,17 +14,19 @@
  * limitations under the License.
  */
 
+#include <android-base/logging.h>
+#include <fcntl.h>
+#include <gflags/gflags.h>
 #include <inttypes.h>
 #include <limits.h>
-#include <stdio.h>
-#include <stdint.h>
-#include <stdlib.h>
-#include <sys/types.h>
-#include <sys/stat.h>
-#include <sys/wait.h>
-#include <fcntl.h>
-#include <unistd.h>
 #include <signal.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <sys/stat.h>
+#include <sys/types.h>
+#include <sys/wait.h>
+#include <unistd.h>
 
 #include <algorithm>
 #include <cstdlib>
@@ -34,9 +36,6 @@
 #include <sstream>
 #include <string>
 #include <vector>
-
-#include <gflags/gflags.h>
-#include <android-base/logging.h>
 
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
@@ -49,9 +48,10 @@
 DEFINE_int32(instance_num, cuttlefish::GetInstance(),
              "Which instance to powerwash");
 
-DEFINE_int32(wait_for_launcher, 30,
-             "How many seconds to wait for the launcher to respond to the status "
-             "command. A value of zero means wait indefinetly");
+DEFINE_int32(
+    wait_for_launcher, 30,
+    "How many seconds to wait for the launcher to respond to the status "
+    "command. A value of zero means wait indefinetly");
 
 namespace cuttlefish {
 namespace {
@@ -92,7 +92,7 @@ int PowerwashCvdMain(int argc, char** argv) {
   struct timeval timeout = {FLAGS_wait_for_launcher, 0};
   int selected = Select(&read_set, nullptr, nullptr,
                         FLAGS_wait_for_launcher <= 0 ? nullptr : &timeout);
-  if (selected < 0){
+  if (selected < 0) {
     LOG(ERROR) << "Failed communication with the launcher monitor: "
                << strerror(errno);
     return 5;
@@ -131,15 +131,15 @@ int PowerwashCvdMain(int argc, char** argv) {
     LOG(ERROR) << "Boot failed";
     return 12;
   } else if (exit_code != RunnerExitCodes::kSuccess) {
-    LOG(ERROR) << "Unknown response: " << (int) exit_code;
+    LOG(ERROR) << "Unknown response: " << (int)exit_code;
     return 13;
   }
   LOG(INFO) << "Powerwash successful";
   return 0;
 }
 
-} // namespace
-} // namespace cuttlefish
+}  // namespace
+}  // namespace cuttlefish
 
 int main(int argc, char** argv) {
   return cuttlefish::PowerwashCvdMain(argc, argv);

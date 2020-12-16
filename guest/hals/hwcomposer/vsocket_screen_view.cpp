@@ -18,11 +18,11 @@
 
 #include "guest/hals/hwcomposer/vsocket_screen_view.h"
 
-#include <algorithm>
-
 #include <android-base/logging.h>
 #include <cutils/properties.h>
 #include <log/log.h>
+
+#include <algorithm>
 
 #include "common/libs/device_config/device_config.h"
 #include "common/libs/fs/shared_buf.h"
@@ -78,8 +78,7 @@ void VsocketScreenView::BroadcastLoop() {
       std::unique_lock<std::mutex> lock(mutex_);
 
       while (running_) {
-        if (std::any_of(display_helpers_.begin(),
-                        display_helpers_.end(),
+        if (std::any_of(display_helpers_.begin(), display_helpers_.end(),
                         [](const auto& display_helper) {
                           return display_helper->HasPresentBuffer();
                         })) {
@@ -139,8 +138,8 @@ void VsocketScreenView::PresentAcquiredBuffer(std::uint32_t display_number) {
   cond_var_.notify_all();
 }
 
-VsocketScreenView::DisplayHelper::DisplayHelper(
-    std::uint32_t display_number) : display_number_(display_number) {
+VsocketScreenView::DisplayHelper::DisplayHelper(std::uint32_t display_number)
+    : display_number_(display_number) {
   buffer_size_ = ScreenSizeBytes(display_number);
   buffers_.resize(kNumBuffersPerDisplay * buffer_size_);
 
@@ -186,7 +185,6 @@ bool VsocketScreenView::DisplayHelper::HasPresentBuffer() {
   std::lock_guard<std::mutex> present_lock(present_mutex_);
   return present_buffer_index_.has_value();
 }
-
 
 bool VsocketScreenView::DisplayHelper::SendPresentBufferIfAvailable(
     cuttlefish::SharedFD* connection) {

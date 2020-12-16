@@ -117,15 +117,14 @@ void MiscService::TimeUpdate() {
   auto tzdiff = (int)std::difftime(t_local_time, t_gm_time) / (60 * 60);
 
   std::stringstream ss;
-  ss << "%CTZV: \"" << std::setfill('0') << std::setw(2) << local_time.tm_year % 100 << "/"
-                    << std::setfill('0') << std::setw(2) << local_time.tm_mon + 1 << "/"
-                    << std::setfill('0') << std::setw(2) << local_time.tm_mday << ","
-                    << std::setfill('0') << std::setw(2) << local_time.tm_hour << ":"
-                    << std::setfill('0') << std::setw(2) << local_time.tm_min << ":"
-                    << std::setfill('0') << std::setw(2) << local_time.tm_sec
-                    << (tzdiff >= 0 ? '+' : '-')
-                    << (tzdiff >= 0 ? tzdiff : -tzdiff) << ":"
-                    << local_time.tm_isdst << "\"";
+  ss << "%CTZV: \"" << std::setfill('0') << std::setw(2)
+     << local_time.tm_year % 100 << "/" << std::setfill('0') << std::setw(2)
+     << local_time.tm_mon + 1 << "/" << std::setfill('0') << std::setw(2)
+     << local_time.tm_mday << "," << std::setfill('0') << std::setw(2)
+     << local_time.tm_hour << ":" << std::setfill('0') << std::setw(2)
+     << local_time.tm_min << ":" << std::setfill('0') << std::setw(2)
+     << local_time.tm_sec << (tzdiff >= 0 ? '+' : '-')
+     << (tzdiff >= 0 ? tzdiff : -tzdiff) << ":" << local_time.tm_isdst << "\"";
 
   SendUnsolicitedCommand(ss.str());
 }

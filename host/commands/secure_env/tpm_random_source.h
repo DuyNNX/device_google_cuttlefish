@@ -25,14 +25,15 @@ struct ESYS_CONTEXT;
  * RandomSource is used by the OpenSSL HMAC key and AES key implementations.
  */
 class TpmRandomSource : public keymaster::RandomSource {
-public:
+ public:
   TpmRandomSource(ESYS_CONTEXT* esys);
   virtual ~TpmRandomSource() = default;
 
-  keymaster_error_t GenerateRandom(
-      uint8_t* buffer, size_t length) const override;
+  keymaster_error_t GenerateRandom(uint8_t* buffer,
+                                   size_t length) const override;
 
   keymaster_error_t AddRngEntropy(const uint8_t*, size_t) const;
-private:
+
+ private:
   ESYS_CONTEXT* esys_;
 };

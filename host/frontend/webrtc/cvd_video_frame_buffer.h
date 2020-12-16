@@ -50,4 +50,4 @@ class CvdVideoFrameBuffer : public webrtc_streaming::VideoFrameBuffer {
   std::vector<std::uint8_t> v_;
 };
 
-}
+}  // namespace cuttlefish

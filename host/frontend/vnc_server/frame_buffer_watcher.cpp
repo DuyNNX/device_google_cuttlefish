@@ -16,6 +16,8 @@
 
 #include "host/frontend/vnc_server/frame_buffer_watcher.h"
 
+#include <android-base/logging.h>
+
 #include <algorithm>
 #include <cstdint>
 #include <cstring>
@@ -25,7 +27,6 @@
 #include <thread>
 #include <utility>
 
-#include <android-base/logging.h>
 #include "host/frontend/vnc_server/vnc_utils.h"
 #include "host/libs/screen_connector/screen_connector.h"
 

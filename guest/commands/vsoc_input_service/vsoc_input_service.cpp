@@ -16,18 +16,17 @@
 
 #include "vsoc_input_service.h"
 
+#include <android-base/logging.h>
+#include <gflags/gflags.h>
 #include <linux/input.h>
 #include <linux/uinput.h>
 #include <linux/virtio_input.h>
+#include <log/log.h>
 
 #include <thread>
 
-#include <android-base/logging.h>
-#include <gflags/gflags.h>
-#include <log/log.h>
-
-#include "common/libs/fs/shared_fd.h"
 #include "common/libs/device_config/device_config.h"
+#include "common/libs/fs/shared_fd.h"
 
 using cuttlefish::input_events::InputEvent;
 using cuttlefish_input_service::VirtualDeviceBase;
@@ -72,8 +71,7 @@ bool VSoCInputService::SetUpDevices() {
   const auto& display_config = device_config.display_config(0);
 
   virtual_touchscreen_.reset(
-      new VirtualTouchScreen(display_config.width(),
-                             display_config.height()));
+      new VirtualTouchScreen(display_config.width(), display_config.height()));
   if (!virtual_touchscreen_->SetUp()) {
     return false;
   }
@@ -87,17 +85,21 @@ bool VSoCInputService::ProcessEvents() {
 
   LOG(INFO) << "Connecting to the keyboard at " << FLAGS_keyboard_port;
   if (FLAGS_keyboard_port) {
-    keyboard_fd = cuttlefish::SharedFD::VsockClient(2, FLAGS_keyboard_port, SOCK_STREAM);
+    keyboard_fd =
+        cuttlefish::SharedFD::VsockClient(2, FLAGS_keyboard_port, SOCK_STREAM);
     if (!keyboard_fd->IsOpen()) {
-      LOG(ERROR) << "Could not connect to the keyboard at vsock:2:" << FLAGS_keyboard_port;
+      LOG(ERROR) << "Could not connect to the keyboard at vsock:2:"
+                 << FLAGS_keyboard_port;
     }
     LOG(INFO) << "Connected to keyboard";
   }
   LOG(INFO) << "Connecting to the touchscreen at " << FLAGS_keyboard_port;
   if (FLAGS_touch_port) {
-    touch_fd = cuttlefish::SharedFD::VsockClient(2, FLAGS_touch_port, SOCK_STREAM);
+    touch_fd =
+        cuttlefish::SharedFD::VsockClient(2, FLAGS_touch_port, SOCK_STREAM);
     if (!touch_fd->IsOpen()) {
-      LOG(ERROR) << "Could not connect to the touch at vsock:2:" << FLAGS_touch_port;
+      LOG(ERROR) << "Could not connect to the touch at vsock:2:"
+                 << FLAGS_touch_port;
     }
     LOG(INFO) << "Connected to touch";
   }
@@ -109,10 +111,10 @@ bool VSoCInputService::ProcessEvents() {
       if (touch_fd->Read(&event, sizeof(event)) != sizeof(event)) {
         LOG(FATAL) << "Could not read touch event: " << touch_fd->StrError();
       }
-      return InputEvent {
-        .type = event.type,
-        .code = event.code,
-        .value = event.value,
+      return InputEvent{
+          .type = event.type,
+          .code = event.code,
+          .value = event.value,
       };
     });
   });
@@ -120,12 +122,13 @@ bool VSoCInputService::ProcessEvents() {
     EventLoop(virtual_keyboard_, [keyboard_fd]() {
       struct virtio_input_event event;
       if (keyboard_fd->Read(&event, sizeof(event)) != sizeof(event)) {
-        LOG(FATAL) << "Could not read keyboard event: " << keyboard_fd->StrError();
+        LOG(FATAL) << "Could not read keyboard event: "
+                   << keyboard_fd->StrError();
       }
-      return InputEvent {
-        .type = event.type,
-        .code = event.code,
-        .value = event.value,
+      return InputEvent{
+          .type = event.type,
+          .code = event.code,
+          .value = event.value,
       };
     });
   });

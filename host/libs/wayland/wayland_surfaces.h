@@ -14,14 +14,14 @@
  * limitations under the License.
  */
 
-
 #pragma once
+
+#include <stdint.h>
 
 #include <future>
 #include <memory>
 #include <mutex>
 #include <optional>
-#include <stdint.h>
 #include <thread>
 #include <unordered_map>
 
@@ -56,9 +56,8 @@ class Surfaces {
   std::mutex surfaces_mutex_;
   std::unordered_map<std::uint32_t, std::unique_ptr<Surface>> surfaces_;
 
-  using FrameCallbackPackaged =
-    std::packaged_task<void(std::uint32_t /*display_number*/,
-                            std::uint8_t* /*frame_bytes*/)>;
+  using FrameCallbackPackaged = std::packaged_task<void(
+      std::uint32_t /*display_number*/, std::uint8_t* /*frame_bytes*/)>;
 
   std::mutex callback_mutex_;
   std::optional<FrameCallbackPackaged*> callback_;

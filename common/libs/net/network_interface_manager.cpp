@@ -29,8 +29,7 @@
 
 namespace cuttlefish {
 namespace {
-NetlinkRequest BuildLinkRequest(
-    const NetworkInterface& interface) {
+NetlinkRequest BuildLinkRequest(const NetworkInterface& interface) {
   NetlinkRequest request(RTM_SETLINK, 0);
   request.AddIfInfo(interface.Index(), interface.IsOperational());
   if (!interface.Name().empty()) {
@@ -40,8 +39,7 @@ NetlinkRequest BuildLinkRequest(
   return request;
 }
 
-NetlinkRequest BuildAddrRequest(
-    const NetworkInterface& interface) {
+NetlinkRequest BuildAddrRequest(const NetworkInterface& interface) {
   NetlinkRequest request(RTM_NEWADDR, 0);
   request.AddAddrInfo(interface.Index(), interface.PrefixLength());
   in_addr_t address{inet_addr(interface.Address().c_str())};

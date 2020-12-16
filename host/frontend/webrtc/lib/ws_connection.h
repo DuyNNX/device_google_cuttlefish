@@ -15,6 +15,7 @@
 
 #pragma once
 
+#include <libwebsockets.h>
 #include <string.h>
 
 #include <deque>
@@ -25,8 +26,6 @@
 #include <string>
 #include <thread>
 #include <vector>
-
-#include <libwebsockets.h>
 
 class WsConnectionObserver {
  public:

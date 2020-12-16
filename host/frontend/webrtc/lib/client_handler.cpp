@@ -18,14 +18,13 @@
 
 #include "host/frontend/webrtc/lib/client_handler.h"
 
-#include <vector>
-
+#include <android-base/logging.h>
 #include <json/json.h>
 #include <json/writer.h>
 #include <netdb.h>
 #include <openssl/rand.h>
 
-#include <android-base/logging.h>
+#include <vector>
 
 #include "host/frontend/webrtc/lib/keyboard.h"
 #include "host/frontend/webrtc/lib/utils.h"
@@ -141,7 +140,7 @@ class ControlChannelHandler : public webrtc::DataChannelObserver {
   void OnStateChange() override;
   void OnMessage(const webrtc::DataBuffer &msg) override;
 
-  void Send(const Json::Value& message);
+  void Send(const Json::Value &message);
   void Send(const uint8_t *msg, size_t size, bool binary);
 
  private:
@@ -188,12 +187,12 @@ void InputChannelHandler::OnMessage(const webrtc::DataBuffer &msg) {
   }
   auto event_type = evt["type"].asString();
   if (event_type == "mouse") {
-    auto result =
-        ValidationResult::ValidateJsonObject(evt, "mouse",
-                           {{"down", Json::ValueType::intValue},
-                            {"x", Json::ValueType::intValue},
-                            {"y", Json::ValueType::intValue},
-                            {"display_label", Json::ValueType::stringValue}});
+    auto result = ValidationResult::ValidateJsonObject(
+        evt, "mouse",
+        {{"down", Json::ValueType::intValue},
+         {"x", Json::ValueType::intValue},
+         {"y", Json::ValueType::intValue},
+         {"display_label", Json::ValueType::stringValue}});
     if (!result.ok()) {
       LOG(ERROR) << result.error();
       return;
@@ -205,14 +204,14 @@ void InputChannelHandler::OnMessage(const webrtc::DataBuffer &msg) {
 
     observer_->OnTouchEvent(label, x, y, down);
   } else if (event_type == "multi-touch") {
-    auto result =
-        ValidationResult::ValidateJsonObject(evt, "multi-touch",
-                           {{"id", Json::ValueType::arrayValue},
-                            {"down", Json::ValueType::intValue},
-                            {"x", Json::ValueType::arrayValue},
-                            {"y", Json::ValueType::arrayValue},
-                            {"slot", Json::ValueType::arrayValue},
-                            {"display_label", Json::ValueType::stringValue}});
+    auto result = ValidationResult::ValidateJsonObject(
+        evt, "multi-touch",
+        {{"id", Json::ValueType::arrayValue},
+         {"down", Json::ValueType::intValue},
+         {"x", Json::ValueType::arrayValue},
+         {"y", Json::ValueType::arrayValue},
+         {"slot", Json::ValueType::arrayValue},
+         {"display_label", Json::ValueType::stringValue}});
     if (!result.ok()) {
       LOG(ERROR) << result.error();
       return;
@@ -228,10 +227,10 @@ void InputChannelHandler::OnMessage(const webrtc::DataBuffer &msg) {
 
     observer_->OnMultiTouchEvent(label, idArr, slotArr, xArr, yArr, down, size);
   } else if (event_type == "keyboard") {
-    auto result =
-        ValidationResult::ValidateJsonObject(evt, "keyboard",
-                           {{"event_type", Json::ValueType::stringValue},
-                            {"keycode", Json::ValueType::stringValue}});
+    auto result = ValidationResult::ValidateJsonObject(
+        evt, "keyboard",
+        {{"event_type", Json::ValueType::stringValue},
+         {"keycode", Json::ValueType::stringValue}});
     if (!result.ok()) {
       LOG(ERROR) << result.error();
       return;
@@ -285,7 +284,7 @@ ControlChannelHandler::ControlChannelHandler(
     std::shared_ptr<ConnectionObserver> observer)
     : control_channel_(control_channel), observer_(observer) {
   control_channel->RegisterObserver(this);
-  observer_->OnControlChannelOpen([this](const Json::Value& message) {
+  observer_->OnControlChannelOpen([this](const Json::Value &message) {
     this->Send(message);
     return true;
   });
@@ -305,10 +304,10 @@ void ControlChannelHandler::OnMessage(const webrtc::DataBuffer &msg) {
   observer_->OnControlMessage(msg.data.cdata(), msg.size());
 }
 
-void ControlChannelHandler::Send(const Json::Value& message) {
+void ControlChannelHandler::Send(const Json::Value &message) {
   Json::FastWriter writer;
   std::string message_string = writer.write(message);
-  Send(reinterpret_cast<const uint8_t*>(message_string.c_str()),
+  Send(reinterpret_cast<const uint8_t *>(message_string.c_str()),
        message_string.size(), /*binary=*/false);
 }
 
@@ -419,8 +418,8 @@ void ClientHandler::OnSetSDPFailure(webrtc::RTCError error) {
 
 void ClientHandler::HandleMessage(const Json::Value &message) {
   {
-    auto result = ValidationResult::ValidateJsonObject(message, "",
-                                     {{"type", Json::ValueType::stringValue}});
+    auto result = ValidationResult::ValidateJsonObject(
+        message, "", {{"type", Json::ValueType::stringValue}});
     if (!result.ok()) {
       LogAndReplyError(result.error());
       return;
@@ -432,7 +431,8 @@ void ClientHandler::HandleMessage(const Json::Value &message) {
     // start in any state after the answer is returned.
     if (state_ == State::kCreatingOffer) {
       // An offer has been requested already
-      LogAndReplyError("Multiple requests for offer received from single client");
+      LogAndReplyError(
+          "Multiple requests for offer received from single client");
       return;
     }
     state_ = State::kCreatingOffer;
@@ -449,8 +449,8 @@ void ClientHandler::HandleMessage(const Json::Value &message) {
       LogAndReplyError("Received unexpected SDP answer");
       return;
     }
-    auto result = ValidationResult::ValidateJsonObject(message, type,
-                                     {{"sdp", Json::ValueType::stringValue}});
+    auto result = ValidationResult::ValidateJsonObject(
+        message, type, {{"sdp", Json::ValueType::stringValue}});
     if (!result.ok()) {
       LogAndReplyError(result.error());
       return;
@@ -486,14 +486,13 @@ void ClientHandler::HandleMessage(const Json::Value &message) {
     }
     auto candidate_json = message["candidate"];
     {
-      auto result =
-          ValidationResult::ValidateJsonObject(candidate_json,
-                                               "ice-candidate/candidate",
-                             {
-                                 {"sdpMid", Json::ValueType::stringValue},
-                                 {"candidate", Json::ValueType::stringValue},
-                                 {"sdpMLineIndex", Json::ValueType::intValue},
-                             });
+      auto result = ValidationResult::ValidateJsonObject(
+          candidate_json, "ice-candidate/candidate",
+          {
+              {"sdpMid", Json::ValueType::stringValue},
+              {"candidate", Json::ValueType::stringValue},
+              {"sdpMLineIndex", Json::ValueType::intValue},
+          });
       if (!result.ok()) {
         LogAndReplyError(result.error());
         return;

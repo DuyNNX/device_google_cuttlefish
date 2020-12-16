@@ -31,12 +31,13 @@
 // will listent to one server fd for incoming sms/phone call
 // there should be at least 1 valid fd
 DEFINE_string(server_fds, "", "A comma separated list of file descriptors");
-DEFINE_int32(sim_type, 1, "Sim type: 1 for normal, 2 for CtsCarrierApiTestCases");
+DEFINE_int32(sim_type, 1,
+             "Sim type: 1 for normal, 2 for CtsCarrierApiTestCases");
 
 std::vector<cuttlefish::SharedFD> ServerFdsFromCmdline() {
   // Validate the parameter
   std::string fd_list = FLAGS_server_fds;
-  for (auto c: fd_list) {
+  for (auto c : fd_list) {
     if (c != ',' && (c < '0' || c > '9')) {
       LOG(ERROR) << "Invalid file descriptor list: " << fd_list;
       std::exit(1);
@@ -45,7 +46,7 @@ std::vector<cuttlefish::SharedFD> ServerFdsFromCmdline() {
 
   auto fds = android::base::Split(fd_list, ",");
   std::vector<cuttlefish::SharedFD> shared_fds;
-  for (auto& fd_str: fds) {
+  for (auto& fd_str : fds) {
     auto fd = std::stoi(fd_str);
     auto shared_fd = cuttlefish::SharedFD::Dup(fd);
     close(fd);
@@ -72,8 +73,9 @@ int main(int argc, char** argv) {
   }
 
   LOG(INFO) << "Start modem simulator, server_fds: " << FLAGS_server_fds
-            << ", Sim type: " << ((FLAGS_sim_type == 2) ?
-                "special for CtsCarrierApiTestCases" : "normal" );
+            << ", Sim type: "
+            << ((FLAGS_sim_type == 2) ? "special for CtsCarrierApiTestCases"
+                                      : "normal");
 
   auto server_fds = ServerFdsFromCmdline();
   if (server_fds.empty()) {
@@ -81,7 +83,8 @@ int main(int argc, char** argv) {
     return -1;
   }
 
-  cuttlefish::NvramConfig::InitNvramConfigService(server_fds.size(), FLAGS_sim_type);
+  cuttlefish::NvramConfig::InitNvramConfigService(server_fds.size(),
+                                                  FLAGS_sim_type);
 
   // Don't get a SIGPIPE from the clients
   if (sigaction(SIGPIPE, nullptr, nullptr) != 0) {
@@ -96,10 +99,12 @@ int main(int argc, char** argv) {
   std::vector<std::shared_ptr<cuttlefish::ModemSimulator>> modem_simulators;
 
   for (auto& fd : server_fds) {
-    CHECK(fd->IsOpen()) << "Error creating or inheriting modem simulator server: "
+    CHECK(fd->IsOpen())
+        << "Error creating or inheriting modem simulator server: "
         << fd->StrError();
 
-    auto modem_simulator = std::make_shared<cuttlefish::ModemSimulator>(modem_id);
+    auto modem_simulator =
+        std::make_shared<cuttlefish::ModemSimulator>(modem_id);
     auto channel_monitor =
         std::make_unique<cuttlefish::ChannelMonitor>(modem_simulator.get(), fd);
 
@@ -146,7 +151,8 @@ int main(int argc, char** argv) {
         for (auto modem : modem_simulators) {
           modem->SaveModemState();
         }
-        cuttlefish::WriteAll(conn, "OK"); // Ignore the return value. Exit anyway.
+        cuttlefish::WriteAll(conn,
+                             "OK");  // Ignore the return value. Exit anyway.
         std::exit(cuttlefish::kSuccess);
       } else if (buf.compare(0, 3, "REM") == 0) {  // REMO for modem id 0 ...
         // Remote request from other cuttlefish instance

@@ -18,9 +18,9 @@
 #include <wakelock/wakelock.h>
 
 int main() {
-    android::wakelock::WakeLock wl{"suspend_blocker"};  // RAII object
+  android::wakelock::WakeLock wl{"suspend_blocker"};  // RAII object
 
-    sigset_t mask;
-    sigemptyset(&mask);
-    return sigsuspend(&mask);  // Infinite sleep
+  sigset_t mask;
+  sigemptyset(&mask);
+  return sigsuspend(&mask);  // Infinite sleep
 }

@@ -14,10 +14,10 @@
  * limitations under the License.
  */
 
+#include <gflags/gflags.h>
+
 #include <algorithm>
 #include <string>
-
-#include <gflags/gflags.h>
 
 #include "host/frontend/vnc_server/vnc_server.h"
 #include "host/frontend/vnc_server/vnc_utils.h"

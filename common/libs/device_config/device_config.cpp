@@ -16,10 +16,10 @@
 
 #include "device_config.h"
 
+#include <android-base/logging.h>
+
 #include <sstream>
 #include <type_traits>
-
-#include <android-base/logging.h>
 
 #include "common/libs/fs/shared_fd_stream.h"
 
@@ -31,6 +31,6 @@ bool DeviceConfigHelper::SendDeviceConfig(SharedFD fd) {
 }
 
 DeviceConfigHelper::DeviceConfigHelper(const DeviceConfig& device_config)
-  : device_config_(device_config) {}
+    : device_config_(device_config) {}
 
 }  // namespace cuttlefish
