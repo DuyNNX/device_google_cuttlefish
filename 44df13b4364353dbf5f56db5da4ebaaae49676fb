@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c769de0_32311242",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-16T01:08:57Z",
+      "side": 1,
+      "message": "Intended to notify comments update, NOT INTENDED to trigger a build. No real new patch set is available yet. ",
+      "revId": "44df13b4364353dbf5f56db5da4ebaaae49676fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a113cc4b_c5641e3d",
@@ -58,6 +75,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fda7812e_5791ba65",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-16T01:08:57Z",
+      "side": 1,
+      "message": "Will do so, and leave a short comment on the two processed frame types in VNC and WebRTC, respectively. I did not want anyone to modify the type without implementing their move semantic, as I wanted to make sure that moving items around should be done at low cost.",
+      "parentUuid": "a113cc4b_c5641e3d",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 2
+      },
+      "revId": "44df13b4364353dbf5f56db5da4ebaaae49676fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61170348_e8c2b1f7",
@@ -71,6 +112,30 @@
       "writtenOn": "2020-12-15T18:19:37Z",
       "side": 1,
       "message": "Can we rename MsgT to something along the lines of CachedFrameType/ProcessedFrameType/QueueFrameType? \n\nIf you agree with the above, could we also rename FrameCallback to something along the lines of GenerateCachedFrameCallback/GenerateProcessedFrameCallback/GenerateQueuedFrameCallback?\n\nMsgT is a very generic name and it required a bit of a scan through this change to understand what the message was.",
+      "range": {
+        "startLine": 46,
+        "startChar": 18,
+        "endLine": 46,
+        "endChar": 22
+      },
+      "revId": "44df13b4364353dbf5f56db5da4ebaaae49676fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f79f976_d0e508f7",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-16T01:08:57Z",
+      "side": 1,
+      "message": "Thank you!Actually, naming is one of the hardest parts to me. Will do.",
+      "parentUuid": "61170348_e8c2b1f7",
       "range": {
         "startLine": 46,
         "startChar": 18,
@@ -106,6 +171,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34ea979d_4f03dbb1",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-16T01:08:57Z",
+      "side": 1,
+      "message": "For SocketBasedScreenConnector, your suggestion is better in all terms. Thus, please let me focus on the Wayland one. \n\nWhat should be considered would be as follows. We do not want an additional copy of the raw frame. I guess, we may be using some external library for wayland implementation. \n\nvoid WaylandServer::OnNextFrame(const Surfaces::FrameCallback\u0026 callback) {\n  server_state_-\u003esurfaces_.OnNextFrame(callback);\n}\n\nThe code above may send the callback to Wayland external library, which I assumed.\n\nThat implementation may or may not be reusing the buffer to keep its raw frame. If it is an external library, I was not sure if I could assume that the raw frame buffer is not reused. If I copy the pointer, enqueue, and use it later on, would it be pointing to the same frame, or one of the following frames? \n\nThus, I did not want to make an assumption that Wayland creates a new heap buffer every time it executes the callback function and pass the buffer as a parameter to the callback function. \n\nAlternatively, I intended that the streamer lets WaylandScreenConnector and ScreenConnectorProxy how to process a raw frame. \n\nWhat would be your thoughts?\n\nAs a very, very extreme example, let\u0027s imagine that Wayland has a global variable:\n std::unit8_t g_buffer[ENOUGH_SIZE] {0};\n\nThen, it stores the frame in g_buffer, and discard whenever it receives the next frame. Then, Wayland implementatioon (deep down in surfaces_.OnNextFrame()) will pass g_buffer as the callback function\u0027s parameter. In that case, we can move the pointer around, I think. \n\nThe real implementation will be definitely different. However, I was not sure if the pointer passed to the callback would be always a newly heap-allocated buffer or not. I did not want to make an assumption for that.",
+      "parentUuid": "e6bf1580_ea3aecfc",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 52,
+        "endChar": 26
+      },
+      "revId": "44df13b4364353dbf5f56db5da4ebaaae49676fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8fd98f70_ae8556c1",
         "filename": "host/libs/screen_connector/screen_connector.h",
         "patchSetId": 3
@@ -117,6 +206,30 @@
       "writtenOn": "2020-12-15T18:19:37Z",
       "side": 1,
       "message": "Can you update this comment? IIUC, this should be something along the lines of \"Blocks until the next processed/queued/cached frame is available.\"",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 16
+      },
+      "revId": "44df13b4364353dbf5f56db5da4ebaaae49676fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e1bc106_2089581a",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-16T01:08:57Z",
+      "side": 1,
+      "message": "Thank you! I\u0027d like the webRTC and VNC not to know how the OnNextFrame is implemented internally. I\u0027d like them to think that the call is blocking, and returns a processed frame if succeeded. False, Null Frame, etc, otherwise. However, my comment is clearly incorrect. \n\nI\u0027d say:\n\"Runs the give callback on the next available frame, and returns the processed frame if successful.\"\n\nBesides, regarding what it returns when not successful, I\u0027ll need to review std::optional, make a decision, and update the comment accordingly.",
+      "parentUuid": "8fd98f70_ae8556c1",
       "range": {
         "startLine": 80,
         "startChar": 2,
@@ -150,6 +263,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef35fbeb_5a86df65",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-16T01:08:57Z",
+      "side": 1,
+      "message": "Thank you so much! I did not know std::optional. :) I will review, and come up with the best I can think of, based on your suggestion.",
+      "parentUuid": "89e575f6_c9823957",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 24
+      },
+      "revId": "44df13b4364353dbf5f56db5da4ebaaae49676fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f47a2a6_1ae1b2ed",
@@ -163,6 +300,30 @@
       "writtenOn": "2020-12-15T18:19:37Z",
       "side": 1,
       "message": "q_not_empty_mtx_ (underscore name for member)",
+      "range": {
+        "startLine": 92,
+        "startChar": 30,
+        "endLine": 92,
+        "endChar": 41
+      },
+      "revId": "44df13b4364353dbf5f56db5da4ebaaae49676fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1bcc5f9_8f45e847",
+        "filename": "host/libs/screen_connector/screen_connector_ctrl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-16T01:08:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f47a2a6_1ae1b2ed",
       "range": {
         "startLine": 92,
         "startChar": 30,
@@ -219,6 +380,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b726d1e7_dd7f473f",
+        "filename": "host/libs/screen_connector/screen_connector_ctrl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-16T01:08:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ad4e4e6_6dfea0c0",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 39
+      },
+      "revId": "44df13b4364353dbf5f56db5da4ebaaae49676fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "636ce9c4_23c998fd",
+        "filename": "host/libs/screen_connector/screen_connector_ctrl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-16T01:08:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5027930_c133c35b",
+      "range": {
+        "startLine": 93,
+        "startChar": 30,
+        "endLine": 93,
+        "endChar": 38
+      },
+      "revId": "44df13b4364353dbf5f56db5da4ebaaae49676fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b931182c_c5e4cc59",
@@ -232,6 +441,30 @@
       "writtenOn": "2020-12-15T18:19:37Z",
       "side": 1,
       "message": "IIUC, this might be one difference from the existing behavior? With PushBack() waiting on Full(), if the webrtc/vnc streamer thread gets staled or can\u0027t process the frames fast enough for some reason, this queue will become full and the ScreenConnectorProxy::FrameFetchingLoop() will get stuck. Perhaps we want to replace having a queue with having a mailbox (having a single variable for the latest frame, drop the previous frame if a newer frame becomes available even if the previous frame has not yet been processed)? WDYT?",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 5
+      },
+      "revId": "44df13b4364353dbf5f56db5da4ebaaae49676fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d59e5fc_2e782a49",
+        "filename": "host/libs/screen_connector/screen_connector_queue.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-16T01:08:57Z",
+      "side": 1,
+      "message": "The idea was FrameFetchingLoop should call OnNextFrame internally only when webRTC or VNC calls OnNextFrame. \n\nIf VNC does not call fast enough to consume the queue, my intention was to stop WaylandScreenConnector::OnNextFrame() from being called too fast. Before this change, if VNC was staled or did not call OnFrameAfter() that fast, the WaylandScreenConnector::OnFrameAfter() would not have been called fast enough either. The latter was called only when VNC called OnFrameAfter().\n\nWhat would be your thought?",
+      "parentUuid": "b931182c_c5e4cc59",
       "range": {
         "startLine": 69,
         "startChar": 4,
