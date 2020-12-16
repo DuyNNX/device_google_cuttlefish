@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc035748_2593ec79",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-16T22:04:24Z",
+      "side": 1,
+      "message": "Sorry, I realize that this part is just transplanted from the c++ file from the existing code, but can this return a std::unique_ptr\u003cScreenConnectorProxy\u003e instead of a raw owning pointer?",
+      "range": {
+        "startLine": 58,
+        "startChar": 9,
+        "endLine": 58,
+        "endChar": 29
+      },
+      "revId": "51767d7fd896d8b35ba1f2975b6f8804614f1c8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4713b59c_706380c8",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-16T22:04:24Z",
+      "side": 1,
+      "message": "Similar to the comment below, but this is also only safe while there is one consumer of frames from the queue. Please document this assumption somewhere.",
+      "range": {
+        "startLine": 96,
+        "startChar": 6,
+        "endLine": 99,
+        "endChar": 26
+      },
+      "revId": "51767d7fd896d8b35ba1f2975b6f8804614f1c8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c5c8e9b_f25a59f3",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-16T22:04:24Z",
+      "side": 1,
+      "message": "Not sure how much it matters, but this is only safe while there\u0027s a single consumer of queue members. The mutexes / condition variables between the queue and control classes are unrelated, so theoretically two consumers could be calling WaitItem, and both could return from WaitItem and try to retrieve something off the queue when there is only one element available.",
+      "range": {
+        "startLine": 127,
+        "startChar": 6,
+        "endLine": 128,
+        "endChar": 28
+      },
+      "revId": "51767d7fd896d8b35ba1f2975b6f8804614f1c8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f415efe_7c1d88da",
+        "filename": "host/libs/screen_connector/screen_connector_common.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-16T22:04:24Z",
+      "side": 1,
+      "message": "Please check the return value of CuttlefishConfig::Get() for null here and in the functions below, it may return a null pointer.\n\n  CHECK(config) \u003c\u003c \"Config is missing\";\n\nis probably fine, it\u0027s a guaranteed abort with a message to the logs rather than a segfault.",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 54
+      },
+      "revId": "51767d7fd896d8b35ba1f2975b6f8804614f1c8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ee1da30_23a31a2b",
+        "filename": "host/libs/screen_connector/screen_connector_ctrl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-16T22:04:24Z",
+      "side": 1,
+      "message": "I\u0027m not clear on the semantics of this method. The reason to use checks together with condition variables is that the condition variable may have extra wake ups at the wrong time, and it will go back to waiting if the check fails.\n\nAs implemented here, the function `f` is called on unexpected wakeups, which are not guaranteed. `f` may be called 0, 1, or multiple times before WaitForAndroidMode returns, and only at times when check() is false.\n\nMy assumption from seeing the function signature is that it would call `f` with `args` when it finished waiting for the condition, not at random times while waiting for the condition to become true. Can you please clarify with a comment how this function is supposed to work?\n\nIf it is intended to call the function afterwards, the implementation would be more like\n\n  while (!check()) {\n    and_mode_cvd_.wait(lock);\n  }\n  f(std::forward\u003cArgs\u003e(args)...);\n\nor, since the condition is already a lambda\n\n  and_mode_cv_.wait(lock, check);\n  f(std::forward\u003cArgs\u003e(args)...);\n\nSee (2) on https://en.cppreference.com/w/cpp/thread/condition_variable/wait",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 5
+      },
+      "revId": "51767d7fd896d8b35ba1f2975b6f8804614f1c8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07e400d0_76850409",
+        "filename": "host/libs/screen_connector/screen_connector_ctrl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-16T22:04:24Z",
+      "side": 1,
+      "message": "This isn\u0027t safe from spurious wakeups: condition variables may have unexpected wakeups that don\u0027t come from a signal. That\u0027s the motivation for tying condition variable checks to a predicate / check that makes sure the wakeup was for a valid reason.\n\nThis condition variable looks like it\u0027s related to the frame queue, can it be moved to ScreenConnectorQueue so it can have a condition related to whether there are actually items in the queue?",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 31
+      },
+      "revId": "51767d7fd896d8b35ba1f2975b6f8804614f1c8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31209825_3530ab75",
+        "filename": "host/libs/screen_connector/screen_connector_ctrl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-16T22:04:24Z",
+      "side": 1,
+      "message": "Can this be an enum class?\n\nhttps://en.cppreference.com/w/cpp/language/enum#Scoped_enumerations",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 51
+      },
+      "revId": "51767d7fd896d8b35ba1f2975b6f8804614f1c8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c40630d_aec4a725",
+        "filename": "host/libs/screen_connector/screen_connector_ctrl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-16T22:04:24Z",
+      "side": 1,
+      "message": "It seems like there are some redundant parts here: there is a mode variable, a mutex variable protecting it, and also an atomic mode variable. At least one of these seems redundant: if the code depends on the mutex / condition variable logic and the mutex protects the non-atomic variable, then is the atomic variable still necessary?",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 0
+      },
+      "revId": "51767d7fd896d8b35ba1f2975b6f8804614f1c8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "595c84d4_0f7d2ab4",
+        "filename": "host/libs/screen_connector/screen_connector_queue.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-16T22:04:24Z",
+      "side": 1,
+      "message": "What\u0027s the advantage from waiting until the queue is empty versus waiting until there\u0027s a free spot in the queue?",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 3
+      },
+      "revId": "51767d7fd896d8b35ba1f2975b6f8804614f1c8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bc2316b_70079cf1",
+        "filename": "host/libs/screen_connector/screen_connector_queue.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-16T22:04:24Z",
+      "side": 1,
+      "message": "Should this signal the q_empty_ condition variable?",
+      "range": {
+        "startLine": 114,
+        "startChar": 4,
+        "endLine": 114,
+        "endChar": 11
+      },
+      "revId": "51767d7fd896d8b35ba1f2975b6f8804614f1c8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d109ef54_c3a4f69a",
+        "filename": "host/libs/screen_connector/socket_based_screen_connector.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-16T22:04:24Z",
+      "side": 1,
+      "message": "nit: the first included header in a c++ file is the paired header for the c++ file, this should go at the end.\n\nSee https://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 63
+      },
+      "revId": "51767d7fd896d8b35ba1f2975b6f8804614f1c8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
