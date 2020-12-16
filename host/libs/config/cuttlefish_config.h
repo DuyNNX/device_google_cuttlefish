@@ -181,6 +181,9 @@ class CuttlefishConfig {
   void set_enable_webrtc(bool enable_webrtc);
   bool enable_webrtc() const;
 
+  void set_enable_multitouch(bool enable_multitouch);
+  bool enable_multitouch() const;
+
   void set_webrtc_assets_dir(const std::string& webrtc_assets_dir);
   std::string webrtc_assets_dir() const;
 

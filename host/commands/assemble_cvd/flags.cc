@@ -125,6 +125,10 @@ DEFINE_string(seccomp_policy_dir, DefaultHostArtifactsPath(kSeccompDir),
 
 DEFINE_bool(start_webrtc, false, "Whether to start the webrtc process.");
 
+DEFINE_bool(multitouch, false,
+            "[Experimental] Whether to use virtio multi-touch input (Requires "
+            "support from crosvm).");
+
 DEFINE_string(
         webrtc_assets_dir, DefaultHostArtifactsPath("usr/share/webrtc/assets"),
         "[Experimental] Path to WebRTC webpage assets.");
@@ -498,6 +502,7 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   tmp_config_obj.set_seccomp_policy_dir(FLAGS_seccomp_policy_dir);
 
   tmp_config_obj.set_enable_webrtc(FLAGS_start_webrtc);
+  tmp_config_obj.set_enable_multitouch(FLAGS_multitouch);
   tmp_config_obj.set_webrtc_assets_dir(FLAGS_webrtc_assets_dir);
   tmp_config_obj.set_webrtc_certs_dir(FLAGS_webrtc_certs_dir);
   // Note: This will be overridden if the sig server is started by us

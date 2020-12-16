@@ -462,7 +462,6 @@ function ConnectToDevice(device_id) {
     var idArr = [];
     var slotArr = [];
 
-    console.log('e.type: ' + e.type);
     if (eventType == "mouse" || eventType == "point") {
       xArr.push(e.offsetX);
       yArr.push(e.offsetY);
@@ -483,7 +482,6 @@ function ConnectToDevice(device_id) {
       for (var i=0; i < changes.length; i++) {
         xArr.push(changes[i].pageX - rect.left);
         yArr.push(changes[i].pageY - rect.top);
-        idArr.push(changes[i].identifier);
         if (touchIdSlotMap.has(changes[i].identifier)) {
           let slot = touchIdSlotMap.get(changes[i].identifier);
 

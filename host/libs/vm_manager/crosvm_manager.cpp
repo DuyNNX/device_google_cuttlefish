@@ -187,9 +187,22 @@ std::vector<Command> CrosvmManager::StartCommands(
   crosvm_cmd.AddParameter("--socket=", GetControlSocketPath(config));
 
   if (config.enable_vnc_server() || config.enable_webrtc()) {
-    crosvm_cmd.AddParameter("--single-touch=", instance.touch_socket_path(),
-                            ":", display_config.width,
-                            ":", display_config.height);
+    bool use_multitouch = config.enable_multitouch();
+    if (use_multitouch && !config.enable_webrtc()) {
+      LOG(WARNING)
+          << "Only webRTC supports multitouch. Falling back to single-touch.";
+      use_multitouch = false;
+    }
+    if (use_multitouch) {
+      const int default_max_touch_count = 10;
+      crosvm_cmd.AddParameter("--multi-touch=", instance.touch_socket_path(),
+                              ":", default_max_touch_count, ":",
+                              display_config.width, ":", display_config.height);
+    } else {
+      crosvm_cmd.AddParameter("--single-touch=", instance.touch_socket_path(),
+                              ":", display_config.width, ":",
+                              display_config.height);
+    }
     crosvm_cmd.AddParameter("--keyboard=", instance.keyboard_socket_path());
   }
 
