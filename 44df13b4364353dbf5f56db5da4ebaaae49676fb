@@ -240,6 +240,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03698c55_49cf5ef8",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-16T03:00:12Z",
+      "side": 1,
+      "message": "Sorry. Runs the given callback doesn\u0027t make sense either. \n\nLet\u0027s do:\n\"Returns a ProcessedFrameType object that includes the next processed frame and a flag that indicates whether the frame processing was successful or not\"",
+      "parentUuid": "7e1bc106_2089581a",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 16
+      },
+      "revId": "44df13b4364353dbf5f56db5da4ebaaae49676fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89e575f6_c9823957",
