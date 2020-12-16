@@ -1,0 +1,675 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000006802185",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1531127?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "66a4393f_d1f35803",
+          "description": "Change to \"guest/hals/hwcomposer/stats_keeper.cpp\"",
+          "replacements": [
+            {
+              "path": "guest/hals/hwcomposer/stats_keeper.cpp",
+              "range": {
+                "startLine": 208,
+                "startChar": 20,
+                "endLine": 208,
+                "endChar": 29
+              },
+              "replacement": "happened"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "feeb5616_428a1f07",
+        "filename": "guest/hals/hwcomposer/stats_keeper.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-12-16T00:57:49Z",
+      "side": 1,
+      "message": "Common typo found: \"happended\" -- should it be \"happened\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 208,
+        "startChar": 20,
+        "endLine": 208,
+        "endChar": 29
+      },
+      "revId": "451265a6c75c0ded3c05571ad1c19a4c4be4fd87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000006802185",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1531127?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "93a256bf_18daeaef",
+          "description": "Change to \"guest/hals/ril/reference-libril/RilSapSocket.h\"",
+          "replacements": [
+            {
+              "path": "guest/hals/ril/reference-libril/RilSapSocket.h",
+              "range": {
+                "startLine": 38,
+                "startChar": 15,
+                "endLine": 38,
+                "endChar": 23
+              },
+              "replacement": "Currently"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "6c38390b_af1275da",
+        "filename": "guest/hals/ril/reference-libril/RilSapSocket.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-12-16T00:57:49Z",
+      "side": 1,
+      "message": "Common typo found: \"Currenty\" -- should it be \"Currently\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 38,
+        "startChar": 15,
+        "endLine": 38,
+        "endChar": 23
+      },
+      "revId": "451265a6c75c0ded3c05571ad1c19a4c4be4fd87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000006802185",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1531127?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "bc013fc8_284d3547",
+          "description": "Change to \"guest/hals/ril/reference-libril/ril.cpp\"",
+          "replacements": [
+            {
+              "path": "guest/hals/ril/reference-libril/ril.cpp",
+              "range": {
+                "startLine": 807,
+                "startChar": 41,
+                "endLine": 807,
+                "endChar": 48
+              },
+              "replacement": "response"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "90668a9f_0ab15b92",
+        "filename": "guest/hals/ril/reference-libril/ril.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-12-16T00:57:49Z",
+      "side": 1,
+      "message": "Common typo found: \"reponse\" -- should it be \"response\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 807,
+        "startChar": 41,
+        "endLine": 807,
+        "endChar": 48
+      },
+      "revId": "451265a6c75c0ded3c05571ad1c19a4c4be4fd87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000006802185",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1531127?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "e40e6b65_ebcff622",
+          "description": "Change to \"guest/hals/ril/reference-libril/ril.h\"",
+          "replacements": [
+            {
+              "path": "guest/hals/ril/reference-libril/ril.h",
+              "range": {
+                "startLine": 272,
+                "startChar": 32,
+                "endLine": 272,
+                "endChar": 41
+              },
+              "replacement": "explicitly"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "d3167714_36b7793c",
+        "filename": "guest/hals/ril/reference-libril/ril.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-12-16T00:57:49Z",
+      "side": 1,
+      "message": "Common typo found: \"explictly\" -- should it be \"explicitly\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 272,
+        "startChar": 32,
+        "endLine": 272,
+        "endChar": 41
+      },
+      "revId": "451265a6c75c0ded3c05571ad1c19a4c4be4fd87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000006802185",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1531127?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "7b750ccc_bf863d98",
+          "description": "Change to \"guest/hals/ril/reference-libril/ril.h\"",
+          "replacements": [
+            {
+              "path": "guest/hals/ril/reference-libril/ril.h",
+              "range": {
+                "startLine": 510,
+                "startChar": 29,
+                "endLine": 510,
+                "endChar": 40
+              },
+              "replacement": "milliseconds"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "076dcdc4_ece757d7",
+        "filename": "guest/hals/ril/reference-libril/ril.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-12-16T00:57:49Z",
+      "side": 1,
+      "message": "Common typo found: \"miliseconds\" -- should it be \"milliseconds\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 510,
+        "startChar": 29,
+        "endLine": 510,
+        "endChar": 40
+      },
+      "revId": "451265a6c75c0ded3c05571ad1c19a4c4be4fd87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000006802185",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1531127?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "1d9bb651_12b45a8c",
+          "description": "Change to \"guest/hals/ril/reference-libril/ril.h\"",
+          "replacements": [
+            {
+              "path": "guest/hals/ril/reference-libril/ril.h",
+              "range": {
+                "startLine": 543,
+                "startChar": 29,
+                "endLine": 543,
+                "endChar": 40
+              },
+              "replacement": "milliseconds"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "114a1680_2b08f800",
+        "filename": "guest/hals/ril/reference-libril/ril.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-12-16T00:57:49Z",
+      "side": 1,
+      "message": "Common typo found: \"miliseconds\" -- should it be \"milliseconds\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 543,
+        "startChar": 29,
+        "endLine": 543,
+        "endChar": 40
+      },
+      "revId": "451265a6c75c0ded3c05571ad1c19a4c4be4fd87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000006802185",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1531127?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "a343d846_31ff3154",
+          "description": "Change to \"guest/hals/ril/reference-libril/ril.h\"",
+          "replacements": [
+            {
+              "path": "guest/hals/ril/reference-libril/ril.h",
+              "range": {
+                "startLine": 578,
+                "startChar": 29,
+                "endLine": 578,
+                "endChar": 40
+              },
+              "replacement": "milliseconds"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "e56f5000_f1a6c750",
+        "filename": "guest/hals/ril/reference-libril/ril.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-12-16T00:57:49Z",
+      "side": 1,
+      "message": "Common typo found: \"miliseconds\" -- should it be \"milliseconds\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 578,
+        "startChar": 29,
+        "endLine": 578,
+        "endChar": 40
+      },
+      "revId": "451265a6c75c0ded3c05571ad1c19a4c4be4fd87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000006802185",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1531127?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "db0e4b4b_274e4322",
+          "description": "Change to \"guest/hals/ril/reference-libril/ril.h\"",
+          "replacements": [
+            {
+              "path": "guest/hals/ril/reference-libril/ril.h",
+              "range": {
+                "startLine": 1025,
+                "startChar": 19,
+                "endLine": 1025,
+                "endChar": 25
+              },
+              "replacement": "UNKNOWN"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "4172a083_75ee5334",
+        "filename": "guest/hals/ril/reference-libril/ril.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1025,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-12-16T00:57:49Z",
+      "side": 1,
+      "message": "Common typo found: \"UKNOWN\" -- should it be \"UNKNOWN\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 1025,
+        "startChar": 19,
+        "endLine": 1025,
+        "endChar": 25
+      },
+      "revId": "451265a6c75c0ded3c05571ad1c19a4c4be4fd87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000006802185",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1531127?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "e7b9df37_f12c4363",
+          "description": "Change to \"guest/hals/ril/reference-libril/ril.h\"",
+          "replacements": [
+            {
+              "path": "guest/hals/ril/reference-libril/ril.h",
+              "range": {
+                "startLine": 1542,
+                "startChar": 66,
+                "endLine": 1542,
+                "endChar": 75
+              },
+              "replacement": "multiplied"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "ce59f9e4_8907859d",
+        "filename": "guest/hals/ril/reference-libril/ril.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1542,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-12-16T00:57:49Z",
+      "side": 1,
+      "message": "Common typo found: \"multipled\" -- should it be \"multiplied\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 1542,
+        "startChar": 66,
+        "endLine": 1542,
+        "endChar": 75
+      },
+      "revId": "451265a6c75c0ded3c05571ad1c19a4c4be4fd87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000006802185",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1531127?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "49731762_d282992f",
+          "description": "Change to \"guest/hals/ril/reference-libril/ril.h\"",
+          "replacements": [
+            {
+              "path": "guest/hals/ril/reference-libril/ril.h",
+              "range": {
+                "startLine": 1561,
+                "startChar": 66,
+                "endLine": 1561,
+                "endChar": 75
+              },
+              "replacement": "multiplied"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "a1d4861d_2bae2c6c",
+        "filename": "guest/hals/ril/reference-libril/ril.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1561,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-12-16T00:57:49Z",
+      "side": 1,
+      "message": "Common typo found: \"multipled\" -- should it be \"multiplied\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 1561,
+        "startChar": 66,
+        "endLine": 1561,
+        "endChar": 75
+      },
+      "revId": "451265a6c75c0ded3c05571ad1c19a4c4be4fd87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000006802185",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1531127?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "58f8b361_23feb485",
+          "description": "Change to \"guest/hals/ril/reference-libril/ril.h\"",
+          "replacements": [
+            {
+              "path": "guest/hals/ril/reference-libril/ril.h",
+              "range": {
+                "startLine": 1586,
+                "startChar": 53,
+                "endLine": 1586,
+                "endChar": 62
+              },
+              "replacement": "multiplied"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "8a5a08f4_80bf3f18",
+        "filename": "guest/hals/ril/reference-libril/ril.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1586,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-12-16T00:57:49Z",
+      "side": 1,
+      "message": "Common typo found: \"multipled\" -- should it be \"multiplied\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 1586,
+        "startChar": 53,
+        "endLine": 1586,
+        "endChar": 62
+      },
+      "revId": "451265a6c75c0ded3c05571ad1c19a4c4be4fd87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000006802185",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1531127?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "5d9ff146_757389f1",
+          "description": "Change to \"guest/hals/ril/reference-libril/ril.h\"",
+          "replacements": [
+            {
+              "path": "guest/hals/ril/reference-libril/ril.h",
+              "range": {
+                "startLine": 2432,
+                "startChar": 63,
+                "endLine": 2432,
+                "endChar": 70
+              },
+              "replacement": "REQUEST"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "f4a57a92_761fa072",
+        "filename": "guest/hals/ril/reference-libril/ril.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2432,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-12-16T00:57:49Z",
+      "side": 1,
+      "message": "Common typo found: \"REQUSET\" -- should it be \"REQUEST\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 2432,
+        "startChar": 63,
+        "endLine": 2432,
+        "endChar": 70
+      },
+      "revId": "451265a6c75c0ded3c05571ad1c19a4c4be4fd87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000006802185",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1531127?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "df25f5a2_4000e0c5",
+          "description": "Change to \"guest/hals/ril/reference-libril/ril.h\"",
+          "replacements": [
+            {
+              "path": "guest/hals/ril/reference-libril/ril.h",
+              "range": {
+                "startLine": 8682,
+                "startChar": 15,
+                "endLine": 8682,
+                "endChar": 23
+              },
+              "replacement": "specified"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "c44137e2_06d080f7",
+        "filename": "guest/hals/ril/reference-libril/ril.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 8682,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-12-16T00:57:49Z",
+      "side": 1,
+      "message": "Common typo found: \"specifed\" -- should it be \"specified\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 8682,
+        "startChar": 15,
+        "endLine": 8682,
+        "endChar": 23
+      },
+      "revId": "451265a6c75c0ded3c05571ad1c19a4c4be4fd87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000006802185",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1531127?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "94efca88_69914e29",
+          "description": "Change to \"host/commands/kernel_log_monitor/utils.cc\"",
+          "replacements": [
+            {
+              "path": "host/commands/kernel_log_monitor/utils.cc",
+              "range": {
+                "startLine": 43,
+                "startChar": 28,
+                "endLine": 43,
+                "endChar": 36
+              },
+              "replacement": "Formatted"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "dcf80f81_b864f1ac",
+        "filename": "host/commands/kernel_log_monitor/utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-12-16T00:57:49Z",
+      "side": 1,
+      "message": "Common typo found: \"Formated\" -- should it be \"Formatted\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 43,
+        "startChar": 28,
+        "endLine": 43,
+        "endChar": 36
+      },
+      "revId": "451265a6c75c0ded3c05571ad1c19a4c4be4fd87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000006802185",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1531127?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "795a6be4_927b0a8d",
+          "description": "Change to \"host/commands/launch/filesystem_explorer.cc\"",
+          "replacements": [
+            {
+              "path": "host/commands/launch/filesystem_explorer.cc",
+              "range": {
+                "startLine": 41,
+                "startChar": 14,
+                "endLine": 41,
+                "endChar": 20
+              },
+              "replacement": "pseudo"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "29c0cef9_9c755ad7",
+        "filename": "host/commands/launch/filesystem_explorer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-12-16T00:57:49Z",
+      "side": 1,
+      "message": "Common typo found: \"psuedo\" -- should it be \"pseudo\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 41,
+        "startChar": 14,
+        "endLine": 41,
+        "endChar": 20
+      },
+      "revId": "451265a6c75c0ded3c05571ad1c19a4c4be4fd87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000006802186",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1531127?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "db233174_699f11c3",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2020-12-16T00:57:49Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027valid\u0027, \u0027validity check\u0027 or \u0027initial check\u0027; see https://source.android.com/setup/contribute/respectful-code for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 278,
+        "startChar": 57,
+        "endLine": 278,
+        "endChar": 63
+      },
+      "revId": "451265a6c75c0ded3c05571ad1c19a4c4be4fd87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
