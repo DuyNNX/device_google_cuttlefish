@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30bb8c5d_fa596d0b",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2020-12-16T02:37:03Z",
+      "side": 1,
+      "message": "the new and shiny way of doing this now is:\nfor (const [_, button] of Object.entries(buttons)) {\n    if (button.adb) ...\n}",
+      "range": {
+        "startLine": 77,
+        "startChar": 6,
+        "endLine": 82,
+        "endChar": 7
+      },
+      "revId": "8021bf53662bc490ec618cc55f77089e9ef46a03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
