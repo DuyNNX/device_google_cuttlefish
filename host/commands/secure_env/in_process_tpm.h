@@ -15,11 +15,11 @@
 
 #pragma once
 
+#include <tss2/tss2_tcti.h>
+
 #include <list>
 #include <mutex>
 #include <vector>
-
-#include <tss2/tss2_tcti.h>
 
 #include "host/commands/secure_env/tpm.h"
 
@@ -35,12 +35,13 @@
  * working directory.
  */
 class InProcessTpm : public Tpm {
-public:
+ public:
   InProcessTpm();
   ~InProcessTpm();
 
   TSS2_TCTI_CONTEXT* TctiContext() override;
-private:
+
+ private:
   struct Impl;
 
   std::unique_ptr<Impl> impl_;

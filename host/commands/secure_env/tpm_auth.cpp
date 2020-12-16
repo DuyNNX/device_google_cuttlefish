@@ -17,7 +17,7 @@
 
 #include <tuple>
 
-TpmAuth::TpmAuth(ESYS_TR auth): TpmAuth(auth, ESYS_TR_NONE, ESYS_TR_NONE) {}
+TpmAuth::TpmAuth(ESYS_TR auth) : TpmAuth(auth, ESYS_TR_NONE, ESYS_TR_NONE) {}
 TpmAuth::TpmAuth(ESYS_TR auth1, ESYS_TR auth2)
     : TpmAuth(auth1, auth2, ESYS_TR_NONE) {}
 TpmAuth::TpmAuth(ESYS_TR auth1, ESYS_TR auth2, ESYS_TR auth3) {
@@ -30,14 +30,8 @@ TpmAuth::TpmAuth(ESYS_TR auth1, ESYS_TR auth2, ESYS_TR auth3) {
   std::tie(auth1_, auth2_, auth3_) = std::make_tuple(auth1, auth2, auth3);
 }
 
-ESYS_TR TpmAuth::auth1() const {
-  return auth1_;
-}
+ESYS_TR TpmAuth::auth1() const { return auth1_; }
 
-ESYS_TR TpmAuth::auth2() const {
-  return auth2_;
-}
+ESYS_TR TpmAuth::auth2() const { return auth2_; }
 
-ESYS_TR TpmAuth::auth3() const {
-  return auth3_;
-}
+ESYS_TR TpmAuth::auth3() const { return auth3_; }

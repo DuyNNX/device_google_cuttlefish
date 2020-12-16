@@ -14,18 +14,19 @@
  * limitations under the License.
  */
 
-#include <cctype>
-#include <iomanip>
-#include <sstream>
-#include <string>
-#include <memory>
-#include <vector>
-#include <android-base/logging.h>
+#include "host/frontend/adb_connector/adb_connection_maintainer.h"
 
+#include <android-base/logging.h>
 #include <unistd.h>
 
+#include <cctype>
+#include <iomanip>
+#include <memory>
+#include <sstream>
+#include <string>
+#include <vector>
+
 #include "common/libs/fs/shared_fd.h"
-#include "host/frontend/adb_connector/adb_connection_maintainer.h"
 
 namespace {
 
@@ -105,7 +106,8 @@ bool AdbSendMessage(cuttlefish::SharedFD sock, const std::string& message) {
 }
 
 bool AdbSendMessage(const std::string& message) {
-  auto sock = cuttlefish::SharedFD::SocketLocalClient(kAdbDaemonPort, SOCK_STREAM);
+  auto sock =
+      cuttlefish::SharedFD::SocketLocalClient(kAdbDaemonPort, SOCK_STREAM);
   return AdbSendMessage(sock, message);
 }
 
@@ -182,7 +184,8 @@ void WaitForAdbDisconnection(const std::string& address) {
   // sleeps stabilize the communication.
   LOG(DEBUG) << "Watching for disconnect on " << address;
   while (true) {
-    auto sock = cuttlefish::SharedFD::SocketLocalClient(kAdbDaemonPort, SOCK_STREAM);
+    auto sock =
+        cuttlefish::SharedFD::SocketLocalClient(kAdbDaemonPort, SOCK_STREAM);
     if (!AdbSendMessage(sock, MakeTransportMessage(address))) {
       LOG(WARNING) << "transport message failed, response body: "
                    << RecvAdbResponse(sock);
@@ -208,7 +211,8 @@ void WaitForAdbDisconnection(const std::string& address) {
 
 }  // namespace
 
-[[noreturn]] void cuttlefish::EstablishAndMaintainConnection(std::string address) {
+[[noreturn]] void cuttlefish::EstablishAndMaintainConnection(
+    std::string address) {
   while (true) {
     EstablishConnection(address);
     WaitForAdbDisconnection(address);

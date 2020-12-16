@@ -16,16 +16,16 @@
 
 #include "guest/hals/hwcomposer/cpu_composer.h"
 
-#include <algorithm>
-#include <cstdlib>
-#include <utility>
-#include <vector>
-
 #include <drm_fourcc.h>
 #include <hardware/hwcomposer.h>
 #include <hardware/hwcomposer_defs.h>
 #include <libyuv.h>
 #include <log/log.h>
+
+#include <algorithm>
+#include <cstdlib>
+#include <utility>
+#include <vector>
 
 #include "common/libs/utils/size_utils.h"
 #include "guest/hals/hwcomposer/drm_utils.h"
@@ -71,8 +71,8 @@ ConverterFunction GetConverterForDrmFormat(uint32_t drm_format) {
     case DRM_FORMAT_YVU420:
       return &ConvertFromYV12;
   }
-  ALOGW("Unsupported format: %d(%s), returning null converter",
-        drm_format, GetDrmFormatString(drm_format));
+  ALOGW("Unsupported format: %d(%s), returning null converter", drm_format,
+        GetDrmFormatString(drm_format));
   return nullptr;
 }
 
@@ -115,16 +115,9 @@ struct BufferSpec {
   int stride_bytes;
   int sample_bytes;
 
-  BufferSpec(uint8_t* buffer,
-             std::optional<android_ycbcr> buffer_ycbcr,
-             int width,
-             int height,
-             int crop_x,
-             int crop_y,
-             int crop_width,
-             int crop_height,
-             uint32_t drm_format,
-             int stride_bytes,
+  BufferSpec(uint8_t* buffer, std::optional<android_ycbcr> buffer_ycbcr,
+             int width, int height, int crop_x, int crop_y, int crop_width,
+             int crop_height, uint32_t drm_format, int stride_bytes,
              int sample_bytes)
       : buffer(buffer),
         buffer_ycbcr(buffer_ycbcr),
@@ -138,22 +131,15 @@ struct BufferSpec {
         stride_bytes(stride_bytes),
         sample_bytes(sample_bytes) {}
 
-  BufferSpec(uint8_t* buffer,
-             int width,
-             int height,
-             int stride_bytes)
+  BufferSpec(uint8_t* buffer, int width, int height, int stride_bytes)
       : BufferSpec(buffer,
-                   /*buffer_ycbcr=*/std::nullopt,
-                   width,
-                   height,
+                   /*buffer_ycbcr=*/std::nullopt, width, height,
                    /*crop_x=*/0,
                    /*crop_y=*/0,
                    /*crop_width=*/width,
                    /*crop_height=*/height,
-                   /*drm_format=*/DRM_FORMAT_ABGR8888,
-                   stride_bytes,
+                   /*drm_format=*/DRM_FORMAT_ABGR8888, stride_bytes,
                    /*sample_bytes=*/4) {}
-
 };
 
 int ConvertFromYV12(const BufferSpec& src, const BufferSpec& dst, bool v_flip) {
@@ -189,11 +175,8 @@ int ConvertFromYV12(const BufferSpec& src, const BufferSpec& dst, bool v_flip) {
                         dst.crop_x * dst.sample_bytes;
 
   // YV12 is the same as I420, with the U and V planes swapped
-  return libyuv::I420ToARGB(src_y, stride_y,
-                            src_v, stride_v,
-                            src_u, stride_u,
-                            dst_buffer, dst.stride_bytes,
-                            dst.crop_width,
+  return libyuv::I420ToARGB(src_y, stride_y, src_v, stride_v, src_u, stride_u,
+                            dst_buffer, dst.stride_bytes, dst.crop_width,
                             v_flip ? -dst.crop_height : dst.crop_height);
 }
 
@@ -218,9 +201,8 @@ int DoCopy(const BufferSpec& src, const BufferSpec& dst, bool v_flip) {
   // byte stream, while libyuv formats are named based on the order of those
   // pixel components in an integer written from left to right. So
   // libyuv::FOURCC_ARGB is equivalent to HAL_PIXEL_FORMAT_BGRA_8888.
-  auto ret = libyuv::ARGBCopy(src_buffer, src.stride_bytes,
-                              dst_buffer, dst.stride_bytes,
-                              width, height);
+  auto ret = libyuv::ARGBCopy(src_buffer, src.stride_bytes, dst_buffer,
+                              dst.stride_bytes, width, height);
   return ret;
 }
 
@@ -238,9 +220,8 @@ int DoRotation(const BufferSpec& src, const BufferSpec& dst,
     height = -height;
   }
 
-  return libyuv::ARGBRotate(src_buffer, src.stride_bytes,
-                            dst_buffer, dst.stride_bytes,
-                            width, height, rotation);
+  return libyuv::ARGBRotate(src_buffer, src.stride_bytes, dst_buffer,
+                            dst.stride_bytes, width, height, rotation);
 }
 
 int DoScaling(const BufferSpec& src, const BufferSpec& dst, bool v_flip) {
@@ -276,9 +257,8 @@ int DoAttenuation(const BufferSpec& src, const BufferSpec& dst, bool v_flip) {
     height = -height;
   }
 
-  return libyuv::ARGBAttenuate(src_buffer, src.stride_bytes,
-                               dst_buffer, dst.stride_bytes,
-                               width, height);
+  return libyuv::ARGBAttenuate(src_buffer, src.stride_bytes, dst_buffer,
+                               dst.stride_bytes, width, height);
 }
 
 int DoBlending(const BufferSpec& src, const BufferSpec& dst, bool v_flip) {
@@ -297,16 +277,14 @@ int DoBlending(const BufferSpec& src, const BufferSpec& dst, bool v_flip) {
   // libyuv's ARGB format is hwcomposer's BGRA format, since blending only cares
   // for the position of alpha in the pixel and not the position of the colors
   // this function is perfectly usable.
-  return libyuv::ARGBBlend(src_buffer, src.stride_bytes,
-                           dst_buffer, dst.stride_bytes,
-                           dst_buffer, dst.stride_bytes,
+  return libyuv::ARGBBlend(src_buffer, src.stride_bytes, dst_buffer,
+                           dst.stride_bytes, dst_buffer, dst.stride_bytes,
                            width, height);
 }
 
-std::optional<BufferSpec> GetBufferSpec(
-    GrallocBuffer& buffer,
-    GrallocBufferView& buffer_view,
-    const hwc_rect_t& buffer_crop) {
+std::optional<BufferSpec> GetBufferSpec(GrallocBuffer& buffer,
+                                        GrallocBufferView& buffer_view,
+                                        const hwc_rect_t& buffer_crop) {
   auto buffer_format_opt = buffer.GetDrmFormat();
   if (!buffer_format_opt) {
     ALOGE("Failed to get gralloc buffer format.");
@@ -332,8 +310,7 @@ std::optional<BufferSpec> GetBufferSpec(
   uint32_t buffer_stride_bytes = 0;
   std::optional<android_ycbcr> buffer_ycbcr_data;
 
-  if (buffer_format == DRM_FORMAT_NV12 ||
-      buffer_format == DRM_FORMAT_NV21 ||
+  if (buffer_format == DRM_FORMAT_NV12 || buffer_format == DRM_FORMAT_NV21 ||
       buffer_format == DRM_FORMAT_YVU420) {
     buffer_ycbcr_data = buffer_view.GetYCbCr();
     if (!buffer_ycbcr_data) {
@@ -357,16 +334,9 @@ std::optional<BufferSpec> GetBufferSpec(
   }
 
   return BufferSpec(
-      buffer_data,
-      buffer_ycbcr_data,
-      buffer_width,
-      buffer_height,
-      buffer_crop.left,
-      buffer_crop.top,
-      buffer_crop.right - buffer_crop.left,
-      buffer_crop.bottom - buffer_crop.top,
-      buffer_format,
-      buffer_stride_bytes,
+      buffer_data, buffer_ycbcr_data, buffer_width, buffer_height,
+      buffer_crop.left, buffer_crop.top, buffer_crop.right - buffer_crop.left,
+      buffer_crop.bottom - buffer_crop.top, buffer_format, buffer_stride_bytes,
       GetDrmFormatBytesPerPixel(buffer_format));
 }
 
@@ -424,9 +394,8 @@ void CpuComposer::CompositeLayer(hwc_layer_1_t* src_layer,
   }
   GrallocBufferView& src_imported_buffer_view = *src_imported_buffer_view_opt;
 
-  auto src_layer_spec_opt = GetBufferSpec(src_imported_buffer,
-                                          src_imported_buffer_view,
-                                          src_layer->sourceCrop);
+  auto src_layer_spec_opt = GetBufferSpec(
+      src_imported_buffer, src_imported_buffer_view, src_layer->sourceCrop);
   if (!src_layer_spec_opt) {
     return;
   }
@@ -445,16 +414,11 @@ void CpuComposer::CompositeLayer(hwc_layer_1_t* src_layer,
 
   BufferSpec dst_layer_spec(
       dst_buffer,
-      /*buffer_ycbcr=*/std::nullopt,
-      dst_width,
-      dst_height,
-      src_layer->displayFrame.left,
-      src_layer->displayFrame.top,
+      /*buffer_ycbcr=*/std::nullopt, dst_width, dst_height,
+      src_layer->displayFrame.left, src_layer->displayFrame.top,
       src_layer->displayFrame.right - src_layer->displayFrame.left,
       src_layer->displayFrame.bottom - src_layer->displayFrame.top,
-      DRM_FORMAT_XBGR8888,
-      dst_stride_bytes,
-      4);
+      DRM_FORMAT_XBGR8888, dst_stride_bytes, 4);
 
   // Add the destination layer to the bottom of the buffer stack
   std::vector<BufferSpec> dest_buffer_stack(1, dst_layer_spec);
@@ -477,15 +441,12 @@ void CpuComposer::CompositeLayer(hwc_layer_1_t* src_layer,
       src_layer->displayFrame.bottom - src_layer->displayFrame.top;
   int tmp_buffer_stride_bytes =
       cuttlefish::AlignToPowerOf2(tmp_buffer_width * dst_bpp, 4);
-  int tmp_buffer_size_bytes =
-      tmp_buffer_height * tmp_buffer_stride_bytes;
+  int tmp_buffer_size_bytes = tmp_buffer_height * tmp_buffer_stride_bytes;
 
   for (int i = 0; i < needed_tmp_buffers; i++) {
-    BufferSpec tmp_buffer_spec(
-        GetRotatingTmpBuffer(tmp_buffer_size_bytes, i),
-        tmp_buffer_width,
-        tmp_buffer_height,
-        tmp_buffer_stride_bytes);
+    BufferSpec tmp_buffer_spec(GetRotatingTmpBuffer(tmp_buffer_size_bytes, i),
+                               tmp_buffer_width, tmp_buffer_height,
+                               tmp_buffer_stride_bytes);
     dest_buffer_stack.push_back(tmp_buffer_spec);
   }
 
@@ -568,8 +529,8 @@ void CpuComposer::CompositeLayer(hwc_layer_1_t* src_layer,
   }
 
   if (needs_attenuation) {
-    int retval = DoAttenuation(src_layer_spec, dest_buffer_stack.back(),
-                               needs_vflip);
+    int retval =
+        DoAttenuation(src_layer_spec, dest_buffer_stack.back(), needs_vflip);
     needs_vflip = false;
     if (retval) {
       ALOGE("Got error code %d from DoBlending function", retval);
@@ -591,8 +552,8 @@ void CpuComposer::CompositeLayer(hwc_layer_1_t* src_layer,
   // Blending (if needed) should always be the last operation, so that it reads
   // and writes in the destination layer and not some temporary buffer.
   if (needs_blending) {
-    int retval = DoBlending(src_layer_spec, dest_buffer_stack.back(),
-                            needs_vflip);
+    int retval =
+        DoBlending(src_layer_spec, dest_buffer_stack.back(), needs_vflip);
     needs_vflip = false;
     if (retval) {
       ALOGE("Got error code %d from DoBlending function", retval);
@@ -656,7 +617,8 @@ int CpuComposer::SetLayers(size_t num_layers, hwc_layer_1_t* layers) {
   std::uint8_t* dst_buffer = screen_view_->AcquireNextBuffer(display_number);
   std::uint32_t dst_width = ScreenView::ScreenWidth(display_number);
   std::uint32_t dst_height = ScreenView::ScreenHeight(display_number);
-  std::uint32_t dst_stride_bytes = ScreenView::ScreenStrideBytes(display_number);
+  std::uint32_t dst_stride_bytes =
+      ScreenView::ScreenStrideBytes(display_number);
   std::uint32_t dst_bpp = ScreenView::ScreenBytesPerPixel();
 
   // The framebuffer target layer should be composed if at least one layers was
@@ -679,12 +641,8 @@ int CpuComposer::SetLayers(size_t num_layers, hwc_layer_1_t* layers) {
   if (fb_target) {
     for (size_t idx = 0; idx < num_layers; idx++) {
       if (IS_TARGET_FRAMEBUFFER(layers[idx].compositionType)) {
-        CompositeLayer(&layers[idx],
-                       dst_buffer,
-                       dst_width,
-                       dst_height,
-                       dst_stride_bytes,
-                       dst_bpp);
+        CompositeLayer(&layers[idx], dst_buffer, dst_width, dst_height,
+                       dst_stride_bytes, dst_bpp);
         break;
       }
     }
@@ -696,12 +654,8 @@ int CpuComposer::SetLayers(size_t num_layers, hwc_layer_1_t* layers) {
     }
     if (layers[idx].compositionType == HWC_OVERLAY &&
         !(layers[idx].flags & HWC_SKIP_LAYER)) {
-      CompositeLayer(&layers[idx],
-                       dst_buffer,
-                       dst_width,
-                       dst_height,
-                       dst_stride_bytes,
-                       dst_bpp);
+      CompositeLayer(&layers[idx], dst_buffer, dst_width, dst_height,
+                     dst_stride_bytes, dst_bpp);
     }
   }
   if (targetFbs != 1) {

@@ -33,4 +33,4 @@ std::string WebRtcBinary();
 std::string WebRtcSigServerBinary();
 std::string VncServerBinary();
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

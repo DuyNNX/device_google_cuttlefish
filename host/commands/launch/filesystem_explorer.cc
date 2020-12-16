@@ -15,21 +15,21 @@
 
 #include "filesystem_explorer.h"
 
-#include <set>
-#include <string>
-
+#include <android-base/logging.h>
 #include <dirent.h>
 #include <errno.h>
 #include <sys/types.h>
 
-#include <android-base/logging.h>
+#include <set>
+#include <string>
 
-#include "common/libs/utils/files.h"
 #include "common/libs/utils/environment.h"
+#include "common/libs/utils/files.h"
 #include "host/libs/config/fetcher_config.h"
 
 cuttlefish::FetcherConfig AvailableFilesReport() {
-  std::string current_directory = cuttlefish::AbsolutePath(cuttlefish::CurrentDirectory());
+  std::string current_directory =
+      cuttlefish::AbsolutePath(cuttlefish::CurrentDirectory());
   if (cuttlefish::FileExists(current_directory + "/fetcher_config.json")) {
     cuttlefish::FetcherConfig config;
     config.LoadFromFile(current_directory + "/fetcher_config.json");
@@ -38,9 +38,8 @@ cuttlefish::FetcherConfig AvailableFilesReport() {
 
   std::set<std::string> files;
 
-  std::string psuedo_fetcher_dir =
-      cuttlefish::StringFromEnv("ANDROID_HOST_OUT",
-                         cuttlefish::StringFromEnv("HOME", current_directory));
+  std::string psuedo_fetcher_dir = cuttlefish::StringFromEnv(
+      "ANDROID_HOST_OUT", cuttlefish::StringFromEnv("HOME", current_directory));
   std::string psuedo_fetcher_config =
       psuedo_fetcher_dir + "/launcher_pseudo_fetcher_config.json";
   files.insert(psuedo_fetcher_config);
@@ -48,7 +47,8 @@ cuttlefish::FetcherConfig AvailableFilesReport() {
   cuttlefish::FetcherConfig config;
   config.RecordFlags();
   for (const auto& file : files) {
-    config.add_cvd_file(cuttlefish::CvdFile(cuttlefish::FileSource::LOCAL_FILE, "", "", file));
+    config.add_cvd_file(
+        cuttlefish::CvdFile(cuttlefish::FileSource::LOCAL_FILE, "", "", file));
   }
   config.SaveToFile(psuedo_fetcher_config);
   return config;

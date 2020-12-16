@@ -22,14 +22,11 @@
 
 /* For data large enough to fit in a single TPM2_HMAC call. */
 static UniqueEsysPtr<TPM2B_DIGEST> OneshotHmac(
-    TpmResourceManager& resource_manager,
-    ESYS_TR key_handle,
-    TpmAuth auth,
-    const uint8_t* data,
-    size_t data_size) {
-  if (data_size  > TPM2_MAX_DIGEST_BUFFER) {
-    LOG(ERROR) << "Logic error: OneshotSign called with data_size "
-               << data_size << " (> " << TPM2_MAX_DIGEST_BUFFER << ")";
+    TpmResourceManager& resource_manager, ESYS_TR key_handle, TpmAuth auth,
+    const uint8_t* data, size_t data_size) {
+  if (data_size > TPM2_MAX_DIGEST_BUFFER) {
+    LOG(ERROR) << "Logic error: OneshotSign called with data_size " << data_size
+               << " (> " << TPM2_MAX_DIGEST_BUFFER << ")";
     return {};
   }
   TPM2B_MAX_BUFFER buffer;
@@ -37,17 +34,12 @@ static UniqueEsysPtr<TPM2B_DIGEST> OneshotHmac(
   buffer.size = data_size;
   memcpy(buffer.buffer, data, data_size);
   TPM2B_DIGEST* out_hmac = nullptr;
-  auto rc = Esys_HMAC(
-      resource_manager.Esys(),
-      key_handle,
-      auth.auth1(),
-      auth.auth2(),
-      auth.auth3(),
-      &buffer,
-      TPM2_ALG_NULL,
-      &out_hmac);
+  auto rc =
+      Esys_HMAC(resource_manager.Esys(), key_handle, auth.auth1(), auth.auth2(),
+                auth.auth3(), &buffer, TPM2_ALG_NULL, &out_hmac);
   if (rc != TPM2_RC_SUCCESS) {
-    LOG(ERROR) << "TPM2_HMAC failed: " << Tss2_RC_Decode(rc) << "(" << rc << ")";
+    LOG(ERROR) << "TPM2_HMAC failed: " << Tss2_RC_Decode(rc) << "(" << rc
+               << ")";
     return {};
   }
   if (out_hmac == nullptr) {
@@ -59,11 +51,8 @@ static UniqueEsysPtr<TPM2B_DIGEST> OneshotHmac(
 
 /* For data too large to fit in a single TPM2_HMAC call. */
 static UniqueEsysPtr<TPM2B_DIGEST> SegmentedHmac(
-    TpmResourceManager& resource_manager,
-    ESYS_TR key_handle,
-    TpmAuth key_auth,
-    const uint8_t* data,
-    size_t data_size) {
+    TpmResourceManager& resource_manager, ESYS_TR key_handle, TpmAuth key_auth,
+    const uint8_t* data, size_t data_size) {
   // TODO(schuffelen): Pipeline commands where possible.
   TPM2B_AUTH sequence_auth;
   sequence_auth.size = sizeof(rand());
@@ -75,25 +64,19 @@ static UniqueEsysPtr<TPM2B_DIGEST> SegmentedHmac(
     return {};
   }
   auto rc = Esys_HMAC_Start(
-      resource_manager.Esys(),
-      key_handle,
-      key_auth.auth1(),
-      key_auth.auth2(),
-      key_auth.auth3(),
-      &sequence_auth,
-      TPM2_ALG_NULL,
-      &sequence_handle);
+      resource_manager.Esys(), key_handle, key_auth.auth1(), key_auth.auth2(),
+      key_auth.auth3(), &sequence_auth, TPM2_ALG_NULL, &sequence_handle);
   if (rc != TPM2_RC_SUCCESS) {
-    LOG(ERROR) << "TPM2_HMAC_Start failed: " << Tss2_RC_Decode(rc)
-               << "(" << rc << ")";
+    LOG(ERROR) << "TPM2_HMAC_Start failed: " << Tss2_RC_Decode(rc) << "(" << rc
+               << ")";
     return {};
   }
   slot->set(sequence_handle);
-  rc = Esys_TR_SetAuth(
-      resource_manager.Esys(), sequence_handle, &sequence_auth);
+  rc =
+      Esys_TR_SetAuth(resource_manager.Esys(), sequence_handle, &sequence_auth);
   if (rc != TPM2_RC_SUCCESS) {
-    LOG(ERROR) << "Esys_TR_SetAuth failed: " << Tss2_RC_Decode(rc)
-               << "(" << rc << ")";
+    LOG(ERROR) << "Esys_TR_SetAuth failed: " << Tss2_RC_Decode(rc) << "(" << rc
+               << ")";
     return {};
   }
   auto hashed = 0;
@@ -102,16 +85,12 @@ static UniqueEsysPtr<TPM2B_DIGEST> SegmentedHmac(
     buffer.size = TPM2_MAX_DIGEST_BUFFER;
     memcpy(buffer.buffer, &data[hashed], TPM2_MAX_DIGEST_BUFFER);
     hashed += TPM2_MAX_DIGEST_BUFFER;
-    rc = Esys_SequenceUpdate(
-        resource_manager.Esys(),
-        sequence_handle,
-        ESYS_TR_PASSWORD,
-        ESYS_TR_NONE,
-        ESYS_TR_NONE,
-        &buffer);
+    rc = Esys_SequenceUpdate(resource_manager.Esys(), sequence_handle,
+                             ESYS_TR_PASSWORD, ESYS_TR_NONE, ESYS_TR_NONE,
+                             &buffer);
     if (rc != TPM2_RC_SUCCESS) {
-      LOG(ERROR) << "Esys_SequenceUpdate failed: " << Tss2_RC_Decode(rc)
-                << "(" << rc << ")";
+      LOG(ERROR) << "Esys_SequenceUpdate failed: " << Tss2_RC_Decode(rc) << "("
+                 << rc << ")";
       return {};
     }
   }
@@ -119,19 +98,12 @@ static UniqueEsysPtr<TPM2B_DIGEST> SegmentedHmac(
   memcpy(buffer.buffer, &data[hashed], buffer.size);
   TPM2B_DIGEST* out_hmac = nullptr;
   TPMT_TK_HASHCHECK* validation = nullptr;
-  rc = Esys_SequenceComplete(
-      resource_manager.Esys(),
-      sequence_handle,
-      ESYS_TR_PASSWORD,
-      ESYS_TR_NONE,
-      ESYS_TR_NONE,
-      &buffer,
-      TPM2_RH_OWNER,
-      &out_hmac,
-      &validation);
+  rc = Esys_SequenceComplete(resource_manager.Esys(), sequence_handle,
+                             ESYS_TR_PASSWORD, ESYS_TR_NONE, ESYS_TR_NONE,
+                             &buffer, TPM2_RH_OWNER, &out_hmac, &validation);
   if (rc != TPM2_RC_SUCCESS) {
-    LOG(ERROR) << "Esys_SequenceComplete failed: " << Tss2_RC_Decode(rc)
-               << "(" << rc << ")";
+    LOG(ERROR) << "Esys_SequenceComplete failed: " << Tss2_RC_Decode(rc) << "("
+               << rc << ")";
     return {};
   }
   // TPM2_SequenceComplete already flushes the sequence context on success.
@@ -144,12 +116,9 @@ static UniqueEsysPtr<TPM2B_DIGEST> SegmentedHmac(
   return UniqueEsysPtr<TPM2B_DIGEST>(out_hmac);
 }
 
-UniqueEsysPtr<TPM2B_DIGEST> TpmHmac(
-    TpmResourceManager& resource_manager,
-    ESYS_TR key_handle,
-    TpmAuth auth,
-    const uint8_t* data,
-    size_t data_size) {
+UniqueEsysPtr<TPM2B_DIGEST> TpmHmac(TpmResourceManager& resource_manager,
+                                    ESYS_TR key_handle, TpmAuth auth,
+                                    const uint8_t* data, size_t data_size) {
   auto fn = data_size > TPM2_MAX_DIGEST_BUFFER ? SegmentedHmac : OneshotHmac;
   return fn(resource_manager, key_handle, auth, data, data_size);
 }

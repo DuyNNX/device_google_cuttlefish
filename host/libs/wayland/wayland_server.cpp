@@ -17,7 +17,6 @@
 #include "host/libs/wayland/wayland_server.h"
 
 #include <android-base/logging.h>
-
 #include <wayland-server-core.h>
 #include <wayland-server-protocol.h>
 
@@ -41,14 +40,11 @@ struct WaylandServerState {
 }  // namespace internal
 
 WaylandServer::WaylandServer(int wayland_socket_fd) {
-  server_thread_ =
-      std::thread(
-          [this, wayland_socket_fd]() {
-            ServerLoop(wayland_socket_fd);
-          });
+  server_thread_ = std::thread(
+      [this, wayland_socket_fd]() { ServerLoop(wayland_socket_fd); });
 
   std::unique_lock<std::mutex> lock(server_ready_mutex_);
-  server_ready_cv_.wait(lock, [&]{return server_ready_; });
+  server_ready_cv_.wait(lock, [&] { return server_ready_; });
 }
 
 WaylandServer::~WaylandServer() {
@@ -61,7 +57,7 @@ void WaylandServer::ServerLoop(int fd) {
 
   server_state_->display_ = wl_display_create();
   CHECK(server_state_->display_ != nullptr)
-    << "Failed to start WaylandServer: failed to create display";
+      << "Failed to start WaylandServer: failed to create display";
 
   if (fd < 0) {
     const char* socket = wl_display_add_socket_auto(server_state_->display_);

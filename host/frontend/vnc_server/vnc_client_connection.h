@@ -16,15 +16,14 @@
  * limitations under the License.
  */
 
-#include "common/libs/fs/shared_fd.h"
-#include "common/libs/threads/thread_annotations.h"
-
 #include <cstdint>
 #include <memory>
 #include <mutex>
 #include <thread>
 #include <vector>
 
+#include "common/libs/fs/shared_fd.h"
+#include "common/libs/threads/thread_annotations.h"
 #include "common/libs/utils/tcp_socket.h"
 #include "host/frontend/vnc_server/blackboard.h"
 #include "host/frontend/vnc_server/virtual_inputs.h"
@@ -151,12 +150,13 @@ class VncClientConnection {
 
   PixelFormat pixel_format_ GUARDED_BY(m_) = {
       std::uint8_t{32},  // bits per pixel
-      std::uint8_t{24},   // depth
-      std::uint8_t{0},    // big_endian
-      std::uint8_t{1},    // true_color
-      std::uint16_t{0xff},   // red_max, (maxes not used when true color flag is 0)
-      std::uint16_t{0xff},   // green_max
-      std::uint16_t{0xff},   // blue_max
+      std::uint8_t{24},  // depth
+      std::uint8_t{0},   // big_endian
+      std::uint8_t{1},   // true_color
+      std::uint16_t{
+          0xff},  // red_max, (maxes not used when true color flag is 0)
+      std::uint16_t{0xff},  // green_max
+      std::uint16_t{0xff},  // blue_max
       std::uint8_t{0},  // red_shift (shifts not used when true color flag is 0)
       std::uint8_t{8},  // green_shift
       std::uint8_t{16},  // blue_shift

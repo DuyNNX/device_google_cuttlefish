@@ -17,7 +17,6 @@
 #include "host/frontend/webrtc/kernel_log_events_handler.h"
 
 #include <android-base/logging.h>
-
 #include <host/commands/kernel_log_monitor/kernel_log_server.h>
 #include <host/commands/kernel_log_monitor/utils.h>
 #include <host/libs/config/cuttlefish_config.h>
@@ -35,8 +34,8 @@ KernelLogEventsHandler::KernelLogEventsHandler(
       read_thread_([this]() { ReadLoop(); }) {}
 
 KernelLogEventsHandler::~KernelLogEventsHandler() {
-        (*kernel_log_fd_).Close();
-        read_thread_.join();
+  (*kernel_log_fd_).Close();
+  read_thread_.join();
 }
 
 void KernelLogEventsHandler::ReadLoop() {
@@ -44,7 +43,8 @@ void KernelLogEventsHandler::ReadLoop() {
     std::optional<monitor::ReadEventResult> read_result =
         monitor::ReadEvent(kernel_log_fd_);
     if (!read_result) {
-      LOG(ERROR) << "Failed to read kernel log event: " << kernel_log_fd_->StrError();
+      LOG(ERROR) << "Failed to read kernel log event: "
+                 << kernel_log_fd_->StrError();
       break;
     }
 

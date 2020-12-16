@@ -15,16 +15,17 @@
 
 #pragma once
 
-#include <string>
-
 #include <curl/curl.h>
 #include <json/json.h>
+
+#include <string>
 
 namespace cuttlefish {
 
 class CurlWrapper {
   CURL* curl;
-public:
+
+ public:
   CurlWrapper();
   ~CurlWrapper();
   CurlWrapper(const CurlWrapper&) = delete;
@@ -42,4 +43,4 @@ public:
                              const std::vector<std::string>& headers);
 };
 
-}
+}  // namespace cuttlefish

@@ -17,6 +17,7 @@
 #include "guest/hals/hwcomposer/stats_keeper.h"
 
 #include <inttypes.h>
+#include <log/log.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -25,8 +26,6 @@
 #include <mutex>
 #include <utility>
 #include <vector>
-
-#include <log/log.h>
 
 #include "guest/hals/hwcomposer/geometry_utils.h"
 

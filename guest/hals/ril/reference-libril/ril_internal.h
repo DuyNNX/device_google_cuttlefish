@@ -35,64 +35,64 @@ namespace android {
 // Enable verbose logging
 #define VDBG 0
 
-#define MIN(a,b) ((a)<(b) ? (a) : (b))
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
 
 // Enable RILC log
 #define RILC_LOG 0
 
 #if RILC_LOG
-    #define startRequest           sprintf(printBuf, "(")
-    #define closeRequest           sprintf(printBuf, "%s)", printBuf)
-    #define printRequest(token, req)           \
-            RLOGD("[%04d]> %s %s", token, requestToString(req), printBuf)
+#define startRequest sprintf(printBuf, "(")
+#define closeRequest sprintf(printBuf, "%s)", printBuf)
+#define printRequest(token, req) \
+  RLOGD("[%04d]> %s %s", token, requestToString(req), printBuf)
 
-    #define startResponse           sprintf(printBuf, "%s {", printBuf)
-    #define closeResponse           sprintf(printBuf, "%s}", printBuf)
-    #define printResponse           RLOGD("%s", printBuf)
+#define startResponse sprintf(printBuf, "%s {", printBuf)
+#define closeResponse sprintf(printBuf, "%s}", printBuf)
+#define printResponse RLOGD("%s", printBuf)
 
-    #define clearPrintBuf           printBuf[0] = 0
-    #define removeLastChar          printBuf[strlen(printBuf)-1] = 0
-    #define appendPrintBuf(x...)    snprintf(printBuf, PRINTBUF_SIZE, x)
+#define clearPrintBuf printBuf[0] = 0
+#define removeLastChar printBuf[strlen(printBuf) - 1] = 0
+#define appendPrintBuf(x...) snprintf(printBuf, PRINTBUF_SIZE, x)
 #else
-    #define startRequest
-    #define closeRequest
-    #define printRequest(token, req)
-    #define startResponse
-    #define closeResponse
-    #define printResponse
-    #define clearPrintBuf
-    #define removeLastChar
-    #define appendPrintBuf(x...)
+#define startRequest
+#define closeRequest
+#define printRequest(token, req)
+#define startResponse
+#define closeResponse
+#define printResponse
+#define clearPrintBuf
+#define removeLastChar
+#define appendPrintBuf(x...)
 #endif
 
 typedef struct CommandInfo CommandInfo;
 
-extern "C" const char * requestToString(int request);
+extern "C" const char *requestToString(int request);
 
 typedef struct RequestInfo {
-    int32_t token;      //this is not RIL_Token
-    CommandInfo *pCI;
-    struct RequestInfo *p_next;
-    char cancelled;
-    char local;         // responses to local commands do not go back to command process
-    RIL_SOCKET_ID socket_id;
-    int wasAckSent;    // Indicates whether an ack was sent earlier
+  int32_t token;  // this is not RIL_Token
+  CommandInfo *pCI;
+  struct RequestInfo *p_next;
+  char cancelled;
+  char local;  // responses to local commands do not go back to command process
+  RIL_SOCKET_ID socket_id;
+  int wasAckSent;  // Indicates whether an ack was sent earlier
 } RequestInfo;
 
 typedef struct CommandInfo {
-    int requestNumber;
-    int(*responseFunction) (int slotId, int responseType, int token,
-            RIL_Errno e, void *response, size_t responselen);
+  int requestNumber;
+  int (*responseFunction)(int slotId, int responseType, int token, RIL_Errno e,
+                          void *response, size_t responselen);
 } CommandInfo;
 
-RequestInfo * addRequestToList(int serial, int slotId, int request);
+RequestInfo *addRequestToList(int serial, int slotId, int request);
 
-char * RIL_getServiceName();
+char *RIL_getServiceName();
 
 void releaseWakeLock();
 
 void onNewCommandConnect(RIL_SOCKET_ID socket_id);
 
-}   // namespace android
+}  // namespace android
 
-#endif //ANDROID_RIL_INTERNAL_H
+#endif  // ANDROID_RIL_INTERNAL_H

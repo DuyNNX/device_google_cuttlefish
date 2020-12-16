@@ -24,16 +24,13 @@ namespace cuttlefish {
 // This interface provides means to modify network interface parameters.
 class NetworkInterface {
  public:
-  explicit NetworkInterface(size_t if_index)
-      : if_index_(if_index) {}
+  explicit NetworkInterface(size_t if_index) : if_index_(if_index) {}
 
   NetworkInterface() = default;
   ~NetworkInterface() = default;
 
   // Get network interface index.
-  size_t Index() const {
-    return if_index_;
-  }
+  size_t Index() const { return if_index_; }
 
   // Set name of the network interface.
   NetworkInterface& SetName(const std::string& new_name) {
@@ -43,13 +40,9 @@ class NetworkInterface {
 
   // Get name of the network interface.
   // Returns name, if previously set.
-  const std::string& Name() const {
-    return name_;
-  }
+  const std::string& Name() const { return name_; }
 
-  int PrefixLength() const {
-    return prefix_len_;
-  }
+  int PrefixLength() const { return prefix_len_; }
 
   // Set operational state of the network interface (ie. whether interface is
   // up).
@@ -60,9 +53,7 @@ class NetworkInterface {
 
   // Get operational state of the interface. Value of 'true' indicates interface
   // should be 'up'.
-  bool IsOperational() const {
-    return is_operational_;
-  }
+  bool IsOperational() const { return is_operational_; }
 
   // Set IPv4 address of the network interface.
   NetworkInterface& SetAddress(const std::string& address) {
@@ -71,9 +62,7 @@ class NetworkInterface {
   }
 
   // Get IPv4 address of the network interface.
-  const std::string& Address() const {
-    return ip_address_;
-  }
+  const std::string& Address() const { return ip_address_; }
 
   // Set IPv4 broadcast address of the network interface.
   NetworkInterface& SetBroadcastAddress(const std::string& address) {
@@ -88,9 +77,7 @@ class NetworkInterface {
   }
 
   // Get IPv4 broadcast address of the network interface.
-  const std::string& BroadcastAddress() const {
-    return bc_address_;
-  }
+  const std::string& BroadcastAddress() const { return bc_address_; }
 
  private:
   // Index of the network interface in the system table. 0 indicates new
@@ -108,7 +95,7 @@ class NetworkInterface {
   int prefix_len_ = 24;
 
   NetworkInterface(const NetworkInterface&);
-  NetworkInterface& operator= (const NetworkInterface&);
+  NetworkInterface& operator=(const NetworkInterface&);
 };
 
 }  // namespace cuttlefish

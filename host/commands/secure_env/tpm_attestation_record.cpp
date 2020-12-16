@@ -19,7 +19,8 @@
 
 using keymaster::AuthorizationSet;
 
-keymaster_security_level_t TpmAttestationRecordContext::GetSecurityLevel() const {
+keymaster_security_level_t TpmAttestationRecordContext::GetSecurityLevel()
+    const {
   return KM_SECURITY_LEVEL_TRUSTED_ENVIRONMENT;
 }
 
@@ -29,7 +30,8 @@ keymaster_error_t TpmAttestationRecordContext::VerifyAndCopyDeviceIds(
   LOG(DEBUG) << "TODO(schuffelen): Implement VerifyAndCopyDeviceIds";
   attestation->Difference(attestation_params);
   attestation->Union(attestation_params);
-  if (int index = attestation->find(keymaster::TAG_ATTESTATION_APPLICATION_ID)) {
+  if (int index =
+          attestation->find(keymaster::TAG_ATTESTATION_APPLICATION_ID)) {
     attestation->erase(index);
   }
   return KM_ERROR_OK;
@@ -41,10 +43,8 @@ keymaster_error_t TpmAttestationRecordContext::GenerateUniqueId(
   return KM_ERROR_UNIMPLEMENTED;
 }
 keymaster_error_t TpmAttestationRecordContext::GetVerifiedBootParams(
-    keymaster_blob_t* verified_boot_key,
-    keymaster_blob_t* verified_boot_hash,
-    keymaster_verified_boot_t* verified_boot_state,
-    bool* device_locked) const {
+    keymaster_blob_t* verified_boot_key, keymaster_blob_t* verified_boot_hash,
+    keymaster_verified_boot_t* verified_boot_state, bool* device_locked) const {
   LOG(DEBUG) << "TODO(schuffelen): Implement GetVerifiedBootParams";
   // TODO(schuffelen): Get this data out of vbmeta
   static uint8_t fake_vb_key[32];

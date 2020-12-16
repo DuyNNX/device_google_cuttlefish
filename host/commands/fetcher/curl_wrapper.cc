@@ -15,20 +15,19 @@
 
 #include "curl_wrapper.h"
 
-#include <sstream>
-#include <string>
-#include <stdio.h>
-
 #include <android-base/logging.h>
-
 #include <curl/curl.h>
 #include <json/json.h>
+#include <stdio.h>
+
+#include <sstream>
+#include <string>
 
 namespace cuttlefish {
 namespace {
 
-size_t file_write_callback(char *ptr, size_t, size_t nmemb, void *userdata) {
-  std::stringstream* stream = (std::stringstream*) userdata;
+size_t file_write_callback(char* ptr, size_t, size_t nmemb, void* userdata) {
+  std::stringstream* stream = (std::stringstream*)userdata;
   stream->write(ptr, nmemb);
   return nmemb;
 }
@@ -49,7 +48,7 @@ curl_slist* build_slist(const std::vector<std::string>& strings) {
   return curl_headers;
 }
 
-} // namespace
+}  // namespace
 
 CurlWrapper::CurlWrapper() {
   curl = curl_easy_init();
@@ -59,15 +58,15 @@ CurlWrapper::CurlWrapper() {
   }
 }
 
-CurlWrapper::~CurlWrapper() {
-  curl_easy_cleanup(curl);
-}
+CurlWrapper::~CurlWrapper() { curl_easy_cleanup(curl); }
 
-bool CurlWrapper::DownloadToFile(const std::string& url, const std::string& path) {
+bool CurlWrapper::DownloadToFile(const std::string& url,
+                                 const std::string& path) {
   return CurlWrapper::DownloadToFile(url, path, {});
 }
 
-bool CurlWrapper::DownloadToFile(const std::string& url, const std::string& path,
+bool CurlWrapper::DownloadToFile(const std::string& url,
+                                 const std::string& path,
                                  const std::vector<std::string>& headers) {
   LOG(INFO) << "Attempting to save \"" << url << "\" to \"" << path << "\"";
   if (!curl) {
@@ -87,7 +86,7 @@ bool CurlWrapper::DownloadToFile(const std::string& url, const std::string& path
     LOG(ERROR) << "could not open file " << path;
     return false;
   }
-  curl_easy_setopt(curl, CURLOPT_WRITEDATA, (void*) file);
+  curl_easy_setopt(curl, CURLOPT_WRITEDATA, (void*)file);
   CURLcode res = curl_easy_perform(curl);
   if (curl_headers) {
     curl_slist_free_all(curl_headers);
@@ -95,9 +94,9 @@ bool CurlWrapper::DownloadToFile(const std::string& url, const std::string& path
   fclose(file);
   if (res != CURLE_OK) {
     LOG(ERROR) << "curl_easy_perform() failed. "
-        << "Code was \"" << res << "\". "
-        << "Strerror was \"" << curl_easy_strerror(res) << "\". "
-        << "Error buffer was \"" << error_buf << "\".";
+               << "Code was \"" << res << "\". "
+               << "Strerror was \"" << curl_easy_strerror(res) << "\". "
+               << "Error buffer was \"" << error_buf << "\".";
     return false;
   }
   return true;
@@ -107,8 +106,8 @@ std::string CurlWrapper::DownloadToString(const std::string& url) {
   return DownloadToString(url, {});
 }
 
-std::string CurlWrapper::DownloadToString(const std::string& url,
-                                          const std::vector<std::string>& headers) {
+std::string CurlWrapper::DownloadToString(
+    const std::string& url, const std::vector<std::string>& headers) {
   LOG(INFO) << "Attempting to download \"" << url << "\"";
   if (!curl) {
     LOG(ERROR) << "curl was not initialized\n";
@@ -131,9 +130,9 @@ std::string CurlWrapper::DownloadToString(const std::string& url,
   }
   if (res != CURLE_OK) {
     LOG(ERROR) << "curl_easy_perform() failed. "
-        << "Code was \"" << res << "\". "
-        << "Strerror was \"" << curl_easy_strerror(res) << "\". "
-        << "Error buffer was \"" << error_buf << "\".";
+               << "Code was \"" << res << "\". "
+               << "Strerror was \"" << curl_easy_strerror(res) << "\". "
+               << "Error buffer was \"" << error_buf << "\".";
     return "";
   }
   return data.str();
@@ -143,17 +142,18 @@ Json::Value CurlWrapper::DownloadToJson(const std::string& url) {
   return DownloadToJson(url, {});
 }
 
-Json::Value CurlWrapper::DownloadToJson(const std::string& url,
-                                        const std::vector<std::string>& headers) {
+Json::Value CurlWrapper::DownloadToJson(
+    const std::string& url, const std::vector<std::string>& headers) {
   std::string contents = DownloadToString(url, headers);
   Json::Reader reader;
   Json::Value json;
   if (!reader.parse(contents, json)) {
-    LOG(ERROR) << "Could not parse json: " << reader.getFormattedErrorMessages();
+    LOG(ERROR) << "Could not parse json: "
+               << reader.getFormattedErrorMessages();
     json["error"] = "Failed to parse json.";
     json["response"] = contents;
   }
   return json;
 }
 
-}
+}  // namespace cuttlefish

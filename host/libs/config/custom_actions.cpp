@@ -35,13 +35,13 @@ const char* kCustomActionButtonCommand = "command";
 const char* kCustomActionButtonTitle = "title";
 const char* kCustomActionButtonIconName = "icon_name";
 
-} //namespace
-
+}  // namespace
 
 CustomActionConfig::CustomActionConfig(const Json::Value& dictionary) {
   if (dictionary.isMember(kCustomActionShellCommand)) {
     if (dictionary.isMember(kCustomActionServer)) {
-      LOG(ERROR) << "Custom action contains both shell command and action server.";
+      LOG(ERROR)
+          << "Custom action contains both shell command and action server.";
       return;
     }
     // Shell command with one button.

@@ -17,17 +17,17 @@
 #include "common/libs/utils/files.h"
 
 #include <android-base/logging.h>
+#include <dirent.h>
+#include <libgen.h>
+#include <sys/stat.h>
+#include <sys/types.h>
+#include <unistd.h>
 
 #include <array>
 #include <climits>
 #include <cstdio>
 #include <cstdlib>
 #include <fstream>
-#include <libgen.h>
-#include <sys/types.h>
-#include <sys/stat.h>
-#include <unistd.h>
-#include <dirent.h>
 #include <vector>
 
 #include "common/libs/fs/shared_fd.h"
@@ -39,16 +39,14 @@ bool FileExists(const std::string& path) {
   return stat(path.c_str(), &st) == 0;
 }
 
-bool FileHasContent(const std::string& path) {
-  return FileSize(path) > 0;
-}
+bool FileHasContent(const std::string& path) { return FileSize(path) > 0; }
 
 std::vector<std::string> DirectoryContents(const std::string& path) {
   std::vector<std::string> ret;
-  std::unique_ptr<DIR, int(*)(DIR*)> dir(opendir(path.c_str()), closedir);
+  std::unique_ptr<DIR, int (*)(DIR*)> dir(opendir(path.c_str()), closedir);
   CHECK(dir != nullptr) << "Could not read from dir \"" << path << "\"";
   if (dir) {
-    struct dirent *ent;
+    struct dirent* ent;
     while ((ent = readdir(dir.get()))) {
       ret.push_back(ent->d_name);
     }
@@ -76,12 +74,12 @@ bool IsDirectoryEmpty(const std::string& path) {
   }
 
   decltype(::readdir(direc)) sub = nullptr;
-  int cnt {0};
-  while ( (sub = ::readdir(direc)) ) {
+  int cnt{0};
+  while ((sub = ::readdir(direc))) {
     cnt++;
     if (cnt > 2) {
-    LOG(ERROR) << "IsDirectoryEmpty test failed with " << path
-               << " as it exists but not empty" << std::endl;
+      LOG(ERROR) << "IsDirectoryEmpty test failed with " << path
+                 << " as it exists but not empty" << std::endl;
       return false;
     }
   }
@@ -96,7 +94,7 @@ std::string AbsolutePath(const std::string& path) {
     return path;
   }
   if (path[0] == '~') {
-    LOG(WARNING) << "Tilde expansion in path " << path <<" is not supported";
+    LOG(WARNING) << "Tilde expansion in path " << path << " is not supported";
     return {};
   }
 
@@ -118,7 +116,8 @@ off_t FileSize(const std::string& path) {
 }
 
 // TODO(schuffelen): Use std::filesystem::last_write_time when on C++17
-std::chrono::system_clock::time_point FileModificationTime(const std::string& path) {
+std::chrono::system_clock::time_point FileModificationTime(
+    const std::string& path) {
   struct stat st;
   if (stat(path.c_str(), &st) == -1) {
     return std::chrono::system_clock::time_point();
@@ -129,7 +128,7 @@ std::chrono::system_clock::time_point FileModificationTime(const std::string& pa
 
 bool RenameFile(const std::string& old_name, const std::string& new_name) {
   LOG(DEBUG) << "Renaming " << old_name << " to " << new_name;
-  if(rename(old_name.c_str(), new_name.c_str())) {
+  if (rename(old_name.c_str(), new_name.c_str())) {
     LOG(ERROR) << "File rename failed due to " << strerror(errno);
     return false;
   }
@@ -142,7 +141,6 @@ bool RemoveFile(const std::string& file) {
   return remove(file.c_str()) == 0;
 }
 
-
 std::string ReadFile(const std::string& file) {
   std::string contents;
   std::ifstream in(file, std::ios::in | std::ios::binary);
@@ -151,7 +149,7 @@ std::string ReadFile(const std::string& file) {
   in.seekg(0, std::ios::beg);
   in.read(&contents[0], contents.size());
   in.close();
-  return(contents);
+  return (contents);
 }
 
 std::string CurrentDirectory() {
@@ -182,7 +180,8 @@ FileSizes SparseFileSizes(const std::string& path) {
       if (fd->GetErrno() == ENXIO) {
         break;
       } else {
-        LOG(ERROR) << "Could not lseek in \"" << path << "\": " << fd->StrError();
+        LOG(ERROR) << "Could not lseek in \"" << path
+                   << "\": " << fd->StrError();
         return {};
       }
     } else {
@@ -198,25 +197,26 @@ FileSizes SparseFileSizes(const std::string& path) {
       if (fd->GetErrno() == ENXIO) {
         break;
       } else {
-        LOG(ERROR) << "Could not lseek in \"" << path << "\": " << fd->StrError();
+        LOG(ERROR) << "Could not lseek in \"" << path
+                   << "\": " << fd->StrError();
         return {};
       }
     } else {
       offset = new_offset;
     }
   }
-  return (FileSizes) { .sparse_size = farthest_seek, .disk_size = data_bytes };
+  return (FileSizes){.sparse_size = farthest_seek, .disk_size = data_bytes};
 }
 
 std::string cpp_basename(const std::string& str) {
-  char* copy = strdup(str.c_str()); // basename may modify its argument
+  char* copy = strdup(str.c_str());  // basename may modify its argument
   std::string ret(basename(copy));
   free(copy);
   return ret;
 }
 
 std::string cpp_dirname(const std::string& str) {
-  char* copy = strdup(str.c_str()); // dirname may modify its argument
+  char* copy = strdup(str.c_str());  // dirname may modify its argument
   std::string ret(dirname(copy));
   free(copy);
   return ret;

@@ -14,10 +14,9 @@
  * limitations under the License.
  */
 
-#include <signal.h>
-
-#include <gflags/gflags.h>
 #include <android-base/logging.h>
+#include <gflags/gflags.h>
+#include <signal.h>
 
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
@@ -60,8 +59,8 @@ int main(int argc, char** argv) {
   }
 
   auto path = instance.logcat_path();
-  auto logcat_file =
-      cuttlefish::SharedFD::Open(path.c_str(), O_CREAT | O_APPEND | O_WRONLY, 0666);
+  auto logcat_file = cuttlefish::SharedFD::Open(
+      path.c_str(), O_CREAT | O_APPEND | O_WRONLY, 0666);
 
   // Server loop
   while (true) {
@@ -72,9 +71,9 @@ int main(int argc, char** argv) {
       break;
     }
     auto written = cuttlefish::WriteAll(logcat_file, buff, read);
-    CHECK(written == read)
-        << "Error writing to log file: " << logcat_file->StrError()
-        << ". This is unrecoverable.";
+    CHECK(written == read) << "Error writing to log file: "
+                           << logcat_file->StrError()
+                           << ". This is unrecoverable.";
   }
 
   logcat_file->Close();

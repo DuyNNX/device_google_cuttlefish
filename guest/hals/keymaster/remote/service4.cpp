@@ -19,12 +19,12 @@
 #include <android/hardware/keymaster/4.1/IKeymasterDevice.h>
 #include <cutils/properties.h>
 #include <gflags/gflags.h>
+#include <guest/hals/keymaster/remote/remote_keymaster.h>
+#include <guest/hals/keymaster/remote/remote_keymaster4_device.h>
 #include <hidl/HidlTransportSupport.h>
 
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/security/keymaster_channel.h"
-#include <guest/hals/keymaster/remote/remote_keymaster.h>
-#include <guest/hals/keymaster/remote/remote_keymaster4_device.h>
 
 const char device[] = "/dev/hvc3";
 
@@ -41,8 +41,8 @@ int main(int argc, char** argv) {
   }
 
   if (fd->SetTerminalRaw() < 0) {
-    LOG(FATAL) << "Could not make " << device << " a raw terminal: "
-                << fd->StrError();
+    LOG(FATAL) << "Could not make " << device
+               << " a raw terminal: " << fd->StrError();
   }
 
   cuttlefish::KeymasterChannel keymasterChannel(fd, fd);
@@ -53,11 +53,13 @@ int main(int argc, char** argv) {
     LOG(FATAL) << "Could not initialize keymaster";
   }
 
-  auto keymaster = new ::keymaster::V4_1::RemoteKeymaster4Device(remoteKeymaster);
+  auto keymaster =
+      new ::keymaster::V4_1::RemoteKeymaster4Device(remoteKeymaster);
 
   auto status = keymaster->registerAsService();
   if (status != android::OK) {
-    LOG(FATAL) << "Could not register service for Keymaster 4.1 (" << status << ")";
+    LOG(FATAL) << "Could not register service for Keymaster 4.1 (" << status
+               << ")";
     return -1;
   }
 

@@ -91,12 +91,11 @@ bool CreateMobileIface(const std::string& name, uint16_t id,
 bool DestroyMobileIface(const std::string& name, uint16_t id,
                         const std::string& ipaddr);
 
-bool CreateEthernetIface(const std::string& name, const std::string& bridge_name,
-                         bool has_ipv4_bridge, bool has_ipv6_bridge,
-                         bool use_ebtables_legacy);
-bool DestroyEthernetIface(const std::string& name,
-                          bool has_ipv4_bridge, bool use_ipv6,
-                          bool use_ebtables_legacy);
+bool CreateEthernetIface(const std::string& name,
+                         const std::string& bridge_name, bool has_ipv4_bridge,
+                         bool has_ipv6_bridge, bool use_ebtables_legacy);
+bool DestroyEthernetIface(const std::string& name, bool has_ipv4_bridge,
+                          bool use_ipv6, bool use_ebtables_legacy);
 void CleanupEthernetIface(const std::string& name,
                           const EthernetNetworkConfig& config);
 
@@ -110,9 +109,9 @@ void CleanupBridgeGateway(const std::string& name, const std::string& ipaddr,
                           const GatewayConfig& config);
 
 bool CreateEthernetBridgeIface(const std::string& name,
-                               const std::string &ipaddr);
+                               const std::string& ipaddr);
 bool DestroyEthernetBridgeIface(const std::string& name,
-                                const std::string &ipaddr);
+                                const std::string& ipaddr);
 
 bool AddGateway(const std::string& name, const std::string& gateway,
                 const std::string& netmask);

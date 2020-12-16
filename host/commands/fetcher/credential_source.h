@@ -23,7 +23,7 @@
 namespace cuttlefish {
 
 class CredentialSource {
-public:
+ public:
   virtual ~CredentialSource() = default;
   virtual std::string Credential() = 0;
 };
@@ -34,7 +34,8 @@ class GceMetadataCredentialSource : public CredentialSource {
   std::chrono::steady_clock::time_point expiration;
 
   void RefreshCredential();
-public:
+
+ public:
   GceMetadataCredentialSource();
   GceMetadataCredentialSource(GceMetadataCredentialSource&&) = default;
 
@@ -45,7 +46,8 @@ public:
 
 class FixedCredentialSource : public CredentialSource {
   std::string credential;
-public:
+
+ public:
   FixedCredentialSource(const std::string& credential);
 
   virtual std::string Credential();
@@ -53,4 +55,4 @@ public:
   static std::unique_ptr<CredentialSource> make(const std::string& credential);
 };
 
-}
+}  // namespace cuttlefish

@@ -34,8 +34,8 @@ using ::android::hardware::hidl_vec;
 using ::android::hardware::Return;
 
 struct Storage : public IStorage {
-    Return<void> garbageCollect(uint64_t timeoutSeconds,
-                                const sp<IGarbageCollectCallback>& cb) override;
+  Return<void> garbageCollect(uint64_t timeoutSeconds,
+                              const sp<IGarbageCollectCallback>& cb) override;
 };
 
 }  // namespace implementation

@@ -25,9 +25,8 @@
 namespace cuttlefish {
 class DisplayHandler {
  public:
-  DisplayHandler(
-      std::shared_ptr<webrtc_streaming::VideoSink> display_sink,
-      ScreenConnector* screen_connector);
+  DisplayHandler(std::shared_ptr<webrtc_streaming::VideoSink> display_sink,
+                 ScreenConnector* screen_connector);
   ~DisplayHandler() = default;
 
   [[noreturn]] void Loop();

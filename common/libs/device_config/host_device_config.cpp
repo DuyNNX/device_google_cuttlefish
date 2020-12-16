@@ -14,8 +14,8 @@
  * limitations under the License.
  */
 
-#include <arpa/inet.h>
 #include <android-base/logging.h>
+#include <arpa/inet.h>
 #include <ifaddrs.h>
 #include <stdio.h>
 #include <string.h>
@@ -157,14 +157,16 @@ bool InitializeNetworkConfiguration(const CuttlefishConfig& cuttlefish_config,
 
 void InitializeScreenConfiguration(const CuttlefishConfig& cuttlefish_config,
                                    DeviceConfig* device_config) {
-  for (const auto& cuttlefish_display_config : cuttlefish_config.display_configs()) {
+  for (const auto& cuttlefish_display_config :
+       cuttlefish_config.display_configs()) {
     DeviceConfig::DisplayConfig* device_display_config =
-      device_config->add_display_config();
+        device_config->add_display_config();
 
     device_display_config->set_width(cuttlefish_display_config.width);
     device_display_config->set_height(cuttlefish_display_config.height);
     device_display_config->set_dpi(cuttlefish_config.dpi());
-    device_display_config->set_refresh_rate_hz(cuttlefish_config.refresh_rate_hz());
+    device_display_config->set_refresh_rate_hz(
+        cuttlefish_config.refresh_rate_hz());
   }
 }
 
@@ -183,7 +185,7 @@ std::unique_ptr<DeviceConfigHelper> DeviceConfigHelper::Get() {
   InitializeScreenConfiguration(*cuttlefish_config, &device_config);
 
   return std::unique_ptr<DeviceConfigHelper>(
-    new DeviceConfigHelper(device_config));
+      new DeviceConfigHelper(device_config));
 }
 
 }  // namespace cuttlefish

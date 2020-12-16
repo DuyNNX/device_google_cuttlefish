@@ -14,20 +14,19 @@
  * limitations under the License.
  */
 
-#include <sys/types.h>
-#include <sys/wait.h>
+#include "host/commands/run_cvd/process_monitor.h"
 
+#include <android-base/logging.h>
 #include <assert.h>
 #include <errno.h>
 #include <signal.h>
 #include <stdio.h>
+#include <sys/types.h>
+#include <sys/wait.h>
 
 #include <map>
 
-#include <android-base/logging.h>
-
 #include "common/libs/fs/shared_select.h"
-#include "host/commands/run_cvd/process_monitor.h"
 
 namespace cuttlefish {
 

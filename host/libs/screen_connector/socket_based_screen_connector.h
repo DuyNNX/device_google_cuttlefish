@@ -16,8 +16,6 @@
 
 #pragma once
 
-#include "host/libs/screen_connector/screen_connector.h"
-
 #include <atomic>
 #include <cinttypes>
 #include <condition_variable>
@@ -26,6 +24,7 @@
 #include <vector>
 
 #include "common/libs/fs/shared_fd.h"
+#include "host/libs/screen_connector/screen_connector.h"
 
 namespace cuttlefish {
 
@@ -84,4 +83,4 @@ class SocketBasedScreenConnector : public ScreenConnector {
   std::size_t frame_available_display_index = 0;
 };
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

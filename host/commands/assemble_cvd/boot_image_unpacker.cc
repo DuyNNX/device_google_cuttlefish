@@ -16,13 +16,12 @@
 
 #include "host/commands/assemble_cvd/boot_image_unpacker.h"
 
+#include <android-base/logging.h>
+#include <bootimg.h>
 #include <string.h>
 #include <unistd.h>
 
 #include <sstream>
-
-#include <bootimg.h>
-#include <android-base/logging.h>
 
 #include "common/libs/utils/subprocess.h"
 
@@ -64,8 +63,8 @@ std::unique_ptr<BootImageUnpacker> BootImageUnpacker::FromImages(
     return nullptr;
   }
 
-  auto vendor_boot_img = SharedFD::Open(vendor_boot_image_path.c_str(),
-                                        O_RDONLY);
+  auto vendor_boot_img =
+      SharedFD::Open(vendor_boot_image_path.c_str(), O_RDONLY);
   if (!vendor_boot_img->IsOpen()) {
     LOG(ERROR) << "Unable to open vendor boot image (" << vendor_boot_image_path
                << "): " << vendor_boot_img->StrError();
@@ -93,7 +92,8 @@ std::unique_ptr<BootImageUnpacker> BootImageUnpacker::FromImages(
       kernel_offset +
       ((header.kernel_size + page_size - 1) / page_size) * page_size;
   uint32_t vendor_ramdisk_offset =
-      ((vboot_header.header_size + vboot_header.page_size - 1) / vboot_header.page_size) *
+      ((vboot_header.header_size + vboot_header.page_size - 1) /
+       vboot_header.page_size) *
       vboot_header.page_size;
 
   std::unique_ptr<BootImageUnpacker> ret(new BootImageUnpacker(
@@ -118,7 +118,8 @@ bool BootImageUnpacker::ExtractRamdiskImage(const std::string& path) const {
   return ExtractFile(boot_image_, ramdisk_image_offset_, ramdisk_image_size_,
                      path);
 }
-bool BootImageUnpacker::ExtractVendorRamdiskImage(const std::string& path) const {
+bool BootImageUnpacker::ExtractVendorRamdiskImage(
+    const std::string& path) const {
   if (vendor_ramdisk_image_size_ == 0) return false;
   return ExtractFile(vendor_boot_image_, vendor_ramdisk_image_offset_,
                      vendor_ramdisk_image_size_, path);

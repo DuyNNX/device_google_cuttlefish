@@ -26,16 +26,15 @@ namespace cuttlefish {
 namespace {
 
 const DeviceConfig& GetDeviceConfig() {
-  static std::unique_ptr<DeviceConfig> device_config =
-    []() {
-      auto device_config_helper = DeviceConfigHelper::Get();
-      CHECK(device_config_helper);
+  static std::unique_ptr<DeviceConfig> device_config = []() {
+    auto device_config_helper = DeviceConfigHelper::Get();
+    CHECK(device_config_helper);
 
-      DeviceConfig* device_config = new DeviceConfig();
-      *device_config = device_config_helper->GetDeviceConfig();
+    DeviceConfig* device_config = new DeviceConfig();
+    *device_config = device_config_helper->GetDeviceConfig();
 
-      return std::unique_ptr<DeviceConfig>(device_config);
-    }();
+    return std::unique_ptr<DeviceConfig>(device_config);
+  }();
   return *device_config;
 }
 
@@ -53,7 +52,8 @@ const DeviceConfig& GetDeviceConfig() {
   return display_config.width();
 }
 
-/*static*/ std::uint32_t ScreenView::ScreenHeight(std::uint32_t display_number) {
+/*static*/ std::uint32_t ScreenView::ScreenHeight(
+    std::uint32_t display_number) {
   const auto& device_config = GetDeviceConfig();
   CHECK_GE(device_config.display_config_size(), display_number);
   const auto& display_config = device_config.display_config(display_number);
@@ -77,13 +77,15 @@ const DeviceConfig& GetDeviceConfig() {
 
 /*static*/ std::uint32_t ScreenView::ScreenStrideBytes(
     std::uint32_t display_number) {
-  return AlignToPowerOf2(ScreenWidth(display_number) * ScreenBytesPerPixel(), 4);
+  return AlignToPowerOf2(ScreenWidth(display_number) * ScreenBytesPerPixel(),
+                         4);
 }
 
 /*static*/ std::uint32_t ScreenView::ScreenSizeBytes(
     std::uint32_t display_num) {
   static constexpr const std::uint32_t kMysteriousSwiftShaderPadding = 4;
-  return ScreenStrideBytes(display_num) * ScreenHeight(display_num) + kMysteriousSwiftShaderPadding;
+  return ScreenStrideBytes(display_num) * ScreenHeight(display_num) +
+         kMysteriousSwiftShaderPadding;
 }
 
 }  // namespace cuttlefish

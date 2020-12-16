@@ -14,11 +14,12 @@
  * limitations under the License.
  */
 
-#include <stdio.h>  // stdio.h must appear before jpeglib.h
-#include <jpeglib.h>
+#include "host/frontend/vnc_server/jpeg_compressor.h"
 
 #include <android-base/logging.h>
-#include "host/frontend/vnc_server/jpeg_compressor.h"
+#include <jpeglib.h>
+#include <stdio.h>  // stdio.h must appear before jpeglib.h
+
 #include "host/frontend/vnc_server/vnc_utils.h"
 #include "host/libs/screen_connector/screen_connector.h"
 
@@ -41,10 +42,10 @@ void InitCinfo(jpeg_compress_struct* cinfo, jpeg_error_mgr* err,
 }  // namespace
 
 cuttlefish::Message JpegCompressor::Compress(const Message& frame,
-                                      int jpeg_quality, std::uint16_t x,
-                                      std::uint16_t y, std::uint16_t width,
-                                      std::uint16_t height,
-                                      int stride) {
+                                             int jpeg_quality, std::uint16_t x,
+                                             std::uint16_t y,
+                                             std::uint16_t width,
+                                             std::uint16_t height, int stride) {
   jpeg_compress_struct cinfo{};
   jpeg_error_mgr err{};
   InitCinfo(&cinfo, &err, width, height, jpeg_quality);
@@ -56,8 +57,7 @@ cuttlefish::Message JpegCompressor::Compress(const Message& frame,
 
   while (cinfo.next_scanline < cinfo.image_height) {
     auto row = static_cast<JSAMPROW>(const_cast<std::uint8_t*>(
-        &frame[(y * stride) +
-               (cinfo.next_scanline * stride) +
+        &frame[(y * stride) + (cinfo.next_scanline * stride) +
                (x * cuttlefish::ScreenConnector::BytesPerPixel())]));
     jpeg_write_scanlines(&cinfo, &row, 1);
   }

@@ -15,14 +15,13 @@
  * limitations under the License.
  */
 
+#include <android-base/thread_annotations.h>
+
 #include <deque>
 #include <mutex>
 #include <set>
 
-#include <android-base/thread_annotations.h>
-
 #include "common/libs/time/monotonic_time.h"
-
 #include "guest/hals/hwcomposer/base_composer.h"
 #include "guest/hals/hwcomposer/hwcomposer.h"
 
@@ -30,8 +29,8 @@ namespace cuttlefish {
 
 class CompositionData {
  public:
-  CompositionData(cuttlefish::time::MonotonicTimePoint time_point, int num_prepares,
-                  int num_layers, int num_hwcomposited_layers,
+  CompositionData(cuttlefish::time::MonotonicTimePoint time_point,
+                  int num_prepares, int num_layers, int num_hwcomposited_layers,
                   cuttlefish::time::Nanoseconds prepare_time,
                   cuttlefish::time::Nanoseconds set_calls_time)
       : time_point_(time_point),
@@ -41,7 +40,9 @@ class CompositionData {
         prepare_time_(prepare_time),
         set_calls_time_(set_calls_time) {}
 
-  cuttlefish::time::MonotonicTimePoint time_point() const { return time_point_; }
+  cuttlefish::time::MonotonicTimePoint time_point() const {
+    return time_point_;
+  }
 
   int num_prepare_calls() const { return num_prepare_calls_; }
 
@@ -51,7 +52,9 @@ class CompositionData {
 
   cuttlefish::time::Nanoseconds prepare_time() const { return prepare_time_; }
 
-  cuttlefish::time::Nanoseconds set_calls_time() const { return set_calls_time_; }
+  cuttlefish::time::Nanoseconds set_calls_time() const {
+    return set_calls_time_;
+  }
 
  private:
   cuttlefish::time::MonotonicTimePoint time_point_;
@@ -127,8 +130,10 @@ class StatsKeeper {
   // changing sets of (not necessarily different) values.
   std::multiset<int> prepare_calls_per_set_calls_ GUARDED_BY(mutex_);
   std::multiset<int> layers_per_compositions_ GUARDED_BY(mutex_);
-  std::multiset<cuttlefish::time::Nanoseconds> prepare_call_times_ GUARDED_BY(mutex_);
-  std::multiset<cuttlefish::time::Nanoseconds> set_call_times_ GUARDED_BY(mutex_);
+  std::multiset<cuttlefish::time::Nanoseconds> prepare_call_times_
+      GUARDED_BY(mutex_);
+  std::multiset<cuttlefish::time::Nanoseconds> set_call_times_
+      GUARDED_BY(mutex_);
   std::multiset<int64_t> set_call_times_per_hwcomposited_layer_ns_
       GUARDED_BY(mutex_);
 
@@ -176,13 +181,12 @@ class StatsKeepingComposer : public BaseComposer {
   // Keep stats from the last 10 seconds.
   StatsKeepingComposer(int64_t vsync_base_timestamp,
                        std::unique_ptr<ScreenView> screen_view)
-      : composer_(std::unique_ptr<ScreenView>(
-                      new WrappedScreenView(std::move(screen_view),
-                                            [this](CompositionStats* stats) {
-                                              FinalizeStatsAndGet(stats);
-                                            }))),
-        stats_keeper_(cuttlefish::time::TimeDifference(cuttlefish::time::Seconds(10), 1),
-                      vsync_base_timestamp, 1e9 / composer_.refresh_rate()) {}
+      : composer_(std::unique_ptr<ScreenView>(new WrappedScreenView(
+            std::move(screen_view),
+            [this](CompositionStats* stats) { FinalizeStatsAndGet(stats); }))),
+        stats_keeper_(
+            cuttlefish::time::TimeDifference(cuttlefish::time::Seconds(10), 1),
+            vsync_base_timestamp, 1e9 / composer_.refresh_rate()) {}
   virtual ~StatsKeepingComposer() = default;
 
   int PrepareLayers(size_t num_layers, hwc_layer_1_t* layers) override {

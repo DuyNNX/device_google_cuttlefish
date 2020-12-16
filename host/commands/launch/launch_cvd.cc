@@ -13,22 +13,21 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include <android-base/logging.h>
+#include <gflags/gflags.h>
+
+#include <fstream>
 #include <iostream>
 #include <sstream>
-#include <fstream>
-
-#include <gflags/gflags.h>
-#include <android-base/logging.h>
 
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/subprocess.h"
+#include "flag_forwarder.h"
 #include "host/commands/launch/filesystem_explorer.h"
 #include "host/libs/config/cuttlefish_config.h"
-#include "host/libs/config/host_tools_version.h"
 #include "host/libs/config/fetcher_config.h"
-
-#include "flag_forwarder.h"
+#include "host/libs/config/host_tools_version.h"
 
 /**
  * If stdin is a tty, that means a user is invoking launch_cvd on the command
@@ -43,45 +42,52 @@
 DEFINE_bool(run_file_discovery, true,
             "Whether to run file discovery or get input files from stdin.");
 DEFINE_int32(num_instances, 1, "Number of Android guests to launch");
-DEFINE_string(report_anonymous_usage_stats, "", "Report anonymous usage "
-            "statistics for metrics collection and analysis.");
-DEFINE_int32(base_instance_num,
-             cuttlefish::GetInstance(),
-             "The instance number of the device created. When `-num_instances N`"
-             " is used, N instance numbers are claimed starting at this number.");
-DEFINE_string(verbosity, "INFO", "Console logging verbosity. Options are VERBOSE,"
-                                 "DEBUG,INFO,WARNING,ERROR");
+DEFINE_string(report_anonymous_usage_stats, "",
+              "Report anonymous usage "
+              "statistics for metrics collection and analysis.");
+DEFINE_int32(
+    base_instance_num, cuttlefish::GetInstance(),
+    "The instance number of the device created. When `-num_instances N`"
+    " is used, N instance numbers are claimed starting at this number.");
+DEFINE_string(verbosity, "INFO",
+              "Console logging verbosity. Options are VERBOSE,"
+              "DEBUG,INFO,WARNING,ERROR");
 
 namespace {
 
-std::string kAssemblerBin = cuttlefish::DefaultHostArtifactsPath("bin/assemble_cvd");
+std::string kAssemblerBin =
+    cuttlefish::DefaultHostArtifactsPath("bin/assemble_cvd");
 std::string kRunnerBin = cuttlefish::DefaultHostArtifactsPath("bin/run_cvd");
 
 cuttlefish::Subprocess StartAssembler(cuttlefish::SharedFD assembler_stdin,
-                               cuttlefish::SharedFD assembler_stdout,
-                               const std::vector<std::string>& argv) {
+                                      cuttlefish::SharedFD assembler_stdout,
+                                      const std::vector<std::string>& argv) {
   cuttlefish::Command assemble_cmd(kAssemblerBin);
   for (const auto& arg : argv) {
     assemble_cmd.AddParameter(arg);
   }
   if (assembler_stdin->IsOpen()) {
-    assemble_cmd.RedirectStdIO(cuttlefish::Subprocess::StdIOChannel::kStdIn, assembler_stdin);
+    assemble_cmd.RedirectStdIO(cuttlefish::Subprocess::StdIOChannel::kStdIn,
+                               assembler_stdin);
   }
-  assemble_cmd.RedirectStdIO(cuttlefish::Subprocess::StdIOChannel::kStdOut, assembler_stdout);
+  assemble_cmd.RedirectStdIO(cuttlefish::Subprocess::StdIOChannel::kStdOut,
+                             assembler_stdout);
   return assemble_cmd.Start();
 }
 
 cuttlefish::Subprocess StartRunner(cuttlefish::SharedFD runner_stdin,
-                            const std::vector<std::string>& argv) {
+                                   const std::vector<std::string>& argv) {
   cuttlefish::Command run_cmd(kRunnerBin);
   for (const auto& arg : argv) {
     run_cmd.AddParameter(arg);
   }
-  run_cmd.RedirectStdIO(cuttlefish::Subprocess::StdIOChannel::kStdIn, runner_stdin);
+  run_cmd.RedirectStdIO(cuttlefish::Subprocess::StdIOChannel::kStdIn,
+                        runner_stdin);
   return run_cmd.Start();
 }
 
-void WriteFiles(cuttlefish::FetcherConfig fetcher_config, cuttlefish::SharedFD out) {
+void WriteFiles(cuttlefish::FetcherConfig fetcher_config,
+                cuttlefish::SharedFD out) {
   std::stringstream output_streambuf;
   for (const auto& file : fetcher_config.get_cvd_files()) {
     output_streambuf << file.first << "\n";
@@ -101,7 +107,8 @@ std::string ValidateMetricsConfirmation(std::string use_metrics) {
       if (config) {
         if (config->enable_metrics() == cuttlefish::CuttlefishConfig::kYes) {
           use_metrics = "y";
-        } else if (config->enable_metrics() == cuttlefish::CuttlefishConfig::kNo) {
+        } else if (config->enable_metrics() ==
+                   cuttlefish::CuttlefishConfig::kNo) {
           use_metrics = "n";
         }
       }
@@ -109,16 +116,21 @@ std::string ValidateMetricsConfirmation(std::string use_metrics) {
   }
   char ch = !use_metrics.empty() ? tolower(use_metrics.at(0)) : -1;
   if (ch != 'n') {
-    std::cout << "===================================================================\n";
+    std::cout << "============================================================="
+                 "======\n";
     std::cout << "NOTICE:\n\n";
     std::cout << "We collect usage statistics in accordance with our\n"
-                 "Content Licenses (https://source.android.com/setup/start/licenses),\n"
-                 "Contributor License Agreement (https://cla.developers.google.com/),\n"
+                 "Content Licenses "
+                 "(https://source.android.com/setup/start/licenses),\n"
+                 "Contributor License Agreement "
+                 "(https://cla.developers.google.com/),\n"
                  "Privacy Policy (https://policies.google.com/privacy) and\n"
                  "Terms of Service (https://policies.google.com/terms).\n";
-    std::cout << "===================================================================\n\n";
+    std::cout << "============================================================="
+                 "======\n\n";
     if (use_metrics.empty()) {
-      std::cout << "Do you accept anonymous usage statistics reporting (Y/n)?: ";
+      std::cout
+          << "Do you accept anonymous usage statistics reporting (Y/n)?: ";
     }
   }
   for (;;) {
@@ -131,7 +143,8 @@ std::string ValidateMetricsConfirmation(std::string use_metrics) {
       case 'n':
         return "n";
       default:
-        std::cout << "Must accept/reject anonymous usage statistics reporting (Y/n): ";
+        std::cout << "Must accept/reject anonymous usage statistics reporting "
+                     "(Y/n): ";
         FALLTHROUGH_INTENDED;
       case -1:
         std::cin.get(ch);
@@ -154,7 +167,7 @@ bool HostToolsUpdated() {
   return true;
 }
 
-} // namespace
+}  // namespace
 
 int main(int argc, char** argv) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);
@@ -190,16 +203,20 @@ int main(int argc, char** argv) {
 #if defined(__BIONIC__)
   // These environment variables are needed in case when Bionic is used.
   // b/171754977
-  setenv("ANDROID_DATA", cuttlefish::DefaultHostArtifactsPath("").c_str(), /* overwrite */ 0);
-  setenv("ANDROID_TZDATA_ROOT", cuttlefish::DefaultHostArtifactsPath("").c_str(), /* overwrite */ 0);
-  setenv("ANDROID_ROOT", cuttlefish::DefaultHostArtifactsPath("").c_str(), /* overwrite */ 0);
+  setenv("ANDROID_DATA", cuttlefish::DefaultHostArtifactsPath("").c_str(),
+         /* overwrite */ 0);
+  setenv("ANDROID_TZDATA_ROOT",
+         cuttlefish::DefaultHostArtifactsPath("").c_str(), /* overwrite */ 0);
+  setenv("ANDROID_ROOT", cuttlefish::DefaultHostArtifactsPath("").c_str(),
+         /* overwrite */ 0);
 #endif
 
   // SharedFDs are std::move-d in to avoid dangling references.
-  // Removing the std::move will probably make run_cvd hang as its stdin never closes.
-  auto assemble_proc = StartAssembler(std::move(assembler_stdin),
-                                      std::move(assembler_stdout),
-                                      forwarder.ArgvForSubprocess(kAssemblerBin));
+  // Removing the std::move will probably make run_cvd hang as its stdin never
+  // closes.
+  auto assemble_proc =
+      StartAssembler(std::move(assembler_stdin), std::move(assembler_stdout),
+                     forwarder.ArgvForSubprocess(kAssemblerBin));
 
   if (should_generate_report) {
     WriteFiles(AvailableFilesReport(), std::move(launcher_report));
@@ -208,7 +225,8 @@ int main(int argc, char** argv) {
   std::string assembler_output;
   if (cuttlefish::ReadAll(assembler_stdout_capture, &assembler_output) < 0) {
     int error_num = errno;
-    LOG(ERROR) << "Read error getting output from assemble_cvd: " << strerror(error_num);
+    LOG(ERROR) << "Read error getting output from assemble_cvd: "
+               << strerror(error_num);
     return -1;
   }
 

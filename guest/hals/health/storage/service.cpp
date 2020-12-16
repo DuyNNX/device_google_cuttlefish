@@ -16,6 +16,7 @@
 
 #include <hidl/HidlLazyUtils.h>
 #include <hidl/HidlTransportSupport.h>
+
 #include "Storage.h"
 
 using android::OK;
@@ -29,16 +30,16 @@ using android::hardware::health::storage::V1_0::IStorage;
 using android::hardware::health::storage::V1_0::implementation::Storage;
 
 int main() {
-    configureRpcThreadpool(1, true);
+  configureRpcThreadpool(1, true);
 
-    sp<IStorage> service = new Storage();
-    auto serviceRegistrar = LazyServiceRegistrar::getInstance();
-    status_t result = serviceRegistrar.registerService(service);
+  sp<IStorage> service = new Storage();
+  auto serviceRegistrar = LazyServiceRegistrar::getInstance();
+  status_t result = serviceRegistrar.registerService(service);
 
-    if (result != OK) {
-        return result;
-    }
+  if (result != OK) {
+    return result;
+  }
 
-    joinRpcThreadpool();
-    return UNKNOWN_ERROR;
+  joinRpcThreadpool();
+  return UNKNOWN_ERROR;
 }

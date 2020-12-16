@@ -15,16 +15,17 @@
  */
 #include "common/libs/fs/shared_fd.h"
 
-#include <sys/types.h>
-#include <sys/stat.h>
-#include <sys/mman.h>
-#include <sys/syscall.h>
-#include <cstddef>
 #include <errno.h>
 #include <fcntl.h>
 #include <netinet/in.h>
+#include <sys/mman.h>
+#include <sys/stat.h>
+#include <sys/syscall.h>
+#include <sys/types.h>
 #include <unistd.h>
+
 #include <algorithm>
+#include <cstddef>
 #include <vector>
 
 #include "android-base/logging.h"
@@ -62,16 +63,16 @@ void CheckMarked(fd_set* in_out_mask, SharedFDSet* in_out_set) {
  * so we consider it safe to use the low-level arbitrary syscall wrapper.
  */
 #ifndef __NR_memfd_create
-# if defined(__x86_64__)
-#  define __NR_memfd_create 319
-# elif defined(__i386__)
-#  define __NR_memfd_create 356
-# elif defined(__aarch64__)
-#  define __NR_memfd_create 279
-# else
+#if defined(__x86_64__)
+#define __NR_memfd_create 319
+#elif defined(__i386__)
+#define __NR_memfd_create 356
+#elif defined(__aarch64__)
+#define __NR_memfd_create 279
+#else
 /* No interest in other architectures. */
-#  error "Unknown architecture."
-# endif
+#error "Unknown architecture."
+#endif
 #endif
 
 int memfd_create_wrapper(const char* name, unsigned int flags) {
@@ -108,7 +109,8 @@ void FileInstance::Close() {
   } else if (close(fd_) == -1) {
     errno_ = errno;
     if (identity_.size()) {
-      message << __FUNCTION__ << ": " << identity_ << " failed (" << StrError() << ")";
+      message << __FUNCTION__ << ": " << identity_ << " failed (" << StrError()
+              << ")";
       std::string message_str = message.str();
       Log(message_str.c_str());
     }
@@ -130,9 +132,7 @@ bool FileInstance::IsSet(fd_set* in) const {
 }
 
 #if ENABLE_GCE_SHARED_FD_LOGGING
-void FileInstance::Log(const char* message) {
-  LOG(INFO) << message;
-}
+void FileInstance::Log(const char* message) { LOG(INFO) << message; }
 #else
 void FileInstance::Log(const char*) {}
 #endif
@@ -214,7 +214,8 @@ SharedFD SharedFD::Accept(const FileInstance& listener) {
 SharedFD SharedFD::Dup(int unmanaged_fd) {
   int fd = fcntl(unmanaged_fd, F_DUPFD_CLOEXEC, 3);
   int error_num = errno;
-  return SharedFD(std::shared_ptr<FileInstance>(new FileInstance(fd, error_num)));
+  return SharedFD(
+      std::shared_ptr<FileInstance>(new FileInstance(fd, error_num)));
 }
 
 bool SharedFD::Pipe(SharedFD* fd0, SharedFD* fd1) {
@@ -239,8 +240,8 @@ SharedFD SharedFD::MemfdCreate(const std::string& name, unsigned int flags) {
   return std::shared_ptr<FileInstance>(new FileInstance(fd, error_num));
 }
 
-bool SharedFD::SocketPair(int domain, int type, int protocol,
-                          SharedFD* fd0, SharedFD* fd1) {
+bool SharedFD::SocketPair(int domain, int type, int protocol, SharedFD* fd0,
+                          SharedFD* fd1) {
   int fds[2];
   int rval = socketpair(domain, type, protocol, fds);
   if (rval != -1) {
@@ -261,7 +262,7 @@ SharedFD SharedFD::Open(const std::string& path, int flags, mode_t mode) {
 }
 
 SharedFD SharedFD::Creat(const std::string& path, mode_t mode) {
-  return SharedFD::Open(path, O_CREAT|O_WRONLY|O_TRUNC, mode);
+  return SharedFD::Open(path, O_CREAT | O_WRONLY | O_TRUNC, mode);
 }
 
 SharedFD SharedFD::Socket(int domain, int socket_type, int protocol) {
@@ -301,8 +302,8 @@ SharedFD SharedFD::SocketLocalClient(int port, int type) {
   if (!rval->IsOpen()) {
     return rval;
   }
-  if (rval->Connect(reinterpret_cast<const sockaddr*>(&addr),
-                    sizeof addr) < 0) {
+  if (rval->Connect(reinterpret_cast<const sockaddr*>(&addr), sizeof addr) <
+      0) {
     return SharedFD::ErrorFD(rval->GetErrno());
   }
   return rval;
@@ -315,7 +316,7 @@ SharedFD SharedFD::SocketLocalServer(int port, int type) {
   addr.sin_port = htons(port);
   addr.sin_addr.s_addr = htonl(INADDR_ANY);
   SharedFD rval = SharedFD::Socket(AF_INET, type, 0);
-  if(!rval->IsOpen()) {
+  if (!rval->IsOpen()) {
     return rval;
   }
   int n = 1;
@@ -323,7 +324,7 @@ SharedFD SharedFD::SocketLocalServer(int port, int type) {
     LOG(ERROR) << "SetSockOpt failed " << rval->StrError();
     return SharedFD::ErrorFD(rval->GetErrno());
   }
-  if(rval->Bind(reinterpret_cast<sockaddr*>(&addr), sizeof(addr)) < 0) {
+  if (rval->Bind(reinterpret_cast<sockaddr*>(&addr), sizeof(addr)) < 0) {
     LOG(ERROR) << "Bind failed " << rval->StrError();
     return SharedFD::ErrorFD(rval->GetErrno());
   }

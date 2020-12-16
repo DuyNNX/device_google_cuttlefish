@@ -13,16 +13,15 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#include "common/libs/net/netlink_client.h"
-
-#include <linux/rtnetlink.h>
-
+#include <android-base/logging.h>
 #include <gmock/gmock.h>
 #include <gtest/gtest.h>
-#include <android-base/logging.h>
+#include <linux/rtnetlink.h>
 
 #include <iostream>
 #include <memory>
+
+#include "common/libs/net/netlink_client.h"
 
 using ::testing::ElementsAreArray;
 using ::testing::MatchResultListener;
@@ -49,8 +48,8 @@ void Dump(MatchResultListener* result_listener, const char* title,
 
 // Compare two memory areas byte by byte, print information about first
 // difference. Dumps both bufferst to user log.
-bool Compare(MatchResultListener* result_listener,
-             const uint8_t* exp, const uint8_t* act, size_t length) {
+bool Compare(MatchResultListener* result_listener, const uint8_t* exp,
+             const uint8_t* act, size_t length) {
   for (size_t index = 0; index < length; ++index) {
     if (exp[index] != act[index]) {
       *result_listener << "\nUnexpected data at offset " << index << "\n";
@@ -74,11 +73,10 @@ MATCHER_P2(RequestDataIs, data, length, "Matches expected request data") {
 
   // Note: Request begins with header (nlmsghdr). Header is not covered by this
   // call.
-  const uint8_t* exp_data = static_cast<const uint8_t*>(
-      static_cast<const void*>(data));
+  const uint8_t* exp_data =
+      static_cast<const uint8_t*>(static_cast<const void*>(data));
   const uint8_t* act_data = static_cast<const uint8_t*>(arg.RequestData());
-  return Compare(
-      result_listener, exp_data, &act_data[offset], length);
+  return Compare(result_listener, exp_data, &act_data[offset], length);
 }
 
 MATCHER_P4(RequestHeaderIs, length, type, flags, seq,
@@ -90,26 +88,26 @@ MATCHER_P4(RequestHeaderIs, length, type, flags, seq,
   }
 
   if (header->nlmsg_len != length) {
-    *result_listener << "Invalid message length: "
-                     << header->nlmsg_len << " vs " << length;
+    *result_listener << "Invalid message length: " << header->nlmsg_len
+                     << " vs " << length;
     return false;
   }
 
   if (header->nlmsg_type != type) {
-    *result_listener << "Invalid header type: "
-                     << header->nlmsg_type << " vs " << type;
+    *result_listener << "Invalid header type: " << header->nlmsg_type << " vs "
+                     << type;
     return false;
   }
 
   if (header->nlmsg_flags != flags) {
-    *result_listener << "Invalid header flags: "
-                     << header->nlmsg_flags << " vs " << flags;
+    *result_listener << "Invalid header flags: " << header->nlmsg_flags
+                     << " vs " << flags;
     return false;
   }
 
   if (header->nlmsg_seq != seq) {
-    *result_listener << "Invalid header sequence number: "
-                     << header->nlmsg_seq << " vs " << seq;
+    *result_listener << "Invalid header sequence number: " << header->nlmsg_seq
+                     << " vs " << seq;
     return false;
   }
 
@@ -325,19 +323,17 @@ TEST(NetlinkClientTest, SimpleNetlinkCreateHeader) {
       sizeof(nlmsghdr) + sizeof(nlattr) + RTA_ALIGN(sizeof(kValue));
   uint32_t base_seq = request.SeqNo();
 
-  EXPECT_THAT(request, RequestHeaderIs(
-      kMsgLength,
-      RTM_NEWLINK,
-      NLM_F_ACK | NLM_F_CREATE | NLM_F_EXCL | NLM_F_REQUEST,
-      base_seq));
+  EXPECT_THAT(request, RequestHeaderIs(kMsgLength, RTM_NEWLINK,
+                                       NLM_F_ACK | NLM_F_CREATE | NLM_F_EXCL |
+                                           NLM_F_REQUEST,
+                                       base_seq));
 
   NetlinkRequest request2(RTM_NEWLINK, NLM_F_CREATE | NLM_F_EXCL);
   request2.AddString(0, kValue);  // Have something to work with.
-  EXPECT_THAT(request2, RequestHeaderIs(
-      kMsgLength,
-      RTM_NEWLINK,
-      NLM_F_ACK | NLM_F_CREATE | NLM_F_EXCL | NLM_F_REQUEST,
-      base_seq + 1));
+  EXPECT_THAT(request2, RequestHeaderIs(kMsgLength, RTM_NEWLINK,
+                                        NLM_F_ACK | NLM_F_CREATE | NLM_F_EXCL |
+                                            NLM_F_REQUEST,
+                                        base_seq + 1));
 }
 
 TEST(NetlinkClientTest, SimpleNetlinkUpdateHeader) {
@@ -349,13 +345,14 @@ TEST(NetlinkClientTest, SimpleNetlinkUpdateHeader) {
       sizeof(nlmsghdr) + sizeof(nlattr) + RTA_ALIGN(sizeof(kValue));
   uint32_t base_seq = request.SeqNo();
 
-  EXPECT_THAT(request, RequestHeaderIs(
-      kMsgLength, RTM_SETLINK, NLM_F_REQUEST | NLM_F_ACK, base_seq));
+  EXPECT_THAT(request, RequestHeaderIs(kMsgLength, RTM_SETLINK,
+                                       NLM_F_REQUEST | NLM_F_ACK, base_seq));
 
   NetlinkRequest request2(RTM_SETLINK, 0);
   request2.AddString(0, kValue);  // Have something to work with.
-  EXPECT_THAT(request2, RequestHeaderIs(
-      kMsgLength, RTM_SETLINK, NLM_F_REQUEST | NLM_F_ACK, base_seq + 1));
+  EXPECT_THAT(request2,
+              RequestHeaderIs(kMsgLength, RTM_SETLINK,
+                              NLM_F_REQUEST | NLM_F_ACK, base_seq + 1));
 }
 
 }  // namespace cuttlefish

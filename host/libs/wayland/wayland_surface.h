@@ -14,13 +14,12 @@
  * limitations under the License.
  */
 
-
 #pragma once
 
-#include <mutex>
 #include <stdint.h>
-
 #include <wayland-server-core.h>
+
+#include <mutex>
 
 namespace wayland {
 

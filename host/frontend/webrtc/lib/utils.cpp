@@ -16,9 +16,9 @@
 
 #include "host/frontend/webrtc/lib/utils.h"
 
-#include <map>
-
 #include <json/json.h>
+
+#include <map>
 
 namespace cuttlefish {
 namespace webrtc_streaming {

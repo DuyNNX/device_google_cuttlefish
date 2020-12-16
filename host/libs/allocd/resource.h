@@ -81,8 +81,7 @@ class EthernetIface : public StaticResource {
   ~EthernetIface() = default;
 
   EthernetIface(const std::string& name, uid_t uid, uint16_t iface_id,
-                uint32_t global_id, std::string bridge_name,
-                std::string ipaddr)
+                uint32_t global_id, std::string bridge_name, std::string ipaddr)
       : StaticResource(name, uid, ResourceType::MobileIface, global_id),
         iface_id_(iface_id),
         bridge_name_(bridge_name),

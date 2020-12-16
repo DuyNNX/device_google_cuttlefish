@@ -14,104 +14,94 @@
  * limitations under the License.
  */
 
-#include <iostream>
-#include <memory>
-#include <string>
-
+#include <android-base/logging.h>
+#include <common/libs/fs/shared_fd.h>
+#include <common/libs/fs/shared_select.h>
+#include <gflags/gflags.h>
 #include <grpcpp.h>
-
-#include "gnss_grpc_proxy.grpc.pb.h"
-
+#include <host/libs/config/cuttlefish_config.h>
 #include <signal.h>
 
 #include <deque>
+#include <iostream>
+#include <memory>
+#include <string>
 #include <thread>
 #include <vector>
 
-#include <gflags/gflags.h>
-#include <android-base/logging.h>
+#include "gnss_grpc_proxy.grpc.pb.h"
 
-#include <common/libs/fs/shared_fd.h>
-#include <common/libs/fs/shared_select.h>
-#include <host/libs/config/cuttlefish_config.h>
-
+using gnss_grpc_proxy::GnssGrpcProxy;
+using gnss_grpc_proxy::SendNmeaReply;
+using gnss_grpc_proxy::SendNmeaRequest;
 using grpc::Server;
 using grpc::ServerBuilder;
 using grpc::ServerContext;
 using grpc::Status;
-using gnss_grpc_proxy::SendNmeaRequest;
-using gnss_grpc_proxy::SendNmeaReply;
-using gnss_grpc_proxy::GnssGrpcProxy;
 
-DEFINE_int32(gnss_in_fd,
-             -1,
-             "File descriptor for the gnss's input channel");
-DEFINE_int32(gnss_out_fd,
-             -1,
-             "File descriptor for the gnss's output channel");
+DEFINE_int32(gnss_in_fd, -1, "File descriptor for the gnss's input channel");
+DEFINE_int32(gnss_out_fd, -1, "File descriptor for the gnss's output channel");
 
-DEFINE_int32(gnss_grpc_port,
-             -1,
-             "Service port for gnss grpc");
+DEFINE_int32(gnss_grpc_port, -1, "Service port for gnss grpc");
 
 // Logic and data behind the server's behavior.
 class GnssGrpcProxyServiceImpl final : public GnssGrpcProxy::Service {
-  public:
-    GnssGrpcProxyServiceImpl(cuttlefish::SharedFD gnss_in,
-                     cuttlefish::SharedFD gnss_out) : gnss_in_(gnss_in),
-                                                  gnss_out_(gnss_out) {}
-    Status SendNmea(ServerContext* context, const SendNmeaRequest* request,
-                    SendNmeaReply* reply) override {
-      reply->set_reply("Received nmea record.");
+ public:
+  GnssGrpcProxyServiceImpl(cuttlefish::SharedFD gnss_in,
+                           cuttlefish::SharedFD gnss_out)
+      : gnss_in_(gnss_in), gnss_out_(gnss_out) {}
+  Status SendNmea(ServerContext* context, const SendNmeaRequest* request,
+                  SendNmeaReply* reply) override {
+    reply->set_reply("Received nmea record.");
 
-      auto buffer = request->nmea();
-      ssize_t bytes_written = 0;
-      ssize_t bytes_to_write = buffer.size();
-      while (bytes_to_write > 0) {
-        bytes_written =
-            gnss_in_->Write(buffer.c_str() + bytes_written, bytes_to_write);
-        if (bytes_written < 0) {
-          LOG(ERROR) << "Error writing to fd: " << gnss_in_->StrError();
-          // Don't try to write from this buffer anymore, error handling will
-          // be done on the reading thread (failed client will be
-          // disconnected, on serial gnss failure this process will abort).
-          break;
-        }
-        bytes_to_write -= bytes_written;
+    auto buffer = request->nmea();
+    ssize_t bytes_written = 0;
+    ssize_t bytes_to_write = buffer.size();
+    while (bytes_to_write > 0) {
+      bytes_written =
+          gnss_in_->Write(buffer.c_str() + bytes_written, bytes_to_write);
+      if (bytes_written < 0) {
+        LOG(ERROR) << "Error writing to fd: " << gnss_in_->StrError();
+        // Don't try to write from this buffer anymore, error handling will
+        // be done on the reading thread (failed client will be
+        // disconnected, on serial gnss failure this process will abort).
+        break;
       }
-      return Status::OK;
+      bytes_to_write -= bytes_written;
     }
+    return Status::OK;
+  }
 
   void StartServer() {
     // Create a new thread to handle writes to the gnss and to the any client
     // connected to the socket.
     read_thread_ = std::thread([this]() { ReadLoop(); });
   }
-  private:
-    [[noreturn]] void ReadLoop() {
-      cuttlefish::SharedFDSet read_set;
-      read_set.Set(gnss_out_);
-      while (true) {
-        cuttlefish::Select(&read_set, nullptr, nullptr, nullptr);
-        std::vector<char> buffer(4096);
-        auto bytes_read = gnss_out_->Read(buffer.data(), buffer.size());
-        if (bytes_read <= 0) {
-          LOG(ERROR) << "Error reading from gnss output: "
-                     << gnss_out_->StrError();
-          // This is likely unrecoverable, so exit here
-          std::exit(-4);
-        } else {
-          std::string s(buffer.data(), bytes_read);
-        }
+
+ private:
+  [[noreturn]] void ReadLoop() {
+    cuttlefish::SharedFDSet read_set;
+    read_set.Set(gnss_out_);
+    while (true) {
+      cuttlefish::Select(&read_set, nullptr, nullptr, nullptr);
+      std::vector<char> buffer(4096);
+      auto bytes_read = gnss_out_->Read(buffer.data(), buffer.size());
+      if (bytes_read <= 0) {
+        LOG(ERROR) << "Error reading from gnss output: "
+                   << gnss_out_->StrError();
+        // This is likely unrecoverable, so exit here
+        std::exit(-4);
+      } else {
+        std::string s(buffer.data(), bytes_read);
       }
     }
-    cuttlefish::SharedFD gnss_in_;
-    cuttlefish::SharedFD gnss_out_;
-    std::thread read_thread_;
+  }
+  cuttlefish::SharedFD gnss_in_;
+  cuttlefish::SharedFD gnss_out_;
+  std::thread read_thread_;
 };
 
 void RunServer() {
-
   auto gnss_in = cuttlefish::SharedFD::Dup(FLAGS_gnss_in_fd);
   close(FLAGS_gnss_in_fd);
   if (!gnss_in->IsOpen()) {
@@ -146,7 +136,6 @@ void RunServer() {
   // responsible for shutting down the server for this call to ever return.
   server->Wait();
 }
-
 
 int main(int argc, char** argv) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);

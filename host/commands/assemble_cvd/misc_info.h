@@ -30,4 +30,4 @@ std::vector<std::string> SuperPartitionComponents(const MiscInfo&);
 bool SetSuperPartitionComponents(const std::vector<std::string>& components,
                                  MiscInfo* misc_info);
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

@@ -66,7 +66,8 @@ std::ostream& operator<<(std::ostream&, const CvdFile&);
  */
 class FetcherConfig {
   std::unique_ptr<Json::Value> dictionary_;
-public:
+
+ public:
   FetcherConfig();
   FetcherConfig(FetcherConfig&&);
   ~FetcherConfig();
@@ -83,4 +84,4 @@ public:
   std::string FindCvdFileWithSuffix(const std::string& suffix) const;
 };
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

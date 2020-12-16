@@ -16,16 +16,16 @@
 
 #include "guest/hals/hwcomposer/base_composer.h"
 
-#include <string.h>
-
 #include <cutils/properties.h>
 #include <log/log.h>
+#include <string.h>
 
 namespace cuttlefish {
 
 BaseComposer::BaseComposer(std::unique_ptr<ScreenView> screen_view)
     : screen_view_buffer_size_(ScreenView::ScreenSizeBytes(0)),
-      screen_view_(std::move(screen_view)), gralloc_() {}
+      screen_view_(std::move(screen_view)),
+      gralloc_() {}
 
 void BaseComposer::Dump(char* buff __unused, int buff_len __unused) {}
 

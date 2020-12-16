@@ -245,7 +245,7 @@ void WsConnectionImpl::Connect() {
 
 void WsConnectionImpl::AddHttpHeaders(unsigned char** p,
                                       unsigned char* end) const {
-  for (const auto& header_entry: headers_) {
+  for (const auto& header_entry : headers_) {
     const auto& name = header_entry.first;
     const auto& value = header_entry.second;
     auto res = lws_add_http_header_by_name(

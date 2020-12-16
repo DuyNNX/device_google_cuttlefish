@@ -14,15 +14,14 @@
  * limitations under the License.
  */
 
-#include "device_config.h"
+#include <android-base/logging.h>
+#include <cutils/properties.h>
 
 #include <chrono>
 #include <thread>
 
-#include <android-base/logging.h>
-#include <cutils/properties.h>
-
 #include "common/libs/fs/shared_fd_stream.h"
+#include "device_config.h"
 
 namespace cuttlefish {
 
@@ -35,13 +34,12 @@ bool GetRawFromServer(DeviceConfig* data) {
   auto port_property = "ro.boot.cuttlefish_config_server_port";
   auto port = property_get_int64(port_property, -1);
   if (port < 0) {
-    LOG(ERROR) << "Unable to get config server port from property: " <<
-        port_property;
+    LOG(ERROR) << "Unable to get config server port from property: "
+               << port_property;
     return false;
   }
-  auto config_server =
-      SharedFD::VsockClient(2 /*host cid*/,
-                            static_cast<unsigned int>(port), SOCK_STREAM);
+  auto config_server = SharedFD::VsockClient(
+      2 /*host cid*/, static_cast<unsigned int>(port), SOCK_STREAM);
   if (!config_server->IsOpen()) {
     LOG(ERROR) << "Unable to connect to config server: "
                << config_server->StrError();
@@ -65,7 +63,7 @@ std::unique_ptr<DeviceConfigHelper> DeviceConfigHelper::Get() {
   while (attempts_remaining > 0) {
     if (GetRawFromServer(&device_config)) {
       return std::unique_ptr<DeviceConfigHelper>(
-        new DeviceConfigHelper(device_config));
+          new DeviceConfigHelper(device_config));
     }
 
     std::this_thread::sleep_for(std::chrono::seconds(kRetryDelaySeconds));

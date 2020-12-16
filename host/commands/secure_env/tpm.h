@@ -18,7 +18,7 @@
 #include <tss2/tss2_tcti.h>
 
 class Tpm {
-public:
+ public:
   virtual ~Tpm() = default;
 
   virtual TSS2_TCTI_CONTEXT* TctiContext() = 0;

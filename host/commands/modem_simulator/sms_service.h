@@ -21,14 +21,15 @@
 
 namespace cuttlefish {
 
-class SmsService : public ModemService , public std::enable_shared_from_this<SmsService> {
+class SmsService : public ModemService,
+                   public std::enable_shared_from_this<SmsService> {
  public:
   SmsService(int32_t service_id, ChannelMonitor* channel_monitor,
              ThreadLooper* thread_looper);
   ~SmsService() = default;
 
-  SmsService(const SmsService &) = delete;
-  SmsService &operator=(const SmsService &) = delete;
+  SmsService(const SmsService&) = delete;
+  SmsService& operator=(const SmsService&) = delete;
 
   void SetupDependency(SimService* sim);
 

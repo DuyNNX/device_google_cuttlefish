@@ -15,10 +15,10 @@
  */
 #pragma once
 
-#include <memory>
-
 #include <hardware/hwcomposer.h>
 #include <hardware/hwcomposer_defs.h>
+
+#include <memory>
 
 #include "guest/hals/hwcomposer/screen_view.h"
 

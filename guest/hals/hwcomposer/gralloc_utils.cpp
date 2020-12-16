@@ -16,8 +16,6 @@
 
 #include "guest/hals/hwcomposer/gralloc_utils.h"
 
-#include <algorithm>
-
 #include <aidl/android/hardware/graphics/common/PlaneLayoutComponent.h>
 #include <aidl/android/hardware/graphics/common/PlaneLayoutComponentType.h>
 #include <drm_fourcc.h>
@@ -25,18 +23,20 @@
 #include <hidl/ServiceManagement.h>
 #include <log/log.h>
 
+#include <algorithm>
+
 #include "guest/hals/hwcomposer/drm_utils.h"
 
 using aidl::android::hardware::graphics::common::PlaneLayout;
 using aidl::android::hardware::graphics::common::PlaneLayoutComponent;
 using aidl::android::hardware::graphics::common::PlaneLayoutComponentType;
+using android::hardware::hidl_handle;
+using android::hardware::hidl_vec;
 using android::hardware::graphics::common::V1_2::BufferUsage;
 using android::hardware::graphics::mapper::V4_0::Error;
 using android::hardware::graphics::mapper::V4_0::IMapper;
-using android::hardware::hidl_handle;
-using android::hardware::hidl_vec;
 using MetadataType =
-  android::hardware::graphics::mapper::V4_0::IMapper::MetadataType;
+    android::hardware::graphics::mapper::V4_0::IMapper::MetadataType;
 
 namespace cuttlefish {
 
@@ -68,11 +68,12 @@ Error Gralloc::GetMetadata(buffer_handle_t buffer, MetadataType type,
 
   auto native_handle = const_cast<native_handle_t*>(buffer);
 
-  auto ret = gralloc4_->get(native_handle, type,
-                            [&](const auto& get_error, const auto& get_metadata) {
-                              error = get_error;
-                              *metadata = get_metadata;
-                            });
+  auto ret =
+      gralloc4_->get(native_handle, type,
+                     [&](const auto& get_error, const auto& get_metadata) {
+                       error = get_error;
+                       *metadata = get_metadata;
+                     });
 
   if (!ret.isOk()) {
     error = Error::NO_RESOURCES;
@@ -130,9 +131,9 @@ std::optional<uint32_t> Gralloc::GetDrmFormat(buffer_handle_t buffer) {
 
   hidl_vec<uint8_t> encoded_format;
 
-  Error error = GetMetadata(buffer,
-                            android::gralloc4::MetadataType_PixelFormatFourCC,
-                            &encoded_format);
+  Error error =
+      GetMetadata(buffer, android::gralloc4::MetadataType_PixelFormatFourCC,
+                  &encoded_format);
   if (error != Error::NONE) {
     return std::nullopt;
   }
@@ -151,9 +152,8 @@ std::optional<std::vector<PlaneLayout>> Gralloc::GetPlaneLayouts(
 
   hidl_vec<uint8_t> encoded_layouts;
 
-  Error error = GetMetadata(buffer,
-                            android::gralloc4::MetadataType_PlaneLayouts,
-                            &encoded_layouts);
+  Error error = GetMetadata(
+      buffer, android::gralloc4::MetadataType_PlaneLayouts, &encoded_layouts);
   if (error != Error::NONE) {
     return std::nullopt;
   }
@@ -192,14 +192,13 @@ std::optional<GrallocBuffer> Gralloc::Import(buffer_handle_t buffer) {
   buffer_handle_t imported_buffer;
 
   Error error;
-  auto ret = gralloc4_->importBuffer(buffer,
-                                     [&](const auto& err, const auto& buf) {
-                                       error = err;
-                                       if (err == Error::NONE) {
-                                         imported_buffer =
-                                           static_cast<buffer_handle_t>(buf);
-                                       }
-                                      });
+  auto ret =
+      gralloc4_->importBuffer(buffer, [&](const auto& err, const auto& buf) {
+        error = err;
+        if (err == Error::NONE) {
+          imported_buffer = static_cast<buffer_handle_t>(buf);
+        }
+      });
 
   if (!ret.isOk() || error != Error::NONE) {
     ALOGE("%s failed to import buffer", __FUNCTION__);
@@ -254,15 +253,14 @@ std::optional<void*> Gralloc::Lock(buffer_handle_t buffer) {
   Error error = Error::NONE;
   void* data = nullptr;
 
-  auto ret = gralloc4_->lock(native_buffer, buffer_usage, buffer_region,
-                             fence,
-                             [&](const auto& lock_error,
-                                 const auto& lock_data) {
-                               error = lock_error;
-                               if (lock_error == Error::NONE) {
-                                data = lock_data;
-                              }
-                             });
+  auto ret =
+      gralloc4_->lock(native_buffer, buffer_usage, buffer_region, fence,
+                      [&](const auto& lock_error, const auto& lock_data) {
+                        error = lock_error;
+                        if (lock_error == Error::NONE) {
+                          data = lock_data;
+                        }
+                      });
 
   if (!ret.isOk()) {
     error = Error::NO_RESOURCES;
@@ -288,8 +286,7 @@ std::optional<android_ycbcr> Gralloc::LockYCbCr(buffer_handle_t buffer) {
     return std::nullopt;
   }
 
-  if (*format_opt != DRM_FORMAT_NV12 &&
-      *format_opt != DRM_FORMAT_NV21 &&
+  if (*format_opt != DRM_FORMAT_NV12 && *format_opt != DRM_FORMAT_NV21 &&
       *format_opt != DRM_FORMAT_YVU420) {
     ALOGE("%s called on non-ycbcr buffer", __FUNCTION__);
     return std::nullopt;
@@ -323,10 +320,9 @@ std::optional<android_ycbcr> Gralloc::LockYCbCr(buffer_handle_t buffer) {
         continue;
       }
 
-      auto* component_data =
-        reinterpret_cast<uint8_t*>(*lock_opt) +
-        plane_layout.offsetInBytes +
-        plane_layout_component.offsetInBits / 8;
+      auto* component_data = reinterpret_cast<uint8_t*>(*lock_opt) +
+                             plane_layout.offsetInBytes +
+                             plane_layout_component.offsetInBits / 8;
 
       switch (static_cast<PlaneLayoutComponentType>(type.value)) {
         case PlaneLayoutComponentType::Y:
@@ -361,10 +357,9 @@ void Gralloc::Unlock(buffer_handle_t buffer) {
   auto native_handle = const_cast<native_handle_t*>(buffer);
 
   Error error = Error::NONE;
-  auto ret = gralloc4_->unlock(native_handle,
-                               [&](const auto& unlock_error, const auto&) {
-                                 error = unlock_error;
-                               });
+  auto ret = gralloc4_->unlock(
+      native_handle,
+      [&](const auto& unlock_error, const auto&) { error = unlock_error; });
 
   if (!ret.isOk()) {
     error = Error::NO_RESOURCES;
@@ -375,15 +370,12 @@ void Gralloc::Unlock(buffer_handle_t buffer) {
   }
 }
 
+GrallocBuffer::GrallocBuffer(Gralloc* gralloc, buffer_handle_t buffer)
+    : gralloc_(gralloc), buffer_(buffer) {}
 
-GrallocBuffer::GrallocBuffer(Gralloc* gralloc, buffer_handle_t buffer) :
-  gralloc_(gralloc), buffer_(buffer) {}
+GrallocBuffer::~GrallocBuffer() { Release(); }
 
-GrallocBuffer::~GrallocBuffer() {  Release(); }
-
-GrallocBuffer::GrallocBuffer(GrallocBuffer&& rhs) {
-  *this = std::move(rhs);
-}
+GrallocBuffer::GrallocBuffer(GrallocBuffer&& rhs) { *this = std::move(rhs); }
 
 GrallocBuffer& GrallocBuffer::operator=(GrallocBuffer&& rhs) {
   gralloc_ = rhs.gralloc_;
@@ -408,8 +400,7 @@ std::optional<GrallocBufferView> GrallocBuffer::Lock() {
       ALOGE("%s failed to check format of buffer", __FUNCTION__);
       return std::nullopt;
     }
-    if (*format_opt != DRM_FORMAT_NV12 &&
-        *format_opt != DRM_FORMAT_NV21 &&
+    if (*format_opt != DRM_FORMAT_NV12 && *format_opt != DRM_FORMAT_NV21 &&
         *format_opt != DRM_FORMAT_YVU420) {
       auto locked_opt = gralloc_->Lock(buffer_);
       if (!locked_opt) {
@@ -455,8 +446,7 @@ std::optional<uint32_t> GrallocBuffer::GetDrmFormat() {
   return std::nullopt;
 }
 
-std::optional<std::vector<PlaneLayout>>
-GrallocBuffer::GetPlaneLayouts() {
+std::optional<std::vector<PlaneLayout>> GrallocBuffer::GetPlaneLayouts() {
   if (gralloc_ && buffer_) {
     return gralloc_->GetPlaneLayouts(buffer_);
   }
@@ -471,10 +461,10 @@ std::optional<uint32_t> GrallocBuffer::GetMonoPlanarStrideBytes() {
 }
 
 GrallocBufferView::GrallocBufferView(GrallocBuffer* buffer, void* raw)
-  : gralloc_buffer_(buffer), locked_(raw) {}
+    : gralloc_buffer_(buffer), locked_(raw) {}
 
 GrallocBufferView::GrallocBufferView(GrallocBuffer* buffer, android_ycbcr raw)
-  : gralloc_buffer_(buffer), locked_ycbcr_(raw) {}
+    : gralloc_buffer_(buffer), locked_ycbcr_(raw) {}
 
 GrallocBufferView::~GrallocBufferView() {
   if (gralloc_buffer_) {
@@ -493,9 +483,7 @@ GrallocBufferView& GrallocBufferView::operator=(GrallocBufferView&& rhs) {
   return *this;
 }
 
-const std::optional<void*> GrallocBufferView::Get() const {
-  return locked_;
-}
+const std::optional<void*> GrallocBufferView::Get() const { return locked_; }
 
 const std::optional<android_ycbcr>& GrallocBufferView::GetYCbCr() const {
   return locked_ycbcr_;

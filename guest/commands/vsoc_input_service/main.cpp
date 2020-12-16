@@ -14,9 +14,9 @@
  * limitations under the License.
  */
 
-#include "log/log.h"
 #include <gflags/gflags.h>
 
+#include "log/log.h"
 #include "vsoc_input_service.h"
 
 int main(int argc, char* argv[]) {

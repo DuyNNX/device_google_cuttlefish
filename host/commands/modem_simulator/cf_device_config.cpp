@@ -24,7 +24,7 @@ namespace modem {
 
 int DeviceConfig::host_port() {
   if (!cuttlefish::CuttlefishConfig::Get()) {
-      return 6500;
+    return 6500;
   }
   auto config = cuttlefish::CuttlefishConfig::Get();
   auto instance = config->ForDefaultInstance();
@@ -34,7 +34,7 @@ int DeviceConfig::host_port() {
 
 std::string DeviceConfig::PerInstancePath(const char* file_name) {
   if (!cuttlefish::CuttlefishConfig::Get()) {
-      return "";
+    return "";
   }
   auto config = cuttlefish::CuttlefishConfig::Get();
   auto instance = config->ForDefaultInstance();
@@ -48,7 +48,7 @@ std::string DeviceConfig::DefaultHostArtifactsPath(const std::string& file) {
 std::string DeviceConfig::ril_address_and_prefix() {
   auto device_config_helper = cuttlefish::DeviceConfigHelper::Get();
   if (!device_config_helper) {
-      return "10.0.2.15/24";
+    return "10.0.2.15/24";
   }
   const auto& ril_config = device_config_helper->GetDeviceConfig().ril_config();
   return ril_config.ipaddr() + "/" + std::to_string(ril_config.prefixlen());
@@ -57,7 +57,7 @@ std::string DeviceConfig::ril_address_and_prefix() {
 std::string DeviceConfig::ril_gateway() {
   auto device_config_helper = cuttlefish::DeviceConfigHelper::Get();
   if (!device_config_helper) {
-      return "10.0.2.2";
+    return "10.0.2.2";
   }
   const auto& ril_config = device_config_helper->GetDeviceConfig().ril_config();
   return ril_config.gateway();
@@ -66,7 +66,7 @@ std::string DeviceConfig::ril_gateway() {
 std::string DeviceConfig::ril_dns() {
   auto device_config_helper = cuttlefish::DeviceConfigHelper::Get();
   if (!device_config_helper) {
-      return "8.8.8.8";
+    return "8.8.8.8";
   }
   const auto& ril_config = device_config_helper->GetDeviceConfig().ril_config();
   return ril_config.dns();

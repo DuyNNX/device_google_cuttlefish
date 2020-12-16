@@ -15,9 +15,9 @@
 
 #include "encrypted_serializable.h"
 
-#include <vector>
-
 #include <android-base/logging.h>
+
+#include <vector>
 
 #include "host/commands/secure_env/tpm_auth.h"
 #include "host/commands/secure_env/tpm_encrypt_decrypt.h"
@@ -26,41 +26,39 @@
 EncryptedSerializable::EncryptedSerializable(
     TpmResourceManager& resource_manager,
     std::function<TpmObjectSlot(TpmResourceManager&)> parent_key_fn,
-    Serializable& wrapped) :
-    resource_manager_(resource_manager),
-    parent_key_fn_(parent_key_fn),
-    wrapped_(wrapped) {
-}
+    Serializable& wrapped)
+    : resource_manager_(resource_manager),
+      parent_key_fn_(parent_key_fn),
+      wrapped_(wrapped) {}
 
-static bool CreateKey(
-    TpmResourceManager& resource_manager, // in
-    ESYS_TR parent_key, // in
-    TPM2B_PUBLIC* key_public_out, // out
-    TPM2B_PRIVATE* key_private_out, // out
-    TpmObjectSlot* key_slot_out) { // out
+static bool CreateKey(TpmResourceManager& resource_manager,  // in
+                      ESYS_TR parent_key,                    // in
+                      TPM2B_PUBLIC* key_public_out,          // out
+                      TPM2B_PRIVATE* key_private_out,        // out
+                      TpmObjectSlot* key_slot_out) {         // out
   TPM2B_AUTH authValue = {};
   auto rc = Esys_TR_SetAuth(resource_manager.Esys(), parent_key, &authValue);
   if (rc != TSS2_RC_SUCCESS) {
-    LOG(ERROR) << "Esys_TR_SetAuth failed with return code " << rc
-               << " (" << Tss2_RC_Decode(rc) << ")";
+    LOG(ERROR) << "Esys_TR_SetAuth failed with return code " << rc << " ("
+               << Tss2_RC_Decode(rc) << ")";
     return false;
   }
 
   TPMT_PUBLIC public_area = {
-    .type = TPM2_ALG_SYMCIPHER,
-    .nameAlg = TPM2_ALG_SHA256,
-    .objectAttributes = (TPMA_OBJECT_USERWITHAUTH |
-                         TPMA_OBJECT_DECRYPT |
-                         TPMA_OBJECT_SIGN_ENCRYPT |
-                         TPMA_OBJECT_FIXEDTPM |
-                         TPMA_OBJECT_FIXEDPARENT |
-                         TPMA_OBJECT_SENSITIVEDATAORIGIN),
-    .authPolicy.size = 0,
-    .parameters.symDetail.sym = {
-      .algorithm = TPM2_ALG_AES,
-      .keyBits.aes = 128, // The default maximum AES key size in the simulator.
-      .mode.aes = TPM2_ALG_CFB,
-    },
+      .type = TPM2_ALG_SYMCIPHER,
+      .nameAlg = TPM2_ALG_SHA256,
+      .objectAttributes =
+          (TPMA_OBJECT_USERWITHAUTH | TPMA_OBJECT_DECRYPT |
+           TPMA_OBJECT_SIGN_ENCRYPT | TPMA_OBJECT_FIXEDTPM |
+           TPMA_OBJECT_FIXEDPARENT | TPMA_OBJECT_SENSITIVEDATAORIGIN),
+      .authPolicy.size = 0,
+      .parameters.symDetail.sym =
+          {
+              .algorithm = TPM2_ALG_AES,
+              .keyBits.aes =
+                  128,  // The default maximum AES key size in the simulator.
+              .mode.aes = TPM2_ALG_CFB,
+          },
   };
 
   TPM2B_TEMPLATE public_template = {};
@@ -87,19 +85,19 @@ static bool CreateKey(
   TPM2B_PRIVATE* key_private = nullptr;
   // TODO(schuffelen): Use Esys_Create when key_slot is NULL
   rc = Esys_CreateLoaded(
-    /* esysContext */ resource_manager.Esys(),
-    /* primaryHandle */ parent_key,
-    /* shandle1 */ ESYS_TR_PASSWORD,
-    /* shandle2 */ ESYS_TR_NONE,
-    /* shandle3 */ ESYS_TR_NONE,
-    /* inSensitive */ &in_sensitive,
-    /* inPublic */ &public_template,
-    /* objectHandle */ &raw_handle,
-    /* outPrivate */ &key_private,
-    /* outPublic */ &key_public);
+      /* esysContext */ resource_manager.Esys(),
+      /* primaryHandle */ parent_key,
+      /* shandle1 */ ESYS_TR_PASSWORD,
+      /* shandle2 */ ESYS_TR_NONE,
+      /* shandle3 */ ESYS_TR_NONE,
+      /* inSensitive */ &in_sensitive,
+      /* inPublic */ &public_template,
+      /* objectHandle */ &raw_handle,
+      /* outPrivate */ &key_private,
+      /* outPublic */ &key_public);
   if (rc != TSS2_RC_SUCCESS) {
-    LOG(ERROR) << "Esys_CreateLoaded failed with return code " << rc
-               << " (" << Tss2_RC_Decode(rc) << ")";
+    LOG(ERROR) << "Esys_CreateLoaded failed with return code " << rc << " ("
+               << Tss2_RC_Decode(rc) << ")";
     return false;
   }
   CHECK(key_public != nullptr) << "key_public was not assigned.";
@@ -112,8 +110,8 @@ static bool CreateKey(
   if (key_slot_out) {
     rc = Esys_TR_SetAuth(resource_manager.Esys(), raw_handle, &authValue);
     if (rc != TSS2_RC_SUCCESS) {
-      LOG(ERROR) << "Esys_TR_SetAuth failed with return code " << rc
-                << " (" << Tss2_RC_Decode(rc) << ")";
+      LOG(ERROR) << "Esys_TR_SetAuth failed with return code " << rc << " ("
+                 << Tss2_RC_Decode(rc) << ")";
       return false;
     }
   }
@@ -123,11 +121,9 @@ static bool CreateKey(
   return true;
 }
 
-static TpmObjectSlot LoadKey(
-    TpmResourceManager& resource_manager,
-    ESYS_TR parent_key,
-    const TPM2B_PUBLIC* key_public,
-    const TPM2B_PRIVATE* key_private) {
+static TpmObjectSlot LoadKey(TpmResourceManager& resource_manager,
+                             ESYS_TR parent_key, const TPM2B_PUBLIC* key_public,
+                             const TPM2B_PRIVATE* key_private) {
   // TODO
   ESYS_TR raw_handle;
   auto key_slot = resource_manager.ReserveSlot();
@@ -135,18 +131,12 @@ static TpmObjectSlot LoadKey(
     LOG(ERROR) << "No slots available";
     return {};
   }
-  auto rc = Esys_Load(
-      resource_manager.Esys(),
-      parent_key,
-      ESYS_TR_PASSWORD,
-      ESYS_TR_NONE,
-      ESYS_TR_NONE,
-      key_private,
-      key_public,
-      &raw_handle);
+  auto rc = Esys_Load(resource_manager.Esys(), parent_key, ESYS_TR_PASSWORD,
+                      ESYS_TR_NONE, ESYS_TR_NONE, key_private, key_public,
+                      &raw_handle);
   if (rc != TSS2_RC_SUCCESS) {
-    LOG(ERROR) << "Esys_Load failed with return code " << rc
-               << " (" << Tss2_RC_Decode(rc) << ")";
+    LOG(ERROR) << "Esys_Load failed with return code " << rc << " ("
+               << Tss2_RC_Decode(rc) << ")";
     return {};
   }
   key_slot->set(raw_handle);
@@ -163,8 +153,8 @@ size_t EncryptedSerializable::SerializedSize() const {
   TPM2B_PUBLIC key_public;
   TPM2B_PRIVATE key_private;
   auto parent = parent_key_fn_(resource_manager_);
-  if (!CreateKey(
-      resource_manager_, parent->get(), &key_public, &key_private, nullptr)) {
+  if (!CreateKey(resource_manager_, parent->get(), &key_public, &key_private,
+                 nullptr)) {
     LOG(ERROR) << "Unable to create key";
     return 0;
   }
@@ -172,15 +162,13 @@ size_t EncryptedSerializable::SerializedSize() const {
   SerializeTpmKeyPublic serialize_public(&key_public);
   SerializeTpmKeyPrivate serialize_private(&key_private);
   auto encrypted_size = RoundUpToBlockSize(wrapped_.SerializedSize());
-  return serialize_public.SerializedSize()
-    + serialize_private.SerializedSize()
-    + sizeof(uint32_t)
-    + sizeof(uint32_t)
-    + encrypted_size;
+  return serialize_public.SerializedSize() +
+         serialize_private.SerializedSize() + sizeof(uint32_t) +
+         sizeof(uint32_t) + encrypted_size;
 }
 
-uint8_t* EncryptedSerializable::Serialize(
-    uint8_t* buf, const uint8_t* end) const {
+uint8_t* EncryptedSerializable::Serialize(uint8_t* buf,
+                                          const uint8_t* end) const {
   TPM2B_PUBLIC key_public;
   TPM2B_PRIVATE key_private;
   auto parent = parent_key_fn_(resource_manager_);
@@ -189,8 +177,8 @@ uint8_t* EncryptedSerializable::Serialize(
     return buf;
   }
   TpmObjectSlot key_slot;
-  if (!CreateKey(
-      resource_manager_, parent->get(), &key_public, &key_private, &key_slot)) {
+  if (!CreateKey(resource_manager_, parent->get(), &key_public, &key_private,
+                 &key_slot)) {
     LOG(ERROR) << "Unable to create key";
     return buf;
   }
@@ -206,13 +194,9 @@ uint8_t* EncryptedSerializable::Serialize(
     return buf;
   }
   std::vector<uint8_t> encrypted(encrypted_size, 0);
-  if (!TpmEncrypt(
-      resource_manager_.Esys(),
-      key_slot->get(),
-      TpmAuth(ESYS_TR_PASSWORD),
-      unencrypted.data(),
-      encrypted.data(),
-      encrypted_size)) {
+  if (!TpmEncrypt(resource_manager_.Esys(), key_slot->get(),
+                  TpmAuth(ESYS_TR_PASSWORD), unencrypted.data(),
+                  encrypted.data(), encrypted_size)) {
     LOG(ERROR) << "Encryption failed";
     return buf;
   }
@@ -227,8 +211,8 @@ uint8_t* EncryptedSerializable::Serialize(
   return buf;
 }
 
-bool EncryptedSerializable::Deserialize(
-    const uint8_t** buf_ptr, const uint8_t* end) {
+bool EncryptedSerializable::Deserialize(const uint8_t** buf_ptr,
+                                        const uint8_t* end) {
   auto parent_key = parent_key_fn_(resource_manager_);
   if (!parent_key) {
     LOG(ERROR) << "Unable to load encryption parent key";
@@ -258,8 +242,8 @@ bool EncryptedSerializable::Deserialize(
     return false;
   }
   if (block_size != BLOCK_SIZE) {
-    LOG(ERROR) << "Unexpected block size: was " << block_size
-               << ", expected " << BLOCK_SIZE;
+    LOG(ERROR) << "Unexpected block size: was " << block_size << ", expected "
+               << BLOCK_SIZE;
     return false;
   }
   uint32_t wrapped_size = 0;
@@ -269,26 +253,22 @@ bool EncryptedSerializable::Deserialize(
   }
   uint32_t encrypted_size = RoundUpToBlockSize(wrapped_size);
   std::vector<uint8_t> encrypted_data(encrypted_size, 0);
-  if (!keymaster::copy_from_buf(
-      buf_ptr, end, encrypted_data.data(), encrypted_size)) {
+  if (!keymaster::copy_from_buf(buf_ptr, end, encrypted_data.data(),
+                                encrypted_size)) {
     LOG(ERROR) << "Failed to read encrypted data";
     return false;
   }
   std::vector<uint8_t> decrypted_data(encrypted_size, 0);
-  if (!TpmDecrypt(
-      resource_manager_.Esys(),
-      key_slot->get(),
-      TpmAuth(ESYS_TR_PASSWORD),
-      encrypted_data.data(),
-      decrypted_data.data(),
-      encrypted_size)) {
+  if (!TpmDecrypt(resource_manager_.Esys(), key_slot->get(),
+                  TpmAuth(ESYS_TR_PASSWORD), encrypted_data.data(),
+                  decrypted_data.data(), encrypted_size)) {
     LOG(ERROR) << "Failed to decrypt encrypted data";
     return false;
   }
   auto decrypted_buf = decrypted_data.data();
   auto decrypted_buf_end = decrypted_data.data() + wrapped_size;
-  if (!wrapped_.Deserialize(
-      const_cast<const uint8_t **>(&decrypted_buf), decrypted_buf_end)) {
+  if (!wrapped_.Deserialize(const_cast<const uint8_t**>(&decrypted_buf),
+                            decrypted_buf_end)) {
     LOG(ERROR) << "Failed to deserialize wrapped type";
     return false;
   }

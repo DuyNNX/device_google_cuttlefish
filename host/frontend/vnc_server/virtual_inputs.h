@@ -16,10 +16,10 @@
  * limitations under the License.
  */
 
-#include "vnc_utils.h"
-
 #include <map>
 #include <mutex>
+
+#include "vnc_utils.h"
 
 namespace cuttlefish {
 namespace vnc {

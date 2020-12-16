@@ -16,10 +16,9 @@
 
 #include "host/libs/screen_connector/wayland_screen_connector.h"
 
-#include <unistd.h>
-#include <fcntl.h>
-
 #include <android-base/logging.h>
+#include <fcntl.h>
+#include <unistd.h>
 
 #include "host/libs/wayland/wayland_server.h"
 

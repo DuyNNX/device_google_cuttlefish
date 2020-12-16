@@ -15,10 +15,10 @@
 
 #pragma once
 
-#include <string>
-
 #include <json/json.h>
 #include <tss2/tss2_tpm2_types.h>
+
+#include <string>
 
 #include "host/commands/secure_env/gatekeeper_storage.h"
 #include "host/commands/secure_env/tpm_resource_manager.h"
@@ -36,17 +36,18 @@
  * is going to be used from multiple threads.
  */
 class InsecureFallbackStorage : public GatekeeperStorage {
-public:
+ public:
   InsecureFallbackStorage(TpmResourceManager&, const std::string& index_file);
   ~InsecureFallbackStorage() = default;
 
   bool Allocate(const Json::Value& key, uint16_t size) override;
   bool HasKey(const Json::Value& key) const override;
 
-  std::unique_ptr<TPM2B_MAX_NV_BUFFER> Read(const Json::Value& key) const
-      override;
+  std::unique_ptr<TPM2B_MAX_NV_BUFFER> Read(
+      const Json::Value& key) const override;
   bool Write(const Json::Value& key, const TPM2B_MAX_NV_BUFFER& data) override;
-private:
+
+ private:
   Json::Value* GetEntry(const Json::Value& key);
   const Json::Value* GetEntry(const Json::Value& key) const;
 

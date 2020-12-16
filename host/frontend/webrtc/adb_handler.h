@@ -26,8 +26,8 @@ namespace cuttlefish {
 namespace webrtc_streaming {
 
 struct AdbHandler {
-  explicit AdbHandler(const std::string
-          &adb_host_and_port,
+  explicit AdbHandler(
+      const std::string &adb_host_and_port,
       std::function<void(const uint8_t *, size_t)> send_to_client);
 
   ~AdbHandler();
@@ -35,7 +35,6 @@ struct AdbHandler {
   void handleMessage(const uint8_t *msg, size_t len);
 
  private:
-
   std::function<void(const uint8_t *, size_t)> send_to_client_;
 
   void ReadLoop();

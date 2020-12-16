@@ -21,8 +21,8 @@
 #include <net/if.h>
 #include <sys/socket.h>
 
-#include "common/libs/fs/shared_fd.h"
 #include "android-base/logging.h"
+#include "common/libs/fs/shared_fd.h"
 
 namespace cuttlefish {
 namespace {
@@ -52,13 +52,13 @@ class NetlinkClientImpl : public NetlinkClient {
 bool NetlinkClientImpl::CheckResponse(uint32_t seq_no) {
   uint32_t len;
   char buf[4096];
-  struct iovec iov = { buf, sizeof(buf) };
+  struct iovec iov = {buf, sizeof(buf)};
   struct sockaddr_nl sa;
-  struct msghdr msg = { &sa, sizeof(sa), &iov, 1, NULL, 0, 0 };
-  struct nlmsghdr *nh;
+  struct msghdr msg = {&sa, sizeof(sa), &iov, 1, NULL, 0, 0};
+  struct nlmsghdr* nh;
 
   int result = netlink_fd_->RecvMsg(&msg, 0);
-  if (result  < 0) {
+  if (result < 0) {
     LOG(ERROR) << "Netlink error: " << strerror(errno);
     return false;
   }
@@ -66,23 +66,21 @@ bool NetlinkClientImpl::CheckResponse(uint32_t seq_no) {
   len = static_cast<uint32_t>(result);
   LOG(INFO) << "Received netlink response (" << len << " bytes)";
 
-  for (nh = reinterpret_cast<nlmsghdr*>(buf);
-       NLMSG_OK(nh, len);
+  for (nh = reinterpret_cast<nlmsghdr*>(buf); NLMSG_OK(nh, len);
        nh = NLMSG_NEXT(nh, len)) {
     if (nh->nlmsg_seq != seq_no) {
       // This really shouldn't happen. If we see this, it means somebody is
       // issuing netlink requests using the same socket as us, and ignoring
       // responses.
-      LOG(WARNING) << "Sequence number mismatch: "
-                   << nh->nlmsg_seq << " != " << seq_no;
+      LOG(WARNING) << "Sequence number mismatch: " << nh->nlmsg_seq
+                   << " != " << seq_no;
       continue;
     }
 
     // This is the end of multi-part message.
     // It indicates there's nothing more netlink wants to tell us.
     // It also means we failed to find the response to our request.
-    if (nh->nlmsg_type == NLMSG_DONE)
-      break;
+    if (nh->nlmsg_type == NLMSG_DONE) break;
 
     // This is the 'nlmsgerr' package carrying response to our request.
     // It carries an 'error' value (errno) along with the netlink header info
@@ -105,10 +103,7 @@ bool NetlinkClientImpl::CheckResponse(uint32_t seq_no) {
 
 bool NetlinkClientImpl::Send(const NetlinkRequest& message) {
   struct sockaddr_nl netlink_addr;
-  struct iovec netlink_iov = {
-    message.RequestData(),
-    message.RequestLength()
-  };
+  struct iovec netlink_iov = {message.RequestData(), message.RequestLength()};
   struct msghdr msg;
   memset(&msg, 0, sizeof(msg));
   memset(&netlink_addr, 0, sizeof(netlink_addr));
@@ -119,8 +114,7 @@ bool NetlinkClientImpl::Send(const NetlinkRequest& message) {
   msg.msg_iovlen = sizeof(netlink_iov) / sizeof(iovec);
 
   if (netlink_fd_->SendMsg(&msg, 0) < 0) {
-    LOG(ERROR) << "Failed to send netlink message: "
-               << strerror(errno);
+    LOG(ERROR) << "Failed to send netlink message: " << strerror(errno);
 
     return false;
   }
@@ -161,7 +155,7 @@ class NetlinkClientFactoryImpl : public NetlinkClientFactory {
 }  // namespace
 
 NetlinkClientFactory* NetlinkClientFactory::Default() {
-  static NetlinkClientFactory &factory = *new NetlinkClientFactoryImpl();
+  static NetlinkClientFactory& factory = *new NetlinkClientFactoryImpl();
   return &factory;
 }
 

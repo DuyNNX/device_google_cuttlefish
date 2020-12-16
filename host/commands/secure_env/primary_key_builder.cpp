@@ -28,9 +28,9 @@ void PrimaryKeyBuilder::SigningKey() {
   public_area_.objectAttributes |= TPMA_OBJECT_SIGN_ENCRYPT;
   public_area_.objectAttributes |= TPMA_OBJECT_USERWITHAUTH;
   public_area_.objectAttributes |= TPMA_OBJECT_SENSITIVEDATAORIGIN;
-  public_area_.parameters.keyedHashDetail.scheme = (TPMT_KEYEDHASH_SCHEME) {
-    .scheme = TPM2_ALG_HMAC,
-    .details.hmac.hashAlg = TPM2_ALG_SHA256,
+  public_area_.parameters.keyedHashDetail.scheme = (TPMT_KEYEDHASH_SCHEME){
+      .scheme = TPM2_ALG_HMAC,
+      .details.hmac.hashAlg = TPM2_ALG_SHA256,
   };
 }
 
@@ -42,10 +42,10 @@ void PrimaryKeyBuilder::ParentKey() {
   public_area_.objectAttributes |= TPMA_OBJECT_FIXEDTPM;
   public_area_.objectAttributes |= TPMA_OBJECT_FIXEDPARENT;
   public_area_.objectAttributes |= TPMA_OBJECT_SENSITIVEDATAORIGIN;
-  public_area_.parameters.symDetail.sym = (TPMT_SYM_DEF_OBJECT) {
-    .algorithm = TPM2_ALG_AES,
-    .keyBits.aes = 128, // The default maximum AES key size in the simulator.
-    .mode.aes = TPM2_ALG_CFB,
+  public_area_.parameters.symDetail.sym = (TPMT_SYM_DEF_OBJECT){
+      .algorithm = TPM2_ALG_AES,
+      .keyBits.aes = 128,  // The default maximum AES key size in the simulator.
+      .mode.aes = TPM2_ALG_CFB,
   };
 }
 
@@ -67,8 +67,8 @@ TpmObjectSlot PrimaryKeyBuilder::CreateKey(
   auto rc =
       Esys_TR_SetAuth(resource_manager.Esys(), ESYS_TR_RH_OWNER, &authValue);
   if (rc != TSS2_RC_SUCCESS) {
-    LOG(ERROR) << "Esys_TR_SetAuth failed with return code " << rc
-               << " (" << Tss2_RC_Decode(rc) << ")";
+    LOG(ERROR) << "Esys_TR_SetAuth failed with return code " << rc << " ("
+               << Tss2_RC_Decode(rc) << ")";
     return {};
   }
 
@@ -95,27 +95,27 @@ TpmObjectSlot PrimaryKeyBuilder::CreateKey(
   // Since this is a primary key, it's generated deterministically. It would
   // also be possible to generate this once and hold it in storage.
   rc = Esys_CreateLoaded(
-    /* esysContext */ resource_manager.Esys(),
-    /* primaryHandle */ ESYS_TR_RH_OWNER,
-    /* shandle1 */ ESYS_TR_PASSWORD,
-    /* shandle2 */ ESYS_TR_NONE,
-    /* shandle3 */ ESYS_TR_NONE,
-    /* inSensitive */ &in_sensitive,
-    /* inPublic */ &public_template,
-    /* objectHandle */ &raw_handle,
-    /* outPrivate */ nullptr,
-    /* outPublic */ nullptr);
+      /* esysContext */ resource_manager.Esys(),
+      /* primaryHandle */ ESYS_TR_RH_OWNER,
+      /* shandle1 */ ESYS_TR_PASSWORD,
+      /* shandle2 */ ESYS_TR_NONE,
+      /* shandle3 */ ESYS_TR_NONE,
+      /* inSensitive */ &in_sensitive,
+      /* inPublic */ &public_template,
+      /* objectHandle */ &raw_handle,
+      /* outPrivate */ nullptr,
+      /* outPublic */ nullptr);
   if (rc != TSS2_RC_SUCCESS) {
-    LOG(ERROR) << "Esys_CreateLoaded failed with return code " << rc
-               << " (" << Tss2_RC_Decode(rc) << ")";
+    LOG(ERROR) << "Esys_CreateLoaded failed with return code " << rc << " ("
+               << Tss2_RC_Decode(rc) << ")";
     return {};
   }
   key_slot->set(raw_handle);
   return key_slot;
 }
 
-std::function<TpmObjectSlot(TpmResourceManager&)>
-SigningKeyCreator(const std::string& unique) {
+std::function<TpmObjectSlot(TpmResourceManager&)> SigningKeyCreator(
+    const std::string& unique) {
   return [unique](TpmResourceManager& resource_manager) {
     PrimaryKeyBuilder key_builder;
     key_builder.SigningKey();
@@ -124,8 +124,8 @@ SigningKeyCreator(const std::string& unique) {
   };
 }
 
-std::function<TpmObjectSlot(TpmResourceManager&)>
-ParentKeyCreator(const std::string& unique) {
+std::function<TpmObjectSlot(TpmResourceManager&)> ParentKeyCreator(
+    const std::string& unique) {
   return [unique](TpmResourceManager& resource_manager) {
     PrimaryKeyBuilder key_builder;
     key_builder.ParentKey();

@@ -39,14 +39,14 @@ std::optional<ReadEventResult> ReadEvent(cuttlefish::SharedFD fd) {
   Json::Reader reader;
   Json::Value message;
   if (!reader.parse(buf, message)) {
-    LOG(ERROR) << "Unable to parse event JSON: " << reader.getFormatedErrorMessages();
+    LOG(ERROR) << "Unable to parse event JSON: "
+               << reader.getFormatedErrorMessages();
     return std::nullopt;
   }
 
   ReadEventResult result = {
-    static_cast<monitor::Event>(message["event"].asInt()),
-    message["metadata"]
-  };
+      static_cast<monitor::Event>(message["event"].asInt()),
+      message["metadata"]};
   return result;
 }
 

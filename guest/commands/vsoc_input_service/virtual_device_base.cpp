@@ -110,8 +110,7 @@ bool VirtualDeviceBase::SetUp() {
   return true;
 }
 
-bool VirtualDeviceBase::EmitEvent(uint16_t type,
-                                  uint16_t code,
+bool VirtualDeviceBase::EmitEvent(uint16_t type, uint16_t code,
                                   uint32_t value) {
   struct input_event event {};
   event.type = type;

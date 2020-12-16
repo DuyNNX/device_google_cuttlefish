@@ -16,6 +16,7 @@
 
 #include "common/libs/utils/subprocess.h"
 
+#include <android-base/logging.h>
 #include <errno.h>
 #include <signal.h>
 #include <stdlib.h>
@@ -27,8 +28,6 @@
 #include <map>
 #include <set>
 #include <thread>
-
-#include <android-base/logging.h>
 
 #include "common/libs/fs/shared_buf.h"
 
@@ -188,7 +187,8 @@ bool Command::BuildParameter(std::stringstream* stream, SharedFD shared_fd) {
   } else {
     fd = shared_fd->Fcntl(F_DUPFD_CLOEXEC, 3);
     if (fd < 0) {
-      LOG(ERROR) << "Could not acquire a new file descriptor: " << shared_fd->StrError();
+      LOG(ERROR) << "Could not acquire a new file descriptor: "
+                 << shared_fd->StrError();
       return false;
     }
     inherited_fds_[shared_fd] = fd;
@@ -209,7 +209,8 @@ bool Command::RedirectStdIO(Subprocess::StdIOChannel channel,
   }
   auto dup_fd = shared_fd->Fcntl(F_DUPFD_CLOEXEC, 3);
   if (dup_fd < 0) {
-    LOG(ERROR) << "Could not acquire a new file descriptor: " << shared_fd->StrError();
+    LOG(ERROR) << "Could not acquire a new file descriptor: "
+               << shared_fd->StrError();
     return false;
   }
   redirects_[channel] = dup_fd;
@@ -245,7 +246,7 @@ Subprocess Command::Start(SubprocessOptions options) const {
   pid_t pid = fork();
   if (!pid) {
     if (options.ExitWithParent()) {
-      prctl(PR_SET_PDEATHSIG, SIGHUP); // Die when parent dies
+      prctl(PR_SET_PDEATHSIG, SIGHUP);  // Die when parent dies
     }
 
     do_redirects(redirects_);
@@ -274,14 +275,13 @@ Subprocess Command::Start(SubprocessOptions options) const {
                     const_cast<char* const*>(envp.data()));
     }
     // No need for an if: if exec worked it wouldn't have returned
-    LOG(ERROR) << "exec of " << cmd[0] << " failed (" << strerror(errno)
-               << ")";
+    LOG(ERROR) << "exec of " << cmd[0] << " failed (" << strerror(errno) << ")";
     exit(rval);
   }
   if (pid == -1) {
     LOG(ERROR) << "fork failed (" << strerror(errno) << ")";
   }
-  if (options.Verbose()) { // "more verbose", and LOG(DEBUG) > LOG(VERBOSE)
+  if (options.Verbose()) {  // "more verbose", and LOG(DEBUG) > LOG(VERBOSE)
     LOG(DEBUG) << "Started (pid: " << pid << "): " << cmd[0];
     for (int i = 1; cmd[i]; i++) {
       LOG(DEBUG) << cmd[i];
@@ -297,8 +297,9 @@ Subprocess Command::Start(SubprocessOptions options) const {
 
 // A class that waits for threads to exit in its destructor.
 class ThreadJoiner {
-std::vector<std::thread*> threads_;
-public:
+  std::vector<std::thread*> threads_;
+
+ public:
   ThreadJoiner(const std::vector<std::thread*> threads) : threads_(threads) {}
   ~ThreadJoiner() {
     for (auto& thread : threads_) {
@@ -315,8 +316,8 @@ int RunWithManagedStdio(Command&& cmd_tmp, const std::string* stdin,
   /*
    * The order of these declarations is necessary for safety. If the function
    * returns at any point, the Command will be destroyed first, closing all
-   * of its references to SharedFDs. This will cause the thread internals to fail
-   * their reads or writes. The ThreadJoiner then waits for the threads to
+   * of its references to SharedFDs. This will cause the thread internals to
+   * fail their reads or writes. The ThreadJoiner then waits for the threads to
    * complete, as running the destructor of an active std::thread crashes the
    * program.
    *
@@ -331,12 +332,12 @@ int RunWithManagedStdio(Command&& cmd_tmp, const std::string* stdin,
     SharedFD pipe_read, pipe_write;
     if (!SharedFD::Pipe(&pipe_read, &pipe_write)) {
       LOG(ERROR) << "Could not create a pipe to write the stdin of \""
-                << cmd.GetShortName() << "\"";
+                 << cmd.GetShortName() << "\"";
       return -1;
     }
     if (!cmd.RedirectStdIO(Subprocess::StdIOChannel::kStdIn, pipe_read)) {
       LOG(ERROR) << "Could not set stdout of \"" << cmd.GetShortName()
-                << "\", was already set.";
+                 << "\", was already set.";
       return -1;
     }
     stdin_thread = std::thread([pipe_write, stdin, &io_error]() {
@@ -351,12 +352,12 @@ int RunWithManagedStdio(Command&& cmd_tmp, const std::string* stdin,
     SharedFD pipe_read, pipe_write;
     if (!SharedFD::Pipe(&pipe_read, &pipe_write)) {
       LOG(ERROR) << "Could not create a pipe to read the stdout of \""
-                << cmd.GetShortName() << "\"";
+                 << cmd.GetShortName() << "\"";
       return -1;
     }
     if (!cmd.RedirectStdIO(Subprocess::StdIOChannel::kStdOut, pipe_write)) {
       LOG(ERROR) << "Could not set stdout of \"" << cmd.GetShortName()
-                << "\", was already set.";
+                 << "\", was already set.";
       return -1;
     }
     stdout_thread = std::thread([pipe_read, stdout, &io_error]() {
@@ -371,12 +372,12 @@ int RunWithManagedStdio(Command&& cmd_tmp, const std::string* stdin,
     SharedFD pipe_read, pipe_write;
     if (!SharedFD::Pipe(&pipe_read, &pipe_write)) {
       LOG(ERROR) << "Could not create a pipe to read the stderr of \""
-                << cmd.GetShortName() << "\"";
+                 << cmd.GetShortName() << "\"";
       return -1;
     }
     if (!cmd.RedirectStdIO(Subprocess::StdIOChannel::kStdErr, pipe_write)) {
       LOG(ERROR) << "Could not set stderr of \"" << cmd.GetShortName()
-                << "\", was already set.";
+                 << "\", was already set.";
       return -1;
     }
     stderr_thread = std::thread([pipe_read, stderr, &io_error]() {
@@ -404,9 +405,7 @@ int RunWithManagedStdio(Command&& cmd_tmp, const std::string* stdin,
     LOG(ERROR) << "Command was interrupted by a signal: " << WTERMSIG(wstatus);
     return -1;
   }
-  {
-    auto join_threads = std::move(thread_joiner);
-  }
+  { auto join_threads = std::move(thread_joiner); }
   if (io_error) {
     LOG(ERROR) << "IO error communicating with " << cmd_short_name;
     return -1;

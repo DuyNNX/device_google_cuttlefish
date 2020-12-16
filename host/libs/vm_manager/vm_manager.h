@@ -15,11 +15,11 @@
  */
 #pragma once
 
-#include <string>
-#include <vector>
-
 #include <common/libs/utils/subprocess.h>
 #include <host/libs/config/cuttlefish_config.h>
+
+#include <string>
+#include <vector>
 
 namespace cuttlefish {
 namespace vm_manager {
@@ -43,6 +43,5 @@ class VmManager {
 
 std::unique_ptr<VmManager> GetVmManager(const std::string&);
 
-} // namespace vm_manager
-} // namespace cuttlefish
-
+}  // namespace vm_manager
+}  // namespace cuttlefish

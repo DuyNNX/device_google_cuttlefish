@@ -142,8 +142,8 @@ void CallService::HandleDial(const Client& client, const std::string& command) {
   auto pos = cmd->find_last_of('@');
   if (pos != std::string_view::npos) {
     emergency_number = true;
-    number = cmd->substr(1, pos -1); // Skip 'D' and ignore category, clir
-  } else {  // Remove 'i' or 'I' or ';'
+    number = cmd->substr(1, pos - 1);  // Skip 'D' and ignore category, clir
+  } else {                             // Remove 'i' or 'I' or ';'
     pos = cmd->find_last_of('i');
     if (pos == std::string_view::npos) {
       pos = cmd->find_last_of('I');
@@ -154,7 +154,7 @@ void CallService::HandleDial(const Client& client, const std::string& command) {
     if (pos == std::string_view::npos) {
       number = cmd->substr(1);
     } else {
-      number = cmd->substr(1, pos -1);
+      number = cmd->substr(1, pos - 1);
     }
   }
 
@@ -237,7 +237,8 @@ void CallService::HandleDial(const Client& client, const std::string& command) {
       in_emergency_mode_ = true;
       SendUnsolicitedCommand("+WSOS: 1");
     }
-    thread_looper_->PostWithDelay(std::chrono::seconds(1),
+    thread_looper_->PostWithDelay(
+        std::chrono::seconds(1),
         makeSafeCallback(this, &CallService::SimulatePendingCallsAnswered));
   }
 
@@ -249,11 +250,9 @@ void CallService::SendCallStatusToRemote(CallStatus& call,
                                          CallStatus::CallState state) {
   if (call.is_remote_call && call.remote_client != std::nullopt) {
     std::stringstream ss;
-    ss << "AT+REMOTECALL=" << state << ","
-                           << call.is_voice_mode << ","
-                           << call.is_multi_party << ",\""
-                           << GetHostPort() << "\","
-                           << call.is_international;
+    ss << "AT+REMOTECALL=" << state << "," << call.is_voice_mode << ","
+       << call.is_multi_party << ",\"" << GetHostPort() << "\","
+       << call.is_international;
 
     SendCommandToRemote(*(call.remote_client), ss.str());
     if (state == CallStatus::CALL_STATE_HANGUP) {
@@ -302,7 +301,8 @@ void CallService::HandleRejectCall(const Client& client) {
  *                         [,<number>,<type>[,<alpha>[,<priority>
  *                         [,<CLI validity>]]]][<CR><LF>
  *                         +CLCC: <ccid2>,<dir>,<stat>,<mode>,<mpty>
- *                         [,<number>,<type>[,<alpha>[,<priority>[,<CLI validity>]]]]
+ *                         [,<number>,<type>[,<alpha>[,<priority>[,<CLI
+ validity>]]]]
  *                         +CME ERROR: <err>
  *
  * <ccidx>: integer type. This number can be used in +CHLD command
@@ -355,8 +355,8 @@ void CallService::HandleCurrentCalls(const Client& client) {
     std::string number = iter->second.number;
 
     ss.clear();
-    ss << "+CLCC: " << index << "," << dir << "," << call_state << ","
-        << mode << "," << mpty << "," << number<<  "," << type;
+    ss << "+CLCC: " << index << "," << dir << "," << call_state << "," << mode
+       << "," << mpty << "," << number << "," << type;
     responses.push_back(ss.str());
     ss.str("");
   }
@@ -407,10 +407,10 @@ void CallService::HandleHangup(const Client& client,
   }
 
   switch (n) {
-    case 0:  // Release all held calls or set User Determined User Busy(UDUB) for a waiting call
+    case 0:  // Release all held calls or set User Determined User Busy(UDUB)
+             // for a waiting call
       for (auto iter = active_calls_.begin(); iter != active_calls_.end();) {
-        if (iter->second.isCallIncoming() ||
-            iter->second.isCallBackground() ||
+        if (iter->second.isCallIncoming() || iter->second.isCallBackground() ||
             iter->second.isCallWaiting()) {
           SendCallStatusToRemote(iter->second, CallStatus::CALL_STATE_HANGUP);
           iter = active_calls_.erase(iter);
@@ -420,14 +420,15 @@ void CallService::HandleHangup(const Client& client,
       }
       break;
     case 1:
-      if (index == -1) {  // Release all active calls and accepts the other(hold or waiting) call
+      if (index == -1) {  // Release all active calls and accepts the other(hold
+                          // or waiting) call
         for (auto iter = active_calls_.begin(); iter != active_calls_.end();) {
           if (iter->second.isCallActive()) {
             SendCallStatusToRemote(iter->second, CallStatus::CALL_STATE_HANGUP);
             iter = active_calls_.erase(iter);
             continue;
           } else if (iter->second.isCallBackground() ||
-              iter->second.isCallWaiting()) {
+                     iter->second.isCallWaiting()) {
             iter->second.SetCallActive();
             SendCallStatusToRemote(iter->second, CallStatus::CALL_STATE_ACTIVE);
           }
@@ -442,7 +443,8 @@ void CallService::HandleHangup(const Client& client,
       }
       break;
     case 2:
-      if (index == -1) {  // Place all active calls and the waiting calls, activates all held calls
+      if (index == -1) {  // Place all active calls and the waiting calls,
+                          // activates all held calls
         for (auto& iter : active_calls_) {
           if (iter.second.isCallActive() || iter.second.isCallWaiting()) {
             iter.second.SetCallBackground();
@@ -461,7 +463,8 @@ void CallService::HandleHangup(const Client& client,
       }
       break;
     case 3:  // Adds an held call to the conversation
-      for (auto iter = active_calls_.begin(); iter != active_calls_.end(); ++iter) {
+      for (auto iter = active_calls_.begin(); iter != active_calls_.end();
+           ++iter) {
         if (iter->second.isCallBackground()) {
           iter->second.SetCallActive();
           SendCallStatusToRemote(iter->second, CallStatus::CALL_STATE_ACTIVE);
@@ -469,7 +472,8 @@ void CallService::HandleHangup(const Client& client,
       }
       break;
     case 4:  // Connect the two calls
-      for (auto iter = active_calls_.begin(); iter != active_calls_.end(); ++iter) {
+      for (auto iter = active_calls_.begin(); iter != active_calls_.end();
+           ++iter) {
         if (iter->second.isCallBackground()) {
           iter->second.SetCallActive();
           SendCallStatusToRemote(iter->second, CallStatus::CALL_STATE_ACTIVE);
@@ -601,9 +605,7 @@ void CallService::HandleEmergencyMode(const Client& client,
   client.SendCommandResponse("OK");
 }
 
-void CallService::CallStateUpdate() {
-  SendUnsolicitedCommand("RING");
-}
+void CallService::CallStateUpdate() { SendUnsolicitedCommand("RING"); }
 
 /**
  * AT+REMOTECALL=<dir>,<stat>,<mode>,<mpty>,<number>,<num_type>

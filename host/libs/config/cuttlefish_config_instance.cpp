@@ -14,12 +14,11 @@
  * limitations under the License.
  */
 
-#include "host/libs/config/cuttlefish_config.h"
-
 #include <android-base/logging.h>
 #include <json/json.h>
 
 #include "common/libs/utils/files.h"
+#include "host/libs/config/cuttlefish_config.h"
 
 namespace cuttlefish {
 namespace {
@@ -93,7 +92,8 @@ void CuttlefishConfig::MutableInstanceSpecific::set_serial_number(
   (*Dictionary())[kSerialNumber] = serial_number;
 }
 
-std::vector<std::string> CuttlefishConfig::InstanceSpecific::virtual_disk_paths() const {
+std::vector<std::string>
+CuttlefishConfig::InstanceSpecific::virtual_disk_paths() const {
   std::vector<std::string> virtual_disks;
   auto virtual_disks_json_obj = (*Dictionary())[kVirtualDiskPaths];
   for (const auto& disk : virtual_disks_json_obj) {
@@ -259,7 +259,8 @@ void CuttlefishConfig::MutableInstanceSpecific::set_vsock_guest_cid(
 std::string CuttlefishConfig::InstanceSpecific::uuid() const {
   return (*Dictionary())[kUuid].asString();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_uuid(const std::string& uuid) {
+void CuttlefishConfig::MutableInstanceSpecific::set_uuid(
+    const std::string& uuid) {
   (*Dictionary())[kUuid] = uuid;
 }
 
@@ -301,7 +302,8 @@ int CuttlefishConfig::InstanceSpecific::vnc_server_port() const {
   return (*Dictionary())[kVncServerPort].asInt();
 }
 
-void CuttlefishConfig::MutableInstanceSpecific::set_vnc_server_port(int vnc_server_port) {
+void CuttlefishConfig::MutableInstanceSpecific::set_vnc_server_port(
+    int vnc_server_port) {
   (*Dictionary())[kVncServerPort] = vnc_server_port;
 }
 
@@ -309,7 +311,8 @@ int CuttlefishConfig::InstanceSpecific::frames_server_port() const {
   return (*Dictionary())[kFramesServerPort].asInt();
 }
 
-void CuttlefishConfig::MutableInstanceSpecific::set_frames_server_port(int frames_server_port) {
+void CuttlefishConfig::MutableInstanceSpecific::set_frames_server_port(
+    int frames_server_port) {
   (*Dictionary())[kFramesServerPort] = frames_server_port;
 }
 
@@ -317,7 +320,8 @@ int CuttlefishConfig::InstanceSpecific::touch_server_port() const {
   return (*Dictionary())[kTouchServerPort].asInt();
 }
 
-void CuttlefishConfig::MutableInstanceSpecific::set_touch_server_port(int touch_server_port) {
+void CuttlefishConfig::MutableInstanceSpecific::set_touch_server_port(
+    int touch_server_port) {
   (*Dictionary())[kTouchServerPort] = touch_server_port;
 }
 
@@ -325,7 +329,8 @@ int CuttlefishConfig::InstanceSpecific::keyboard_server_port() const {
   return (*Dictionary())[kKeyboardServerPort].asInt();
 }
 
-void CuttlefishConfig::MutableInstanceSpecific::set_keyboard_server_port(int keyboard_server_port) {
+void CuttlefishConfig::MutableInstanceSpecific::set_keyboard_server_port(
+    int keyboard_server_port) {
   (*Dictionary())[kKeyboardServerPort] = keyboard_server_port;
 }
 
@@ -333,7 +338,8 @@ int CuttlefishConfig::InstanceSpecific::tombstone_receiver_port() const {
   return (*Dictionary())[kTombstoneReceiverPort].asInt();
 }
 
-void CuttlefishConfig::MutableInstanceSpecific::set_tombstone_receiver_port(int tombstone_receiver_port) {
+void CuttlefishConfig::MutableInstanceSpecific::set_tombstone_receiver_port(
+    int tombstone_receiver_port) {
   (*Dictionary())[kTombstoneReceiverPort] = tombstone_receiver_port;
 }
 
@@ -341,7 +347,8 @@ int CuttlefishConfig::InstanceSpecific::vehicle_hal_server_port() const {
   return (*Dictionary())[kVehicleHalServerPort].asInt();
 }
 
-void CuttlefishConfig::MutableInstanceSpecific::set_vehicle_hal_server_port(int vehicle_hal_server_port) {
+void CuttlefishConfig::MutableInstanceSpecific::set_vehicle_hal_server_port(
+    int vehicle_hal_server_port) {
   (*Dictionary())[kVehicleHalServerPort] = vehicle_hal_server_port;
 }
 
@@ -349,7 +356,8 @@ int CuttlefishConfig::InstanceSpecific::audiocontrol_server_port() const {
   return (*Dictionary())[kAudioControlServerPort].asInt();
 }
 
-void CuttlefishConfig::MutableInstanceSpecific::set_audiocontrol_server_port(int audiocontrol_server_port) {
+void CuttlefishConfig::MutableInstanceSpecific::set_audiocontrol_server_port(
+    int audiocontrol_server_port) {
   (*Dictionary())[kAudioControlServerPort] = audiocontrol_server_port;
 }
 
@@ -357,7 +365,8 @@ int CuttlefishConfig::InstanceSpecific::config_server_port() const {
   return (*Dictionary())[kConfigServerPort].asInt();
 }
 
-void CuttlefishConfig::MutableInstanceSpecific::set_config_server_port(int config_server_port) {
+void CuttlefishConfig::MutableInstanceSpecific::set_config_server_port(
+    int config_server_port) {
   (*Dictionary())[kConfigServerPort] = config_server_port;
 }
 
@@ -370,7 +379,8 @@ std::string CuttlefishConfig::InstanceSpecific::webrtc_device_id() const {
   return (*Dictionary())[kWebrtcDeviceId].asString();
 }
 
-void CuttlefishConfig::MutableInstanceSpecific::set_start_webrtc_signaling_server(bool start) {
+void CuttlefishConfig::MutableInstanceSpecific::
+    set_start_webrtc_signaling_server(bool start) {
   (*Dictionary())[kStartSigServer] = start;
 }
 
@@ -399,7 +409,8 @@ void CuttlefishConfig::MutableInstanceSpecific::set_wifi_mac_address(
   (*Dictionary())[kWifiMacAddress] = mac_address_obj;
 }
 
-std::array<unsigned char, 6> CuttlefishConfig::InstanceSpecific::wifi_mac_address() const {
+std::array<unsigned char, 6>
+CuttlefishConfig::InstanceSpecific::wifi_mac_address() const {
   std::array<unsigned char, 6> mac_address{0, 0, 0, 0, 0, 0};
   auto mac_address_obj = (*Dictionary())[kWifiMacAddress];
   if (mac_address_obj.size() != 6) {

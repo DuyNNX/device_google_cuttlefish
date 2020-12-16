@@ -15,6 +15,7 @@
  */
 #include "host/commands/assemble_cvd/clean.h"
 
+#include <android-base/logging.h>
 #include <dirent.h>
 #include <errno.h>
 #include <sys/stat.h>
@@ -22,15 +23,14 @@
 #include <regex>
 #include <vector>
 
-#include <android-base/logging.h>
-
-#include "host/commands/assemble_cvd/flags.h"
 #include "common/libs/utils/files.h"
+#include "host/commands/assemble_cvd/flags.h"
 
 namespace cuttlefish {
 namespace {
 
-bool CleanPriorFiles(const std::string& path, const std::set<std::string>& preserving) {
+bool CleanPriorFiles(const std::string& path,
+                     const std::set<std::string>& preserving) {
   if (preserving.count(cpp_basename(path))) {
     LOG(DEBUG) << "Preserving: " << path;
     return true;
@@ -41,7 +41,8 @@ bool CleanPriorFiles(const std::string& path, const std::set<std::string>& prese
     if (error_num == ENOENT) {
       return true;
     } else {
-      LOG(ERROR) << "Could not stat \"" << path << "\": " << strerror(error_num);
+      LOG(ERROR) << "Could not stat \"" << path
+                 << "\": " << strerror(error_num);
       return false;
     }
   }
@@ -49,18 +50,21 @@ bool CleanPriorFiles(const std::string& path, const std::set<std::string>& prese
     LOG(DEBUG) << "Deleting: " << path;
     if (unlink(path.c_str()) < 0) {
       int error_num = errno;
-      LOG(ERROR) << "Could not unlink \"" << path << "\", error was " << strerror(error_num);
+      LOG(ERROR) << "Could not unlink \"" << path << "\", error was "
+                 << strerror(error_num);
       return false;
     }
     return true;
   }
-  std::unique_ptr<DIR, int(*)(DIR*)> dir(opendir(path.c_str()), closedir);
+  std::unique_ptr<DIR, int (*)(DIR*)> dir(opendir(path.c_str()), closedir);
   if (!dir) {
     int error_num = errno;
-    LOG(ERROR) << "Could not clean \"" << path << "\": error was " << strerror(error_num);
+    LOG(ERROR) << "Could not clean \"" << path << "\": error was "
+               << strerror(error_num);
     return false;
   }
-  for (auto entity = readdir(dir.get()); entity != nullptr; entity = readdir(dir.get())) {
+  for (auto entity = readdir(dir.get()); entity != nullptr;
+       entity = readdir(dir.get())) {
     std::string entity_name(entity->d_name);
     if (entity_name == "." || entity_name == "..") {
       continue;
@@ -74,21 +78,24 @@ bool CleanPriorFiles(const std::string& path, const std::set<std::string>& prese
     if (!(errno == EEXIST || errno == ENOTEMPTY)) {
       // If EEXIST or ENOTEMPTY, probably because a file was preserved
       int error_num = errno;
-      LOG(ERROR) << "Could not rmdir \"" << path << "\", error was " << strerror(error_num);
+      LOG(ERROR) << "Could not rmdir \"" << path << "\", error was "
+                 << strerror(error_num);
       return false;
     }
   }
   return true;
 }
 
-bool CleanPriorFiles(const std::vector<std::string>& paths, const std::set<std::string>& preserving) {
+bool CleanPriorFiles(const std::vector<std::string>& paths,
+                     const std::set<std::string>& preserving) {
   std::string prior_files;
   for (auto path : paths) {
     struct stat statbuf;
     if (stat(path.c_str(), &statbuf) < 0 && errno != ENOENT) {
       // If ENOENT, it doesn't exist yet, so there is no work to do'
       int error_num = errno;
-      LOG(ERROR) << "Could not stat \"" << path << "\": " << strerror(error_num);
+      LOG(ERROR) << "Could not stat \"" << path
+                 << "\": " << strerror(error_num);
       return false;
     }
     bool is_directory = (statbuf.st_mode & S_IFMT) == S_IFDIR;
@@ -111,19 +118,18 @@ bool CleanPriorFiles(const std::vector<std::string>& paths, const std::set<std::
   return true;
 }
 
-} // namespace
+}  // namespace
 
-bool CleanPriorFiles(
-    const std::set<std::string>& preserving,
-    const std::string& assembly_dir,
-    const std::string& instance_dir) {
+bool CleanPriorFiles(const std::set<std::string>& preserving,
+                     const std::string& assembly_dir,
+                     const std::string& instance_dir) {
   std::vector<std::string> paths = {
-    // Everything in the assembly directory
-    assembly_dir,
-    // The environment file
-    GetCuttlefishEnvPath(),
-    // The global link to the config file
-    GetGlobalConfigFileLink(),
+      // Everything in the assembly directory
+      assembly_dir,
+      // The environment file
+      GetCuttlefishEnvPath(),
+      // The global link to the config file
+      GetGlobalConfigFileLink(),
   };
 
   std::string runtime_dir_parent = cpp_dirname(AbsolutePath(instance_dir));
@@ -132,7 +138,8 @@ bool CleanPriorFiles(
   std::regex instance_dir_regex("^.+\\.[1-9]\\d*$");
   for (const auto& path : DirectoryContents(runtime_dir_parent)) {
     std::string absl_path = runtime_dir_parent + "/" + path;
-    if((path.rfind(runtime_dirs_basename, 0) == 0) && std::regex_match(path, instance_dir_regex) &&
+    if ((path.rfind(runtime_dirs_basename, 0) == 0) &&
+        std::regex_match(path, instance_dir_regex) &&
         DirectoryExists(absl_path)) {
       paths.push_back(absl_path);
     }
@@ -144,8 +151,9 @@ bool CleanPriorFiles(
 bool EnsureDirectoryExists(const std::string& directory_path) {
   if (!DirectoryExists(directory_path)) {
     LOG(DEBUG) << "Setting up " << directory_path;
-    if (mkdir(directory_path.c_str(), S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH) < 0
-        && errno != EEXIST) {
+    if (mkdir(directory_path.c_str(), S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH) <
+            0 &&
+        errno != EEXIST) {
       PLOG(ERROR) << "Failed to create dir: \"" << directory_path << "\" ";
       return false;
     }
@@ -153,4 +161,4 @@ bool EnsureDirectoryExists(const std::string& directory_path) {
   return true;
 }
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

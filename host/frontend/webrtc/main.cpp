@@ -14,17 +14,16 @@
  * limitations under the License.
  */
 
+#include <android-base/logging.h>
+#include <android-base/strings.h>
+#include <gflags/gflags.h>
+#include <libyuv.h>
 #include <linux/input.h>
 
 #include <memory>
 #include <string>
 #include <utility>
 #include <vector>
-
-#include <android-base/logging.h>
-#include <android-base/strings.h>
-#include <gflags/gflags.h>
-#include <libyuv.h>
 
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
@@ -40,7 +39,8 @@
 DEFINE_int32(touch_fd, -1, "An fd to listen on for touch connections.");
 DEFINE_int32(keyboard_fd, -1, "An fd to listen on for keyboard connections.");
 DEFINE_int32(frame_server_fd, -1, "An fd to listen on for frame updates");
-DEFINE_int32(kernel_log_events_fd, -1, "An fd to listen on for kernel log events.");
+DEFINE_int32(kernel_log_events_fd, -1,
+             "An fd to listen on for kernel log events.");
 DEFINE_int32(command_fd, -1, "An fd to listen to for control messages");
 DEFINE_string(action_servers, "",
               "A comma-separated list of server_name:fd pairs, "
@@ -54,7 +54,8 @@ using cuttlefish::webrtc_streaming::LocalRecorder;
 using cuttlefish::webrtc_streaming::Streamer;
 using cuttlefish::webrtc_streaming::StreamerConfig;
 
-class CfOperatorObserver : public cuttlefish::webrtc_streaming::OperatorObserver {
+class CfOperatorObserver
+    : public cuttlefish::webrtc_streaming::OperatorObserver {
  public:
   virtual ~CfOperatorObserver() = default;
   virtual void OnRegistered() override {
@@ -99,7 +100,7 @@ static std::vector<std::pair<std::string, std::string>> ParseHttpHeaders(
       eol_pos = raw_headers.size();
     }
     // If the file uses \r\n as line delimiters exclude the \r too.
-    auto eov_pos = raw_headers[eol_pos - 1] == '\r'? eol_pos - 1: eol_pos;
+    auto eov_pos = raw_headers[eol_pos - 1] == '\r' ? eol_pos - 1 : eol_pos;
     headers.emplace_back(
         raw_headers.substr(raw_index, colon_pos + 1 - raw_index),
         raw_headers.substr(colon_pos + 1, eov_pos - colon_pos - 1));
@@ -108,7 +109,7 @@ static std::vector<std::pair<std::string, std::string>> ParseHttpHeaders(
   return headers;
 }
 
-int main(int argc, char **argv) {
+int main(int argc, char** argv) {
   cuttlefish::DefaultSubprocessLogging(argv);
   ::gflags::ParseCommandLineFlags(&argc, &argv, true);
 
@@ -130,25 +131,27 @@ int main(int argc, char **argv) {
   input_sockets.keyboard_client =
       cuttlefish::SharedFD::Accept(*input_sockets.keyboard_server);
 
-  std::thread touch_accepter([&input_sockets](){
+  std::thread touch_accepter([&input_sockets]() {
     for (;;) {
       input_sockets.touch_client =
           cuttlefish::SharedFD::Accept(*input_sockets.touch_server);
     }
   });
-  std::thread keyboard_accepter([&input_sockets](){
+  std::thread keyboard_accepter([&input_sockets]() {
     for (;;) {
       input_sockets.keyboard_client =
           cuttlefish::SharedFD::Accept(*input_sockets.keyboard_server);
     }
   });
 
-  auto kernel_log_events_client = cuttlefish::SharedFD::Dup(FLAGS_kernel_log_events_fd);
+  auto kernel_log_events_client =
+      cuttlefish::SharedFD::Dup(FLAGS_kernel_log_events_fd);
   close(FLAGS_kernel_log_events_fd);
 
   auto cvd_config = cuttlefish::CuttlefishConfig::Get();
   auto instance = cvd_config->ForDefaultInstance();
-  auto screen_connector = cuttlefish::ScreenConnector::Get(FLAGS_frame_server_fd);
+  auto screen_connector =
+      cuttlefish::ScreenConnector::Get(FLAGS_frame_server_fd);
 
   StreamerConfig streamer_config;
 
@@ -203,12 +206,15 @@ int main(int argc, char **argv) {
 
   // Parse the -action_servers flag, storing a map of action server name -> fd
   std::map<std::string, int> action_server_fds;
-  for (const std::string& action_server : android::base::Split(FLAGS_action_servers, ",")) {
+  for (const std::string& action_server :
+       android::base::Split(FLAGS_action_servers, ",")) {
     if (action_server.empty()) {
       continue;
     }
-    const std::vector<std::string> server_and_fd = android::base::Split(action_server, ":");
-    CHECK(server_and_fd.size() == 2) << "Wrong format for action server flag: " << action_server;
+    const std::vector<std::string> server_and_fd =
+        android::base::Split(action_server, ":");
+    CHECK(server_and_fd.size() == 2)
+        << "Wrong format for action server flag: " << action_server;
     std::string server = server_and_fd[0];
     int fd = std::stoi(server_and_fd[1]);
     action_server_fds[server] = fd;
@@ -232,7 +238,8 @@ int main(int argc, char **argv) {
                   << *(custom_action.server);
 
         int fd = action_server_fds[*(custom_action.server)];
-        cuttlefish::SharedFD custom_action_server = cuttlefish::SharedFD::Dup(fd);
+        cuttlefish::SharedFD custom_action_server =
+            cuttlefish::SharedFD::Dup(fd);
         close(fd);
 
         if (custom_action_server->IsOpen()) {
@@ -255,8 +262,8 @@ int main(int argc, char **argv) {
     }
   }
 
-  std::shared_ptr<cuttlefish::webrtc_streaming::OperatorObserver> operator_observer(
-      new CfOperatorObserver());
+  std::shared_ptr<cuttlefish::webrtc_streaming::OperatorObserver>
+      operator_observer(new CfOperatorObserver());
   streamer->Register(operator_observer);
 
   std::thread control_thread([control_socket, &local_recorder]() {
