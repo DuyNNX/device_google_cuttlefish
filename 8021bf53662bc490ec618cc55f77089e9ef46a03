@@ -22,6 +22,30 @@
       },
       "revId": "8021bf53662bc490ec618cc55f77089e9ef46a03",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b265b4c_515f5254",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2020-12-16T18:06:07Z",
+      "side": 1,
+      "message": "I like shiny! Thanks.",
+      "parentUuid": "30bb8c5d_fa596d0b",
+      "range": {
+        "startLine": 77,
+        "startChar": 6,
+        "endLine": 82,
+        "endChar": 7
+      },
+      "revId": "8021bf53662bc490ec618cc55f77089e9ef46a03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
