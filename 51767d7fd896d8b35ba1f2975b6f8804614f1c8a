@@ -93,6 +93,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83b79c99_9aff66b4",
+        "filename": "host/libs/screen_connector/screen_connector_common.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-16T23:19:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f415efe_7c1d88da",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 54
+      },
+      "revId": "51767d7fd896d8b35ba1f2975b6f8804614f1c8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ee1da30_23a31a2b",
@@ -106,6 +130,30 @@
       "writtenOn": "2020-12-16T22:04:24Z",
       "side": 1,
       "message": "I\u0027m not clear on the semantics of this method. The reason to use checks together with condition variables is that the condition variable may have extra wake ups at the wrong time, and it will go back to waiting if the check fails.\n\nAs implemented here, the function `f` is called on unexpected wakeups, which are not guaranteed. `f` may be called 0, 1, or multiple times before WaitForAndroidMode returns, and only at times when check() is false.\n\nMy assumption from seeing the function signature is that it would call `f` with `args` when it finished waiting for the condition, not at random times while waiting for the condition to become true. Can you please clarify with a comment how this function is supposed to work?\n\nIf it is intended to call the function afterwards, the implementation would be more like\n\n  while (!check()) {\n    and_mode_cvd_.wait(lock);\n  }\n  f(std::forward\u003cArgs\u003e(args)...);\n\nor, since the condition is already a lambda\n\n  and_mode_cv_.wait(lock, check);\n  f(std::forward\u003cArgs\u003e(args)...);\n\nSee (2) on https://en.cppreference.com/w/cpp/thread/condition_variable/wait",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 5
+      },
+      "revId": "51767d7fd896d8b35ba1f2975b6f8804614f1c8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf4eb7cd_cf09065e",
+        "filename": "host/libs/screen_connector/screen_connector_ctrl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-16T23:19:57Z",
+      "side": 1,
+      "message": "Thank you so much! If the meeting today is not cancelled, I\u0027d like to discuss about the idea behind this, and the atomic + lock. The f function should be called when the mode is switched from Android to Confirmation UI. It is okay to be called when the mode was Confirmation UI and remains the same.",
+      "parentUuid": "2ee1da30_23a31a2b",
       "range": {
         "startLine": 51,
         "startChar": 4,
@@ -162,6 +210,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68384f0a_aa2f60b6",
+        "filename": "host/libs/screen_connector/screen_connector_ctrl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-16T23:19:57Z",
+      "side": 1,
+      "message": "Sure, it can. I wanted to save a few typings as it was only two modes. Will change it to enum classes. Thank you!",
+      "parentUuid": "31209825_3530ab75",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 51
+      },
+      "revId": "51767d7fd896d8b35ba1f2975b6f8804614f1c8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c40630d_aec4a725",
@@ -187,6 +259,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c272f4e_0204c2dc",
+        "filename": "host/libs/screen_connector/screen_connector_ctrl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-16T23:19:57Z",
+      "side": 1,
+      "message": "Thank you so much for your comments! And, sorry for insufficient clarity in the codes and comments. This was intended.\n\nI wanted to check if the mode is Android or not quickly. If it is--most of the time, it is--, the Wait function returns quickly. However, if ever it is not, then, it should sleep and wait for a notification when it again becomes android mode. \n\nFor Atomic or lock-less only, there may be need of spinlock, etc. For mutex-only solutions, I guess checking if it is Android mode now or not would require mutex acquisition. \n\nA solution I think of is:\n 1. check the atomic first, and if it\u0027s Android, return immediately\n 2. if not, sleep until being awaken by a signal\n 3. guarantee that the atomic_mode_ and mode_ are always consistent",
+      "parentUuid": "6c40630d_aec4a725",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 0
+      },
+      "revId": "51767d7fd896d8b35ba1f2975b6f8804614f1c8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "595c84d4_0f7d2ab4",
         "filename": "host/libs/screen_connector/screen_connector_queue.h",
         "patchSetId": 5
@@ -198,6 +294,30 @@
       "writtenOn": "2020-12-16T22:04:24Z",
       "side": 1,
       "message": "What\u0027s the advantage from waiting until the queue is empty versus waiting until there\u0027s a free spot in the queue?",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 3
+      },
+      "revId": "51767d7fd896d8b35ba1f2975b6f8804614f1c8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "625c368f_022c1c9f",
+        "filename": "host/libs/screen_connector/screen_connector_queue.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-16T23:19:57Z",
+      "side": 1,
+      "message": "Sorry for this. I planned to make the queue size 1 or 2. Ideally, the autonomous fetching \u0026 enqueueing should happen when the streamer calls OnNextFrame. If the queue size is 1 or 2, I\u0027d guess that this wouldn\u0027t be different. I\u0027ll change the queue size 1 or 2 now, and test if it works.",
+      "parentUuid": "595c84d4_0f7d2ab4",
       "range": {
         "startLine": 58,
         "startChar": 2,
@@ -244,6 +364,30 @@
       "writtenOn": "2020-12-16T22:04:24Z",
       "side": 1,
       "message": "nit: the first included header in a c++ file is the paired header for the c++ file, this should go at the end.\n\nSee https://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 63
+      },
+      "revId": "51767d7fd896d8b35ba1f2975b6f8804614f1c8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c3284be_6a617dc9",
+        "filename": "host/libs/screen_connector/socket_based_screen_connector.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-16T23:19:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d109ef54_c3a4f69a",
       "range": {
         "startLine": 17,
         "startChar": 0,
