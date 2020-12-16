@@ -109,6 +109,7 @@ const char* kSeccompPolicyDir = "seccomp_policy_dir";
 const char* kEnableGnssGrpcProxy = "enable_gnss_grpc_proxy";
 
 const char* kEnableWebRTC = "enable_webrtc";
+const char* kEnableMultiTouch = "enable_multitouch";
 const char* kWebRTCAssetsDir = "webrtc_assets_dir";
 const char* kWebRTCEnableADBWebSocket = "webrtc_enable_adb_websocket";
 
@@ -471,6 +472,14 @@ void CuttlefishConfig::set_enable_webrtc(bool enable_webrtc) {
 
 bool CuttlefishConfig::enable_webrtc() const {
   return (*dictionary_)[kEnableWebRTC].asBool();
+}
+
+void CuttlefishConfig::set_enable_multitouch(bool enable_multitouch) {
+  (*dictionary_)[kEnableMultiTouch] = enable_multitouch;
+}
+
+bool CuttlefishConfig::enable_multitouch() const {
+  return (*dictionary_)[kEnableMultiTouch].asBool();
 }
 
 void CuttlefishConfig::set_enable_vehicle_hal_grpc_server(bool enable_vehicle_hal_grpc_server) {
