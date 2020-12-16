@@ -15,11 +15,11 @@
 
 #include "misc_info.h"
 
-#include <algorithm>
-
 #include <android-base/logging.h>
 #include <android-base/stringprintf.h>
 #include <android-base/strings.h>
+
+#include <algorithm>
 
 namespace cuttlefish {
 
@@ -124,4 +124,4 @@ bool SetSuperPartitionComponents(const std::vector<std::string>& components,
   return true;
 }
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

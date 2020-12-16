@@ -16,15 +16,14 @@
 
 #include "host/commands/assemble_cvd/boot_config.h"
 
-#include <fstream>
-#include <sstream>
-#include <string>
-
-#include <sys/stat.h>
-
 #include <android-base/logging.h>
 #include <android-base/strings.h>
 #include <gflags/gflags.h>
+#include <sys/stat.h>
+
+#include <fstream>
+#include <sstream>
+#include <string>
 
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/subprocess.h"
@@ -42,13 +41,13 @@ size_t WriteEnvironment(const CuttlefishConfig& config,
   std::ostringstream env;
   env << "bootargs=" << android::base::Join(kernel_args, " ") << '\0';
   if (!config.boot_slot().empty()) {
-      env << "android_slot_suffix=_" << config.boot_slot() << '\0';
+    env << "android_slot_suffix=_" << config.boot_slot() << '\0';
   }
   // Points to the misc partition.
   // Note that the 0 index points to the GPT table.
   env << "bootdevice=0:2" << '\0';
 
-  if(FLAGS_pause_in_bootloader) {
+  if (FLAGS_pause_in_bootloader) {
     env << "bootdelay=-1" << '\0';
   } else {
     env << "bootdelay=0" << '\0';
@@ -61,7 +60,7 @@ size_t WriteEnvironment(const CuttlefishConfig& config,
   std::ofstream file_out(env_path.c_str(), std::ios::binary);
   file_out << env_str;
 
-  if(!file_out.good()) {
+  if (!file_out.good()) {
     return 0;
   }
 
@@ -70,15 +69,16 @@ size_t WriteEnvironment(const CuttlefishConfig& config,
 
 }  // namespace
 
-
-bool InitBootloaderEnvPartition(const CuttlefishConfig& config,
-                                const CuttlefishConfig::InstanceSpecific& instance) {
+bool InitBootloaderEnvPartition(
+    const CuttlefishConfig& config,
+    const CuttlefishConfig::InstanceSpecific& instance) {
   auto boot_env_image_path = instance.uboot_env_image_path();
   auto tmp_boot_env_image_path = boot_env_image_path + ".tmp";
   auto uboot_env_path = instance.PerInstancePath("mkenvimg_input");
   auto kernel_args = KernelCommandLineFromConfig(config, instance);
-  if(!WriteEnvironment(config, kernel_args, uboot_env_path)) {
-    LOG(ERROR) << "Unable to write out plaintext env '" << uboot_env_path << ".'";
+  if (!WriteEnvironment(config, kernel_args, uboot_env_path)) {
+    LOG(ERROR) << "Unable to write out plaintext env '" << uboot_env_path
+               << ".'";
     return false;
   }
 
@@ -95,8 +95,9 @@ bool InitBootloaderEnvPartition(const CuttlefishConfig& config,
     return false;
   }
 
-  if(!FileExists(boot_env_image_path) || ReadFile(boot_env_image_path) != ReadFile(tmp_boot_env_image_path)) {
-    if(!RenameFile(tmp_boot_env_image_path, boot_env_image_path)) {
+  if (!FileExists(boot_env_image_path) ||
+      ReadFile(boot_env_image_path) != ReadFile(tmp_boot_env_image_path)) {
+    if (!RenameFile(tmp_boot_env_image_path, boot_env_image_path)) {
       LOG(ERROR) << "Unable to delete the old env image.";
       return false;
     }
@@ -108,4 +109,4 @@ bool InitBootloaderEnvPartition(const CuttlefishConfig& config,
   return true;
 }
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

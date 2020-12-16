@@ -51,11 +51,11 @@ IfaceConfig DefaultNetworkInterfaces(int num) {
 std::optional<IfaceConfig> AllocateNetworkInterfaces() {
   IfaceConfig config{};
 
-  SharedFD allocd_sock = SharedFD::SocketLocalClient(
-      kDefaultLocation, false, SOCK_STREAM);
+  SharedFD allocd_sock =
+      SharedFD::SocketLocalClient(kDefaultLocation, false, SOCK_STREAM);
   CHECK(allocd_sock->IsOpen())
-      << "Unable to connect to allocd on " << kDefaultLocation
-      << ": " << allocd_sock->StrError();
+      << "Unable to connect to allocd on " << kDefaultLocation << ": "
+      << allocd_sock->StrError();
 
   Json::Value resource_config;
   Json::Value request_list;
@@ -81,10 +81,9 @@ std::optional<IfaceConfig> AllocateNetworkInterfaces() {
   CHECK(resp.isMember("config_status") && !resp["config_status"].isString())
       << "Bad response from allocd: " << resp;
 
-  CHECK_EQ(
-      resp["config_status"].asString(),
-      StatusToStr(RequestStatus::Success))
-          <<"Failed to allocate interfaces " << resp;
+  CHECK_EQ(resp["config_status"].asString(),
+           StatusToStr(RequestStatus::Success))
+      << "Failed to allocate interfaces " << resp;
 
   CHECK(resp.isMember("session_id") && resp["session_id"].isUInt())
       << "Bad response from allocd: " << resp;
@@ -147,4 +146,4 @@ std::optional<IfaceConfig> AllocateNetworkInterfaces() {
   return config;
 }
 
-} // namespace cuttlefish
+}  // namespace cuttlefish

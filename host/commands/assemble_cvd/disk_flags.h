@@ -34,4 +34,4 @@ void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
                             const CuttlefishConfig* config,
                             BootImageUnpacker* boot_img_unpacker);
 
-} // namespace cuttlefish
+}  // namespace cuttlefish
