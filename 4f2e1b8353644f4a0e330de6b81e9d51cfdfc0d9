@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b86c8cf_a40724ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569254
+      },
+      "writtenOn": "2020-12-17T19:34:01Z",
+      "side": 1,
+      "message": "Redoing this device.mk change now that the required feature flag has landed in the AOSP package manager.",
+      "revId": "4f2e1b8353644f4a0e330de6b81e9d51cfdfc0d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
