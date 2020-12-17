@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d66ab1c3_afd6d4cc",
+        "filename": "host/commands/secure_env/tpm_attestation_record.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-17T22:07:56Z",
+      "side": 1,
+      "message": "Can this be a std::unique_ptr held by TpmAttestationRecordContext rather than a static variable?",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 66
+      },
+      "revId": "4e3ab26c0e1626384c7dfd4f179e14412ba65254",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
