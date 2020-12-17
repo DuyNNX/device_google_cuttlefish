@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca1383bb_ad6cb24f",
+        "filename": "host/commands/metrics/proto/cf_proto_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-12-17T23:05:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a7c00d7_0e3b0e97",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 73
+      },
+      "revId": "0186fca0b5df30e087ba56237e9d6905fe9881ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5710fd4_7b11db70",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-12-12T00:03:53Z",
       "side": 1,
       "message": "There\u0027s some discussion in go/proto-codelab-cpp#protocol-buffer-syntax and https://yaqs.corp.google.com/eng/q/6197891808624640 on wrapping protocol buffers with c++ classes.\n\nThe issue is that code is duplicated between the generated protocol buffer and the wrapper class. The generated proto classes already offers setters and getter on all of their members. The wrapper class can offer extra utility methods, but as mentioned in the YAQS answer, utility methods could just as easily be freestanding methods. The wrapping class also can\u0027t enforce any more invariants on the class internals, as proto instances that are deserialized from external data could fail the invariants.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 30
+      },
+      "revId": "0186fca0b5df30e087ba56237e9d6905fe9881ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "535ce469_956bf47c",
+        "filename": "host/commands/metrics/proto/cf_proto_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-12-17T23:05:32Z",
+      "side": 1,
+      "message": "Yes, thanks for bringing this up.  That\u0027s a great YAQs question that\u0027s very pertinent here.  I\u0027ve been playing with the proto compiler and will include that in a separate CL.",
+      "parentUuid": "d5710fd4_7b11db70",
       "range": {
         "startLine": 24,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6692036_cc7d5fe5",
+        "filename": "host/commands/metrics/proto/cf_proto_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-12-17T23:05:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ffe3e59_1f2badcb",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 12
+      },
+      "revId": "0186fca0b5df30e087ba56237e9d6905fe9881ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a45935ba_657bd0fc",
@@ -83,6 +155,30 @@
       "writtenOn": "2020-12-12T00:03:53Z",
       "side": 1,
       "message": "It looks like the implementation is allocating instances using new internally here. Please return a std::unique_ptr to make memory management simpler for the caller.\n\nhttps://google.github.io/styleguide/cppguide.html#Ownership_and_Smart_Pointers",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 63
+      },
+      "revId": "0186fca0b5df30e087ba56237e9d6905fe9881ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8029d23_b29a595a",
+        "filename": "host/commands/metrics/proto/cf_proto_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2020-12-17T23:05:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a45935ba_657bd0fc",
       "range": {
         "startLine": 106,
         "startChar": 1,
