@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9812331e_a9c954ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2020-12-17T23:42:45Z",
+      "side": 1,
+      "message": "You could use a proto stanza in the Android.bp instead of checking these files in:\n\n    srcs: [\n        \"cf_log.proto\",\n    ],\n    proto: {\n        type: \"full\",\n        export_proto_headers: true,\n        include_dirs: [\n            \"external/protobuf/src\",\n        ],\n    },\n",
+      "revId": "8296462f579ff45e7c8001ca53bcc4d158a75e9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
