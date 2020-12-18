@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a4c68e7_61bbaa72",
+        "filename": "host/commands/metrics/proto/cf_proto_parser.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-18T00:31:46Z",
+      "side": 1,
+      "message": "It\u0027s possible to use the generated proto code without committing it to the source repository. libcdisk_spec is an example of this here:\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/assemble_cvd/Android.bp;l\u003d17;drc\u003d57adec455521465ec6ab7e4caf0bcd7765ef3ff6\n\nThe generated proto classes are able to be used in c++ code here:\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/assemble_cvd/image_aggregator.cc;l\u003d203;drc\u003d47234ec49095a72b2ab2d46383747abcd2541a84",
+      "parentUuid": "535ce469_956bf47c",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 30
+      },
+      "revId": "0186fca0b5df30e087ba56237e9d6905fe9881ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ffe3e59_1f2badcb",
         "filename": "host/commands/metrics/proto/cf_proto_parser.h",
         "patchSetId": 1
