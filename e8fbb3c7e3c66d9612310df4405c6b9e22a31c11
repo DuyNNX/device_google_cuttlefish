@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2620ac62_a3f0a674",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1069543
+      },
+      "writtenOn": "2020-12-22T20:00:38Z",
+      "side": 1,
+      "message": "Revert: aosp/1535305\n\nReason for revert: b/176057454 : seems to have broken org.apache.harmony.tests.java.io.FileTest#test_createNewFile. See https://android-build.googleplex.com/builds/tests/view?invocationId\u003dI90700006914092058\u0026testResultId\u003dTR69616083618447614\n\nChange-Id: I027b3c65b652e44c838e1030c1e3100d9f953779",
+      "revId": "e8fbb3c7e3c66d9612310df4405c6b9e22a31c11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
