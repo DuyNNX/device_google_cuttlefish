@@ -55,6 +55,7 @@ cc_binary_host {
         "libcrypto",
         "libcutils",
         "libpuresoftkeymasterdevice_host",
+        "libmocksecurestorage",
         "ms-tpm-20-ref-lib",
         "tpm2-tss2-esys",
         "tpm2-tss2-mu",
