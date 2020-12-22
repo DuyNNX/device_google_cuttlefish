@@ -193,6 +193,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45a460dc_cc227b4d",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-22T04:41:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34ea979d_4f03dbb1",
+      "range": {
+        "startLine": 52,
+        "startChar": 6,
+        "endLine": 52,
+        "endChar": 26
+      },
+      "revId": "44df13b4364353dbf5f56db5da4ebaaae49676fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fd98f70_ae8556c1",
@@ -489,6 +513,30 @@
       "side": 1,
       "message": "The idea was FrameFetchingLoop should call OnNextFrame internally only when webRTC or VNC calls OnNextFrame. \n\nIf VNC does not call fast enough to consume the queue, my intention was to stop WaylandScreenConnector::OnNextFrame() from being called too fast. Before this change, if VNC was staled or did not call OnFrameAfter() that fast, the WaylandScreenConnector::OnFrameAfter() would not have been called fast enough either. The latter was called only when VNC called OnFrameAfter().\n\nWhat would be your thought?",
       "parentUuid": "b931182c_c5e4cc59",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 5
+      },
+      "revId": "44df13b4364353dbf5f56db5da4ebaaae49676fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d33eacc7_5df35438",
+        "filename": "host/libs/screen_connector/screen_connector_queue.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-22T04:41:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d59e5fc_2e782a49",
       "range": {
         "startLine": 69,
         "startChar": 4,

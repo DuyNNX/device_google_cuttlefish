@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4c287c0_555c3d7a",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-22T04:41:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc035748_2593ec79",
+      "range": {
+        "startLine": 58,
+        "startChar": 9,
+        "endLine": 58,
+        "endChar": 29
+      },
+      "revId": "51767d7fd896d8b35ba1f2975b6f8804614f1c8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4713b59c_706380c8",
@@ -37,6 +61,30 @@
       "writtenOn": "2020-12-16T22:04:24Z",
       "side": 1,
       "message": "Similar to the comment below, but this is also only safe while there is one consumer of frames from the queue. Please document this assumption somewhere.",
+      "range": {
+        "startLine": 96,
+        "startChar": 6,
+        "endLine": 99,
+        "endChar": 26
+      },
+      "revId": "51767d7fd896d8b35ba1f2975b6f8804614f1c8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "348ac925_44cfb462",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-22T04:41:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4713b59c_706380c8",
       "range": {
         "startLine": 96,
         "startChar": 6,
@@ -188,6 +236,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9b04614_3ec35a1d",
+        "filename": "host/libs/screen_connector/screen_connector_ctrl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-22T04:41:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf4eb7cd_cf09065e",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 5
+      },
+      "revId": "51767d7fd896d8b35ba1f2975b6f8804614f1c8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07e400d0_76850409",
@@ -201,6 +273,30 @@
       "writtenOn": "2020-12-16T22:04:24Z",
       "side": 1,
       "message": "This isn\u0027t safe from spurious wakeups: condition variables may have unexpected wakeups that don\u0027t come from a signal. That\u0027s the motivation for tying condition variable checks to a predicate / check that makes sure the wakeup was for a valid reason.\n\nThis condition variable looks like it\u0027s related to the frame queue, can it be moved to ScreenConnectorQueue so it can have a condition related to whether there are actually items in the queue?",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 31
+      },
+      "revId": "51767d7fd896d8b35ba1f2975b6f8804614f1c8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db8bd633_be62067a",
+        "filename": "host/libs/screen_connector/screen_connector_ctrl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-22T04:41:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07e400d0_76850409",
       "range": {
         "startLine": 77,
         "startChar": 4,
@@ -305,6 +401,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eea99579_4808abe4",
+        "filename": "host/libs/screen_connector/screen_connector_ctrl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-22T04:41:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c272f4e_0204c2dc",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 0
+      },
+      "revId": "51767d7fd896d8b35ba1f2975b6f8804614f1c8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "595c84d4_0f7d2ab4",
@@ -365,6 +485,54 @@
       "writtenOn": "2020-12-16T22:04:24Z",
       "side": 1,
       "message": "Should this signal the q_empty_ condition variable?",
+      "range": {
+        "startLine": 114,
+        "startChar": 4,
+        "endLine": 114,
+        "endChar": 11
+      },
+      "revId": "51767d7fd896d8b35ba1f2975b6f8804614f1c8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "577f50bb_cf9b6156",
+        "filename": "host/libs/screen_connector/screen_connector_queue.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-22T04:41:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bc2316b_70079cf1",
+      "range": {
+        "startLine": 114,
+        "startChar": 4,
+        "endLine": 114,
+        "endChar": 11
+      },
+      "revId": "51767d7fd896d8b35ba1f2975b6f8804614f1c8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dd5a744_7877dc3c",
+        "filename": "host/libs/screen_connector/screen_connector_queue.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-22T04:41:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bc2316b_70079cf1",
       "range": {
         "startLine": 114,
         "startChar": 4,

@@ -16,6 +16,23 @@
       "message": "Thank you so much! It has some replies to Cody\u0027s comments, and I am working on the rest. ",
       "revId": "e492c68b3712fb328e873ed9af7c7d8c0636b4c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8372dbc2_f76d3e2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-22T04:41:44Z",
+      "side": 1,
+      "message": "I believe all the issues have been addressed. Besides relatively easy ones, for the synchronization logic Cody pointed out, a semaphore shared by the two producers (currently one, one is coming) and the consumer is added. The producer does SemPost on push. The consumer does SemWait first before checking emptiness of each queue or pop front. If SemWait returns, it means there must be one or more items.",
+      "revId": "e492c68b3712fb328e873ed9af7c7d8c0636b4c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
