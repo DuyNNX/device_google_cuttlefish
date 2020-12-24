@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7435ada0_6b9dc33e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-24T20:33:47Z",
+      "side": 1,
+      "message": "Sorry for missing the header include location. I guess I fixed one or two more; the same issue. Besides, I did not intend the queue, ctrl to be used for other modules but Screen Connectors, I have changed the members to private, and added \"friend class\" lines. ",
+      "revId": "64d0389da14522c028f5bd247d02658be3020ee9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

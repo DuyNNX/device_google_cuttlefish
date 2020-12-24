@@ -449,6 +449,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d930d4de_4034e56f",
+        "filename": "host/libs/screen_connector/screen_connector_ctrl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-24T20:33:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "297cfe8f_708964a1",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 0
+      },
+      "revId": "51767d7fd896d8b35ba1f2975b6f8804614f1c8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e6cd7b0_4b8314fa",
+        "filename": "host/libs/screen_connector/screen_connector_ctrl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-24T20:33:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "297cfe8f_708964a1",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 0
+      },
+      "revId": "51767d7fd896d8b35ba1f2975b6f8804614f1c8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "595c84d4_0f7d2ab4",
@@ -628,6 +676,30 @@
       "side": 1,
       "message": "Doesn\u0027t look like this was addressed here.",
       "parentUuid": "1c3284be_6a617dc9",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 63
+      },
+      "revId": "51767d7fd896d8b35ba1f2975b6f8804614f1c8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e8bcda2_825c0ff2",
+        "filename": "host/libs/screen_connector/socket_based_screen_connector.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-24T20:33:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baa5d632_eb08c786",
       "range": {
         "startLine": 17,
         "startChar": 0,
