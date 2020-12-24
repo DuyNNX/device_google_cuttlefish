@@ -427,6 +427,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "297cfe8f_708964a1",
+        "filename": "host/libs/screen_connector/screen_connector_ctrl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-24T02:23:25Z",
+      "side": 1,
+      "message": "Thanks for the explanation! Please put the explanation you gave in the CL review comment into the code as well, as CL review comments are not very discoverable in the future.",
+      "parentUuid": "eea99579_4808abe4",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 0
+      },
+      "revId": "51767d7fd896d8b35ba1f2975b6f8804614f1c8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "595c84d4_0f7d2ab4",
         "filename": "host/libs/screen_connector/screen_connector_queue.h",
         "patchSetId": 5
@@ -580,6 +604,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "d109ef54_c3a4f69a",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 63
+      },
+      "revId": "51767d7fd896d8b35ba1f2975b6f8804614f1c8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baa5d632_eb08c786",
+        "filename": "host/libs/screen_connector/socket_based_screen_connector.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-24T02:23:25Z",
+      "side": 1,
+      "message": "Doesn\u0027t look like this was addressed here.",
+      "parentUuid": "1c3284be_6a617dc9",
       "range": {
         "startLine": 17,
         "startChar": 0,
