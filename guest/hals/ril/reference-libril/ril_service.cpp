@@ -549,6 +549,12 @@ struct RadioImpl_1_6 : public V1_6::IRadio {
             const hidl_vec<hidl_string>& urns,
             ::android::hardware::radio::V1_4::EmergencyCallRouting routing,
             bool fromEmergencyDialer, bool isTesting);
+    Return<void> emergencyDial_1_6(int32_t serial,
+            const ::android::hardware::radio::V1_0::Dial& dialInfo,
+            hidl_bitfield<android::hardware::radio::V1_4::EmergencyServiceCategory> categories,
+            const hidl_vec<hidl_string>& urns,
+            ::android::hardware::radio::V1_4::EmergencyCallRouting routing,
+            bool fromEmergencyDialer, bool isTesting);
     Return<void> startNetworkScan_1_4(int32_t serial,
             const ::android::hardware::radio::V1_2::NetworkScanRequest& request);
     Return<void> getPreferredNetworkTypeBitmap(int32_t serial);
@@ -1790,6 +1796,87 @@ Return<void> RadioImpl_1_6::getDataCallList_1_6(int32_t serial) {
     RLOGD("getDataCallList_1_6: serial %d", serial);
 #endif
     dispatchVoid(serial, mSlotId, RIL_REQUEST_DATA_CALL_LIST);
+    return Void();
+}
+
+Return<void> RadioImpl_1_6::emergencyDial_1_6(int32_t serial,
+        const ::android::hardware::radio::V1_0::Dial& dialInfo,
+        hidl_bitfield<android::hardware::radio::V1_4::EmergencyServiceCategory> categories,
+        const hidl_vec<hidl_string>&  urns ,
+        ::android::hardware::radio::V1_4::EmergencyCallRouting routing,
+        bool fromEmergencyDialer, bool /* isTesting */) {
+#if VDBG
+    RLOGD("emergencyDial: serial %d", serial);
+#endif
+
+    RequestInfo *pRI = android::addRequestToList(serial, mSlotId, RIL_REQUEST_EMERGENCY_DIAL);
+    if (pRI == NULL) {
+        return Void();
+    }
+
+    RIL_EmergencyDial eccDial = {};
+    RIL_Dial& dial = eccDial.dialInfo;
+    RIL_UUS_Info uusInfo = {};
+
+    if (!copyHidlStringToRil(&dial.address, dialInfo.address, pRI)) {
+        return Void();
+    }
+    dial.clir = (int) dialInfo.clir;
+
+    if (dialInfo.uusInfo.size() != 0) {
+        uusInfo.uusType = (RIL_UUS_Type) dialInfo.uusInfo[0].uusType;
+        uusInfo.uusDcs = (RIL_UUS_DCS) dialInfo.uusInfo[0].uusDcs;
+
+        if (dialInfo.uusInfo[0].uusData.size() == 0) {
+            uusInfo.uusData = NULL;
+            uusInfo.uusLength = 0;
+        } else {
+            if (!copyHidlStringToRil(&uusInfo.uusData, dialInfo.uusInfo[0].uusData, pRI)) {
+                memsetAndFreeStrings(1, dial.address);
+                return Void();
+            }
+            uusInfo.uusLength = dialInfo.uusInfo[0].uusData.size();
+        }
+
+        dial.uusInfo = &uusInfo;
+    }
+
+    eccDial.urnsNumber = urns.size();
+    if (eccDial.urnsNumber != 0) {
+        char **ppUrns = (char **)calloc(eccDial.urnsNumber, sizeof(char *));
+        if (ppUrns == NULL) {
+            RLOGE("Memory allocation failed for request %s",
+                    requestToString(pRI->pCI->requestNumber));
+            sendErrorResponse(pRI, RIL_E_NO_MEMORY);
+            memsetAndFreeStrings(2, dial.address, uusInfo.uusData);
+            return Void();
+        }
+        for (uint32_t i = 0; i < eccDial.urnsNumber; i++) {
+            if (!copyHidlStringToRil(&ppUrns[i], hidl_string(urns[i]), pRI)) {
+                for (uint32_t j = 0; j < i; j++) {
+                    memsetAndFreeStrings(1, ppUrns[j]);
+                }
+                memsetAndFreeStrings(2, dial.address, uusInfo.uusData);
+                free(ppUrns);
+                return Void();
+            }
+        }
+        eccDial.urns = ppUrns;
+    }
+
+    eccDial.categories = (RIL_EmergencyServiceCategory)categories;
+    eccDial.routing = (RIL_EmergencyCallRouting)routing;
+    eccDial.fromEmergencyDialer = fromEmergencyDialer;
+
+    CALL_ONREQUEST(RIL_REQUEST_EMERGENCY_DIAL, &eccDial, sizeof(RIL_EmergencyDial), pRI, mSlotId);
+
+    memsetAndFreeStrings(2, dial.address, uusInfo.uusData);
+    if (eccDial.urns != NULL) {
+        for (size_t i = 0; i < eccDial.urnsNumber; i++) {
+            memsetAndFreeStrings(1, eccDial.urns[i]);
+        }
+        free(eccDial.urns);
+    }
     return Void();
 }
 
@@ -6135,8 +6222,7 @@ int radio_1_6::getVoiceRegistrationStateResponse(int slotId,
         if (response == NULL) {
                RLOGE("getVoiceRegistrationStateResponse Invalid response: NULL");
                if (e == RIL_E_SUCCESS) responseInfo.error = RadioError::INVALID_RESPONSE;
-        } else if (s_vendorFunctions->version >= 15 &&
-                   radioService[slotId]->mRadioResponseV1_6 != NULL) {
+        } else if (radioService[slotId]->mRadioResponseV1_6 != NULL) {
             ::android::hardware::radio::V1_6::RadioResponseInfo responseInfo_1_6 = {};
             populateResponseInfo_1_6(responseInfo_1_6, serial, responseType, e);
             RegStateResultV1_6 regResponse = {};
@@ -6197,8 +6283,7 @@ int radio_1_6::getVoiceRegistrationStateResponse(int slotId,
                             responseInfo_1_6, regResponse);
                 radioService[slotId]->checkReturnStatus(retStatus);
             }
-        } else if (s_vendorFunctions->version <= 14 &&
-                   radioService[slotId]->mRadioResponseV1_5 != NULL) {
+        } else if (radioService[slotId]->mRadioResponseV1_5 != NULL) {
             RegStateResultV1_5 regResponse = {};
             if (numStrings != 18) {
                 RLOGE("getVoiceRegistrationStateResponse_1_5 Invalid response: NULL");
@@ -6246,8 +6331,7 @@ int radio_1_6::getVoiceRegistrationStateResponse(int slotId,
                             responseInfo, regResponse);
                 radioService[slotId]->checkReturnStatus(retStatus);
             }
-        } else if (s_vendorFunctions->version <= 14 &&
-                      radioService[slotId]->mRadioResponseV1_2 != NULL) {
+        } else if (radioService[slotId]->mRadioResponseV1_2 != NULL) {
             V1_2::VoiceRegStateResult voiceRegResponse = {};
             int numStrings = responseLen / sizeof(char *);
             if (numStrings != 18) {
@@ -6314,8 +6398,7 @@ int radio_1_6::getDataRegistrationStateResponse(int slotId,
         if (response == NULL) {
             RLOGE("getDataRegistrationStateResponse Invalid response: NULL");
             if (e == RIL_E_SUCCESS) responseInfo.error = RadioError::INVALID_RESPONSE;
-        } else if (s_vendorFunctions->version >= 15 &&
-                   radioService[slotId]->mRadioResponseV1_6 != NULL) {
+        } else if (radioService[slotId]->mRadioResponseV1_6 != NULL) {
             ::android::hardware::radio::V1_6::RadioResponseInfo responseInfo_1_6 = {};
             populateResponseInfo_1_6(responseInfo_1_6, serial, responseType, e);
             RegStateResultV1_6 regResponse = {};
@@ -6360,16 +6443,14 @@ int radio_1_6::getDataRegistrationStateResponse(int slotId,
                     eutranInfo.nrIndicators.isEndcAvailable = false;
                     regResponse.accessTechnologySpecificInfo.eutranInfo(eutranInfo);
                 }
-
-                Return<void> retStatus =
+            }
+            Return<void> retStatus =
                     radioService[slotId]
                         ->mRadioResponseV1_6
-                        ->getVoiceRegistrationStateResponse_1_6(
+                        ->getDataRegistrationStateResponse_1_6(
                             responseInfo_1_6, regResponse);
-                radioService[slotId]->checkReturnStatus(retStatus);
-            }
-        } else if (s_vendorFunctions->version <= 14 &&
-                   radioService[slotId]->mRadioResponseV1_5 != NULL) {
+            radioService[slotId]->checkReturnStatus(retStatus);
+        } else if (radioService[slotId]->mRadioResponseV1_5 != NULL) {
             RegStateResultV1_5 regResponse = {};
             int numStrings = responseLen / sizeof(char *);
             if ((numStrings != 6) && (numStrings != 11) && (numStrings != 14)) {
@@ -6400,16 +6481,14 @@ int radio_1_6::getDataRegistrationStateResponse(int slotId,
 
                 fillCellIdentityFromDataRegStateResponseString_1_5(regResponse.cellIdentity,
                         numStrings, resp);
-
-                Return<void> retStatus =
+            }
+            Return<void> retStatus =
                     radioService[slotId]
                         ->mRadioResponseV1_5
                         ->getDataRegistrationStateResponse_1_5(
                             responseInfo, regResponse);
-                radioService[slotId]->checkReturnStatus(retStatus);
-            }
-        } else if (s_vendorFunctions->version <= 14 &&
-                    radioService[slotId]->mRadioResponseV1_2 != NULL) {
+            radioService[slotId]->checkReturnStatus(retStatus);
+        } else if (radioService[slotId]->mRadioResponseV1_2 != NULL) {
             V1_2::DataRegStateResult dataRegResponse = {};
             int numStrings = responseLen / sizeof(char *);
             if ((numStrings != 11) && (numStrings != 13) && (numStrings != 14)) {
@@ -6423,25 +6502,11 @@ int radio_1_6::getDataRegistrationStateResponse(int slotId,
                 dataRegResponse.maxDataCalls =  ATOI_NULL_HANDLED_DEF(resp[5], 1);
                 fillCellIdentityFromDataRegStateResponseString_1_2(dataRegResponse.cellIdentity,
                         numStrings, resp);
-                Return<void> retStatus = radioService[slotId]->mRadioResponseV1_2->
-                        getDataRegistrationStateResponse_1_2(responseInfo, dataRegResponse);
-                radioService[slotId]->checkReturnStatus(retStatus);
             }
-      } else if (s_vendorFunctions->version <= 14) {
-            int numStrings = responseLen / sizeof(char *);
-            if ((numStrings != 11) && (numStrings != 13) && (numStrings != 14)) {
-                RLOGE("getDataRegistrationStateResponse Invalid response: NULL");
-                if (e == RIL_E_SUCCESS) responseInfo.error = RadioError::INVALID_RESPONSE;
-            } else {
-                char **resp = (char **) response;
-                dataRegResponse.regState = (RegState) ATOI_NULL_HANDLED_DEF(resp[0], 4);
-                dataRegResponse.rat =  ATOI_NULL_HANDLED_DEF(resp[3], 0);
-                dataRegResponse.reasonDataDenied =  ATOI_NULL_HANDLED(resp[4]);
-                dataRegResponse.maxDataCalls =  ATOI_NULL_HANDLED_DEF(resp[5], 1);
-                fillCellIdentityFromDataRegStateResponseString(dataRegResponse.cellIdentity,
-                        numStrings, resp);
-            }
-        } else {
+            Return<void> retStatus = radioService[slotId]->mRadioResponseV1_2->
+                    getDataRegistrationStateResponse_1_2(responseInfo, dataRegResponse);
+            radioService[slotId]->checkReturnStatus(retStatus);
+      } else {
             RIL_DataRegistrationStateResponse *dataRegState =
                     (RIL_DataRegistrationStateResponse *)response;
 
@@ -6455,8 +6520,11 @@ int radio_1_6::getDataRegistrationStateResponse(int slotId,
                 dataRegResponse.maxDataCalls = dataRegState->maxDataCalls;
                 fillCellIdentityResponse(dataRegResponse.cellIdentity, dataRegState->cellIdentity);
             }
+            Return<void> retStatus =
+                    radioService[slotId]->mRadioResponse->getDataRegistrationStateResponse(
+                            responseInfo, dataRegResponse);
+            radioService[slotId]->checkReturnStatus(retStatus);
         }
-
         Return<void> retStatus =
                 radioService[slotId]->mRadioResponse->getDataRegistrationStateResponse(
                         responseInfo, dataRegResponse);
