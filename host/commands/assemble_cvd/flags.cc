@@ -248,14 +248,6 @@ DEFINE_bool(vhost_net, false, "Enable vhost acceleration of networking");
 DEFINE_bool(record_screen, false, "Enable screen recording. "
                                   "Requires --start_webrtc");
 
-DEFINE_int32(vsock_guest_cid,
-             cuttlefish::GetDefaultVsockCid(),
-             "Override vsock cid with this option if vsock cid the instance should be"
-             "separated from the instance number: e.g. cuttlefish instance inside a container."
-             "If --vsock_guest_cid=C --num_instances=N are given,"
-             "the vsock cid of the i th instance would be C + i where i is in [1, N]"
-             "If --num_instances is not given, the default value of N is used.");
-
 DEFINE_bool(ethernet, false, "Enable Ethernet network interface");
 
 DECLARE_string(system_image_dir);
@@ -618,7 +610,7 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
     instance.set_wifi_tap_name(iface_config.wireless_tap.name);
     instance.set_ethernet_tap_name(iface_config.ethernet_tap.name);
 
-    instance.set_vsock_guest_cid(FLAGS_vsock_guest_cid + num - GetInstance());
+    instance.set_vsock_guest_cid(3 + num - GetInstance());
 
     instance.set_uuid(FLAGS_uuid);
 
