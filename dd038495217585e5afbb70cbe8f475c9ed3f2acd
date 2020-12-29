@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "612ced02_933d7c0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-29T19:10:29Z",
+      "side": 1,
+      "message": "overwrite CUTTLEFISH_INSTANCE for assemble_cvd as well. Besides.. logically InstanceFromEnvironment doesn\u0027t have to save n of the vsoc-n user in CUTTLEFISH_INSTANCE. This will be done in launch_cvd\u0027s routine. The two lines of code as of now seem to be redundant.",
+      "revId": "dd038495217585e5afbb70cbe8f475c9ed3f2acd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
