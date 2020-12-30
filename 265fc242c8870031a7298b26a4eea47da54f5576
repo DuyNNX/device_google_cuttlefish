@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17cb3247_36d36765",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-30T21:45:19Z",
+      "side": 1,
+      "message": "Pedantic nit: vsock is not TCP.\n\nhttps://man7.org/linux/man-pages/man7/vsock.7.html\n\nFrom the manual page:\n\n  Valid socket types are SOCK_STREAM and SOCK_DGRAM. SOCK_STREAM provides connection-oriented byte streams with guaranteed, in-order delivery. SOCK_DGRAM provides a connectionless datagram packet service with best-effort delivery and best-effort ordering. Availability of these socket types is dependent on the underlying hypervisor.\n\nThese have similar semantics to TCP and UDP (reliable stream and lossy datagram channels), but they may not be implemented with the same protocol. More relevant is that creating a vsock stream server claims a vsock port, but not a TCP port.",
+      "range": {
+        "startLine": 10,
+        "startChar": 61,
+        "endLine": 10,
+        "endChar": 64
+      },
+      "revId": "265fc242c8870031a7298b26a4eea47da54f5576",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8ae4eb4_1284d8a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-30T21:45:19Z",
+      "side": 1,
+      "message": "Thanks for working this out!",
+      "revId": "265fc242c8870031a7298b26a4eea47da54f5576",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d9957fe_ca815aaa",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-30T21:45:19Z",
+      "side": 1,
+      "message": "nit: please sort this list alphabetically",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 19
+      },
+      "revId": "265fc242c8870031a7298b26a4eea47da54f5576",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edf8f239_6107b098",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-30T21:45:19Z",
+      "side": 1,
+      "message": "Thanks for this in-depth documentation!",
+      "range": {
+        "startLine": 256,
+        "startChar": 13,
+        "endLine": 256,
+        "endChar": 96
+      },
+      "revId": "265fc242c8870031a7298b26a4eea47da54f5576",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f60b335_1c06178a",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-30T21:45:19Z",
+      "side": 1,
+      "message": "Using a lambda here sidesteps some of the weirdness of std::bind without being too verbose: abseil.io/tips/108 (go/totw/108)\n\n  auto calc_vsock_port \u003d [vsock_guest_cid](int port) {\n    return GetVsockServerPort(port, vsock_guest_cid);\n  };",
+      "range": {
+        "startLine": 625,
+        "startChar": 4,
+        "endLine": 627,
+        "endChar": 54
+      },
+      "revId": "265fc242c8870031a7298b26a4eea47da54f5576",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e90f710_dcc49504",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-30T21:45:19Z",
+      "side": 1,
+      "message": "When modem_simulator_count is greater than 1, this will write the same port multiple times, i.e. \"9200,9200,9200\".\n\nThat seems like a bug with the original for-loop implementation as well, as it doesn\u0027t use the `index` variable. The code that uses this configuration property tries to create a vsock server for every port, and these should be distinct from each other as well.\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/run_cvd/launch.cc;l\u003d419;drc\u003d6bb6f7cd204b561a2b5dbd3f50368f8c13ebc65e\n\nMaybe we can fix this at the same time by using the original code with\n\n  ss \u003c\u003c calc_vsock_port(9200 + (index * 100)) \u003c\u003c \",\";\n\nso that each modem simulator gets a distinct port.\n\nI\u0027m a bit confused still on how this modem simulator code is supposed to work, but it looks like it was guaranteed to hit this port-conflict issue as originally written as well...",
+      "range": {
+        "startLine": 698,
+        "startChar": 24,
+        "endLine": 699,
+        "endChar": 61
+      },
+      "revId": "265fc242c8870031a7298b26a4eea47da54f5576",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f5017f9_d160fadf",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-30T21:45:19Z",
+      "side": 1,
+      "message": "nit: `cuttlefish::` here and below is redundant, as the code is in the cuttlefish namespace.",
+      "range": {
+        "startLine": 445,
+        "startChar": 8,
+        "endLine": 445,
+        "endChar": 20
+      },
+      "revId": "265fc242c8870031a7298b26a4eea47da54f5576",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
