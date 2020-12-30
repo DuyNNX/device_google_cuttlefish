@@ -441,7 +441,9 @@ void LaunchSocketVsockProxyIfEnabled(ProcessMonitor* process_monitor,
     Command adb_tunnel(SocketVsockProxyBinary());
     adb_tunnel.AddParameter("-adbd_events_fd=", adbd_events_pipe);
     adb_tunnel.AddParameter("--server=tcp");
-    adb_tunnel.AddParameter("--vsock_port=6520");
+    const auto vsock_port =
+        cuttlefish::GetVsockServerPort(6520, instance.vsock_guest_cid());
+    adb_tunnel.AddParameter("--vsock_port=" + std::to_string(vsock_port));
     adb_tunnel.AddParameter(std::string{"--tcp_port="} +
                             std::to_string(instance.host_port()));
     adb_tunnel.AddParameter(std::string{"--vsock_cid="} +
@@ -453,7 +455,9 @@ void LaunchSocketVsockProxyIfEnabled(ProcessMonitor* process_monitor,
     Command adb_tunnel(SocketVsockProxyBinary());
     adb_tunnel.AddParameter("-adbd_events_fd=", adbd_events_pipe);
     adb_tunnel.AddParameter("--server=tcp");
-    adb_tunnel.AddParameter("--vsock_port=5555");
+    const auto vsock_port =
+        cuttlefish::GetVsockServerPort(5555, instance.vsock_guest_cid());
+    adb_tunnel.AddParameter("--vsock_port=" + std::to_string(vsock_port));
     adb_tunnel.AddParameter(std::string{"--tcp_port="} +
                             std::to_string(instance.host_port()));
     adb_tunnel.AddParameter(std::string{"--vsock_cid="} +
