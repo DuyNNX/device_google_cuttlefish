@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da5a89d8_f22e9b4b",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-31T02:53:55Z",
+      "side": 1,
+      "message": "The non-lambda version of this seems simpler:\n\n  if (modem_simulator_count \u003d\u003d 0) {\n    instance.set_modem_simulator_ports(\"\");\n  } else {\n    std::stringstream modem_simulator_ports;\n    for (auto index \u003d 0; index \u003c - 1; index++) {\n      modem_simulator_ports \u003c\u003c calc_vsock_port(9200) \u003c\u003c \",\";\n    }\n    modem_simulator_ports \u003c\u003c calc_vsock_port(9200);\n    instance.set_modem_simulator_ports(modem_simulator_ports.str());\n  }\n\nversus\n\n  instance.set_modem_simulator_ports(\n      [\u0026calc_vsock_port](const int modem_sim_cnt) -\u003e auto {\n        if (modem_sim_cnt \u003d\u003d 0) {\n          return \"\";\n        }\n        std::stringstream ss;\n        for (auto index \u003d 0; index \u003c modem_sim_cnt - 1; index++) {\n          ss \u003c\u003c calc_vsock_port(9200);\n        }\n        ss \u003c\u003c calc_vsock_port(9200);\n        return ss.str();\n      });\n\nThe main advantage of the lambda looks like the early exit through a return, but at the cost of being \"more nested.\" If you really want the early exit with a return, I recommend moving this out to a separate function in the file, e.g.\n\n  static std::string ModemSimulatorPorts(int starting_port, int num_ports) {\n     ...\n  }",
+      "range": {
+        "startLine": 696,
+        "startChar": 8,
+        "endLine": 696,
+        "endChar": 61
+      },
+      "revId": "f72ad03895d49144845e6724b717a351c324a922",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23fdb4e0_1b070410",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-31T02:53:55Z",
+      "side": 1,
+      "message": "nit: `return \"\"` is equivalent, the std::string will be created automatically.",
+      "range": {
+        "startLine": 698,
+        "startChar": 12,
+        "endLine": 698,
+        "endChar": 35
+      },
+      "revId": "f72ad03895d49144845e6724b717a351c324a922",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31004bd3_61154b11",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-31T02:53:55Z",
+      "side": 1,
+      "message": "nit: the std::to_string is redundant here and below as it is possible to write integers to streams.",
+      "range": {
+        "startLine": 702,
+        "startChar": 18,
+        "endLine": 702,
+        "endChar": 32
+      },
+      "revId": "f72ad03895d49144845e6724b717a351c324a922",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "eb519efa_93efad39",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-31T02:53:55Z",
+      "side": 1,
+      "message": "Ah my mistake, thanks.",
+      "parentUuid": "ae57ae8d_1a836dce",
+      "range": {
+        "startLine": 10,
+        "startChar": 61,
+        "endLine": 10,
+        "endChar": 64
+      },
+      "revId": "265fc242c8870031a7298b26a4eea47da54f5576",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e8ae4eb4_1284d8a5",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -219,6 +243,30 @@
       "side": 1,
       "message": "My understanding is that we don\u0027t change from base+1,base+1,base+1, ...  to base+1, base+101, base+201, etc. \n\nHowever, we might need to do it later on. I\u0027ll change the code accordingly.",
       "parentUuid": "6e90f710_dcc49504",
+      "range": {
+        "startLine": 698,
+        "startChar": 24,
+        "endLine": 699,
+        "endChar": 61
+      },
+      "revId": "265fc242c8870031a7298b26a4eea47da54f5576",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f42a99f_673c272c",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2020-12-31T02:53:55Z",
+      "side": 1,
+      "message": "I\u0027ve filed b/176562426 for this issue.",
+      "parentUuid": "f72b63fe_efef54b9",
       "range": {
         "startLine": 698,
         "startChar": 24,
