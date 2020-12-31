@@ -508,6 +508,11 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.memtrack-service.example
 
+# VR HAL
+PRODUCT_PACKAGES += \
+    android.hardware.vr@1.0-impl-cuttlefish \
+    android.hardware.vr@1.0-service
+
 # GKI APEX
 PRODUCT_PACKAGES += com.android.gki.kmi_5_4_android12_0
 

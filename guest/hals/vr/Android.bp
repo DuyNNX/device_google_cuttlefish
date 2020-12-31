@@ -1,0 +1,17 @@
+cc_library_shared {
+    name: "android.hardware.vr@1.0-impl-cuttlefish",
+    defaults: ["hidl_defaults"],
+    proprietary: true,
+    relative_install_path: "hw",
+    srcs: ["Vr.cpp"],
+    shared_libs: [
+        "liblog",
+        "libcutils",
+        "libhardware",
+        "libbase",
+        "libcutils",
+        "libutils",
+        "libhidlbase",
+        "android.hardware.vr@1.0",
+    ],
+}
