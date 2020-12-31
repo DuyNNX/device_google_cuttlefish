@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ae57ae8d_1a836dce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-31T01:39:51Z",
+      "side": 1,
+      "message": "Thank you! I think that part was unclear. My intention was to say this:\n\n num_instances were the same in order to make the TCP ports (e.g. webRTC, adb, VNC) the same. Only vscok_guest_cid was different. I expected two or more containers work fine on the hosting system.\n\nHowever, it did not work so because of the vsock server ports. Thus, we change the vsock server port to depend on vsock_guest_cid. I will clarify the intention. Thank you!",
+      "parentUuid": "17cb3247_36d36765",
+      "range": {
+        "startLine": 10,
+        "startChar": 61,
+        "endLine": 10,
+        "endChar": 64
+      },
+      "revId": "265fc242c8870031a7298b26a4eea47da54f5576",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e8ae4eb4_1284d8a5",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2020-12-30T21:45:19Z",
       "side": 1,
       "message": "nit: please sort this list alphabetically",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 19
+      },
+      "revId": "265fc242c8870031a7298b26a4eea47da54f5576",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "723993ff_2e47537f",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-31T01:39:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d9957fe_ca815aaa",
       "range": {
         "startLine": 18,
         "startChar": 0,
@@ -110,6 +158,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a43fa2a6_3d30c3d8",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-31T01:39:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f60b335_1c06178a",
+      "range": {
+        "startLine": 625,
+        "startChar": 4,
+        "endLine": 627,
+        "endChar": 54
+      },
+      "revId": "265fc242c8870031a7298b26a4eea47da54f5576",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e90f710_dcc49504",
@@ -133,6 +205,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f72b63fe_efef54b9",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-31T01:39:51Z",
+      "side": 1,
+      "message": "My understanding is that we don\u0027t change from base+1,base+1,base+1, ...  to base+1, base+101, base+201, etc. \n\nHowever, we might need to do it later on. I\u0027ll change the code accordingly.",
+      "parentUuid": "6e90f710_dcc49504",
+      "range": {
+        "startLine": 698,
+        "startChar": 24,
+        "endLine": 699,
+        "endChar": 61
+      },
+      "revId": "265fc242c8870031a7298b26a4eea47da54f5576",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f5017f9_d160fadf",
@@ -146,6 +242,30 @@
       "writtenOn": "2020-12-30T21:45:19Z",
       "side": 1,
       "message": "nit: `cuttlefish::` here and below is redundant, as the code is in the cuttlefish namespace.",
+      "range": {
+        "startLine": 445,
+        "startChar": 8,
+        "endLine": 445,
+        "endChar": 20
+      },
+      "revId": "265fc242c8870031a7298b26a4eea47da54f5576",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b1a5180_7c323578",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-31T01:39:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f5017f9_d160fadf",
       "range": {
         "startLine": 445,
         "startChar": 8,
