@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d31d5b5_bc011a14",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-31T21:19:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da5a89d8_f22e9b4b",
+      "range": {
+        "startLine": 696,
+        "startChar": 8,
+        "endLine": 696,
+        "endChar": 61
+      },
+      "revId": "f72ad03895d49144845e6724b717a351c324a922",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23fdb4e0_1b070410",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5906eaad_92d23c08",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-31T21:19:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23fdb4e0_1b070410",
+      "range": {
+        "startLine": 698,
+        "startChar": 12,
+        "endLine": 698,
+        "endChar": 35
+      },
+      "revId": "f72ad03895d49144845e6724b717a351c324a922",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31004bd3_61154b11",
@@ -60,6 +108,30 @@
       "writtenOn": "2020-12-31T02:53:55Z",
       "side": 1,
       "message": "nit: the std::to_string is redundant here and below as it is possible to write integers to streams.",
+      "range": {
+        "startLine": 702,
+        "startChar": 18,
+        "endLine": 702,
+        "endChar": 32
+      },
+      "revId": "f72ad03895d49144845e6724b717a351c324a922",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9507138e_5930477b",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-31T21:19:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31004bd3_61154b11",
       "range": {
         "startLine": 702,
         "startChar": 18,

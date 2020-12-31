@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a2f3152_f4e9345f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2020-12-31T21:19:03Z",
+      "side": 1,
+      "message": "Cody gave +2 for the patch 2 but left a few comments for a minor fix in the code: not about logic but about the style. I had changed it accordingly. ",
+      "revId": "d0da664376525029e7c379632df857b5996944bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
