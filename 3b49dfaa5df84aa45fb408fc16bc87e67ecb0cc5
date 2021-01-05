@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9e387a0_76857468",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-01-05T20:43:18Z",
+      "side": 1,
+      "message": "We will fix forward with https://android-review.googlesource.com/q/topic:%22cf-5.10-update-md5%22+(status:open%20OR%20status:merged)",
+      "revId": "3b49dfaa5df84aa45fb408fc16bc87e67ecb0cc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
