@@ -16,6 +16,24 @@
       "message": "We will fix forward with https://android-review.googlesource.com/q/topic:%22cf-5.10-update-md5%22+(status:open%20OR%20status:merged)",
       "revId": "3b49dfaa5df84aa45fb408fc16bc87e67ecb0cc5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4fb5279_5f8b6466",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1062848
+      },
+      "writtenOn": "2021-01-05T20:49:37Z",
+      "side": 1,
+      "message": "Currently this blocks the presubmits. do you have ETA for the fix?",
+      "parentUuid": "d9e387a0_76857468",
+      "revId": "3b49dfaa5df84aa45fb408fc16bc87e67ecb0cc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
