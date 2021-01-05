@@ -16,6 +16,138 @@
       "message": "Sorry for missing the header include location. I guess I fixed one or two more; the same issue. Besides, I did not intend the queue, ctrl to be used for other modules but Screen Connectors, I have changed the members to private, and added \"friend class\" lines. ",
       "revId": "64d0389da14522c028f5bd247d02658be3020ee9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e549826_3e8ca6b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-01-05T20:18:37Z",
+      "side": 1,
+      "message": "A couple minor naming nits.",
+      "revId": "64d0389da14522c028f5bd247d02658be3020ee9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8b52583_3bf4ddee",
+        "filename": "host/frontend/webrtc/display_handler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-01-05T20:18:37Z",
+      "side": 1,
+      "message": "Can this be called WebRtcFrame/WebRtcProcessedFrame? \u0027Msg\u0027 is kind of generic.",
+      "range": {
+        "startLine": 36,
+        "startChar": 7,
+        "endLine": 36,
+        "endChar": 18
+      },
+      "revId": "64d0389da14522c028f5bd247d02658be3020ee9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a665f5ed_e1564649",
+        "filename": "host/frontend/webrtc/display_handler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-01-05T20:18:37Z",
+      "side": 1,
+      "message": "Is there a need for the std::shared_ptr or would a std::unique_ptr suffice? I don\u0027t believe each individual processed frame is read concurrently from within webrtc streamer so the added reference counting seems unnecessary.",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 17
+      },
+      "revId": "64d0389da14522c028f5bd247d02658be3020ee9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65e77dff_adf160ff",
+        "filename": "host/frontend/webrtc/display_handler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-01-05T20:18:37Z",
+      "side": 1,
+      "message": "If it\u0027s more readable for the streaming servers to alias \u0027ScreenConnectorProxy\u0027 as \u0027ScreenConnector\u0027, maybe we should just fully rename those underlying classes? How does renaming \u0027ScreenConnectorProxy\u0027 to \u0027ScreenConnector\u0027 (as the streamers don\u0027t really know about what is being proxy\u0027d) and renaming the existing \u0027ScreenConnectorImpl\u0027 to \u0027ScreenConnectorSource\u0027 sound?",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 58
+      },
+      "revId": "64d0389da14522c028f5bd247d02658be3020ee9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89b3a88d_048f82ae",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-01-05T20:18:37Z",
+      "side": 1,
+      "message": "Is there a reason for the std::shared_ptr? Would a std::unique_ptr suffice? AFAICT, the streamers don\u0027t access the ScreenConnectorProxy concurrently so added reference counting is unnecessary.",
+      "range": {
+        "startLine": 51,
+        "startChar": 9,
+        "endLine": 51,
+        "endChar": 24
+      },
+      "revId": "64d0389da14522c028f5bd247d02658be3020ee9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "274d92f3_496cb0d8",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-01-05T20:18:37Z",
+      "side": 1,
+      "message": "optional nit: I think you can drop the \u0027android_\u0027 from these variables as they do not add any information.",
+      "range": {
+        "startLine": 151,
+        "startChar": 42,
+        "endLine": 151,
+        "endChar": 50
+      },
+      "revId": "64d0389da14522c028f5bd247d02658be3020ee9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
