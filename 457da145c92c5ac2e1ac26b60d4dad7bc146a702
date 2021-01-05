@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bab85ba_f20631ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-01-05T21:53:04Z",
+      "side": 1,
+      "message": "I am wondering if I could cherry-pick the following two changes to android11-gsi:\n https://android-review.googlesource.com/c/device/google/cuttlefish/+/1534070\n https://android-review.googlesource.com/c/device/google/cuttlefish/+/1536622\n\nThe cherry-picking is intended to address this:\n b/168694893\n\nThe bug is partially that Samsung said they can\u0027t run cuttlefish inside a container without setting up CUTTLEFISH_INSTANCE variable, which means assigning different ports to each cuttlefish instance. \n\nThe two CLs are already merged into AOSP/master. \n\nThank you!",
+      "revId": "457da145c92c5ac2e1ac26b60d4dad7bc146a702",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
