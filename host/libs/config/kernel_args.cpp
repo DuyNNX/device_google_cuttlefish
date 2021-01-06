@@ -224,6 +224,12 @@ std::vector<std::string> KernelCommandLineFromConfig(
   kernel_cmdline.push_back(concat("androidboot.wifi_mac_address=",
                                   mac_to_str(instance.wifi_mac_address())));
 
+  // TODO(b/149866755) Remove this line once cf only loads specific modules out of the vendor_dlkm
+  // partiton This line is needed to avoid probing the 80211 driver which is currently loaded due
+  // to the superset of modules between goldfish and cuttlefish that cf currently loads during
+  // first stage init.
+  kernel_cmdline.push_back("mac80211_hwsim.radios=0");
+
   kernel_cmdline.push_back("androidboot.verifiedbootstate=orange");
 
   AppendVector(&kernel_cmdline, config.extra_kernel_cmdline());
