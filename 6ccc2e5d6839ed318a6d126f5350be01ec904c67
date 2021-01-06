@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5420c7a_d20d080b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-01-06T04:24:05Z",
+      "side": 1,
+      "message": "Oh. Sorry about this. This was my bad. Somehow, when I cherry-picked it from aosp/master, there was a merge conflict. I was not familiar with the GUI. Please revert this, I\u0027ll make the same fix, resolving the merge conflict in the terminal. ",
+      "revId": "6ccc2e5d6839ed318a6d126f5350be01ec904c67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
