@@ -234,6 +234,9 @@ DEFINE_bool(kgdb, false, "Configure the virtual device for debugging the kernel 
 
 DEFINE_bool(start_gnss_proxy, false, "Whether to start the gnss proxy.");
 
+DEFINE_string(gnss_file_path, "",
+              "Local gnss file path for the gnss proxy");
+
 // by default, this modem-simulator is disabled
 DEFINE_bool(enable_modem_simulator, true,
             "Enable the modem simulator to process RILD AT commands");
@@ -652,6 +655,9 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
     }
 
     instance.set_gnss_grpc_proxy_server_port(7200 + num -1);
+    /* Ideally we should be able to set gnss file path separately for each instance, however we don't
+     * have any use case at this moment, can be easily added later */
+    instance.set_gnss_file_path(FLAGS_gnss_file_path);
 
     instance.set_device_title(FLAGS_device_title);
 

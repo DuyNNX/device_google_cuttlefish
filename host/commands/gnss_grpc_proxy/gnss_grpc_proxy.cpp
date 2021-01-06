@@ -15,6 +15,7 @@
  */
 
 #include <iostream>
+#include <fstream>
 #include <memory>
 #include <string>
 
@@ -24,7 +25,9 @@
 
 #include <signal.h>
 
+#include <chrono>
 #include <deque>
+#include <mutex>
 #include <thread>
 #include <vector>
 
@@ -54,6 +57,11 @@ DEFINE_int32(gnss_grpc_port,
              -1,
              "Service port for gnss grpc");
 
+DEFINE_string(gnss_file_path,
+             "",
+             "NMEA file path for gnss grpc");
+
+constexpr char CMD_GET_LOCATION[] = "CMD_GET_LOCATION";
 // Logic and data behind the server's behavior.
 class GnssGrpcProxyServiceImpl final : public GnssGrpcProxy::Service {
   public:
@@ -65,11 +73,19 @@ class GnssGrpcProxyServiceImpl final : public GnssGrpcProxy::Service {
       reply->set_reply("Received nmea record.");
 
       auto buffer = request->nmea();
+      std::lock_guard<std::mutex> lock(cached_nmea_mutex);
+      cached_nmea = request->nmea();
+      return Status::OK;
+    }
+
+    void sendToSerial() {
+      std::lock_guard<std::mutex> lock(cached_nmea_mutex);
       ssize_t bytes_written = 0;
-      ssize_t bytes_to_write = buffer.size();
+      ssize_t bytes_to_write = cached_nmea.size();
+      LOG(DEBUG) << "Send NMEA to serial:" << cached_nmea;
       while (bytes_to_write > 0) {
         bytes_written =
-            gnss_in_->Write(buffer.c_str() + bytes_written, bytes_to_write);
+            gnss_in_->Write(cached_nmea.c_str() + bytes_written, bytes_to_write);
         if (bytes_written < 0) {
           LOG(ERROR) << "Error writing to fd: " << gnss_in_->StrError();
           // Don't try to write from this buffer anymore, error handling will
@@ -79,14 +95,42 @@ class GnssGrpcProxyServiceImpl final : public GnssGrpcProxy::Service {
         }
         bytes_to_write -= bytes_written;
       }
-      return Status::OK;
     }
 
-  void StartServer() {
-    // Create a new thread to handle writes to the gnss and to the any client
-    // connected to the socket.
-    read_thread_ = std::thread([this]() { ReadLoop(); });
-  }
+    void StartServer() {
+      // Create a new thread to handle writes to the gnss and to the any client
+      // connected to the socket.
+      read_thread_ = std::thread([this]() { ReadLoop(); });
+    }
+
+    void StartReadFileThread() {
+      // Create a new thread to handle writes to the gnss and to the any client
+      // connected to the socket.
+      file_read_thread_ = std::thread([this]() { ReadNmeaFromLocalFile(); });
+    }
+
+    void ReadNmeaFromLocalFile() {
+      std::ifstream file(FLAGS_gnss_file_path);
+      if (file.is_open()) {
+          std::string line;
+          std::string lastLine;
+          int count = 0;
+          while (std::getline(file, line)) {
+              // using printf() in all tests for consistency
+              printf("%s", line.c_str());
+              count++;
+              if (count % 2 == 0) {
+                cached_nmea = lastLine + '\n' + line;
+                std::this_thread::sleep_for(std::chrono::milliseconds(1000));
+              }
+              lastLine = line;
+          }
+          file.close();
+      } else {
+        LOG(ERROR) << "Can not open NMEA file: " << FLAGS_gnss_file_path ;
+        return;
+      }
+    }
   private:
     [[noreturn]] void ReadLoop() {
       cuttlefish::SharedFDSet read_set;
@@ -94,24 +138,34 @@ class GnssGrpcProxyServiceImpl final : public GnssGrpcProxy::Service {
       while (true) {
         cuttlefish::Select(&read_set, nullptr, nullptr, nullptr);
         std::vector<char> buffer(4096);
-        auto bytes_read = gnss_out_->Read(buffer.data(), buffer.size());
-        if (bytes_read <= 0) {
-          LOG(ERROR) << "Error reading from gnss output: "
-                     << gnss_out_->StrError();
-          // This is likely unrecoverable, so exit here
-          std::exit(-4);
-        } else {
-          std::string s(buffer.data(), bytes_read);
+        int total_read = 0;
+        std::string gnss_cmd_str;
+        while (true) {
+          auto bytes_read = gnss_out_->Read(buffer.data() + total_read, buffer.size());
+          if (bytes_read <= 0) {
+            break;
+          } else {
+            std::string s(buffer.data() + total_read, bytes_read);
+            gnss_cmd_str += s;
+            total_read += bytes_read;
+            if (gnss_cmd_str.find(CMD_GET_LOCATION) != std::string::npos) {
+              sendToSerial();
+              gnss_cmd_str = "";
+            }
+          }
         }
       }
     }
+
     cuttlefish::SharedFD gnss_in_;
     cuttlefish::SharedFD gnss_out_;
     std::thread read_thread_;
+    std::thread file_read_thread_;
+    std::string cached_nmea;
+    std::mutex cached_nmea_mutex;
 };
 
 void RunServer() {
-
   auto gnss_in = cuttlefish::SharedFD::Dup(FLAGS_gnss_in_fd);
   close(FLAGS_gnss_in_fd);
   if (!gnss_in->IsOpen()) {
@@ -130,21 +184,28 @@ void RunServer() {
   }
   auto server_address("0.0.0.0:" + std::to_string(FLAGS_gnss_grpc_port));
   GnssGrpcProxyServiceImpl service(gnss_in, gnss_out);
-
   service.StartServer();
-  ServerBuilder builder;
-  // Listen on the given address without any authentication mechanism.
-  builder.AddListeningPort(server_address, grpc::InsecureServerCredentials());
-  // Register "service" as the instance through which we'll communicate with
-  // clients. In this case it corresponds to an *synchronous* service.
-  builder.RegisterService(&service);
-  // Finally assemble the server.
-  std::unique_ptr<Server> server(builder.BuildAndStart());
-  std::cout << "Server listening on " << server_address << std::endl;
+  if (!FLAGS_gnss_file_path.empty()) {
+    service.StartReadFileThread();
+    while(true) {
+      std::this_thread::sleep_for(std::chrono::milliseconds(2000));
+    }
+  } else {
+    ServerBuilder builder;
+    // Listen on the given address without any authentication mechanism.
+    builder.AddListeningPort(server_address, grpc::InsecureServerCredentials());
+    // Register "service" as the instance through which we'll communicate with
+    // clients. In this case it corresponds to an *synchronous* service.
+    builder.RegisterService(&service);
+    // Finally assemble the server.
+    std::unique_ptr<Server> server(builder.BuildAndStart());
+    std::cout << "Server listening on " << server_address << std::endl;
 
-  // Wait for the server to shutdown. Note that some other thread must be
-  // responsible for shutting down the server for this call to ever return.
-  server->Wait();
+    // Wait for the server to shutdown. Note that some other thread must be
+    // responsible for shutting down the server for this call to ever return.
+    server->Wait();
+  }
+
 }
 
 
