@@ -51,3 +51,10 @@ PRODUCT_NAME := aosp_cf_x86_phone
 PRODUCT_DEVICE := vsoc_x86
 PRODUCT_MANUFACTURER := Google
 PRODUCT_MODEL := Cuttlefish x86 phone
+
+SOONG_CONFIG_NAMESPACES += cvd
+SOONG_CONFIG_cvd += custom_action_config
+SOONG_CONFIG_cvd_custom_action_config := cuttlefish_example_action_config.json
+
+SOONG_CONFIG_cvd += custom_action_servers
+SOONG_CONFIG_cvd_custom_action_servers += cuttlefish_example_action_server
