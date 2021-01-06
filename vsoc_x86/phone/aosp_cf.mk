@@ -37,6 +37,11 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/aosp_product.mk)
 #
 $(call inherit-product, device/google/cuttlefish/shared/phone/device_vendor.mk)
 
+# Nested virtualization support
+PRODUCT_ARTIFACT_PATH_REQUIREMENT_ALLOWED_LIST += \
+    system/bin/socket_vsock_proxy \
+    system/lib/libcuttlefish%.so \
+
 #
 # Special settings for the target
 #
