@@ -41,6 +41,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68bc27d2_aa29cf2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-01-06T18:05:23Z",
+      "side": 1,
+      "message": "Typo on my part.",
+      "parentUuid": "8fba13d8_9117a81b",
+      "revId": "cd526439b18c1c6aad436ce252a7c44b4849c4bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1e0975e_4ac4d860",
