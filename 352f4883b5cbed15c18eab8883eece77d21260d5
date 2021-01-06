@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007082671",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1541334?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "11ffdb7a_989182ba",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-01-06T22:00:51Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 658,
+        "startChar": 101,
+        "endLine": 658,
+        "endChar": 102
+      },
+      "revId": "352f4883b5cbed15c18eab8883eece77d21260d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007082670",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1541334?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "3389128f_af8437bb",
+          "description": "Change to \"host/commands/assemble_cvd/flags.cc\"",
+          "replacements": [
+            {
+              "path": "host/commands/assemble_cvd/flags.cc",
+              "range": {
+                "startLine": 658,
+                "startChar": 55,
+                "endLine": 658,
+                "endChar": 65
+              },
+              "replacement": "separately"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "28cf1ece_e4deee04",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-01-06T22:00:51Z",
+      "side": 1,
+      "message": "Common typo found: \"seperately\" -- should it be \"separately\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 658,
+        "startChar": 55,
+        "endLine": 658,
+        "endChar": 65
+      },
+      "revId": "352f4883b5cbed15c18eab8883eece77d21260d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
