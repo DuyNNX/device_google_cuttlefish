@@ -16,6 +16,29 @@
       "message": "I am wondering if I could cherry-pick the following two changes to android11-gsi:\n https://android-review.googlesource.com/c/device/google/cuttlefish/+/1534070\n https://android-review.googlesource.com/c/device/google/cuttlefish/+/1536622\n\nThe cherry-picking is intended to address this:\n b/168694893\n\nThe bug is partially that Samsung said they can\u0027t run cuttlefish inside a container without setting up CUTTLEFISH_INSTANCE variable, which means assigning different ports to each cuttlefish instance. \n\nThe two CLs are already merged into AOSP/master. \n\nThank you!",
       "revId": "457da145c92c5ac2e1ac26b60d4dad7bc146a702",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b147dfd3_1848e02b",
+        "filename": "host/commands/launch/launch_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1387063
+      },
+      "writtenOn": "2021-01-06T03:50:30Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with this kind of source code in C.\nAnd seems lead to some build breakage.",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 7
+      },
+      "revId": "457da145c92c5ac2e1ac26b60d4dad7bc146a702",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
