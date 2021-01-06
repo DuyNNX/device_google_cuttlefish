@@ -17,6 +17,8 @@
 #pragma once
 
 #include <cstdint>
+#include <functional>
+#include <mutex>
 #include <sys/time.h>
 
 namespace cuttlefish {
@@ -56,7 +58,15 @@ class ScreenView {
 
   virtual int num_buffers() const = 0;
 
+  void SetRefreshDisplaysCallback(std::function<void()> callback);
+
+ protected:
+  void RefreshDisplays();
+
  private:
   int last_buffer_ = 0;
+  std::mutex refresh_callback_mutex_;
+  std::function<void()> refresh_callback_;
 };
+
 }  // namespace cuttlefish

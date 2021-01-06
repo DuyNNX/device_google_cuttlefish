@@ -400,6 +400,10 @@ static void cvd_hwc_register_procs(hwc_composer_device_1_t* dev,
           // configs will be used in the future
           procs->hotplug(procs, HWC_DISPLAY_EXTERNAL, 1);
       }
+
+      pdev->composer->SetRefreshDisplaysCallback([pdev]() {
+        pdev->vsync_data.procs->invalidate(pdev->vsync_data.procs);
+      });
   }
 }
 

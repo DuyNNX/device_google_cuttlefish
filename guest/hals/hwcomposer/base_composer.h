@@ -37,6 +37,8 @@ class BaseComposer {
   virtual int SetLayers(size_t num_layers, hwc_layer_1_t* layers);
   virtual void Dump(char* buff, int buff_len);
 
+  virtual void SetRefreshDisplaysCallback(std::function<void()> callback);
+
  protected:
   std::uint32_t screen_view_buffer_size_;
   std::unique_ptr<ScreenView> screen_view_;

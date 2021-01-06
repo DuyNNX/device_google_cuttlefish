@@ -141,7 +141,14 @@ void VsocketScreenView::ClientDetectorLoop() {
     {
       std::lock_guard<std::mutex> lock(mutex_);
       // The last byte sent by the server indicates the presence of clients.
-      send_frames_ = read > 0 && buffer[read - 1];
+      bool new_send_frames = read > 0 && buffer[read - 1];
+      bool new_client = new_send_frames && !send_frames_;
+      send_frames_ = new_send_frames;
+
+      if (new_client) {
+        RefreshDisplays();
+      }
+
       cond_var_.notify_all();
     }
     if (read == 0) {

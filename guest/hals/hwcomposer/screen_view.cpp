@@ -92,4 +92,14 @@ int ScreenView::NextBuffer() {
   return last_buffer_;
 }
 
+void ScreenView::SetRefreshDisplaysCallback(std::function<void()> callback) {
+  std::lock_guard<std::mutex> lock(refresh_callback_mutex_);
+  refresh_callback_ = callback;
+}
+
+void ScreenView::RefreshDisplays() {
+  std::lock_guard<std::mutex> lock(refresh_callback_mutex_);
+  refresh_callback_();
+}
+
 }  // namespace cuttlefish

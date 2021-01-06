@@ -117,4 +117,8 @@ int BaseComposer::SetLayers(size_t num_layers, hwc_layer_1_t* layers) {
   return -1;
 }
 
+void BaseComposer::SetRefreshDisplaysCallback(std::function<void()> callback) {
+  screen_view_->SetRefreshDisplaysCallback(callback);
+}
+
 }  // namespace cuttlefish
