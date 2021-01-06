@@ -39,6 +39,30 @@
       },
       "revId": "457da145c92c5ac2e1ac26b60d4dad7bc146a702",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecc05297_78ac1521",
+        "filename": "host/commands/launch/launch_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-01-06T04:35:13Z",
+      "side": 1,
+      "message": "Sorry for this. This was my bad. I did not notice that, when merged, there was a merge conflict. Please feel free to revert it. I\u0027ll do the cherry pick and merge conflict resolution tomorrow. Thank you so much, and sorry about this happening!",
+      "parentUuid": "b147dfd3_1848e02b",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 7
+      },
+      "revId": "457da145c92c5ac2e1ac26b60d4dad7bc146a702",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
