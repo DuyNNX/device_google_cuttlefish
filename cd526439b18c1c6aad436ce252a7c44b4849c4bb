@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d85567ea_85adf976",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-01-06T18:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a2e7a7c_1d085a83",
+      "range": {
+        "startLine": 10,
+        "startChar": 30,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "cd526439b18c1c6aad436ce252a7c44b4849c4bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8fba13d8_9117a81b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -72,6 +96,30 @@
       "writtenOn": "2021-01-06T18:05:01Z",
       "side": 1,
       "message": "Can you add a TODO to remove this line once an alternative to virtio wifi and mac80211 hwsim is in use?",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 47
+      },
+      "revId": "cd526439b18c1c6aad436ce252a7c44b4849c4bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deee028b_dc735f19",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-01-06T18:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1e0975e_4ac4d860",
       "range": {
         "startLine": 184,
         "startChar": 0,
