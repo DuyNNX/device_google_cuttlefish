@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d8b0acd_59cef129",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2021-01-07T20:37:28Z",
+      "side": 1,
+      "message": "The alignment looks one character off here and below",
+      "range": {
+        "startLine": 61,
+        "startChar": 13,
+        "endLine": 61,
+        "endChar": 15
+      },
+      "revId": "a38e83bd49e5fba68ae17adcfe957c73e7c2f332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf70a6b7_eda09945",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2021-01-07T20:37:28Z",
+      "side": 1,
+      "message": "Does this matter for purposes of this function? It looks like this reader API has no format restriction or validation?",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 78
+      },
+      "revId": "a38e83bd49e5fba68ae17adcfe957c73e7c2f332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f43bba7_4dd3b61a",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2021-01-07T20:37:28Z",
+      "side": 1,
+      "message": "It looks to me like you don\u0027t need an integer counter, really just a boolean flag that toggles between true and false",
+      "range": {
+        "startLine": 130,
+        "startChar": 18,
+        "endLine": 130,
+        "endChar": 23
+      },
+      "revId": "a38e83bd49e5fba68ae17adcfe957c73e7c2f332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
