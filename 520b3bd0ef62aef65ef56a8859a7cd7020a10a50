@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c963763_e737b2dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-01-07T16:20:48Z",
+      "side": 1,
+      "message": "I guess this might be more useful if the data was injected through a pipe/fifo/socket instead of a file passed one time to the launcher command? With multi-tenancy might you not want the same simulation data for each instance? Or, could the simulation data be started later if we used a pipe/fifo/socket?",
+      "revId": "520b3bd0ef62aef65ef56a8859a7cd7020a10a50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
