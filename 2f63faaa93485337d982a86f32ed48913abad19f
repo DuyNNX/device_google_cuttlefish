@@ -16,6 +16,24 @@
       "message": "What\u0027s the purpose of adding these utilities to the first stage console and adding the vendor ramdisk  to the recovery image? Can you document them in the commit message?\n\nI read the heading of the attached bug and imagine it has something to do with splitting the recovery image across the boot image and vendor boot image. However, I\u0027d appreciate some more context.",
       "revId": "2f63faaa93485337d982a86f32ed48913abad19f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f427fd15_55254fed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-01-07T01:18:46Z",
+      "side": 1,
+      "message": "Please resolve once done.",
+      "parentUuid": "2cfe5789_7c5a58f7",
+      "revId": "2f63faaa93485337d982a86f32ed48913abad19f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
