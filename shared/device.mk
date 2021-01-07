@@ -159,7 +159,12 @@ PRODUCT_PACKAGES += \
 # Packages for the OpenGL implementation
 #
 
+# ANGLE is an OpenGL implementation built on top of Vulkan.
+PRODUCT_PACKAGES += \
+    ANGLE
+
 # SwiftShader provides a software-only implementation that is not thread-safe
+# TODO(b/147316305): remove non-ANGLE OpenGL implementations.
 PRODUCT_PACKAGES += \
     libEGL_swiftshader \
     libGLESv1_CM_swiftshader \
@@ -180,6 +185,7 @@ PRODUCT_PACKAGES += \
 endif
 
 # GL/Vk implementation for gfxstream
+# TODO(b/147316305): remove non-ANGLE OpenGL implementations.
 PRODUCT_PACKAGES += \
     hwcomposer.ranchu \
     libandroidemu \
