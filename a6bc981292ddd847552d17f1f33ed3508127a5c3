@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007110868",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1541334?revision\u003d6",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "16f790b8_0cb35c4a",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-01-07T18:59:08Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 121,
+        "startChar": 59,
+        "endLine": 121,
+        "endChar": 60
+      },
+      "revId": "a6bc981292ddd847552d17f1f33ed3508127a5c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000007110868",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1541334?revision\u003d6",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "12498222_55877217",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-01-07T18:59:08Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 129,
+        "startChar": 17,
+        "endLine": 129,
+        "endChar": 18
+      },
+      "revId": "a6bc981292ddd847552d17f1f33ed3508127a5c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
