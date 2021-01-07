@@ -16,6 +16,24 @@
       "message": "I guess this might be more useful if the data was injected through a pipe/fifo/socket instead of a file passed one time to the launcher command? With multi-tenancy might you not want the same simulation data for each instance? Or, could the simulation data be started later if we used a pipe/fifo/socket?",
       "revId": "520b3bd0ef62aef65ef56a8859a7cd7020a10a50",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97dafd21_019de724",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1148300
+      },
+      "writtenOn": "2021-01-07T20:05:22Z",
+      "side": 1,
+      "message": "Thanks Alistair!\nsince I already create the grpc mode which can inject data \"dynamically\". my original thought was should make this local mode as simple as possible. if use fifo, the question is who will \"send\" data to the fifo. some external script? it will be same as using grpc.\n\nfor the multi-tenancy, I didn\u0027t see a good way to pass in the multiple paths. I guess there is the easy way, I can do something like --gnss_file_path\u003d\u003cpath1\u003e,\u003cpath2\u003e, and assign the path to correct instance cfg. are you OK with that?",
+      "parentUuid": "3c963763_e737b2dc",
+      "revId": "520b3bd0ef62aef65ef56a8859a7cd7020a10a50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
