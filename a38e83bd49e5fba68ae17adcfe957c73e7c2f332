@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22daaed3_dcff1885",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1148300
+      },
+      "writtenOn": "2021-01-08T19:03:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d8b0acd_59cef129",
+      "range": {
+        "startLine": 61,
+        "startChar": 13,
+        "endLine": 61,
+        "endChar": 15
+      },
+      "revId": "a38e83bd49e5fba68ae17adcfe957c73e7c2f332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf70a6b7_eda09945",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5bf1174_4cd6cc48",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1148300
+      },
+      "writtenOn": "2021-01-08T19:03:32Z",
+      "side": 1,
+      "message": "kind of, since we send two lines in a batch and sleep 1 sec.",
+      "parentUuid": "cf70a6b7_eda09945",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 78
+      },
+      "revId": "a38e83bd49e5fba68ae17adcfe957c73e7c2f332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f43bba7_4dd3b61a",
         "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
         "patchSetId": 7
@@ -60,6 +108,30 @@
       "writtenOn": "2021-01-07T20:37:28Z",
       "side": 1,
       "message": "It looks to me like you don\u0027t need an integer counter, really just a boolean flag that toggles between true and false",
+      "range": {
+        "startLine": 130,
+        "startChar": 18,
+        "endLine": 130,
+        "endChar": 23
+      },
+      "revId": "a38e83bd49e5fba68ae17adcfe957c73e7c2f332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8c001ea_b8eb8c32",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1148300
+      },
+      "writtenOn": "2021-01-08T19:03:32Z",
+      "side": 1,
+      "message": "feel like int would be more flexible? later if we want to always send 3 lines in one \"batch\" we can easily change here.",
+      "parentUuid": "3f43bba7_4dd3b61a",
       "range": {
         "startLine": 130,
         "startChar": 18,
