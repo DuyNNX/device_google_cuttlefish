@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1cb4b81_5b5e8b22",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1148300
+      },
+      "writtenOn": "2021-01-08T19:05:21Z",
+      "side": 1,
+      "message": "Done, thanks Enrico",
+      "parentUuid": "3d8b0acd_59cef129",
+      "range": {
+        "startLine": 61,
+        "startChar": 13,
+        "endLine": 61,
+        "endChar": 15
+      },
+      "revId": "a38e83bd49e5fba68ae17adcfe957c73e7c2f332",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf70a6b7_eda09945",
