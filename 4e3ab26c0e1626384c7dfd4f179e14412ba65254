@@ -22,6 +22,30 @@
       },
       "revId": "4e3ab26c0e1626384c7dfd4f179e14412ba65254",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fca9dab9_48bfa549",
+        "filename": "host/commands/secure_env/tpm_attestation_record.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1043663
+      },
+      "writtenOn": "2021-01-11T18:16:44Z",
+      "side": 1,
+      "message": "Sure, if you\u0027d prefer.  Done.",
+      "parentUuid": "d66ab1c3_afd6d4cc",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 66
+      },
+      "revId": "4e3ab26c0e1626384c7dfd4f179e14412ba65254",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
