@@ -16,6 +16,24 @@
       "message": "This will break compatibility with some apps and we do not support it.",
       "revId": "518a9a16f27a127a5aa7745766e6702f14b687c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e299dc3a_58d5b30e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1139803
+      },
+      "writtenOn": "2021-01-11T02:17:53Z",
+      "side": 1,
+      "message": "What specific apps are affected and how exactly? Any bugs/docs/details? This CL only restricts the x86_64 ISA used (to what all x86_64 CPUs support) to build the system. Unbundled/3rd party apps can still use more advanced instructions that are supported by the target CPUs.",
+      "parentUuid": "c7b2b62e_4d57e700",
+      "revId": "518a9a16f27a127a5aa7745766e6702f14b687c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
