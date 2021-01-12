@@ -40,6 +40,8 @@ struct KernelLogEventsHandler {
   void ReadLoop();
 
   SharedFD kernel_log_fd_;
+  SharedFD eventfd_;
+  bool running_;
   std::thread read_thread_;
 };
 
