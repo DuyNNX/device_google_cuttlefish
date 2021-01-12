@@ -23,6 +23,7 @@ cc_library {
         "archive.cpp",
         "subprocess.cpp",
         "environment.cpp",
+        "flag_parser.cpp",
         "size_utils.cpp",
         "files.cpp",
         "users.cpp",
