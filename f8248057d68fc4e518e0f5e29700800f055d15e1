@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8131b7e_02d0c000",
+        "filename": "host/frontend/webrtc/kernel_log_events_handler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-01-12T23:49:13Z",
+      "side": 1,
+      "message": "AFAICT if eventfd_ has a message, then its value *should* always be 1 and running_ false.\n\nDo you see any benefit in asserting those two assumptions \u0026 logging if not? (In addition to breaking out of the loop). Or, why check `if (!running_)` ?",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 65,
+        "endChar": 7
+      },
+      "revId": "f8248057d68fc4e518e0f5e29700800f055d15e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
