@@ -22,23 +22,18 @@
 #include <iomanip>
 #include <sstream>
 
-#include "host/libs/config/logging.h"
 #include "common/libs/fs/shared_fd.h"
-
-DEFINE_int32(
-    server_fd, -1,
-    "File descriptor to an already created vsock server. If negative a new "
-    "server will be created at the port specified on the config file");
-DEFINE_string(tombstone_dir, "", "directory to write out tombstones in");
+#include "common/libs/utils/flag_parser.h"
+#include "host/libs/config/logging.h"
 
 static uint num_tombstones_in_last_second = 0;
 static std::string last_tombstone_name = "";
 
-static std::string next_tombstone_path() {
+static std::string next_tombstone_path(const std::string& tombstone_dir) {
   auto in_time_t = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
   std::stringstream ss;
-  ss << FLAGS_tombstone_dir << "/tombstone_" <<
-    std::put_time(std::gmtime(&in_time_t), "%Y-%m-%d-%H%M%S");
+  ss << tombstone_dir << "/tombstone_"
+     << std::put_time(std::gmtime(&in_time_t), "%Y-%m-%d-%H%M%S");
   auto retval = ss.str();
 
   // Gives tombstones unique names
@@ -57,20 +52,30 @@ static std::string next_tombstone_path() {
 #define CHUNK_RECV_MAX_LEN (1024)
 int main(int argc, char** argv) {
   cuttlefish::DefaultSubprocessLogging(argv);
-  google::ParseCommandLineFlags(&argc, &argv, true);
 
-  cuttlefish::SharedFD server_fd = cuttlefish::SharedFD::Dup(FLAGS_server_fd);
-  close(FLAGS_server_fd);
+  cuttlefish::SharedFD server_fd;
+  std::string tombstone_dir;
 
-  CHECK(server_fd->IsOpen()) << "Error inheriting tombstone server: "
-                             << server_fd->StrError();
+  auto command = cuttlefish::FlagCommand::Create();
+  CHECK(command) << "Could not create a command line parser";
+  command->Alias("tombstone_receiver");
+  cuttlefish::GflagsCompatStringFlag(*command, "tombstone_dir",
+                                     "directory to write out tombstones in",
+                                     tombstone_dir);
+  cuttlefish::RequiredSharedFDFlag(
+      *command, "server_fd",
+      "File descriptor to an already created vsock server", server_fd);
+
+  CHECK(ParseWithHelp(*command, argc, argv) == command.get())
+      << "Could not process command line flags.";
+
   LOG(DEBUG) << "Host is starting server on port "
              << server_fd->VsockServerPort();
 
   // Server loop
   while (true) {
     auto conn = cuttlefish::SharedFD::Accept(*server_fd);
-    std::ofstream file(next_tombstone_path(),
+    std::ofstream file(next_tombstone_path(tombstone_dir),
                        std::ofstream::out | std::ofstream::binary);
 
     while (file.is_open()) {
