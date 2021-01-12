@@ -22,6 +22,30 @@
       },
       "revId": "f8248057d68fc4e518e0f5e29700800f055d15e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "340be5da_aacec841",
+        "filename": "host/frontend/webrtc/kernel_log_events_handler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-01-12T23:57:52Z",
+      "side": 1,
+      "message": "I don\u0027t think an assert would be of any value. I only use the eventfd to notify the other thread, the value used is irrelevant. Once a notification is received it should be \u0027consumed\u0027 (hence the call the eventfd_read).\nI guess in this case I didn\u0027t need to read from the eventfd or even have a running_ variable, I could just exit the loop on the first notification. Let me know if you\u0027d prefer for me to remove it.",
+      "parentUuid": "b8131b7e_02d0c000",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 65,
+        "endChar": 7
+      },
+      "revId": "f8248057d68fc4e518e0f5e29700800f055d15e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
