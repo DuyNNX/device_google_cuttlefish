@@ -34,6 +34,24 @@
       "parentUuid": "3c963763_e737b2dc",
       "revId": "520b3bd0ef62aef65ef56a8859a7cd7020a10a50",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e99c02d9_c94e8973",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1148300
+      },
+      "writtenOn": "2021-01-12T22:16:08Z",
+      "side": 1,
+      "message": "added the support for the multi-tenancy, now we can do:\nlaunch_cvd --num_instances\u003d2  --start_gnss_proxy --gnss_file_path\u003d\u003cpath1\u003e,\u003cpath2\u003e",
+      "parentUuid": "97dafd21_019de724",
+      "revId": "520b3bd0ef62aef65ef56a8859a7cd7020a10a50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
