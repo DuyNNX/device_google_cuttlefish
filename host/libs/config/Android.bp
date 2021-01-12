@@ -21,6 +21,7 @@ cc_library_static {
         "cuttlefish_config_instance.cpp",
         "data_image.cpp",
         "fetcher_config.cpp",
+        "flag_parser.cpp",
         "host_tools_version.cpp",
         "kernel_args.cpp",
         "known_paths.cpp",
