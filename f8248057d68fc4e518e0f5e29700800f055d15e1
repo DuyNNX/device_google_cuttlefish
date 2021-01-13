@@ -46,6 +46,30 @@
       },
       "revId": "f8248057d68fc4e518e0f5e29700800f055d15e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5b401e6_e1a2500b",
+        "filename": "host/frontend/webrtc/kernel_log_events_handler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-01-13T00:38:12Z",
+      "side": 1,
+      "message": "No, I think keeping it in with the running_ var is fine. Tracking the usage of running_ does give some documentation on why this eventfd exists, so I think it\u0027s best to have it than not (even if it isn\u0027t needed).",
+      "parentUuid": "340be5da_aacec841",
+      "range": {
+        "startLine": 60,
+        "startChar": 6,
+        "endLine": 65,
+        "endChar": 7
+      },
+      "revId": "f8248057d68fc4e518e0f5e29700800f055d15e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
