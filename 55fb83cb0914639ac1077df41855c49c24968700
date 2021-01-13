@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6024e82_1dfc96be",
+        "filename": "guest/hals/ril/reference-libril/ril_service.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 6342,
+      "author": {
+        "id": 1131623
+      },
+      "writtenOn": "2021-01-13T00:42:13Z",
+      "side": 1,
+      "message": "test block",
+      "range": {
+        "startLine": 6329,
+        "startChar": 0,
+        "endLine": 6342,
+        "endChar": 17
+      },
+      "revId": "55fb83cb0914639ac1077df41855c49c24968700",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
