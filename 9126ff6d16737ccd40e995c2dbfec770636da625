@@ -51,6 +51,23 @@
       "parentUuid": "96603dea_1dbae668",
       "revId": "9126ff6d16737ccd40e995c2dbfec770636da625",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b7d56d9_8a5e08bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-01-13T15:53:13Z",
+      "side": 1,
+      "message": "Snapuserd shouldn\u0027t be able to trigger a kernel crash, even if all the CLs haven\u0027t landed yet. Could this be a dm-user bug?",
+      "revId": "9126ff6d16737ccd40e995c2dbfec770636da625",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
