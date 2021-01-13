@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cd7b02f_2679e6cd",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-01-13T20:56:27Z",
+      "side": 1,
+      "message": "This could use cuttlefish::WriteAll(SharedFD, const std::string\u0026);\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/fs/shared_buf.h;l\u003d86;drc\u003d47451cebab8dbceece048d6b263df1f1dfe3fad2\n\nSaves on using the loop, but it would still need the error handling code.",
+      "range": {
+        "startLine": 86,
+        "startChar": 6,
+        "endLine": 97,
+        "endChar": 7
+      },
+      "revId": "3f1adbe66d7700b3d0781c057ce33a5d3992fbff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6741cced_8765807c",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-01-13T20:56:27Z",
+      "side": 1,
+      "message": "Should this also acquire cached_nmea_mutex first? i.e.\n\n  {\n    std::lock_guard\u003cstd::mutex\u003e lock(cached_nmea_mutex);\n    cached_nmea \u003d lastLine + \u0027\\n\u0027 + line;\n  }\n  std::this_thread::sleep_for(std::chrono::milliseconds(1000));",
+      "range": {
+        "startLine": 131,
+        "startChar": 16,
+        "endLine": 131,
+        "endChar": 27
+      },
+      "revId": "3f1adbe66d7700b3d0781c057ce33a5d3992fbff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "948e27f2_f3b29334",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-01-13T20:56:27Z",
+      "side": 1,
+      "message": "This should be inside the loop before the select call. Like the select system call, cuttlefish::Select may be destructive on the read set.",
+      "range": {
+        "startLine": 145,
+        "startChar": 6,
+        "endLine": 145,
+        "endChar": 30
+      },
+      "revId": "3f1adbe66d7700b3d0781c057ce33a5d3992fbff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f01fd71_117bfd95",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-01-13T20:56:27Z",
+      "side": 1,
+      "message": "This will cause a buffer overflow. `buffer` has a fixed size, so this Read call will always attempt to read 4096 bytes, though when total_read is greater than 0 it will attempt to read up to 4096 bytes at some offset from the start of a 4096 byte buffer. As total_read is never reset inside the inner loop, this can continue indefinitely, far past the end of `buffer`.\n\nBecause the file descriptor is not opened as O_NONBLOCK, the Read call will only return 0 on EOF or -1 on an error condition. See https://man7.org/linux/man-pages/man7/pipe.7.html (this is a FIFO, but FIFOs and pipes have the same semantics)\n\n\u003e If a process attempts to read from an empty pipe, then read(2) will block until data is available.  If a process attempts to write to a full pipe (see below), then write(2) blocks until sufficient data has been read from the pipe to allow the write to complete.  Nonblocking I/O is possible by using the fcntl(2) F_SETFL operation to enable the O_NONBLOCK open file status flag.\n\nEven with O_NONBLOCK, it would be possible for the pipe to produce more than 4096 bytes in two Read calls before returning EAGAIN / EWOULDBLOCK and breaking the inner loop.",
+      "range": {
+        "startLine": 152,
+        "startChar": 44,
+        "endLine": 152,
+        "endChar": 70
+      },
+      "revId": "3f1adbe66d7700b3d0781c057ce33a5d3992fbff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "187ef91f_780a7808",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-01-13T20:56:27Z",
+      "side": 1,
+      "message": "This could potentially lose CMD_GET_LOCATION requests from the other side of the pipe. Read requests don\u0027t guarantee any chunking behavior so one Read could return the first half of the command, and another read could return the second half of the command.",
+      "range": {
+        "startLine": 156,
+        "startChar": 12,
+        "endLine": 158,
+        "endChar": 37
+      },
+      "revId": "3f1adbe66d7700b3d0781c057ce33a5d3992fbff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16fc16e8_083b6374",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-01-13T20:56:27Z",
+      "side": 1,
+      "message": "nit: grpc?",
+      "range": {
+        "startLine": 198,
+        "startChar": 45,
+        "endLine": 198,
+        "endChar": 49
+      },
+      "revId": "3f1adbe66d7700b3d0781c057ce33a5d3992fbff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
