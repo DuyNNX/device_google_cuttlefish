@@ -68,6 +68,24 @@
       "message": "Snapuserd shouldn\u0027t be able to trigger a kernel crash, even if all the CLs haven\u0027t landed yet. Could this be a dm-user bug?",
       "revId": "9126ff6d16737ccd40e995c2dbfec770636da625",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaf18058_1b87d7cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1724998
+      },
+      "writtenOn": "2021-01-13T17:03:34Z",
+      "side": 1,
+      "message": "Looks like we got selinux denial ? unfortunately, we are not printing errno; but I think it returned ENOPERM while reading from backing-store; i see this failure\n\n[   11.600098] snapuserd: system_b-user-cow-init: Copy-op failed. Read from backing store at: 59861\n[   11.600355] audit: type\u003d1400 audit(1610544567.439:14): avc:  denied  { read } for  pid\u003d150 comm\u003d\"snapuserd\" path\u003d\"/dev/block/dm-4\" dev\u003d\"tmpfs\" ino\u003d51 scontext\u003du:r:kernel:s0 tcontext\u003du:object_r:tmpfs:s0 tclass\u003dblk_file permissive\u003d0",
+      "parentUuid": "5dbf55af_06db1088",
+      "revId": "9126ff6d16737ccd40e995c2dbfec770636da625",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
