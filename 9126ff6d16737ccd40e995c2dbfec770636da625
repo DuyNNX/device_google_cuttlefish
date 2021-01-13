@@ -122,6 +122,24 @@
       "parentUuid": "34ff2ef8_ecdc2456",
       "revId": "9126ff6d16737ccd40e995c2dbfec770636da625",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf8cc560_fd76d363",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-01-13T23:47:04Z",
+      "side": 1,
+      "message": "It\u0027s crashing here:\n\ndrivers/md/dm-user.c:void channel_free(struct channel *c)\ndrivers/md/dm-user.c:   channel_free(c);\n\nMy guess is that snapuserd has opened dm-user a little but it doesn\u0027t clean up (in .release()) in some circumstances, I\u0027m guessing because snapuserd didn\u0027t get around to doing something it normally would have, due to the denial, which is why you didn\u0027t notice it. That\u0027s why I think this should be investigated while we have repro.",
+      "parentUuid": "796edc2a_b79d1fce",
+      "revId": "9126ff6d16737ccd40e995c2dbfec770636da625",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
