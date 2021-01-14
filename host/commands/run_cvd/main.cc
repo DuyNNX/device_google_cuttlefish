@@ -18,8 +18,9 @@
 #include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
-#include <sys/types.h>
+#include <sys/prctl.h>
 #include <sys/stat.h>
+#include <sys/types.h>
 #include <sys/wait.h>
 #include <fcntl.h>
 #include <unistd.h>
@@ -162,7 +163,7 @@ void SetUpHandlingOfBootEvents(
       Command("boot_events_listener"),
       // An unused subprocess, with the boot events pipe as control socket
       Subprocess(-1, boot_events_pipe),
-      [boot_events_pipe, state_machine](MonitorEntry*) {
+      [boot_events_pipe, state_machine](MonitorEntry*, int) {
         auto sent_code = state_machine->OnBootEvtReceived(boot_events_pipe);
         return !sent_code;
       });
@@ -569,6 +570,10 @@ int RunCvdMain(int argc, char** argv) {
       }
     }
   }
+
+  // Make this process a subreaper to reliably catch subprocess exits.
+  // See https://man7.org/linux/man-pages/man2/prctl.2.html
+  prctl(PR_SET_CHILD_SUBREAPER, 1);
 
   SharedFD powerwash_notification;
   if (FLAGS_powerwash_notification_fd >= 0) {
