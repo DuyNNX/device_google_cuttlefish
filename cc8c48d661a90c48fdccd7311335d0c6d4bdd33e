@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "840c5fd0_e975c571",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2021-01-14T22:51:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f445d7af_4828d3e3",
+      "range": {
+        "startLine": 10,
+        "startChar": 12,
+        "endLine": 10,
+        "endChar": 48
+      },
+      "revId": "cc8c48d661a90c48fdccd7311335d0c6d4bdd33e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "844dbf69_6f667aa9",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41eb8c4f_23d1215e",
+        "filename": "host/libs/msg_queue/msg_queue.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2021-01-14T22:51:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "844dbf69_6f667aa9",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 22
+      },
+      "revId": "cc8c48d661a90c48fdccd7311335d0c6d4bdd33e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39a10349_5f7758a1",
@@ -60,6 +108,30 @@
       "writtenOn": "2020-12-12T00:01:52Z",
       "side": 1,
       "message": "Please use two-space indentation, see https://google.github.io/styleguide/cppguide.html#Spaces_vs._Tabs",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 1
+      },
+      "revId": "cc8c48d661a90c48fdccd7311335d0c6d4bdd33e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "103e97bf_bf53e750",
+        "filename": "host/libs/msg_queue/msg_queue.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2021-01-14T22:51:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39a10349_5f7758a1",
       "range": {
         "startLine": 30,
         "startChar": 0,
@@ -226,6 +298,30 @@
         "startChar": 22,
         "endLine": 23,
         "endChar": 28
+      },
+      "revId": "cc8c48d661a90c48fdccd7311335d0c6d4bdd33e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e60f234_17f963e6",
+        "filename": "host/libs/msg_queue/msg_queue.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2021-01-14T22:51:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abc0e044_bbd62b81",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 21
       },
       "revId": "cc8c48d661a90c48fdccd7311335d0c6d4bdd33e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
