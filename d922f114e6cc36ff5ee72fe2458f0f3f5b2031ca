@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "486be10b_c6dde604",
+        "filename": "host/commands/run_cvd/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-01-14T22:59:37Z",
+      "side": 1,
+      "message": "should this be on a different CL?\nThere is no mention of it in the commit description",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 5
+      },
+      "revId": "d922f114e6cc36ff5ee72fe2458f0f3f5b2031ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d121c3c5_70804edb",
+        "filename": "host/commands/run_cvd/process_monitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-01-14T22:59:37Z",
+      "side": 1,
+      "message": "How is it guaranteed that at the time this is called no other thread in the process is executing and waiting for a subprocess?\nI\u0027m not a big fan of doing this even if currently no other thread executes commands of its because we could add that tomorrow.\nThere is a linux specific flag that you can pass to waitpid (_WNOTHREAD) to make it wait for processes started only by this thread that would be useful in this case, but at the cost of portability.",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 111,
+        "endChar": 34
+      },
+      "revId": "d922f114e6cc36ff5ee72fe2458f0f3f5b2031ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
