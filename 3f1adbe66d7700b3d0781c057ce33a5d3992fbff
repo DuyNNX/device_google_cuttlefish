@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ff373e0c_af71eb5f",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1148300
+      },
+      "writtenOn": "2021-01-14T00:24:57Z",
+      "side": 1,
+      "message": "done,  thanks it looks much cleaner.",
+      "parentUuid": "2cd7b02f_2679e6cd",
+      "range": {
+        "startLine": 86,
+        "startChar": 6,
+        "endLine": 97,
+        "endChar": 7
+      },
+      "revId": "3f1adbe66d7700b3d0781c057ce33a5d3992fbff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6741cced_8765807c",
         "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
         "patchSetId": 10
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f078486f_83acb8d9",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1148300
+      },
+      "writtenOn": "2021-01-14T00:24:57Z",
+      "side": 1,
+      "message": "done, thanks!",
+      "parentUuid": "6741cced_8765807c",
+      "range": {
+        "startLine": 131,
+        "startChar": 16,
+        "endLine": 131,
+        "endChar": 27
+      },
+      "revId": "3f1adbe66d7700b3d0781c057ce33a5d3992fbff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "948e27f2_f3b29334",
         "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
         "patchSetId": 10
@@ -60,6 +108,30 @@
       "writtenOn": "2021-01-13T20:56:27Z",
       "side": 1,
       "message": "This should be inside the loop before the select call. Like the select system call, cuttlefish::Select may be destructive on the read set.",
+      "range": {
+        "startLine": 145,
+        "startChar": 6,
+        "endLine": 145,
+        "endChar": 30
+      },
+      "revId": "3f1adbe66d7700b3d0781c057ce33a5d3992fbff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22a6ab10_d178409d",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1148300
+      },
+      "writtenOn": "2021-01-14T00:24:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "948e27f2_f3b29334",
       "range": {
         "startLine": 145,
         "startChar": 6,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4a8a7b8_4a745e3c",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1148300
+      },
+      "writtenOn": "2021-01-14T00:24:57Z",
+      "side": 1,
+      "message": "thanks, changed as you suggested, not 100% sure, can you double check.",
+      "parentUuid": "2f01fd71_117bfd95",
+      "range": {
+        "startLine": 152,
+        "startChar": 44,
+        "endLine": 152,
+        "endChar": 70
+      },
+      "revId": "3f1adbe66d7700b3d0781c057ce33a5d3992fbff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "187ef91f_780a7808",
         "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
         "patchSetId": 10
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14e9f85d_5913f453",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1148300
+      },
+      "writtenOn": "2021-01-14T00:24:57Z",
+      "side": 1,
+      "message": "every time the buffer data will be add to \"s“ and the gnss_cmd_str is \"accumulating\" the data, so even \"CMD_GET_LOCATION\" is in two \"batch\", we still can get it.",
+      "parentUuid": "187ef91f_780a7808",
+      "range": {
+        "startLine": 156,
+        "startChar": 12,
+        "endLine": 158,
+        "endChar": 37
+      },
+      "revId": "3f1adbe66d7700b3d0781c057ce33a5d3992fbff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "16fc16e8_083b6374",
         "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
         "patchSetId": 10
@@ -129,6 +249,30 @@
       "writtenOn": "2021-01-13T20:56:27Z",
       "side": 1,
       "message": "nit: grpc?",
+      "range": {
+        "startLine": 198,
+        "startChar": 45,
+        "endLine": 198,
+        "endChar": 49
+      },
+      "revId": "3f1adbe66d7700b3d0781c057ce33a5d3992fbff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0942ad1_cef7df02",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1148300
+      },
+      "writtenOn": "2021-01-14T00:24:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16fc16e8_083b6374",
       "range": {
         "startLine": 198,
         "startChar": 45,

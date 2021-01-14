@@ -22,6 +22,30 @@
       },
       "revId": "1ee349aca9b268530d8f75a170a7a741303c20f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "193191b8_9a40157b",
+        "filename": "host/libs/config/cuttlefish_config_instance.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1148300
+      },
+      "writtenOn": "2021-01-14T00:24:57Z",
+      "side": 1,
+      "message": "on a developer local workflow, user should be able to provide the \"gnss file\" dynamically, can be any place in the filesystem,  doesn\u0027t need to be in the working directory. otherwise user always need to copy the file to cf runtime folder? \n\nI don\u0027t have a strong opinion on this, I can change to AbsolutePath, if you feel it make it consistence with other parameters.",
+      "parentUuid": "ad7e5216_142e3afc",
+      "range": {
+        "startLine": 157,
+        "startChar": 35,
+        "endLine": 157,
+        "endChar": 49
+      },
+      "revId": "1ee349aca9b268530d8f75a170a7a741303c20f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
