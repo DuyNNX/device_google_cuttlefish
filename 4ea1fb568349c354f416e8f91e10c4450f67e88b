@@ -16,6 +16,23 @@
       "message": "not sure we need this one.\n\nand as a cherry pick -- this just hits the encoders.\nthis Q file would also need the decoders mapped similarly.",
       "revId": "4ea1fb568349c354f416e8f91e10c4450f67e88b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6f5cc99_e88f593b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1108919
+      },
+      "writtenOn": "2021-01-14T04:34:23Z",
+      "side": 1,
+      "message": "make sure to get the decode side done too.",
+      "revId": "4ea1fb568349c354f416e8f91e10c4450f67e88b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
