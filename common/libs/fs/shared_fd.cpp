@@ -18,6 +18,7 @@
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <sys/mman.h>
+#include <sys/signalfd.h>
 #include <sys/syscall.h>
 #include <cstddef>
 #include <errno.h>
@@ -237,6 +238,11 @@ SharedFD SharedFD::MemfdCreate(const std::string& name, unsigned int flags) {
   int fd = memfd_create_wrapper(name.c_str(), flags);
   int error_num = errno;
   return std::shared_ptr<FileInstance>(new FileInstance(fd, error_num));
+}
+
+SharedFD SharedFD::SignalFd(const sigset_t* mask, int flags) {
+  int fd = signalfd(-1, mask, flags | SFD_CLOEXEC);
+  return std::shared_ptr<FileInstance>(new FileInstance(fd, errno));
 }
 
 bool SharedFD::SocketPair(int domain, int type, int protocol,
