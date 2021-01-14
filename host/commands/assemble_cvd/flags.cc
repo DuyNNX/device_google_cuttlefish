@@ -394,6 +394,11 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
                " does not work with vm_manager=" << FLAGS_vm_manager;
   }
 
+  // CF Arm guest default is 3 GB on rockpi.
+  if (HostArch() == "aarch64") {
+    SetCommandLineOptionWithMode("memory_mb", "3072", SET_FLAGS_DEFAULT);
+  }
+
   tmp_config_obj.set_cpus(FLAGS_cpus);
   tmp_config_obj.set_memory_mb(FLAGS_memory_mb);
 
