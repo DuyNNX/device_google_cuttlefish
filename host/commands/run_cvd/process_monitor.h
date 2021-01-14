@@ -25,7 +25,7 @@
 namespace cuttlefish {
 
 struct MonitorEntry;
-using OnSocketReadyCb = std::function<bool(MonitorEntry*)>;
+using OnSocketReadyCb = std::function<bool(MonitorEntry*, int)>;
 
 struct MonitorEntry {
   std::unique_ptr<Command> cmd;
@@ -49,16 +49,15 @@ class ProcessMonitor {
                                  OnSocketReadyCb on_control_socket_ready_cb);
   // Stops all monitored subprocesses.
   bool StopMonitoredProcesses();
-  static bool RestartOnExitCb(MonitorEntry* entry);
-  static bool DoNotMonitorCb(MonitorEntry* entry);
+  static bool RestartOnExitCb(MonitorEntry* entry, int wstatus);
+  static bool DoNotMonitorCb(MonitorEntry* entry, int wstatus);
 
  private:
   void MonitorRoutine();
 
   std::vector<MonitorEntry> monitored_processes_;
-  // Used for communication with the restarter thread
-  cuttlefish::SharedFD thread_comm_main_, thread_comm_monitor_;
   std::thread monitor_thread_;
+  bool monitor_thread_running_;
   // Protects access to the monitored_processes_
   std::mutex processes_mutex_;
 };
