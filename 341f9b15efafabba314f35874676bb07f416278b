@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "043c62ac_71cd9906",
+        "filename": "host/commands/restart_cvd/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-01-14T22:05:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dad9ce97_72566eab",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 22
+      },
+      "revId": "341f9b15efafabba314f35874676bb07f416278b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4da86d6_bb9cc457",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-01-14T19:04:12Z",
       "side": 1,
       "message": "and here",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "341f9b15efafabba314f35874676bb07f416278b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fd82f0d_dfb5f48b",
+        "filename": "host/commands/restart_cvd/restart_cvd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-01-14T22:05:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4da86d6_bb9cc457",
       "range": {
         "startLine": 2,
         "startChar": 17,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "942efb79_3d0dffd9",
+        "filename": "host/commands/restart_cvd/restart_cvd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-01-14T22:05:59Z",
+      "side": 1,
+      "message": "Sorry about that, fixed.",
+      "parentUuid": "cee35a8c_709df1ff",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 2
+      },
+      "revId": "341f9b15efafabba314f35874676bb07f416278b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b156521c_76eca290",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff3cd7fc_d7560af6",
+        "filename": "host/commands/restart_cvd/restart_cvd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-01-14T22:05:59Z",
+      "side": 1,
+      "message": "Good point, added a comment.",
+      "parentUuid": "b156521c_76eca290",
+      "range": {
+        "startLine": 76,
+        "startChar": 6,
+        "endLine": 76,
+        "endChar": 76
+      },
+      "revId": "341f9b15efafabba314f35874676bb07f416278b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4563f5d7_ecdbb8bd",
@@ -106,6 +202,30 @@
       "writtenOn": "2021-01-14T19:04:12Z",
       "side": 1,
       "message": "This isn\u0027t going to be received by the other side given that you already sent the success response back.\nI think the ideal way to handle this is to pass the file descriptor to the new run_cvd process and have that process send the success response once it\u0027s clear the restart actually succeeded. If you do this, then the 30 seconds timeout should be for run_cvd to acknowledge it\u0027s going to restart and then a longer timeout should be in place to wait for the new run_cvd process to report completion of the operation.",
+      "range": {
+        "startLine": 416,
+        "startChar": 10,
+        "endLine": 417,
+        "endChar": 53
+      },
+      "revId": "341f9b15efafabba314f35874676bb07f416278b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a90f5a5c_8a1e4a3f",
+        "filename": "host/commands/run_cvd/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-01-14T22:05:59Z",
+      "side": 1,
+      "message": "restart_cvd waits for two failure / success responses (line 105, 120). The second is normally sent on the new run_cvd invocation. Part of what you\u0027re describing (passing the file descriptor to the new run_cvd process) is already implemented through the `-powerwash_notification_fd` argument in aosp/1462903, this CL moves that code into the RestartRunCvd function above as it\u0027s the same logic for powerwash and restart. This failure response is written as an alternative to the second success response sent by the second run_cvd invocation.\n\nBoth implementations were still missing the second longer timeout, so added that in this change now. Also renamed `-powerwash_notification_fd` to `-reboot_notification_fd` to make it clearer that it\u0027s shared between powerwash and restart.",
+      "parentUuid": "4563f5d7_ecdbb8bd",
       "range": {
         "startLine": 416,
         "startChar": 10,
