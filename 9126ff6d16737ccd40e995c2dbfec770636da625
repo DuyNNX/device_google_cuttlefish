@@ -140,6 +140,24 @@
       "parentUuid": "796edc2a_b79d1fce",
       "revId": "9126ff6d16737ccd40e995c2dbfec770636da625",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eab36156_dcb9588a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1598726
+      },
+      "writtenOn": "2021-01-14T00:31:47Z",
+      "side": 1,
+      "message": "It\u0027s all but certainly a dm-user bug, as userspace shouldn\u0027t be able to take down the whole kernel (aside from blocking).  These error handling paths haven\u0027t been all that well tested, so wouldn\u0027t be surprised if something\u0027s just gone off the rails due to a new error mechanism.\n\nI don\u0027t remember anything in here that I expect to be broken, so it\u0027s going to be hard to debug this open loop.  Is there some way to see a stack trace?",
+      "parentUuid": "cf8cc560_fd76d363",
+      "revId": "9126ff6d16737ccd40e995c2dbfec770636da625",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
