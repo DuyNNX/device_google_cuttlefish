@@ -17,9 +17,9 @@
 #include <set>
 #include <thread>
 #include <android-base/logging.h>
-#include <gflags/gflags.h>
 
 #include "common/libs/fs/shared_fd.h"
+#include "common/libs/utils/flag_parser.h"
 #include "host/commands/kernel_log_monitor/utils.h"
 
 #ifdef CUTTLEFISH_HOST
@@ -27,19 +27,6 @@
 #endif // CUTTLEFISH_HOST
 
 constexpr std::size_t kMaxPacketSize = 8192;
-
-DEFINE_string(server, "",
-              "The type of server to host, `vsock` or `tcp`. When hosting a server "
-              "of one type, the proxy will take inbound connections of this type and "
-              "make outbound connections of the other type.");
-DEFINE_uint32(tcp_port, 0, "TCP port");
-DEFINE_uint32(vsock_port, 0, "vsock port");
-DEFINE_uint32(vsock_cid, 0, "Vsock cid to initiate connections to");
-DEFINE_int32(adbd_events_fd, -1, "A file descriptor. If set it will wait for "
-                                 "AdbdStarted boot event from the kernel log "
-                                 "monitor before creating a tcp-vsock tunnel."
-                                 "This option is used by --server=tcp only "
-                                 "when socket_vsock_proxy runs as a host service");
 
 namespace {
 // Sends packets, Shutdown(SHUT_WR) on destruction
@@ -145,9 +132,7 @@ void HandleConnection(cuttlefish::SharedFD vsock,
   socket_to_vsock.join();
 }
 
-void WaitForAdbdToBeStarted(int events_fd) {
-  auto evt_shared_fd = cuttlefish::SharedFD::Dup(events_fd);
-  close(events_fd);
+void WaitForAdbdToBeStarted(cuttlefish::SharedFD evt_shared_fd) {
   while (evt_shared_fd->IsOpen()) {
     std::optional<monitor::ReadEventResult> read_result =
         monitor::ReadEvent(evt_shared_fd);
@@ -166,22 +151,21 @@ void WaitForAdbdToBeStarted(int events_fd) {
 }
 
 // intented to run as cuttlefish host service
-[[noreturn]] void TcpServer() {
-  LOG(DEBUG) << "starting TCP server on " << FLAGS_tcp_port
-             << " for vsock port " << FLAGS_vsock_port;
-  auto server = cuttlefish::SharedFD::SocketLocalServer(FLAGS_tcp_port, SOCK_STREAM);
-  CHECK(server->IsOpen()) << "Could not start server on " << FLAGS_tcp_port;
+[[noreturn]] void TcpServer(int tcp_port, int vsock_port, int vsock_cid) {
+  LOG(DEBUG) << "starting TCP server on " << tcp_port
+             << " for vsock port " << vsock_port;
+  auto server = cuttlefish::SharedFD::SocketLocalServer(tcp_port, SOCK_STREAM);
+  CHECK(server->IsOpen()) << "Could not start server on " << tcp_port;
   LOG(DEBUG) << "Accepting client connections";
   int last_failure_reason = 0;
   while (true) {
     auto client_socket = cuttlefish::SharedFD::Accept(*server);
     CHECK(client_socket->IsOpen()) << "error creating client socket";
     cuttlefish::SharedFD vsock_socket = cuttlefish::SharedFD::VsockClient(
-        FLAGS_vsock_cid, FLAGS_vsock_port, SOCK_STREAM);
+        vsock_cid, vsock_port, SOCK_STREAM);
     if (vsock_socket->IsOpen()) {
       last_failure_reason = 0;
-      LOG(DEBUG) << "Connected to vsock:" << FLAGS_vsock_cid << ":"
-                 << FLAGS_vsock_port;
+      LOG(DEBUG) << "Connected to vsock:" << vsock_cid << ":" << vsock_port;
     } else {
       // Don't log if the previous connection failed with the same error
       if (last_failure_reason != vsock_socket->GetErrno()) {
@@ -197,13 +181,13 @@ void WaitForAdbdToBeStarted(int events_fd) {
   }
 }
 
-cuttlefish::SharedFD OpenSocketConnection() {
+cuttlefish::SharedFD OpenSocketConnection(int tcp_port) {
   while (true) {
-    auto sock = cuttlefish::SharedFD::SocketLocalClient(FLAGS_tcp_port, SOCK_STREAM);
+    auto sock = cuttlefish::SharedFD::SocketLocalClient(tcp_port, SOCK_STREAM);
     if (sock->IsOpen()) {
       return sock;
     }
-    LOG(WARNING) << "could not connect on port " << FLAGS_tcp_port
+    LOG(WARNING) << "could not connect on port " << tcp_port
                  << ". sleeping for 1 second";
     sleep(1);
   }
@@ -221,23 +205,23 @@ bool socketErrorIsRecoverable(int error) {
 }
 
 // intended to run inside Android guest
-[[noreturn]] void VsockServer() {
-  LOG(DEBUG) << "Starting vsock server on " << FLAGS_vsock_port;
+[[noreturn]] void VsockServer(int tcp_port, int vsock_port) {
+  LOG(DEBUG) << "Starting vsock server on " << vsock_port;
   cuttlefish::SharedFD vsock;
   do {
-    vsock = cuttlefish::SharedFD::VsockServer(FLAGS_vsock_port, SOCK_STREAM);
+    vsock = cuttlefish::SharedFD::VsockServer(vsock_port, SOCK_STREAM);
     if (!vsock->IsOpen() && !socketErrorIsRecoverable(vsock->GetErrno())) {
       LOG(ERROR) << "Could not open vsock socket: " << vsock->StrError();
       SleepForever();
     }
   } while (!vsock->IsOpen());
-  CHECK(vsock->IsOpen()) << "Could not start server on " << FLAGS_vsock_port;
+  CHECK(vsock->IsOpen()) << "Could not start server on " << vsock_port;
   while (true) {
     LOG(DEBUG) << "waiting for vsock connection";
     auto vsock_client = cuttlefish::SharedFD::Accept(*vsock);
     CHECK(vsock_client->IsOpen()) << "error creating vsock socket";
     LOG(DEBUG) << "vsock socket accepted";
-    auto client = OpenSocketConnection();
+    auto client = OpenSocketConnection(tcp_port);
     CHECK(client->IsOpen()) << "error connecting to guest client";
     auto thread = std::thread(HandleConnection, std::move(vsock_client),
                               std::move(client));
@@ -253,22 +237,55 @@ int main(int argc, char* argv[]) {
 #else
   ::android::base::InitLogging(argv, android::base::LogdLogger());
 #endif
-  google::ParseCommandLineFlags(&argc, &argv, true);
 
-  CHECK(FLAGS_tcp_port != 0) << "Must specify -tcp_port flag";
-  CHECK(FLAGS_vsock_port != 0) << "Must specify -vsock_port flag";
+  std::string server = "";
+  int tcp_port = 0;
+  int vsock_port = 0;
+  int vsock_cid = 0;
+  cuttlefish::SharedFD adbd_events_fd;
 
-  if (FLAGS_adbd_events_fd >= 0) {
+  auto command = cuttlefish::FlagCommand::Create();
+  CHECK(command) << "Could not create a command line parser";
+  command->Alias("tombstone_receiver");
+  cuttlefish::GflagsCompatStringFlag(
+      *command,
+      "server",
+      "The type of server to host, `vsock` or `tcp`. When hosting a server "
+      "of one type, the proxy will take inbound connections of this type and "
+      "make outbound connections of the other type.",
+      server);
+  cuttlefish::GflagsCompatNumericFlag(
+      *command, "tcp_port", "TCP port", tcp_port);
+  cuttlefish::GflagsCompatNumericFlag(
+      *command, "vsock_port", "vsock port", vsock_port);
+  cuttlefish::GflagsCompatNumericFlag(
+      *command, "vsock_cid", "Vsock cid to initiate connections to", vsock_cid);
+  cuttlefish::SharedFDFlag(
+      *command,
+      "adbd_events_fd",
+      "A file descriptor. If set it will wait for AdbdStarted boot event from "
+      "the kernel log monitor before creating a tcp-vsock tunnel. This option "
+      "is used by --server=tcp only when socket_vsock_proxy runs as a host "
+      "service",
+      adbd_events_fd);
+
+  CHECK(ParseWithHelp(*command, argc, argv) == command.get())
+      << "Could not process command line flags.";
+
+  CHECK(tcp_port != 0) << "Must specify -tcp_port flag";
+  CHECK(vsock_port != 0) << "Must specify -vsock_port flag";
+
+  if (adbd_events_fd->IsOpen()) {
     LOG(DEBUG) << "Wating AdbdStarted boot event from the kernel log";
-    WaitForAdbdToBeStarted(FLAGS_adbd_events_fd);
+    WaitForAdbdToBeStarted(adbd_events_fd);
   }
 
-  if (FLAGS_server == "tcp") {
-    CHECK(FLAGS_vsock_cid != 0) << "Must specify -vsock_cid flag";
-    TcpServer();
-  } else if (FLAGS_server == "vsock") {
-    VsockServer();
+  if (server == "tcp") {
+    CHECK(vsock_cid != 0) << "Must specify -vsock_cid flag";
+    TcpServer(tcp_port, vsock_port, vsock_cid);
+  } else if (server == "vsock") {
+    VsockServer(tcp_port, vsock_port);
   } else {
-    LOG(FATAL) << "Unknown server type: " << FLAGS_server;
+    LOG(FATAL) << "Unknown server type: " << server;
   }
 }
