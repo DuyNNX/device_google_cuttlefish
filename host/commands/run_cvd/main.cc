@@ -269,15 +269,8 @@ bool CreateQcowOverlay(const std::string& crosvm_path,
   return true;
 }
 
-bool PowerwashFiles() {
-  auto config = CuttlefishConfig::Get();
-  if (!config) {
-    LOG(ERROR) << "Could not load the config.";
-    return false;
-  }
-  auto instance = config->ForDefaultInstance();
-
-  // TODO(schuffelen): Create these FIFOs in assemble_cvd instead of run_cvd.
+void DeleteFifos(const CuttlefishConfig::InstanceSpecific& instance) {
+    // TODO(schuffelen): Create these FIFOs in assemble_cvd instead of run_cvd.
   std::vector<std::string> pipes = {
     instance.kernel_log_pipe_name(),
     instance.console_in_pipe_name(),
@@ -291,8 +284,19 @@ bool PowerwashFiles() {
   for (const auto& pipe : pipes) {
     unlink(pipe.c_str());
   }
+}
 
-// TODO(schuffelen): Clean up duplication with assemble_cvd
+bool PowerwashFiles() {
+  auto config = CuttlefishConfig::Get();
+  if (!config) {
+    LOG(ERROR) << "Could not load the config.";
+    return false;
+  }
+  auto instance = config->ForDefaultInstance();
+
+  DeleteFifos(instance);
+
+  // TODO(schuffelen): Clean up duplication with assemble_cvd
   auto kregistry_path = instance.access_kregistry_path();
   unlink(kregistry_path.c_str());
   CreateBlankImage(kregistry_path, 2 /* mb */, "none");
@@ -317,6 +321,29 @@ bool PowerwashFiles() {
     return false;
   }
   return true;
+}
+
+void RestartRunCvd(const CuttlefishConfig& config, int notification_fd) {
+  auto config_path = config.AssemblyPath("cuttlefish_config.json");
+  auto followup_stdin = SharedFD::MemfdCreate("pseudo_stdin");
+  WriteAll(followup_stdin, config_path + "\n");
+  followup_stdin->LSeek(0, SEEK_SET);
+  followup_stdin->UNMANAGED_Dup2(0);
+
+  auto argv_vec = gflags::GetArgvs();
+  char** argv = new char*[argv_vec.size() + 2];
+  for (size_t i = 0; i < argv_vec.size(); i++) {
+    argv[i] = argv_vec[i].data();
+  }
+  // Will take precedence over any earlier arguments.
+  std::string powerwash_notification =
+      "-powerwash_notification_fd=" + std::to_string(notification_fd);
+  argv[argv_vec.size()] = powerwash_notification.data();
+  argv[argv_vec.size() + 1] = nullptr;
+
+  execv("/proc/self/exe", argv);
+  // execve should not return, so something went wrong.
+  PLOG(ERROR) << "execv returned: ";
 }
 
 void ServerLoop(SharedFD server, ProcessMonitor* process_monitor) {
@@ -360,29 +387,35 @@ void ServerLoop(SharedFD server, ProcessMonitor* process_monitor) {
           client->Write(&response, sizeof(response));
 
           auto config = CuttlefishConfig::Get();
-          auto config_path = config->AssemblyPath("cuttlefish_config.json");
-          auto followup_stdin = SharedFD::MemfdCreate("pseudo_stdin");
-          WriteAll(followup_stdin, config_path + "\n");
-          followup_stdin->LSeek(0, SEEK_SET);
-          followup_stdin->UNMANAGED_Dup2(0);
-
-          auto argv_vec = gflags::GetArgvs();
-          char** argv = new char*[argv_vec.size() + 2];
-          for (size_t i = 0; i < argv_vec.size(); i++) {
-            argv[i] = argv_vec[i].data();
-          }
-          int notification_fd = client->UNMANAGED_Dup();
-          // Will take precedence over any earlier arguments.
-          std::string powerwash_notification =
-              "-powerwash_notification_fd=" + std::to_string(notification_fd);
-          argv[argv_vec.size()] = powerwash_notification.data();
-          argv[argv_vec.size() + 1] = nullptr;
-
-          execv("/proc/self/exe", argv);
-          // execve should not return, so something went wrong.
-          PLOG(ERROR) << "execv returned: ";
+          CHECK(config) << "Could not load config";
+          RestartRunCvd(*config, client->UNMANAGED_Dup());
+          // RestartRunCvd should not return, so something went wrong.
           response = LauncherResponse::kError;
           client->Write(&response, sizeof(response));
+          LOG(FATAL) << "run_cvd in a bad state";
+          break;
+        }
+        case LauncherAction::kRestart: {
+          if (!process_monitor->StopMonitoredProcesses()) {
+            LOG(ERROR) << "Stopping processes failed.";
+            auto response = LauncherResponse::kError;
+            client->Write(&response, sizeof(response));
+            break;
+          }
+
+          auto config = CuttlefishConfig::Get();
+          CHECK(config) << "Could not load config";
+          auto instance = config->ForDefaultInstance();
+          DeleteFifos(instance);
+
+          auto response = LauncherResponse::kSuccess;
+          client->Write(&response, sizeof(response));
+          CHECK(config) << "Could not load config";
+          RestartRunCvd(*config, client->UNMANAGED_Dup());
+          // RestartRunCvd should not return, so something went wrong.
+          response = LauncherResponse::kError;
+          client->Write(&response, sizeof(response));
+          LOG(FATAL) << "run_cvd in a bad state";
           break;
         }
         default:
