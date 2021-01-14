@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e3d0cea_157f0a59",
+        "filename": "host/commands/metrics/proto/cf_log.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2021-01-14T22:50:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86c3c8b8_50e99d94",
+      "revId": "efcddd0a37553e9199a93cd41250957c1c86003a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29691016_6db02428",
@@ -31,6 +49,24 @@
       "writtenOn": "2020-12-12T00:02:05Z",
       "side": 1,
       "message": "Rather than include this file, is it possible to reference the existing one in the android source tree?\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/protobuf/src/google/protobuf/timestamp.proto;drc\u003d176f7db11d8242b36a3ea6abb1cc436fca5bf75d\n\nlibprotobuf-cpp-full should provide the generated source in a c++ library.\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/protobuf/Android.bp;l\u003d216;drc\u003d21923404fc2e0629946c7e12f68edc17a37782b8",
+      "revId": "efcddd0a37553e9199a93cd41250957c1c86003a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1cfecdb_0a011d36",
+        "filename": "host/commands/metrics/proto/common.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2021-01-14T22:50:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29691016_6db02428",
       "revId": "efcddd0a37553e9199a93cd41250957c1c86003a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
