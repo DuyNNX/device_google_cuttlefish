@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43d5b2d5_240e6280",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-01-14T23:13:50Z",
+      "side": 1,
+      "message": "If you decide to keep this logic (see other comment) it should also check for EWOULDBLOCK:\n\nFrom https://man7.org/linux/man-pages/man2/read.2.html\n\n\u003e EAGAIN or EWOULDBLOCK\n\u003e The file descriptor fd refers to a socket and has been marked nonblocking (O_NONBLOCK), and the read would block. POSIX.1-2001 allows either error to be returned for this case, and does not require these constants to have the same value, so a portable application should check for both possibilities.",
+      "range": {
+        "startLine": 159,
+        "startChar": 41,
+        "endLine": 159,
+        "endChar": 47
+      },
+      "revId": "4197cbe65f080407f478e25c25c70eced8673066",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

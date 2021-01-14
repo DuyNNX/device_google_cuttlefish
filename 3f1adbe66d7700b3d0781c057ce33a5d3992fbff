@@ -191,6 +191,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0377990f_3fad60eb",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-01-14T23:13:50Z",
+      "side": 1,
+      "message": "The buffer overflow is fixed, thanks.\n\nI overcomplicated my initial comments, sorry about that. The O_NONBLOCK and EAGAIN logic is not necessary if it\u0027s fine to wait on this thread (as the 100ms sleep does). The outer while loop and Select call look unnecessary as well now as it doesn\u0027t look like the the inner loop will ever exit.",
+      "parentUuid": "f4a8a7b8_4a745e3c",
+      "range": {
+        "startLine": 152,
+        "startChar": 44,
+        "endLine": 152,
+        "endChar": 70
+      },
+      "revId": "3f1adbe66d7700b3d0781c057ce33a5d3992fbff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "187ef91f_780a7808",
         "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
         "patchSetId": 10
@@ -226,6 +250,30 @@
       "side": 1,
       "message": "every time the buffer data will be add to \"s“ and the gnss_cmd_str is \"accumulating\" the data, so even \"CMD_GET_LOCATION\" is in two \"batch\", we still can get it.",
       "parentUuid": "187ef91f_780a7808",
+      "range": {
+        "startLine": 156,
+        "startChar": 12,
+        "endLine": 158,
+        "endChar": 37
+      },
+      "revId": "3f1adbe66d7700b3d0781c057ce33a5d3992fbff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c6ff383_096df374",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-01-14T23:13:50Z",
+      "side": 1,
+      "message": "Thanks for the clarification! In that case, it seems possible gnss_cmd_str to indefinitely build up text as long as a CMD_GET_LOCATION message is never sent over the channel. Is it possible to truncate the beginning of the stored data if it gets too long?",
+      "parentUuid": "14e9f85d_5913f453",
       "range": {
         "startLine": 156,
         "startChar": 12,
