@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07df26c7_a2ea0980",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1148300
+      },
+      "writtenOn": "2021-01-15T03:01:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff373e0c_af71eb5f",
+      "range": {
+        "startLine": 86,
+        "startChar": 6,
+        "endLine": 97,
+        "endChar": 7
+      },
+      "revId": "3f1adbe66d7700b3d0781c057ce33a5d3992fbff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6741cced_8765807c",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "done, thanks!",
       "parentUuid": "6741cced_8765807c",
+      "range": {
+        "startLine": 131,
+        "startChar": 16,
+        "endLine": 131,
+        "endChar": 27
+      },
+      "revId": "3f1adbe66d7700b3d0781c057ce33a5d3992fbff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa9e41e3_650257e8",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1148300
+      },
+      "writtenOn": "2021-01-15T03:01:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f078486f_83acb8d9",
       "range": {
         "startLine": 131,
         "startChar": 16,
@@ -213,6 +261,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38aecad4_da7d18de",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1148300
+      },
+      "writtenOn": "2021-01-15T03:01:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0377990f_3fad60eb",
+      "range": {
+        "startLine": 152,
+        "startChar": 44,
+        "endLine": 152,
+        "endChar": 70
+      },
+      "revId": "3f1adbe66d7700b3d0781c057ce33a5d3992fbff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "187ef91f_780a7808",
@@ -274,6 +346,30 @@
       "side": 1,
       "message": "Thanks for the clarification! In that case, it seems possible gnss_cmd_str to indefinitely build up text as long as a CMD_GET_LOCATION message is never sent over the channel. Is it possible to truncate the beginning of the stored data if it gets too long?",
       "parentUuid": "14e9f85d_5913f453",
+      "range": {
+        "startLine": 156,
+        "startChar": 12,
+        "endLine": 158,
+        "endChar": 37
+      },
+      "revId": "3f1adbe66d7700b3d0781c057ce33a5d3992fbff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fab87adf_99daedbc",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1148300
+      },
+      "writtenOn": "2021-01-15T03:01:29Z",
+      "side": 1,
+      "message": "truncate first 4096 if the size is great than 2*4096. looks a little bit hacky, but can not figure a better way to do so.",
+      "parentUuid": "8c6ff383_096df374",
       "range": {
         "startLine": 156,
         "startChar": 12,
