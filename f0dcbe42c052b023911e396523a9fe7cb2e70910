@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eb6585b_02d683a8",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-01-15T23:55:43Z",
+      "side": 1,
+      "message": "Not sure I agree with this justification: the memory_mb default of 2GB is already overridden to different values in multiple places.\n\nFor example, \"phone\" in acloud defaults to 4gb here: https://cs.android.com/android/platform/superproject/+/master:tools/acloud/public/data/default.config;l\u003d79;drc\u003db1145889698f1294a36154de080c7919c62f82e7\n\n64-bit CTS tests use 8GB here: cl/351836512",
+      "range": {
+        "startLine": 397,
+        "startChar": 2,
+        "endLine": 400,
+        "endChar": 3
+      },
+      "revId": "f0dcbe42c052b023911e396523a9fe7cb2e70910",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
