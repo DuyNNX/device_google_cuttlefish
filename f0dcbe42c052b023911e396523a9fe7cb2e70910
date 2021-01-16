@@ -22,6 +22,30 @@
       },
       "revId": "f0dcbe42c052b023911e396523a9fe7cb2e70910",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7173e469_e65f72f8",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-01-16T00:20:32Z",
+      "side": 1,
+      "message": "Normally I\u0027d agree, but this is a temporary bump of the default to deal with some tech debt in the bootloader, and in practice our CI system uses 3GB (for the rockpi devices) and the 4/8gb defaults are only used on x86 GCE.",
+      "parentUuid": "9eb6585b_02d683a8",
+      "range": {
+        "startLine": 397,
+        "startChar": 2,
+        "endLine": 400,
+        "endChar": 3
+      },
+      "revId": "f0dcbe42c052b023911e396523a9fe7cb2e70910",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
