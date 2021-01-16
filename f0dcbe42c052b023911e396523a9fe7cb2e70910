@@ -46,6 +46,30 @@
       },
       "revId": "f0dcbe42c052b023911e396523a9fe7cb2e70910",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bce89d17_37444c4e",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-01-16T01:31:25Z",
+      "side": 1,
+      "message": "If you look at the startup logs for rockpi based tests, the arm guests are launched with the following params \"-daemon -x_res\u003d720 -y_res\u003d1280 -dpi\u003d320 -cpus\u003d2 -memory_mb\u003d4096 -memory_mb\u003d3027 -decompress_kernel\u003dtrue -undefok\u003dreport_anonymous_usage_stats -report_anonymous_usage_stats\u003dy\". It looks like there\u0027s a custom launcher for the rockpis that configures it to start with 3027 MB instead of 3 GB. I\u0027ll follow up with eng prod to figure that out but it might be faster to switch to 3027.",
+      "parentUuid": "7173e469_e65f72f8",
+      "range": {
+        "startLine": 397,
+        "startChar": 2,
+        "endLine": 400,
+        "endChar": 3
+      },
+      "revId": "f0dcbe42c052b023911e396523a9fe7cb2e70910",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
