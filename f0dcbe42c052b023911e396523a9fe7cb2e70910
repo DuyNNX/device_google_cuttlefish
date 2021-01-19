@@ -70,6 +70,30 @@
       },
       "revId": "f0dcbe42c052b023911e396523a9fe7cb2e70910",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d95836a2_1161a947",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-01-19T20:45:19Z",
+      "side": 1,
+      "message": "as the purpose of this change is to avoid breaking CI while we clean up some hacks, I\u0027m fine with 3027.",
+      "parentUuid": "bce89d17_37444c4e",
+      "range": {
+        "startLine": 397,
+        "startChar": 2,
+        "endLine": 400,
+        "endChar": 3
+      },
+      "revId": "f0dcbe42c052b023911e396523a9fe7cb2e70910",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
