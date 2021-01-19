@@ -33,6 +33,24 @@
       "message": "Would this change work on Android R as well? I noticed we failed some tests there.",
       "revId": "d3c5e6f03e5e7a3c18fd71effd84db37ceb346c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d353d197_84342ad2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1076971
+      },
+      "writtenOn": "2021-01-19T20:52:44Z",
+      "side": 1,
+      "message": "This is only needed for the Android S version of Identity Credential.",
+      "parentUuid": "9f28dfe5_7e428f0c",
+      "revId": "d3c5e6f03e5e7a3c18fd71effd84db37ceb346c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
