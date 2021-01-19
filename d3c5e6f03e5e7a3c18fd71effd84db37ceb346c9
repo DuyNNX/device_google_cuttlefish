@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c02d5a94_30d6b4ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1076971
+      },
+      "writtenOn": "2021-01-19T20:05:21Z",
+      "side": 1,
+      "message": "+ some folks for owner review - thanks in advance!",
+      "revId": "d3c5e6f03e5e7a3c18fd71effd84db37ceb346c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
