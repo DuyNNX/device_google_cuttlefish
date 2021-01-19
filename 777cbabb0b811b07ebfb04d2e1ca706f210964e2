@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bb89c32_707ade1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-01-19T17:18:52Z",
+      "side": 1,
+      "message": "I think you\u0027ll need to add android.hardware.health.storage@1.0 to the kKnownMissingHidl list if no default implementation will be provided.\nhttps://source.corp.google.com/android/device/google/cuttlefish/tests/hal/hal_implementation_test.cpp;l\u003d65",
+      "revId": "777cbabb0b811b07ebfb04d2e1ca706f210964e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
