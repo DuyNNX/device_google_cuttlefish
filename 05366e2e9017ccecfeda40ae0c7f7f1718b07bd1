@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3246ef6a_14290016",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1084468
+      },
+      "writtenOn": "2021-01-20T19:12:36Z",
+      "side": 1,
+      "message": "\\o/\n\nAre there any known blockers left?",
+      "revId": "05366e2e9017ccecfeda40ae0c7f7f1718b07bd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
