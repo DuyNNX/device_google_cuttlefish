@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ce85594_6d859f80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-01-20T02:50:15Z",
+      "side": 1,
+      "message": "I\u0027ll hold off on submitting until the rockpi\u0027s are running again.",
+      "revId": "88447864a8a8f5f3a06b15bb8836374a8a05193a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
