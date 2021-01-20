@@ -6364,7 +6364,7 @@ int radio_1_6::getDataRegistrationStateResponse(int slotId,
                 Return<void> retStatus =
                     radioService[slotId]
                         ->mRadioResponseV1_6
-                        ->getVoiceRegistrationStateResponse_1_6(
+                        ->getDataRegistrationStateResponse_1_6(
                             responseInfo_1_6, regResponse);
                 radioService[slotId]->checkReturnStatus(retStatus);
             }
