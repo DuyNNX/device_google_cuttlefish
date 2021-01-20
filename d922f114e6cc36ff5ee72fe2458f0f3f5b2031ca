@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80b1a06d_c7eb4428",
+        "filename": "host/commands/run_cvd/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-01-20T05:27:19Z",
+      "side": 1,
+      "message": "Now moved to aosp/1554744.",
+      "parentUuid": "486be10b_c6dde604",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 5
+      },
+      "revId": "d922f114e6cc36ff5ee72fe2458f0f3f5b2031ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d121c3c5_70804edb",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-01-14T22:59:37Z",
       "side": 1,
       "message": "How is it guaranteed that at the time this is called no other thread in the process is executing and waiting for a subprocess?\nI\u0027m not a big fan of doing this even if currently no other thread executes commands of its because we could add that tomorrow.\nThere is a linux specific flag that you can pass to waitpid (_WNOTHREAD) to make it wait for processes started only by this thread that would be useful in this case, but at the cost of portability.",
+      "range": {
+        "startLine": 111,
+        "startChar": 4,
+        "endLine": 111,
+        "endChar": 34
+      },
+      "revId": "d922f114e6cc36ff5ee72fe2458f0f3f5b2031ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeb4efe3_0573aa2d",
+        "filename": "host/commands/run_cvd/process_monitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-01-20T05:27:19Z",
+      "side": 1,
+      "message": "Very good catch, that was a fundamental flaw with this approach.\n\nBased on a chat discussion and your suggestion of using a subprocess, rewrote this to exist inside a subprocess with a SIGCHLD/control-socket select loop. The main downside here is now that the callbacks execute inside the process monitor fork. This can be fixed but would make the implementation more complicated.",
+      "parentUuid": "d121c3c5_70804edb",
       "range": {
         "startLine": 111,
         "startChar": 4,
