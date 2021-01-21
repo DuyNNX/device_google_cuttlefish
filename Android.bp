@@ -73,6 +73,7 @@ cc_defaults {
 cc_defaults {
     name: "cuttlefish_guest_product_only",
     product_specific: true,
+<<<<<<< HEAD   (600dea Make CF SettingsProvider overlay a RRO)
     gnu_extensions: false,
     header_libs: [
         "cuttlefish_common_headers_product",
@@ -89,6 +90,9 @@ cc_defaults {
         },
     },
     cflags: ["-Werror", "-Wall"],
+=======
+    defaults: ["cuttlefish_base"],
+>>>>>>> CHANGE (f78b6f Move suspend_blocker to /vendor)
 }
 
 cc_defaults {

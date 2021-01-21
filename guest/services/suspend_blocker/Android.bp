@@ -15,6 +15,11 @@
 cc_binary {
     name: "suspend_blocker",
     srcs: ["suspend_blocker.cpp"],
+<<<<<<< HEAD   (600dea Make CF SettingsProvider overlay a RRO)
     shared_libs: ["libpower", "liblog"],
     defaults: ["cuttlefish_guest_product_only"],
+=======
+    shared_libs: ["libpower"],
+    defaults: ["cuttlefish_guest_only"],
+>>>>>>> CHANGE (f78b6f Move suspend_blocker to /vendor)
 }
