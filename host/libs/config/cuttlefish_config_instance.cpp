@@ -207,6 +207,10 @@ std::string CuttlefishConfig::InstanceSpecific::uboot_env_image_path() const {
   return AbsolutePath(PerInstancePath("uboot_env.img"));
 }
 
+std::string CuttlefishConfig::InstanceSpecific::audio_server_path() const {
+  return AbsolutePath(PerInstanceInternalPath("audio_server.sock"));
+}
+
 std::string CuttlefishConfig::InstanceSpecific::mobile_bridge_name() const {
   return (*Dictionary())[kMobileBridgeName].asString();
 }

@@ -818,6 +818,8 @@ bool CuttlefishConfig::record_screen() const {
   return (*dictionary_)[kRecordScreen].asBool();
 }
 
+bool CuttlefishConfig::enable_audio() const { return enable_webrtc(); }
+
 // Creates the (initially empty) config object and populates it with values from
 // the config file if the CUTTLEFISH_CONFIG_FILE env variable is present.
 // Returns nullptr if there was an error loading from file
