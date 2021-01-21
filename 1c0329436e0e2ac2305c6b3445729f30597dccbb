@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42bd602e_ce6edb9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-01-21T06:10:09Z",
+      "side": 1,
+      "message": "This is basically restoration of the same change that was reverted due to the \"Adb devices\" testing on GCE. Tested on GCE, and I was able to see something from \"adb shell\" as long as I run adb devices before launch_cvd. \n\nThe only difference is in LaunchSocketVsockProxyIfEnabled in run_cvd/launch.cc.\n\nIn my previous change, if ever the guest adbd is not available on vsock:5555 and socket_vsock_proxy runs inside the guest as well, the socket_vsock_proxy on the host connects vsock:6520 + vsock_guest_cid - 3. However, according to the init script for the guest socket_vsock_proxy, it will be always vsock:cid:6520. \n\nThus, this change has been modified accordingly. Only in that method, in the \"if AdbVsockTunnelEnabled(config)\" block is different. Please note that the block is not anyway executed these days.. so effectively, it\u0027s nearly mere restoration. ",
+      "revId": "1c0329436e0e2ac2305c6b3445729f30597dccbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
