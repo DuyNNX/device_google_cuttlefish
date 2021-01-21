@@ -1,6 +1,9 @@
+<<<<<<< HEAD   (386982 Add a "client has disconnected" message to device)
 type suspend_blocker, domain, coredomain;
 type suspend_blocker_exec, exec_type, file_type;
 
 init_daemon_domain(suspend_blocker);
 
 wakelock_use(suspend_blocker);
+=======
+>>>>>>> CHANGE (b4c173 Move suspend_blocker to /vendor)
