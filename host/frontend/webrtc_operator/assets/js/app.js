@@ -22,6 +22,7 @@ function ConnectToDevice(device_id) {
   keyboardCaptureButton.addEventListener('click', onKeyboardCaptureClick);
 
   const deviceScreen = document.getElementById('deviceScreen');
+  const deviceAudio = document.getElementById('deviceAudio');
   const deviceView = document.getElementById('device_view');
   const webrtcStatusMessage = document.getElementById('webrtc_status_message');
   const adbStatusMessage = document.getElementById('adb_status_message');
@@ -62,6 +63,7 @@ function ConnectToDevice(device_id) {
   let videoStream;
   let display_label;
   let buttons = {};
+    let audioStreams = {};
   let mouseIsDown = false;
   let deviceConnection;
   let touchIdSlotMap = new Map();
@@ -219,6 +221,13 @@ function ConnectToDevice(device_id) {
         display_label = stream_id;
         deviceScreen.srcObject = videoStream;
       }).catch(e => console.error('Unable to get display stream: ', e));
+      for (const audio_desc of devConn.description.audio_streams) {
+        let stream_id = audio_desc.stream_id;
+        devConn.getStream(stream_id).then(stream => {
+          audioStreams = {stream: stream, label: stream_id};
+          deviceAudio.srcObject = stream;
+        }).catch(e => console.error('Unable to get audio stream: ', e));
+      }
       startMouseTracking();  // TODO stopMouseTracking() when disconnected
       updateDeviceHardwareDetails(deviceConnection.description.hardware);
       updateDeviceDisplayDetails(deviceConnection.description.displays[0]);
