@@ -326,6 +326,8 @@ class CuttlefishConfig {
   void set_record_screen(bool record_screen);
   bool record_screen() const;
 
+  bool enable_audio() const;
+
   class InstanceSpecific;
   class MutableInstanceSpecific;
 
@@ -433,6 +435,8 @@ class CuttlefishConfig {
     std::string composite_disk_path() const;
 
     std::string uboot_env_image_path() const;
+
+    std::string audio_server_path() const;
 
     // modem simulator related
     std::string modem_simulator_ports() const;
