@@ -1,0 +1,11 @@
+{
+	"display_configs" :
+	[
+		{
+			"x_res" : 720,
+			"y_res" : 1280
+		}
+	],
+	"dpi" : 160,
+	"memory_mb" : 2048
+}
