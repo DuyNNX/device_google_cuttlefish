@@ -258,6 +258,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fe31766_5ce3f1d9",
+        "filename": "host/libs/msg_queue/msg_queue.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-01-22T23:40:43Z",
+      "side": 1,
+      "message": "This was fixed.",
+      "parentUuid": "124d6a5b_5689212e",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 20
+      },
+      "revId": "cc8c48d661a90c48fdccd7311335d0c6d4bdd33e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abc0e044_bbd62b81",
@@ -346,6 +370,30 @@
         "startChar": 5,
         "endLine": 23,
         "endChar": 21
+      },
+      "revId": "cc8c48d661a90c48fdccd7311335d0c6d4bdd33e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6448dacf_e8d17bea",
+        "filename": "host/libs/msg_queue/msg_queue.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-01-22T23:40:43Z",
+      "side": 1,
+      "message": "This was fixed.",
+      "parentUuid": "a86ca32a_c6e26737",
+      "range": {
+        "startLine": 23,
+        "startChar": 22,
+        "endLine": 23,
+        "endChar": 28
       },
       "revId": "cc8c48d661a90c48fdccd7311335d0c6d4bdd33e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
