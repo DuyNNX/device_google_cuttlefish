@@ -35,6 +35,10 @@ using cuttlefish::StringFromEnv;
 using cuttlefish::vm_manager::CrosvmManager;
 using google::FlagSettingMode::SET_FLAGS_DEFAULT;
 
+DEFINE_string(config, "phone",
+              "Config preset name. Will automatically set certain "
+              "config options. Possible values: phone,tablet");
+
 DEFINE_int32(cpus, 2, "Virtual CPU count.");
 DEFINE_string(data_policy, "use_existing", "How to handle userdata partition."
             " Either 'use_existing', 'create_if_missing', 'resize_up_to', or "
@@ -46,9 +50,9 @@ DEFINE_string(blank_data_image_fmt, "f2fs",
 DEFINE_string(qemu_gdb, "",
               "Debug flag to pass to qemu. e.g. -qemu_gdb=tcp::1234");
 
-DEFINE_int32(x_res, 720, "Width of the screen in pixels");
-DEFINE_int32(y_res, 1280, "Height of the screen in pixels");
-DEFINE_int32(dpi, 160, "Pixels per inch for the screen");
+DEFINE_int32(x_res, 0, "Width of the screen in pixels");
+DEFINE_int32(y_res, 0, "Height of the screen in pixels");
+DEFINE_int32(dpi, 0, "Pixels per inch for the screen");
 DEFINE_int32(refresh_rate_hz, 60, "Screen refresh rate in Hertz");
 DEFINE_string(kernel_path, "",
               "Path to the kernel. Overrides the one from the boot image");
@@ -63,8 +67,7 @@ DEFINE_bool(guest_audit_security, true,
             "Whether to log security audits.");
 DEFINE_bool(guest_force_normal_boot, true,
             "Whether to force the boot sequence to skip recovery.");
-DEFINE_int32(memory_mb, 2048,
-             "Total amount of memory available for guest, MB.");
+DEFINE_int32(memory_mb, 0, "Total amount of memory available for guest, MB.");
 DEFINE_string(serial_number, cuttlefish::ForCurrentInstance("CUTTLEFISHCVD"),
               "Serial number to use for the device");
 DEFINE_bool(use_random_serial, false,
@@ -273,6 +276,10 @@ const std::string kKernelDefaultPath = "kernel";
 const std::string kInitramfsImg = "initramfs.img";
 const std::string kRamdiskConcatExt = ".concat";
 
+bool IsFlagSet(const std::string& flag) {
+  return !gflags::GetCommandLineFlagInfoOrDie(flag.c_str()).is_default;
+}
+
 std::pair<uint16_t, uint16_t> ParsePortRange(const std::string& flag) {
   static const std::regex rgx("[0-9]+:[0-9]+");
   CHECK(std::regex_match(flag, rgx))
@@ -345,6 +352,68 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   CHECK(NumStreamers() <= 1);
 
   CuttlefishConfig tmp_config_obj;
+
+  std::string config_preset = FLAGS_config;  // The name of the preset config.
+  std::string config_file_path;  // The path to the preset config JSON.
+  const std::set<std::string> allowed_config_presets = {
+      "phone",
+      "tablet",
+  };
+
+  // If the user specifies a --config name, then use that config
+  // preset option and save their choice to a file.
+  std::string config_preset_file_path =
+      StringFromEnv("HOME", ".") + "/.cuttlefish_config_preset";
+  if (IsFlagSet("config")) {
+    if (!allowed_config_presets.count(config_preset)) {
+      LOG(FATAL) << "Invalid --config option '" << config_preset
+                 << "'. Valid options: "
+                 << android::base::Join(allowed_config_presets, ",");
+    }
+    // Write the name of the config preset to a file. Only the name is
+    // written, not the contents of the config itself, in order to allow
+    // forwards compatibility if config fields change.
+    std::ofstream ofs(config_preset_file_path);
+    if (ofs.is_open()) {
+      ofs << config_preset;
+    }
+  } else if (FileExists(config_preset_file_path)) {
+    // Load the config preset option from the file if it exists.
+    std::ifstream ifs(config_preset_file_path);
+    if (ifs.is_open()) {
+      ifs >> config_preset;
+      if (!allowed_config_presets.count(config_preset)) {
+        LOG(WARNING) << config_preset_file_path
+                     << " contains invalid config preset: '" << config_preset
+                     << "'. Defaulting to 'phone'.";
+        config_preset = "phone";
+      }
+    }
+  }
+  config_file_path = DefaultHostArtifactsPath("etc/cvd_config/cvd_config_" +
+                                              config_preset + ".json");
+
+  // Fields that can be provided by a config file. Any field here should be
+  // checked with IsFlagSet before being set from FLAGS_<field> in the rest of
+  // this file, to determine if the flag was explicitly provided on the
+  // command line.
+  const std::set<std::string> allowed_fields = {
+      "display_configs",
+      "dpi",
+      "memory_mb",
+  };
+
+  tmp_config_obj.LoadFromFile(config_file_path.c_str());
+  const auto& config_fields = tmp_config_obj.Fields();
+  std::set<std::string> diff;
+  std::set_difference(config_fields.begin(), config_fields.end(),
+                      allowed_fields.begin(), allowed_fields.end(),
+                      std::inserter(diff, diff.begin()));
+  if (!diff.empty()) {
+    LOG(FATAL) << "--config file contains unsupported fields: "
+               << android::base::Join(diff, ",");
+  }
+
   tmp_config_obj.set_assembly_dir(assembly_dir);
   auto vmm = GetVmManager(FLAGS_vm_manager);
   if (!vmm) {
@@ -406,16 +475,22 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   }
 
   tmp_config_obj.set_cpus(FLAGS_cpus);
-  tmp_config_obj.set_memory_mb(FLAGS_memory_mb);
+  if (IsFlagSet("memory_mb")) {
+    tmp_config_obj.set_memory_mb(FLAGS_memory_mb);
+  }
 
   tmp_config_obj.set_setupwizard_mode(FLAGS_setupwizard_mode);
 
-  std::vector<cuttlefish::CuttlefishConfig::DisplayConfig> display_configs = {{
-    .width = FLAGS_x_res,
-    .height = FLAGS_y_res,
-  }};
-  tmp_config_obj.set_display_configs(display_configs);
-  tmp_config_obj.set_dpi(FLAGS_dpi);
+  if (IsFlagSet("x_res") && IsFlagSet("y_res")) {
+    std::vector<cuttlefish::CuttlefishConfig::DisplayConfig> display_configs = {{
+      .width = FLAGS_x_res,
+      .height = FLAGS_y_res,
+    }};
+    tmp_config_obj.set_display_configs(display_configs);
+  }
+  if (IsFlagSet("dpi")) {
+    tmp_config_obj.set_dpi(FLAGS_dpi);
+  }
   tmp_config_obj.set_refresh_rate_hz(FLAGS_refresh_rate_hz);
 
   tmp_config_obj.set_gdb_flag(FLAGS_qemu_gdb);

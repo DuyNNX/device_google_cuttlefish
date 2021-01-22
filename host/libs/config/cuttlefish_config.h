@@ -77,6 +77,10 @@ class CuttlefishConfig {
   // processes by passing the --config_file option.
   bool SaveToFile(const std::string& file) const;
 
+  bool LoadFromFile(const char* file);
+
+  std::set<std::string> Fields() const;
+
   std::string assembly_dir() const;
   void set_assembly_dir(const std::string& assembly_dir);
 
@@ -501,7 +505,6 @@ class CuttlefishConfig {
   std::unique_ptr<Json::Value> dictionary_;
 
   void SetPath(const std::string& key, const std::string& path);
-  bool LoadFromFile(const char* file);
   static CuttlefishConfig* BuildConfigImpl();
 
   CuttlefishConfig(const CuttlefishConfig&) = delete;
