@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "935c0c5c_cbf6e148",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-01-22T23:50:48Z",
+      "side": 1,
+      "message": "That works for options configured with SetCommandLineOptionWithMode(..., ..., SET_FLAGS_DEFAULT).\n\nFor comparison, try `launch_cvd --start_webrtc\u003dtrue --help | grep webrtc_sig_server` and `launch_cvd --start_webrtc\u003dfalse --help | grep webrtc_sig_server`\n\nThis is implemented through setting flags between google::ParseCommandLineNonHelpFlags and google::HandleCommandLineHelpFlags as seen here: https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/assemble_cvd/flags.cc;l\u003d773;drc\u003d5a2880c595653b238654885cab41ae1041f16123",
+      "parentUuid": "fceb8069_722a4490",
+      "revId": "055a1c7350b29ec7cc8362b4714c4a8aa2a9f2cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f6e829b_52a21069",
         "filename": "host/commands/assemble_cvd/flags.cc",
         "patchSetId": 7
