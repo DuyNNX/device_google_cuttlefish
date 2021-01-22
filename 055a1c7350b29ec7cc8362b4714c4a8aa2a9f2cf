@@ -33,6 +33,70 @@
       "message": "Yep, this matches my thoughts. Implementation wise, if omitting --config implies phone, and the defaults have been moved into the json, do we need the IsFlagSet checks any more? Can\u0027t we assume they\u0027ll always be set and rely on the base config object being created by the json parsing code?\n\nAlso, there\u0027s a comment about it intentionally not supporting all fields.. many flags don\u0027t make sense for \"device config\", but manually maintaining the acceptlist could be tedious. Is there another way?",
       "revId": "055a1c7350b29ec7cc8362b4714c4a8aa2a9f2cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c966573_1352e7f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-01-22T22:52:18Z",
+      "side": 1,
+      "message": "If the config options were tied to the command-line flags, the allowlist shouldn\u0027t be necessary.",
+      "parentUuid": "c825f68c_5271682c",
+      "revId": "055a1c7350b29ec7cc8362b4714c4a8aa2a9f2cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f6e829b_52a21069",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-01-22T22:52:18Z",
+      "side": 1,
+      "message": "\"sticky\" flags like this are an example of modal UI, see https://en.wikipedia.org/wiki/Mode_(user_interface)\n\nThe page goes into some detail on mode errors, where a user loses track of what mode / state they are in and gets an unexpected result.\n\nAt a minimum, can the code log somewhere what config / mode the user is in? This would also help with debugging in diagnosing the combination of \"what did the user do\", \"what persistent internal state is set\", and \"what behavior did the application produce\".",
+      "range": {
+        "startLine": 363,
+        "startChar": 2,
+        "endLine": 366,
+        "endChar": 64
+      },
+      "revId": "055a1c7350b29ec7cc8362b4714c4a8aa2a9f2cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "386e51ff_c5195511",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-01-22T22:52:18Z",
+      "side": 1,
+      "message": "This breaks the encapsulation of CuttlefishConfig. If we change the field names or otherwise restructure the CuttlefishConfig representation, we would have to rewrite these config files. The problem becomes worse if users start writing their own config files, as we could break compatibility with existing config files.\n\nWhat do you think of tying the config json fields to the command line flags? A JSON equivalent for command-line flags was already requested by the acloud team at one point, documented in b/138397212.\n\nThis also addresses the allowlist concern, as any flag that can be set on the command line is fair game for a config file as well.",
+      "range": {
+        "startLine": 406,
+        "startChar": 2,
+        "endLine": 406,
+        "endChar": 56
+      },
+      "revId": "055a1c7350b29ec7cc8362b4714c4a8aa2a9f2cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
