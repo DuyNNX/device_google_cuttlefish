@@ -16,6 +16,23 @@
       "message": "Tried to capture the ideas from our discussion earlier for a sticky --config flag. Let me know what you think!",
       "revId": "055a1c7350b29ec7cc8362b4714c4a8aa2a9f2cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c825f68c_5271682c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-01-22T21:48:39Z",
+      "side": 1,
+      "message": "Yep, this matches my thoughts. Implementation wise, if omitting --config implies phone, and the defaults have been moved into the json, do we need the IsFlagSet checks any more? Can\u0027t we assume they\u0027ll always be set and rely on the base config object being created by the json parsing code?\n\nAlso, there\u0027s a comment about it intentionally not supporting all fields.. many flags don\u0027t make sense for \"device config\", but manually maintaining the acceptlist could be tedious. Is there another way?",
+      "revId": "055a1c7350b29ec7cc8362b4714c4a8aa2a9f2cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
