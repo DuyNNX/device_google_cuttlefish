@@ -35,6 +35,9 @@ using cuttlefish::StringFromEnv;
 using cuttlefish::vm_manager::CrosvmManager;
 using google::FlagSettingMode::SET_FLAGS_DEFAULT;
 
+DEFINE_string(config, "", "TODO config file to provide other flag defaults.");
+DEFINE_string(config_file, "", "TODO config file to provide other flag defaults.");
+
 DEFINE_int32(cpus, 2, "Virtual CPU count.");
 DEFINE_string(data_policy, "use_existing", "How to handle userdata partition."
             " Either 'use_existing', 'create_if_missing', 'resize_up_to', or "
@@ -273,6 +276,10 @@ const std::string kKernelDefaultPath = "kernel";
 const std::string kInitramfsImg = "initramfs.img";
 const std::string kRamdiskConcatExt = ".concat";
 
+bool IsFlagSet(const std::string& flag) {
+  return !gflags::GetCommandLineFlagInfoOrDie(flag.c_str()).is_default;
+}
+
 std::pair<uint16_t, uint16_t> ParsePortRange(const std::string& flag) {
   static const std::regex rgx("[0-9]+:[0-9]+");
   CHECK(std::regex_match(flag, rgx))
@@ -345,6 +352,40 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   CHECK(NumStreamers() <= 1);
 
   CuttlefishConfig tmp_config_obj;
+
+  std::string config_file_path = FLAGS_config_file;
+  if (IsFlagSet("config")) {
+    const std::set<std::string> allowed_configs = {
+      "phone", "tablet",
+    };
+    if (!allowed_configs.count(FLAGS_config)) {
+      LOG(FATAL) << "Invalid --config option '" << FLAGS_config
+                 << "'. Valid options: " << android::base::Join(allowed_configs, ",");
+    }
+    config_file_path = DefaultHostArtifactsPath(
+        "etc/cvd_config/cvd_config_" + FLAGS_config + ".json");
+  }
+  if (!config_file_path.empty()) {
+    // Fields that can be provided by a config file. Any field here should
+    // be checked with IsFlagSet before being set from FLAGS_<field> in the rest
+    // of this file, to determine if the flag was explicitly provided on the
+    // command line.
+    const std::set<std::string> allowed_fields = {
+      "display_configs", "dpi", "memory_mb",
+    };
+
+    tmp_config_obj.LoadFromFile(config_file_path.c_str());
+    const auto& config_fields = tmp_config_obj.Fields();
+    std::set<std::string> diff;
+    std::set_difference(config_fields.begin(), config_fields.end(),
+                        allowed_fields.begin(), allowed_fields.end(),
+                        std::inserter(diff, diff.begin()));
+    if (!diff.empty()) {
+      LOG(FATAL) << "--config file contains unsupported fields: "
+                 << android::base::Join(diff, ",");
+    }
+  }
+
   tmp_config_obj.set_assembly_dir(assembly_dir);
   auto vmm = GetVmManager(FLAGS_vm_manager);
   if (!vmm) {
@@ -406,16 +447,23 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   }
 
   tmp_config_obj.set_cpus(FLAGS_cpus);
-  tmp_config_obj.set_memory_mb(FLAGS_memory_mb);
+  if (!tmp_config_obj.IsFieldSet("memory_mb") || IsFlagSet("memory_mb")) {
+    tmp_config_obj.set_memory_mb(FLAGS_memory_mb);
+  }
 
   tmp_config_obj.set_setupwizard_mode(FLAGS_setupwizard_mode);
 
-  std::vector<cuttlefish::CuttlefishConfig::DisplayConfig> display_configs = {{
-    .width = FLAGS_x_res,
-    .height = FLAGS_y_res,
-  }};
-  tmp_config_obj.set_display_configs(display_configs);
-  tmp_config_obj.set_dpi(FLAGS_dpi);
+  if (!tmp_config_obj.IsFieldSet("display_configs") ||
+      (IsFlagSet("x_res") && IsFlagSet("y_res"))) {
+    std::vector<cuttlefish::CuttlefishConfig::DisplayConfig> display_configs = {{
+      .width = FLAGS_x_res,
+      .height = FLAGS_y_res,
+    }};
+    tmp_config_obj.set_display_configs(display_configs);
+  }
+  if (!tmp_config_obj.IsFieldSet("dpi") || IsFlagSet("dpi")) {
+    tmp_config_obj.set_dpi(FLAGS_dpi);
+  }
   tmp_config_obj.set_refresh_rate_hz(FLAGS_refresh_rate_hz);
 
   tmp_config_obj.set_gdb_flag(FLAGS_qemu_gdb);
