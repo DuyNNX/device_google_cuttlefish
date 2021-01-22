@@ -22,6 +22,30 @@
       },
       "revId": "731692009c8da0f57e51fda885d5ffa872b5ea65",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "666301a1_e532db5e",
+        "filename": "Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-01-22T06:05:17Z",
+      "side": 1,
+      "message": "Agree. I\u0027ll check on master and backport the removal in a follow-up. Filed b/178157201 to track. This is showing up in this backport because I merged Justin\u0027s \"move from product to system_ext\" change into this one (because there\u0027s no system_ext on Q).",
+      "parentUuid": "5a26d93f_ef216b56",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 79,
+        "endChar": 17
+      },
+      "revId": "731692009c8da0f57e51fda885d5ffa872b5ea65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
