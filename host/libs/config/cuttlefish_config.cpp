@@ -880,6 +880,17 @@ bool CuttlefishConfig::SaveToFile(const std::string& file) const {
   return !ofs.fail();
 }
 
+std::set<std::string> CuttlefishConfig::Fields() const {
+  std::set<std::string> fields;
+  for (auto const& field : dictionary_->getMemberNames()) {
+    fields.insert(field);
+  }
+  return fields;
+}
+bool CuttlefishConfig::IsFieldSet(const std::string& field) const {
+  return dictionary_->isMember(field);
+}
+
 std::string CuttlefishConfig::AssemblyPath(
     const std::string& file_name) const {
   return AbsolutePath(assembly_dir() + "/" + file_name);
