@@ -13,6 +13,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+package {
+    default_applicable_licenses: ["device_google_cuttlefish_host_libs_allocd_license"],
+}
+
+license {
+    name: "device_google_cuttlefish_host_libs_allocd_license",
+    visibility: [":__subpackages__"],
+    license_kinds: ["SPDX-license-identifier-Apache-2.0"],
+}
+
 cc_library {
     name: "libcuttlefish_allocd_utils",
     srcs: [

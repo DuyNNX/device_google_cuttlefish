@@ -1,3 +1,13 @@
+package {
+    default_applicable_licenses: ["device_google_cuttlefish_host_example_custom_actions_license"],
+}
+
+license {
+    name: "device_google_cuttlefish_host_example_custom_actions_license",
+    visibility: [":__subpackages__"],
+    license_kinds: ["legacy_notice"],
+}
+
 cc_binary_host {
     name: "cuttlefish_example_action_server",
     srcs: ["main.cpp"],

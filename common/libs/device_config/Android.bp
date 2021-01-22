@@ -13,6 +13,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+package {
+    default_applicable_licenses: ["device_google_cuttlefish_common_libs_device_config_license"],
+}
+
+license {
+    name: "device_google_cuttlefish_common_libs_device_config_license",
+    visibility: [":__subpackages__"],
+    license_kinds: ["legacy_notice"],
+}
+
 cc_library {
     name: "libcuttlefish_device_config_proto",
     proto: {

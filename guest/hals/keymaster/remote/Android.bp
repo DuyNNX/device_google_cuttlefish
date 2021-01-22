@@ -13,6 +13,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+package {
+    default_applicable_licenses: ["device_google_cuttlefish_guest_hals_keymaster_remote_license"],
+}
+
+license {
+    name: "device_google_cuttlefish_guest_hals_keymaster_remote_license",
+    visibility: [":__subpackages__"],
+    license_kinds: ["SPDX-license-identifier-Apache-2.0"],
+}
+
 cc_binary {
     name: "android.hardware.keymaster@4.1-service.remote",
     defaults: ["hidl_defaults", "cuttlefish_guest_only"],
