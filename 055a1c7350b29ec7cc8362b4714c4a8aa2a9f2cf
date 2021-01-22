@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "159d3ec5_ddba2e3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-01-22T19:24:09Z",
+      "side": 1,
+      "message": "Tried to capture the ideas from our discussion earlier for a sticky --config flag. Let me know what you think!",
+      "revId": "055a1c7350b29ec7cc8362b4714c4a8aa2a9f2cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
