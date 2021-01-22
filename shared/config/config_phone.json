@@ -1,0 +1,10 @@
+{
+	"display_configs" :
+	[
+		{
+			"x_res" : 1280,
+			"y_res" : 1280
+		}
+	],
+	"dpi" : 200
+}

@@ -1,0 +1,5 @@
+prebuilt_etc_host {
+    name: "cvd_config_phone.json",
+    src: "config_phone.json",
+    sub_dir: "cvd_config",
+}
