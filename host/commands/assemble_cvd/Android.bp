@@ -70,4 +70,5 @@ cc_binary {
         "lz4",
     ],
     defaults: ["cuttlefish_host", "cuttlefish_libicuuc"],
+    min_sdk_version: "S",
 }
