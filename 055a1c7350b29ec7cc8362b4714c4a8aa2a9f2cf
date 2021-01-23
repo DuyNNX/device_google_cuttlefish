@@ -88,6 +88,42 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "500a55d0_4a1d5214",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-01-23T00:40:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c966573_1352e7f7",
+      "revId": "055a1c7350b29ec7cc8362b4714c4a8aa2a9f2cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05c6212a_82c31af7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-01-23T00:40:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "935c0c5c_cbf6e148",
+      "revId": "055a1c7350b29ec7cc8362b4714c4a8aa2a9f2cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f6e829b_52a21069",
@@ -111,6 +147,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93736204_e60e2bf1",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-01-23T00:40:28Z",
+      "side": 1,
+      "message": "Good point... I added a LOG(INFO), as well as changing the defaults in --help as you suggested. We could maybe look at exposing this field in the UI as well if it is still too confusing? Something in the \u0027Device Details\u0027 panel.",
+      "parentUuid": "4f6e829b_52a21069",
+      "range": {
+        "startLine": 363,
+        "startChar": 2,
+        "endLine": 366,
+        "endChar": 64
+      },
+      "revId": "055a1c7350b29ec7cc8362b4714c4a8aa2a9f2cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "386e51ff_c5195511",
@@ -124,6 +184,30 @@
       "writtenOn": "2021-01-22T22:52:18Z",
       "side": 1,
       "message": "This breaks the encapsulation of CuttlefishConfig. If we change the field names or otherwise restructure the CuttlefishConfig representation, we would have to rewrite these config files. The problem becomes worse if users start writing their own config files, as we could break compatibility with existing config files.\n\nWhat do you think of tying the config json fields to the command line flags? A JSON equivalent for command-line flags was already requested by the acloud team at one point, documented in b/138397212.\n\nThis also addresses the allowlist concern, as any flag that can be set on the command line is fair game for a config file as well.",
+      "range": {
+        "startLine": 406,
+        "startChar": 2,
+        "endLine": 406,
+        "endChar": 56
+      },
+      "revId": "055a1c7350b29ec7cc8362b4714c4a8aa2a9f2cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf136d15_ccbf25a2",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-01-23T00:40:28Z",
+      "side": 1,
+      "message": "Done. Alistair suggested the same!",
+      "parentUuid": "386e51ff_c5195511",
       "range": {
         "startLine": 406,
         "startChar": 2,
