@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c496d0db_b8393bfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-01-23T08:50:50Z",
+      "side": 1,
+      "message": "Hi all, the change has been rebased. And, the issues in Jason\u0027s latest comments on patchset 8 have been reflected in patch set 10. Could you give code review +2?",
+      "revId": "251c667414ce52e7fa529be98d0b7cdcc938449d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

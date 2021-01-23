@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ba58fa6_58d7aaeb",
+        "filename": "host/frontend/webrtc/display_handler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-01-23T08:50:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8b52583_3bf4ddee",
+      "range": {
+        "startLine": 36,
+        "startChar": 7,
+        "endLine": 36,
+        "endChar": 18
+      },
+      "revId": "64d0389da14522c028f5bd247d02658be3020ee9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a665f5ed_e1564649",
@@ -81,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48003666_b1666b2d",
+        "filename": "host/frontend/webrtc/display_handler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-01-23T08:50:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a665f5ed_e1564649",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 17
+      },
+      "revId": "64d0389da14522c028f5bd247d02658be3020ee9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65e77dff_adf160ff",
@@ -94,6 +142,30 @@
       "writtenOn": "2021-01-05T20:18:37Z",
       "side": 1,
       "message": "If it\u0027s more readable for the streaming servers to alias \u0027ScreenConnectorProxy\u0027 as \u0027ScreenConnector\u0027, maybe we should just fully rename those underlying classes? How does renaming \u0027ScreenConnectorProxy\u0027 to \u0027ScreenConnector\u0027 (as the streamers don\u0027t really know about what is being proxy\u0027d) and renaming the existing \u0027ScreenConnectorImpl\u0027 to \u0027ScreenConnectorSource\u0027 sound?",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 58
+      },
+      "revId": "64d0389da14522c028f5bd247d02658be3020ee9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f0c4c18_be09367b",
+        "filename": "host/frontend/webrtc/display_handler.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-01-23T08:50:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65e77dff_adf160ff",
       "range": {
         "startLine": 43,
         "startChar": 8,
@@ -129,6 +201,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "49033688_ccd7d7f3",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-01-23T08:50:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89b3a88d_048f82ae",
+      "range": {
+        "startLine": 51,
+        "startChar": 9,
+        "endLine": 51,
+        "endChar": 24
+      },
+      "revId": "64d0389da14522c028f5bd247d02658be3020ee9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "274d92f3_496cb0d8",
         "filename": "host/libs/screen_connector/screen_connector.h",
         "patchSetId": 8
@@ -140,6 +236,30 @@
       "writtenOn": "2021-01-05T20:18:37Z",
       "side": 1,
       "message": "optional nit: I think you can drop the \u0027android_\u0027 from these variables as they do not add any information.",
+      "range": {
+        "startLine": 151,
+        "startChar": 42,
+        "endLine": 151,
+        "endChar": 50
+      },
+      "revId": "64d0389da14522c028f5bd247d02658be3020ee9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3ec4cf8_01979406",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-01-23T08:50:50Z",
+      "side": 1,
+      "message": "Hi Jason, sorry for the late reply. I\u0027ll have to rebase this CL. At that time, I will make the changes you mentioned. Especially, most of the name stuff sound right. \n\nThe reason that there\u0027s android_ is I am planning to add another for confirmation UI host service. Just as an example, sc_android_ was intended to be ScreenConnector Implementation/Source from Android framework. I\u0027d have sc_conf_ui for confirmation UI.",
+      "parentUuid": "274d92f3_496cb0d8",
       "range": {
         "startLine": 151,
         "startChar": 42,
