@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c864b74_3dfe14b0",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-01-23T01:08:29Z",
+      "side": 1,
+      "message": "Since this flag isn\u0027t used in this file, the DEFINE_string can replace the DECLARE_string in disk_flags.cc .",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 70
+      },
+      "revId": "de83df1c9079655bbe33e7940890f8e817b1992b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ece9b8b_19389e36",
+        "filename": "host/commands/assemble_cvd/image_aggregator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-01-23T01:08:29Z",
+      "side": 1,
+      "message": "Rather than setting a type guid based on the partition name, what do you think of adding an enum type member to ImagePartition for partition types?",
+      "range": {
+        "startLine": 262,
+        "startChar": 6,
+        "endLine": 262,
+        "endChar": 44
+      },
+      "revId": "de83df1c9079655bbe33e7940890f8e817b1992b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
