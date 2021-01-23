@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "124bcae7_dbede25a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463276
+      },
+      "writtenOn": "2021-01-23T01:11:31Z",
+      "side": 1,
+      "message": "Thanks for getting this in so quickly, Daniel. Some minor nits in feedback.",
+      "revId": "d9fe53bf5c12924f83552aec8d83e20068d8894d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fe669cb_83a10477",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1463276
+      },
+      "writtenOn": "2021-01-23T01:11:31Z",
+      "side": 1,
+      "message": "Minor nit, but do we want to force this cvd_config_\u003cpreset\u003e format as opposed to allowing for any config file name? Partners will naturally add their own configurations.\n\nOn one hand, this forces an easy to search for config file format, but maybe we can shorten to just config_\u003cpreset\u003e since it is already qualified underneath the cvd_config/ folder?",
+      "range": {
+        "startLine": 756,
+        "startChar": 62,
+        "endLine": 756,
+        "endChar": 73
+      },
+      "revId": "d9fe53bf5c12924f83552aec8d83e20068d8894d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86586dff_d6671c24",
+        "filename": "shared/config/config_phone.json",
+        "patchSetId": 9
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1463276
+      },
+      "writtenOn": "2021-01-23T01:11:31Z",
+      "side": 1,
+      "message": "I would argue that the default dpi should be `240` since this mimics best what a real Pixel device would look like out of the box.",
+      "range": {
+        "startLine": 4,
+        "startChar": 9,
+        "endLine": 4,
+        "endChar": 12
+      },
+      "revId": "d9fe53bf5c12924f83552aec8d83e20068d8894d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf1bdad2_41bc23fd",
+        "filename": "shared/config/config_tablet.json",
+        "patchSetId": 9
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1463276
+      },
+      "writtenOn": "2021-01-23T01:11:31Z",
+      "side": 1,
+      "message": "Same as above, this dpi generally results in small font and icon rendering on the guest device.",
+      "range": {
+        "startLine": 4,
+        "startChar": 9,
+        "endLine": 4,
+        "endChar": 12
+      },
+      "revId": "d9fe53bf5c12924f83552aec8d83e20068d8894d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
