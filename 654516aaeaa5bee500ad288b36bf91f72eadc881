@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8708ae97_f0261c51",
+        "filename": "common/libs/fs/shared_fd.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-01-23T02:14:58Z",
+      "side": 1,
+      "message": "nit: Related to the CL description, sending file descriptors is independent of SOCK_SEQPACKET, it works on SOCK_STREAM as well.",
+      "range": {
+        "startLine": 362,
+        "startChar": 2,
+        "endLine": 362,
+        "endChar": 80
+      },
+      "revId": "654516aaeaa5bee500ad288b36bf91f72eadc881",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
