@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9fcbe822_7658a68e",
+        "filename": "common/libs/utils/cf_endian.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-01-23T02:25:58Z",
+      "side": 1,
+      "message": "Either the code below should use std::uint*_t or this should be \u003cinttypes.h\u003e (or \u003ccstdint\u003e vs \u003cstdint.h\u003e which is the official source, though inttypes includes it)\n\nhttps://stackoverflow.com/a/13643019",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 20
+      },
+      "revId": "bb54f402f19a5637a5349a54bff71b6002621c49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7de569f5_a805347f",
         "filename": "common/libs/utils/cf_endian.h",
         "patchSetId": 1
