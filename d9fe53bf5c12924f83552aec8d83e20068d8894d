@@ -88,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4eed111_740729e8",
+        "filename": "shared/config/config_phone.json",
+        "patchSetId": 9
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-01-23T01:25:01Z",
+      "side": 1,
+      "message": "Works for me! Changed both.",
+      "parentUuid": "86586dff_d6671c24",
+      "range": {
+        "startLine": 4,
+        "startChar": 9,
+        "endLine": 4,
+        "endChar": 12
+      },
+      "revId": "d9fe53bf5c12924f83552aec8d83e20068d8894d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf1bdad2_41bc23fd",
@@ -101,6 +125,30 @@
       "writtenOn": "2021-01-23T01:11:31Z",
       "side": 1,
       "message": "Same as above, this dpi generally results in small font and icon rendering on the guest device.",
+      "range": {
+        "startLine": 4,
+        "startChar": 9,
+        "endLine": 4,
+        "endChar": 12
+      },
+      "revId": "d9fe53bf5c12924f83552aec8d83e20068d8894d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36f3b45f_43664275",
+        "filename": "shared/config/config_tablet.json",
+        "patchSetId": 9
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-01-23T01:25:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf1bdad2_41bc23fd",
       "range": {
         "startLine": 4,
         "startChar": 9,
