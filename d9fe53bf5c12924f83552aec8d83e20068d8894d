@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "247e180d_c0404305",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 756,
+      "author": {
+        "id": 1463276
+      },
+      "writtenOn": "2021-01-23T01:17:11Z",
+      "side": 1,
+      "message": "Ignore this. I thought about this further and this is a good format.",
+      "parentUuid": "9fe669cb_83a10477",
+      "range": {
+        "startLine": 756,
+        "startChar": 62,
+        "endLine": 756,
+        "endChar": 73
+      },
+      "revId": "d9fe53bf5c12924f83552aec8d83e20068d8894d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86586dff_d6671c24",
