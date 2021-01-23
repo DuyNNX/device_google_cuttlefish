@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7de569f5_a805347f",
+        "filename": "common/libs/utils/cf_endian.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-01-23T02:22:38Z",
+      "side": 1,
+      "message": "Since these are used directly in shared memory, please add a static_assert statement to verify that sizeof(new_type) \u003d\u003d sizeof(base_type).",
+      "range": {
+        "startLine": 40,
+        "startChar": 37,
+        "endLine": 40,
+        "endChar": 45
+      },
+      "revId": "bb54f402f19a5637a5349a54bff71b6002621c49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
