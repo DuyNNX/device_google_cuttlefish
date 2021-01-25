@@ -22,6 +22,30 @@
       },
       "revId": "654516aaeaa5bee500ad288b36bf91f72eadc881",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "384dcad4_f2cf77b6",
+        "filename": "common/libs/fs/shared_fd.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-01-25T17:38:11Z",
+      "side": 1,
+      "message": "Reworded the commit message",
+      "parentUuid": "8708ae97_f0261c51",
+      "range": {
+        "startLine": 362,
+        "startChar": 2,
+        "endLine": 362,
+        "endChar": 80
+      },
+      "revId": "654516aaeaa5bee500ad288b36bf91f72eadc881",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
