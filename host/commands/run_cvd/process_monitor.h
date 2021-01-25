@@ -43,6 +43,13 @@ class ProcessMonitor {
   // called inside a forked process.
   void AddCommand(Command cmd);
 
+  template<typename T>
+  void AddCommands(T& collection) {
+    for (auto& member : collection) {
+      AddCommand(std::move(member));
+    }
+  }
+
   // Start all processes given by AddCommand.
   bool StartAndMonitorProcesses();
   // Stops all monitored subprocesses.
