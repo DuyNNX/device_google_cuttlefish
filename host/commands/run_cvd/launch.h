@@ -23,21 +23,18 @@ void LaunchSocketVsockProxyIfEnabled(ProcessMonitor* process_monitor,
 void LaunchModemSimulatorIfEnabled(const CuttlefishConfig& config,
                                    ProcessMonitor* process_monitor);
 
-void LaunchVNCServer(const CuttlefishConfig& config,
-                     ProcessMonitor* process_monitor);
+Command LaunchVNCServer(const CuttlefishConfig& config);
 
-void LaunchTombstoneReceiver(const CuttlefishConfig& config,
-                             ProcessMonitor* process_monitor);
+Command LaunchTombstoneReceiver(const CuttlefishConfig& config);
 void LaunchLogcatReceiver(const CuttlefishConfig& config,
                           ProcessMonitor* process_monitor);
-void LaunchConfigServer(const CuttlefishConfig& config,
-                        ProcessMonitor* process_monitor);
+Command LaunchConfigServer(const CuttlefishConfig& config);
 
 void LaunchWebRTC(ProcessMonitor* process_monitor,
                   const CuttlefishConfig& config,
                   SharedFD kernel_log_events_pipe);
 
-void LaunchMetrics(ProcessMonitor* process_monitor);
+Command LaunchMetrics();
 
 void LaunchGnssGrpcProxyServerIfEnabled(const CuttlefishConfig& config,
                                         ProcessMonitor* process_monitor);

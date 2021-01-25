@@ -585,7 +585,7 @@ int RunCvdMain(int argc, char** argv) {
   ProcessMonitor process_monitor(config->restart_subprocesses());
 
   if (config->enable_metrics() == CuttlefishConfig::kYes) {
-    LaunchMetrics(&process_monitor);
+    process_monitor.AddCommand(LaunchMetrics());
   }
   LaunchModemSimulatorIfEnabled(*config, &process_monitor);
 
@@ -600,8 +600,8 @@ int RunCvdMain(int argc, char** argv) {
       SetUpHandlingOfBootEvents(boot_events_pipe, boot_state_machine);
 
   LaunchLogcatReceiver(*config, &process_monitor);
-  LaunchConfigServer(*config, &process_monitor);
-  LaunchTombstoneReceiver(*config, &process_monitor);
+  process_monitor.AddCommand(LaunchConfigServer(*config));
+  process_monitor.AddCommand(LaunchTombstoneReceiver(*config));
   LaunchGnssGrpcProxyServerIfEnabled(*config, &process_monitor);
   LaunchSecureEnvironment(&process_monitor, *config);
   LaunchVehicleHalServerIfEnabled(*config, &process_monitor);
@@ -610,7 +610,7 @@ int RunCvdMain(int argc, char** argv) {
   // The streamer needs to launch before the VMM because it serves on several
   // sockets (input devices, vsock frame server) when using crosvm.
   if (config->enable_vnc_server()) {
-    LaunchVNCServer(*config, &process_monitor);
+    process_monitor.AddCommand(LaunchVNCServer(*config));
   }
   if (config->enable_webrtc()) {
     LaunchWebRTC(&process_monitor, *config, webrtc_events_pipe);

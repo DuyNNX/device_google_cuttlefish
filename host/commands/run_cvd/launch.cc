@@ -183,8 +183,7 @@ void LaunchLogcatReceiver(const CuttlefishConfig& config,
   return;
 }
 
-void LaunchConfigServer(const CuttlefishConfig& config,
-                        ProcessMonitor* process_monitor) {
+Command LaunchConfigServer(const CuttlefishConfig& config) {
   auto instance = config.ForDefaultInstance();
   auto port = instance.config_server_port();
   auto socket = SharedFD::VsockServer(port, SOCK_STREAM);
@@ -195,12 +194,10 @@ void LaunchConfigServer(const CuttlefishConfig& config,
   }
   Command cmd(ConfigServerBinary());
   cmd.AddParameter("-server_fd=", socket);
-  process_monitor->AddCommand(std::move(cmd));
-  return;
+  return cmd;
 }
 
-void LaunchTombstoneReceiver(const CuttlefishConfig& config,
-                             ProcessMonitor* process_monitor) {
+Command LaunchTombstoneReceiver(const CuttlefishConfig& config) {
   auto instance = config.ForDefaultInstance();
 
   std::string tombstoneDir = instance.PerInstancePath("tombstones");
@@ -211,7 +208,6 @@ void LaunchTombstoneReceiver(const CuttlefishConfig& config,
       LOG(ERROR) << "Failed to create tombstone directory: " << tombstoneDir
                  << ". Error: " << errno;
       exit(RunnerExitCodes::kTombstoneDirCreationError);
-      return;
     }
   }
 
@@ -221,18 +217,14 @@ void LaunchTombstoneReceiver(const CuttlefishConfig& config,
     LOG(ERROR) << "Unable to create tombstone server socket: "
                << socket->StrError();
     std::exit(RunnerExitCodes::kTombstoneServerError);
-    return;
   }
   Command cmd(TombstoneReceiverBinary());
   cmd.AddParameter("-server_fd=", socket);
   cmd.AddParameter("-tombstone_dir=", tombstoneDir);
-
-  process_monitor->AddCommand(std::move(cmd));
-  return;
+  return cmd;
 }
 
-void LaunchVNCServer(const CuttlefishConfig& config,
-                     ProcessMonitor* process_monitor) {
+Command LaunchVNCServer(const CuttlefishConfig& config) {
   auto instance = config.ForDefaultInstance();
   // Launch the vnc server, don't wait for it to complete
   auto port_options = "-port=" + std::to_string(instance.vnc_server_port());
@@ -241,7 +233,7 @@ void LaunchVNCServer(const CuttlefishConfig& config,
 
   CreateStreamerServers(&vnc_server, config);
 
-  process_monitor->AddCommand(std::move(vnc_server));
+  return vnc_server;
 }
 
 void LaunchAdbConnectorIfEnabled(ProcessMonitor* process_monitor,
@@ -467,10 +459,8 @@ void LaunchSocketVsockProxyIfEnabled(ProcessMonitor* process_monitor,
   }
 }
 
-void LaunchMetrics(ProcessMonitor* process_monitor) {
-  Command metrics(MetricsBinary());
-
-  process_monitor->AddCommand(std::move(metrics));
+Command LaunchMetrics() {
+  return Command(MetricsBinary());
 }
 
 void LaunchGnssGrpcProxyServerIfEnabled(const CuttlefishConfig& config,
