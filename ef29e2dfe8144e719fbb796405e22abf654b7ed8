@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41da892f_0ce51ad2",
+        "filename": "host/commands/assemble_cvd/image_aggregator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-01-26T02:06:56Z",
+      "side": 1,
+      "message": "Please add a failure case here when there is no match, i.e.\n\n  default:\n    LOG(FATAL) \u003c\u003c \"Unknown partition type: \" \u003c\u003c (int) source.type;",
+      "range": {
+        "startLine": 187,
+        "startChar": 4,
+        "endLine": 187,
+        "endChar": 5
+      },
+      "revId": "ef29e2dfe8144e719fbb796405e22abf654b7ed8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
