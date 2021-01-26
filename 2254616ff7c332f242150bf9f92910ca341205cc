@@ -120,6 +120,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "52b1a9a0_a9034aca",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1010110
+      },
+      "writtenOn": "2021-01-26T18:50:56Z",
+      "side": 1,
+      "message": "Yes, libdmabufheaps supports that, but because we maintained the codec2 ION logic, we don\u0027t use it.",
+      "parentUuid": "236e9c9d_c4cb8be0",
+      "range": {
+        "startLine": 12,
+        "startChar": 18,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "2254616ff7c332f242150bf9f92910ca341205cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c44e4c33_acef0302",
