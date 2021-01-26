@@ -142,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de11eafe_5291cd3a",
+        "filename": "host/libs/audio_connector/server.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-01-26T22:03:43Z",
+      "side": 1,
+      "message": "Fixed it. I\u0027ll leave the mmap RAII for a different CL",
+      "parentUuid": "b5dd7bb4_547604e4",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 3
+      },
+      "revId": "4930a22204d6f6cea5d5134630d42d6d864a4b00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fef31c7e_644d30c9",
@@ -226,6 +250,30 @@
       "side": 1,
       "message": "will fix",
       "parentUuid": "cc762edd_5911890c",
+      "range": {
+        "startLine": 120,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 19
+      },
+      "revId": "4930a22204d6f6cea5d5134630d42d6d864a4b00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f17539b0_39dfe4d6",
+        "filename": "host/libs/audio_connector/server.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-01-26T22:03:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a792bc48_72b25b3a",
       "range": {
         "startLine": 120,
         "startChar": 4,
