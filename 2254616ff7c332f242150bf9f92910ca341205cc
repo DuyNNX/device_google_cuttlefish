@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbafc172_b5863692",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1010110
+      },
+      "writtenOn": "2021-01-26T18:44:00Z",
+      "side": 1,
+      "message": "Sorry, my use of legacy in my comment was unclear. I meant that we don\u0027t use BufferAllocator::MapNameToIonHeap in the codec2 dmabuf heap path. So there\u0027s no ION fallback. Instead because we wanted to preserve the existing ION logic, we check for /dev/ion and use the ION logic, or fall back to dmabuf heaps.\n\nThe override will override the check for /dev/ion, and force the dmabuf heaps path. But if there is no dma buf heap to use, it will likely fail, not fall back again to ION.",
+      "parentUuid": "6bcfb7da_513fb079",
+      "range": {
+        "startLine": 12,
+        "startChar": 18,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "2254616ff7c332f242150bf9f92910ca341205cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c44e4c33_acef0302",
