@@ -564,6 +564,30 @@
       },
       "revId": "4930a22204d6f6cea5d5134630d42d6d864a4b00",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3a84282_8331363f",
+        "filename": "host/libs/audio_connector/server.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-01-26T23:39:50Z",
+      "side": 1,
+      "message": "I see. I used the same terminology as in the virtio-snd spec, where tx means playback and rx means capture.",
+      "parentUuid": "30afa2da_9b5eacb5",
+      "range": {
+        "startLine": 47,
+        "startChar": 27,
+        "endLine": 47,
+        "endChar": 63
+      },
+      "revId": "4930a22204d6f6cea5d5134630d42d6d864a4b00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
