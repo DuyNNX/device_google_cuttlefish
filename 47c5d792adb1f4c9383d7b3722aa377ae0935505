@@ -96,6 +96,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "03977b74_d442413b",
+        "filename": "host/libs/screen_connector/screen_connector_common.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-01-26T18:37:09Z",
+      "side": 1,
+      "message": "Thank you! This code was copied \u0026 pasted. Thank you for catching this, and will fix it in patchset 13",
+      "parentUuid": "754745dd_b323c322",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 12
+      },
+      "revId": "47c5d792adb1f4c9383d7b3722aa377ae0935505",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b540c4a8_5ae9bdec",
         "filename": "host/libs/screen_connector/screen_connector_ctrl.h",
         "patchSetId": 12
