@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f07897f5_fb51cb9a",
+        "filename": "host/libs/audio_connector/buffers.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-01-26T21:36:24Z",
+      "side": 1,
+      "message": "yes.\nand this side will eventually handle allocation of rx buffers",
+      "parentUuid": "268a66a1_21e728e9",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 40
+      },
+      "revId": "4930a22204d6f6cea5d5134630d42d6d864a4b00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4cd5859_3428a2ba",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-01-26T03:17:25Z",
       "side": 1,
       "message": "nit: stdint.h",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 20
+      },
+      "revId": "4930a22204d6f6cea5d5134630d42d6d864a4b00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "136bcfb1_41a26dad",
+        "filename": "host/libs/audio_connector/commands.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-01-26T21:36:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4cd5859_3428a2ba",
       "range": {
         "startLine": 17,
         "startChar": 0,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5dd7bb4_547604e4",
+        "filename": "host/libs/audio_connector/server.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-01-26T21:36:24Z",
+      "side": 1,
+      "message": "Thanks for catching this!\n\nI had plans to do just that, but ran into some issue and postponed it. I\u0027ll try again.",
+      "parentUuid": "fef5ebb5_e89240a0",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 3
+      },
+      "revId": "4930a22204d6f6cea5d5134630d42d6d864a4b00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fef31c7e_644d30c9",
         "filename": "host/libs/audio_connector/server.cpp",
         "patchSetId": 3
@@ -83,6 +155,30 @@
       "writtenOn": "2021-01-26T03:17:25Z",
       "side": 1,
       "message": "Is there another half to this handshake? It looks like the welcome message is written to announce the capabilities of this side of the connection, but there\u0027s no code here to read a response from the other side acknowledging that this combination of settings is acceptable.",
+      "range": {
+        "startLine": 108,
+        "startChar": 6,
+        "endLine": 108,
+        "endChar": 30
+      },
+      "revId": "4930a22204d6f6cea5d5134630d42d6d864a4b00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27b6ab00_7c6d9e88",
+        "filename": "host/libs/audio_connector/server.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-01-26T21:36:24Z",
+      "side": 1,
+      "message": "This is supposed to work as a client-server, where this side is the server. If the client can\u0027t work with this version of the server it\u0027s expected to close the connection.",
+      "parentUuid": "fef31c7e_644d30c9",
       "range": {
         "startLine": 108,
         "startChar": 6,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a792bc48_72b25b3a",
+        "filename": "host/libs/audio_connector/server.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-01-26T21:36:24Z",
+      "side": 1,
+      "message": "will fix",
+      "parentUuid": "cc762edd_5911890c",
+      "range": {
+        "startLine": 120,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 19
+      },
+      "revId": "4930a22204d6f6cea5d5134630d42d6d864a4b00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b47034f_e9d79787",
         "filename": "host/libs/audio_connector/server.cpp",
         "patchSetId": 3
@@ -129,6 +249,30 @@
       "writtenOn": "2021-01-26T03:17:25Z",
       "side": 1,
       "message": "Because rx_socket_ is a socketpair rather than a pipe, it could also appear in the read set when SendRxBuffer / SendEvent is implemented. Should this have a TODO to be removed then?",
+      "range": {
+        "startLine": 173,
+        "startChar": 2,
+        "endLine": 176,
+        "endChar": 3
+      },
+      "revId": "4930a22204d6f6cea5d5134630d42d6d864a4b00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a65cce3_1c36f093",
+        "filename": "host/libs/audio_connector/server.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-01-26T21:36:24Z",
+      "side": 1,
+      "message": "good point",
+      "parentUuid": "0b47034f_e9d79787",
       "range": {
         "startLine": 173,
         "startChar": 2,
@@ -152,6 +296,30 @@
       "writtenOn": "2021-01-26T03:17:25Z",
       "side": 1,
       "message": "nit: spelling",
+      "range": {
+        "startLine": 306,
+        "startChar": 42,
+        "endLine": 306,
+        "endChar": 54
+      },
+      "revId": "4930a22204d6f6cea5d5134630d42d6d864a4b00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cfc5fc7_2eeb87e5",
+        "filename": "host/libs/audio_connector/server.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-01-26T21:36:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5224c22f_fbd59e54",
       "range": {
         "startLine": 306,
         "startChar": 42,
@@ -208,6 +376,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a3e47ff_33b484e9",
+        "filename": "host/libs/audio_connector/server.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-01-26T21:36:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "716a153f_6cb8234b",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 27
+      },
+      "revId": "4930a22204d6f6cea5d5134630d42d6d864a4b00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79778c81_e231b904",
@@ -231,6 +423,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93fc3126_7193220d",
+        "filename": "host/libs/audio_connector/server.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-01-26T21:36:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79778c81_e231b904",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 45
+      },
+      "revId": "4930a22204d6f6cea5d5134630d42d6d864a4b00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef0ea7f2_35794c95",
@@ -244,6 +460,30 @@
       "writtenOn": "2021-01-26T03:17:25Z",
       "side": 1,
       "message": "To make sure I understand this correctly: tx \u003d transfer \u003d guest to host, and rx \u003d receive \u003d host to guest?",
+      "range": {
+        "startLine": 47,
+        "startChar": 27,
+        "endLine": 47,
+        "endChar": 63
+      },
+      "revId": "4930a22204d6f6cea5d5134630d42d6d864a4b00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22085a2b_3cd2d8dc",
+        "filename": "host/libs/audio_connector/server.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-01-26T21:36:24Z",
+      "side": 1,
+      "message": "yes.\n\ntx is usually short for transmit IIRC",
+      "parentUuid": "ef0ea7f2_35794c95",
       "range": {
         "startLine": 47,
         "startChar": 27,
