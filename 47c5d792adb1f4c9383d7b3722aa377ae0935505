@@ -70,6 +70,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "754745dd_b323c322",
+        "filename": "host/libs/screen_connector/screen_connector_common.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-01-26T00:38:32Z",
+      "side": 1,
+      "message": "Meant to link to this file:\n\nhttps://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/logging.h;l\u003d280;drc\u003dccbd5dbb5df22d2ac5e5ee7f2335ffecb249c644",
+      "parentUuid": "0b59e84d_c23234e2",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 12
+      },
+      "revId": "47c5d792adb1f4c9383d7b3722aa377ae0935505",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b540c4a8_5ae9bdec",
