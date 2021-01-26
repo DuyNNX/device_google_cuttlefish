@@ -540,6 +540,30 @@
       },
       "revId": "4930a22204d6f6cea5d5134630d42d6d864a4b00",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30afa2da_9b5eacb5",
+        "filename": "host/libs/audio_connector/server.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-01-26T23:22:49Z",
+      "side": 1,
+      "message": "Yeah, just wanted to check that \"transmit\" was \"guest to host\" because this process may eventually carry data both ways  so transmit / receive could go either way.",
+      "parentUuid": "22085a2b_3cd2d8dc",
+      "range": {
+        "startLine": 47,
+        "startChar": 27,
+        "endLine": 47,
+        "endChar": 63
+      },
+      "revId": "4930a22204d6f6cea5d5134630d42d6d864a4b00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
