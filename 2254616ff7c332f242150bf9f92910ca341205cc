@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bcfb7da_513fb079",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1120612
+      },
+      "writtenOn": "2021-01-26T18:36:43Z",
+      "side": 1,
+      "message": "I checked, Android S does not support ACK 4.9 and older so we should be ok here!",
+      "parentUuid": "7ad9aeba_94099d88",
+      "range": {
+        "startLine": 12,
+        "startChar": 18,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "2254616ff7c332f242150bf9f92910ca341205cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c44e4c33_acef0302",
