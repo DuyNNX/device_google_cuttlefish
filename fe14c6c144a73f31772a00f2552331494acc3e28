@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "455b5c7b_4b79bb31",
+        "filename": "host/commands/modem_simulator/files/iccprofile_for_sim0_for_CtsCarrierApiTestCases.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1124543
+      },
+      "writtenOn": "2021-01-26T01:44:51Z",
+      "side": 1,
+      "message": "This is technically out of spec for the GP access rules (32 bytes; spec mandates 20 bytes).\n\nThis isn\u0027t causing any problems in testing, but we should ultimately mirror whatever the real UICCs do. If we do switch to use the SHA-1, the content should instead be:\n\nAs pretty TLVs:\n30 16\n  04 14 61ED377E85D386A8DFEE6B864BD85B0BFAA5AF81\n30 16\n  04 14 0697713921E865D01C45C4A88D457A9D96F43927\n\nIn the raw XML:\n100,3016041461ED377E85D386A8DFEE6B864BD85B0BFAA5AF81301604140697713921E865D01C45C4A88D457A9D96F439279000",
+      "range": {
+        "startLine": 131,
+        "startChar": 87,
+        "endLine": 131,
+        "endChar": 159
+      },
+      "revId": "fe14c6c144a73f31772a00f2552331494acc3e28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
