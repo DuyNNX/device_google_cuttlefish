@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8c52591_76714ebd",
+        "filename": "host/frontend/webrtc/display_handler.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-01-26T19:03:07Z",
+      "side": 1,
+      "message": "Done in patchset 14",
+      "parentUuid": "6b3ce47b_25316b2d",
+      "range": {
+        "startLine": 48,
+        "startChar": 38,
+        "endLine": 48,
+        "endChar": 39
+      },
+      "revId": "47c5d792adb1f4c9383d7b3722aa377ae0935505",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fca6079e_d0f0af82",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-01-26T00:37:11Z",
       "side": 1,
       "message": "nit: LOG(FATAL)",
+      "range": {
+        "startLine": 71,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 18
+      },
+      "revId": "47c5d792adb1f4c9383d7b3722aa377ae0935505",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70d6af12_6e3526d0",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-01-26T19:03:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fca6079e_d0f0af82",
       "range": {
         "startLine": 71,
         "startChar": 6,
@@ -120,6 +168,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2033eba4_a2e0f03c",
+        "filename": "host/libs/screen_connector/screen_connector_common.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-01-26T19:03:07Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "03977b74_d442413b",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 12
+      },
+      "revId": "47c5d792adb1f4c9383d7b3722aa377ae0935505",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b540c4a8_5ae9bdec",
         "filename": "host/libs/screen_connector/screen_connector_ctrl.h",
         "patchSetId": 12
@@ -131,6 +203,30 @@
       "writtenOn": "2021-01-26T00:37:11Z",
       "side": 1,
       "message": "Optional: `this_-\u003e` isn\u0027t necessary in lambdas that capture `this`.",
+      "range": {
+        "startLine": 100,
+        "startChar": 43,
+        "endLine": 100,
+        "endChar": 49
+      },
+      "revId": "47c5d792adb1f4c9383d7b3722aa377ae0935505",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4485583_bc187d6e",
+        "filename": "host/libs/screen_connector/screen_connector_ctrl.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-01-26T19:03:07Z",
+      "side": 1,
+      "message": "Thank you. Done in patchset 14",
+      "parentUuid": "b540c4a8_5ae9bdec",
       "range": {
         "startLine": 100,
         "startChar": 43,
