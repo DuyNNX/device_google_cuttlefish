@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdf805f1_edaa8507",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1010110
+      },
+      "writtenOn": "2021-01-26T05:23:09Z",
+      "side": 1,
+      "message": "Hridya: I worry this may not be right. The c2 prop overrides the using_ion() check and will force the codec2 code to use the dmabuf heaps path. However, the dmabuf heaps logic in codec2 isn\u0027t designed to use the fallback (we don\u0027t use the mapping function for legacy heaps - since the codec2 has its own ion specific logic)\n\nSo if the prop is set, and the dmabuf heaps are not present (as with older kernels), this likely will cause trouble.",
+      "range": {
+        "startLine": 12,
+        "startChar": 18,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "2254616ff7c332f242150bf9f92910ca341205cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
