@@ -22,6 +22,75 @@
       },
       "revId": "0765d57817a9e2a5e91f0c9225c414726d24a8df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a441593b_55677449",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-01-26T01:00:31Z",
+      "side": 1,
+      "message": "Please clarify that custom_action_config takes precedence.",
+      "range": {
+        "startLine": 229,
+        "startChar": 34,
+        "endLine": 229,
+        "endChar": 37
+      },
+      "revId": "0765d57817a9e2a5e91f0c9225c414726d24a8df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca08ca78_5d9a8b25",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-01-26T01:00:31Z",
+      "side": 1,
+      "message": "Should this be a fatal error? The custom_action_config one also looks like it should be fatal, so the user can react early to an issue in the config and not have to discover it in the logs.",
+      "range": {
+        "startLine": 576,
+        "startChar": 6,
+        "endLine": 576,
+        "endChar": 17
+      },
+      "revId": "0765d57817a9e2a5e91f0c9225c414726d24a8df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f073a55e_3a9edf4b",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-01-26T01:00:31Z",
+      "side": 1,
+      "message": "Not entirely comfortable with this precedent, but also can\u0027t think of a better way to do this with gflags...",
+      "range": {
+        "startLine": 786,
+        "startChar": 4,
+        "endLine": 786,
+        "endChar": 35
+      },
+      "revId": "0765d57817a9e2a5e91f0c9225c414726d24a8df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
