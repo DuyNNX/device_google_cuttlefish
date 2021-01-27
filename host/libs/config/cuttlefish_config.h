@@ -117,8 +117,8 @@ class CuttlefishConfig {
   std::string kernel_image_path() const;
   void set_kernel_image_path(const std::string& kernel_image_path);
 
-  std::string gdb_flag() const;
-  void set_gdb_flag(const std::string& gdb);
+  int gdb_port() const;
+  void set_gdb_port(int gdb_port);
 
   std::string initramfs_path() const;
   void set_initramfs_path(const std::string& initramfs_path);
