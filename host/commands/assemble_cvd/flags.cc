@@ -427,8 +427,6 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   tmp_config_obj.set_refresh_rate_hz(FLAGS_refresh_rate_hz);
 
   tmp_config_obj.set_gdb_flag(FLAGS_qemu_gdb);
-  std::vector<std::string> adb = android::base::Split(FLAGS_adb_mode, ",");
-  tmp_config_obj.set_adb_mode(std::set<std::string>(adb.begin(), adb.end()));
   std::string discovered_kernel = fetcher_config.FindCvdFileWithSuffix(kKernelDefaultPath);
   std::string foreign_kernel = FLAGS_kernel_path.size() ? FLAGS_kernel_path : discovered_kernel;
   if (foreign_kernel.size()) {
@@ -521,7 +519,6 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
           FLAGS_webrtc_enable_adb_websocket);
 
   tmp_config_obj.set_restart_subprocesses(FLAGS_restart_subprocesses);
-  tmp_config_obj.set_run_adb_connector(FLAGS_run_adb_connector);
   tmp_config_obj.set_run_as_daemon(FLAGS_daemon);
 
   tmp_config_obj.set_data_policy(FLAGS_data_policy);
@@ -641,8 +638,6 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
     instance.set_uuid(FLAGS_uuid);
 
     instance.set_vnc_server_port(6444 + num - 1);
-    instance.set_host_port(6520 + num - 1);
-    instance.set_adb_ip_and_port("0.0.0.0:" + std::to_string(6520 + num - 1));
     instance.set_tombstone_receiver_port(calc_vsock_port(6600));
     instance.set_vehicle_hal_server_port(9210 + num - 1);
     instance.set_audiocontrol_server_port(9410);  /* OK to use the same port number across instances */
@@ -714,6 +709,13 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
     } else {
       instance.set_modem_simulator_ports("");
     }
+
+    AdbFeature adb_feature;
+    adb_feature.SetHostPort(6520 + num - 1);
+    adb_feature.SetAdbIpAndPort("0.0.0.0:" + std::to_string(6520 + num - 1));
+    adb_feature.SetAdbModes(android::base::Split(FLAGS_adb_mode, ","));
+    adb_feature.SetRunAdbConnector(FLAGS_run_adb_connector);
+    CHECK(adb_feature.Save(instance)) << "Could not persist adb settings";
   } // end of num_instances loop
 
   tmp_config_obj.set_enable_sandbox(FLAGS_enable_sandbox);

@@ -55,13 +55,6 @@ constexpr char kInternalDirName[] = "internal";
 constexpr char kSharedDirName[] = "shared";
 constexpr char kCrosvmVarEmptyDir[] = "/var/empty";
 
-enum class AdbMode {
-  VsockTunnel,
-  VsockHalfTunnel,
-  NativeVsock,
-  Unknown,
-};
-
 // Holds the configuration of the cuttlefish instances.
 class CuttlefishConfig {
  public:
@@ -154,9 +147,6 @@ class CuttlefishConfig {
   void set_cuttlefish_env_path(const std::string& path);
   std::string cuttlefish_env_path() const;
 
-  void set_adb_mode(const std::set<std::string>& modes);
-  std::set<AdbMode> adb_mode() const;
-
   void set_setupwizard_mode(const std::string& title);
   std::string setupwizard_mode() const;
 
@@ -198,9 +188,6 @@ class CuttlefishConfig {
 
   void set_restart_subprocesses(bool restart_subprocesses);
   bool restart_subprocesses() const;
-
-  void set_run_adb_connector(bool run_adb_connector);
-  bool run_adb_connector() const;
 
   void set_enable_gnss_grpc_proxy(const bool enable_gnss_grpc_proxy);
   bool enable_gnss_grpc_proxy() const;
@@ -372,12 +359,8 @@ class CuttlefishConfig {
     int vehicle_hal_server_port() const;
     // Port number to connect to the audiocontrol server on the guest
     int audiocontrol_server_port() const;
-    // Port number to connect to the adb server on the host
-    int host_port() const;
     // Port number to connect to the gnss grpc proxy server on the host
     int gnss_grpc_proxy_server_port() const;
-    std::string adb_ip_and_port() const;
-    std::string adb_device_name() const;
     std::string device_title() const;
     std::string gnss_file_path() const;
     std::string mobile_bridge_name() const;
@@ -474,8 +457,6 @@ class CuttlefishConfig {
     void set_keymaster_vsock_port(int keymaster_vsock_port);
     void set_vehicle_hal_server_port(int vehicle_server_port);
     void set_audiocontrol_server_port(int audiocontrol_server_port);
-    void set_host_port(int host_port);
-    void set_adb_ip_and_port(const std::string& ip_port);
     void set_device_title(const std::string& title);
     void set_mobile_bridge_name(const std::string& mobile_bridge_name);
     void set_mobile_tap_name(const std::string& mobile_tap_name);

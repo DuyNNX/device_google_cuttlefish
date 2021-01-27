@@ -51,6 +51,7 @@
 #include "host/commands/run_cvd/launch.h"
 #include "host/commands/run_cvd/runner_defs.h"
 #include "host/commands/run_cvd/process_monitor.h"
+#include "host/libs/config/feature_adb.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/data_image.h"
 #include "host/libs/config/kernel_args.h"
@@ -605,6 +606,14 @@ int RunCvdMain(int argc, char** argv) {
 
   auto boot_events =
       SetUpHandlingOfBootEvents(boot_events_pipe, boot_state_machine);
+
+  AdbFeature adb_feature;
+  if (adb_feature.IsPresent(instance)) {
+    CHECK(adb_feature.Load(instance)) << "ADB feature configured incorrectly";
+    for (const auto& c : adb_feature.Commands(instance, adbd_events_pipe)) {
+      process_monitor.StartSubprocess(std::move(c), GetOnSubprocessExitCallback(*config));
+    }
+  }
 
   LaunchLogcatReceiver(*config, &process_monitor);
   LaunchConfigServer(*config, &process_monitor);

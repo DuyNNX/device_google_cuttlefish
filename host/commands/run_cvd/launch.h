@@ -15,11 +15,6 @@ std::vector<SharedFD> LaunchKernelLogMonitor(
     const CuttlefishConfig& config,
     ProcessMonitor* process_monitor,
     unsigned int number_of_event_pipes);
-void LaunchAdbConnectorIfEnabled(ProcessMonitor* process_monitor,
-                                 const CuttlefishConfig& config);
-void LaunchSocketVsockProxyIfEnabled(ProcessMonitor* process_monitor,
-                                     const CuttlefishConfig& config,
-                                     SharedFD adbd_events_pipe);
 void LaunchModemSimulatorIfEnabled(const CuttlefishConfig& config,
                                    ProcessMonitor* process_monitor);
 
