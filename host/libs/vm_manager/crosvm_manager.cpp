@@ -219,6 +219,10 @@ std::vector<Command> CrosvmManager::StartCommands(const CuttlefishConfig& config
     crosvm_cmd.AddParameter("--protected-vm");
   }
 
+  if (config.gdb_port() > 0) {
+    crosvm_cmd.AddParameter("--gdb=", config.gdb_port());
+  }
+
   auto display_configs = config.display_configs();
   CHECK_GE(display_configs.size(), 1);
   auto display_config = display_configs[0];
@@ -386,6 +390,10 @@ std::vector<Command> CrosvmManager::StartCommands(const CuttlefishConfig& config
     // Set up directory shared with virtiofs
     crosvm_cmd.AddParameter("--shared-dir=", instance.PerInstancePath(kSharedDirName),
                             ":shared:type=fs");
+  }
+
+  if (config.vhost_net()) {
+    crosvm_cmd.AddParameter("--vhost-net");
   }
 
   // This needs to be the last parameter

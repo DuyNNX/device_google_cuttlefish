@@ -179,12 +179,12 @@ void CuttlefishConfig::set_kernel_image_path(
   SetPath(kKernelImagePath, kernel_image_path);
 }
 
-static constexpr char kGdbFlag[] = "gdb_flag";
-std::string CuttlefishConfig::gdb_flag() const {
-  return (*dictionary_)[kGdbFlag].asString();
+static constexpr char kGdbPort[] = "gdb_port";
+int CuttlefishConfig::gdb_port() const {
+  return (*dictionary_)[kGdbPort].asString();
 }
-void CuttlefishConfig::set_gdb_flag(const std::string& device) {
-  (*dictionary_)[kGdbFlag] = device;
+void CuttlefishConfig::set_gdb_port(int port) {
+  (*dictionary_)[kGdbPort] = device;
 }
 
 static constexpr char kInitramfsPath[] = "initramfs_path";
