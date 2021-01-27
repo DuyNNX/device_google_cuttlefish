@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff14f2ad_0e0e3269",
+        "filename": "host/frontend/webrtc_operator/assets/js/cf_webrtc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-01-27T22:06:07Z",
+      "side": 1,
+      "message": "Think we should have the type in the message here too? Like above",
+      "range": {
+        "startLine": 266,
+        "startChar": 67,
+        "endLine": 266,
+        "endChar": 73
+      },
+      "revId": "9a69926b0f018ffba8f36b6a9648933c415a3643",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
