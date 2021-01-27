@@ -83,7 +83,7 @@ const char* kKernelImagePath = "kernel_image_path";
 const char* kUseUnpackedKernel = "use_unpacked_kernel";
 const char* kDecompressedKernelImagePath = "decompressed_kernel_image_path";
 const char* kDecompressKernel = "decompress_kernel";
-const char* kGdbFlag = "gdb_flag";
+const char* kGdbPort = "gdb_port";
 const char* kRamdiskImagePath = "ramdisk_image_path";
 const char* kInitramfsPath = "initramfs_path";
 const char* kFinalRamdiskPath = "final_ramdisk_path";
@@ -286,12 +286,12 @@ void CuttlefishConfig::set_decompressed_kernel_image_path(
   SetPath(kDecompressedKernelImagePath, path);
 }
 
-std::string CuttlefishConfig::gdb_flag() const {
-  return (*dictionary_)[kGdbFlag].asString();
+int CuttlefishConfig::gdb_port() const {
+  return (*dictionary_)[kGdbPort].asInt();
 }
 
-void CuttlefishConfig::set_gdb_flag(const std::string& device) {
-  (*dictionary_)[kGdbFlag] = device;
+void CuttlefishConfig::set_gdb_port(int gdb_port) {
+  (*dictionary_)[kGdbPort] = gdb_port;
 }
 
 std::string CuttlefishConfig::ramdisk_image_path() const {

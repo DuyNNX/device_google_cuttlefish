@@ -132,8 +132,8 @@ class CuttlefishConfig {
   bool use_unpacked_kernel() const;
   void set_use_unpacked_kernel(bool use_unpacked_kernel);
 
-  std::string gdb_flag() const;
-  void set_gdb_flag(const std::string& gdb);
+  int gdb_port() const;
+  void set_gdb_port(int gdb_port);
 
   std::string ramdisk_image_path() const;
   void set_ramdisk_image_path(const std::string& ramdisk_image_path);
