@@ -906,6 +906,33 @@ std::vector<CuttlefishConfig::InstanceSpecific> CuttlefishConfig::Instances() co
   return instances;
 }
 
+Feature::Feature(const std::string& name) : name_(name) {
+}
+
+bool Feature::IsPresent(const CuttlefishConfig::InstanceSpecific& instance) {
+  auto dict = instance.Dictionary();
+  if (!dict->isMember("features")) {
+    return false;
+  }
+  return (*dict)["features"].isMember(name_);
+}
+
+bool Feature::Load(const CuttlefishConfig::InstanceSpecific& instance) {
+  if (!IsPresent(instance)) {
+    return false;
+  }
+  return Deserialize((*instance.Dictionary())["features"][name_]);
+}
+
+bool Feature::Save(CuttlefishConfig::MutableInstanceSpecific& instance) {
+  auto serialized = Serialize();
+  if (!serialized) {
+    return false;
+  }
+  (*instance.Dictionary())[name_] = *serialized;
+  return true;
+}
+
 int GetInstance() {
   static int instance_id = InstanceFromEnvironment();
   return instance_id;

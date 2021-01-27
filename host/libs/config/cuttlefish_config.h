@@ -448,6 +448,8 @@ class CuttlefishConfig {
     std::array<unsigned char, 6> wifi_mac_address() const;
 
     std::string factory_reset_protected_path() const;
+
+    friend class Feature;
   };
 
   // A view into an existing CuttlefishConfig object for a particular instance.
@@ -495,6 +497,8 @@ class CuttlefishConfig {
     void set_gnss_grpc_proxy_server_port(int gnss_grpc_proxy_server_port);
     // Gnss grpc proxy local file path
     void set_gnss_file_path(const std::string &gnss_file_path);
+
+    friend class Feature;
   };
 
  private:
@@ -506,6 +510,20 @@ class CuttlefishConfig {
 
   CuttlefishConfig(const CuttlefishConfig&) = delete;
   CuttlefishConfig& operator=(const CuttlefishConfig&) = delete;
+};
+
+class Feature {
+public:
+  Feature(const std::string& name);
+
+  bool IsPresent(const CuttlefishConfig::InstanceSpecific&);
+  bool Load(const CuttlefishConfig::InstanceSpecific&);
+  bool Save(CuttlefishConfig::MutableInstanceSpecific&);
+protected:
+  virtual std::unique_ptr<Json::Value> Serialize() = 0;
+  virtual bool Deserialize(const Json::Value&) = 0;
+private:
+  std::string name_;
 };
 
 // Returns the instance number as obtained from the CUTTLEFISH_INSTANCE
