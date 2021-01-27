@@ -22,6 +22,30 @@
       },
       "revId": "33ffc556de892d336c1a47acf5acc1c59c1fa741",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5fcfc90_9ca1f2ec",
+        "filename": "host/libs/audio_connector/server.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-01-27T02:53:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecc3c5ed_87ac3f36",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 22
+      },
+      "revId": "33ffc556de892d336c1a47acf5acc1c59c1fa741",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
