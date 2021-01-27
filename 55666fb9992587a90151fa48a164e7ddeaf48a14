@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef7b5b72_9d59fcf6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-01-27T21:29:00Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "55666fb9992587a90151fa48a164e7ddeaf48a14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "751affd3_7fc0d2d6",
@@ -31,6 +48,30 @@
       "writtenOn": "2021-01-27T18:22:03Z",
       "side": 1,
       "message": "1000 seconds? why so high?",
+      "range": {
+        "startLine": 56,
+        "startChar": 27,
+        "endLine": 56,
+        "endChar": 31
+      },
+      "revId": "55666fb9992587a90151fa48a164e7ddeaf48a14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b8326fe_cdadf68a",
+        "filename": "host/commands/restart_cvd/restart_cvd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-01-27T21:29:00Z",
+      "side": 1,
+      "message": "Just pessimistic about the boot times of some internal builds...",
+      "parentUuid": "751affd3_7fc0d2d6",
       "range": {
         "startLine": 56,
         "startChar": 27,
