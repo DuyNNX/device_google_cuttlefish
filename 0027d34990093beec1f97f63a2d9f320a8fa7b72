@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52bff7b8_f5eeb8c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-01-27T01:36:12Z",
+      "side": 1,
+      "message": "Could you review this? \n\nIn short, the first VNC clients shows a black screen. Jorge told me that it may be because VNC takes client connection before it has a processed JPG saved. \n\nBefore this commit, VNC gets the first client connected, \u0026 calls the very first OnFrameAfter. The frame fetching thread is created in the first OnFrameAfter. As a result, the client connection comes before the first processed frame.\n\nThe commit moves the frame fetching thread creation to SimulatedHWComposer\u0027s constructor: i.e. inside screen_connector_-\u003eSetCallback(). Without the callback properly set, the thread can\u0027t do anything. \n\nA potential issue is that the thread now fetches up to two frames ahead of any OnFrameAfter calls. The two frames are stored in the queue. \n\nTo me, it does not matter unless the guest service or anything in the stack must know that the VNC server can\u0027t even call two OnFrameAfter(). \n",
+      "revId": "0027d34990093beec1f97f63a2d9f320a8fa7b72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
