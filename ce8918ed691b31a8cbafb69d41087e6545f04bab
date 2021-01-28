@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a9b8ddb_92cc266b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-01-28T05:28:24Z",
+      "side": 1,
+      "message": "Thanks for fixing cuttlefish Bo!",
+      "revId": "ce8918ed691b31a8cbafb69d41087e6545f04bab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
