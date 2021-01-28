@@ -62,12 +62,16 @@ typedef int (*ConverterFunction)(const BufferSpec& src, const BufferSpec& dst,
                                  bool v_flip);
 int DoCopy(const BufferSpec& src, const BufferSpec& dst, bool v_flip);
 int ConvertFromYV12(const BufferSpec& src, const BufferSpec& dst, bool v_flip);
+int ConvertFromRGB565(const BufferSpec& src, const BufferSpec& dst,
+                      bool v_flip);
 
 ConverterFunction GetConverterForDrmFormat(uint32_t drm_format) {
   switch (drm_format) {
     case DRM_FORMAT_ABGR8888:
     case DRM_FORMAT_XBGR8888:
       return &DoCopy;
+    case DRM_FORMAT_RGB565:
+      return &ConvertFromRGB565;
     case DRM_FORMAT_YVU420:
       return &ConvertFromYV12;
   }
@@ -156,6 +160,24 @@ struct BufferSpec {
 
 };
 
+int ConvertFromRGB565(const BufferSpec& src, const BufferSpec& dst,
+                      bool v_flip) {
+  // Point to the upper left corner of the crop rectangle
+  uint8_t* src_buffer = src.buffer + src.crop_y * src.stride_bytes +
+                        src.crop_x * src.sample_bytes;
+  uint8_t* dst_buffer = dst.buffer + dst.crop_y * dst.stride_bytes +
+                        dst.crop_x * dst.sample_bytes;
+
+  int width = src.crop_width;
+  int height = src.crop_height;
+  if (v_flip) {
+    height = -height;
+  }
+
+  return libyuv::RGB565ToARGB(src_buffer, src.stride_bytes, dst_buffer,
+                              dst.stride_bytes, width, height);
+}
+
 int ConvertFromYV12(const BufferSpec& src, const BufferSpec& dst, bool v_flip) {
   // The following calculation of plane offsets and alignments are based on
   // swiftshader's Sampler::setTextureLevel() implementation
@@ -218,10 +240,8 @@ int DoCopy(const BufferSpec& src, const BufferSpec& dst, bool v_flip) {
   // byte stream, while libyuv formats are named based on the order of those
   // pixel components in an integer written from left to right. So
   // libyuv::FOURCC_ARGB is equivalent to HAL_PIXEL_FORMAT_BGRA_8888.
-  auto ret = libyuv::ARGBCopy(src_buffer, src.stride_bytes,
-                              dst_buffer, dst.stride_bytes,
-                              width, height);
-  return ret;
+  return libyuv::ARGBCopy(src_buffer, src.stride_bytes, dst_buffer,
+                          dst.stride_bytes, width, height);
 }
 
 int DoRotation(const BufferSpec& src, const BufferSpec& dst,
