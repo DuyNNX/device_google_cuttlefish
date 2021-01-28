@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "578a0451_c94a953b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-01-28T15:39:11Z",
+      "side": 1,
+      "message": "PTAL! Rebased on top of Steve\u0027s screen connector queue changes for confirmation UI.",
+      "revId": "e6e63fc793f85ee79ed567755499c4af2262967a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
