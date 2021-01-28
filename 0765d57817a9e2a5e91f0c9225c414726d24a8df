@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95d022fd_7d49fcfb",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-01-28T19:40:09Z",
+      "side": 1,
+      "message": "Modified the description to call out that this is a (serialized form of an) array of objects, and therefore kept the plural name.",
+      "parentUuid": "80b5af85_eeede20a",
+      "range": {
+        "startLine": 227,
+        "startChar": 4,
+        "endLine": 227,
+        "endChar": 18
+      },
+      "revId": "0765d57817a9e2a5e91f0c9225c414726d24a8df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a441593b_55677449",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18d14ac5_707431b0",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-01-28T19:40:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a441593b_55677449",
+      "range": {
+        "startLine": 229,
+        "startChar": 34,
+        "endLine": 229,
+        "endChar": 37
+      },
+      "revId": "0765d57817a9e2a5e91f0c9225c414726d24a8df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca08ca78_5d9a8b25",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-01-26T01:00:31Z",
       "side": 1,
       "message": "Should this be a fatal error? The custom_action_config one also looks like it should be fatal, so the user can react early to an issue in the config and not have to discover it in the logs.",
+      "range": {
+        "startLine": 576,
+        "startChar": 6,
+        "endLine": 576,
+        "endChar": 17
+      },
+      "revId": "0765d57817a9e2a5e91f0c9225c414726d24a8df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cdd19d5_1f2fd9d9",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-01-28T19:40:09Z",
+      "side": 1,
+      "message": "Yup, good call.",
+      "parentUuid": "ca08ca78_5d9a8b25",
       "range": {
         "startLine": 576,
         "startChar": 6,
