@@ -146,6 +146,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0d7018da_83d3f94f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1010110
+      },
+      "writtenOn": "2021-01-28T02:37:08Z",
+      "side": 1,
+      "message": "\u003e Yes, libdmabufheaps supports that, but because we maintained the codec2 ION logic, we don\u0027t use it.\n\nThis was wrong! My apologies. That said, as I wasn\u0027t happy with the implicit fallback, I\u0027ve reworked the c2 prop logic to explicitly check for dmabuf heaps and if not present, fall back to the codec2 ion path.\n\nThis should resolve my objection to this being always enabled.",
+      "parentUuid": "52b1a9a0_a9034aca",
+      "range": {
+        "startLine": 12,
+        "startChar": 18,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "2254616ff7c332f242150bf9f92910ca341205cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c44e4c33_acef0302",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
