@@ -16,6 +16,40 @@
       "message": "PTAL! Rebased on top of Steve\u0027s screen connector queue changes for confirmation UI.",
       "revId": "e6e63fc793f85ee79ed567755499c4af2262967a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "557f8b40_da52304d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-01-28T17:59:43Z",
+      "side": 1,
+      "message": "Have reviewed the screen connectors, display_handler, and simulated hw composer. Looks good to me. Only that one member data is named without trailing \u0027_\u0027. I guess maybe _ should be appended?",
+      "revId": "e6e63fc793f85ee79ed567755499c4af2262967a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2655e647_2b942aa8",
+        "filename": "host/libs/screen_connector/socket_based_screen_connector.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-01-28T17:59:43Z",
+      "side": 1,
+      "message": "Would it be frame_available_display_index_?",
+      "revId": "e6e63fc793f85ee79ed567755499c4af2262967a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
