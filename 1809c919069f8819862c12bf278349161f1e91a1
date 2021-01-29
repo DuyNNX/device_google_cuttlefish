@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c135858_fe839aef",
+        "filename": "shared/sepolicy/vendor/crash_dump.te",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2021-01-29T16:59:51Z",
+      "side": 1,
+      "message": "nit: Add a comment, or \"TODO(b/...): Remove ....\", explaining why adding \"dontaudit\" here instead of \"allow\"? \n\nI don\u0027t understand why crash_dump is accessing gpu_device, but I assume it\u0027s harmless (since the denial have been happening for a long time and nobody complained) and it reduces noise so I\u0027ll +1 here.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 38
+      },
+      "revId": "1809c919069f8819862c12bf278349161f1e91a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
