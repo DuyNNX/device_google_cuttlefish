@@ -265,8 +265,8 @@ keymaster::KeymasterEnforcement* TpmKeymasterContext::enforcement_policy() {
 // Based on https://cs.android.com/android/platform/superproject/+/master:system/keymaster/contexts/pure_soft_keymaster_context.cpp;l=261;drc=8367d5351c4d417a11f49b12394b63a413faa02d
 
 keymaster::CertificateChain TpmKeymasterContext::GenerateAttestation(
-    const keymaster::Key& key,
-    const AuthorizationSet& attest_params,
+    const keymaster::Key& key, const AuthorizationSet& attest_params,
+    const KeymasterKeyBlob& /* attestation_signing_key */,
     keymaster_error_t* error) const {
   LOG(INFO) << "TODO(b/155697200): Link attestation back to the TPM";
   keymaster_algorithm_t key_algorithm;

@@ -84,6 +84,7 @@ public:
   keymaster::CertificateChain GenerateAttestation(
       const keymaster::Key& key,
       const keymaster::AuthorizationSet& attest_params,
+      const keymaster::KeymasterKeyBlob& attestation_signing_key,
       keymaster_error_t* error) const override;
 
   keymaster::CertificateChain GenerateSelfSignedCertificate(
