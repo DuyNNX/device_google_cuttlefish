@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a9ffd74_4a017e5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-01-29T16:30:39Z",
+      "side": 1,
+      "message": "ah, crap\n\nlibsepol.report_failure: neverallow on line 49 of system/sepolicy/private/crash_dump.te (or line 38297 of policy.conf) violated by allow crash_dump gpu_device:chr_file { ioctl read write getattr map open };\nlibsepol.check_assertions: 1 neverallow failures occurred\nError while expanding policy\n",
+      "revId": "8ff9e0134f212969eb9b90cc251cbadd9e2b827d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
