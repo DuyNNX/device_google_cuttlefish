@@ -16,6 +16,23 @@
       "message": "Trying to run the lint and presubmit tests before getting a reviewer\n\n ",
       "revId": "828518fb01a98d0566d6f76ff66fe8ff843b34db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e551a87_c3749719",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-01-30T09:01:35Z",
+      "side": 1,
+      "message": "Could you review this change?\n\nThe intention was to make some useful script to upload cuttlefish to GCE, remotely run cuttlefish \u0026 play with GCE, create a GCE instance, delete it, etc. \n\nThe existing script assumes that there\u0027s created instance, upload everything altogether--not host package only, for example--, optionally run launch_cvd with little options -- no --daemon, --start_vnc_server, etc, and we must upload everything before doing launch_cvd.\n",
+      "revId": "828518fb01a98d0566d6f76ff66fe8ff843b34db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
