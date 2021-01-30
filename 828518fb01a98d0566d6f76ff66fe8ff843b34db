@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "090e3ed5_fb844a9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-01-30T08:46:08Z",
+      "side": 1,
+      "message": "Trying to run the lint and presubmit tests before getting a reviewer\n\n ",
+      "revId": "828518fb01a98d0566d6f76ff66fe8ff843b34db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
