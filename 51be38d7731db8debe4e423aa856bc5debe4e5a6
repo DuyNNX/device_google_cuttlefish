@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8524a120_c92c1908",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1672311
+      },
+      "writtenOn": "2021-02-01T23:59:40Z",
+      "side": 1,
+      "message": "Bug tracking breakage: http://b/179080848",
+      "revId": "51be38d7731db8debe4e423aa856bc5debe4e5a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
