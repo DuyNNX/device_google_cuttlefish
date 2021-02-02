@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "486eb3d0_1ca4d278",
+        "filename": "host/frontend/webrtc/lib/audio_track_source_impl.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-02-02T02:42:35Z",
+      "side": 1,
+      "message": "Is there any risk here of a race with RegisterAudioObserver? Mentioning because AddSink and RemoveSink have lock guards for interaction with OnFrame.",
+      "range": {
+        "startLine": 24,
+        "startChar": 27,
+        "endLine": 24,
+        "endChar": 36
+      },
+      "revId": "12c9c333cc1a85a5b000f2c08e649d2f1706d666",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
