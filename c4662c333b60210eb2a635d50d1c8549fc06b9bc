@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e102999e_eeb268eb",
+        "filename": "host/frontend/webrtc/audio_handler.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-02-02T00:27:01Z",
+      "side": 1,
+      "message": "Can this log an error for using an unexpected format?",
+      "range": {
+        "startLine": 173,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 16
+      },
+      "revId": "c4662c333b60210eb2a635d50d1c8549fc06b9bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32b0d12b_3e7c0d80",
+        "filename": "host/frontend/webrtc/audio_handler.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-02-02T00:27:01Z",
+      "side": 1,
+      "message": "Can this log an error for using an unexpected format?",
+      "range": {
+        "startLine": 208,
+        "startChar": 4,
+        "endLine": 209,
+        "endChar": 16
+      },
+      "revId": "c4662c333b60210eb2a635d50d1c8549fc06b9bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07f31532_b1dfba0f",
+        "filename": "host/frontend/webrtc/audio_handler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-02-02T00:27:01Z",
+      "side": 1,
+      "message": "This functionality is effectively available in the base std::vector by making `count` correspond to `buffer.size()` and replacing current uses of `buffer.size()` with `buffer.capacity()`. The main difference would be doing a resize before inserting new data, and another resize when clearing out the existing data.\n\nDo you think this would be worth it to collapse into using the std::vector directly?",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 17
+      },
+      "revId": "c4662c333b60210eb2a635d50d1c8549fc06b9bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c58aaac_cd25dae3",
+        "filename": "host/frontend/webrtc/lib/audio_track_source_impl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-02-02T00:27:01Z",
+      "side": 1,
+      "message": "Doesn\u0027t look like anything ends up happening with these, could remove them for now.",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 50
+      },
+      "revId": "c4662c333b60210eb2a635d50d1c8549fc06b9bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e47a18b_7abce84b",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-02-02T00:27:01Z",
+      "side": 1,
+      "message": "Is this still needed?",
+      "range": {
+        "startLine": 220,
+        "startChar": 45,
+        "endLine": 220,
+        "endChar": 59
+      },
+      "revId": "c4662c333b60210eb2a635d50d1c8549fc06b9bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc10358e_77447854",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-02-02T00:27:01Z",
+      "side": 1,
+      "message": "Does this require shifting the PCI ids in genfs_contexts?\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/shared/sepolicy/vendor/genfs_contexts;l\u003d1;drc\u003d84c918afdf60d34016853afb93ad45389534b555\n\ncrosvm appears to put ac97 before other pci devices:\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/crosvm/src/linux.rs;l\u003d1461;drc\u003df70350ba51e9631e3b7fe711c0296e041a61a499",
+      "range": {
+        "startLine": 294,
+        "startChar": 2,
+        "endLine": 298,
+        "endChar": 0
+      },
+      "revId": "c4662c333b60210eb2a635d50d1c8549fc06b9bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
