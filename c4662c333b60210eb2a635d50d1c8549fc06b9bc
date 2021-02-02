@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "063703ab_f3776c7a",
+        "filename": "host/frontend/webrtc/audio_handler.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-02-02T02:31:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e102999e_eeb268eb",
+      "range": {
+        "startLine": 173,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 16
+      },
+      "revId": "c4662c333b60210eb2a635d50d1c8549fc06b9bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32b0d12b_3e7c0d80",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-02-02T00:27:01Z",
       "side": 1,
       "message": "Can this log an error for using an unexpected format?",
+      "range": {
+        "startLine": 208,
+        "startChar": 4,
+        "endLine": 209,
+        "endChar": 16
+      },
+      "revId": "c4662c333b60210eb2a635d50d1c8549fc06b9bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb0606a2_1baeb8e5",
+        "filename": "host/frontend/webrtc/audio_handler.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-02-02T02:31:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32b0d12b_3e7c0d80",
       "range": {
         "startLine": 208,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d984179_d72c0853",
+        "filename": "host/frontend/webrtc/audio_handler.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-02-02T02:31:21Z",
+      "side": 1,
+      "message": "resize() is actually linear, even when there is enough capacity (it will zero out uint8_t values), though this can be avoided by using a custom allocator.\nreserve() only increases capacity, it doesn\u0027t decrease it. So to \u0027Reset\u0027 the buffer I\u0027d have to do something like resize(new_cap); shrink_to_fit(); resize(0). I\u0027d need the capacity to exactly what I asked because I\u0027d use to find out if the buffer is full.\n\nWe could change it, but there isn\u0027t a big gain in simplicity. I\u0027ll leave it like this for now.",
+      "parentUuid": "07f31532_b1dfba0f",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 17
+      },
+      "revId": "c4662c333b60210eb2a635d50d1c8549fc06b9bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c58aaac_cd25dae3",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-02-02T00:27:01Z",
       "side": 1,
       "message": "Doesn\u0027t look like anything ends up happening with these, could remove them for now.",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 50
+      },
+      "revId": "c4662c333b60210eb2a635d50d1c8549fc06b9bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a592dcc6_400bc399",
+        "filename": "host/frontend/webrtc/lib/audio_track_source_impl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-02-02T02:31:21Z",
+      "side": 1,
+      "message": "Done.\n\nThe audio observers are actually used",
+      "parentUuid": "7c58aaac_cd25dae3",
       "range": {
         "startLine": 58,
         "startChar": 2,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeade7e8_0461b92c",
+        "filename": "host/frontend/webrtc/main.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-02-02T02:31:21Z",
+      "side": 1,
+      "message": "No",
+      "parentUuid": "5e47a18b_7abce84b",
+      "range": {
+        "startLine": 220,
+        "startChar": 45,
+        "endLine": 220,
+        "endChar": 59
+      },
+      "revId": "c4662c333b60210eb2a635d50d1c8549fc06b9bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc10358e_77447854",
@@ -129,6 +249,30 @@
       "writtenOn": "2021-02-02T00:27:01Z",
       "side": 1,
       "message": "Does this require shifting the PCI ids in genfs_contexts?\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/shared/sepolicy/vendor/genfs_contexts;l\u003d1;drc\u003d84c918afdf60d34016853afb93ad45389534b555\n\ncrosvm appears to put ac97 before other pci devices:\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/crosvm/src/linux.rs;l\u003d1461;drc\u003df70350ba51e9631e3b7fe711c0296e041a61a499",
+      "range": {
+        "startLine": 294,
+        "startChar": 2,
+        "endLine": 298,
+        "endChar": 0
+      },
+      "revId": "c4662c333b60210eb2a635d50d1c8549fc06b9bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "137f3957_1fd9bbde",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-02-02T02:31:21Z",
+      "side": 1,
+      "message": "No need to shift. IIUC Crosvm always puts an ac97 device, I\u0027m only changing the backend crosvm connects to that device, the guest should see no changes.",
+      "parentUuid": "cc10358e_77447854",
       "range": {
         "startLine": 294,
         "startChar": 2,
