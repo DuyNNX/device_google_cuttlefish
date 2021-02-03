@@ -70,6 +70,7 @@ class NetworkService : public ModemService, public std::enable_shared_from_this<
   };
   RegistrationState GetVoiceRegistrationState() const;
 
+  friend class CallService;
  private:
   void InitializeServiceState();
   std::vector<CommandHandler> InitializeCommandHandlers();

@@ -158,6 +158,7 @@ void CallService::HandleDial(const Client& client, const std::string& command) {
     }
   }
 
+    LOG(DEBUG) << "bohu 1>  phone number is " << number;
   // Check the number is valid digits or not
   if (strspn(number.c_str(), "1234567890") != number.size()) {
     client.SendCommandResponse(kCmeErrorInCorrectParameters);
@@ -186,6 +187,7 @@ void CallService::HandleDial(const Client& client, const std::string& command) {
 
   if (port >= kRemotePortRange.first &&
       port <= kRemotePortRange.second) {  // May be a remote call
+    LOG(DEBUG) << "bohu 2>  treated as remote call phone number is " << number;
     std::stringstream ss;
     ss << port;
     auto remote_port = ss.str();
@@ -228,6 +230,8 @@ void CallService::HandleDial(const Client& client, const std::string& command) {
     active_calls_[index] = call_status;
   } else {
     CallStatus call_status(number);
+    LOG(DEBUG) << "bohu> phone number is " << number;
+
     call_status.is_mobile_terminated = false;
     call_status.call_state = CallStatus::CALL_STATE_DIALING;
     auto index = last_active_call_index_++;
@@ -249,6 +253,7 @@ void CallService::SendCallStatusToRemote(CallStatus& call,
                                          CallStatus::CallState state) {
   if (call.is_remote_call && call.remote_client != std::nullopt) {
     std::stringstream ss;
+    LOG(DEBUG) << "removecallstatus send call status  phone number is ";
     ss << "AT+REMOTECALL=" << state << ","
                            << call.is_voice_mode << ","
                            << call.is_multi_party << ",\""
@@ -257,7 +262,10 @@ void CallService::SendCallStatusToRemote(CallStatus& call,
 
     SendCommandToRemote(*(call.remote_client), ss.str());
     if (state == CallStatus::CALL_STATE_HANGUP) {
+      LOG(DEBUG) << "hanup removecallstatus send call status  phone number is ";
       CloseRemoteConnection(*(call.remote_client));
+    } else {
+      LOG(DEBUG) << "not-hanup removecallstatus send call status  phone number is ";
     }
   }
 }
@@ -353,6 +361,8 @@ void CallService::HandleCurrentCalls(const Client& client) {
     int mpty = iter->second.is_multi_party;
     int type = iter->second.is_international ? 145 : 129;
     std::string number = iter->second.number;
+
+    LOG(DEBUG) << "bohu: give to guest> number of phone " << number;
 
     ss.clear();
     ss << "+CLCC: " << index << "," << dir << "," << call_state << ","
@@ -642,6 +652,7 @@ void CallService::CallStateUpdate() {
  */
 void CallService::HandleRemoteCall(const Client& client,
                                    const std::string& command) {
+    LOG(DEBUG) << "bohu handle remote call>  command is " << command;
   CommandParser cmd(command);
   cmd.SkipPrefix();
 
@@ -651,6 +662,7 @@ void CallService::HandleRemoteCall(const Client& client,
   auto number = cmd.GetNextStr();
   int num_type = cmd.GetNextInt();
 
+    LOG(DEBUG) << "bohu handle remote call>  phone number is " << number;
   // According to the number to determine whether it is a existing call
   auto iter = active_calls_.begin();
   for (; iter != active_calls_.end(); ++iter) {
@@ -661,6 +673,7 @@ void CallService::HandleRemoteCall(const Client& client,
 
   switch (state) {
     case CallStatus::CALL_STATE_ACTIVE: {
+ LOG(DEBUG) << " 1 bohu handle remote call>  phone number is " << number;
       if (iter != active_calls_.end()) {
         iter->second.SetCallActive();
         if (iter->second.timeout_serial != std::nullopt) {
@@ -670,6 +683,7 @@ void CallService::HandleRemoteCall(const Client& client,
       break;
     }
     case CallStatus::CALL_STATE_HELD:
+ LOG(DEBUG) << " 2 bohu handle remote call>  phone number is " << number;
       if (iter != active_calls_.end()) {
         iter->second.SetCallBackground();
         if (iter->second.timeout_serial != std::nullopt) {
@@ -678,6 +692,7 @@ void CallService::HandleRemoteCall(const Client& client,
       }
       break;
     case CallStatus::CALL_STATE_HANGUP:
+ LOG(DEBUG) << " 3 bohu handle remote call>  phone number is " << number;
       if (iter != active_calls_.end()) {
         auto client = iter->second.remote_client;
         if (client != std::nullopt) {
@@ -690,6 +705,15 @@ void CallService::HandleRemoteCall(const Client& client,
       }
       break;
     case CallStatus::CALL_STATE_INCOMING: {
+
+    if (network_service_) {
+        if (network_service_->radio_state_ == NetworkService::RadioState::RADIO_STATE_OFF) {
+            LOG(DEBUG) << " radio is off " << number;
+            client.client_fd->Close();
+            return;
+        }
+    }
+ LOG(DEBUG) << " 4 bohu handle remote call>  phone number is " << number;
       CallStatus call_status(number);
       call_status.is_remote_call = true;
       call_status.is_voice_mode = mode;
@@ -704,6 +728,7 @@ void CallService::HandleRemoteCall(const Client& client,
       break;
     }
     default:  // Unsupported call state
+ LOG(DEBUG) << " 5 bohu handle remote call>  phone number is " << number;
       return;
   }
   thread_looper_->Post(makeSafeCallback(this, &CallService::CallStateUpdate));

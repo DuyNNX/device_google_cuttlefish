@@ -78,9 +78,14 @@ void ChannelMonitor::SetRemoteClient(cuttlefish::SharedFD client, bool is_accept
     ReadCommand(*remote_client);
   }
 
+  if (remote_client->client_fd->IsOpen()) {
   remote_client->first_read_command_ = false;
   remote_clients_.push_back(std::move(remote_client));
   LOG(DEBUG) << "added one remote client";
+  }
+  else {
+      LOG(DEBUG) << "added one remote client: " << remote_client->client_fd->getFd();
+  }
 
   // Trigger monitor loop
   if (write_pipe_->IsOpen()) {
@@ -97,6 +102,7 @@ void ChannelMonitor::AcceptIncomingConnection() {
   } else {
     auto client = std::make_unique<Client>(client_fd);
     LOG(DEBUG) << "added one RIL client";
+      LOG(DEBUG) << "added one RIL client: " << client->client_fd->getFd();
     clients_.push_back(std::move(client));
     if (clients_.size() == 1) {
       // The first connected client default to be the unsolicited commands channel
@@ -115,7 +121,7 @@ void ChannelMonitor::ReadCommand(Client& client) {
           "no new data come.";
       return;
     }
-    LOG(ERROR) << "Error reading from client fd: " << client.client_fd->StrError();
+    LOG(DEBUG) << "Error reading from client fd: " << client.client_fd->getFd() << " error : " <<client.client_fd->StrError();
     client.client_fd->Close();  // Ignore errors here
     // Erase client from the vector clients
     auto& clients = client.type == Client::REMOTE ? remote_clients_ : clients_;
