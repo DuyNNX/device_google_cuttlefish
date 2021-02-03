@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba4bf4b0_04b9849f",
+        "filename": "host/commands/launch/launch_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-02-03T05:18:34Z",
+      "side": 1,
+      "message": "What was the value of CF_FILE_SEVERITY before this patch? I\u0027m assuming it defaulted to VERBOSE.",
+      "range": {
+        "startLine": 174,
+        "startChar": 2,
+        "endLine": 174,
+        "endChar": 80
+      },
+      "revId": "9cf25e6c2bd89234beae14ef5adbce82bdf35516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
