@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c19f9c57_8c6368e6",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-02-04T19:25:11Z",
+      "side": 0,
+      "message": "I\u0027ve removed this \"true size\" logic in this change.\n\nThe original intention was that any screen size changes could be difficult to detect if the screen\u0027s web representation is also auto-resizing (e.g. 800x1000 looks the same as a `wm size 1600x2000` change if the web view auto resizes). So, if it noticed a resize, it locked the web view size to 1-to-1 match the screen size.\n\nHowever, I think given the use case of foldables, any actual screen size changes correspond with a drastic aspect ratio change, so the fold/unfold action is clear even if the web view representation auto-resizes. I don\u0027t see any other main use case for screen resizing currently, so removing that \"true size\" logic allows simpler code here.",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 31
+      },
+      "revId": "4319ebb34453c4daff813e8f3de6c25b898b7c96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

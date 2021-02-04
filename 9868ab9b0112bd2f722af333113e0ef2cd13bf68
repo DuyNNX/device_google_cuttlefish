@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87b9daba_c7fb72b7",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-02-04T19:25:11Z",
+      "side": 1,
+      "message": "This is due to how our Cuttlefish Service (aka GceService) is the actual process listening to and forwarding events on the guest. That service won\u0027t report screen size changes until it\u0027s fully launched. Disabling the buttons until that service is fully launched prevents the user from clicking fold/unfold and seeing no changes in the web UI.",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 40
+      },
+      "revId": "9868ab9b0112bd2f722af333113e0ef2cd13bf68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
