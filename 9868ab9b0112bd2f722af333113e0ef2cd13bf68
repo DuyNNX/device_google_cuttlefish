@@ -45,6 +45,30 @@
       },
       "revId": "9868ab9b0112bd2f722af333113e0ef2cd13bf68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27eb3d75_1a3e8b70",
+        "filename": "shared/config/config_foldable.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-02-04T21:05:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c807d52_ba4bcebd",
+      "range": {
+        "startLine": 2,
+        "startChar": 1,
+        "endLine": 3,
+        "endChar": 16
+      },
+      "revId": "9868ab9b0112bd2f722af333113e0ef2cd13bf68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
