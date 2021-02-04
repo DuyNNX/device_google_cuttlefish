@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ac0580d_e504a50b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-02-04T20:32:33Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "9cf25e6c2bd89234beae14ef5adbce82bdf35516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba4bf4b0_04b9849f",
@@ -14,6 +31,30 @@
       "writtenOn": "2021-02-03T05:18:34Z",
       "side": 1,
       "message": "What was the value of CF_FILE_SEVERITY before this patch? I\u0027m assuming it defaulted to VERBOSE.",
+      "range": {
+        "startLine": 174,
+        "startChar": 2,
+        "endLine": 174,
+        "endChar": 80
+      },
+      "revId": "9cf25e6c2bd89234beae14ef5adbce82bdf35516",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8bd0342_d49a0f07",
+        "filename": "host/commands/launch/launch_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-02-04T20:32:33Z",
+      "side": 1,
+      "message": "It was unset before this, but the code that looked for the environment variable did default to VERBOSE.\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/tee_logging.cpp;l\u003d77;drc\u003d27a0de946f2bf69b249771781dac3d0caea4496f",
+      "parentUuid": "ba4bf4b0_04b9849f",
       "range": {
         "startLine": 174,
         "startChar": 2,
