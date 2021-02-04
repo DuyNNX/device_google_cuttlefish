@@ -1,0 +1,24 @@
+{
+	"x_res" : 816,
+	"y_res" : 2260,
+	"dpi" : 386,
+	"memory_mb" : 4096,
+	"custom_actions" : [
+		{
+			"shell_command":"wm size 1768x2208",
+			"button":{
+				"command":"unfold",
+				"title":"Unfold",
+				"icon_name":"chrome_reader_mode"
+			}
+		},
+		{
+			"shell_command":"wm size 816x2260",
+			"button":{
+				"command":"fold",
+				"title":"Fold",
+				"icon_name":"smartphone"
+			}
+		}
+	]
+}

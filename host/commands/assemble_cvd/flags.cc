@@ -39,7 +39,7 @@ using google::FlagSettingMode::SET_FLAGS_DEFAULT;
 DEFINE_string(config, "phone",
               "Config preset name. Will automatically set flag fields "
               "using the values from this file of presets. Possible values: "
-              "phone,tablet,auto,tv");
+              "phone,tablet,foldable,auto,tv");
 
 DEFINE_int32(cpus, 2, "Virtual CPU count.");
 DEFINE_string(data_policy, "use_existing", "How to handle userdata partition."
@@ -745,10 +745,7 @@ void SetDefaultFlagsFromConfigPreset() {
   std::string config_preset = FLAGS_config;  // The name of the preset config.
   std::string config_file_path;  // The path to the preset config JSON.
   const std::set<std::string> allowed_config_presets = {
-      "phone",
-      "tablet",
-      "tv",
-      "auto",
+      "phone", "tablet", "foldable", "tv", "auto",
   };
 
   // If the user specifies a --config name, then use that config
