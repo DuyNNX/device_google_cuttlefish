@@ -421,6 +421,30 @@
       },
       "revId": "cc8c48d661a90c48fdccd7311335d0c6d4bdd33e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffe597c6_6ee2d269",
+        "filename": "host/libs/msg_queue/msg_queue.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-02-05T03:15:17Z",
+      "side": 1,
+      "message": "This is fixed.",
+      "parentUuid": "8ab5099f_4a6c2345",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 1
+      },
+      "revId": "cc8c48d661a90c48fdccd7311335d0c6d4bdd33e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
