@@ -296,6 +296,13 @@ keymaster::CertificateChain TpmKeymasterContext::GenerateAttestation(
     return {};
   }
 
+  // DEVICE_UNIQUE_ATTESTATION is only allowed for strongbox devices. See
+  // hardware/interfaces/security/keymint/aidl/android/hardware/security/keymint/Tag.aidl
+  if (attest_params.find(keymaster::TAG_DEVICE_UNIQUE_ATTESTATION) != -1) {
+    *error = KM_ERROR_UNIMPLEMENTED;
+    return {};
+  }
+
   return keymaster::generate_attestation(
       asymmetric_key, attest_params,
       move(attestation_chain),
