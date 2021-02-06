@@ -1169,6 +1169,21 @@ void NetworkService::HandleReceiveRemoteCTEC(const Client& client,
   }
 }
 
+void NetworkService::applySignalPercentage(double percentd) {
+  SetSignalStrengthValue(signal_strength_.gsm_rssi, kGSMSignalStrength,
+                         percentd);
+  SetSignalStrengthValue(signal_strength_.cdma_dbm, kCDMASignalStrength,
+                         percentd);
+  SetSignalStrengthValue(signal_strength_.evdo_dbm, kEVDOSignalStrength,
+                         percentd);
+  SetSignalStrengthValue(signal_strength_.lte_rssi, kLTESignalStrength,
+                         percentd);
+  SetSignalStrengthValue(signal_strength_.wcdma_rssi, kWCDMASignalStrength,
+                         percentd);
+  SetSignalStrengthValue(signal_strength_.nr_ss_rsrp, kNRSignalStrength,
+                         percentd);
+}
+
 /* AT+REMOTESIGNAL: percent */
 void NetworkService::HandleReceiveRemoteSignal(const Client& client,
                                                std::string& command) {
@@ -1177,40 +1192,18 @@ void NetworkService::HandleReceiveRemoteSignal(const Client& client,
   std::string percents = command.substr(std::string("AT+REMOTESIGNAL:").size());
   double percentd = std::stoi(percents, nullptr, 10) / 100.0;
 
-  switch (current_network_mode_) {
-    case M_MODEM_TECH_GSM:
-      SetSignalStrengthValue(signal_strength_.gsm_rssi, kGSMSignalStrength,
-                             percentd);
-      break;
-    case M_MODEM_TECH_CDMA:
-      SetSignalStrengthValue(signal_strength_.cdma_dbm, kCDMASignalStrength,
-                             percentd);
-      break;
-    case M_MODEM_TECH_EVDO:
-      SetSignalStrengthValue(signal_strength_.evdo_dbm, kEVDOSignalStrength,
-                             percentd);
-      break;
-    case M_MODEM_TECH_LTE:
-      SetSignalStrengthValue(signal_strength_.lte_rssi, kLTESignalStrength,
-                             percentd);
-      break;
-    case M_MODEM_TECH_WCDMA:
-      SetSignalStrengthValue(signal_strength_.wcdma_rssi, kWCDMASignalStrength,
-                             percentd);
-      break;
-    case M_MODEM_TECH_NR:
-      SetSignalStrengthValue(signal_strength_.nr_ss_rsrp, kNRSignalStrength,
-                             percentd);
-      break;
-    default:
-      break;
+  if (percentd >= 0 && percentd <= 1.0) {
+    percentd_ = percentd;
+  } else {
+    LOG(DEBUG) << "out of bound signal strength: " << percentd;
+    return;
   }
 
-  auto command2 = GetSignalStrength();
-  SendUnsolicitedCommand(command2);
+  OnSignalStrengthChanged();
 }
 
 void NetworkService::OnSignalStrengthChanged() {
+  applySignalPercentage(percentd_);
   auto command = GetSignalStrength();
   SendUnsolicitedCommand(command);
 }
