@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "595386ec_bece4c0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-02-06T02:10:59Z",
+      "side": 1,
+      "message": "Hi Tristan, I am sending the review as you are using this script.\n\nThe commit only includes the following:\n 1. ANDROID_SOONG_HOST_OUT is looked up first before ANDROID_HOST_OUT\n    to determine the default value of -host-dir\n 2. The default user for GCE instances prefers $USER to vsoc-01\n    - Recently, gcloud seems to have changed the default user from vsoc-01 to $USER\n\nIf this works with your usage, could you give code review +2? Thank you!",
+      "revId": "318bb3766791482c294a717c612417422eb1af39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
