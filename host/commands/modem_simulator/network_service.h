@@ -85,6 +85,7 @@ class NetworkService : public ModemService, public std::enable_shared_from_this<
   void SetSignalStrengthValue(int& value, const std::pair<int, int>& range,
                               double percentd);
   std::string GetSignalStrength();
+  void applySignalPercentage(double percentd);
 
   MiscService* misc_service_ = nullptr;
   SimService* sim_service_ = nullptr;
@@ -254,6 +255,7 @@ class NetworkService : public ModemService, public std::enable_shared_from_this<
     }
   };
 
+  double percentd_{0.8};
   SignalStrength signal_strength_;
 
   /* Data / voice Registration State */
