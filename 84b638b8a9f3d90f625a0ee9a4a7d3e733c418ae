@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c6d2a87_6f54c783",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-02-07T06:01:25Z",
+      "side": 1,
+      "message": "Looks like `asit/ota/incremental_with_resume` is still in PRESUBMIT and failing upstream, blocking any changes to device/google/cuttlefish.",
+      "revId": "84b638b8a9f3d90f625a0ee9a4a7d3e733c418ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
