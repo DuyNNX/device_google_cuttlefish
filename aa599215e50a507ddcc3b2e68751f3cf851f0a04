@@ -51,6 +51,42 @@
       "message": "We can submit this as a proof of concept to get bootconfig support baked and convert the rest of the androidboot.* params at a later date. Thoughts?",
       "revId": "aa599215e50a507ddcc3b2e68751f3cf851f0a04",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "449f9c38_2b68061c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-02-08T20:59:36Z",
+      "side": 1,
+      "message": "Nice! I was missing the repacker part of that. Thanks for the links. I\u0027ll make the changes for that in a follow on CL if that\u0027s ok.",
+      "parentUuid": "894dd56f_beb6e2fc",
+      "revId": "aa599215e50a507ddcc3b2e68751f3cf851f0a04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff69097f_b9cc371f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-02-08T20:59:36Z",
+      "side": 1,
+      "message": "Yeah, that was my intention.",
+      "parentUuid": "afc64345_528585d0",
+      "revId": "aa599215e50a507ddcc3b2e68751f3cf851f0a04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
