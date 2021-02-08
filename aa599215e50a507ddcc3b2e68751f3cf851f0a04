@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "762268bd_783cec9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-02-08T19:35:58Z",
+      "side": 1,
+      "message": "These look good, but we set a bunch in cuttlefish launcher C++ code as well that need to be updated. The repacker needs to be adjusted to modify the baked bootconfig.",
+      "revId": "aa599215e50a507ddcc3b2e68751f3cf851f0a04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
