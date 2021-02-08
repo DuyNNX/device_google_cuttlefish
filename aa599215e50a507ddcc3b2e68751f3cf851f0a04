@@ -16,6 +16,24 @@
       "message": "These look good, but we set a bunch in cuttlefish launcher C++ code as well that need to be updated. The repacker needs to be adjusted to modify the baked bootconfig.",
       "revId": "aa599215e50a507ddcc3b2e68751f3cf851f0a04",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "894dd56f_beb6e2fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-02-08T20:38:22Z",
+      "side": 1,
+      "message": "FYI the kernel args settings are here https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/config/kernel_args.cpp;drc\u003d4a8e18730bc30d28cbc081c8b35b852519f2315a\n\nand the repacker is here https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/assemble_cvd/boot_image_utils.cc;drc\u003dda72b1fc189e6d236dee0f0b8973f6e4c7d0fd24",
+      "parentUuid": "762268bd_783cec9d",
+      "revId": "aa599215e50a507ddcc3b2e68751f3cf851f0a04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
