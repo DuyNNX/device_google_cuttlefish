@@ -1,0 +1,30 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000008046951",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1580215?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f54a2e9e_2540bec6",
+        "filename": "host/libs/graphics_detector/include/KHR/khrplatform.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-02-09T17:30:03Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027complex\u0027, \u0027unexpected\u0027, or \u0027placeholder\u0027; see https://developers.google.com/style/inclusive-documentation#ableist-language for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 272,
+        "startChar": 3,
+        "endLine": 272,
+        "endChar": 8
+      },
+      "revId": "3c2b18a04f558ba3d1bf259bb7583ffe6315218f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
