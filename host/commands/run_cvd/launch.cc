@@ -161,6 +161,12 @@ std::vector<SharedFD> LaunchKernelLogMonitor(
   return ret;
 }
 
+void LaunchRootCanal(ProcessMonitor* process_monitor) {
+  Command command(RootCanalBinary());
+  process_monitor->AddCommand(std::move(command));
+  return;
+}
+
 void LaunchLogcatReceiver(const CuttlefishConfig& config,
                           ProcessMonitor* process_monitor) {
   auto instance = config.ForDefaultInstance();
