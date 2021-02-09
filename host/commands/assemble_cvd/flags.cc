@@ -696,6 +696,9 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
       instance.set_gnss_file_path(gnss_file_paths[num-1]);
     }
 
+    instance.set_rootcanal_hci_port(7300 + num - 1);
+    instance.set_rootcanal_link_port(7400 + num - 1);
+
     instance.set_device_title(FLAGS_device_title);
 
     instance.set_virtual_disk_paths({

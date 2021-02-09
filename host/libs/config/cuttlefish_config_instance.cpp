@@ -64,6 +64,9 @@ const char* kWifiMacAddress = "wifi_mac_address";
 const char* kGnssGrpcProxyServerPort = "gnss_grpc_proxy_server_port";
 const char* kGnssFilePath = "gnss_file_path";
 
+const char* kRootcanalHciPort = "rootcanal_hci_port";
+const char* kRootcanalLinkPort = "rootcanal_link_port";
+
 }  // namespace
 
 Json::Value* CuttlefishConfig::MutableInstanceSpecific::Dictionary() {
@@ -369,6 +372,24 @@ int CuttlefishConfig::InstanceSpecific::config_server_port() const {
 
 void CuttlefishConfig::MutableInstanceSpecific::set_config_server_port(int config_server_port) {
   (*Dictionary())[kConfigServerPort] = config_server_port;
+}
+
+int CuttlefishConfig::InstanceSpecific::rootcanal_hci_port() const {
+  return (*Dictionary())[kRootcanalHciPort].asInt();
+}
+
+void CuttlefishConfig::MutableInstanceSpecific::set_rootcanal_hci_port(
+    int rootcanal_hci_port) {
+  (*Dictionary())[kRootcanalHciPort] = rootcanal_hci_port;
+}
+
+int CuttlefishConfig::InstanceSpecific::rootcanal_link_port() const {
+  return (*Dictionary())[kRootcanalLinkPort].asInt();
+}
+
+void CuttlefishConfig::MutableInstanceSpecific::set_rootcanal_link_port(
+    int rootcanal_link_port) {
+  (*Dictionary())[kRootcanalLinkPort] = rootcanal_link_port;
 }
 
 void CuttlefishConfig::MutableInstanceSpecific::set_webrtc_device_id(

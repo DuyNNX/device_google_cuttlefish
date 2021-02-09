@@ -226,6 +226,16 @@ std::vector<std::string> KernelCommandLineFromConfig(
 
   kernel_cmdline.push_back("androidboot.verifiedbootstate=orange");
 
+  if (instance.rootcanal_hci_port()) {
+    kernel_cmdline.push_back(concat("androidboot.vsock_rootcanal_hci_port=",
+                                    instance.rootcanal_hci_port()));
+  }
+
+  if (instance.rootcanal_link_port()) {
+    kernel_cmdline.push_back(concat("androidboot.vsock_rootcanal_link_port=",
+                                    instance.rootcanal_link_port()));
+  }
+
   AppendVector(&kernel_cmdline, config.extra_kernel_cmdline());
 
   return kernel_cmdline;
