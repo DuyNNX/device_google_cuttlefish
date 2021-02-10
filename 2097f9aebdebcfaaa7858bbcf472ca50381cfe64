@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88aaf43e_c1269ccc",
+        "filename": "host/commands/fetcher/fetch_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-02-10T06:47:45Z",
+      "side": 1,
+      "message": "nit: Not a big deal, but it bothers me a little that this parameter is passed by value instead of by const reference. I understand that the reference doesn\u0027t really help because of the need to ensure it ends with \u0027/\u0027, which forces you to make a copy of the string anyways. An alternative would be to have an assert in this function that the path ends in \u0027/\u0027 and ensure that in the calling function, that way the copy is only made once if necessary.",
+      "range": {
+        "startLine": 219,
+        "startChar": 44,
+        "endLine": 219,
+        "endChar": 73
+      },
+      "revId": "2097f9aebdebcfaaa7858bbcf472ca50381cfe64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "304f422b_ba30c4e9",
+        "filename": "host/commands/fetcher/fetch_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-02-10T06:47:45Z",
+      "side": 1,
+      "message": "IIRC you don\u0027t need to call the string_view constructor directly, it supports implicit conversion from any string-like type (string, char* ,etc)",
+      "range": {
+        "startLine": 221,
+        "startChar": 31,
+        "endLine": 221,
+        "endChar": 47
+      },
+      "revId": "2097f9aebdebcfaaa7858bbcf472ca50381cfe64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcd6d322_877e310a",
+        "filename": "host/commands/fetcher/fetch_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-02-10T06:47:45Z",
+      "side": 1,
+      "message": "same with this variable. you should be able to just use directory_prefix here.",
+      "range": {
+        "startLine": 227,
+        "startChar": 52,
+        "endLine": 227,
+        "endChar": 72
+      },
+      "revId": "2097f9aebdebcfaaa7858bbcf472ca50381cfe64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
