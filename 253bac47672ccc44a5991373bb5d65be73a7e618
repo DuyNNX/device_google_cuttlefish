@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82b2b541_946bcd67",
+        "filename": "host/commands/log_tee/log_tee.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-02-10T02:08:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f29e7660_ce109c21",
+      "range": {
+        "startLine": 73,
+        "startChar": 10,
+        "endLine": 73,
+        "endChar": 17
+      },
+      "revId": "253bac47672ccc44a5991373bb5d65be73a7e618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2e4652c_c5069370",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-02-09T23:27:21Z",
       "side": 1,
       "message": "It looks like there is a lot of text from the gfxstream code which isn\u0027t annotated as anything...\n\nMaybe we should default to DEBUG rather than INFO?\n\n    crosvm I 02-09 15:24:02 1602169 1602169 log_tee.cpp:75] gfxstream_backend_init:291 start. display dimensions: width 720 height 1280. backend flags: 0x0 renderer flags: 0x19\n    crosvm I 02-09 15:24:02 1602169 1602169 log_tee.cpp:75] gfxstream_backend_init:344 Vulkan enabled? 1\n    crosvm I 02-09 15:24:02 1602169 1602169 log_tee.cpp:75] gfxstream_backend_init:345 egl2egl enabled? 1\n    crosvm I 02-09 15:24:02 1602169 1602169 log_tee.cpp:75] gfxstream_backend_init:346 ignore host gl errors enabled? 0\n    crosvm I 02-09 15:24:02 1602169 1602169 log_tee.cpp:75] gfxstream_backend_init:347 syncfd enabled? 1\n    crosvm I 02-09 15:24:02 1602169 1602169 log_tee.cpp:75] gfxstream_backend_init:348 use native texture decompression if available? 0\n    crosvm I 02-09 15:24:02 1602169 1602169 log_tee.cpp:75] gfxstream_backend_init:349 enable BPTC support if available? 0\n    crosvm I 02-09 15:24:02 1602169 1602169 log_tee.cpp:75] gfxstream_backend_init:350 enable S3TC support if available? 0\n    crosvm I 02-09 15:24:02 1602169 1602169 log_tee.cpp:75] gfxstream_backend_init:351 surfaceless? 1\n    crosvm I 02-09 15:24:02 1602169 1602169 log_tee.cpp:75] gfxstream_backend_init:352 OpenGL ES 3.1 enabled? 0\n    crosvm I 02-09 15:24:02 1602169 1602169 log_tee.cpp:75] gfxstream_backend_init:353 guest using ANGLE? 0\n    crosvm I 02-09 15:24:02 1602169 1602169 log_tee.cpp:75] open:64 SharedLibrary::open for [libvulkan.so]\n    crosvm I 02-09 15:24:02 1602169 1602169 log_tee.cpp:75] open:75 SharedLibrary::open for [libvulkan.so]: not found in map, open for the first time\n    crosvm I 02-09 15:24:02 1602169 1602169 log_tee.cpp:75] do_open:190 SharedLibrary::open for [libvulkan.so] (posix): begin\n    crosvm I 02-09 15:24:02 1602169 1602169 log_tee.cpp:75] do_open:243 SharedLibrary::open for [libvulkan.so] (posix,linux): call dlopen on [libvulkan.so]\n    crosvm I 02-09 15:24:02 1602169 1602169 log_tee.cpp:75] added library libvulkan.so\n    crosvm I 02-09 15:24:02 1602169 1602169 log_tee.cpp:75] open:75 SharedLibrary::open for [libGLESv2.so]: not found in map, open for the first time\n    crosvm I 02-09 15:24:02 1602169 1602169 log_tee.cpp:75] do_open:190 SharedLibrary::open for [libGLESv2.so] (posix): begin\n    crosvm I 02-09 15:24:02 1602169 1602169 log_tee.cpp:75] do_open:243 SharedLibrary::open for [libGLESv2.so] (posix,linux): call dlopen on [libGLESv2.so]\n    crosvm I 02-09 15:24:02 1602169 1602169 log_tee.cpp:75] open:75 SharedLibrary::open for [libEGL.so]: not found in map, open for the first time\n    crosvm I 02-09 15:24:02 1602169 1602169 log_tee.cpp:75] do_open:190 SharedLibrary::open for [libEGL.so] (posix): begin\n    crosvm I 02-09 15:24:02 1602169 1602169 log_tee.cpp:75] do_open:243 SharedLibrary::open for [libEGL.so] (posix,linux): call dlopen on [libEGL.so]\n    crosvm I 02-09 15:24:02 1602169 1602169 log_tee.cpp:75] initialize: interop? 0\n    crosvm I 02-09 15:24:02 1602169 1602169 log_tee.cpp:75] initialize: glvk interop final: 0\n    crosvm I 02-09 15:24:02 1602169 1602169 log_tee.cpp:75] gfxstream_backend_init:463 GL strings; [Mesa/X.org] [llvmpipe (LLVM 11.0.0, 256 bits)] [OpenGL ES 3.2 Mesa 20.2.4].\n    crosvm I 02-09 15:24:02 1602169 1602169 log_tee.cpp:75] \n    crosvm I 02-09 15:24:02 1602169 1602169 log_tee.cpp:75] gfxstream_backend_init:481 Started renderer\n    crosvm I 02-09 15:24:02 1602169 1602169 log_tee.cpp:75] set_post_callback:511 using display type: wayland shared mem\n    crosvm I 02-09 15:24:02 1602169 1602169 log_tee.cpp:75] getMultiDisplay (mock) id 0",
+      "range": {
+        "startLine": 75,
+        "startChar": 6,
+        "endLine": 75,
+        "endChar": 27
+      },
+      "revId": "253bac47672ccc44a5991373bb5d65be73a7e618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a491304_3be5f69d",
+        "filename": "host/commands/log_tee/log_tee.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-02-10T02:08:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2e4652c_c5069370",
       "range": {
         "startLine": 75,
         "startChar": 6,
