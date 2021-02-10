@@ -1331,6 +1331,11 @@ error:
  */
 static int networkModePossible(ModemInfo *mdm, int nm)
 {
+    const int asize = sizeof(net2modem) / sizeof(net2modem[0]);
+    if (nm >= asize || nm < 0) {
+        RLOGW("%s %d: invalid net2modem index: %d", __func__, __LINE__, nm);
+        return 0;
+    }
     if ((net2modem[nm] & mdm->supportedTechs) == net2modem[nm]) {
        return 1;
     }
