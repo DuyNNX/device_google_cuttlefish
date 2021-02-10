@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2387eb3e_52ba38e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-02-10T19:25:20Z",
+      "side": 1,
+      "message": "Seems like the bootloader failed to jump to the kernel per presubmit logs (kernel.log in the avd boot tests). Can you debug this on aosp-master cuttlefish with your other changes backed out?",
+      "revId": "eba8ecc7926815c8379030685212e1e559e4ca6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
