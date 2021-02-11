@@ -33,7 +33,6 @@
 #include "common/libs/utils/files.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/known_paths.h"
-#include "host/libs/vm_manager/qemu_manager.h"
 
 namespace cuttlefish {
 namespace vm_manager {
@@ -93,7 +92,7 @@ bool Stop() {
 /* static */ std::string CrosvmManager::name() { return "crosvm"; }
 
 bool CrosvmManager::IsSupported() {
-  return HostSupportsQemuCli();
+  return true;
 }
 
 std::vector<std::string> CrosvmManager::ConfigureGpuMode(

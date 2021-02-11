@@ -145,10 +145,12 @@ bool RemoveFile(const std::string& file) {
 
 std::string ReadFile(const std::string& file) {
   std::string contents;
+  LOG(INFO) << "Opening " << file;
   std::ifstream in(file, std::ios::in | std::ios::binary);
   in.seekg(0, std::ios::end);
   contents.resize(in.tellg());
   in.seekg(0, std::ios::beg);
+  LOG(INFO) << "Reading";
   in.read(&contents[0], contents.size());
   in.close();
   return(contents);

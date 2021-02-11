@@ -126,6 +126,7 @@ std::unique_ptr<BootImageUnpacker> CreateBootImageUnpacker() {
 }
 
 static bool DecompressKernel(const std::string& src, const std::string& dst) {
+  LOG(INFO) << "Decompress " << src << " to " << dst;
   Command decomp_cmd(DefaultHostArtifactsPath("bin/extract-vmlinux"));
   decomp_cmd.AddParameter(src);
   std::string current_path = getenv("PATH") == nullptr ? "" : getenv("PATH");
@@ -380,7 +381,9 @@ void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
   CHECK(FileHasContent(FLAGS_vendor_boot_image))
       << "File not found: " << FLAGS_vendor_boot_image;
 
+  LOG(INFO) << "CreateDynamicDiskFiles";
   if (!FLAGS_use_bootloader) {
+    LOG(INFO) << "Unpack";
     auto success =
         boot_img_unpacker->Unpack(
             config->ramdisk_image_path(),
