@@ -213,6 +213,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5391ccf_165a97a4",
+        "filename": "host/libs/msg_queue/msg_queue.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2021-02-11T20:35:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0cd34cd_eb672408",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 15
+      },
+      "revId": "cc8c48d661a90c48fdccd7311335d0c6d4bdd33e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb19a189_17c2d4eb",
@@ -236,6 +260,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7be33157_1b58c2b4",
+        "filename": "host/libs/msg_queue/msg_queue.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2021-02-11T20:35:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb19a189_17c2d4eb",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 31
+      },
+      "revId": "cc8c48d661a90c48fdccd7311335d0c6d4bdd33e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae6275ee_e597e435",
@@ -249,6 +297,30 @@
       "writtenOn": "2020-12-12T00:01:52Z",
       "side": 1,
       "message": "nit: The manual page is a bit unclear here, saying \"If IPC_NOWAIT is specified in msgflg, then the call instead fails with the error EAGAIN.\"\n\nGiven that every other \"fails with\" line references errno, this one probably uses it as well.",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 11
+      },
+      "revId": "cc8c48d661a90c48fdccd7311335d0c6d4bdd33e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aff2dcc_a1998b53",
+        "filename": "host/libs/msg_queue/msg_queue.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2021-02-11T20:35:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae6275ee_e597e435",
       "range": {
         "startLine": 49,
         "startChar": 4,
