@@ -69,6 +69,24 @@
       "parentUuid": "29691016_6db02428",
       "revId": "efcddd0a37553e9199a93cd41250957c1c86003a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4e559ba_e2d4e5ea",
+        "filename": "host/commands/metrics/proto/common.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-02-11T21:11:43Z",
+      "side": 1,
+      "message": "Did this not end up working? It looks like the file was removed and then re-added.",
+      "parentUuid": "e1cfecdb_0a011d36",
+      "revId": "efcddd0a37553e9199a93cd41250957c1c86003a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
