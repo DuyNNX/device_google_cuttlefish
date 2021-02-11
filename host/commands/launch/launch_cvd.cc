@@ -177,7 +177,7 @@ int main(int argc, char** argv) {
   FLAGS_report_anonymous_usage_stats = ValidateMetricsConfirmation(use_metrics);
 
   // TODO(b/159068082) Make decisions based on this value in assemble_cvd
-  LOG(INFO) << "Host changed from last run: " << HostToolsUpdated();
+  LOG(DEBUG) << "Host changed from last run: " << HostToolsUpdated();
 
   cuttlefish::SharedFD assembler_stdout, assembler_stdout_capture;
   cuttlefish::SharedFD::Pipe(&assembler_stdout_capture, &assembler_stdout);

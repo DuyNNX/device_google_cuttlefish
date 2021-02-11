@@ -30,7 +30,7 @@ bool DeviceRegistry::RegisterDevice(
   }
 
   devices_.try_emplace(device_id, device_handler);
-  LOG(INFO) << "Registered device: '" << device_id << "'";
+  LOG(DEBUG) << "Registered device: '" << device_id << "'";
   return true;
 }
 
@@ -42,13 +42,13 @@ void DeviceRegistry::UnRegisterDevice(const std::string& device_id) {
     return;
   }
   devices_.erase(record);
-  LOG(INFO) << "Unregistered device: '" << device_id << "'";
+  LOG(DEBUG) << "Unregistered device: '" << device_id << "'";
 }
 
 std::shared_ptr<DeviceHandler> DeviceRegistry::GetDevice(
     const std::string& device_id) {
   if (devices_.count(device_id) == 0) {
-    LOG(INFO) << "Requested device (" << device_id << ") is not registered";
+    LOG(DEBUG) << "Requested device (" << device_id << ") is not registered";
     return nullptr;
   }
   auto device_handler = devices_[device_id].lock();

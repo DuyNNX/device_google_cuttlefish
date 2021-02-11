@@ -68,12 +68,12 @@ void WaylandServer::ServerLoop(int fd) {
     CHECK(socket != nullptr)
         << "Failed to start WaylandServer: failed to create socket";
 
-    LOG(INFO) << "WaylandServer running on socket " << socket;
+    LOG(DEBUG) << "WaylandServer running on socket " << socket;
   } else {
     CHECK(wl_display_add_socket_fd(server_state_->display_, fd) == 0)
         << "Failed to start WaylandServer: failed to use fd " << fd;
 
-    LOG(INFO) << "WaylandServer running on socket " << fd;
+    LOG(DEBUG) << "WaylandServer running on socket " << fd;
   }
 
   wl_display_init_shm(server_state_->display_);

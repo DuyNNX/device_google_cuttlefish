@@ -184,18 +184,18 @@ void WaitForAdbDisconnection(const std::string& address) {
   while (true) {
     auto sock = cuttlefish::SharedFD::SocketLocalClient(kAdbDaemonPort, SOCK_STREAM);
     if (!AdbSendMessage(sock, MakeTransportMessage(address))) {
-      LOG(WARNING) << "transport message failed, response body: "
-                   << RecvAdbResponse(sock);
+      LOG(DEBUG) << "transport message failed, response body: "
+                 << RecvAdbResponse(sock);
       break;
     }
     if (!AdbSendMessage(sock, MakeShellUptimeMessage())) {
-      LOG(WARNING) << "adb shell uptime message failed";
+      LOG(DEBUG) << "adb shell uptime message failed";
       break;
     }
 
     auto uptime = RecvUptimeResult(sock);
     if (uptime < 0) {
-      LOG(WARNING) << "couldn't read uptime result";
+      LOG(DEBUG) << "couldn't read uptime result";
       break;
     }
     LOG(VERBOSE) << "device on " << address << " uptime " << uptime;

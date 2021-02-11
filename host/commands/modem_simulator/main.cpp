@@ -71,9 +71,10 @@ int main(int argc, char** argv) {
     android::base::SetLogger(cuttlefish::LogToStderrAndFiles(log_files));
   }
 
-  LOG(INFO) << "Start modem simulator, server_fds: " << FLAGS_server_fds
-            << ", Sim type: " << ((FLAGS_sim_type == 2) ?
-                "special for CtsCarrierApiTestCases" : "normal" );
+  LOG(DEBUG) << "Start modem simulator, server_fds: " << FLAGS_server_fds
+             << ", Sim type: "
+             << ((FLAGS_sim_type == 2) ? "special for CtsCarrierApiTestCases"
+                                       : "normal");
 
   auto server_fds = ServerFdsFromCmdline();
   if (server_fds.empty()) {
@@ -141,7 +142,7 @@ int main(int argc, char** argv) {
         continue;
       }
       if (buf == "STOP") {  // Exit request from parent process
-        LOG(INFO) << "Exit request from parent process";
+        LOG(DEBUG) << "Exit request from parent process";
         nvram_config->SaveToFile(nvram_config_file);
         for (auto modem : modem_simulators) {
           modem->SaveModemState();

@@ -176,7 +176,7 @@ std::shared_ptr<WebSocketHandler> WebSocketServer::InstantiateHandler(
     LOG(ERROR) << "Wrong path provided in URI: " << uri_path;
     return nullptr;
   } else {
-    LOG(INFO) << "Creating handler for " << uri_path;
+    LOG(DEBUG) << "Creating handler for " << uri_path;
     return it->second->Build(wsi);
   }
 }
