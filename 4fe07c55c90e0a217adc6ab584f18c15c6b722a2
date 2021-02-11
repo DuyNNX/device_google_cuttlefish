@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fad6f39_a747251b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-02-11T19:18:27Z",
+      "side": 1,
+      "message": "Added the bootconfig kernel parameter to the build.",
+      "revId": "4fe07c55c90e0a217adc6ab584f18c15c6b722a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
