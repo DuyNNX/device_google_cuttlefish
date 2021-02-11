@@ -7488,6 +7488,7 @@ typedef enum {
  */
 #define RIL_REQUEST_GET_ALLOWED_NETWORK_TYPE_BITMAP 168
 
+/* Make sure to update ril_commands.h when changing this constant. */
 #define RIL_REQUEST_LAST RIL_REQUEST_GET_ALLOWED_NETWORK_TYPE_BITMAP
 
 /***********************************************************************/
@@ -7595,6 +7596,7 @@ typedef enum {
 
 #define RIL_REQUEST_CONFIG_GET_HAL_DEVICE_CAPABILITIES 607
 
+/* Make sure to update ril_config_commands.h when changing this constant. */
 #define RIL_REQUEST_RADIO_CONFIG_LAST    RIL_REQUEST_CONFIG_GET_HAL_DEVICE_CAPABILITIES
 /* }@ */
 
