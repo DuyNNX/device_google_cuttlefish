@@ -213,7 +213,7 @@ DEFINE_string(setupwizard_mode, "DISABLED",
 DEFINE_string(qemu_binary,
               "/usr/bin/qemu-system-x86_64",
               "The qemu binary to use");
-DEFINE_string(crosvm_binary, DefaultHostArtifactsPath("bin/crosvm"),
+DEFINE_string(crosvm_binary, "/system/bin/crosvm",
               "The Crosvm binary to use");
 DEFINE_string(tpm_device, "", "A host TPM device to pass through commands to.");
 DEFINE_bool(restart_subprocesses, true, "Restart any crashed host process");

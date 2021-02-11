@@ -207,8 +207,8 @@ class Command {
     return command_[0];
   }
 
- private:
   std::vector<std::string> command_;
+ private:
   std::map<SharedFD, int> inherited_fds_{};
   std::map<Subprocess::StdIOChannel, int> redirects_{};
   bool use_parent_env_ = true;
