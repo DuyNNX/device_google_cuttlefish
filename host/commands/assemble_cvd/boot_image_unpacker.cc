@@ -78,6 +78,9 @@ std::unique_ptr<BootImageUnpacker> BootImageUnpacker::FromImages(
     return nullptr;
   }
 
+  LOG(INFO) << "Boot cmdline: " << header.cmdline;
+  LOG(INFO) << "Vendor boot cmdline: " << vboot_header.cmdline;
+
   std::ostringstream cmdline;
   cmdline << reinterpret_cast<char*>(&header.cmdline[0]);
   if (vboot_header.cmdline[0] != '\0') {
@@ -85,7 +88,7 @@ std::unique_ptr<BootImageUnpacker> BootImageUnpacker::FromImages(
     cmdline << reinterpret_cast<char*>(&vboot_header.cmdline[0]);
   }
 
-  uint32_t page_size = 4096;
+  uint32_t page_size = 2048;
   // See system/tools/mkbootimg/include/bootimg/bootimg.h for the origin of
   // these offset calculations
   uint32_t kernel_offset = page_size;
@@ -127,6 +130,8 @@ bool BootImageUnpacker::ExtractVendorRamdiskImage(const std::string& path) const
 bool BootImageUnpacker::Unpack(const std::string& ramdisk_image_path,
                                const std::string& vendor_ramdisk_image_path,
                                const std::string& kernel_image_path) {
+  LOG(INFO) << "Ramdisk size: " << ramdisk_image_size_ << " kernel size: " << kernel_image_size_;
+  LOG(INFO) << "Vendor Ramdisk size: " << vendor_ramdisk_image_size_;
   if (HasRamdiskImage()) {
     if (!ExtractRamdiskImage(ramdisk_image_path)) {
       LOG(ERROR) << "Error extracting ramdisk from boot image";
@@ -135,7 +140,7 @@ bool BootImageUnpacker::Unpack(const std::string& ramdisk_image_path,
   }
   if (HasVendorRamdiskImage()) {
     if (!ExtractVendorRamdiskImage(vendor_ramdisk_image_path)) {
-      LOG(ERROR) << "Error extracting vendor ramdisk from venodr boot image";
+      LOG(ERROR) << "Error extracting vendor ramdisk from vendor boot image";
       return false;
     }
   }
