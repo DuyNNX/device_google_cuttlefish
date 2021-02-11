@@ -106,7 +106,7 @@ bool InitBootloaderEnvPartition(const CuttlefishConfig& config,
     return false;
   }
 
-  if(!FileExists(boot_env_image_path) || ReadFile(boot_env_image_path) != ReadFile(tmp_boot_env_image_path)) {
+  if(!FileExists(boot_env_image_path))  {// || ReadFile(boot_env_image_path) != ReadFile(tmp_boot_env_image_path)) {
     if(!RenameFile(tmp_boot_env_image_path, boot_env_image_path)) {
       LOG(ERROR) << "Unable to delete the old env image.";
       return false;
