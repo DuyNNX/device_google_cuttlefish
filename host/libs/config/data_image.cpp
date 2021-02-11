@@ -96,7 +96,7 @@ void CreateBlankImage(
     off_t offset_size_bytes = 1 << 20;
     image_size_bytes -= offset_size_bytes;
     off_t image_size_sectors = image_size_bytes / 512;
-    auto newfs_msdos_path = DefaultHostArtifactsPath("bin/newfs_msdos");
+    auto newfs_msdos_path = "/system/bin/newfs_msdos";
     execute({newfs_msdos_path, "-F", "32", "-m", "0xf8", "-a", "4088",
                                "-o", "0",  "-c", "8",    "-h", "255",
                                "-u", "63", "-S", "512",

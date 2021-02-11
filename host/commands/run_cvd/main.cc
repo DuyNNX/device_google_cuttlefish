@@ -357,6 +357,12 @@ void PrintStreamingInformation(const CuttlefishConfig& config) {
 
 }  // namespace
 
+std::string join(const std::vector<std::string>& vec, const char* delim) {
+    std::ostringstream joined;
+    std::copy(vec.begin(), vec.end(), std::ostream_iterator<std::string>(joined, delim));
+    return joined.str();
+}
+
 int RunCvdMain(int argc, char** argv) {
   setenv("ANDROID_LOG_TAGS", "*:v", /* overwrite */ 0);
   ::android::base::InitLogging(argv, android::base::StderrLogger);
@@ -558,6 +564,7 @@ int RunCvdMain(int argc, char** argv) {
   auto vmm_commands = vm_manager->StartCommands(
       *config, android::base::Join(kernel_args, " "));
   for (auto& vmm_cmd: vmm_commands) {
+    LOG(INFO) << "Command: \"" << join(vmm_cmd.command_, "\" \"") << "\"";
     process_monitor.AddCommand(std::move(vmm_cmd));
   }
 

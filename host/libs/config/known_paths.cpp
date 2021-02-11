@@ -25,11 +25,11 @@ std::string AdbConnectorBinary() {
 }
 
 std::string ConfigServerBinary() {
-  return DefaultHostArtifactsPath("bin/config_server");
+  return "/system/bin/config_server";
 }
 
 std::string ConsoleForwarderBinary() {
-  return DefaultHostArtifactsPath("bin/console_forwarder");
+  return "/system/bin/console_forwarder";
 }
 
 std::string GnssGrpcProxyBinary() {
@@ -37,11 +37,11 @@ std::string GnssGrpcProxyBinary() {
 }
 
 std::string KernelLogMonitorBinary() {
-  return DefaultHostArtifactsPath("bin/kernel_log_monitor");
+  return "/system/bin/kernel_log_monitor";
 }
 
 std::string LogcatReceiverBinary() {
-  return DefaultHostArtifactsPath("bin/logcat_receiver");
+  return "/system/bin/logcat_receiver";
 }
 
 std::string MetricsBinary() {
@@ -57,7 +57,7 @@ std::string SocketVsockProxyBinary() {
 }
 
 std::string TombstoneReceiverBinary() {
-  return DefaultHostArtifactsPath("bin/tombstone_receiver");
+  return "/system/bin/tombstone_receiver";
 }
 
 std::string WebRtcBinary() {
