@@ -16,6 +16,46 @@
       "message": "Spotted this when doing cleanup",
       "revId": "31d762af54185df05ad9d09491d83f34a2906983",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34fccfee_acd81593",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-02-12T10:26:09Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "31d762af54185df05ad9d09491d83f34a2906983",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a22572fb_2fdc6130",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-02-12T10:26:09Z",
+      "side": 1,
+      "message": "FYI: Cuttlefish does use `-D_FILE_OFFSET_BITS\u003d64`\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/Android.bp;l\u003d45;drc\u003d4613c42118f1a34133bed6ceb42d485977923440",
+      "range": {
+        "startLine": 319,
+        "startChar": 7,
+        "endLine": 319,
+        "endChar": 15
+      },
+      "revId": "31d762af54185df05ad9d09491d83f34a2906983",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
