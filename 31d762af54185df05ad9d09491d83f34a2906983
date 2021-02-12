@@ -56,6 +56,30 @@
       },
       "revId": "31d762af54185df05ad9d09491d83f34a2906983",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "799090a4_59da7c38",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2021-02-12T11:19:32Z",
+      "side": 1,
+      "message": "Yes but off_t might be signed, though this is rarely an issue as we usually don\u0027t deal with filesystems with astronomically large volume. I change this to uint64_t to match the returned type so there wouldn\u0027t be any downcasting whatsoever.",
+      "parentUuid": "a22572fb_2fdc6130",
+      "range": {
+        "startLine": 319,
+        "startChar": 7,
+        "endLine": 319,
+        "endChar": 15
+      },
+      "revId": "31d762af54185df05ad9d09491d83f34a2906983",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
