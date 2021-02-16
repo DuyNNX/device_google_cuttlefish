@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bed92f56_540badfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2021-02-16T16:45:07Z",
+      "side": 1,
+      "message": "Just to note, this is not something I intend to submit, just some hacks I\u0027ve been using locally to experiment.",
+      "revId": "3ed921711d2df6f9d3d3389de844b4417e8edc40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
