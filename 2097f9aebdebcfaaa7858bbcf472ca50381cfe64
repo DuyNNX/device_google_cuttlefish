@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2ceff18_477d9dcd",
+        "filename": "host/commands/fetcher/fetch_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-02-17T03:05:35Z",
+      "side": 1,
+      "message": "Rewrote the ConsumePrefix logic so it works with and without a trailing slash.",
+      "parentUuid": "88aaf43e_c1269ccc",
+      "range": {
+        "startLine": 219,
+        "startChar": 44,
+        "endLine": 219,
+        "endChar": 73
+      },
+      "revId": "2097f9aebdebcfaaa7858bbcf472ca50381cfe64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "304f422b_ba30c4e9",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42e809a2_3244c4a2",
+        "filename": "host/commands/fetcher/fetch_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-02-17T03:05:35Z",
+      "side": 1,
+      "message": "Thanks, fixed.",
+      "parentUuid": "304f422b_ba30c4e9",
+      "range": {
+        "startLine": 221,
+        "startChar": 31,
+        "endLine": 221,
+        "endChar": 47
+      },
+      "revId": "2097f9aebdebcfaaa7858bbcf472ca50381cfe64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcd6d322_877e310a",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-02-10T06:47:45Z",
       "side": 1,
       "message": "same with this variable. you should be able to just use directory_prefix here.",
+      "range": {
+        "startLine": 227,
+        "startChar": 52,
+        "endLine": 227,
+        "endChar": 72
+      },
+      "revId": "2097f9aebdebcfaaa7858bbcf472ca50381cfe64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c5e94b4_1b89a6c1",
+        "filename": "host/commands/fetcher/fetch_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-02-17T03:05:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcd6d322_877e310a",
       "range": {
         "startLine": 227,
         "startChar": 52,
