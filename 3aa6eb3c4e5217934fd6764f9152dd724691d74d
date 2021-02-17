@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8df6f632_6a3591f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-02-17T20:13:20Z",
+      "side": 1,
+      "message": "android11-gsi also needs this test to enable postsubmit vts/cts runs for android12 kernels.",
+      "revId": "3aa6eb3c4e5217934fd6764f9152dd724691d74d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
