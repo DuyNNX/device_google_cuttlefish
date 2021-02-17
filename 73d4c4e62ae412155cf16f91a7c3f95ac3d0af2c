@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1d5d4d7_6d50a4bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2021-02-17T04:21:56Z",
+      "side": 1,
+      "message": "I\u0027m open to suggestions for other ways to do this too.",
+      "revId": "73d4c4e62ae412155cf16f91a7c3f95ac3d0af2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
