@@ -16,6 +16,24 @@
       "message": "Does this even work?  Last I checked our image build was broken...",
       "revId": "3dcb4206267a3984ad6c35a9161746a1d62d3f2b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cc7dd98_ceccfb19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135739
+      },
+      "writtenOn": "2021-02-17T08:59:35Z",
+      "side": 1,
+      "message": "The /device/google/cuttlefish/tools/create_base_image_arm.sh has been broken for a while. It can still build the partition1~4 successfully but will fail on the partition 5 (rootfs) on this branch. The build_rootfs.sh also has its own issue but since the debian buster suite is not supported anymore, I\u0027d like to update it first.",
+      "parentUuid": "e8ceb2fe_32227b67",
+      "revId": "3dcb4206267a3984ad6c35a9161746a1d62d3f2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
