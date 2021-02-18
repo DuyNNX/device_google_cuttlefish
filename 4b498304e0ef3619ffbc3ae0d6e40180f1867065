@@ -70,6 +70,30 @@
       },
       "revId": "4b498304e0ef3619ffbc3ae0d6e40180f1867065",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab5b5fa8_25e8386b",
+        "filename": "shared/config/fstab.ext4",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-02-18T17:25:36Z",
+      "side": 1,
+      "message": "That sounds right. But user builds and locked bootloader (secure_env integration) is quite far away.",
+      "parentUuid": "261d23c1_ce0a1f79",
+      "range": {
+        "startLine": 1,
+        "startChar": 68,
+        "endLine": 1,
+        "endChar": 94
+      },
+      "revId": "4b498304e0ef3619ffbc3ae0d6e40180f1867065",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
