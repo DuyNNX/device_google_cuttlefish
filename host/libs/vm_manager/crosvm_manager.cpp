@@ -291,6 +291,11 @@ std::vector<Command> CrosvmManager::StartCommands(
                           "path=", instance.PerInstanceInternalPath("gatekeeper_fifo_vm.out"),
                           ",input=", instance.PerInstanceInternalPath("gatekeeper_fifo_vm.in"));
 
+  if (config.enable_gnss_grpc_proxy()) {
+    crosvm_cmd.AddParameter("--serial=hardware=virtio-console,num=6,type=file,",
+                          "path=", instance.PerInstanceInternalPath("gnsshvc_fifo_vm.out"),
+                          ",input=", instance.PerInstanceInternalPath("gnsshvc_fifo_vm.in"));
+  }
   // TODO(b/172286896): This is temporarily optional, but should be made
   // unconditional and moved up to the other network devices area
   if (config.ethernet()) {

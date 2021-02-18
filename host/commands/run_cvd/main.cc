@@ -187,6 +187,8 @@ void DeleteFifos(const CuttlefishConfig::InstanceSpecific& instance) {
     instance.PerInstanceInternalPath("keymaster_fifo_vm.out"),
     instance.PerInstanceInternalPath("gatekeeper_fifo_vm.in"),
     instance.PerInstanceInternalPath("gatekeeper_fifo_vm.out"),
+    instance.PerInstanceInternalPath("gnsshvc_fifo_vm.in"),
+    instance.PerInstanceInternalPath("gnsshvc_fifo_vm.out"),
   };
   for (const auto& pipe : pipes) {
     unlink(pipe.c_str());

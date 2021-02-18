@@ -536,6 +536,8 @@ void LaunchSecureEnvironment(ProcessMonitor* process_monitor,
     instance.PerInstanceInternalPath("keymaster_fifo_vm.out"),
     instance.PerInstanceInternalPath("gatekeeper_fifo_vm.in"),
     instance.PerInstanceInternalPath("gatekeeper_fifo_vm.out"),
+    instance.PerInstanceInternalPath("gnsshvc_fifo_vm.in"),
+    instance.PerInstanceInternalPath("gnsshvc_fifo_vm.out"),
   };
   std::vector<SharedFD> fifos;
   for (const auto& path : fifo_paths) {
