@@ -18,6 +18,7 @@
 
 #include <chrono>
 #include <memory>
+#include <string>
 #include <vector>
 
 #include "host/commands/assemble_cvd/boot_image_unpacker.h"
@@ -33,5 +34,6 @@ bool ShouldCreateAllCompositeDisks(const CuttlefishConfig& config);
 void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
                             const CuttlefishConfig* config,
                             BootImageUnpacker* boot_img_unpacker);
+bool DecompressKernel(const std::string& src, const std::string& dst);
 
 } // namespace cuttlefish
