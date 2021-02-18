@@ -22,6 +22,30 @@
       },
       "revId": "4b498304e0ef3619ffbc3ae0d6e40180f1867065",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd34edbf_95d426a0",
+        "filename": "shared/config/fstab.ext4",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-02-18T16:47:17Z",
+      "side": 1,
+      "message": "Sure. We can take this for now and move to the proper way later.",
+      "parentUuid": "f89a48b2_b97bc189",
+      "range": {
+        "startLine": 1,
+        "startChar": 68,
+        "endLine": 1,
+        "endChar": 94
+      },
+      "revId": "4b498304e0ef3619ffbc3ae0d6e40180f1867065",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
