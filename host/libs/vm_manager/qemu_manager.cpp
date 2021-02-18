@@ -275,13 +275,14 @@ std::vector<Command> QemuManager::StartCommands(
   qemu_cmd.AddParameter("-device");
   qemu_cmd.AddParameter("virtconsole,bus=virtio-serial1.0,chardev=hvc1");
 
-  if (config.enable_gnss_grpc_proxy()) {
-      qemu_cmd.AddParameter("-chardev");
-      qemu_cmd.AddParameter("pipe,id=gnss,path=", instance.gnss_pipe_prefix());
-
-      qemu_cmd.AddParameter("-serial");
-      qemu_cmd.AddParameter("chardev:gnss");
-  }
+// turn off the current serial port for gnss
+//  if (config.enable_gnss_grpc_proxy()) {
+//      qemu_cmd.AddParameter("-chardev");
+//      qemu_cmd.AddParameter("pipe,id=gnss,path=", instance.gnss_pipe_prefix());
+//
+//      qemu_cmd.AddParameter("-serial");
+//      qemu_cmd.AddParameter("chardev:gnss");
+//  }
 
   // If configured, this handles logcat forwarding to the host via serial
   // (instead of vsocket) - /dev/hvc2
@@ -315,6 +316,22 @@ std::vector<Command> QemuManager::StartCommands(
 
   qemu_cmd.AddParameter("-device");
   qemu_cmd.AddParameter("virtconsole,bus=virtio-serial4.0,chardev=hvc4");
+  
+  //Note: this is a proof of concept to use virtioconsole for gnss;
+  //proper solution is to follow existing approach with tty and creating alias
+  //from gnss to hvc5
+  if (config.enable_gnss_grpc_proxy()) {
+    qemu_cmd.AddParameter("-chardev");
+    qemu_cmd.AddParameter("pipe,id=hvc5,path=",
+                        instance.PerInstanceInternalPath("gnsshvc_fifo_vm"));
+
+    qemu_cmd.AddParameter("-device");
+    qemu_cmd.AddParameter("virtio-serial-pci-non-transitional,max_ports=1,id=virtio-serial5");
+
+    qemu_cmd.AddParameter("-device");
+    qemu_cmd.AddParameter("virtconsole,bus=virtio-serial5.0,chardev=hvc5");
+  }
+
 
   for (size_t i = 0; i < instance.virtual_disk_paths().size(); i++) {
     auto bootindex = i == 0 ? ",bootindex=1" : "";

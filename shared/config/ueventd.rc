@@ -22,6 +22,8 @@
 # gatekeeper
 /dev/hvc4 0660 system system
 
+# gnss hal can access hvc5 in addition to gnss0
+/dev/hvc5 0666 system system
 /dev/gnss0 0666 system system
 
 # Factory Reset Protection
