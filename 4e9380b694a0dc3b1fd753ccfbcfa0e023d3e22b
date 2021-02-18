@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e9dad0c_bc660551",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080813
+      },
+      "writtenOn": "2021-02-18T14:17:39Z",
+      "side": 1,
+      "message": "This should work for CF S system.img on S vendor.img.\n\nFor the mixed scenario, e.g., S system.img on R vendor.img (or on Q vendor.img), assuming vbmeta.img is from the vendor build with --flag 2, so AVB is still not be enabled. (this is expected as the old first-stage init does not have CL aosp/1580326)",
+      "revId": "4e9380b694a0dc3b1fd753ccfbcfa0e023d3e22b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
