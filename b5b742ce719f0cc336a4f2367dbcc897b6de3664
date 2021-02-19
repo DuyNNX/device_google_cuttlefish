@@ -16,6 +16,23 @@
       "message": "Adding missing sepolicy.",
       "revId": "b5b742ce719f0cc336a4f2367dbcc897b6de3664",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c55ed7d2_11b180ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080813
+      },
+      "writtenOn": "2021-02-19T06:24:28Z",
+      "side": 1,
+      "message": "Previous presubmit error (selinux denials) now passed.\n\nThe new presubmit errors were passed in previous presubmit, so they\u0027re probably transient.\n(will retry later).",
+      "revId": "b5b742ce719f0cc336a4f2367dbcc897b6de3664",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
