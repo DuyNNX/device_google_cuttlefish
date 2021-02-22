@@ -39,6 +39,30 @@
       },
       "revId": "258d6b315434cff0109dbad9f802f21ea89c68ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "226888bb_f16a23fa",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2021-02-22T18:21:39Z",
+      "side": 1,
+      "message": "Done. This meant changing from execv/execve to execvp/execvpe.",
+      "parentUuid": "f6894b85_c4a08a07",
+      "range": {
+        "startLine": 986,
+        "startChar": 8,
+        "endLine": 986,
+        "endChar": 23
+      },
+      "revId": "258d6b315434cff0109dbad9f802f21ea89c68ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
