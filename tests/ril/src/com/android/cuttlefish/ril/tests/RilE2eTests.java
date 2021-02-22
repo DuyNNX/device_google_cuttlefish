@@ -22,12 +22,15 @@ import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkInfo;
 import android.net.wifi.WifiManager;
+import android.os.Build;
 import android.telephony.CellInfoGsm;
 import android.telephony.CellSignalStrengthGsm;
 import android.telephony.TelephonyManager;
 import android.util.Log;
 
 import androidx.test.InstrumentationRegistry;
+
+import com.android.compatibility.common.util.PropertyUtil;
 
 import org.junit.Assert;
 import org.junit.Before;
@@ -116,6 +119,10 @@ public class RilE2eTests {
      */
     @Test
     public void testBasicPhoneAttributes() throws Exception {
+        if (PropertyUtil.getFirstApiLevel() <= Build.VERSION_CODES.P) {
+            // Skip deprecated P vendor radio HAL.
+            return;
+        }
         Assert.assertEquals("Android Virtual Operator", mTeleManager.getNetworkOperatorName());
         Assert.assertFalse(mTeleManager.isNetworkRoaming());
         Assert.assertTrue(mTeleManager.isSmsCapable());
