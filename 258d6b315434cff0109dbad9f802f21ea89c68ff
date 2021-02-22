@@ -16,6 +16,29 @@
       "message": "Thanks Andrew!",
       "revId": "258d6b315434cff0109dbad9f802f21ea89c68ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6894b85_c4a08a07",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-02-22T17:37:46Z",
+      "side": 1,
+      "message": "some binaries (crosvm, etc.) are not in this path, but under /apex/com.android.virt/bin. Instead of hard-coding this path here, I think we could rely on PATH. (/apex/com.android.virt/bin is not in PATH yet, so we need to set it when invoking assemble_cvd)",
+      "range": {
+        "startLine": 986,
+        "startChar": 8,
+        "endLine": 986,
+        "endChar": 23
+      },
+      "revId": "258d6b315434cff0109dbad9f802f21ea89c68ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
