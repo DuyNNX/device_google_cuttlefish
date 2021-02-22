@@ -51,6 +51,23 @@
       "message": "Thanks!",
       "revId": "da5a7f0a6c803a552fce9517b8dd7ea4c4d52bc2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "853667f6_4583a262",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1076123
+      },
+      "writtenOn": "2021-02-22T19:31:04Z",
+      "side": 1,
+      "message": "Thanks for moving RootCanal out of the system image.  Do you have a CL or plans for changing the HAL to communicate with RootCanal differently?",
+      "revId": "da5a7f0a6c803a552fce9517b8dd7ea4c4d52bc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
