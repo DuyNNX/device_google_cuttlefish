@@ -96,9 +96,13 @@ bool ValidateHostConfiguration(std::vector<std::string>* config_commands) {
   } else {
     // this is regular Linux, so use the Debian group name and be more
     // conservative with the kernel version check.
-    auto in_kvm = UserInGroup("kvm", config_commands);
     auto linux_ver_4_8 = LinuxVersionAtLeast(config_commands, version, 4, 8);
+#ifdef __ANDROID__
+    return linux_ver_4_8;
+#else
+    auto in_kvm = UserInGroup("kvm", config_commands);
     return in_cvdnetwork && in_kvm && linux_ver_4_8;
+#endif
   }
 }
 
