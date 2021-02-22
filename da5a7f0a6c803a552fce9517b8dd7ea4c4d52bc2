@@ -16,6 +16,24 @@
       "message": "Where is the CL for the \u0027root-canal\u0027 host build?\n\nAdd Myles in case he has a preference for \"rootcanal\" vs \"root-canal\".",
       "revId": "da5a7f0a6c803a552fce9517b8dd7ea4c4d52bc2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6fa47e2_90075b37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1187124
+      },
+      "writtenOn": "2021-02-22T05:52:47Z",
+      "side": 1,
+      "message": "\"root-canal\" has been built with cc_binary_host build rule.\nhttps://android.googlesource.com/platform/system/bt/+/refs/heads/master/vendor_libs/test_vendor_lib/Android.bp#135\n\nI think we don\u0027t need to CL for the \"root-canal\" host build.",
+      "parentUuid": "9544b352_bfb28718",
+      "revId": "da5a7f0a6c803a552fce9517b8dd7ea4c4d52bc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
