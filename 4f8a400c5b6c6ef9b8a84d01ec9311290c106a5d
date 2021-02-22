@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9cdec8c_9a21c907",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-02-22T17:39:54Z",
+      "side": 1,
+      "message": "To be better, we might want to check the existence of the crosvm binary, but this should be fine as a quick workaround.",
+      "revId": "4f8a400c5b6c6ef9b8a84d01ec9311290c106a5d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
