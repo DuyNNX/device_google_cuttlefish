@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd7de0f2_7f21a133",
+        "filename": "host/libs/vm_manager/host_configuration.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-02-22T15:42:58Z",
+      "side": 1,
+      "message": "Shall we just skip calling ValidateHostConfiguration() on __ANDROID__ instead? I don\u0027t think any of these checks are worthwhile.",
+      "range": {
+        "startLine": 78,
+        "startChar": 5,
+        "endLine": 78,
+        "endChar": 30
+      },
+      "revId": "db040dd9aa5d286bf9e3f88700ca38f9d9655a40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
