@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "debc160a_329a4a5a",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-02-23T21:39:34Z",
+      "side": 1,
+      "message": "Are there any places where DefaultHostArtifactsPath does the right thing inside Android? If there are, can you please clarify what the difference between these functions is? If not, can the two functions be merged together?",
+      "range": {
+        "startLine": 549,
+        "startChar": 12,
+        "endLine": 549,
+        "endChar": 36
+      },
+      "revId": "23c5f7d59979faf98a60f5691d5a7578ae3e1599",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
