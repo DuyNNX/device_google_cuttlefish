@@ -68,6 +68,24 @@
       "message": "Thanks for moving RootCanal out of the system image.  Do you have a CL or plans for changing the HAL to communicate with RootCanal differently?",
       "revId": "da5a7f0a6c803a552fce9517b8dd7ea4c4d52bc2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3150f23b_78f3db0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1187124
+      },
+      "writtenOn": "2021-02-23T00:18:36Z",
+      "side": 1,
+      "message": "We are working on it, but we are not familiar with cf and BT so it takes time.\nIf we create the CL for it, I\u0027ll add you to reviewer.",
+      "parentUuid": "853667f6_4583a262",
+      "revId": "da5a7f0a6c803a552fce9517b8dd7ea4c4d52bc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
