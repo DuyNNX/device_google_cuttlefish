@@ -22,6 +22,30 @@
       },
       "revId": "c66eca33c48a262a5cb7357e9e32dad41196a5f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a9a5ef0_20ae2800",
+        "filename": "guest/services/suspend_blocker/suspend_blocker.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1499410
+      },
+      "writtenOn": "2021-02-23T20:22:42Z",
+      "side": 1,
+      "message": "tryGet() would print failure logs",
+      "parentUuid": "56dce1f4_39825cfe",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 28
+      },
+      "revId": "c66eca33c48a262a5cb7357e9e32dad41196a5f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
