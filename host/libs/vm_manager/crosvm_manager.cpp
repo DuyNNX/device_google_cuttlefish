@@ -140,8 +140,8 @@ std::vector<std::string> CrosvmManager::ConfigureGpuMode(
 std::vector<std::string> CrosvmManager::ConfigureBootDevices() {
   // TODO There is no way to control this assignment with crosvm (yet)
   if (HostArch() == "x86_64") {
-    // PCI domain 0, bus 0, device 6, function 0
-    return { "androidboot.boot_devices=pci0000:00/0000:00:06.0" };
+    // PCI domain 0, bus 0, device 7, function 0
+    return {"androidboot.boot_devices=pci0000:00/0000:00:07.0"};
   } else {
     return { "androidboot.boot_devices=10000.pci" };
   }
@@ -302,7 +302,14 @@ std::vector<Command> CrosvmManager::StartCommands(
   crosvm_cmd.AddParameter("--serial=hardware=virtio-console,num=5,type=file,",
                           "path=", instance.PerInstanceInternalPath("gatekeeper_fifo_vm.out"),
                           ",input=", instance.PerInstanceInternalPath("gatekeeper_fifo_vm.in"));
-
+  if (config.enable_rootcanal()) {
+    crosvm_cmd.AddParameter(
+        "--serial=hardware=virtio-console,num=6,type=file,",
+        "path=", instance.PerInstanceInternalPath("bt_fifo_vm.out"),
+        ",input=", instance.PerInstanceInternalPath("bt_fifo_vm.in"));
+  } else {
+    crosvm_cmd.AddParameter("--serial=hardware=virtio-console,num=6,type=sink");
+  }
   // TODO(b/172286896): This is temporarily optional, but should be made
   // unconditional and moved up to the other network devices area
   if (config.ethernet()) {
