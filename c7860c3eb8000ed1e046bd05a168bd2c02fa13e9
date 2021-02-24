@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f518be27_c2d6861b",
+        "filename": "guest/hals/bt/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1076123
+      },
+      "writtenOn": "2021-02-24T19:19:38Z",
+      "side": 1,
+      "message": "Since there\u0027s interest in using a remote HAL for both Goldfish and Cuttlefish, would it make sense to add it in system/bt/ ?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 34
+      },
+      "revId": "c7860c3eb8000ed1e046bd05a168bd2c02fa13e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7884131_b2d25545",
         "filename": "guest/hals/bt/remote/remote_bluetooth.cpp",
         "patchSetId": 3
