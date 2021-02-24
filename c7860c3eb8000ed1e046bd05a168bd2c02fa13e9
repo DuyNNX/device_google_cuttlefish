@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "040dac95_03c47f25",
+        "filename": "guest/hals/bt/remote/remote_bluetooth.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1076123
+      },
+      "writtenOn": "2021-02-24T18:25:51Z",
+      "side": 1,
+      "message": "Since this is a process boundary, copies make things easier.",
+      "parentUuid": "a7884131_b2d25545",
+      "revId": "c7860c3eb8000ed1e046bd05a168bd2c02fa13e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ad57b99_7ddc263a",
         "filename": "guest/hals/bt/remote/remote_bluetooth.cpp",
         "patchSetId": 3
