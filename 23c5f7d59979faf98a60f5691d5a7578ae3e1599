@@ -63,6 +63,30 @@
       },
       "revId": "23c5f7d59979faf98a60f5691d5a7578ae3e1599",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1769e4a_c7be87f8",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2021-02-24T15:46:03Z",
+      "side": 1,
+      "message": "The problem is that DefaultHostArtifactsPath assumes that there is a single root under which everything can be found, as it is called with relative paths like \"bin/crosvm\" or \"usr/share/webrtc/certs\". These relative paths aren\u0027t valid on Android.\n\nHostBinaryPath handles the common case of lookup up binaries (where on Android we just want to rely on $PATH). Other files will have to be handled differently, probably by passing the full absolute path on the command-line.",
+      "parentUuid": "a3fbfbd2_658973a5",
+      "range": {
+        "startLine": 549,
+        "startChar": 12,
+        "endLine": 549,
+        "endChar": 36
+      },
+      "revId": "23c5f7d59979faf98a60f5691d5a7578ae3e1599",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
