@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "685229a2_6c1a8e44",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-02-24T02:21:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8b0b3ba_cb36d236",
+      "range": {
+        "startLine": 48,
+        "startChar": 18,
+        "endLine": 48,
+        "endChar": 24
+      },
+      "revId": "a8381d1cc8c54e4ca85feec845d09fc6d4c38633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4dc96991_1d8c20be",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-02-24T02:09:19Z",
       "side": 1,
       "message": ".empty()",
+      "range": {
+        "startLine": 52,
+        "startChar": 20,
+        "endLine": 52,
+        "endChar": 26
+      },
+      "revId": "a8381d1cc8c54e4ca85feec845d09fc6d4c38633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d92440e3_f90874ea",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-02-24T02:21:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dc96991_1d8c20be",
       "range": {
         "startLine": 52,
         "startChar": 20,
