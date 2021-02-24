@@ -99,7 +99,7 @@ DEFINE_bool(enable_minimal_mode, false,
 DEFINE_bool(pause_in_bootloader, false,
             "Stop the bootflow in u-boot. You can continue the boot by connecting "
             "to the device console and typing in \"boot\".");
-DEFINE_bool(enable_rootcanal, false, "Enables the root-canal service");
+DEFINE_bool(enable_rootcanal, true, "Enables the root-canal service");
 
 /**
  *
