@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7884131_b2d25545",
+        "filename": "guest/hals/bt/remote/remote_bluetooth.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2021-02-24T17:41:46Z",
+      "side": 1,
+      "message": "Do we need to make a copy?",
+      "revId": "c7860c3eb8000ed1e046bd05a168bd2c02fa13e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ad57b99_7ddc263a",
+        "filename": "guest/hals/bt/remote/remote_bluetooth.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2021-02-24T17:41:46Z",
+      "side": 1,
+      "message": "Do we need to copy the packet?",
+      "revId": "c7860c3eb8000ed1e046bd05a168bd2c02fa13e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c291e6c_cb6788c5",
+        "filename": "guest/hals/bt/remote/remote_bluetooth.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2021-02-24T17:41:46Z",
+      "side": 1,
+      "message": "A few lines of documentation would be useful. Esp. with regards to using /dev/hvc5 and having rootcanal on the host.",
+      "revId": "c7860c3eb8000ed1e046bd05a168bd2c02fa13e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
