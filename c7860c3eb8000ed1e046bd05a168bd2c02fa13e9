@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cffa3124_5d12b758",
+        "filename": "guest/hals/bt/OWNERS",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-02-25T15:20:39Z",
+      "side": 1,
+      "message": "yeah, both are okay, but I prefer leaving it here for now because it depends on bt_connector and crosvm_manager in this repo.",
+      "parentUuid": "f518be27_c2d6861b",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 34
+      },
+      "revId": "c7860c3eb8000ed1e046bd05a168bd2c02fa13e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7884131_b2d25545",
         "filename": "guest/hals/bt/remote/remote_bluetooth.cpp",
         "patchSetId": 3
