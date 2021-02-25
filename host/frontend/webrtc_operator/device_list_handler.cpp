@@ -29,8 +29,12 @@ void DeviceListHandler::OnReceive(const uint8_t* /*msg*/, size_t /*len*/,
   for (const auto& id : registry_.ListDeviceIds()) {
     reply.append(id);
   }
-  Json::FastWriter json_writer;
-  auto replyAsString = json_writer.write(reply);
+  Json::StreamWriterBuilder json_factory;
+  std::unique_ptr<Json::StreamWriter> const json_writer(json_factory.newStreamWriter());
+  std::ostringstream ss;
+  writer->write(reply, &ss);
+  ss << std::endl;
+  auto replyAsString = ss.str();
   EnqueueMessage(replyAsString.c_str(), replyAsString.size());
   Close();
 }
