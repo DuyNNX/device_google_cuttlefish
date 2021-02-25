@@ -51,6 +51,23 @@
       "message": "I\u0027m not convinced either will work, but it\u0027s not like it can get worse...",
       "revId": "3dcb4206267a3984ad6c35a9161746a1d62d3f2b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18b65071_658d3e85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2021-02-25T21:07:36Z",
+      "side": 1,
+      "message": "I\u0027m currently working on this, and unfortunately just updating the suite doesn\u0027t resolve the issues for building a rootfs.",
+      "revId": "3dcb4206267a3984ad6c35a9161746a1d62d3f2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
