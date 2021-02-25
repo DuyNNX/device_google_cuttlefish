@@ -52,6 +52,24 @@
       "parentUuid": "ea7f63e7_7407dfbb",
       "revId": "3d710830cb1d0c2fa87ea7ffc8c01962e07adfde",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a181df7_4120512e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080813
+      },
+      "writtenOn": "2021-02-25T06:23:19Z",
+      "side": 1,
+      "message": "I see, sorry about that.\nBtw, just curious, didn\u0027t you see the same failure on physical devices? (where AVB is on by default there).",
+      "parentUuid": "4bee9a05_4b1a81a9",
+      "revId": "3d710830cb1d0c2fa87ea7ffc8c01962e07adfde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
