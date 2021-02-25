@@ -22,6 +22,30 @@
       },
       "revId": "fe14c6c144a73f31772a00f2552331494acc3e28",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83745985_034d4805",
+        "filename": "host/commands/modem_simulator/files/iccprofile_for_sim0_for_CtsCarrierApiTestCases.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1124543
+      },
+      "writtenOn": "2021-02-25T23:00:35Z",
+      "side": 1,
+      "message": "CTS SIMs will be including the SHA-256, so this content is ok as-is.",
+      "parentUuid": "455b5c7b_4b79bb31",
+      "range": {
+        "startLine": 131,
+        "startChar": 87,
+        "endLine": 131,
+        "endChar": 159
+      },
+      "revId": "fe14c6c144a73f31772a00f2552331494acc3e28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
