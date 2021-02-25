@@ -70,6 +70,24 @@
       "parentUuid": "4bee9a05_4b1a81a9",
       "revId": "3d710830cb1d0c2fa87ea7ffc8c01962e07adfde",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22b1a881_5937b727",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2021-02-25T08:19:09Z",
+      "side": 1,
+      "message": "no worries. I wasn\u0027t paying attention to physical device tests. \nWe don\u0027t have that much test coverage on physical device as on cuttlefish.",
+      "parentUuid": "9a181df7_4120512e",
+      "revId": "3d710830cb1d0c2fa87ea7ffc8c01962e07adfde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
