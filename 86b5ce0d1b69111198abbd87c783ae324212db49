@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c9c435d_0645d6d1",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-02-25T02:34:45Z",
+      "side": 1,
+      "message": "DirectoryContents has a CHECK [1] for whether the directory exists, so this could crash the program if the directory is unavailable. Considering aosp/1584808 and b/180571439 we can\u0027t always rely on the directory being available. Can you check DirectoryExists [2] first before using DirectoryContents?\n\n[1]: https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/files.cpp;l\u003d49;drc\u003dffcf8d3019009b4209203327549b76740e91ce41\n\n[2]: https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/files.cpp;l\u003d59;drc\u003dffcf8d3019009b4209203327549b76740e91ce41",
+      "range": {
+        "startLine": 738,
+        "startChar": 7,
+        "endLine": 738,
+        "endChar": 24
+      },
+      "revId": "86b5ce0d1b69111198abbd87c783ae324212db49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
