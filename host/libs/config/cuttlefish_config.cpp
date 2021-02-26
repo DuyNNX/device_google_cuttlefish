@@ -151,7 +151,6 @@ const char* kMetricsBinary = "metrics_binary";
 const char* kGuestEnforceSecurity = "guest_enforce_security";
 const char* kGuestAuditSecurity = "guest_audit_security";
 const char* kGuestForceNormalBoot = "guest_force_normal_boot";
-const char* kBootImageKernelCmdline = "boot_image_kernel_cmdline";
 const char* kExtraKernelCmdline = "extra_kernel_cmdline";
 const char* kEnableRootcanal = "enable_rootcanal";
 
@@ -785,21 +784,6 @@ void CuttlefishConfig::set_metrics_binary(const std::string& metrics_binary) {
 
 std::string CuttlefishConfig::metrics_binary() const {
   return (*dictionary_)[kMetricsBinary].asString();
-}
-
-void CuttlefishConfig::set_boot_image_kernel_cmdline(std::string boot_image_kernel_cmdline) {
-  Json::Value args_json_obj(Json::arrayValue);
-  for (const auto& arg : android::base::Split(boot_image_kernel_cmdline, " ")) {
-    args_json_obj.append(arg);
-  }
-  (*dictionary_)[kBootImageKernelCmdline] = args_json_obj;
-}
-std::vector<std::string> CuttlefishConfig::boot_image_kernel_cmdline() const {
-  std::vector<std::string> cmdline;
-  for (const Json::Value& arg : (*dictionary_)[kBootImageKernelCmdline]) {
-    cmdline.push_back(arg.asString());
-  }
-  return cmdline;
 }
 
 void CuttlefishConfig::set_extra_kernel_cmdline(std::string extra_cmdline) {
