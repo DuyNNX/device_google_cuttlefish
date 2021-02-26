@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f3097bc9_fcaaa80d",
+        "filename": "guest/hals/bt/remote/service.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-02-26T21:31:36Z",
+      "side": 1,
+      "message": "Because sepolicy is fixed at compile time and the hvc devices are categorized there, this can\u0027t really be dynamic.",
+      "parentUuid": "18b44a38_39bb83c9",
+      "range": {
+        "startLine": 32,
+        "startChar": 36,
+        "endLine": 32,
+        "endChar": 40
+      },
+      "revId": "1d9d001842cc8a9b09ea86ccdb966c80183c6439",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6bfd1c32_bcd4b1e9",
         "filename": "host/commands/assemble_cvd/flags.cc",
         "patchSetId": 5
@@ -65,6 +89,99 @@
         "startChar": 12,
         "endLine": 102,
         "endChar": 28
+      },
+      "revId": "1d9d001842cc8a9b09ea86ccdb966c80183c6439",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a112bec_4b97657c",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-02-26T21:31:36Z",
+      "side": 1,
+      "message": "enable_host_bluetooth?\n\nIt would also be useful to clarify it in the help text.",
+      "parentUuid": "6bfd1c32_bcd4b1e9",
+      "range": {
+        "startLine": 102,
+        "startChar": 12,
+        "endLine": 102,
+        "endChar": 28
+      },
+      "revId": "1d9d001842cc8a9b09ea86ccdb966c80183c6439",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f5f42fb_72467c9c",
+        "filename": "host/commands/bt_connector/main.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-02-26T21:31:36Z",
+      "side": 1,
+      "message": "Typo?",
+      "range": {
+        "startLine": 8,
+        "startChar": 45,
+        "endLine": 8,
+        "endChar": 48
+      },
+      "revId": "1d9d001842cc8a9b09ea86ccdb966c80183c6439",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5047ceb0_c2362168",
+        "filename": "host/commands/bt_connector/main.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-02-26T21:31:36Z",
+      "side": 1,
+      "message": "This is overestimating the capabilities of IsOpen:\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/fs/shared_fd.h;l\u003d308;drc\u003d64afbda7e01dd9b1ca708c47801a147640ece12b\n\nThis check will only detect if the `sock \u003d cuttlefish::SharedFD::SocketLocalClient` call on line 64 fails, not if the socket is closed from the other end or there are any read / write issues.\n\nWhat would be more reliable is to check IsOpen after the SocketLocalClient call once, and from then on to check the return values of Read and WriteAll in the threads.",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 3
+      },
+      "revId": "1d9d001842cc8a9b09ea86ccdb966c80183c6439",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d86552f_b5ac355d",
+        "filename": "host/commands/run_cvd/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-02-26T21:31:36Z",
+      "side": 1,
+      "message": "Did the autoformatter force-indent this based on my badly formatted TODO on the line above? Sorry about that.",
+      "range": {
+        "startLine": 181,
+        "startChar": 2,
+        "endLine": 181,
+        "endChar": 4
       },
       "revId": "1d9d001842cc8a9b09ea86ccdb966c80183c6439",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
