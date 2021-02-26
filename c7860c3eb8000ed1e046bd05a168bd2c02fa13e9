@@ -83,6 +83,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e18ae3e_a0a3e2d4",
+        "filename": "guest/hals/bt/remote/remote_bluetooth.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-02-26T15:03:41Z",
+      "side": 1,
+      "message": "I wanted to converted it to hidl_vec, but hidl_vec\u003cT\u003e(v) looks much simpler.",
+      "parentUuid": "040dac95_03c47f25",
+      "revId": "c7860c3eb8000ed1e046bd05a168bd2c02fa13e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ad57b99_7ddc263a",
@@ -96,6 +114,24 @@
       "writtenOn": "2021-02-24T17:41:46Z",
       "side": 1,
       "message": "Do we need to copy the packet?",
+      "revId": "c7860c3eb8000ed1e046bd05a168bd2c02fa13e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8debb952_4df8579f",
+        "filename": "guest/hals/bt/remote/remote_bluetooth.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-02-26T15:03:41Z",
+      "side": 1,
+      "message": "No, just make it pass the data directly.",
+      "parentUuid": "7ad57b99_7ddc263a",
       "revId": "c7860c3eb8000ed1e046bd05a168bd2c02fa13e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
