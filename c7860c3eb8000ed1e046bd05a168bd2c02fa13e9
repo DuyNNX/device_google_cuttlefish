@@ -151,6 +151,24 @@
       "message": "A few lines of documentation would be useful. Esp. with regards to using /dev/hvc5 and having rootcanal on the host.",
       "revId": "c7860c3eb8000ed1e046bd05a168bd2c02fa13e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58759d80_099a254d",
+        "filename": "guest/hals/bt/remote/remote_bluetooth.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-02-26T15:19:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c291e6c_cb6788c5",
+      "revId": "c7860c3eb8000ed1e046bd05a168bd2c02fa13e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
