@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfbd445a_4cea9f73",
+        "filename": "guest/hals/bt/remote/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-02-26T15:38:34Z",
+      "side": 1,
+      "message": "nit: you don\u0027t need license header in bp files",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "1d9d001842cc8a9b09ea86ccdb966c80183c6439",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18b44a38_39bb83c9",
+        "filename": "guest/hals/bt/remote/service.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-02-26T15:38:34Z",
+      "side": 1,
+      "message": "Can this be probed, or configured from outside?",
+      "range": {
+        "startLine": 32,
+        "startChar": 36,
+        "endLine": 32,
+        "endChar": 40
+      },
+      "revId": "1d9d001842cc8a9b09ea86ccdb966c80183c6439",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bfd1c32_bcd4b1e9",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-02-26T15:38:34Z",
+      "side": 1,
+      "message": "why don\u0027t you call it enable_bt or enable_bt_service? most people don\u0027t know what rootcanal is.",
+      "range": {
+        "startLine": 102,
+        "startChar": 12,
+        "endLine": 102,
+        "endChar": 28
+      },
+      "revId": "1d9d001842cc8a9b09ea86ccdb966c80183c6439",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feb7753f_463f9165",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-02-26T15:38:34Z",
+      "side": 1,
+      "message": "where this number came from? Can this be externalized?",
+      "range": {
+        "startLine": 299,
+        "startChar": 42,
+        "endLine": 299,
+        "endChar": 47
+      },
+      "revId": "1d9d001842cc8a9b09ea86ccdb966c80183c6439",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "793ca8e5_72a62243",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-02-26T15:38:34Z",
+      "side": 1,
+      "message": "I don\u0027t like magic numbers. It\u0027s not your fault since we already have had this, but it would be great if the origin of the number is explained as comment.",
+      "range": {
+        "startLine": 126,
+        "startChar": 56,
+        "endLine": 126,
+        "endChar": 60
+      },
+      "revId": "1d9d001842cc8a9b09ea86ccdb966c80183c6439",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
