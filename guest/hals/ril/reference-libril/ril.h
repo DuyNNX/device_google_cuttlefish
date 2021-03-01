@@ -2516,6 +2516,8 @@ typedef enum {
                                               // emergency call situation.
     RIL_APN_TYPE_MCX          = 0x400,        // APN type for Mission Critical Service
     RIL_APN_TYPE_XCAP         = 0x800,        // APN type for XCAP
+    RIL_APN_TYPE_VSIM         = 0x1000,       // APN type for VSIM
+    RIL_APN_TYPE_BIP          = 0x2000,       // APN type for BIP
     RIL_APN_TYPE_ALL          = 0xFFFFFFFF    // All APN types
 } RIL_ApnTypes;
 
