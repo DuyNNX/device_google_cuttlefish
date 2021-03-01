@@ -611,12 +611,16 @@ struct RadioImpl_1_6 : public V1_6::IRadio {
     Return<void> getDataCallList_1_6(int32_t serial);
     Return<void> setupDataCall_1_6(int32_t serial,
             ::android::hardware::radio::V1_5::AccessNetwork accessNetwork,
-            const ::android::hardware::radio::V1_5::DataProfileInfo& dataProfileInfo,
+            const ::android::hardware::radio::V1_6::DataProfileInfo& dataProfileInfo,
             bool roamingAllowed, ::android::hardware::radio::V1_2::DataRequestReason reason,
             const hidl_vec<::android::hardware::radio::V1_5::LinkAddress>& addresses,
             const hidl_vec<hidl_string>& dnses,
             int32_t pduSessionId,
             const ::android::hardware::radio::V1_6::OptionalSliceInfo& sliceInfo);
+    Return<void> setInitialAttachApn_1_6(int32_t serial,
+            const ::android::hardware::radio::V1_6::DataProfileInfo& dataProfileInfo);
+    Return<void> setDataProfile_1_6(int32_t serial,
+            const hidl_vec<::android::hardware::radio::V1_6::DataProfileInfo>& profiles);
     Return<void> sendSms_1_6(int32_t serial, const GsmSmsMessage& message);
     Return<void> sendSMSExpectMore_1_6(int32_t serial, const GsmSmsMessage& message);
     Return<void> sendCdmaSms_1_6(int32_t serial, const CdmaSmsMessage& sms);
@@ -4388,7 +4392,7 @@ Return<void> RadioImpl_1_6::setupDataCall_1_5(int32_t serial ,
 
 Return<void> RadioImpl_1_6::setupDataCall_1_6(int32_t serial ,
         ::android::hardware::radio::V1_5::AccessNetwork /* accessNetwork */,
-        const ::android::hardware::radio::V1_5::DataProfileInfo& dataProfileInfo,
+        const ::android::hardware::radio::V1_6::DataProfileInfo& dataProfileInfo,
         bool roamingAllowed, ::android::hardware::radio::V1_2::DataRequestReason /* reason */,
         const hidl_vec<::android::hardware::radio::V1_5::LinkAddress>& /* addresses */,
         const hidl_vec<hidl_string>& /* dnses */,
@@ -4469,6 +4473,70 @@ Return<void> RadioImpl_1_6::setDataProfile_1_5(int32_t  serial ,
     populateResponseInfo(responseInfo, serial, RESPONSE_SOLICITED, RIL_E_SUCCESS);
 
     if (radioService[mSlotId]->mRadioResponseV1_5 != NULL) {
+        Return<void> retStatus
+                = radioService[mSlotId]->mRadioResponseV1_5->setDataProfileResponse(responseInfo);
+    } else if (radioService[mSlotId]->mRadioResponseV1_4 != NULL) {
+        Return<void> retStatus
+                = radioService[mSlotId]->mRadioResponseV1_4->setDataProfileResponse(responseInfo);
+        radioService[mSlotId]->checkReturnStatus(retStatus);
+    } else if (radioService[mSlotId]->mRadioResponse != NULL) {
+        Return<void> retStatus
+                = radioService[mSlotId]->mRadioResponse->setDataProfileResponse(responseInfo);
+        radioService[mSlotId]->checkReturnStatus(retStatus);
+    } else {
+        RLOGE("setDataProfileResponse: radioService[%d]->mRadioResponse == NULL", mSlotId);
+    }
+
+    return Void();
+}
+
+Return<void> RadioImpl_1_6::setInitialAttachApn_1_6(int32_t  serial ,
+        const ::android::hardware::radio::V1_6::DataProfileInfo& dataProfileInfo) {
+    RequestInfo *pRI = android::addRequestToList(serial, mSlotId,
+            RIL_REQUEST_SET_INITIAL_ATTACH_APN);
+    if (pRI == NULL) {
+        return Void();
+    }
+
+    RadioResponseInfo responseInfo = {};
+    populateResponseInfo(responseInfo, serial, RESPONSE_SOLICITED, RIL_E_SUCCESS);
+
+    if (radioService[mSlotId]->mRadioResponseV1_6 != NULL) {
+        Return<void> retStatus
+                = radioService[mSlotId]->mRadioResponseV1_6->setInitialAttachApnResponse(responseInfo);
+    } else if (radioService[mSlotId]->mRadioResponseV1_5 != NULL) {
+        Return<void> retStatus
+                = radioService[mSlotId]->mRadioResponseV1_5->setInitialAttachApnResponse(responseInfo);
+    } else if (radioService[mSlotId]->mRadioResponseV1_4 != NULL) {
+        Return<void> retStatus
+                = radioService[mSlotId]->mRadioResponseV1_4->setInitialAttachApnResponse(responseInfo);
+        radioService[mSlotId]->checkReturnStatus(retStatus);
+    } else if (radioService[mSlotId]->mRadioResponse != NULL) {
+        Return<void> retStatus
+                = radioService[mSlotId]->mRadioResponse->setInitialAttachApnResponse(responseInfo);
+        radioService[mSlotId]->checkReturnStatus(retStatus);
+    } else {
+        RLOGE("setInitialAttachApnResponse: radioService[%d]->mRadioResponse == NULL", mSlotId);
+    }
+
+    return Void();
+}
+
+Return<void> RadioImpl_1_6::setDataProfile_1_6(int32_t  serial ,
+        const hidl_vec<::android::hardware::radio::V1_6::DataProfileInfo>& /* profiles */) {
+    RequestInfo *pRI = android::addRequestToList(serial, mSlotId,
+            RIL_REQUEST_SET_DATA_PROFILE);
+    if (pRI == NULL) {
+        return Void();
+    }
+
+    RadioResponseInfo responseInfo = {};
+    populateResponseInfo(responseInfo, serial, RESPONSE_SOLICITED, RIL_E_SUCCESS);
+
+    if (radioService[mSlotId]->mRadioResponseV1_6 != NULL) {
+        Return<void> retStatus
+                = radioService[mSlotId]->mRadioResponseV1_6->setDataProfileResponse(responseInfo);
+    } else if (radioService[mSlotId]->mRadioResponseV1_5 != NULL) {
         Return<void> retStatus
                 = radioService[mSlotId]->mRadioResponseV1_5->setDataProfileResponse(responseInfo);
     } else if (radioService[mSlotId]->mRadioResponseV1_4 != NULL) {
