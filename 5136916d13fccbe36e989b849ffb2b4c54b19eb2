@@ -16,6 +16,23 @@
       "message": "It\u0027s a handy parameter to switch GKI version for testing.  ",
       "revId": "5136916d13fccbe36e989b849ffb2b4c54b19eb2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfac7faa_2919c72d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-03-01T18:00:33Z",
+      "side": 1,
+      "message": "I am not very familiar with the device mk configs. Alistair is probably the right person to look at this.",
+      "revId": "5136916d13fccbe36e989b849ffb2b4c54b19eb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
