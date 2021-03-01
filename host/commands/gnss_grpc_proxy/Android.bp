@@ -17,6 +17,7 @@ cc_binary {
     name: "gnss_grpc_proxy",
     srcs: [
         "gnss_grpc_proxy.cpp",
+        "gnss_main.cpp",
     ],
     cflags: [
         "-Wno-unused-parameter",
