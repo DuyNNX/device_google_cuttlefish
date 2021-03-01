@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6451d4b6_5efadc00",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-01T21:26:02Z",
+      "side": 1,
+      "message": "nit: more concise would be\n\nCHECK(!FLAGS_smt || (FLAGS_cpus % 2 \u003d\u003d 0)) \u003c\u003c \"CPUs must be a multiple of 2 in SMT mode\";",
+      "range": {
+        "startLine": 406,
+        "startChar": 2,
+        "endLine": 408,
+        "endChar": 3
+      },
+      "revId": "164d0ad42e0452ef43bec52925bd43443e7e85fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e749b8e7_93811ee0",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-01T21:26:02Z",
+      "side": 1,
+      "message": "Can this CHECK that config.cpus() is even to validate the flags.cc check?",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 59
+      },
+      "revId": "164d0ad42e0452ef43bec52925bd43443e7e85fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
