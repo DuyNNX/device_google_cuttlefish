@@ -121,7 +121,8 @@ extern "C" {
  *                    RIL_REQUEST_GET_ALLOWED_NETWORK_TYPES_BITMAP
  *                    RIL_REQUEST_GET_SLICING_CONFIG
  *                    New parameters for RIL_REQUEST_SETUP_DATA_CALL
- *                    Updated data structures: RIL_CarrierInfoForImsiEncryption_v16
+ *                    Updated data structures: RIL_CarrierInfoForImsiEncryption_v16,
+ *                    RIL_ApnTypes
  *                    New data structure: RIL_PublicKeyType
  */
 #define RIL_VERSION 16
@@ -2516,6 +2517,8 @@ typedef enum {
                                               // emergency call situation.
     RIL_APN_TYPE_MCX          = 0x400,        // APN type for Mission Critical Service
     RIL_APN_TYPE_XCAP         = 0x800,        // APN type for XCAP
+    RIL_APN_TYPE_VSIM         = 0x1000,       // APN type for VSIM
+    RIL_APN_TYPE_BIP          = 0x2000,       // APN type for BIP
     RIL_APN_TYPE_ALL          = 0xFFFFFFFF    // All APN types
 } RIL_ApnTypes;
 
