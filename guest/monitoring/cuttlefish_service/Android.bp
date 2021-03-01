@@ -16,7 +16,10 @@ android_app {
     name: "CuttlefishService",
     vendor: true,
     srcs: ["java/**/*.java"],
-    static_libs: ["guava"],
+    static_libs: [
+        "error_prone_annotations",
+        "guava",
+    ],
     sdk_version: "28",
     privileged: true,
     optimize: {
