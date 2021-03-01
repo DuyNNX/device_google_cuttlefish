@@ -21,6 +21,7 @@
 
 #include <grpcpp.h>
 
+#include "gnss_grpc_proxy.h"
 #include "gnss_grpc_proxy.grpc.pb.h"
 
 #include <signal.h>
@@ -46,8 +47,67 @@ using grpc::Status;
 using gnss_grpc_proxy::SendNmeaRequest;
 using gnss_grpc_proxy::SendNmeaReply;
 using gnss_grpc_proxy::GnssGrpcProxy;
+using cuttlefish::GnssGrpcProxyServiceImpl;
 
-extern void RunServer();
+DEFINE_int32(gnss_in_fd,
+             -1,
+             "File descriptor for the gnss's input channel");
+DEFINE_int32(gnss_out_fd,
+             -1,
+             "File descriptor for the gnss's output channel");
+
+DEFINE_int32(gnss_grpc_port,
+             -1,
+             "Service port for gnss grpc");
+
+DEFINE_string(gnss_file_path,
+              "",
+              "NMEA file path for gnss grpc");
+
+void RunServer() {
+  auto gnss_in = cuttlefish::SharedFD::Dup(FLAGS_gnss_in_fd);
+  close(FLAGS_gnss_in_fd);
+  if (!gnss_in->IsOpen()) {
+    LOG(ERROR) << "Error dupping fd " << FLAGS_gnss_in_fd << ": "
+               << gnss_in->StrError();
+    return;
+  }
+  close(FLAGS_gnss_in_fd);
+
+  auto gnss_out = cuttlefish::SharedFD::Dup(FLAGS_gnss_out_fd);
+  close(FLAGS_gnss_out_fd);
+  if (!gnss_out->IsOpen()) {
+    LOG(ERROR) << "Error dupping fd " << FLAGS_gnss_out_fd << ": "
+               << gnss_out->StrError();
+    return;
+  }
+  auto server_address("0.0.0.0:" + std::to_string(FLAGS_gnss_grpc_port));
+  GnssGrpcProxyServiceImpl service(gnss_in, gnss_out, FLAGS_gnss_file_path);
+  service.StartServer();
+  if (!FLAGS_gnss_file_path.empty()) {
+    service.StartReadFileThread();
+    // In the local mode, we are not start a grpc server, use a infinite loop instead
+    while(true) {
+      std::this_thread::sleep_for(std::chrono::milliseconds(2000));
+    }
+  } else {
+    ServerBuilder builder;
+    // Listen on the given address without any authentication mechanism.
+    builder.AddListeningPort(server_address, grpc::InsecureServerCredentials());
+    // Register "service" as the instance through which we'll communicate with
+    // clients. In this case it corresponds to an *synchronous* service.
+    builder.RegisterService(&service);
+    // Finally assemble the server.
+    std::unique_ptr<Server> server(builder.BuildAndStart());
+    std::cout << "Server listening on " << server_address << std::endl;
+
+    // Wait for the server to shutdown. Note that some other thread must be
+    // responsible for shutting down the server for this call to ever return.
+    server->Wait();
+  }
+
+}
+
 int main(int argc, char** argv) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);
   ::gflags::ParseCommandLineFlags(&argc, &argv, true);

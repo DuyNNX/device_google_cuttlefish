@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+#include "gnss_grpc_proxy.h"
+
 #include <iostream>
 #include <fstream>
 #include <memory>
@@ -47,62 +49,48 @@ using gnss_grpc_proxy::SendNmeaRequest;
 using gnss_grpc_proxy::SendNmeaReply;
 using gnss_grpc_proxy::GnssGrpcProxy;
 
-DEFINE_int32(gnss_in_fd,
-             -1,
-             "File descriptor for the gnss's input channel");
-DEFINE_int32(gnss_out_fd,
-             -1,
-             "File descriptor for the gnss's output channel");
 
-DEFINE_int32(gnss_grpc_port,
-             -1,
-             "Service port for gnss grpc");
+namespace cuttlefish {
 
-DEFINE_string(gnss_file_path,
-              "",
-              "NMEA file path for gnss grpc");
+GnssGrpcProxyServiceImpl::GnssGrpcProxyServiceImpl(cuttlefish::SharedFD gnss_in,
+                     cuttlefish::SharedFD gnss_out,
+                     std::string gnss_file_path) : gnss_in_(gnss_in),
+                                                  gnss_out_(gnss_out),
+    gnss_file_path_(gnss_file_path) {}
 
-constexpr char CMD_GET_LOCATION[] = "CMD_GET_LOCATION";
-constexpr uint32_t GNSS_SERIAL_BUFFER_SIZE = 4096;
-// Logic and data behind the server's behavior.
-class GnssGrpcProxyServiceImpl final : public GnssGrpcProxy::Service {
-  public:
-    GnssGrpcProxyServiceImpl(cuttlefish::SharedFD gnss_in,
-                     cuttlefish::SharedFD gnss_out) : gnss_in_(gnss_in),
-                                                  gnss_out_(gnss_out) {}
-    Status SendNmea(ServerContext* context, const SendNmeaRequest* request,
-                    SendNmeaReply* reply) override {
+Status GnssGrpcProxyServiceImpl::SendNmea(ServerContext* context, const SendNmeaRequest* request,
+                    SendNmeaReply* reply) {
       reply->set_reply("Received nmea record.");
 
       auto buffer = request->nmea();
       std::lock_guard<std::mutex> lock(cached_nmea_mutex);
       cached_nmea = request->nmea();
       return Status::OK;
-    }
+}
 
-    void sendToSerial() {
+void GnssGrpcProxyServiceImpl::sendToSerial() {
       LOG(DEBUG) << "Send NMEA to serial:" << cached_nmea;
       std::lock_guard<std::mutex> lock(cached_nmea_mutex);
       ssize_t bytes_written = cuttlefish::WriteAll(gnss_in_, cached_nmea);
       if (bytes_written < 0) {
           LOG(ERROR) << "Error writing to fd: " << gnss_in_->StrError();
       }
-    }
+}
 
-    void StartServer() {
+void GnssGrpcProxyServiceImpl::StartServer() {
       // Create a new thread to handle writes to the gnss and to the any client
       // connected to the socket.
       read_thread_ = std::thread([this]() { ReadLoop(); });
     }
 
-    void StartReadFileThread() {
+void GnssGrpcProxyServiceImpl::StartReadFileThread() {
       // Create a new thread to handle writes to the gnss and to the any client
       // connected to the socket.
       file_read_thread_ = std::thread([this]() { ReadNmeaFromLocalFile(); });
-    }
+}
 
-    void ReadNmeaFromLocalFile() {
-      std::ifstream file(FLAGS_gnss_file_path);
+void GnssGrpcProxyServiceImpl::ReadNmeaFromLocalFile() {
+      std::ifstream file(gnss_file_path_);
       if (file.is_open()) {
           std::string line;
           std::string lastLine;
@@ -130,12 +118,12 @@ class GnssGrpcProxyServiceImpl final : public GnssGrpcProxy::Service {
           }
           file.close();
       } else {
-        LOG(ERROR) << "Can not open NMEA file: " << FLAGS_gnss_file_path ;
+        LOG(ERROR) << "Can not open NMEA file: " << gnss_file_path_ ;
         return;
       }
-    }
-  private:
-    [[noreturn]] void ReadLoop() {
+}
+
+[[noreturn]] void GnssGrpcProxyServiceImpl::ReadLoop() {
       cuttlefish::SharedFDSet read_set;
       read_set.Set(gnss_out_);
       std::vector<char> buffer(GNSS_SERIAL_BUFFER_SIZE);
@@ -163,62 +151,13 @@ class GnssGrpcProxyServiceImpl final : public GnssGrpcProxy::Service {
           if (gnss_out_->GetErrno() == EAGAIN|| gnss_out_->GetErrno() == EWOULDBLOCK) {
             std::this_thread::sleep_for(std::chrono::milliseconds(100));
           } else {
-            LOG(ERROR) << "Error reading fd " << FLAGS_gnss_out_fd << ": "
+            LOG(ERROR) << "Error reading gnss out fd : "
               << " Error code: " << gnss_out_->GetErrno()
               << " Error sg:" << gnss_out_->StrError();
           }
         }
       }
-    }
-
-    cuttlefish::SharedFD gnss_in_;
-    cuttlefish::SharedFD gnss_out_;
-    std::thread read_thread_;
-    std::thread file_read_thread_;
-    std::string cached_nmea;
-    std::mutex cached_nmea_mutex;
-};
-
-void RunServer() {
-  auto gnss_in = cuttlefish::SharedFD::Dup(FLAGS_gnss_in_fd);
-  close(FLAGS_gnss_in_fd);
-  if (!gnss_in->IsOpen()) {
-    LOG(ERROR) << "Error dupping fd " << FLAGS_gnss_in_fd << ": "
-               << gnss_in->StrError();
-    return;
-  }
-  close(FLAGS_gnss_in_fd);
-
-  auto gnss_out = cuttlefish::SharedFD::Dup(FLAGS_gnss_out_fd);
-  close(FLAGS_gnss_out_fd);
-  if (!gnss_out->IsOpen()) {
-    LOG(ERROR) << "Error dupping fd " << FLAGS_gnss_out_fd << ": "
-               << gnss_out->StrError();
-    return;
-  }
-  auto server_address("0.0.0.0:" + std::to_string(FLAGS_gnss_grpc_port));
-  GnssGrpcProxyServiceImpl service(gnss_in, gnss_out);
-  service.StartServer();
-  if (!FLAGS_gnss_file_path.empty()) {
-    service.StartReadFileThread();
-    // In the local mode, we are not start a grpc server, use a infinite loop instead
-    while(true) {
-      std::this_thread::sleep_for(std::chrono::milliseconds(2000));
-    }
-  } else {
-    ServerBuilder builder;
-    // Listen on the given address without any authentication mechanism.
-    builder.AddListeningPort(server_address, grpc::InsecureServerCredentials());
-    // Register "service" as the instance through which we'll communicate with
-    // clients. In this case it corresponds to an *synchronous* service.
-    builder.RegisterService(&service);
-    // Finally assemble the server.
-    std::unique_ptr<Server> server(builder.BuildAndStart());
-    std::cout << "Server listening on " << server_address << std::endl;
-
-    // Wait for the server to shutdown. Note that some other thread must be
-    // responsible for shutting down the server for this call to ever return.
-    server->Wait();
-  }
-
 }
+
+
+} // namespace cuttlefish
