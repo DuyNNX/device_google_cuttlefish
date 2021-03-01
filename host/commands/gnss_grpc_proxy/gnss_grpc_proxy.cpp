@@ -222,14 +222,3 @@ void RunServer() {
   }
 
 }
-
-
-int main(int argc, char** argv) {
-  ::android::base::InitLogging(argv, android::base::StderrLogger);
-  ::gflags::ParseCommandLineFlags(&argc, &argv, true);
-
-  LOG(DEBUG) << "Starting gnss grpc proxy server...";
-  RunServer();
-
-  return 0;
-}
