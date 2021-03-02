@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b526a181_3151933c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463964
+      },
+      "writtenOn": "2021-03-02T21:48:28Z",
+      "side": 1,
+      "message": "lgtm but would be good to have someone with more c++ familiarity review",
+      "revId": "7fe3e937052243c6bde5782bba6c0fe428a186d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f3ded79_7b0f28b0",
+        "filename": "guest/hals/ril/reference-ril/reference-ril.c",
+        "patchSetId": 3
+      },
+      "lineNbr": 2536,
+      "author": {
+        "id": 1463964
+      },
+      "writtenOn": "2021-03-02T21:48:28Z",
+      "side": 1,
+      "message": "super nit: may be helpful to add an inline comment that this is AUTH_CONTEXT_EAP_AKA",
+      "range": {
+        "startLine": 2536,
+        "startChar": 4,
+        "endLine": 2536,
+        "endChar": 12
+      },
+      "revId": "7fe3e937052243c6bde5782bba6c0fe428a186d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e08dd731_d9a857e4",
+        "filename": "host/commands/modem_simulator/sim_service.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 1683,
+      "author": {
+        "id": 1463964
+      },
+      "writtenOn": "2021-03-02T21:48:28Z",
+      "side": 1,
+      "message": "These comments are super helpful - thanks for adding them!",
+      "range": {
+        "startLine": 1662,
+        "startChar": 2,
+        "endLine": 1683,
+        "endChar": 0
+      },
+      "revId": "7fe3e937052243c6bde5782bba6c0fe428a186d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
