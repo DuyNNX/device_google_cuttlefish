@@ -198,7 +198,8 @@ std::vector<Command> CrosvmManager::StartCommands(
   crosvm_cmd.AddParameter("--cpus=", config.cpus());
   crosvm_cmd.AddParameter("--params=", kernel_cmdline);
   for (const auto& disk : instance.virtual_disk_paths()) {
-    crosvm_cmd.AddParameter("--rwdisk=", disk);
+    crosvm_cmd.AddParameter(config.protected_vm() ? "--disk=" :
+                                                    "--rwdisk=", disk);
   }
   crosvm_cmd.AddParameter("--socket=", GetControlSocketPath(config));
 
