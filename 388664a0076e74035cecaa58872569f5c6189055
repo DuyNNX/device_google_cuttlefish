@@ -56,6 +56,24 @@
       "message": "I agree with Eric but feel free to make the algorithm a variable that can be set on the make command line and ?\u003d it in, so downstream users of cuttlefish can change it. We could also set it to be blake2b-256 for vsoc_arm (WIP) and go* configurations.",
       "revId": "388664a0076e74035cecaa58872569f5c6189055",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad43031a_d6a7c32a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2021-03-02T21:35:35Z",
+      "side": 1,
+      "message": "ACK. Does it make sense to use the new algorithm on one of the partition, e.g. system_ext.",
+      "parentUuid": "5303171f_70161c87",
+      "revId": "388664a0076e74035cecaa58872569f5c6189055",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
