@@ -344,6 +344,9 @@ class CuttlefishConfig {
   void set_smt(bool smt);
   bool smt() const;
 
+  void set_protected_vm(bool protected_vm);
+  bool protected_vm() const;
+
   class InstanceSpecific;
   class MutableInstanceSpecific;
 

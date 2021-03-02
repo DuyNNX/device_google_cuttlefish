@@ -177,6 +177,8 @@ const char* kEthernet = "ethernet";
 
 const char* kSmt = "smt";
 
+const char* kProtectedVm = "protected_vm";
+
 }  // namespace
 
 const char* const kGpuModeAuto = "auto";
@@ -880,6 +882,14 @@ void CuttlefishConfig::set_smt(bool smt) {
 bool CuttlefishConfig::smt() const {
   return (*dictionary_)[kSmt].asBool();
 }
+
+void CuttlefishConfig::set_protected_vm(bool protected_vm) {
+  (*dictionary_)[kProtectedVm] = protected_vm;
+}
+bool CuttlefishConfig::protected_vm() const {
+  return (*dictionary_)[kProtectedVm].asBool();
+}
+
 
 // Creates the (initially empty) config object and populates it with values from
 // the config file if the CUTTLEFISH_CONFIG_FILE env variable is present.
