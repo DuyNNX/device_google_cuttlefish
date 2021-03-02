@@ -25,6 +25,7 @@
 #include <unistd.h>
 
 #include <cstdlib>
+#include <iomanip>
 #include <sstream>
 #include <string>
 #include <thread>
@@ -121,9 +122,13 @@ std::vector<std::string> QemuManager::ConfigureGpuMode(
   return {};
 }
 
-std::vector<std::string> QemuManager::ConfigureBootDevices() {
-  // PCI domain 0, bus 0, device 7, function 0
-  return { "androidboot.boot_devices=pci0000:00/0000:00:07.0" };
+std::vector<std::string> QemuManager::ConfigureBootDevices(int num_disks) {
+  // QEMU has an additional "implicit" PCI device for PIIX that comes first
+  std::stringstream stream;
+  stream << std::setfill('0') << std::setw(2) << std::hex
+         << 1 + VmManager::kDefaultNumHvcs +
+            VmManager::kMaxDisks - num_disks;
+  return { "androidboot.boot_devices=pci0000:00/0000:00:" + stream.str() + ".0" };
 }
 
 std::vector<Command> QemuManager::StartCommands(
@@ -325,7 +330,11 @@ std::vector<Command> QemuManager::StartCommands(
   qemu_cmd.AddParameter("-device");
   qemu_cmd.AddParameter("virtconsole,bus=virtio-serial4.0,chardev=hvc4");
 
-  for (size_t i = 0; i < instance.virtual_disk_paths().size(); i++) {
+  auto num_disks = instance.virtual_disk_paths().size();
+  CHECK_GE(VmManager::kMaxDisks, num_disks)
+      << "Provided too many disks (" << num_disks << "), maximum "
+      << VmManager::kMaxDisks << "supported";
+  for (size_t i = 0; i < num_disks; i++) {
     auto bootindex = i == 0 ? ",bootindex=1" : "";
     auto format = i == 0 ? "" : ",format=raw";
     auto disk = instance.virtual_disk_paths()[i];
