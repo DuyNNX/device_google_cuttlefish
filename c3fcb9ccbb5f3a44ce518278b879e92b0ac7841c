@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79542ad2_e81d2b80",
+        "filename": "host/commands/secure_env/json_serializable.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1307957
+      },
+      "writtenOn": "2021-03-02T01:09:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a4115dd_d1a01bfa",
+      "range": {
+        "startLine": 77,
+        "startChar": 39,
+        "endLine": 77,
+        "endChar": 41
+      },
+      "revId": "c3fcb9ccbb5f3a44ce518278b879e92b0ac7841c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76ffb79e_3b8a795d",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-03-02T00:19:58Z",
       "side": 1,
       "message": "Can this log errorMessage now?",
+      "range": {
+        "startLine": 227,
+        "startChar": 71,
+        "endLine": 228,
+        "endChar": 13
+      },
+      "revId": "c3fcb9ccbb5f3a44ce518278b879e92b0ac7841c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d535bf8_085ff130",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1307957
+      },
+      "writtenOn": "2021-03-02T01:09:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76ffb79e_3b8a795d",
       "range": {
         "startLine": 227,
         "startChar": 71,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bf6cd1c_1af4723e",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1307957
+      },
+      "writtenOn": "2021-03-02T01:09:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2eeb65b_ff4692b7",
+      "range": {
+        "startLine": 183,
+        "startChar": 66,
+        "endLine": 183,
+        "endChar": 68
+      },
+      "revId": "c3fcb9ccbb5f3a44ce518278b879e92b0ac7841c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "492e22d5_77735b9f",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "613645b0_9ba2a403",
+        "filename": "host/frontend/webrtc/lib/streamer.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1307957
+      },
+      "writtenOn": "2021-03-02T01:09:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "492e22d5_77735b9f",
+      "range": {
+        "startLine": 71,
+        "startChar": 14,
+        "endLine": 71,
+        "endChar": 26
+      },
+      "revId": "c3fcb9ccbb5f3a44ce518278b879e92b0ac7841c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8cdb145_7f232e7a",
@@ -106,6 +202,30 @@
       "writtenOn": "2021-03-02T00:19:58Z",
       "side": 1,
       "message": "Can this log errorMessage here?",
+      "range": {
+        "startLine": 78,
+        "startChar": 69,
+        "endLine": 78,
+        "endChar": 71
+      },
+      "revId": "c3fcb9ccbb5f3a44ce518278b879e92b0ac7841c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d88eff7e_61f47e0a",
+        "filename": "host/libs/allocd/request.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1307957
+      },
+      "writtenOn": "2021-03-02T01:09:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8cdb145_7f232e7a",
       "range": {
         "startLine": 78,
         "startChar": 69,
