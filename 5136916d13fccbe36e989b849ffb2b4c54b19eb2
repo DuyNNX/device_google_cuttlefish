@@ -56,6 +56,30 @@
       },
       "revId": "5136916d13fccbe36e989b849ffb2b4c54b19eb2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "601233ea_86ce6866",
+        "filename": "vsoc_x86_64/kernel.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1139803
+      },
+      "writtenOn": "2021-03-02T03:30:35Z",
+      "side": 1,
+      "message": "\u003e Can this just be \"GKI_VER ?\u003d 5.10\"?\n\nDone in PS2\n\n\u003e Can you prefix this with LOCAL so it\u0027s consistent with other similar workarounds?\n\nIt can also be used to control what GKI version is build in the (near) future, so can have an effect beyond local, I suppose.\n\n\u003e Does setting this in device.mk / kernel.mk work?\n\nI think GKI version is more like a vendor/board setting, instead of an Android/product setting.\n\n\u003e Will it still be visible to BoardConfig.mk in all cases?\n\nCurrently, it\u0027s only visible for the x86_64 board. I can modified kernel.mk under vsoc_arm64/ or other directories for other boards, if needed.",
+      "parentUuid": "841cf9f6_ea807fe8",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 5
+      },
+      "revId": "5136916d13fccbe36e989b849ffb2b4c54b19eb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
