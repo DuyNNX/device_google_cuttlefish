@@ -140,11 +140,54 @@ std::vector<std::string> CrosvmManager::ConfigureGpuMode(
 std::vector<std::string> CrosvmManager::ConfigureBootDevices() {
   // TODO There is no way to control this assignment with crosvm (yet)
   if (HostArch() == "x86_64") {
-    // PCI domain 0, bus 0, device 6, function 0
-    return { "androidboot.boot_devices=pci0000:00/0000:00:06.0" };
+    return { "androidboot.boot_devices=pci0000:00/0000:00:07.0" };
   } else {
     return { "androidboot.boot_devices=10000.pci" };
   }
+}
+
+void CrosvmManager::AddHvcSink(Command* cmd) {
+  cmd->AddParameter("--serial=hardware=virtio-console,num=", hvc_num_++,
+                    ",type=sink");
+}
+
+void CrosvmManager::AddSerialSink(Command* cmd) {
+  cmd->AddParameter("--serial=hardware=serial,num=", serial_num_++,
+                    ",type=sink");
+}
+
+void CrosvmManager::AddHvcConsole(Command* cmd, const std::string& output) {
+    cmd->AddParameter("--serial=hardware=virtio-console,num=", hvc_num_++,
+                      ",type=file,path=", output, ",console=true");
+}
+
+void CrosvmManager::AddSerialConsoleRO(Command* cmd, const std::string& output) {
+    cmd->AddParameter("--serial=hardware=serial,num=", serial_num_++,
+                      ",type=file,path=", output, ",earlycon=true");
+}
+
+void CrosvmManager::AddSerialConsole(Command* cmd, const std::string& output,
+                                     const std::string& input) {
+    cmd->AddParameter("--serial=hardware=serial,num=", serial_num_++,
+                      ",type=file,path=", output, ",input=", input,
+                      ",earlycon=true");
+}
+
+void CrosvmManager::AddHvcRO(Command* cmd, const std::string& output) {
+    cmd->AddParameter("--serial=hardware=virtio-console,num=", hvc_num_++,
+                      ",type=file,path=", output);
+}
+
+void CrosvmManager::AddHvc(Command* cmd, const std::string& output,
+                           const std::string& input) {
+    cmd->AddParameter("--serial=hardware=virtio-console,num=", hvc_num_++,
+                      ",type=file,path=", output, ",input=", input);
+}
+
+void CrosvmManager::AddSerial(Command* cmd, const std::string& output,
+                              const std::string& input) {
+    cmd->AddParameter("--serial=hardware=serial,num=", serial_num_++,
+                      ",type=file,path=", output, ",input=", input);
 }
 
 std::vector<Command> CrosvmManager::StartCommands(
@@ -193,8 +236,13 @@ std::vector<Command> CrosvmManager::StartCommands(
   crosvm_cmd.AddParameter("--mem=", config.memory_mb());
   crosvm_cmd.AddParameter("--cpus=", config.cpus());
   crosvm_cmd.AddParameter("--params=", kernel_cmdline);
+  auto num_disk_pad_consoles = 0;
   for (const auto& disk : instance.virtual_disk_paths()) {
-    crosvm_cmd.AddParameter("--rwdisk=", disk);
+    if (disk.empty()) {
+       num_disk_pad_consoles++;
+    } else {
+      crosvm_cmd.AddParameter("--rwdisk=", disk);
+    }
   }
   crosvm_cmd.AddParameter("--socket=", GetControlSocketPath(config));
 
@@ -236,15 +284,13 @@ std::vector<Command> CrosvmManager::StartCommands(
   // In kgdb mode, earlycon is an interactive console, and so early
   // dmesg will go there instead of the kernel.log
   if (!(config.console() && (config.use_bootloader() || config.kgdb()))) {
-    crosvm_cmd.AddParameter("--serial=hardware=serial,num=1,type=file,path=",
-                            instance.kernel_log_pipe_name(), ",earlycon=true");
+    AddSerialConsoleRO(&crosvm_cmd, instance.kernel_log_pipe_name());
   }
 
   // Use a virtio-console instance for the main kernel console. All
   // messages will switch from earlycon to virtio-console after the driver
   // is loaded, and crosvm will append to the kernel log automatically
-  crosvm_cmd.AddParameter("--serial=hardware=virtio-console,num=1,type=file,path=",
-                          instance.kernel_log_pipe_name(), ",console=true");
+  AddHvcConsole(&crosvm_cmd, instance.kernel_log_pipe_name());
 
   if (config.console()) {
     // stdin is the only currently supported way to write data to a serial port in
@@ -252,31 +298,31 @@ std::vector<Command> CrosvmManager::StartCommands(
     // the serial port output is received by the console forwarder as crosvm may
     // print other messages to stdout.
     if (config.kgdb() || config.use_bootloader()) {
-      crosvm_cmd.AddParameter("--serial=hardware=serial,num=1,type=file,path=",
-                              instance.console_out_pipe_name(), ",input=",
-                              instance.console_in_pipe_name(), ",earlycon=true");
+      AddSerialConsole(&crosvm_cmd,
+                       instance.console_out_pipe_name(),
+                       instance.console_in_pipe_name());
       // In kgdb mode, we have the interactive console on ttyS0 (both Android's
       // console and kdb), so we can disable the virtio-console port usually
       // allocated to Android's serial console, and redirect it to a sink. This
       // ensures that that the PCI device assignments (and thus sepolicy) don't
       // have to change
-      crosvm_cmd.AddParameter("--serial=hardware=virtio-console,num=2,type=sink");
+      AddHvcSink(&crosvm_cmd);
     } else {
-      crosvm_cmd.AddParameter("--serial=hardware=virtio-console,num=2,type=file,path=",
-                              instance.console_out_pipe_name(), ",input=",
-                              instance.console_in_pipe_name());
+      AddHvc(&crosvm_cmd,
+             instance.console_out_pipe_name(),
+             instance.console_in_pipe_name());
     }
   } else {
     // as above, create a fake virtio-console 'sink' port when the serial
     // console is disabled, so the PCI device ID assignments don't move
     // around
-    crosvm_cmd.AddParameter("--serial=hardware=virtio-console,num=2,type=sink");
+    AddHvcSink(&crosvm_cmd);
   }
 
   if (config.enable_gnss_grpc_proxy()) {
-    crosvm_cmd.AddParameter("--serial=hardware=serial,num=2,type=file,path=",
-                            instance.gnss_out_pipe_name(), ",input=",
-                            instance.gnss_in_pipe_name());
+    AddSerial(&crosvm_cmd,
+              instance.gnss_out_pipe_name(),
+              instance.gnss_in_pipe_name());
   }
 
   SharedFD log_out_rd, log_out_wr;
@@ -293,15 +339,18 @@ std::vector<Command> CrosvmManager::StartCommands(
   log_tee_cmd.AddParameter("--log_fd_in=", log_out_rd);
 
   // Serial port for logcat, redirected to a pipe
-  crosvm_cmd.AddParameter("--serial=hardware=virtio-console,num=3,type=file,path=",
-                          instance.logcat_pipe_name());
+  AddHvcRO(&crosvm_cmd, instance.logcat_pipe_name());
 
-  crosvm_cmd.AddParameter("--serial=hardware=virtio-console,num=4,type=file,",
-                          "path=", instance.PerInstanceInternalPath("keymaster_fifo_vm.out"),
-                          ",input=", instance.PerInstanceInternalPath("keymaster_fifo_vm.in"));
-  crosvm_cmd.AddParameter("--serial=hardware=virtio-console,num=5,type=file,",
-                          "path=", instance.PerInstanceInternalPath("gatekeeper_fifo_vm.out"),
-                          ",input=", instance.PerInstanceInternalPath("gatekeeper_fifo_vm.in"));
+  AddHvc(&crosvm_cmd,
+         instance.PerInstanceInternalPath("keymaster_fifo_vm.out"),
+         instance.PerInstanceInternalPath("keymaster_fifo_vm.in"));
+  AddHvc(&crosvm_cmd,
+         instance.PerInstanceInternalPath("gatekeeper_fifo_vm.out"),
+         instance.PerInstanceInternalPath("gatekeeper_fifo_vm.in"));
+
+  for (auto i = 0; i < num_disk_pad_consoles; i++) {
+    AddHvcSink(&crosvm_cmd);
+  }
 
   // TODO(b/172286896): This is temporarily optional, but should be made
   // unconditional and moved up to the other network devices area

@@ -41,6 +41,21 @@ class CrosvmManager : public VmManager {
   std::vector<cuttlefish::Command> StartCommands(
       const CuttlefishConfig& config,
       const std::string& kernel_cmdline) override;
+ private:
+  int serial_num_ = 1;
+  int hvc_num_ = 1;
+  void AddHvcSink(Command* cmd);
+  void AddSerialSink(Command* cmd);
+  void AddHvcConsole(Command* cmd, const std::string& output);
+  void AddSerialConsoleRO(Command* cmd, const std::string& output);
+  void AddSerialConsole(Command* cmd, const std::string& output,
+                        const std::string& input);
+  void AddHvcRO(Command* cmd, const std::string& output);
+  void AddHvc(Command* cmd, const std::string& output,
+              const std::string& input);
+  // This is deprecated and should be removed in the future
+  void AddSerial(Command* cmd, const std::string& output,
+                 const std::string& input);
 };
 
 } // namespace vm_manager

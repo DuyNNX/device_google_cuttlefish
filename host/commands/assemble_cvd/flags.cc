@@ -687,14 +687,11 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
 
     instance.set_device_title(FLAGS_device_title);
 
-    std::vector<std::string> virtual_disk_paths = {
+    instance.set_virtual_disk_paths({
       const_instance.PerInstancePath("overlay.img"),
-      const_instance.factory_reset_protected_path()
-    };
-    if (FLAGS_use_sdcard) {
-      virtual_disk_paths.push_back(const_instance.sdcard_path());
-    }
-    instance.set_virtual_disk_paths(virtual_disk_paths);
+      const_instance.factory_reset_protected_path(),
+      FLAGS_use_sdcard ? const_instance.sdcard_path() : "",
+    });
 
     std::array<unsigned char, 6> mac_address;
     mac_address[0] = 1 << 6; // locally administered
