@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc210a04_44e55b9f",
+        "filename": "host/commands/assemble_cvd/super_image_mixer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-02T00:34:55Z",
+      "side": 0,
+      "message": "Removing this may give problems for a mixed build where the system build is older than the vendor build since it will pull the cache image from the older system build, not sure if that is likely or would break anything if it did happen.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 21
+      },
+      "revId": "33032dd87073a68a0f0935f132507d084ddb03e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
