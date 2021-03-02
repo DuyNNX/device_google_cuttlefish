@@ -74,6 +74,24 @@
       "parentUuid": "5303171f_70161c87",
       "revId": "388664a0076e74035cecaa58872569f5c6189055",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b323836d_d78c03f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-03-02T22:28:57Z",
+      "side": 1,
+      "message": "Since that\u0027s an option here (it wasn\u0027t for encryption), I guess that would be a good idea to get better test coverage.  But please write a clear comment that explains the choice of mixed algorithms, so that people aren\u0027t confused by it being different from what a real device would use.",
+      "parentUuid": "ad43031a_d6a7c32a",
+      "revId": "388664a0076e74035cecaa58872569f5c6189055",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
