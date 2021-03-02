@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60cd9fda_b9248a69",
+        "filename": "guest/hals/bt/remote/service.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-03-02T15:34:30Z",
+      "side": 1,
+      "message": "Yep. Marking this done for now.",
+      "parentUuid": "f3097bc9_fcaaa80d",
+      "range": {
+        "startLine": 32,
+        "startChar": 36,
+        "endLine": 32,
+        "endChar": 40
+      },
+      "revId": "1d9d001842cc8a9b09ea86ccdb966c80183c6439",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bfd1c32_bcd4b1e9",
@@ -308,6 +332,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "122f0771_b631fab5",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-03-02T15:34:30Z",
+      "side": 1,
+      "message": "How about adding a helper function to generate these hvc stanzas, since they are all the same? The helper could increment the counter.",
+      "parentUuid": "feb7753f_463f9165",
+      "range": {
+        "startLine": 299,
+        "startChar": 42,
+        "endLine": 299,
+        "endChar": 47
+      },
+      "revId": "1d9d001842cc8a9b09ea86ccdb966c80183c6439",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "793ca8e5_72a62243",
         "filename": "host/libs/vm_manager/qemu_manager.cpp",
         "patchSetId": 5
@@ -319,6 +367,30 @@
       "writtenOn": "2021-02-26T15:38:34Z",
       "side": 1,
       "message": "I don\u0027t like magic numbers. It\u0027s not your fault since we already have had this, but it would be great if the origin of the number is explained as comment.",
+      "range": {
+        "startLine": 126,
+        "startChar": 56,
+        "endLine": 126,
+        "endChar": 60
+      },
+      "revId": "1d9d001842cc8a9b09ea86ccdb966c80183c6439",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7016e0a_8246bfdb",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-03-02T15:34:30Z",
+      "side": 1,
+      "message": "I don\u0027t think we can do much about this right now. These magic numbers come from crosvm enumerating devices in a specific order (but virtual device type, by instance) but not based on the user command line. Until we add PCI ID support to crosvm we have to obey its implied ordering.",
+      "parentUuid": "793ca8e5_72a62243",
       "range": {
         "startLine": 126,
         "startChar": 56,
