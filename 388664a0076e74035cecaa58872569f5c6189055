@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43fe6c85_02075b56",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2021-03-02T20:50:27Z",
+      "side": 1,
+      "message": "Cherry-pick http://aosp/1594511 to enable avb. Result in https://paste.googleplex.com/5974010614513664",
+      "range": {
+        "startLine": 15,
+        "startChar": 6,
+        "endLine": 15,
+        "endChar": 37
+      },
+      "revId": "388664a0076e74035cecaa58872569f5c6189055",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
