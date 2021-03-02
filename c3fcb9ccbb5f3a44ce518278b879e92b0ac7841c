@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a4115dd_d1a01bfa",
+        "filename": "host/commands/secure_env/json_serializable.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-02T00:19:58Z",
+      "side": 1,
+      "message": "Can this log errorMessage here?",
+      "range": {
+        "startLine": 77,
+        "startChar": 39,
+        "endLine": 77,
+        "endChar": 41
+      },
+      "revId": "c3fcb9ccbb5f3a44ce518278b879e92b0ac7841c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76ffb79e_3b8a795d",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-02T00:19:58Z",
+      "side": 1,
+      "message": "Can this log errorMessage now?",
+      "range": {
+        "startLine": 227,
+        "startChar": 71,
+        "endLine": 228,
+        "endChar": 13
+      },
+      "revId": "c3fcb9ccbb5f3a44ce518278b879e92b0ac7841c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2eeb65b_ff4692b7",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-02T00:19:58Z",
+      "side": 1,
+      "message": "Can this log errorMessage now?",
+      "range": {
+        "startLine": 183,
+        "startChar": 66,
+        "endLine": 183,
+        "endChar": 68
+      },
+      "revId": "c3fcb9ccbb5f3a44ce518278b879e92b0ac7841c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "492e22d5_77735b9f",
+        "filename": "host/frontend/webrtc/lib/streamer.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-02T00:19:58Z",
+      "side": 1,
+      "message": "May be worth logging errorMessage here as well.",
+      "range": {
+        "startLine": 71,
+        "startChar": 14,
+        "endLine": 71,
+        "endChar": 26
+      },
+      "revId": "c3fcb9ccbb5f3a44ce518278b879e92b0ac7841c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8cdb145_7f232e7a",
+        "filename": "host/libs/allocd/request.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-02T00:19:58Z",
+      "side": 1,
+      "message": "Can this log errorMessage here?",
+      "range": {
+        "startLine": 78,
+        "startChar": 69,
+        "endLine": 78,
+        "endChar": 71
+      },
+      "revId": "c3fcb9ccbb5f3a44ce518278b879e92b0ac7841c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
