@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccbd97cb_c72fb953",
+        "filename": "guest/hals/bt/remote/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-03-02T14:36:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfbd445a_4cea9f73",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 0
+      },
+      "revId": "1d9d001842cc8a9b09ea86ccdb966c80183c6439",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18b44a38_39bb83c9",
@@ -118,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0dd79e5_ef5153e4",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-03-02T14:36:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a112bec_4b97657c",
+      "range": {
+        "startLine": 102,
+        "startChar": 12,
+        "endLine": 102,
+        "endChar": 28
+      },
+      "revId": "1d9d001842cc8a9b09ea86ccdb966c80183c6439",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f5f42fb_72467c9c",
@@ -131,6 +179,30 @@
       "writtenOn": "2021-02-26T21:31:36Z",
       "side": 1,
       "message": "Typo?",
+      "range": {
+        "startLine": 8,
+        "startChar": 45,
+        "endLine": 8,
+        "endChar": 48
+      },
+      "revId": "1d9d001842cc8a9b09ea86ccdb966c80183c6439",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90005013_76b1706d",
+        "filename": "host/commands/bt_connector/main.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-03-02T14:36:41Z",
+      "side": 1,
+      "message": "Done, thanks for catching this 😊",
+      "parentUuid": "9f5f42fb_72467c9c",
       "range": {
         "startLine": 8,
         "startChar": 45,
@@ -177,6 +249,30 @@
       "writtenOn": "2021-02-26T21:31:36Z",
       "side": 1,
       "message": "Did the autoformatter force-indent this based on my badly formatted TODO on the line above? Sorry about that.",
+      "range": {
+        "startLine": 181,
+        "startChar": 2,
+        "endLine": 181,
+        "endChar": 4
+      },
+      "revId": "1d9d001842cc8a9b09ea86ccdb966c80183c6439",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4514f33d_409b820b",
+        "filename": "host/commands/run_cvd/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-03-02T14:36:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d86552f_b5ac355d",
       "range": {
         "startLine": 181,
         "startChar": 2,

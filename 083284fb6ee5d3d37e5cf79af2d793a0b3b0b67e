@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79d611cb_a886bd37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-03-02T14:36:41Z",
+      "side": 1,
+      "message": "I am still looking for the solution about the magic number or contant(such as hvc5, num\u003d6, pci address) which Jiyong mentioned..",
+      "revId": "083284fb6ee5d3d37e5cf79af2d793a0b3b0b67e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
