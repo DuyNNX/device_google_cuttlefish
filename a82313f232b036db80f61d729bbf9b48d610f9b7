@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "723e7dd3_790d0f21",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 695,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-02T04:38:15Z",
+      "side": 1,
+      "message": "Do we need --use_sdcard independently from --protected_vm?",
+      "range": {
+        "startLine": 695,
+        "startChar": 6,
+        "endLine": 695,
+        "endChar": 29
+      },
+      "revId": "a82313f232b036db80f61d729bbf9b48d610f9b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "735a5a6b_658a41ee",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-02T04:38:15Z",
+      "side": 1,
+      "message": "This will have the same issue as b/181622798.",
+      "range": {
+        "startLine": 693,
+        "startChar": 4,
+        "endLine": 698,
+        "endChar": 5
+      },
+      "revId": "a82313f232b036db80f61d729bbf9b48d610f9b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "683d5ab8_13bc18d5",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-02T04:38:15Z",
+      "side": 1,
+      "message": "This looks like it should be a positive FileExists rather than !FileExists: if the file does not exist, it should not run the code below.",
+      "range": {
+        "startLine": 353,
+        "startChar": 2,
+        "endLine": 353,
+        "endChar": 55
+      },
+      "revId": "a82313f232b036db80f61d729bbf9b48d610f9b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5cbe043_e6c5aca9",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-02T04:38:15Z",
+      "side": 1,
+      "message": "This looks like it should be a positive FileExists rather than !FileExists: if the file does not exist, it should not run the code below.",
+      "range": {
+        "startLine": 367,
+        "startChar": 17,
+        "endLine": 367,
+        "endChar": 28
+      },
+      "revId": "a82313f232b036db80f61d729bbf9b48d610f9b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
