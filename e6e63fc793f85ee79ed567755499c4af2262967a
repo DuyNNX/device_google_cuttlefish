@@ -50,6 +50,24 @@
       "message": "Would it be frame_available_display_index_?",
       "revId": "e6e63fc793f85ee79ed567755499c4af2262967a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36c2a5d4_dcbb27e4",
+        "filename": "host/libs/screen_connector/socket_based_screen_connector.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-03-02T18:07:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2655e647_2b942aa8",
+      "revId": "e6e63fc793f85ee79ed567755499c4af2262967a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
