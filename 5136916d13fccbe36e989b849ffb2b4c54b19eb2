@@ -104,6 +104,30 @@
       },
       "revId": "5136916d13fccbe36e989b849ffb2b4c54b19eb2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6cedbd7_c2199548",
+        "filename": "vsoc_x86_64/kernel.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1139803
+      },
+      "writtenOn": "2021-03-02T06:34:35Z",
+      "side": 1,
+      "message": "Done in PS4.",
+      "parentUuid": "32ec0052_02970b84",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 5
+      },
+      "revId": "5136916d13fccbe36e989b849ffb2b4c54b19eb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
