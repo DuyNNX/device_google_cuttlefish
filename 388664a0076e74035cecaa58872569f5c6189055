@@ -39,6 +39,23 @@
       "message": "It\u0027s good to see that this is working, but I wonder if BLAKE2b-256 really should replace SHA-256 on Cuttlefish?  Cuttlefish can only have one default configuration, and generally it should be the most common configuration across Android devices (which will continue to be SHA-256).\n\nSimilarly, for storage encryption Cuttlefish doesn\u0027t use Adiantum encryption (which is similarly meant for 32-bit ARM devices without the Crypto Extensions), but rather the more typical AES-256-XTS encryption.",
       "revId": "388664a0076e74035cecaa58872569f5c6189055",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5303171f_70161c87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-03-02T21:11:24Z",
+      "side": 1,
+      "message": "I agree with Eric but feel free to make the algorithm a variable that can be set on the make command line and ?\u003d it in, so downstream users of cuttlefish can change it. We could also set it to be blake2b-256 for vsoc_arm (WIP) and go* configurations.",
+      "revId": "388664a0076e74035cecaa58872569f5c6189055",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
