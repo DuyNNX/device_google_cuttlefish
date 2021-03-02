@@ -22,6 +22,30 @@
       },
       "revId": "33032dd87073a68a0f0935f132507d084ddb03e2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "364d1c42_4c073170",
+        "filename": "host/commands/assemble_cvd/super_image_mixer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-03-02T03:04:04Z",
+      "side": 0,
+      "message": "I polled a few folk and they think it\u0027s okay for A/B to live without /cache, and has been for a while. If this does break, we can try to bring it back, maybe by creating an empty cache.img on older mixes.",
+      "parentUuid": "dc210a04_44e55b9f",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 21
+      },
+      "revId": "33032dd87073a68a0f0935f132507d084ddb03e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
