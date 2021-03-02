@@ -22,6 +22,23 @@
       },
       "revId": "388664a0076e74035cecaa58872569f5c6189055",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97b2928c_eb54423d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2021-03-02T20:59:23Z",
+      "side": 1,
+      "message": "It\u0027s good to see that this is working, but I wonder if BLAKE2b-256 really should replace SHA-256 on Cuttlefish?  Cuttlefish can only have one default configuration, and generally it should be the most common configuration across Android devices (which will continue to be SHA-256).\n\nSimilarly, for storage encryption Cuttlefish doesn\u0027t use Adiantum encryption (which is similarly meant for 32-bit ARM devices without the Crypto Extensions), but rather the more typical AES-256-XTS encryption.",
+      "revId": "388664a0076e74035cecaa58872569f5c6189055",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
