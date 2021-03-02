@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd7e52c4_8e917525",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1542950
+      },
+      "writtenOn": "2021-03-02T20:07:40Z",
+      "side": 1,
+      "message": "please also update the RIL_ApnTypes struct in ril.h",
+      "revId": "94af3c6a0b58d9df921c463630ff789298a150ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
