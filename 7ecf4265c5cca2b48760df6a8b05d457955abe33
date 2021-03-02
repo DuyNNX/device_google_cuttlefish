@@ -16,6 +16,24 @@
       "message": "\u003e still needed\n\nIs this due to SwiftShader\u0027s JIT compilation, or something else?",
       "revId": "7ecf4265c5cca2b48760df6a8b05d457955abe33",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab5b1cdd_8873c15e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-03-02T16:32:20Z",
+      "side": 1,
+      "message": "Yes, this needed to make the executable memory. The current rule for just making system server entirely permissive is to get around a never allow rule. Eventually, we should use Gfxstream\u0027s command stream pass-through with SwiftShader on the host.",
+      "parentUuid": "e8263125_622d65a3",
+      "revId": "7ecf4265c5cca2b48760df6a8b05d457955abe33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
