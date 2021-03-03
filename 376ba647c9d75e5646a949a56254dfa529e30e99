@@ -22,6 +22,30 @@
       },
       "revId": "376ba647c9d75e5646a949a56254dfa529e30e99",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecb14c76_394fb64c",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-03-03T13:56:14Z",
+      "side": 1,
+      "message": "yeah, using designated initializer looks much better. thanks.",
+      "parentUuid": "22026c45_3b5edb4a",
+      "range": {
+        "startLine": 289,
+        "startChar": 21,
+        "endLine": 289,
+        "endChar": 32
+      },
+      "revId": "376ba647c9d75e5646a949a56254dfa529e30e99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
