@@ -87,6 +87,24 @@
       "parentUuid": "eb3e3031_f3ffdd8b",
       "revId": "ddb2486a2acf9d37592a34de98439234c7751323",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a05b585_5ffb3d08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-03-03T17:06:34Z",
+      "side": 1,
+      "message": "\u003e But, yes, we can pass it via vendor_boot.img, though it will look slightly odd because the path is for boot.img - the generic part. I can live with that.\n\nIdeally you would fix that, because technically devices using GKI should use the GKI boot.img - not just the kernel image - and that comes with a ramdisk, and cmdline must be empty string. If we can end up that way for microdroid, it seems like a win-win to me.\n\n\u003e When do you think we can eliminate uboot_env.img? \n\nSoon, 1-2 weeks. I have similar problems with cuttlefish \"other OS\" support, because the u-boot env is inconvenient when booting other OS\u0027s with U-Boot\u0027s DISTRO_DEFAULTS feature.",
+      "parentUuid": "42a3daeb_2f0dc9e0",
+      "revId": "ddb2486a2acf9d37592a34de98439234c7751323",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
