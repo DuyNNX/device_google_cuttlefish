@@ -459,9 +459,11 @@ void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
   CHECK(dataImageResult != DataImageResult::Error) << "Failed to set up userdata";
 
   // Create boot_config if necessary
-  for (auto instance : config->Instances()) {
-    CHECK(InitBootloaderEnvPartition(*config, instance))
-        << "Failed to create bootloader environment partition";
+  if (!FLAGS_protected_vm) {
+    for (auto instance : config->Instances()) {
+      CHECK(InitBootloaderEnvPartition(*config, instance))
+          << "Failed to create bootloader environment partition";
+    }
   }
 
   if (!FileExists(FLAGS_metadata_image)) {
