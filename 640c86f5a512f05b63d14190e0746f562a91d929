@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "870feb74_f69f78b6",
+        "filename": "host/libs/vm_manager/crosvm_manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-03T02:11:09Z",
+      "side": 1,
+      "message": "The problematic part of this state is that it makes StartCommands return different data if it is called multiple times and also not re-entrant. The VmManager functions should probably have been const...\n\nOne way to \"c++ it\" for this specific issue would be to define these functions as lambdas inside StartCommands, e.g.\n\n  std::vector\u003cCommand\u003e CrosvmManager::StartCommands(\n      const CuttlefishConfig\u0026 config, const std::string\u0026 kernel_cmdline) {\n    auto instance \u003d config.ForDefaultInstance();\n    Command crosvm_cmd(...);\n \n    int hvc_num \u003d 1;\n    int serial_num \u003d 1;\n\n    auto add_hvc_sink \u003d [\u0026crosvm_cmd, \u0026hvc_num]() {\n      crosvm_cmd.AddParameter(\"--serial\u003dhardware\u003dvirtio-console,num\u003d\", hvc_num_++,\n                              \",type\u003dsink\");\n    };\n    auto add_serial_console \u003d [\u0026cmd, \u0026serial_num](const std::string\u0026 output,\n                                                  const std::string\u0026 input) {\n      crosvm_cmd.AddParameter(\"--serial\u003dhardware\u003dserial,num\u003d\", serial_num++,\n                              \",type\u003dfile,path\u003d\", output, \",input\u003d\", input,\n                              \",earlycon\u003dtrue\");\n    };\n\n    ...\n    add_serial_console(instance.gnss_out_pipe_name(), instance.gnss_in_pipe_name());\n\n    add_hvc_sink();\n\nReducing duplication between crosvm and qemu managers and dynamically calculating boot_devices will probably take a more serious refactor of the two implementations to overlap better.",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 19
+      },
+      "revId": "640c86f5a512f05b63d14190e0746f562a91d929",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
