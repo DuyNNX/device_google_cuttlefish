@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfb5ca55_c243bece",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2021-03-03T18:26:54Z",
+      "side": 1,
+      "message": "Should we revert this in favour of https://r.android.com/1614849?",
+      "revId": "d456ebbcf67d78de0ab42ede79f1e1d908d6b5e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
