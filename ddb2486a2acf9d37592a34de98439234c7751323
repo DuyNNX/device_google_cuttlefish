@@ -177,6 +177,24 @@
       "parentUuid": "c106e39b_4f8d66d3",
       "revId": "ddb2486a2acf9d37592a34de98439234c7751323",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ebd25f3_ca111886",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-03-03T17:56:23Z",
+      "side": 1,
+      "message": "Can I just replace the runtime check with `#if !defined(__ANDROID__)` ?",
+      "parentUuid": "073c2c36_aded7d81",
+      "revId": "ddb2486a2acf9d37592a34de98439234c7751323",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
