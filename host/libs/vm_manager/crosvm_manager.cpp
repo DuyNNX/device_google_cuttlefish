@@ -88,6 +88,41 @@ bool Stop() {
   return process.Wait() == 0;
 }
 
+struct SerialDeviceConfig {
+  const std::string serial_hardware = "serial";
+  const std::string type = "sink";
+  const std::optional<std::string> path = std::nullopt;
+  const std::optional<std::string> input = std::nullopt;
+  const bool early_con = false;
+  const bool console = false;
+};
+
+class SerialDeviceParamHelper {
+ public:
+  auto GenerateSerialDeviceParam(const SerialDeviceConfig& config) {
+    auto num = ++hardware_num_map[config.serial_hardware];
+    std::stringstream ss;
+    ss << "--serial=hardware=" << config.serial_hardware << ",num=" << num
+       << ",type=" << config.type;
+    if (config.path) {
+      ss << ",path=" << *config.path;
+    }
+    if (config.input) {
+      ss << ",input=" << *config.input;
+    }
+    if (config.early_con) {
+      ss << ",earlycon=true";
+    }
+    if (config.console) {
+      ss << ",console=true";
+    }
+    return ss.str();
+  }
+
+ private:
+  std::map<std::string, int> hardware_num_map;
+};
+
 }  // namespace
 
 /* static */ std::string CrosvmManager::name() { return "crosvm"; }
@@ -231,20 +266,26 @@ std::vector<Command> CrosvmManager::StartCommands(
     crosvm_cmd.AddParameter("--cid=", instance.vsock_guest_cid());
   }
 
+  std::vector<SerialDeviceConfig> serialDeviceConfigs;
   // Use an 8250 UART (ISA or platform device) for earlycon, as the
   // virtio-console driver may not be available for early messages
   // In kgdb mode, earlycon is an interactive console, and so early
   // dmesg will go there instead of the kernel.log
   if (!(config.console() && (config.use_bootloader() || config.kgdb()))) {
-    crosvm_cmd.AddParameter("--serial=hardware=serial,num=1,type=file,path=",
-                            instance.kernel_log_pipe_name(), ",earlycon=true");
+    serialDeviceConfigs.emplace_back(
+        SerialDeviceConfig{.type = "file",
+                           .path = instance.kernel_log_pipe_name(),
+                           .early_con = true});
   }
 
   // Use a virtio-console instance for the main kernel console. All
   // messages will switch from earlycon to virtio-console after the driver
   // is loaded, and crosvm will append to the kernel log automatically
-  crosvm_cmd.AddParameter("--serial=hardware=virtio-console,num=1,type=file,path=",
-                          instance.kernel_log_pipe_name(), ",console=true");
+  serialDeviceConfigs.emplace_back(
+      SerialDeviceConfig{.serial_hardware = "virtio-console",
+                         .type = "file",
+                         .path = instance.kernel_log_pipe_name(),
+                         .console = true});
 
   if (config.console()) {
     // stdin is the only currently supported way to write data to a serial port in
@@ -252,31 +293,38 @@ std::vector<Command> CrosvmManager::StartCommands(
     // the serial port output is received by the console forwarder as crosvm may
     // print other messages to stdout.
     if (config.kgdb() || config.use_bootloader()) {
-      crosvm_cmd.AddParameter("--serial=hardware=serial,num=1,type=file,path=",
-                              instance.console_out_pipe_name(), ",input=",
-                              instance.console_in_pipe_name(), ",earlycon=true");
+      serialDeviceConfigs.emplace_back(
+          SerialDeviceConfig{.type = "file",
+                             .path = instance.console_out_pipe_name(),
+                             .input = instance.console_in_pipe_name(),
+                             .early_con = true});
       // In kgdb mode, we have the interactive console on ttyS0 (both Android's
       // console and kdb), so we can disable the virtio-console port usually
       // allocated to Android's serial console, and redirect it to a sink. This
       // ensures that that the PCI device assignments (and thus sepolicy) don't
       // have to change
-      crosvm_cmd.AddParameter("--serial=hardware=virtio-console,num=2,type=sink");
+      serialDeviceConfigs.emplace_back(
+          SerialDeviceConfig{.serial_hardware = "virtio-console"});
     } else {
-      crosvm_cmd.AddParameter("--serial=hardware=virtio-console,num=2,type=file,path=",
-                              instance.console_out_pipe_name(), ",input=",
-                              instance.console_in_pipe_name());
+      serialDeviceConfigs.emplace_back(
+          SerialDeviceConfig{.serial_hardware = "virtio-console",
+                             .type = "file",
+                             .path = instance.console_out_pipe_name(),
+                             .input = instance.console_in_pipe_name()});
     }
   } else {
     // as above, create a fake virtio-console 'sink' port when the serial
     // console is disabled, so the PCI device ID assignments don't move
     // around
-    crosvm_cmd.AddParameter("--serial=hardware=virtio-console,num=2,type=sink");
+    serialDeviceConfigs.emplace_back(
+        SerialDeviceConfig{.serial_hardware = "virtio-console"});
   }
 
   if (config.enable_gnss_grpc_proxy()) {
-    crosvm_cmd.AddParameter("--serial=hardware=serial,num=2,type=file,path=",
-                            instance.gnss_out_pipe_name(), ",input=",
-                            instance.gnss_in_pipe_name());
+    serialDeviceConfigs.emplace_back(
+        SerialDeviceConfig{.type = "file",
+                           .path = instance.gnss_out_pipe_name(),
+                           .input = instance.gnss_in_pipe_name()});
   }
 
   SharedFD log_out_rd, log_out_wr;
@@ -293,23 +341,39 @@ std::vector<Command> CrosvmManager::StartCommands(
   log_tee_cmd.AddParameter("--log_fd_in=", log_out_rd);
 
   // Serial port for logcat, redirected to a pipe
-  crosvm_cmd.AddParameter("--serial=hardware=virtio-console,num=3,type=file,path=",
-                          instance.logcat_pipe_name());
+  serialDeviceConfigs.emplace_back(
+      SerialDeviceConfig{.serial_hardware = "virtio-console",
+                         .type = "file",
+                         .path = instance.logcat_pipe_name()});
 
-  crosvm_cmd.AddParameter("--serial=hardware=virtio-console,num=4,type=file,",
-                          "path=", instance.PerInstanceInternalPath("keymaster_fifo_vm.out"),
-                          ",input=", instance.PerInstanceInternalPath("keymaster_fifo_vm.in"));
-  crosvm_cmd.AddParameter("--serial=hardware=virtio-console,num=5,type=file,",
-                          "path=", instance.PerInstanceInternalPath("gatekeeper_fifo_vm.out"),
-                          ",input=", instance.PerInstanceInternalPath("gatekeeper_fifo_vm.in"));
+  serialDeviceConfigs.emplace_back(SerialDeviceConfig{
+      .serial_hardware = "virtio-console",
+      .type = "file",
+      .path = instance.PerInstanceInternalPath("keymaster_fifo_vm.out"),
+      .input = instance.PerInstanceInternalPath("keymaster_fifo_vm.in")});
+
+  serialDeviceConfigs.emplace_back(SerialDeviceConfig{
+      .serial_hardware = "virtio-console",
+      .type = "file",
+      .path = instance.PerInstanceInternalPath("gatekeeper_fifo_vm.out"),
+      .input = instance.PerInstanceInternalPath("gatekeeper_fifo_vm.in")});
   if (config.enable_host_bluetooth()) {
-    crosvm_cmd.AddParameter(
-        "--serial=hardware=virtio-console,num=6,type=file,",
-        "path=", instance.PerInstanceInternalPath("bt_fifo_vm.out"),
-        ",input=", instance.PerInstanceInternalPath("bt_fifo_vm.in"));
+    serialDeviceConfigs.emplace_back(SerialDeviceConfig{
+        .serial_hardware = "virtio-console",
+        .type = "file",
+        .path = instance.PerInstanceInternalPath("bt_fifo_vm.out"),
+        .input = instance.PerInstanceInternalPath("bt_fifo_vm.in")});
+
   } else {
-    crosvm_cmd.AddParameter("--serial=hardware=virtio-console,num=6,type=sink");
+    serialDeviceConfigs.emplace_back(
+        SerialDeviceConfig{.serial_hardware = "virtio-console"});
   }
+  SerialDeviceParamHelper helper;
+  std::for_each(
+      serialDeviceConfigs.begin(), serialDeviceConfigs.end(),
+      [&](auto& config) {
+        crosvm_cmd.AddParameter(helper.GenerateSerialDeviceParam(config));
+      });
   // TODO(b/172286896): This is temporarily optional, but should be made
   // unconditional and moved up to the other network devices area
   if (config.ethernet()) {
