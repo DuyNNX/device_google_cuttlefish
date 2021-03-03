@@ -260,6 +260,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96edbf4f_ade69328",
+        "filename": "host/commands/bt_connector/main.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-03-03T13:11:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5047ceb0_c2362168",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 3
+      },
+      "revId": "1d9d001842cc8a9b09ea86ccdb966c80183c6439",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d86552f_b5ac355d",
@@ -344,6 +368,30 @@
       "side": 1,
       "message": "How about adding a helper function to generate these hvc stanzas, since they are all the same? The helper could increment the counter.",
       "parentUuid": "feb7753f_463f9165",
+      "range": {
+        "startLine": 299,
+        "startChar": 42,
+        "endLine": 299,
+        "endChar": 47
+      },
+      "revId": "1d9d001842cc8a9b09ea86ccdb966c80183c6439",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a1e7211_5d743b49",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-03-03T13:11:11Z",
+      "side": 1,
+      "message": "If you don\u0027t mind, I\u0027d like to improve it in the following CL(https://android-review.googlesource.com/c/device/google/cuttlefish/+/1614879)",
+      "parentUuid": "122f0771_b631fab5",
       "range": {
         "startLine": 299,
         "startChar": 42,
