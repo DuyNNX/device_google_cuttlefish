@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22026c45_3b5edb4a",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-03-03T13:30:21Z",
+      "side": 1,
+      "message": "these comments look a little bit dirty to me. We can eliminate the need for these by having a builder with a chained method. e.g.\n\nSerialDeviceConfigBuilder().serial(\"xxx\").type(\"file\").early_con(true).build()\n\n\nOr just initialize the struct with field names as in\n\n{ .serial_hardware \u003d \"xxx\",\n  .type \u003d \"file\",\n  .early_con \u003d true,\n}",
+      "range": {
+        "startLine": 289,
+        "startChar": 21,
+        "endLine": 289,
+        "endChar": 32
+      },
+      "revId": "376ba647c9d75e5646a949a56254dfa529e30e99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
