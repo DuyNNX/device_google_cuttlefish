@@ -16,6 +16,24 @@
       "message": "I\u0027m a bit reluctant to land this for the same reason as the /metadata change, until we have CI / boot test enabled, otherwise the --protected_vm path could bitrot and normal CF users can\u0027t test it when they break it.\n\nAdditionally, we\u0027re working on moving most of the uboot_env to bootconfig / boot image repacker so this problem may resolve itself.",
       "revId": "ddb2486a2acf9d37592a34de98439234c7751323",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daa5b70d_20a58109",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-03-03T16:22:00Z",
+      "side": 1,
+      "message": "/metadata change is less important than this because having the partition is not a big issue. But this is a hard blocker for the on-device use cases, because we don\u0027t have the arm64 build of mkenvimage, but assemble_cvd always tries to execute it, regardless of whether uboot_env.img is already there or not.\n\nI am all for bootconfig, that can\u0027t fully cover all the information this partition has. For example, rdinit\u003d can\u0027t be via bootconfig. We will still need this partition.",
+      "parentUuid": "7fedd156_216419a8",
+      "revId": "ddb2486a2acf9d37592a34de98439234c7751323",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
