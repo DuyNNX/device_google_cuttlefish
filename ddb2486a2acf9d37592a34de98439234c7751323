@@ -123,6 +123,24 @@
       "parentUuid": "5a05b585_5ffb3d08",
       "revId": "ddb2486a2acf9d37592a34de98439234c7751323",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c9884c5_f2025b3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-03-03T17:28:09Z",
+      "side": 1,
+      "message": "Do you have a plan for enabling CI testing of your changes? That could allay my concern and shorten the timeline.\n\nMy point isn\u0027t really about the GKI apex; I don\u0027t care whether it\u0027s used. But you are bundling something in the virt apex - and I\u0027m saying that should be the boot.img, not the raw GKI kernel. The boot.img has been composed of userspace artifacts that we have tested in CI, and a hash for things like VTS to check, so eventually it may be important. Otherwise, I think we are just reinventing the wheel.",
+      "parentUuid": "30c7307f_6c1046e1",
+      "revId": "ddb2486a2acf9d37592a34de98439234c7751323",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
