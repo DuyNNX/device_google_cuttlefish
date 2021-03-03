@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fedd156_216419a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-03-03T15:59:39Z",
+      "side": 1,
+      "message": "I\u0027m a bit reluctant to land this for the same reason as the /metadata change, until we have CI / boot test enabled, otherwise the --protected_vm path could bitrot and normal CF users can\u0027t test it when they break it.\n\nAdditionally, we\u0027re working on moving most of the uboot_env to bootconfig / boot image repacker so this problem may resolve itself.",
+      "revId": "ddb2486a2acf9d37592a34de98439234c7751323",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
