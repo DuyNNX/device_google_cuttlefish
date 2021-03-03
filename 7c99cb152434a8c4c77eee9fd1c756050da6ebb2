@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62064dac_01567d45",
+        "filename": "guest/hals/ril/reference-ril/reference-ril.c",
+        "patchSetId": 4
+      },
+      "lineNbr": 4450,
+      "author": {
+        "id": 1463964
+      },
+      "writtenOn": "2021-03-03T01:36:16Z",
+      "side": 1,
+      "message": "nit: indentation",
+      "range": {
+        "startLine": 4448,
+        "startChar": 16,
+        "endLine": 4450,
+        "endChar": 45
+      },
+      "revId": "7c99cb152434a8c4c77eee9fd1c756050da6ebb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
