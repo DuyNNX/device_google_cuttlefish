@@ -159,6 +159,24 @@
       "parentUuid": "9c9884c5_f2025b3d",
       "revId": "ddb2486a2acf9d37592a34de98439234c7751323",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "073c2c36_aded7d81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-03-03T17:44:27Z",
+      "side": 1,
+      "message": "CI testing: If you mean the end-to-end testing of microdroid, yes. That\u0027s on radar.\n\nboot.img: Not now. We are composing boot.img by ourselves, because it has to be a soong module to be in apex. In the future, yes, we will use the CI tested one, but I do hope we just build kernel when we type `m`. Dealing with prebuilts is never fun.",
+      "parentUuid": "c106e39b_4f8d66d3",
+      "revId": "ddb2486a2acf9d37592a34de98439234c7751323",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
