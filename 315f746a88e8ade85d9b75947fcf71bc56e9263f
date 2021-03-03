@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000008632097",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1615285?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "f75cf1d6_285f32ca",
+          "description": "Change to \"guest/hals/hwcomposer/cpu_composer.cpp\"",
+          "replacements": [
+            {
+              "path": "guest/hals/hwcomposer/cpu_composer.cpp",
+              "range": {
+                "startLine": 479,
+                "startChar": 54,
+                "endLine": 479,
+                "endChar": 63
+              },
+              "replacement": "guaranteed"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "16e04c65_d4f5feac",
+        "filename": "guest/hals/hwcomposer/cpu_composer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-03-03T20:42:21Z",
+      "side": 1,
+      "message": "Common typo found: \"garanteed\" -- should it be \"guaranteed\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 479,
+        "startChar": 54,
+        "endLine": 479,
+        "endChar": 63
+      },
+      "revId": "315f746a88e8ade85d9b75947fcf71bc56e9263f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000008632097",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1615285?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "da9b184c_dbadc1cb",
+          "description": "Change to \"guest/hals/hwcomposer/stats_keeper.cpp\"",
+          "replacements": [
+            {
+              "path": "guest/hals/hwcomposer/stats_keeper.cpp",
+              "range": {
+                "startLine": 161,
+                "startChar": 26,
+                "endLine": 161,
+                "endChar": 35
+              },
+              "replacement": "happened"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "e28062ee_1d330655",
+        "filename": "guest/hals/hwcomposer/stats_keeper.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-03-03T20:42:21Z",
+      "side": 1,
+      "message": "Common typo found: \"happended\" -- should it be \"happened\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 161,
+        "startChar": 26,
+        "endLine": 161,
+        "endChar": 35
+      },
+      "revId": "315f746a88e8ade85d9b75947fcf71bc56e9263f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
