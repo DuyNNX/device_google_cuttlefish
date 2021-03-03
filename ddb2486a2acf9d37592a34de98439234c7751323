@@ -34,6 +34,24 @@
       "parentUuid": "7fedd156_216419a8",
       "revId": "ddb2486a2acf9d37592a34de98439234c7751323",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e547ab5_f560274d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-03-03T16:32:03Z",
+      "side": 1,
+      "message": "Can you explain why we need rdinit\u003d ? Normal Android devices don\u0027t need it, yet they too boot from ramdisk.",
+      "parentUuid": "daa5b70d_20a58109",
+      "revId": "ddb2486a2acf9d37592a34de98439234c7751323",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
