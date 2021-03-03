@@ -69,6 +69,24 @@
       "message": "Actually, it doesn\u0027t matter, since rdinit\u003d can be passed through vendor_boot.img cmdline, which should be provided.",
       "revId": "ddb2486a2acf9d37592a34de98439234c7751323",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42a3daeb_2f0dc9e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-03-03T16:44:45Z",
+      "side": 1,
+      "message": "It\u0027s originated from Soong. Binaries should always be under ./bin. So we set rdinit to /bin/init_vendor.\n\nBut, yes, we can pass it via vendor_boot.img, though it will look slightly odd because the path is for boot.img - the generic part. I can live with that.\n\nWhen do you think we can eliminate uboot_env.img? I guess there are multiple steps towards the goal. Until the steps are all done, I wish to have this change, because this is blocking the very first step of running microdroid. Nobody can run it unless they locally modify assemble_cvd.\n\nAfter uboot_env.img is no longer required, then we can eliminate this part completely.",
+      "parentUuid": "eb3e3031_f3ffdd8b",
+      "revId": "ddb2486a2acf9d37592a34de98439234c7751323",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
