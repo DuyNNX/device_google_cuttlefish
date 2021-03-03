@@ -195,6 +195,24 @@
       "parentUuid": "073c2c36_aded7d81",
       "revId": "ddb2486a2acf9d37592a34de98439234c7751323",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "226582f5_c67b1ed8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-03-03T18:24:55Z",
+      "side": 1,
+      "message": "\u003e I do hope we just build kernel when we type `m`. Dealing with prebuilts is never fun.\n\nIn reality, this will always be a prebuilt for production GKI, because the hash added to the boot.img is done offline so it can\u0027t be fabricated.\n\n\u003e Can I just replace the runtime check with `#if !defined(__ANDROID__)` ?\n\nSure, that sounds like a good compromise, and we can revert it once we have testing.",
+      "parentUuid": "0ebd25f3_ca111886",
+      "revId": "ddb2486a2acf9d37592a34de98439234c7751323",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
