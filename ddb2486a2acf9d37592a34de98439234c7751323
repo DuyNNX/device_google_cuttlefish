@@ -52,6 +52,23 @@
       "parentUuid": "daa5b70d_20a58109",
       "revId": "ddb2486a2acf9d37592a34de98439234c7751323",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb3e3031_f3ffdd8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-03-03T16:33:37Z",
+      "side": 1,
+      "message": "Actually, it doesn\u0027t matter, since rdinit\u003d can be passed through vendor_boot.img cmdline, which should be provided.",
+      "revId": "ddb2486a2acf9d37592a34de98439234c7751323",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
