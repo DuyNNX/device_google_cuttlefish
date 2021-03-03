@@ -105,6 +105,24 @@
       "parentUuid": "42a3daeb_2f0dc9e0",
       "revId": "ddb2486a2acf9d37592a34de98439234c7751323",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30c7307f_6c1046e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-03-03T17:23:31Z",
+      "side": 1,
+      "message": "We can\u0027t set cmdline to boot.img. So, no worries there. My concern was about generic (i.e. non-vendor specific) kernel cmdlines. It looks like we have to put them also in vendor_boot.img. That\u0027s fine.\n\nSlightly off topic: we are NOT using GKI boot.img directly from the GKI APEX. We are using GKI boot.img that is separately composed for microdroid and put into the virt APEX. This is not a final decision and I understand that there is a disk space concern, but I have multiple reasons here: (1) GKI APEX doesn\u0027t have it as a partition format, but as a format that is handled by update engine. (2) GKI APEX might not present on the device (e.g. non GMS device). (3) GKI APEX might be based on old KMI, which means there must be multiple versions of vendor_boot.img each of which is for a KMI version.\n\n1-2 weeks is too long to leave this not usable to developers working on microdroid. Can we land this? We can definitely remove this code when the dependency to uboot_env.img is gone and I don\u0027t think no one other microdroid will use --proctected_vm in the mean time.",
+      "parentUuid": "5a05b585_5ffb3d08",
+      "revId": "ddb2486a2acf9d37592a34de98439234c7751323",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
