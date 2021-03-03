@@ -141,6 +141,24 @@
       "parentUuid": "30c7307f_6c1046e1",
       "revId": "ddb2486a2acf9d37592a34de98439234c7751323",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c106e39b_4f8d66d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-03-03T17:29:22Z",
+      "side": 1,
+      "message": "Also I should add that other changes in this stack have bugs (like breaking GPU acceleration) we need to resolve before landing the rest of these changes, so it will likely be 1 week anyway.",
+      "parentUuid": "9c9884c5_f2025b3d",
+      "revId": "ddb2486a2acf9d37592a34de98439234c7751323",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
