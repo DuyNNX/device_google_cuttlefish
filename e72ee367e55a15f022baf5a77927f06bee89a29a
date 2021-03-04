@@ -39,6 +39,30 @@
       },
       "revId": "e72ee367e55a15f022baf5a77927f06bee89a29a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36d4f394_f21f1e01",
+        "filename": "host/commands/secure_env/tpm_keymaster_enforcement.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1043663
+      },
+      "writtenOn": "2021-03-04T19:52:05Z",
+      "side": 1,
+      "message": "I generally follow the Google C++ style guide: https://engdoc.corp.google.com/eng/doc/devguide/cpp/styleguide.md?cl\u003dhead#Conditionals\n\nBut, done.",
+      "parentUuid": "8a237863_54af7044",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 30
+      },
+      "revId": "e72ee367e55a15f022baf5a77927f06bee89a29a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
