@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2b918fc_b7388554",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-04T02:33:20Z",
+      "side": 1,
+      "message": "Sorry, it looks like both this and aosp/1611661 are trying to solve the same problem here.",
+      "revId": "4f896cbcbcd3961847424e7dee0b1d5c0ce66d65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
