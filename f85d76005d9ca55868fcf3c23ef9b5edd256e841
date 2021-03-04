@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "853e058e_b831587a",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1380243
+      },
+      "writtenOn": "2021-03-04T13:34:00Z",
+      "side": 1,
+      "message": "Nit: I guess this should be a blank line rather than an empty comment.",
+      "revId": "f85d76005d9ca55868fcf3c23ef9b5edd256e841",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
