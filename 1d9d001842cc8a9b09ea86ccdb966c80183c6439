@@ -402,6 +402,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14c94567_7f9ff167",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-03-04T02:44:07Z",
+      "side": 1,
+      "message": "I solved this problem in https://android-review.googlesource.com/c/device/google/cuttlefish/+/1611661, we had an overlapping concern that blocked Jiyong and our solution encompassed this problem and QEMU support. Please rebase on that change.",
+      "parentUuid": "9a1e7211_5d743b49",
+      "range": {
+        "startLine": 299,
+        "startChar": 42,
+        "endLine": 299,
+        "endChar": 47
+      },
+      "revId": "1d9d001842cc8a9b09ea86ccdb966c80183c6439",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "793ca8e5_72a62243",
