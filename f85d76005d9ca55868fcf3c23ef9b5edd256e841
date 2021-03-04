@@ -16,6 +16,24 @@
       "message": "Nit: I guess this should be a blank line rather than an empty comment.",
       "revId": "f85d76005d9ca55868fcf3c23ef9b5edd256e841",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a588f4f0_5d135051",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-03-04T13:40:47Z",
+      "side": 1,
+      "message": "Done. I wasn\u0027t aware of it. Thanks.",
+      "parentUuid": "853e058e_b831587a",
+      "revId": "f85d76005d9ca55868fcf3c23ef9b5edd256e841",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
