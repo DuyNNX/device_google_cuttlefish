@@ -213,6 +213,24 @@
       "parentUuid": "0ebd25f3_ca111886",
       "revId": "ddb2486a2acf9d37592a34de98439234c7751323",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9860ab9_24d91a09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-03-04T00:43:11Z",
+      "side": 1,
+      "message": "ifdef is done in PS2. PTAL.\n\n---\nFor the hash: I don\u0027t think VTS should check the hash of the boot.img that microdroid uses. As long as the hash is signed by Google (in vbmeta.img of microdroid), it should be fine.",
+      "parentUuid": "226582f5_c67b1ed8",
+      "revId": "ddb2486a2acf9d37592a34de98439234c7751323",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
