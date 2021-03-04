@@ -63,6 +63,30 @@
       },
       "revId": "e72ee367e55a15f022baf5a77927f06bee89a29a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b596321_aa39a424",
+        "filename": "host/commands/secure_env/tpm_keymaster_enforcement.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-04T20:06:43Z",
+      "side": 1,
+      "message": "That section in the style guide does allow for \"Some groups require curly braces always.\"",
+      "parentUuid": "36d4f394_f21f1e01",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 30
+      },
+      "revId": "e72ee367e55a15f022baf5a77927f06bee89a29a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
