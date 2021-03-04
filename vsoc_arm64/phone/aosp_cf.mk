@@ -47,6 +47,9 @@ PRODUCT_ARTIFACT_PATH_REQUIREMENT_ALLOWED_LIST += \
     system/lib64/libgfxstream_backend.so \
     system/lib64/%.dylib.so \
 
+# Virtualization APEX
+$(call inherit-product, packages/modules/Virtualization/apex/product_packages.mk)
+
 #
 # Special settings for the target
 #
