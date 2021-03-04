@@ -65,7 +65,7 @@ bool ParseAddress(const std::string& address, const std::string& separator,
                << "Had " << components.size() << ", expected " << expected_size;
     return false;
   }
-  for (int i = 0; i < expected_size; i++) {
+  for (std::size_t i = 0; i < expected_size; i++) {
     auto out_part = std::stoi(components[i], nullptr, base);
     if (out_part < 0 || out_part > 255) {
       LOG(ERROR) << "Address part " << i << " (" << out_part
