@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3238e66_dee3ef80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-03-05T19:08:52Z",
+      "side": 1,
+      "message": "Passed avd/avd_boot_test_aosp_kernel-common-android-4_19-stable  \n * https://android-build.googleplex.com/builds/forrest/run/L97400000828171364\nPassed avd/avd_boot_test_aosp_kernel-common-android12-5_10  \n * https://android-build.googleplex.com/builds/forrest/run/L26700000828171162",
+      "revId": "915ff3895b0e2f6437a3ef1c0d0ce34b3adde185",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
