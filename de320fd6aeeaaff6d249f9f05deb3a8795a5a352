@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41cc6a4e_99a787c5",
+        "filename": "host/libs/config/kernel_args.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-03-05T19:20:31Z",
+      "side": 1,
+      "message": "Could this console_dev determination be extracted to a helper function in host/libs/config/cuttlefish_config.cpp so that it\u0027s not duplicated here and in the new host/libs/config/bootconfig_args.cpp\u0027s line 65? Just trying to avoid the possibility of changes in the logic not being propagated to both call sites.",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 5
+      },
+      "revId": "de320fd6aeeaaff6d249f9f05deb3a8795a5a352",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
