@@ -12,3 +12,7 @@ allow hal_keymaster_remote keymaster_device:chr_file rw_file_perms;
 # Write to kernel log (/dev/kmsg)
 allow hal_keymaster_remote kmsg_device:chr_file w_file_perms;
 allow hal_keymaster_remote kmsg_device:chr_file getattr;
+
+binder_use(hal_keymaster_remote)
+binder_call(hal_keymaster_remote, secure_element)
+allow hal_keymaster_remote secure_element_service:service_manager find;
