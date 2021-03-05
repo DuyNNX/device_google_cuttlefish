@@ -1,0 +1,47 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000008728934",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1621046?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "12ef8159_4009216f",
+          "description": "Change to \"guest/hals/keymaster/remote/remote_keymaster4_device.cpp\"",
+          "replacements": [
+            {
+              "path": "guest/hals/keymaster/remote/remote_keymaster4_device.cpp",
+              "range": {
+                "startLine": 349,
+                "startChar": 50,
+                "endLine": 349,
+                "endChar": 56
+              },
+              "replacement": "service"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "17ce157f_4b647190",
+        "filename": "guest/hals/keymaster/remote/remote_keymaster4_device.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-03-05T23:32:36Z",
+      "side": 1,
+      "message": "Common typo found: \"servie\" -- should it be \"service\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 349,
+        "startChar": 50,
+        "endLine": 349,
+        "endChar": 56
+      },
+      "revId": "983a1532980ed7260e9ca4d5a906b683184b2e9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
