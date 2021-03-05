@@ -22,6 +22,30 @@
       },
       "revId": "de320fd6aeeaaff6d249f9f05deb3a8795a5a352",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77013dc7_fbb38640",
+        "filename": "host/libs/config/kernel_args.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-03-05T20:20:24Z",
+      "side": 1,
+      "message": "Good point! Done.\nI ran into linking problems with CrosvmManager::name(), couldn\u0027t link with libcuttlefish_vm_manager due to errors, so just moved it to the header since it was static and simple.",
+      "parentUuid": "41cc6a4e_99a787c5",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 5
+      },
+      "revId": "de320fd6aeeaaff6d249f9f05deb3a8795a5a352",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
