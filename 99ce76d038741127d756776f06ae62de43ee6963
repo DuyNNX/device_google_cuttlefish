@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f1a2b63_7ab99f93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-03-05T11:02:25Z",
+      "side": 1,
+      "message": "It requires both https://android-review.googlesource.com/c/platform/system/bt/+/1597483 and https://android-review.googlesource.com/c/kernel/common-modules/virtual-device/+/1620682 in prior.",
+      "revId": "99ce76d038741127d756776f06ae62de43ee6963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
