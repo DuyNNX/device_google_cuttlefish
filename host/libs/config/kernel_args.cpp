@@ -56,11 +56,15 @@ std::string mac_to_str(const std::array<unsigned char, 6>& mac) {
   return stream.str();
 }
 
+// TODO (b/163575714) add virtio console support to the bootloader so the virtio
+// console path for the console device can be taken again. When that happens, this
+// var can be deleted along with all the code paths it forces.
+constexpr bool use_bootloader = true;
 // TODO(schuffelen): Move more of this into host/libs/vm_manager, as a
 // substitute for the vm_manager comparisons.
 std::vector<std::string> VmManagerKernelCmdline(const CuttlefishConfig& config) {
   std::vector<std::string> vm_manager_cmdline;
-  if (config.vm_manager() == QemuManager::name() || config.use_bootloader()) {
+  if (config.vm_manager() == QemuManager::name() || use_bootloader) {
     // crosvm sets up the console= earlycon= panic= flags for us if booting straight to
     // the kernel, but QEMU and the bootloader via crosvm does not.
     AppendVector(&vm_manager_cmdline, {"console=hvc0", "panic=-1"});
@@ -104,7 +108,7 @@ std::vector<std::string> VmManagerKernelCmdline(const CuttlefishConfig& config) 
 
   if (config.console()) {
     std::string console_dev;
-    auto can_use_virtio_console = !config.kgdb() && !config.use_bootloader();
+    auto can_use_virtio_console = !config.kgdb() && !use_bootloader;
     if (can_use_virtio_console) {
       // If kgdb and the bootloader are disabled, the Android serial console spawns on a
       // virtio-console port. If the bootloader is enabled, virtio console can't be used
@@ -161,15 +165,6 @@ std::vector<std::string> KernelCommandLineFromConfig(
   kernel_cmdline.push_back(concat("androidboot.lcd_density=", config.dpi()));
   kernel_cmdline.push_back(concat(
       "androidboot.setupwizard_mode=", config.setupwizard_mode()));
-  if (!config.use_bootloader() && config.use_slot_suffix()) {
-    std::string slot_suffix;
-    if (config.boot_slot().empty()) {
-      slot_suffix = "_a";
-    } else {
-      slot_suffix = "_" + config.boot_slot();
-    }
-    kernel_cmdline.push_back(concat("androidboot.slot_suffix=", slot_suffix));
-  }
   if (!config.guest_enforce_security()) {
     kernel_cmdline.push_back("androidboot.selinux=permissive");
   }
@@ -177,9 +172,6 @@ std::vector<std::string> KernelCommandLineFromConfig(
     kernel_cmdline.push_back("audit=1");
   } else {
     kernel_cmdline.push_back("audit=0");
-  }
-  if (!config.use_bootloader() && config.guest_force_normal_boot()) {
-    kernel_cmdline.push_back("androidboot.force_normal_boot=1");
   }
 
   if (instance.tombstone_receiver_port()) {
