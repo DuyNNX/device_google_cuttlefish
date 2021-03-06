@@ -226,9 +226,6 @@ class CuttlefishConfig {
   void set_blank_data_image_fmt(const std::string& blank_data_image_fmt);
   std::string blank_data_image_fmt() const;
 
-  void set_use_bootloader(bool use_bootloader);
-  bool use_bootloader() const;
-
   void set_bootloader(const std::string& bootloader_path);
   std::string bootloader() const;
 
