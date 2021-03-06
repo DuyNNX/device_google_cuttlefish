@@ -130,8 +130,12 @@ std::vector<std::string> QemuManager::ConfigureBootDevices(int num_disks) {
   return {"androidboot.boot_devices=pci0000:00/0000:00:" + stream.str() + ".0"};
 }
 
-std::vector<Command> QemuManager::StartCommands(
-    const CuttlefishConfig& config, const std::string& kernel_cmdline) {
+// TODO (b/163575714) add virtio console support to the bootloader so the virtio
+// console path for the console device can be taken again. When that happens, this
+// var can be deleted along with all the code paths it forces.
+constexpr bool use_bootloader = true;
+
+std::vector<Command> QemuManager::StartCommands(const CuttlefishConfig& config) {
   auto instance = config.ForDefaultInstance();
 
   auto stop = [](Subprocess* proc) {
@@ -271,17 +275,6 @@ std::vector<Command> QemuManager::StartCommands(
   qemu_cmd.AddParameter("-boot");
   qemu_cmd.AddParameter("strict=on");
 
-  if (!config.use_bootloader()) {
-    qemu_cmd.AddParameter("-kernel");
-    qemu_cmd.AddParameter(config.GetKernelImageToUse());
-
-    qemu_cmd.AddParameter("-initrd");
-    qemu_cmd.AddParameter(config.final_ramdisk_path());
-
-    qemu_cmd.AddParameter("-append");
-    qemu_cmd.AddParameter(kernel_cmdline);
-  }
-
   qemu_cmd.AddParameter("-chardev");
   qemu_cmd.AddParameter("socket,id=charmonitor,path=", GetMonitorPath(config),
                         ",server,nowait");
@@ -293,7 +286,7 @@ std::vector<Command> QemuManager::StartCommands(
   // dmesg will go there instead of the kernel.log. On QEMU, we do this
   // bit of logic up before the hvc console is set up, so the command line
   // flags appear in the right order and "append=on" does the right thing
-  if (!(config.console() && (config.kgdb() || config.use_bootloader()))) {
+  if (!(config.console() && (config.kgdb() || use_bootloader))) {
     add_serial_console_ro(instance.kernel_log_pipe_name());
   }
 
@@ -303,7 +296,7 @@ std::vector<Command> QemuManager::StartCommands(
   add_hvc_ro(instance.kernel_log_pipe_name());
 
   if (config.console()) {
-    if (config.kgdb() || config.use_bootloader()) {
+    if (config.kgdb() || use_bootloader) {
       add_serial_console(instance.console_pipe_prefix());
 
       // In kgdb mode, we have the interactive console on ttyS0 (both Android's
@@ -317,7 +310,7 @@ std::vector<Command> QemuManager::StartCommands(
       add_hvc(instance.console_pipe_prefix());
     }
   } else {
-    if (config.kgdb() || config.use_bootloader()) {
+    if (config.kgdb() || use_bootloader) {
       // The add_serial_console_ro() call above was applied by the time we reach
       // this code, so we don't need another add_serial_*() call
     }
@@ -467,10 +460,8 @@ std::vector<Command> QemuManager::StartCommands(
   qemu_cmd.AddParameter("-device");
   qemu_cmd.AddParameter("qemu-xhci,id=xhci");
 
-  if (config.use_bootloader()) {
-    qemu_cmd.AddParameter("-bios");
-    qemu_cmd.AddParameter(config.bootloader());
-  }
+  qemu_cmd.AddParameter("-bios");
+  qemu_cmd.AddParameter(config.bootloader());
 
   if (config.gdb_flag().size() > 0) {
     qemu_cmd.AddParameter("-gdb");

@@ -154,8 +154,12 @@ std::vector<std::string> CrosvmManager::ConfigureBootDevices(int num_disks) {
   }
 }
 
-std::vector<Command> CrosvmManager::StartCommands(
-    const CuttlefishConfig& config, const std::string& kernel_cmdline) {
+// TODO (b/163575714) add virtio console support to the bootloader so the virtio
+// console path for the console device can be taken again. When that happens, this
+// var can be deleted along with all the code paths it forces.
+constexpr bool use_bootloader = true;
+
+std::vector<Command> CrosvmManager::StartCommands(const CuttlefishConfig& config) {
   auto instance = config.ForDefaultInstance();
   Command crosvm_cmd(config.crosvm_binary(), [](Subprocess* proc) {
     auto stopped = Stop();
@@ -240,13 +244,9 @@ std::vector<Command> CrosvmManager::StartCommands(
                             "egl=true,surfaceless=true,glx=false,gles=true");
     crosvm_cmd.AddParameter("--wayland-sock=", instance.frames_socket_path());
   }
-  if (!config.use_bootloader() && !config.final_ramdisk_path().empty()) {
-    crosvm_cmd.AddParameter("--initrd=", config.final_ramdisk_path());
-  }
   // crosvm_cmd.AddParameter("--null-audio");
   crosvm_cmd.AddParameter("--mem=", config.memory_mb());
   crosvm_cmd.AddParameter("--cpus=", config.cpus());
-  crosvm_cmd.AddParameter("--params=", kernel_cmdline);
 
   auto disk_num = instance.virtual_disk_paths().size();
   CHECK_GE(VmManager::kMaxDisks, disk_num)
@@ -307,7 +307,7 @@ std::vector<Command> CrosvmManager::StartCommands(
     // crosvm. A file (named pipe) is used here instead of stdout to ensure only
     // the serial port output is received by the console forwarder as crosvm may
     // print other messages to stdout.
-    if (config.kgdb() || config.use_bootloader()) {
+    if (config.kgdb() || use_bootloader) {
       add_serial_console(instance.console_out_pipe_name(),
                          instance.console_in_pipe_name());
       // In kgdb mode, we have the interactive console on ttyS0 (both Android's
@@ -326,7 +326,7 @@ std::vector<Command> CrosvmManager::StartCommands(
     // virtio-console driver may not be available for early messages
     // In kgdb mode, earlycon is an interactive console, and so early
     // dmesg will go there instead of the kernel.log
-    if (config.kgdb() || config.use_bootloader()) {
+    if (config.kgdb() || use_bootloader) {
       add_serial_console_ro(instance.kernel_log_pipe_name());
     }
 
@@ -394,11 +394,7 @@ std::vector<Command> CrosvmManager::StartCommands(
   }
 
   // This needs to be the last parameter
-  if (config.use_bootloader()) {
-    crosvm_cmd.AddParameter("--bios=", config.bootloader());
-  } else {
-    crosvm_cmd.AddParameter(config.GetKernelImageToUse());
-  }
+  crosvm_cmd.AddParameter("--bios=", config.bootloader());
 
   // Only run the leases workaround if we are not using the new network
   // bridge architecture - in that case, we have a wider DHCP address

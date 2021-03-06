@@ -233,7 +233,6 @@ DEFINE_string(custom_actions, "",
               "--custom_action_config to specify a custom config file on the "
               "command line. Actions in this flag are combined with actions "
               "in --custom_action_config.");
-DEFINE_bool(use_bootloader, true, "Boots the device using a bootloader");
 DEFINE_string(bootloader, "", "Bootloader binary path");
 DEFINE_string(boot_slot, "", "Force booting into the given slot. If empty, "
              "the slot will be chosen based on the misc partition if using a "
@@ -581,7 +580,6 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   }
   tmp_config_obj.set_custom_actions(custom_actions);
 
-  tmp_config_obj.set_use_bootloader(FLAGS_use_bootloader);
   tmp_config_obj.set_bootloader(FLAGS_bootloader);
 
   tmp_config_obj.set_enable_metrics(FLAGS_report_anonymous_usage_stats);
