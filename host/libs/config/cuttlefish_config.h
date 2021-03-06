@@ -114,29 +114,8 @@ class CuttlefishConfig {
   std::vector<DisplayConfig> display_configs() const;
   void set_display_configs(const std::vector<DisplayConfig>& display_configs);
 
-  // Returns kernel image extracted from the boot image or the user-provided one
-  // if given by command line to the launcher. This function should not be used
-  // to get the kernel image the vmm should boot, GetKernelImageToUse() should
-  // be used instead.
   std::string kernel_image_path() const;
   void set_kernel_image_path(const std::string& kernel_image_path);
-
-  bool decompress_kernel() const;
-  void set_decompress_kernel(bool decompress_kernel);
-
-  // Returns the path to the kernel image that should be given to the vm manager
-  // to boot, takes into account whether the original image was decompressed or
-  // not.
-  std::string GetKernelImageToUse() const {
-    return decompress_kernel() ? decompressed_kernel_image_path()
-                               : kernel_image_path();
-  }
-
-  std::string decompressed_kernel_image_path() const;
-  void set_decompressed_kernel_image_path(const std::string& path);
-
-  bool use_unpacked_kernel() const;
-  void set_use_unpacked_kernel(bool use_unpacked_kernel);
 
   std::string gdb_flag() const;
   void set_gdb_flag(const std::string& gdb);
@@ -146,13 +125,6 @@ class CuttlefishConfig {
 
   std::string initramfs_path() const;
   void set_initramfs_path(const std::string& initramfs_path);
-
-  std::string final_ramdisk_path() const;
-  void set_final_ramdisk_path(const std::string& final_ramdisk_path);
-
-  std::string vendor_ramdisk_image_path() const;
-  void set_vendor_ramdisk_image_path(const std::string&
-    vendor_ramdisk_image_path);
 
   bool deprecated_boot_completed() const;
   void set_deprecated_boot_completed(bool deprecated_boot_completed);
