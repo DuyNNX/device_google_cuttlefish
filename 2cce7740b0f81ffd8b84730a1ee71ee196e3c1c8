@@ -22,6 +22,30 @@
       },
       "revId": "2cce7740b0f81ffd8b84730a1ee71ee196e3c1c8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49795b8f_0b2093f4",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-03-06T07:10:37Z",
+      "side": 1,
+      "message": "I can\u0027t delete these unfortunately. Those gflags are used to pass in a foreign kernel and ramdisk for cuttlefish to boot with. That functionality is used to enable kernel presubmit testing.\n\nI\u0027ll put up a subsequent change to address the concerns you raised about CuttlefishConfig pointing to a non-existing path for the kernel and then relying on the unpack call to populate that path (and the concerns Devin raised about the decompressed_kernel_image_path, ramdisk_path, and vendor_ramdisk_path).",
+      "parentUuid": "64488026_2463eecc",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 28
+      },
+      "revId": "2cce7740b0f81ffd8b84730a1ee71ee196e3c1c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
