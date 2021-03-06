@@ -135,9 +135,6 @@ class CuttlefishConfig {
   std::string decompressed_kernel_image_path() const;
   void set_decompressed_kernel_image_path(const std::string& path);
 
-  bool use_unpacked_kernel() const;
-  void set_use_unpacked_kernel(bool use_unpacked_kernel);
-
   std::string gdb_flag() const;
   void set_gdb_flag(const std::string& gdb);
 

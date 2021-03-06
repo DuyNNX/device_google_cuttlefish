@@ -181,14 +181,6 @@ void CuttlefishConfig::set_kernel_image_path(
   SetPath(kKernelImagePath, kernel_image_path);
 }
 
-static constexpr char kUseUnpackedKernel[] = "use_unpacked_kernel";
-bool CuttlefishConfig::use_unpacked_kernel() const {
-  return (*dictionary_)[kUseUnpackedKernel].asBool();
-}
-void CuttlefishConfig::set_use_unpacked_kernel(bool use_unpacked_kernel) {
-  (*dictionary_)[kUseUnpackedKernel] = use_unpacked_kernel;
-}
-
 static constexpr char kDecompressKernel[] = "decompress_kernel";
 bool CuttlefishConfig::decompress_kernel() const {
   return (*dictionary_)[kDecompressKernel].asBool();

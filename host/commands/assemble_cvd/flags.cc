@@ -434,11 +434,9 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   std::string foreign_kernel = FLAGS_kernel_path.size() ? FLAGS_kernel_path : discovered_kernel;
   if (foreign_kernel.size()) {
     tmp_config_obj.set_kernel_image_path(foreign_kernel);
-    tmp_config_obj.set_use_unpacked_kernel(false);
   } else {
     tmp_config_obj.set_kernel_image_path(
         tmp_config_obj.AssemblyPath(kKernelDefaultPath.c_str()));
-    tmp_config_obj.set_use_unpacked_kernel(true);
   }
 
   tmp_config_obj.set_decompress_kernel(FLAGS_decompress_kernel);
