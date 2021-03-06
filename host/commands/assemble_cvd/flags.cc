@@ -305,7 +305,6 @@ namespace {
 
 const std::string kKernelDefaultPath = "kernel";
 const std::string kInitramfsImg = "initramfs.img";
-const std::string kRamdiskConcatExt = ".concat";
 
 bool IsFlagSet(const std::string& flag) {
   return !gflags::GetCommandLineFlagInfoOrDie(flag.c_str()).is_default;
@@ -433,11 +432,9 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   std::string foreign_kernel = FLAGS_kernel_path.size() ? FLAGS_kernel_path : discovered_kernel;
   if (foreign_kernel.size()) {
     tmp_config_obj.set_kernel_image_path(foreign_kernel);
-    tmp_config_obj.set_use_unpacked_kernel(false);
   } else {
     tmp_config_obj.set_kernel_image_path(
         tmp_config_obj.AssemblyPath(kKernelDefaultPath.c_str()));
-    tmp_config_obj.set_use_unpacked_kernel(true);
   }
 
   tmp_config_obj.set_decompress_kernel(FLAGS_decompress_kernel);
@@ -445,9 +442,6 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
     tmp_config_obj.set_decompressed_kernel_image_path(
         tmp_config_obj.AssemblyPath("vmlinux"));
   }
-
-  auto ramdisk_path = tmp_config_obj.AssemblyPath("ramdisk.img");
-  auto vendor_ramdisk_path = tmp_config_obj.AssemblyPath("vendor_ramdisk.img");
 
   std::string discovered_ramdisk = fetcher_config.FindCvdFileWithSuffix(kInitramfsImg);
   std::string foreign_ramdisk = FLAGS_initramfs_path.size () ? FLAGS_initramfs_path : discovered_ramdisk;
@@ -464,21 +458,8 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   tmp_config_obj.set_console(FLAGS_console);
   tmp_config_obj.set_kgdb(FLAGS_console && FLAGS_kgdb);
 
-  tmp_config_obj.set_ramdisk_image_path(ramdisk_path);
-  tmp_config_obj.set_vendor_ramdisk_image_path(vendor_ramdisk_path);
-
-  if (foreign_kernel.size() && !foreign_ramdisk.size()) {
-    // If there's a kernel that's passed in without an initramfs, that implies
-    // user error or a kernel built with no modules. In either case, let's
-    // choose to avoid loading the modules from the vendor ramdisk which are
-    // built for the default cf kernel. Once boot occurs, user error will
-    // become obvious.
-    tmp_config_obj.set_final_ramdisk_path(ramdisk_path);
-  } else {
-    tmp_config_obj.set_final_ramdisk_path(ramdisk_path + kRamdiskConcatExt);
-    if(foreign_ramdisk.size()) {
-      tmp_config_obj.set_initramfs_path(foreign_ramdisk);
-    }
+  if(foreign_ramdisk.size()) {
+    tmp_config_obj.set_initramfs_path(foreign_ramdisk);
   }
 
   tmp_config_obj.set_host_tools_version(HostToolsCrc());
