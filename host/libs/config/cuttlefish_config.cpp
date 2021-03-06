@@ -181,32 +181,6 @@ void CuttlefishConfig::set_kernel_image_path(
   SetPath(kKernelImagePath, kernel_image_path);
 }
 
-static constexpr char kUseUnpackedKernel[] = "use_unpacked_kernel";
-bool CuttlefishConfig::use_unpacked_kernel() const {
-  return (*dictionary_)[kUseUnpackedKernel].asBool();
-}
-void CuttlefishConfig::set_use_unpacked_kernel(bool use_unpacked_kernel) {
-  (*dictionary_)[kUseUnpackedKernel] = use_unpacked_kernel;
-}
-
-static constexpr char kDecompressKernel[] = "decompress_kernel";
-bool CuttlefishConfig::decompress_kernel() const {
-  return (*dictionary_)[kDecompressKernel].asBool();
-}
-void CuttlefishConfig::set_decompress_kernel(bool decompress_kernel) {
-  (*dictionary_)[kDecompressKernel] = decompress_kernel;
-}
-
-static constexpr char kDecompressedKernelImagePath[] =
-    "decompressed_kernel_image_path";
-std::string CuttlefishConfig::decompressed_kernel_image_path() const {
-  return (*dictionary_)[kDecompressedKernelImagePath].asString();
-}
-void CuttlefishConfig::set_decompressed_kernel_image_path(
-    const std::string& path) {
-  SetPath(kDecompressedKernelImagePath, path);
-}
-
 static constexpr char kGdbFlag[] = "gdb_flag";
 std::string CuttlefishConfig::gdb_flag() const {
   return (*dictionary_)[kGdbFlag].asString();
@@ -215,39 +189,12 @@ void CuttlefishConfig::set_gdb_flag(const std::string& device) {
   (*dictionary_)[kGdbFlag] = device;
 }
 
-static constexpr char kRamdiskImagePath[] = "ramdisk_image_path";
-std::string CuttlefishConfig::ramdisk_image_path() const {
-  return (*dictionary_)[kRamdiskImagePath].asString();
-}
-void CuttlefishConfig::set_ramdisk_image_path(
-    const std::string& ramdisk_image_path) {
-  SetPath(kRamdiskImagePath, ramdisk_image_path);
-}
-
 static constexpr char kInitramfsPath[] = "initramfs_path";
 std::string CuttlefishConfig::initramfs_path() const {
   return (*dictionary_)[kInitramfsPath].asString();
 }
 void CuttlefishConfig::set_initramfs_path(const std::string& initramfs_path) {
   SetPath(kInitramfsPath, initramfs_path);
-}
-
-static constexpr char kFinalRamdiskPath[] = "final_ramdisk_path";
-std::string CuttlefishConfig::final_ramdisk_path() const {
-  return (*dictionary_)[kFinalRamdiskPath].asString();
-}
-void CuttlefishConfig::set_final_ramdisk_path(
-    const std::string& final_ramdisk_path) {
-  SetPath(kFinalRamdiskPath, final_ramdisk_path);
-}
-
-static constexpr char kVendorRamdiskImagePath[] = "vendor_ramdisk_image_path";
-std::string CuttlefishConfig::vendor_ramdisk_image_path() const {
-  return (*dictionary_)[kVendorRamdiskImagePath].asString();
-}
-void CuttlefishConfig::set_vendor_ramdisk_image_path(
-    const std::string& vendor_ramdisk_image_path) {
-  SetPath(kVendorRamdiskImagePath, vendor_ramdisk_image_path);
 }
 
 static constexpr char kDeprecatedBootCompleted[] = "deprecated_boot_completed";
@@ -661,14 +608,6 @@ void CuttlefishConfig::set_guest_audit_security(bool guest_audit_security) {
 }
 bool CuttlefishConfig::guest_audit_security() const {
   return (*dictionary_)[kGuestAuditSecurity].asBool();
-}
-
-static constexpr char kGuestForceNormalBoot[] = "guest_force_normal_boot";
-void CuttlefishConfig::set_guest_force_normal_boot(bool guest_force_normal_boot) {
-  (*dictionary_)[kGuestForceNormalBoot] = guest_force_normal_boot;
-}
-bool CuttlefishConfig::guest_force_normal_boot() const {
-  return (*dictionary_)[kGuestForceNormalBoot].asBool();
 }
 
 static constexpr char kenableHostBluetooth[] = "enable_host_bluetooth";

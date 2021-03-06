@@ -462,12 +462,6 @@ void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
     }
   }
 
-  if (config->decompress_kernel()) {
-    bool success = DecompressKernel(
-        config->kernel_image_path(), config->decompressed_kernel_image_path());
-    CHECK(success) << "Failed to decompress kernel";
-  }
-
   // Create misc if necessary
   CHECK(InitializeMiscImage(FLAGS_misc_image)) << "Failed to create misc image";
 
