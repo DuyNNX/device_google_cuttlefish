@@ -106,6 +106,8 @@ struct RadioConfigImpl : public V1_3::IRadioConfig {
 
     Return<void> getHalDeviceCapabilities(int32_t serial);
 
+    Return<void> setPreferredDataModem_1_3(int32_t serial, uint8_t modemId);
+
     void checkReturnStatus_config(Return<void>& ret);
 };
 Return<void> RadioConfigImpl::setResponseFunctions(
@@ -216,6 +218,14 @@ Return<void> RadioConfigImpl::getPhoneCapability(int32_t serial) {
 Return<void> RadioConfigImpl::setPreferredDataModem(int32_t serial, uint8_t modemId) {
 #if VDBG
     RLOGD("setPreferredDataModem: serial %d", serial);
+#endif
+    dispatchInts(serial, mSlotId, RIL_REQUEST_CONFIG_SET_PREFER_DATA_MODEM, 1, modemId);
+    return Void();
+}
+
+Return<void> RadioConfigImpl::setPreferredDataModem_1_3(int32_t serial, uint8_t modemId) {
+#if VDBG
+    RLOGD("setPreferredDataModem_1_3: serial %d", serial);
 #endif
     dispatchInts(serial, mSlotId, RIL_REQUEST_CONFIG_SET_PREFER_DATA_MODEM, 1, modemId);
     return Void();
