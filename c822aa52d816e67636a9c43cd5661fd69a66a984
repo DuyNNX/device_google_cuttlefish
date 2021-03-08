@@ -16,6 +16,24 @@
       "message": "I think there are more of these. I had a similar change locally with changes here:\n\n device/google/cuttlefish/vsoc_arm64/BoardConfig.mk       |  3 ++-\n device/google/cuttlefish/vsoc_arm64/kernel.mk            |  4 +++-\n device/google/cuttlefish/vsoc_arm64/kernel_version.mk    | 16 ++++++++++++++++\n device/google/cuttlefish/vsoc_arm64_only/BoardConfig.mk  |  3 ++-\n device/google/cuttlefish/vsoc_arm_only/BoardConfig.mk    |  3 ++-\n device/google/cuttlefish/vsoc_arm_only/kernel.mk         |  4 +++-\n device/google/cuttlefish/vsoc_arm_only/kernel_version.mk | 16 ++++++++++++++++\n device/google/cuttlefish/vsoc_x86/BoardConfig.mk         |  3 ++-\n device/google/cuttlefish/vsoc_x86_64/BoardConfig.mk      |  3 ++-\n device/google/cuttlefish/vsoc_x86_64/kernel.mk           |  4 +++-\n device/google/cuttlefish/vsoc_x86_64/kernel_version.mk   | 16 ++++++++++++++++\n device/google/cuttlefish/vsoc_x86_64_only/BoardConfig.mk |  3 ++-\n device/google/cuttlefish/vsoc_x86_only/BoardConfig.mk    |  3 ++-\n device/google/cuttlefish/vsoc_x86_only/kernel.mk         |  4 +++-\n device/google/cuttlefish/vsoc_x86_only/kernel_version.mk | 16 ++++++++++++++++\n\nAlso should it be named TARGET_KERNEL_USE for consistency with other boards?",
       "revId": "c822aa52d816e67636a9c43cd5661fd69a66a984",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fed92a0e_70ff14ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1067098
+      },
+      "writtenOn": "2021-03-08T21:04:23Z",
+      "side": 1,
+      "message": "Also I needed this in packages/modules/Gki to unbreak the build when using a custom kernel version. I don\u0027t suppose there is a better way to do this?\n\ndiff --git a/build_gki_apex_manifest.cpp b/build_gki_apex_manifest.cpp\nindex 796f1ad..55d9816 100644\n--- a/build_gki_apex_manifest.cpp\n+++ b/build_gki_apex_manifest.cpp\n@@ -85,6 +85,8 @@ int main(int argc, char** argv) {\n     return EX_SOFTWARE;\n   }\n \n+  (void)CheckKmi;\n+#if 0\n   if (!FLAGS_kernel_release_file.empty()) {\n     std::string kernel_release_string;\n     if (!android::base::ReadFileToString(FLAGS_kernel_release_file, \u0026kernel_release_string)) {\n@@ -99,6 +101,7 @@ int main(int argc, char** argv) {\n     int res \u003d CheckKmi(*kernel_release, *kmi_version);\n     if (res !\u003d EX_OK) return res;\n   }\n+#endif\n \n   std::string apex_name \u003d GetApexName(*kmi_version);\n   uint64_t apex_version \u003d FLAGS_apex_version;",
+      "parentUuid": "9767ab08_5221ac20",
+      "revId": "c822aa52d816e67636a9c43cd5661fd69a66a984",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
