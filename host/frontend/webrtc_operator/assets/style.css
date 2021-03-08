@@ -40,9 +40,12 @@ body {
 }
 
 #device_connection button.selected {
+    background-color: #ffffff;
+    color: #000000;
+}
+#device_connection button.unselected {
     background-color: #aaaaaa;
-    border-style: solid;
-    border-color: #aaaaaa;
+    color: #555555;
 }
 
 #device_view {
@@ -71,11 +74,11 @@ body {
     object-fit: cover;
 }
 
-#control_panel {
+body {
     font-family: 'Open Sans', sans-serif;
 }
 
-#control_panel h2 {
+h2.section-title {
     color: white;
 }
 
@@ -98,7 +101,7 @@ body {
     display: none;
 }
 
-#control_panel button {
+#device_connection button {
     height: 60px;
     min-width: 60px;
     display: inline-block;
