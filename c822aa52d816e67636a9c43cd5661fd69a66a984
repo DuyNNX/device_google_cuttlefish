@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9767ab08_5221ac20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1067098
+      },
+      "writtenOn": "2021-03-08T19:19:44Z",
+      "side": 1,
+      "message": "I think there are more of these. I had a similar change locally with changes here:\n\n device/google/cuttlefish/vsoc_arm64/BoardConfig.mk       |  3 ++-\n device/google/cuttlefish/vsoc_arm64/kernel.mk            |  4 +++-\n device/google/cuttlefish/vsoc_arm64/kernel_version.mk    | 16 ++++++++++++++++\n device/google/cuttlefish/vsoc_arm64_only/BoardConfig.mk  |  3 ++-\n device/google/cuttlefish/vsoc_arm_only/BoardConfig.mk    |  3 ++-\n device/google/cuttlefish/vsoc_arm_only/kernel.mk         |  4 +++-\n device/google/cuttlefish/vsoc_arm_only/kernel_version.mk | 16 ++++++++++++++++\n device/google/cuttlefish/vsoc_x86/BoardConfig.mk         |  3 ++-\n device/google/cuttlefish/vsoc_x86_64/BoardConfig.mk      |  3 ++-\n device/google/cuttlefish/vsoc_x86_64/kernel.mk           |  4 +++-\n device/google/cuttlefish/vsoc_x86_64/kernel_version.mk   | 16 ++++++++++++++++\n device/google/cuttlefish/vsoc_x86_64_only/BoardConfig.mk |  3 ++-\n device/google/cuttlefish/vsoc_x86_only/BoardConfig.mk    |  3 ++-\n device/google/cuttlefish/vsoc_x86_only/kernel.mk         |  4 +++-\n device/google/cuttlefish/vsoc_x86_only/kernel_version.mk | 16 ++++++++++++++++\n\nAlso should it be named TARGET_KERNEL_USE for consistency with other boards?",
+      "revId": "c822aa52d816e67636a9c43cd5661fd69a66a984",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
