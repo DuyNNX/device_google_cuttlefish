@@ -16,6 +16,98 @@
       "message": "It requires both https://android-review.googlesource.com/c/platform/system/bt/+/1597483 and https://android-review.googlesource.com/c/kernel/common-modules/virtual-device/+/1620682 in prior.",
       "revId": "99ce76d038741127d756776f06ae62de43ee6963",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11f5aa51_603274f8",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-08T21:28:14Z",
+      "side": 1,
+      "message": "setTerminalRaw is required on the virtio device because the tty logic will interfere with binary data, but is /dev/vhci also considered a tty?",
+      "range": {
+        "startLine": 58,
+        "startChar": 16,
+        "endLine": 59,
+        "endChar": 26
+      },
+      "revId": "99ce76d038741127d756776f06ae62de43ee6963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0f8d43a_4b626bb6",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-08T21:28:14Z",
+      "side": 1,
+      "message": "Can this check for errors in poll?",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 21
+      },
+      "revId": "99ce76d038741127d756776f06ae62de43ee6963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa21fb1f_aa10d010",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-08T21:28:14Z",
+      "side": 1,
+      "message": "Can this check for errors from `read` like 0 for EOF and -1 for other errors?\n\nIt might need a `revents \u0026 POLLERR` branch somewhere.",
+      "range": {
+        "startLine": 93,
+        "startChar": 18,
+        "endLine": 93,
+        "endChar": 50
+      },
+      "revId": "99ce76d038741127d756776f06ae62de43ee6963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90f2a3a0_d53e2ab9",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-08T21:28:14Z",
+      "side": 1,
+      "message": "Does /dev/vhci guarantee that `read` calls always return complete packets and that these packets are always at most 1024 bytes?\n\nWithout those guarantees the read call could either become unaligned with packet boundaries, making this check unreliable, or lose data from large packets, making the host only receive packet fragments.",
+      "range": {
+        "startLine": 94,
+        "startChar": 6,
+        "endLine": 94,
+        "endChar": 37
+      },
+      "revId": "99ce76d038741127d756776f06ae62de43ee6963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
