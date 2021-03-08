@@ -280,6 +280,7 @@ function ConnectToDevice(device_id) {
         }
       });
   }, rejection => {
+      console.error('Unable to connect: ', rejection);
       showWebrtcError();
   });
 
@@ -310,14 +311,27 @@ function ConnectToDevice(device_id) {
     updateDeviceDetailsText();
   }
 
-  function onKeyboardCaptureClick(e) {
+  // Toggles the ON/OFF state of a button, returns true if the new state is ON
+  function toggleOnOff(button) {
     const selectedClass = 'selected';
-    if (keyboardCaptureButton.classList.contains(selectedClass)) {
-      stopKeyboardTracking();
-      keyboardCaptureButton.classList.remove(selectedClass);
+    const unselectedClass = 'unselected';
+    let wasSelected = button.classList.contains(selectedClass);
+    if (wasSelected) {
+      button.classList.remove(selectedClass);
+      button.classList.add(unselectedClass);
     } else {
+      button.classList.add(selectedClass);
+      button.classList.remove(unselectedClass);
+    }
+    return !wasSelected;
+  }
+
+  function onKeyboardCaptureClick(e) {
+    let enabled = toggleOnOff(keyboardCaptureButton);
+    if (enabled) {
       startKeyboardTracking();
-      keyboardCaptureButton.classList.add(selectedClass);
+    } else {
+      stopKeyboardTracking();
     }
   }
 
