@@ -22,6 +22,30 @@
       },
       "revId": "643f4e16708e1b5abbade6b86bf8ef922d295ead",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a0ed9fe_aabcd5ff",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-03-09T14:32:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1caf6df1_2c442f38",
+      "range": {
+        "startLine": 48,
+        "startChar": 30,
+        "endLine": 48,
+        "endChar": 40
+      },
+      "revId": "643f4e16708e1b5abbade6b86bf8ef922d295ead",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
