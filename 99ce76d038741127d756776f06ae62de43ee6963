@@ -211,6 +211,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80cfda3c_2e8b3ba8",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-03-09T14:10:33Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "32134c6a_ba172c7f",
+      "revId": "99ce76d038741127d756776f06ae62de43ee6963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4e5008e_cff7c4f9",

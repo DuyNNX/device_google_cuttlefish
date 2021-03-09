@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1caf6df1_2c442f38",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-03-09T14:10:33Z",
+      "side": 1,
+      "message": "filter_out.value() or *filter_out to be explicit",
+      "range": {
+        "startLine": 48,
+        "startChar": 30,
+        "endLine": 48,
+        "endChar": 40
+      },
+      "revId": "643f4e16708e1b5abbade6b86bf8ef922d295ead",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
