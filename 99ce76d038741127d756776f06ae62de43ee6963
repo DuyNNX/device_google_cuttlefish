@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce018076_3c620c68",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-03-09T13:14:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68597703_8cceb11b",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 40
+      },
+      "revId": "99ce76d038741127d756776f06ae62de43ee6963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31ffe8ec_1b0cdeca",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-03-09T02:44:55Z",
       "side": 1,
       "message": "prefer constexpr over macro",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 8
+      },
+      "revId": "99ce76d038741127d756776f06ae62de43ee6963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0ac7122_370f5a83",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-03-09T13:14:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31ffe8ec_1b0cdeca",
       "range": {
         "startLine": 27,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a427cd2_22428b9b",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-03-09T13:14:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e446809_1e1df9b8",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 38
+      },
+      "revId": "99ce76d038741127d756776f06ae62de43ee6963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7400cb4b_6af7fff7",
@@ -117,6 +189,24 @@
       "writtenOn": "2021-03-09T02:44:55Z",
       "side": 1,
       "message": "This is not used. Is that a mistake?",
+      "revId": "99ce76d038741127d756776f06ae62de43ee6963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32134c6a_ba172c7f",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-03-09T13:14:57Z",
+      "side": 1,
+      "message": "HCI_COMMAND_PKT was intentionally ignored(a response type cannot be HCI_COMMAND_PKT)\nanyway, those constants and h4 packetizer are not necessary anymore thanks to aosp/1623699",
+      "parentUuid": "7400cb4b_6af7fff7",
       "revId": "99ce76d038741127d756776f06ae62de43ee6963",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -138,6 +228,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0299ff9_9f0d191f",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-03-09T13:14:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4e5008e_cff7c4f9",
+      "revId": "99ce76d038741127d756776f06ae62de43ee6963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11f5aa51_603274f8",
@@ -151,6 +259,30 @@
       "writtenOn": "2021-03-08T21:28:14Z",
       "side": 1,
       "message": "setTerminalRaw is required on the virtio device because the tty logic will interfere with binary data, but is /dev/vhci also considered a tty?",
+      "range": {
+        "startLine": 58,
+        "startChar": 16,
+        "endLine": 59,
+        "endChar": 26
+      },
+      "revId": "99ce76d038741127d756776f06ae62de43ee6963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfb30e1b_2b2030d8",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-03-09T13:14:57Z",
+      "side": 1,
+      "message": "no, it isn\u0027t, removed.",
+      "parentUuid": "11f5aa51_603274f8",
       "range": {
         "startLine": 58,
         "startChar": 16,
@@ -184,6 +316,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05ec4e19_ea041b70",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-03-09T13:14:57Z",
+      "side": 1,
+      "message": "removed h4 packetizer thanks to aosp/1623699",
+      "parentUuid": "35ec7829_dc02feb6",
+      "range": {
+        "startLine": 63,
+        "startChar": 9,
+        "endLine": 63,
+        "endChar": 10
+      },
+      "revId": "99ce76d038741127d756776f06ae62de43ee6963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4c81ac6_6f35f127",
@@ -207,6 +363,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75961f8f_381c6c93",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-03-09T13:14:57Z",
+      "side": 1,
+      "message": "removed h4 packetizer thanks to aosp/1623699",
+      "parentUuid": "d4c81ac6_6f35f127",
+      "range": {
+        "startLine": 66,
+        "startChar": 8,
+        "endLine": 66,
+        "endChar": 44
+      },
+      "revId": "99ce76d038741127d756776f06ae62de43ee6963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc2515ec_8e1b2702",
@@ -220,6 +400,30 @@
       "writtenOn": "2021-03-09T02:44:55Z",
       "side": 1,
       "message": "how was this size chosen? please justify",
+      "range": {
+        "startLine": 88,
+        "startChar": 20,
+        "endLine": 88,
+        "endChar": 24
+      },
+      "revId": "99ce76d038741127d756776f06ae62de43ee6963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "442cf2ce_ecfe80ea",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-03-09T13:14:57Z",
+      "side": 1,
+      "message": "I just considered ACL maximum packet size(1024) which is the largest one in BT packet types, but it should be 1024+4+1 because of headers, I extract it as constants and add comments on it.",
+      "parentUuid": "fc2515ec_8e1b2702",
       "range": {
         "startLine": 88,
         "startChar": 20,
@@ -277,6 +481,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bba4c369_f52b0132",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-03-09T13:14:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "303a4796_00eb258e",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 21
+      },
+      "revId": "99ce76d038741127d756776f06ae62de43ee6963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa21fb1f_aa10d010",
@@ -290,6 +518,30 @@
       "writtenOn": "2021-03-08T21:28:14Z",
       "side": 1,
       "message": "Can this check for errors from `read` like 0 for EOF and -1 for other errors?\n\nIt might need a `revents \u0026 POLLERR` branch somewhere.",
+      "range": {
+        "startLine": 93,
+        "startChar": 18,
+        "endLine": 93,
+        "endChar": 50
+      },
+      "revId": "99ce76d038741127d756776f06ae62de43ee6963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63a2ebb2_312ae98f",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-03-09T13:14:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa21fb1f_aa10d010",
       "range": {
         "startLine": 93,
         "startChar": 18,
@@ -323,6 +575,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ea2662f_5ec3d6d9",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-03-09T13:14:57Z",
+      "side": 1,
+      "message": "The packet size should be equal to or less than kBufferSize which is max payload size + packet header + h4 header, so I think the buffer size is enough to cover whole packet.",
+      "parentUuid": "90f2a3a0_d53e2ab9",
+      "range": {
+        "startLine": 94,
+        "startChar": 6,
+        "endLine": 94,
+        "endChar": 37
+      },
+      "revId": "99ce76d038741127d756776f06ae62de43ee6963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "042782c0_c157cb28",
@@ -336,6 +612,30 @@
       "writtenOn": "2021-03-09T02:44:55Z",
       "side": 1,
       "message": "nit: sort the line",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 67
+      },
+      "revId": "99ce76d038741127d756776f06ae62de43ee6963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6aac7fd_f07cefa4",
+        "filename": "shared/sepolicy/vendor/file_contexts",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-03-09T13:14:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "042782c0_c157cb28",
       "range": {
         "startLine": 82,
         "startChar": 0,
