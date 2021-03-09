@@ -20,6 +20,8 @@ function ConnectToDevice(device_id) {
   console.log('ConnectToDevice ', device_id);
   const keyboardCaptureButton = document.getElementById('keyboardCaptureBtn');
   keyboardCaptureButton.addEventListener('click', onKeyboardCaptureClick);
+  const micCaptureButton = document.getElementById('micCaptureBtn');
+  micCaptureButton.addEventListener('click', onMicCaptureClick);
 
   const deviceScreen = document.getElementById('deviceScreen');
   const deviceAudio = document.getElementById('deviceAudio');
@@ -333,6 +335,11 @@ function ConnectToDevice(device_id) {
     } else {
       stopKeyboardTracking();
     }
+  }
+
+  function onMicCaptureClick(e) {
+    let enabled = toggleOnOff(micCaptureButton);
+    deviceConnection.useMic(enabled);
   }
 
   function onControlPanelButton(e) {
