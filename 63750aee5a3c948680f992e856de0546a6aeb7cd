@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddc53347_8d9b290e",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-03-09T21:19:31Z",
+      "side": 1,
+      "message": "I\u0027ve guarded it with the protected vm flag for now. This should accommodate that use case when the cuttlefish team gets that that implementation.\n\nThis should also accommodate the pkvm use case since assemble_cvd can be run with the --protected_vm flag.",
+      "parentUuid": "c1f38104_28d9ab20",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 6
+      },
+      "revId": "63750aee5a3c948680f992e856de0546a6aeb7cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "145f784f_85464068",
@@ -64,6 +88,48 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99512fe2_bfbc926d",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-03-09T21:19:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "145f784f_85464068",
+      "revId": "63750aee5a3c948680f992e856de0546a6aeb7cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83ddaed9_b25bd102",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-03-09T21:19:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4f8310b_f0ac976a",
+      "range": {
+        "startLine": 380,
+        "startChar": 0,
+        "endLine": 380,
+        "endChar": 150
+      },
+      "revId": "63750aee5a3c948680f992e856de0546a6aeb7cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5969f9ed_915d350d",
@@ -87,6 +153,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2593d17_8841081a",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-03-09T21:19:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5969f9ed_915d350d",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 383,
+        "endChar": 84
+      },
+      "revId": "63750aee5a3c948680f992e856de0546a6aeb7cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1aa0ee5f_9f36344d",
@@ -100,6 +190,24 @@
       "writtenOn": "2021-03-09T03:47:01Z",
       "side": 1,
       "message": "nit: line too long",
+      "revId": "63750aee5a3c948680f992e856de0546a6aeb7cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac84007a_80f57915",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-03-09T21:19:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1aa0ee5f_9f36344d",
       "revId": "63750aee5a3c948680f992e856de0546a6aeb7cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
