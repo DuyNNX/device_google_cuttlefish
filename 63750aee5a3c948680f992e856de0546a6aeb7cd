@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1f38104_28d9ab20",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-03-09T03:47:01Z",
+      "side": 1,
+      "message": "You will have to revisit this when you are going to run Cuttlefish on an Android device.",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 6
+      },
+      "revId": "63750aee5a3c948680f992e856de0546a6aeb7cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "145f784f_85464068",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-03-09T03:47:01Z",
+      "side": 1,
+      "message": "nit: line too long",
+      "revId": "63750aee5a3c948680f992e856de0546a6aeb7cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4f8310b_f0ac976a",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-03-09T03:47:01Z",
+      "side": 1,
+      "message": "This could be part of IsBootconfigSupported.",
+      "range": {
+        "startLine": 380,
+        "startChar": 0,
+        "endLine": 380,
+        "endChar": 150
+      },
+      "revId": "63750aee5a3c948680f992e856de0546a6aeb7cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5969f9ed_915d350d",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-03-09T03:47:01Z",
+      "side": 1,
+      "message": "This can be moved inside the if block.",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 383,
+        "endChar": 84
+      },
+      "revId": "63750aee5a3c948680f992e856de0546a6aeb7cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aa0ee5f_9f36344d",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-03-09T03:47:01Z",
+      "side": 1,
+      "message": "nit: line too long",
+      "revId": "63750aee5a3c948680f992e856de0546a6aeb7cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
