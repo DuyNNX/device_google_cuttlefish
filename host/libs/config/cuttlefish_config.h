@@ -307,8 +307,6 @@ class CuttlefishConfig {
   void set_smt(bool smt);
   bool smt() const;
 
-  bool enable_audio() const;
-
   void set_protected_vm(bool protected_vm);
   bool protected_vm() const;
 
@@ -425,8 +423,6 @@ class CuttlefishConfig {
     std::string uboot_env_image_path() const;
 
     std::string vendor_boot_image_path() const;
-
-    std::string audio_server_path() const;
 
     // modem simulator related
     std::string modem_simulator_ports() const;

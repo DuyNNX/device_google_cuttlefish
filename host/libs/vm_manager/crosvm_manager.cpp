@@ -368,11 +368,6 @@ std::vector<Command> CrosvmManager::StartCommands(const CuttlefishConfig& config
       << "is not the expected total of "
       << VmManager::kMaxDisks + VmManager::kDefaultNumHvcs << " devices";
 
-  if (config.enable_audio()) {
-    crosvm_cmd.AddParameter("--ac97=backend=vios,capture=false,server=" +
-                            config.ForDefaultInstance().audio_server_path());
-  }
-
   // TODO(b/172286896): This is temporarily optional, but should be made
   // unconditional and moved up to the other network devices area
   if (config.ethernet()) {
