@@ -135,14 +135,6 @@ static bool DecompressKernel(const std::string& src, const std::string& dst) {
   return decomp_proc.Started() && decomp_proc.Wait() == 0;
 }
 
-// Repacking is not supported on Android. We can't run the unpacking python
-// script on Android.
-#if !defined(__ANDROID__)
-constexpr bool repack_supported = true;
-#else
-constexpr bool repack_supported = false;
-#endif
-
 std::vector<ImagePartition> disk_config(
     const CuttlefishConfig::InstanceSpecific& instance) {
   std::vector<ImagePartition> partitions;
@@ -173,25 +165,27 @@ std::vector<ImagePartition> disk_config(
     .label = "boot_b",
     .image_file_path = FLAGS_boot_image,
   });
-  if (repack_supported) {
-    partitions.push_back(ImagePartition{
-        .label = "vendor_boot_a",
-        .image_file_path = instance.vendor_boot_image_path(),
-    });
-    partitions.push_back(ImagePartition{
-        .label = "vendor_boot_b",
-        .image_file_path = instance.vendor_boot_image_path(),
-    });
-  } else {
-    partitions.push_back(ImagePartition{
-        .label = "vendor_boot_a",
-        .image_file_path = FLAGS_vendor_boot_image,
-    });
-    partitions.push_back(ImagePartition{
-        .label = "vendor_boot_b",
-        .image_file_path = FLAGS_vendor_boot_image,
-    });
-  }
+// Repacking is not supported on Android. We can't run the unpacking python
+// script on Android.
+#if !defined(__ANDROID__)
+  partitions.push_back(ImagePartition{
+      .label = "vendor_boot_a",
+      .image_file_path = instance.vendor_boot_image_path(),
+  });
+  partitions.push_back(ImagePartition{
+      .label = "vendor_boot_b",
+      .image_file_path = instance.vendor_boot_image_path(),
+  });
+#else
+  partitions.push_back(ImagePartition{
+      .label = "vendor_boot_a",
+      .image_file_path = FLAGS_vendor_boot_image,
+  });
+  partitions.push_back(ImagePartition{
+      .label = "vendor_boot_b",
+      .image_file_path = FLAGS_vendor_boot_image,
+  });
+#endif
   partitions.push_back(ImagePartition {
     .label = "vbmeta_a",
     .image_file_path = FLAGS_vbmeta_image,
@@ -376,95 +370,70 @@ static bool IsBootconfigSupported(const std::string& kernel_image_path,
   return ReadFile(ikconfig_path).find("BOOT_CONFIG=y") != std::string::npos;
 }
 
-const std::string kKernelDefaultPath = "kernel";
-const std::string kInitramfsImg = "initramfs.img";
-const std::string kRamdiskConcatExt = ".concat";
-
-void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
-                            const CuttlefishConfig* config) {
+static void RepackAllBootImages(const CuttlefishConfig* config) {
   CHECK(FileHasContent(FLAGS_boot_image))
       << "File not found: " << FLAGS_boot_image;
 
   CHECK(FileHasContent(FLAGS_vendor_boot_image))
       << "File not found: " << FLAGS_vendor_boot_image;
 
-  std::string discovered_kernel = fetcher_config.FindCvdFileWithSuffix(kKernelDefaultPath);
-  std::string foreign_kernel = FLAGS_kernel_path.size() ? FLAGS_kernel_path : discovered_kernel;
-  std::string discovered_ramdisk = fetcher_config.FindCvdFileWithSuffix(kInitramfsImg);
-  std::string foreign_ramdisk = FLAGS_initramfs_path.size () ? FLAGS_initramfs_path : discovered_ramdisk;
-
-  // If the kernel and/or ramdisk are passed in, repack is needed. Unpack now in
-  // preparation for the repack.
-  if (repack_supported) {
-    CHECK(UnpackBootImage(FLAGS_boot_image, config->assembly_dir()))
-        << "Failed to unpack boot image";
-    CHECK(
-        UnpackVendorBootImage(FLAGS_vendor_boot_image, config->assembly_dir()))
-        << "Failed to unpack vendor boot image";
-  }
-
-  // Check for bootconfig support in whichever kernel we are using. Checking
-  // that requires decompressing the kernel and looking into it.
-  const auto& kernel_path =
-      foreign_kernel.size() ? foreign_kernel : config->kernel_image_path();
+  const std::string kernel_path =
+      FLAGS_kernel_path.size() ? FLAGS_kernel_path
+                               : ExtractKernelFromBootImage(
+                                     FLAGS_boot_image, config->assembly_dir());
   const bool bootconfig_supported =
-      repack_supported &&
       IsBootconfigSupported(kernel_path, config->assembly_dir());
 
   const std::string new_boot_image_path =
       config->AssemblyPath("boot_repacked.img");
+  if (FLAGS_kernel_path.size()) {
+    bool success = RepackBootImage(FLAGS_kernel_path, FLAGS_boot_image,
+                                   new_boot_image_path, config->assembly_dir());
+    CHECK(success) << "Failed to regenerate the boot image with the new kernel";
+    SetCommandLineOptionWithMode("boot_image", new_boot_image_path.c_str(),
+                                 google::FlagSettingMode::SET_FLAGS_DEFAULT);
+  }
 
   for (auto instance : config->Instances()) {
     const std::string new_vendor_boot_image_path =
         instance.vendor_boot_image_path();
-    if (foreign_kernel.size() || foreign_ramdisk.size()) {
-      // Repack the boot images if kernels and/or ramdisks are passed in.
-      if (foreign_kernel.size()) {
-        CHECK(repack_supported) << "Repacking not supported on Android";
-        bool success =
-            RepackBootImage(foreign_kernel, FLAGS_boot_image,
-                            new_boot_image_path, config->assembly_dir());
-        CHECK(success)
-            << "Failed to regenerate the boot image with the new kernel";
-        SetCommandLineOptionWithMode(
-            "boot_image", new_boot_image_path.c_str(),
-            google::FlagSettingMode::SET_FLAGS_DEFAULT);
-      }
-      if (foreign_ramdisk.size()) {
-        CHECK(repack_supported) << "Repacking not supported on Android";
+    const std::vector<std::string> boot_config_vector =
+        BootconfigArgsFromConfig(*config, instance);
+    if (FLAGS_kernel_path.size() || FLAGS_initramfs_path.size()) {
+      // Repack the vendor boot images if kernels and/or ramdisks are passed in.
+      if (FLAGS_initramfs_path.size()) {
         bool success = RepackVendorBootImage(
-            foreign_ramdisk, FLAGS_vendor_boot_image,
+            FLAGS_initramfs_path, FLAGS_vendor_boot_image,
             new_vendor_boot_image_path, config->assembly_dir(),
-            instance.PerInstanceInternalPath(""),
-            BootconfigArgsFromConfig(*config, instance), bootconfig_supported);
+            instance.PerInstanceInternalPath(""), boot_config_vector,
+            bootconfig_supported);
         CHECK(success) << "Failed to regenerate the vendor boot image with the "
                           "new ramdisk";
-      }
-      if (foreign_kernel.size() && !foreign_ramdisk.size()) {
-        CHECK(repack_supported) << "Repacking not supported on Android";
+      } else {
+        // This control flow implies a kernel with all configs built in.
+        // If it's just the kernel, repack the vendor boot image without a
+        // ramdisk.
         bool success = RepackVendorBootImageWithEmptyRamdisk(
             FLAGS_vendor_boot_image, new_vendor_boot_image_path,
             config->assembly_dir(), instance.PerInstanceInternalPath(""),
-            BootconfigArgsFromConfig(*config, instance), bootconfig_supported);
+            boot_config_vector, bootconfig_supported);
         CHECK(success)
             << "Failed to regenerate the vendor boot image without a ramdisk";
       }
     } else {
-      // Convert the format of the vendor boot image to V4 by repacking it even
-      // when the kernel and/or ramdisk is not given. Right now, we do this only
-      // for the non-Android scenarios because we can't do the repack on Android
-      // due to the lack of tools that do the repacking.
-      if (repack_supported) {
-        // Repack the vendor boot image to add the bootconfig parameters
-        bool success = RepackVendorBootImage(
-            std::string(), FLAGS_vendor_boot_image, new_vendor_boot_image_path,
-            config->assembly_dir(), instance.PerInstanceInternalPath(""),
-            BootconfigArgsFromConfig(*config, instance), bootconfig_supported);
-        CHECK(success) << "Failed to regenerate the vendor boot image";
-      }
+      // Repack the vendor boot image to add the instance specific bootconfig
+      // parameters
+      bool success = RepackVendorBootImage(
+          std::string(), FLAGS_vendor_boot_image, new_vendor_boot_image_path,
+          config->assembly_dir(), instance.PerInstanceInternalPath(""),
+          boot_config_vector, bootconfig_supported);
+      CHECK(success) << "Failed to regenerate the vendor boot image";
     }
   }
+}
 
+void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
+                            const CuttlefishConfig* config) {
   // Create misc if necessary
   CHECK(InitializeMiscImage(FLAGS_misc_image)) << "Failed to create misc image";
 
@@ -472,10 +441,13 @@ void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
   DataImageResult dataImageResult = ApplyDataImagePolicy(*config, FLAGS_data_image);
   CHECK(dataImageResult != DataImageResult::Error) << "Failed to set up userdata";
 
-// Create boot_config if necessary
-// TODO(b/181812679) remove this block when we no longer need to create the
-// env partition.
 #if !defined(__ANDROID__)
+  // Repacking is not supported on Android. We can't run the unpacking python
+  // script on Android.
+  RepackAllBootImages(config);
+
+  // TODO(b/181812679) remove this block when we no longer need to create the
+  // env partition.
   for (auto instance : config->Instances()) {
     CHECK(InitBootloaderEnvPartition(*config, instance))
         << "Failed to create bootloader environment partition";
@@ -522,7 +494,8 @@ void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
     }
   }
 
-  CHECK(FileHasContent(FLAGS_bootloader)) << "File not found: " << FLAGS_bootloader;
+  CHECK(FileHasContent(FLAGS_bootloader))
+      << "File not found: " << FLAGS_bootloader;
 
   if (!FLAGS_esp.empty()) {
     CHECK(FileHasContent(FLAGS_esp))
