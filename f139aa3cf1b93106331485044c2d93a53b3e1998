@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6887e7b6_ed8cf725",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-03-09T18:06:27Z",
+      "side": 1,
+      "message": "You shouldn\u0027t need to revert this, just reverting https://android-review.googlesource.com/c/device/google/cuttlefish/+/1557253 should be enough",
+      "revId": "f139aa3cf1b93106331485044c2d93a53b3e1998",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
