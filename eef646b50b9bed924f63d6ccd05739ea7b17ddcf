@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fd8ccf2_d3733306",
+        "filename": "host/frontend/webrtc_operator/assets/style.css",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-03-09T19:27:06Z",
+      "side": 1,
+      "message": "Change LGTM overall, but I\u0027m wondering if this clickable selected/unselected lightening/darkening of the keyboard capture button will be confused with certain control panel buttons that enable/disable (non-clickable when disabled) based on adb connection status.\n\n(Also, the control panel buttons automatically change their look when enabled/disabled via the javascript `disabled \u003d true` property which fades out the icon but not the whole button.)\n\nMaybe Roger (or anyone with better UX intuition than myself!) has any ideas?",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 36
+      },
+      "revId": "eef646b50b9bed924f63d6ccd05739ea7b17ddcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
