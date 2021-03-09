@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44b0c8c5_ba0757b2",
+        "filename": "host/frontend/webrtc_operator/assets/js/cf_webrtc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-09T04:51:16Z",
+      "side": 1,
+      "message": "Can this be deleted? I can\u0027t tell from the TODO if this is supposed to be present or not considering it says \"see if this can be avoided\" when it is currently avoided.",
+      "range": {
+        "startLine": 398,
+        "startChar": 4,
+        "endLine": 398,
+        "endChar": 70
+      },
+      "revId": "991e1fd5ad7ee7272ac4a4bb1d8a4d62356ed7f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
