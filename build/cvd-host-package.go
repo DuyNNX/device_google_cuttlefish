@@ -45,10 +45,10 @@ type dependencyTag struct {
 	android.InstallAlwaysNeededDependencyTag // to force installation of the deps
 }
 
-var cvdHostPackageDependencyTag = dependencyTag{}
+var cvdHostPackageDependencyTag = android.PackagingDepTag
 
 func (c *cvdHostPackage) DepsMutator(ctx android.BottomUpMutatorContext) {
-	c.AddDeps(ctx, cvdHostPackageDependencyTag)
+	c.AddDeps(ctx)
 
 	variations := []blueprint.Variation{
 		{Mutator: "os", Variation: ctx.Target().Os.String()},
