@@ -619,6 +619,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02615471_fcd7fa8c",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-09T22:32:18Z",
+      "side": 1,
+      "message": "Being able to handle the whole packet in one read is good, but it\u0027s still dependent on the implementation details of the vhci driver whether it will ever return a partial packet which could break the HCI_VENDOR_PKT check.\n\n`read` can technically produce any number of bytes up to the size given in the last argument, even if there is enough space for a full packet. If the driver implementation does this for packets, then the buffer could contain a fragment of one packet and a fragment of another packet\n\nThis is the reference that I was looking for:\n\nhttps://github.com/torvalds/linux/blob/fcadab740480e0e0e9fa9bd272acd409884d431a/drivers/bluetooth/hci_vhci.c#L248\nhttps://github.com/torvalds/linux/blob/fcadab740480e0e0e9fa9bd272acd409884d431a/drivers/bluetooth/hci_vhci.c#L225\n\nThe vhci driver produces EFAULT and hangs on to the packet if the user doesn\u0027t provide enough memory. Might be worth checking for that specific error and allocating more memory? Otherwise if a large packet appears it would get stuck on that packet forever.",
+      "parentUuid": "4ea2662f_5ec3d6d9",
+      "range": {
+        "startLine": 94,
+        "startChar": 6,
+        "endLine": 94,
+        "endChar": 37
+      },
+      "revId": "99ce76d038741127d756776f06ae62de43ee6963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "042782c0_c157cb28",
         "filename": "shared/sepolicy/vendor/file_contexts",
         "patchSetId": 2

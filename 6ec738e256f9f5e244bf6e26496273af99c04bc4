@@ -50,6 +50,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1eef70f9_4a14a77d",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-09T22:32:18Z",
+      "side": 1,
+      "message": "The return value of `poll` is -1 on failure, the real error indicator is in the thread-local errno variable.\n\nhttps://man7.org/linux/man-pages/man3/errno.3.html\n\nUse `PLOG(ERROR)` to have the android logging macros automatically pick it up.\n\nFor the record, I\u0027m not a fan of the way `errno` works either.",
+      "range": {
+        "startLine": 95,
+        "startChar": 48,
+        "endLine": 95,
+        "endChar": 51
+      },
+      "revId": "6ec738e256f9f5e244bf6e26496273af99c04bc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6269f499_cfa6bb35",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-09T22:32:18Z",
+      "side": 1,
+      "message": "Some mismatched types here and below: `forward` returns an unsigned 64-bit size_t, but the response here is put in a signed 32-bit `int`.\n\nMaybe use a signed 64-bit `ssize_t` here to match the signature of `read` and `write`.",
+      "range": {
+        "startLine": 101,
+        "startChar": 6,
+        "endLine": 101,
+        "endChar": 22
+      },
+      "revId": "6ec738e256f9f5e244bf6e26496273af99c04bc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "571de0fc_bca98f71",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-09T22:32:18Z",
+      "side": 1,
+      "message": "This needs to use errno. The error condition would be easier to log inside the `forward` function because the `errno` value here could come from either the `read` or the `write` call.",
+      "range": {
+        "startLine": 103,
+        "startChar": 68,
+        "endLine": 103,
+        "endChar": 69
+      },
+      "revId": "6ec738e256f9f5e244bf6e26496273af99c04bc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09d282e7_1a118147",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-09T22:32:18Z",
+      "side": 1,
+      "message": "Same issue with `errno`.",
+      "range": {
+        "startLine": 110,
+        "startChar": 68,
+        "endLine": 110,
+        "endChar": 69
+      },
+      "revId": "6ec738e256f9f5e244bf6e26496273af99c04bc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29e6f40b_e7833114",
         "filename": "shared/sepolicy/vendor/file_contexts",
         "patchSetId": 5
