@@ -114,14 +114,8 @@ class CuttlefishConfig {
   std::vector<DisplayConfig> display_configs() const;
   void set_display_configs(const std::vector<DisplayConfig>& display_configs);
 
-  std::string kernel_image_path() const;
-  void set_kernel_image_path(const std::string& kernel_image_path);
-
   std::string gdb_flag() const;
   void set_gdb_flag(const std::string& gdb);
-
-  std::string initramfs_path() const;
-  void set_initramfs_path(const std::string& initramfs_path);
 
   bool deprecated_boot_completed() const;
   void set_deprecated_boot_completed(bool deprecated_boot_completed);
