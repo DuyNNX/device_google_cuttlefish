@@ -19,6 +19,9 @@
 
 #include "remote_keymaster4_device.h"
 
+#include <aidl/android/se/omapi/ISecureElementService.h>
+#include <android-base/logging.h>
+#include <android/binder_manager.h>
 #include <android/hardware/keymaster/3.0/IKeymasterDevice.h>
 #include <authorization_set.h>
 #include <cutils/log.h>
@@ -335,6 +338,23 @@ Return<void> RemoteKeymaster4Device::verifyAuthorization(
 }
 
 Return<ErrorCode> RemoteKeymaster4Device::addRngEntropy(const hidl_vec<uint8_t>& data) {
+  LOG(ERROR) << "RemoteKeymaster omapi_stable_interface";
+  ndk::SpAIBinder spBinder = ndk::SpAIBinder(AServiceManager_getService(
+      "com.android.server.omapi.ISecureElementService/default"));
+  std::shared_ptr<::aidl::android::se::omapi::ISecureElementService>
+      se_service =
+          ::aidl::android::se::omapi::ISecureElementService::fromBinder(
+              spBinder);
+  if (se_service == nullptr) {
+    LOG(ERROR) << "RemoteKeymaster secure element servie is not found "
+                  "omapi_stable_interface";
+  } else {
+    LOG(ERROR) << "RemoteKeymaster secure element servie  found "
+                  "omapi_stable_interface";
+    std::vector<std::string> _aidl_return;
+    se_service->getReaders(&_aidl_return);
+  }
+
     if (data.size() == 0) return ErrorCode::OK;
     AddEntropyRequest request(impl_->message_version());
     request.random_data.Reinitialize(data.data(), data.size());
