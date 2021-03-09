@@ -18,6 +18,126 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fa23291_4d6ac4de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-03-09T02:44:55Z",
+      "side": 1,
+      "message": "a few nits...",
+      "revId": "99ce76d038741127d756776f06ae62de43ee6963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68597703_8cceb11b",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-03-09T02:44:55Z",
+      "side": 1,
+      "message": "nit: group them and be consistent about \u003c\u003e and \"\"",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 40
+      },
+      "revId": "99ce76d038741127d756776f06ae62de43ee6963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31ffe8ec_1b0cdeca",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-03-09T02:44:55Z",
+      "side": 1,
+      "message": "prefer constexpr over macro",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 8
+      },
+      "revId": "99ce76d038741127d756776f06ae62de43ee6963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e446809_1e1df9b8",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-03-09T02:44:55Z",
+      "side": 1,
+      "message": "You might want to get these from the command line parameters, instead of hardcoding them here.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 38
+      },
+      "revId": "99ce76d038741127d756776f06ae62de43ee6963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7400cb4b_6af7fff7",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-03-09T02:44:55Z",
+      "side": 1,
+      "message": "This is not used. Is that a mistake?",
+      "revId": "99ce76d038741127d756776f06ae62de43ee6963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4e5008e_cff7c4f9",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-03-09T02:44:55Z",
+      "side": 1,
+      "message": "nit: add newline",
+      "revId": "99ce76d038741127d756776f06ae62de43ee6963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11f5aa51_603274f8",
@@ -43,6 +163,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35ec7829_dc02feb6",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-03-09T02:44:55Z",
+      "side": 1,
+      "message": "why underscore?",
+      "range": {
+        "startLine": 63,
+        "startChar": 9,
+        "endLine": 63,
+        "endChar": 10
+      },
+      "revId": "99ce76d038741127d756776f06ae62de43ee6963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4c81ac6_6f35f127",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-03-09T02:44:55Z",
+      "side": 1,
+      "message": "might be useful to show what the command was",
+      "range": {
+        "startLine": 66,
+        "startChar": 8,
+        "endLine": 66,
+        "endChar": 44
+      },
+      "revId": "99ce76d038741127d756776f06ae62de43ee6963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc2515ec_8e1b2702",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-03-09T02:44:55Z",
+      "side": 1,
+      "message": "how was this size chosen? please justify",
+      "range": {
+        "startLine": 88,
+        "startChar": 20,
+        "endLine": 88,
+        "endChar": 24
+      },
+      "revId": "99ce76d038741127d756776f06ae62de43ee6963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0f8d43a_4b626bb6",
         "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
         "patchSetId": 2
@@ -54,6 +243,30 @@
       "writtenOn": "2021-03-08T21:28:14Z",
       "side": 1,
       "message": "Can this check for errors in poll?",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 91,
+        "endChar": 21
+      },
+      "revId": "99ce76d038741127d756776f06ae62de43ee6963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "303a4796_00eb258e",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-03-09T02:44:55Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "d0f8d43a_4b626bb6",
       "range": {
         "startLine": 91,
         "startChar": 4,
@@ -105,6 +318,29 @@
         "startChar": 6,
         "endLine": 94,
         "endChar": 37
+      },
+      "revId": "99ce76d038741127d756776f06ae62de43ee6963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "042782c0_c157cb28",
+        "filename": "shared/sepolicy/vendor/file_contexts",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-03-09T02:44:55Z",
+      "side": 1,
+      "message": "nit: sort the line",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 67
       },
       "revId": "99ce76d038741127d756776f06ae62de43ee6963",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
