@@ -34,6 +34,24 @@
       "parentUuid": "9767ab08_5221ac20",
       "revId": "c822aa52d816e67636a9c43cd5661fd69a66a984",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee53e438_78dc410c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1139803
+      },
+      "writtenOn": "2021-03-09T17:56:13Z",
+      "side": 1,
+      "message": "Will upload a CL to use TARGET_KERNEL_USE.",
+      "parentUuid": "fed92a0e_70ff14ee",
+      "revId": "c822aa52d816e67636a9c43cd5661fd69a66a984",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
