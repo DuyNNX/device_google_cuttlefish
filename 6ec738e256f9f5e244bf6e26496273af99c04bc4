@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41330361_0f7381e0",
+        "filename": "guest/commands/bt_vhci_forwarder/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-03-09T21:59:06Z",
+      "side": 1,
+      "message": "Should this be shared? The HAL is also using it.",
+      "range": {
+        "startLine": 13,
+        "startChar": 9,
+        "endLine": 13,
+        "endChar": 24
+      },
+      "revId": "6ec738e256f9f5e244bf6e26496273af99c04bc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29e6f40b_e7833114",
+        "filename": "shared/sepolicy/vendor/file_contexts",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-03-09T21:59:06Z",
+      "side": 1,
+      "message": "I think we\u0027ve used two spaces between the binary and the label in most places in this file, there are some inconsistencies with three spaces, but I\u0027d prefer to leave the formatting alone.",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 60
+      },
+      "revId": "6ec738e256f9f5e244bf6e26496273af99c04bc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
