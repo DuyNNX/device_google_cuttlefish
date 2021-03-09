@@ -16,6 +16,23 @@
       "message": "build pass with aosp/1621200 at aosp/1621200\u0027s presubmit.\nThe test case apct/telephony/unit_test-cloud-tf fail is not related this part, so skip it.\nThe test cases fails are tracking on b/181932317.",
       "revId": "d9eafa694e00e4c8496196b6e2bef50cf827b59c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebcdb678_06f34a84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1308560
+      },
+      "writtenOn": "2021-03-09T08:35:04Z",
+      "side": 1,
+      "message": "The test case apct/telephony/unit_test-cloud-tf fail is not related this part, so skip it.\nThe test cases fails are tracking on b/181932317.",
+      "revId": "d9eafa694e00e4c8496196b6e2bef50cf827b59c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
