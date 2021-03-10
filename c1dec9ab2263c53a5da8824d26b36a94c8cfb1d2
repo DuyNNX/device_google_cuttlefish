@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0854f4e4_5fa1790e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1818233
+      },
+      "writtenOn": "2021-03-10T14:11:50Z",
+      "side": 1,
+      "message": "Noticed that multi-touch support has landed into crosvm. This patch takes it into use.",
+      "revId": "c1dec9ab2263c53a5da8824d26b36a94c8cfb1d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
