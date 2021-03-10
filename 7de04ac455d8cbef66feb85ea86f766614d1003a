@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a7081a6_41a8d38e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-03-10T22:13:28Z",
+      "side": 1,
+      "message": "Most recent patch fixes this issue (confirmed by forrest runs with LKGBs of 4.19 and mainline kernels).",
+      "parentUuid": "aa923991_d3a1c985",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 26
+      },
+      "revId": "7de04ac455d8cbef66feb85ea86f766614d1003a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3e2ea51_044695ca",
