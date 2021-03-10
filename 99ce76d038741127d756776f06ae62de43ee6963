@@ -665,6 +665,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b4500a4_845b1c3e",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-03-10T02:37:14Z",
+      "side": 1,
+      "message": "JFTR, https://github.com/torvalds/linux/blob/fcadab740480e0e0e9fa9bd272acd409884d431a/drivers/bluetooth/hci_vhci.c#L223 `len` is the min value of socket buffer size and count which is the size of a buffer we passed, so it wouldn\u0027t cause EFAULT due to buffer size, but just in case once partial reading happens, it is probable that it affect the next packet reading as well, increasing buffer size is still good to remedy it.",
+      "parentUuid": "5248cb73_16631387",
+      "range": {
+        "startLine": 94,
+        "startChar": 6,
+        "endLine": 94,
+        "endChar": 37
+      },
+      "revId": "99ce76d038741127d756776f06ae62de43ee6963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "042782c0_c157cb28",
