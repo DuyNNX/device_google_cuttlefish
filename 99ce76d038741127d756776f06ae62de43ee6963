@@ -641,6 +641,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5248cb73_16631387",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-03-10T02:07:09Z",
+      "side": 1,
+      "message": "Yeah, it could happen, increase buffer size for the case.",
+      "parentUuid": "02615471_fcd7fa8c",
+      "range": {
+        "startLine": 94,
+        "startChar": 6,
+        "endLine": 94,
+        "endChar": 37
+      },
+      "revId": "99ce76d038741127d756776f06ae62de43ee6963",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "042782c0_c157cb28",

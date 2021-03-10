@@ -71,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a03b9d11_362c0db6",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-03-10T02:07:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eef70f9_4a14a77d",
+      "range": {
+        "startLine": 95,
+        "startChar": 48,
+        "endLine": 95,
+        "endChar": 51
+      },
+      "revId": "6ec738e256f9f5e244bf6e26496273af99c04bc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6269f499_cfa6bb35",
@@ -84,6 +108,30 @@
       "writtenOn": "2021-03-09T22:32:18Z",
       "side": 1,
       "message": "Some mismatched types here and below: `forward` returns an unsigned 64-bit size_t, but the response here is put in a signed 32-bit `int`.\n\nMaybe use a signed 64-bit `ssize_t` here to match the signature of `read` and `write`.",
+      "range": {
+        "startLine": 101,
+        "startChar": 6,
+        "endLine": 101,
+        "endChar": 22
+      },
+      "revId": "6ec738e256f9f5e244bf6e26496273af99c04bc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9672ae3_e79e394b",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-03-10T02:07:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6269f499_cfa6bb35",
       "range": {
         "startLine": 101,
         "startChar": 6,
@@ -117,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "057249e9_a297b442",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-03-10T02:07:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "571de0fc_bca98f71",
+      "range": {
+        "startLine": 103,
+        "startChar": 68,
+        "endLine": 103,
+        "endChar": 69
+      },
+      "revId": "6ec738e256f9f5e244bf6e26496273af99c04bc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09d282e7_1a118147",
@@ -130,6 +202,30 @@
       "writtenOn": "2021-03-09T22:32:18Z",
       "side": 1,
       "message": "Same issue with `errno`.",
+      "range": {
+        "startLine": 110,
+        "startChar": 68,
+        "endLine": 110,
+        "endChar": 69
+      },
+      "revId": "6ec738e256f9f5e244bf6e26496273af99c04bc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b1c971d_196ec405",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-03-10T02:07:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09d282e7_1a118147",
       "range": {
         "startLine": 110,
         "startChar": 68,
