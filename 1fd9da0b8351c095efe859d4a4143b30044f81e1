@@ -22,6 +22,30 @@
       },
       "revId": "1fd9da0b8351c095efe859d4a4143b30044f81e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ef295a0_a01deb83",
+        "filename": "shared/sepolicy/system_ext/private/mediaprovider.te",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-03-10T14:26:24Z",
+      "side": 1,
+      "message": "Cuttlefish already had the gpu_access for mediaprovider_app (device/google/cuttlefish/shared/sepolicy/system_ext/private/mediaprovider_app.te) but we still saw \n\nRenderThread: type\u003d1400 audit(0.0:277): avc: denied { search } for name\u003d\"dri\" dev\u003d\"tmpfs\" ino\u003d372 scontext\u003du:r:mediaprovider:s0:c512,c768 tcontext\u003du:object_r:gpu_device:s0 tclass\u003ddir permissive\u003d0 app\u003dcom.android.providers.media.tests\n\nin b/182250627. Maybe this test is exercising an unexpected flow?",
+      "parentUuid": "b5951e13_8330c09b",
+      "range": {
+        "startLine": 1,
+        "startChar": 11,
+        "endLine": 1,
+        "endChar": 24
+      },
+      "revId": "1fd9da0b8351c095efe859d4a4143b30044f81e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
