@@ -1,0 +1,51 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc66e086_869fd30a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-10T00:51:42Z",
+      "side": 1,
+      "message": "These are unrelated.\n\n`fetch_cvd` still produces the fetcher_config.json file, which is picked up by `launch_cvd` on GCE instances and populates the foreign_kernel and foreign_ramdisk values.\n\nSpecifically, acloud only passes the `-kernel_path` argument, so the ramdisk is still discovered in CI only through fetcher_config.json.\n\nhttps://cs.android.com/android/platform/superproject/+/master:tools/acloud/internal/lib/cvd_compute_client_multi_stage.py;l\u003d335;drc\u003d96dd42ba2a1b74f0ca13923d0c2a9d3ab286826c",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 26
+      },
+      "revId": "7de04ac455d8cbef66feb85ea86f766614d1003a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3e2ea51_044695ca",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-10T00:51:42Z",
+      "side": 1,
+      "message": "\u003e Common typo found: \"occured\" -- should it be \"occurred\"?\n\u003e Note: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.\n\nPlease fix.",
+      "parentUuid": "b53b035a_b25361ea",
+      "range": {
+        "startLine": 153,
+        "startChar": 33,
+        "endLine": 153,
+        "endChar": 40
+      },
+      "revId": "7de04ac455d8cbef66feb85ea86f766614d1003a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
