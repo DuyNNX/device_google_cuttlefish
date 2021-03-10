@@ -42,7 +42,8 @@ func cvdHostPackageFactory() android.Module {
 
 type dependencyTag struct {
 	blueprint.BaseDependencyTag
-	android.InstallAlwaysNeededDependencyTag // to force installation of the deps
+	android.InstallAlwaysNeededDependencyTag // to force installation of both "deps" and manually added dependencies
+	android.PackagingTargetDepTag  // to force packaging of "deps" and manually added dependencies
 }
 
 var cvdHostPackageDependencyTag = dependencyTag{}
