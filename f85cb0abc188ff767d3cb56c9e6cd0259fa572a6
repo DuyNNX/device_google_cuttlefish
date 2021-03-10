@@ -22,6 +22,30 @@
       },
       "revId": "f85cb0abc188ff767d3cb56c9e6cd0259fa572a6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d78f95e5_9b0874ad",
+        "filename": "tests/graphics/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-03-10T22:57:56Z",
+      "side": 1,
+      "message": "Thank you for the catch!\n\nCorrect, gfxstream will only be enabled if there is a physical gpu. The point of this test was validate gpu auto detection in the test benches with physical gpu (see cl/361815746 which will be sent out after this is in).",
+      "parentUuid": "ff0ac8c0_6ec29581",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "f85cb0abc188ff767d3cb56c9e6cd0259fa572a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
