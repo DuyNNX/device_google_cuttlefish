@@ -64,12 +64,12 @@ class ScreenConnector : public ScreenConnectorInfo {
     auto config = cuttlefish::CuttlefishConfig::Get();
     ScreenConnector<ProcessedFrameType>* raw_ptr = nullptr;
     if (config->gpu_mode() == cuttlefish::kGpuModeDrmVirgl ||
-        config->gpu_mode() == cuttlefish::kGpuModeGfxStream) {
+        config->gpu_mode() == cuttlefish::kGpuModeGfxStream ||
+        config->gpu_mode() == cuttlefish::kGpuModeGuestSwiftshader) {
       raw_ptr = new ScreenConnector<ProcessedFrameType>(std::make_unique<WaylandScreenConnector>(frames_fd));
-    } else if (config->gpu_mode() == cuttlefish::kGpuModeGuestSwiftshader) {
-      raw_ptr = new ScreenConnector<ProcessedFrameType>(std::make_unique<SocketBasedScreenConnector>(frames_fd));
     } else {
-      LOG(FATAL) << "Invalid gpu mode: " << config->gpu_mode();
+      raw_ptr = new ScreenConnector<ProcessedFrameType>(
+          std::make_unique<SocketBasedScreenConnector>(frames_fd));
     }
     return std::unique_ptr<ScreenConnector<ProcessedFrameType>>(raw_ptr);
   }
