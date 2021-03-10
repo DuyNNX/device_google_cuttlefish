@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5951e13_8330c09b",
+        "filename": "shared/sepolicy/system_ext/private/mediaprovider.te",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2021-03-10T10:07:02Z",
+      "side": 1,
+      "message": "I\u0027m surprised this works? This is the old mediaprovider domain. The new one should be mediaprovider_app: https://source.corp.google.com/android/system/sepolicy/private/seapp_contexts;l\u003d165?q\u003dmediaprovider_app\u0026sq\u003dpackage:android%20case:no",
+      "range": {
+        "startLine": 1,
+        "startChar": 11,
+        "endLine": 1,
+        "endChar": 24
+      },
+      "revId": "1fd9da0b8351c095efe859d4a4143b30044f81e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
