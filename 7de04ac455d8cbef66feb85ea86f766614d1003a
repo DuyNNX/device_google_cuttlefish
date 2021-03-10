@@ -1,0 +1,47 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000008828893",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1621312?revision\u003d8",
+      "fixSuggestions": [
+        {
+          "fixId": "b3190203_d25d1151",
+          "description": "Change to \"host/commands/assemble_cvd/boot_image_utils.cc\"",
+          "replacements": [
+            {
+              "path": "host/commands/assemble_cvd/boot_image_utils.cc",
+              "range": {
+                "startLine": 153,
+                "startChar": 33,
+                "endLine": 153,
+                "endChar": 40
+              },
+              "replacement": "occurred"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "b53b035a_b25361ea",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-03-10T00:25:03Z",
+      "side": 1,
+      "message": "Common typo found: \"occured\" -- should it be \"occurred\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 153,
+        "startChar": 33,
+        "endLine": 153,
+        "endChar": 40
+      },
+      "revId": "7de04ac455d8cbef66feb85ea86f766614d1003a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
