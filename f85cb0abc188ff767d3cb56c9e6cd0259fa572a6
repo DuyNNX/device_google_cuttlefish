@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff0ac8c0_6ec29581",
+        "filename": "tests/graphics/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-10T21:52:43Z",
+      "side": 1,
+      "message": "If I understand go/a-unit-tests#current-default-unit-tests correctly this will immediately start to always run in CI.\n\nMaybe set `unit_test: false` as well if that\u0027s not intended: my understanding is that gfxstream is only enabled if there is a physical gpu accessible on the host.",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "f85cb0abc188ff767d3cb56c9e6cd0259fa572a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
