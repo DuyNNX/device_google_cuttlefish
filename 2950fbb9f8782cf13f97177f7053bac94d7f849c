@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5f412a2_cdf2123a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-03-11T17:44:01Z",
+      "side": 1,
+      "message": "Can you upload the section which adds PRODUCT_PACKAGES +\u003d crosvm in these files instead?\n\nvsoc_arm64/phone/aosp_cf.mk:PRODUCT_PACKAGES +\u003d crosvm\nvsoc_x86_64/phone/aosp_cf.mk:PRODUCT_PACKAGES +\u003d crosvm\nvsoc_arm64_only/phone/aosp_cf.mk:PRODUCT_PACKAGES +\u003d crosvm\nvsoc_x86_64_only/phone/aosp_cf.mk:PRODUCT_PACKAGES +\u003d crosvm",
+      "revId": "2950fbb9f8782cf13f97177f7053bac94d7f849c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
