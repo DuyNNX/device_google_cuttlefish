@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d83cc4a0_fb58e15e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-03-11T07:01:46Z",
+      "side": 1,
+      "message": "This was broken with the combination of bootconfig and removal of direct boot mode.",
+      "revId": "2e3c6bf2c428f19305fc2aaf52423125f696f9ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
