@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8448e10c_2ce122e8",
+        "filename": "common/libs/device_config/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-03-11T18:37:01Z",
+      "side": 1,
+      "message": "Breaking this out of aosp/1626939 so that aosp/1626722 can be merged separately from the CF change. Then CF change can be more easily rolled back if needed.",
+      "range": {
+        "startLine": 32,
+        "startChar": 7,
+        "endLine": 32,
+        "endChar": 35
+      },
+      "revId": "5da90eb5a964ac0f49040a322c225f68b59ae6d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
