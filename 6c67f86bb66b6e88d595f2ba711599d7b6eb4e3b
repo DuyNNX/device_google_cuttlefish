@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5ca3d6b_d0fbf990",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-11T00:28:54Z",
+      "side": 1,
+      "message": "nit: PLOG",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 7
+      },
+      "revId": "6c67f86bb66b6e88d595f2ba711599d7b6eb4e3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d25ea4f_811fc4e8",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-11T00:28:54Z",
+      "side": 1,
+      "message": "nit: PLOG",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 7
+      },
+      "revId": "6c67f86bb66b6e88d595f2ba711599d7b6eb4e3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
