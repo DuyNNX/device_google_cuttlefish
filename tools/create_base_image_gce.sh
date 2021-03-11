@@ -109,6 +109,9 @@ sudo chroot /mnt/image /usr/bin/apt install -y libwayland-server0
 # Clean up the builder's version of resolv.conf
 sudo rm /mnt/image/etc/resolv.conf
 
+# Make sure the image has /var/empty
+sudo chroot /mnt/image /usr/bin/mkdir -p /var/empty
+
 # Skip unmounting:
 #  Sometimes systemd starts, making it hard to unmount
 #  In any case we'll unmount cleanly when the instance shuts down
