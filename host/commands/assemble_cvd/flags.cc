@@ -30,6 +30,8 @@
 #include "host/libs/vm_manager/qemu_manager.h"
 #include "host/libs/vm_manager/vm_manager.h"
 
+#include <libavb/libavb.h>
+
 using cuttlefish::DefaultHostArtifactsPath;
 using cuttlefish::HostBinaryPath;
 using cuttlefish::StringFromEnv;
@@ -71,9 +73,8 @@ DEFINE_string(serial_number, cuttlefish::ForCurrentInstance("CUTTLEFISHCVD"),
               "Serial number to use for the device");
 DEFINE_bool(use_random_serial, false,
             "Whether to use random serial for the device.");
-DEFINE_string(
-    vm_manager, CrosvmManager::name(),
-    "What virtual machine manager to use, one of {qemu_cli, crosvm}");
+DEFINE_string(vm_manager, "",
+              "What virtual machine manager to use, one of {qemu_cli, crosvm}");
 DEFINE_string(gpu_mode, cuttlefish::kGpuModeAuto,
               "What gpu configuration to use, one of {auto, drm_virgl, "
               "gfxstream, guest_swiftshader}");
@@ -119,7 +120,7 @@ DEFINE_bool(enable_sandbox,
             "Enable crosvm sandbox. Use this when you are sure about what you are doing.");
 
 static const std::string kSeccompDir =
-    std::string("usr/share/crosvm/") + cuttlefish::HostArch() + "-linux-gnu/seccomp";
+    std::string("usr/share/crosvm/") + cuttlefish::HostArchStr() + "-linux-gnu/seccomp";
 DEFINE_string(seccomp_policy_dir, DefaultHostArtifactsPath(kSeccompDir),
               "With sandbox'ed crosvm, overrieds the security comp policy directory");
 
@@ -209,9 +210,8 @@ DEFINE_string(device_title, "", "Human readable name for the instance, "
 DEFINE_string(setupwizard_mode, "DISABLED",
             "One of DISABLED,OPTIONAL,REQUIRED");
 
-DEFINE_string(qemu_binary,
-              "/usr/bin/qemu-system-x86_64",
-              "The qemu binary to use");
+DEFINE_string(qemu_binary_dir, "/usr/bin",
+              "Path to the directory containing the qemu binary to use");
 DEFINE_string(crosvm_binary, HostBinaryPath("crosvm"),
               "The Crosvm binary to use");
 DEFINE_string(tpm_device, "", "A host TPM device to pass through commands to.");
@@ -289,6 +289,7 @@ DEFINE_bool(use_sdcard, true, "Create blank SD-Card image and expose to guest");
 
 DEFINE_bool(protected_vm, false, "Boot in Protected VM mode");
 
+DECLARE_string(boot_image);
 DECLARE_string(system_image_dir);
 
 namespace cuttlefish {
@@ -296,6 +297,8 @@ using vm_manager::QemuManager;
 using vm_manager::GetVmManager;
 
 namespace {
+
+Arch g_target_arch;
 
 const std::string kKernelDefaultPath = "kernel";
 const std::string kInitramfsImg = "initramfs.img";
@@ -328,6 +331,79 @@ std::string StrForInstance(const std::string& prefix, int num) {
   return stream.str();
 }
 
+Arch GetTargetArchFromBootImage() {
+  int fd = open(FLAGS_boot_image.c_str(), O_RDONLY);
+  if (fd == -1) {
+    LOG(FATAL) << "Failed to open " << FLAGS_boot_image << ": " << strerror(errno);
+  }
+
+  off_t size = lseek(fd, 0, SEEK_END);
+  void* mapping = mmap(nullptr, size, PROT_READ, MAP_PRIVATE, fd, 0);
+  if (mapping == MAP_FAILED) {
+    LOG(FATAL) << "Failed to mmap " << FLAGS_boot_image << ": " << strerror(errno);
+  }
+  close(fd);
+  auto* mapping_begin = reinterpret_cast<const uint8_t*>(mapping);
+
+  AvbFooter footer;
+  if (!avb_footer_validate_and_byteswap(
+          reinterpret_cast<const AvbFooter*>(mapping_begin + size) - 1,
+          &footer)) {
+    LOG(FATAL) << "Failed to read footer from " << FLAGS_boot_image;
+  }
+
+  char fingerprint_key[] = "com.android.build.boot.fingerprint";
+  size_t fingerprint_size;
+  const char* fingerprint = avb_property_lookup(
+      mapping_begin + footer.vbmeta_offset, footer.vbmeta_size, fingerprint_key,
+      sizeof(fingerprint_key) - 1, &fingerprint_size);
+  if (fingerprint == nullptr) {
+    LOG(FATAL) << "Failed to load fingerprint from " << FLAGS_boot_image;
+  }
+
+  // Find $PRODUCT_DEVICE in the fingerprint.
+  size_t num_slashes = 0;
+  size_t device_pos = 0;
+  for (size_t i = 0; i != fingerprint_size; ++i) {
+    if (fingerprint[i] == '/') {
+      ++num_slashes;
+    }
+    if (num_slashes == 2) {
+      device_pos = i + 1;
+      break;
+    }
+  }
+  if (num_slashes != 2) {
+    LOG(FATAL) << "Failed to parse fingerprint: " << fingerprint;
+  }
+
+  auto device_has_prefix = [&](const char* prefix) {
+    size_t len = strlen(prefix);
+    if (device_pos + len > fingerprint_size) {
+      return false;
+    }
+    return strncmp(fingerprint + device_pos, prefix, len) == 0;
+  };
+
+  Arch arch;
+  if (device_has_prefix("vsoc_arm64")) {
+    arch = Arch::Arm64;
+  } else if (device_has_prefix("vsoc_arm")) {
+    arch = Arch::Arm;
+  } else if (device_has_prefix("vsoc_x86_64")) {
+    arch = Arch::X86_64;
+  } else if (device_has_prefix("vsoc_x86")) {
+    arch = Arch::X86;
+  } else {
+    LOG(FATAL) << "Unknown device in fingerprint: " << fingerprint;
+    // We can't get here; silence uninitialized variable warning.
+    return Arch::X86;
+  }
+
+  munmap(mapping, size);
+  return arch;
+}
+
 } // namespace
 
 CuttlefishConfig InitializeCuttlefishConfiguration(
@@ -340,7 +416,8 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
 
   CuttlefishConfig tmp_config_obj;
   tmp_config_obj.set_assembly_dir(assembly_dir);
-  auto vmm = GetVmManager(FLAGS_vm_manager);
+  tmp_config_obj.set_target_arch(g_target_arch);
+  auto vmm = GetVmManager(FLAGS_vm_manager, g_target_arch);
   if (!vmm) {
     LOG(FATAL) << "Invalid vm_manager: " << FLAGS_vm_manager;
   }
@@ -453,7 +530,7 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
 
   tmp_config_obj.set_deprecated_boot_completed(FLAGS_deprecated_boot_completed);
 
-  tmp_config_obj.set_qemu_binary(FLAGS_qemu_binary);
+  tmp_config_obj.set_qemu_binary_dir(FLAGS_qemu_binary_dir);
   tmp_config_obj.set_crosvm_binary(FLAGS_crosvm_binary);
   tmp_config_obj.set_tpm_device(FLAGS_tpm_device);
 
@@ -807,7 +884,7 @@ void SetDefaultFlagsForCrosvm() {
 
   // for now, we support only x86_64 by default
   bool default_enable_sandbox = false;
-  std::set<const std::string> supported_archs{std::string("x86_64")};
+  std::set<Arch> supported_archs{Arch::X86_64};
   if (supported_archs.find(HostArch()) != supported_archs.end()) {
     if (DirectoryExists(kCrosvmVarEmptyDir)) {
       default_enable_sandbox = IsDirectoryEmpty(kCrosvmVarEmptyDir);
@@ -831,6 +908,20 @@ bool ParseCommandLineFlags(int* argc, char*** argv) {
   google::ParseCommandLineNonHelpFlags(argc, argv, true);
   SetDefaultFlagsFromConfigPreset();
   bool invalid_manager = false;
+
+  if (!ResolveInstanceFiles()) {
+    return false;
+  }
+
+  g_target_arch = GetTargetArchFromBootImage();
+  if (FLAGS_vm_manager == "") {
+    if (IsHostCompatible(g_target_arch)) {
+      FLAGS_vm_manager = CrosvmManager::name();
+    } else {
+      FLAGS_vm_manager = QemuManager::name();
+    }
+  }
+
   if (FLAGS_vm_manager == QemuManager::name()) {
     SetDefaultFlagsForQemu();
   } else if (FLAGS_vm_manager == CrosvmManager::name()) {
@@ -852,7 +943,7 @@ bool ParseCommandLineFlags(int* argc, char*** argv) {
   // Set the env variable to empty (in case the caller passed a value for it).
   unsetenv(kCuttlefishConfigEnvVarName);
 
-  return ResolveInstanceFiles();
+  return true;
 }
 
 std::string GetConfigFilePath(const CuttlefishConfig& config) {

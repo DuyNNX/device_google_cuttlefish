@@ -57,6 +57,7 @@ cc_binary {
         "libcuttlefish_allocd_utils",
     ],
     static_libs: [
+        "libavb",
         "libcdisk_spec",
         "libext2_uuid",
         "libsparse",
