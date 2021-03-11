@@ -336,29 +336,6 @@ bool CreateCompositeDisk(const CuttlefishConfig& config,
   return true;
 }
 
-static bool IsBootconfigSupported(const std::string& kernel_image_path,
-                                  const std::string& build_dir) {
-  const std::string ikconfig_path = build_dir + "/ikconfig";
-
-  Command ikconfig_cmd(HostBinaryPath("extract-ikconfig"));
-  ikconfig_cmd.AddParameter(kernel_image_path);
-
-  std::string current_path = StringFromEnv("PATH", "");
-  std::string bin_folder = DefaultHostArtifactsPath("bin");
-  ikconfig_cmd.SetEnvironment({"PATH=" + current_path + ":" + bin_folder});
-
-  auto ikconfig_fd = SharedFD::Creat(ikconfig_path, 0666);
-  CHECK(ikconfig_fd->IsOpen())
-      << "Unable to create ikconfig file: " << ikconfig_fd->StrError();
-  ikconfig_cmd.RedirectStdIO(Subprocess::StdIOChannel::kStdOut, ikconfig_fd);
-
-  auto ikconfig_proc = ikconfig_cmd.Start();
-  CHECK(ikconfig_proc.Started() && ikconfig_proc.Wait() == 0)
-      << "Failed to extract ikconfig from " << kernel_image_path;
-
-  return ReadFile(ikconfig_path).find("BOOT_CONFIG=y") != std::string::npos;
-}
-
 const std::string kKernelDefaultPath = "kernel";
 const std::string kInitramfsImg = "initramfs.img";
 const std::string kRamdiskConcatExt = ".concat";
@@ -386,13 +363,8 @@ void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
         << "Failed to unpack vendor boot image";
   }
 
-  // Check for bootconfig support in whichever kernel we are using. Checking
-  // that requires decompressing the kernel and looking into it.
-  const auto& kernel_path =
-      foreign_kernel.size() ? foreign_kernel : config->kernel_image_path();
   const bool bootconfig_supported =
-      repack_supported &&
-      IsBootconfigSupported(kernel_path, config->assembly_dir());
+      repack_supported && config->bootconfig_supported();
 
   const std::string new_boot_image_path =
       config->AssemblyPath("boot_repacked.img");
