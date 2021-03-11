@@ -26,6 +26,13 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/userspace_reboot.mk)
 # Enforce generic ramdisk allow list
 $(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
 
+# Include Virtualization APEX
+# This apex is only built for arm64 and x86_64.
+# Depends on TARGET_PRODUCT because TARGET_ARCH is not available here.
+ifneq ($(findstring 64,$(TARGET_PRODUCT)),)
+$(call inherit-product, packages/modules/Virtualization/apex/product_packages.mk)
+endif
+
 PRODUCT_SOONG_NAMESPACES += device/generic/goldfish-opengl # for vulkan
 
 PRODUCT_SHIPPING_API_LEVEL := 31
