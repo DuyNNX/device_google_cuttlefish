@@ -231,8 +231,9 @@ int main(int argc, char** argv) {
 
   auto audio_stream = streamer->AddAudioStream("audio");
   auto audio_server = CreateAudioServer();
-  auto audio_handler =
-      std::make_shared<AudioHandler>(audio_stream, std::move(audio_server));
+  auto audio_source = streamer->GetAudioSource();
+  auto audio_handler = std::make_shared<AudioHandler>(
+      std::move(audio_server), audio_stream, audio_source);
 
   // Parse the -action_servers flag, storing a map of action server name -> fd
   std::map<std::string, int> action_server_fds;

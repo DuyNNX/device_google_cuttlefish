@@ -215,12 +215,13 @@ int SampleRate(uint8_t virtio_rate) {
 }  // namespace
 
 AudioHandler::AudioHandler(
+    std::unique_ptr<AudioServer> audio_server,
     std::shared_ptr<webrtc_streaming::AudioSink> audio_sink,
-    std::unique_ptr<AudioServer> audio_server)
+    std::shared_ptr<webrtc_streaming::AudioSource> audio_source)
     : audio_sink_(audio_sink),
       audio_server_(std::move(audio_server)),
-      stream_parameters_({{StreamParameters()}}),
-      stream_buffers_({{HoldingBuffer()}}) {}
+      stream_descs_(NUM_STREAMS),
+      audio_source_(audio_source) {}
 
 void AudioHandler::Start() {
   server_thread_ = std::thread([this]() { Loop(); });
@@ -233,9 +234,19 @@ void AudioHandler::Start() {
         262144 /* tx_shm_len */, 262144 /* rx_shm_len */);
     CHECK(audio_client) << "Failed to create audio client connection instance";
 
+    std::thread playback_thread([this, &audio_client]() {
+      while (audio_client->ReceivePlayback(*this)) {
+      }
+    });
+    std::thread capture_thread([this, &audio_client]() {
+      while (audio_client->ReceiveCapture(*this)) {
+      }
+    });
     // Wait for the client to do something
-    while (audio_client->ReceivePending(*this)) {
+    while (audio_client->ReceiveCommands(*this)) {
     }
+    playback_thread.join();
+    capture_thread.join();
   }
 }
 
@@ -257,11 +268,14 @@ void AudioHandler::SetStreamParameters(StreamSetParamsCommand& cmd) {
     cmd.Reply(AudioStatus::VIRTIO_SND_S_BAD_MSG);
     return;
   }
-  stream_parameters_[cmd.stream_id()].bits_per_sample = bits_per_sample;
-  stream_parameters_[cmd.stream_id()].sample_rate = sample_rate;
-  stream_parameters_[cmd.stream_id()].channels = channels;
-  auto len10ms = (channels * (sample_rate / 100) * bits_per_sample) / 8;
-  stream_buffers_[cmd.stream_id()].Reset(len10ms);
+  {
+    std::lock_guard<std::mutex> lock(stream_descs_[cmd.stream_id()].mtx);
+    stream_descs_[cmd.stream_id()].bits_per_sample = bits_per_sample;
+    stream_descs_[cmd.stream_id()].sample_rate = sample_rate;
+    stream_descs_[cmd.stream_id()].channels = channels;
+    auto len10ms = (channels * (sample_rate / 100) * bits_per_sample) / 8;
+    stream_descs_[cmd.stream_id()].buffer.Reset(len10ms);
+  }
   cmd.Reply(AudioStatus::VIRTIO_SND_S_OK);
 }
 
@@ -286,7 +300,7 @@ void AudioHandler::StartStream(StreamControlCommand& cmd) {
     cmd.Reply(AudioStatus::VIRTIO_SND_S_BAD_MSG);
     return;
   }
-  stream_parameters_[cmd.stream_id()].active = true;
+  stream_descs_[cmd.stream_id()].active = true;
   cmd.Reply(AudioStatus::VIRTIO_SND_S_OK);
 }
 
@@ -295,57 +309,100 @@ void AudioHandler::StopStream(StreamControlCommand& cmd) {
     cmd.Reply(AudioStatus::VIRTIO_SND_S_BAD_MSG);
     return;
   }
-  stream_parameters_[cmd.stream_id()].active = false;
+  stream_descs_[cmd.stream_id()].active = false;
   cmd.Reply(AudioStatus::VIRTIO_SND_S_OK);
 }
 
-void AudioHandler::OnBuffer(TxBuffer buffer) {
+void AudioHandler::OnPlaybackBuffer(TxBuffer buffer) {
   auto stream_id = buffer.stream_id();
-  auto& stream_params = stream_parameters_[stream_id];
-  auto& holding_buffer = stream_buffers_[stream_id];
-  // Unknown, inactive or capture streams shouldn't send buffers
-  if (stream_id >= NUM_STREAMS || !stream_params.active ||
-      stream_params.capture) {
-    buffer.SendStatus(AudioStatus::VIRTIO_SND_S_BAD_MSG, 0, 0);
-    return;
-  }
-  // Webrtc will silently ignore any buffer with a length different than 10ms,
-  // so we must split any buffer bigger than that and temporarily store any
-  // remaining frames that are less than that size.
-  auto current_time = rtc::TimeMillis();
-  // The timestamp of the first 10ms chunk to be sent so that the last one will
-  // have the current time
-  auto base_time =
-      current_time - ((buffer.len() - 1) / holding_buffer.buffer.size()) * 10;
-  // number of frames in a 10 ms buffer
-  const int frames = stream_params.sample_rate / 100;
-  size_t pos = 0;
-  while (pos < buffer.len()) {
-    if (holding_buffer.empty() &&
-        buffer.len() - pos >= holding_buffer.buffer.size()) {
-      // Avoid the extra copy into holding buffer
-      // This casts away volatility of the pointer, necessary because the
-      // webrtc api doesn't expect volatile memory. This should be safe though
-      // because webrtc will use the contents of the buffer before returning and
-      // only then we release it.
-      auto audio_frame_buffer = std::make_shared<CvdAudioFrameBuffer>(
-          const_cast<const uint8_t*>(&buffer.get()[pos]),
-          stream_params.bits_per_sample, stream_params.sample_rate,
-          stream_params.channels, frames);
-      audio_sink_->OnFrame(audio_frame_buffer, base_time);
-      pos += holding_buffer.buffer.size();
-    } else {
-      pos += holding_buffer.Add(buffer.get() + pos, buffer.len() - pos);
-      if (holding_buffer.full()) {
-        auto buffer_ptr = const_cast<const uint8_t*>(holding_buffer.data());
-        auto audio_frame_buffer = std::make_shared<CvdAudioFrameBuffer>(
-            buffer_ptr, stream_params.bits_per_sample,
-            stream_params.sample_rate, stream_params.channels, frames);
-        audio_sink_->OnFrame(audio_frame_buffer, base_time);
-        holding_buffer.count = 0;
-      }
+  auto& stream_desc = stream_descs_[stream_id];
+  {
+    std::lock_guard<std::mutex> lock(stream_desc.mtx);
+    auto& holding_buffer = stream_descs_[stream_id].buffer;
+    // Invalid or capture streams shouldn't send tx buffers
+    if (stream_id >= NUM_STREAMS || stream_desc.capture) {
+      buffer.SendStatus(AudioStatus::VIRTIO_SND_S_BAD_MSG, 0, 0);
+      return;
     }
-    base_time += 10;
+    // A buffer may be received for an inactive stream if we were slow to
+    // process it and the other side stopped the stream. Quitely ignore it in
+    // that case
+    if (!stream_desc.active) {
+      buffer.SendStatus(AudioStatus::VIRTIO_SND_S_OK, 0, buffer.len());
+      return;
+    }
+    // Webrtc will silently ignore any buffer with a length different than 10ms,
+    // so we must split any buffer bigger than that and temporarily store any
+    // remaining frames that are less than that size.
+    auto current_time = rtc::TimeMillis();
+    // The timestamp of the first 10ms chunk to be sent so that the last one
+    // will have the current time
+    auto base_time =
+        current_time - ((buffer.len() - 1) / holding_buffer.buffer.size()) * 10;
+    // number of frames in a 10 ms buffer
+    const int frames = stream_desc.sample_rate / 100;
+    size_t pos = 0;
+    while (pos < buffer.len()) {
+      if (holding_buffer.empty() &&
+          buffer.len() - pos >= holding_buffer.buffer.size()) {
+        // Avoid the extra copy into holding buffer
+        // This casts away volatility of the pointer, necessary because the
+        // webrtc api doesn't expect volatile memory. This should be safe though
+        // because webrtc will use the contents of the buffer before returning
+        // and only then we release it.
+        auto audio_frame_buffer = std::make_shared<CvdAudioFrameBuffer>(
+            const_cast<const uint8_t*>(&buffer.get()[pos]),
+            stream_desc.bits_per_sample, stream_desc.sample_rate,
+            stream_desc.channels, frames);
+        audio_sink_->OnFrame(audio_frame_buffer, base_time);
+        pos += holding_buffer.buffer.size();
+      } else {
+        pos += holding_buffer.Add(buffer.get() + pos, buffer.len() - pos);
+        if (holding_buffer.full()) {
+          auto buffer_ptr = const_cast<const uint8_t*>(holding_buffer.data());
+          auto audio_frame_buffer = std::make_shared<CvdAudioFrameBuffer>(
+              buffer_ptr, stream_desc.bits_per_sample,
+              stream_desc.sample_rate, stream_desc.channels, frames);
+          audio_sink_->OnFrame(audio_frame_buffer, base_time);
+          holding_buffer.count = 0;
+        }
+      }
+      base_time += 10;
+    }
+  }
+  buffer.SendStatus(AudioStatus::VIRTIO_SND_S_OK, 0, buffer.len());
+}
+
+void AudioHandler::OnCaptureBuffer(RxBuffer buffer) {
+  auto stream_id = buffer.stream_id();
+  auto& stream_desc = stream_descs_[stream_id];
+  {
+    std::lock_guard<std::mutex> lock(stream_desc.mtx);
+    // Invalid or playback streams shouldn't send rx buffers
+    if (stream_id >= NUM_STREAMS || !stream_desc.capture) {
+      buffer.SendStatus(AudioStatus::VIRTIO_SND_S_BAD_MSG, 0, 0);
+      return;
+    }
+    // A buffer may be received for an inactive stream if we were slow to
+    // process it and the other side stopped the stream. Quitely ignore it in
+    // that case
+    if (!stream_desc.active) {
+      buffer.SendStatus(AudioStatus::VIRTIO_SND_S_OK, 0, buffer.len());
+      return;
+    }
+    auto bytes_per_sample = stream_desc.bits_per_sample / 8;
+    auto samples_per_channel =
+        buffer.len() / stream_desc.channels / bytes_per_sample;
+    bool muted = false;
+    auto res = audio_source_->GetMoreAudioData(
+        const_cast<uint8_t*>(buffer.get()), bytes_per_sample,
+        samples_per_channel, stream_desc.channels, stream_desc.sample_rate,
+        muted);
+    if (res < 0) {
+      // This is likely a recoverable error, log the error but don't let the VMM
+      // know about it so that it doesn't crash.
+      LOG(ERROR) << "Failed to receive audio data from client";
+    }
   }
   buffer.SendStatus(AudioStatus::VIRTIO_SND_S_OK, 0, buffer.len());
 }
