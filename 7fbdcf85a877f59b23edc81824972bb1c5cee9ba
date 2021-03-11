@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55dea6d8_3e49723f",
+        "filename": "host/frontend/webrtc/lib/streamer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-11T23:38:59Z",
+      "side": 1,
+      "message": "Eventually we probably want to use AddLogToStream as well to hook into the android logging system instead of just going to the console.\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/webrtc/rtc_base/logging.h;l\u003d471;drc\u003dmaster\n\nThen we can log higher verbosity messages from webrtc there as well.",
+      "range": {
+        "startLine": 155,
+        "startChar": 2,
+        "endLine": 155,
+        "endChar": 45
+      },
+      "revId": "7fbdcf85a877f59b23edc81824972bb1c5cee9ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
