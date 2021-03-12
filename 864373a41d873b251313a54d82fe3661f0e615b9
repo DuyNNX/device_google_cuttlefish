@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cac0677_8a8ca9a7",
+        "filename": "shared/sepolicy/system_ext/private/mediatranscoding.te",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-03-12T14:07:41Z",
+      "side": 1,
+      "message": "You can use `gpu_access(mediatranscoding)` to cover these which is defined in device/google/cuttlefish/shared/sepolicy/vendor/te_macros",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 57
+      },
+      "revId": "864373a41d873b251313a54d82fe3661f0e615b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
