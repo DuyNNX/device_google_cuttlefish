@@ -16,6 +16,24 @@
       "message": "We did patch extract-vmlinux with another LZ4 compression header, because upstream only supports the \"legacy\" LZ4 header but GKI uses the non-legacy one.\n\nHowever, I\u0027m not sure how it could be hit in practice as CF moved to using uncompressed kernels for ARM64, and on x86 I believe the legacy header format is still used.",
       "revId": "63b80935b0bc1ff0890c06ba77c5079ba2afcbc5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19cc24a0_da253636",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1067098
+      },
+      "writtenOn": "2021-03-12T19:05:43Z",
+      "side": 1,
+      "message": "Looks like the issue is that when launch_cvd runs extract-ikconfig it doesn\u0027t have /home/vsoc-01/bin in the $PATH and that\u0027s what contains lz4 (the machine doesn\u0027t  have lz4 otherwise). I guess that explains why DecompressKernel was adding the bin directory to $PATH. I\u0027ll do the same when I call extract-ikconfig.",
+      "parentUuid": "2fa6293a_003e4cd6",
+      "revId": "63b80935b0bc1ff0890c06ba77c5079ba2afcbc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
