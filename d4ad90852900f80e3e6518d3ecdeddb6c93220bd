@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79402c20_1d83ee78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-03-12T23:56:14Z",
+      "side": 1,
+      "message": "Thanks for doing this. The new version looks way better to me, and makes numerous cleanups. Cody to nit the changes and provide the final approval.",
+      "revId": "d4ad90852900f80e3e6518d3ecdeddb6c93220bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83ecc0e1_73d97deb",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-03-12T23:56:14Z",
+      "side": 1,
+      "message": "Should we add this bit in another change? The reason I ask, maybe we want to make it possible to disable mte, and although I guess this can be hard-coded here, we\u0027d want to add some kernel cmdline to disable the kernel mte support? (--no-mte or something?)",
+      "range": {
+        "startLine": 257,
+        "startChar": 46,
+        "endLine": 257,
+        "endChar": 52
+      },
+      "revId": "d4ad90852900f80e3e6518d3ecdeddb6c93220bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "542e02e6_c6966c5b",
+        "filename": "shared/config/init.vendor.rc",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-03-12T23:56:14Z",
+      "side": 1,
+      "message": "We don\u0027t need additional sepolicy for this?",
+      "range": {
+        "startLine": 12,
+        "startChar": 12,
+        "endLine": 12,
+        "endChar": 36
+      },
+      "revId": "d4ad90852900f80e3e6518d3ecdeddb6c93220bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
