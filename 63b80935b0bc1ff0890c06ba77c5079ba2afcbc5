@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fa6293a_003e4cd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-03-12T19:01:21Z",
+      "side": 1,
+      "message": "We did patch extract-vmlinux with another LZ4 compression header, because upstream only supports the \"legacy\" LZ4 header but GKI uses the non-legacy one.\n\nHowever, I\u0027m not sure how it could be hit in practice as CF moved to using uncompressed kernels for ARM64, and on x86 I believe the legacy header format is still used.",
+      "revId": "63b80935b0bc1ff0890c06ba77c5079ba2afcbc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
