@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a449c78e_46c16f74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-03-12T14:34:59Z",
+      "side": 1,
+      "message": "Rebased on aosp/1626722 and split off from aosp/1626722 to make any potential rollback easier.",
+      "revId": "330d22102177b2185ab880fc100ef8352cd9442d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
