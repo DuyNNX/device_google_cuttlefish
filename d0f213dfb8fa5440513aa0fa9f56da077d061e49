@@ -16,6 +16,24 @@
       "message": "I think there is a problem with the \"Don\u0027t separately decompress the kernel\" change. I get this message:\n\nextract-ikconfig: Cannot find kernel config.\n\nI can reproduce, but only if I launch the instance via acloud --local-instance, and only when the command is run as part of launch_cvd (if I run the command manually on the server, it works). Still debugging it but do you know if there\u0027s anything special about how we run these commands that might cause this?",
       "revId": "d0f213dfb8fa5440513aa0fa9f56da077d061e49",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ada240d9_6a805112",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-03-12T19:00:16Z",
+      "side": 1,
+      "message": "Re-ordered your stack so we can get the GPU fix in.",
+      "parentUuid": "895295b2_8c09faf5",
+      "revId": "d0f213dfb8fa5440513aa0fa9f56da077d061e49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
