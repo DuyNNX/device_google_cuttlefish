@@ -16,6 +16,24 @@
       "message": "We recently introduced android-info.txt for setting up the config type (phone, tv, auto). It\u0027s not directly usable for your use case right now, but I think we could add \"arch\u003d\u003csomething\u003e\" to it. It might be a bit simpler than the code you added to use the avb header?",
       "revId": "c3cbdc46a5199c575117ab3c9a83e3e89f5e81f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8b7cd22_02070683",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1067098
+      },
+      "writtenOn": "2021-03-12T06:07:32Z",
+      "side": 1,
+      "message": "That could be another option.\n\nIs that file required to be present? Should we add it to device/google/cuttlefish/required_images?",
+      "parentUuid": "880d1587_770bcdab",
+      "revId": "c3cbdc46a5199c575117ab3c9a83e3e89f5e81f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
