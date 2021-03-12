@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "880d1587_770bcdab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-03-12T06:01:40Z",
+      "side": 1,
+      "message": "We recently introduced android-info.txt for setting up the config type (phone, tv, auto). It\u0027s not directly usable for your use case right now, but I think we could add \"arch\u003d\u003csomething\u003e\" to it. It might be a bit simpler than the code you added to use the avb header?",
+      "revId": "c3cbdc46a5199c575117ab3c9a83e3e89f5e81f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
