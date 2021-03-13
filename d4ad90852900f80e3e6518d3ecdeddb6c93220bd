@@ -90,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f53296d_b104376e",
+        "filename": "common/libs/utils/environment.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1067098
+      },
+      "writtenOn": "2021-03-13T01:49:07Z",
+      "side": 1,
+      "message": "Unfortunately not, there\u0027s one remaining user in device/google/cuttlefish/host/commands/assemble_cvd/flags.cc (kSeccompDir initializer).",
+      "parentUuid": "c2973613_fee68823",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 27
+      },
+      "revId": "d4ad90852900f80e3e6518d3ecdeddb6c93220bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba3d3cef_0a4ff267",
         "filename": "host/commands/assemble_cvd/flags.cc",
         "patchSetId": 4
@@ -101,6 +125,30 @@
       "writtenOn": "2021-03-13T01:17:37Z",
       "side": 1,
       "message": "Is it possible to return this data out of ReadKernelConfig rather than passing it through static / file-scoped globals? This creates an implicit rather than explicit dependency that ReadKernelConfig is invoked before InitializeCuttlefishConfiguration.",
+      "range": {
+        "startLine": 300,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 28
+      },
+      "revId": "d4ad90852900f80e3e6518d3ecdeddb6c93220bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa425bdf_71a670f4",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1067098
+      },
+      "writtenOn": "2021-03-13T01:49:07Z",
+      "side": 1,
+      "message": "Maybe, but there are plenty of implicit dependencies on global state in this code anyway (via the flags variables) and I don\u0027t think these are materially different just because they aren\u0027t flags.",
+      "parentUuid": "ba3d3cef_0a4ff267",
       "range": {
         "startLine": 300,
         "startChar": 0,
@@ -195,6 +243,30 @@
       "writtenOn": "2021-03-13T01:17:37Z",
       "side": 1,
       "message": "Please make this a private instance variable.",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 19
+      },
+      "revId": "d4ad90852900f80e3e6518d3ecdeddb6c93220bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4d50e7e_355b7858",
+        "filename": "host/libs/vm_manager/vm_manager.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1067098
+      },
+      "writtenOn": "2021-03-13T01:49:07Z",
+      "side": 1,
+      "message": "Protected since the derived classes access it.",
+      "parentUuid": "3b2294ce_6c9a7cdc",
       "range": {
         "startLine": 53,
         "startChar": 2,
