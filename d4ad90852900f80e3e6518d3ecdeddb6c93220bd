@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "553ef362_4e4104b0",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1067098
+      },
+      "writtenOn": "2021-03-13T00:41:00Z",
+      "side": 1,
+      "message": "I was thinking that we should default to all available CPU features to be enabled when running on a non-native architecture. To me that seems like a more reasonable default than enabling an arbitrary set of features, since either a user cares whether a feature is enabled or not or they don\u0027t, and if they do care then they probably want it to be enabled. Normally you enable all features with `-cpu max`, but for some reason MTE is enabled separately.\n\nit seems like a good idea to allow emulating particular CPUs (e.g. current CPUs that don\u0027t support ARMv9 features), but that seems like a future enhancement.",
+      "parentUuid": "83ecc0e1_73d97deb",
+      "range": {
+        "startLine": 257,
+        "startChar": 46,
+        "endLine": 257,
+        "endChar": 52
+      },
+      "revId": "d4ad90852900f80e3e6518d3ecdeddb6c93220bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "542e02e6_c6966c5b",
         "filename": "shared/config/init.vendor.rc",
         "patchSetId": 4
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-12T23:56:14Z",
       "side": 1,
       "message": "We don\u0027t need additional sepolicy for this?",
+      "range": {
+        "startLine": 12,
+        "startChar": 12,
+        "endLine": 12,
+        "endChar": 36
+      },
+      "revId": "d4ad90852900f80e3e6518d3ecdeddb6c93220bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f97e856_6f0a58dd",
+        "filename": "shared/config/init.vendor.rc",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1067098
+      },
+      "writtenOn": "2021-03-13T00:41:00Z",
+      "side": 1,
+      "message": "Apparently not.",
+      "parentUuid": "542e02e6_c6966c5b",
       "range": {
         "startLine": 12,
         "startChar": 12,
