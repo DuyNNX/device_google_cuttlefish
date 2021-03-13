@@ -20,6 +20,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a4d79439_12367d6a",
+        "filename": "common/libs/fs/shared_fd.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-13T01:17:37Z",
+      "side": 1,
+      "message": "nit: const std::string\u0026",
+      "range": {
+        "startLine": 322,
+        "startChar": 27,
+        "endLine": 322,
+        "endChar": 39
+      },
+      "revId": "d4ad90852900f80e3e6518d3ecdeddb6c93220bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2973613_fee68823",
+        "filename": "common/libs/utils/environment.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-13T01:17:37Z",
+      "side": 1,
+      "message": "Can this be a static / file-scoped function now?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 27
+      },
+      "revId": "d4ad90852900f80e3e6518d3ecdeddb6c93220bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba3d3cef_0a4ff267",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-13T01:17:37Z",
+      "side": 1,
+      "message": "Is it possible to return this data out of ReadKernelConfig rather than passing it through static / file-scoped globals? This creates an implicit rather than explicit dependency that ReadKernelConfig is invoked before InitializeCuttlefishConfiguration.",
+      "range": {
+        "startLine": 300,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 28
+      },
+      "revId": "d4ad90852900f80e3e6518d3ecdeddb6c93220bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83ecc0e1_73d97deb",
         "filename": "host/libs/vm_manager/qemu_manager.cpp",
         "patchSetId": 4
@@ -60,6 +129,29 @@
         "startChar": 46,
         "endLine": 257,
         "endChar": 52
+      },
+      "revId": "d4ad90852900f80e3e6518d3ecdeddb6c93220bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b2294ce_6c9a7cdc",
+        "filename": "host/libs/vm_manager/vm_manager.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-13T01:17:37Z",
+      "side": 1,
+      "message": "Please make this a private instance variable.",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 19
       },
       "revId": "d4ad90852900f80e3e6518d3ecdeddb6c93220bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
