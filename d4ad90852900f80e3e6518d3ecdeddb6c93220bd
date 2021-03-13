@@ -158,6 +158,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94792bd8_8648ca8f",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-03-13T01:29:07Z",
+      "side": 1,
+      "message": "Sounds good. I would like to add an \"accel\u003dkvm\" path for QEMU when running on an ARM64 host, since we have ARM64 host binary support in the build system now, there\u0027s no reason it couldn\u0027t work. When that happens, I guess the \"mte\u003doff\" thing will happen implicitly.",
+      "parentUuid": "553ef362_4e4104b0",
+      "range": {
+        "startLine": 257,
+        "startChar": 46,
+        "endLine": 257,
+        "endChar": 52
+      },
+      "revId": "d4ad90852900f80e3e6518d3ecdeddb6c93220bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b2294ce_6c9a7cdc",
