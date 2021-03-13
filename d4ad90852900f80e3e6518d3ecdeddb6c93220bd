@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "300c1c6b_6c9b99f0",
+        "filename": "common/libs/fs/shared_fd.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-13T01:26:45Z",
+      "side": 1,
+      "message": "Sorry, disregard this. Forgot that mkstemp modifies its argument.",
+      "parentUuid": "a4d79439_12367d6a",
+      "range": {
+        "startLine": 322,
+        "startChar": 27,
+        "endLine": 322,
+        "endChar": 39
+      },
+      "revId": "d4ad90852900f80e3e6518d3ecdeddb6c93220bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2973613_fee68823",
