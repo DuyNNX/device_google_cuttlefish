@@ -1,6 +1,7 @@
 #include "host/commands/assemble_cvd/flags.h"
 
 #include <android-base/logging.h>
+#include <android-base/parseint.h>
 #include <android-base/strings.h>
 #include <gflags/gflags.h>
 #include <json/json.h>
@@ -16,6 +17,7 @@
 #include <regex>
 #include <set>
 #include <sstream>
+#include <unordered_map>
 
 #include "common/libs/utils/environment.h"
 #include "common/libs/utils/files.h"
@@ -53,6 +55,16 @@ DEFINE_int32(gdb_port, 0,
              "Port number to spawn kernel gdb on e.g. -gdb_port=1234. The"
              "kernel must have been built with CONFIG_RANDOMIZE_BASE "
              "disabled.");
+
+constexpr const char kDisplayHelp[] =
+    "Comma separated key-value pairs of display properties. Example usage: "
+    "--display0=width=1280,height=720 "
+    "--display1=width=1440,height=900 ";
+
+DEFINE_string(display0, "", kDisplayHelp);
+DEFINE_string(display1, "", kDisplayHelp);
+DEFINE_string(display2, "", kDisplayHelp);
+DEFINE_string(display3, "", kDisplayHelp);
 
 DEFINE_int32(x_res, 0, "Width of the screen in pixels");
 DEFINE_int32(y_res, 0, "Height of the screen in pixels");
@@ -337,6 +349,44 @@ std::string StrForInstance(const std::string& prefix, int num) {
   return stream.str();
 }
 
+void ParseDisplayConfig(
+    const std::string& flag,
+    std::vector<cuttlefish::CuttlefishConfig::DisplayConfig>* configs) {
+  if (flag.empty()) {
+    return;
+  }
+
+  std::unordered_map<std::string, std::string> props;
+
+  const std::vector<std::string> pairs = android::base::Split(flag, ",");
+  for (const std::string& pair : pairs) {
+    const std::vector<std::string> keyvalue = android::base::Split(pair, "=");
+    CHECK_EQ(2, keyvalue.size()) << "Invalid display: " << flag;
+
+    const std::string& prop_key = keyvalue[0];
+    const std::string& prop_val = keyvalue[1];
+    props[prop_key] = prop_val;
+  }
+
+  CHECK(props.find("width") != props.end())
+      << "Display configuration missing 'width' in " << flag;
+  CHECK(props.find("height") != props.end())
+      << "Display configuration missing 'height' in " << flag;
+
+  int display_width;
+  CHECK(android::base::ParseInt(props["width"], &display_width))
+      << "Display configuration invalid 'width' in " << flag;
+
+  int display_height;
+  CHECK(android::base::ParseInt(props["height"], &display_height))
+      << "Display configuration invalid 'height' in " << flag;
+
+  configs->push_back({
+      .width = display_width,
+      .height = display_height,
+  });
+}
+
 #ifdef __ANDROID__
 void ReadKernelConfig(KernelConfig* kernel_config) {
   // QEMU isn't on Android, so always follow host arch
@@ -469,10 +519,20 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
 
   tmp_config_obj.set_setupwizard_mode(FLAGS_setupwizard_mode);
 
-  std::vector<cuttlefish::CuttlefishConfig::DisplayConfig> display_configs = {{
-    .width = FLAGS_x_res,
-    .height = FLAGS_y_res,
-  }};
+  std::vector<cuttlefish::CuttlefishConfig::DisplayConfig> display_configs;
+
+  if (FLAGS_x_res > 0 && FLAGS_y_res > 0) {
+    display_configs.push_back({
+        .width = FLAGS_x_res,
+        .height = FLAGS_y_res,
+    });
+  }
+
+  ParseDisplayConfig(FLAGS_display0, &display_configs);
+  ParseDisplayConfig(FLAGS_display1, &display_configs);
+  ParseDisplayConfig(FLAGS_display2, &display_configs);
+  ParseDisplayConfig(FLAGS_display3, &display_configs);
+
   tmp_config_obj.set_display_configs(display_configs);
   tmp_config_obj.set_dpi(FLAGS_dpi);
   tmp_config_obj.set_refresh_rate_hz(FLAGS_refresh_rate_hz);
