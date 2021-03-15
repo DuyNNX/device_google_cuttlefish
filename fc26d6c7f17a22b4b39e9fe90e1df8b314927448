@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80eb1419_71788c26",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 751,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-03-15T15:24:50Z",
+      "side": 1,
+      "message": "Should this kind of validation in InitializeCuttlefishConfiguration() in device/google/cuttlefish/host/commands/assemble_cvd/flags.cc ? It seems like we have been keeping the config class as just a simple key-value passing object and putting config validation inside of assemble_cvd. WDYT?",
+      "range": {
+        "startLine": 751,
+        "startChar": 47,
+        "endLine": 751,
+        "endChar": 66
+      },
+      "revId": "fc26d6c7f17a22b4b39e9fe90e1df8b314927448",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
