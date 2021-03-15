@@ -747,7 +747,8 @@ void CuttlefishConfig::set_enable_audio(bool enable) {
   (*dictionary_)[kEnableAudio] = enable;
 }
 bool CuttlefishConfig::enable_audio() const {
-  return (*dictionary_)[kEnableAudio].asBool();
+  // Audio is only available for webrtc
+  return (*dictionary_)[kEnableAudio].asBool() && enable_webrtc();
 }
 
 void CuttlefishConfig::set_protected_vm(bool protected_vm) {
