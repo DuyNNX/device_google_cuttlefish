@@ -143,7 +143,6 @@ const CuttlefishConfig* InitFilesystemAndCreateConfig(
       preserving.insert("composite_gpt_footer.img");
       preserving.insert("composite.img");
       preserving.insert("sdcard.img");
-      preserving.insert("uboot_env.img");
       preserving.insert("boot_repacked.img");
       preserving.insert("vendor_boot_repacked.img");
       preserving.insert("access-kregistry");
@@ -153,6 +152,8 @@ const CuttlefishConfig* InitFilesystemAndCreateConfig(
       preserving.insert("modem_nvram.json");
       preserving.insert("disk_config.txt");
       preserving.insert("recording");
+      preserving.insert("persistent_composite.img");
+      preserving.insert("uboot_env.img");
       preserving.insert("factory_reset_protected.img");
       std::stringstream ss;
       for (int i = 0; i < FLAGS_modem_simulator_count; i++) {

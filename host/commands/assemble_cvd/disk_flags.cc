@@ -121,14 +121,6 @@ bool ResolveInstanceFiles() {
 std::vector<ImagePartition> composite_disk_config(
     const CuttlefishConfig::InstanceSpecific& instance) {
   std::vector<ImagePartition> partitions;
-
-  // Note that if the positions of env or misc change, the environment for
-  // u-boot must be updated as well (see boot_config.cc and
-  // configs/cf-x86_defconfig in external/u-boot).
-  partitions.push_back(ImagePartition {
-    .label = "uboot_env",
-    .image_file_path = instance.uboot_env_image_path(),
-  });
   partitions.push_back(ImagePartition {
     .label = "misc",
     .image_file_path = FLAGS_misc_image,
@@ -200,10 +192,32 @@ std::vector<ImagePartition> composite_disk_config(
   return partitions;
 }
 
+std::vector<ImagePartition> persistent_composite_disk_config(
+    const CuttlefishConfig::InstanceSpecific& instance) {
+  std::vector<ImagePartition> partitions;
+
+  // Note that if the position of uboot_env changes, the environment for
+  // u-boot must be updated as well (see boot_config.cc and
+  // cuttlefish.fragment in external/u-boot).
+  partitions.push_back(ImagePartition{
+      .label = "uboot_env",
+      .image_file_path = instance.uboot_env_image_path(),
+  });
+  partitions.push_back(ImagePartition{
+      .label = "frp",
+      .image_file_path = instance.factory_reset_protected_path(),
+  });
+  return partitions;
+}
+
 static std::chrono::system_clock::time_point LastUpdatedInputDisk(
     const std::vector<ImagePartition>& partitions) {
   std::chrono::system_clock::time_point ret;
   for (auto& partition : partitions) {
+    if (partition.label == "frp") {
+      continue;
+    }
+
     auto partition_mod_time = FileModificationTime(partition.image_file_path);
     if (partition_mod_time > ret) {
       ret = partition_mod_time;
@@ -215,10 +229,6 @@ static std::chrono::system_clock::time_point LastUpdatedInputDisk(
 bool ShouldCreateAllCompositeDisks(const CuttlefishConfig& config) {
   std::chrono::system_clock::time_point youngest_disk_img;
   for (auto& partition : composite_disk_config(config.ForDefaultInstance())) {
-    if (partition.label == "uboot_env") {
-      continue;
-    }
-
     auto partition_mod_time = FileModificationTime(partition.image_file_path);
     if (partition_mod_time > youngest_disk_img) {
       youngest_disk_img = partition_mod_time;
@@ -330,6 +340,30 @@ bool CreateCompositeDisk(const CuttlefishConfig& config,
     // aggregator doesn't maintain any sparse attributes.
     AggregateImage(composite_disk_config(instance),
                    instance.composite_disk_path());
+  }
+  return true;
+}
+
+bool CreatePersistentCompositeDisk(
+    const CuttlefishConfig& config,
+    const CuttlefishConfig::InstanceSpecific& instance) {
+  if (!SharedFD::Open(instance.persistent_composite_disk_path().c_str(),
+                      O_WRONLY | O_CREAT, 0644)
+           ->IsOpen()) {
+    LOG(ERROR) << "Could not ensure "
+               << instance.persistent_composite_disk_path() << " exists";
+    return false;
+  }
+  if (config.vm_manager() == CrosvmManager::name()) {
+    std::string header_path =
+        instance.PerInstancePath("persistent_composite_gpt_header.img");
+    std::string footer_path =
+        instance.PerInstancePath("persistent_composite_gpt_footer.img");
+    CreateCompositeDisk(persistent_composite_disk_config(instance), header_path,
+                        footer_path, instance.persistent_composite_disk_path());
+  } else {
+    AggregateImage(persistent_composite_disk_config(instance),
+                   instance.persistent_composite_disk_path());
   }
   return true;
 }
@@ -455,13 +489,6 @@ void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
   if (!FLAGS_protected_vm) {
     RepackAllBootImages(fetcher_config, config);
 
-    // TODO(b/181812679) remove this block when we no longer need to create the
-    // env partition.
-    for (auto instance : config->Instances()) {
-      CHECK(InitBootloaderEnvPartition(*config, instance))
-          << "Failed to create bootloader environment partition";
-    }
-
     for (const auto& instance : config->Instances()) {
       if (!FileExists(instance.access_kregistry_path())) {
         CreateBlankImage(instance.access_kregistry_path(), 2 /* mb */, "none");
@@ -476,9 +503,23 @@ void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
                          FLAGS_blank_sdcard_image_mb, "sdcard");
       }
 
+      CHECK(InitBootloaderEnvPartition(*config, instance))
+          << "Failed to create bootloader environment partition";
+
       const auto frp = instance.factory_reset_protected_path();
       if (!FileExists(frp)) {
         CreateBlankImage(frp, 1 /* mb */, "none");
+      }
+
+      bool compositeMatchesDiskConfig = DoesCompositeMatchCurrentDiskConfig(
+          instance.PerInstancePath("persistent_composite_disk_config.txt"),
+          persistent_composite_disk_config(instance));
+      bool oldCompositeDisk =
+          ShouldCreateCompositeDisk(instance.persistent_composite_disk_path(),
+                                    persistent_composite_disk_config(instance));
+      if (!compositeMatchesDiskConfig || oldCompositeDisk) {
+        CHECK(CreatePersistentCompositeDisk(*config, instance))
+            << "Failed to create persistent composite disk";
       }
     }
   }

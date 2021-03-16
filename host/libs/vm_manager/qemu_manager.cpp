@@ -25,7 +25,6 @@
 #include <unistd.h>
 
 #include <cstdlib>
-#include <iomanip>
 #include <sstream>
 #include <string>
 #include <thread>
@@ -122,10 +121,7 @@ std::vector<std::string> QemuManager::ConfigureGpuMode(
 
 std::vector<std::string> QemuManager::ConfigureBootDevices(int num_disks) {
   // QEMU has additional PCI devices for an ISA bridge and PIIX4
-  std::stringstream stream;
-  stream << std::setfill('0') << std::setw(2) << std::hex
-         << 2 + VmManager::kDefaultNumHvcs + VmManager::kMaxDisks - num_disks;
-  return {"androidboot.boot_devices=pci0000:00/0000:00:" + stream.str() + ".0"};
+  return VmManager::ConfigureBootDevices("pci0000:00/0000:00:", 2, num_disks);
 }
 
 std::vector<Command> QemuManager::StartCommands(
