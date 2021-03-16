@@ -118,7 +118,7 @@ bool ResolveInstanceFiles() {
   return true;
 }
 
-std::vector<ImagePartition> disk_config(
+std::vector<ImagePartition> composite_disk_config(
     const CuttlefishConfig::InstanceSpecific& instance) {
   std::vector<ImagePartition> partitions;
 
@@ -201,9 +201,9 @@ std::vector<ImagePartition> disk_config(
 }
 
 static std::chrono::system_clock::time_point LastUpdatedInputDisk(
-    const CuttlefishConfig::InstanceSpecific& instance) {
+    const std::vector<ImagePartition>& partitions) {
   std::chrono::system_clock::time_point ret;
-  for (auto& partition : disk_config(instance)) {
+  for (auto& partition : partitions) {
     auto partition_mod_time = FileModificationTime(partition.image_file_path);
     if (partition_mod_time > ret) {
       ret = partition_mod_time;
@@ -214,7 +214,7 @@ static std::chrono::system_clock::time_point LastUpdatedInputDisk(
 
 bool ShouldCreateAllCompositeDisks(const CuttlefishConfig& config) {
   std::chrono::system_clock::time_point youngest_disk_img;
-  for (auto& partition : disk_config(config.ForDefaultInstance())) {
+  for (auto& partition : composite_disk_config(config.ForDefaultInstance())) {
     if (partition.label == "uboot_env") {
       continue;
     }
@@ -240,11 +240,11 @@ bool ShouldCreateAllCompositeDisks(const CuttlefishConfig& config) {
 }
 
 bool DoesCompositeMatchCurrentDiskConfig(
-    const CuttlefishConfig::InstanceSpecific& instance) {
-  std::string prior_disk_config_path = instance.PerInstancePath("disk_config.txt");
-  std::string current_disk_config_path = instance.PerInstancePath("disk_config.txt.tmp");
+    const std::string& prior_disk_config_path,
+    const std::vector<ImagePartition>& partitions) {
+  std::string current_disk_config_path = prior_disk_config_path + ".tmp";
   std::ostringstream disk_conf;
-  for (auto& partition : disk_config(instance)) {
+  for (auto& partition : partitions) {
     disk_conf << partition.image_file_path << "\n";
   }
 
@@ -269,13 +269,14 @@ bool DoesCompositeMatchCurrentDiskConfig(
   }
 }
 
-bool ShouldCreateCompositeDisk(const CuttlefishConfig::InstanceSpecific& instance) {
-  if (!FileExists(instance.composite_disk_path())) {
+bool ShouldCreateCompositeDisk(const std::string& composite_disk_path,
+                               const std::vector<ImagePartition>& partitions) {
+  if (!FileExists(composite_disk_path)) {
     return true;
   }
 
-  auto composite_age = FileModificationTime(instance.composite_disk_path());
-  return composite_age < LastUpdatedInputDisk(instance);
+  auto composite_age = FileModificationTime(composite_disk_path);
+  return composite_age < LastUpdatedInputDisk(partitions);
 }
 
 static uint64_t AvailableSpaceAtPath(const std::string& path) {
@@ -318,14 +319,17 @@ bool CreateCompositeDisk(const CuttlefishConfig& config,
       LOG(DEBUG) << "Disk size of \"" << FLAGS_data_image << "\": "
                  << existing_sizes.disk_size;
     }
-    std::string header_path = instance.PerInstancePath("gpt_header.img");
-    std::string footer_path = instance.PerInstancePath("gpt_footer.img");
-    CreateCompositeDisk(disk_config(instance), header_path, footer_path,
-                        instance.composite_disk_path());
+    std::string header_path =
+        instance.PerInstancePath("composite_gpt_header.img");
+    std::string footer_path =
+        instance.PerInstancePath("composite_gpt_footer.img");
+    CreateCompositeDisk(composite_disk_config(instance), header_path,
+                        footer_path, instance.composite_disk_path());
   } else {
     // If this doesn't fit into the disk, it will fail while aggregating. The
     // aggregator doesn't maintain any sparse attributes.
-    AggregateImage(disk_config(instance), instance.composite_disk_path());
+    AggregateImage(composite_disk_config(instance),
+                   instance.composite_disk_path());
   }
   return true;
 }
@@ -506,8 +510,11 @@ void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
   bool newDataImage = dataImageResult == DataImageResult::FileUpdated;
 
   for (auto instance : config->Instances()) {
-    bool compositeMatchesDiskConfig = DoesCompositeMatchCurrentDiskConfig(instance);
-    bool oldCompositeDisk = ShouldCreateCompositeDisk(instance);
+    bool compositeMatchesDiskConfig = DoesCompositeMatchCurrentDiskConfig(
+        instance.PerInstancePath("composite_disk_config.txt"),
+        composite_disk_config(instance));
+    bool oldCompositeDisk = ShouldCreateCompositeDisk(
+        instance.composite_disk_path(), composite_disk_config(instance));
     if (!compositeMatchesDiskConfig || oldCompositeDisk || !FLAGS_resume || newDataImage) {
       if (FLAGS_resume) {
         LOG(INFO) << "Requested to continue an existing session, (the default) "
