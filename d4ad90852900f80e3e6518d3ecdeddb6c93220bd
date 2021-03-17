@@ -112,6 +112,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd93a152_794dd791",
+        "filename": "common/libs/utils/environment.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-17T07:57:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2f53296d_b104376e",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 27
+      },
+      "revId": "d4ad90852900f80e3e6518d3ecdeddb6c93220bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba3d3cef_0a4ff267",
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "Maybe, but there are plenty of implicit dependencies on global state in this code anyway (via the flags variables) and I don\u0027t think these are materially different just because they aren\u0027t flags.",
       "parentUuid": "ba3d3cef_0a4ff267",
+      "range": {
+        "startLine": 300,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 28
+      },
+      "revId": "d4ad90852900f80e3e6518d3ecdeddb6c93220bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65bf1907_1152f23c",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-17T07:57:13Z",
+      "side": 1,
+      "message": "Thanks for the feedback! We have a design proposal targeted at addressing some of the existing problems with global state and logic being concentrated in one place at go/cuttlefish-feature-hierarchy. Any comments there are appreciated.\n\nIn this particular case, I don\u0027t agree that changing the defaults of user-facing config flags is the same as creating new global state.",
+      "parentUuid": "aa425bdf_71a670f4",
       "range": {
         "startLine": 300,
         "startChar": 0,
@@ -267,6 +315,30 @@
       "side": 1,
       "message": "Protected since the derived classes access it.",
       "parentUuid": "3b2294ce_6c9a7cdc",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 19
+      },
+      "revId": "d4ad90852900f80e3e6518d3ecdeddb6c93220bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53760c65_90d81b2c",
+        "filename": "host/libs/vm_manager/vm_manager.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-17T07:57:13Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "d4d50e7e_355b7858",
       "range": {
         "startLine": 53,
         "startChar": 2,
