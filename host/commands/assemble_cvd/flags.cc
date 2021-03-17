@@ -288,7 +288,7 @@ DEFINE_bool(use_sdcard, true, "Create blank SD-Card image and expose to guest");
 
 DEFINE_bool(protected_vm, false, "Boot in Protected VM mode");
 
-DEFINE_bool(enable_audio, cuttlefish::HostArch() != cuttlefish::Arch::Arm64,
+DEFINE_bool(enable_audio, cuttlefish::HostArchStr() != cuttlefish::Arch::Arm64,
             "Whether to play or capture audio");
 
 DECLARE_string(assembly_dir);
@@ -745,9 +745,12 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   tmp_config_obj.set_enable_sandbox(FLAGS_enable_sandbox);
 
   // Audio is not available for VNC server
-  SetCommandLineOptionWithMode("enable_audio",
-                               FLAGS_start_vnc_server ? "false" : "true",
-                               SET_FLAGS_DEFAULT);
+  SetCommandLineOptionWithMode(
+      "enable_audio",
+      (FLAGS_start_vnc_server || (cuttlefish::HostArchStr() == "aarch64"))
+          ? "false"
+          : "true",
+      SET_FLAGS_DEFAULT);
   tmp_config_obj.set_enable_audio(FLAGS_enable_audio);
 
   return tmp_config_obj;
