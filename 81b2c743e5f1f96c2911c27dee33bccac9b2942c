@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa223eaf_26b14372",
+        "filename": "host/libs/vm_manager/vm_manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-17T22:35:48Z",
+      "side": 1,
+      "message": "This is somewhat ambiguous as \"composite disk\" is also the name of the crosvm feature to combine multiple host files together into one disk.",
+      "range": {
+        "startLine": 54,
+        "startChar": 32,
+        "endLine": 54,
+        "endChar": 46
+      },
+      "revId": "81b2c743e5f1f96c2911c27dee33bccac9b2942c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83043695_612e89ae",
+        "filename": "host/libs/vm_manager/vm_manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-17T22:35:48Z",
+      "side": 1,
+      "message": "Can this be a standalone method rather than a VmManager protected method? It doesn\u0027t use any state or special access to code in VmManager.",
+      "range": {
+        "startLine": 71,
+        "startChar": 1,
+        "endLine": 73,
+        "endChar": 79
+      },
+      "revId": "81b2c743e5f1f96c2911c27dee33bccac9b2942c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
