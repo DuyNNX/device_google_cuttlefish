@@ -340,10 +340,6 @@ static bool IsBootconfigSupported(const std::string& tmp_dir) {
   Command ikconfig_cmd(HostBinaryPath("extract-ikconfig"));
   ikconfig_cmd.AddParameter(kernel_image_path);
 
-  std::string current_path = StringFromEnv("PATH", "");
-  std::string bin_folder = DefaultHostArtifactsPath("bin");
-  ikconfig_cmd.SetEnvironment({"PATH=" + current_path + ":" + bin_folder});
-
   auto ikconfig_fd = SharedFD::Creat(ikconfig_path, 0666);
   CHECK(ikconfig_fd->IsOpen())
       << "Unable to create ikconfig file: " << ikconfig_fd->StrError();
