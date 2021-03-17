@@ -16,7 +16,10 @@
 
 #include "host/libs/graphics_detector/graphics_detector.h"
 
+#include <algorithm>
+#include <cctype>
 #include <sstream>
+#include <string>
 #include <vector>
 
 #include <EGL/egl.h>
@@ -37,6 +40,38 @@ constexpr const char kGles2Lib[] = "libGLESv2.so.2";
 constexpr const char kVulkanLib[] = "libvulkan.so.1";
 
 constexpr const char kSurfacelessContextExt[] = "EGL_KHR_surfaceless_context";
+
+std::string ToLower(const std::string& v) {
+  std::string result = v;
+  std::transform(result.begin(), result.end(), result.begin(),
+                 [](unsigned char c) { return std::tolower(c); });
+  return result;
+}
+
+bool IsDiscreteGpu(const VkPhysicalDeviceProperties& device_properties) {
+  LOG(VERBOSE) << "Checking physical device properties for: "
+               << device_properties.deviceName;
+
+  if (device_properties.deviceType != VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU) {
+    LOG(VERBOSE) << "Not discrete.";
+    return false;
+  }
+  LOG(VERBOSE) << "Discrete.";
+
+  static const auto* kDisallowedGpuPatterns = new std::vector<std::string>{
+      "lavapipe",
+      "llvmpipe",
+  };
+
+  const std::string device = ToLower(device_properties.deviceName);
+  for (const std::string& disallowed : *kDisallowedGpuPatterns) {
+    if (device.find(disallowed) != std::string::npos) {
+      return false;
+    }
+  }
+
+  return true;
+}
 
 class Closer {
 public:
@@ -420,6 +455,7 @@ void PopulateVulkanAvailability(GraphicsAvailability* availability) {
     }
     return;
   }
+  LOG(VERBOSE) << "Created Vulkan instance.";
 
   PFN_vkDestroyInstance vkDestroyInstance =
     reinterpret_cast<PFN_vkDestroyInstance>(
@@ -519,7 +555,7 @@ void PopulateVulkanAvailability(GraphicsAvailability* availability) {
     std::string device_extensions_string =
       android::base::Join(device_extensions_strings, ' ');
 
-    if (device_properties.deviceType == VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU) {
+    if (IsDiscreteGpu(device_properties)) {
       availability->has_discrete_gpu = true;
       availability->discrete_gpu_device_name = device_properties.deviceName;
       availability->discrete_gpu_device_extensions = device_extensions_string;
