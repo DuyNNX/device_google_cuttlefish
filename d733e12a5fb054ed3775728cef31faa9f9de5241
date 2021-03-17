@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1381e2a1_e14a56a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1067098
+      },
+      "writtenOn": "2021-03-17T23:28:36Z",
+      "side": 1,
+      "message": "I think this will break x86 because lz4 lives in /home/vsoc-01/bin on remote x86 machines and not on the $PATH. See https://android-review.googlesource.com/c/device/google/cuttlefish/+/1633010/3#message-c4bd6a34e5624f67fd5b3d12a882012fee67007f",
+      "revId": "d733e12a5fb054ed3775728cef31faa9f9de5241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
