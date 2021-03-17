@@ -59,7 +59,7 @@ class VmManager {
 
   virtual bool IsSupported() = 0;
   virtual std::vector<std::string> ConfigureGpuMode(const std::string&) = 0;
-  virtual std::vector<std::string> ConfigureBootDevices(int num_disks) = 0;
+  virtual std::string ConfigureBootDevices(int num_disks) = 0;
 
   // Starts the VMM. It will usually build a command and pass it to the
   // command_starter function, although it may start more than one. The
@@ -69,8 +69,8 @@ class VmManager {
       const CuttlefishConfig& config) = 0;
 
  protected:
-  std::vector<std::string> ConfigureBootDevices(const std::string& pci_path,
-                                                int pci_offset, int num_disks);
+  std::string ConfigureBootDevices(const std::string& pci_path, int pci_offset,
+                                   int num_disks);
 };
 
 std::unique_ptr<VmManager> GetVmManager(const std::string&);
