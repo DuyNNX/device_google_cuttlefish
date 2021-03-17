@@ -38,6 +38,39 @@ constexpr const char kVulkanLib[] = "libvulkan.so.1";
 
 constexpr const char kSurfacelessContextExt[] = "EGL_KHR_surfaceless_context";
 
+std::string ToLower(const std::string& v) {
+  std::string result = v;
+  std::transform(result.begin(), result.end(), result.begin(),
+                 [](unsigned char c) { return std::tolower(c); });
+  return result;
+}
+
+bool IsDiscreteGpu(const VkPhysicalDeviceProperties& device_properties) {
+  LOG(INFO) << "Checking physical device properties for: "
+            << device_properties.deviceName;
+
+  if (device_properties.deviceType != VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU) {
+    LOG(INFO) << "Not discrete.";
+    return false;
+  }
+  LOG(INFO) << "Discrete.";
+
+  static const auto* kDisallowedGpuPatterns = new std::vector<std::string>{
+      "lavapipe",
+      "llvmpipe",
+  };
+
+  const std::string device = ToLower(device_properties.deviceName);
+  for (const std::string& disallowed : *kDisallowedGpuPatterns) {
+    if (device.find(disallowed) != std::string::npos) {
+      LOG(INFO) << "Disallowed discrete.";
+      return false;
+    }
+  }
+
+  return true;
+}
+
 class Closer {
 public:
   Closer(std::function<void()> on_close) : on_close_(on_close) {}
@@ -57,50 +90,50 @@ using ManagedLibrary = std::unique_ptr<void, LibraryCloser>;
 void PopulateGlAvailability(GraphicsAvailability* availability) {
   ManagedLibrary gl_lib(dlopen(kGlLib, RTLD_NOW | RTLD_LOCAL));
   if (!gl_lib) {
-    LOG(VERBOSE) << "Failed to dlopen " << kGlLib << ".";
+    LOG(INFO) << "Failed to dlopen " << kGlLib << ".";
     return;
   }
-  LOG(VERBOSE) << "Loaded " << kGlLib << ".";
+  LOG(INFO) << "Loaded " << kGlLib << ".";
   availability->has_gl = true;
 }
 
 void PopulateGles1Availability(GraphicsAvailability* availability) {
   ManagedLibrary gles1_lib(dlopen(kGles1Lib, RTLD_NOW | RTLD_LOCAL));
   if (!gles1_lib) {
-    LOG(VERBOSE) << "Failed to dlopen " << kGles1Lib << ".";
+    LOG(INFO) << "Failed to dlopen " << kGles1Lib << ".";
     return;
   }
-  LOG(VERBOSE) << "Loaded " << kGles1Lib << ".";
+  LOG(INFO) << "Loaded " << kGles1Lib << ".";
   availability->has_gles1 = true;
 }
 
 void PopulateGles2Availability(GraphicsAvailability* availability) {
   ManagedLibrary gles2_lib(dlopen(kGles2Lib, RTLD_NOW | RTLD_LOCAL));
   if (!gles2_lib) {
-    LOG(VERBOSE) << "Failed to dlopen " << kGles2Lib << ".";
+    LOG(INFO) << "Failed to dlopen " << kGles2Lib << ".";
     return;
   }
-  LOG(VERBOSE) << "Loaded " << kGles2Lib << ".";
+  LOG(INFO) << "Loaded " << kGles2Lib << ".";
   availability->has_gles2 = true;
 }
 
 void PopulateEglAvailability(GraphicsAvailability* availability) {
   ManagedLibrary egllib(dlopen(kEglLib, RTLD_NOW | RTLD_LOCAL));
   if (!egllib) {
-    LOG(VERBOSE) << "Failed to dlopen " << kEglLib << ".";
+    LOG(INFO) << "Failed to dlopen " << kEglLib << ".";
     return;
   }
-  LOG(VERBOSE) << "Loaded " << kEglLib << ".";
+  LOG(INFO) << "Loaded " << kEglLib << ".";
   availability->has_egl = true;
 
   PFNEGLGETPROCADDRESSPROC eglGetProcAddress =
       reinterpret_cast<PFNEGLGETPROCADDRESSPROC>(
           dlsym(egllib.get(), "eglGetProcAddress"));
   if (eglGetProcAddress == nullptr) {
-    LOG(VERBOSE) << "Failed to find function eglGetProcAddress.";
+    LOG(INFO) << "Failed to find function eglGetProcAddress.";
     return;
   }
-  LOG(VERBOSE) << "Loaded eglGetProcAddress.";
+  LOG(INFO) << "Loaded eglGetProcAddress.";
 
   // Some implementations have it so that eglGetProcAddress is only for
   // loading EXT functions.
@@ -115,31 +148,31 @@ void PopulateEglAvailability(GraphicsAvailability* availability) {
   PFNEGLGETERRORPROC eglGetError =
     reinterpret_cast<PFNEGLGETERRORPROC>(EglLoadFunction("eglGetError"));
   if (eglGetError == nullptr) {
-    LOG(VERBOSE) << "Failed to find function eglGetError.";
+    LOG(INFO) << "Failed to find function eglGetError.";
     return;
   }
-  LOG(VERBOSE) << "Loaded eglGetError.";
+  LOG(INFO) << "Loaded eglGetError.";
 
   PFNEGLGETDISPLAYPROC eglGetDisplay =
     reinterpret_cast<PFNEGLGETDISPLAYPROC>(EglLoadFunction("eglGetDisplay"));
   if (eglGetDisplay == nullptr) {
-    LOG(VERBOSE) << "Failed to find function eglGetDisplay.";
+    LOG(INFO) << "Failed to find function eglGetDisplay.";
     return;
   }
-  LOG(VERBOSE) << "Loaded eglGetDisplay.";
+  LOG(INFO) << "Loaded eglGetDisplay.";
 
   EGLDisplay default_display = eglGetDisplay(EGL_DEFAULT_DISPLAY);
   if (default_display == EGL_NO_DISPLAY) {
-    LOG(VERBOSE) << "Failed to get default display. " << eglGetError();
+    LOG(INFO) << "Failed to get default display. " << eglGetError();
     return;
   }
-  LOG(VERBOSE) << "Found default display.";
+  LOG(INFO) << "Found default display.";
   availability->has_egl_default_display = true;
 
   PFNEGLINITIALIZEPROC eglInitialize =
     reinterpret_cast<PFNEGLINITIALIZEPROC>(EglLoadFunction("eglInitialize"));
   if (eglInitialize == nullptr) {
-    LOG(VERBOSE) << "Failed to find function eglQueryString";
+    LOG(INFO) << "Failed to find function eglQueryString";
     return;
   }
 
@@ -148,18 +181,18 @@ void PopulateEglAvailability(GraphicsAvailability* availability) {
   if (eglInitialize(default_display,
                     &client_version_major,
                     &client_version_minor) != EGL_TRUE) {
-    LOG(VERBOSE) << "Failed to initialize default display.";
+    LOG(INFO) << "Failed to initialize default display.";
     return;
   }
-  LOG(VERBOSE) << "Initialized default display.";
+  LOG(INFO) << "Initialized default display.";
 
   PFNEGLQUERYSTRINGPROC eglQueryString =
     reinterpret_cast<PFNEGLQUERYSTRINGPROC>(EglLoadFunction("eglQueryString"));
   if (eglQueryString == nullptr) {
-    LOG(VERBOSE) << "Failed to find function eglQueryString";
+    LOG(INFO) << "Failed to find function eglQueryString";
     return;
   }
-  LOG(VERBOSE) << "Loaded eglQueryString.";
+  LOG(INFO) << "Loaded eglQueryString.";
 
   std::string client_extensions;
   if (client_version_major >= 1 && client_version_minor >= 5) {
@@ -170,13 +203,13 @@ void PopulateEglAvailability(GraphicsAvailability* availability) {
   EGLDisplay display = EGL_NO_DISPLAY;
 
   if (client_extensions.find("EGL_EXT_platform_base") != std::string::npos) {
-    LOG(VERBOSE) << "Client extension EGL_EXT_platform_base is supported.";
+    LOG(INFO) << "Client extension EGL_EXT_platform_base is supported.";
 
     PFNEGLGETPLATFORMDISPLAYEXTPROC eglGetPlatformDisplayEXT =
       reinterpret_cast<PFNEGLGETPLATFORMDISPLAYEXTPROC>(
         EglLoadFunction("eglGetPlatformDisplayEXT"));
     if (eglGetPlatformDisplayEXT == nullptr) {
-      LOG(VERBOSE) << "Failed to find function eglGetPlatformDisplayEXT";
+      LOG(INFO) << "Failed to find function eglGetPlatformDisplayEXT";
       return;
     }
 
@@ -185,85 +218,85 @@ void PopulateEglAvailability(GraphicsAvailability* availability) {
                                EGL_DEFAULT_DISPLAY,
                                NULL);
   } else {
-    LOG(VERBOSE) << "Failed to find client extension EGL_EXT_platform_base.";
+    LOG(INFO) << "Failed to find client extension EGL_EXT_platform_base.";
   }
   if (display == EGL_NO_DISPLAY) {
-    LOG(VERBOSE) << "Failed to get EGL_PLATFORM_SURFACELESS_MESA display..."
-                 << "failing back to EGL_DEFAULT_DISPLAY display.";
+    LOG(INFO) << "Failed to get EGL_PLATFORM_SURFACELESS_MESA display..."
+              << "failing back to EGL_DEFAULT_DISPLAY display.";
     display = default_display;
   }
   if (display == EGL_NO_DISPLAY) {
-    LOG(VERBOSE) << "Failed to find display.";
+    LOG(INFO) << "Failed to find display.";
     return;
   }
 
   if (eglInitialize(display,
                     &client_version_major,
                     &client_version_minor) != EGL_TRUE) {
-    LOG(VERBOSE) << "Failed to initialize surfaceless display.";
+    LOG(INFO) << "Failed to initialize surfaceless display.";
     return;
   }
-  LOG(VERBOSE) << "Initialized surfaceless display.";
+  LOG(INFO) << "Initialized surfaceless display.";
 
   const std::string version_string = eglQueryString(display, EGL_VERSION);
   if (version_string.empty()) {
-    LOG(VERBOSE) << "Failed to query client version.";
+    LOG(INFO) << "Failed to query client version.";
     return;
   }
-  LOG(VERBOSE) << "Found version: " << version_string;
+  LOG(INFO) << "Found version: " << version_string;
   availability->egl_version = version_string;
 
   const std::string vendor_string = eglQueryString(display, EGL_VENDOR);
   if (vendor_string.empty()) {
-    LOG(VERBOSE) << "Failed to query vendor.";
+    LOG(INFO) << "Failed to query vendor.";
     return;
   }
-  LOG(VERBOSE) << "Found vendor: " << vendor_string;
+  LOG(INFO) << "Found vendor: " << vendor_string;
   availability->egl_vendor = vendor_string;
 
   const std::string extensions_string = eglQueryString(display, EGL_EXTENSIONS);
   if (extensions_string.empty()) {
-    LOG(VERBOSE) << "Failed to query extensions.";
+    LOG(INFO) << "Failed to query extensions.";
     return;
   }
-  LOG(VERBOSE) << "Found extensions: " << extensions_string;
+  LOG(INFO) << "Found extensions: " << extensions_string;
   availability->egl_extensions = extensions_string;
 
   if (extensions_string.find(kSurfacelessContextExt) == std::string::npos) {
-    LOG(VERBOSE) << "Failed to find extension EGL_KHR_surfaceless_context.";
+    LOG(INFO) << "Failed to find extension EGL_KHR_surfaceless_context.";
     return;
   }
 
   const std::string display_apis_string = eglQueryString(display,
                                                          EGL_CLIENT_APIS);
   if (display_apis_string.empty()) {
-    LOG(VERBOSE) << "Failed to query display apis.";
+    LOG(INFO) << "Failed to query display apis.";
     return;
   }
-  LOG(VERBOSE) << "Found display apis: " << display_apis_string;
+  LOG(INFO) << "Found display apis: " << display_apis_string;
 
   PFNEGLBINDAPIPROC eglBindAPI =
     reinterpret_cast<PFNEGLBINDAPIPROC>(EglLoadFunction("eglBindAPI"));
   if (eglBindAPI == nullptr) {
-    LOG(VERBOSE) << "Failed to find function eglBindAPI";
+    LOG(INFO) << "Failed to find function eglBindAPI";
     return;
   }
-  LOG(VERBOSE) << "Loaded eglBindAPI.";
+  LOG(INFO) << "Loaded eglBindAPI.";
 
   if (eglBindAPI(EGL_OPENGL_ES_API) == EGL_FALSE) {
-    LOG(VERBOSE) << "Failed to bind GLES API.";
+    LOG(INFO) << "Failed to bind GLES API.";
     return;
   }
-  LOG(VERBOSE) << "Bound GLES API.";
+  LOG(INFO) << "Bound GLES API.";
 
   PFNEGLCHOOSECONFIGPROC eglChooseConfig =
     reinterpret_cast<PFNEGLCHOOSECONFIGPROC>(
       EglLoadFunction("eglChooseConfig"));
   if (eglChooseConfig == nullptr) {
-    LOG(VERBOSE) << "Failed to find function eglChooseConfig";
+    LOG(INFO) << "Failed to find function eglChooseConfig";
     return;
   }
-  LOG(VERBOSE) << "Loaded eglChooseConfig.";
+  LOG(INFO) << "Loaded eglChooseConfig.";
 
   const EGLint framebuffer_config_attributes[] = {
     EGL_SURFACE_TYPE, EGL_PBUFFER_BIT,
@@ -282,28 +315,28 @@ void PopulateEglAvailability(GraphicsAvailability* availability) {
                       &framebuffer_config,
                       1,
                       &num_framebuffer_configs) != EGL_TRUE) {
-    LOG(VERBOSE) << "Failed to find matching framebuffer config.";
+    LOG(INFO) << "Failed to find matching framebuffer config.";
     return;
   }
-  LOG(VERBOSE) << "Found matching framebuffer config.";
+  LOG(INFO) << "Found matching framebuffer config.";
 
   PFNEGLCREATECONTEXTPROC eglCreateContext =
     reinterpret_cast<PFNEGLCREATECONTEXTPROC>(
       EglLoadFunction("eglCreateContext"));
   if (eglCreateContext == nullptr) {
-    LOG(VERBOSE) << "Failed to find function eglCreateContext";
+    LOG(INFO) << "Failed to find function eglCreateContext";
     return;
   }
-  LOG(VERBOSE) << "Loaded eglCreateContext.";
+  LOG(INFO) << "Loaded eglCreateContext.";
 
   PFNEGLDESTROYCONTEXTPROC eglDestroyContext =
     reinterpret_cast<PFNEGLDESTROYCONTEXTPROC>(
       EglLoadFunction("eglDestroyContext"));
   if (eglDestroyContext == nullptr) {
-    LOG(VERBOSE) << "Failed to find function eglDestroyContext";
+    LOG(INFO) << "Failed to find function eglDestroyContext";
     return;
   }
-  LOG(VERBOSE) << "Loaded eglDestroyContext.";
+  LOG(INFO) << "Loaded eglDestroyContext.";
 
   const EGLint context_attributes[] = {
     EGL_CONTEXT_CLIENT_VERSION, 2,
@@ -315,38 +348,38 @@ void PopulateEglAvailability(GraphicsAvailability* availability) {
                                         EGL_NO_CONTEXT,
                                         context_attributes);
   if (context == EGL_NO_CONTEXT) {
-    LOG(VERBOSE) << "Failed to create EGL context.";
+    LOG(INFO) << "Failed to create EGL context.";
     return;
   }
-  LOG(VERBOSE) << "Created EGL context.";
+  LOG(INFO) << "Created EGL context.";
   Closer context_closer([&]() { eglDestroyContext(display, context); });
 
   PFNEGLMAKECURRENTPROC eglMakeCurrent =
     reinterpret_cast<PFNEGLMAKECURRENTPROC>(EglLoadFunction("eglMakeCurrent"));
   if (eglMakeCurrent == nullptr) {
-    LOG(VERBOSE) << "Failed to find function eglMakeCurrent";
+    LOG(INFO) << "Failed to find function eglMakeCurrent";
     return;
   }
-  LOG(VERBOSE) << "Loaded eglMakeCurrent.";
+  LOG(INFO) << "Loaded eglMakeCurrent.";
 
   if (eglMakeCurrent(display,
                      EGL_NO_SURFACE,
                      EGL_NO_SURFACE,
                      context) != EGL_TRUE) {
-    LOG(VERBOSE) << "Failed to make EGL context current.";
+    LOG(INFO) << "Failed to make EGL context current.";
     return;
   }
-  LOG(VERBOSE) << "Make EGL context current.";
+  LOG(INFO) << "Make EGL context current.";
   availability->has_egl_surfaceless_with_gles = true;
 }
 
 void PopulateVulkanAvailability(GraphicsAvailability* availability) {
   ManagedLibrary vklib(dlopen(kVulkanLib, RTLD_NOW | RTLD_LOCAL));
   if (!vklib) {
-    LOG(VERBOSE) << "Failed to dlopen " << kVulkanLib << ".";
+    LOG(INFO) << "Failed to dlopen " << kVulkanLib << ".";
     return;
   }
-  LOG(VERBOSE) << "Loaded " << kVulkanLib << ".";
+  LOG(INFO) << "Loaded " << kVulkanLib << ".";
   availability->has_vulkan = true;
 
   uint32_t instance_version = 0;
@@ -355,7 +388,7 @@ void PopulateVulkanAvailability(GraphicsAvailability* availability) {
       reinterpret_cast<PFN_vkGetInstanceProcAddr>(
           dlsym(vklib.get(), "vkGetInstanceProcAddr"));
   if (vkGetInstanceProcAddr == nullptr) {
-    LOG(VERBOSE) << "Failed to find symbol vkGetInstanceProcAddr.";
+    LOG(INFO) << "Failed to find symbol vkGetInstanceProcAddr.";
     return;
   }
 
@@ -371,7 +404,7 @@ void PopulateVulkanAvailability(GraphicsAvailability* availability) {
     reinterpret_cast<PFN_vkCreateInstance>(
       vkGetInstanceProcAddr(VK_NULL_HANDLE, "vkCreateInstance"));
   if (vkCreateInstance == nullptr) {
-    LOG(VERBOSE) << "Failed to get function vkCreateInstance.";
+    LOG(INFO) << "Failed to get function vkCreateInstance.";
     return;
   }
 
@@ -398,34 +431,36 @@ void PopulateVulkanAvailability(GraphicsAvailability* availability) {
   VkResult result = vkCreateInstance(&instance_create_info, nullptr, &instance);
   if (result != VK_SUCCESS) {
     if (result == VK_ERROR_OUT_OF_HOST_MEMORY) {
-      LOG(VERBOSE) << "Failed to create Vulkan instance: "
-                   << "VK_ERROR_OUT_OF_HOST_MEMORY.";
+      LOG(INFO) << "Failed to create Vulkan instance: "
+                << "VK_ERROR_OUT_OF_HOST_MEMORY.";
     } else if (result == VK_ERROR_OUT_OF_DEVICE_MEMORY) {
-      LOG(VERBOSE) << "Failed to create Vulkan instance: "
-                   << "VK_ERROR_OUT_OF_DEVICE_MEMORY.";
+      LOG(INFO) << "Failed to create Vulkan instance: "
+                << "VK_ERROR_OUT_OF_DEVICE_MEMORY.";
     } else if (result == VK_ERROR_INITIALIZATION_FAILED) {
-      LOG(VERBOSE) << "Failed to create Vulkan instance: "
-                   << "VK_ERROR_INITIALIZATION_FAILED.";
+      LOG(INFO) << "Failed to create Vulkan instance: "
+                << "VK_ERROR_INITIALIZATION_FAILED.";
     } else if (result == VK_ERROR_LAYER_NOT_PRESENT) {
-      LOG(VERBOSE) << "Failed to create Vulkan instance: "
-                   << "VK_ERROR_LAYER_NOT_PRESENT.";
+      LOG(INFO) << "Failed to create Vulkan instance: "
+                << "VK_ERROR_LAYER_NOT_PRESENT.";
     } else if (result == VK_ERROR_EXTENSION_NOT_PRESENT) {
-      LOG(VERBOSE) << "Failed to create Vulkan instance: "
-                   << "VK_ERROR_EXTENSION_NOT_PRESENT.";
+      LOG(INFO) << "Failed to create Vulkan instance: "
+                << "VK_ERROR_EXTENSION_NOT_PRESENT.";
     } else if (result == VK_ERROR_INCOMPATIBLE_DRIVER) {
-      LOG(VERBOSE) << "Failed to create Vulkan instance: "
-                   << "VK_ERROR_INCOMPATIBLE_DRIVER.";
+      LOG(INFO) << "Failed to create Vulkan instance: "
+                << "VK_ERROR_INCOMPATIBLE_DRIVER.";
     } else {
-      LOG(VERBOSE) << "Failed to create Vulkan instance.";
+      LOG(INFO) << "Failed to create Vulkan instance.";
     }
     return;
   }
+
+  LOG(INFO) << "Created Vulkan instance.";
 
   PFN_vkDestroyInstance vkDestroyInstance =
     reinterpret_cast<PFN_vkDestroyInstance>(
       vkGetInstanceProcAddr(instance, "vkDestroyInstance"));
   if (vkDestroyInstance == nullptr) {
-    LOG(VERBOSE) << "Failed to get function vkDestroyInstance.";
+    LOG(INFO) << "Failed to get function vkDestroyInstance.";
     return;
   }
 
@@ -435,8 +470,8 @@ void PopulateVulkanAvailability(GraphicsAvailability* availability) {
     reinterpret_cast<PFN_vkEnumeratePhysicalDevices>(
       vkGetInstanceProcAddr(instance, "vkEnumeratePhysicalDevices"));
   if (vkEnumeratePhysicalDevices == nullptr) {
-    LOG(VERBOSE) << "Failed to "
-                 << "vkGetInstanceProcAddr(vkEnumeratePhysicalDevices).";
+    LOG(INFO) << "Failed to "
+              << "vkGetInstanceProcAddr(vkEnumeratePhysicalDevices).";
     return;
   }
 
@@ -444,8 +479,8 @@ void PopulateVulkanAvailability(GraphicsAvailability* availability) {
     reinterpret_cast<PFN_vkGetPhysicalDeviceProperties>(
       vkGetInstanceProcAddr(instance, "vkGetPhysicalDeviceProperties"));
   if (vkGetPhysicalDeviceProperties == nullptr) {
-    LOG(VERBOSE) << "Failed to "
-                 << "vkGetInstanceProcAddr(vkGetPhysicalDeviceProperties).";
+    LOG(INFO) << "Failed to "
+              << "vkGetInstanceProcAddr(vkGetPhysicalDeviceProperties).";
     return;
   }
 
@@ -453,10 +488,10 @@ void PopulateVulkanAvailability(GraphicsAvailability* availability) {
     reinterpret_cast<PFN_vkEnumerateDeviceExtensionProperties>(
       vkGetInstanceProcAddr(instance, "vkEnumerateDeviceExtensionProperties"));
   if (vkEnumerateDeviceExtensionProperties == nullptr) {
-    LOG(VERBOSE) << "Failed to "
-                 << "vkGetInstanceProcAddr("
-                 << "vkEnumerateDeviceExtensionProperties"
-                 << ").";
+    LOG(INFO) << "Failed to "
+              << "vkGetInstanceProcAddr("
+              << "vkEnumerateDeviceExtensionProperties"
+              << ").";
     return;
   }
 
@@ -464,32 +499,32 @@ void PopulateVulkanAvailability(GraphicsAvailability* availability) {
   result = vkEnumeratePhysicalDevices(instance, &device_count, nullptr);
   if (result != VK_SUCCESS) {
     if (result == VK_INCOMPLETE) {
-      LOG(VERBOSE) << "Failed to enumerate physical device count: "
-                   << "VK_INCOMPLETE";
+      LOG(INFO) << "Failed to enumerate physical device count: "
+                << "VK_INCOMPLETE";
     } else if (result == VK_ERROR_OUT_OF_HOST_MEMORY) {
-      LOG(VERBOSE) << "Failed to enumerate physical device count: "
-                   << "VK_ERROR_OUT_OF_HOST_MEMORY";
+      LOG(INFO) << "Failed to enumerate physical device count: "
+                << "VK_ERROR_OUT_OF_HOST_MEMORY";
     } else if (result == VK_ERROR_OUT_OF_DEVICE_MEMORY) {
-      LOG(VERBOSE) << "Failed to enumerate physical device count: "
-                   << "VK_ERROR_OUT_OF_DEVICE_MEMORY";
+      LOG(INFO) << "Failed to enumerate physical device count: "
+                << "VK_ERROR_OUT_OF_DEVICE_MEMORY";
     } else if (result == VK_ERROR_INITIALIZATION_FAILED) {
-      LOG(VERBOSE) << "Failed to enumerate physical device count: "
-                   << "VK_ERROR_INITIALIZATION_FAILED";
+      LOG(INFO) << "Failed to enumerate physical device count: "
+                << "VK_ERROR_INITIALIZATION_FAILED";
     } else {
-      LOG(VERBOSE) << "Failed to enumerate physical device count.";
+      LOG(INFO) << "Failed to enumerate physical device count.";
     }
     return;
   }
 
   if (device_count == 0) {
-    LOG(VERBOSE) << "No physical devices present.";
+    LOG(INFO) << "No physical devices present.";
     return;
   }
 
   std::vector<VkPhysicalDevice> devices(device_count, VK_NULL_HANDLE);
   result = vkEnumeratePhysicalDevices(instance, &device_count, devices.data());
   if (result != VK_SUCCESS) {
-    LOG(VERBOSE) << "Failed to enumerate physical devices.";
+    LOG(INFO) << "Failed to enumerate physical devices.";
     return;
   }
 
@@ -519,7 +554,7 @@ void PopulateVulkanAvailability(GraphicsAvailability* availability) {
     std::string device_extensions_string =
       android::base::Join(device_extensions_strings, ' ');
 
-    if (device_properties.deviceType == VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU) {
+    if (IsDiscreteGpu(device_properties)) {
       availability->has_discrete_gpu = true;
       availability->discrete_gpu_device_name = device_properties.deviceName;
       availability->discrete_gpu_device_extensions = device_extensions_string;
@@ -566,7 +601,7 @@ GraphicsAvailability GetGraphicsAvailabilityWithSubprocessCheck() {
   if (WIFEXITED(status) && WEXITSTATUS(status) == 0) {
     return GetGraphicsAvailability();
   }
-  LOG(VERBOSE) << "Subprocess for detect_graphics failed with " << status;
+  LOG(INFO) << "Subprocess for detect_graphics failed with " << status;
   return GraphicsAvailability{};
 }
 
