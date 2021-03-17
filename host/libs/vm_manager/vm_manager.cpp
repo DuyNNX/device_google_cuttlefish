@@ -46,8 +46,8 @@ std::unique_ptr<VmManager> GetVmManager(const std::string& name) {
   return vmm;
 }
 
-std::vector<std::string> VmManager::ConfigureBootDevices(
-    const std::string& pci_path, int pci_offset, int num_disks) {
+std::string VmManager::ConfigureBootDevices(const std::string& pci_path,
+                                            int pci_offset, int num_disks) {
   int num_boot_devices =
       (num_disks < kDefaultNumBootDevices) ? num_disks : kDefaultNumBootDevices;
   std::string boot_devices_prop = "androidboot.boot_devices=";
@@ -58,7 +58,7 @@ std::vector<std::string> VmManager::ConfigureBootDevices(
     boot_devices_prop += pci_path + stream.str() + ".0,";
   }
   boot_devices_prop.pop_back();
-  return {boot_devices_prop};
+  return boot_devices_prop;
 }
 
 } // namespace vm_manager

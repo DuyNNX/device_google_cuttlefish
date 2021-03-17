@@ -119,7 +119,7 @@ std::vector<std::string> QemuManager::ConfigureGpuMode(
   return {};
 }
 
-std::vector<std::string> QemuManager::ConfigureBootDevices(int num_disks) {
+std::string QemuManager::ConfigureBootDevices(int num_disks) {
   // QEMU has additional PCI devices for an ISA bridge and PIIX4
   return VmManager::ConfigureBootDevices("pci0000:00/0000:00:", 2, num_disks);
 }
