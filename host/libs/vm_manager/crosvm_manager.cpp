@@ -135,7 +135,7 @@ std::vector<std::string> CrosvmManager::ConfigureGpuMode(
   return {};
 }
 
-std::vector<std::string> CrosvmManager::ConfigureBootDevices(int num_disks) {
+std::string CrosvmManager::ConfigureBootDevices(int num_disks) {
   // TODO There is no way to control this assignment with crosvm (yet)
   if (HostArch() == "x86_64") {
     // crosvm has an additional PCI device for an ISA bridge
@@ -143,7 +143,7 @@ std::vector<std::string> CrosvmManager::ConfigureBootDevices(int num_disks) {
   } else {
     // On ARM64 crosvm, block devices are on their own bridge, so we don't
     // need to calculate it, and the path is always the same
-    return { "androidboot.boot_devices=10000.pci" };
+    return "androidboot.boot_devices=10000.pci";
   }
 }
 
