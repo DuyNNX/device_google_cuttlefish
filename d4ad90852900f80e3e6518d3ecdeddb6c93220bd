@@ -207,6 +207,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ab66aec_8567362b",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1067098
+      },
+      "writtenOn": "2021-03-18T03:12:26Z",
+      "side": 1,
+      "message": "I\u0027ve moved this state into a KernelConfig struct.",
+      "parentUuid": "65bf1907_1152f23c",
+      "range": {
+        "startLine": 300,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 28
+      },
+      "revId": "d4ad90852900f80e3e6518d3ecdeddb6c93220bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83ecc0e1_73d97deb",
