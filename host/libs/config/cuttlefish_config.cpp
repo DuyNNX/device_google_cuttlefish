@@ -359,6 +359,14 @@ std::vector<CustomActionConfig> CuttlefishConfig::custom_actions() const {
   return result;
 }
 
+static constexpr char kEnableSwitches[] = "enable_switches";
+void CuttlefishConfig::set_enable_switches(const bool enable_switches) {
+  (*dictionary_)[kEnableSwitches] = enable_switches;
+}
+bool CuttlefishConfig::enable_switches() const {
+  return (*dictionary_)[kEnableSwitches].asBool();
+}
+
 static constexpr char kWebRTCAssetsDir[] = "webrtc_assets_dir";
 void CuttlefishConfig::set_webrtc_assets_dir(const std::string& webrtc_assets_dir) {
   (*dictionary_)[kWebRTCAssetsDir] = webrtc_assets_dir;

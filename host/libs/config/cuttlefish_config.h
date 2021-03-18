@@ -168,6 +168,9 @@ class CuttlefishConfig {
   void set_custom_actions(const std::vector<CustomActionConfig>& actions);
   std::vector<CustomActionConfig> custom_actions() const;
 
+  void set_enable_switches(const bool enable_switches);
+  bool enable_switches() const;
+
   void set_restart_subprocesses(bool restart_subprocesses);
   bool restart_subprocesses() const;
 
@@ -388,6 +391,7 @@ class CuttlefishConfig {
 
     std::string touch_socket_path() const;
     std::string keyboard_socket_path() const;
+    std::string switches_socket_path() const;
     std::string frames_socket_path() const;
 
     std::string access_kregistry_path() const;

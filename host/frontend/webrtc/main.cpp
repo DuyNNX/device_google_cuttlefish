@@ -41,6 +41,7 @@
 
 DEFINE_int32(touch_fd, -1, "An fd to listen on for touch connections.");
 DEFINE_int32(keyboard_fd, -1, "An fd to listen on for keyboard connections.");
+DEFINE_int32(switches_fd, -1, "An fd to listen on for switch connections.");
 DEFINE_int32(frame_server_fd, -1, "An fd to listen on for frame updates");
 DEFINE_int32(kernel_log_events_fd, -1,
              "An fd to listen on for kernel log events.");
@@ -153,6 +154,21 @@ int main(int argc, char** argv) {
     for (;;) {
       input_sockets.keyboard_client =
           cuttlefish::SharedFD::Accept(*input_sockets.keyboard_server);
+    }
+  });
+  if (FLAGS_switches_fd != -1) {
+    input_sockets.switches_server =
+        cuttlefish::SharedFD::Dup(FLAGS_switches_fd);
+    close(FLAGS_switches_fd);
+    input_sockets.switches_client =
+        cuttlefish::SharedFD::Accept(*input_sockets.switches_server);
+  }
+  std::thread switches_accepter([&input_sockets]() {
+    if (FLAGS_switches_fd != -1) {
+      for (;;) {
+        input_sockets.switches_client =
+            cuttlefish::SharedFD::Accept(*input_sockets.switches_server);
+      }
     }
   });
 
