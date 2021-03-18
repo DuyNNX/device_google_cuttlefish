@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30731c2a_00a516d1",
+        "filename": "host/frontend/webrtc/adb_handler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-03-18T22:56:16Z",
+      "side": 1,
+      "message": "This should at least be logged as an error or warning. Silently defaulting to /dev/null makes me nervous.\n\nIdeally, the fact that there isn\u0027t an adbd to connect to should be in the config somehow and passed to this function in adb_host_and_port or in some other way. But that\u0027ll probably take more effort than it\u0027s worth it.",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 47
+      },
+      "revId": "79af860b56766e3a9c4f54275d50cfca1612d89c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
