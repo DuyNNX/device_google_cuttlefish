@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15af4bea_dfc22d99",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1463276
+      },
+      "writtenOn": "2021-03-18T20:45:59Z",
+      "side": 1,
+      "message": "capital R... \"Rotated\"",
+      "range": {
+        "startLine": 309,
+        "startChar": 44,
+        "endLine": 309,
+        "endChar": 51
+      },
+      "revId": "098d7be9f11930b4aec8c37c550d2acae6078140",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
