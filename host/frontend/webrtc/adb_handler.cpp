@@ -43,7 +43,11 @@ SharedFD SetupAdbSocket(const std::string &adb_host_and_port) {
     return SharedFD();
   }
 
-  return SharedFD::SocketLocalClient(port, SOCK_STREAM);
+  auto fd = SharedFD::SocketLocalClient(port, SOCK_STREAM);
+  if (!fd->IsOpen()) {
+    return SharedFD::Open("/dev/null", O_RDWR);
+  }
+  return fd;
 }
 
 }  // namespace
