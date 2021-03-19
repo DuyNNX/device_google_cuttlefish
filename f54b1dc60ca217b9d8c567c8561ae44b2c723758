@@ -141,6 +141,30 @@
       },
       "revId": "f54b1dc60ca217b9d8c567c8561ae44b2c723758",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b34fe8fd_1b26bc6d",
+        "filename": "shared/config/grub.cfg",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-03-19T16:22:46Z",
+      "side": 1,
+      "message": "Actually, while this works just fine with upstream kernels, it doesn\u0027t work with the openwrt kernel. I\u0027m not sure why, maybe they patched the feature out. While I ask the networking team to debug this, I\u0027ll do as you suggested and move them up top and restore the hard-coding temporarily. Then we\u0027ll go back to the PARTLABEL\u003d solution once it\u0027s debugged.",
+      "parentUuid": "9582d1c3_7342cc88",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 21
+      },
+      "revId": "f54b1dc60ca217b9d8c567c8561ae44b2c723758",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
