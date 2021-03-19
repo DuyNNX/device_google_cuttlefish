@@ -34,6 +34,24 @@
       "parentUuid": "d62b76d3_947dc12e",
       "revId": "6d3f4adbe06ee9ee3dafa57f7b2b595d072f50c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e99b7f98_74df8d9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-03-19T06:24:16Z",
+      "side": 1,
+      "message": "Extracting kernel takes time and consumes data storage (although temporarily). I don\u0027t want to pay the unnecessary cost.",
+      "parentUuid": "40e31ed4_d85198df",
+      "revId": "6d3f4adbe06ee9ee3dafa57f7b2b595d072f50c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
