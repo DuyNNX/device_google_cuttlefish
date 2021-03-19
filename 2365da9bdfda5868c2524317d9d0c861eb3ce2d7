@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fb66ec3_b3913cdb",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-03-19T07:28:20Z",
+      "side": 1,
+      "message": "this is better",
+      "range": {
+        "startLine": 338,
+        "startChar": 31,
+        "endLine": 338,
+        "endChar": 40
+      },
+      "revId": "2365da9bdfda5868c2524317d9d0c861eb3ce2d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
