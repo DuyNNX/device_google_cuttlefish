@@ -343,8 +343,14 @@ void ReadKernelConfig(KernelConfig* kernel_config) {
   std::string bin_folder = DefaultHostArtifactsPath("bin");
   ikconfig_cmd.SetEnvironment({"PATH=" + current_path + ":" + bin_folder});
 
-  std::string ikconfig_path =
-      StringFromEnv("TEMP", "/tmp") + "/ikconfig.XXXXXX";
+#ifdef __ANDROID__
+  std::string tmpdir = StringFromEnv("TEMP", "/data/local/tmp");
+#else
+  std::string tmpdir = StringFromEnv("TEMP", "/tmp");
+#endif
+  ikconfig_cmd.SetEnvironment({"TMPDIR=" + tmpdir});
+
+  std::string ikconfig_path = tmpdir + "/ikconfig.XXXXXX";
   auto ikconfig_fd = SharedFD::Mkstemp(&ikconfig_path);
   CHECK(ikconfig_fd->IsOpen())
       << "Unable to create ikconfig file: " << ikconfig_fd->StrError();
