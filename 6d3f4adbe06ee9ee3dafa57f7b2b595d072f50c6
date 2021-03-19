@@ -52,6 +52,24 @@
       "parentUuid": "40e31ed4_d85198df",
       "revId": "6d3f4adbe06ee9ee3dafa57f7b2b595d072f50c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87a23565_487ea33f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2021-03-19T06:25:48Z",
+      "side": 1,
+      "message": "That makes sense. I\u0027ll do that",
+      "parentUuid": "e99b7f98_74df8d9f",
+      "revId": "6d3f4adbe06ee9ee3dafa57f7b2b595d072f50c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
