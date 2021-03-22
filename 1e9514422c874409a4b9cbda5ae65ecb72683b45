@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09b638f7_a96cb0fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-03-22T18:40:54Z",
+      "side": 1,
+      "message": "Verified with `acloud create --build-id P20969175`",
+      "revId": "1e9514422c874409a4b9cbda5ae65ecb72683b45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
