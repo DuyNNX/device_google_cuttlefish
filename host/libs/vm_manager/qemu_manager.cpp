@@ -121,22 +121,11 @@ std::vector<std::string> QemuManager::ConfigureGpuMode(
 }
 
 std::vector<std::string> QemuManager::ConfigureBootDevices(int num_disks) {
-  switch (arch_) {
-    case Arch::X86:
-    case Arch::X86_64: {
-      // QEMU has additional PCI devices for an ISA bridge and PIIX4
-      std::stringstream stream;
-      stream << std::setfill('0') << std::setw(2) << std::hex
-             << 2 + VmManager::kDefaultNumHvcs + VmManager::kMaxDisks -
-                    num_disks;
-      return {"androidboot.boot_devices=pci0000:00/0000:00:" + stream.str() +
-              ".0"};
-    }
-    case Arch::Arm:
-      return {"androidboot.boot_devices=3f000000.pcie"};
-    case Arch::Arm64:
-      return {"androidboot.boot_devices=4010000000.pcie"};
-  }
+  // QEMU has additional PCI devices for an ISA bridge and PIIX4
+  std::stringstream stream;
+  stream << std::setfill('0') << std::setw(2) << std::hex
+         << 2 + VmManager::kDefaultNumHvcs + VmManager::kMaxDisks - num_disks;
+  return {"androidboot.boot_devices=pci0000:00/0000:00:" + stream.str() + ".0"};
 }
 
 std::vector<Command> QemuManager::StartCommands(
@@ -152,22 +141,7 @@ std::vector<Command> QemuManager::StartCommands(
                   << "attempting to KILL";
     return KillSubprocess(proc);
   };
-  std::string qemu_binary = config.qemu_binary_dir();
-  switch (arch_) {
-    case Arch::Arm:
-      qemu_binary += "/qemu-system-arm";
-      break;
-    case Arch::Arm64:
-      qemu_binary += "/qemu-system-aarch64";
-      break;
-    case Arch::X86:
-      qemu_binary += "/qemu-system-i386";
-      break;
-    case Arch::X86_64:
-      qemu_binary += "/qemu-system-x86_64";
-      break;
-  }
-  Command qemu_cmd(qemu_binary, stop);
+  Command qemu_cmd(config.qemu_binary(), stop);
 
   int hvc_num = 0;
   int serial_num = 0;
@@ -233,7 +207,7 @@ std::vector<Command> QemuManager::StartCommands(
     hvc_num++;
   };
 
-  bool is_arm = arch_ == Arch::Arm || arch_ == Arch::Arm64;
+  bool is_arm = android::base::EndsWith(config.qemu_binary(), "system-aarch64");
 
   auto access_kregistry_size_bytes = 0;
   if (FileExists(instance.access_kregistry_path())) {
@@ -255,8 +229,8 @@ std::vector<Command> QemuManager::StartCommands(
   qemu_cmd.AddParameter("guest=", instance.instance_name(), ",debug-threads=on");
 
   qemu_cmd.AddParameter("-machine");
-  auto machine = is_arm ? "virt,gic-version=2,mte=on"
-                        : "pc-i440fx-2.8,accel=kvm,nvdimm=on";
+  auto machine =
+      is_arm ? "virt,gic-version=2" : "pc-i440fx-2.8,accel=kvm,nvdimm=on";
   qemu_cmd.AddParameter(machine, ",usb=off,dump-guest-core=off");
 
   qemu_cmd.AddParameter("-m");
@@ -455,7 +429,7 @@ std::vector<Command> QemuManager::StartCommands(
   qemu_cmd.AddParameter("virtio-gpu-pci,id=gpu0");
 
   qemu_cmd.AddParameter("-cpu");
-  qemu_cmd.AddParameter(IsHostCompatible(arch_) ? "host" : "max");
+  qemu_cmd.AddParameter(is_arm ? "cortex-a53" : "host");
 
   qemu_cmd.AddParameter("-msg");
   qemu_cmd.AddParameter("timestamp=on");
