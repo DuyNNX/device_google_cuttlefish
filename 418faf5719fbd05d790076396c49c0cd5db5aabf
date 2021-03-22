@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "876992a7_c3b6b467",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1059815
+      },
+      "writtenOn": "2021-03-22T18:27:13Z",
+      "side": 1,
+      "message": "Hey folks, apologies, forgot that me merging the vsock SID fix will break your SELinux policy. This should allow both behaviours and once the kernel prebuilt is updated, you can remove the bottom one.",
+      "revId": "418faf5719fbd05d790076396c49c0cd5db5aabf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
