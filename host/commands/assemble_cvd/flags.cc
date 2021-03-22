@@ -896,6 +896,13 @@ bool ParseCommandLineFlags(int* argc, char*** argv, KernelConfig* kernel_config)
     return false;
   }
 
+  // The default for starting signaling server is whether or not webrt is to be
+  // started.
+  SetCommandLineOptionWithMode("start_webrtc_sig_server",
+                               FLAGS_start_webrtc ? "true" : "false",
+                               SET_FLAGS_DEFAULT);
+  google::HandleCommandLineHelpFlags();
+
   ReadKernelConfig(kernel_config);
   if (FLAGS_vm_manager == "") {
     if (IsHostCompatible(kernel_config->target_arch)) {
@@ -914,12 +921,6 @@ bool ParseCommandLineFlags(int* argc, char*** argv, KernelConfig* kernel_config)
               << std::endl;
     invalid_manager = true;
   }
-  // The default for starting signaling server is whether or not webrt is to be
-  // started.
-  SetCommandLineOptionWithMode("start_webrtc_sig_server",
-                               FLAGS_start_webrtc ? "true" : "false",
-                               SET_FLAGS_DEFAULT);
-  google::HandleCommandLineHelpFlags();
   if (invalid_manager) {
     return false;
   }
