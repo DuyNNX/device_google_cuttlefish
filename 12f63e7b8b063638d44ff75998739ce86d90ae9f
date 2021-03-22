@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4cc9041_23234a25",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-22T22:52:19Z",
+      "side": 1,
+      "message": "HandleCommandLineHelpFlags specifically makes the process print output and exit early if any of the `--help*` flags are set.\n\nThis will also exacerbate b/182794458, as more flags are now being set before the early help exit.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 67
+      },
+      "revId": "12f63e7b8b063638d44ff75998739ce86d90ae9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
