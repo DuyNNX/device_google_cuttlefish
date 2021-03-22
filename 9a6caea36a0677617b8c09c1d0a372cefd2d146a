@@ -39,6 +39,30 @@
       },
       "revId": "9a6caea36a0677617b8c09c1d0a372cefd2d146a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fe1e26f_a7a546f9",
+        "filename": "shared/sepolicy/vendor/socket_vsock_proxy.te",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1059815
+      },
+      "writtenOn": "2021-03-22T21:46:45Z",
+      "side": 1,
+      "message": "Did you find any that have rules on `unlabeled` vsocks? The ones with `vsock_socket` I found don\u0027t do that.",
+      "parentUuid": "28ebfb4e_9440e3f3",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 111
+      },
+      "revId": "9a6caea36a0677617b8c09c1d0a372cefd2d146a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
