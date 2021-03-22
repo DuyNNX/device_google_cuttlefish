@@ -31,7 +31,7 @@ class QemuManager : public VmManager {
  public:
   static std::string name() { return "qemu_cli"; }
 
-  QemuManager(Arch arch) : VmManager(arch) {}
+  QemuManager() = default;
   virtual ~QemuManager() = default;
 
   bool IsSupported() override;
