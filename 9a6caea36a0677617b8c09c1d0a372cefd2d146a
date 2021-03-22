@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28ebfb4e_9440e3f3",
+        "filename": "shared/sepolicy/vendor/socket_vsock_proxy.te",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-22T19:41:15Z",
+      "side": 1,
+      "message": "Will the other sepolicy files that mention vsock need similar changes?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 111
+      },
+      "revId": "9a6caea36a0677617b8c09c1d0a372cefd2d146a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
