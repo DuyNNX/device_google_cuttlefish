@@ -63,6 +63,30 @@
       },
       "revId": "9a6caea36a0677617b8c09c1d0a372cefd2d146a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bdc02e6_8eebe5eb",
+        "filename": "shared/sepolicy/vendor/socket_vsock_proxy.te",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1059815
+      },
+      "writtenOn": "2021-03-22T21:55:25Z",
+      "side": 1,
+      "message": "Ah, yeah, damn, there are a bunch. https://source.corp.google.com/search?q\u003dunlabeled:.*vsock\u0026sq\u003dpackage:%5Eandroid$",
+      "parentUuid": "0fe1e26f_a7a546f9",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 111
+      },
+      "revId": "9a6caea36a0677617b8c09c1d0a372cefd2d146a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
