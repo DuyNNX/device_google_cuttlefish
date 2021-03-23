@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a267f192_92d0c37d",
+        "filename": "shared/sepolicy/vendor/file_contexts",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1015680
+      },
+      "writtenOn": "2021-03-23T17:31:10Z",
+      "side": 1,
+      "message": "no, it\u0027s an accident.",
+      "parentUuid": "f4420799_6bed68d6",
+      "range": {
+        "startLine": 78,
+        "startChar": 63,
+        "endLine": 78,
+        "endChar": 64
+      },
+      "revId": "645ac7144c56a9f428d2be9f50df70141b04aa3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47e5aac8_562da9fe",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-03-11T21:33:16Z",
       "side": 1,
       "message": "For HIDL, we\u0027ve made the requirement that a service instance must have exactly one hyphen, in the format \u003ccompany_name\u003e-\u003cdriver_name\u003e. For example, \"qti-dsp\". Instead, shouldn\u0027t this be \"nnapi-shim_sample_sl\"?",
+      "range": {
+        "startLine": 6,
+        "startChar": 40,
+        "endLine": 6,
+        "endChar": 60
+      },
+      "revId": "645ac7144c56a9f428d2be9f50df70141b04aa3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68bd5563_15e0f680",
+        "filename": "shared/sepolicy/vendor/service_contexts",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1015680
+      },
+      "writtenOn": "2021-03-23T17:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47e5aac8_562da9fe",
       "range": {
         "startLine": 6,
         "startChar": 40,
