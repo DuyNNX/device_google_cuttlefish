@@ -17,6 +17,7 @@
 $(call inherit-product, device/google/cuttlefish/shared/tv/device.mk)
 $(call inherit-product, device/google/cuttlefish/vsoc_x86_64/kernel.mk)
 $(call inherit-product, device/google/cuttlefish/vsoc_x86_64/bootloader.mk)
+$(call inherit-product-if-exists, frameworks/base/data/fonts/fonts.mk)
 
 PRODUCT_NAME := aosp_cf_x86_tv
 PRODUCT_DEVICE := vsoc_x86
