@@ -22,6 +22,30 @@
       },
       "revId": "12f63e7b8b063638d44ff75998739ce86d90ae9f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90a272f2_356935cf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-03-23T00:15:04Z",
+      "side": 1,
+      "message": "Based on our offline chat - HandleCommandLineHelpFlags causes the first call the assemble_cvd to exit (called with --helpxml). The first call should exit before the kernel is unpacked since there\u0027s no boot_image gflag set and the kernel config extractor relies on that value.",
+      "parentUuid": "f4cc9041_23234a25",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 67
+      },
+      "revId": "12f63e7b8b063638d44ff75998739ce86d90ae9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
