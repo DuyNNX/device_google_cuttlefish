@@ -46,6 +46,30 @@
       },
       "revId": "12f63e7b8b063638d44ff75998739ce86d90ae9f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de7feb83_97ee84cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-03-23T00:24:49Z",
+      "side": 1,
+      "message": "Whoops. Correction. It seems like the location of the system image dir (FLAGS_system_image_dir) and consequently FLAGS_boot_image is the default value during the first call with --helpxml. This is fine when running with launch_cvd locally or on a remote machine via acloud. However this is not the case when running with acloud locally. A different systems directory is specified in this case so the boot image can\u0027t be found.",
+      "parentUuid": "90a272f2_356935cf",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 67
+      },
+      "revId": "12f63e7b8b063638d44ff75998739ce86d90ae9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
