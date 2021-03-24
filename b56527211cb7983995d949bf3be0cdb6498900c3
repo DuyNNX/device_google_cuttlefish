@@ -16,6 +16,23 @@
       "message": "Looking for owners for a last HAL change.",
       "revId": "b56527211cb7983995d949bf3be0cdb6498900c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d84e521f_fef11e3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-03-24T16:06:43Z",
+      "side": 1,
+      "message": "Do these stubs pass xTS?",
+      "revId": "b56527211cb7983995d949bf3be0cdb6498900c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
