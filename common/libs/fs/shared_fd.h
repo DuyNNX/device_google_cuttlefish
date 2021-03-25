@@ -282,7 +282,7 @@ class FileInstance {
   }
 
   int GetErrno() const { return errno_; }
-
+  int GetFd() const { return fd_; }
   int GetSockName(struct sockaddr* addr, socklen_t* addrlen) {
     errno = 0;
     int rval = TEMP_FAILURE_RETRY(getsockname(fd_, addr, addrlen));

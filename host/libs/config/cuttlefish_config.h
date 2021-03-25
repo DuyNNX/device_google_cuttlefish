@@ -401,6 +401,15 @@ class CuttlefishConfig {
     std::string switches_socket_path() const;
     std::string frames_socket_path() const;
 
+    /* relaying the VNC/webRTC inputs to the confirmation UI host service
+     * as the confirmation UI may need Select(vsock/virtio, host user input) and
+     * there are multiple user inputs (e.g. multiple clients), named socket
+     * would be preferred
+     */
+    std::string confui_input_socket_path() const;
+    // mock socket that will be vsock/virtio
+    std::string confui_mock_guest_socket_path() const;
+
     std::string access_kregistry_path() const;
 
     std::string pstore_path() const;

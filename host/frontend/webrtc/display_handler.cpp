@@ -25,8 +25,8 @@
 namespace cuttlefish {
 DisplayHandler::DisplayHandler(
     std::shared_ptr<webrtc_streaming::VideoSink> display_sink,
-    std::unique_ptr<ScreenConnector> screen_connector)
-    : display_sink_(display_sink), screen_connector_(std::move(screen_connector)) {
+    std::shared_ptr<ScreenConnector> screen_connector)
+    : display_sink_(display_sink), screen_connector_(screen_connector) {
   screen_connector_->SetCallback(std::move(GetScreenConnectorCallback()));
 }
 
@@ -35,6 +35,7 @@ DisplayHandler::GenerateProcessedFrameCallback DisplayHandler::GetScreenConnecto
     DisplayHandler::GenerateProcessedFrameCallback callback =
         [](std::uint32_t display_number, std::uint8_t* frame_pixels,
            WebRtcScProcessedFrame& processed_frame) {
+          processed_frame.display_number_ = display_number;
           // TODO(171305898): handle multiple displays.
           if (display_number != 0) {
             processed_frame.is_success_ = false;
