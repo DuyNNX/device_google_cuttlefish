@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d348c46_8346cc71",
+        "filename": "host/frontend/webrtc/lib/audio_device.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-03-25T21:26:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bd945eb_6173bf46",
+      "range": {
+        "startLine": 35,
+        "startChar": 10,
+        "endLine": 35,
+        "endChar": 41
+      },
+      "revId": "253bee8d90d798b3dc916ae9bc4edf088058fdaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96644d4b_844d75ce",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-03-23T01:25:34Z",
       "side": 1,
       "message": "Not an issue with the current definitions of `device_name`, `device_guid`, kAdmMaxDeviceNameSize, and kAdmMaxGuidSize, but might be worth including for safety anyway.\n\nIf the length of the string being copied is longer than the destination, strncpy doesn\u0027t guarantee the destination will be null-terminated.\n\nhttps://en.cppreference.com/w/cpp/string/byte/strncpy\n\nMay be worth adding\n\n  name[webrtc::kAdmMaxDeviceNameSize - 1] \u003d \u0027\\0\u0027;\n  guid[webrtc::kAdmMaxGuidSize - 1] \u003d \u0027\\0\u0027;\n\njust to be safe.",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 54
+      },
+      "revId": "253bee8d90d798b3dc916ae9bc4edf088058fdaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ae8874c_f8d20e2d",
+        "filename": "host/frontend/webrtc/lib/audio_device.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-03-25T21:26:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96644d4b_844d75ce",
       "range": {
         "startLine": 80,
         "startChar": 2,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8cb2500_527ed74b",
+        "filename": "host/frontend/webrtc/lib/audio_device.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-03-25T21:26:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7803934_7354d00e",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 54
+      },
+      "revId": "253bee8d90d798b3dc916ae9bc4edf088058fdaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63a5ca3c_d88c6279",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84a5f2fc_22bd1d9d",
+        "filename": "host/frontend/webrtc/lib/audio_device.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-03-25T21:26:50Z",
+      "side": 1,
+      "message": "Added some comments",
+      "parentUuid": "63a5ca3c_d88c6279",
+      "range": {
+        "startLine": 223,
+        "startChar": 13,
+        "endLine": 223,
+        "endChar": 16
+      },
+      "revId": "253bee8d90d798b3dc916ae9bc4edf088058fdaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30a951fa_6d5684ba",
@@ -106,6 +202,30 @@
       "writtenOn": "2021-03-23T01:25:34Z",
       "side": 1,
       "message": "nit: Changing this to `sizeof(reply[0])` ends up in the same value without having to compare the type here against the type used with `reply`.",
+      "range": {
+        "startLine": 183,
+        "startChar": 35,
+        "endLine": 183,
+        "endChar": 62
+      },
+      "revId": "253bee8d90d798b3dc916ae9bc4edf088058fdaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7620249_4fcccce6",
+        "filename": "host/libs/audio_connector/server.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-03-25T21:26:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30a951fa_6d5684ba",
       "range": {
         "startLine": 183,
         "startChar": 35,
