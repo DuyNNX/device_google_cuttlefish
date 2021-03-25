@@ -41,6 +41,7 @@ cc_binary {
         "boot_image_utils.cc",
         "clean.cc",
         "disk_flags.cc",
+        "flag_classes.cc",
         "flags.cc",
         "image_aggregator.cc",
         "misc_info.cc",
