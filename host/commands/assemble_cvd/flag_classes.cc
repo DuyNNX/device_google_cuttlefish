@@ -140,3 +140,98 @@ void ConfigFlag::LoadFlags() {
 }
 
 }  // namespace cuttlefish
+
+DEFINE_string(boot_image, "",
+              "Location of cuttlefish boot image. If empty it is assumed to be "
+              "boot.img in the directory specified by -system_image_dir.");
+DEFINE_string(data_image, "", "Location of the data partition image.");
+DEFINE_string(super_image, "", "Location of the super partition image.");
+DEFINE_string(misc_image, "",
+              "Location of the misc partition image. If the image does not "
+              "exist, a blank new misc partition image is created.");
+DEFINE_string(metadata_image, "",
+              "Location of the metadata partition image "
+              "to be generated.");
+DEFINE_string(
+    vendor_boot_image, "",
+    "Location of cuttlefish vendor boot image. If empty it is assumed to "
+    "be vendor_boot.img in the directory specified by -system_image_dir.");
+DEFINE_string(vbmeta_image, "",
+              "Location of cuttlefish vbmeta image. If empty it is assumed to "
+              "be vbmeta.img in the directory specified by -system_image_dir.");
+DEFINE_string(
+    vbmeta_system_image, "",
+    "Location of cuttlefish vbmeta_system image. If empty it is assumed to "
+    "be vbmeta_system.img in the directory specified by -system_image_dir.");
+DEFINE_string(esp, "", "Path to ESP partition image (FAT formatted)");
+
+namespace cuttlefish {
+
+SystemImages::SystemImages(SystemImageDir& system_image_dir,
+                           ConfigFlag& config_flag)
+    : system_image_dir_(system_image_dir), config_flag_(config_flag) {}
+
+const std::string& SystemImages::BootImage() { return boot_image_; }
+const std::string& SystemImages::DataImage() { return data_image_; }
+const std::string& SystemImages::SuperImage() { return super_image_; }
+const std::string& SystemImages::MiscImage() { return misc_image_; }
+const std::string& SystemImages::MetadataImage() { return metadata_image_; }
+const std::string& SystemImages::VendorBootImage() {
+  return vendor_boot_image_;
+}
+const std::string& SystemImages::VbmetaImage() { return vbmeta_image_; }
+const std::string& SystemImages::VbmetaSystemImage() {
+  return vbmeta_system_image_;
+}
+const std::string& SystemImages::EspImage() { return esp_image_; }
+
+std::vector<FlagFeature*> SystemImages::FlagDependencies() {
+  return {&system_image_dir_, &config_flag_};
+}
+
+void SystemImages::LoadFlags() {
+  const auto& system_image_dir = system_image_dir_.SystemImageDirPath();
+  CHECK(!system_image_dir.empty()) << "--system_image_dir must be specified.";
+
+  // If user did not specify location of either of these files, expect them to
+  // be placed in --system_image_dir location.
+  std::string default_boot_image = system_image_dir + "/boot.img";
+  SetCommandLineOptionWithMode("boot_image", default_boot_image.c_str(),
+                               google::FlagSettingMode::SET_FLAGS_DEFAULT);
+  std::string default_data_image = system_image_dir + "/userdata.img";
+  SetCommandLineOptionWithMode("data_image", default_data_image.c_str(),
+                               google::FlagSettingMode::SET_FLAGS_DEFAULT);
+  std::string default_metadata_image = system_image_dir + "/metadata.img";
+  SetCommandLineOptionWithMode("metadata_image", default_metadata_image.c_str(),
+                               google::FlagSettingMode::SET_FLAGS_DEFAULT);
+  std::string default_super_image = system_image_dir + "/super.img";
+  SetCommandLineOptionWithMode("super_image", default_super_image.c_str(),
+                               google::FlagSettingMode::SET_FLAGS_DEFAULT);
+  std::string default_misc_image = system_image_dir + "/misc.img";
+  SetCommandLineOptionWithMode("misc_image", default_misc_image.c_str(),
+                               google::FlagSettingMode::SET_FLAGS_DEFAULT);
+  std::string default_vendor_boot_image = system_image_dir + "/vendor_boot.img";
+  SetCommandLineOptionWithMode("vendor_boot_image",
+                               default_vendor_boot_image.c_str(),
+                               google::FlagSettingMode::SET_FLAGS_DEFAULT);
+  std::string default_vbmeta_image = system_image_dir + "/vbmeta.img";
+  SetCommandLineOptionWithMode("vbmeta_image", default_vbmeta_image.c_str(),
+                               google::FlagSettingMode::SET_FLAGS_DEFAULT);
+  std::string default_vbmeta_system_image =
+      system_image_dir + "/vbmeta_system.img";
+  SetCommandLineOptionWithMode("vbmeta_system_image",
+                               default_vbmeta_system_image.c_str(),
+                               google::FlagSettingMode::SET_FLAGS_DEFAULT);
+
+  boot_image_ = FLAGS_boot_image;
+  data_image_ = FLAGS_data_image;
+  super_image_ = FLAGS_super_image;
+  misc_image_ = FLAGS_misc_image;
+  metadata_image_ = FLAGS_metadata_image;
+  vendor_boot_image_ = FLAGS_vendor_boot_image;
+  vbmeta_image_ = FLAGS_vbmeta_image;
+  vbmeta_system_image_ = FLAGS_vbmeta_system_image;
+  esp_image_ = FLAGS_esp;
+}
+
+}  // namespace cuttlefish

@@ -249,10 +249,12 @@ int AssembleCvdMain(int argc, char** argv) {
   // TODO(aosp/1651695): Use fruit
   SystemImageDir system_image_dir;
   ConfigFlag config_flag(system_image_dir);
+  SystemImages system_images(system_image_dir, config_flag);
 
   std::vector<FlagFeature*> flag_features = {
       &system_image_dir,
       &config_flag,
+      &system_images,
   };
 
   std::set<FlagFeature*> handled_features;

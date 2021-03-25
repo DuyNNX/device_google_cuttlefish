@@ -26,7 +26,6 @@
 
 namespace cuttlefish {
 
-bool ResolveInstanceFiles();
 bool ShouldCreateAllCompositeDisks(const CuttlefishConfig& config);
 void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
                             const CuttlefishConfig* config);

@@ -812,10 +812,6 @@ void SetDefaultFlagsForCrosvm() {
 bool ParseCommandLineFlags(KernelConfig* kernel_config) {
   bool invalid_manager = false;
 
-  if (!ResolveInstanceFiles()) {
-    return false;
-  }
-
   ReadKernelConfig(kernel_config);
   if (FLAGS_vm_manager == "") {
     if (IsHostCompatible(kernel_config->target_arch)) {
