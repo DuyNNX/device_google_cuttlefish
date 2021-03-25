@@ -1,0 +1,63 @@
+/*
+ * Copyright (C) 2019 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+#pragma once
+
+#include <string>
+#include <vector>
+
+#include "host/libs/config/cuttlefish_config.h"
+
+namespace cuttlefish {
+
+class FlagFeature {
+ public:
+  FlagFeature() = default;
+  virtual ~FlagFeature();
+
+  /**
+   * LoadFlags must be called on all dependencies before being called on this
+   * instance.
+   */
+  virtual std::vector<FlagFeature*> FlagDependencies() = 0;
+  virtual void LoadFlags() = 0;
+};
+
+class SystemImageDir : public FlagFeature {
+ public:
+  SystemImageDir() = default;
+  const std::string& SystemImageDirPath();
+
+  // FlagFeature
+  std::vector<FlagFeature*> FlagDependencies() override;
+  void LoadFlags() override;
+
+ private:
+  std::string system_image_dir_;
+};
+
+class ConfigFlag : public FlagFeature {
+ public:
+  ConfigFlag(SystemImageDir&);
+
+  // FlagFeature
+  std::vector<FlagFeature*> FlagDependencies() override;
+  void LoadFlags() override;
+
+ private:
+  SystemImageDir& system_image_dir_;
+};
+
+}  // namespace cuttlefish

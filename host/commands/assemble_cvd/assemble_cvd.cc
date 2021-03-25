@@ -26,6 +26,7 @@
 #include "common/libs/utils/tee_logging.h"
 #include "host/commands/assemble_cvd/clean.h"
 #include "host/commands/assemble_cvd/disk_flags.h"
+#include "host/commands/assemble_cvd/flag_classes.h"
 #include "host/commands/assemble_cvd/flags.h"
 #include "host/libs/config/fetcher_config.h"
 
@@ -243,8 +244,45 @@ int AssembleCvdMain(int argc, char** argv) {
   // set gflags defaults to point to kernel/RD from fetcher config
   ExtractKernelParamsFromFetcherConfig(fetcher_config);
 
+  google::ParseCommandLineNonHelpFlags(&argc, &argv, true);
+
+  // TODO(aosp/1651695): Use fruit
+  SystemImageDir system_image_dir;
+  ConfigFlag config_flag(system_image_dir);
+
+  std::vector<FlagFeature*> flag_features = {
+      &system_image_dir,
+      &config_flag,
+  };
+
+  std::set<FlagFeature*> handled_features;
+  // TODO(schuffelen): Use a better algorithm here.
+  while (flag_features.size() > 0) {
+    auto initial_size = flag_features.size();
+    for (auto it = flag_features.begin(); it != flag_features.end();) {
+      auto deps = (*it)->FlagDependencies();
+      bool all_deps_ready = true;
+      for (auto dep : deps) {
+        if (handled_features.count(dep) == 0) {
+          all_deps_ready = false;
+        }
+      }
+      if (all_deps_ready) {
+        (*it)->LoadFlags();
+        handled_features.insert(*it);
+        it = flag_features.erase(it);
+      } else {
+        it++;
+      }
+    }
+    CHECK(flag_features.size() < initial_size) << "Circular flag dependency";
+  }
+
+  google::HandleCommandLineHelpFlags();
+
   KernelConfig kernel_config;
-  CHECK(ParseCommandLineFlags(&argc, &argv, &kernel_config)) << "Failed to parse arguments";
+
+  CHECK(ParseCommandLineFlags(&kernel_config)) << "Failed to parse arguments";
 
   auto config =
       InitFilesystemAndCreateConfig(std::move(fetcher_config), kernel_config);
