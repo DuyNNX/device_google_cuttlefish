@@ -59,6 +59,39 @@ private:
   SystemImageDir& system_image_dir_;
 };
 
+class SystemImages : public FlagFeature {
+public:
+  INJECT(SystemImages(SystemImageDir&, ConfigFlag&));
+  // TODO(schuffelen): Split out dynamically created ones when there is an
+  // assembly feature superclass.
+  const std::string& BootImage();
+  const std::string& DataImage();
+  const std::string& SuperImage();
+  const std::string& MiscImage();
+  const std::string& MetadataImage();
+  const std::string& VendorBootImage();
+  const std::string& VbmetaImage();
+  const std::string& VbmetaSystemImage();
+  const std::string& EspImage();
+
+  // FlagFeature
+  std::vector<FlagFeature*> FlagDependencies() override;
+  void LoadFlags() override;
+private:
+  SystemImageDir& system_image_dir_;
+  ConfigFlag& config_flag_;
+
+  std::string boot_image_;
+  std::string data_image_;
+  std::string super_image_;
+  std::string misc_image_;
+  std::string metadata_image_;
+  std::string vendor_boot_image_;
+  std::string vbmeta_image_;
+  std::string vbmeta_system_image_;
+  std::string esp_image_;
+};
+
 // TODO(schuffelen): Move this elsewhere when the flag features start extending
 // other classes.
 fruit::Component<> getFlagFeaturesComponent();
