@@ -2,6 +2,7 @@
 
 #include <cstdint>
 #include <optional>
+#include <vector>
 
 #include "common/libs/utils/environment.h"
 #include "host/libs/config/cuttlefish_config.h"
@@ -23,5 +24,21 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
 
 std::string GetConfigFilePath(const CuttlefishConfig& config);
 std::string GetCuttlefishEnvPath();
+
+class FlagFeature {
+public:
+  FlagFeature() = default;
+  virtual ~FlagFeature() = default;
+
+  /**
+   * Other FlagFeature* instances whose UpdateFlagDefaults must be called before
+   * UpdateFlagDefaults is called on this instance.
+   */
+  std::vector<FlagFeature*> UpdateFlagDefaultsDependencies() = 0;
+  virtual void UpdateFlagDefaults() = 0;
+
+  virtual void FlagsToConfig(CuttlefishConfig&) = 0;
+  virtual void FlagsToInstanceConfig(CuttlefishConfig::InstanceSpecific&) = 0;
+};
 
 } // namespace cuttlefish
