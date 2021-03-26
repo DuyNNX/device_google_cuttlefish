@@ -17,6 +17,7 @@
 #include "host/libs/config/fetcher_config.h"
 
 #include <fstream>
+#include <functional>
 #include <map>
 #include <string>
 #include <vector>
@@ -95,9 +96,31 @@ std::ostream& operator<<(std::ostream& os, const CvdFile& cvd_file) {
 FetcherConfig::FetcherConfig() : dictionary_(new Json::Value()) {
 }
 
-FetcherConfig::FetcherConfig(FetcherConfig&&) = default;
+FetcherConfig::FetcherConfig(const FetcherConfig& config) {
+  dictionary_ = std::make_unique<Json::Value>(*config.dictionary_);
+}
+
+FetcherConfig::FetcherConfig(FetcherConfig&& config) {
+  dictionary_ = std::move(config.dictionary_);
+  config.dictionary_ = std::make_unique<Json::Value>(new Json::Value());
+}
 
 FetcherConfig::~FetcherConfig() {
+}
+
+FetcherConfig& FetcherConfig::operator=(const FetcherConfig& config) {
+  dictionary_ = std::make_unique<Json::Value>(*config.dictionary_);
+  return *this;
+}
+
+FetcherConfig& FetcherConfig::operator=(FetcherConfig&& config) {
+  dictionary_ = std::move(config.dictionary_);
+  config.dictionary_ = std::make_unique<Json::Value>(new Json::Value());
+  return *this;
+}
+
+bool FetcherConfig::operator==(const FetcherConfig& config) {
+  return *dictionary_ == *config.dictionary_;
 }
 
 bool FetcherConfig::SaveToFile(const std::string& file) const {
@@ -214,3 +237,46 @@ std::string FetcherConfig::FindCvdFileWithSuffix(const std::string& suffix) cons
 }
 
 } // namespace cuttlefish
+
+static size_t JsonHash(const Json::Value& json) {
+  switch (json.type()) {
+    case Json::ValueType::nullValue:
+      return 0;
+    case Json::ValueType::intValue:
+      return std::hash<decltype(json.asLargestInt())>{}(json.asLargestInt());
+    case Json::ValueType::uintValue:
+      return std::hash<decltype(json.asLargestUInt())>{}(json.asLargestUInt());
+    case Json::ValueType::realValue:
+      return std::hash<decltype(json.asDouble())>{}(json.asDouble());
+    case Json::ValueType::stringValue:
+      return std::hash<decltype(json.asString())>{}(json.asString());
+    case Json::ValueType::booleanValue:
+      return std::hash<decltype(json.asBool())>{}(json.asBool());
+    case Json::ValueType::arrayValue: {
+      size_t hash_value = Json::ValueType::arrayValue;
+      for (size_t i = 0; i < json.size(); i++) {
+        hash_value ^= JsonHash(json.get(i, Json::Value(0)));
+      }
+      return hash_value;
+    }
+    case Json::ValueType::objectValue: {
+      size_t hash_value = Json::ValueType::arrayValue;
+      for (const auto& member_name : json.getMemberNames()) {
+        hash_value ^= std::hash<std::string>{}(member_name);
+        hash_value ^= JsonHash(json.get(member_name, Json::Value(0)));
+      }
+      return hash_value;
+    }
+    default:
+      LOG(FATAL) << "Unexpected json value type: " << json.type();
+      return 0;
+  }
+}
+
+namespace std {
+
+size_t hash<cuttlefish::FetcherConfig>::operator()(const cuttlefish::FetcherConfig& config) const {
+  return JsonHash(*config.dictionary_);
+}
+
+} // namespace std

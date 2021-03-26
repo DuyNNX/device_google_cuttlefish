@@ -25,6 +25,21 @@ class Value;
 
 namespace cuttlefish {
 
+class FetcherConfig;
+
+} // namespace cuttlefish
+
+namespace std {
+
+template<>
+struct hash<cuttlefish::FetcherConfig> {
+  size_t operator()(const cuttlefish::FetcherConfig&) const;
+};
+
+} // namespace std
+
+namespace cuttlefish {
+
 // Order in enum is not guaranteed to be stable, serialized as a string.
 enum FileSource {
   UNKNOWN_PURPOSE = 0,
@@ -68,8 +83,12 @@ class FetcherConfig {
   std::unique_ptr<Json::Value> dictionary_;
 public:
   FetcherConfig();
+  FetcherConfig(const FetcherConfig&);
   FetcherConfig(FetcherConfig&&);
   ~FetcherConfig();
+  FetcherConfig& operator=(const FetcherConfig&);
+  FetcherConfig& operator=(FetcherConfig&&);
+  bool operator==(const FetcherConfig&);
 
   bool SaveToFile(const std::string& file) const;
   bool LoadFromFile(const std::string& file);
@@ -81,6 +100,8 @@ public:
   std::map<std::string, CvdFile> get_cvd_files() const;
 
   std::string FindCvdFileWithSuffix(const std::string& suffix) const;
+
+  friend size_t std::hash<FetcherConfig>::operator()(const FetcherConfig&) const;
 };
 
 } // namespace cuttlefish
