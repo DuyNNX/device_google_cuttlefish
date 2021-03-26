@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56e59e73_24da9da8",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-03-26T04:35:41Z",
+      "side": 1,
+      "message": "a better algorithm is not really important because there are always going to be very few flags... but I couldn\u0027t resist 😊\n\nIf you do a post order traversal from every flag to its dependencies you can guarantee that you\u0027ll visit each flag at most 3 times (when you first find it as dependency of another flag, after you dealt with all its dependencies and process it and when you iterate over it in the outermost loop and skip it) which guarantees O(N). You need a set to mark flags as visited and skip them on the outer loop and another set to keep track of what flags are in the stack while doing the traversal to detect loops.",
+      "range": {
+        "startLine": 252,
+        "startChar": 29,
+        "endLine": 252,
+        "endChar": 45
+      },
+      "revId": "47458e51ebb916fc9c38728c544dc7298e662fad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
