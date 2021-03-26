@@ -229,7 +229,7 @@ int AssembleCvdMain(int argc, char** argv) {
 
   google::ParseCommandLineNonHelpFlags(&argc, &argv, true);
 
-  fruit::Injector<> injector(getFlagFeaturesComponent, &fetcher_config);
+  fruit::Injector<KernelConfigReader> injector(getFlagFeaturesComponent, &fetcher_config);
   std::vector<FlagFeature*> flag_features = injector.getMultibindings<FlagFeature>();
   std::set<FlagFeature*> handled_features;
   // TODO(schuffelen): Use a better algorithm here.
@@ -256,9 +256,9 @@ int AssembleCvdMain(int argc, char** argv) {
 
   google::HandleCommandLineHelpFlags();
 
-  KernelConfig kernel_config;
+  const auto& kernel_config = injector.get<KernelConfigReader&>().Config();
 
-  CHECK(ParseCommandLineFlags(&kernel_config)) << "Failed to parse arguments";
+  CHECK(ParseCommandLineFlags(kernel_config)) << "Failed to parse arguments";
 
   auto config =
       InitFilesystemAndCreateConfig(std::move(fetcher_config), kernel_config);

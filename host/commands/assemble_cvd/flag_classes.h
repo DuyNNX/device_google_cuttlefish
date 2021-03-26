@@ -24,9 +24,12 @@
 
 namespace cuttlefish {
 
+// TODO(schuffelen): Remove this from the explicit component return types.
+class KernelConfigReader;
+
 // TODO(schuffelen): Move this elsewhere when the flag features start extending
 // other classes.
-fruit::Component<> getFlagFeaturesComponent(FetcherConfig*);
+fruit::Component<KernelConfigReader> getFlagFeaturesComponent(FetcherConfig*);
 
 class FlagFeature {
 public:
@@ -112,6 +115,28 @@ private:
 
   std::string kernel_path_;
   std::string initramfs_path_;
+};
+
+struct KernelConfig {
+  Arch target_arch;
+  bool bootconfig_supported;
+};
+
+class KernelConfigReader : public FlagFeature {
+public:
+  INJECT(KernelConfigReader(KernelParams&, SystemImages&));
+  const KernelConfig& Config();
+
+  //FlagFeature
+  std::vector<FlagFeature*> FlagDependencies() override;
+  void LoadFlags() override;
+private:
+  KernelParams& kernel_params_;
+  SystemImages& system_images_;
+
+  KernelConfig ReadKernelConfig();
+
+  KernelConfig kernel_config_;
 };
 
 } // namespace cuttlefish
