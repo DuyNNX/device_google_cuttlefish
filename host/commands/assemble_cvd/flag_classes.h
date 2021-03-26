@@ -19,6 +19,7 @@
 #include <vector>
 
 #include "host/libs/config/cuttlefish_config.h"
+#include "host/libs/config/fetcher_config.h"
 
 namespace cuttlefish {
 
@@ -92,6 +93,24 @@ class SystemImages : public FlagFeature {
   std::string vbmeta_image_;
   std::string vbmeta_system_image_;
   std::string esp_image_;
+};
+
+class KernelParams : public FlagFeature {
+ public:
+  KernelParams(FetcherConfig&, ConfigFlag&);
+  const std::string& KernelPath();
+  const std::string& InitramfsPath();
+
+  // FlagFeature
+  std::vector<FlagFeature*> FlagDependencies() override;
+  void LoadFlags() override;
+
+ private:
+  FetcherConfig& fetcher_config_;
+  ConfigFlag& config_flag_;
+
+  std::string kernel_path_;
+  std::string initramfs_path_;
 };
 
 }  // namespace cuttlefish
