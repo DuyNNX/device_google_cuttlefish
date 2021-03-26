@@ -113,4 +113,27 @@ class KernelParams : public FlagFeature {
   std::string initramfs_path_;
 };
 
+struct KernelConfig {
+  Arch target_arch;
+  bool bootconfig_supported;
+};
+
+class KernelConfigReader : public FlagFeature {
+ public:
+  KernelConfigReader(KernelParams&, SystemImages&);
+  const KernelConfig& Config();
+
+  // FlagFeature
+  std::vector<FlagFeature*> FlagDependencies() override;
+  void LoadFlags() override;
+
+ private:
+  KernelParams& kernel_params_;
+  SystemImages& system_images_;
+
+  KernelConfig ReadKernelConfig();
+
+  KernelConfig kernel_config_;
+};
+
 }  // namespace cuttlefish
