@@ -19,9 +19,14 @@
 #include <vector>
 
 #include "fruit/fruit.h"
+#include "host/libs/config/fetcher_config.h"
 #include "host/libs/config/cuttlefish_config.h"
 
 namespace cuttlefish {
+
+// TODO(schuffelen): Move this elsewhere when the flag features start extending
+// other classes.
+fruit::Component<> getFlagFeaturesComponent(FetcherConfig*);
 
 class FlagFeature {
 public:
@@ -92,8 +97,21 @@ private:
   std::string esp_image_;
 };
 
-// TODO(schuffelen): Move this elsewhere when the flag features start extending
-// other classes.
-fruit::Component<> getFlagFeaturesComponent();
+class KernelParams : public FlagFeature {
+public:
+  INJECT(KernelParams(FetcherConfig&, ConfigFlag&));
+  const std::string& KernelPath();
+  const std::string& InitramfsPath();
 
-}
+  //FlagFeature
+  std::vector<FlagFeature*> FlagDependencies() override;
+  void LoadFlags() override;
+private:
+  FetcherConfig& fetcher_config_;
+  ConfigFlag& config_flag_;
+
+  std::string kernel_path_;
+  std::string initramfs_path_;
+};
+
+} // namespace cuttlefish

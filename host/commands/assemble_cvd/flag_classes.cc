@@ -32,11 +32,15 @@ namespace cuttlefish {
 
 FlagFeature::~FlagFeature() = default;
 
-fruit::Component<> getFlagFeaturesComponent() {
+// TODO(schuffelen): Fix argument when https://github.com/google/fruit/issues/99
+// is resolved.
+fruit::Component<> getFlagFeaturesComponent(FetcherConfig* fetcher_config) {
   return fruit::createComponent()
+      .bindInstance(*fetcher_config)
       .addMultibinding<FlagFeature, SystemImageDir>()
       .addMultibinding<FlagFeature, ConfigFlag>()
-      .addMultibinding<FlagFeature, SystemImages>();
+      .addMultibinding<FlagFeature, SystemImages>()
+      .addMultibinding<FlagFeature, KernelParams>();
 }
 
 }
@@ -233,6 +237,43 @@ void SystemImages::LoadFlags() {
   vbmeta_image_ = FLAGS_vbmeta_image;
   vbmeta_system_image_ = FLAGS_vbmeta_system_image;
   esp_image_ = FLAGS_esp;
+}
+
+} // namespace cuttlefish
+
+DEFINE_string(kernel_path, "",
+              "Path to the kernel. Overrides the one from the boot image");
+DEFINE_string(initramfs_path, "", "Path to the initramfs");
+
+namespace cuttlefish {
+
+KernelParams::KernelParams(FetcherConfig& fetcher_config, ConfigFlag& config_flag)
+    : fetcher_config_(fetcher_config), config_flag_(config_flag) {
+}
+
+const std::string& KernelParams::KernelPath() { return kernel_path_; }
+const std::string& KernelParams::InitramfsPath() { return initramfs_path_; }
+
+std::vector<FlagFeature*> KernelParams::FlagDependencies() {
+  return {&config_flag_};
+}
+
+constexpr char kKernelDefaultPath[] = "kernel";
+constexpr char kInitramfsImg[] = "initramfs.img";
+void KernelParams::LoadFlags() {
+  const auto& discovered_kernel =
+      fetcher_config_.FindCvdFileWithSuffix(kKernelDefaultPath);
+  const auto& discovered_ramdisk =
+      fetcher_config_.FindCvdFileWithSuffix(kInitramfsImg);
+
+  SetCommandLineOptionWithMode("kernel_path", discovered_kernel.c_str(),
+                               SET_FLAGS_DEFAULT);
+
+  SetCommandLineOptionWithMode("initramfs_path", discovered_ramdisk.c_str(),
+                               SET_FLAGS_DEFAULT);
+
+  kernel_path_ = FLAGS_kernel_path;
+  initramfs_path_ = FLAGS_initramfs_path;
 }
 
 } // namespace cuttlefish
