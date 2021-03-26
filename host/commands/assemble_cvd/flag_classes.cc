@@ -24,7 +24,9 @@
 #include "json/writer.h"
 #include "json/json.h"
 #include "gflags/gflags.h"
+#include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/files.h"
+#include "common/libs/utils/subprocess.h"
 
 using google::FlagSettingMode::SET_FLAGS_DEFAULT;
 
@@ -34,13 +36,14 @@ FlagFeature::~FlagFeature() = default;
 
 // TODO(schuffelen): Fix argument when https://github.com/google/fruit/issues/99
 // is resolved.
-fruit::Component<> getFlagFeaturesComponent(FetcherConfig* fetcher_config) {
+fruit::Component<KernelConfigReader> getFlagFeaturesComponent(FetcherConfig* fetcher_config) {
   return fruit::createComponent()
       .bindInstance(*fetcher_config)
       .addMultibinding<FlagFeature, SystemImageDir>()
       .addMultibinding<FlagFeature, ConfigFlag>()
       .addMultibinding<FlagFeature, SystemImages>()
-      .addMultibinding<FlagFeature, KernelParams>();
+      .addMultibinding<FlagFeature, KernelParams>()
+      .addMultibinding<FlagFeature, KernelConfigReader>();
 }
 
 }
@@ -274,6 +277,80 @@ void KernelParams::LoadFlags() {
 
   kernel_path_ = FLAGS_kernel_path;
   initramfs_path_ = FLAGS_initramfs_path;
+}
+
+KernelConfigReader::KernelConfigReader(KernelParams& kernel_params, SystemImages& system_images)
+    : kernel_params_(kernel_params), system_images_(system_images) {
+}
+
+const KernelConfig& KernelConfigReader::Config() {
+  return kernel_config_;
+}
+
+std::vector<FlagFeature*> KernelConfigReader::FlagDependencies() {
+  return {&kernel_params_, &system_images_};
+}
+
+#ifdef __ANDROID__
+KernelConfig KernelConfigReader::ReadKernelConfig() {
+  KernelConfig kernel_config;
+  // QEMU isn't on Android, so always follow host arch
+  kernel_config.target_arch = HostArch();
+  kernel_config.bootconfig_supported = true;
+  return kernel_config;
+}
+#else
+KernelConfig KernelConfigReader::ReadKernelConfig() {
+  KernelConfig kernel_config;
+  // extract-ikconfig can be called directly on the boot image since it looks
+  // for the ikconfig header in the image before extracting the config list.
+  // This code is liable to break if the boot image ever includes the
+  // ikconfig header outside the kernel.
+  const auto& kernel_image_path =
+      kernel_params_.KernelPath().size() ? kernel_params_.KernelPath() : system_images_.BootImage();
+
+  Command ikconfig_cmd(HostBinaryPath("extract-ikconfig"));
+  ikconfig_cmd.AddParameter(kernel_image_path);
+
+  std::string current_path = StringFromEnv("PATH", "");
+  std::string bin_folder = DefaultHostArtifactsPath("bin");
+  ikconfig_cmd.SetEnvironment({"PATH=" + current_path + ":" + bin_folder});
+
+  std::string ikconfig_path =
+      StringFromEnv("TEMP", "/tmp") + "/ikconfig.XXXXXX";
+  auto ikconfig_fd = SharedFD::Mkstemp(&ikconfig_path);
+  CHECK(ikconfig_fd->IsOpen())
+      << "Unable to create ikconfig file: " << ikconfig_fd->StrError();
+  ikconfig_cmd.RedirectStdIO(Subprocess::StdIOChannel::kStdOut, ikconfig_fd);
+
+  auto ikconfig_proc = ikconfig_cmd.Start();
+  CHECK(ikconfig_proc.Started() && ikconfig_proc.Wait() == 0)
+      << "Failed to extract ikconfig from " << kernel_image_path;
+
+  std::string config = ReadFile(ikconfig_path);
+
+  if (config.find("\nCONFIG_ARM=y") != std::string::npos) {
+    kernel_config.target_arch = Arch::Arm;
+  } else if (config.find("\nCONFIG_ARM64=y") != std::string::npos) {
+    kernel_config.target_arch = Arch::Arm64;
+  } else if (config.find("\nCONFIG_X86_64=y") != std::string::npos) {
+    kernel_config.target_arch = Arch::X86_64;
+  } else if (config.find("\nCONFIG_X86=y") != std::string::npos) {
+    kernel_config.target_arch = Arch::X86;
+  } else {
+    LOG(FATAL) << "Unknown target architecture";
+  }
+  kernel_config.bootconfig_supported =
+      config.find("\nCONFIG_BOOT_CONFIG=y") != std::string::npos;
+
+  unlink(ikconfig_path.c_str());
+
+  return kernel_config;
+}
+#endif  // #ifdef __ANDROID__
+
+void KernelConfigReader::LoadFlags() {
+  kernel_config_ = ReadKernelConfig();
 }
 
 } // namespace cuttlefish
