@@ -34,6 +34,23 @@
       "parentUuid": "8edc7d66_181c0516",
       "revId": "0dbc870a3dce5debf17b2f74a5552b448587eb34",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f63d969_5d6b1d09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-03-29T19:03:17Z",
+      "side": 1,
+      "message": "presubmit test failure indicates that I did start presubmit test too early. The two Android.bp CLs are not yet reflected in the presubmit, or partially reflected. ",
+      "revId": "0dbc870a3dce5debf17b2f74a5552b448587eb34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
