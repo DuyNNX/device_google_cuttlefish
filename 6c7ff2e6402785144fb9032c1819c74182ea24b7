@@ -1,0 +1,47 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009405974",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1655090?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "ccc9a298_1cf940b3",
+          "description": "Change to \"host/frontend/vnc_server/main.cpp\"",
+          "replacements": [
+            {
+              "path": "host/frontend/vnc_server/main.cpp",
+              "range": {
+                "startLine": 49,
+                "startChar": 58,
+                "endLine": 49,
+                "endChar": 67
+              },
+              "replacement": "aggressive"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "0598e425_214766a2",
+        "filename": "host/frontend/vnc_server/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-03-29T04:43:44Z",
+      "side": 1,
+      "message": "Common typo found: \"agressive\" -- should it be \"aggressive\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 49,
+        "startChar": 58,
+        "endLine": 49,
+        "endChar": 67
+      },
+      "revId": "6c7ff2e6402785144fb9032c1819c74182ea24b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
