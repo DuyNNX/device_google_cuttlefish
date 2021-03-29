@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d751094_7dde98bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-03-29T21:47:23Z",
+      "side": 1,
+      "message": "Not sure why. A base class has two pure virtual functions. The derived class implemented virtual destructor -- not the base. The compilation seemed Ok with m -j20 for the default target but not with one of the presubmit build targets. Fixed it in the new patch.",
+      "revId": "03c549199108e3320793a88369949ae041b8c265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
