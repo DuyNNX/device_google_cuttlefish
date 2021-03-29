@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11e3a5e2_0a79fd7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1015680
+      },
+      "writtenOn": "2021-03-29T20:09:29Z",
+      "side": 1,
+      "message": "https://android-review.googlesource.com/c/platform/packages/modules/NeuralNetworks/+/1655708 is the fix for VTS failures, I would prefer fix to this revert, test cop (pshriva@google.com) is ok to wait for fix presubmits to pass.",
+      "revId": "b7fe84a1f3ab3c045d6422eec5de8f20d4f87220",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
