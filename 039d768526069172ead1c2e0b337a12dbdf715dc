@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009405737",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1655090?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "680fe0fa_b7bbe648",
+          "description": "Change to \"host/commands/confui_test/confui_mock.cc\"",
+          "replacements": [
+            {
+              "path": "host/commands/confui_test/confui_mock.cc",
+              "range": {
+                "startLine": 64,
+                "startChar": 21,
+                "endLine": 64,
+                "endChar": 31
+              },
+              "replacement": "imitation"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "c31ea129_f674717b",
+        "filename": "host/commands/confui_test/confui_mock.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-03-29T04:27:19Z",
+      "side": 1,
+      "message": "Common typo found: \"immitation\" -- should it be \"imitation\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 64,
+        "startChar": 21,
+        "endLine": 64,
+        "endChar": 31
+      },
+      "revId": "039d768526069172ead1c2e0b337a12dbdf715dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009405737",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1655090?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "7dcbd0ac_0053e574",
+          "description": "Change to \"host/frontend/vnc_server/main.cpp\"",
+          "replacements": [
+            {
+              "path": "host/frontend/vnc_server/main.cpp",
+              "range": {
+                "startLine": 49,
+                "startChar": 58,
+                "endLine": 49,
+                "endChar": 67
+              },
+              "replacement": "aggressive"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "a971bb71_0762f0d7",
+        "filename": "host/frontend/vnc_server/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-03-29T04:27:19Z",
+      "side": 1,
+      "message": "Common typo found: \"agressive\" -- should it be \"aggressive\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 49,
+        "startChar": 58,
+        "endLine": 49,
+        "endChar": 67
+      },
+      "revId": "039d768526069172ead1c2e0b337a12dbdf715dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009405737",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1655090?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "37acd2bd_1b843359",
+          "description": "Change to \"host/libs/confui/session.cc\"",
+          "replacements": [
+            {
+              "path": "host/libs/confui/session.cc",
+              "range": {
+                "startLine": 104,
+                "startChar": 22,
+                "endLine": 104,
+                "endChar": 31
+              },
+              "replacement": "explicitly"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "cbd86b27_b974c4f3",
+        "filename": "host/libs/confui/session.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-03-29T04:27:19Z",
+      "side": 1,
+      "message": "Common typo found: \"explictly\" -- should it be \"explicitly\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 104,
+        "startChar": 22,
+        "endLine": 104,
+        "endChar": 31
+      },
+      "revId": "039d768526069172ead1c2e0b337a12dbdf715dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009405737",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1655090?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "2c283fca_fde6e37d",
+          "description": "Change to \"host/libs/confui/session.cc\"",
+          "replacements": [
+            {
+              "path": "host/libs/confui/session.cc",
+              "range": {
+                "startLine": 219,
+                "startChar": 14,
+                "endLine": 219,
+                "endChar": 19
+              },
+              "replacement": "valid"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "09d62b51_91d85ff4",
+        "filename": "host/libs/confui/session.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-03-29T04:27:19Z",
+      "side": 1,
+      "message": "Common typo found: \"vaild\" -- should it be \"valid\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 219,
+        "startChar": 14,
+        "endLine": 219,
+        "endChar": 19
+      },
+      "revId": "039d768526069172ead1c2e0b337a12dbdf715dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
