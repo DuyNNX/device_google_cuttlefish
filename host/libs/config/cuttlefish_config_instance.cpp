@@ -435,6 +435,16 @@ std::string CuttlefishConfig::InstanceSpecific::frames_socket_path() const {
   return PerInstanceInternalPath("frames.sock");
 }
 
+std::string CuttlefishConfig::InstanceSpecific::confui_input_socket_path()
+    const {
+  return PerInstanceInternalPath("confui_virtual_input.sock");
+}
+
+std::string CuttlefishConfig::InstanceSpecific::confui_mock_guest_socket_path()
+    const {
+  return PerInstanceInternalPath("confui_mock_guest.sock");
+}
+
 static constexpr char kWifiMacAddress[] = "wifi_mac_address";
 void CuttlefishConfig::MutableInstanceSpecific::set_wifi_mac_address(
     const std::array<unsigned char, 6>& mac_address) {
