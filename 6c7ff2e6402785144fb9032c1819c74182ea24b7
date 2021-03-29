@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8b40d4f_ff147e79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-03-29T04:58:46Z",
+      "side": 1,
+      "message": "Could you review the changes for host service? The details are:\n https://b.corp.google.com/issues/183669498#comment4\n\nPlease note that this change requires the two CLs below:\n https://android-review.googlesource.com/c/platform/system/teeui/+/1653014/\n https://android-review.googlesource.com/c/platform/external/freetype/+/1654107/\n\nThe change is part of the webRTC and VNC streamers. This has minimal to no impact on all the other existing implementations. For the first place, the new code does not do anything unless confirmation UI mode is on except these two:\n  1. opening a name socket, and let a thread listen to it\n  2. opening another named socket, let two new threads are connected via the socket but sends nothing\n\nThe way confirmation UI is on is only by sending some command messages to the named socket in 1. For example, a newly included standalone host application, mock_cvd could send such messages. But the existing cuttlefish implementation won\u0027t send such messages to the particular socket, and thus won\u0027t start confirmation UI mode. Therefore, all that would become different by this commit will be the two wasted sockets. \n\nI got notice that there\u0027s a hook that verifies the code style. The hook reformatted my code. I followed that style for now. ",
+      "revId": "6c7ff2e6402785144fb9032c1819c74182ea24b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
