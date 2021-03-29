@@ -16,6 +16,52 @@
       "message": "I find that webRTC process is aborted when http_proxy is set. webRTC tries to connect the proxy server instead of 0.0.0.0:8443.\n\nI\u0027ve attached log messages;\n\nwebRTC E 03-26 16:30:25 10101 10142 streamer.cpp:360] Error on connection with the operator: read failed\nwebRTC F 03-26 16:30:25 10101 10136 main.cpp:74] Error encountered in connection with Operator\nrun_cvd I 03-26 16:30:26 10090 10090 process_monitor.cc:121] Detected exit of monitored subprocess /ssd/ci.android.cf/bin/webRTC\nrun_cvd E 03-26 16:30:26 10090 10090 process_monitor.cc:126] Subprocess /ssd/ci.android.cf/bin/webRTC (10101) was interrupted by a signal: 6\n",
       "revId": "e5be4b3c0c8412741f9146e698c0acabdd19bd48",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6034549_0591a945",
+        "filename": "common/libs/utils/subprocess.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-03-29T16:15:56Z",
+      "side": 1,
+      "message": "Please use camel case for function names: UnsetFromEnvironment.",
+      "range": {
+        "startLine": 78,
+        "startChar": 5,
+        "endLine": 78,
+        "endChar": 22
+      },
+      "revId": "e5be4b3c0c8412741f9146e698c0acabdd19bd48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80c4116d_8fcc22ff",
+        "filename": "common/libs/utils/subprocess.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-03-29T16:15:56Z",
+      "side": 1,
+      "message": "nit: please rename as UnsetFromEnvironment: When I first read it I thought you were removing the entire environment and not just a few entries.",
+      "range": {
+        "startLine": 167,
+        "startChar": 7,
+        "endLine": 167,
+        "endChar": 23
+      },
+      "revId": "e5be4b3c0c8412741f9146e698c0acabdd19bd48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
