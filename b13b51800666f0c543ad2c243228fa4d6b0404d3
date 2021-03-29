@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59ab1856_90244ac6",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-03-29T21:30:58Z",
+      "side": 1,
+      "message": "this line should be commented out too",
+      "range": {
+        "startLine": 515,
+        "startChar": 0,
+        "endLine": 515,
+        "endChar": 36
+      },
+      "revId": "b13b51800666f0c543ad2c243228fa4d6b0404d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
