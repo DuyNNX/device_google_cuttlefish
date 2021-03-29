@@ -1,0 +1,40 @@
+# send "start" to initiate a confirmation UI session named "chase"
+# "Hello Cory" is the message
+# start requires "ack". If ack returns error, that's an error on the
+# host side.
+start chase Hello Cory
+cliack chase
+
+# start command is ack'ed, so wait confirm or cancel from the chase
+# session. Note that this could return either error or response
+clirespond chase
+# give a cancel/confirm here to chase
+suspend chase
+cliack chase
+
+# HAL sleeps, running Google app
+sleep 15
+start google Hello Sophia
+cliack google
+# don't give response
+sleep 5
+
+suspend google
+cliack google
+sleep 15
+restore chase
+cliack chase
+sleep 5
+
+# now.. respond is given. Let's stop & close the session
+stop chase
+cliack chase
+
+# mock will sleep. Real users can't be that fast, either
+sleep 15
+
+restore google
+cliack google
+clirespond google
+stop google
+sleep 5

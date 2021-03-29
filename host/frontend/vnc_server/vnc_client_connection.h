@@ -29,6 +29,7 @@
 #include "host/frontend/vnc_server/blackboard.h"
 #include "host/frontend/vnc_server/virtual_inputs.h"
 #include "host/frontend/vnc_server/vnc_utils.h"
+#include "host/libs/confui/host_virtual_input.h"
 
 namespace cuttlefish {
 namespace vnc {
