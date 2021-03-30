@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75ad542b_adb61e55",
+        "filename": "common/libs/utils/subprocess.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-03-30T00:55:28Z",
+      "side": 1,
+      "message": "The other option would\u0027ve been to name this one UnsetFromEnvironmentInner or something like that, but this is good too since the function is internal to this file and the code is pretty simple.",
+      "parentUuid": "b78ff950_7cb70cf0",
+      "range": {
+        "startLine": 78,
+        "startChar": 5,
+        "endLine": 78,
+        "endChar": 22
+      },
+      "revId": "e5be4b3c0c8412741f9146e698c0acabdd19bd48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80c4116d_8fcc22ff",
