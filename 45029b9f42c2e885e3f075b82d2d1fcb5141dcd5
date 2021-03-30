@@ -1,0 +1,1223 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3171817_c5abbf44",
+        "filename": "host/commands/confui_test/confui_mock.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Please don\u0027t use `using namespace ...`\n\nSee https://google.github.io/styleguide/cppguide.html#Namespaces",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 37
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ead03d77_32027aea",
+        "filename": "host/commands/confui_test/confui_mock.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "This only has one caller, and that function only runs on one thread.\n\nMight as well use LOG(INFO) where this is called?",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 39,
+        "endChar": 10
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eee776c_56922fa3",
+        "filename": "host/commands/confui_test/confui_mock.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "This can also use \"std::chrono::seconds\".",
+      "range": {
+        "startLine": 94,
+        "startChar": 34,
+        "endLine": 94,
+        "endChar": 45
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cc56d2b_6b549209",
+        "filename": "host/commands/confui_test/confui_mock_helper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Delete if unused?",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 55
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5424fa33_ccb5bbd7",
+        "filename": "host/commands/confui_test/confui_mock_helper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "using LOG(ERROR) etc. would also give filenames and line numbers for these messages.",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 113,
+        "endChar": 8
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8930ebe_d2b0f3a8",
+        "filename": "host/commands/confui_test/confui_mock_helper.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Please don\u0027t use `using namespace ...`\n\nSee https://google.github.io/styleguide/cppguide.html#Namespaces",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 37
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6ff9cb1_b2e5295f",
+        "filename": "host/commands/confui_test/confui_mock_helper.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Is it possible to use android::base::Trim here?\n\nhttps://cs.android.com/android/platform/superproject/+/master:system/libbase/strings.cpp;l\u003d49;drc\u003d80ac17bb31d40393b1a61db0b7b45e5f2afecf76",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 69
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17a95bd7_820ceca9",
+        "filename": "host/commands/confui_test/confui_mock_helper.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "nit: const std::string\u0026",
+      "range": {
+        "startLine": 69,
+        "startChar": 39,
+        "endLine": 69,
+        "endChar": 50
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "065ce8cc_7529141a",
+        "filename": "host/commands/confui_test/confui_mock_helper.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "nit: const std::string\u0026",
+      "range": {
+        "startLine": 69,
+        "startChar": 15,
+        "endLine": 69,
+        "endChar": 26
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82b14021_25a3a342",
+        "filename": "host/frontend/vnc_server/virtual_inputs.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "It\u0027s strange to claim DEBUG_ for confirmationUI-specific logging. What makes `DEBUG_` special to confirmationUI and not another library?",
+      "range": {
+        "startLine": 34,
+        "startChar": 35,
+        "endLine": 34,
+        "endChar": 78
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4b177a4_b1bd41ef",
+        "filename": "host/frontend/vnc_server/vnc_server.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "nit: to",
+      "range": {
+        "startLine": 62,
+        "startChar": 41,
+        "endLine": 62,
+        "endChar": 43
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efd372d2_d252e528",
+        "filename": "host/frontend/vnc_server/vnc_server.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Is std::shared_ptr necessary here, or would simple references also work?\n\nSee go/cpp-primer#shared_ptr\n\nIf these are accepted as references, then it\u0027s a declaration that the parameter objects should outlive the HostServer instance. Based on the implementations in vnc_server/main.cpp and webrtc/main.cpp this seems easy to guarantee. First ScreenConnector is created, then HostServer is created, then this is created.",
+      "range": {
+        "startLine": 42,
+        "startChar": 6,
+        "endLine": 43,
+        "endChar": 74
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbcd1259_0433be6b",
+        "filename": "host/frontend/vnc_server/vnc_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Can this be a std::unique_ptr?\n\nSee go/cpp-primer#shared_ptr",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 17
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e593b390_e5216ca4",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Following https://google.github.io/styleguide/cppguide.html#Inheritance\n\n  When a sub-class inherits from a base class, it includes the definitions of all the data and operations that the base class defines. \"Interface inheritance\" is inheritance from a pure abstract base class (one with no state or defined methods); all other inheritance is \"implementation inheritance\".\n  ... \n  Multiple inheritance is permitted, but multiple implementation inheritance is strongly discouraged.\n\nIs inheritance necessary to implement this? Can this class instead use composition where it owns or has a reference to `ConnectionObserverDefaultImpl` instance? Both can implement `cuttlefish::webrtc_streaming::ConnectionObserver` still.",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 68
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8ac770a_d7b73531",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Can this be just a reference?\n\nSee go/cpp-primer#shared_ptr",
+      "range": {
+        "startLine": 308,
+        "startChar": 6,
+        "endLine": 308,
+        "endChar": 53
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "728585ac_a73c0aa0",
+        "filename": "host/frontend/webrtc/connection_observer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Can this be a HostServer\u0026 reference?\n\nSee go/cpp-primer#shared_ptr",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 53
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "debca2b4_df7efef5",
+        "filename": "host/frontend/webrtc/display_handler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "nit: public ScreenConnectorFrameInfo\n\nSee https://google.github.io/styleguide/cppguide.html#Inheritance",
+      "range": {
+        "startLine": 36,
+        "startChar": 32,
+        "endLine": 36,
+        "endChar": 56
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8780ebb_9c15a29d",
+        "filename": "host/frontend/webrtc/display_handler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Can this be a std::unique_ptr?\n\nSee go/cpp-primer#shared_ptr",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 41
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62117c91_f1b14ca8",
+        "filename": "host/libs/confui/host_mode_ctrl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "This method has no callers yet, is it necessary?",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 26
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "056e3464_9bc051eb",
+        "filename": "host/libs/confui/host_mode_ctrl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "This method has no callers yet, is it necessary?",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 25
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4279b6ed_73c3bdf0",
+        "filename": "host/libs/confui/host_mode_ctrl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Can this class have a public constructor rather than this shared_ptr logic?\n\nSee go/cpp-primer#shared_ptr\n\nThe class isn\u0027t a singleton and the static Get function never fails.",
+      "range": {
+        "startLine": 125,
+        "startChar": 2,
+        "endLine": 128,
+        "endChar": 3
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fb3a3d5_eff28d27",
+        "filename": "host/libs/confui/host_renderer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Can this return a std::unique_ptr?\n\nSee go/cpp-primer#shared_ptr",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 29
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b971bb3_f2a2ecb0",
+        "filename": "host/libs/confui/host_renderer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Can this return a std::unique_ptr?\n\nSee go/cpp-primer#shared_ptr",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 30
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4de5ca0_ee49614d",
+        "filename": "host/libs/confui/host_renderer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Can the commit message or the source include a reference to the source that this was taken from?\n\ne.g. in this case, this function looks like it\u0027s from here:\nhttps://android.googlesource.com/trusty/app/confirmationui/+/0429cc7/src/trusty_confirmation_ui.cpp#101",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 21
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb07de90_653e98fb",
+        "filename": "host/libs/confui/host_server.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "nit: SharedFD instances will automatically go out of scope when the last reference is deleted.",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 3
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42f48ac7_709f72e3",
+        "filename": "host/libs/confui/host_server.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "This socket may fail to open, in which case\n\n  host_user_input_serv_socket_-\u003eIsOpen()\n\nwould return `false` and the SharedFD internal descriptor number would be -1.",
+      "range": {
+        "startLine": 69,
+        "startChar": 35,
+        "endLine": 69,
+        "endChar": 74
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cdd0f49_f5d5d894",
+        "filename": "host/libs/confui/host_server.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "This socket may fail to open, in which case\n\n  mock_guest_hal_socket_-\u003eIsOpen()\n\nwould return `false` and the SharedFD internal descriptor number would be -1.",
+      "range": {
+        "startLine": 71,
+        "startChar": 29,
+        "endLine": 71,
+        "endChar": 69
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7581f6f6_f4baad83",
+        "filename": "host/libs/confui/host_server.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "This socket may fail to open, in which case\n\n  host_user_input_cli_socket_-\u003eIsOpen()\n\nwould return `false` and the SharedFD internal descriptor number would be -1.",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 52
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c190b05_c4cf7603",
+        "filename": "host/libs/confui/host_server.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "An alternative to putting `(void)n` is to remove the parameter name from the function definition, e.g.\n\n  [\u0026selection](const int) -\u003e bool { ... }",
+      "range": {
+        "startLine": 94,
+        "startChar": 8,
+        "endLine": 94,
+        "endChar": 16
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "593c346d_86c1ecab",
+        "filename": "host/libs/confui/host_server.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "nit: Can the lock_guard go inside the implementation of SendUserSelection?",
+      "range": {
+        "startLine": 109,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 54
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae4d4d2f_9e2064c1",
+        "filename": "host/libs/confui/host_server.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "nit: Can the lock_guard go inside the implementation of SendUserSelection?",
+      "range": {
+        "startLine": 124,
+        "startChar": 2,
+        "endLine": 124,
+        "endChar": 54
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c13a0a9_412abb17",
+        "filename": "host/libs/confui/host_server.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "FYI, this will get stuck forever if a fragment of a message ever comes in and the connection is left open. It could be an issue if this ever comes from untrusted (guest) input.",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 78
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "152f85d1_9966576c",
+        "filename": "host/libs/confui/host_server.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "FYI, this will get stuck forever if a fragment of a message ever comes in and the connection is left open. It could be an issue if this ever comes from untrusted (guest) input.",
+      "range": {
+        "startLine": 215,
+        "startChar": 23,
+        "endLine": 216,
+        "endChar": 74
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a810c044_d9097730",
+        "filename": "host/libs/confui/host_server.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Can this be a std::unique_ptr?\n\ngo/cpp-primer#shared_ptr",
+      "range": {
+        "startLine": 155,
+        "startChar": 2,
+        "endLine": 155,
+        "endChar": 17
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfbf6707_8e71e42b",
+        "filename": "host/libs/confui/host_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Can this be written as a TODO?\n\nhttps://google.github.io/styleguide/cppguide.html#TODO_Comments",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 35
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e852129f_eb1b6669",
+        "filename": "host/libs/confui/host_virtual_input.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "These variables are assigned to in the implementation of PressConfirmButton and PressCancelButton, but are never read anywhere. Can they be removed?\n\nThey seem redundant with SendUserSelection in HostServer.",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 20
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f58f517_af0edd53",
+        "filename": "host/libs/confui/session.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Should the locale come from the payload in some way? The locale is one of the parameters to the promptUserConfirmation HAL function. Assuming here the payload is intended to be passed from the guest HAL implementation.\n\nhttps://cs.android.com/android/platform/superproject/+/master:hardware/interfaces/confirmationui/1.0/IConfirmationUI.hal;l\u003d38;drc\u003db70f2b2521f518fe85ffd03948ac52948187d306",
+      "range": {
+        "startLine": 194,
+        "startChar": 38,
+        "endLine": 194,
+        "endChar": 42
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "380979b2_40d65503",
+        "filename": "host/libs/confui/session.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "A bit confusing that the other places that run\n  state_ \u003d MainLoopState::kInit\ncall `IntoInitState()`, but this one doesn\u0027t.\n\nMaybe `StartCleanup()` would be better, with a new `MainLoopState::kAwaitingCleanup` state?",
+      "range": {
+        "startLine": 201,
+        "startChar": 4,
+        "endLine": 201,
+        "endChar": 34
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab8f29d6_c5154a5b",
+        "filename": "host/libs/confui/session.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Can this use a TODO comment?\n\nhttps://google.github.io/styleguide/cppguide.html#TODO_Comments",
+      "range": {
+        "startLine": 217,
+        "startChar": 7,
+        "endLine": 221,
+        "endChar": 9
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0f0c155_31b03cdf",
+        "filename": "host/libs/confui/session.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "nit: maybe just \"two guest applications drive confirmation UI simultaneously\" without naming specific implementations.",
+      "range": {
+        "startLine": 34,
+        "startChar": 7,
+        "endLine": 34,
+        "endChar": 29
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96edce24_9e8cc477",
+        "filename": "host/libs/confui/session.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Can these be references?\n\nSee go/cpp-primer#shared_ptr",
+      "range": {
+        "startLine": 42,
+        "startChar": 10,
+        "endLine": 43,
+        "endChar": 74
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1667cc7_8d0ef8b4",
+        "filename": "host/libs/confui/session.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Can this be a std::unique_ptr?",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 29
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "471d2e4c_e8a5c5d8",
+        "filename": "host/libs/confui/session.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Is this default necessary?",
+      "range": {
+        "startLine": 49,
+        "startChar": 45,
+        "endLine": 49,
+        "endChar": 77
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5e3ae03_e16a3df9",
+        "filename": "host/libs/confui/session.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Is this default necessary?",
+      "range": {
+        "startLine": 55,
+        "startChar": 44,
+        "endLine": 55,
+        "endChar": 76
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1ff0081_9f817426",
+        "filename": "host/libs/confui/session.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "As these arguments are named \"mock_cli\", will the argument go away when the guest confirmationUI implementation replaces the mock?",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 34
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74f8f318_e74eaaac",
+        "filename": "host/libs/confui/session.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "What do you think of adding another value to MainLoopState, i.e. `MainLoopState::kAwaitingCleanup` to indicate an instance that should be destroyed? It seems like `is_to_delete_` can only be set when the state is `MainLoopState::kInit` and doesn\u0027t have semantic meaning together with any other state.",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 21
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e06aeb4_4ccaa740",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Could this have stayed a std::unique_ptr?\n\nSee go/cpp-primer#shared_ptr",
+      "range": {
+        "startLine": 76,
+        "startChar": 9,
+        "endLine": 76,
+        "endChar": 24
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e440b4d2_30b544b6",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "nit: this could also check sc_android_frame_fetching_thread_.joinable() without requiring extra instance state.",
+      "range": {
+        "startLine": 106,
+        "startChar": 4,
+        "endLine": 106,
+        "endChar": 53
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a405e82_896ae5a6",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Can this be instance state instead of static state?",
+      "range": {
+        "startLine": 130,
+        "startChar": 4,
+        "endLine": 130,
+        "endChar": 47
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46ee7a5e_39a4ad5d",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Can this be instance state instead of static state?",
+      "range": {
+        "startLine": 163,
+        "startChar": 4,
+        "endLine": 163,
+        "endChar": 40
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b5cec21_007e2010",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Please use TODO comment formatting: https://google.github.io/styleguide/cppguide.html#TODO_Comments",
+      "range": {
+        "startLine": 191,
+        "startChar": 9,
+        "endLine": 191,
+        "endChar": 13
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35125a44_338dcbe3",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Can this be instance state instead of static state?",
+      "range": {
+        "startLine": 209,
+        "startChar": 4,
+        "endLine": 209,
+        "endChar": 42
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba06878b_a743b67b",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Can this be a regular reference?\n\nSee go/cpp-primer#shared_ptr",
+      "range": {
+        "startLine": 238,
+        "startChar": 18,
+        "endLine": 238,
+        "endChar": 47
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

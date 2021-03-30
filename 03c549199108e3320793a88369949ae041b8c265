@@ -16,6 +16,420 @@
       "message": "Not sure why. A base class has two pure virtual functions. The derived class implemented virtual destructor -- not the base. The compilation seemed Ok with m -j20 for the default target but not with one of the presubmit build targets. Fixed it in the new patch.",
       "revId": "03c549199108e3320793a88369949ae041b8c265",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9ba71e2_3e4e7641",
+        "filename": "common/libs/confui/packet.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Does this need to be a template argument? Based on the implementation it doesn\u0027t look like anything besides SharedFD will work as a destination, considering the calls to `dest-\u003eIsOpen()` and `WriteAll(dest)`.",
+      "range": {
+        "startLine": 54,
+        "startChar": 10,
+        "endLine": 54,
+        "endChar": 23
+      },
+      "revId": "03c549199108e3320793a88369949ae041b8c265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a27d92f2_3f1dc822",
+        "filename": "common/libs/confui/packet.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "This will be -1 if any kind of error happens, and a value less than msg.size() if the file descriptor hits an EOF. The first case is more interesting, but the true error condition will be stored only in `d-\u003eGetErrno()` which isn\u0027t accessible to the caller. It\u0027s probably good enough to just log `d-\u003eStrError()` and return false.",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 17
+      },
+      "revId": "03c549199108e3320793a88369949ae041b8c265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1eeec8f_82bc7f95",
+        "filename": "common/libs/confui/packet.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "This will be -1 if any kind of error happens, and a value less than sizeof(payload) if the file descriptor hits an EOF. The first case is more interesting, but the true error condition will be stored only in `d-\u003eGetErrno()` which isn\u0027t accessible to the caller. It\u0027s probably good enough to just log `d-\u003eStrError()` and return false.",
+      "range": {
+        "startLine": 66,
+        "startChar": 30,
+        "endLine": 66,
+        "endChar": 36
+      },
+      "revId": "03c549199108e3320793a88369949ae041b8c265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c3932ae_36c98d18",
+        "filename": "common/libs/confui/packet.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "This will be -1 if any kind of error happens, and a value less than `msg.size()` if the file descriptor hits an EOF. The first case is more interesting, but the true error condition will be stored only in `d-\u003eGetErrno()` which isn\u0027t accessible to the caller. It\u0027s probably good enough to just log `d-\u003eStrError()` and return false.",
+      "range": {
+        "startLine": 70,
+        "startChar": 30,
+        "endLine": 70,
+        "endChar": 36
+      },
+      "revId": "03c549199108e3320793a88369949ae041b8c265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97f81bbd_48924158",
+        "filename": "common/libs/confui/packet.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "This makes the function not re-entrant without getting much in return.\n\nUsing a std::string or std::vector\u003cchar\u003e with a large enough size or a std::unique_ptr\u003cchar*\u003e and reading into its allocated memory would make sure the allocation is freed without having to handle freeing it at every error return case.\n\nSince this function isn\u0027t on a performance-critical path (such as being called every frame), can it use the re-entrant version?",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 36
+      },
+      "revId": "03c549199108e3320793a88369949ae041b8c265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a9b24b8_c803f306",
+        "filename": "common/libs/confui/packet.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "This will be -1 if any kind of error happens, and a value less than sizeof(p) if the file descriptor hits an EOF. The first case is more interesting, but the true error condition will be stored only in `d-\u003eGetErrno()` which isn\u0027t accessible to the caller. It\u0027s probably good enough to just log `d-\u003eStrError()` and return false.",
+      "range": {
+        "startLine": 101,
+        "startChar": 22,
+        "endLine": 101,
+        "endChar": 27
+      },
+      "revId": "03c549199108e3320793a88369949ae041b8c265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2f50be9_39658c7c",
+        "filename": "common/libs/confui/packet.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "This will be -1 if any kind of error happens, and a value less than `msg.size()` if the file descriptor hits an EOF. The first case is more interesting, but the true error condition will be stored only in `d-\u003eGetErrno()` which isn\u0027t accessible to the caller. It\u0027s probably good enough to just log `d-\u003eStrError()` and return false.",
+      "range": {
+        "startLine": 115,
+        "startChar": 22,
+        "endLine": 115,
+        "endChar": 27
+      },
+      "revId": "03c549199108e3320793a88369949ae041b8c265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f3668d3_61210f3c",
+        "filename": "common/libs/confui/packet.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "This specific information is an implementation detail of RecvConfUiMessage. The relevant information to the user is that RecvConfUiMessage is not re-entrant, and should be called out in the documentation for that function:\n\nhttps://google.github.io/styleguide/cppguide.html#Function_Comments",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 47
+      },
+      "revId": "03c549199108e3320793a88369949ae041b8c265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e698d434_1e10fa43",
+        "filename": "common/libs/confui/packet.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "This looks somewhat based on the keymaster_channel and gatekeeper_channel logic. The critical distinction is the keymaster_channel code allocates memory larger than sizeof(keymaster_message) and casts it to keymaster_message*. The zero-length array is only a convenient way to access the memory \"past the end\" of the structure.\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/security/keymaster_channel.cpp;l\u003d28;drc\u003d636dd657ea3e22c57676c5426ab9cc3f5c97349e\n\nThe semantics of a zero-length array are described here:\n\nhttps://gcc.gnu.org/onlinedocs/gcc/Zero-Length.html\n\nIf this strategy isn\u0027t being used, the final empty array can be removed. This type can then be renamed to just PayloadHeader.",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 27
+      },
+      "revId": "03c549199108e3320793a88369949ae041b8c265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf68c9bf_67c2152c",
+        "filename": "common/libs/confui/packet.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Both returning an optional and having an error handling function as an input seems redundant. What do you think of making the API simpler by not accepting an error handling function and just returning the optional type?",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 61
+      },
+      "revId": "03c549199108e3320793a88369949ae041b8c265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "784b973b_aa21de48",
+        "filename": "common/libs/confui/packet.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Both returning a boolean for success/failure and having an error handling function as an input seems redundant. What do you think of making the API simpler by not accepting an error handling function and just returning the success/failure boolean? The caller can still react based on the return value.",
+      "range": {
+        "startLine": 66,
+        "startChar": 26,
+        "endLine": 66,
+        "endChar": 54
+      },
+      "revId": "03c549199108e3320793a88369949ae041b8c265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac4610fa_70581daf",
+        "filename": "common/libs/confui/packet.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Both returning a boolean for success/failure and having an error handling function as an input seems redundant. What do you think of making the API simpler by not accepting an error handling function and just returning the success/failure boolean? The caller can still react based on the return value.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 54
+      },
+      "revId": "03c549199108e3320793a88369949ae041b8c265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12c0d4ca_a39c287c",
+        "filename": "common/libs/confui/packet.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Both returning a boolean for success/failure and having an error handling function as an input seems redundant. What do you think of making the API simpler by not accepting an error handling function and just returning the success/failure boolean? The caller can still react based on the return value.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 49
+      },
+      "revId": "03c549199108e3320793a88369949ae041b8c265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1638373d_737d5585",
+        "filename": "common/libs/confui/protocol.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Please use curly brackets for conditionals.\n\nhttps://google.github.io/styleguide/cppguide.html#Conditionals\n\n\"Some projects require curly braces always.\"\n\nAlternatively, since ConfUiCmd is an enum, this could use a switch statement.\n\nhttps://google.github.io/styleguide/cppguide.html#Loops_and_Switch_Statements",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 33
+      },
+      "revId": "03c549199108e3320793a88369949ae041b8c265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3907c19_7acd5838",
+        "filename": "host/commands/confui_test/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Maybe mock_cvd_confui? This is a bit ambiguous.",
+      "range": {
+        "startLine": 17,
+        "startChar": 11,
+        "endLine": 17,
+        "endChar": 19
+      },
+      "revId": "03c549199108e3320793a88369949ae041b8c265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4342a104_f9592503",
+        "filename": "host/frontend/vnc_server/virtual_inputs.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Since this is being changed anyway, can it return a bare VirtualInputs instance or a std::unique_ptr\u003cVirtualInputs\u003e rather than a shared pointer?\n\nSee go/cpp-primer#shared_ptr",
+      "range": {
+        "startLine": 31,
+        "startChar": 9,
+        "endLine": 31,
+        "endChar": 39
+      },
+      "revId": "03c549199108e3320793a88369949ae041b8c265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2d1469a_84fbb9bc",
+        "filename": "host/libs/confui/server_common.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Every caller passes `true` for this argument, is it necessary here?",
+      "range": {
+        "startLine": 56,
+        "startChar": 42,
+        "endLine": 56,
+        "endChar": 59
+      },
+      "revId": "03c549199108e3320793a88369949ae041b8c265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ddd798f_a9c868e1",
+        "filename": "host/libs/confui/server_common.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-03-30T03:51:02Z",
+      "side": 1,
+      "message": "Every caller passes `true` for this argument, is it necessary here?",
+      "range": {
+        "startLine": 64,
+        "startChar": 44,
+        "endLine": 64,
+        "endChar": 60
+      },
+      "revId": "03c549199108e3320793a88369949ae041b8c265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
