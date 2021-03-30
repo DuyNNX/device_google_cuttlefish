@@ -31,4 +31,8 @@ TARGET_NATIVE_BRIDGE_CPU_VARIANT := generic
 TARGET_NATIVE_BRIDGE_ABI := arm64-v8a
 
 AUDIOSERVER_MULTILIB := first
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES += $(wildcard kernel/prebuilts/common-modules/virtual-device/5.10/x86-64/*.ko)
+BUILD_BROKEN_DUP_RULES := true
+BOARD_VENDOR_KERNEL_MODULES += $(wildcard kernel/prebuilts/common-modules/virtual-device/5.10/x86-64/*.ko)
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES += kernel/prebuilts/common-modules/virtual-device/5.10/x86-64/virtio_blk.ko
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES += kernel/prebuilts/common-modules/virtual-device/5.10/x86-64/virtio_pci.ko
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES += kernel/prebuilts/common-modules/virtual-device/5.10/x86-64/virtio_console.ko
