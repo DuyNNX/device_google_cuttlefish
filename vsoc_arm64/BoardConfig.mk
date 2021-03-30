@@ -36,7 +36,10 @@ TARGET_2ND_CPU_VARIANT := cortex-a53
 TARGET_TRANSLATE_2ND_ARCH := false
 
 ifeq ($(BOARD_VENDOR_RAMDISK_KERNEL_MODULES),)
-    BOARD_VENDOR_RAMDISK_KERNEL_MODULES += $(wildcard kernel/prebuilts/common-modules/virtual-device/$(GKI_VER)/arm64/*.ko)
+    BOARD_VENDOR_RAMDISK_KERNEL_MODULES += kernel/prebuilts/common-modules/virtual-device/$(GKI_VER)/arm64/virtio_blk.ko
+    BOARD_VENDOR_RAMDISK_KERNEL_MODULES += kernel/prebuilts/common-modules/virtual-device/$(GKI_VER)/arm64/virtio_pci.ko
+    BOARD_VENDOR_RAMDISK_KERNEL_MODULES += kernel/prebuilts/common-modules/virtual-device/$(GKI_VER)/arm64/virtio_console.ko
+    BOARD_VENDOR_KERNEL_MODULES += $(wildcard kernel/prebuilts/common-modules/virtual-device/$(GKI_VER)/arm64/*.ko)
 endif
 
 HOST_CROSS_OS := linux_bionic

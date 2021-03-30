@@ -28,4 +28,7 @@ TARGET_ARCH := x86
 TARGET_ARCH_VARIANT := x86
 TARGET_CPU_ABI := x86
 
-BOARD_VENDOR_RAMDISK_KERNEL_MODULES += $(wildcard device/google/cuttlefish_prebuilts/kernel/$(GKI_VER)-i686/*.ko)
+BOARD_VENDOR_KERNEL_MODULES += $(wildcard device/google/cuttlefish_prebuilts/kernel/$(GKI_VER)-i686/*.ko)
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES += kernel/prebuilts/common-modules/virtual-device/$(GKI_VER)-i686/virtio_blk.ko
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES += kernel/prebuilts/common-modules/virtual-device/$(GKI_VER)-i686/virtio_pci.ko
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES += kernel/prebuilts/common-modules/virtual-device/$(GKI_VER)-i686/virtio_console.ko
