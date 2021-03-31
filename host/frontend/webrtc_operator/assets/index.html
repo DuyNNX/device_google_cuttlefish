@@ -28,31 +28,21 @@
         <ul id="device_list"></ul>
       </section>
       <section id='device_connection'>
-        <div id='control_view'>
-          <button id="keyboardCaptureBtn">Capture Keyboard</button>
-          <hr>
-          <div id='control_panel'>
-            <h2>Device Controls</h2>
-            <div id='control_panel_default_buttons'></div>
-            <h2 id='custom_controls_title'>Custom Controls</h2>
-            <div id='control_panel_custom_buttons'></div>
+        <div id='header'>
+          <div id='web_controls'>
+            <button id="keyboardCaptureBtn">Capture Keyboard</button>
+            <audio autoplay controls id="deviceAudio"></audio>
           </div>
-          <h3 id='adb_status_message' class='connecting'>Awaiting bootup and adb connection. Please wait...</h3>
-          <div id='device_details'>
-            <h2>Device Details</h2>
-            <h3>Hardware Configuration</h3>
-            <span id='device_details_hardware'>unknown</span>
+          <div id='status_message'>
+            <h3 id='adb_status_message' class='connecting'>Awaiting bootup and adb connection. Please wait...</h3>
           </div>
-          <audio autoplay controls id="deviceAudio"></audio>
         </div>
-        <div id='device_view'>
-          <h3 id='device_status_message'></h3>
-          <video id="deviceScreen" autoplay ></video>
-          <h3 id='webrtc_status_message'>
-            No connection to the guest device.<br><br>
-            Please ensure the WebRTC process on the host machine is active.<br><br>
-            Tip: <code>ps aux | grep -i webrtc</code>
-          </h3>
+        <div id='controls_and_screens'>
+          <div id='control_panel_default_buttons' class='control_panel_column'></div>
+          <div id='control_panel_custom_buttons' class='control_panel_column'></div>
+          <div id='screens'>
+            <video id="deviceScreen" autoplay ></video>
+          </div>
         </div>
       </section>
 
