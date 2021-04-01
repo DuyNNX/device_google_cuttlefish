@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6954e88_9b6b4bec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T19:34:38Z",
+      "side": 1,
+      "message": "The huge CL is divided into 6. And, I believe all issues are resolved.\n\nThis one is to add a semaphore in common/lib. As of this commit, the semaphore is used by screen connector. As of the end of the chain commits, it is going to be used by confirmation UI host service as well",
+      "revId": "b6ffe2bda851dc4ed06f8b238979bb8bb8f10dd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
