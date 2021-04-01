@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f511503_a4a25b3c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-01T03:57:15Z",
+      "side": 1,
+      "message": "Going further than that, this can be a chain of CLs that can be reviewed independently and then submitted incrementally, e.g.\n\n1. common/libs/confui code\n2. host/libs/confui code\n3. host/frontend/webrtc code\n4. host/frontend/vnc_server code\n\nIt might even be possible to subdivide those even further.\n\nEven if these were all developed in parallel, splitting the code changes into multiple CLs after the fact still makes it easier on reviewers, and makes it easier to submit. CLs affecting less code are less likely to have bugs / get rolled back. Multiple CLs also can be reviewed by multiple people in parallel.\n\nQuoting go/small-cls :\n\n  In general, the right size for a CL is one self-contained change...\n  There are no hard and fast rules about how large is \"too large.\" 100 lines is usually a reasonable size for a CL, and 1000 lines is usually too large...",
+      "parentUuid": "74f19b59_6bec70ae",
+      "range": {
+        "startLine": 20,
+        "startChar": 13,
+        "endLine": 20,
+        "endChar": 17
+      },
+      "revId": "0dbc870a3dce5debf17b2f74a5552b448587eb34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8edc7d66_181c0516",

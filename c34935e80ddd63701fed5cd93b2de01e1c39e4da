@@ -16,6 +16,30 @@
       "message": "Mostly address. There\u0027s one more question for the reviewer. Will talk via chat first. ",
       "revId": "c34935e80ddd63701fed5cd93b2de01e1c39e4da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d00786b9_a412b68b",
+        "filename": "common/libs/confui/packet.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-01T03:57:15Z",
+      "side": 1,
+      "message": "\u003e Common typo found: \"funciton\" -- should it be \"function\"?\n\u003e Note: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.\n\nPlease fix.",
+      "parentUuid": "98e8587e_46af752c",
+      "range": {
+        "startLine": 42,
+        "startChar": 17,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "c34935e80ddd63701fed5cd93b2de01e1c39e4da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

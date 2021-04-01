@@ -2070,6 +2070,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94e4881e_6e6b27ca",
+        "filename": "host/libs/confui/session.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-01T03:57:15Z",
+      "side": 1,
+      "message": "In a later CL or now?",
+      "parentUuid": "c69b85e5_0b72cd1d",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 34
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "74f8f318_e74eaaac",
         "filename": "host/libs/confui/session.h",
         "patchSetId": 5
@@ -2105,6 +2129,30 @@
       "side": 1,
       "message": "I\u0027ll add comments. My thought was the FSM is Mealy machine, and is_to_delete_ is an output. When the state transition is from nothing but kInit to kInit, is_to_delete_ should be set as true.",
       "parentUuid": "74f8f318_e74eaaac",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 21
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ad921b1_eb740a25",
+        "filename": "host/libs/confui/session.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-01T03:57:15Z",
+      "side": 1,
+      "message": "Is the code around a Mealy machine not allowed to examine what state it is in?",
+      "parentUuid": "ce2ac836_3aea8e2c",
       "range": {
         "startLine": 113,
         "startChar": 2,

@@ -490,6 +490,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "452669e3_5f358798",
+        "filename": "common/libs/confui/packet.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-01T03:57:15Z",
+      "side": 1,
+      "message": "Is the optional + error handler function version of RecvConfUiMsg still necessary?",
+      "parentUuid": "dec0f322_fa5795c0",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 61
+      },
+      "revId": "03c549199108e3320793a88369949ae041b8c265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "784b973b_aa21de48",
         "filename": "common/libs/confui/packet.h",
         "patchSetId": 4
