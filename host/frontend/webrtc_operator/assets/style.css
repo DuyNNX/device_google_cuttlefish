@@ -142,7 +142,3 @@ h2.section-title {
 #device_details span {
     white-space: pre;
 }
-
-div#micCaptureCtrl {
-  display: none;
-}
