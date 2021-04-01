@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "472704b6_68330ec5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Mostly address. There\u0027s one more question for the reviewer. Will talk via chat first. ",
+      "revId": "c34935e80ddd63701fed5cd93b2de01e1c39e4da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

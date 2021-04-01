@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "74f19b59_6bec70ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "I think I would remove the tester. The tester is useful for debugging but may not be sufficiently good to be in AOSP. I will make another CL that is in work-in-progress status. I will add a comment that points to the CL, so those that want to play with confirmation UI host service can use the tester.",
+      "parentUuid": "fd61fad1_eceea99b",
+      "range": {
+        "startLine": 20,
+        "startChar": 13,
+        "endLine": 20,
+        "endChar": 17
+      },
+      "revId": "0dbc870a3dce5debf17b2f74a5552b448587eb34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8edc7d66_181c0516",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -122,6 +146,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06a59991_28c3fbfb",
+        "filename": "common/libs/confui/packet.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bc78bfb3_98d084da",
+      "range": {
+        "startLine": 40,
+        "startChar": 10,
+        "endLine": 40,
+        "endChar": 30
+      },
+      "revId": "0dbc870a3dce5debf17b2f74a5552b448587eb34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3faa956b_8b85d072",
@@ -135,6 +183,30 @@
       "writtenOn": "2021-03-30T03:51:02Z",
       "side": 1,
       "message": "With the way our logging system works, LOG(ERROR) messages etc. are sent to both stderr and a log file, but this will only write to stdout. Using LOG(FATAL) makes sure the message is present in the log files and that the process exits.",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 27
+      },
+      "revId": "0dbc870a3dce5debf17b2f74a5552b448587eb34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebe7d4c8_467fdcaa",
+        "filename": "common/libs/confui/packet.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Thank you! This API is deprecated. The reason for std::cout was it was used by the standalone test program, not by any of existing cuttlefish component. Will remove from the commit. And, will rename WritePayload2 to WritePayload",
+      "parentUuid": "3faa956b_8b85d072",
       "range": {
         "startLine": 79,
         "startChar": 4,
@@ -168,6 +240,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a6b749c_e7c52673",
+        "filename": "common/libs/confui/packet.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04b4a189_8e737158",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 80
+      },
+      "revId": "0dbc870a3dce5debf17b2f74a5552b448587eb34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f14f8a2a_758763cb",
@@ -181,6 +277,30 @@
       "writtenOn": "2021-03-30T03:51:02Z",
       "side": 1,
       "message": "With the way our logging system works, LOG(ERROR) messages etc. are sent to both stderr and a log file, but this will only write to stdout. Using LOG(FATAL) makes sure the message is present in the log files and that the process exits.",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 17
+      },
+      "revId": "0dbc870a3dce5debf17b2f74a5552b448587eb34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cf645d9_a8dad2da",
+        "filename": "common/libs/confui/packet.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Thank you! Likewise, was used by the standalone test program that\u0027s not part of the commit now. Even there, it has been deprecated. Sorry for forgetting to remove this.",
+      "parentUuid": "f14f8a2a_758763cb",
       "range": {
         "startLine": 126,
         "startChar": 0,
@@ -214,6 +334,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d89eac4_fd06d32e",
+        "filename": "common/libs/confui/utils.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0657dbc_e45379dc",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 1
+      },
+      "revId": "0dbc870a3dce5debf17b2f74a5552b448587eb34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6dc738b_cb86630c",
@@ -227,6 +371,30 @@
       "writtenOn": "2021-03-30T03:51:02Z",
       "side": 1,
       "message": "LOG(DEBUG), LOG(ERROR) etc. already include the filename and logging process name, is this necessary to distinguish the logs?\n\nIt\u0027s also strange to claim DEBUG_ for confirmationUI-specific logging especially when this file is included in places like vnc and webrtc. What makes `DEBUG_` special to confirmationUI and not another library?",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 31
+      },
+      "revId": "0dbc870a3dce5debf17b2f74a5552b448587eb34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53902f54_8fb83cdc",
+        "filename": "common/libs/confui/utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "I guess your points are valid, and I will change the names to:\n FatalLog, ErrorLog, etc\n\nAll are already in confui namespace. \n\nAs its concurrent behavior, I/we would need quite a lot of debug message here and there, I guess. But I do want to have a way to filter those that are relevant to confirmation UI. DEBUG(LOG) \u003c\u003c \"ConfUI: \" \u003c\u003c ... was what I used. It helped me to do \"egrep ConfUI:\".\n\nI wanted to have a shortcut. As a short cut what I could think of was:\n confui::DEBUG_\n\nThe process name was not fine-grained enough. I\u0027d want to capture multiple file name, say, under the vnc_server process. I could do it without these new functions but it makes my grep complicated.",
+      "parentUuid": "c6dc738b_cb86630c",
       "range": {
         "startLine": 42,
         "startChar": 0,
@@ -283,6 +451,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2f8ecd9_f07adde8",
+        "filename": "common/libs/fs/shared_fd.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Sure, thank you!\n\nI guess the UNMANAGED_dup API (that wraps Linux dup) might be a bit different from what I needed. There was a Select call, and I wanted to know whose flag is set and is now being served. I will for now remove all debug function calls to see the internal fd_ of a SharedFD.",
+      "parentUuid": "b9d0fa90_4a5c6652",
+      "range": {
+        "startLine": 285,
+        "startChar": 2,
+        "endLine": 285,
+        "endChar": 35
+      },
+      "revId": "0dbc870a3dce5debf17b2f74a5552b448587eb34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bc3fed4_4ba06fe3",
@@ -296,6 +488,30 @@
       "writtenOn": "2021-03-30T03:51:02Z",
       "side": 1,
       "message": "This may make a null dereference as CuttlefishConfig::Get() can return null.\n\nPlease add `CHECK(config) \u003c\u003c \"Could not load config\"` first.",
+      "range": {
+        "startLine": 21,
+        "startChar": 9,
+        "endLine": 21,
+        "endChar": 17
+      },
+      "revId": "0dbc870a3dce5debf17b2f74a5552b448587eb34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3d580db_05278268",
+        "filename": "host/commands/confui_test/confui_mock.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3bc3fed4_4ba06fe3",
       "range": {
         "startLine": 21,
         "startChar": 9,
@@ -329,6 +545,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fbdef76_d54f08cd",
+        "filename": "host/frontend/vnc_server/frame_buffer_watcher.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5151d022_d50ddf6f",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 53
+      },
+      "revId": "0dbc870a3dce5debf17b2f74a5552b448587eb34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a886ca50_7ca95793",
@@ -342,6 +582,30 @@
       "writtenOn": "2021-03-30T03:51:02Z",
       "side": 1,
       "message": "This invocation doesn\u0027t seem necessary, the constructor is also invoked in the FrameBufferWatcher constructor.",
+      "range": {
+        "startLine": 78,
+        "startChar": 32,
+        "endLine": 78,
+        "endChar": 57
+      },
+      "revId": "0dbc870a3dce5debf17b2f74a5552b448587eb34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1e923d0_ebbc19c5",
+        "filename": "host/frontend/vnc_server/frame_buffer_watcher.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a886ca50_7ca95793",
       "range": {
         "startLine": 78,
         "startChar": 32,
@@ -375,6 +639,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab5b649b_149b1988",
+        "filename": "host/frontend/vnc_server/vnc_client_connection.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1dc41f4_43cf92a2",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 48
+      },
+      "revId": "0dbc870a3dce5debf17b2f74a5552b448587eb34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "094fed39_f2d360cd",
@@ -388,6 +676,30 @@
       "writtenOn": "2021-03-30T03:51:02Z",
       "side": 1,
       "message": "This allows other c++ files in targets that use this library to include files as e.g. \"host_renderer.h\" or \"host_server.h\" rather than \"host/libs/confui/host_renderer.h\" and \"host/libs/confui/host_server.h\". \"host_renderer.h\" is kind of confusing / ambiguous without the full path, so is this export_include_dirs line necessary?",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 31
+      },
+      "revId": "0dbc870a3dce5debf17b2f74a5552b448587eb34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b4bf9f9_9c8b9960",
+        "filename": "host/libs/confui/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "094fed39_f2d360cd",
       "range": {
         "startLine": 19,
         "startChar": 4,
@@ -421,6 +733,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "511e363f_505b0448",
+        "filename": "host/libs/confui/host_server.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f029450_5ec90646",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 1
+      },
+      "revId": "0dbc870a3dce5debf17b2f74a5552b448587eb34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d054b5e_fc7c38ca",
@@ -444,6 +780,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee65478e_db26b825",
+        "filename": "host/libs/confui/host_server.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Thank you! Copied.",
+      "parentUuid": "5d054b5e_fc7c38ca",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 12
+      },
+      "revId": "0dbc870a3dce5debf17b2f74a5552b448587eb34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7eff365d_87c7a981",
@@ -457,6 +817,30 @@
       "writtenOn": "2021-03-30T03:51:02Z",
       "side": 1,
       "message": "Is std::shared_ptr necessary here, or would simple references also work?\n\nSee go/cpp-primer#shared_ptr\n\nIf these are accepted as references, then it\u0027s a declaration that the parameter objects should outlive the HostServer instance. Based on the implementations in vnc_server/main.cpp and webrtc/main.cpp this seems easy to guarantee. First HostModeCtrl is created, then ScreenConnectorFrameRenderer is created, then this is created.",
+      "range": {
+        "startLine": 60,
+        "startChar": 22,
+        "endLine": 61,
+        "endChar": 79
+      },
+      "revId": "0dbc870a3dce5debf17b2f74a5552b448587eb34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5353fdb5_13c2550a",
+        "filename": "host/libs/confui/host_server.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7eff365d_87c7a981",
       "range": {
         "startLine": 60,
         "startChar": 22,

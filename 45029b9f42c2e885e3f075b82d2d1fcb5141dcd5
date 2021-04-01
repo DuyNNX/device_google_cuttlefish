@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89547dfb_3c4dae82",
+        "filename": "host/commands/confui_test/confui_mock.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d3171817_c5abbf44",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 37
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ead03d77_32027aea",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-03-30T03:51:02Z",
       "side": 1,
       "message": "This only has one caller, and that function only runs on one thread.\n\nMight as well use LOG(INFO) where this is called?",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 39,
+        "endChar": 10
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f03b3458_bba8d50f",
+        "filename": "host/commands/confui_test/confui_mock.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ead03d77_32027aea",
       "range": {
         "startLine": 39,
         "startChar": 5,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a7ebb35_60d283e9",
+        "filename": "host/commands/confui_test/confui_mock.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3eee776c_56922fa3",
+      "range": {
+        "startLine": 94,
+        "startChar": 34,
+        "endLine": 94,
+        "endChar": 45
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cc56d2b_6b549209",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-03-30T03:51:02Z",
       "side": 1,
       "message": "Delete if unused?",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 55
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a183ae2_d31236e9",
+        "filename": "host/commands/confui_test/confui_mock_helper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7cc56d2b_6b549209",
       "range": {
         "startLine": 87,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a66ae41_c0406030",
+        "filename": "host/commands/confui_test/confui_mock_helper.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5424fa33_ccb5bbd7",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 113,
+        "endChar": 8
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8930ebe_d2b0f3a8",
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b95b958_4b0859af",
+        "filename": "host/commands/confui_test/confui_mock_helper.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d8930ebe_d2b0f3a8",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 37
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6ff9cb1_b2e5295f",
@@ -152,6 +296,30 @@
       "writtenOn": "2021-03-30T03:51:02Z",
       "side": 1,
       "message": "Is it possible to use android::base::Trim here?\n\nhttps://cs.android.com/android/platform/superproject/+/master:system/libbase/strings.cpp;l\u003d49;drc\u003d80ac17bb31d40393b1a61db0b7b45e5f2afecf76",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 69
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "937954a7_6d27062b",
+        "filename": "host/commands/confui_test/confui_mock_helper.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e6ff9cb1_b2e5295f",
       "range": {
         "startLine": 56,
         "startChar": 0,
@@ -208,6 +376,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9d949d8_09937c38",
+        "filename": "host/commands/confui_test/confui_mock_helper.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "065ce8cc_7529141a",
+      "range": {
+        "startLine": 69,
+        "startChar": 15,
+        "endLine": 69,
+        "endChar": 26
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d90790d_50610441",
+        "filename": "host/commands/confui_test/confui_mock_helper.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "17a95bd7_820ceca9",
+      "range": {
+        "startLine": 69,
+        "startChar": 39,
+        "endLine": 69,
+        "endChar": 50
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82b14021_25a3a342",
@@ -221,6 +437,30 @@
       "writtenOn": "2021-03-30T03:51:02Z",
       "side": 1,
       "message": "It\u0027s strange to claim DEBUG_ for confirmationUI-specific logging. What makes `DEBUG_` special to confirmationUI and not another library?",
+      "range": {
+        "startLine": 34,
+        "startChar": 35,
+        "endLine": 34,
+        "endChar": 78
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1a85bc4_0be33c80",
+        "filename": "host/frontend/vnc_server/virtual_inputs.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82b14021_25a3a342",
       "range": {
         "startLine": 34,
         "startChar": 35,
@@ -254,6 +494,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86499ba0_ca7afb2c",
+        "filename": "host/frontend/vnc_server/vnc_server.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4b177a4_b1bd41ef",
+      "range": {
+        "startLine": 62,
+        "startChar": 41,
+        "endLine": 62,
+        "endChar": 43
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efd372d2_d252e528",
@@ -267,6 +531,30 @@
       "writtenOn": "2021-03-30T03:51:02Z",
       "side": 1,
       "message": "Is std::shared_ptr necessary here, or would simple references also work?\n\nSee go/cpp-primer#shared_ptr\n\nIf these are accepted as references, then it\u0027s a declaration that the parameter objects should outlive the HostServer instance. Based on the implementations in vnc_server/main.cpp and webrtc/main.cpp this seems easy to guarantee. First ScreenConnector is created, then HostServer is created, then this is created.",
+      "range": {
+        "startLine": 42,
+        "startChar": 6,
+        "endLine": 43,
+        "endChar": 74
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8801e837_139d6ef3",
+        "filename": "host/frontend/vnc_server/vnc_server.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efd372d2_d252e528",
       "range": {
         "startLine": 42,
         "startChar": 6,
@@ -300,6 +588,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34a65672_f98129ce",
+        "filename": "host/frontend/vnc_server/vnc_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbcd1259_0433be6b",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 17
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e593b390_e5216ca4",
@@ -313,6 +625,30 @@
       "writtenOn": "2021-03-30T03:51:02Z",
       "side": 1,
       "message": "Following https://google.github.io/styleguide/cppguide.html#Inheritance\n\n  When a sub-class inherits from a base class, it includes the definitions of all the data and operations that the base class defines. \"Interface inheritance\" is inheritance from a pure abstract base class (one with no state or defined methods); all other inheritance is \"implementation inheritance\".\n  ... \n  Multiple inheritance is permitted, but multiple implementation inheritance is strongly discouraged.\n\nIs inheritance necessary to implement this? Can this class instead use composition where it owns or has a reference to `ConnectionObserverDefaultImpl` instance? Both can implement `cuttlefish::webrtc_streaming::ConnectionObserver` still.",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 68
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e169fd2_487e3c51",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "I guess this change was there for a while. I will take a look at after this commit. I think we could see it as \"beyond the scope\" for now but I will get back to this.",
+      "parentUuid": "e593b390_e5216ca4",
       "range": {
         "startLine": 298,
         "startChar": 0,
@@ -346,6 +682,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e57bc768_f2eedf90",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8ac770a_d7b73531",
+      "range": {
+        "startLine": 308,
+        "startChar": 6,
+        "endLine": 308,
+        "endChar": 53
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "728585ac_a73c0aa0",
@@ -359,6 +719,30 @@
       "writtenOn": "2021-03-30T03:51:02Z",
       "side": 1,
       "message": "Can this be a HostServer\u0026 reference?\n\nSee go/cpp-primer#shared_ptr",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 53
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e922788_2b7701a5",
+        "filename": "host/frontend/webrtc/connection_observer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "728585ac_a73c0aa0",
       "range": {
         "startLine": 44,
         "startChar": 6,
@@ -392,6 +776,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6f7f344_da40dc20",
+        "filename": "host/frontend/webrtc/display_handler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "debca2b4_df7efef5",
+      "range": {
+        "startLine": 36,
+        "startChar": 32,
+        "endLine": 36,
+        "endChar": 56
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8780ebb_9c15a29d",
@@ -405,6 +813,30 @@
       "writtenOn": "2021-03-30T03:51:02Z",
       "side": 1,
       "message": "Can this be a std::unique_ptr?\n\nSee go/cpp-primer#shared_ptr",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 41
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27f5394c_dd433392",
+        "filename": "host/frontend/webrtc/display_handler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8780ebb_9c15a29d",
       "range": {
         "startLine": 39,
         "startChar": 2,
@@ -438,6 +870,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cac3a057_73e32bca",
+        "filename": "host/libs/confui/host_mode_ctrl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "The callsite has been removed due to the slow OnNextFrame issue -- i.e. Android guest doesn\u0027t send frames when it thinks it is in the steady state. Thus, instead of waiting until Android mode, the Android frame fetching thread keeps on getting the Android frame only to discard. I expect that this would be fixed in near future, so I\u0027d like to keep this.",
+      "parentUuid": "62117c91_f1b14ca8",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 26
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "056e3464_9bc051eb",
@@ -451,6 +907,30 @@
       "writtenOn": "2021-03-30T03:51:02Z",
       "side": 1,
       "message": "This method has no callers yet, is it necessary?",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 25
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b589575f_a5dec4cb",
+        "filename": "host/libs/confui/host_mode_ctrl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "It was considered to render confirmation UI frames based on a timer. If the session starts before the vnc/webRTC is ready to render, rendering conf UI frame on starting the session may not be enough. However, for now, the assumption is:\n  Confirmation UI HAL is called by a user app that needs user\u0027s confirmation, and the user can confirm whatsoever when vnc/webRTC clients are available.\n\nThus, for now, I think we can delete this method.",
+      "parentUuid": "056e3464_9bc051eb",
       "range": {
         "startLine": 79,
         "startChar": 2,
@@ -484,6 +964,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bf6493e_2ce5f1fe",
+        "filename": "host/libs/confui/host_mode_ctrl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "It is, almost like screen connector, intended to be a singleton object. As the main loop of vnc/webRTC doesn\u0027t end, I guess returning reference of static local would make sense.",
+      "parentUuid": "4279b6ed_73c3bdf0",
+      "range": {
+        "startLine": 125,
+        "startChar": 2,
+        "endLine": 128,
+        "endChar": 3
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fb3a3d5_eff28d27",
@@ -497,6 +1001,30 @@
       "writtenOn": "2021-03-30T03:51:02Z",
       "side": 1,
       "message": "Can this return a std::unique_ptr?\n\nSee go/cpp-primer#shared_ptr",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 29
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52336875_bb54e6f9",
+        "filename": "host/libs/confui/host_renderer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fb3a3d5_eff28d27",
       "range": {
         "startLine": 56,
         "startChar": 2,
@@ -530,6 +1058,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97b931ac_959ad69a",
+        "filename": "host/libs/confui/host_renderer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b971bb3_f2a2ecb0",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 30
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4de5ca0_ee49614d",
@@ -543,6 +1095,30 @@
       "writtenOn": "2021-03-30T03:51:02Z",
       "side": 1,
       "message": "Can the commit message or the source include a reference to the source that this was taken from?\n\ne.g. in this case, this function looks like it\u0027s from here:\nhttps://android.googlesource.com/trusty/app/confirmationui/+/0429cc7/src/trusty_confirmation_ui.cpp#101",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 21
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "537a0f97_497cb49b",
+        "filename": "host/libs/confui/host_renderer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e4de5ca0_ee49614d",
       "range": {
         "startLine": 97,
         "startChar": 2,
@@ -576,6 +1152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5f72fe6_7b5c7307",
+        "filename": "host/libs/confui/host_server.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb07de90_653e98fb",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 3
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42f48ac7_709f72e3",
@@ -589,6 +1189,30 @@
       "writtenOn": "2021-03-30T03:51:02Z",
       "side": 1,
       "message": "This socket may fail to open, in which case\n\n  host_user_input_serv_socket_-\u003eIsOpen()\n\nwould return `false` and the SharedFD internal descriptor number would be -1.",
+      "range": {
+        "startLine": 69,
+        "startChar": 35,
+        "endLine": 69,
+        "endChar": 74
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77c21f35_84af07c5",
+        "filename": "host/libs/confui/host_server.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42f48ac7_709f72e3",
       "range": {
         "startLine": 69,
         "startChar": 35,
@@ -622,6 +1246,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ad03c96_07b93f1e",
+        "filename": "host/libs/confui/host_server.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cdd0f49_f5d5d894",
+      "range": {
+        "startLine": 71,
+        "startChar": 29,
+        "endLine": 71,
+        "endChar": 69
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7581f6f6_f4baad83",
@@ -635,6 +1283,30 @@
       "writtenOn": "2021-03-30T03:51:02Z",
       "side": 1,
       "message": "This socket may fail to open, in which case\n\n  host_user_input_cli_socket_-\u003eIsOpen()\n\nwould return `false` and the SharedFD internal descriptor number would be -1.",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 52
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a8ad458_24d48fa2",
+        "filename": "host/libs/confui/host_server.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7581f6f6_f4baad83",
       "range": {
         "startLine": 77,
         "startChar": 2,
@@ -668,6 +1340,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e69f7ae9_236c04af",
+        "filename": "host/libs/confui/host_server.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c190b05_c4cf7603",
+      "range": {
+        "startLine": 94,
+        "startChar": 8,
+        "endLine": 94,
+        "endChar": 16
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "593c346d_86c1ecab",
@@ -691,6 +1387,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "489381f0_2e278d3d",
+        "filename": "host/libs/confui/host_server.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "593c346d_86c1ecab",
+      "range": {
+        "startLine": 109,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 54
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae4d4d2f_9e2064c1",
@@ -704,6 +1424,30 @@
       "writtenOn": "2021-03-30T03:51:02Z",
       "side": 1,
       "message": "nit: Can the lock_guard go inside the implementation of SendUserSelection?",
+      "range": {
+        "startLine": 124,
+        "startChar": 2,
+        "endLine": 124,
+        "endChar": 54
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "166e9e51_77c18b76",
+        "filename": "host/libs/confui/host_server.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae4d4d2f_9e2064c1",
       "range": {
         "startLine": 124,
         "startChar": 2,
@@ -783,6 +1527,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e59d641_5e1c605d",
+        "filename": "host/libs/confui/host_server.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a810c044_d9097730",
+      "range": {
+        "startLine": 155,
+        "startChar": 2,
+        "endLine": 155,
+        "endChar": 17
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfbf6707_8e71e42b",
@@ -796,6 +1564,30 @@
       "writtenOn": "2021-03-30T03:51:02Z",
       "side": 1,
       "message": "Can this be written as a TODO?\n\nhttps://google.github.io/styleguide/cppguide.html#TODO_Comments",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 35
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3833c937_73ae9f87",
+        "filename": "host/libs/confui/host_utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Sorry for the misleading comments. I guess I\u0027d like to keep it to create threads. In confirmation UI host implementation, there might be multiple threads that call the same function, and I want to know what\u0027s that. Thread id is hard to read. Thread name could be intuitive.I\u0027ll update the comment accordingly. Also the class itself is not intended to be publicly used. Thus, will make all private, and add friend functions.",
+      "parentUuid": "cfbf6707_8e71e42b",
       "range": {
         "startLine": 46,
         "startChar": 3,
@@ -829,6 +1621,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "793b9ca2_d131ea28",
+        "filename": "host/libs/confui/host_virtual_input.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "For now, I will delete them. The reason why they are there is \"pushing power button\" to confirm is temporary. It might be hold-and-release power button or something else. However, we could add the currently redundant fields later on.",
+      "parentUuid": "e852129f_eb1b6669",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 20
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f58f517_af0edd53",
@@ -842,6 +1658,30 @@
       "writtenOn": "2021-03-30T03:51:02Z",
       "side": 1,
       "message": "Should the locale come from the payload in some way? The locale is one of the parameters to the promptUserConfirmation HAL function. Assuming here the payload is intended to be passed from the guest HAL implementation.\n\nhttps://cs.android.com/android/platform/superproject/+/master:hardware/interfaces/confirmationui/1.0/IConfirmationUI.hal;l\u003d38;drc\u003db70f2b2521f518fe85ffd03948ac52948187d306",
+      "range": {
+        "startLine": 194,
+        "startChar": 38,
+        "endLine": 194,
+        "endChar": 42
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8316ac00_c74d7b0d",
+        "filename": "host/libs/confui/session.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "For now, we support \"en\" only. However, yes, very soon, it must come to the host service main loop first, and used to set the locale of the given session.",
+      "parentUuid": "1f58f517_af0edd53",
       "range": {
         "startLine": 194,
         "startChar": 38,
@@ -875,6 +1715,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2424a14_530b5245",
+        "filename": "host/libs/confui/session.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "The FSM is Mealy machine, where each \u0026 every transition has an output. The function is an output on the transition from kSuspend, kWaitStop, and kInSession. Perhaps, I will rename it to StartCleanup(), and leave more comments.",
+      "parentUuid": "380979b2_40d65503",
+      "range": {
+        "startLine": 201,
+        "startChar": 4,
+        "endLine": 201,
+        "endChar": 34
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab8f29d6_c5154a5b",
@@ -888,6 +1752,30 @@
       "writtenOn": "2021-03-30T03:51:02Z",
       "side": 1,
       "message": "Can this use a TODO comment?\n\nhttps://google.github.io/styleguide/cppguide.html#TODO_Comments",
+      "range": {
+        "startLine": 217,
+        "startChar": 7,
+        "endLine": 221,
+        "endChar": 9
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "956a8651_f1a68ab8",
+        "filename": "host/libs/confui/session.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab8f29d6_c5154a5b",
       "range": {
         "startLine": 217,
         "startChar": 7,
@@ -921,6 +1809,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d22741a_ccf085c1",
+        "filename": "host/libs/confui/session.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0f0c155_31b03cdf",
+      "range": {
+        "startLine": 34,
+        "startChar": 7,
+        "endLine": 34,
+        "endChar": 29
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96edce24_9e8cc477",
@@ -934,6 +1846,30 @@
       "writtenOn": "2021-03-30T03:51:02Z",
       "side": 1,
       "message": "Can these be references?\n\nSee go/cpp-primer#shared_ptr",
+      "range": {
+        "startLine": 42,
+        "startChar": 10,
+        "endLine": 43,
+        "endChar": 74
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc2cc7d1_756c5a7b",
+        "filename": "host/libs/confui/session.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96edce24_9e8cc477",
       "range": {
         "startLine": 42,
         "startChar": 10,
@@ -967,6 +1903,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b980588f_5498a242",
+        "filename": "host/libs/confui/session.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1667cc7_8d0ef8b4",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 29
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "471d2e4c_e8a5c5d8",
@@ -980,6 +1940,30 @@
       "writtenOn": "2021-03-30T03:51:02Z",
       "side": 1,
       "message": "Is this default necessary?",
+      "range": {
+        "startLine": 49,
+        "startChar": 45,
+        "endLine": 49,
+        "endChar": 77
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc4e3e16_1f6b20b1",
+        "filename": "host/libs/confui/session.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "I believe there should be somewhere to record the default value. I guess, however, that the Session constructor would be a better place. For now, we support \"en\" only but will expand to add \"SetLocale.\"",
+      "parentUuid": "471d2e4c_e8a5c5d8",
       "range": {
         "startLine": 49,
         "startChar": 45,
@@ -1013,6 +1997,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94c45abb_dd6bbed5",
+        "filename": "host/libs/confui/session.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d5e3ae03_e16a3df9",
+      "range": {
+        "startLine": 55,
+        "startChar": 44,
+        "endLine": 55,
+        "endChar": 76
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1ff0081_9f817426",
@@ -1026,6 +2034,30 @@
       "writtenOn": "2021-03-30T03:51:02Z",
       "side": 1,
       "message": "As these arguments are named \"mock_cli\", will the argument go away when the guest confirmationUI implementation replaces the mock?",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 34
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c69b85e5_0b72cd1d",
+        "filename": "host/libs/confui/session.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "I believe I will rename mock_cli to \"hal_service\" or \"hal_service_cli\" or so. It is where the \"Accept\"\u0027ed file script to HAL should be.",
+      "parentUuid": "a1ff0081_9f817426",
       "range": {
         "startLine": 91,
         "startChar": 0,
@@ -1059,6 +2091,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce2ac836_3aea8e2c",
+        "filename": "host/libs/confui/session.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "I\u0027ll add comments. My thought was the FSM is Mealy machine, and is_to_delete_ is an output. When the state transition is from nothing but kInit to kInit, is_to_delete_ should be set as true.",
+      "parentUuid": "74f8f318_e74eaaac",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 21
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e06aeb4_4ccaa740",
@@ -1072,6 +2128,30 @@
       "writtenOn": "2021-03-30T03:51:02Z",
       "side": 1,
       "message": "Could this have stayed a std::unique_ptr?\n\nSee go/cpp-primer#shared_ptr",
+      "range": {
+        "startLine": 76,
+        "startChar": 9,
+        "endLine": 76,
+        "endChar": 24
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71e30367_9acccab0",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "This would be shared by host service and webRTC display handler, etc. I guess now it should be shared_ptr. But as Jason removed Wayland Screen connector, we have only one.",
+      "parentUuid": "4e06aeb4_4ccaa740",
       "range": {
         "startLine": 76,
         "startChar": 9,
@@ -1105,6 +2185,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ef68afc_9b7dfad3",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Thank you! done",
+      "parentUuid": "e440b4d2_30b544b6",
+      "range": {
+        "startLine": 106,
+        "startChar": 4,
+        "endLine": 106,
+        "endChar": 53
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a405e82_896ae5a6",
@@ -1118,6 +2222,30 @@
       "writtenOn": "2021-03-30T03:51:02Z",
       "side": 1,
       "message": "Can this be instance state instead of static state?",
+      "range": {
+        "startLine": 130,
+        "startChar": 4,
+        "endLine": 130,
+        "endChar": 47
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d623cbbf_508187ab",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Will do. I wanted to isolate this variable inside OnNextFrame(), and anyway there is one screen connector instance in the VNC/WebRTC process.",
+      "parentUuid": "7a405e82_896ae5a6",
       "range": {
         "startLine": 130,
         "startChar": 4,
@@ -1151,6 +2279,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52cdd026_8366126b",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "The variable being an instance state makes sense to me. However, there\u0027s only one instance, and there\u0027s only on AndroidFrameFetchingLoop thread. I\u0027d like to isolate the variable in the thread stack/namespace.",
+      "parentUuid": "46ee7a5e_39a4ad5d",
+      "range": {
+        "startLine": 163,
+        "startChar": 4,
+        "endLine": 163,
+        "endChar": 40
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b5cec21_007e2010",
@@ -1164,6 +2316,30 @@
       "writtenOn": "2021-03-30T03:51:02Z",
       "side": 1,
       "message": "Please use TODO comment formatting: https://google.github.io/styleguide/cppguide.html#TODO_Comments",
+      "range": {
+        "startLine": 191,
+        "startChar": 9,
+        "endLine": 191,
+        "endChar": 13
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4fd79c2_6ead2915",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Thank you, and this comment should have gone.",
+      "parentUuid": "5b5cec21_007e2010",
       "range": {
         "startLine": 191,
         "startChar": 9,
@@ -1197,6 +2373,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e89bb5aa_a489f744",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35125a44_338dcbe3",
+      "range": {
+        "startLine": 209,
+        "startChar": 4,
+        "endLine": 209,
+        "endChar": 42
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba06878b_a743b67b",
@@ -1210,6 +2410,30 @@
       "writtenOn": "2021-03-30T03:51:02Z",
       "side": 1,
       "message": "Can this be a regular reference?\n\nSee go/cpp-primer#shared_ptr",
+      "range": {
+        "startLine": 238,
+        "startChar": 18,
+        "endLine": 238,
+        "endChar": 47
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5bd2bae_d0384cdc",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T00:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba06878b_a743b67b",
       "range": {
         "startLine": 238,
         "startChar": 18,
