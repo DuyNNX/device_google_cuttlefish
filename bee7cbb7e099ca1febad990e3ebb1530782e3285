@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bcab623_fa08fcfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-04-01T01:01:09Z",
+      "side": 1,
+      "message": "Works for local boot on cuttlefish at the moment. Still working on one sepolicy violation but otherwise works fine (by itself and with https://r.android.com/1661298).",
+      "revId": "bee7cbb7e099ca1febad990e3ebb1530782e3285",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
