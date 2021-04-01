@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53a74330_f3fd9ba8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T19:32:51Z",
+      "side": 1,
+      "message": "The huge CL is divided into 6. And, I believe all issues are resolved.",
+      "revId": "3d5ede74ed3e86e10636c7f6946e015f911162d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
