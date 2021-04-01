@@ -512,6 +512,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77cfc064_752c5fe0",
+        "filename": "common/libs/confui/packet.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T18:55:51Z",
+      "side": 1,
+      "message": "Personally I find it convenient. However, I agree that it could be misleading. Will delete the versions w/ error handlers.",
+      "parentUuid": "452669e3_5f358798",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 61
+      },
+      "revId": "03c549199108e3320793a88369949ae041b8c265",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "784b973b_aa21de48",

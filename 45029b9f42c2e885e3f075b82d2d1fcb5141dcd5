@@ -1481,6 +1481,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f10b51a_52ff1cf3",
+        "filename": "host/libs/confui/host_server.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T18:55:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c13a0a9_412abb17",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 78
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "152f85d1_9966576c",
@@ -1494,6 +1518,30 @@
       "writtenOn": "2021-03-30T03:51:02Z",
       "side": 1,
       "message": "FYI, this will get stuck forever if a fragment of a message ever comes in and the connection is left open. It could be an issue if this ever comes from untrusted (guest) input.",
+      "range": {
+        "startLine": 215,
+        "startChar": 23,
+        "endLine": 216,
+        "endChar": 74
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49b04725_191e2856",
+        "filename": "host/libs/confui/host_server.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T18:55:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "152f85d1_9966576c",
       "range": {
         "startLine": 215,
         "startChar": 23,
@@ -2092,6 +2140,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e638648_b795ae4e",
+        "filename": "host/libs/confui/session.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T18:55:51Z",
+      "side": 1,
+      "message": "Planed to do so later on as we do not yet have an actual guest partner. However, it\u0027s also okay to do it now, so did it.",
+      "parentUuid": "94e4881e_6e6b27ca",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 34
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74f8f318_e74eaaac",
@@ -2153,6 +2225,30 @@
       "side": 1,
       "message": "Is the code around a Mealy machine not allowed to examine what state it is in?",
       "parentUuid": "ce2ac836_3aea8e2c",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 21
+      },
+      "revId": "45029b9f42c2e885e3f075b82d2d1fcb5141dcd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce5eb9e4_12b96c60",
+        "filename": "host/libs/confui/session.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T18:55:51Z",
+      "side": 1,
+      "message": "Made the change in the coming patch set, or the split patch sets I am working on. I guessed that the kAwaitCleanup should be okay. One downside to make the output depend on the state only would be that things could get complicated when the output differs depending on the previous state. kAwaitCleanup does not look so.",
+      "parentUuid": "9ad921b1_eb740a25",
       "range": {
         "startLine": 113,
         "startChar": 2,

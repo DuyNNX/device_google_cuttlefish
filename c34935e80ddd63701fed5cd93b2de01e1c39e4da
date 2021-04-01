@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcf81668_54a191b6",
+        "filename": "common/libs/confui/packet.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T18:55:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d00786b9_a412b68b",
+      "range": {
+        "startLine": 42,
+        "startChar": 17,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "c34935e80ddd63701fed5cd93b2de01e1c39e4da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37e8b406_dc7f6b42",
@@ -55,6 +79,30 @@
       "writtenOn": "2021-04-01T05:58:52Z",
       "side": 1,
       "message": "It seems to me that you can get pretty much the same results by doing something like\n\n#define ConfUILog(level) LOG(level) \u003c\u003c \"ConfUI: \"\n\nand then using `ConfUILog(DEBUG) \u003c\u003c \"some message\"` where necessary.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 40
+      },
+      "revId": "c34935e80ddd63701fed5cd93b2de01e1c39e4da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8014879_3764a9c2",
+        "filename": "common/libs/confui/utils.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T18:55:51Z",
+      "side": 1,
+      "message": "Thank you! I guess LOG(level) appears to be a macro. The preprocessor runs once. Thus, as is, it gave me compile errors. My understanding is that we want to keep similar outlook. I guess there would be a better way. Just that it was not the highest priority this time. I will improve it in the commits in near future.",
+      "parentUuid": "37e8b406_dc7f6b42",
       "range": {
         "startLine": 34,
         "startChar": 0,
