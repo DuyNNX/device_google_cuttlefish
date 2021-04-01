@@ -37,7 +37,7 @@ void KeymasterCommandDestroyer::operator()(keymaster_message* ptr) {
   {
     keymaster::Eraser(ptr, sizeof(keymaster_message) + ptr->payload_size);
   }
-  delete reinterpret_cast<uint8_t*>(ptr);
+  delete[] reinterpret_cast<uint8_t*>(ptr);
 }
 
 KeymasterChannel::KeymasterChannel(SharedFD input, SharedFD output)
