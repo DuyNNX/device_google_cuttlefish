@@ -22,6 +22,30 @@
       },
       "revId": "eef646b50b9bed924f63d6ccd05739ea7b17ddcf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a133755_9b2da4c8",
+        "filename": "host/frontend/webrtc_operator/assets/style.css",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-04-01T05:30:20Z",
+      "side": 1,
+      "message": "Modified the look of the keyboard button to match Roger\u0027s design.",
+      "parentUuid": "9fd8ccf2_d3733306",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 36
+      },
+      "revId": "eef646b50b9bed924f63d6ccd05739ea7b17ddcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
