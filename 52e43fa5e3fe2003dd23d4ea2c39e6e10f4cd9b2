@@ -1,0 +1,99 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009519496",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1655090?revision\u003d7",
+      "fixSuggestions": [
+        {
+          "fixId": "fe5c3217_eed6f922",
+          "description": "Change to \"common/libs/confui/packet.cpp\"",
+          "replacements": [
+            {
+              "path": "common/libs/confui/packet.cpp",
+              "range": {
+                "startLine": 42,
+                "startChar": 17,
+                "endLine": 42,
+                "endChar": 25
+              },
+              "replacement": "function"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "8a6a1b88_4878f52f",
+        "filename": "common/libs/confui/packet.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-04-01T06:46:20Z",
+      "side": 1,
+      "message": "Common typo found: \"funciton\" -- should it be \"function\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 42,
+        "startChar": 17,
+        "endLine": 42,
+        "endChar": 25
+      },
+      "revId": "52e43fa5e3fe2003dd23d4ea2c39e6e10f4cd9b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009519498",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1655090?revision\u003d7",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7dc8199b_c0147c09",
+        "filename": "common/libs/confui/protocol.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-04-01T06:46:20Z",
+      "side": 1,
+      "message": "This file contains a set of conflict markers.If this is a false alarm, add IGNORE_MERGE_CONFLICT_CHECK\u003d\u003d\u003creason\u003e to your commit message.",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 104,
+        "endChar": 7
+      },
+      "revId": "52e43fa5e3fe2003dd23d4ea2c39e6e10f4cd9b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000009519498",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1655090?revision\u003d7",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "1e377d53_dcca32e5",
+        "filename": "common/libs/confui/protocol.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-04-01T06:46:20Z",
+      "side": 1,
+      "message": "This file contains a set of conflict markers.If this is a false alarm, add IGNORE_MERGE_CONFLICT_CHECK\u003d\u003d\u003creason\u003e to your commit message.",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 7
+      },
+      "revId": "52e43fa5e3fe2003dd23d4ea2c39e6e10f4cd9b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
