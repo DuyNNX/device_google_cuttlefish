@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "019b9c97_f955b5f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-01T19:37:15Z",
+      "side": 1,
+      "message": "As of today, ThreadSafeQueue does not need IsEmpty()/IsFull() yet. At the end of the chain commits, the class will be also used by Confirmation UI host service. It does need to check if the queue is empty/full. \n\nBesides, shared_buf.h was missing #pragma once or #ifndef,#ifdef,#endif. ",
+      "revId": "01ca4f1b5c8ca70af705587fea47c5526f3d1012",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
