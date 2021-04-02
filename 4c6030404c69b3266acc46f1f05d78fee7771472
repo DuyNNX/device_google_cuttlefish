@@ -40,6 +40,30 @@
       },
       "revId": "4c6030404c69b3266acc46f1f05d78fee7771472",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aa436fc_9c21dfc6",
+        "filename": "host/libs/confui/host_renderer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-02T06:20:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b019d028_6ae6d56d",
+      "range": {
+        "startLine": 47,
+        "startChar": 36,
+        "endLine": 47,
+        "endChar": 41
+      },
+      "revId": "4c6030404c69b3266acc46f1f05d78fee7771472",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
