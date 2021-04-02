@@ -16,6 +16,30 @@
       "message": "failed in presubmit as there\u0027s one line that triggered a compile error in the build of the new library. However, the new library build wasn\u0027t triggered by m -j20 or m hosttar as it\u0027s not yet used. Besides, fixed the \"virtual\" and \"override.\"",
       "revId": "4c6030404c69b3266acc46f1f05d78fee7771472",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b019d028_6ae6d56d",
+        "filename": "host/libs/confui/host_renderer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-02T03:48:06Z",
+      "side": 1,
+      "message": "\u003e Prefer to use inclusive terms like \u0027complex\u0027, \u0027unexpected\u0027, or \u0027placeholder\u0027; see https://developers.google.com/style/inclusive-documentation#ableist-language for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.\n\nPlease fix.\n\n\"placeholder\" works here. Alternatively, removing the variable name from the argument would also avoid needing to have this statement altogether, i.e.\n\n  std::tuple\u003cTeeUiFrame\u0026, bool\u003e RenderRawFrame(const std::string\u0026, const std::string\u0026 lang_id) {",
+      "parentUuid": "c4332650_91bd4813",
+      "range": {
+        "startLine": 47,
+        "startChar": 36,
+        "endLine": 47,
+        "endChar": 41
+      },
+      "revId": "4c6030404c69b3266acc46f1f05d78fee7771472",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
