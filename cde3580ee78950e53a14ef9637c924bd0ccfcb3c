@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69e3e17f_1e10019c",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-02T22:40:41Z",
+      "side": 1,
+      "message": "nit: remove?",
+      "range": {
+        "startLine": 107,
+        "startChar": 6,
+        "endLine": 110,
+        "endChar": 8
+      },
+      "revId": "cde3580ee78950e53a14ef9637c924bd0ccfcb3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
