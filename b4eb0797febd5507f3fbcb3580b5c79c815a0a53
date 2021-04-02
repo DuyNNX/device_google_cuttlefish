@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22369339_b0d09a67",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-02T02:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "388400fd_1aa42d90",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 47
+      },
+      "revId": "b4eb0797febd5507f3fbcb3580b5c79c815a0a53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a3be7e0_ec58c97a",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-01T22:19:10Z",
       "side": 1,
       "message": "nit: from https://google.github.io/styleguide/cppguide.html#Inheritance\n\n\"Do not use virtual when declaring an override.\"",
+      "range": {
+        "startLine": 155,
+        "startChar": 2,
+        "endLine": 155,
+        "endChar": 9
+      },
+      "revId": "b4eb0797febd5507f3fbcb3580b5c79c815a0a53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2306f224_0f50a5ac",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-02T02:16:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a3be7e0_ec58c97a",
       "range": {
         "startLine": 155,
         "startChar": 2,
