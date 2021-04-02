@@ -23,7 +23,7 @@
 
 namespace cuttlefish {
 /**
- * An ad-hoc semaphore used to track the number of items in all queue
+ * An ad-hoc semaphore used to track the number of items in all queues
  */
 class Semaphore {
  public:
