@@ -136,4 +136,19 @@ class KernelConfigReader : public FlagFeature {
   KernelConfig kernel_config_;
 };
 
+class VmManagerFlag : public FlagFeature {
+ public:
+  VmManagerFlag(KernelConfigReader&);
+  const std::string& VmManager();
+
+  // FlagFeature
+  std::vector<FlagFeature*> FlagDependencies() override;
+  void LoadFlags() override;
+
+ private:
+  KernelConfigReader& kernel_config_reader_;
+
+  std::string vm_manager_;
+};
+
 }  // namespace cuttlefish

@@ -235,10 +235,11 @@ int AssembleCvdMain(int argc, char** argv) {
   SystemImages system_images(system_image_dir, config_flag);
   KernelParams kernel_params(fetcher_config, config_flag);
   KernelConfigReader kernel_config_reader(kernel_params, system_images);
+  VmManagerFlag vm_manager_flag(kernel_config_reader);
 
   std::vector<FlagFeature*> flag_features = {
       &system_image_dir, &config_flag,          &system_images,
-      &kernel_params,    &kernel_config_reader,
+      &kernel_params,    &kernel_config_reader, &vm_manager_flag,
   };
 
   std::set<FlagFeature*> handled_features;
@@ -268,7 +269,7 @@ int AssembleCvdMain(int argc, char** argv) {
 
   const auto& kernel_config = kernel_config_reader.Config();
 
-  CHECK(ParseCommandLineFlags(kernel_config)) << "Failed to parse arguments";
+  CHECK(ParseCommandLineFlags()) << "Failed to parse arguments";
 
   auto config =
       InitFilesystemAndCreateConfig(std::move(fetcher_config), kernel_config);

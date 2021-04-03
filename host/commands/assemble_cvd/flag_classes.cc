@@ -25,6 +25,8 @@
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/subprocess.h"
 #include "gflags/gflags.h"
+#include "host/libs/vm_manager/crosvm_manager.h"
+#include "host/libs/vm_manager/qemu_manager.h"
 #include "json/json.h"
 #include "json/writer.h"
 
@@ -343,5 +345,35 @@ KernelConfig KernelConfigReader::ReadKernelConfig() {
 #endif  // #ifdef __ANDROID__
 
 void KernelConfigReader::LoadFlags() { kernel_config_ = ReadKernelConfig(); }
+
+}  // namespace cuttlefish
+
+DEFINE_string(vm_manager, "",
+              "What virtual machine manager to use, one of {qemu_cli, crosvm}");
+
+namespace cuttlefish {
+
+VmManagerFlag::VmManagerFlag(KernelConfigReader& kernel_config_reader)
+    : kernel_config_reader_(kernel_config_reader) {}
+
+const std::string& VmManagerFlag::VmManager() { return vm_manager_; }
+
+std::vector<FlagFeature*> VmManagerFlag::FlagDependencies() {
+  return {&kernel_config_reader_};
+}
+
+void VmManagerFlag::LoadFlags() {
+  const auto& arch = kernel_config_reader_.Config().target_arch;
+  if (IsHostCompatible(arch)) {
+    using vm_manager::CrosvmManager;
+    SetCommandLineOptionWithMode("vm_manager", CrosvmManager::name().c_str(),
+                                 SET_FLAGS_DEFAULT);
+  } else {
+    using vm_manager::QemuManager;
+    SetCommandLineOptionWithMode("vm_manager", QemuManager::name().c_str(),
+                                 SET_FLAGS_DEFAULT);
+  }
+  vm_manager_ = FLAGS_vm_manager;
+}
 
 }  // namespace cuttlefish

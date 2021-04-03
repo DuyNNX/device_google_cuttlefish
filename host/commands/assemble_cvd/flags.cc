@@ -65,8 +65,7 @@ DEFINE_string(serial_number, cuttlefish::ForCurrentInstance("CUTTLEFISHCVD"),
               "Serial number to use for the device");
 DEFINE_bool(use_random_serial, false,
             "Whether to use random serial for the device.");
-DEFINE_string(vm_manager, "",
-              "What virtual machine manager to use, one of {qemu_cli, crosvm}");
+DECLARE_string(vm_manager);
 DEFINE_string(gpu_mode, cuttlefish::kGpuModeAuto,
               "What gpu configuration to use, one of {auto, drm_virgl, "
               "gfxstream, guest_swiftshader}");
@@ -755,16 +754,8 @@ void SetDefaultFlagsForCrosvm() {
                                SET_FLAGS_DEFAULT);
 }
 
-bool ParseCommandLineFlags(const KernelConfig& kernel_config) {
+bool ParseCommandLineFlags() {
   bool invalid_manager = false;
-
-  if (FLAGS_vm_manager == "") {
-    if (IsHostCompatible(kernel_config.target_arch)) {
-      FLAGS_vm_manager = CrosvmManager::name();
-    } else {
-      FLAGS_vm_manager = QemuManager::name();
-    }
-  }
 
   if (FLAGS_vm_manager == QemuManager::name()) {
     SetDefaultFlagsForQemu();

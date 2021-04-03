@@ -10,7 +10,7 @@
 
 namespace cuttlefish {
 
-bool ParseCommandLineFlags(const KernelConfig& kernel_config);
+bool ParseCommandLineFlags();
 // Must be called after ParseCommandLineFlags.
 CuttlefishConfig InitializeCuttlefishConfiguration(
     const std::string& instance_dir, int modem_simulator_count,
