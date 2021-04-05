@@ -87,6 +87,30 @@
       },
       "revId": "0214bf5b0654cbd98db8cd7693fc053ae88bbcc1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c09d47e9_55648da6",
+        "filename": "host/commands/assemble_cvd/mk_cdisk.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-04-05T06:27:39Z",
+      "side": 1,
+      "message": "Agreed. (we\u0027d need to keep the tags and use a new tag for \u0027raw\u0027 like following.\n\n  oneof data {\n    string file_path \u003d 1;\n    bytes raw \u003d 4;\n  }\n  uint64 offset \u003d 2;\n  ReadWriteCapability read_write_capability \u003d 3;\n)\n\nCody, what do you think about extending Composite disk like this?\n\nAnd Jiyong, for the time being, I\u0027d like to keep output files explicit rather than having implicit outputs. wdyt?",
+      "parentUuid": "d0281c9a_43662818",
+      "range": {
+        "startLine": 96,
+        "startChar": 30,
+        "endLine": 96,
+        "endChar": 57
+      },
+      "revId": "0214bf5b0654cbd98db8cd7693fc053ae88bbcc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
