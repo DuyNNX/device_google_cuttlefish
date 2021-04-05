@@ -16,6 +16,24 @@
       "message": "Do we really need two copies of the fstab in the same ramdisk? Could we fix first stage to use the copy from /first_stage_ramdisk ?",
       "revId": "7a3714aa7e72364d281c4b2b0cd148745e6b7b48",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a261b36f_d0db9c52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2021-04-05T16:00:00Z",
+      "side": 1,
+      "message": "I don\u0027t know who is using the one under root /.\nFirst stage init right now is using the one under /first_stage_ramdisk.\n\nAFAICT Due to recovery as root, the recovery ramdisk is overlaid on top of vendor_ramdisk, so the fstab under recovery/root/first_stage_ramdisk is actually the one being loaded by first_stage_init.",
+      "parentUuid": "01663b45_145a4049",
+      "revId": "7a3714aa7e72364d281c4b2b0cd148745e6b7b48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
