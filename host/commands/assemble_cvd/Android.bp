@@ -53,6 +53,27 @@ cc_library_static {
 }
 
 cc_binary {
+    name: "mk_cdisk",
+    srcs: [
+        "mk_cdisk.cc",
+    ],
+    shared_libs: [
+        "libcuttlefish_fs",
+        "libcuttlefish_utils",
+        "libbase",
+        "libprotobuf-cpp-full",
+        "libz",
+    ],
+    static_libs: [
+        "libcdisk_spec",
+        "libext2_uuid",
+        "libimage_aggregator",
+        "libsparse",
+    ],
+    defaults: ["cuttlefish_host"],
+}
+
+cc_binary {
     name: "assemble_cvd",
     srcs: [
         "alloc.cc",
