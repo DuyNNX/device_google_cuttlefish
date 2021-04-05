@@ -52,6 +52,24 @@
       "parentUuid": "a261b36f_d0db9c52",
       "revId": "7a3714aa7e72364d281c4b2b0cd148745e6b7b48",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d7ebd00_96d190e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-04-05T16:19:20Z",
+      "side": 1,
+      "message": "Sure. Please do come back and see if this can be cleaned up. It seems very odd to me to have to copy the same file to 3+ places.",
+      "parentUuid": "f1dcdd8f_590e2feb",
+      "revId": "7a3714aa7e72364d281c4b2b0cd148745e6b7b48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
