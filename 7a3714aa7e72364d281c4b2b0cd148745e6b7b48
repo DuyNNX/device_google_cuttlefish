@@ -34,6 +34,24 @@
       "parentUuid": "01663b45_145a4049",
       "revId": "7a3714aa7e72364d281c4b2b0cd148745e6b7b48",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1dcdd8f_590e2feb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2021-04-05T16:04:43Z",
+      "side": 1,
+      "message": "I didn\u0027t remove the copy under vendor_ramdisk/root and recovery/root/first_stage_ramdisk because I\u0027m not sure if they have any other users I\u0027m not aware of. I could send another change to remove them if suitable, but I\u0027d like to send the \"remove\" patch after this is merged in case any errors.",
+      "parentUuid": "a261b36f_d0db9c52",
+      "revId": "7a3714aa7e72364d281c4b2b0cd148745e6b7b48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
