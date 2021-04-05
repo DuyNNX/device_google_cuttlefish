@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01663b45_145a4049",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-04-05T15:15:12Z",
+      "side": 1,
+      "message": "Do we really need two copies of the fstab in the same ramdisk? Could we fix first stage to use the copy from /first_stage_ramdisk ?",
+      "revId": "7a3714aa7e72364d281c4b2b0cd148745e6b7b48",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
