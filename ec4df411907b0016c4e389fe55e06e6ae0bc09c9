@@ -119,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83471ed8_7e033b60",
+        "filename": "host/commands/assemble_cvd/image_aggregator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-04-06T01:17:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b15d7d3_4dd814b5",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 1
+      },
+      "revId": "ec4df411907b0016c4e389fe55e06e6ae0bc09c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a4a66438_9a22d33c",
