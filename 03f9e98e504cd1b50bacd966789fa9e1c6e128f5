@@ -22,6 +22,30 @@
       },
       "revId": "03f9e98e504cd1b50bacd966789fa9e1c6e128f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77565d4a_b7de2d9d",
+        "filename": "host/commands/assemble_cvd/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-04-06T01:18:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d04bfc5c_f3ee535e",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 1
+      },
+      "revId": "03f9e98e504cd1b50bacd966789fa9e1c6e128f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
