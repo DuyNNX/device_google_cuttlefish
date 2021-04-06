@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5260507b_63f4bfa4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-06T00:08:20Z",
+      "side": 1,
+      "message": "If you give a relative path to crosvm today it can technically work, but is unintuitive the way Cuttlefish launches it. crosvm will open the file relative to its working directory, which is a `cuttlefish_runtime.N` directory in the case of Cuttlefish.",
+      "range": {
+        "startLine": 15,
+        "startChar": 44,
+        "endLine": 15,
+        "endChar": 60
+      },
+      "revId": "ec4df411907b0016c4e389fe55e06e6ae0bc09c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c3eb446_8c22a436",
+        "filename": "host/commands/assemble_cvd/image_aggregator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-06T00:08:20Z",
+      "side": 1,
+      "message": "Sort of redundant with cuttlefish::AbsolutePath:\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/files.h;l\u003d40;drc\u003dffcf8d3019009b4209203327549b76740e91ce41\n\nThough cuttlefish:AbsolutePath should maybe be replaced with android::base::Realpath eventually. I\u0027ve filed b/184585448 to track this.",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 1
+      },
+      "revId": "ec4df411907b0016c4e389fe55e06e6ae0bc09c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4a66438_9a22d33c",
+        "filename": "host/commands/assemble_cvd/image_aggregator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-06T00:08:20Z",
+      "side": 1,
+      "message": "FYI: I believe most of these already come in as absolute paths through the flag defaults, though it doesn\u0027t hurt to forcibly make them absolute paths here.",
+      "range": {
+        "startLine": 229,
+        "startChar": 26,
+        "endLine": 229,
+        "endChar": 53
+      },
+      "revId": "ec4df411907b0016c4e389fe55e06e6ae0bc09c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
