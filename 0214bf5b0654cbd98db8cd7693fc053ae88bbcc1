@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "280874fa_d6b197e4",
+        "filename": "host/commands/assemble_cvd/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-06T00:26:10Z",
+      "side": 1,
+      "message": "Can this go in a different directory, e.g. host/commands/mk_cdisk?",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 21
+      },
+      "revId": "0214bf5b0654cbd98db8cd7693fc053ae88bbcc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30f6fa14_c20f795c",
+        "filename": "host/commands/assemble_cvd/mk_cdisk.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-06T00:26:10Z",
+      "side": 1,
+      "message": "This format doesn\u0027t look very future-proof. As this is defined in Cuttlefish code, is there a chance that microdroid code elsewhere will call this tool and effectively cement it into a public API?",
+      "range": {
+        "startLine": 66,
+        "startChar": 37,
+        "endLine": 67,
+        "endChar": 66
+      },
+      "revId": "0214bf5b0654cbd98db8cd7693fc053ae88bbcc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a0855aa9_11951c96",
         "filename": "host/commands/assemble_cvd/mk_cdisk.cc",
         "patchSetId": 1
@@ -127,6 +173,30 @@
       "side": 1,
       "message": "As long as the header/footer as separate output files is temporary, I think this is fine.",
       "parentUuid": "c09d47e9_55648da6",
+      "range": {
+        "startLine": 96,
+        "startChar": 30,
+        "endLine": 96,
+        "endChar": 57
+      },
+      "revId": "0214bf5b0654cbd98db8cd7693fc053ae88bbcc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61cecdc1_7137cecd",
+        "filename": "host/commands/assemble_cvd/mk_cdisk.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-06T00:26:10Z",
+      "side": 1,
+      "message": "That extension seems mostly ok, but it has some overlap with the functionality from qcow images (in-file disk blocks at known offsets within the file). Modifying these in-place will get hairy too so crosvm should enforce that disk contents in the composite disk can only be for read-only partitions.\n\nMay be worth raising the version number ( https://cs.android.com/android/platform/superproject/+/master:external/crosvm/protos/src/cdisk_spec.proto;l\u003d15;drc\u003d1cc1e7722ceb13efd31559ff5da034c4b0954aa0 ) so older crosvm builds will reject composite disks dependent on the new functionality.",
+      "parentUuid": "cbb9bccc_a325b355",
       "range": {
         "startLine": 96,
         "startChar": 30,
