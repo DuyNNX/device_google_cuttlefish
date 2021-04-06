@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b9fca43_a739351d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644304
+      },
+      "writtenOn": "2021-04-06T01:29:38Z",
+      "side": 1,
+      "message": "This fixes the build failures on sc-release, master_throttled, and tm-release due to partition sizes (see successful build here https://android-build.googleplex.com/builds/build-details/P21442151/targets/cf_x86_64_phone-userdebug_coverage)",
+      "revId": "a34604a7ac12f82dfd220d46f52c00f65cc823ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
