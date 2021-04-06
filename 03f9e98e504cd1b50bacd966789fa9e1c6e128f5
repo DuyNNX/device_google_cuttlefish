@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d04bfc5c_f3ee535e",
+        "filename": "host/commands/assemble_cvd/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-06T00:09:19Z",
+      "side": 1,
+      "message": "Since this directory is \"host/commands/assemble_cvd\", can the library and implementation file be moved to something else, maybe \"host/libs/config\"?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 1
+      },
+      "revId": "03f9e98e504cd1b50bacd966789fa9e1c6e128f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
