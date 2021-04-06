@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32f0e4f9_f24aca90",
+        "filename": "host/commands/assemble_cvd/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-04-06T01:24:09Z",
+      "side": 1,
+      "message": "Done. I moved to host/commands/mk_cdisk as you suggested.",
+      "parentUuid": "8ca25436_fdb7fe55",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 21
+      },
+      "revId": "0214bf5b0654cbd98db8cd7693fc053ae88bbcc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30f6fa14_c20f795c",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Ah, that\u0027s in aosp/1664084 from the topic.",
       "parentUuid": "30f6fa14_c20f795c",
+      "range": {
+        "startLine": 66,
+        "startChar": 37,
+        "endLine": 67,
+        "endChar": 66
+      },
+      "revId": "0214bf5b0654cbd98db8cd7693fc053ae88bbcc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "576b78f4_a9d39143",
+        "filename": "host/commands/assemble_cvd/mk_cdisk.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-04-06T01:24:09Z",
+      "side": 1,
+      "message": "Yeah, the format is quite ugly. imo, the config should resemble the structure of composite disk proto as possible as it could. Putting GPT header/footer can be a utility feature with additional flag to turn on. I think we could incrementally refine it as the concrete needs arise.\n\nDo you have a suggestion?",
+      "parentUuid": "fdac0480_5896c728",
       "range": {
         "startLine": 66,
         "startChar": 37,
