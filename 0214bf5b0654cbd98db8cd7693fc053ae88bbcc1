@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fdac0480_5896c728",
+        "filename": "host/commands/assemble_cvd/mk_cdisk.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-06T00:30:11Z",
+      "side": 1,
+      "message": "Ah, that\u0027s in aosp/1664084 from the topic.",
+      "parentUuid": "30f6fa14_c20f795c",
+      "range": {
+        "startLine": 66,
+        "startChar": 37,
+        "endLine": 67,
+        "endChar": 66
+      },
+      "revId": "0214bf5b0654cbd98db8cd7693fc053ae88bbcc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a0855aa9_11951c96",
         "filename": "host/commands/assemble_cvd/mk_cdisk.cc",
         "patchSetId": 1
