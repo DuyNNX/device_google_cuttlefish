@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dea99aee_38dc186e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-04-06T00:26:47Z",
+      "side": 1,
+      "message": "Right, I verified that. But ideally, the rel-path should be relative to the composite image, right? At a quick glance, crosvm uses `File` to load composite disks and adding support to rel-path seems to be not-trivial, at least to me. That\u0027s why I decided to modify assemble_cvd first ;-).",
+      "parentUuid": "5260507b_63f4bfa4",
+      "range": {
+        "startLine": 15,
+        "startChar": 44,
+        "endLine": 15,
+        "endChar": 60
+      },
+      "revId": "ec4df411907b0016c4e389fe55e06e6ae0bc09c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c3eb446_8c22a436",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9cbd9b14_7b109f7b",
+        "filename": "host/commands/assemble_cvd/image_aggregator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-04-06T00:26:47Z",
+      "side": 1,
+      "message": "Ack. thanks for filing it. Do you want me to use cuttlefish::AbsolutePath  here?",
+      "parentUuid": "9c3eb446_8c22a436",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 1
+      },
+      "revId": "ec4df411907b0016c4e389fe55e06e6ae0bc09c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a4a66438_9a22d33c",
         "filename": "host/commands/assemble_cvd/image_aggregator.cc",
         "patchSetId": 1
@@ -60,6 +108,30 @@
       "writtenOn": "2021-04-06T00:08:20Z",
       "side": 1,
       "message": "FYI: I believe most of these already come in as absolute paths through the flag defaults, though it doesn\u0027t hurt to forcibly make them absolute paths here.",
+      "range": {
+        "startLine": 229,
+        "startChar": 26,
+        "endLine": 229,
+        "endChar": 53
+      },
+      "revId": "ec4df411907b0016c4e389fe55e06e6ae0bc09c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be5d5002_1aae40f1",
+        "filename": "host/commands/assemble_cvd/image_aggregator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-04-06T00:26:47Z",
+      "side": 1,
+      "message": "Ack. Thanks. I found this when I tried to create composite disks by calling \"CreateCompositeDisk\" directly.",
+      "parentUuid": "a4a66438_9a22d33c",
       "range": {
         "startLine": 229,
         "startChar": 26,
