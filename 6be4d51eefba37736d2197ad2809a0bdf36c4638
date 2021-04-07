@@ -16,6 +16,41 @@
       "message": "Can you test with -console\u003dtrue to make sure cuttlefish_runtime/console_log gets populated?",
       "revId": "6be4d51eefba37736d2197ad2809a0bdf36c4638",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfde6df3_ab8c70a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-07T22:19:09Z",
+      "side": 1,
+      "message": "Tested with the child commit (aosp/1666096) locally, the file still has content from the kernel logs and bootloader.",
+      "parentUuid": "d3542159_f1cbad66",
+      "revId": "6be4d51eefba37736d2197ad2809a0bdf36c4638",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a45ff0d_2c4c158f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-07T22:19:09Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "6be4d51eefba37736d2197ad2809a0bdf36c4638",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
