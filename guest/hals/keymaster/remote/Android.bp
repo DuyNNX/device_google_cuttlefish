@@ -43,6 +43,8 @@ cc_binary {
         "libhardware",
         "libhidlbase",
         "libkeymaster4",
+        "libkeymaster41",
+        "libkeymaster4_1support",
         "libkeymaster_messages",
         "liblog",
         "libtrusty",
