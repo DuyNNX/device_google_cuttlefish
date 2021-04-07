@@ -16,6 +16,23 @@
       "message": "running presubmit test to make sure",
       "revId": "f54e9ccd9e7f446ae95b046482b4706c7eca763a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc9ce984_5c20abb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-07T19:46:23Z",
+      "side": 1,
+      "message": "This is to fix the black screen on the start of a VNC session. Details are available here:\n https://b.corp.google.com/issues/184740490",
+      "revId": "f54e9ccd9e7f446ae95b046482b4706c7eca763a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
