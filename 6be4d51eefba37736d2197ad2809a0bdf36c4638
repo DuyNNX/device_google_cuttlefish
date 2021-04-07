@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3542159_f1cbad66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-04-07T22:16:24Z",
+      "side": 1,
+      "message": "Can you test with -console\u003dtrue to make sure cuttlefish_runtime/console_log gets populated?",
+      "revId": "6be4d51eefba37736d2197ad2809a0bdf36c4638",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
