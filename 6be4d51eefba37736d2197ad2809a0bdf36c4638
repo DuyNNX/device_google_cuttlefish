@@ -51,6 +51,24 @@
       "message": "Thanks for reviewing!",
       "revId": "6be4d51eefba37736d2197ad2809a0bdf36c4638",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a7d7cd7_3a76042c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-07T22:42:54Z",
+      "side": 1,
+      "message": "Tested with this only this change as well.",
+      "parentUuid": "dfde6df3_ab8c70a2",
+      "revId": "6be4d51eefba37736d2197ad2809a0bdf36c4638",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
