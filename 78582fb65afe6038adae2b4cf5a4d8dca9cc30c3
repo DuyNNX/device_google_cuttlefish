@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e7bc4fa_272af6c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-08T19:39:52Z",
+      "side": 1,
+      "message": "Collected three codes. Looks like the repohook wants to change the existing code. ",
+      "revId": "78582fb65afe6038adae2b4cf5a4d8dca9cc30c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
