@@ -184,6 +184,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffc1e506_afe6898a",
+        "filename": "host/commands/assemble_cvd/mk_cdisk.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-04-08T08:16:23Z",
+      "side": 1,
+      "message": "Switched to JSON configuration. Schema validation is omitted and will be added soon.",
+      "parentUuid": "ec2058c3_bea1a6a7",
+      "range": {
+        "startLine": 66,
+        "startChar": 37,
+        "endLine": 67,
+        "endChar": 66
+      },
+      "revId": "0214bf5b0654cbd98db8cd7693fc053ae88bbcc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0855aa9_11951c96",
@@ -341,6 +365,30 @@
       "side": 1,
       "message": "Cody, thanks for explanation. From the microdroid use-case perspective, it\u0027s just a nice-to-have. I\u0027ll stick to the current behavior for now.",
       "parentUuid": "61cecdc1_7137cecd",
+      "range": {
+        "startLine": 96,
+        "startChar": 30,
+        "endLine": 96,
+        "endChar": 57
+      },
+      "revId": "0214bf5b0654cbd98db8cd7693fc053ae88bbcc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52655b73_76221c4a",
+        "filename": "host/commands/assemble_cvd/mk_cdisk.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-04-08T08:16:23Z",
+      "side": 1,
+      "message": "Done. header/footer don\u0027t need to be listed in CLI args.",
+      "parentUuid": "76a9ce04_136c7952",
       "range": {
         "startLine": 96,
         "startChar": 30,
