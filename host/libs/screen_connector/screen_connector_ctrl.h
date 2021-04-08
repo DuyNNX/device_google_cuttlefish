@@ -43,8 +43,7 @@ class ScreenConnectorCtrl {
   };
 
   ScreenConnectorCtrl()
-      : atomic_mode_(ModeType::kAndroidMode)
-  {}
+      : atomic_mode_(ModeType::kAndroidMode), sem_({0, 200}) {}
 
   /**
    * The thread that enqueues Android frames will call this to wait until
@@ -89,14 +88,10 @@ class ScreenConnectorCtrl {
     return ret_val;
   }
 
-  void SemWaitItem() {
-    sem_.SemWait();
-  }
+  void SemWait() { sem_.SemWait(); }
 
   // Only called by the producers
-  void SemPostItem() {
-    sem_.SemPost();
-  }
+  void SemPost() { sem_.SemPost(); }
 
  private:
   std::mutex mode_mtx_;
