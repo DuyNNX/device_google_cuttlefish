@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e79c8f99_dbaef400",
+        "filename": "common/libs/concurrency/semaphore.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-08T23:42:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90b1248e_ea703d88",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 13
+      },
+      "revId": "9043d88e62f1e688b773f38494a56fdc574fb7b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8af765c5_facc93dc",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-08T22:14:22Z",
       "side": 1,
       "message": "I think this struct is unnecessary, you can just pass the two ints to the Semaphore constructor with the two default values.",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 4
+      },
+      "revId": "9043d88e62f1e688b773f38494a56fdc574fb7b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "535782a9_2550e319",
+        "filename": "common/libs/concurrency/semaphore.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-08T23:42:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8af765c5_facc93dc",
       "range": {
         "startLine": 36,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95c68df1_0eeb2486",
+        "filename": "common/libs/concurrency/semaphore.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-08T23:42:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1b370693_e98ac464",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 71
+      },
+      "revId": "9043d88e62f1e688b773f38494a56fdc574fb7b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65d55e46_9ce10ec6",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "814c05c9_3a6181a5",
+        "filename": "common/libs/concurrency/semaphore.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-08T23:42:45Z",
+      "side": 1,
+      "message": "I guess this code tells that the author was absentminded. Re-wrote code, created a sort of unit tester, tested. Will upload soon.",
+      "parentUuid": "65d55e46_9ce10ec6",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 26
+      },
+      "revId": "9043d88e62f1e688b773f38494a56fdc574fb7b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3547a45_f2c17bfe",
@@ -106,6 +202,30 @@
       "writtenOn": "2021-04-08T22:14:22Z",
       "side": 1,
       "message": "Given that there will only be threads waiting on full_cv_ when count_ \u003d\u003d capacity_ and on available_cv_ when count_ \u003c\u003d 0, which are mutually exclusive, you could have a single condition variable and wait on it in both cases.",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 35
+      },
+      "revId": "9043d88e62f1e688b773f38494a56fdc574fb7b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d078cc64_b9f28b0f",
+        "filename": "common/libs/concurrency/semaphore.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-08T23:42:45Z",
+      "side": 1,
+      "message": "I guess sharing the same cv would be an issue when there\u0027s multiple consumers. The consumers will do SemPost, which isn\u0027t meant for another consumer.",
+      "parentUuid": "a3547a45_f2c17bfe",
       "range": {
         "startLine": 72,
         "startChar": 2,
