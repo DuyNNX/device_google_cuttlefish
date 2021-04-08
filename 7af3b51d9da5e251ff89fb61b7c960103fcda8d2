@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac64b68e_8d55039a",
+        "filename": "common/libs/threads/thread_annotations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-04-08T21:55:37Z",
+      "side": 1,
+      "message": "Why does this one appear as deleted instead of moved?\nI think this breaks the history of the file (not that it\u0027s important in this case, I think it was only modified when it was created)",
+      "revId": "7af3b51d9da5e251ff89fb61b7c960103fcda8d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
