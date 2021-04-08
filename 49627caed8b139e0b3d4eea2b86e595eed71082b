@@ -114,6 +114,29 @@
       },
       "revId": "49627caed8b139e0b3d4eea2b86e595eed71082b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a054e3ac_a6f0f0c8",
+        "filename": "host/commands/mk_cdisk/mk_cdisk.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-04-08T11:19:37Z",
+      "side": 1,
+      "message": "Why don\u0027t you use LOG(ERROR) here for consistency?",
+      "range": {
+        "startLine": 141,
+        "startChar": 4,
+        "endLine": 141,
+        "endChar": 40
+      },
+      "revId": "49627caed8b139e0b3d4eea2b86e595eed71082b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
