@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3c258f9_fbf52bd5",
+        "filename": "host/commands/mk_cdisk/mk_cdisk.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-04-08T11:14:56Z",
+      "side": 1,
+      "message": "I see this unnecessary because the absence (or even inaccessibility) of the file will be reported during the creation of the composite disk.",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 5
+      },
+      "revId": "49627caed8b139e0b3d4eea2b86e595eed71082b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56517a9a_9ec2bb79",
+        "filename": "host/commands/mk_cdisk/mk_cdisk.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-04-08T11:14:56Z",
+      "side": 1,
+      "message": "partition",
+      "range": {
+        "startLine": 80,
+        "startChar": 38,
+        "endLine": 80,
+        "endChar": 43
+      },
+      "revId": "49627caed8b139e0b3d4eea2b86e595eed71082b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a373c7d_010e3078",
+        "filename": "host/commands/mk_cdisk/mk_cdisk.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-04-08T11:14:56Z",
+      "side": 1,
+      "message": "ErrnoError to show the actual cause of the error.",
+      "range": {
+        "startLine": 91,
+        "startChar": 13,
+        "endLine": 91,
+        "endChar": 18
+      },
+      "revId": "49627caed8b139e0b3d4eea2b86e595eed71082b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8ebc40d_34f3d4aa",
+        "filename": "host/commands/mk_cdisk/mk_cdisk.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-04-08T11:14:56Z",
+      "side": 1,
+      "message": "add \"mk_cdisk - \u003coutput_file\u003e\" and explain that it reads config from stdin",
+      "range": {
+        "startLine": 104,
+        "startChar": 23,
+        "endLine": 104,
+        "endChar": 77
+      },
+      "revId": "49627caed8b139e0b3d4eea2b86e595eed71082b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39c91478_d0666d9a",
+        "filename": "host/commands/mk_cdisk/mk_cdisk.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-04-08T11:14:56Z",
+      "side": 1,
+      "message": "no need, because the check is done at #90",
+      "range": {
+        "startLine": 110,
+        "startChar": 33,
+        "endLine": 110,
+        "endChar": 62
+      },
+      "revId": "49627caed8b139e0b3d4eea2b86e595eed71082b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
