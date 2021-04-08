@@ -17,42 +17,59 @@
 #pragma once
 
 #include <condition_variable>
-#include <functional>
-#include <memory>
 #include <mutex>
 
 namespace cuttlefish {
 /**
- * An ad-hoc semaphore used to track the number of items in all queue
+ * An ad-hoc semaphore
+ *
+ * If count_ is positive, there are available resources
+ *
+ * If count_ is negative, abs(count_) is the number of threads
+ * waiting for the resource.
+ *
+ * So, if count_ is zero, no resource and no waiting thread.
+ *
  */
 class Semaphore {
  public:
-  Semaphore(const int init_val = 0) : count_{init_val} {}
+  Semaphore(const int init_val = 0, const int capacity = 30000)
+      : count_{init_val}, capacity_{capacity} {}
 
-  // called by the threads that consumes all of the multiple queues
-  void SemWait() {
+  bool SemWait() {
     std::unique_lock<std::mutex> lock(mtx_);
-    cv_.wait(lock, [this]() -> bool { return this->count_ > 0; });
-    --count_;
+    if (count_ == kMaxThreadWaiting) {
+      return false;
+    }
+
+    count_--;
+    room_cv_.notify_one();
+    if (count_ >= 0) {
+      return true;
+    }
+
+    resource_cv_.wait(lock);
+    return true;
   }
 
-  // called by each producer thread effectively, whenever an item is added
   void SemPost() {
     std::unique_lock<std::mutex> lock(mtx_);
-    if (++count_ > 0) {
-      cv_.notify_all();
-    }
+    room_cv_.wait(lock, [this]() -> bool { return count_ <= capacity_; });
+    count_++;
+    // only when count <= 0, there will be a thread that will wake up
+    // otherwise, notify_one() will do nothing
+    resource_cv_.notify_one();
   }
-
-  void SemWaitItem() { SemWait(); }
-
-  // Only called by the producers
-  void SemPostItem() { SemPost(); }
 
  private:
   std::mutex mtx_;
-  std::condition_variable cv_;
+  // to wait for resource available
+  std::condition_variable resource_cv_;
+  // in order for the producer to wait for the room to post resource(s)
+  std::condition_variable room_cv_;
   int count_;
+  const int capacity_;
+  static const int kMaxThreadWaiting = 1000;
 };
 
 }  // namespace cuttlefish
