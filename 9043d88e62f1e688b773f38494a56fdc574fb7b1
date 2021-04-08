@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90b1248e_ea703d88",
+        "filename": "common/libs/concurrency/semaphore.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-04-08T22:14:22Z",
+      "side": 1,
+      "message": "nit: waiting",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 13
+      },
+      "revId": "9043d88e62f1e688b773f38494a56fdc574fb7b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8af765c5_facc93dc",
+        "filename": "common/libs/concurrency/semaphore.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-04-08T22:14:22Z",
+      "side": 1,
+      "message": "I think this struct is unnecessary, you can just pass the two ints to the Semaphore constructor with the two default values.",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 4
+      },
+      "revId": "9043d88e62f1e688b773f38494a56fdc574fb7b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b370693_e98ac464",
+        "filename": "common/libs/concurrency/semaphore.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-04-08T22:14:22Z",
+      "side": 1,
+      "message": "I don\u0027t think this logic is correct, consider this scenario:\n\nSemaphore with initial value of 1.\nThread 1: SemWait() -\u003e count_ \u003d 0\nThread 2: SemWait() -\u003e count_ \u003d -1\nThread 3: SemWait() -\u003e count_ \u003d -2\nThread 1 or 4: SemPost() -\u003e count_ \u003d -1\n\nAt this point available_cv is notified and one of thread 2 or 3 wakes up, checks count_, sees that it\u0027s -1 and goes back to sleep, when instead it should have returned immediately.",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 71
+      },
+      "revId": "9043d88e62f1e688b773f38494a56fdc574fb7b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65d55e46_9ce10ec6",
+        "filename": "common/libs/concurrency/semaphore.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-04-08T22:14:22Z",
+      "side": 1,
+      "message": "this should be done right after --count, especially since line 58 includes a potential wait (though it\u0027s guaranteed that no one is waiting on full_cv_ if this thread actually has to wait on line 58)",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 26
+      },
+      "revId": "9043d88e62f1e688b773f38494a56fdc574fb7b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3547a45_f2c17bfe",
+        "filename": "common/libs/concurrency/semaphore.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-04-08T22:14:22Z",
+      "side": 1,
+      "message": "Given that there will only be threads waiting on full_cv_ when count_ \u003d\u003d capacity_ and on available_cv_ when count_ \u003c\u003d 0, which are mutually exclusive, you could have a single condition variable and wait on it in both cases.",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 35
+      },
+      "revId": "9043d88e62f1e688b773f38494a56fdc574fb7b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
