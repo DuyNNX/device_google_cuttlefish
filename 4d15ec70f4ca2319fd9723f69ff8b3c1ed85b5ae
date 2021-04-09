@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3fc2bc3_e600f2f2",
+        "filename": "host/libs/image_aggregator/image_aggregator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-09T22:52:17Z",
+      "side": 1,
+      "message": "The \"size\" vs \"actual_size\" naming is a bit ambiguous. What do you think of \"guest_size\" vs \"host_size\"?",
+      "range": {
+        "startLine": 126,
+        "startChar": 2,
+        "endLine": 127,
+        "endChar": 28
+      },
+      "revId": "4d15ec70f4ca2319fd9723f69ff8b3c1ed85b5ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20f9a909_1b1a2b01",
+        "filename": "host/libs/image_aggregator/image_aggregator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-09T22:52:17Z",
+      "side": 1,
+      "message": "Because these composite disk parts aren\u0027t reflected in the partition table, Linux may end up doing some writes here. If the GPT header file is reused it may corrupt it which would be pretty bad for successive boots. It would be safer to use a scratch file to catch the writes.",
+      "range": {
+        "startLine": 237,
+        "startChar": 9,
+        "endLine": 237,
+        "endChar": 55
+      },
+      "revId": "4d15ec70f4ca2319fd9723f69ff8b3c1ed85b5ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
