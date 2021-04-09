@@ -16,6 +16,24 @@
       "message": "Why does this one appear as deleted instead of moved?\nI think this breaks the history of the file (not that it\u0027s important in this case, I think it was only modified when it was created)",
       "revId": "7af3b51d9da5e251ff89fb61b7c960103fcda8d2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61d250ee_d4b0e601",
+        "filename": "common/libs/threads/thread_annotations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-09T02:35:56Z",
+      "side": 1,
+      "message": "I guess the file was indeed not changed until today. Git seems to think it\u0027s re-created because the moved file has been changed: repohook complained, so it got reformatted.\n\nHere\u0027s the log that shows there was no change since its creation:\n\n$ git log -n 1\ncommit 77a2b854f86015c8bd8eca20bcecadebf2e061a3 (HEAD -\u003e aosp-master, m/master, aosp/master)\nMerge: 5df1fd90 6be4d51e\nAuthor: Treehugger Robot \u003ctreehugger-gerrit@google.com\u003e\nDate:   Wed Apr 7 22:43:14 2021 +0000\n\n    Merge \"Put console_forwarder in the cuttlefish c++ namespace.\"\n\n$ git log common/libs/threads/thread_annotations.h\ncommit fa1852c973709e1bda1aa49ae71a1cfec6511ec5\nAuthor: Jorge E. Moreira \u003cjemoreira@google.com\u003e\nDate:   Wed Sep 27 11:12:55 2017 -0700\n\n    Added thread_annotations.h to the threads library\n    \n    Test: Run locally\n    Change-Id: I6706282165d01ab49ee22b0affa22f7986474cab\n\n\nThe only change was made by this:top_dir\u003d$ANDROID_BUILD_TOP\ncommit\u003d$1\n\nset -x\n${top_dir}/tools/repohooks/tools/clang-format.py --fix \\\n          --clang-format ${top_dir}/prebuilts/clang/host/linux-x86/clang-stable/bin/clang-format \\\n          --git-clang-format ${top_dir}/prebuilts/clang/host/linux-x86/clang-stable/bin/git-clang-format \\\n          --commit $commit --style file --extensions c,h,cc,cpp\nset +x",
+      "parentUuid": "ac64b68e_8d55039a",
+      "revId": "7af3b51d9da5e251ff89fb61b7c960103fcda8d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
