@@ -124,6 +124,7 @@ static_assert(sizeof(GptEnd) == SECTOR_SIZE * 33);
 struct PartitionInfo {
   ImagePartition source;
   std::uint64_t size;
+  std::uint64_t actual_size;
   std::uint64_t offset;
 };
 
@@ -191,12 +192,13 @@ public:
   CompositeDiskBuilder() : next_disk_offset_(sizeof(GptBeginning)) {}
 
   void AppendDisk(ImagePartition source) {
-    auto size = AlignToPowerOf2(UnsparsedSize(source.image_file_path),
-                                PARTITION_SIZE_SHIFT);
-    partitions_.push_back(PartitionInfo {
-      .source = source,
-      .size = size,
-      .offset = next_disk_offset_,
+    auto actual_size = UnsparsedSize(source.image_file_path);
+    auto size = AlignToPowerOf2(actual_size, PARTITION_SIZE_SHIFT);
+    partitions_.push_back(PartitionInfo{
+        .source = source,
+        .size = size,
+        .actual_size = actual_size,
+        .offset = next_disk_offset_,
     });
     next_disk_offset_ = AlignToPowerOf2(next_disk_offset_ + size,
                                         PARTITION_SIZE_SHIFT);
@@ -229,6 +231,15 @@ public:
       component->set_read_write_capability(
           partition.source.read_only ? ReadWriteCapability::READ_ONLY
                                      : ReadWriteCapability::READ_WRITE);
+      // When partition's size differs from its actual_size
+      // reading the disk within the guest os would fail.
+      // Putting any disk bigger than 4K can fill the gap.
+      // Here we reuse the header which is always > 4K.
+      if (partition.size != partition.actual_size) {
+        ComponentDisk* component = disk.add_component_disks();
+        component->set_file_path(AbsolutePath(header_file));
+        component->set_offset(partition.offset + partition.actual_size);
+      }
     }
 
     ComponentDisk* footer = disk.add_component_disks();
