@@ -16,6 +16,23 @@
       "message": "Everything is the same as patchset 3. Only the member variable name has changed to have _ at the end. Running presubmit again",
       "revId": "428eb94fb95bd71ae4159924cfbffb4d2ff71b70",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff500ae4_e8c2798c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-09T20:59:45Z",
+      "side": 1,
+      "message": "The number of threads are not tracked. When needed, we could add n_waiting_threads_ to SemWait() only. \n",
+      "revId": "428eb94fb95bd71ae4159924cfbffb4d2ff71b70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

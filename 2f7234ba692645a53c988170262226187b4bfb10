@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b947563f_84c05035",
+        "filename": "common/libs/concurrency/semaphore.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-09T20:59:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35e9dca7_c4a3d55a",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 35
+      },
+      "revId": "2f7234ba692645a53c988170262226187b4bfb10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ead41ca_058cf6c9",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-04-09T18:34:41Z",
       "side": 1,
       "message": "The call to wait could return because the cv was notified OR because of a spurious wake (see https://en.cppreference.com/w/cpp/thread/condition_variable/wait). You should return true if the cv was notified, but should wait again if it was a spurious wake.\nIn general the condition needs to always be checked after waiting for a condition variable.\n\nSince you\u0027re using the counter to represent the number of threads you can\u0027t use it to check for spurious wakes. The only way I see to implement this correctly is to introduce another variable. You can use the other variable to count the number of threads waiting and not allow the counter to go below 0, in which case you can always check the counter after a wake.",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 27
+      },
+      "revId": "2f7234ba692645a53c988170262226187b4bfb10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c3ac0bb_baccfd54",
+        "filename": "common/libs/concurrency/semaphore.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-09T20:59:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9ead41ca_058cf6c9",
       "range": {
         "startLine": 51,
         "startChar": 4,
