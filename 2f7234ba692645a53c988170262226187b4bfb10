@@ -16,6 +16,23 @@
       "message": "Please review  patch set 3 when you are available for that",
       "revId": "2f7234ba692645a53c988170262226187b4bfb10",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b7eb124_c72c692e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-09T18:21:15Z",
+      "side": 1,
+      "message": "Uploading patch set 4 to change resource_cv to resource_cv_. It\u0027s stuck. ",
+      "revId": "2f7234ba692645a53c988170262226187b4bfb10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
