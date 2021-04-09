@@ -234,6 +234,30 @@
       },
       "revId": "9043d88e62f1e688b773f38494a56fdc574fb7b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bac5179_63c7bec8",
+        "filename": "common/libs/concurrency/semaphore.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-04-09T18:34:41Z",
+      "side": 1,
+      "message": "Multiple consumers doing SemPost will still shared the same cv, either full_cv or available_cv, but still the same for all consumers.\n\nI must be missing something here, I would expect consumers to use SemWait and producers to use SemPost.",
+      "parentUuid": "d078cc64_b9f28b0f",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 35
+      },
+      "revId": "9043d88e62f1e688b773f38494a56fdc574fb7b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
