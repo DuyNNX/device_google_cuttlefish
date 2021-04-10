@@ -93,6 +93,30 @@
       },
       "revId": "b7b217c6ced718fcfe35a0e87e4cd1a0fc1854ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbafb2cd_203d48f3",
+        "filename": "host/libs/image_aggregator/image_aggregator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-10T01:37:41Z",
+      "side": 1,
+      "message": "Good point, thanks.",
+      "parentUuid": "ecd028aa_9305350e",
+      "range": {
+        "startLine": 242,
+        "startChar": 23,
+        "endLine": 242,
+        "endChar": 32
+      },
+      "revId": "b7b217c6ced718fcfe35a0e87e4cd1a0fc1854ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
