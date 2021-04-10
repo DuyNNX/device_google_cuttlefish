@@ -117,6 +117,30 @@
       },
       "revId": "4d15ec70f4ca2319fd9723f69ff8b3c1ed85b5ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d1506ee_c56101d1",
+        "filename": "host/libs/image_aggregator/image_aggregator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-10T01:12:18Z",
+      "side": 1,
+      "message": "\u003e Partition table covers these disks as well because the table is generated with the offset and *host_size*.\n\nYeah, so there is no GPT entry for the space the filler takes up right? I only have some anecdotal experience here but I\u0027ve seen Linux do reads and writes at the boundaries of unaligned GPT partitions.\n\n\u003e So, if we allow the gap-fillers only for read-only disks and use `ReadWriteCapability::READ_ONLY`, would it be okay to reuse the GPT header (which is also a read-only disk)?\n\nYeah, that should work. One caveat here is there are actually two overlapping concepts of \"read-only\":\n\nPassing a disk with `--rwdisk` to crosvm controls whether the entire disk is considered read-only, which affects the features the virtio-block device advertises to Linux. If Linux sees the entire device as read-only, it will not attempt to make any writes.\n\nOn the other hand, ReadWriteCapability controls whether crosvm opens the backing file as read-write or read-only. Linux may still try to perform writes, but these trigger first an error in crosvm as it tries to do a write to a read-only file which is then propagated into an error to Linux as the block device write fails.\n\nTo make sure the files aren\u0027t modified on the host, it needs ReadWriteCapability::READ_ONLY in the composite disk config. To make sure Linux doesn\u0027t first try to do any writes and then error out, the disk needs to be passed to crosvm with `--rwdisk` rather than `--disk`.",
+      "parentUuid": "f564cb9a_210020cd",
+      "range": {
+        "startLine": 237,
+        "startChar": 9,
+        "endLine": 237,
+        "endChar": 55
+      },
+      "revId": "4d15ec70f4ca2319fd9723f69ff8b3c1ed85b5ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
