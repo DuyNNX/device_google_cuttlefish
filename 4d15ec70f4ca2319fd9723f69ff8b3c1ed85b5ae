@@ -141,6 +141,30 @@
       },
       "revId": "4d15ec70f4ca2319fd9723f69ff8b3c1ed85b5ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b9b316b_5ad458ac",
+        "filename": "host/libs/image_aggregator/image_aggregator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-04-10T01:27:17Z",
+      "side": 1,
+      "message": "\u003e Yeah, that should work. One caveat here is there are actually two overlapping concepts of \"read-only\":\n\nIt was confusing for me at the first time.\n\n\u003e To make sure the files aren\u0027t modified on the host, it needs ReadWriteCapability::READ_ONLY in the composite disk config. To make sure Linux doesn\u0027t first try to do any writes and then error out, the disk needs to be passed to crosvm with `--rwdisk` rather than `--disk`\n\nThanks for the explanation.",
+      "parentUuid": "6d1506ee_c56101d1",
+      "range": {
+        "startLine": 237,
+        "startChar": 9,
+        "endLine": 237,
+        "endChar": 55
+      },
+      "revId": "4d15ec70f4ca2319fd9723f69ff8b3c1ed85b5ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
