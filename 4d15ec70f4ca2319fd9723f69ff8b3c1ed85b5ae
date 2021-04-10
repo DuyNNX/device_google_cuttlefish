@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "88771e21_381527e5",
+        "filename": "host/libs/image_aggregator/image_aggregator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-04-10T00:46:43Z",
+      "side": 1,
+      "message": "Oh, that sounds better. Thanks.",
+      "parentUuid": "a3fc2bc3_e600f2f2",
+      "range": {
+        "startLine": 126,
+        "startChar": 2,
+        "endLine": 127,
+        "endChar": 28
+      },
+      "revId": "4d15ec70f4ca2319fd9723f69ff8b3c1ed85b5ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "20f9a909_1b1a2b01",
         "filename": "host/libs/image_aggregator/image_aggregator.cc",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2021-04-09T22:52:17Z",
       "side": 1,
       "message": "Because these composite disk parts aren\u0027t reflected in the partition table, Linux may end up doing some writes here. If the GPT header file is reused it may corrupt it which would be pretty bad for successive boots. It would be safer to use a scratch file to catch the writes.",
+      "range": {
+        "startLine": 237,
+        "startChar": 9,
+        "endLine": 237,
+        "endChar": 55
+      },
+      "revId": "4d15ec70f4ca2319fd9723f69ff8b3c1ed85b5ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f564cb9a_210020cd",
+        "filename": "host/libs/image_aggregator/image_aggregator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-04-10T00:46:43Z",
+      "side": 1,
+      "message": "\u003e Because these composite disk parts aren\u0027t reflected in the partition table\nPartition table covers these disks as well because the table is generated with the offset and *host_size*.\n\nFor example, if the first partition \u0027a\u0027 is backed by a tiny file (100byte \u003d\u003e aligned to 4K, 8 sectors). PartitionEntry becomes.\n\n  partition \u0027a\u0027:\n   first_lba: 34\n   last_lba:  41\n\nThe composite disk image has the two component disks for this partition:\n\n  ComponentDisk: // for \u0027a\u0027\n    file_path: \u0027a\u0027\n    offset: 20K\n  ComponentDisk: // for a filler\n    file_path: ... // I reused the header in the commit\n    offset: 20K + 100\n\n\u003e Linux may end up doing some writes here.\n\nOh, I didn\u0027t catch that. Thank you, Cody. If Linux might do some write in these disks, I don\u0027t think we can reuse the filler disk in any way. Probably need as many filler/scratch files as the number of gaps.\n\nOn a second thought, these fillers should be used with only for \"read-only\" disks. Otherwise, any writes to the fillers won\u0027t be reflected to the original file. So, if we allow the gap-fillers only for read-only disks and use `ReadWriteCapability::READ_ONLY`, would it be okay to reuse the GPT header (which is also a read-only disk)?",
+      "parentUuid": "20f9a909_1b1a2b01",
       "range": {
         "startLine": 237,
         "startChar": 9,
