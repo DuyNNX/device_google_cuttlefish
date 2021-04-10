@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dde6bc02_5e8a9eec",
+        "filename": "host/libs/image_aggregator/image_aggregator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-10T01:17:21Z",
+      "side": 1,
+      "message": "Can this error out if the partitions are read-write and unaligned? It\u0027s unintuitive to have the behavior as\n\nread-only partition + unaligned -\u003e tool generates padding\nread-write partition + unaligned -\u003e tool does not generate padding\n\nMore intuitive would be\n\nread-only partition + unaligned -\u003e tool generates padding\nread-write partition + unaligned -\u003e error",
+      "range": {
+        "startLine": 240,
+        "startChar": 6,
+        "endLine": 241,
+        "endChar": 39
+      },
+      "revId": "b7b217c6ced718fcfe35a0e87e4cd1a0fc1854ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "858193da_b9244fa3",
+        "filename": "host/libs/image_aggregator/image_aggregator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-10T01:17:21Z",
+      "side": 1,
+      "message": "This should be set as read-only as well.",
+      "range": {
+        "startLine": 242,
+        "startChar": 23,
+        "endLine": 242,
+        "endChar": 32
+      },
+      "revId": "b7b217c6ced718fcfe35a0e87e4cd1a0fc1854ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
