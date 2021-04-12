@@ -17,6 +17,7 @@
 
 #include "host/commands/modem_simulator/channel_monitor.h"
 #include "host/commands/modem_simulator/modem_service.h"
+#include "host/commands/modem_simulator/network_service.h"
 #include "host/commands/modem_simulator/nvram_config.h"
 #include "host/commands/modem_simulator/thread_looper.h"
 
@@ -47,6 +48,8 @@ class ModemSimulator {
   }
 
   void SetTimeZone(std::string timezone);
+  NetworkService::RegistrationState GetVoiceRegistrationState() const;
+  NetworkService::RegistrationState GetDataRegistrationState() const;
 
  private:
   int32_t modem_id_;

@@ -1259,4 +1259,9 @@ void NetworkService::OnSignalStrengthChanged() {
 NetworkService::RegistrationState NetworkService::GetVoiceRegistrationState() const {
   return voice_registration_status_.registration_state;
 }
+
+NetworkService::RegistrationState NetworkService::GetDataRegistrationState()
+    const {
+  return data_registration_status_.registration_state;
+}
 }  // namespace cuttlefish

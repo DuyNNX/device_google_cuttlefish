@@ -69,6 +69,7 @@ class NetworkService : public ModemService, public std::enable_shared_from_this<
     NET_REGISTRATION_EMERGENCY    = 8
   };
   RegistrationState GetVoiceRegistrationState() const;
+  RegistrationState GetDataRegistrationState() const;
 
   bool isRadioOff() const { return radio_state_ == RADIO_STATE_OFF; }
 

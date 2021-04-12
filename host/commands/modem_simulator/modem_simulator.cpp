@@ -158,4 +158,15 @@ void ModemSimulator::SetTimeZone(std::string timezone) {
   }
 }
 
+NetworkService::RegistrationState ModemSimulator::GetVoiceRegistrationState()
+    const {
+  if (network_service_) return network_service_->GetVoiceRegistrationState();
+  return NetworkService::NET_REGISTRATION_UNKNOWN;
+}
+
+NetworkService::RegistrationState ModemSimulator::GetDataRegistrationState()
+    const {
+  if (network_service_) return network_service_->GetDataRegistrationState();
+  return NetworkService::NET_REGISTRATION_UNKNOWN;
+}
 }  // namespace cuttlefish
