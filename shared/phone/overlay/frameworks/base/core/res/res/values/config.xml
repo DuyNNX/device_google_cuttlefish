@@ -65,4 +65,7 @@
     <item>2:2:255</item> <!-- ID2:Fingerprint(HIDL):Weak -->
     <item>3:8:255</item> <!-- ID3:Face(HIDL):Weak -->
   </string-array>
+
+  <!-- Fall back to supplicant HAL (b/137088260) -->
+  <bool name="config_wifi_connected_mac_randomization_supported">false</bool>
 </resources>
