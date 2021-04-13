@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78a32fbc_305551ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2021-04-13T16:44:14Z",
+      "side": 1,
+      "message": "Ah yes (1) definitely sounds like a problem. I agree we shall defer this change until (2) is done.\n\nI think once (2) is done, the modules.options file could be installed to the vendor_dlkm partition, and the problem described in (1) would be solved naturally?",
+      "parentUuid": "7a69b3f8_3a6219d9",
+      "revId": "e74958e6092b1739bb00584307b6c3df66e7b9dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d81f8391_597dcc4a",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-04-13T16:02:44Z",
       "side": 1,
       "message": "I took a look at the TH logs and it seems that mac80211_hwsim is loaded without this module option.\n\n[    5.170173] init: Loading module /lib/modules/mac80211_hwsim.ko with args \u0027\u0027\n\nNot sure why, but the log indicates the modules.options file isn\u0027t being read.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 31
+      },
+      "revId": "e74958e6092b1739bb00584307b6c3df66e7b9dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "419d1cfe_b0876f19",
+        "filename": "shared/config/modules.options",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2021-04-13T16:44:14Z",
+      "side": 1,
+      "message": "This test result (https://android-build.googleplex.com/builds/tests/view?invocationId\u003dI43600008386412892\u0026testResultId\u003dTR79320631219707151\u0026tab\u003dartifacts) (internal-master) has the log:\n\n\u003e init    : Loading module /lib/modules/mac80211_hwsim.ko with args \u0027\u0027\n\nbut this one (https://android-build.googleplex.com/builds/tests/view?invocationId\u003dI59900008386275835\u0026testResultId\u003dTR33920628306021652\u0026tab\u003dartifacts) (aosp-master) do show:\n\n\u003e init    : Loading module /lib/modules/mac80211_hwsim.ko with args \u0027radios\u003d0\u0027\n\nSo I guess it\u0027s just the auto merger not settled down yet.",
+      "parentUuid": "d81f8391_597dcc4a",
       "range": {
         "startLine": 2,
         "startChar": 0,
