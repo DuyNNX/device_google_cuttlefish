@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3b4b1ac_4b07e6f1",
+        "filename": "host/commands/mk_cdisk/mk_cdisk.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-13T19:43:04Z",
+      "side": 1,
+      "message": "FYI: be careful with this setting, mixing read-only and writable partitions can have strange behavior:\n\nhttps://android-review.googlesource.com/c/device/google/cuttlefish/+/1671485/2..4/host/libs/image_aggregator/image_aggregator.cc#b237",
+      "range": {
+        "startLine": 71,
+        "startChar": 8,
+        "endLine": 71,
+        "endChar": 63
+      },
+      "revId": "7b5d9ed29fdfb3102c5bd07e299acb9670044769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
