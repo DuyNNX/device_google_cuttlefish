@@ -16,6 +16,23 @@
       "message": "Had failed in presubmit test. TreeHugger complained about merge fail. Rebased to today\u0027s AOSP master. Running presubmit first ",
       "revId": "d9a6c1661c5310aacb73ba0d4ca0f3dac952e8f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a72f5c94_d3bde32c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-04-13T16:15:03Z",
+      "side": 1,
+      "message": "Hi Cody, as this must be confusing you, I am so sorry about that. This is the last piece of the bunch of commits regarding confirmation UI host service. I once made a huge commit, and divided it into 6 pieces. Five were submitted by the Friday. The last piece failed in the presubmit test for the reasons I do not know. The log complained \"merge fail.\" \n\nNow, after everything landed not only on aosp but also perhaps TreeHugger testing branches, I\u0027ve made a clean commit with the same contents -- just rebased to the latest aosp/master. Finally, the presubmit test passed. Could you either give +2 or review? \n\nThank you so much!",
+      "revId": "d9a6c1661c5310aacb73ba0d4ca0f3dac952e8f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
