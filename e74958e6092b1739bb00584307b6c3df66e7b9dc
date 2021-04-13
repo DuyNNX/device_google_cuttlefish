@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a69b3f8_3a6219d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-04-13T16:02:44Z",
+      "side": 1,
+      "message": "Just realized there\u0027s a few complications this change will add\n1. kernel presubmit breakage likely since the ramdisk which contains this file in the vendor boot image is thrown out during that startup sequence\n2. also likely to break my WIP vendor dlkm port for cuttlefish - https://android-review.googlesource.com/c/device/google/cuttlefish/+/1661297 + https://android-review.googlesource.com/c/device/google/cuttlefish/+/1661298\n\nI\u0027ll work around these issues on my own and submit this change but it\u0027ll take a 4-8 weeks for me to get there if that\u0027s ok?",
+      "revId": "e74958e6092b1739bb00584307b6c3df66e7b9dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d81f8391_597dcc4a",
+        "filename": "shared/config/modules.options",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-04-13T16:02:44Z",
+      "side": 1,
+      "message": "I took a look at the TH logs and it seems that mac80211_hwsim is loaded without this module option.\n\n[    5.170173] init: Loading module /lib/modules/mac80211_hwsim.ko with args \u0027\u0027\n\nNot sure why, but the log indicates the modules.options file isn\u0027t being read.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 31
+      },
+      "revId": "e74958e6092b1739bb00584307b6c3df66e7b9dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
