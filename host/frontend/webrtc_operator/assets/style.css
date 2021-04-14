@@ -87,13 +87,13 @@ body {
 
 /* Control panel buttons and device screen(s). */
 
-#controls-and-screens {
+#controls-and-displays {
   height: calc(100% - 84px);
 
   /* Items inside this use a row Flexbox.*/
   display: flex;
 }
-#controls-and-screens div {
+#controls-and-displays div {
   margin-left: 10px;
   margin-right: 10px;
 }
@@ -160,14 +160,14 @@ body {
   background-color: #5f6368; /* Google grey 700 */
 }
 
-#screens {
+#device-displays {
   /* Take up the remaining width of the window.*/
   flex-grow: 1;
   /* Don't grow taller than the window.*/
   max-height: 100vh;
 }
 
-#device-screen {
+.device-display {
   touch-action: none;
   transform-origin: top right;
   object-fit: cover;
