@@ -22,6 +22,30 @@
       },
       "revId": "7b5d9ed29fdfb3102c5bd07e299acb9670044769",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a626b8f6_b6101d5b",
+        "filename": "host/commands/mk_cdisk/mk_cdisk.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-04-14T05:10:13Z",
+      "side": 1,
+      "message": "Sure. I think that any writable partitions for microdroid will be in another disk.",
+      "parentUuid": "e3b4b1ac_4b07e6f1",
+      "range": {
+        "startLine": 71,
+        "startChar": 8,
+        "endLine": 71,
+        "endChar": 63
+      },
+      "revId": "7b5d9ed29fdfb3102c5bd07e299acb9670044769",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
