@@ -16,6 +16,7 @@
 #pragma once
 
 #include <memory>
+#include <optional>
 #include <string>
 
 #include <json/json.h>
@@ -25,6 +26,26 @@
 #include "host/libs/websocket/websocket_handler.h"
 
 namespace cuttlefish {
+
+class SimpleChunkedJsonParser {
+ public:
+  SimpleChunkedJsonParser() = default;
+  ~SimpleChunkedJsonParser() = default;
+
+  enum class ParseStatus {
+    kParsed,
+    kWaitingForMore,
+    kFailed,
+  };
+
+  ParseStatus Parse(const uint8_t* msg, size_t len, Json::Value* json);
+
+ private:
+  std::string buffered_msg_;
+
+  static constexpr const std::uint32_t kMaxChunks = 5;
+  std::uint32_t retries_remaining_ = kMaxChunks;
+};
 
 class SignalHandler : public WebSocketHandler {
  public:
@@ -43,5 +64,7 @@ class SignalHandler : public WebSocketHandler {
 
   DeviceRegistry* registry_;
   const ServerConfig& server_config_;
+
+  SimpleChunkedJsonParser json_parser_;
 };
 }  // namespace cuttlefish
