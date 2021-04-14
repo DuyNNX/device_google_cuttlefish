@@ -22,6 +22,29 @@
 
 namespace cuttlefish {
 
+SimpleChunkedJsonParser::ParseStatus SimpleChunkedJsonParser::Parse(
+    const uint8_t* msg, size_t len, Json::Value* json_message) {
+  buffered_msg_ += std::string(msg, msg + len);
+
+  Json::CharReaderBuilder builder;
+  std::unique_ptr<Json::CharReader> json_reader(builder.newCharReader());
+  std::string json_error;
+  if (json_reader->parse(buffered_msg_.data(),
+                         buffered_msg_.data() + buffered_msg_.size(),
+                         json_message, &json_error)) {
+    buffered_msg_.clear();
+    return ParseStatus::kParsed;
+  }
+
+  if (retries_remaining_ == 0) {
+    return ParseStatus::kFailed;
+  }
+
+  --retries_remaining_ = kMaxChunks;
+
+  return ParseStatus::kWaitingForMore;
+}
+
 SignalHandler::SignalHandler(struct lws* wsi, DeviceRegistry* registry,
                              const ServerConfig& server_config)
     : WebSocketHandler(wsi),
@@ -36,17 +59,17 @@ void SignalHandler::OnReceive(const uint8_t* msg, size_t len, bool binary) {
     Close();
     return;
   }
+
   Json::Value json_message;
-  Json::CharReaderBuilder builder;
-  std::unique_ptr<Json::CharReader> json_reader(builder.newCharReader());
-  std::string errorMessage;
-  auto str = reinterpret_cast<const char*>(msg);
-  if (!json_reader->parse(str, str + len, &json_message, &errorMessage)) {
-    LogAndReplyError("Received Invalid JSON");
-    // Rate limiting would be a good idea here
+  auto status = json_parser_.Parse(msg, len, &json_message);
+  if (status == SimpleChunkedJsonParser::ParseStatus::kFailed) {
+    LogAndReplyError("Received Invalid JSON.");
     Close();
     return;
+  } else if (status == SimpleChunkedJsonParser::ParseStatus::kWaitingForMore) {
+    return;
   }
+
   if (!json_message.isMember(webrtc_signaling::kTypeField) ||
       !json_message[webrtc_signaling::kTypeField].isString()) {
     LogAndReplyError("Invalid message format: '" + std::string(msg, msg + len) +
