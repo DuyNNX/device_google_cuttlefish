@@ -36,6 +36,7 @@ void SignalHandler::OnReceive(const uint8_t* msg, size_t len, bool binary) {
     Close();
     return;
   }
+
   Json::Value json_message;
   Json::CharReaderBuilder builder;
   std::unique_ptr<Json::CharReader> json_reader(builder.newCharReader());
@@ -45,8 +46,8 @@ void SignalHandler::OnReceive(const uint8_t* msg, size_t len, bool binary) {
     LogAndReplyError("Received Invalid JSON");
     // Rate limiting would be a good idea here
     Close();
-    return;
   }
+
   if (!json_message.isMember(webrtc_signaling::kTypeField) ||
       !json_message[webrtc_signaling::kTypeField].isString()) {
     LogAndReplyError("Invalid message format: '" + std::string(msg, msg + len) +
