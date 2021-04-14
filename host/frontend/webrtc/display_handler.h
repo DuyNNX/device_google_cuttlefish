@@ -16,8 +16,9 @@
 
 #pragma once
 
-#include <mutex>
 #include <memory>
+#include <mutex>
+#include <vector>
 
 #include "host/frontend/webrtc/cvd_video_frame_buffer.h"
 #include "host/frontend/webrtc/lib/video_sink.h"
@@ -44,7 +45,7 @@ class DisplayHandler {
   using GenerateProcessedFrameCallback = ScreenConnector::GenerateProcessedFrameCallback;
 
   DisplayHandler(
-      std::shared_ptr<webrtc_streaming::VideoSink> display_sink,
+      std::vector<std::shared_ptr<webrtc_streaming::VideoSink>> display_sinks,
       std::unique_ptr<ScreenConnector> screen_connector);
   ~DisplayHandler() = default;
 
@@ -56,9 +57,10 @@ class DisplayHandler {
 
  private:
   GenerateProcessedFrameCallback GetScreenConnectorCallback();
-  std::shared_ptr<webrtc_streaming::VideoSink> display_sink_;
+  std::vector<std::shared_ptr<webrtc_streaming::VideoSink>> display_sinks_;
   std::unique_ptr<ScreenConnector> screen_connector_;
   std::shared_ptr<webrtc_streaming::VideoFrameBuffer> last_buffer_;
+  std::uint32_t last_buffer_display_;
   std::mutex last_buffer_mutex_;
   std::mutex next_frame_mutex_;
   int client_count_ = 0;
