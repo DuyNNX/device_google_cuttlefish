@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f01f98b_0cbfcc37",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-15T23:54:20Z",
+      "side": 1,
+      "message": "Would it help to set min_bitrate_bps as well?\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/webrtc/api/transport/bitrate_settings.h;l\u003d31;drc\u003d53227ccba9a4dd68ba892c08ae56d9ef68e53323",
+      "range": {
+        "startLine": 355,
+        "startChar": 19,
+        "endLine": 355,
+        "endChar": 36
+      },
+      "revId": "5fe06a6031ae5c740971f187fe3f166c86442eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
