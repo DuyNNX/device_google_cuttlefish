@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "155e59c1_c91f914a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-15T22:42:08Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "72e43a8e6333265168903ce3d19e0665aa1e3a8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acb94e59_019484ef",
@@ -14,6 +31,30 @@
       "writtenOn": "2021-04-14T16:10:34Z",
       "side": 1,
       "message": "is this necessary? I don\u0027t see any booleans in this header.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 20
+      },
+      "revId": "72e43a8e6333265168903ce3d19e0665aa1e3a8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76f59744_ead58551",
+        "filename": "guest/libs/wpa_supplicant_8_lib/driver_cmd_nl80211.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-15T22:42:08Z",
+      "side": 1,
+      "message": "Yeah, one of the included wpa_supplicant headers assumes `bool` exists but doesn\u0027t include \u003cstdbool.h\u003e itself...",
+      "parentUuid": "acb94e59_019484ef",
       "range": {
         "startLine": 19,
         "startChar": 0,
