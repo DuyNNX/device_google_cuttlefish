@@ -22,6 +22,30 @@
       },
       "revId": "5fe06a6031ae5c740971f187fe3f166c86442eac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57d85903_2066844f",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-04-15T23:59:39Z",
+      "side": 1,
+      "message": "From what I understood the min rate is only useful for debugging/profiling? It will pad with zeros to ensure the rate is maintained, even if there are no frames to send, which is not something we\u0027d want, I think.",
+      "parentUuid": "6f01f98b_0cbfcc37",
+      "range": {
+        "startLine": 355,
+        "startChar": 19,
+        "endLine": 355,
+        "endChar": 36
+      },
+      "revId": "5fe06a6031ae5c740971f187fe3f166c86442eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
