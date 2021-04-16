@@ -46,6 +46,30 @@
       },
       "revId": "9f57bedc9d397a3b935e2bc6e1712d205512273e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1044ddd3_55a0624d",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-04-16T17:05:04Z",
+      "side": 1,
+      "message": "We could check, but that\u0027s adding additional unnecessary complexity:\n\ndisplay_handler-\u003eSendLastFrame() may send a different frame on every call if new frames arrive from the guest in those initial 80ms. It literally sends the last available frame at the time it\u0027s invoked.\nWe could add check in each iteration of this loop if a frame has been sent in the last 16ms and skip if one has, but we don\u0027t have a way to avoid a new frame arriving an instant after this code sends the last frame and having to send it immediately too.\n\nI want to stress that this doesn\u0027t cause frames to be delivered out of order and whatever effect it has it only lasts for 80 milliseconds. If we want to test this, the best way to do it is to open a new webrtc connection without closing the first one.",
+      "parentUuid": "fd0617b5_59285430",
+      "range": {
+        "startLine": 126,
+        "startChar": 12,
+        "endLine": 126,
+        "endChar": 84
+      },
+      "revId": "9f57bedc9d397a3b935e2bc6e1712d205512273e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
