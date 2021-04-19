@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e3cad57_9256a85c",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-04-19T20:55:08Z",
+      "side": 1,
+      "message": "I believe JaeMan copied this verbatim from existing TODO on line 291.\n\nGoing forward, echoing what Roger said, we should make sure we don\u0027t have any TODO(username)s here when possible (go/tott/579). Jorge would you be able to make the bug so JaeMan can replace this line and 291 with your bug?",
+      "parentUuid": "bd9eae6e_ee100eda",
+      "range": {
+        "startLine": 363,
+        "startChar": 9,
+        "endLine": 363,
+        "endChar": 26
+      },
+      "revId": "88fcf525295b7f973cd2436b6f6dd90d34275c92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f448c59_190e2bc1",
         "filename": "host/frontend/webrtc_operator/assets/js/app.js",
         "patchSetId": 1
