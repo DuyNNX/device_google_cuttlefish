@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd9eae6e_ee100eda",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1463276
+      },
+      "writtenOn": "2021-04-19T20:03:19Z",
+      "side": 1,
+      "message": "Please anchor this in a bug (go/cuttlefish-bug) prefixed with \"[WebRTC]\".",
+      "parentUuid": "f05e78df_88921248",
+      "range": {
+        "startLine": 363,
+        "startChar": 9,
+        "endLine": 363,
+        "endChar": 26
+      },
+      "revId": "88fcf525295b7f973cd2436b6f6dd90d34275c92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6f448c59_190e2bc1",
         "filename": "host/frontend/webrtc_operator/assets/js/app.js",
         "patchSetId": 1
@@ -106,6 +130,30 @@
       "writtenOn": "2021-04-19T16:44:43Z",
       "side": 1,
       "message": "what if cmd is a string made of 1 or more spaces?",
+      "range": {
+        "startLine": 408,
+        "startChar": 10,
+        "endLine": 408,
+        "endChar": 13
+      },
+      "revId": "88fcf525295b7f973cd2436b6f6dd90d34275c92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdbe4a4a_c8f8651c",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1463276
+      },
+      "writtenOn": "2021-04-19T20:03:19Z",
+      "side": 1,
+      "message": "Maybe measure string-length post-trim?",
+      "parentUuid": "7c930048_c6a21015",
       "range": {
         "startLine": 408,
         "startChar": 10,
