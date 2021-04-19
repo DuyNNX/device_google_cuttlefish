@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f293ef11_cbf4e979",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-04-19T16:44:43Z",
+      "side": 1,
+      "message": "please add a comment explaining why you report the cannel as open when the first message is received instead of when OnStateChange above reports it as open/connected.",
+      "range": {
+        "startLine": 358,
+        "startChar": 2,
+        "endLine": 358,
+        "endChar": 40
+      },
+      "revId": "88fcf525295b7f973cd2436b6f6dd90d34275c92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f05e78df_88921248",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-04-19T16:44:43Z",
+      "side": 1,
+      "message": "why me? 😊",
+      "range": {
+        "startLine": 363,
+        "startChar": 9,
+        "endLine": 363,
+        "endChar": 26
+      },
+      "revId": "88fcf525295b7f973cd2436b6f6dd90d34275c92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f448c59_190e2bc1",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-04-19T16:44:43Z",
+      "side": 1,
+      "message": "Don\u0027t repeat this code. Instead use the \u0027modal\u0027 and other classes you introduced in this change to make it more generic.",
+      "range": {
+        "startLine": 207,
+        "startChar": 2,
+        "endLine": 245,
+        "endChar": 51
+      },
+      "revId": "88fcf525295b7f973cd2436b6f6dd90d34275c92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cceb434_958770a2",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-04-19T16:44:43Z",
+      "side": 1,
+      "message": "IIUC divElement never has more than one console, right?\nIn that case the html shouldn\u0027t be here on the in the javascript file, but on the html file. You are including the consoleId in the id of the elements, but you can use data attributes (https://developer.mozilla.org/en-US/docs/Learn/HTML/Howto/Use_data_attributes) to do that, so instead of replacing the entire innerHtml, you just replace the value of a data attribute and leave the html unchanged.",
+      "range": {
+        "startLine": 379,
+        "startChar": 4,
+        "endLine": 386,
+        "endChar": 37
+      },
+      "revId": "88fcf525295b7f973cd2436b6f6dd90d34275c92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c930048_c6a21015",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-04-19T16:44:43Z",
+      "side": 1,
+      "message": "what if cmd is a string made of 1 or more spaces?",
+      "range": {
+        "startLine": 408,
+        "startChar": 10,
+        "endLine": 408,
+        "endChar": 13
+      },
+      "revId": "88fcf525295b7f973cd2436b6f6dd90d34275c92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
