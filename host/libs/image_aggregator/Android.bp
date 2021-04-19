@@ -32,6 +32,21 @@ cc_library {
     defaults: ["cuttlefish_host"],
 }
 
+cc_library {
+    name: "libcdisk_spec_lite",
+    srcs: [
+        "cdisk_spec.proto",
+    ],
+    proto: {
+        type: "lite",
+        export_proto_headers: true,
+        include_dirs: [
+            "external/protobuf/src",
+        ],
+    },
+    defaults: ["cuttlefish_host"],
+}
+
 cc_library_static {
     name: "libimage_aggregator",
     srcs: [
@@ -46,6 +61,26 @@ cc_library_static {
     ],
     static_libs: [
         "libcdisk_spec",
+        "libext2_uuid",
+        "libsparse",
+    ],
+    defaults: ["cuttlefish_host"],
+}
+
+cc_library_static {
+    name: "libimage_aggregator_lite",
+    srcs: [
+        "image_aggregator.cc",
+    ],
+    export_include_dirs: ["."],
+    shared_libs: [
+        "libcuttlefish_fs",
+        "libcuttlefish_utils",
+        "libbase",
+        "libz",
+    ],
+    static_libs: [
+        "libcdisk_spec_lite",
         "libext2_uuid",
         "libsparse",
     ],

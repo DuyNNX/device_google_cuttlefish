@@ -27,14 +27,31 @@ cc_binary {
         "libcuttlefish_utils",
         "libbase",
         "libjsoncpp",
-        "libprotobuf-cpp-full",
+        "liblog",
         "libz",
     ],
     static_libs: [
-        "libcdisk_spec",
+        "libcdisk_spec_lite",
         "libext2_uuid",
-        "libimage_aggregator",
+        "libimage_aggregator_lite",
+        "libprotobuf-cpp-lite",
         "libsparse",
     ],
+    target: {
+        host: {
+            shared_libs: [
+                "libprotobuf-cpp-full",
+            ],
+            static_libs: [
+                "libcdisk_spec",
+                "libimage_aggregator",
+            ],
+            exclude_static_libs: [
+                "libcdisk_spec_lite",
+                "libimage_aggregator_lite",
+                "libprotobuf-cpp-lite",
+            ],
+        },
+    },
     defaults: ["cuttlefish_host"],
 }
