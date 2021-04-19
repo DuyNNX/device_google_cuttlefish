@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac89f985_00f54553",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-19T21:54:13Z",
+      "side": 1,
+      "message": "If `libprotobuf-cpp-lite` is enough to run libimage_aggregator, can  both places use \"-lite\" for now? Then we don\u0027t need the environment-specific build logic. We can can bring it back later if we need the full libprotobuf-cpp specifically for the host.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 46
+      },
+      "revId": "433147258b5e5e06be5819cca2225e461f3607c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
