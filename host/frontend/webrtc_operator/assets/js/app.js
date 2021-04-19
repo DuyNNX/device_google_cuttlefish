@@ -224,6 +224,26 @@ function ConnectToDevice(device_id) {
   deviceDetailsClose.addEventListener('click',
       evt => showHideDeviceDetailsModal(false));
 
+  const bluetoothConsoleModal = document.getElementById('bluetooth-console-modal');
+  const bluetoothConsoleButton = document.getElementById('bluetooth-console-button');
+  const bluetoothConsoleClose = document.getElementById('bluetooth-console-close');
+  function showHideBluetoothConsoleModal(show) {
+    // Position the modal to the right of the bluetooth console button.
+    bluetoothConsoleModal.style.top = bluetoothConsoleButton.offsetTop;
+    bluetoothConsoleModal.style.left = bluetoothConsoleButton.offsetWidth + 30;
+    if (show) {
+      bluetoothConsoleModal.style.display = 'block';
+    } else {
+      bluetoothConsoleModal.style.display = 'none';
+    }
+  }
+  // Allow the bluetooth console button to toggle the modal,
+  bluetoothConsoleButton.addEventListener('click',
+      evt => showHideBluetoothConsoleModal(bluetoothConsoleModal.style.display != 'block'));
+  // but the close button always closes.
+  bluetoothConsoleClose.addEventListener('click',
+      evt => showHideBluetoothConsoleModal(false));
+
   let options = {
     wsUrl: ((location.protocol == 'http:') ? 'ws://' : 'wss://') +
       location.host + '/connect_client',
@@ -299,6 +319,9 @@ function ConnectToDevice(device_id) {
           showWebrtcError();
         }
       });
+      deviceConnection.onBluetoothMessage(msg => {
+        bluetoothConsole.addLine(decodeRootcanalMessage(msg));
+      });
   }, rejection => {
       console.error('Unable to connect: ', rejection);
       showWebrtcError();
@@ -342,6 +365,94 @@ function ConnectToDevice(device_id) {
 
   function onMicCaptureToggle(enabled) {
     deviceConnection.useMic(enabled);
+  }
+
+  let consoleId = 0;
+
+  function cmdConsole(divId) {
+    consoleId = consoleId + 1;
+    let consoleViewName = "cmd-console-view-" + consoleId.toString();
+    let consoleInputName = "cmd-console-input-" + consoleId.toString();
+
+    let divElement = document.getElementById(divId);
+
+    let tableHtml = `
+      <table>
+      <tr><td colspan="2"><textarea readonly id="${consoleViewName}" rows="10" cols="60"></textarea></td></tr>
+      <tr><td width="1"><font color="white">Command:</font></td><td width="100"><input id="${consoleInputName}" type="text"></input></td></tr>
+      </table>
+    `;
+
+    divElement.innerHTML = tableHtml;
+
+    document.getElementById(consoleInputName).style.width = "100%";
+
+    let consoleView = document.getElementById(consoleViewName);
+
+    let addString = function(str) {
+      consoleView.value += str;
+      consoleView.scrollTop = consoleView.scrollHeight;
+    }
+
+    let addLine = function(line) {
+      addString(line + "\r\n");
+    }
+
+    let commandCallbacks = [];
+
+    let addCommandListener = function(f) {
+      commandCallbacks.push(f);
+    }
+
+    let onCommand = function(cmd) {
+      if (cmd == "") return;
+
+      commandCallbacks.forEach(f => {
+        f(cmd);
+      })
+    }
+
+    addCommandListener(cmd => addLine(">> " + cmd));
+
+    let consoleInput = document.getElementById(consoleInputName);
+
+    consoleInput.addEventListener('keydown', e => {
+      if ((e.key && e.key == 'Enter') || e.keyCode == 13) {
+        let command = e.target.value;
+
+        e.target.value = '';
+
+        onCommand(command);
+      }
+    })
+
+    return {
+      consoleView: consoleView,
+      consoleInput: consoleInput,
+      addLine: addLine,
+      addString: addString,
+      addCommandListener: addCommandListener,
+    };
+  }
+
+  var bluetoothConsole = cmdConsole('bluetooth_console');
+
+  bluetoothConsole.addCommandListener(cmd => {
+    let inputArr = cmd.split(' ');
+    let command = inputArr[0];
+    inputArr.shift();
+    let args = inputArr;
+    deviceConnection.sendBluetoothMessage(createRootcanalMessage(command, args));
+  })
+
+  function onBluetoothConsoleToggle(enabled) {
+    let bluetoothConsoleElem = document.getElementById('bluetooth_console');
+
+    if (enabled) {
+      bluetoothConsoleElem.style.display = 'block'
+    } else {
+      bluetoothConsoleElem.style.display = 'none'
+    }
   }
 
   function onControlPanelButton(e) {
