@@ -94,6 +94,30 @@
       },
       "revId": "9f57bedc9d397a3b935e2bc6e1712d205512273e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "408054a8_47a92d48",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-04-19T20:34:10Z",
+      "side": 1,
+      "message": "So, I tested it with one client watching a youtube video and repeatedly connecting and refreshing a second client. I saw no problem in the first client. This was with gpu acceleration (gfx_stream).",
+      "parentUuid": "1044ddd3_55a0624d",
+      "range": {
+        "startLine": 126,
+        "startChar": 12,
+        "endLine": 126,
+        "endChar": 84
+      },
+      "revId": "9f57bedc9d397a3b935e2bc6e1712d205512273e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
