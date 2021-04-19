@@ -70,6 +70,30 @@
       },
       "revId": "9f57bedc9d397a3b935e2bc6e1712d205512273e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc9499c1_bf9bc402",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-19T20:17:06Z",
+      "side": 1,
+      "message": "Thanks for the explanation!",
+      "parentUuid": "1044ddd3_55a0624d",
+      "range": {
+        "startLine": 126,
+        "startChar": 12,
+        "endLine": 126,
+        "endChar": 84
+      },
+      "revId": "9f57bedc9d397a3b935e2bc6e1712d205512273e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
