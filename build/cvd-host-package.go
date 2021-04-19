@@ -18,8 +18,6 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/google/blueprint"
-
 	"android/soong/android"
 )
 
@@ -40,25 +38,17 @@ func cvdHostPackageFactory() android.Module {
 	return module
 }
 
-type dependencyTag struct {
-	blueprint.BaseDependencyTag
-	android.InstallAlwaysNeededDependencyTag // to force installation of both "deps" and manually added dependencies
-	android.PackagingItemAlwaysDepTag  // to force packaging of both "deps" and manually added dependencies
+func (c *cvdHostPackage) DepsMutator(ctx android.BottomUpMutatorContext) {
+	c.AddDeps(ctx, true /* installTogether */)
 }
 
-var cvdHostPackageDependencyTag = dependencyTag{}
-
-func (c *cvdHostPackage) DepsMutator(ctx android.BottomUpMutatorContext) {
-	c.AddDeps(ctx, cvdHostPackageDependencyTag)
-
-	variations := []blueprint.Variation{
-		{Mutator: "os", Variation: ctx.Target().Os.String()},
-		{Mutator: "arch", Variation: android.Common.String()},
-	}
+func (c *cvdHostPackage) GatherExtraDeps(ctx android.BaseModuleContext) []android.PackageDep {
+	var deps []android.PackageDep
+	target := android.Target{Os: ctx.Target().Os, Arch: android.CommonArch}
 	for _, dep := range strings.Split(
 		ctx.Config().VendorConfig("cvd").String("launch_configs"), " ") {
 		if ctx.OtherModuleExists(dep) {
-			ctx.AddVariationDependencies(variations, cvdHostPackageDependencyTag, dep)
+			deps = append(deps, android.PackageDep{dep, target})
 		}
 	}
 
@@ -66,15 +56,15 @@ func (c *cvdHostPackage) DepsMutator(ctx android.BottomUpMutatorContext) {
 	// host package as specified by cvd_custom_action_servers.
 	customActionConfig := ctx.Config().VendorConfig("cvd").String("custom_action_config")
 	if customActionConfig != "" && ctx.OtherModuleExists(customActionConfig) {
-		ctx.AddVariationDependencies(variations, cvdHostPackageDependencyTag,
-			customActionConfig)
+		deps = append(deps, android.PackageDep{customActionConfig, target})
 		for _, dep := range strings.Split(
 			ctx.Config().VendorConfig("cvd").String("custom_action_servers"), " ") {
 			if ctx.OtherModuleExists(dep) {
-				ctx.AddVariationDependencies(nil, cvdHostPackageDependencyTag, dep)
+				deps = append(deps, android.PackageDep{dep, target})
 			}
 		}
 	}
+	return deps
 }
 
 var pctx = android.NewPackageContext("android/soong/cuttlefish")
