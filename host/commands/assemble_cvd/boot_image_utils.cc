@@ -71,16 +71,6 @@ bool DeleteTmpFileIfNotChanged(const std::string& tmp_file, const std::string& c
   return true;
 }
 
-std::string FindCpio() {
-  for (const auto& path : {"/usr/bin/cpio", "/bin/cpio"}) {
-    if (FileExists(path)) {
-      return path;
-    }
-  }
-  LOG(FATAL) << "Could not find a cpio executable.";
-  return "";
-}
-
 bool UnpackBootImage(const std::string& boot_image_path,
                      const std::string& unpack_dir) {
   auto unpack_path = HostBinaryPath("unpack_bootimg");
@@ -111,7 +101,6 @@ void RepackVendorRamdisk(const std::string& kernel_modules_ramdisk_path,
                          const std::string& original_ramdisk_path,
                          const std::string& new_ramdisk_path,
                          const std::string& build_dir) {
-  const auto& cpio_path = FindCpio();
   int success = execute({"/bin/bash", "-c", HostBinaryPath("lz4") + " -c -d -l " +
                         original_ramdisk_path + " > " + original_ramdisk_path + CPIO_EXT});
   CHECK(success == 0) << "Unable to run lz4. Exited with status " << success;
@@ -121,8 +110,8 @@ void RepackVendorRamdisk(const std::string& kernel_modules_ramdisk_path,
 
   success = execute({"/bin/bash", "-c",
                      "(cd " + build_dir + "/" + TMP_RD_DIR + " && (while " +
-                         cpio_path + " -id ; do :; done) < " +
-                         original_ramdisk_path + CPIO_EXT + ")"});
+                         HostBinaryPath("toybox") + " cpio -idu ; do :; done)" +
+                         " <" + original_ramdisk_path + CPIO_EXT + ")"});
   CHECK(success == 0) << "Unable to run cd or cpio. Exited with status " << success;
 
   success = execute({"/bin/bash", "-c", "rm -rf " + build_dir + "/" + TMP_RD_DIR + "/lib/modules"});
@@ -132,7 +121,7 @@ void RepackVendorRamdisk(const std::string& kernel_modules_ramdisk_path,
   const std::string stripped_ramdisk_path = build_dir + "/" + STRIPPED_RD;
   success = execute({"/bin/bash", "-c",
                      "(cd " + build_dir + "/" + TMP_RD_DIR + " && find . | " +
-                         cpio_path + " -H newc -o --quiet > " +
+                         HostBinaryPath("toybox") + " cpio -H newc -o > " +
                          stripped_ramdisk_path + CPIO_EXT + ")"});
   CHECK(success == 0) << "Unable to run cd or cpio. Exited with status " << success;
 

@@ -73,6 +73,7 @@ cvd_host_tools = [
     "stop_cvd",
     "tapsetiff",
     "tombstone_receiver",
+    "toybox",
     "unpack_bootimg",
     "vnc_server",
     "webRTC",
