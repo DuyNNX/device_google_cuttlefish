@@ -45,6 +45,30 @@
       },
       "revId": "4493bed0c73738206567caf896c6f58a80cb9c7c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec601c79_0cc0e46a",
+        "filename": "host/libs/image_aggregator/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-04-20T00:11:59Z",
+      "side": 1,
+      "message": "Oh, I forgot to mention about this. There\u0027s a WIP CL (aosp/1680246) which uses \"libimage_aggregator\" directly. Without exporting it, I wasn\u0027t able to include the library\u0027s header.",
+      "parentUuid": "58b78f25_32d9f4a2",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 31
+      },
+      "revId": "4493bed0c73738206567caf896c6f58a80cb9c7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
