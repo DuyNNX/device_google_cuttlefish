@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd9457d8_5accd4d7",
+        "filename": "host/commands/mk_cdisk/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-04-20T00:04:32Z",
+      "side": 1,
+      "message": "\"-full\" doesn\u0027t require \"liblog\", but \"-lite\" does.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 17
+      },
+      "revId": "4493bed0c73738206567caf896c6f58a80cb9c7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
