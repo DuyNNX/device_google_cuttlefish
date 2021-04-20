@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec3a7a8b_95f4eaf5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-04-20T17:05:47Z",
+      "side": 1,
+      "message": "LGTM, I\u0027ll leave Daniel and Roger the final approval since they have more context around the UI than me these days.",
+      "revId": "4be5008db1365d89843768704837347b5a45cdac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
