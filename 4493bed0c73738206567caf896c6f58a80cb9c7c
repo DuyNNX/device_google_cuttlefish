@@ -22,6 +22,29 @@
       },
       "revId": "4493bed0c73738206567caf896c6f58a80cb9c7c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58b78f25_32d9f4a2",
+        "filename": "host/libs/image_aggregator/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-20T00:07:20Z",
+      "side": 1,
+      "message": "Is this required? There aren\u0027t any c++ changes in this CL.",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 31
+      },
+      "revId": "4493bed0c73738206567caf896c6f58a80cb9c7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
