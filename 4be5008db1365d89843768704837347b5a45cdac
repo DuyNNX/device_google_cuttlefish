@@ -16,6 +16,92 @@
       "message": "LGTM, I\u0027ll leave Daniel and Roger the final approval since they have more context around the UI than me these days.",
       "revId": "4be5008db1365d89843768704837347b5a45cdac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42c44667_29ecff75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-04-21T15:51:00Z",
+      "side": 1,
+      "message": "Looks very nice. Thank you for this smooth integration JaeMan!",
+      "revId": "4be5008db1365d89843768704837347b5a45cdac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b54a7465_6136e44f",
+        "filename": "host/frontend/webrtc/bluetooth_handler.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-04-21T15:51:00Z",
+      "side": 1,
+      "message": "nit: strictly",
+      "range": {
+        "startLine": 43,
+        "startChar": 40,
+        "endLine": 43,
+        "endChar": 47
+      },
+      "revId": "4be5008db1365d89843768704837347b5a45cdac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61c495a9_dcae6c03",
+        "filename": "host/frontend/webrtc_operator/assets/index.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-04-21T15:51:00Z",
+      "side": 1,
+      "message": "Roger mentioned in chat but adding as a comment here for visibility:\nCould you please use `settings_bluetooth` instead? It\u0027s a Bluetooth icon with little dots underneath.\n\nhttps://fonts.google.com/icons?selected\u003dMaterial+Icons\u0026icon.query\u003dsettings_bluetooth",
+      "range": {
+        "startLine": 49,
+        "startChar": 14,
+        "endLine": 49,
+        "endChar": 23
+      },
+      "revId": "4be5008db1365d89843768704837347b5a45cdac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbd8929c_9e76fab0",
+        "filename": "host/frontend/webrtc_operator/assets/index.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-04-21T15:51:00Z",
+      "side": 1,
+      "message": "This could be in a follow-up change, but what do you think of adding some type of help or getting-started text that appears by default in the console the first time it is opened? Something like \"For possible commands, see ...\", or even implementing a `help` command?\n\nFor people who don\u0027t know the seemingly-magical commands they\u0027re allowed to type in here (such as myself!).",
+      "range": {
+        "startLine": 74,
+        "startChar": 46,
+        "endLine": 74,
+        "endChar": 68
+      },
+      "revId": "4be5008db1365d89843768704837347b5a45cdac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
