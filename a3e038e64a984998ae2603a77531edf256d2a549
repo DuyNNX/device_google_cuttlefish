@@ -16,6 +16,23 @@
       "message": "Reverting aosp/1673542 fixed b/185905369",
       "revId": "a3e038e64a984998ae2603a77531edf256d2a549",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaf35f50_94f54962",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1530043
+      },
+      "writtenOn": "2021-04-21T14:12:42Z",
+      "side": 1,
+      "message": "Reverting aosp/1673542 Fixed storage test failures b/185905369 and b/185730264. ",
+      "revId": "a3e038e64a984998ae2603a77531edf256d2a549",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
