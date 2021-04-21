@@ -16,6 +16,23 @@
       "message": "Wait on aosp/1664442",
       "revId": "ade17204d4bc965da8420e8acdfb2d9e0b4909cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f871ef1_618fbc02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2021-04-21T11:09:13Z",
+      "side": 1,
+      "message": "There ya go, clean up patch!",
+      "revId": "ade17204d4bc965da8420e8acdfb2d9e0b4909cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
