@@ -148,6 +148,29 @@
       },
       "revId": "4be5008db1365d89843768704837347b5a45cdac",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6922311c_40b8b423",
+        "filename": "host/frontend/webrtc_operator/assets/style.css",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-04-21T19:07:01Z",
+      "side": 1,
+      "message": "Can you please add back a bit of bottom margin so the buttons don\u0027t touch when both activated? (I\u0027m working on a drag feature to move the modals, after which it could make sense to have both open at the same time).\n\nMaybe\nmargin-bottom: 5px",
+      "range": {
+        "startLine": 150,
+        "startChar": 10,
+        "endLine": 150,
+        "endChar": 13
+      },
+      "revId": "4be5008db1365d89843768704837347b5a45cdac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
