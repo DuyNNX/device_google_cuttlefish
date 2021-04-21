@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a186b13d_32fd32d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-21T23:29:46Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 15
+      },
+      "revId": "0120f5852dde7d07e3833da5d511fd368a39627b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "becbfd67_b9705ba2",
+        "filename": "host/libs/audio_connector/server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-21T23:29:46Z",
+      "side": 1,
+      "message": "`ssize_t` is probably better than `int`. To be extra safe, this could also compare it against SSIZE_MAX max before converting.",
+      "range": {
+        "startLine": 344,
+        "startChar": 16,
+        "endLine": 344,
+        "endChar": 21
+      },
+      "revId": "0120f5852dde7d07e3833da5d511fd368a39627b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
