@@ -358,11 +358,10 @@ ScopedAStatus RemoteKeyMintDevice::destroyAttestationIds() {
   return kmError2ScopedAStatus(KM_ERROR_UNIMPLEMENTED);
 }
 
-ScopedAStatus RemoteKeyMintDevice::begin(KeyPurpose purpose,
-                                         const vector<uint8_t>& keyBlob,
-                                         const vector<KeyParameter>& params,
-                                         const HardwareAuthToken& authToken,
-                                         BeginResult* result) {
+ScopedAStatus RemoteKeyMintDevice::begin(
+    KeyPurpose purpose, const vector<uint8_t>& keyBlob,
+    const vector<KeyParameter>& params,
+    const optional<HardwareAuthToken>& authToken, BeginResult* result) {
   BeginOperationRequest request(impl_.message_version());
   request.purpose = legacy_enum_conversion(purpose);
   request.SetKeyMaterial(keyBlob.data(), keyBlob.size());

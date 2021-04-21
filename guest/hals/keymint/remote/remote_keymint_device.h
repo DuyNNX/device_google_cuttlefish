@@ -65,7 +65,7 @@ class RemoteKeyMintDevice : public BnKeyMintDevice {
 
   ScopedAStatus begin(KeyPurpose purpose, const vector<uint8_t>& keyBlob,
                       const vector<KeyParameter>& params,
-                      const HardwareAuthToken& authToken,
+                      const optional<HardwareAuthToken>& authToken,
                       BeginResult* result) override;
 
   ScopedAStatus deviceLocked(
