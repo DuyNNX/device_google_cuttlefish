@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99035b4c_e3d442bf",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-04-21T15:16:01Z",
+      "side": 1,
+      "message": "Can you make this more explicit with `kernel_log_subscription_id_ !\u003d -1`?\n\nI think comparing \u003e0 relies too much on the (unimportant to the clients) behavior of KernelLogEventsHandler that subscription ids start at 1.",
+      "range": {
+        "startLine": 119,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 39
+      },
+      "revId": "c3c2c0332296f5b865600af10d2354f039ae3400",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
