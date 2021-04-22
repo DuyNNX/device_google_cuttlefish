@@ -69,6 +69,30 @@
       },
       "revId": "0120f5852dde7d07e3833da5d511fd368a39627b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66515ca6_ef2a5389",
+        "filename": "host/libs/audio_connector/server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-04-22T00:32:26Z",
+      "side": 1,
+      "message": "I\u0027m probably overthinking this more than I should:\n\nI want the function\u0027s parameter to be unsigned size because it needs to represent sizes of C structures for which a negative value makes no sense.\nI need to compare that size with the size of a message returned by recv, which is an int.\nThe sizes of int and size_t/ssize_t are not guaranteed to be the same, the compiler should know how to best make the comparison by converting the smaller type into the larger type, except for the signed to unsigned part.\n\nGiven the above I think it\u0027s best to change the condition to:\nread \u003c 0 || read \u003c\u003d size",
+      "parentUuid": "becbfd67_b9705ba2",
+      "range": {
+        "startLine": 344,
+        "startChar": 16,
+        "endLine": 344,
+        "endChar": 21
+      },
+      "revId": "0120f5852dde7d07e3833da5d511fd368a39627b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
