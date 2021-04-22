@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64acd246_6ae2eb2c",
+        "filename": "host/frontend/webrtc/bluetooth_handler.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2021-04-22T10:53:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b54a7465_6136e44f",
+      "range": {
+        "startLine": 43,
+        "startChar": 40,
+        "endLine": 43,
+        "endChar": 47
+      },
+      "revId": "4be5008db1365d89843768704837347b5a45cdac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fbee53a_008c5d15",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-04-21T16:22:00Z",
       "side": 1,
       "message": "nits: PLOG to omit errno block?",
+      "range": {
+        "startLine": 59,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 18
+      },
+      "revId": "4be5008db1365d89843768704837347b5a45cdac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5b30e54_76d910fc",
+        "filename": "host/frontend/webrtc/bluetooth_handler.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2021-04-22T10:53:07Z",
+      "side": 1,
+      "message": "Changed LOG to PLOG and removed errno part.",
+      "parentUuid": "4fbee53a_008c5d15",
       "range": {
         "startLine": 59,
         "startChar": 8,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41610538_02ca50d1",
+        "filename": "host/frontend/webrtc/bluetooth_handler.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2021-04-22T10:53:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "725d8fbc_df20b516",
+      "range": {
+        "startLine": 80,
+        "startChar": 6,
+        "endLine": 80,
+        "endChar": 16
+      },
+      "revId": "4be5008db1365d89843768704837347b5a45cdac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61c495a9_dcae6c03",
@@ -117,6 +189,30 @@
       "writtenOn": "2021-04-21T15:51:00Z",
       "side": 1,
       "message": "Roger mentioned in chat but adding as a comment here for visibility:\nCould you please use `settings_bluetooth` instead? It\u0027s a Bluetooth icon with little dots underneath.\n\nhttps://fonts.google.com/icons?selected\u003dMaterial+Icons\u0026icon.query\u003dsettings_bluetooth",
+      "range": {
+        "startLine": 49,
+        "startChar": 14,
+        "endLine": 49,
+        "endChar": 23
+      },
+      "revId": "4be5008db1365d89843768704837347b5a45cdac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84aef914_18c70d65",
+        "filename": "host/frontend/webrtc_operator/assets/index.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2021-04-22T10:53:07Z",
+      "side": 1,
+      "message": "Changed icon from bluetooth to settings_bluetooth.",
+      "parentUuid": "61c495a9_dcae6c03",
       "range": {
         "startLine": 49,
         "startChar": 14,
@@ -150,6 +246,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37c967dc_2c225c59",
+        "filename": "host/frontend/webrtc_operator/assets/index.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2021-04-22T10:53:07Z",
+      "side": 1,
+      "message": "Filed a bug for making help at Bluetooth console (b/186078789).\nI\u0027ll create help at another change.",
+      "parentUuid": "fbd8929c_9e76fab0",
+      "range": {
+        "startLine": 74,
+        "startChar": 46,
+        "endLine": 74,
+        "endChar": 68
+      },
+      "revId": "4be5008db1365d89843768704837347b5a45cdac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6922311c_40b8b423",
@@ -163,6 +283,30 @@
       "writtenOn": "2021-04-21T19:07:01Z",
       "side": 1,
       "message": "Can you please add back a bit of bottom margin so the buttons don\u0027t touch when both activated? (I\u0027m working on a drag feature to move the modals, after which it could make sense to have both open at the same time).\n\nMaybe\nmargin-bottom: 5px",
+      "range": {
+        "startLine": 150,
+        "startChar": 10,
+        "endLine": 150,
+        "endChar": 13
+      },
+      "revId": "4be5008db1365d89843768704837347b5a45cdac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "115109bd_2fce5edb",
+        "filename": "host/frontend/webrtc_operator/assets/style.css",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2021-04-22T10:53:07Z",
+      "side": 1,
+      "message": "Added 5px margin at bottom of button.",
+      "parentUuid": "6922311c_40b8b423",
       "range": {
         "startLine": 150,
         "startChar": 10,
