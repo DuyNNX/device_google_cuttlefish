@@ -93,6 +93,30 @@
       },
       "revId": "0120f5852dde7d07e3833da5d511fd368a39627b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47b38dd2_2f80b014",
+        "filename": "host/libs/audio_connector/server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-22T00:47:13Z",
+      "side": 1,
+      "message": "Learned some new things about ssize_t today, thanks.",
+      "parentUuid": "66515ca6_ef2a5389",
+      "range": {
+        "startLine": 344,
+        "startChar": 16,
+        "endLine": 344,
+        "endChar": 21
+      },
+      "revId": "0120f5852dde7d07e3833da5d511fd368a39627b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
