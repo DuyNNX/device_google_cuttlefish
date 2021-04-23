@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77f1d2e7_e9321b09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-04-23T22:48:35Z",
+      "side": 1,
+      "message": "Just waiting on forrest runs to confirm this change doesn\u0027t affect kernel presubmit testing. I\u0027ll approve as soon as that\u0027s done.",
+      "revId": "a333d3af92180b85a8ecd1c8a4d3b7933fdd55ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
