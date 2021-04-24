@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e9c39b7_f3e7221c",
+        "filename": "shared/device.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-04-24T02:36:23Z",
+      "side": 0,
+      "message": "Change this one to android12_1",
+      "range": {
+        "startLine": 585,
+        "startChar": 20,
+        "endLine": 585,
+        "endChar": 56
+      },
+      "revId": "b25eceb1b1e5054fc24672e583d84993acb849af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

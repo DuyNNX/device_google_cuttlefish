@@ -33,6 +33,29 @@
       "message": "Let me know when this is ready",
       "revId": "f91ae9ef75717629daeb98dbbf8f2a1b14fbbbbb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "099adae4_89f02998",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-04-24T02:36:23Z",
+      "side": 1,
+      "message": "Change this to 5.10-android12-1",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 256,
+        "endChar": 58
+      },
+      "revId": "f91ae9ef75717629daeb98dbbf8f2a1b14fbbbbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
