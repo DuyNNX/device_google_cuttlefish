@@ -1,3 +1,4 @@
+<<<<<<< HEAD   (c39a4d Snap for 7196367 from 15fce2fbb6b822e16468014dbc4d6e388640de)
 // Copyright (C) 2019 The Android Open Source Project
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -75,3 +76,5 @@ cc_library_shared {
         "libutils",
     ],
 }
+=======
+>>>>>>> BRANCH (925c8f Merge "Fix policy mapping for remote keymint")

@@ -28,11 +28,11 @@
 #include "common/libs/utils/subprocess.h"
 #include "host/commands/assemble_cvd/boot_config.h"
 #include "host/commands/assemble_cvd/boot_image_utils.h"
-#include "host/commands/assemble_cvd/image_aggregator.h"
 #include "host/commands/assemble_cvd/super_image_mixer.h"
 #include "host/libs/config/bootconfig_args.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/data_image.h"
+#include "host/libs/image_aggregator/image_aggregator.h"
 #include "host/libs/vm_manager/crosvm_manager.h"
 
 // Taken from external/avb/libavb/avb_slot_verify.c; this define is not in the headers
@@ -118,6 +118,7 @@ bool ResolveInstanceFiles() {
   return true;
 }
 
+<<<<<<< HEAD   (c39a4d Snap for 7196367 from 15fce2fbb6b822e16468014dbc4d6e388640de)
 static bool DecompressKernel(const std::string& src, const std::string& dst) {
   Command decomp_cmd(HostBinaryPath("extract-vmlinux"));
   decomp_cmd.AddParameter(src);
@@ -144,16 +145,11 @@ constexpr bool repack_supported = false;
 #endif
 
 std::vector<ImagePartition> disk_config(
+=======
+std::vector<ImagePartition> os_composite_disk_config(
+>>>>>>> BRANCH (925c8f Merge "Fix policy mapping for remote keymint")
     const CuttlefishConfig::InstanceSpecific& instance) {
   std::vector<ImagePartition> partitions;
-
-  // Note that if the positions of env or misc change, the environment for
-  // u-boot must be updated as well (see boot_config.cc and
-  // configs/cf-x86_defconfig in external/u-boot).
-  partitions.push_back(ImagePartition {
-    .label = "uboot_env",
-    .image_file_path = instance.uboot_env_image_path(),
-  });
   partitions.push_back(ImagePartition {
     .label = "misc",
     .image_file_path = FLAGS_misc_image,
@@ -223,10 +219,34 @@ std::vector<ImagePartition> disk_config(
   return partitions;
 }
 
-static std::chrono::system_clock::time_point LastUpdatedInputDisk(
+std::vector<ImagePartition> persistent_composite_disk_config(
     const CuttlefishConfig::InstanceSpecific& instance) {
+  std::vector<ImagePartition> partitions;
+
+  // Note that if the position of uboot_env changes, the environment for
+  // u-boot must be updated as well (see boot_config.cc and
+  // cuttlefish.fragment in external/u-boot).
+  partitions.push_back(ImagePartition{
+      .label = "uboot_env",
+      .image_file_path = instance.uboot_env_image_path(),
+  });
+  if (!FLAGS_protected_vm) {
+    partitions.push_back(ImagePartition{
+        .label = "frp",
+        .image_file_path = instance.factory_reset_protected_path(),
+    });
+  }
+  return partitions;
+}
+
+static std::chrono::system_clock::time_point LastUpdatedInputDisk(
+    const std::vector<ImagePartition>& partitions) {
   std::chrono::system_clock::time_point ret;
-  for (auto& partition : disk_config(instance)) {
+  for (auto& partition : partitions) {
+    if (partition.label == "frp") {
+      continue;
+    }
+
     auto partition_mod_time = FileModificationTime(partition.image_file_path);
     if (partition_mod_time > ret) {
       ret = partition_mod_time;
@@ -237,11 +257,8 @@ static std::chrono::system_clock::time_point LastUpdatedInputDisk(
 
 bool ShouldCreateAllCompositeDisks(const CuttlefishConfig& config) {
   std::chrono::system_clock::time_point youngest_disk_img;
-  for (auto& partition : disk_config(config.ForDefaultInstance())) {
-    if (partition.label == "uboot_env") {
-      continue;
-    }
-
+  for (auto& partition :
+       os_composite_disk_config(config.ForDefaultInstance())) {
     auto partition_mod_time = FileModificationTime(partition.image_file_path);
     if (partition_mod_time > youngest_disk_img) {
       youngest_disk_img = partition_mod_time;
@@ -251,10 +268,11 @@ bool ShouldCreateAllCompositeDisks(const CuttlefishConfig& config) {
   // If the youngest partition img is younger than any composite disk, this fact implies that
   // the composite disks are all out of date and need to be reinitialized.
   for (auto& instance : config.Instances()) {
-    if (!FileExists(instance.composite_disk_path())) {
+    if (!FileExists(instance.os_composite_disk_path())) {
       continue;
     }
-    if (youngest_disk_img > FileModificationTime(instance.composite_disk_path())) {
+    if (youngest_disk_img >
+        FileModificationTime(instance.os_composite_disk_path())) {
       return true;
     }
   }
@@ -263,11 +281,11 @@ bool ShouldCreateAllCompositeDisks(const CuttlefishConfig& config) {
 }
 
 bool DoesCompositeMatchCurrentDiskConfig(
-    const CuttlefishConfig::InstanceSpecific& instance) {
-  std::string prior_disk_config_path = instance.PerInstancePath("disk_config.txt");
-  std::string current_disk_config_path = instance.PerInstancePath("disk_config.txt.tmp");
+    const std::string& prior_disk_config_path,
+    const std::vector<ImagePartition>& partitions) {
+  std::string current_disk_config_path = prior_disk_config_path + ".tmp";
   std::ostringstream disk_conf;
-  for (auto& partition : disk_config(instance)) {
+  for (auto& partition : partitions) {
     disk_conf << partition.image_file_path << "\n";
   }
 
@@ -292,13 +310,14 @@ bool DoesCompositeMatchCurrentDiskConfig(
   }
 }
 
-bool ShouldCreateCompositeDisk(const CuttlefishConfig::InstanceSpecific& instance) {
-  if (!FileExists(instance.composite_disk_path())) {
+bool ShouldCreateCompositeDisk(const std::string& composite_disk_path,
+                               const std::vector<ImagePartition>& partitions) {
+  if (!FileExists(composite_disk_path)) {
     return true;
   }
 
-  auto composite_age = FileModificationTime(instance.composite_disk_path());
-  return composite_age < LastUpdatedInputDisk(instance);
+  auto composite_age = FileModificationTime(composite_disk_path);
+  return composite_age < LastUpdatedInputDisk(partitions);
 }
 
 static uint64_t AvailableSpaceAtPath(const std::string& path) {
@@ -315,9 +334,11 @@ static uint64_t AvailableSpaceAtPath(const std::string& path) {
 
 bool CreateCompositeDisk(const CuttlefishConfig& config,
                          const CuttlefishConfig::InstanceSpecific& instance) {
-  if (!SharedFD::Open(instance.composite_disk_path().c_str(),
-                                  O_WRONLY | O_CREAT, 0644)->IsOpen()) {
-    LOG(ERROR) << "Could not ensure " << instance.composite_disk_path() << " exists";
+  if (!SharedFD::Open(instance.os_composite_disk_path().c_str(),
+                      O_WRONLY | O_CREAT, 0644)
+           ->IsOpen()) {
+    LOG(ERROR) << "Could not ensure " << instance.os_composite_disk_path()
+               << " exists";
     return false;
   }
   if (config.vm_manager() == CrosvmManager::name()) {
@@ -341,18 +362,22 @@ bool CreateCompositeDisk(const CuttlefishConfig& config,
       LOG(DEBUG) << "Disk size of \"" << FLAGS_data_image << "\": "
                  << existing_sizes.disk_size;
     }
-    std::string header_path = instance.PerInstancePath("gpt_header.img");
-    std::string footer_path = instance.PerInstancePath("gpt_footer.img");
-    CreateCompositeDisk(disk_config(instance), header_path, footer_path,
-                        instance.composite_disk_path());
+    std::string header_path =
+        instance.PerInstancePath("os_composite_gpt_header.img");
+    std::string footer_path =
+        instance.PerInstancePath("os_composite_gpt_footer.img");
+    CreateCompositeDisk(os_composite_disk_config(instance), header_path,
+                        footer_path, instance.os_composite_disk_path());
   } else {
     // If this doesn't fit into the disk, it will fail while aggregating. The
     // aggregator doesn't maintain any sparse attributes.
-    AggregateImage(disk_config(instance), instance.composite_disk_path());
+    AggregateImage(os_composite_disk_config(instance),
+                   instance.os_composite_disk_path());
   }
   return true;
 }
 
+<<<<<<< HEAD   (c39a4d Snap for 7196367 from 15fce2fbb6b822e16468014dbc4d6e388640de)
 static bool IsBootconfigSupported(const std::string& kernel_image_path,
                                   const std::string& build_dir) {
   const std::string vmlinux_path = build_dir + "/vmlinux";
@@ -374,14 +399,42 @@ static bool IsBootconfigSupported(const std::string& kernel_image_path,
       << "Failed to extract ikconfig from " << vmlinux_path;
 
   return ReadFile(ikconfig_path).find("BOOT_CONFIG=y") != std::string::npos;
+=======
+bool CreatePersistentCompositeDisk(
+    const CuttlefishConfig& config,
+    const CuttlefishConfig::InstanceSpecific& instance) {
+  if (!SharedFD::Open(instance.persistent_composite_disk_path().c_str(),
+                      O_WRONLY | O_CREAT, 0644)
+           ->IsOpen()) {
+    LOG(ERROR) << "Could not ensure "
+               << instance.persistent_composite_disk_path() << " exists";
+    return false;
+  }
+  if (config.vm_manager() == CrosvmManager::name()) {
+    std::string header_path =
+        instance.PerInstancePath("persistent_composite_gpt_header.img");
+    std::string footer_path =
+        instance.PerInstancePath("persistent_composite_gpt_footer.img");
+    CreateCompositeDisk(persistent_composite_disk_config(instance), header_path,
+                        footer_path, instance.persistent_composite_disk_path());
+  } else {
+    AggregateImage(persistent_composite_disk_config(instance),
+                   instance.persistent_composite_disk_path());
+  }
+  return true;
+>>>>>>> BRANCH (925c8f Merge "Fix policy mapping for remote keymint")
 }
 
+<<<<<<< HEAD   (c39a4d Snap for 7196367 from 15fce2fbb6b822e16468014dbc4d6e388640de)
 const std::string kKernelDefaultPath = "kernel";
 const std::string kInitramfsImg = "initramfs.img";
 const std::string kRamdiskConcatExt = ".concat";
 
 void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
                             const CuttlefishConfig* config) {
+=======
+static void RepackAllBootImages(const CuttlefishConfig* config) {
+>>>>>>> BRANCH (925c8f Merge "Fix policy mapping for remote keymint")
   CHECK(FileHasContent(FLAGS_boot_image))
       << "File not found: " << FLAGS_boot_image;
 
@@ -403,6 +456,7 @@ void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
         << "Failed to unpack vendor boot image";
   }
 
+<<<<<<< HEAD   (c39a4d Snap for 7196367 from 15fce2fbb6b822e16468014dbc4d6e388640de)
   // Check for bootconfig support in whichever kernel we are using. Checking
   // that requires decompressing the kernel and looking into it.
   const auto& kernel_path =
@@ -414,6 +468,8 @@ void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
   const std::string new_boot_image_path =
       config->AssemblyPath("boot_repacked.img");
 
+=======
+>>>>>>> BRANCH (925c8f Merge "Fix policy mapping for remote keymint")
   for (auto instance : config->Instances()) {
     const std::string new_vendor_boot_image_path =
         instance.vendor_boot_image_path();
@@ -435,8 +491,13 @@ void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
         bool success = RepackVendorBootImage(
             foreign_ramdisk, FLAGS_vendor_boot_image,
             new_vendor_boot_image_path, config->assembly_dir(),
+<<<<<<< HEAD   (c39a4d Snap for 7196367 from 15fce2fbb6b822e16468014dbc4d6e388640de)
             instance.PerInstanceInternalPath(""),
             BootconfigArgsFromConfig(*config, instance), bootconfig_supported);
+=======
+            instance.instance_dir(), boot_config_vector,
+            config->bootconfig_supported());
+>>>>>>> BRANCH (925c8f Merge "Fix policy mapping for remote keymint")
         CHECK(success) << "Failed to regenerate the vendor boot image with the "
                           "new ramdisk";
       }
@@ -444,12 +505,18 @@ void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
         CHECK(repack_supported) << "Repacking not supported on Android";
         bool success = RepackVendorBootImageWithEmptyRamdisk(
             FLAGS_vendor_boot_image, new_vendor_boot_image_path,
+<<<<<<< HEAD   (c39a4d Snap for 7196367 from 15fce2fbb6b822e16468014dbc4d6e388640de)
             config->assembly_dir(), instance.PerInstanceInternalPath(""),
             BootconfigArgsFromConfig(*config, instance), bootconfig_supported);
+=======
+            config->assembly_dir(), instance.instance_dir(), boot_config_vector,
+            config->bootconfig_supported());
+>>>>>>> BRANCH (925c8f Merge "Fix policy mapping for remote keymint")
         CHECK(success)
             << "Failed to regenerate the vendor boot image without a ramdisk";
       }
     } else {
+<<<<<<< HEAD   (c39a4d Snap for 7196367 from 15fce2fbb6b822e16468014dbc4d6e388640de)
       // Convert the format of the vendor boot image to V4 by repacking it even
       // when the kernel and/or ramdisk is not given. Right now, we do this only
       // for the non-Android scenarios because we can't do the repack on Android
@@ -462,6 +529,15 @@ void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
             BootconfigArgsFromConfig(*config, instance), bootconfig_supported);
         CHECK(success) << "Failed to regenerate the vendor boot image";
       }
+=======
+      // Repack the vendor boot image to add the instance specific bootconfig
+      // parameters
+      bool success = RepackVendorBootImage(
+          std::string(), FLAGS_vendor_boot_image, new_vendor_boot_image_path,
+          config->assembly_dir(), instance.instance_dir(), boot_config_vector,
+          config->bootconfig_supported());
+      CHECK(success) << "Failed to regenerate the vendor boot image";
+>>>>>>> BRANCH (925c8f Merge "Fix policy mapping for remote keymint")
     }
   }
 
@@ -490,6 +566,11 @@ void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
   // environment with no userdata encryption, limited debug, no FRP emulation,
   // no SD-Card and no resume-on-reboot HAL support
   if (!FLAGS_protected_vm) {
+<<<<<<< HEAD   (c39a4d Snap for 7196367 from 15fce2fbb6b822e16468014dbc4d6e388640de)
+=======
+    RepackAllBootImages(config);
+
+>>>>>>> BRANCH (925c8f Merge "Fix policy mapping for remote keymint")
     for (const auto& instance : config->Instances()) {
       if (!FileExists(instance.access_kregistry_path())) {
         CreateBlankImage(instance.access_kregistry_path(), 2 /* mb */, "none");
@@ -504,10 +585,27 @@ void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
                          FLAGS_blank_sdcard_image_mb, "sdcard");
       }
 
+      CHECK(InitBootloaderEnvPartition(*config, instance))
+          << "Failed to create bootloader environment partition";
+
       const auto frp = instance.factory_reset_protected_path();
       if (!FileExists(frp)) {
         CreateBlankImage(frp, 1 /* mb */, "none");
       }
+    }
+  }
+
+  for (const auto& instance : config->Instances()) {
+    bool compositeMatchesDiskConfig = DoesCompositeMatchCurrentDiskConfig(
+        instance.PerInstancePath("persistent_composite_disk_config.txt"),
+        persistent_composite_disk_config(instance));
+    bool oldCompositeDisk =
+        ShouldCreateCompositeDisk(instance.persistent_composite_disk_path(),
+                                  persistent_composite_disk_config(instance));
+
+    if (!compositeMatchesDiskConfig || oldCompositeDisk) {
+      CHECK(CreatePersistentCompositeDisk(*config, instance))
+          << "Failed to create persistent composite disk";
     }
   }
 
@@ -537,8 +635,11 @@ void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
   bool newDataImage = dataImageResult == DataImageResult::FileUpdated;
 
   for (auto instance : config->Instances()) {
-    bool compositeMatchesDiskConfig = DoesCompositeMatchCurrentDiskConfig(instance);
-    bool oldCompositeDisk = ShouldCreateCompositeDisk(instance);
+    bool compositeMatchesDiskConfig = DoesCompositeMatchCurrentDiskConfig(
+        instance.PerInstancePath("os_composite_disk_config.txt"),
+        os_composite_disk_config(instance));
+    bool oldCompositeDisk = ShouldCreateCompositeDisk(
+        instance.os_composite_disk_path(), os_composite_disk_config(instance));
     if (!compositeMatchesDiskConfig || oldCompositeDisk || !FLAGS_resume || newDataImage) {
       if (FLAGS_resume) {
         LOG(INFO) << "Requested to continue an existing session, (the default) "
@@ -561,10 +662,11 @@ void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
     for (auto instance : config->Instances()) {
       auto overlay_path = instance.PerInstancePath("overlay.img");
       bool missingOverlay = !FileExists(overlay_path);
-      bool newOverlay = FileModificationTime(overlay_path)
-          < FileModificationTime(instance.composite_disk_path());
-      if (!missingOverlay || !FLAGS_resume || newOverlay) {
-        CreateQcowOverlay(config->crosvm_binary(), instance.composite_disk_path(), overlay_path);
+      bool newOverlay = FileModificationTime(overlay_path) <
+                        FileModificationTime(instance.os_composite_disk_path());
+      if (missingOverlay || !FLAGS_resume || newOverlay) {
+        CreateQcowOverlay(config->crosvm_binary(),
+                          instance.os_composite_disk_path(), overlay_path);
       }
     }
   }

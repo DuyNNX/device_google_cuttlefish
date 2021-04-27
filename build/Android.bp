@@ -47,6 +47,7 @@ cvd_host_tools = [
     "kernel_log_monitor",
     "launch_cvd",
     "libgrpc++",
+    "libgrpc++_unsecure",
     "log_tee",
     "logcat_receiver",
     "lpmake",
@@ -54,6 +55,7 @@ cvd_host_tools = [
     "lz4",
     "make_f2fs",
     "metrics",
+    "mkbootfs",
     "mkbootimg",
     "mkenvimage",
     "modem_simulator",
@@ -67,15 +69,22 @@ cvd_host_tools = [
     "stop_cvd",
     "tapsetiff",
     "tombstone_receiver",
+    "toybox",
     "unpack_bootimg",
     "vnc_server",
     "webRTC",
     "webrtc_operator",
 ]
 
+<<<<<<< HEAD   (c39a4d Snap for 7196367 from 15fce2fbb6b822e16468014dbc4d6e388640de)
 // TODO(b/181203470): Support root-canal for arm64 Host
 cvd_host_tools_x86_64 = [
     "root-canal",
+=======
+cvd_bluetooth_config_files = [
+    "controller_properties.json",
+    "default_commands",
+>>>>>>> BRANCH (925c8f Merge "Fix policy mapping for remote keymint")
 ]
 
 cvd_host_tests = [
@@ -86,12 +95,14 @@ cvd_host_tests = [
 cvd_host_webrtc_assets = [
     "webrtc_adb.js",
     "webrtc_app.js",
+    "webrtc_controls.js",
     "webrtc_cf.js",
     "webrtc_index.html",
     "webrtc_server.crt",
     "webrtc_server.key",
     "webrtc_server.p12",
     "webrtc_style.css",
+    "webrtc_controls.css",
     "webrtc_trusted.pem",
 ]
 
@@ -152,7 +163,8 @@ cvd_host_package_customization {
     multilib: {
         common: {
             deps: cvd_host_webrtc_assets +
-                cvd_host_model_simulator_files,
+                cvd_host_model_simulator_files +
+                cvd_bluetooth_config_files,
         },
     },
 
