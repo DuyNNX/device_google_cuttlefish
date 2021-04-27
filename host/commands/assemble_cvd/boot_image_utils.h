@@ -19,10 +19,13 @@
 #include <vector>
 
 namespace cuttlefish {
+<<<<<<< HEAD   (c39a4d Snap for 7196367 from 15fce2fbb6b822e16468014dbc4d6e388640de)
 bool UnpackBootImage(const std::string& boot_image_path,
                      const std::string& unpack_dir);
 bool UnpackVendorBootImage(const std::string& boot_image_path,
                            const std::string& unpack_dir);
+=======
+>>>>>>> BRANCH (925c8f Merge "Fix policy mapping for remote keymint")
 bool RepackBootImage(const std::string& new_kernel_path,
                      const std::string& boot_image_path,
                      const std::string& new_boot_image_path,

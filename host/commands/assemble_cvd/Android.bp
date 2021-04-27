@@ -13,6 +13,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+<<<<<<< HEAD   (c39a4d Snap for 7196367 from 15fce2fbb6b822e16468014dbc4d6e388640de)
 cc_library {
     name: "libcdisk_spec",
     srcs: [
@@ -26,6 +27,10 @@ cc_library {
         ],
     },
     defaults: ["cuttlefish_host"],
+=======
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+>>>>>>> BRANCH (925c8f Merge "Fix policy mapping for remote keymint")
 }
 
 cc_binary {
@@ -38,7 +43,6 @@ cc_binary {
         "clean.cc",
         "disk_flags.cc",
         "flags.cc",
-        "image_aggregator.cc",
         "misc_info.cc",
         "super_image_mixer.cc",
     ],
@@ -59,6 +63,7 @@ cc_binary {
     static_libs: [
         "libcdisk_spec",
         "libext2_uuid",
+        "libimage_aggregator",
         "libsparse",
         "libcuttlefish_graphics_detector",
         "libcuttlefish_host_config",
