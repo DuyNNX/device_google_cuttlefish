@@ -101,11 +101,6 @@ static const std::set<std::string> kKnownMissingAidl = {
     "android.hardware.common.fmq.",
     "android.hardware.graphics.common.",
 
-    // Temporarily add the keystore2 interface. The service implementation is
-    // in full swing but we cannot register the service by default just yet.
-    // b/170144267
-    "android.system.keystore2.",
-
     // These KeyMaster types are in an AIDL types-only HAL because they're used
     // by the Identity Credential AIDL HAL. Remove this when fully porting
     // KeyMaster to AIDL.
@@ -195,7 +190,9 @@ static std::set<std::string> allAidlManifestInterfaces() {
 
 TEST(Hal, AllHidlInterfacesAreInAosp) {
     for (const FQName& name : allHidlManifestInterfaces()) {
-        EXPECT_TRUE(isAospHidlInterface(name)) << name.string();
+      EXPECT_TRUE(isAospHidlInterface(name))
+          << "This device should only have AOSP interfaces, not: "
+          << name.string();
     }
 }
 
@@ -253,7 +250,8 @@ TEST(Hal, HidlInterfacesImplemented) {
 
 TEST(Hal, AllAidlInterfacesAreInAosp) {
     for (const std::string& name : allAidlManifestInterfaces()) {
-        EXPECT_TRUE(isAospAidlInterface(name)) << name;
+      EXPECT_TRUE(isAospAidlInterface(name))
+          << "This device should only have AOSP interfaces, not: " << name;
     }
 }
 
