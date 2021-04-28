@@ -145,7 +145,7 @@ class ConnectionObserverForAndroid
     }
     }
 
-  void OnTouchEvent(const std::string & /*display_label*/, int x, int y,
+  void OnTouchEvent(const std::string & display_label, int x, int y,
                     bool down) override {
 
     auto buffer = GetEventBuffer();
@@ -157,12 +157,12 @@ class ConnectionObserverForAndroid
     buffer->AddEvent(EV_ABS, ABS_Y, y);
     buffer->AddEvent(EV_KEY, BTN_TOUCH, down);
     buffer->AddEvent(EV_SYN, SYN_REPORT, 0);
-    cuttlefish::WriteAll(input_sockets_.touch_client,
+    cuttlefish::WriteAll(input_sockets_.GetTouchClientByLabel(display_label),
                          reinterpret_cast<const char *>(buffer->data()),
                          buffer->size());
   }
 
-  void OnMultiTouchEvent(const std::string & /*display_label*/, Json::Value id,
+  void OnMultiTouchEvent(const std::string & display_label, Json::Value id,
                          Json::Value slot, Json::Value x, Json::Value y,
                          bool down, int size) override {
 
@@ -202,7 +202,7 @@ class ConnectionObserverForAndroid
     }
 
     buffer->AddEvent(EV_SYN, SYN_REPORT, 0);
-    cuttlefish::WriteAll(input_sockets_.touch_client,
+    cuttlefish::WriteAll(input_sockets_.GetTouchClientByLabel(display_label),
                          reinterpret_cast<const char *>(buffer->data()),
                          buffer->size());
   }
