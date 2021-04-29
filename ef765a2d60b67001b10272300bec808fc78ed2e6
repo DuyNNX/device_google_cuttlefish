@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "191f0580_cbcf841f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-04-29T20:41:08Z",
+      "side": 1,
+      "message": "I think there are a few extraneous includes in the new files but I could be wrong. Can you prune them before submitting?\n\nThanks for this! I assume it\u0027s a leadup to your plan for dependency injection for assemble/launch_cvd.",
+      "revId": "ef765a2d60b67001b10272300bec808fc78ed2e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a0664a2_8f3fcf48",
+        "filename": "host/commands/run_cvd/launch_adb.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-04-29T20:41:08Z",
+      "side": 1,
+      "message": "Nit: remove these lines, doesn\u0027t look like they\u0027re needed.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 46
+      },
+      "revId": "ef765a2d60b67001b10272300bec808fc78ed2e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d27b0c29_93b4b8b1",
+        "filename": "host/commands/run_cvd/launch_modem.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-04-29T20:41:08Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 46
+      },
+      "revId": "ef765a2d60b67001b10272300bec808fc78ed2e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33921908_98d50bda",
+        "filename": "host/commands/run_cvd/launch_streamer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-04-29T20:41:08Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 46
+      },
+      "revId": "ef765a2d60b67001b10272300bec808fc78ed2e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
