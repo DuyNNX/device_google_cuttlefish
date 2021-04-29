@@ -3,4 +3,4 @@ device.internal = 1
 touch.deviceType = touchScreen
 touch.orientationAware = 1
 
-# touch.displayId = local:8141603649153536
+# touch.displayId = local:8141241408256768
