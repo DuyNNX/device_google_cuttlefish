@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa7adec9_6c5f6da7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-29T22:29:44Z",
+      "side": 1,
+      "message": "Doing a little cleanup in the area first, hopefully it makes the dependency injection stuff easier in the future.\n\nI\u0027ve pruned the imports and tried to make them match the style rules here: https://google.github.io/styleguide/cppguide.html#Include_What_You_Use",
+      "parentUuid": "191f0580_cbcf841f",
+      "revId": "ef765a2d60b67001b10272300bec808fc78ed2e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a0664a2_8f3fcf48",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-04-29T20:41:08Z",
       "side": 1,
       "message": "Nit: remove these lines, doesn\u0027t look like they\u0027re needed.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 46
+      },
+      "revId": "ef765a2d60b67001b10272300bec808fc78ed2e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1917e95c_8bdbb9db",
+        "filename": "host/commands/run_cvd/launch_adb.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-29T22:29:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a0664a2_8f3fcf48",
       "range": {
         "startLine": 30,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d43ec714_2b042d3d",
+        "filename": "host/commands/run_cvd/launch_modem.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-29T22:29:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d27b0c29_93b4b8b1",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 46
+      },
+      "revId": "ef765a2d60b67001b10272300bec808fc78ed2e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33921908_98d50bda",
@@ -77,6 +143,30 @@
       "writtenOn": "2021-04-29T20:41:08Z",
       "side": 1,
       "message": "Same as above.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 46
+      },
+      "revId": "ef765a2d60b67001b10272300bec808fc78ed2e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aacef34_6ac6bb2a",
+        "filename": "host/commands/run_cvd/launch_streamer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-04-29T22:29:44Z",
+      "side": 1,
+      "message": "Modified the imports here, but QemuManager and CrosvmManager are used in this file.",
+      "parentUuid": "33921908_98d50bda",
       "range": {
         "startLine": 31,
         "startChar": 0,
