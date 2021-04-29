@@ -74,7 +74,7 @@ ssize_t forward(int from, int to, std::optional<unsigned char> filter_out,
   count = TEMP_FAILURE_RETRY(write(to, buf, count));
   if (count < 0) {
     PLOG(ERROR) << "write failed, type: 0x" << std::hex << std::setw(2)
-               << std::setfill('0') << (unsigned)buf[0];
+                << std::setfill('0') << (unsigned)buf[0];
   }
   return count;
 }
@@ -97,9 +97,17 @@ int setTerminalRaw(int fd_) {
 int main(int argc, char** argv) {
   gflags::ParseCommandLineFlags(&argc, &argv, true);
 
+  if (access(FLAGS_virtio_console_dev.c_str(), R_OK | W_OK) != 0) {
+    PLOG(ERROR) << "Cannot access " << FLAGS_virtio_console_dev;
+    return 1;
+  }
+
   int vhci_fd = open(kVhciDev, O_RDWR);
   int virtio_fd = open(FLAGS_virtio_console_dev.c_str(), O_RDWR);
-  setTerminalRaw(virtio_fd);
+  if (setTerminalRaw(virtio_fd) < 0) {
+    PLOG(ERROR) << "Unable to configure " << FLAGS_virtio_console_dev
+                << " as a terminal, treating it as a serial port.";
+  }
 
   struct pollfd fds[2];
 
