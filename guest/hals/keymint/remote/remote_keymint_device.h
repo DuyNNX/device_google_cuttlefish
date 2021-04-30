@@ -77,6 +77,11 @@ class RemoteKeyMintDevice : public BnKeyMintDevice {
       const std::vector<uint8_t>& storageKeyBlob,
       std::vector<uint8_t>* ephemeralKeyBlob) override;
 
+  ScopedAStatus getKeyCharacteristics(
+      const std::vector<uint8_t>& storageKeyBlob,
+      const std::vector<uint8_t>& appId, const std::vector<uint8_t>& appData,
+      std::vector<KeyCharacteristics>* keyCharacteristics) override;
+
   ScopedAStatus performOperation(const vector<uint8_t>& request,
                                  vector<uint8_t>* response) override;
 

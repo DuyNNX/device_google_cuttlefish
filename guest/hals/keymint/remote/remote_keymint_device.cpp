@@ -413,6 +413,14 @@ ScopedAStatus RemoteKeyMintDevice::convertStorageKeyToEphemeral(
   return kmError2ScopedAStatus(KM_ERROR_UNIMPLEMENTED);
 }
 
+ScopedAStatus RemoteKeyMintDevice::getKeyCharacteristics(
+    const std::vector<uint8_t>& /* storageKeyBlob */,
+    const std::vector<uint8_t>& /* appId */,
+    const std::vector<uint8_t>& /* appData */,
+    std::vector<KeyCharacteristics>* /* keyCharacteristics */) {
+  return kmError2ScopedAStatus(KM_ERROR_UNIMPLEMENTED);
+}
+
 ScopedAStatus RemoteKeyMintDevice::performOperation(
     const vector<uint8_t>& /* request */, vector<uint8_t>* /* response */) {
   return kmError2ScopedAStatus(KM_ERROR_UNIMPLEMENTED);
