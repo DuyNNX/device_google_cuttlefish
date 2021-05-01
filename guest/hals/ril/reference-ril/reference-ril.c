@@ -950,6 +950,13 @@ static void requestOrSendDataCallList(int cid, RIL_Token *t)
             } else {
                 responses[i].gateways = "";
             }
+
+            if (addresses_size > 7) {
+                char propValue[PROP_VALUE_MAX];
+                if (property_get("vendor.net.gprs.pcscf", propValue, "") > 0) {
+                    responses[i].pcscf = propValue;
+                }
+            }
             responses[i].mtu = DEFAULT_MTU;
         } else {
             /* I don't know where we are, so use the public Google DNS
