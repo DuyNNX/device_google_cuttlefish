@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c8ef2c6_16fab7fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-03T23:09:48Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "e955f158c2a5ae3ddb61cd1876eb3c847520ce4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cf51e0a_92ad6254",
@@ -18,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b6f126e_42c3e96f",
+        "filename": "guest/Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-03T23:09:48Z",
+      "side": 1,
+      "message": "It only claims to handle files immediately below:\n\nhttps://cs.android.com/android/platform/superproject/+/master:build/make/core/definitions.mk;l\u003d181;drc\u003d095bc7d668dd1a862e2fe5fd333e909bdd821b87\n\nThe definition of\n\n  $(wildcard $(1)/*/Android.mk)\n\nalso matches with that, i think it needs ** to match at arbitrary depth.",
+      "parentUuid": "8cf51e0a_92ad6254",
+      "revId": "e955f158c2a5ae3ddb61cd1876eb3c847520ce4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ede2092_add9f26d",
@@ -31,6 +66,24 @@
       "writtenOn": "2021-05-03T22:58:57Z",
       "side": 1,
       "message": "same as above",
+      "revId": "e955f158c2a5ae3ddb61cd1876eb3c847520ce4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ba9cda1_66a4fb36",
+        "filename": "guest/libs/Android.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-03T23:09:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2ede2092_add9f26d",
       "revId": "e955f158c2a5ae3ddb61cd1876eb3c847520ce4f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
