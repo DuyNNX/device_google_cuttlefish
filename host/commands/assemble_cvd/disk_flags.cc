@@ -21,6 +21,7 @@
 #include <fstream>
 
 #include <android-base/logging.h>
+#include <android-base/strings.h>
 #include <gflags/gflags.h>
 
 #include "common/libs/utils/environment.h"
@@ -37,6 +38,11 @@
 
 // Taken from external/avb/libavb/avb_slot_verify.c; this define is not in the headers
 #define VBMETA_MAX_SIZE 65536ul
+
+#ifndef ALIGN
+#define ALIGN(x, a) __ALIGN_MASK(x, (decltype(x))(a)-1)
+#define __ALIGN_MASK(x, mask) (((x) + (mask)) & ~(mask))
+#endif
 
 DEFINE_string(system_image_dir, cuttlefish::DefaultGuestImagePath(""),
               "Location of the system partition images.");
@@ -209,6 +215,10 @@ std::vector<ImagePartition> persistent_composite_disk_config(
         .image_file_path = instance.factory_reset_protected_path(),
     });
   }
+  partitions.push_back(ImagePartition{
+      .label = "bootconfig",
+      .image_file_path = instance.persistent_bootconfig_path(),
+  });
   return partitions;
 }
 
@@ -471,6 +481,33 @@ void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
       if (!FileExists(frp)) {
         CreateBlankImage(frp, 1 /* mb */, "none");
       }
+
+      const auto bootconfig_path = instance.persistent_bootconfig_path();
+      if (!FileExists(bootconfig_path)) {
+        CreateBlankImage(bootconfig_path, 1 /* mb */, "none");
+      }
+
+      auto bootconfig_fd = SharedFD::Open(bootconfig_path, O_RDWR);
+      CHECK(bootconfig_fd->IsOpen())
+          << "Unable to open bootconfig file: " << bootconfig_fd->StrError();
+
+      const std::string bootconfig =
+          android::base::Join(BootconfigArgsFromConfig(*config, instance),
+                              "\n") +
+          "\n";
+      bootconfig_fd->Write(bootconfig.c_str(), bootconfig.size());
+      LOG(DEBUG)
+          << "Bootconfig parameters from vendor boot image and config are "
+          << ReadFile(bootconfig_path);
+
+      // partition size needs to be multiple of 4k according to
+      // cuttlefish/host/libs/image_aggregator/image_aggregator.cc
+      constexpr size_t kPartitionAlignment = 4096;
+      const off_t bootconfig_size_bytes =
+          ALIGN(bootconfig.size(), kPartitionAlignment);
+      CHECK(bootconfig_fd->Truncate(bootconfig_size_bytes) == 0)
+          << "`truncate --size=" << bootconfig_size_bytes << " bytes "
+          << bootconfig_path << "` failed:" << bootconfig_fd->StrError();
     }
   }
 
