@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e40ca6d1_a633afcb",
+        "filename": "host/frontend/vnc_server/simulated_hw_composer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2021-05-04T19:48:30Z",
+      "side": 0,
+      "message": "Thanks for pointing this out, will keep this in mind. Right now this will be for unblocking folks.",
+      "parentUuid": "6a180212_60986f47",
+      "range": {
+        "startLine": 81,
+        "startChar": 6,
+        "endLine": 82,
+        "endChar": 12
+      },
+      "revId": "f979be396e04753e859d460197170bb6df0e6589",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f598a97_538aebca",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-04T19:00:55Z",
       "side": 0,
       "message": "It looks like this code was added with respect to multi-display support. Do we need to remove it?\n\nI don\u0027t know why, but it looks like the code was explicit about escaping this function without the callback if it fell into this conditional.",
+      "range": {
+        "startLine": 41,
+        "startChar": 12,
+        "endLine": 42,
+        "endChar": 19
+      },
+      "revId": "f979be396e04753e859d460197170bb6df0e6589",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1a19109_abf14645",
+        "filename": "host/frontend/webrtc/display_handler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1082465
+      },
+      "writtenOn": "2021-05-04T19:48:30Z",
+      "side": 0,
+      "message": "Thanks for pointing this out, will keep this in mind. Right now this will be for unblocking folks.",
+      "parentUuid": "3f598a97_538aebca",
       "range": {
         "startLine": 41,
         "startChar": 12,
