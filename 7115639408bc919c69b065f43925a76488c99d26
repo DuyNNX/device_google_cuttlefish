@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73ae3a7e_191a767c",
+        "filename": "host/commands/secure_env/tpm_remote_provisioning_context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-05T22:12:26Z",
+      "side": 1,
+      "message": "This probably needs to set macKey_ as well as it is a public instance variable in RemoteProvisioningContext:\n\nhttps://cs.android.com/android/platform/superproject/+/master:system/keymaster/include/keymaster/remote_provisioning_context.h;l\u003d36;drc\u003d57c187a4d14d6b23238aa46f55bff4d62d2e0125",
+      "range": {
+        "startLine": 35,
+        "startChar": 42,
+        "endLine": 35,
+        "endChar": 43
+      },
+      "revId": "7115639408bc919c69b065f43925a76488c99d26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7ca0a4c_71bb1c2a",
+        "filename": "host/commands/secure_env/tpm_remote_provisioning_context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-05T22:12:26Z",
+      "side": 1,
+      "message": "Please log or error out when this happens so it won\u0027t fail silently.",
+      "range": {
+        "startLine": 48,
+        "startChar": 9,
+        "endLine": 48,
+        "endChar": 52
+      },
+      "revId": "7115639408bc919c69b065f43925a76488c99d26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1b4cfa2_5423479b",
+        "filename": "host/commands/secure_env/tpm_remote_provisioning_context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-05T22:12:26Z",
+      "side": 1,
+      "message": "If I understand correctly, this is using the initial state of a std::vector\u003cuint8_t\u003e as the \"secret data\" to set up a key derivation function. I can\u0027t find what the standard says on this, but I\u0027m assuming it is either uninitialized memory or zero-initialized. That would make it either not reproducible internally or predictable from the outside, respectively.\n\nCan this data come from the TPM some way so it\u0027s derived from a TPM secret and is therefore both reproducible and not predictable?",
+      "range": {
+        "startLine": 51,
+        "startChar": 7,
+        "endLine": 51,
+        "endChar": 38
+      },
+      "revId": "7115639408bc919c69b065f43925a76488c99d26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dd555ed_5e841b9c",
+        "filename": "host/commands/secure_env/tpm_remote_provisioning_context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-05T22:12:26Z",
+      "side": 1,
+      "message": "nit: this is creating a cppbor::Map temporary and then std::make_unique invokes the copy constructor based on the temporary. It should work to replace this with\n\n  std::make_unique\u003ccppbor::Map\u003e()",
+      "range": {
+        "startLine": 60,
+        "startChar": 46,
+        "endLine": 60,
+        "endChar": 59
+      },
+      "revId": "7115639408bc919c69b065f43925a76488c99d26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f17cadc_cbb2e9f5",
+        "filename": "host/commands/secure_env/tpm_remote_provisioning_context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-05T22:12:26Z",
+      "side": 1,
+      "message": "nit: this could use seed_vector.data(), and then the function wouldn\u0027t need the uint8_t[] seed variable.",
+      "range": {
+        "startLine": 77,
+        "startChar": 59,
+        "endLine": 77,
+        "endChar": 63
+      },
+      "revId": "7115639408bc919c69b065f43925a76488c99d26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c578ac6_1f028bd5",
+        "filename": "host/commands/secure_env/tpm_remote_provisioning_context.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-05T22:12:26Z",
+      "side": 1,
+      "message": "What is this overriding? There isn\u0027t a SignHmacSha256 in RemoteProvisioningContext:\n\nhttps://cs.android.com/android/platform/superproject/+/master:system/keymaster/include/keymaster/remote_provisioning_context.h;l\u003d27;drc\u003d57c187a4d14d6b23238aa46f55bff4d62d2e0125\n\nIt doesn\u0027t look like SignHmacSha256 is used elsewhere in the implementation either.",
+      "range": {
+        "startLine": 36,
+        "startChar": 50,
+        "endLine": 36,
+        "endChar": 58
+      },
+      "revId": "7115639408bc919c69b065f43925a76488c99d26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
