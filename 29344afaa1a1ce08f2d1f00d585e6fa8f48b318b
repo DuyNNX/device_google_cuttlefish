@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f12b034e_1737bc99",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-05-05T17:54:13Z",
+      "side": 1,
+      "message": "I didn\u0027t see a good way to get this value from image_aggregator.cc where it checks all the partitions.\nThis is the CHECK that fails when the size is not aligned: https://source.corp.google.com/android/device/google/cuttlefish/host/libs/image_aggregator/image_aggregator.cc;rcl\u003d4d390d225f75389803c3990c08dc32ea02e79059;l\u003d197",
+      "range": {
+        "startLine": 498,
+        "startChar": 7,
+        "endLine": 500,
+        "endChar": 50
+      },
+      "revId": "29344afaa1a1ce08f2d1f00d585e6fa8f48b318b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7de2b264_c5a79c84",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-05-05T17:54:13Z",
+      "side": 1,
+      "message": "Truncate is simpler to use here, but I could probably figure out a way to create an empty file, add the bootconifg, then add padding up to this size as well.\nI\u0027m not sure if we are concerned about this.",
+      "range": {
+        "startLine": 503,
+        "startChar": 12,
+        "endLine": 503,
+        "endChar": 35
+      },
+      "revId": "29344afaa1a1ce08f2d1f00d585e6fa8f48b318b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
