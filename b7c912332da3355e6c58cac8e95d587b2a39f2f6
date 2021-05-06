@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78936f6d_abd103aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-05-06T17:34:19Z",
+      "side": 1,
+      "message": "Thank you very much for sending this! Those perf numbers look great.\n",
+      "revId": "b7c912332da3355e6c58cac8e95d587b2a39f2f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac47f804_5d2e905f",
+        "filename": "host/frontend/webrtc/cvd_video_frame_buffer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-05-06T17:34:19Z",
+      "side": 1,
+      "message": "This should just receive a std::vector\u003cuint8_t\u003e, not a std::vector\u003cuint8_t\u003e\u0026\u0026. There shouldn\u0027t be any significant performance loss by using the raw type instead of the r-value reference: it\u0027s just one extra call to the move constructor, which the compiler will probably optimize out anyways.\n\nContext: https://google.github.io/styleguide/cppguide.html#Rvalue_references",
+      "range": {
+        "startLine": 49,
+        "startChar": 36,
+        "endLine": 49,
+        "endChar": 39
+      },
+      "revId": "b7c912332da3355e6c58cac8e95d587b2a39f2f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
