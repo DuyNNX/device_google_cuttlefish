@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ea29ea9_e7517875",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-05-07T19:27:03Z",
+      "side": 1,
+      "message": "Can we do something like:\n\n```\nif $(filter 5.4,$(TARGET_KERNEL_USE))\n  BOARD_KERNEL_MODULE_INTERFACE_VERSIONS :\u003d 5.4-android12-0\nelse if $(filter 5.10,$(TARGET_KERNEL_USE))\n  BOARD_KERNEL_MODULE_INTERFACE_VERSIONS :\u003d 5.10-android12-1\nendif\n```",
+      "parentUuid": "ef220dfd_fea90e18",
+      "revId": "0486eebb44494537581ce9031cf138b83b6ea68d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58e5f2b4_f6eb2cbe",
         "filename": "vsoc_arm64/BoardConfig.mk",
         "patchSetId": 5
@@ -31,6 +49,24 @@
       "writtenOn": "2021-05-07T19:23:57Z",
       "side": 1,
       "message": "this",
+      "revId": "0486eebb44494537581ce9031cf138b83b6ea68d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a1fcb41_b19785f5",
+        "filename": "vsoc_arm64/BoardConfig.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-05-07T19:27:03Z",
+      "side": 1,
+      "message": "after rebasing on CL:1688838 this is $(TARGET_KERNEL_USE)-android12-0",
+      "parentUuid": "58e5f2b4_f6eb2cbe",
       "revId": "0486eebb44494537581ce9031cf138b83b6ea68d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
