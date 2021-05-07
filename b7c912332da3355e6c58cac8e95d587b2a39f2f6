@@ -39,6 +39,30 @@
       },
       "revId": "b7c912332da3355e6c58cac8e95d587b2a39f2f6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e282ef94_5b61aa21",
+        "filename": "host/frontend/webrtc/cvd_video_frame_buffer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1818233
+      },
+      "writtenOn": "2021-05-07T03:33:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac47f804_5d2e905f",
+      "range": {
+        "startLine": 49,
+        "startChar": 36,
+        "endLine": 49,
+        "endChar": 39
+      },
+      "revId": "b7c912332da3355e6c58cac8e95d587b2a39f2f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
