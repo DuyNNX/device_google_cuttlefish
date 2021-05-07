@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef220dfd_fea90e18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-05-07T19:23:57Z",
+      "side": 1,
+      "message": "I just realize that there are other places that defines BOARD_KERNEL_MODULE_INTERFACE_VERSIONS in cuttlefish:\n\nhttps://cs.android.com/search?q\u003dBOARD_KERNEL_MODULE_INTERFACE_VERSIONS\n\nWe\u0027ll need a way to fix those as well.\n\nRam, why is it defined in shared/BoardConfig.mk, but also in {vsoc_x86_64,vsoc_x86_only,vsoc_arm64}/BoardConfig.mk? Which takes precedence?",
+      "revId": "0486eebb44494537581ce9031cf138b83b6ea68d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58e5f2b4_f6eb2cbe",
+        "filename": "vsoc_arm64/BoardConfig.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-05-07T19:23:57Z",
+      "side": 1,
+      "message": "this",
+      "revId": "0486eebb44494537581ce9031cf138b83b6ea68d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41b7b8bf_000414bf",
+        "filename": "vsoc_x86_64/BoardConfig.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-05-07T19:23:57Z",
+      "side": 1,
+      "message": "this",
+      "revId": "0486eebb44494537581ce9031cf138b83b6ea68d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6d8042f_1021a33b",
+        "filename": "vsoc_x86_only/BoardConfig.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-05-07T19:23:57Z",
+      "side": 1,
+      "message": "this",
+      "revId": "0486eebb44494537581ce9031cf138b83b6ea68d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
