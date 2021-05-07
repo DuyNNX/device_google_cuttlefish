@@ -22,6 +22,30 @@
       },
       "revId": "bead82622f654b9c99acb85b6ab487c83cee0ee6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1e986da_91314bbc",
+        "filename": "host/frontend/webrtc/cvd_video_frame_buffer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-05-07T17:43:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5eb3ff84_d3ba53cc",
+      "range": {
+        "startLine": 51,
+        "startChar": 28,
+        "endLine": 51,
+        "endChar": 32
+      },
+      "revId": "bead82622f654b9c99acb85b6ab487c83cee0ee6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
