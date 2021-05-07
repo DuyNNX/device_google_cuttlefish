@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eb3ff84_d3ba53cc",
+        "filename": "host/frontend/webrtc/cvd_video_frame_buffer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-05-07T17:42:06Z",
+      "side": 1,
+      "message": "sorry I missed this before, but you have to call std::move(item) here too, otherwise it will end up calling the copy constructor to create the pair before inserting it in the map.\n\nI had to write this to confirm it, you can try it yourself:\n\n#include \u003ciostream\u003e\n#include \u003cmap\u003e\n\nclass A{\n    public:\n    A(const A\u0026 a) :v_(a.v_) {\n        std::cout \u003c\u003c \"copy constructor\" \u003c\u003c std::endl;\n    }\n\n    A(A\u0026\u0026 a) : v_(a.v_) {\n        std::cout \u003c\u003c \"move constructor\" \u003c\u003c std::endl;\n    }\n\n    A(int v) : v_ (v) {\n        std::cout \u003c\u003c \"regular constructor\" \u003c\u003c std::endl;\n    }\n\n    private:\n    int v_;\n};\n\nvoid test1(std::map\u003cint, A\u003e\u0026 m, int k, A a) {\n    std::cout \u003c\u003c \"test 1\" \u003c\u003c std::endl;\n    m.insert({k, a});\n}\n\nvoid test2(std::map\u003cint, A\u003e\u0026 m, int k, A a) {\n    std::cout \u003c\u003c \"test 2\" \u003c\u003c std::endl;\n    m.insert({k, std::move(a)});\n}\n\nint main() {\n    std::map\u003cint, A\u003e m;\n    A a1(5);\n    test1(m, 15, std::move(a1));\n    A a2(3);\n    test2(m, 13, std::move(a2));\n    return 0;\n}",
+      "range": {
+        "startLine": 51,
+        "startChar": 28,
+        "endLine": 51,
+        "endChar": 32
+      },
+      "revId": "bead82622f654b9c99acb85b6ab487c83cee0ee6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
