@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a787b365_63b41590",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-05-08T06:37:34Z",
+      "side": 1,
+      "message": "forrest: https://android-build.googleplex.com/builds/forrest/run/L35500000882593901",
+      "revId": "c25ee49802179270b41b7cc6b511689ed44296b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
