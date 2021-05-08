@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "985ab2c5_e5c926de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1014491
+      },
+      "writtenOn": "2021-05-08T14:25:46Z",
+      "side": 1,
+      "message": "OTA test failures are due to using a problematic extra build:\nDevice ins-ae3407b8-7346555-aosp-cf-x86-64-phone-userdebug\ngo/ab/7346555 has the expired cert.",
+      "revId": "483dc06949ded9a7902b2702d8ce925ee222a267",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
