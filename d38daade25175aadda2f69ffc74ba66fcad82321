@@ -22,6 +22,30 @@
       },
       "revId": "d38daade25175aadda2f69ffc74ba66fcad82321",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a661b56_b2fa105e",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-10T23:21:53Z",
+      "side": 1,
+      "message": "This CL also changes the remote keymint to use the pure software implementation internally by default (the effect of the changes to assemble_cvd/flags.cc), so the token MAC agreement interaction stays between two pure software implementations.\n\nI would like to remove this but it\u0027s currently stuck on a presubmit test that checks that Cuttlefish has an implementation of every HAL, see aosp/1699072.",
+      "parentUuid": "c539f2b2_27323a6e",
+      "range": {
+        "startLine": 515,
+        "startChar": 73,
+        "endLine": 515,
+        "endChar": 80
+      },
+      "revId": "d38daade25175aadda2f69ffc74ba66fcad82321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
