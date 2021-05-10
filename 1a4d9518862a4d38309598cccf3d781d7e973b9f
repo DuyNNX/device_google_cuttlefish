@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e023433_14b267a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-10T20:31:16Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "parentUuid": "c35ce62e_3399b00c",
+      "revId": "1a4d9518862a4d38309598cccf3d781d7e973b9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb036dfc_acee42b7",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-05-10T19:05:36Z",
       "side": 1,
       "message": "Think this command need to add this to commands vector. Or does it need to be appended to the webrtc_cmd reference? Can\u0027t tell what the calling convention is meant to be given the input Command reference.",
+      "range": {
+        "startLine": 127,
+        "startChar": 6,
+        "endLine": 127,
+        "endChar": 23
+      },
+      "revId": "1a4d9518862a4d38309598cccf3d781d7e973b9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f477541_a242791a",
+        "filename": "host/commands/run_cvd/launch_streamer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-10T20:31:16Z",
+      "side": 1,
+      "message": "Great catch, fixed.",
+      "parentUuid": "eb036dfc_acee42b7",
       "range": {
         "startLine": 127,
         "startChar": 6,
