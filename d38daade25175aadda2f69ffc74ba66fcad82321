@@ -46,6 +46,30 @@
       },
       "revId": "d38daade25175aadda2f69ffc74ba66fcad82321",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e084b58_1a6d2ffa",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-10T23:23:39Z",
+      "side": 1,
+      "message": "I\u0027m hesitant to enable both as remote at once since they share the same virtio-console communication channel and may interleave their messages with some unlucky timing.",
+      "parentUuid": "1a661b56_b2fa105e",
+      "range": {
+        "startLine": 515,
+        "startChar": 73,
+        "endLine": 515,
+        "endChar": 80
+      },
+      "revId": "d38daade25175aadda2f69ffc74ba66fcad82321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
