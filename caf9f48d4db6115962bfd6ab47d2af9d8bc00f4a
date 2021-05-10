@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f864a00f_c66e85e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-05-10T18:12:36Z",
+      "side": 1,
+      "message": "Screen connector will be refactored to use the demultiplexer. Demultiplexer should be, however, refactored, too. ",
+      "revId": "caf9f48d4db6115962bfd6ab47d2af9d8bc00f4a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
