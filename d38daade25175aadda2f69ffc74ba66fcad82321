@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c539f2b2_27323a6e",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2021-05-10T23:18:29Z",
+      "side": 1,
+      "message": "This needs to be switch to remote as well, I think. (That or this package should be removed)\n\nElse, the token MAC key agreement dance at startup between the pure software keymaster and remote keymint won\u0027t work.",
+      "range": {
+        "startLine": 515,
+        "startChar": 73,
+        "endLine": 515,
+        "endChar": 80
+      },
+      "revId": "d38daade25175aadda2f69ffc74ba66fcad82321",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
