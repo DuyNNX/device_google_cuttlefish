@@ -16,6 +16,23 @@
       "message": "the reason why the following did not work was the parenthesis:\n\n```\n#define ANYLOG(LEVEL) (LOG(LEVEL) \u003c\u003c \"Prefix\")\n```\n\nThe diagnose of mine why it didn\u0027t work was incorrect. Yet not sure how it works internally. Thought LOG(LEVEL) would return an object of a certain type, and operator\u003c\u003c is overloaded, which does not seem to be true. ",
       "revId": "d9e731c132ece271600c1eb34fbc0cef07ff1626",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a8f97b1_6a766c9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-10T23:16:10Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "d9e731c132ece271600c1eb34fbc0cef07ff1626",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
