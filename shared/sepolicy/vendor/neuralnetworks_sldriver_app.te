@@ -1,0 +1,5 @@
+type neuralnetworks_sldriver_app, domain;
+
+app_domain(neuralnetworks_sldriver_app)
+set_prop(neuralnetworks_sldriver_app, neuralnetworks_killswitch_prop)
+

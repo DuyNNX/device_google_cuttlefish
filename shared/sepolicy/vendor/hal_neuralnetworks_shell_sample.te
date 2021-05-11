@@ -1,0 +1,21 @@
+type hal_neuralnetworks_shell_sample, domain;
+hal_server_domain(hal_neuralnetworks_shell_sample, hal_neuralnetworks)
+
+type hal_neuralnetworks_shell_sample_exec, exec_type, vendor_file_type, file_type;
+init_daemon_domain(hal_neuralnetworks_shell_sample)
+
+gpu_access(hal_neuralnetworks_shell_sample)
+
+# Allow taking with Package manager to locate SLDriver apk
+allow hal_neuralnetworks_shell_sample package_native_service:service_manager find;
+
+# Killswitch property, set by the APK service
+vendor_restricted_prop(neuralnetworks_killswitch_prop)
+get_prop(hal_neuralnetworks_shell_sample, neuralnetworks_killswitch_prop)
+
+# Read and execute contents of APK files.
+r_dir_file(hal_neuralnetworks_shell_sample, apk_data_file);
+
+# allow hal_neuralnetworks_shell_sample apk_data_file:file { execute }
+
+
