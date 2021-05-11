@@ -52,7 +52,7 @@ class SimulatedHWComposer {
  private:
   bool closed();
   void close();
-  static void EraseHalfOfElements(ThreadSafeQueue<Stripe>::QueueImpl* q);
+  static bool EraseHalfOfElements(ThreadSafeQueue<Stripe>::QueueImpl* q);
   void MakeStripes();
   GenerateProcessedFrameCallback GetScreenConnectorCallback();
 

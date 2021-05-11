@@ -66,9 +66,10 @@ void SimulatedHWComposer::close() {
 // this will be safe as the newest stripes won't be lost. In the real
 // hwcomposer, where stripes are coming in a different order, the full
 // queue case would probably need a different approach to be safe.
-void SimulatedHWComposer::EraseHalfOfElements(
+bool SimulatedHWComposer::EraseHalfOfElements(
     ThreadSafeQueue<Stripe>::QueueImpl* q) {
   q->erase(q->begin(), std::next(q->begin(), kMaxQueueElements / 2));
+  return true;
 }
 
 SimulatedHWComposer::GenerateProcessedFrameCallback
