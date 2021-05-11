@@ -33,6 +33,29 @@
       "message": "MightyViewer",
       "revId": "950bfb5e56c8a6db7f8f62b35c181a8bc0b06363",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "423b75b9_bca74c4c",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-11T20:46:27Z",
+      "side": 1,
+      "message": "nit: The /dev/hvc* devices act like terminals by default (special handling of newlines, etc.) and the `setTerminalRaw` command is to make them act like raw data pipes instead. So if `setTerminalRaw` fails, it is still configured as a terminal.",
+      "range": {
+        "startLine": 109,
+        "startChar": 16,
+        "endLine": 109,
+        "endChar": 67
+      },
+      "revId": "950bfb5e56c8a6db7f8f62b35c181a8bc0b06363",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
