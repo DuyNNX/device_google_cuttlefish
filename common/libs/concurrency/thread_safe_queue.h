@@ -34,9 +34,11 @@ template <typename T>
 class ThreadSafeQueue {
  public:
   using QueueImpl = std::deque<T>;
+  using QueueFullHandler = std::function<bool(QueueImpl*)>;
+
   ThreadSafeQueue() = default;
   explicit ThreadSafeQueue(std::size_t max_elements,
-                           std::function<void(QueueImpl*)> max_elements_handler)
+                           QueueFullHandler max_elements_handler)
       : max_elements_{max_elements},
         max_elements_handler_{std::move(max_elements_handler)} {}
 
@@ -58,18 +60,26 @@ class ThreadSafeQueue {
     return std::move(items_);
   }
 
-  void Push(T&& t) {
+  bool Push(T&& t) {
     std::lock_guard<std::mutex> guard(m_);
-    DropItemsIfAtCapacity();
+    const bool has_room = DropItemsIfAtCapacity();
+    if (!has_room) {
+      return false;
+    }
     items_.push_back(std::move(t));
     new_item_.notify_one();
+    return true;
   }
 
-  void Push(const T& t) {
+  bool Push(const T& t) {
     std::lock_guard<std::mutex> guard(m_);
-    DropItemsIfAtCapacity();
+    const bool has_room = DropItemsIfAtCapacity();
+    if (!has_room) {
+      return false;
+    }
     items_.push_back(t);
     new_item_.notify_one();
+    return true;
   }
 
   bool IsEmpty() {
@@ -83,15 +93,17 @@ class ThreadSafeQueue {
   }
 
  private:
-  void DropItemsIfAtCapacity() {
+  // return whether there's room to push
+  bool DropItemsIfAtCapacity() {
     if (max_elements_ && max_elements_ == items_.size()) {
-      max_elements_handler_(&items_);
+      return max_elements_handler_(&items_);
     }
+    return true;
   }
 
   std::mutex m_;
   std::size_t max_elements_{};
-  std::function<void(QueueImpl*)> max_elements_handler_{};
+  QueueFullHandler max_elements_handler_{};
   std::condition_variable new_item_;
   QueueImpl items_;
 };
