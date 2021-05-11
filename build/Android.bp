@@ -79,6 +79,9 @@ cvd_host_tools = [
     "vnc_server",
     "webRTC",
     "webrtc_operator",
+
+    // transitive runtime_deps of root-canal
+    "libdexfile",
 ]
 
 cvd_bluetooth_config_files = [
