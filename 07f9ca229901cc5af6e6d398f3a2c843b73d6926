@@ -56,6 +56,30 @@
       },
       "revId": "07f9ca229901cc5af6e6d398f3a2c843b73d6926",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f38ef389_1357e32e",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-05-12T19:53:51Z",
+      "side": 1,
+      "message": "I couldn\u0027t find an already-existing macro that I could use. I defined here in this file since that\u0027s the only place we are using it right now.\nWould you rather have this in one of the other headers we have for cuttlefish?",
+      "parentUuid": "5c49aa6e_6604d5f5",
+      "range": {
+        "startLine": 502,
+        "startChar": 10,
+        "endLine": 502,
+        "endChar": 72
+      },
+      "revId": "07f9ca229901cc5af6e6d398f3a2c843b73d6926",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
