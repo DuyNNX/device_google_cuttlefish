@@ -33,6 +33,29 @@
       "message": "Passing Forrest run of asit/ota/full_generic_ab: https://android-build.googleplex.com/builds/forrest/run/L69600000886950435",
       "revId": "07f9ca229901cc5af6e6d398f3a2c843b73d6926",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c49aa6e_6604d5f5",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-05-12T19:25:39Z",
+      "side": 1,
+      "message": "I think this should be ALIGN(bootconfig.size(),kPartitionAlignment). I believe ALIGN is available. https://stackoverflow.com/questions/13122846/align-macro-kernel\n\nProbably works by accident since the bootconfig is less than 4k currently.",
+      "range": {
+        "startLine": 502,
+        "startChar": 10,
+        "endLine": 502,
+        "endChar": 72
+      },
+      "revId": "07f9ca229901cc5af6e6d398f3a2c843b73d6926",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

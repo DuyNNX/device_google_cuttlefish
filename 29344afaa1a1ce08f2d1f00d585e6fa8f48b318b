@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0dc5904_734928c1",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-05-12T19:25:39Z",
+      "side": 1,
+      "message": "Seems reasonable to me.",
+      "parentUuid": "f12b034e_1737bc99",
+      "range": {
+        "startLine": 498,
+        "startChar": 7,
+        "endLine": 500,
+        "endChar": 50
+      },
+      "revId": "29344afaa1a1ce08f2d1f00d585e6fa8f48b318b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7de2b264_c5a79c84",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-05T17:54:13Z",
       "side": 1,
       "message": "Truncate is simpler to use here, but I could probably figure out a way to create an empty file, add the bootconifg, then add padding up to this size as well.\nI\u0027m not sure if we are concerned about this.",
+      "range": {
+        "startLine": 503,
+        "startChar": 12,
+        "endLine": 503,
+        "endChar": 35
+      },
+      "revId": "29344afaa1a1ce08f2d1f00d585e6fa8f48b318b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3a190b5_076629d5",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-05-12T19:25:39Z",
+      "side": 1,
+      "message": "Agreed, this is simpler.",
+      "parentUuid": "7de2b264_c5a79c84",
       "range": {
         "startLine": 503,
         "startChar": 12,
