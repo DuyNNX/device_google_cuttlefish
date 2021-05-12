@@ -104,6 +104,30 @@
       },
       "revId": "07f9ca229901cc5af6e6d398f3a2c843b73d6926",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dbbbd55_cfd4cb88",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-05-12T20:20:32Z",
+      "side": 1,
+      "message": "Nice! In that case, can I just move these two *SHIFT defines into size_utils.h so I don\u0027t have define something else here?\nhttps://source.corp.google.com/android/device/google/cuttlefish/host/libs/image_aggregator/image_aggregator.cc;rcl\u003d024473759507f2da1de0320d16a4af71f7fa845b;l\u003d50",
+      "parentUuid": "832d7e56_e58d53bc",
+      "range": {
+        "startLine": 502,
+        "startChar": 10,
+        "endLine": 502,
+        "endChar": 72
+      },
+      "revId": "07f9ca229901cc5af6e6d398f3a2c843b73d6926",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
