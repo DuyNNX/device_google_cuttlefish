@@ -16,6 +16,23 @@
       "message": "reran the 5.10/4.19 boot tests with this topic and both passed.\n5.10 boot test: https://android-build.googleplex.com/builds/forrest/run/L44900000886817317\n4.19 boot test: https://android-build.googleplex.com/builds/forrest/run/L48200000886817418",
       "revId": "07f9ca229901cc5af6e6d398f3a2c843b73d6926",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b4f4817_aa5a660c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-05-12T19:09:26Z",
+      "side": 1,
+      "message": "Passing Forrest run of asit/ota/full_generic_ab: https://android-build.googleplex.com/builds/forrest/run/L69600000886950435",
+      "revId": "07f9ca229901cc5af6e6d398f3a2c843b73d6926",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
