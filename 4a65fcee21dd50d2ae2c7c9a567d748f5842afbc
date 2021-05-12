@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000010737246",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1697645?revision\u003d5",
+      "fixSuggestions": [
+        {
+          "fixId": "a0eb760e_4e4cd39b",
+          "description": "Change to \"host/commands/assemble_cvd/disk_flags.cc\"",
+          "replacements": [
+            {
+              "path": "host/commands/assemble_cvd/disk_flags.cc",
+              "range": {
+                "startLine": 495,
+                "startChar": 19,
+                "endLine": 495,
+                "endChar": 25
+              },
+              "replacement": "Written"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "f4d0c710_624ba9fd",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-05-12T20:19:43Z",
+      "side": 1,
+      "message": "Common typo found: \"Writen\" -- should it be \"Written\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 495,
+        "startChar": 19,
+        "endLine": 495,
+        "endChar": 25
+      },
+      "revId": "4a65fcee21dd50d2ae2c7c9a567d748f5842afbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000010737246",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1697645?revision\u003d5",
+      "fixSuggestions": [
+        {
+          "fixId": "c535dee0_9e5475bc",
+          "description": "Change to \"host/commands/assemble_cvd/disk_flags.cc\"",
+          "replacements": [
+            {
+              "path": "host/commands/assemble_cvd/disk_flags.cc",
+              "range": {
+                "startLine": 496,
+                "startChar": 17,
+                "endLine": 496,
+                "endChar": 23
+              },
+              "replacement": "Written"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "46453588_6ea0d0cb",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-05-12T20:19:43Z",
+      "side": 1,
+      "message": "Common typo found: \"Writen\" -- should it be \"Written\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 496,
+        "startChar": 17,
+        "endLine": 496,
+        "endChar": 23
+      },
+      "revId": "4a65fcee21dd50d2ae2c7c9a567d748f5842afbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
