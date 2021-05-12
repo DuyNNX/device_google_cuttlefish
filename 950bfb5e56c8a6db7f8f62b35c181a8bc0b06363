@@ -56,6 +56,30 @@
       },
       "revId": "950bfb5e56c8a6db7f8f62b35c181a8bc0b06363",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3507493_88d5a14a",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2021-05-12T17:34:37Z",
+      "side": 1,
+      "message": "Good to know. This is merely to notify that changing this configuration fails. The emulator is going to use /dev/vport, this line was merely added to log that this line fails.\n\nLet me know if you would like me to remove it.",
+      "parentUuid": "423b75b9_bca74c4c",
+      "range": {
+        "startLine": 109,
+        "startChar": 16,
+        "endLine": 109,
+        "endChar": 67
+      },
+      "revId": "950bfb5e56c8a6db7f8f62b35c181a8bc0b06363",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
