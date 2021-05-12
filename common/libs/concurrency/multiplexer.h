@@ -24,7 +24,6 @@
 #include "common/libs/concurrency/thread_safe_queue.h"
 
 namespace cuttlefish {
-namespace confui {
 template <typename T, typename Queue>
 class Multiplexer {
  public:
@@ -36,6 +35,8 @@ class Multiplexer {
 
   Multiplexer() : sem_items_{0} {}
 
+  virtual ~Multiplexer() = default;
+
   int RegisterQueue(std::unique_ptr<Queue>&& queue) {
     const int id_to_return = queues_.size();
     queues_.push_back(std::move(queue));
@@ -44,7 +45,7 @@ class Multiplexer {
 
   void Push(const int idx, T&& t) {
     CheckIdx(idx);
-    queues_[idx]->Push(t);
+    queues_[idx]->Push(std::move(t));
     sem_items_.SemPost();
   }
 
@@ -73,5 +74,4 @@ class Multiplexer {
     CHECK(idx >= 0 && idx < queues_.size()) << "queues_ array out of bound";
   }
 };
-}  // end of namespace confui
 }  // end of namespace cuttlefish
