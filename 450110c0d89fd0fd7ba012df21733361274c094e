@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "273efb79_bf668bc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-05-12T17:09:39Z",
+      "side": 1,
+      "message": "Thanks, Jooyung. This looks good to me, though Cody should take a look.",
+      "revId": "450110c0d89fd0fd7ba012df21733361274c094e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
