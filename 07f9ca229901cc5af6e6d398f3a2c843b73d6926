@@ -80,6 +80,30 @@
       },
       "revId": "07f9ca229901cc5af6e6d398f3a2c843b73d6926",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "832d7e56_e58d53bc",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-12T20:00:54Z",
+      "side": 1,
+      "message": "If I understand correctly ALIGN is a kernel macro and wouldn\u0027t expect it to be generally available.\n\nWhat we do have in Cuttlefish already is an AlignToPowerOf2 function here:\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/size_utils.h;l\u003d23;drc\u003d4cae4b44f50ddbd48cf8259a1efdf38c6d351a65",
+      "parentUuid": "f38ef389_1357e32e",
+      "range": {
+        "startLine": 502,
+        "startChar": 10,
+        "endLine": 502,
+        "endChar": 72
+      },
+      "revId": "07f9ca229901cc5af6e6d398f3a2c843b73d6926",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
