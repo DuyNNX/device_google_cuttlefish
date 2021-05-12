@@ -30,6 +30,7 @@ using android::base::Result;
 
 using cuttlefish::CreateCompositeDisk;
 using cuttlefish::FileExists;
+using cuttlefish::HoleStrategy;
 using cuttlefish::ImagePartition;
 using cuttlefish::kLinuxFilesystem;
 
@@ -46,6 +47,7 @@ std::string AppendFileName(const std::string& filename,
 
 // config JSON schema:
 // {
+//   "hole_strategy": "no_fill"(default) | "fill_with_size",
 //   "partitions": [
 //     {
 //       "label": string,
@@ -55,8 +57,13 @@ std::string AppendFileName(const std::string& filename,
 //   ]
 // }
 
-Result<std::vector<ImagePartition>> LoadConfig(std::istream& in) {
+struct Config {
+  HoleStrategy hole_strategy;
   std::vector<ImagePartition> partitions;
+};
+
+Result<Config> LoadConfig(std::istream& in) {
+  Config config;
 
   Json::CharReaderBuilder builder;
   Json::Value root;
@@ -64,6 +71,12 @@ Result<std::vector<ImagePartition>> LoadConfig(std::istream& in) {
   if (!parseFromStream(builder, in, &root, &errs)) {
     return Error() << "bad config: " << errs;
   }
+
+  config.hole_strategy = HoleStrategy::NO_FILL;
+  if (root["fill_strategy"].asString() == "fill_with_size") {
+    config.hole_strategy = HoleStrategy::FILL_WITH_SIZE;
+  }
+
   for (const Json::Value& part : root["partitions"]) {
     const std::string label = part["label"].asString();
     const std::string path = part["path"].asString();
@@ -73,17 +86,17 @@ Result<std::vector<ImagePartition>> LoadConfig(std::istream& in) {
     if (!FileExists(path)) {
       return Error() << "bad config: Can't find \'" << path << '\'';
     }
-    partitions.push_back(
+    config.partitions.push_back(
         ImagePartition{label, path, kLinuxFilesystem, .read_only = !writable});
   }
 
-  if (partitions.empty()) {
+  if (config.partitions.empty()) {
     return Error() << "bad config: no partitions";
   }
-  return partitions;
+  return config;
 }
 
-Result<std::vector<ImagePartition>> LoadConfig(const std::string& config_file) {
+Result<Config> LoadConfig(const std::string& config_file) {
   if (config_file == "-") {
     return LoadConfig(std::cin);
   } else {
@@ -123,16 +136,17 @@ Result<void> MakeCompositeDiskMain(int argc, char** argv) {
   if (!args.ok()) {
     return args.error();
   }
-  auto partitions = LoadConfig(args->config_file);
-  if (!partitions.ok()) {
-    return partitions.error();
+  auto config = LoadConfig(args->config_file);
+  if (!config.ok()) {
+    return config.error();
   }
 
   // We need two implicit output paths: GPT header/footer
   // e.g. out.img will have out-header.img and out-footer.img
   std::string gpt_header = AppendFileName(args->output_file, "-header");
   std::string gpt_footer = AppendFileName(args->output_file, "-footer");
-  CreateCompositeDisk(*partitions, gpt_header, gpt_footer, args->output_file);
+  CreateCompositeDisk(config->partitions, gpt_header, gpt_footer,
+                      args->output_file, config->hole_strategy);
   return {};
 }
 
