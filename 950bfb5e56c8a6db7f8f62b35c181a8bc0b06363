@@ -80,6 +80,30 @@
       },
       "revId": "950bfb5e56c8a6db7f8f62b35c181a8bc0b06363",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a0e9bd6_69681170",
+        "filename": "guest/commands/bt_vhci_forwarder/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-12T23:42:33Z",
+      "side": 1,
+      "message": "I appreciate that this change adds more debug output here, but the issue is that the reported message is effectively \"failed to convert X to Y\" when the situation is instead \"failed to convert Y to X\". This contradiction may confuse an engineer debugging this in the future.",
+      "parentUuid": "a3507493_88d5a14a",
+      "range": {
+        "startLine": 109,
+        "startChar": 16,
+        "endLine": 109,
+        "endChar": 67
+      },
+      "revId": "950bfb5e56c8a6db7f8f62b35c181a8bc0b06363",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
