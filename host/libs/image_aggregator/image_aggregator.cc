@@ -29,6 +29,7 @@
 #include <string>
 #include <vector>
 
+#include <android-base/endian.h>
 #include <android-base/file.h>
 #include <android-base/logging.h>
 #include <cdisk_spec.pb.h>
@@ -165,6 +166,30 @@ void u16cpy(std::uint16_t* dest, std::uint16_t* src, std::size_t size) {
   }
 }
 
+uint64_t MinFillerSize(HoleStrategy strategy) {
+  switch (strategy) {
+    case HoleStrategy::NO_FILL:
+      return 0;
+    case HoleStrategy::FILL_WITH_SIZE:
+      return sizeof(uint32_t);
+  }
+}
+
+std::string GetFiller(HoleStrategy strategy, const PartitionInfo& partition) {
+  switch (strategy) {
+    case HoleStrategy::NO_FILL:
+      return "";
+    case HoleStrategy::FILL_WITH_SIZE: {
+      std::string filler;
+      filler.resize(partition.guest_size - partition.host_size, 0);
+      *reinterpret_cast<uint32_t*>(filler.data() + filler.size() -
+                                   sizeof(uint32_t)) =
+          htobe32(partition.host_size);
+      return filler;
+    }
+  }
+}
+
 /**
  * Incremental builder class for producing partition tables. Add partitions
  * one-by-one, then produce specification files
@@ -173,6 +198,7 @@ class CompositeDiskBuilder {
 private:
   std::vector<PartitionInfo> partitions_;
   std::uint64_t next_disk_offset_;
+  HoleStrategy hole_strategy_;
 
   static const char *GetPartitionGUID(ImagePartition source) {
     // Due to some endianness mismatch in e2fsprogs GUID vs GPT, the GUIDs are
@@ -189,23 +215,26 @@ private:
     }
   }
 public:
-  CompositeDiskBuilder() : next_disk_offset_(sizeof(GptBeginning)) {}
+ CompositeDiskBuilder(HoleStrategy hole_strategy)
+     : next_disk_offset_(sizeof(GptBeginning)), hole_strategy_(hole_strategy) {}
 
-  void AppendDisk(ImagePartition source) {
-    auto host_size = UnsparsedSize(source.image_file_path);
-    auto guest_size = AlignToPowerOf2(host_size, PARTITION_SIZE_SHIFT);
-    CHECK(host_size == guest_size || source.read_only)
-        << "read-write file " << source.image_file_path
-        << " is not aligned to the size of " << (1 << PARTITION_SIZE_SHIFT);
-    partitions_.push_back(PartitionInfo{
-        .source = source,
-        .guest_size = guest_size,
-        .host_size = host_size,
-        .offset = next_disk_offset_,
-    });
-    next_disk_offset_ =
-        AlignToPowerOf2(next_disk_offset_ + guest_size, PARTITION_SIZE_SHIFT);
-  }
+ void AppendDisk(ImagePartition source) {
+   auto host_size = UnsparsedSize(source.image_file_path);
+   auto min_filler_size = MinFillerSize(hole_strategy_);
+   auto guest_size =
+       AlignToPowerOf2(host_size + min_filler_size, PARTITION_SIZE_SHIFT);
+   CHECK(host_size == guest_size || source.read_only)
+       << "read-write file " << source.image_file_path
+       << " is not aligned to the size of " << (1 << PARTITION_SIZE_SHIFT);
+   partitions_.push_back(PartitionInfo{
+       .source = source,
+       .guest_size = guest_size,
+       .host_size = host_size,
+       .offset = next_disk_offset_,
+   });
+   next_disk_offset_ =
+       AlignToPowerOf2(next_disk_offset_ + guest_size, PARTITION_SIZE_SHIFT);
+ }
 
   std::uint64_t DiskSize() const {
     std::uint64_t val = next_disk_offset_ + sizeof(GptEnd);
@@ -217,8 +246,9 @@ public:
    * and `footer_file` will be populated with the contents of `Beginning()` and
    * `End()`.
    */
-  CompositeDisk MakeCompositeDiskSpec(const std::string& header_file,
-                                      const std::string& footer_file) const {
+  CompositeDisk MakeCompositeDiskSpec(
+      const std::string& header_file, const std::string& footer_file,
+      const std::string& output_composite_path) const {
     CompositeDisk disk;
     disk.set_version(1);
     disk.set_length(DiskSize());
@@ -227,6 +257,7 @@ public:
     header->set_file_path(AbsolutePath(header_file));
     header->set_offset(0);
 
+    int filler_counter = 0;
     for (auto& partition : partitions_) {
       ComponentDisk* component = disk.add_component_disks();
       component->set_file_path(AbsolutePath(partition.source.image_file_path));
@@ -234,15 +265,18 @@ public:
       component->set_read_write_capability(
           partition.source.read_only ? ReadWriteCapability::READ_ONLY
                                      : ReadWriteCapability::READ_WRITE);
-      // When partition's size differs from its size on the host
-      // reading the disk within the guest os would fail due to the gap.
-      // Putting any disk bigger than 4K can fill this gap.
-      // Here we reuse the header which is always > 4K.
-      // We don't fill the "writable" disk's hole and it should be an error
-      // because writes in the guest of can't be reflected to the backing file.
-      if (partition.guest_size != partition.host_size) {
+
+      std::string filler = GetFiller(hole_strategy_, partition);
+      if (!filler.empty()) {
+        auto filler_path =
+            output_composite_path + "." + std::to_string(filler_counter++);
+        auto out = SharedFD::Creat(filler_path, 0600);
+        if (WriteAll(out, filler) != filler.size()) {
+          LOG(ERROR) << "Could not write a filler: " << out->StrError();
+        }
         ComponentDisk* component = disk.add_component_disks();
-        component->set_file_path(AbsolutePath(header_file));
+        component->set_file_path(AbsolutePath(filler_path));
+        // place a filler right next to the backing file
         component->set_offset(partition.offset + partition.host_size);
         component->set_read_write_capability(ReadWriteCapability::READ_ONLY);
       }
@@ -397,7 +431,7 @@ void DeAndroidSparse(const std::vector<ImagePartition>& partitions) {
 void AggregateImage(const std::vector<ImagePartition>& partitions,
                     const std::string& output_path) {
   DeAndroidSparse(partitions);
-  CompositeDiskBuilder builder;
+  CompositeDiskBuilder builder(HoleStrategy::NO_FILL);
   for (auto& disk : partitions) {
     builder.AppendDisk(disk);
   }
@@ -435,8 +469,9 @@ void AggregateImage(const std::vector<ImagePartition>& partitions,
 void CreateCompositeDisk(std::vector<ImagePartition> partitions,
                          const std::string& header_file,
                          const std::string& footer_file,
-                         const std::string& output_composite_path) {
-  CompositeDiskBuilder builder;
+                         const std::string& output_composite_path,
+                         HoleStrategy hole_strategy) {
+  CompositeDiskBuilder builder(hole_strategy);
   for (auto& disk : partitions) {
     builder.AppendDisk(disk);
   }
@@ -453,7 +488,8 @@ void CreateCompositeDisk(std::vector<ImagePartition> partitions,
     LOG(FATAL) << "Could not write GPT end to \"" << footer_file
                << "\": " << footer->StrError();
   }
-  auto composite_proto = builder.MakeCompositeDiskSpec(header_file, footer_file);
+  auto composite_proto = builder.MakeCompositeDiskSpec(header_file, footer_file,
+                                                       output_composite_path);
   std::ofstream composite(output_composite_path.c_str(),
                           std::ios::binary | std::ios::trunc);
   composite << "composite_disk\x1d";

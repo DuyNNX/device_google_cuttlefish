@@ -45,6 +45,20 @@ void AggregateImage(const std::vector<ImagePartition>& partitions,
                     const std::string& output_path);
 
 /**
+ * Tells how to handle "holes" between backing files in a composite disk.
+ * FILL_* may generate one or more "filler" files. These filler files are named
+ * with "counter suffix". For example, when the output path is
+ * composite.img, fillers will be named as composite.img.0, composite.img.1,
+ * etc.
+ */
+enum class HoleStrategy {
+  /** do nothing */
+  NO_FILL,
+  /** filler with file size(4-byte, big-endian) at the end of it */
+  FILL_WITH_SIZE,
+};
+
+/**
  * Generate the files necessary for booting with a Composite Disk.
  *
  * Composite Disk is a crosvm disk format that is a layer of indirection over
@@ -55,11 +69,17 @@ void AggregateImage(const std::vector<ImagePartition>& partitions,
  * Table header and footer. These are saved to `header_file` and `footer_file`,
  * then the specification file containing the file paths and offsets is saved to
  * `output_composite_path`.
+ *
+ * Composite Disk with backing files may have "holes" when backing files are not
+ * aligned to PARTITION_SIZE_SHIFT. `hole_strategy` can tell how to handle those
+ * holes. Default: NO_FILL (do nothing with holes).
+ * Note that the strategy applied to only "read-only" partitions.
  */
 void CreateCompositeDisk(std::vector<ImagePartition> partitions,
                          const std::string& header_file,
                          const std::string& footer_file,
-                         const std::string& output_composite_path);
+                         const std::string& output_composite_path,
+                         HoleStrategy hole_strategy = HoleStrategy::NO_FILL);
 
 /**
  * Generate a qcow overlay backed by a given implementation file.
