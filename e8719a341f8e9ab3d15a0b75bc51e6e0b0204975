@@ -16,6 +16,24 @@
       "message": "FYI looks like this is failing for now on missing IRemotelyProvisionedComponent.\n\nThe error has:\n\n  Timed out on: android.hardware.security.keymint.IRemotelyProvisionedComponent/default",
       "revId": "e8719a341f8e9ab3d15a0b75bc51e6e0b0204975",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a8c3db9_ae47a9c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2021-05-12T05:15:17Z",
+      "side": 1,
+      "message": "aosp/1686439 should fix, I think?\n\nWe\u0027ve been all hands on deck for a few days for a perf issue, but I hope to get back to the remote provisioning support soon.",
+      "parentUuid": "f22b2968_2274bc3e",
+      "revId": "e8719a341f8e9ab3d15a0b75bc51e6e0b0204975",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
