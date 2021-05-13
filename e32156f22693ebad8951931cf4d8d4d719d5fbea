@@ -16,6 +16,23 @@
       "message": "Cody, this new implementation allows other program to create a composite disk image with partitions where a single partition can be composed of multiple images.",
       "revId": "e32156f22693ebad8951931cf4d8d4d719d5fbea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13fbd38d_5212f38a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-13T22:02:46Z",
+      "side": 1,
+      "message": "Thanks for making this change!",
+      "revId": "e32156f22693ebad8951931cf4d8d4d719d5fbea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
