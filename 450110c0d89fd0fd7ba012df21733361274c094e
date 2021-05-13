@@ -39,6 +39,52 @@
       },
       "revId": "450110c0d89fd0fd7ba012df21733361274c094e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "114a4788_9ac583d7",
+        "filename": "host/libs/image_aggregator/image_aggregator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-13T00:54:16Z",
+      "side": 1,
+      "message": "Where is the data stored here used? Based on the CL description this sounds like a microdroid-specific use case.\n\nIf microdroid needs to store extra per-partition information, it seems more extensible/future-proof to store that information in a separate manifest rather than packing it next to the partition contents. I\u0027m afraid of this eventually growing into a per-partition version of the boot image header.\n\nhttps://cs.android.com/android/platform/superproject/+/master:system/tools/mkbootimg/include/bootimg/bootimg.h;l\u003d39;drc\u003db4b04c2a965d9b3ce1ebf0442fc8047fe103d4e6",
+      "range": {
+        "startLine": 185,
+        "startChar": 6,
+        "endLine": 187,
+        "endChar": 39
+      },
+      "revId": "450110c0d89fd0fd7ba012df21733361274c094e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c717d416_bbdfcd5f",
+        "filename": "host/libs/image_aggregator/image_aggregator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-13T00:54:16Z",
+      "side": 1,
+      "message": "This should check `out-\u003eIsOpen()` first to see if SharedFD::Creat failed.",
+      "range": {
+        "startLine": 274,
+        "startChar": 8,
+        "endLine": 274,
+        "endChar": 12
+      },
+      "revId": "450110c0d89fd0fd7ba012df21733361274c094e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
