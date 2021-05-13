@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "317f5b2c_6dc8828c",
+        "filename": "host/libs/image_aggregator/image_aggregator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-05-13T05:03:57Z",
+      "side": 1,
+      "message": "Yes, you\u0027re right. For now this is very specific to microdroid use case. I Then what about renaming these \"microdroid specific fillers with additional data\" something more explicit rather than \"FILL_WITH_SIZE\"? for example, \"microdroid-specific-partition-footer\"? Or what about extracting these out of libimage_aggregator and into \"microdroid\" specific helper to create composite disks?",
+      "parentUuid": "114a4788_9ac583d7",
+      "range": {
+        "startLine": 185,
+        "startChar": 6,
+        "endLine": 187,
+        "endChar": 39
+      },
+      "revId": "450110c0d89fd0fd7ba012df21733361274c094e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c717d416_bbdfcd5f",
         "filename": "host/libs/image_aggregator/image_aggregator.cc",
         "patchSetId": 2
