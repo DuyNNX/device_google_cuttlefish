@@ -68,6 +68,8 @@ cvd_host_tools = [
     "powerwash_cvd",
     "restart_cvd",
     "root-canal",
+    "libchrome",
+    "libbacktrace",
     "run_cvd",
     "secure_env",
     "socket_vsock_proxy",
