@@ -29,6 +29,7 @@
 #include "common/libs/utils/environment.h"
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/subprocess.h"
+#include "host/libs/config/bootconfig_args.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/kernel_args.h"
 #include "host/libs/vm_manager/crosvm_manager.h"
@@ -85,8 +86,16 @@ bool InitBootloaderEnvPartition(const CuttlefishConfig& config,
   auto boot_env_image_path = instance.uboot_env_image_path();
   auto tmp_boot_env_image_path = boot_env_image_path + ".tmp";
   auto uboot_env_path = instance.PerInstancePath("mkenvimg_input");
-  auto kernel_args = KernelCommandLineFromConfig(config);
-  if(!WriteEnvironment(config, kernel_args, uboot_env_path)) {
+  auto kernel_cmdline = KernelCommandLineFromConfig(config);
+  // If the bootconfig isn't supported in the guest kernel, the bootconfig args
+  // need to be passed in via the uboot env. This won't be an issue for protect
+  // kvm which is running a kernel with bootconfig support.
+  if (!config.bootconfig_supported()) {
+    auto bootconfig_args = BootconfigArgsFromConfig(config, instance);
+    kernel_cmdline.insert(kernel_cmdline.end(), bootconfig_args.begin(),
+                          bootconfig_args.end());
+  }
+  if (!WriteEnvironment(config, kernel_cmdline, uboot_env_path)) {
     LOG(ERROR) << "Unable to write out plaintext env '" << uboot_env_path << ".'";
     return false;
   }
