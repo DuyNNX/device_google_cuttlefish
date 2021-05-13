@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "771a82d2_9910bbec",
+        "filename": "build/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-05-13T01:05:01Z",
+      "side": 1,
+      "message": "Add a TODO to remove them?",
+      "revId": "0ad8a917284db97708d7ea13bc4340a4f1e1aa2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
