@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fd31b47_5a291771",
+        "filename": "host/libs/image_aggregator/image_aggregator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-05-13T13:08:40Z",
+      "side": 1,
+      "message": "Hmm, uint32_t seems enough, I guess?",
+      "parentUuid": "3ebd2491_f722f028",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 30
+      },
+      "revId": "450110c0d89fd0fd7ba012df21733361274c094e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "114a4788_9ac583d7",
@@ -78,6 +102,30 @@
       "side": 1,
       "message": "Yes, you\u0027re right. For now this is very specific to microdroid use case. I Then what about renaming these \"microdroid specific fillers with additional data\" something more explicit rather than \"FILL_WITH_SIZE\"? for example, \"microdroid-specific-partition-footer\"? Or what about extracting these out of libimage_aggregator and into \"microdroid\" specific helper to create composite disks?",
       "parentUuid": "114a4788_9ac583d7",
+      "range": {
+        "startLine": 185,
+        "startChar": 6,
+        "endLine": 187,
+        "endChar": 39
+      },
+      "revId": "450110c0d89fd0fd7ba012df21733361274c094e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d323d24_8e68362b",
+        "filename": "host/libs/image_aggregator/image_aggregator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-05-13T13:08:40Z",
+      "side": 1,
+      "message": "I\u0027m working on a new design:\n\n- libimage_aggregator supports \"multiple-image-partition\", which consists of multiple files per partition.\n- microdroid specific things (putting custom fillers) are done outside the libimage_aggregator. (to be specific, `mk_payload` will do the job.",
+      "parentUuid": "317f5b2c_6dc8828c",
       "range": {
         "startLine": 185,
         "startChar": 6,
