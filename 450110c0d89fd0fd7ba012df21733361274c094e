@@ -16,6 +16,29 @@
       "message": "Thanks, Jooyung. This looks good to me, though Cody should take a look.",
       "revId": "450110c0d89fd0fd7ba012df21733361274c094e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ebd2491_f722f028",
+        "filename": "host/libs/image_aggregator/image_aggregator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2021-05-13T00:53:48Z",
+      "side": 1,
+      "message": "nit; doesn\u0027t we need uint64_t?",
+      "range": {
+        "startLine": 174,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 30
+      },
+      "revId": "450110c0d89fd0fd7ba012df21733361274c094e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
