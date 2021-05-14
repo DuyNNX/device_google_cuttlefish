@@ -16,6 +16,23 @@
       "message": "InputMultiplexer: \n This internally has had N queues. They don\u0027t need to be identical. Pop() has a logic to select the queue to offer the one item to return. There\u0027s a shared semaphore internally: when any queue adds an item, the semaphore is posted and when the consumer gets an item, the semaphore is waited for. \n\nChanges in InputMultiplexer:\n The way it is initialized (default initialization followed by RegisterQueue), and the API name. Besides, the type of internal queue is now a template parameter. ScreenConnector will override Pop() function, and use ScreenConnectorQueue as its queues. Host Confirmation UI services use another Pop(), and use ThreadSafeQueue as its queues. \n\nThreadSafeQueue: \n Before, when it\u0027s full, it runs a registered handler, and assumed that there must be a room to add an item. Now, when it\u0027s full, it may ignore the last item if the registered handler returns false. ",
       "revId": "176722ffcb5f176c11aacc41009f08062eb9d619",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fe08992_8aa4451e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-05-14T20:36:13Z",
+      "side": 1,
+      "message": "build error in presubmit test, will fix it. Please do not review it yet. ",
+      "revId": "176722ffcb5f176c11aacc41009f08062eb9d619",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
