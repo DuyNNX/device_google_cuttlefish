@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da42b1f7_c9af24fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-05-14T22:55:53Z",
+      "side": 1,
+      "message": "A couple things made this a bit messy, and I might just be misunderstanding or missing a simpler way to do this.\n\n1) Getting \"Versions\" from the metadata leaves out the unfrozen version that is allowed to be in the manifest.\n2) Aidl\u0027s metadata includes all the types and interfaces that aren\u0027t actually added into the manifest for each package, so the test can\u0027t be the same as the HIDL test.\n\nThe clang-format upload hook was formatting my changes differently than the rest of the file, so I formatted the file underneath this cl.",
+      "revId": "bb75d6843952fc214bfa68d83a522410b40bf4f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
