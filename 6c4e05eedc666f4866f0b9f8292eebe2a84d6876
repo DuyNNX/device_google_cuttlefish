@@ -25,6 +25,32 @@
       },
       "revId": "6c4e05eedc666f4866f0b9f8292eebe2a84d6876",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000010813116",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1707848?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "2e9dd40c_cd34cb67",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-05-14T22:50:04Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027valid\u0027, \u0027validity check\u0027 or \u0027initial check\u0027; see https://source.android.com/setup/contribute/respectful-code for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 277,
+        "startChar": 57,
+        "endLine": 277,
+        "endChar": 63
+      },
+      "revId": "6c4e05eedc666f4866f0b9f8292eebe2a84d6876",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
