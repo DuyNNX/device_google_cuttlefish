@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1c22ecd_2544b16e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-05-14T20:10:52Z",
+      "side": 1,
+      "message": "ScreenConnectorInputMultiplexer overrides cuttlefish::Multiplexer, and implements the \"OnNextFrame()\" logic. By doing so, we could encapsulate the semaphore and two queues and their interactions inside a black box. ",
+      "revId": "e006489a804f1e445d0b56cbf9ed3255a4caaf43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
