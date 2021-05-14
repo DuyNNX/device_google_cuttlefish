@@ -178,13 +178,13 @@ static bool isAospAidlInterface(const std::string& name) {
          !base::StartsWith(name, "android.aidl.tests");
 }
 
-static std::set<std::string> allAidlManifestInterfaces() {
-  std::set<std::string> ret;
+static std::set<std::pair<std::string, int>> allAidlManifestInterfaces() {
+  std::set<std::pair<std::string, int>> ret;
   auto setInserter = [&](const vintf::ManifestInstance& i) -> bool {
     if (i.format() != vintf::HalFormat::AIDL) {
       return true;  // continue
     }
-    ret.insert(i.package() + "." + i.interface());
+    ret.insert({i.package() + "." + i.interface(), i.version().minorVer});
     return true;  // continue
   };
   vintf::VintfObject::GetDeviceHalManifest()->forEachInstance(setInserter);
@@ -256,7 +256,7 @@ TEST(Hal, HidlInterfacesImplemented) {
 }
 
 TEST(Hal, AllAidlInterfacesAreInAosp) {
-  for (const std::string& name : allAidlManifestInterfaces()) {
+  for (const auto& [name, _] : allAidlManifestInterfaces()) {
     EXPECT_TRUE(isAospAidlInterface(name))
         << "This device should only have AOSP interfaces, not: " << name;
   }
@@ -270,7 +270,7 @@ std::string getAidlPackage(const std::string& aidlType) {
 }
 
 TEST(Hal, AidlInterfacesImplemented) {
-  std::set<std::string> manifest = allAidlManifestInterfaces();
+  std::set<std::pair<std::string, int>> manifest = allAidlManifestInterfaces();
   std::set<std::string> thoughtMissing = kKnownMissingAidl;
 
   for (const auto& iface : AidlInterfaceMetadata::all()) {
@@ -280,11 +280,40 @@ TEST(Hal, AidlInterfacesImplemented) {
       continue;
     if (iface.stability != "vintf") continue;
 
+    std::set<int> versions;
+    for (const auto& version : iface.versions) {
+      versions.insert(std::stoi(version));
+    }
+    int latestUnfrozenVersion;
+    if (versions.empty()) {
+      latestUnfrozenVersion = 1;
+    } else {
+      latestUnfrozenVersion = *versions.rbegin() + 1;
+    }
+    versions.insert(latestUnfrozenVersion);
+
     bool hasRegistration = false;
     bool knownMissing = false;
+    bool latestRegistered = false;
     for (const std::string& type : iface.types) {
-      if (manifest.erase(type) > 0) hasRegistration = true;
-      if (thoughtMissing.erase(getAidlPackage(type)) > 0) knownMissing = true;
+      // check to make sure we have the latest implementation in the manifest.
+      // it could be the last frozen version OR the unfrozen versions
+      if (manifest.find({type, latestUnfrozenVersion}) != manifest.end() ||
+          (latestUnfrozenVersion > 1 &&
+           manifest.find({type, latestUnfrozenVersion - 1}) !=
+               manifest.end())) {
+        latestRegistered = true;
+      }
+      for (const auto& version : versions) {
+        if (manifest.erase({type, version}) > 0) hasRegistration = true;
+        if (thoughtMissing.erase(getAidlPackage(type)) > 0) knownMissing = true;
+      }
+    }
+    if (!latestRegistered && !knownMissing) {
+      ADD_FAILURE()
+          << "The latest version of the interface is not implemented: "
+          << iface.name << " which declares the following types:\n    "
+          << base::Join(iface.types, "\n    ");
     }
 
     if (knownMissing) {
@@ -308,7 +337,8 @@ TEST(Hal, AidlInterfacesImplemented) {
                   << iface;
   }
 
-  for (const std::string& iface : manifest) {
-    ADD_FAILURE() << "Can't find manifest entry in tree: " << iface;
+  for (const auto& [iface, version] : manifest) {
+    ADD_FAILURE() << "Can't find manifest entry in tree: " << iface
+                  << " version " << version;
   }
 }
