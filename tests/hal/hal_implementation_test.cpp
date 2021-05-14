@@ -177,13 +177,13 @@ static bool isAospAidlInterface(const std::string& name) {
          !base::StartsWith(name, "android.aidl.tests");
 }
 
-static std::set<std::string> allAidlManifestInterfaces() {
-  std::set<std::string> ret;
+static std::set<std::pair<std::string, size_t>> allAidlManifestInterfaces() {
+  std::set<std::pair<std::string, size_t>> ret;
   auto setInserter = [&](const vintf::ManifestInstance& i) -> bool {
     if (i.format() != vintf::HalFormat::AIDL) {
       return true;  // continue
     }
-    ret.insert(i.package() + "." + i.interface());
+    ret.insert({i.package() + "." + i.interface(), i.version().minorVer});
     return true;  // continue
   };
   vintf::VintfObject::GetDeviceHalManifest()->forEachInstance(setInserter);
@@ -255,7 +255,7 @@ TEST(Hal, HidlInterfacesImplemented) {
 }
 
 TEST(Hal, AllAidlInterfacesAreInAosp) {
-  for (const std::string& name : allAidlManifestInterfaces()) {
+  for (const auto& [name, _] : allAidlManifestInterfaces()) {
     EXPECT_TRUE(isAospAidlInterface(name))
         << "This device should only have AOSP interfaces, not: " << name;
   }
@@ -269,37 +269,65 @@ std::string getAidlPackage(const std::string& aidlType) {
 }
 
 TEST(Hal, AidlInterfacesImplemented) {
-  std::set<std::string> manifest = allAidlManifestInterfaces();
+  std::set<std::pair<std::string, size_t>> manifest =
+      allAidlManifestInterfaces();
   std::set<std::string> thoughtMissing = kKnownMissingAidl;
 
-  for (const auto& iface : AidlInterfaceMetadata::all()) {
-    ASSERT_FALSE(iface.types.empty()) << iface.name;  // sanity
-    if (std::none_of(iface.types.begin(), iface.types.end(),
+  for (const auto& treePackage : AidlInterfaceMetadata::all()) {
+    ASSERT_FALSE(treePackage.types.empty()) << treePackage.name;  // sanity
+    if (std::none_of(treePackage.types.begin(), treePackage.types.end(),
                      isAospAidlInterface))
       continue;
-    if (iface.stability != "vintf") continue;
+    if (treePackage.stability != "vintf") continue;
+
+    // the implimentation is expected to be the latest version of an interface.
+    int expectedVersion = 1;
+    if (!treePackage.versions.empty()) {
+      if (treePackage.has_development) {
+        expectedVersion = *treePackage.versions.rbegin() + 1;
+      } else {
+        expectedVersion = *treePackage.versions.rbegin();
+      }
+    }
 
     bool hasRegistration = false;
     bool knownMissing = false;
-    for (const std::string& type : iface.types) {
-      if (manifest.erase(type) > 0) hasRegistration = true;
+    bool latestRegistered = false;
+    for (const std::string& type : treePackage.types) {
+      if (manifest.find({type, expectedVersion}) != manifest.end()) {
+        manifest.erase({type, expectedVersion});
+        hasRegistration = true;
+        latestRegistered = true;
+      }
+
       if (thoughtMissing.erase(getAidlPackage(type)) > 0) knownMissing = true;
+
+      for (const auto& version : treePackage.versions) {
+        if (manifest.erase({type, version}) > 0) hasRegistration = true;
+      }
+    }
+    if (!latestRegistered && !knownMissing) {
+      ADD_FAILURE() << "The latest version (" << expectedVersion
+                    << ") of the package is not implemented: "
+                    << treePackage.name
+                    << " which declares the following types:\n    "
+                    << base::Join(treePackage.types, "\n    ");
     }
 
     if (knownMissing) {
       if (hasRegistration) {
-        ADD_FAILURE() << "Interface in missing list, but available: "
-                      << iface.name
+        ADD_FAILURE() << "Package in missing list, but available: "
+                      << treePackage.name
                       << " which declares the following types:\n    "
-                      << base::Join(iface.types, "\n    ");
+                      << base::Join(treePackage.types, "\n    ");
       }
 
       continue;
     }
 
     EXPECT_TRUE(hasRegistration)
-        << iface.name << " which declares the following types:\n    "
-        << base::Join(iface.types, "\n    ");
+        << treePackage.name << " which declares the following types:\n    "
+        << base::Join(treePackage.types, "\n    ");
   }
 
   for (const std::string& iface : thoughtMissing) {
@@ -307,7 +335,8 @@ TEST(Hal, AidlInterfacesImplemented) {
                   << iface;
   }
 
-  for (const std::string& iface : manifest) {
-    ADD_FAILURE() << "Can't find manifest entry in tree: " << iface;
+  for (const auto& [iface, version] : manifest) {
+    ADD_FAILURE() << "Can't find manifest entry in tree: " << iface
+                  << " version: " << version;
   }
 }
