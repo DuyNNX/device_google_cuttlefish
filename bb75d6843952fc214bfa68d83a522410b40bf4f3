@@ -16,6 +16,144 @@
       "message": "A couple things made this a bit messy, and I might just be misunderstanding or missing a simpler way to do this.\n\n1) Getting \"Versions\" from the metadata leaves out the unfrozen version that is allowed to be in the manifest.\n2) Aidl\u0027s metadata includes all the types and interfaces that aren\u0027t actually added into the manifest for each package, so the test can\u0027t be the same as the HIDL test.\n\nThe clang-format upload hook was formatting my changes differently than the rest of the file, so I formatted the file underneath this cl.",
       "revId": "bb75d6843952fc214bfa68d83a522410b40bf4f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b27e4bc_a1d4f380",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-05-15T02:32:54Z",
+      "side": 1,
+      "message": "idk why I didn\u0027t call this \u0027treePackage\u0027 since this data is per-package for data from the tree, right? Or am I misremembering?",
+      "range": {
+        "startLine": 276,
+        "startChar": 19,
+        "endLine": 276,
+        "endChar": 24
+      },
+      "revId": "bb75d6843952fc214bfa68d83a522410b40bf4f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b36df228_036f2229",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-05-15T02:32:54Z",
+      "side": 1,
+      "message": "size_t?",
+      "range": {
+        "startLine": 283,
+        "startChar": 13,
+        "endLine": 283,
+        "endChar": 16
+      },
+      "revId": "bb75d6843952fc214bfa68d83a522410b40bf4f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c98de53b_692729dc",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-05-15T02:32:54Z",
+      "side": 1,
+      "message": "nit: knownVersions",
+      "range": {
+        "startLine": 283,
+        "startChar": 18,
+        "endLine": 283,
+        "endChar": 26
+      },
+      "revId": "bb75d6843952fc214bfa68d83a522410b40bf4f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afcfe904_c7ad2e1e",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-05-15T02:32:54Z",
+      "side": 1,
+      "message": "yeah, we should make it so that it won\u0027t be empty",
+      "range": {
+        "startLine": 288,
+        "startChar": 0,
+        "endLine": 288,
+        "endChar": 27
+      },
+      "revId": "bb75d6843952fc214bfa68d83a522410b40bf4f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba411aa9_50b02091",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-05-15T02:32:54Z",
+      "side": 1,
+      "message": "package (see note above)",
+      "range": {
+        "startLine": 314,
+        "startChar": 40,
+        "endLine": 314,
+        "endChar": 49
+      },
+      "revId": "bb75d6843952fc214bfa68d83a522410b40bf4f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "189d9de8_a9554116",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-05-15T02:32:54Z",
+      "side": 1,
+      "message": "version:",
+      "range": {
+        "startLine": 342,
+        "startChar": 23,
+        "endLine": 342,
+        "endChar": 30
+      },
+      "revId": "bb75d6843952fc214bfa68d83a522410b40bf4f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
