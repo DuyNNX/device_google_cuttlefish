@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f7e6833_f47bb890",
+        "filename": "common/libs/concurrency/multiplexer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-17T23:59:28Z",
+      "side": 1,
+      "message": "If inheritance is necessary here, to be on the safe side, please make this class explicitly not copyable or movable.\n\nhttps://google.github.io/styleguide/cppguide.html#Copyable_Movable_Types\n\ni.e. add\n\n  Multiplexer(const Multiplexer\u003cT, Queue\u003e\u0026) \u003d delete;\n  Multiplexer\u0026 operator\u003d(const Multiplexer\u003cT, Queue\u003e\u0026) \u003d delete;\n\nInheritance has some potential weird interactions when a superclass is both not abstract and movable / copyable, so making it explicitly not movable or copyable avoids those problems.\n\nIf a user ends up needing to move around a Multiplexer\u003cT, Queue\u003e anyway, they can use a std::unique_ptr\u003cMultiplexer\u003cT, Queue\u003e\u003e instead. That won\u0027t have the same weird interactions with inheritance.",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 35
+      },
+      "revId": "7233093d3ed093880a1efe40a37ee169dbbe2241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "102318d2_6739f822",
+        "filename": "common/libs/concurrency/multiplexer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-17T23:59:28Z",
+      "side": 1,
+      "message": "Class instance variables should be private. See\n\n - https://google.github.io/styleguide/cppguide.html#Access_Control\n - https://google.github.io/styleguide/cppguide.html#Inheritance\n\nIf I understand the style guide correctly here, it would be satisfied with some `protected` getter functions, i.e.\n\n protected:\n  Semaphore\u0026 SemItems() { return sem_items_; }\n  std::vector\u003cstd::unique_ptr\u003cQueue\u003e\u003e\u0026 Queues() { return queues_; }\n private:\n  Semaphore sem_items_;\n  std::vector\u003cstd::unique_ptr\u003cQueue\u003e\u003e queues_;",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 46
+      },
+      "revId": "7233093d3ed093880a1efe40a37ee169dbbe2241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "959dedd9_09e40bac",
+        "filename": "host/libs/screen_connector/screen_connector_multiplexer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-17T23:59:28Z",
+      "side": 1,
+      "message": "Is it possible to use composition rather than inheritance here? i.e. have ScreenConncectorInputMultiplexer have a Multiplexer instance internally rather than extend Multiplexer.\n\nSee https://google.github.io/styleguide/cppguide.html#Inheritance\n\nThe main benefit for using inheritance is polymorphism, i.e. being able to use a `ScreenConnectorInputMultiplexer\u0026` in a place that needs to have a `Multiplexer\u0026`. The benefit of reducing duplication in the implementation with subclasses is otherwise balanced out by the cost of understanding an implementation divided between a base class and its subclasses.",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 24
+      },
+      "revId": "7233093d3ed093880a1efe40a37ee169dbbe2241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90587282_648fbd90",
+        "filename": "host/libs/screen_connector/screen_connector_multiplexer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-17T23:59:28Z",
+      "side": 1,
+      "message": "nit: It\u0027s a bit redundant to refer to the superclass when using its functions.",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 21
+      },
+      "revId": "7233093d3ed093880a1efe40a37ee169dbbe2241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
