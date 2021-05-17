@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba260f44_8f94eda8",
+        "filename": "common/libs/concurrency/thread_safe_queue.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-17T23:37:01Z",
+      "side": 1,
+      "message": "Rather than changing the type of max_elements_handler_, this function could also check whether the size of the queue has changed. That way it doesn\u0027t depend on the implementation of the externally-provided max_elements_handler_ to be correct.",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 16
+      },
+      "revId": "572183c130faff4f6c1054c96c466c8fffdd13aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
