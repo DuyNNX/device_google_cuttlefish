@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aed13adf_b66957ee",
+        "filename": "host/commands/run_cvd/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-05-17T21:54:48Z",
+      "side": 1,
+      "message": "For what reason is the Modem Command Generator in its own separate component? It seems like it would simple to house it in the launchComponent along with the other 3 as done in the proof of concept change.",
+      "range": {
+        "startLine": 178,
+        "startChar": 6,
+        "endLine": 178,
+        "endChar": 31
+      },
+      "revId": "16ea700ea72f2413c75dccb335529897bd3d1602",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
