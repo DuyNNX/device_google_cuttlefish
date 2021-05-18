@@ -67,6 +67,24 @@
       "message": "+Roger as an FYI\n\nCf is typically built with ext4. However, these f2fs lines in the fstab are needed to enable the option for cuttlefish to be built with f2fs support. This will be useful for vendors who would like to test f2fs without hardware.",
       "revId": "ade17204d4bc965da8420e8acdfb2d9e0b4909cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dd50a81_6f58c12e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-05-18T20:40:02Z",
+      "side": 1,
+      "message": "Refer to https://android-review.googlesource.com/q/topic:ro.boot.fstab_suffix and it\u0027s associated bug for more context.",
+      "parentUuid": "8ddffd58_efb0ba15",
+      "revId": "ade17204d4bc965da8420e8acdfb2d9e0b4909cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
