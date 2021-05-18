@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f25b4849_b1c3e335",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-18T00:06:18Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "16ea700ea72f2413c75dccb335529897bd3d1602",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aed13adf_b66957ee",
@@ -14,6 +31,30 @@
       "writtenOn": "2021-05-17T21:54:48Z",
       "side": 1,
       "message": "For what reason is the Modem Command Generator in its own separate component? It seems like it would simple to house it in the launchComponent along with the other 3 as done in the proof of concept change.",
+      "range": {
+        "startLine": 178,
+        "startChar": 6,
+        "endLine": 178,
+        "endChar": 31
+      },
+      "revId": "16ea700ea72f2413c75dccb335529897bd3d1602",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb4e96a0_97df34b3",
+        "filename": "host/commands/run_cvd/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-18T00:06:18Z",
+      "side": 1,
+      "message": "In this case it\u0027s so that the ModemSimulator class can be defined entirely inside the `launch_modem.cpp` source file and not in the `launch.h` header. Keeping the headers small decreases the visible API surface between the implementation files.",
+      "parentUuid": "aed13adf_b66957ee",
       "range": {
         "startLine": 178,
         "startChar": 6,
