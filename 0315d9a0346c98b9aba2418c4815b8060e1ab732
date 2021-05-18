@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42be58f9_c7a76a5f",
+        "filename": "host/frontend/vnc_server/simulated_hw_composer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-05-18T16:29:47Z",
+      "side": 1,
+      "message": "delete the empty comments if not needed",
+      "range": {
+        "startLine": 76,
+        "startChar": 46,
+        "endLine": 76,
+        "endChar": 49
+      },
+      "revId": "0315d9a0346c98b9aba2418c4815b8060e1ab732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "818c9c01_f1fb4341",
+        "filename": "host/frontend/webrtc/display_handler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-05-18T16:29:47Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 36,
+        "startChar": 45,
+        "endLine": 36,
+        "endChar": 48
+      },
+      "revId": "0315d9a0346c98b9aba2418c4815b8060e1ab732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3000847a_e4dbe790",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-05-18T16:29:47Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 67,
+        "startChar": 64,
+        "endLine": 67,
+        "endChar": 66
+      },
+      "revId": "0315d9a0346c98b9aba2418c4815b8060e1ab732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c044726_da7aa8df",
+        "filename": "host/libs/screen_connector/screen_connector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-05-18T16:29:47Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 103,
+        "startChar": 50,
+        "endLine": 103,
+        "endChar": 52
+      },
+      "revId": "0315d9a0346c98b9aba2418c4815b8060e1ab732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
