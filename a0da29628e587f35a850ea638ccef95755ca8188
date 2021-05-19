@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c49b4c2_13ff47f9",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-05-19T17:30:39Z",
+      "side": 1,
+      "message": "nit: this is included in the header, should it be included here again?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 17
+      },
+      "revId": "a0da29628e587f35a850ea638ccef95755ca8188",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e63c6c71_967ebce9",
+        "filename": "host/libs/config/feature.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-05-19T17:30:39Z",
+      "side": 1,
+      "message": "you can avoid the topological sort and most of the RunFeatureSetup code if you implement Setup like this:\n\non constructor: setup_state \u003d NOT_RUN\n\nSetup() {\n\tif (setup_state \u003d\u003d RUN) return true;\n\tif (setup_state \u003d\u003d RUNNING) return false; // dep cycle found\n\tsetup_state \u003d RUNNING;\n\tforeach dependency {\n    \t\tbool dependency_met \u003d dependency.Setup();\n\t\tif !dependency_met return false;\n\t}\n\tif !DoSetup() return false;\n\tsetup_state \u003d RUN;\n}\n\nyou could do something similar to check dependencies are enabled for enabled features or even do it as part of the setup (you could make setup return an enum instead of bool with values OK, ERROR, UNMET_DEP, etc).\n\nyou could do something similar to launch the processes if you were planning to do it in topological order too, but I don\u0027t think you need to launch in that order (you can launch, but there is no guarantee processes will start in the order you launched). As long as all the commands are created before the first process launches it should be OK.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 1
+      },
+      "revId": "a0da29628e587f35a850ea638ccef95755ca8188",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f200b587_79dfaf99",
+        "filename": "host/libs/config/feature.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-05-19T17:30:39Z",
+      "side": 1,
+      "message": "The result of sorting an empty set is an empty list. There should be another mechanism to indicate failure. For example, the function could receive a reference to a vector of features and sort in place and return success or failure.\nDoing this would eliminate the need to check for empty set in line 121: Everything you do after that would be compatible with an empty set.",
+      "range": {
+        "startLine": 145,
+        "startChar": 2,
+        "endLine": 148,
+        "endChar": 3
+      },
+      "revId": "a0da29628e587f35a850ea638ccef95755ca8188",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6df0d491_a62e3aa0",
+        "filename": "host/libs/config/feature.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-05-19T17:30:39Z",
+      "side": 1,
+      "message": "nit: bug number with the feature request",
+      "range": {
+        "startLine": 149,
+        "startChar": 10,
+        "endLine": 149,
+        "endChar": 20
+      },
+      "revId": "a0da29628e587f35a850ea638ccef95755ca8188",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b87181f_badac2dd",
+        "filename": "host/libs/config/feature.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-05-19T17:30:39Z",
+      "side": 1,
+      "message": "it bothers me a bit that this could be nullptr, but I can\u0027t think of a better way that\u0027s equally simple",
+      "range": {
+        "startLine": 45,
+        "startChar": 29,
+        "endLine": 45,
+        "endChar": 37
+      },
+      "revId": "a0da29628e587f35a850ea638ccef95755ca8188",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d2811d7_07768ebb",
+        "filename": "host/libs/config/feature.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-05-19T17:30:39Z",
+      "side": 1,
+      "message": "nit: would it make sense to make these static functions in the Feature class?",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 69
+      },
+      "revId": "a0da29628e587f35a850ea638ccef95755ca8188",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
