@@ -103,6 +103,24 @@
       "parentUuid": "3dd50a81_6f58c12e",
       "revId": "ade17204d4bc965da8420e8acdfb2d9e0b4909cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa616b1a_fe103e82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463276
+      },
+      "writtenOn": "2021-05-19T15:23:13Z",
+      "side": 1,
+      "message": "Thank you for clarifying this Yo Chiang. I got the same impression after reading the code as Ram.\n\n@Ram I\u0027ll ping you on the side... I\u0027m interested in whether this will have any effect on CF bootloader.",
+      "parentUuid": "074f1d3d_a3117c14",
+      "revId": "ade17204d4bc965da8420e8acdfb2d9e0b4909cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
