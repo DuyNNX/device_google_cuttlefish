@@ -138,6 +138,24 @@
       "message": "@Yo Chiang - Is this change time sensitive at all? Ram may be online on/off for another few days. Feel free to resolve this comment if this is not time sensitive.",
       "revId": "ade17204d4bc965da8420e8acdfb2d9e0b4909cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26249a2e_4e92694c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2021-05-19T16:57:53Z",
+      "side": 1,
+      "message": "No, not urgent at all. This is but a cleanup, those extra copies of fstab sitting there shouldn\u0027t cause much trouble, but as Alistair said in the precursor change (aosp/1664119) this is confusing for makefile writers to look at.",
+      "parentUuid": "4f8b72d3_159cc60b",
+      "revId": "ade17204d4bc965da8420e8acdfb2d9e0b4909cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
