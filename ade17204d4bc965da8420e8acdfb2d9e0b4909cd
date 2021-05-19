@@ -85,6 +85,24 @@
       "parentUuid": "8ddffd58_efb0ba15",
       "revId": "ade17204d4bc965da8420e8acdfb2d9e0b4909cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "074f1d3d_a3117c14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2021-05-19T03:51:40Z",
+      "side": 1,
+      "message": "I think you\u0027ve mistaken. This change doesn\u0027t remove fstab.f2fs support. This is the follow-up of aosp/1664119 to remove *extra copies* of fstab.ext4 and fstab.f2fs in the first stage and recovery ramdisk.\n\nPlease review again.",
+      "parentUuid": "3dd50a81_6f58c12e",
+      "revId": "ade17204d4bc965da8420e8acdfb2d9e0b4909cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
