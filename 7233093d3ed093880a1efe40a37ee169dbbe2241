@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4212da08_f311b7f4",
+        "filename": "common/libs/concurrency/multiplexer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-05-20T22:43:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5f7e6833_f47bb890",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 35
+      },
+      "revId": "7233093d3ed093880a1efe40a37ee169dbbe2241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "102318d2_6739f822",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-17T23:59:28Z",
       "side": 1,
       "message": "Class instance variables should be private. See\n\n - https://google.github.io/styleguide/cppguide.html#Access_Control\n - https://google.github.io/styleguide/cppguide.html#Inheritance\n\nIf I understand the style guide correctly here, it would be satisfied with some `protected` getter functions, i.e.\n\n protected:\n  Semaphore\u0026 SemItems() { return sem_items_; }\n  std::vector\u003cstd::unique_ptr\u003cQueue\u003e\u003e\u0026 Queues() { return queues_; }\n private:\n  Semaphore sem_items_;\n  std::vector\u003cstd::unique_ptr\u003cQueue\u003e\u003e queues_;",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 46
+      },
+      "revId": "7233093d3ed093880a1efe40a37ee169dbbe2241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "993d1eca_1075c766",
+        "filename": "common/libs/concurrency/multiplexer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-05-20T22:43:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "102318d2_6739f822",
       "range": {
         "startLine": 71,
         "startChar": 2,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ca1191a_d3ea0921",
+        "filename": "host/libs/screen_connector/screen_connector_multiplexer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-05-20T22:43:09Z",
+      "side": 1,
+      "message": "Changed this to composition. I thought, the screen connector\u0027s pop method should know internal stuff of multiplexer. Thus, I thought inheritance would be cleaner.",
+      "parentUuid": "959dedd9_09e40bac",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 24
+      },
+      "revId": "7233093d3ed093880a1efe40a37ee169dbbe2241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90587282_648fbd90",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-05-17T23:59:28Z",
       "side": 1,
       "message": "nit: It\u0027s a bit redundant to refer to the superclass when using its functions.",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 21
+      },
+      "revId": "7233093d3ed093880a1efe40a37ee169dbbe2241",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11e3a565_55800436",
+        "filename": "host/libs/screen_connector/screen_connector_multiplexer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-05-20T22:43:09Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "90587282_648fbd90",
       "range": {
         "startLine": 47,
         "startChar": 4,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01295677_c188b326",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-05-20T22:43:09Z",
+      "side": 1,
+      "message": "Please wait until the presubmit passed. Thank you! Basically, changed to composition. ",
+      "revId": "6ce9e0e09b936ca20f9f7d1bc7d8ac4e98409127",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
