@@ -140,6 +140,9 @@ PRODUCT_VENDOR_PROPERTIES += drm.service.enabled=true
 PRODUCT_SOONG_NAMESPACES += hardware/google/camera
 PRODUCT_SOONG_NAMESPACES += hardware/google/camera/devices/EmulatedCamera
 
+# wifi
+PRODUCT_SOONG_NAMESPACES += device/generic/goldfish
+
 #
 # Packages for various GCE-specific utilities
 #
@@ -147,7 +150,6 @@ PRODUCT_PACKAGES += \
     CuttlefishService \
     cuttlefish_sensor_injection \
     rename_netiface \
-    setup_wifi \
     bt_vhci_forwarder \
     socket_vsock_proxy \
     tombstone_transmit \
@@ -640,3 +642,25 @@ PRODUCT_SOONG_NAMESPACES += external/mesa3d
 # with HW VSYNC
 PRODUCT_VENDOR_PROPERTIES += \
     ro.surface_flinger.running_without_sync_framework=true
+
+# wifi
+ifeq ($(PRODUCT_ENFORCE_MAC80211_HWSIM),true)
+PRODUCT_PACKAGES += \
+    sh_vendor \
+    emulatorip \
+    iw_vendor \
+    execns \
+    hostapd_nohidl \
+    netmgr \
+    wifi_forwarder \
+    createns
+
+PRODUCT_COPY_FILES += \
+    device/generic/goldfish/wifi/init.wifi.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.wifi.sh \
+    device/generic/goldfish/wifi/simulated_hostapd.conf:$(TARGET_COPY_OUT_VENDOR)/etc/simulated_hostapd.conf
+
+PRODUCT_PRODUCT_PROPERTIES += ro.boot.virtiowifi=1
+else
+PRODUCT_PACKAGES += setup_wifi
+endif
+
