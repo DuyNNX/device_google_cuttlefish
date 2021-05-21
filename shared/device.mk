@@ -147,7 +147,6 @@ PRODUCT_PACKAGES += \
     CuttlefishService \
     cuttlefish_sensor_injection \
     rename_netiface \
-    setup_wifi \
     bt_vhci_forwarder \
     socket_vsock_proxy \
     tombstone_transmit \
@@ -618,6 +617,30 @@ PRODUCT_HOST_PACKAGES += socket_vsock_proxy
 PRODUCT_EXTRA_VNDK_VERSIONS := 28 29 30
 
 PRODUCT_SOONG_NAMESPACES += external/mesa3d
+
+# wifi
+ifeq ($(PRODUCT_ENFORCE_MAC80211_HWSIM),true)
+PRODUCT_PACKAGES += \
+    sh_vendor \
+    emulatorip \
+    iw_vendor \
+    execns \
+    hostapd_nohidl \
+    netmgr \
+    wifi_forwarder \
+    createns
+
+PRODUCT_COPY_FILES += \
+    device/generic/goldfish/wifi/init.wifi.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.wifi.sh \
+    device/generic/goldfish/wifi/simulated_hostapd.conf:$(TARGET_COPY_OUT_VENDOR)/etc/simulated_hostapd.conf
+
+PRODUCT_SOONG_NAMESPACES += device/generic/goldfish
+
+PRODUCT_PRODUCT_PROPERTIES += ro.boot.virtiowifi=1
+else
+PRODUCT_PACKAGES += setup_wifi
+PRODUCT_PRODUCT_PROPERTIES += ro.boot.virtwifi=1
+endif
 
 # Need this so that the application's loop on reading input can be synchronized
 # with HW VSYNC
