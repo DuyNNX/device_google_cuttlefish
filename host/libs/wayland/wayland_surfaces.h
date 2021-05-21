@@ -39,7 +39,7 @@ class Surfaces {
   Surfaces(Surfaces&& rhs) = delete;
   Surfaces& operator=(Surfaces&& rhs) = delete;
 
-  Surface* GetOrCreateSurface(std::uint32_t id);
+  Surface* GetOrCreateSurface(std::uint32_t wayland_resource_id);
 
   using FrameCallback =
       std::function<void(std::uint32_t /*display_number*/,      //
@@ -59,6 +59,7 @@ class Surfaces {
                           std::uint8_t* frame_bytes);
 
   std::mutex surfaces_mutex_;
+  // Wayland resource id to Surface.
   std::unordered_map<std::uint32_t, std::unique_ptr<Surface>> surfaces_;
 
   std::mutex callback_mutex_;

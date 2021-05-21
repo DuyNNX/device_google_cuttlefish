@@ -30,7 +30,7 @@ Surface* Surfaces::GetOrCreateSurface(std::uint32_t id) {
 
   std::unique_ptr<Surface>& surface_ptr = it->second;
   if (inserted) {
-    surface_ptr.reset(new Surface(id, *this));
+    surface_ptr.reset(new Surface(*this));
   }
   return surface_ptr.get();
 }
