@@ -23,8 +23,7 @@
 
 namespace wayland {
 
-Surface::Surface(std::uint32_t display_number, Surfaces& surfaces)
-    : display_number_(display_number), surfaces_(surfaces) {}
+Surface::Surface(Surfaces& surfaces) : surfaces_(surfaces) {}
 
 void Surface::SetRegion(const Region& region) {
   std::unique_lock<std::mutex> lock(state_mutex_);
@@ -45,6 +44,12 @@ void Surface::Commit() {
     return;
   }
 
+  if (!state_.virtio_gpu_metadata_.scanout_id.has_value()) {
+    return;
+  }
+
+  const uint32_t display_number = *state_.virtio_gpu_metadata_.scanout_id;
+
   struct wl_shm_buffer* shm_buffer = wl_shm_buffer_get(state_.current_buffer);
   CHECK(shm_buffer != nullptr);
 
@@ -59,7 +64,7 @@ void Surface::Commit() {
   uint8_t* buffer_pixels =
       reinterpret_cast<uint8_t*>(wl_shm_buffer_get_data(shm_buffer));
 
-  surfaces_.HandleSurfaceFrame(display_number_, buffer_w, buffer_h,
+  surfaces_.HandleSurfaceFrame(display_number, buffer_w, buffer_h,
                                buffer_stride_bytes, buffer_pixels);
 
   wl_shm_buffer_end_access(shm_buffer);
@@ -69,6 +74,11 @@ void Surface::Commit() {
 
   state_.current_buffer = nullptr;
   state_.current_frame_number++;
+}
+
+void Surface::SetVirtioGpuScanoutId(uint32_t scanout_id) {
+  std::unique_lock<std::mutex> lock(state_mutex_);
+  state_.virtio_gpu_metadata_.scanout_id = scanout_id;
 }
 
 }  // namespace wayland
