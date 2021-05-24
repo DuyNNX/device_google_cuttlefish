@@ -35,7 +35,6 @@
 static const char device[] = "/dev/hvc3";
 
 using aidl::android::hardware::security::keymint::RemoteKeyMintDevice;
-using aidl::android::hardware::security::keymint::SecurityLevel;
 using aidl::android::hardware::security::secureclock::RemoteSecureClock;
 using aidl::android::hardware::security::sharedsecret::RemoteSharedSecret;
 
@@ -73,8 +72,7 @@ int main(int, char** argv) {
       &keymasterChannel, keymaster::MessageVersion(
                              keymaster::KmVersion::KEYMINT_1, 0 /* km_date */));
 
-  addService<RemoteKeyMintDevice>(remote_keymaster,
-                                  SecurityLevel::TRUSTED_ENVIRONMENT);
+  addService<RemoteKeyMintDevice>(remote_keymaster);
   addService<RemoteSecureClock>(remote_keymaster);
   addService<RemoteSharedSecret>(remote_keymaster);
 
