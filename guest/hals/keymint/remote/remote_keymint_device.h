@@ -25,14 +25,13 @@
 namespace aidl::android::hardware::security::keymint {
 using ::ndk::ScopedAStatus;
 using std::optional;
-using std::shared_ptr;
 using std::vector;
 
 using secureclock::TimeStampToken;
 
 class RemoteKeyMintDevice : public BnKeyMintDevice {
  public:
-  explicit RemoteKeyMintDevice(::keymaster::RemoteKeymaster&, SecurityLevel);
+  explicit RemoteKeyMintDevice(::keymaster::RemoteKeymaster&);
   virtual ~RemoteKeyMintDevice();
 
   ScopedAStatus getHardwareInfo(KeyMintHardwareInfo* info) override;

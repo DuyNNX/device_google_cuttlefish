@@ -182,9 +182,13 @@ vector<Certificate> convertCertificateChain(const CertificateChain& chain) {
 
 }  // namespace
 
-RemoteKeyMintDevice::RemoteKeyMintDevice(::keymaster::RemoteKeymaster& impl,
-                                         SecurityLevel securityLevel)
-    : impl_(impl), securityLevel_(securityLevel) {}
+RemoteKeyMintDevice::RemoteKeyMintDevice(::keymaster::RemoteKeymaster& impl)
+    : impl_(impl) {
+  GenerateTimestampTokenRequest request(impl_.message_version());
+  GenerateTimestampTokenResponse response(impl_.message_version());
+  impl_.GenerateTimestampToken(request, &response);
+  securityLevel_ = static_cast<SecurityLevel>(response.token.security_level);
+}
 
 RemoteKeyMintDevice::~RemoteKeyMintDevice() {}
 
