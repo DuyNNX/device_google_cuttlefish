@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cba9794_72041a88",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-25T02:34:55Z",
+      "side": 1,
+      "message": "From https://google.github.io/styleguide/cppguide.html#Include_What_You_Use\n\n\"Do not rely on transitive inclusions. This allows people to remove no-longer-needed #include statements from their headers without breaking clients. This also applies to related headers - foo.cc should include bar.h if it uses a symbol from it even if foo.h includes bar.h.\"",
+      "parentUuid": "5c49b4c2_13ff47f9",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 17
+      },
+      "revId": "a0da29628e587f35a850ea638ccef95755ca8188",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e63c6c71_967ebce9",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45ecd19a_83b7feea",
+        "filename": "host/libs/config/feature.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-25T02:34:55Z",
+      "side": 1,
+      "message": "That is effectively closer to the depth-first-search implementation of topological sort ( https://en.wikipedia.org/wiki/Topological_sorting#Depth-first_search ), so I replaced the implementation of Kahn\u0027s algorithm with a depth-first-search version.\n\nI separated out the topological sort to avoid putting too much logic / state in the Feature base class. The original implementation also didn\u0027t do a great job there by tracking the setup state internally.\n\nThe new depth-first-search implementation is less complex and closer to what you\u0027re proposing, and also leaves Feature as a pure virtual class. Does this seem reasonable, or would you rather still move this logic into state inside the Feature base class?",
+      "parentUuid": "e63c6c71_967ebce9",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 1
+      },
+      "revId": "a0da29628e587f35a850ea638ccef95755ca8188",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f200b587_79dfaf99",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-05-19T17:30:39Z",
       "side": 1,
       "message": "The result of sorting an empty set is an empty list. There should be another mechanism to indicate failure. For example, the function could receive a reference to a vector of features and sort in place and return success or failure.\nDoing this would eliminate the need to check for empty set in line 121: Everything you do after that would be compatible with an empty set.",
+      "range": {
+        "startLine": 145,
+        "startChar": 2,
+        "endLine": 148,
+        "endChar": 3
+      },
+      "revId": "a0da29628e587f35a850ea638ccef95755ca8188",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92be2b28_4648a0ad",
+        "filename": "host/libs/config/feature.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-25T02:34:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f200b587_79dfaf99",
       "range": {
         "startLine": 145,
         "startChar": 2,
@@ -95,6 +167,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fb3fe1ef_91506a6e",
+        "filename": "host/libs/config/feature.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-25T02:34:55Z",
+      "side": 1,
+      "message": "Done, filed b/189153501",
+      "parentUuid": "6df0d491_a62e3aa0",
+      "range": {
+        "startLine": 149,
+        "startChar": 10,
+        "endLine": 149,
+        "endChar": 20
+      },
+      "revId": "a0da29628e587f35a850ea638ccef95755ca8188",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2b87181f_badac2dd",
         "filename": "host/libs/config/feature.h",
         "patchSetId": 2
@@ -106,6 +202,30 @@
       "writtenOn": "2021-05-19T17:30:39Z",
       "side": 1,
       "message": "it bothers me a bit that this could be nullptr, but I can\u0027t think of a better way that\u0027s equally simple",
+      "range": {
+        "startLine": 45,
+        "startChar": 29,
+        "endLine": 45,
+        "endChar": 37
+      },
+      "revId": "a0da29628e587f35a850ea638ccef95755ca8188",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23fca188_4209a17f",
+        "filename": "host/libs/config/feature.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-25T02:34:55Z",
+      "side": 1,
+      "message": "std::reference_wrapper is a better fit here, but the downside is it also makes everything more verbose. I don\u0027t mind switching if you think it\u0027s worth it.",
+      "parentUuid": "2b87181f_badac2dd",
       "range": {
         "startLine": 45,
         "startChar": 29,
@@ -129,6 +249,30 @@
       "writtenOn": "2021-05-19T17:30:39Z",
       "side": 1,
       "message": "nit: would it make sense to make these static functions in the Feature class?",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 69
+      },
+      "revId": "a0da29628e587f35a850ea638ccef95755ca8188",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2820a11_b4a92182",
+        "filename": "host/libs/config/feature.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-25T02:34:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d2811d7_07768ebb",
       "range": {
         "startLine": 51,
         "startChar": 2,
