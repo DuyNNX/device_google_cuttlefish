@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eb68b00_d9cf0f25",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-05-25T17:02:19Z",
+      "side": 1,
+      "message": "I thought you only needed this for methods marked \u0027override\u0027, in which case it HAS to be defined in the header. I missed the use in line 36.",
+      "parentUuid": "1cba9794_72041a88",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 17
+      },
+      "revId": "a0da29628e587f35a850ea638ccef95755ca8188",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e63c6c71_967ebce9",
