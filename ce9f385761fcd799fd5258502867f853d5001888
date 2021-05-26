@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00b97c69_572cf0c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2021-05-26T20:51:41Z",
+      "side": 1,
+      "message": "I came across this after seeing that older branches don\u0027t have a .clang-format.\n\nAny reasons why Google C++ standard was chosen for formatting and not the Android one [1]?  Many projects directly symlink to that file, e.g. system/core [2].\n\nThe Android version is based off of Google\u0027s with a notable change of allowing for 100 character lines instead of only 80.  Lots of the existing CF code has 100 character lines, so that seems to align better to the Android version.   \n\n1: https://android.googlesource.com/platform/build/soong/+/refs/heads/master/scripts/system-clang-format-2\n2: https://cs.android.com/android/platform/superproject/+/master:system/core/.clang-format-2",
+      "revId": "ce9f385761fcd799fd5258502867f853d5001888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
