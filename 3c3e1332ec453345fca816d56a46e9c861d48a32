@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7de47502_87a2061f",
+        "filename": "shared/config/init.vendor.rc",
+        "patchSetId": 9
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-26T23:44:00Z",
+      "side": 1,
+      "message": "Should this be disabled by default as well and then enabled by the \"on fs \u0026\u0026 property:ro.boot.virtwifi\u003d1\" line similar to the hostapd related services?",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 11
+      },
+      "revId": "3c3e1332ec453345fca816d56a46e9c861d48a32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e2c8886_b4c4e57d",
+        "filename": "shared/config/init.vendor.rc",
+        "patchSetId": 9
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-26T23:44:00Z",
+      "side": 1,
+      "message": "I vaguely remember there was a reason for renaming eth0 to buried_eth0 inside setup_wifi, maybe that android would otherwise try to claim eth0 as well. If there is a network connection floating around called eth0, will android try to use it directly?",
+      "range": {
+        "startLine": 166,
+        "startChar": 87,
+        "endLine": 166,
+        "endChar": 92
+      },
+      "revId": "3c3e1332ec453345fca816d56a46e9c861d48a32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "259d85b4_94a001f6",
+        "filename": "shared/device.mk",
+        "patchSetId": 9
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-26T23:44:00Z",
+      "side": 1,
+      "message": "nit: these have kind of similar names, can these either have more distinct names or combined into one variable with more distinct values? e.g.\n\n  ro.boot.wifi_impl\u003dmac8011_hwsim_virtio\n  ...\n  ro.boot.wifi_impl\u003dvirt_wifi\n\nor\n\n  ro.boot.mac80211_hwsim_virtio\u003dtrue\n  ...\n  ro.boot.mac80211_hwsim_virtio\u003dtrue",
+      "range": {
+        "startLine": 626,
+        "startChar": 0,
+        "endLine": 629,
+        "endChar": 48
+      },
+      "revId": "3c3e1332ec453345fca816d56a46e9c861d48a32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "876af507_3de396f3",
+        "filename": "shared/sepolicy/vendor/property_contexts",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-26T23:44:00Z",
+      "side": 1,
+      "message": "This is kind of vague and unrelated for \"vendor.qemu.networknamespace\", maybe \"vendor_netns_prop\"?",
+      "range": {
+        "startLine": 15,
+        "startChar": 42,
+        "endLine": 15,
+        "endChar": 58
+      },
+      "revId": "3c3e1332ec453345fca816d56a46e9c861d48a32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70aa5f86_0ef269c0",
+        "filename": "shared/sepolicy/vendor/property_contexts",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-26T23:44:00Z",
+      "side": 1,
+      "message": "nit: vendor_net_bridged?",
+      "range": {
+        "startLine": 16,
+        "startChar": 35,
+        "endLine": 16,
+        "endChar": 45
+      },
+      "revId": "3c3e1332ec453345fca816d56a46e9c861d48a32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
