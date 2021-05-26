@@ -75,6 +75,10 @@ int main(int, char** argv) {
       &keymasterChannel, keymaster::MessageVersion(
                              keymaster::KmVersion::KEYMINT_1, 0 /* km_date */));
 
+  if (!remote_keymaster.Initialize()) {
+    LOG(FATAL) << "Could not initialize keymaster";
+  }
+
   addService<RemoteKeyMintDevice>(remote_keymaster);
   addService<RemoteSecureClock>(remote_keymaster);
   addService<RemoteSharedSecret>(remote_keymaster);
