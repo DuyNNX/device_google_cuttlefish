@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3570335b_7c741be0",
+        "filename": "guest/commands/dlkm_loader/Android.bp",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-26T23:29:53Z",
+      "side": 1,
+      "message": "What makes libc++_static necessary here? If dynamic linking is an issue in early boot, it seems like the same issue would be there for \"liblog\" which is also included dynamically.",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 25
+      },
+      "revId": "7b5d26a95317e164f5d746162213089db3bf9358",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
