@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e91ae6c_4f2fd687",
+        "filename": "host/commands/secure_env/tpm_remote_provisioning_context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2021-05-26T17:39:21Z",
+      "side": 1,
+      "message": "macKey_ is gone now (or, at least, it will be before this change is merged).\n\nSee https://android-review.googlesource.com/q/topic:refactor-mac",
+      "parentUuid": "73ae3a7e_191a767c",
+      "range": {
+        "startLine": 35,
+        "startChar": 42,
+        "endLine": 35,
+        "endChar": 43
+      },
+      "revId": "7115639408bc919c69b065f43925a76488c99d26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7ca0a4c_71bb1c2a",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-05T22:12:26Z",
       "side": 1,
       "message": "Please log or error out when this happens so it won\u0027t fail silently.",
+      "range": {
+        "startLine": 48,
+        "startChar": 9,
+        "endLine": 48,
+        "endChar": 52
+      },
+      "revId": "7115639408bc919c69b065f43925a76488c99d26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24cd95b1_10e59b3e",
+        "filename": "host/commands/secure_env/tpm_remote_provisioning_context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2021-05-26T17:39:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7ca0a4c_71bb1c2a",
       "range": {
         "startLine": 48,
         "startChar": 9,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6812a83c_70912dcb",
+        "filename": "host/commands/secure_env/tpm_remote_provisioning_context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2021-05-26T17:39:21Z",
+      "side": 1,
+      "message": "It\u0027s 0-initialized, so the bytes are definitely predictable.\n\nThis is functionally just a stub for now. I planned to derive from some TPM-held secret in a follow-on change. Added a TODO.",
+      "parentUuid": "c1b4cfa2_5423479b",
+      "range": {
+        "startLine": 51,
+        "startChar": 7,
+        "endLine": 51,
+        "endChar": 38
+      },
+      "revId": "7115639408bc919c69b065f43925a76488c99d26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1dd555ed_5e841b9c",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-05-05T22:12:26Z",
       "side": 1,
       "message": "nit: this is creating a cppbor::Map temporary and then std::make_unique invokes the copy constructor based on the temporary. It should work to replace this with\n\n  std::make_unique\u003ccppbor::Map\u003e()",
+      "range": {
+        "startLine": 60,
+        "startChar": 46,
+        "endLine": 60,
+        "endChar": 59
+      },
+      "revId": "7115639408bc919c69b065f43925a76488c99d26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b78c5ec7_0f685923",
+        "filename": "host/commands/secure_env/tpm_remote_provisioning_context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2021-05-26T17:39:21Z",
+      "side": 1,
+      "message": "Hah, you\u0027re right. I just copy-pasta\u0027d this from the default impl 😊\n\nThat said, I bet the compiler optimizes the extra object away with move semantics.",
+      "parentUuid": "1dd555ed_5e841b9c",
       "range": {
         "startLine": 60,
         "startChar": 46,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab774deb_2f1ec419",
+        "filename": "host/commands/secure_env/tpm_remote_provisioning_context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2021-05-26T17:39:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f17cadc_cbb2e9f5",
+      "range": {
+        "startLine": 77,
+        "startChar": 59,
+        "endLine": 77,
+        "endChar": 63
+      },
+      "revId": "7115639408bc919c69b065f43925a76488c99d26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c578ac6_1f028bd5",
@@ -129,6 +249,30 @@
       "writtenOn": "2021-05-05T22:12:26Z",
       "side": 1,
       "message": "What is this overriding? There isn\u0027t a SignHmacSha256 in RemoteProvisioningContext:\n\nhttps://cs.android.com/android/platform/superproject/+/master:system/keymaster/include/keymaster/remote_provisioning_context.h;l\u003d27;drc\u003d57c187a4d14d6b23238aa46f55bff4d62d2e0125\n\nIt doesn\u0027t look like SignHmacSha256 is used elsewhere in the implementation either.",
+      "range": {
+        "startLine": 36,
+        "startChar": 50,
+        "endLine": 36,
+        "endChar": 58
+      },
+      "revId": "7115639408bc919c69b065f43925a76488c99d26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa0d4826_240e692c",
+        "filename": "host/commands/secure_env/tpm_remote_provisioning_context.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2021-05-26T17:39:21Z",
+      "side": 1,
+      "message": "There will be one soon, see https://android-review.googlesource.com/q/topic:refactor-mac\n\nI didn\u0027t want to lump everything into a single topic (maybe I should?)",
+      "parentUuid": "6c578ac6_1f028bd5",
       "range": {
         "startLine": 36,
         "startChar": 50,
