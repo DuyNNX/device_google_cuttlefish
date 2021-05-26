@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d0d7dfc_35e02105",
+        "filename": "guest/hals/keymint/remote/remote_keymint_device.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-05-26T23:04:22Z",
+      "side": 1,
+      "message": "Please check response.error first and fall back to a default or crash if it\u0027s an error response.",
+      "range": {
+        "startLine": 190,
+        "startChar": 2,
+        "endLine": 190,
+        "endChar": 77
+      },
+      "revId": "b1724b5977331496fe26a39685da12b70598ff5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
