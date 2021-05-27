@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70a0febc_31208444",
+        "filename": "guest/hals/keymint/remote/remote_keymint_device.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1092085
+      },
+      "writtenOn": "2021-05-27T18:32:28Z",
+      "side": 1,
+      "message": "The spec states:\n\n * Returns parameters associated with the provided key. This should match the\n * KeyCharacteristics present in the KeyCreationResult returned by generateKey(),\n * importKey(), or importWrappedKey().\n\nSo the keystore enforced cannot be omitted. Or the documentation needs to be changed.",
+      "range": {
+        "startLine": 445,
+        "startChar": 6,
+        "endLine": 445,
+        "endChar": 11
+      },
+      "revId": "9c1439792fe61bd8d5b022eaf4d341b0efb3ff5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
