@@ -441,9 +441,9 @@ static void GeneratePersistentBootconfig(
 
   const off_t bootconfig_size_bytes =
       AlignToPowerOf2(bootconfig.size(), PARTITION_SIZE_SHIFT);
-  CHECK(bootconfig_fd->Truncate(bootconfig_size_bytes) == 0)
-      << "`truncate --size=" << bootconfig_size_bytes << " bytes "
-      << bootconfig_path << "` failed:" << bootconfig_fd->StrError();
+  auto truncated = bootconfig_fd->Truncate(bootconfig_size_bytes);
+  CHECK(truncated.ok()) << "Failed on \"" << bootconfig_path << "\":\n"
+                        << truncated.error();
 }
 
 void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
@@ -512,9 +512,9 @@ void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
   for (const auto& vbmeta_image : { FLAGS_vbmeta_image, FLAGS_vbmeta_system_image }) {
     if (FileSize(vbmeta_image) != VBMETA_MAX_SIZE) {
       auto fd = SharedFD::Open(vbmeta_image, O_RDWR);
-      CHECK(fd->Truncate(VBMETA_MAX_SIZE) == 0)
-        << "`truncate --size=" << VBMETA_MAX_SIZE << " " << vbmeta_image << "` "
-        << "failed: " << fd->StrError();
+      auto truncated = fd->Truncate(VBMETA_MAX_SIZE);
+      CHECK(truncated.ok()) << "Failed on \"" << vbmeta_image << "\":\n"
+                            << truncated.error();
     }
   }
 

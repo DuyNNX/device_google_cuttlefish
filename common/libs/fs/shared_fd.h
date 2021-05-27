@@ -42,6 +42,7 @@
 #include <unistd.h>
 
 #include <android-base/cmsg.h>
+#include <android-base/result.h>
 
 #include "vm_sockets.h"
 
@@ -297,7 +298,7 @@ class FileInstance {
   int SetTerminalRaw();
   std::string StrError() const;
   ScopedMMap MMap(void* addr, size_t length, int prot, int flags, off_t offset);
-  ssize_t Truncate(off_t length);
+  android::base::Result<ssize_t> Truncate(off_t length);
   ssize_t Write(const void* buf, size_t count);
   int EventfdWrite(eventfd_t value);
   bool IsATTY();

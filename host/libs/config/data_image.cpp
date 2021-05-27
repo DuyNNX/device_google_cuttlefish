@@ -43,9 +43,11 @@ bool ResizeImage(const char* data_image, int data_image_mb) {
   } else {
     off_t raw_target = static_cast<off_t>(data_image_mb) << 20;
     auto fd = SharedFD::Open(data_image, O_RDWR);
-    if (fd->Truncate(raw_target) != 0) {
-      LOG(ERROR) << "`truncate --size=" << data_image_mb << "M "
-                  << data_image << "` failed:" << fd->StrError();
+
+    auto truncated = fd->Truncate(raw_target);
+    if (!truncated.ok()) {
+      LOG(ERROR) << "Failed on \"" << data_image << "\":\n"
+                 << truncated.error();
       return false;
     }
     bool fsck_success = ForceFsckImage(data_image);
@@ -77,9 +79,9 @@ void CreateBlankImage(
   // as below to zero the image file, so we don't need to do it here
   if (image_fmt != "sdcard") {
     auto fd = SharedFD::Open(image, O_CREAT | O_TRUNC | O_RDWR, 0666);
-    if (fd->Truncate(image_size_bytes) != 0) {
-      LOG(ERROR) << "`truncate --size=" << num_mb << "M " << image
-                 << "` failed:" << fd->StrError();
+    auto truncated = fd->Truncate(image_size_bytes);
+    if (!truncated.ok()) {
+      LOG(ERROR) << "Failed on \"" << image << "\":\n" << truncated.error();
       return;
     }
   }

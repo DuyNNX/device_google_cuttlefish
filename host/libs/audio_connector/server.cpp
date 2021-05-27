@@ -38,10 +38,9 @@ ScopedMMap AllocateShm(size_t size, const std::string& name, SharedFD* shm_fd) {
     return ScopedMMap();
   }
 
-  auto truncate_ret = (*shm_fd)->Truncate(size);
-  if (truncate_ret != 0) {
-    LOG(FATAL) << "Unable to resize " << name << " to " << size
-               << " bytes: " << (*shm_fd)->StrError();
+  auto truncated = (*shm_fd)->Truncate(size);
+  if (!truncated.ok()) {
+    LOG(FATAL) << "Unable to resize \"" << name << "\":\n" << truncated.error();
     return ScopedMMap();
   }
 

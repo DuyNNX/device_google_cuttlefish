@@ -29,6 +29,7 @@
 
 #include "android-base/logging.h"
 #include "common/libs/fs/shared_select.h"
+#include "common/libs/utils/result.h"
 
 // #define ENABLE_GCE_SHARED_FD_LOGGING 1
 
@@ -689,10 +690,13 @@ ScopedMMap FileInstance::MMap(void* addr, size_t length, int prot, int flags,
   return ScopedMMap(ptr, length);
 }
 
-ssize_t FileInstance::Truncate(off_t length) {
+android::base::Result<ssize_t> FileInstance::Truncate(off_t length) {
   errno = 0;
   ssize_t rval = TEMP_FAILURE_RETRY(ftruncate(fd_, length));
   errno_ = errno;
+  if (rval == -1) {
+    return CF_ERRNO_ERROR_AT() << "Truncate(" << length << ")";
+  }
   return rval;
 }
 

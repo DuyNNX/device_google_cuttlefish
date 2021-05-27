@@ -224,9 +224,9 @@ bool RepackBootImage(const std::string& new_kernel_path,
 
   auto fd = SharedFD::Open(tmp_boot_image_path, O_RDWR);
   auto original_size = FileSize(boot_image_path);
-  CHECK(fd->Truncate(original_size) == 0)
-    << "`truncate --size=" << original_size << " " << tmp_boot_image_path << "` "
-    << "failed: " << fd->StrError();
+  auto truncated = fd->Truncate(original_size);
+  CHECK(truncated.ok()) << "Failed on \"" << tmp_boot_image_path << "\":\n"
+                        << truncated.error();
 
   return DeleteTmpFileIfNotChanged(tmp_boot_image_path, new_boot_image_path);
 }
@@ -303,9 +303,11 @@ bool RepackVendorBootImage(const std::string& new_ramdisk,
 
   auto fd = SharedFD::Open(tmp_vendor_boot_image_path, O_RDWR);
   auto original_size = FileSize(vendor_boot_image_path);
-  CHECK(fd->Truncate(original_size) == 0)
-    << "`truncate --size=" << original_size << " " << tmp_vendor_boot_image_path << "` "
-    << "failed: " << fd->StrError();
+
+  auto truncated = fd->Truncate(original_size);
+  CHECK(truncated.ok()) << "Failed on \"" << tmp_vendor_boot_image_path
+                        << "\":\n"
+                        << truncated.error();
 
   return DeleteTmpFileIfNotChanged(tmp_vendor_boot_image_path, new_vendor_boot_image_path);
 }
