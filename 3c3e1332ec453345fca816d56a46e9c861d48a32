@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5cf5c56_9c3b34b6",
+        "filename": "shared/config/init.vendor.rc",
+        "patchSetId": 9
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1187124
+      },
+      "writtenOn": "2021-05-27T07:04:52Z",
+      "side": 1,
+      "message": "hostapd connects between wlan1 and eth0, setup_wifi connects between wlan0 and eth0. So, I changed it so that it does not run at the same time.",
+      "parentUuid": "7de47502_87a2061f",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 11
+      },
+      "revId": "3c3e1332ec453345fca816d56a46e9c861d48a32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e2c8886_b4c4e57d",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-05-26T23:44:00Z",
       "side": 1,
       "message": "I vaguely remember there was a reason for renaming eth0 to buried_eth0 inside setup_wifi, maybe that android would otherwise try to claim eth0 as well. If there is a network connection floating around called eth0, will android try to use it directly?",
+      "range": {
+        "startLine": 166,
+        "startChar": 87,
+        "endLine": 166,
+        "endChar": 92
+      },
+      "revId": "3c3e1332ec453345fca816d56a46e9c861d48a32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "878043f9_b3b2c80d",
+        "filename": "shared/config/init.vendor.rc",
+        "patchSetId": 9
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1187124
+      },
+      "writtenOn": "2021-05-27T07:04:52Z",
+      "side": 1,
+      "message": "The eth0 is not visible by ifconfig, because eth0 is changed to the router namespace.",
+      "parentUuid": "9e2c8886_b4c4e57d",
       "range": {
         "startLine": 166,
         "startChar": 87,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d79f7fe_188e5ccb",
+        "filename": "shared/device.mk",
+        "patchSetId": 9
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1187124
+      },
+      "writtenOn": "2021-05-27T07:04:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "259d85b4_94a001f6",
+      "range": {
+        "startLine": 626,
+        "startChar": 0,
+        "endLine": 629,
+        "endChar": 48
+      },
+      "revId": "3c3e1332ec453345fca816d56a46e9c861d48a32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "876af507_3de396f3",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "987bcf1f_a012d607",
+        "filename": "shared/sepolicy/vendor/property_contexts",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1187124
+      },
+      "writtenOn": "2021-05-27T07:04:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "876af507_3de396f3",
+      "range": {
+        "startLine": 15,
+        "startChar": 42,
+        "endLine": 15,
+        "endChar": 58
+      },
+      "revId": "3c3e1332ec453345fca816d56a46e9c861d48a32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70aa5f86_0ef269c0",
@@ -106,6 +202,30 @@
       "writtenOn": "2021-05-26T23:44:00Z",
       "side": 1,
       "message": "nit: vendor_net_bridged?",
+      "range": {
+        "startLine": 16,
+        "startChar": 35,
+        "endLine": 16,
+        "endChar": 45
+      },
+      "revId": "3c3e1332ec453345fca816d56a46e9c861d48a32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b3c448f_deae3202",
+        "filename": "shared/sepolicy/vendor/property_contexts",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1187124
+      },
+      "writtenOn": "2021-05-27T07:04:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70aa5f86_0ef269c0",
       "range": {
         "startLine": 16,
         "startChar": 35,
