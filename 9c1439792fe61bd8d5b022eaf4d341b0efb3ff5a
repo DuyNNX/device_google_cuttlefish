@@ -22,6 +22,30 @@
       },
       "revId": "9c1439792fe61bd8d5b022eaf4d341b0efb3ff5a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44c7cf90_a98f53b8",
+        "filename": "guest/hals/keymint/remote/remote_keymint_device.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1043663
+      },
+      "writtenOn": "2021-05-27T21:04:35Z",
+      "side": 1,
+      "message": "The documentation needs to be changed to specify that only KeyMint-enforced parameters may be returned, Keystore-enforced parameters must not be returned.",
+      "parentUuid": "70a0febc_31208444",
+      "range": {
+        "startLine": 445,
+        "startChar": 6,
+        "endLine": 445,
+        "endChar": 11
+      },
+      "revId": "9c1439792fe61bd8d5b022eaf4d341b0efb3ff5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
