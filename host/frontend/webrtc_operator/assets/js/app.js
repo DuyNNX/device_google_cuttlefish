@@ -22,6 +22,8 @@ function ConnectToDevice(device_id) {
   createToggleControl(keyboardCaptureCtrl, "keyboard", onKeyboardCaptureToggle);
   const micCaptureCtrl = document.getElementById('mic-capture-control');
   createToggleControl(micCaptureCtrl, "mic", onMicCaptureToggle);
+  const cameraCtrl = document.getElementById('camera-control');
+  createToggleControl(cameraCtrl, "videocam", onVideoCaptureToggle);
 
   const deviceScreen = document.getElementById('device-screen');
   const deviceAudio = document.getElementById('device-audio');
@@ -135,6 +137,25 @@ function ConnectToDevice(device_id) {
       });
 
       resizeDeviceView();
+    }
+    if (message_data.event == 'VIRTUAL_DEVICE_CAPTURE_IMAGE') {
+      if (deviceConnection.cameraEnabled) {
+        takePhoto();
+      }
+    }
+  }
+
+  function takePhoto() {
+    const imageCapture = deviceConnection.imageCapture;
+    if (imageCapture) {
+      const photoSettings = {
+        imageWidth: deviceConnection.cameraWidth,
+        imageHeight: deviceConnection.cameraHeight
+      }
+      imageCapture.takePhoto(photoSettings)
+        .then(blob => blob.arrayBuffer())
+        .then(buffer => deviceConnection.sendOrQueueCameraData(buffer))
+        .catch(error => console.log(error));
     }
   }
 
@@ -394,6 +415,10 @@ function ConnectToDevice(device_id) {
 
   function onMicCaptureToggle(enabled) {
     deviceConnection.useMic(enabled);
+  }
+
+  function onVideoCaptureToggle(enabled) {
+    deviceConnection.useVideo(enabled);
   }
 
   function cmdConsole(consoleViewName, consoleInputName) {
