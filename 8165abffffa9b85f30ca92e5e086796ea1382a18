@@ -46,6 +46,30 @@
       },
       "revId": "8165abffffa9b85f30ca92e5e086796ea1382a18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10ad9887_ef77fd62",
+        "filename": "shared/config/manifest.xml",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-06-01T21:02:12Z",
+      "side": 1,
+      "message": "yeah, but still, this line should be dropped in this CL",
+      "parentUuid": "adb81816_4226e517",
+      "range": {
+        "startLine": 20,
+        "startChar": 26,
+        "endLine": 20,
+        "endChar": 27
+      },
+      "revId": "8165abffffa9b85f30ca92e5e086796ea1382a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
