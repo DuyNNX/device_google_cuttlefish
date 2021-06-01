@@ -46,6 +46,30 @@
       },
       "revId": "e0b366a91c2a6eecf03dd86ba15b0617f70d9f8f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7575758_a7c6d11c",
+        "filename": "vsoc_arm_only/phone/aosp_cf.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-06-01T17:03:11Z",
+      "side": 1,
+      "message": "\"This temporarily inherits from go_512 as we cannot start U-Boot with\nmore than 1GB RAM (probably a U-Boot bug) and we cannot start Linux\nwith more than 512MB RAM (probably another U-Boot bug).\"\n\nThis is the reason. We don\u0027t inherit from \"mainline\" which normally sets these, so there is some copy/paste for ARM.",
+      "parentUuid": "ef85fe70_925ddeb4",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 55
+      },
+      "revId": "e0b366a91c2a6eecf03dd86ba15b0617f70d9f8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
