@@ -16,6 +16,24 @@
       "message": "If we do need a revert, this is the only change necessary. The rest of the cf-rkp topic only applies if remote keymint is used, and this revert will switch back from remote keymint to a local software implementation.",
       "revId": "c71b7377e04a1df4ba93ffce794e14b11d6e6557",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49e0fa0a_074a1a39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2021-06-01T15:20:11Z",
+      "side": 1,
+      "message": "In fact, it\u0027s probably easier to just submit a new CL that flips remote keymint off. I\u0027ll submit this as a new CL if it turns out this is the root cause:\n\ndiff --git a/shared/device.mk b/shared/device.mk\nindex 1ab340666..0dde825d4 100644\n--- a/shared/device.mk\n+++ b/shared/device.mk\n@@ -449,7 +449,7 @@ PRODUCT_PACKAGES +\u003d \\\n # Gatekeeper\n #\n ifeq ($(LOCAL_GATEKEEPER_PRODUCT_PACKAGE),)\n-       LOCAL_GATEKEEPER_PRODUCT_PACKAGE :\u003d android.hardware.gatekeeper@1.0-service.remote\n+       LOCAL_GATEKEEPER_PRODUCT_PACKAGE :\u003d android.hardware.gatekeeper@1.0-service.software\n endif\n PRODUCT_PACKAGES +\u003d \\\n     $(LOCAL_GATEKEEPER_PRODUCT_PACKAGE)\n@@ -504,7 +504,7 @@ PRODUCT_PACKAGES +\u003d \\\n # KeyMint HAL\n #\n ifeq ($(LOCAL_KEYMINT_PRODUCT_PACKAGE),)\n-       LOCAL_KEYMINT_PRODUCT_PACKAGE :\u003d android.hardware.security.keymint-service.remote\n+       LOCAL_KEYMINT_PRODUCT_PACKAGE :\u003d android.hardware.security.keymint-service\n endif\n  PRODUCT_PACKAGES +\u003d \\\n     $(LOCAL_KEYMINT_PRODUCT_PACKAGE)",
+      "parentUuid": "d869ca42_02856cbb",
+      "revId": "c71b7377e04a1df4ba93ffce794e14b11d6e6557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
