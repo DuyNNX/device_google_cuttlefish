@@ -22,6 +22,30 @@
       },
       "revId": "e0b366a91c2a6eecf03dd86ba15b0617f70d9f8f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef85fe70_925ddeb4",
+        "filename": "vsoc_arm_only/phone/aosp_cf.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1439319
+      },
+      "writtenOn": "2021-06-01T07:54:35Z",
+      "side": 1,
+      "message": "I am not aware why these files are listed here. They were added in aosp/1498496, so perhaps adelva@ has more context.",
+      "parentUuid": "ffdc1f44_71f3d295",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 55
+      },
+      "revId": "e0b366a91c2a6eecf03dd86ba15b0617f70d9f8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
