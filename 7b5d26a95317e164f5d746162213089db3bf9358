@@ -22,6 +22,30 @@
       },
       "revId": "7b5d26a95317e164f5d746162213089db3bf9358",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "226241aa_f360a09a",
+        "filename": "guest/commands/dlkm_loader/Android.bp",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-06-01T20:50:33Z",
+      "side": 1,
+      "message": "Good catch. I added it in when I was first debugging this. Removed now.",
+      "parentUuid": "3570335b_7c741be0",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 25
+      },
+      "revId": "7b5d26a95317e164f5d746162213089db3bf9358",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
