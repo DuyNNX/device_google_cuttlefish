@@ -52,6 +52,24 @@
       "parentUuid": "49e0fa0a_074a1a39",
       "revId": "c71b7377e04a1df4ba93ffce794e14b11d6e6557",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf8fe987_c4140de6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-06-01T19:57:00Z",
+      "side": 1,
+      "message": "Agreed, gave a +2 on the other change.",
+      "parentUuid": "70b0e758_a07488b2",
+      "revId": "c71b7377e04a1df4ba93ffce794e14b11d6e6557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
