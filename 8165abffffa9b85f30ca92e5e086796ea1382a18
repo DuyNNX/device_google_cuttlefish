@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d3339dd_d5c41fa3",
+        "filename": "shared/config/manifest.xml",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-06-01T19:27:25Z",
+      "side": 1,
+      "message": "This is useless because cuttlefish is using GKI, and /proc/version reports (e.g.)\n\n```\n5.10.35-android12-4-00865-gd9d0c09e0a3b-ab7349034\n```\n\nThe version from /proc/version overrides this value.",
+      "range": {
+        "startLine": 20,
+        "startChar": 26,
+        "endLine": 20,
+        "endChar": 27
+      },
+      "revId": "8165abffffa9b85f30ca92e5e086796ea1382a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
