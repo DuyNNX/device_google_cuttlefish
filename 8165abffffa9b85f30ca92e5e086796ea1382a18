@@ -70,6 +70,30 @@
       },
       "revId": "8165abffffa9b85f30ca92e5e086796ea1382a18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a3aa399_ad0b6b5b",
+        "filename": "shared/config/manifest.xml",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-06-01T21:34:37Z",
+      "side": 1,
+      "message": "I was thinking of leaving it for now. It doesn\u0027t hurt to have it explicitlya. Separately, we should have a check/test which validates this version against the kernel (not silently ignoring it). If we want to deprecate it at that point, we can Though, really, it doesn\u0027t hurt to have it explicitly.",
+      "parentUuid": "10ad9887_ef77fd62",
+      "range": {
+        "startLine": 20,
+        "startChar": 26,
+        "endLine": 20,
+        "endChar": 27
+      },
+      "revId": "8165abffffa9b85f30ca92e5e086796ea1382a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
