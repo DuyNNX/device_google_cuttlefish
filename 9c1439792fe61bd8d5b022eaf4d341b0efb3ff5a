@@ -46,6 +46,30 @@
       },
       "revId": "9c1439792fe61bd8d5b022eaf4d341b0efb3ff5a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a95c8c14_0b7c54e2",
+        "filename": "guest/hals/keymint/remote/remote_keymint_device.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2021-06-01T18:34:47Z",
+      "side": 1,
+      "message": "Fixing wording here: aosp/1723364",
+      "parentUuid": "44c7cf90_a98f53b8",
+      "range": {
+        "startLine": 445,
+        "startChar": 6,
+        "endLine": 445,
+        "endChar": 11
+      },
+      "revId": "9c1439792fe61bd8d5b022eaf4d341b0efb3ff5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
