@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d869ca42_02856cbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2021-06-01T15:07:23Z",
+      "side": 1,
+      "message": "If we do need a revert, this is the only change necessary. The rest of the cf-rkp topic only applies if remote keymint is used, and this revert will switch back from remote keymint to a local software implementation.",
+      "revId": "c71b7377e04a1df4ba93ffce794e14b11d6e6557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
