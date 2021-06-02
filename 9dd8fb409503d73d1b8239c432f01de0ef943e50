@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22d114c9_c2b170eb",
+        "filename": "host/libs/websocket/websocket_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-06-02T00:24:21Z",
+      "side": 1,
+      "message": "I\u0027m assuming this is to match this declaration: https://cs.android.com/android/platform/superproject/+/master:external/libwebsockets/include/libwebsockets/lws-http.h;l\u003d268;drc\u003d9a1f184915cc5f4d41b6d0ddac349b83ee7200c0\n\nBut since LWS_ROLE_H2 is defined unconditionally for android ( https://cs.android.com/android/platform/superproject/+/master:external/libwebsockets/include/lws_config.h;l\u003d93;drc\u003d6379e25fe4aa9ef43c7311202c6487cc6440b07b ) do we need to make this conditional as well?\n\nThe concern comes from here: https://google.github.io/styleguide/cppguide.html#Preprocessor_Macros\n\n  Instead of using a macro to conditionally compile code ... well, don\u0027t do that at all (except, of course, for the #define guards to prevent double inclusion of header files). It makes testing much more difficult.",
+      "range": {
+        "startLine": 112,
+        "startChar": 4,
+        "endLine": 112,
+        "endChar": 24
+      },
+      "revId": "9dd8fb409503d73d1b8239c432f01de0ef943e50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
