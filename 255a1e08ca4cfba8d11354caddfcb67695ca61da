@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9309d816_d151e1da",
+        "filename": "host/commands/kernel_log_monitor/kernel_log_server.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-06-02T22:07:09Z",
+      "side": 1,
+      "message": "nit: Can kInformationalPatterns and kStageTable have structs defined for them rather than being tuples, following https://google.github.io/styleguide/cppguide.html#Structs_vs._Tuples ?\n\nThe structured bindings in the for loops should still work following https://en.cppreference.com/w/cpp/language/structured_binding#Case_3:_binding_to_data_members\n\nAlternatively for kInformationalPatterns, the structured bindings can still work while keeping it a std::map.",
+      "range": {
+        "startLine": 39,
+        "startChar": 10,
+        "endLine": 39,
+        "endChar": 56
+      },
+      "revId": "255a1e08ca4cfba8d11354caddfcb67695ca61da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49c465fa_a5462d42",
+        "filename": "host/commands/kernel_log_monitor/kernel_log_server.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-06-02T22:07:09Z",
+      "side": 1,
+      "message": "kScreenChangedMessage seems like the only message type that actually has key\u003dvalue data.\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/guest/monitoring/cuttlefish_service/java/com/android/google/gce/gceservice/EventReporter.java;l\u003d127;drc\u003d55be4c7ae422ddcd21b8330135470137418dbbda\n\nCompared to:\n\nkBootStartedMessage: https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/guest/monitoring/cuttlefish_service/java/com/android/google/gce/gceservice/EventReporter.java;l\u003d123;drc\u003d55be4c7ae422ddcd21b8330135470137418dbbda\n\nkBootCompletedMesage: https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/guest/monitoring/cuttlefish_service/java/com/android/google/gce/gceservice/EventReporter.java;l\u003d107;drc\u003d55be4c7ae422ddcd21b8330135470137418dbbda\n\nkBootFailedMessage: https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/guest/monitoring/cuttlefish_service/java/com/android/google/gce/gceservice/EventReporter.java;l\u003d69;drc\u003d55be4c7ae422ddcd21b8330135470137418dbbda\n\nkMobileNetworkConnectedMessage: https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/guest/monitoring/cuttlefish_service/java/com/android/google/gce/gceservice/ConnectivityChecker.java;l\u003d63;drc\u003d57ccc6559afe00466316180e83d02fde51dc219c\n\nkEthernetConnectedMessage: https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/guest/monitoring/cuttlefish_service/java/com/android/google/gce/gceservice/ConnectivityChecker.java;l\u003d67;drc\u003d57ccc6559afe00466316180e83d02fde51dc219c",
+      "range": {
+        "startLine": 58,
+        "startChar": 17,
+        "endLine": 58,
+        "endChar": 38
+      },
+      "revId": "255a1e08ca4cfba8d11354caddfcb67695ca61da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a939cd44_91d2ee01",
+        "filename": "host/commands/kernel_log_monitor/kernel_log_server.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-06-02T22:07:09Z",
+      "side": 1,
+      "message": "nit: maybe KernelStarted or EnteredKernel? \"early boot\" is a bit vague.",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 18
+      },
+      "revId": "255a1e08ca4cfba8d11354caddfcb67695ca61da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
