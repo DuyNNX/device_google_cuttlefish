@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26f34b2f_f7c54cce",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-06-02T22:55:52Z",
+      "side": 1,
+      "message": "Please return\n\n  {static_cast\u003cFeature*\u003e(kernel_log_pipe_provider)}\n\nhere to make sure the setup steps respect the dependency ordering.",
+      "range": {
+        "startLine": 475,
+        "startChar": 63,
+        "endLine": 475,
+        "endChar": 73
+      },
+      "revId": "f7f1e460ab4458cd1bba9ff8562c3047ae2a1e28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dee327bf_f80a6c85",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-06-02T22:55:52Z",
+      "side": 1,
+      "message": "After the dependency information is reported in Dependencies() it should be possible to assign this in Setup() instead. This lets Setup() report whether the KernelLogPipe() call was successful.",
+      "range": {
+        "startLine": 507,
+        "startChar": 2,
+        "endLine": 507,
+        "endChar": 28
+      },
+      "revId": "f7f1e460ab4458cd1bba9ff8562c3047ae2a1e28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a699807_48e73d00",
+        "filename": "host/commands/secure_env/secure_env.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-06-02T22:55:52Z",
+      "side": 1,
+      "message": "Please add `nullptr` so it\u0027s obvious these are zero-initialized (I always forget what the initialization rules are)",
+      "range": {
+        "startLine": 83,
+        "startChar": 55,
+        "endLine": 83,
+        "endChar": 57
+      },
+      "revId": "f7f1e460ab4458cd1bba9ff8562c3047ae2a1e28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be1df2d6_cec26f5b",
+        "filename": "host/commands/secure_env/secure_env.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-06-02T22:55:52Z",
+      "side": 1,
+      "message": "Could this get in a bad state if the device restarts before boot completes? That would make it see multiple boot start messages. It seems simpler to always re-exec.",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 0
+      },
+      "revId": "f7f1e460ab4458cd1bba9ff8562c3047ae2a1e28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53a2ceec_ad3891d8",
+        "filename": "host/commands/secure_env/secure_env.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-06-02T22:55:52Z",
+      "side": 1,
+      "message": "nit: please log this as DEBUG: It\u0027s worth putting in log messages, but probably not displaying in the console.",
+      "range": {
+        "startLine": 112,
+        "startChar": 12,
+        "endLine": 112,
+        "endChar": 16
+      },
+      "revId": "f7f1e460ab4458cd1bba9ff8562c3047ae2a1e28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c457c876_4ffbe360",
+        "filename": "host/commands/secure_env/secure_env.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-06-02T22:55:52Z",
+      "side": 1,
+      "message": "nit: please join this thread at the end.",
+      "range": {
+        "startLine": 226,
+        "startChar": 14,
+        "endLine": 226,
+        "endChar": 31
+      },
+      "revId": "f7f1e460ab4458cd1bba9ff8562c3047ae2a1e28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
