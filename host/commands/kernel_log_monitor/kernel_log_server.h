@@ -37,6 +37,9 @@ enum Event : int32_t {
   AdbdStarted = 5,
   ScreenChanged = 6,
   EthernetNetworkConnected = 7,
+  EarlyBootStarted = 8,  // BootStarted actually comes quite late in the boot.
+                         // EarlyBootStarted is the earliest possible indicator
+                         // that we're booting the device.
 };
 
 enum class SubscriptionAction {
