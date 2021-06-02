@@ -1,0 +1,47 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000011394261",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1725851?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "c69e85db_e4c5aa34",
+          "description": "Change to \"host/commands/secure_env/secure_env.cpp\"",
+          "replacements": [
+            {
+              "path": "host/commands/secure_env/secure_env.cpp",
+              "range": {
+                "startLine": 74,
+                "startChar": 24,
+                "endLine": 74,
+                "endChar": 35
+              },
+              "replacement": "intentionally"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "f1aec76e_1cbd7556",
+        "filename": "host/commands/secure_env/secure_env.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-06-02T20:39:35Z",
+      "side": 1,
+      "message": "Common typo found: \"intentially\" -- should it be \"intentionally\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 74,
+        "startChar": 24,
+        "endLine": 74,
+        "endChar": 35
+      },
+      "revId": "ce2ac73ca1d3fad989aa1d9da086ddc671fbbc16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
