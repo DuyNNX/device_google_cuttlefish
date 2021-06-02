@@ -70,6 +70,30 @@
       },
       "revId": "e0b366a91c2a6eecf03dd86ba15b0617f70d9f8f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86509178_85b65934",
+        "filename": "vsoc_arm_only/phone/aosp_cf.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-06-02T00:16:18Z",
+      "side": 1,
+      "message": "Thanks for the explanation.",
+      "parentUuid": "d7575758_a7c6d11c",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 55
+      },
+      "revId": "e0b366a91c2a6eecf03dd86ba15b0617f70d9f8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
