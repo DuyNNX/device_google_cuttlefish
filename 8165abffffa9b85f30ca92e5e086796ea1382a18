@@ -142,6 +142,30 @@
       },
       "revId": "8165abffffa9b85f30ca92e5e086796ea1382a18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "648738c1_dc7ce9a5",
+        "filename": "shared/config/manifest.xml",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-06-02T01:07:27Z",
+      "side": 1,
+      "message": "Build will pass if you update the kernel in this topic.\n\nBut even if so, I still think this line should be deleted because:\n\n- Single source of truth;\n- cuttlefish is often used as an example for vendors to implement their device. We shouldn\u0027t encourage them to specify kernel target level in vendor manifest if they use GKI, because this is unnecessary coupling. I explicitly allow them to not specify this if they are using GKI since S.",
+      "parentUuid": "4bead496_3127bc3d",
+      "range": {
+        "startLine": 20,
+        "startChar": 26,
+        "endLine": 20,
+        "endChar": 27
+      },
+      "revId": "8165abffffa9b85f30ca92e5e086796ea1382a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
