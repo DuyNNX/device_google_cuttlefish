@@ -166,6 +166,30 @@
       },
       "revId": "8165abffffa9b85f30ca92e5e086796ea1382a18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad20d745_8035c2bc",
+        "filename": "shared/config/manifest.xml",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-06-02T01:12:18Z",
+      "side": 1,
+      "message": "I kind of like having it as an explicit declaration, not based on what happens to be installed. For instance, like how we list HALs here rather than checking which ones are available at runtime. Unless it\u0027s causing a problem, I\u0027m happy leaving it as-is. We can always remove it later.",
+      "parentUuid": "648738c1_dc7ce9a5",
+      "range": {
+        "startLine": 20,
+        "startChar": 26,
+        "endLine": 20,
+        "endChar": 27
+      },
+      "revId": "8165abffffa9b85f30ca92e5e086796ea1382a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
