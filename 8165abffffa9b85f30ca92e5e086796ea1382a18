@@ -94,6 +94,30 @@
       },
       "revId": "8165abffffa9b85f30ca92e5e086796ea1382a18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e183c764_dfa0dcdd",
+        "filename": "shared/config/manifest.xml",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-06-02T01:01:51Z",
+      "side": 1,
+      "message": "aosp/1723956 will make this an error.\n\n\u003e It doesn\u0027t hurt to have it explicitly\n\nIt does; this line is useless (before aosp/1723956, because libvintf always reads from /proc/version) and will become a build error after aosp/1723956.",
+      "parentUuid": "2a3aa399_ad0b6b5b",
+      "range": {
+        "startLine": 20,
+        "startChar": 26,
+        "endLine": 20,
+        "endChar": 27
+      },
+      "revId": "8165abffffa9b85f30ca92e5e086796ea1382a18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
