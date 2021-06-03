@@ -21,6 +21,7 @@
 #include <android/binder_process.h>
 
 #include <keymaster/android_keymaster_messages.h>
+#include <keymaster/keymaster_configuration.h>
 #include <keymaster/km_version.h>
 #include <keymaster/soft_keymaster_logger.h>
 
