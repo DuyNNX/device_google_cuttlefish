@@ -47,7 +47,10 @@ private:
   std::vector<keymaster_algorithm_t> supported_algorithms_;
   uint32_t os_version_;
   uint32_t os_patchlevel_;
-public:
+  std::optional<uint32_t> vendor_patchlevel_;
+  std::optional<uint32_t> boot_patchlevel_;
+
+ public:
   TpmKeymasterContext(TpmResourceManager&, keymaster::KeymasterEnforcement&);
   ~TpmKeymasterContext() = default;
 
@@ -107,4 +110,16 @@ public:
 
   keymaster::RemoteProvisioningContext* GetRemoteProvisioningContext()
       const override;
+
+  keymaster_error_t SetSystemPatchlevels(uint32_t vendor_patchlevel,
+                                         uint32_t boot_patchlevel) override {
+    vendor_patchlevel_ = vendor_patchlevel;
+    boot_patchlevel_ = boot_patchlevel;
+    return KM_ERROR_OK;
+  }
+
+  std::pair<std::optional<uint32_t>, std::optional<uint32_t>>
+  GetSystemPatchlevels() const override {
+    return std::pair(vendor_patchlevel_, boot_patchlevel_);
+  }
 };
