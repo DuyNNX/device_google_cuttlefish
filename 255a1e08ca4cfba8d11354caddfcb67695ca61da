@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7314301d_e29cc6c1",
+        "filename": "host/commands/kernel_log_monitor/kernel_log_server.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2021-06-03T20:14:11Z",
+      "side": 1,
+      "message": "Oh nice. I didn\u0027t realize structured binding worked for structs.\n\nThe problem with map + string is that it flirts with the static initialization order fiasco, which I generally try to avoid as much as possible. In this specific case, it\u0027s probably \"just fine\", but any time I see non-trivial, heap-allocated things as globals I have very mixed feelings :)",
+      "parentUuid": "9309d816_d151e1da",
+      "range": {
+        "startLine": 39,
+        "startChar": 10,
+        "endLine": 39,
+        "endChar": 56
+      },
+      "revId": "255a1e08ca4cfba8d11354caddfcb67695ca61da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49c465fa_a5462d42",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b5ed3fb_f73292b7",
+        "filename": "host/commands/kernel_log_monitor/kernel_log_server.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2021-06-03T20:14:11Z",
+      "side": 1,
+      "message": "I was playing it _super_ safe here, not wanting to change any existing behavior. That seemed the safest. However, I can go ahead and change more of them to kBare if you are certain it\u0027s safe.\n\nThat said, I tlooks like kBootFailed does have some additional data, so I\u0027m reticent to change the parsing behavior:\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/guest/monitoring/cuttlefish_service/java/com/android/google/gce/gceservice/EventReporter.java;l\u003d69;drc\u003d55be4c7ae422ddcd21b8330135470137418dbbda",
+      "parentUuid": "49c465fa_a5462d42",
+      "range": {
+        "startLine": 58,
+        "startChar": 17,
+        "endLine": 58,
+        "endChar": 38
+      },
+      "revId": "255a1e08ca4cfba8d11354caddfcb67695ca61da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a939cd44_91d2ee01",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-06-02T22:07:09Z",
       "side": 1,
       "message": "nit: maybe KernelStarted or EnteredKernel? \"early boot\" is a bit vague.",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 18
+      },
+      "revId": "255a1e08ca4cfba8d11354caddfcb67695ca61da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a913164_e464db19",
+        "filename": "host/commands/kernel_log_monitor/kernel_log_server.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2021-06-03T20:14:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a939cd44_91d2ee01",
       "range": {
         "startLine": 40,
         "startChar": 2,
