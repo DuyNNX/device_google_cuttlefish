@@ -86,6 +86,8 @@ class RemoteKeymaster {
       const VerifyAuthorizationRequest& request);
   DeviceLockedResponse DeviceLocked(const DeviceLockedRequest& request);
   EarlyBootEndedResponse EarlyBootEnded();
+  ConfigurePatchlevelsResponse ConfigurePatchlevels(
+      const ConfigurePatchlevelsRequest& request);
   void GenerateTimestampToken(GenerateTimestampTokenRequest& request,
                               GenerateTimestampTokenResponse* response);
 
