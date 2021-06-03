@@ -21,6 +21,7 @@
 #include <android/binder_process.h>
 
 #include <keymaster/android_keymaster_messages.h>
+#include <keymaster/keymaster_configuration.h>
 #include <keymaster/km_version.h>
 #include <keymaster/soft_keymaster_logger.h>
 
@@ -91,9 +92,20 @@ int main(int, char** argv) {
 
   cuttlefish::KeymasterChannel keymasterChannel(fd, fd);
 
-  keymaster::RemoteKeymaster remote_keymaster(
-      &keymasterChannel, keymaster::MessageVersion(
-                             keymaster::KmVersion::KEYMINT_1, 0 /* km_date */));
+  int32_t message_version = keymaster::MessageVersion(
+      keymaster::KmVersion::KEYMINT_1, 0 /* km_date */);
+  keymaster::RemoteKeymaster remote_keymaster(&keymasterChannel,
+                                              message_version);
+
+  keymaster::ConfigurePatchlevelsRequest req(message_version);
+  req.vendor_patchlevel = keymaster::GetVendorPatchlevel();
+  req.boot_patchlevel = 0;
+
+  keymaster::ConfigurePatchlevelsResponse rsp =
+      remote_keymaster.ConfigurePatchlevels(req);
+  if (rsp.error != KM_ERROR_OK) {
+    LOG(ERROR) << "Failed to configure keymaster patchlevels: " << rsp.error;
+  }
 
   if (!remote_keymaster.Initialize()) {
     LOG(FATAL) << "Could not initialize keymaster";

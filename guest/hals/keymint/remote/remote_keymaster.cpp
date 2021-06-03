@@ -248,4 +248,11 @@ void RemoteKeymaster::GenerateTimestampToken(
   ForwardCommand(GENERATE_TIMESTAMP_TOKEN, request, response);
 }
 
+ConfigurePatchlevelsResponse RemoteKeymaster::ConfigurePatchlevels(
+    const ConfigurePatchlevelsRequest& request) {
+  ConfigurePatchlevelsResponse response(message_version());
+  ForwardCommand(CONFIGURE_PATCHLEVELS, request, &response);
+  return response;
+}
+
 }  // namespace keymaster
