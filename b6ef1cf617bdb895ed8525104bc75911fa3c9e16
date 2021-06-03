@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fba637b5_02bf4f98",
+        "filename": "host/libs/websocket/websocket_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-06-03T20:48:19Z",
+      "side": 1,
+      "message": "Does this copy the contents of the c-strings like ssl_ca_filepath inside `\u0026info`? It looks like some of the `std::string`s backing the memory in `info` go out of scope when this returns.",
+      "range": {
+        "startLine": 89,
+        "startChar": 13,
+        "endLine": 89,
+        "endChar": 39
+      },
+      "revId": "b6ef1cf617bdb895ed8525104bc75911fa3c9e16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
