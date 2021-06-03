@@ -16,6 +16,24 @@
       "message": "nit: Please squash this into aosp/1725850, it looks like this has the changes from the review comments on that CL.",
       "revId": "280b3052de3bf7dedf1450848f916115f0fc610f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b4a4971_c02fef15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2021-06-03T20:43:16Z",
+      "side": 1,
+      "message": "Doh!\n\nI used \"squash\" instead of \"fixup\" when I rebased.",
+      "parentUuid": "8d8666d2_5d2e4aa9",
+      "revId": "280b3052de3bf7dedf1450848f916115f0fc610f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
