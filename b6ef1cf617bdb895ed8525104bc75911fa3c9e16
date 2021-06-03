@@ -22,6 +22,30 @@
       },
       "revId": "b6ef1cf617bdb895ed8525104bc75911fa3c9e16",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c27cd9d9_d3a9498b",
+        "filename": "host/libs/websocket/websocket_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-06-03T21:25:44Z",
+      "side": 1,
+      "message": "it\u0027s copied: https://cs.android.com/android/platform/superproject/+/master:external/libwebsockets/lib/core-net/vhost.c;l\u003d586;drc\u003dmaster;bpv\u003d1;bpt\u003d1",
+      "parentUuid": "fba637b5_02bf4f98",
+      "range": {
+        "startLine": 89,
+        "startChar": 13,
+        "endLine": 89,
+        "endChar": 39
+      },
+      "revId": "b6ef1cf617bdb895ed8525104bc75911fa3c9e16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
