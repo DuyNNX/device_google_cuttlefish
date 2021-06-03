@@ -64,6 +64,16 @@ bool RemoteKeymaster::Initialize() {
 
   if (rsp.error != KM_ERROR_OK) {
     LOG(ERROR) << "Failed to configure keymaster: " << rsp.error;
+  }
+
+  ConfigurePatchlevelsRequest patch_req(message_version());
+  patch_req.vendor_patchlevel = GetVendorPatchlevel();
+  patch_req.boot_patchlevel = 0;
+
+  ConfigurePatchlevelsResponse patch_rsp = ConfigurePatchlevels(patch_req);
+  if (patch_rsp.error != KM_ERROR_OK) {
+    LOG(ERROR) << "Failed to configure keymaster patchlevels: "
+               << patch_rsp.error;
     return false;
   }
 
@@ -246,6 +256,13 @@ void RemoteKeymaster::GenerateTimestampToken(
     GenerateTimestampTokenResponse* response) {
   // TODO(aosp/1641315): Send a message to the host.
   ForwardCommand(GENERATE_TIMESTAMP_TOKEN, request, response);
+}
+
+ConfigurePatchlevelsResponse RemoteKeymaster::ConfigurePatchlevels(
+    const ConfigurePatchlevelsRequest& request) {
+  ConfigurePatchlevelsResponse response(message_version());
+  ForwardCommand(CONFIGURE_PATCHLEVELS, request, &response);
+  return response;
 }
 
 }  // namespace keymaster
