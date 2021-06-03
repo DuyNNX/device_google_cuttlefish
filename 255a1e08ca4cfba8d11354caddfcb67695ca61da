@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f08665fc_2ff9e0ae",
+        "filename": "host/commands/kernel_log_monitor/kernel_log_server.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-06-03T20:42:46Z",
+      "side": 1,
+      "message": "Yeah good call on the static initialization issue. I think the code here before already violates the style guide ( https://google.github.io/styleguide/cppguide.html#Static_and_Global_Variables ) as written so this is probably worth revisiting later.",
+      "parentUuid": "7314301d_e29cc6c1",
+      "range": {
+        "startLine": 39,
+        "startChar": 10,
+        "endLine": 39,
+        "endChar": 56
+      },
+      "revId": "255a1e08ca4cfba8d11354caddfcb67695ca61da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49c465fa_a5462d42",
