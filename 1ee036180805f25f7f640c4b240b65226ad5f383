@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2581986b_d78370af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-06-03T19:50:59Z",
+      "side": 1,
+      "message": "API level 32 requires FCM level 7 requires the updated kernel - so I can\u0027t submit any of this yet (still - this is ready whenever the kernel can be updated - might even add it to the same topic, though the kernel should be able to go by itself)",
+      "revId": "1ee036180805f25f7f640c4b240b65226ad5f383",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
