@@ -43,6 +43,8 @@ cvd_host_tools = [
     "config_server",
     "console_forwarder",
     "crosvm",
+    "cvd",
+    "cvd_internal_stop",
     "cvd_host_bugreport",
     "cvd_status",
     "extract-ikconfig",
