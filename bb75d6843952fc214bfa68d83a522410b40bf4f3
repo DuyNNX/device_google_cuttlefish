@@ -206,6 +206,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10e5eee2_d2608172",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-06-04T22:08:12Z",
+      "side": 1,
+      "message": "yeah, computing the next version if has_development should be equivalent.",
+      "parentUuid": "8174570b_88a1cee9",
+      "range": {
+        "startLine": 288,
+        "startChar": 0,
+        "endLine": 288,
+        "endChar": 27
+      },
+      "revId": "bb75d6843952fc214bfa68d83a522410b40bf4f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba411aa9_50b02091",
