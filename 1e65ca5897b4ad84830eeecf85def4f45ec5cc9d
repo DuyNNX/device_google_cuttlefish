@@ -22,6 +22,30 @@
       },
       "revId": "1e65ca5897b4ad84830eeecf85def4f45ec5cc9d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d246e991_f0f1bbf8",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-06-04T23:36:29Z",
+      "side": 0,
+      "message": "Unresolving for better visibility",
+      "parentUuid": "5412c43f_bd060976",
+      "range": {
+        "startLine": 261,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 61
+      },
+      "revId": "1e65ca5897b4ad84830eeecf85def4f45ec5cc9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
