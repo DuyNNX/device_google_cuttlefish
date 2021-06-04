@@ -25,10 +25,9 @@
 #include "common/libs/utils/subprocess.h"
 #include "host/commands/launch/filesystem_explorer.h"
 #include "host/libs/config/cuttlefish_config.h"
-#include "host/libs/config/host_tools_version.h"
 #include "host/libs/config/fetcher_config.h"
-
-#include "flag_forwarder.h"
+#include "host/libs/config/host_tools_version.h"
+#include "host/libs/flag_forwarder/flag_forwarder.h"
 
 /**
  * If stdin is a tty, that means a user is invoking launch_cvd on the command
