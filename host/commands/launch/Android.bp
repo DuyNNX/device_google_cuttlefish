@@ -21,7 +21,6 @@ cc_binary {
     name: "launch_cvd",
     srcs: [
         "filesystem_explorer.cc",
-        "flag_forwarder.cc",
         "launch_cvd.cc",
     ],
     shared_libs: [
@@ -35,6 +34,7 @@ cc_binary {
     ],
     static_libs: [
         "libcuttlefish_host_config",
+        "libcuttlefish_flag_forwarder",
         "libcuttlefish_vm_manager",
         "libgflags",
     ],
