@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64ecb3f6_d48e7e7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1882190
+      },
+      "writtenOn": "2021-06-04T21:42:15Z",
+      "side": 1,
+      "message": "Hi Jason,\n\nI was trying to run gfxstream and kept getting: \"did not detect prerequisites for accelerated rendering\".  Is finding \u0027mesa\u0027 in vendor string supposed to mean it is likely to be hardware accelerated?\n\nThanks,\n-Josh",
+      "revId": "348a2f4e1f65fb05c11fe350b7f3c100e6861f68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
