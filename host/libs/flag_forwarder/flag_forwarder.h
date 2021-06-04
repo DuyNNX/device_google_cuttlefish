@@ -26,7 +26,7 @@ class FlagForwarder {
   std::set<std::string> subprocesses_;
   std::set<std::unique_ptr<SubprocessFlag>> flags_;
 
-public:
+ public:
   FlagForwarder(std::set<std::string> subprocesses);
   ~FlagForwarder();
   FlagForwarder(FlagForwarder&&) = default;
@@ -35,5 +35,6 @@ public:
   FlagForwarder& operator=(const FlagForwarder&) = delete;
 
   void UpdateFlagDefaults() const;
-  std::vector<std::string> ArgvForSubprocess(const std::string& subprocess) const;
+  std::vector<std::string> ArgvForSubprocess(
+      const std::string& subprocess) const;
 };
