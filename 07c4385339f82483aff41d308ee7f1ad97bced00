@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cda08aeb_3a7c79ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-06-04T20:50:33Z",
+      "side": 1,
+      "message": "So a cl was added internally and reverted. After the revert, there was this extra space. This is what is causing conflicts.\nWould it be better to just cherry-pick the commit and the revert of it, or just have this change in this commit?",
+      "revId": "07c4385339f82483aff41d308ee7f1ad97bced00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
