@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "660fd38e_ef6967c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-06-04T22:13:49Z",
+      "side": 1,
+      "message": "Done. But apparently it\u0027s not enough. Still hitting conflicts on git-master.",
+      "parentUuid": "3fca528b_9ff2edd8",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 32
+      },
+      "revId": "07c4385339f82483aff41d308ee7f1ad97bced00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "cda08aeb_3a7c79ba",
