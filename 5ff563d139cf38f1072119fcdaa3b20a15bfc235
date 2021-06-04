@@ -16,6 +16,24 @@
       "message": "Thanks for being patient on this review!",
       "revId": "5ff563d139cf38f1072119fcdaa3b20a15bfc235",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd458a5e_b85e68c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-06-04T20:22:40Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "parentUuid": "7fbc8040_98b2f2b7",
+      "revId": "5ff563d139cf38f1072119fcdaa3b20a15bfc235",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
