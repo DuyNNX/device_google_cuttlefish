@@ -554,7 +554,7 @@ std::string ToLower(const std::string& v) {
 
 bool IsLikelyAccelerated(const std::string& vendor) {
   const std::string lower_vendor = ToLower(vendor);
-  return lower_vendor.find("mesa") == std::string::npos;
+  return lower_vendor.find("mesa") != std::string::npos;
 }
 
 GraphicsAvailability GetGraphicsAvailability() {
