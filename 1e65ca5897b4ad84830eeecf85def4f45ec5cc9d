@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5412c43f_bd060976",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-06-04T23:36:07Z",
+      "side": 0,
+      "message": "Ram, don\u0027t you want to keep these two lines? When TARGET_KERNEL_USE is 5.4 then it is using kernel/prebuilts/5.4, which are still android12, right?",
+      "range": {
+        "startLine": 261,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 61
+      },
+      "revId": "1e65ca5897b4ad84830eeecf85def4f45ec5cc9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
