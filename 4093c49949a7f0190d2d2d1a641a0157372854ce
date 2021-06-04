@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000011460670",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1707849?revision\u003d2",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "a714c645_237e273f",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-06-04T20:48:52Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027valid\u0027, \u0027validity check\u0027 or \u0027initial check\u0027; see https://source.android.com/setup/contribute/respectful-code for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 277,
+        "startChar": 69,
+        "endLine": 277,
+        "endChar": 75
+      },
+      "revId": "4093c49949a7f0190d2d2d1a641a0157372854ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000011460676",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1707849?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "e91d8a5b_ad5dd95d",
+          "description": "Change to \"tests/hal/hal_implementation_test.cpp\"",
+          "replacements": [
+            {
+              "path": "tests/hal/hal_implementation_test.cpp",
+              "range": {
+                "startLine": 283,
+                "startChar": 11,
+                "endLine": 283,
+                "endChar": 25
+              },
+              "replacement": "implementation"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "fd264218_9d4ff00a",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-06-04T20:48:52Z",
+      "side": 1,
+      "message": "Common typo found: \"implimentation\" -- should it be \"implementation\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 283,
+        "startChar": 11,
+        "endLine": 283,
+        "endChar": 25
+      },
+      "revId": "4093c49949a7f0190d2d2d1a641a0157372854ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
