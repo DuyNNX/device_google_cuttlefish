@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0388965b_c0293942",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-06-04T20:54:16Z",
+      "side": 1,
+      "message": "that is correct. Changed.",
+      "parentUuid": "6b27e4bc_a1d4f380",
+      "range": {
+        "startLine": 276,
+        "startChar": 19,
+        "endLine": 276,
+        "endChar": 24
+      },
+      "revId": "bb75d6843952fc214bfa68d83a522410b40bf4f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b36df228_036f2229",
@@ -87,6 +111,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df4d37af_ab394353",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-06-04T20:54:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b36df228_036f2229",
+      "range": {
+        "startLine": 283,
+        "startChar": 13,
+        "endLine": 283,
+        "endChar": 16
+      },
+      "revId": "bb75d6843952fc214bfa68d83a522410b40bf4f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "290e7095_f9a47dff",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-06-04T20:54:16Z",
+      "side": 1,
+      "message": "Non longer needed since the metadata uses size_t",
+      "parentUuid": "c98de53b_692729dc",
+      "range": {
+        "startLine": 283,
+        "startChar": 18,
+        "endLine": 283,
+        "endChar": 26
+      },
+      "revId": "bb75d6843952fc214bfa68d83a522410b40bf4f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afcfe904_c7ad2e1e",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-05-15T02:32:54Z",
       "side": 1,
       "message": "yeah, we should make it so that it won\u0027t be empty",
+      "range": {
+        "startLine": 288,
+        "startChar": 0,
+        "endLine": 288,
+        "endChar": 27
+      },
+      "revId": "bb75d6843952fc214bfa68d83a522410b40bf4f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8174570b_88a1cee9",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-06-04T20:54:16Z",
+      "side": 1,
+      "message": "It\u0027s empty still and seems ok. WDYT now?",
+      "parentUuid": "afcfe904_c7ad2e1e",
       "range": {
         "startLine": 288,
         "startChar": 0,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "501551b2_6f0dbf7c",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-06-04T20:54:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba411aa9_50b02091",
+      "range": {
+        "startLine": 314,
+        "startChar": 40,
+        "endLine": 314,
+        "endChar": 49
+      },
+      "revId": "bb75d6843952fc214bfa68d83a522410b40bf4f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "189d9de8_a9554116",
@@ -146,6 +266,30 @@
       "writtenOn": "2021-05-15T02:32:54Z",
       "side": 1,
       "message": "version:",
+      "range": {
+        "startLine": 342,
+        "startChar": 23,
+        "endLine": 342,
+        "endChar": 30
+      },
+      "revId": "bb75d6843952fc214bfa68d83a522410b40bf4f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fcae887_675cc4fc",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-06-04T20:54:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "189d9de8_a9554116",
       "range": {
         "startLine": 342,
         "startChar": 23,
