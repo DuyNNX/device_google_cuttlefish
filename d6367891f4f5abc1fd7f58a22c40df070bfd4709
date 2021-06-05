@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c57ebce_82f460ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-06-05T00:53:37Z",
+      "side": 1,
+      "message": "I feel like this has gotten pretty complicated with having to check all of the types and versions of an AIDL interface.\nThings are passing now and the errors I found along the way made sense.\nIf anything can be simplified or comments added, let me know!",
+      "revId": "d6367891f4f5abc1fd7f58a22c40df070bfd4709",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
