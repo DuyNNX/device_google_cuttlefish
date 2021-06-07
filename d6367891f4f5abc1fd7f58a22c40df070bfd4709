@@ -16,6 +16,98 @@
       "message": "I feel like this has gotten pretty complicated with having to check all of the types and versions of an AIDL interface.\nThings are passing now and the errors I found along the way made sense.\nIf anything can be simplified or comments added, let me know!",
       "revId": "d6367891f4f5abc1fd7f58a22c40df070bfd4709",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01c3b2e3_e866587a",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-06-07T05:49:28Z",
+      "side": 1,
+      "message": "size_t as the type for version doesn\u0027t look right to me. But I also see that it\u0027s already the case: https://source.corp.google.com/android/system/libvintf/include/vintf/Version.h;rcl\u003d4a90b5c06fc0886cefc324a945d2edd0f4ed2693;l\u003d36\n\nCan you add a comment that size_t is for the minor version? Or have a typedef to give size_t a better name like MinorVersion.",
+      "range": {
+        "startLine": 101,
+        "startChar": 45,
+        "endLine": 101,
+        "endChar": 51
+      },
+      "revId": "d6367891f4f5abc1fd7f58a22c40df070bfd4709",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e4982c4_4c74cff3",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-06-07T05:49:28Z",
+      "side": 1,
+      "message": "You might want to define a struct for better readability.",
+      "range": {
+        "startLine": 101,
+        "startChar": 22,
+        "endLine": 101,
+        "endChar": 52
+      },
+      "revId": "d6367891f4f5abc1fd7f58a22c40df070bfd4709",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b922ddd7_8b1ec93f",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-06-07T05:49:28Z",
+      "side": 1,
+      "message": "What does \u0027tree\u0027 in treePackage mean? Can this be package, interface, or metadata?",
+      "range": {
+        "startLine": 288,
+        "startChar": 19,
+        "endLine": 288,
+        "endChar": 30
+      },
+      "revId": "d6367891f4f5abc1fd7f58a22c40df070bfd4709",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a4d736b_80dcff1a",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-06-07T05:49:28Z",
+      "side": 1,
+      "message": "I don\u0027t understand what this block does. A comment would be helpful.",
+      "range": {
+        "startLine": 307,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 5
+      },
+      "revId": "d6367891f4f5abc1fd7f58a22c40df070bfd4709",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
