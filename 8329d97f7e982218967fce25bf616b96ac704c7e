@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2252d3ff_05fb5282",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-06-07T18:48:03Z",
+      "side": 1,
+      "message": "Removed the typedefs.\nLooking over the changed places again, I don\u0027t think changing the variable names would be clearer. There are comments or they are used as a \"version\" within a few lines.",
+      "parentUuid": "97cbf56a_7e6dce26",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "8329d97f7e982218967fce25bf616b96ac704c7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba48a76e_fb5bb0e5",
@@ -73,6 +97,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "be283647_611b5f84",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-06-07T18:48:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6ed6347d_eff05d14",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 38
+      },
+      "revId": "8329d97f7e982218967fce25bf616b96ac704c7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "678a88e3_fa50b1a1",
         "filename": "tests/hal/hal_implementation_test.cpp",
         "patchSetId": 7
@@ -84,6 +132,30 @@
       "writtenOn": "2021-06-07T18:14:47Z",
       "side": 1,
       "message": "for instance, this could be named \u0027unimplementedMinorForNameForMajor\u0027 :(",
+      "range": {
+        "startLine": 223,
+        "startChar": 6,
+        "endLine": 223,
+        "endChar": 19
+      },
+      "revId": "8329d97f7e982218967fce25bf616b96ac704c7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31ba8695_25810f1c",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-06-07T18:48:03Z",
+      "side": 1,
+      "message": "Pretty tempted to just say \"You get what you wish for :P\"...\nBut I think the comment above does more justice than a new name like that.",
+      "parentUuid": "678a88e3_fa50b1a1",
       "range": {
         "startLine": 223,
         "startChar": 6,
