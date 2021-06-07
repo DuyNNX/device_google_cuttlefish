@@ -33,6 +33,24 @@
       "message": "omg, vendor string suddenly changed from \u0027Mesa\u0027 to \u0027NVIDIA\u0027.  I see now that you\u0027re assuming not accelerated if using mesa. Don\u0027t know why my vendor string keeps changing...  I\u0027ll go ahead and abandon this change.",
       "revId": "348a2f4e1f65fb05c11fe350b7f3c100e6861f68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c79c0419_0096755b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-06-07T15:10:19Z",
+      "side": 1,
+      "message": "Hi Josh, this likely changed after https://android-review.googlesource.com/c/device/google/cuttlefish/+/1727580/ .",
+      "parentUuid": "f655c570_6ee45f1e",
+      "revId": "348a2f4e1f65fb05c11fe350b7f3c100e6861f68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
