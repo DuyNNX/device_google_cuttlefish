@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4b62ca6_94890cc3",
+        "filename": "host/commands/run_cvd/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-06-07T16:45:01Z",
+      "side": 1,
+      "message": "There are technically 2 features here:\n- Run as process group leader (always enabled)\n- Run in background/as a daemon (enabled by choice)\nGiven that the daemon() function is so convenient I\u0027m not suggesting you should separate the two features, but please leave a comment explaining the difference and the reason why they\u0027re together.",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 195,
+        "endChar": 16
+      },
+      "revId": "ba3e11f40e13b23cc1c3659d194a4be6525a61b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7d1d9fa_8bafd66e",
+        "filename": "host/commands/run_cvd/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-06-07T16:45:01Z",
+      "side": 1,
+      "message": "the previous code made sure the daemonizing/process group leading happened *before* all the setup of all the other features. Is that still the case?\nTo ensure the above I would expect one of:\n- All other features depend on ProcessLeader (fragile, future features could forget to add the dependency)\n- Introduce the concept of launch phases (similar to android init\u0027s \"early boot\", \"fs-data\", etc). You could have each phase be specified by a numeric constant and features be sorted by topological sort and phase number, failing when a contradiction between topo and phase is found.",
+      "range": {
+        "startLine": 371,
+        "startChar": 2,
+        "endLine": 374,
+        "endChar": 71
+      },
+      "revId": "ba3e11f40e13b23cc1c3659d194a4be6525a61b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
