@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcc48a16_1c631c47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-06-07T21:00:03Z",
+      "side": 1,
+      "message": "Tested locally. Userdata writes don\u0027t get flushed to disk on stop_cvd with or without this change (due to this revert - https://android-review.googlesource.com/c/device/google/cuttlefish/+/1479337). This change achieves it\u0027s desired objective and doesn\u0027t cause any new issues on writes to userdata.",
+      "revId": "4aea73068b993c1593ea1cb1db25f2bd10bb0bae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
