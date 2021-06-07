@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "97cbf56a_7e6dce26",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-06-07T18:14:47Z",
+      "side": 1,
+      "message": "nit: typedef in C++ doesn\u0027t provide any additional type checking, so these are almost like having a new name for a variable which hides the type and doesn\u0027t have to be repeated. I would recommend avoiding this and improving names where needed OR considering \u0027struct MajorVersion { explicit MajorVersoin(version) .version \u003d version {}; size_t version };\u0027.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 0
+      },
+      "revId": "8329d97f7e982218967fce25bf616b96ac704c7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ba48a76e_fb5bb0e5",
         "filename": "tests/hal/hal_implementation_test.cpp",
         "patchSetId": 7
@@ -19,6 +42,53 @@
         "startChar": 0,
         "endLine": 134,
         "endChar": 38
+      },
+      "revId": "8329d97f7e982218967fce25bf616b96ac704c7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ed6347d_eff05d14",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-06-07T18:14:47Z",
+      "side": 1,
+      "message": "yeah, talked offline",
+      "parentUuid": "ba48a76e_fb5bb0e5",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 38
+      },
+      "revId": "8329d97f7e982218967fce25bf616b96ac704c7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "678a88e3_fa50b1a1",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-06-07T18:14:47Z",
+      "side": 1,
+      "message": "for instance, this could be named \u0027unimplementedMinorForNameForMajor\u0027 :(",
+      "range": {
+        "startLine": 223,
+        "startChar": 6,
+        "endLine": 223,
+        "endChar": 19
       },
       "revId": "8329d97f7e982218967fce25bf616b96ac704c7e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
