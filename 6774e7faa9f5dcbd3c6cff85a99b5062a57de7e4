@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "591832f1_b856bc4f",
+        "filename": "host/commands/run_cvd/boot_state_machine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-06-07T16:51:54Z",
+      "side": 1,
+      "message": "nit: I think the code would be cleaner if you encapsulate this in a private function",
+      "range": {
+        "startLine": 185,
+        "startChar": 6,
+        "endLine": 200,
+        "endChar": 7
+      },
+      "revId": "6774e7faa9f5dcbd3c6cff85a99b5062a57de7e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
