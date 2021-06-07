@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab6eefb4_2cba0608",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2021-06-07T18:54:51Z",
+      "side": 1,
+      "message": "Still +1 from me as I don\u0027t fully understand these, but let me carry-over Steven\u0027s prior +2.",
+      "revId": "da119b3c7af8ad958dd15d5be1b231f41113a209",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
