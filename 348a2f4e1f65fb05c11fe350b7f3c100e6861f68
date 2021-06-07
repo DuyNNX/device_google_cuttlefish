@@ -16,6 +16,23 @@
       "message": "Hi Jason,\n\nI was trying to run gfxstream and kept getting: \"did not detect prerequisites for accelerated rendering\".  Is finding \u0027mesa\u0027 in vendor string supposed to mean it is likely to be hardware accelerated?\n\nThanks,\n-Josh",
       "revId": "348a2f4e1f65fb05c11fe350b7f3c100e6861f68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f655c570_6ee45f1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1882190
+      },
+      "writtenOn": "2021-06-07T15:05:39Z",
+      "side": 1,
+      "message": "omg, vendor string suddenly changed from \u0027Mesa\u0027 to \u0027NVIDIA\u0027.  I see now that you\u0027re assuming not accelerated if using mesa. Don\u0027t know why my vendor string keeps changing...  I\u0027ll go ahead and abandon this change.",
+      "revId": "348a2f4e1f65fb05c11fe350b7f3c100e6861f68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
