@@ -64,6 +64,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "535207ba_7c1798e2",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-06-07T18:05:29Z",
+      "side": 1,
+      "message": "typedef sounds good. Done.",
+      "parentUuid": "01c3b2e3_e866587a",
+      "range": {
+        "startLine": 101,
+        "startChar": 45,
+        "endLine": 101,
+        "endChar": 51
+      },
+      "revId": "d6367891f4f5abc1fd7f58a22c40df070bfd4709",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a42e3b9_35c7330a",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-06-07T18:05:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e4982c4_4c74cff3",
+      "range": {
+        "startLine": 101,
+        "startChar": 22,
+        "endLine": 101,
+        "endChar": 52
+      },
+      "revId": "d6367891f4f5abc1fd7f58a22c40df070bfd4709",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b922ddd7_8b1ec93f",
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77a0df87_45ae2cb9",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-06-07T18:05:29Z",
+      "side": 1,
+      "message": "It is the metadata for the package(aidl_interface) defined in source(in-tree).\nWe just want to know that this is from source code, not from the device or manifest.",
+      "parentUuid": "b922ddd7_8b1ec93f",
+      "range": {
+        "startLine": 288,
+        "startChar": 19,
+        "endLine": 288,
+        "endChar": 30
+      },
+      "revId": "d6367891f4f5abc1fd7f58a22c40df070bfd4709",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a4d736b_80dcff1a",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-06-07T05:49:28Z",
       "side": 1,
       "message": "I don\u0027t understand what this block does. A comment would be helpful.",
+      "range": {
+        "startLine": 307,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 5
+      },
+      "revId": "d6367891f4f5abc1fd7f58a22c40df070bfd4709",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d9b1756_09e1d926",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-06-07T18:05:29Z",
+      "side": 1,
+      "message": "I added a comment, does that make it clear?",
+      "parentUuid": "9a4d736b_80dcff1a",
       "range": {
         "startLine": 307,
         "startChar": 0,

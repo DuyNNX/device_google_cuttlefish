@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba48a76e_fb5bb0e5",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-06-07T18:05:29Z",
+      "side": 1,
+      "message": "These changes are causing multiple conflicts with internal branches. I don\u0027t think there is a way to avoid them, and I think these changes are necessary for this test.\nSo, should I just move all of this to sc-dev first?",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 38
+      },
+      "revId": "8329d97f7e982218967fce25bf616b96ac704c7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
