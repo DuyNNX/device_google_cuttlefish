@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "044ffd45_de710396",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1187124
+      },
+      "writtenOn": "2021-06-08T00:15:13Z",
+      "side": 1,
+      "message": "Cody, could you please Code-Review again?\nTo resolve merge conflict, code-review +2 was removed.",
+      "revId": "5f8575d08c76ba2f69df80dc7ddd6dea1d73b3d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
