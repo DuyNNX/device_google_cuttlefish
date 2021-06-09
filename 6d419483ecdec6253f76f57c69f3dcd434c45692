@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc6802dd_6347b398",
+        "filename": "guest/hals/keymint/remote/remote_keymint_device.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2021-06-09T16:35:33Z",
+      "side": 0,
+      "message": "The changes here seem a bit out of place with the rest of the patch. How is it related to patchlevels?",
+      "range": {
+        "startLine": 76,
+        "startChar": 11,
+        "endLine": 76,
+        "endChar": 34
+      },
+      "revId": "6d419483ecdec6253f76f57c69f3dcd434c45692",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
