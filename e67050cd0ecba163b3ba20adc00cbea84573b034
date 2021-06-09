@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30564681_5452587a",
+        "filename": "guest/hals/keymint/remote/service.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2021-06-09T16:40:05Z",
+      "side": 1,
+      "message": "I think it\u0027s more consistent to move this into RemoteKeymaster::Initialize. That\u0027s where OS version and patchlevel are already set. Seems like we should also set the vendor and boot patchlevels in the same spot.",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 3
+      },
+      "revId": "e67050cd0ecba163b3ba20adc00cbea84573b034",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
