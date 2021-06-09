@@ -69,6 +69,30 @@
       },
       "revId": "ba3e11f40e13b23cc1c3659d194a4be6525a61b9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ff3d20f_cf536196",
+        "filename": "host/commands/run_cvd/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-06-09T17:20:25Z",
+      "side": 1,
+      "message": "If that\u0027s the case then this should be OK.\nYou\u0027re right that being a process group leader only affects subprocesses, not the resources it allocates.",
+      "parentUuid": "eb4d4ff9_c730ee1c",
+      "range": {
+        "startLine": 371,
+        "startChar": 2,
+        "endLine": 374,
+        "endChar": 71
+      },
+      "revId": "ba3e11f40e13b23cc1c3659d194a4be6525a61b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
