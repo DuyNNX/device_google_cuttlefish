@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15e18448_ff9afc9d",
+        "filename": "host/libs/image_aggregator/image_aggregator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-06-09T23:05:31Z",
+      "side": 1,
+      "message": "Can these use the endian wrapper types here?\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/cf_endian.h;l\u003d50;drc\u003ddd7b2fcdac22f14feebba578128c0cd780cd05b3\n\nIt\u0027ll enforce the endianness conversions are applied when necessary. I think it\u0027ll do the right thing with reading the struct out of a file, but am not completely sure.",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 15
+      },
+      "revId": "a6e69427e829d311dae64bbbe6f92163350db9d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f6b5891_a0a3464d",
+        "filename": "host/libs/image_aggregator/image_aggregator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-06-09T23:05:31Z",
+      "side": 1,
+      "message": "+1 for this assertion",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 40
+      },
+      "revId": "a6e69427e829d311dae64bbbe6f92163350db9d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "765cdfdc_1545cff8",
+        "filename": "host/libs/image_aggregator/image_aggregator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-06-09T23:05:31Z",
+      "side": 1,
+      "message": "Please clarify here that the raw size of files doesn\u0027t match how large they may appear inside a VM.",
+      "range": {
+        "startLine": 148,
+        "startChar": 3,
+        "endLine": 148,
+        "endChar": 40
+      },
+      "revId": "a6e69427e829d311dae64bbbe6f92163350db9d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7666ff5_360b4110",
+        "filename": "host/libs/image_aggregator/image_aggregator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-06-09T23:05:31Z",
+      "side": 1,
+      "message": "Since this addresses more than just raw and android sparse files now, what do you think of naming it something more generic like ExpandedStorageSize?",
+      "range": {
+        "startLine": 161,
+        "startChar": 14,
+        "endLine": 161,
+        "endChar": 27
+      },
+      "revId": "a6e69427e829d311dae64bbbe6f92163350db9d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb08fb74_6f63a92d",
+        "filename": "host/libs/image_aggregator/image_aggregator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-06-09T23:05:31Z",
+      "side": 1,
+      "message": "It doesn\u0027t look like the implementation of sparse_file_import will lseek to the beginning of the file:\n\nhttps://cs.android.com/android/platform/superproject/+/master:system/core/libsparse/sparse_read.cpp;l\u003d539;drc\u003d17ba95ed9e65099db60e1e14ce6be51e87675707\n\nhttps://cs.android.com/android/platform/superproject/+/master:system/core/libsparse/sparse_read.cpp;l\u003d484;drc\u003dmaster\n\nEven if it does in the future, this should lseek to the beginning before `sparse_file_import` just to be safe.",
+      "range": {
+        "startLine": 206,
+        "startChar": 2,
+        "endLine": 208,
+        "endChar": 71
+      },
+      "revId": "a6e69427e829d311dae64bbbe6f92163350db9d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
