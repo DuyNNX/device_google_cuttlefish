@@ -16,6 +16,23 @@
       "message": "Cody, could you please Code-Review again?\nTo resolve merge conflict, code-review +2 was removed.",
       "revId": "5f8575d08c76ba2f69df80dc7ddd6dea1d73b3d5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fafb7e5_57d5f546",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1187124
+      },
+      "writtenOn": "2021-06-09T06:58:47Z",
+      "side": 1,
+      "message": "Ping to Alistair and Cody.\nCould you please do the Code-Owners review?",
+      "revId": "5f8575d08c76ba2f69df80dc7ddd6dea1d73b3d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
