@@ -45,6 +45,30 @@
       },
       "revId": "ba3e11f40e13b23cc1c3659d194a4be6525a61b9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb4d4ff9_c730ee1c",
+        "filename": "host/commands/run_cvd/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-06-09T00:08:08Z",
+      "side": 1,
+      "message": "As written here it\u0027s not guaranteed to run before other *setup* steps, but it is guaranteed to run before any subprocesses are launched. The subprocess launching  implementations are split into a setup step that creates FIFOs and opens file descriptors, and a separate step that creates Commands that are given to the process monitor. The setup steps are all invoked here, and the Commands are created on line 378, and the subprocesses are actually launched on line 396.\n\nMy understanding was that being a process leader is significant for any child processes are launched, but I wasn\u0027t sure about the other setup operations. Is it also significant for things like opening file descriptors and making FIFOs?",
+      "parentUuid": "a7d1d9fa_8bafd66e",
+      "range": {
+        "startLine": 371,
+        "startChar": 2,
+        "endLine": 374,
+        "endChar": 71
+      },
+      "revId": "ba3e11f40e13b23cc1c3659d194a4be6525a61b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
