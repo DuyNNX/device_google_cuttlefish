@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27a5a856_1cc8b5da",
+        "filename": "host/libs/image_aggregator/image_aggregator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-06-10T01:31:10Z",
+      "side": 1,
+      "message": "Since aligned_size can always be easily calculated from unaligned_size, what do you think of making an AlignedSize() member function of PartitionInfo rather than keeping it as a separate member?",
+      "range": {
+        "startLine": 124,
+        "startChar": 16,
+        "endLine": 124,
+        "endChar": 28
+      },
+      "revId": "0d5991bbc4d9b946f0bdee12d8e17a725834b4b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75996e07_8dd3e91c",
+        "filename": "host/libs/image_aggregator/image_aggregator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-06-10T01:31:10Z",
+      "side": 1,
+      "message": "To clarify, re-aligning `next_disk_offset_ + aligned_size` shouldn\u0027t change the value because the two values are already aligned, right?",
+      "range": {
+        "startLine": 289,
+        "startChar": 8,
+        "endLine": 289,
+        "endChar": 80
+      },
+      "revId": "0d5991bbc4d9b946f0bdee12d8e17a725834b4b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
