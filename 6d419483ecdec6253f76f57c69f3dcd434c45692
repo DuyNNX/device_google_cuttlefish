@@ -22,6 +22,30 @@
       },
       "revId": "6d419483ecdec6253f76f57c69f3dcd434c45692",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2820c5d4_13841e9d",
+        "filename": "guest/hals/keymint/remote/remote_keymint_device.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2021-06-10T10:45:41Z",
+      "side": 0,
+      "message": "Yeah, it\u0027s not related, it\u0027s a transplant of aosp/1719603 that\u0027s needed now remote keymint is turned on. \n\ncommits++",
+      "parentUuid": "cc6802dd_6347b398",
+      "range": {
+        "startLine": 76,
+        "startChar": 11,
+        "endLine": 76,
+        "endChar": 34
+      },
+      "revId": "6d419483ecdec6253f76f57c69f3dcd434c45692",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

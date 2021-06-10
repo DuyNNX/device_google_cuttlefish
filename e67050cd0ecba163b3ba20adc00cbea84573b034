@@ -22,6 +22,30 @@
       },
       "revId": "e67050cd0ecba163b3ba20adc00cbea84573b034",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a885aeb3_a992441a",
+        "filename": "guest/hals/keymint/remote/service.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2021-06-10T10:45:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30564681_5452587a",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 3
+      },
+      "revId": "e67050cd0ecba163b3ba20adc00cbea84573b034",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
