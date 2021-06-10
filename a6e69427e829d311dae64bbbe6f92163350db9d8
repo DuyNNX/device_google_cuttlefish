@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "87172295_cf2269d8",
+        "filename": "host/libs/image_aggregator/image_aggregator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-06-10T00:36:44Z",
+      "side": 1,
+      "message": "Wow, wrapper types looks nice!",
+      "parentUuid": "15e18448_ff9afc9d",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 15
+      },
+      "revId": "a6e69427e829d311dae64bbbe6f92163350db9d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3f6b5891_a0a3464d",
         "filename": "host/libs/image_aggregator/image_aggregator.cc",
         "patchSetId": 1
@@ -70,6 +94,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f57936ed_636f00ca",
+        "filename": "host/libs/image_aggregator/image_aggregator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-06-10T00:36:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "765cdfdc_1545cff8",
+      "range": {
+        "startLine": 148,
+        "startChar": 3,
+        "endLine": 148,
+        "endChar": 40
+      },
+      "revId": "a6e69427e829d311dae64bbbe6f92163350db9d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7666ff5_360b4110",
@@ -93,6 +141,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2aa2bd2a_90ee4031",
+        "filename": "host/libs/image_aggregator/image_aggregator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-06-10T00:36:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7666ff5_360b4110",
+      "range": {
+        "startLine": 161,
+        "startChar": 14,
+        "endLine": 161,
+        "endChar": 27
+      },
+      "revId": "a6e69427e829d311dae64bbbe6f92163350db9d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb08fb74_6f63a92d",
@@ -106,6 +178,30 @@
       "writtenOn": "2021-06-09T23:05:31Z",
       "side": 1,
       "message": "It doesn\u0027t look like the implementation of sparse_file_import will lseek to the beginning of the file:\n\nhttps://cs.android.com/android/platform/superproject/+/master:system/core/libsparse/sparse_read.cpp;l\u003d539;drc\u003d17ba95ed9e65099db60e1e14ce6be51e87675707\n\nhttps://cs.android.com/android/platform/superproject/+/master:system/core/libsparse/sparse_read.cpp;l\u003d484;drc\u003dmaster\n\nEven if it does in the future, this should lseek to the beginning before `sparse_file_import` just to be safe.",
+      "range": {
+        "startLine": 206,
+        "startChar": 2,
+        "endLine": 208,
+        "endChar": 71
+      },
+      "revId": "a6e69427e829d311dae64bbbe6f92163350db9d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dc4cac7_e190c469",
+        "filename": "host/libs/image_aggregator/image_aggregator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-06-10T00:36:44Z",
+      "side": 1,
+      "message": "Good catch! Thanks, Cody.\n\nDone.",
+      "parentUuid": "cb08fb74_6f63a92d",
       "range": {
         "startLine": 206,
         "startChar": 2,
