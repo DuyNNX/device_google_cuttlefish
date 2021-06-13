@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c960eba3_9f4cfcf3",
+        "filename": "host/commands/run_cvd/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-06-13T15:09:02Z",
+      "side": 1,
+      "message": "optional: maybe IsStdinValid() to make it more apparent what the returned boolean means?",
+      "range": {
+        "startLine": 96,
+        "startChar": 5,
+        "endLine": 96,
+        "endChar": 15
+      },
+      "revId": "1cfeed3d153e459ca9bfb0a2f59ee6710d1ecae7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
