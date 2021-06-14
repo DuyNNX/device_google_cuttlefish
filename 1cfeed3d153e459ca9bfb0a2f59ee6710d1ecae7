@@ -22,6 +22,30 @@
       },
       "revId": "1cfeed3d153e459ca9bfb0a2f59ee6710d1ecae7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66835caa_f8a19c59",
+        "filename": "host/commands/run_cvd/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-06-14T23:04:50Z",
+      "side": 1,
+      "message": "Good point, done.",
+      "parentUuid": "c960eba3_9f4cfcf3",
+      "range": {
+        "startLine": 96,
+        "startChar": 5,
+        "endLine": 96,
+        "endChar": 15
+      },
+      "revId": "1cfeed3d153e459ca9bfb0a2f59ee6710d1ecae7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
