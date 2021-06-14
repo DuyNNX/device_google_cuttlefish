@@ -25,6 +25,7 @@
 #include <fcntl.h>
 #include <stdio.h>
 
+#include <algorithm>
 #include <fstream>
 #include <string>
 #include <vector>
