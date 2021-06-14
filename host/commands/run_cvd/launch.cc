@@ -27,6 +27,7 @@
 #include "host/commands/run_cvd/reporting.h"
 #include "host/commands/run_cvd/runner_defs.h"
 #include "host/libs/config/cuttlefish_config.h"
+#include "host/libs/config/inject.h"
 #include "host/libs/config/known_paths.h"
 
 namespace cuttlefish {
@@ -640,37 +641,29 @@ class ConsoleForwarder : public CommandSource, public DiagnosticInformation {
   SharedFD console_forwarder_out_rd_;
 };
 
-fruit::Component<fruit::Required<const CuttlefishConfig,
-                                 const CuttlefishConfig::InstanceSpecific>,
-                 KernelLogPipeProvider>
-launchComponent() {
+using CommonDeps = fruit::Required<const CuttlefishConfig,
+                                   const CuttlefishConfig::InstanceSpecific,
+                                   KernelLogPipeProvider>;
+
+fruit::Component<CommonDeps> multibindingsComponent() {
+  using Multi = Multibindings<CommonDeps>;
+  using Bases = Multi::Common<CommandSource, DiagnosticInformation, Feature>;
+  auto impls = Bases::Fn<BluetoothConnector, ConfigServer, ConsoleForwarder,
+                         GnssGrpcProxyServer, KernelLogMonitor, LogcatReceiver,
+                         MetricsService, RootCanal, SecureEnvironment,
+                         TombstoneReceiver, VehicleHalServer>;
+  return fruit::createComponent().install(impls);
+}
+
+using PublicDeps = fruit::Required<const CuttlefishConfig,
+                                   const CuttlefishConfig::InstanceSpecific>;
+fruit::Component<PublicDeps, KernelLogPipeProvider> launchComponent() {
   return fruit::createComponent()
       .bind<KernelLogPipeProvider, KernelLogMonitor>()
-      .addMultibinding<CommandSource, BluetoothConnector>()
-      .addMultibinding<CommandSource, ConfigServer>()
-      .addMultibinding<CommandSource, ConsoleForwarder>()
-      .addMultibinding<CommandSource, GnssGrpcProxyServer>()
       .addMultibinding<CommandSource, KernelLogMonitor>()
-      .addMultibinding<CommandSource, LogcatReceiver>()
-      .addMultibinding<CommandSource, MetricsService>()
-      .addMultibinding<CommandSource, RootCanal>()
-      .addMultibinding<CommandSource, SecureEnvironment>()
-      .addMultibinding<CommandSource, TombstoneReceiver>()
-      .addMultibinding<CommandSource, VehicleHalServer>()
-      .addMultibinding<DiagnosticInformation, ConsoleForwarder>()
       .addMultibinding<DiagnosticInformation, KernelLogMonitor>()
-      .addMultibinding<DiagnosticInformation, LogcatReceiver>()
-      .addMultibinding<Feature, BluetoothConnector>()
-      .addMultibinding<Feature, ConfigServer>()
-      .addMultibinding<Feature, ConsoleForwarder>()
-      .addMultibinding<Feature, GnssGrpcProxyServer>()
       .addMultibinding<Feature, KernelLogMonitor>()
-      .addMultibinding<Feature, LogcatReceiver>()
-      .addMultibinding<Feature, MetricsService>()
-      .addMultibinding<Feature, RootCanal>()
-      .addMultibinding<Feature, SecureEnvironment>()
-      .addMultibinding<Feature, TombstoneReceiver>()
-      .addMultibinding<Feature, VehicleHalServer>();
+      .install(multibindingsComponent);
 }
 
 } // namespace cuttlefish
