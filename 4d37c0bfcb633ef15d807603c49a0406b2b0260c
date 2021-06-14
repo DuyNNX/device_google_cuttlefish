@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de8dfbb3_1848ea01",
+        "filename": "host/commands/run_cvd/reporting.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-06-14T19:31:13Z",
+      "side": 1,
+      "message": "Good catch, fixed.",
+      "parentUuid": "9aae1d02_d864e4ee",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "4d37c0bfcb633ef15d807603c49a0406b2b0260c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6eff71c6_59e42216",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-06-14T17:42:59Z",
       "side": 1,
       "message": "2021?",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "4d37c0bfcb633ef15d807603c49a0406b2b0260c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37195047_c24b1b5e",
+        "filename": "host/commands/run_cvd/reporting.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-06-14T19:31:13Z",
+      "side": 1,
+      "message": "Good catch, fixed.",
+      "parentUuid": "6eff71c6_59e42216",
       "range": {
         "startLine": 2,
         "startChar": 17,
