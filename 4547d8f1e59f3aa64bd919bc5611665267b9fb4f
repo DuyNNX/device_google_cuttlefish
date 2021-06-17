@@ -1,0 +1,47 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000011859657",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1738774?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "b87d5ff7_a5469ee8",
+          "description": "Change to \"guest/services/wifi/init.wifi.sh\"",
+          "replacements": [
+            {
+              "path": "guest/services/wifi/init.wifi.sh",
+              "range": {
+                "startLine": 6,
+                "startChar": 5,
+                "endLine": 6,
+                "endChar": 13
+              },
+              "replacement": "received"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "84590c0e_7dce92fa",
+        "filename": "guest/services/wifi/init.wifi.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-06-17T05:53:09Z",
+      "side": 1,
+      "message": "Common typo found: \"recieved\" -- should it be \"received\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 6,
+        "startChar": 5,
+        "endLine": 6,
+        "endChar": 13
+      },
+      "revId": "4547d8f1e59f3aa64bd919bc5611665267b9fb4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
