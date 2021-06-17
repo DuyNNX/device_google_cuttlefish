@@ -449,6 +449,8 @@ class CuttlefishConfig {
     // Wifi MAC address inside the guest
     std::array<unsigned char, 6> wifi_mac_address() const;
 
+    int wifi_mac_prefix() const;
+
     std::string factory_reset_protected_path() const;
 
     std::string persistent_bootconfig_path() const;
@@ -501,6 +503,7 @@ class CuttlefishConfig {
     void set_start_webrtc_signaling_server(bool start);
     // Wifi MAC address inside the guest
     void set_wifi_mac_address(const std::array<unsigned char, 6>&);
+    void set_wifi_mac_prefix(const int wifi_mac_prefix);
     // Gnss grpc proxy server port inside the host
     void set_gnss_grpc_proxy_server_port(int gnss_grpc_proxy_server_port);
     // Gnss grpc proxy local file path
