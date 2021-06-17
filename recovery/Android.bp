@@ -20,6 +20,7 @@ package {
 
 cc_library_static {
     name: "librecovery_ui_cuttlefish",
+    recovery_available: true,
     owner: "google",
     cflags: [
         "-Wall",
