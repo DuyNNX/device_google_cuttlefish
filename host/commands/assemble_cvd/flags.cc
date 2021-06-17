@@ -726,6 +726,8 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
     mac_address[5] = num;
     instance.set_wifi_mac_address(mac_address);
 
+    instance.set_wifi_mac_prefix(5554 + (num - 1) * 2);
+
     instance.set_start_webrtc_signaling_server(false);
 
     if (FLAGS_webrtc_device_id.empty()) {
