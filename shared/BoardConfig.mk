@@ -224,8 +224,6 @@ BOARD_BOOTCONFIG += kernel.mac80211_hwsim.radios=0
 else
 BOARD_BOOTCONFIG += kernel.mac80211_hwsim.mac_prefix=5554
 endif
-# TODO(b/175151042): Remove once we are using virtio-snd on cuttlefish
-BOARD_BOOTCONFIG += kernel.snd-hda-intel.enable=0
 # Reduce slab size usage from virtio vsock to reduce slab fragmentation
 BOARD_BOOTCONFIG += \
     kernel.vmw_vsock_virtio_transport_common.virtio_transport_max_vsock_pkt_buf_size=16384
