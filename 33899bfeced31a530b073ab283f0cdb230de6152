@@ -22,6 +22,30 @@
       },
       "revId": "33899bfeced31a530b073ab283f0cdb230de6152",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce568b4f_18b5fcb8",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2021-06-17T01:57:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e55e18ef_2790bcba",
+      "range": {
+        "startLine": 521,
+        "startChar": 36,
+        "endLine": 521,
+        "endChar": 42
+      },
+      "revId": "33899bfeced31a530b073ab283f0cdb230de6152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
