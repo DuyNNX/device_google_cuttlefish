@@ -511,6 +511,51 @@ class SecureEnvironment : public CommandSource {
   SharedFD kernel_log_pipe_;
 };
 
+class HealthServer : public CommandSource {
+ public:
+  INJECT(HealthServer(const CuttlefishConfig::InstanceSpecific& instance))
+      : instance_(instance) {}
+
+  // CommandSource
+  std::vector<Command> Commands() override {
+    Command command(HostBinaryPath("health"));
+    command.AddParameter("-health_out=", fifos_[0]);
+    command.AddParameter("-health_in=", fifos_[1]);
+    return single_element_emplace(std::move(command));
+  }
+
+  // Feature
+  bool Enabled() const override { return true; }
+  std::string Name() const override { return "HealthServer"; }
+  std::unordered_set<Feature*> Dependencies() const override { return {}; }
+
+ protected:
+  bool Setup() override {
+    std::vector<std::string> fifo_paths = {
+        instance_.PerInstanceInternalPath("health_fifo_vm.in"),
+        instance_.PerInstanceInternalPath("health_fifo_vm.out"),
+    };
+    for (const auto& path : fifo_paths) {
+      unlink(path.c_str());
+      if (mkfifo(path.c_str(), 0660) < 0) {
+        PLOG(ERROR) << "Could not create " << path;
+        return false;
+      }
+      auto fd = SharedFD::Open(path, O_RDWR);
+      if (!fd->IsOpen()) {
+        LOG(ERROR) << "Could not open " << path << ": " << fd->StrError();
+        return false;
+      }
+      fifos_.push_back(fd);
+    }
+    return true;
+  }
+
+ private:
+  const CuttlefishConfig::InstanceSpecific& instance_;
+  std::vector<SharedFD> fifos_;
+};
+
 class VehicleHalServer : public CommandSource {
  public:
   INJECT(VehicleHalServer(const CuttlefishConfig& config,
@@ -630,6 +675,7 @@ launchComponent() {
       .addMultibinding<CommandSource, ConfigServer>()
       .addMultibinding<CommandSource, ConsoleForwarder>()
       .addMultibinding<CommandSource, GnssGrpcProxyServer>()
+      .addMultibinding<CommandSource, HealthServer>()
       .addMultibinding<CommandSource, KernelLogMonitor>()
       .addMultibinding<CommandSource, LogcatReceiver>()
       .addMultibinding<CommandSource, MetricsService>()
@@ -641,6 +687,7 @@ launchComponent() {
       .addMultibinding<Feature, ConfigServer>()
       .addMultibinding<Feature, ConsoleForwarder>()
       .addMultibinding<Feature, GnssGrpcProxyServer>()
+      .addMultibinding<Feature, HealthServer>()
       .addMultibinding<Feature, KernelLogMonitor>()
       .addMultibinding<Feature, LogcatReceiver>()
       .addMultibinding<Feature, MetricsService>()
