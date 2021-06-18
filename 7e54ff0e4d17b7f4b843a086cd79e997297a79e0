@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "696ae527_cb4ce1f4",
+        "filename": "gki_package.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2021-06-18T08:00:14Z",
+      "side": 1,
+      "message": "Add license",
+      "revId": "7e54ff0e4d17b7f4b843a086cd79e997297a79e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
