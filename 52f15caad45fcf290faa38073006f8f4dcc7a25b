@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d3bb2b6_3abfd1b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-06-18T21:10:49Z",
+      "side": 1,
+      "message": "Running avd/avd_boot_test_aosp_kernel-common-android12-5_10: https://android-build.googleplex.com/builds/abtd/run/L19600000923877449\nRunning avd/avd_boot_test_aosp_kernel-common-android-4_19-stable: https://android-build.googleplex.com/builds/abtd/run/L87200000923877146",
+      "revId": "52f15caad45fcf290faa38073006f8f4dcc7a25b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
