@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17f701e7_9b154f9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141048
+      },
+      "writtenOn": "2021-06-18T21:36:04Z",
+      "side": 1,
+      "message": "Adding some more camera engineers.\nJudging by the commit message, would the suggested implementation be able to pass Camera CTS?",
+      "revId": "ac743684696afd129da8fc8f6b56a7cb6f5c8cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
