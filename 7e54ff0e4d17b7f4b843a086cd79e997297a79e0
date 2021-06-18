@@ -16,6 +16,24 @@
       "message": "Add license",
       "revId": "7e54ff0e4d17b7f4b843a086cd79e997297a79e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91bf0fb6_bccafb35",
+        "filename": "gki_package.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1139803
+      },
+      "writtenOn": "2021-06-18T09:37:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "696ae527_cb4ce1f4",
+      "revId": "7e54ff0e4d17b7f4b843a086cd79e997297a79e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
