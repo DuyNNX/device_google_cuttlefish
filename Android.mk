@@ -20,6 +20,9 @@ include $(LOCAL_PATH)/fetcher.mk
 include $(CLEAR_VARS)
 include $(LOCAL_PATH)/host_package.mk
 
+include $(CLEAR_VARS)
+include $(LOCAL_PATH)/gki_package.mk
+
 endif
 
 LOCAL_PATH:= $(call my-dir)
