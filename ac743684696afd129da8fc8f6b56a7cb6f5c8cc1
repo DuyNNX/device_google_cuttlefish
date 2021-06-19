@@ -16,6 +16,24 @@
       "message": "Adding some more camera engineers.\nJudging by the commit message, would the suggested implementation be able to pass Camera CTS?",
       "revId": "ac743684696afd129da8fc8f6b56a7cb6f5c8cc1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "993cc5f3_99f2b3a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1818233
+      },
+      "writtenOn": "2021-06-19T10:09:57Z",
+      "side": 1,
+      "message": "What I have tried is:\n1. make cts -j32 TARGET_PRODUCT\u003daosp_x86_64\n2. launch_cvd -start_webrtc\u003dtrue -daemon -camera_server_port\u003d7600\n3. cts-tradefed\n4. run cts --plan cts-camera\n5. testing starts\n6. At some point webRTC process seems to die with \u0027ubsan: mul-overflow\u0027\n\nI\u0027ll try to investigate if mul-overflow is related to the camera patch. Also, what would be the right spell to jump cts directly into camera related tests?",
+      "parentUuid": "17f701e7_9b154f9e",
+      "revId": "ac743684696afd129da8fc8f6b56a7cb6f5c8cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
