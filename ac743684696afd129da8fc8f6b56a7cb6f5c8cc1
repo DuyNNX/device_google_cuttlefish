@@ -52,6 +52,24 @@
       "parentUuid": "993cc5f3_99f2b3a7",
       "revId": "ac743684696afd129da8fc8f6b56a7cb6f5c8cc1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1e629e2_c3ffdf2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141048
+      },
+      "writtenOn": "2021-06-21T23:42:21Z",
+      "side": 1,
+      "message": "Thank you for the feedback and results. The Camera CTS command is correct, It is possible to add a few additional arguments, that can speed up execution and provide more information in case of failures:\n\"\nrun cts-camera --module CtsCameraTestCases --skip-preconditions --skip-device-info --bugreport-on-failure\n\"\nApart from that, I have a few additional questions:\n1) Is there a goal to pass all Camera CTS test cases? Camera CTS is usually used to ensure that for the most part all play store or 3-rd party apps using camera will be able to run without any major issues. In case this is not the intended purpose, I guess the plan is to use the WebRTC camera implementation only for certain clients/apps and specific use cases.\n2) After a very brief code scan, I think the current implementation doesn\u0027t support any user settings besides stream size and framerate. In case my understanding is correct, do we expect support for any additional parameters? \n3) Is there any data or measurements\u0026tests related to performance? Cameras generally tend to be pretty resource intensive. Typically performance will be correlated to things such as maximum output resolution, framerates etc. Do we know whether the suggested implementation will be able to support higher resolution output/outputs in the order of 1080p/2MP etc. at reasonable( for example, 30 frames per second) fps?\n4) I believe the commit message notes briefly mention this case but I wanted to double confirm. In case WebRTC is not connected during boot the camera provider will not advertise any active/present camera devices? The only way to have active camera devices is to restart and have a client connection during boot?",
+      "parentUuid": "b42564c6_7128359c",
+      "revId": "ac743684696afd129da8fc8f6b56a7cb6f5c8cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
