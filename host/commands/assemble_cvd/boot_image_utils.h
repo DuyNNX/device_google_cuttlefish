@@ -19,10 +19,13 @@
 #include <vector>
 
 namespace cuttlefish {
+<<<<<<< HEAD   (c39a4d Snap for 7196367 from 15fce2fbb6b822e16468014dbc4d6e388640de)
 bool UnpackBootImage(const std::string& boot_image_path,
                      const std::string& unpack_dir);
 bool UnpackVendorBootImage(const std::string& boot_image_path,
                            const std::string& unpack_dir);
+=======
+>>>>>>> BRANCH (c2248f Merge "Enable mac80211_hwsim")
 bool RepackBootImage(const std::string& new_kernel_path,
                      const std::string& boot_image_path,
                      const std::string& new_boot_image_path,
@@ -30,13 +33,18 @@ bool RepackBootImage(const std::string& new_kernel_path,
 bool RepackVendorBootImage(const std::string& new_ramdisk_path,
                            const std::string& vendor_boot_image_path,
                            const std::string& new_vendor_boot_image_path,
+<<<<<<< HEAD   (c39a4d Snap for 7196367 from 15fce2fbb6b822e16468014dbc4d6e388640de)
                            const std::string& tmp_artifact_dir,
                            const std::string& instance_internal_dir,
                            const std::vector<std::string>& bootconfig_args,
+=======
+                           const std::string& unpack_dir,
+>>>>>>> BRANCH (c2248f Merge "Enable mac80211_hwsim")
                            bool bootconfig_supported);
 bool RepackVendorBootImageWithEmptyRamdisk(
     const std::string& vendor_boot_image_path,
     const std::string& new_vendor_boot_image_path,
+<<<<<<< HEAD   (c39a4d Snap for 7196367 from 15fce2fbb6b822e16468014dbc4d6e388640de)
     const std::string& tmp_artifact_dir,
     const std::string& instance_internal_dir,
     const std::vector<std::string>& bootconfig_args, bool bootconfig_supported);
@@ -44,4 +52,7 @@ void RepackVendorRamdisk(const std::string& kernel_modules_ramdisk_path,
                          const std::string& original_ramdisk_path,
                          const std::string& new_ramdisk_path,
                          const std::string& tmp_artifact_dir);
+=======
+    const std::string& unpack_dir, bool bootconfig_supported);
+>>>>>>> BRANCH (c2248f Merge "Enable mac80211_hwsim")
 }

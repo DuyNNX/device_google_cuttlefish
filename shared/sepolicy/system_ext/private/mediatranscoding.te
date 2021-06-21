@@ -1,0 +1,5 @@
+<<<<<<< HEAD   (c39a4d Snap for 7196367 from 15fce2fbb6b822e16468014dbc4d6e388640de)
+=======
+# Allow mediatranscoding service to access the GPU
+gpu_access(mediatranscoding)
+>>>>>>> BRANCH (c2248f Merge "Enable mac80211_hwsim")

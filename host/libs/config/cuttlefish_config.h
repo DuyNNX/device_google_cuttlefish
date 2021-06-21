@@ -25,6 +25,7 @@
 #include <set>
 #include <vector>
 
+#include "common/libs/utils/environment.h"
 #include "host/libs/config/custom_actions.h"
 
 namespace Json {
@@ -34,9 +35,6 @@ class Value;
 namespace cuttlefish {
 constexpr char kLogcatSerialMode[] = "serial";
 constexpr char kLogcatVsockMode[] = "vsock";
-}
-
-namespace cuttlefish {
 
 constexpr char kDefaultUuidPrefix[] = "699acfc4-c8c4-11e7-882b-5065f31dc1";
 constexpr char kCuttlefishConfigEnvVarName[] = "CUTTLEFISH_CONFIG_FILE";
@@ -54,6 +52,7 @@ constexpr char kScreenChangedMessage[] = "VIRTUAL_DEVICE_SCREEN_CHANGED";
 constexpr char kInternalDirName[] = "internal";
 constexpr char kSharedDirName[] = "shared";
 constexpr char kCrosvmVarEmptyDir[] = "/var/empty";
+constexpr char kKernelLoadedMessage[] = "] Linux version";
 
 enum class AdbMode {
   VsockTunnel,
@@ -87,6 +86,8 @@ class CuttlefishConfig {
   void set_assembly_dir(const std::string& assembly_dir);
 
   std::string AssemblyPath(const std::string&) const;
+
+  std::string os_composite_disk_path() const;
 
   std::string vm_manager() const;
   void set_vm_manager(const std::string& name);
@@ -138,8 +139,8 @@ class CuttlefishConfig {
   void set_setupwizard_mode(const std::string& title);
   std::string setupwizard_mode() const;
 
-  void set_qemu_binary(const std::string& qemu_binary);
-  std::string qemu_binary() const;
+  void set_qemu_binary_dir(const std::string& qemu_binary_dir);
+  std::string qemu_binary_dir() const;
 
   void set_crosvm_binary(const std::string& crosvm_binary);
   std::string crosvm_binary() const;
@@ -312,6 +313,12 @@ class CuttlefishConfig {
   void set_protected_vm(bool protected_vm);
   bool protected_vm() const;
 
+  void set_target_arch(Arch target_arch);
+  Arch target_arch() const;
+
+  void set_bootconfig_supported(bool bootconfig_supported);
+  bool bootconfig_supported() const;
+
   class InstanceSpecific;
   class MutableInstanceSpecific;
 
@@ -367,6 +374,9 @@ class CuttlefishConfig {
     int rootcanal_hci_port() const;
     int rootcanal_link_port() const;
     int rootcanal_test_port() const;
+    std::string rootcanal_config_file() const;
+    std::string rootcanal_default_commands_file() const;
+
     std::string adb_device_name() const;
     std::string device_title() const;
     std::string gnss_file_path() const;
@@ -392,7 +402,11 @@ class CuttlefishConfig {
 
     std::string touch_socket_path() const;
     std::string keyboard_socket_path() const;
+    std::string switches_socket_path() const;
     std::string frames_socket_path() const;
+
+    // mock hal guest socket that will be vsock/virtio later on
+    std::string confui_hal_guest_socket_path() const;
 
     std::string access_kregistry_path() const;
 
@@ -420,11 +434,9 @@ class CuttlefishConfig {
 
     std::string sdcard_path() const;
 
-    std::string composite_disk_path() const;
+    std::string persistent_composite_disk_path() const;
 
     std::string uboot_env_image_path() const;
-
-    std::string vendor_boot_image_path() const;
 
     std::string audio_server_path() const;
 
@@ -442,6 +454,8 @@ class CuttlefishConfig {
     std::array<unsigned char, 6> wifi_mac_address() const;
 
     std::string factory_reset_protected_path() const;
+
+    std::string persistent_bootconfig_path() const;
   };
 
   // A view into an existing CuttlefishConfig object for a particular instance.
@@ -471,6 +485,9 @@ class CuttlefishConfig {
     void set_rootcanal_hci_port(int rootcanal_hci_port);
     void set_rootcanal_link_port(int rootcanal_link_port);
     void set_rootcanal_test_port(int rootcanal_test_port);
+    void set_rootcanal_config_file(const std::string& rootcanal_config_file);
+    void set_rootcanal_default_commands_file(
+        const std::string& rootcanal_default_commands_file);
     void set_device_title(const std::string& title);
     void set_mobile_bridge_name(const std::string& mobile_bridge_name);
     void set_mobile_tap_name(const std::string& mobile_tap_name);
@@ -531,9 +548,6 @@ int ForCurrentInstance(int base);
 // Returns a random serial number appeneded to a given prefix.
 std::string RandomSerialNumber(const std::string& prefix);
 
-std::string GetDefaultMempath();
-int GetDefaultPerInstanceVsockCid();
-
 std::string DefaultHostArtifactsPath(const std::string& file);
 std::string HostBinaryPath(const std::string& file);
 std::string DefaultGuestImagePath(const std::string& file);
@@ -543,7 +557,6 @@ std::string DefaultEnvironmentPath(const char* environment_key,
 
 // Whether the host supports qemu
 bool HostSupportsQemuCli();
-bool HostSupportsVsock();
 
 // GPU modes
 extern const char* const kGpuModeAuto;
