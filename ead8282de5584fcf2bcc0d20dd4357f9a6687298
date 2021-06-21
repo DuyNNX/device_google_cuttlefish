@@ -16,6 +16,24 @@
       "message": "Can you attach a bug number and context on why this is being done? FWIW I was working through a similar change in this patch - https://r.android.com/1727994",
       "revId": "ead8282de5584fcf2bcc0d20dd4357f9a6687298",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dacc513f_84669138",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-06-21T19:50:20Z",
+      "side": 1,
+      "message": "I don\u0027t. This just removes all GKI APEX stuff from cuttlefish so that we don\u0027t have to deal with this again.",
+      "parentUuid": "06a042b8_c4ced95e",
+      "revId": "ead8282de5584fcf2bcc0d20dd4357f9a6687298",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
