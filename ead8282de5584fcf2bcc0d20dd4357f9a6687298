@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18308918_10e0d1a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-06-21T23:32:25Z",
+      "side": 1,
+      "message": "Please - do keep the emoticon of course. It\u0027s fine, but a little more detail might be good.",
+      "parentUuid": "57d09183_c85e5b7a",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 7
+      },
+      "revId": "ead8282de5584fcf2bcc0d20dd4357f9a6687298",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06a042b8_c4ced95e",
