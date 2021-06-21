@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06a042b8_c4ced95e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-06-21T18:43:12Z",
+      "side": 1,
+      "message": "Can you attach a bug number and context on why this is being done? FWIW I was working through a similar change in this patch - https://r.android.com/1727994",
+      "revId": "ead8282de5584fcf2bcc0d20dd4357f9a6687298",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
