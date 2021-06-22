@@ -22,6 +22,30 @@
       },
       "revId": "b7e105acca198d8fac8931bd93e3e5c9360cb666",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ed3ee4a_4d7439b8",
+        "filename": "host/libs/audio_connector/commands.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-06-22T18:01:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4e93768_bdd7db9c",
+      "range": {
+        "startLine": 49,
+        "startChar": 24,
+        "endLine": 49,
+        "endChar": 32
+      },
+      "revId": "b7e105acca198d8fac8931bd93e3e5c9360cb666",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
