@@ -58,7 +58,8 @@ static bool StopModemSimulator(int id) {
   return true;
 }
 
-class ModemSimulator : public CommandSource {
+class ModemSimulator : public virtual SetupFeature,
+                       public virtual CommandSource {
  public:
   INJECT(ModemSimulator(const CuttlefishConfig& config,
                         const CuttlefishConfig::InstanceSpecific& instance))
@@ -138,7 +139,8 @@ fruit::Component<fruit::Required<const CuttlefishConfig,
 launchModemComponent() {
   return fruit::createComponent()
       .addMultibinding<CommandSource, ModemSimulator>()
-      .addMultibinding<Feature, ModemSimulator>();
+      .addMultibinding<Feature, ModemSimulator>()
+      .addMultibinding<SetupFeature, ModemSimulator>();
 }
 
 }  // namespace cuttlefish

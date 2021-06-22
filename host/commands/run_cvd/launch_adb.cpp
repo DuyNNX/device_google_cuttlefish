@@ -72,7 +72,7 @@ class AdbHelper {
   const AdbConfig& config_;
 };
 
-class AdbConnector : public CommandSource {
+class AdbConnector : public virtual CommandSource {
  public:
   INJECT(AdbConnector(const AdbHelper& helper)) : helper_(helper) {}
 
@@ -103,21 +103,19 @@ class AdbConnector : public CommandSource {
     return std::move(commands);
   }
 
-  // Feature
   bool Enabled() const override {
     return helper_.TcpConnectorEnabled() || helper_.VsockConnectorEnabled();
   }
+  // Feature
   std::string Name() const override { return "AdbConnector"; }
   std::unordered_set<Feature*> Dependencies() const override { return {}; }
-
- protected:
-  bool Setup() override { return true; }
 
  private:
   const AdbHelper& helper_;
 };
 
-class SocketVsockProxy : public CommandSource {
+class SocketVsockProxy : public virtual SetupFeature,
+                         public virtual CommandSource {
  public:
   INJECT(SocketVsockProxy(const AdbHelper& helper,
                           const CuttlefishConfig::InstanceSpecific& instance,
@@ -175,12 +173,14 @@ class SocketVsockProxy : public CommandSource {
   }
 
   // Feature
-  bool Enabled() const override {
-    return helper_.VsockTunnelEnabled() || helper_.VsockHalfTunnelEnabled();
-  }
   std::string Name() const override { return "SocketVsockProxy"; }
   std::unordered_set<Feature*> Dependencies() const override {
     return {static_cast<Feature*>(&log_pipe_provider_)};
+  }
+
+  // SetupFeature
+  bool Enabled() const override {
+    return helper_.VsockTunnelEnabled() || helper_.VsockHalfTunnelEnabled();
   }
 
  protected:
@@ -214,6 +214,7 @@ launchAdbComponent() {
       .addMultibinding<CommandSource, SocketVsockProxy>()
       .addMultibinding<Feature, AdbConnector>()
       .addMultibinding<Feature, SocketVsockProxy>();
+  .addMultibinding<SetupFeature, SocketVsockProxy>();
 }
 
 }  // namespace cuttlefish

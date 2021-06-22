@@ -28,11 +28,18 @@ class Feature {
   Feature& operator=(const Feature&) = delete;
   virtual ~Feature();
 
-  virtual bool Enabled() const = 0;
   virtual std::string Name() const = 0;
   virtual std::unordered_set<Feature*> Dependencies() const = 0;
+};
 
-  static bool RunSetup(const std::vector<Feature*>& features);
+class SetupFeature : public virtual Feature {
+ public:
+  SetupFeature() = default;
+  virtual ~SetupFeature();
+
+  static bool RunSetup(const std::vector<SetupFeature*>& features);
+
+  virtual bool Enabled() const = 0;
 
  protected:
   virtual bool Setup() = 0;

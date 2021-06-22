@@ -28,7 +28,7 @@ namespace {
 
 using vm_manager::ValidateHostConfiguration;
 
-class ValidateTapDevices : public Feature {
+class ValidateTapDevices : public SetupFeature {
  public:
   INJECT(ValidateTapDevices(const CuttlefishConfig& config,
                             const CuttlefishConfig::InstanceSpecific& instance))
@@ -60,7 +60,7 @@ class ValidateTapDevices : public Feature {
   const CuttlefishConfig::InstanceSpecific& instance_;
 };
 
-class ValidateHostConfigurationFeature : public Feature {
+class ValidateHostConfigurationFeature : public SetupFeature {
  public:
   INJECT(ValidateHostConfigurationFeature()) {}
 
@@ -99,7 +99,9 @@ fruit::Component<fruit::Required<const CuttlefishConfig,
 validationComponent() {
   return fruit::createComponent()
       .addMultibinding<Feature, ValidateHostConfigurationFeature>()
-      .addMultibinding<Feature, ValidateTapDevices>();
+      .addMultibinding<Feature, ValidateTapDevices>()
+      .addMultibinding<SetupFeature, ValidateHostConfigurationFeature>()
+      .addMultibinding<SetupFeature, ValidateTapDevices>();
 }
 
 }  // namespace cuttlefish

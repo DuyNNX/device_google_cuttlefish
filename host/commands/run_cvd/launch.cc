@@ -47,9 +47,10 @@ CommandSource::~CommandSource() = default;
 
 KernelLogPipeProvider::~KernelLogPipeProvider() = default;
 
-class KernelLogMonitor : public CommandSource,
-                         public KernelLogPipeProvider,
-                         public DiagnosticInformation {
+class KernelLogMonitor : public virtual SetupFeature,
+                         public virtual CommandSource,
+                         public virtual KernelLogPipeProvider,
+                         public virtual DiagnosticInformation {
  public:
   INJECT(KernelLogMonitor(const CuttlefishConfig::InstanceSpecific& instance))
       : instance_(instance) {}
@@ -86,9 +87,11 @@ class KernelLogMonitor : public CommandSource,
   }
 
   // Feature
-  bool Enabled() const override { return true; }
   std::string Name() const override { return "KernelLogMonitor"; }
   std::unordered_set<Feature*> Dependencies() const override { return {}; }
+
+  // SetupFeature
+  bool Enabled() const override { return true; }
 
  protected:
   bool Setup() override {
@@ -132,7 +135,7 @@ class KernelLogMonitor : public CommandSource,
   std::vector<SharedFD> event_pipe_read_ends_;
 };
 
-class RootCanal : public CommandSource {
+class RootCanal : public virtual SetupFeature, public virtual CommandSource {
  public:
   INJECT(RootCanal(const CuttlefishConfig& config,
                    const CuttlefishConfig::InstanceSpecific& instance))
@@ -161,20 +164,20 @@ class RootCanal : public CommandSource {
     return single_element_emplace(std::move(command));
   }
 
-  // Feature
   bool Enabled() const override { return config_.enable_host_bluetooth(); }
+
+  // Feature
   std::string Name() const override { return "RootCanal"; }
   std::unordered_set<Feature*> Dependencies() const override { return {}; }
-
- protected:
-  bool Setup() override { return true; }
 
  private:
   const CuttlefishConfig& config_;
   const CuttlefishConfig::InstanceSpecific& instance_;
 };
 
-class LogcatReceiver : public CommandSource, public DiagnosticInformation {
+class LogcatReceiver : public virtual SetupFeature,
+                       public virtual CommandSource,
+                       public virtual DiagnosticInformation {
  public:
   INJECT(LogcatReceiver(const CuttlefishConfig::InstanceSpecific& instance))
       : instance_(instance) {}
@@ -189,11 +192,11 @@ class LogcatReceiver : public CommandSource, public DiagnosticInformation {
     command.AddParameter("-log_pipe_fd=", pipe_);
     return single_element_emplace(std::move(command));
   }
-
-  // Feature
-  bool Enabled() const override { return true; }
   std::string Name() const override { return "LogcatReceiver"; }
   std::unordered_set<Feature*> Dependencies() const override { return {}; }
+
+  // SetupFeature
+  bool Enabled() const override { return true; }
 
  protected:
   bool Setup() override {
@@ -220,7 +223,7 @@ class LogcatReceiver : public CommandSource, public DiagnosticInformation {
   SharedFD pipe_;
 };
 
-class ConfigServer : public CommandSource {
+class ConfigServer : public virtual SetupFeature, public CommandSource {
  public:
   INJECT(ConfigServer(const CuttlefishConfig::InstanceSpecific& instance))
       : instance_(instance) {}
@@ -231,11 +234,11 @@ class ConfigServer : public CommandSource {
     cmd.AddParameter("-server_fd=", socket_);
     return single_element_emplace(std::move(cmd));
   }
-
-  // Feature
-  bool Enabled() const override { return true; }
   std::string Name() const override { return "ConfigServer"; }
   std::unordered_set<Feature*> Dependencies() const override { return {}; }
+
+  // SetupFeature
+  bool Enabled() const override { return true; }
 
  protected:
   bool Setup() override {
@@ -254,7 +257,7 @@ class ConfigServer : public CommandSource {
   SharedFD socket_;
 };
 
-class TombstoneReceiver : public CommandSource {
+class TombstoneReceiver : public virtual CommandSource {
  public:
   INJECT(TombstoneReceiver(const CuttlefishConfig::InstanceSpecific& instance))
       : instance_(instance) {}
@@ -268,9 +271,11 @@ class TombstoneReceiver : public CommandSource {
   }
 
   // Feature
-  bool Enabled() const override { return true; }
   std::string Name() const override { return "TombstoneReceiver"; }
   std::unordered_set<Feature*> Dependencies() const override { return {}; }
+
+  // SetupFeature
+  bool Enabled() const override { return true; }
 
  protected:
   bool Setup() override {
@@ -301,7 +306,7 @@ class TombstoneReceiver : public CommandSource {
   std::string tombstone_dir_;
 };
 
-class MetricsService : public CommandSource {
+class MetricsService : public virtual CommandSource {
  public:
   INJECT(MetricsService(const CuttlefishConfig& config)) : config_(config) {}
 
@@ -310,21 +315,20 @@ class MetricsService : public CommandSource {
     return single_element_emplace(Command(MetricsBinary()));
   }
 
-  // Feature
   bool Enabled() const override {
     return config_.enable_metrics() == CuttlefishConfig::kYes;
   }
+
+  // Feature
   std::string Name() const override { return "MetricsService"; }
   std::unordered_set<Feature*> Dependencies() const override { return {}; }
-
- protected:
-  bool Setup() override { return true; }
 
  private:
   const CuttlefishConfig& config_;
 };
 
-class GnssGrpcProxyServer : public CommandSource {
+class GnssGrpcProxyServer : public virtual SetupFeature,
+                            public public CommandSource {
  public:
   INJECT(
       GnssGrpcProxyServer(const CuttlefishConfig& config,
@@ -348,14 +352,15 @@ class GnssGrpcProxyServer : public CommandSource {
     return single_element_emplace(std::move(gnss_grpc_proxy_cmd));
   }
 
+  // SetupFeature
+  std::string Name() const override { return "GnssGrpcProxyServer"; }
+  std::unordered_set<Feature*> Dependencies() const override { return {}; }
+
   // Feature
   bool Enabled() const override {
     return config_.enable_gnss_grpc_proxy() &&
            FileExists(GnssGrpcProxyBinary());
   }
-
-  std::string Name() const override { return "GnssGrpcProxyServer"; }
-  std::unordered_set<Feature*> Dependencies() const override { return {}; }
 
  protected:
   bool Setup() override {
@@ -401,7 +406,8 @@ class GnssGrpcProxyServer : public CommandSource {
   SharedFD gnss_grpc_proxy_out_rd_;
 };
 
-class BluetoothConnector : public CommandSource {
+class BluetoothConnector : public virtual SetupFeature,
+                           public virtual CommandSource {
  public:
   INJECT(BluetoothConnector(const CuttlefishConfig& config,
                             const CuttlefishConfig::InstanceSpecific& instance))
@@ -418,11 +424,12 @@ class BluetoothConnector : public CommandSource {
     return single_element_emplace(std::move(command));
   }
 
-  // Feature
-  bool Enabled() const override { return config_.enable_host_bluetooth(); }
-
+  // SetupFeature
   std::string Name() const override { return "BluetoothConnector"; }
   std::unordered_set<Feature*> Dependencies() const override { return {}; }
+
+  // Feature
+  bool Enabled() const override { return config_.enable_host_bluetooth(); }
 
  protected:
   bool Setup() override {
@@ -452,7 +459,8 @@ class BluetoothConnector : public CommandSource {
   std::vector<SharedFD> fifos_;
 };
 
-class SecureEnvironment : public CommandSource {
+class SecureEnvironment : public virtual SetupFeature,
+                          public virtual CommandSource {
  public:
   INJECT(SecureEnvironment(const CuttlefishConfig& config,
                            const CuttlefishConfig::InstanceSpecific& instance,
@@ -482,11 +490,13 @@ class SecureEnvironment : public CommandSource {
   }
 
   // Feature
-  bool Enabled() const override { return config_.enable_host_bluetooth(); }
   std::string Name() const override { return "SecureEnvironment"; }
   std::unordered_set<Feature*> Dependencies() const override {
     return {&kernel_log_pipe_provider_};
   }
+
+  // SetupFeature
+  bool Enabled() const override { return config_.enable_host_bluetooth(); }
 
  protected:
   bool Setup() override {
@@ -524,7 +534,8 @@ class SecureEnvironment : public CommandSource {
   SharedFD kernel_log_pipe_;
 };
 
-class VehicleHalServer : public CommandSource {
+class VehicleHalServer : public virtual SetupFeature,
+                         public virtual CommandSource {
  public:
   INJECT(VehicleHalServer(const CuttlefishConfig& config,
                           const CuttlefishConfig::InstanceSpecific& instance))
@@ -566,7 +577,9 @@ class VehicleHalServer : public CommandSource {
   const CuttlefishConfig::InstanceSpecific& instance_;
 };
 
-class ConsoleForwarder : public CommandSource, public DiagnosticInformation {
+class ConsoleForwarder : public virtual SetupFeature,
+                         public virtual CommandSource,
+                         public virtual DiagnosticInformation {
  public:
   INJECT(ConsoleForwarder(const CuttlefishConfig& config,
                           const CuttlefishConfig::InstanceSpecific& instance))
@@ -592,9 +605,11 @@ class ConsoleForwarder : public CommandSource, public DiagnosticInformation {
   }
 
   // Feature
-  bool Enabled() const override { return config_.console(); }
   std::string Name() const override { return "ConsoleForwarder"; }
   std::unordered_set<Feature*> Dependencies() const override { return {}; }
+
+  // SetupFeature
+  bool Enabled() const override { return config_.console(); }
 
  protected:
   bool Setup() override {
@@ -648,7 +663,8 @@ fruit::Component<PublicDeps, KernelLogPipeProvider> launchComponent() {
                                        const CuttlefishConfig::InstanceSpecific,
                                        KernelLogPipeProvider>;
   using Multi = Multibindings<InternalDeps>;
-  using Bases = Multi::Bases<CommandSource, DiagnosticInformation, Feature>;
+  using Bases =
+      Multi::Bases<CommandSource, DiagnosticInformation, Feature, SetupFeature>;
   return fruit::createComponent()
       .bind<KernelLogPipeProvider, KernelLogMonitor>()
       .install(Bases::Impls<BluetoothConnector>)

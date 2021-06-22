@@ -30,6 +30,7 @@ class CommandSource : public virtual Feature {
  public:
   virtual ~CommandSource();
   virtual std::vector<Command> Commands() = 0;
+  virtual bool Enabled() const = 0;
 };
 
 class KernelLogPipeProvider : public virtual Feature {

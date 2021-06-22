@@ -24,15 +24,16 @@ namespace cuttlefish {
 
 namespace {
 
-bool TopologicalVisit(const std::unordered_set<Feature*>& features,
-                      const std::function<bool(Feature*)>& callback) {
+template <typename FeatureType>
+bool TopologicalVisit(const std::unordered_set<FeatureType*>& features,
+                      const std::function<bool(FeatureType*)>& callback) {
   enum class Status { UNVISITED, VISITING, VISITED };
-  std::unordered_map<Feature*, Status> features_status;
+  std::unordered_map<FeatureType*, Status> features_status;
   for (const auto& feature : features) {
     features_status[feature] = Status::UNVISITED;
   }
-  std::function<bool(Feature*)> visit;
-  visit = [&callback, &features_status, &visit](Feature* feature) -> bool {
+  std::function<bool(FeatureType*)> visit;
+  visit = [&callback, &features_status, &visit](FeatureType* feature) -> bool {
     if (features_status.count(feature) == 0) {
       LOG(ERROR) << "Dependency edge to " << feature->Name() << " but it is not"
                  << " part of the feature graph. This feature is either "
@@ -70,30 +71,31 @@ bool TopologicalVisit(const std::unordered_set<Feature*>& features,
 
 }  // namespace
 
-Feature::~Feature() {}
+Feature::~Feature() = default;
 
-/* static */ bool Feature::RunSetup(const std::vector<Feature*>& features) {
-  std::unordered_set<Feature*> enabled;
+SetupFeature::~SetupFeature() = default;
+
+/* static */ bool SetupFeature::RunSetup(
+    const std::vector<SetupFeature*>& features) {
+  // Collect these in a vector first to trigger any obvious dependency issues.
+  std::unordered_set<SetupFeature*> unordered_features;
   for (const auto& feature : features) {
     CHECK(feature != nullptr) << "Received null feature";
-    if (feature->Enabled()) {
-      enabled.insert(feature);
-    }
+    unordered_features.insert(feature);
   }
-  // Collect these in a vector first to trigger any obvious dependency issues.
-  std::vector<Feature*> ordered_features;
-  auto add_feature = [&ordered_features](Feature* feature) -> bool {
-    ordered_features.push_back(feature);
+  std::vector<SetupFeature*> ordered_base_features;
+  auto add_feature = [&ordered_base_features](SetupFeature* feature) -> bool {
+    ordered_base_features.push_back(feature);
     return true;
   };
-  if (!TopologicalVisit(enabled, add_feature)) {
+  if (!TopologicalVisit<SetupFeature>(unordered_features, add_feature)) {
     LOG(ERROR) << "Dependency issue detected, not performing any setup.";
     return false;
   }
   // TODO(b/189153501): This can potentially be parallelized.
-  for (auto& feature : ordered_features) {
+  for (auto& feature : ordered_base_features) {
     LOG(DEBUG) << "Running setup for " << feature->Name();
-    if (!feature->Setup()) {
+    if (!static_cast<SetupFeature*>(feature)->Setup()) {
       LOG(ERROR) << "Setup failed for " << feature->Name();
       return false;
     }

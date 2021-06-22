@@ -25,6 +25,7 @@
 #include "common/libs/utils/files.h"
 #include "host/commands/run_cvd/reporting.h"
 #include "host/libs/config/cuttlefish_config.h"
+#include "host/libs/config/inject.h"
 #include "host/libs/config/known_paths.h"
 #include "host/libs/vm_manager/crosvm_manager.h"
 #include "host/libs/vm_manager/qemu_manager.h"
@@ -82,7 +83,7 @@ std::vector<Command> LaunchCustomActionServers(Command& webrtc_cmd,
 
 // Creates the frame and input sockets and add the relevant arguments to the vnc
 // server and webrtc commands
-class StreamerSockets : public virtual Feature {
+class StreamerSockets : public virtual SetupFeature {
  public:
   INJECT(StreamerSockets(const CuttlefishConfig& config,
                          const CuttlefishConfig::InstanceSpecific& instance))
@@ -101,9 +102,11 @@ class StreamerSockets : public virtual Feature {
   }
 
   // Feature
-  bool Enabled() const override { return true; }
   std::string Name() const override { return "StreamerSockets"; }
   std::unordered_set<Feature*> Dependencies() const override { return {}; }
+
+  // SetupFeature
+  bool Enabled() const override { return true; }
 
  protected:
   bool Setup() override {
@@ -184,15 +187,12 @@ class VncServer : public virtual CommandSource, public DiagnosticInformation {
     return commands;
   }
 
-  // Feature
   bool Enabled() const override { return config_.enable_vnc_server(); }
+  // Feature
   std::string Name() const override { return "VncServer"; }
   std::unordered_set<Feature*> Dependencies() const override {
     return {static_cast<Feature*>(&sockets_)};
   }
-
- protected:
-  bool Setup() override { return true; }
 
  private:
   const CuttlefishConfig& config_;
@@ -201,7 +201,8 @@ class VncServer : public virtual CommandSource, public DiagnosticInformation {
 };
 
 class WebRtcServer : public virtual CommandSource,
-                     public DiagnosticInformation {
+                     public virtual SetupFeature,
+                     public virtual DiagnosticInformation {
  public:
   INJECT(WebRtcServer(const CuttlefishConfig& config,
                       const CuttlefishConfig::InstanceSpecific& instance,
@@ -282,12 +283,13 @@ class WebRtcServer : public virtual CommandSource,
   }
 
   // Feature
-  bool Enabled() const override { return config_.enable_webrtc(); }
   std::string Name() const override { return "WebRtcServer"; }
   std::unordered_set<Feature*> Dependencies() const override {
     return {static_cast<Feature*>(&sockets_),
             static_cast<Feature*>(&log_pipe_provider_)};
   }
+  // SetupFeature
+  bool Enabled() const override { return config_.enable_webrtc(); }
 
  protected:
   bool Setup() override {
@@ -327,17 +329,15 @@ class WebRtcServer : public virtual CommandSource,
 
 }  // namespace
 
-fruit::Component<fruit::Required<const CuttlefishConfig, KernelLogPipeProvider,
-                                 const CuttlefishConfig::InstanceSpecific>>
-launchStreamerComponent() {
+using Deps = fruit::Required<const CuttlefishConfig, KernelLogPipeProvider,
+                             const CuttlefishConfig::InstanceSpecific>;
+fruit::Component<Deps> launchStreamerComponent() {
+  using Multi = Multibindings<Deps>;
+  using Bases = Multi::Bases<CommandSource, Feature, SetupFeature>;
   return fruit::createComponent()
-      .addMultibinding<CommandSource, WebRtcServer>()
-      .addMultibinding<CommandSource, VncServer>()
-      .addMultibinding<DiagnosticInformation, WebRtcServer>()
-      .addMultibinding<DiagnosticInformation, VncServer>()
-      .addMultibinding<Feature, StreamerSockets>()
-      .addMultibinding<Feature, WebRtcServer>()
-      .addMultibinding<Feature, VncServer>();
+      .install(Bases::Impls<StreamerSockets>
+      .install(Bases::Impls<VncServer>)
+      .install(Bases::Impls<WebRtcServer>);
 }
 
 }  // namespace cuttlefish

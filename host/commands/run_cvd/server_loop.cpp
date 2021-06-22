@@ -49,7 +49,7 @@ bool CreateQcowOverlay(const std::string& crosvm_path,
   return true;
 }
 
-class ServerLoopImpl : public ServerLoop, public Feature {
+class ServerLoopImpl : public virtual ServerLoop, public virtual SetupFeature {
  public:
   INJECT(ServerLoopImpl(const CuttlefishConfig& config,
                         const CuttlefishConfig::InstanceSpecific& instance))
@@ -132,9 +132,11 @@ class ServerLoopImpl : public ServerLoop, public Feature {
   }
 
   // Feature
-  bool Enabled() const override { return true; }
   std::string Name() const override { return "ServerLoop"; }
   std::unordered_set<Feature*> Dependencies() const override { return {}; }
+
+  // SetupFeature
+  bool Enabled() const override { return true; }
 
  protected:
   bool Setup() {
@@ -237,7 +239,8 @@ fruit::Component<fruit::Required<const CuttlefishConfig,
 serverLoopComponent() {
   return fruit::createComponent()
       .bind<ServerLoop, ServerLoopImpl>()
-      .addMultibinding<Feature, ServerLoopImpl>();
+      .addMultibinding<Feature, ServerLoopImpl>()
+      .addMultibinding<SetupFeature, ServerLoopImpl>();
 }
 
 }  // namespace cuttlefish

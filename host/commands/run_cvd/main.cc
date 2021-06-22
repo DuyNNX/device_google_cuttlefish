@@ -51,7 +51,8 @@ using vm_manager::GetVmManager;
 
 namespace {
 
-class CuttlefishEnvironment : public Feature, public DiagnosticInformation {
+class CuttlefishEnvironment : public virtual SetupFeature,
+                              public virtual DiagnosticInformation {
  public:
   INJECT(
       CuttlefishEnvironment(const CuttlefishConfig& config,
@@ -105,6 +106,7 @@ fruit::Component<ServerLoop> runCvdComponent(
   return fruit::createComponent()
       .addMultibinding<DiagnosticInformation, CuttlefishEnvironment>()
       .addMultibinding<Feature, CuttlefishEnvironment>()
+      .addMultibinding<SetupFeature, CuttlefishEnvironment>()
       .bindInstance(*config)
       .bindInstance(*instance)
       .install(AdbConfigComponent)
