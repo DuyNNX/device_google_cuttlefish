@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2355941_a04c8a84",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-06-22T17:35:27Z",
+      "side": 1,
+      "message": "Nit: It bothers me that a fragment object needs to be instantiated before it\u0027s possible to deserialize it, which means it\u0027s possible to have an instance with uninitialized/invalid data.\nMy guess is this happens because you want all fragments to inherit from a common class, but only instance methods are inherited.\n\nHave you considered using templates instead?\nThis function would be something like\n\ntemplate \u003ctypename F\u003e\noptional\u003cF\u003e LoadFragment() {\n    return F::Deserialize((*dictionary_)[kFragments][F::fragment_name]);\n}",
+      "range": {
+        "startLine": 103,
+        "startChar": 9,
+        "endLine": 103,
+        "endChar": 63
+      },
+      "revId": "050639d19e7796cc98826f3d225d76ad6212951c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
