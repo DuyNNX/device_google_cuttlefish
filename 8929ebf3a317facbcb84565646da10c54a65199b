@@ -22,6 +22,30 @@
       },
       "revId": "8929ebf3a317facbcb84565646da10c54a65199b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ef13360_da22f418",
+        "filename": "host/commands/modem_simulator/device_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-06-22T20:19:59Z",
+      "side": 1,
+      "message": "Do both have to be held back or is aosp/1741501 okay? It should only change the cuttlefish-specific internals without changing the API surface.",
+      "parentUuid": "0826be87_78072ce9",
+      "range": {
+        "startLine": 29,
+        "startChar": 13,
+        "endLine": 29,
+        "endChar": 20
+      },
+      "revId": "8929ebf3a317facbcb84565646da10c54a65199b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
