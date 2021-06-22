@@ -34,6 +34,41 @@
       "parentUuid": "517b7a3d_c1a4cf2f",
       "revId": "ad20f4243b7b27f800f32e2137f01047132669f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f0a87d3_8ef7b6bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-06-22T22:25:17Z",
+      "side": 1,
+      "message": "Yeah, I can\u0027t tell if it was a flake either. I was going based on this build for which the original CL is the only change:\n\nhttp://ab/7482652\nhttps://android-build.googleplex.com/builds/submitted/7482652/sdk_tools_linux/latest/logs/build_error.log\n\nPutting this CL up early in case it isn\u0027t a flake to be able to submit it faster if the build keeps failing.",
+      "parentUuid": "099e6dd2_f808ead4",
+      "revId": "ad20f4243b7b27f800f32e2137f01047132669f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49f855c6_97da76f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-06-22T22:25:17Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "ad20f4243b7b27f800f32e2137f01047132669f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
