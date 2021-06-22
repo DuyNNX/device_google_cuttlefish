@@ -160,6 +160,21 @@ struct virtio_snd_info {
   Le32 hda_fn_nid;
 };
 
+/* supported jack features */
+enum AudioJackFeatures: uint8_t {
+  VIRTIO_SND_JACK_F_REMAP = 0
+};
+
+struct virtio_snd_jack_info {
+  struct virtio_snd_info hdr;
+  Le32 features; /* 1 << VIRTIO_SND_JACK_F_XXX */
+  Le32 hda_reg_defconf;
+  Le32 hda_reg_caps;
+  uint8_t connected;
+
+  uint8_t padding[7];
+};
+
 constexpr uint8_t VIRTIO_SND_CHMAP_MAX_SIZE = 18;
 struct virtio_snd_chmap_info {
   struct virtio_snd_info hdr;
