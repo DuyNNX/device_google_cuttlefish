@@ -104,6 +104,60 @@
       "message": "Can -camera_server_port\u003d7600 be generated per instance like the other vsock ports? If I don\u0027t specify it, the camera HAL fails to initialize and the AOSP camera is uninstalled.",
       "revId": "ac743684696afd129da8fc8f6b56a7cb6f5c8cc1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a189fa98_83e6d847",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1818233
+      },
+      "writtenOn": "2021-06-22T06:31:29Z",
+      "side": 1,
+      "message": "\u003e Can we bump camera provider from 2.4 to 2.6?\n\nProbably yes. I need to understand getConcurrentStreamingCameraIds API mentioned in 2.6 API better.",
+      "parentUuid": "ca99b9fb_19da4d5d",
+      "revId": "ac743684696afd129da8fc8f6b56a7cb6f5c8cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7364c237_302675aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1818233
+      },
+      "writtenOn": "2021-06-22T06:31:29Z",
+      "side": 1,
+      "message": "\u003e Can -camera_server_port\u003d7600 be generated per instance like the other vsock ports? If I don\u0027t specify it, the camera HAL fails to initialize and the AOSP camera is uninstalled.\n\nCurrently the instances differ only by vsock cid. All instances use the same port. Each HAL within CVD has a thread accepting connections to specific port+cid server socket. Whenever the connection is established and valid camera settings received, the camera is advertised as present.",
+      "parentUuid": "4931470d_e1d80b3b",
+      "revId": "ac743684696afd129da8fc8f6b56a7cb6f5c8cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1b99644_d47b636a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1818233
+      },
+      "writtenOn": "2021-06-22T06:31:29Z",
+      "side": 1,
+      "message": "\u003e 1) Is there a goal to pass all Camera CTS test cases? Camera CTS is usually used to ensure that for the most part all play store or 3-rd party apps using camera will be able to run without any major issues. In case this is not the intended purpose, I guess the plan is to use the WebRTC camera implementation only for certain clients/apps and specific use cases.\nIdeally yes. The better the support the more apps we could run in the virtual device. In this POC we just needed to demonstrate that we can implement basic camera functionality over webRTC.\n\u003e 2) After a very brief code scan, I think the current implementation doesn\u0027t support any user settings besides stream size and framerate. In case my understanding is correct, do we expect support for any additional parameters?\nParameters that can be queried from web APIs could be supported. Camera facing and flash mode comes first to my mind.\n\u003e 3) Is there any data or measurements\u0026tests related to performance? Cameras generally tend to be pretty resource intensive. Typically performance will be correlated to things such as maximum output resolution, framerates etc. Do we know whether the suggested implementation will be able to support higher resolution output/outputs in the order of 1080p/2MP etc. at reasonable( for example, 30 frames per second) fps?\nThat need to be tested. In our current setup (multiple virtual devices on single machine with sw video codecs for webRTC) the higher resolutions do not work well. Easiest way to support high resolution streams would be to fake resolution by upscaling.\n\u003e 4) I believe the commit message notes briefly mention this case but I wanted to double confirm. In case WebRTC is not connected during boot the camera provider will not advertise any active/present camera devices? The only way to have active camera devices is to restart and have a client connection during boot?\nCamera presence is advertised via callbacks. I think that for example embedded camera in messenger app should work whenever there is a client connected. I don\u0027t know what logic hides the camera app if there are no camera devices present during the boot.",
+      "parentUuid": "b1e629e2_c3ffdf2c",
+      "revId": "ac743684696afd129da8fc8f6b56a7cb6f5c8cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
