@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4e93768_bdd7db9c",
+        "filename": "host/libs/audio_connector/commands.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-06-22T00:12:40Z",
+      "side": 1,
+      "message": "Can this be limited by VIRTIO_SND_CHMAP_MAX_SIZE to make sure it doesn\u0027t go outside the bounds of positions[]?",
+      "range": {
+        "startLine": 49,
+        "startChar": 24,
+        "endLine": 49,
+        "endChar": 32
+      },
+      "revId": "b7e105acca198d8fac8931bd93e3e5c9360cb666",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
