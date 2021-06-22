@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "034e02be_605987b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-06-22T20:56:17Z",
+      "side": 1,
+      "message": "Isaac,  why  are you generating a boot/vendor boot image package? I think this change is intended to assist in mixing GKI with a cf build.\n\nIf so, this can already be done at runtime via the launch_cvd arguments --kernel_path/--initramfs_path or acloud params (--kernel-build-id + --kernel-build-target + --kernel-branch) assuming the kernel/initramfs build is present on ab/.",
+      "revId": "4b9a8d60c2f09e6b277b2c91247a6cc71f70afad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
