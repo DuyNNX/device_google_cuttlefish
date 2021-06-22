@@ -138,7 +138,10 @@ void ModemService::CloseRemoteConnection(cuttlefish::SharedFD remote_client) {
 }
 
 std::string ModemService::GetHostPort() {
-  return std::to_string(cuttlefish::modem::DeviceConfig::host_port());
+  auto host_port = cuttlefish::modem::DeviceConfig::host_port();
+  std::stringstream ss;
+  ss << host_port;
+  return ss.str();
 }
 
 }  // namespace cuttlefish
