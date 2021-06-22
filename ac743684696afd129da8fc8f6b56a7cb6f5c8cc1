@@ -87,6 +87,23 @@
       "message": "Can we bump camera provider from 2.4 to 2.6?",
       "revId": "ac743684696afd129da8fc8f6b56a7cb6f5c8cc1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4931470d_e1d80b3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-06-22T00:14:24Z",
+      "side": 1,
+      "message": "Can -camera_server_port\u003d7600 be generated per instance like the other vsock ports? If I don\u0027t specify it, the camera HAL fails to initialize and the AOSP camera is uninstalled.",
+      "revId": "ac743684696afd129da8fc8f6b56a7cb6f5c8cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
