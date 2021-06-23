@@ -158,6 +158,24 @@
       "parentUuid": "b1e629e2_c3ffdf2c",
       "revId": "ac743684696afd129da8fc8f6b56a7cb6f5c8cc1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ec4665f_71db8b47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-06-23T16:27:57Z",
+      "side": 1,
+      "message": "There is an issue where webRTC crashes with ubsan-muloverflow while encoding video. That issue is in libvpx, we just haven\u0027t been able to pinpoint the exact place. That\u0027s most likely the one you\u0027re running into, you can verify by attaching gdb to the process and looking at the backtrace when it crashes.",
+      "parentUuid": "d1b99644_d47b636a",
+      "revId": "ac743684696afd129da8fc8f6b56a7cb6f5c8cc1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
