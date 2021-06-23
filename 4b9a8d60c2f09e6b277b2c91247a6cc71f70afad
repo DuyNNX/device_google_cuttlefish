@@ -52,6 +52,23 @@
       "parentUuid": "c56c7f3d_e0014f58",
       "revId": "4b9a8d60c2f09e6b277b2c91247a6cc71f70afad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3e48c81_01e7101e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-06-23T16:58:49Z",
+      "side": 1,
+      "message": "Is this really needed? Can\u0027t we just run multiple make commands in the autobuild?\n\nmake ..\nmv artifact newpath.img\nmake TARGET_KERNEL_USE\u003d5.4 ..\nmv artifact newpath2.img\n\nAnd then publish all the artifacts?\n\nDo we really need a dist package for this?",
+      "revId": "4b9a8d60c2f09e6b277b2c91247a6cc71f70afad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
