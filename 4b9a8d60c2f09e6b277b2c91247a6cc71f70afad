@@ -16,6 +16,24 @@
       "message": "Isaac,  why  are you generating a boot/vendor boot image package? I think this change is intended to assist in mixing GKI with a cf build.\n\nIf so, this can already be done at runtime via the launch_cvd arguments --kernel_path/--initramfs_path or acloud params (--kernel-build-id + --kernel-build-target + --kernel-branch) assuming the kernel/initramfs build is present on ab/.",
       "revId": "4b9a8d60c2f09e6b277b2c91247a6cc71f70afad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c56c7f3d_e0014f58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1139803
+      },
+      "writtenOn": "2021-06-23T14:16:08Z",
+      "side": 1,
+      "message": "Yes, it\u0027s the primary reason, and the contents in this package are basically the same as the ones from the kernel branches, but in a different format, Android boot image, which is what\u0027s normally used in launching CF and to be released in GKI. Besides, initramfs \u0026 vendor_boot.img are built from different scripts in different build system, so might not be identical.\n\nSo I believe testing using this format still provides some value that\u0027s covered by the methods you mentioned.\n\nSee go/kop4vd for some more details.",
+      "parentUuid": "034e02be_605987b1",
+      "revId": "4b9a8d60c2f09e6b277b2c91247a6cc71f70afad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
