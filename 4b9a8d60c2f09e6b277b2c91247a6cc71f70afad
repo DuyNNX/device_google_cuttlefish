@@ -34,6 +34,24 @@
       "parentUuid": "034e02be_605987b1",
       "revId": "4b9a8d60c2f09e6b277b2c91247a6cc71f70afad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21867a23_1a90948f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-06-23T16:51:03Z",
+      "side": 1,
+      "message": "Cuttlefish uses the existing mkbootimg and unpack_bootimg python scripts to unpack and repack the current boot images with the input kernel and kernel modules. These scripts are what are used to generate the boot images as part of the Android build.\n\nGiven that, I don\u0027t see what value this extra target adds. This path will also add a maintenance burden for the cuttlefish team on top of our existing kernel_path/initramfs_path ownership.\n\nAnother complexity I\u0027m not sure about - the boot images contain the fstab and the init process which are grabbed from the current platform build. Not sure how you can release mix GKI+modules with the platform if there\u0027s a risk of init or the fstab not matching with the base platform build.\n\nAlistair, do you have any thoughts?",
+      "parentUuid": "c56c7f3d_e0014f58",
+      "revId": "4b9a8d60c2f09e6b277b2c91247a6cc71f70afad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
