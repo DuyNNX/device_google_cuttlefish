@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9198e1b_1440b1b3",
+        "filename": "host/libs/audio_connector/shm_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-06-23T23:01:10Z",
+      "side": 1,
+      "message": "If the whole struct is supposed to be a specific size, please add a static_assert to enforce that.",
+      "range": {
+        "startLine": 175,
+        "startChar": 2,
+        "endLine": 175,
+        "endChar": 21
+      },
+      "revId": "06fe8efe27f40e0a7c361c59ca30cc9ca94d3bd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
