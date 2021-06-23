@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcdd46e9_c5479daa",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-06-23T00:03:00Z",
+      "side": 1,
+      "message": "It looks like this will run once per display which isn\u0027t necessary since these actions (changing status message, enabling buttons) aren\u0027t tied to a single display.\n\nDo you think you can change this to happen only once, not once per deviceDisplayVideo? (If not it probably won\u0027t hurt anything now, but it may lead to issues down the road)",
+      "range": {
+        "startLine": 157,
+        "startChar": 6,
+        "endLine": 170,
+        "endChar": 9
+      },
+      "revId": "d87c24c4b9b1229c3b607c47890a304c37a4df02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3160bdfb_4d17a5dc",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-06-23T00:03:00Z",
+      "side": 1,
+      "message": "Can you add some brief comments before each block here \u0026 below? So readers know why we\u0027re doing this double for loop without having to trace the code.",
+      "range": {
+        "startLine": 204,
+        "startChar": 4,
+        "endLine": 204,
+        "endChar": 56
+      },
+      "revId": "d87c24c4b9b1229c3b607c47890a304c37a4df02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
