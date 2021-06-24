@@ -69,6 +69,42 @@
       "message": "Is this really needed? Can\u0027t we just run multiple make commands in the autobuild?\n\nmake ..\nmv artifact newpath.img\nmake TARGET_KERNEL_USE\u003d5.4 ..\nmv artifact newpath2.img\n\nAnd then publish all the artifacts?\n\nDo we really need a dist package for this?",
       "revId": "4b9a8d60c2f09e6b277b2c91247a6cc71f70afad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e13a74e1_b481bbe5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1139803
+      },
+      "writtenOn": "2021-06-24T09:21:32Z",
+      "side": 1,
+      "message": "The point is what are tested from kernel AB using special acloud options are not identical to those built in Android, which in itself are more important for most Android users.\n\nGKI is not released using this target so not covered by the CL and is a different topic.",
+      "parentUuid": "21867a23_1a90948f",
+      "revId": "4b9a8d60c2f09e6b277b2c91247a6cc71f70afad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f187df3b_48ae22e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1139803
+      },
+      "writtenOn": "2021-06-24T09:21:32Z",
+      "side": 1,
+      "message": "The kernel-only package, cvd_kernel_zip, also helps in this usage. Without it, the second make is going to produce a large artifact, almost the same as the first one, except the kernel components.",
+      "parentUuid": "d3e48c81_01e7101e",
+      "revId": "4b9a8d60c2f09e6b277b2c91247a6cc71f70afad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
