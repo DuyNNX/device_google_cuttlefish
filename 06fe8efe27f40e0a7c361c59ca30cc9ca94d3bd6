@@ -63,6 +63,30 @@
       },
       "revId": "06fe8efe27f40e0a7c361c59ca30cc9ca94d3bd6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fccbaee6_013be307",
+        "filename": "host/libs/audio_connector/shm_layout.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-06-24T17:28:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94d146d6_a91bc4a1",
+      "range": {
+        "startLine": 175,
+        "startChar": 2,
+        "endLine": 175,
+        "endChar": 21
+      },
+      "revId": "06fe8efe27f40e0a7c361c59ca30cc9ca94d3bd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
