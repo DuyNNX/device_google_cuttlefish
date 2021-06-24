@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e9324d2_832a3d1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-06-24T22:47:25Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "050639d19e7796cc98826f3d225d76ad6212951c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2355941_a04c8a84",
@@ -14,6 +31,30 @@
       "writtenOn": "2021-06-22T17:35:27Z",
       "side": 1,
       "message": "Nit: It bothers me that a fragment object needs to be instantiated before it\u0027s possible to deserialize it, which means it\u0027s possible to have an instance with uninitialized/invalid data.\nMy guess is this happens because you want all fragments to inherit from a common class, but only instance methods are inherited.\n\nHave you considered using templates instead?\nThis function would be something like\n\ntemplate \u003ctypename F\u003e\noptional\u003cF\u003e LoadFragment() {\n    return F::Deserialize((*dictionary_)[kFragments][F::fragment_name]);\n}",
+      "range": {
+        "startLine": 103,
+        "startChar": 9,
+        "endLine": 103,
+        "endChar": 63
+      },
+      "revId": "050639d19e7796cc98826f3d225d76ad6212951c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "357b19d3_422828be",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-06-24T22:47:25Z",
+      "side": 1,
+      "message": "The motivation here is to allow the class to be initialized in other ways, i.e. from flags, and to be able to use it together with the injector and receive other dependencies in the constructor if necessary.\n\nI agree that sacrificing immutability is not ideal, but I don\u0027t see another way to achieve the earlier two goals.",
+      "parentUuid": "a2355941_a04c8a84",
       "range": {
         "startLine": 103,
         "startChar": 9,
