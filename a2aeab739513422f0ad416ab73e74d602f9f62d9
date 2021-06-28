@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4da972a_9da4b056",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-06-28T15:13:07Z",
+      "side": 1,
+      "message": "Rather than introducing another wifi mac address, can\u0027t we change virt_wifi to use this new one? The documentation says:\n\n\u003e By default mac80211_hwsim creates N radios with\n\u003e MAC addresses like \u002702:00:00:nn:nn:00\u0027 where nnnn\n\u003e is incremented.\n\nAnd I don\u0027t think we ever cared about the 02:00:00: :00 parts, only that the mac was unique. So maybe we can just hard-code those octets for virt_wifi and consolidate this launcher flag?",
+      "revId": "a2aeab739513422f0ad416ab73e74d602f9f62d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
