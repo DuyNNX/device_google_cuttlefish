@@ -33,6 +33,24 @@
       "message": "android13 kernels got submitted?",
       "revId": "1ee036180805f25f7f640c4b240b65226ad5f383",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fe7a8b3_b0271fac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-06-28T17:19:24Z",
+      "side": 1,
+      "message": "https://r.android.com/q/topic:a13-5.10f yes",
+      "parentUuid": "bb23a4a4_1ca96ed2",
+      "revId": "1ee036180805f25f7f640c4b240b65226ad5f383",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
