@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c9abeda_f7bb40f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-06-28T21:49:57Z",
+      "side": 1,
+      "message": "nit: kernel",
+      "range": {
+        "startLine": 12,
+        "startChar": 51,
+        "endLine": 12,
+        "endChar": 57
+      },
+      "revId": "a2aeab739513422f0ad416ab73e74d602f9f62d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a4da972a_9da4b056",
@@ -14,6 +37,24 @@
       "writtenOn": "2021-06-28T15:13:07Z",
       "side": 1,
       "message": "Rather than introducing another wifi mac address, can\u0027t we change virt_wifi to use this new one? The documentation says:\n\n\u003e By default mac80211_hwsim creates N radios with\n\u003e MAC addresses like \u002702:00:00:nn:nn:00\u0027 where nnnn\n\u003e is incremented.\n\nAnd I don\u0027t think we ever cared about the 02:00:00: :00 parts, only that the mac was unique. So maybe we can just hard-code those octets for virt_wifi and consolidate this launcher flag?",
+      "revId": "a2aeab739513422f0ad416ab73e74d602f9f62d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f52767f5_6612f770",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-06-28T21:49:57Z",
+      "side": 1,
+      "message": "+1\n\nThe main additional place to change would be here where the property is read: https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/guest/commands/setup_wifi/main.cpp;l\u003d67;drc\u003d01f06ea665efd5d15257d7b4a2b0f5fb4dec5c1c",
+      "parentUuid": "a4da972a_9da4b056",
       "revId": "a2aeab739513422f0ad416ab73e74d602f9f62d9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
