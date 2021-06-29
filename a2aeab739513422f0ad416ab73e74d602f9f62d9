@@ -75,6 +75,24 @@
       "parentUuid": "f52767f5_6612f770",
       "revId": "a2aeab739513422f0ad416ab73e74d602f9f62d9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f758054_e13b1cdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-06-29T19:09:59Z",
+      "side": 1,
+      "message": "We\u0027re asking if you can get rid of the old mac address property instead of having two mac address properties side-by-side. mac80211_create_radios looks like it needs properties in terms of the new style added by this CL, but setup_wifi could be changed in this CL as well to generate a unique address based on the new mac address prefix property.",
+      "parentUuid": "3f9e64c6_240ed880",
+      "revId": "a2aeab739513422f0ad416ab73e74d602f9f62d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
