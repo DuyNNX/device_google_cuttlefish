@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "787ffca0_2186ef7a",
+        "filename": "common/libs/utils/flag_parser.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-06-30T22:29:02Z",
+      "side": 1,
+      "message": "similar double-negative comment as below",
+      "range": {
+        "startLine": 221,
+        "startChar": 14,
+        "endLine": 221,
+        "endChar": 76
+      },
+      "revId": "1da4e8b693fd756d06f6de9f57ed3aceb8549f1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cf2bd6e_b8d4c637",
+        "filename": "common/libs/utils/flag_parser.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-06-30T22:29:02Z",
+      "side": 1,
+      "message": "-help",
+      "range": {
+        "startLine": 232,
+        "startChar": 67,
+        "endLine": 232,
+        "endChar": 71
+      },
+      "revId": "1da4e8b693fd756d06f6de9f57ed3aceb8549f1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48d696c7_93ee5f48",
+        "filename": "common/libs/utils/flag_parser.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-06-30T22:29:02Z",
+      "side": 1,
+      "message": "To clear up double negative \u0026 potential ambiguity, what about:\n\nThis executable only supports the flags in `-help`. Positional arguments are not supported.",
+      "range": {
+        "startLine": 232,
+        "startChar": 10,
+        "endLine": 233,
+        "endChar": 34
+      },
+      "revId": "1da4e8b693fd756d06f6de9f57ed3aceb8549f1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98050772_4fa4ede0",
+        "filename": "common/libs/utils/flag_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-06-30T22:29:02Z",
+      "side": 1,
+      "message": "Can you please add a note that this is used for flags of the form \u0027--flag\u003dvalue\u0027? And that \u0027--flag\u003d\u0027 is the prefix.\n\n(Aside from the \"internal\" usage of kFlagPrefix for the Guards)\n\nI originally was very confused why someone would want a flag of this form (--flagvalue was my first thought, which I didn\u0027t like), until I realized that this is how we are handling passing flags \u0026 their values using `\u003d`.\n\nThoughts on even enforcing that callers of kFlagPrefix (aside from our Guards) always end in `\u003d`?",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 13
+      },
+      "revId": "1da4e8b693fd756d06f6de9f57ed3aceb8549f1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0936930_ba719b11",
+        "filename": "common/libs/utils/flag_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-06-30T22:29:02Z",
+      "side": 1,
+      "message": "Can you add a comment that \u0027value\u0027 is the flag name for kFlagExact flags, otherwise it\u0027s the passed flag value?",
+      "revId": "1da4e8b693fd756d06f6de9f57ed3aceb8549f1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b80dd84_9f47700f",
+        "filename": "common/libs/utils/flag_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-06-30T22:29:02Z",
+      "side": 1,
+      "message": "I think inline comments would make this even clearer which case is which.\n(When I first read this, I was expecting enum values named something like kConsumeOne, kConsumeTwo.)\n\nMaybe something like\n\n  /* Reports the number of arguments `Process` wants to consume. */\n  enum class FlagProcessResult {\n    kFlagError,                  // Error, fail out.\n    kFlagSkip,                   // Flag skipped; consume no arguments.\n    kFlagConsumed,               // Flag processed; consume one argument.\n    kFlagConsumedWithFollowing,  // Flag processed; consume 2 arguments.\n  };",
+      "range": {
+        "startLine": 85,
+        "startChar": 48,
+        "endLine": 85,
+        "endChar": 75
+      },
+      "revId": "1da4e8b693fd756d06f6de9f57ed3aceb8549f1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3801b55e_854cb740",
+        "filename": "common/libs/utils/flag_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-06-30T22:29:02Z",
+      "side": 1,
+      "message": "extra space",
+      "range": {
+        "startLine": 125,
+        "startChar": 49,
+        "endLine": 125,
+        "endChar": 60
+      },
+      "revId": "1da4e8b693fd756d06f6de9f57ed3aceb8549f1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e0607c2_b6182c72",
+        "filename": "common/libs/utils/flag_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-06-30T22:29:02Z",
+      "side": 1,
+      "message": "Thoughts on putting this in shared_fd.h? So that the main parser stays clean of \"special\" types, and each special type owner should define their flag type in their own class.",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 57
+      },
+      "revId": "1da4e8b693fd756d06f6de9f57ed3aceb8549f1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
