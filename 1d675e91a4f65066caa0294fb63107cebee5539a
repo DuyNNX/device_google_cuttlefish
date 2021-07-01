@@ -22,6 +22,30 @@
       },
       "revId": "1d675e91a4f65066caa0294fb63107cebee5539a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5b8eb2b_00049db4",
+        "filename": "guest/services/wifi/init.wifi.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1187124
+      },
+      "writtenOn": "2021-07-01T05:10:06Z",
+      "side": 1,
+      "message": "I checked it and we don\u0027t need it.\nSo I deleted it.",
+      "parentUuid": "e7d5af89_ef0f49b7",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 32
+      },
+      "revId": "1d675e91a4f65066caa0294fb63107cebee5539a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
