@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bce67ea_e1c79e50",
+        "filename": "host/libs/wayland/wayland_surface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-07-02T20:26:02Z",
+      "side": 1,
+      "message": "The expectation was that scanout_id should be set immedietly upon surface creation but this still seems like a good idea. Done!",
+      "parentUuid": "fcd9bb8c_2710a435",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 3
+      },
+      "revId": "644e5474e266432bc97e3e0dbef35e10c37d8e1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6394858c_f80ead8e",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-07-02T19:47:54Z",
       "side": 1,
       "message": "Should this unset the scanout id from the Surface? Is it possible for scanout ids to be reused later?",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 59
+      },
+      "revId": "644e5474e266432bc97e3e0dbef35e10c37d8e1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46e6ec81_782fa732",
+        "filename": "host/libs/wayland/wayland_virtio_gpu_metadata.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-07-02T20:26:02Z",
+      "side": 1,
+      "message": "Added a note that the \"surface metadata\" object is only expected to be destroyed upon \"surface\" destruction so we don\u0027t need to worry about it. \n\nThis also helped point out that I should handle surface destruction in wayland_compositor.cpp !",
+      "parentUuid": "6394858c_f80ead8e",
       "range": {
         "startLine": 42,
         "startChar": 5,

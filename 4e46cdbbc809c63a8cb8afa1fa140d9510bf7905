@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11ed9c8c_3d3fe9ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-07-02T20:26:02Z",
+      "side": 1,
+      "message": "PTAL! \n\nYour second comment made me realize I should be handling Surface creation and destruction entirely based on the wayland resource id where it was previously using the display id (from when we used to set a frame callback per display per frame).",
+      "revId": "4e46cdbbc809c63a8cb8afa1fa140d9510bf7905",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
