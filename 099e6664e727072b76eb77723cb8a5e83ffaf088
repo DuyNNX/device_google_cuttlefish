@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28d8a47a_1e0153d6",
+        "filename": "build/Android.bp",
+        "patchSetId": 12
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-02T23:27:53Z",
+      "side": 1,
+      "message": "Resolved offline.",
+      "parentUuid": "114250ad_7078c430",
+      "range": {
+        "startLine": 55,
+        "startChar": 5,
+        "endLine": 55,
+        "endChar": 15
+      },
+      "revId": "099e6664e727072b76eb77723cb8a5e83ffaf088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8561a52f_389d77b5",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-07-02T22:57:46Z",
       "side": 1,
       "message": "This is now `cvd_internal_stop`.",
+      "range": {
+        "startLine": 77,
+        "startChar": 5,
+        "endLine": 77,
+        "endChar": 13
+      },
+      "revId": "099e6664e727072b76eb77723cb8a5e83ffaf088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "317eef2b_c9cfab17",
+        "filename": "build/Android.bp",
+        "patchSetId": 12
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-02T23:27:53Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8561a52f_389d77b5",
       "range": {
         "startLine": 77,
         "startChar": 5,
@@ -228,6 +276,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ac7eec8_82c16683",
+        "filename": "host/commands/start/Android.bp",
+        "patchSetId": 12
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-02T23:27:53Z",
+      "side": 1,
+      "message": "Resolved offline.",
+      "parentUuid": "a31762fd_73dbd748",
+      "range": {
+        "startLine": 21,
+        "startChar": 11,
+        "endLine": 21,
+        "endChar": 29
+      },
+      "revId": "099e6664e727072b76eb77723cb8a5e83ffaf088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f846dde_196678a2",
@@ -288,6 +360,30 @@
       "writtenOn": "2021-07-02T22:57:46Z",
       "side": 1,
       "message": "cvd-host_package.tar.gz needs a symlink from `stop_cvd` to `cvd` so all the existing workflows that call `stop_cvd` still work, and to make the migration more gradual for users.",
+      "range": {
+        "startLine": 21,
+        "startChar": 11,
+        "endLine": 21,
+        "endChar": 28
+      },
+      "revId": "099e6664e727072b76eb77723cb8a5e83ffaf088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00095cde_eaf1fe24",
+        "filename": "host/commands/stop/Android.bp",
+        "patchSetId": 12
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-02T23:27:53Z",
+      "side": 1,
+      "message": "Resolved offline.",
+      "parentUuid": "d3bd49be_7cffefac",
       "range": {
         "startLine": 21,
         "startChar": 11,
