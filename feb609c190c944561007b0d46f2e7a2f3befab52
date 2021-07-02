@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adc61f98_81393c97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2021-07-02T19:25:07Z",
+      "side": 1,
+      "message": "Cherry picking auto CF configurations to aosp-master.\n",
+      "revId": "feb609c190c944561007b0d46f2e7a2f3befab52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
