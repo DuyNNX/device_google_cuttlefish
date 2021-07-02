@@ -16,6 +16,23 @@
       "message": "Cherry picking auto CF configurations to aosp-master.\n",
       "revId": "feb609c190c944561007b0d46f2e7a2f3befab52",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97a0532d_386c25cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2021-07-02T23:24:12Z",
+      "side": 1,
+      "message": "This change is creating an issue on internal repo.  I\u0027ll flag it for now to keep from merging into aosp.",
+      "revId": "feb609c190c944561007b0d46f2e7a2f3befab52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
