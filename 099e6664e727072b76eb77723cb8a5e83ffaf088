@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "114250ad_7078c430",
+        "filename": "build/Android.bp",
+        "patchSetId": 12
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-02T22:57:46Z",
+      "side": 1,
+      "message": "This is now `cvd_internal_start`.",
+      "range": {
+        "startLine": 55,
+        "startChar": 5,
+        "endLine": 55,
+        "endChar": 15
+      },
+      "revId": "099e6664e727072b76eb77723cb8a5e83ffaf088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8561a52f_389d77b5",
+        "filename": "build/Android.bp",
+        "patchSetId": 12
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-02T22:57:46Z",
+      "side": 1,
+      "message": "This is now `cvd_internal_stop`.",
+      "range": {
+        "startLine": 77,
+        "startChar": 5,
+        "endLine": 77,
+        "endChar": 13
+      },
+      "revId": "099e6664e727072b76eb77723cb8a5e83ffaf088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64448197_5bd102cc",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-02T22:57:46Z",
+      "side": 1,
+      "message": "nit: can these be \"constexpr char[]\" to satisfy https://google.github.io/styleguide/cppguide.html#Static_and_Global_Variables",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 66
+      },
+      "revId": "099e6664e727072b76eb77723cb8a5e83ffaf088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f9ce13f_6c156337",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-02T22:57:46Z",
+      "side": 1,
+      "message": "Nit: maybe print this to stdout or stderr directly? This user-facing text probably doesn\u0027t need the pid / file name / line number prefixes.",
+      "range": {
+        "startLine": 89,
+        "startChar": 6,
+        "endLine": 89,
+        "endChar": 18
+      },
+      "revId": "099e6664e727072b76eb77723cb8a5e83ffaf088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6410eeb_8a625efa",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-02T22:57:46Z",
+      "side": 1,
+      "message": "nit: Command",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 21
+      },
+      "revId": "099e6664e727072b76eb77723cb8a5e83ffaf088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a31762fd_73dbd748",
+        "filename": "host/commands/start/Android.bp",
+        "patchSetId": 12
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-02T22:57:46Z",
+      "side": 1,
+      "message": "cvd-host_package.tar.gz needs a symlink from `launch_cvd` to `cvd` so all the existing workflows that call `launch_cvd` still work, and to make the migration more gradual for users.",
+      "range": {
+        "startLine": 21,
+        "startChar": 11,
+        "endLine": 21,
+        "endChar": 29
+      },
+      "revId": "099e6664e727072b76eb77723cb8a5e83ffaf088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f846dde_196678a2",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-02T22:57:46Z",
+      "side": 1,
+      "message": "Nit: can these both please be full include paths?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 27
+      },
+      "revId": "099e6664e727072b76eb77723cb8a5e83ffaf088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3bd49be_7cffefac",
+        "filename": "host/commands/stop/Android.bp",
+        "patchSetId": 12
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-02T22:57:46Z",
+      "side": 1,
+      "message": "cvd-host_package.tar.gz needs a symlink from `stop_cvd` to `cvd` so all the existing workflows that call `stop_cvd` still work, and to make the migration more gradual for users.",
+      "range": {
+        "startLine": 21,
+        "startChar": 11,
+        "endLine": 21,
+        "endChar": 28
+      },
+      "revId": "099e6664e727072b76eb77723cb8a5e83ffaf088",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
