@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcd9bb8c_2710a435",
+        "filename": "host/libs/wayland/wayland_surface.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-02T19:47:54Z",
+      "side": 1,
+      "message": "If `Surface::Commit()` is called multiple times and exits early with this condition, will that leak buffers? It\u0027s already rotated a buffer from `pending_buffer` into `current_buffer`, but there\u0027s no `wl_buffer_send_release` (with the assumption that call is freeing `current_buffer`)",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 3
+      },
+      "revId": "644e5474e266432bc97e3e0dbef35e10c37d8e1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6394858c_f80ead8e",
+        "filename": "host/libs/wayland/wayland_virtio_gpu_metadata.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-02T19:47:54Z",
+      "side": 1,
+      "message": "Should this unset the scanout id from the Surface? Is it possible for scanout ids to be reused later?",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 59
+      },
+      "revId": "644e5474e266432bc97e3e0dbef35e10c37d8e1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
