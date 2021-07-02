@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2dae5ca_9282fc50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-07-02T00:30:27Z",
+      "side": 1,
+      "message": "Sorry for being pedantic..",
+      "revId": "473bce4078e163ceddea1728e416169b0f5c28cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e047f8fd_fc467f7b",
+        "filename": "guest/services/wifi/init.wifi.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-07-02T00:30:27Z",
+      "side": 1,
+      "message": "For this, and the line at the top of the file, do we need a network namespace if we don\u0027t use hostapd or the wifi_forwarder? I think we don\u0027t.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 38
+      },
+      "revId": "473bce4078e163ceddea1728e416169b0f5c28cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3355901e_9b19031b",
+        "filename": "guest/services/wifi/init.wifi.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-07-02T00:30:27Z",
+      "side": 1,
+      "message": "Is this needed? It seems like a hack to me. Shouldn\u0027t we use another method to ensure we are run before netmgr?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 24
+      },
+      "revId": "473bce4078e163ceddea1728e416169b0f5c28cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36dc67d7_5b1ec835",
+        "filename": "guest/services/wifi/init.wifi.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-07-02T00:30:27Z",
+      "side": 1,
+      "message": "Do we need this either? I thought we would not run hostapd in the guest.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 29
+      },
+      "revId": "473bce4078e163ceddea1728e416169b0f5c28cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
