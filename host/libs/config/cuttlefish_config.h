@@ -306,6 +306,9 @@ class CuttlefishConfig {
   void set_bootconfig_supported(bool bootconfig_supported);
   bool bootconfig_supported() const;
 
+  void set_enable_healthd(bool enable_healthd);
+  bool enable_healthd() const;
+
   class InstanceSpecific;
   class MutableInstanceSpecific;
 
