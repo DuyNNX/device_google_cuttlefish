@@ -739,6 +739,14 @@ void CuttlefishConfig::set_bootconfig_supported(bool bootconfig_supported) {
   (*dictionary_)[kBootconfigSupported] = bootconfig_supported;
 }
 
+static constexpr char kEnableHealthd[] = "enable_healthd";
+void CuttlefishConfig::set_enable_healthd(bool enable_healthd) {
+  (*dictionary_)[kEnableHealthd] = enable_healthd;
+}
+bool CuttlefishConfig::enable_healthd() const {
+  return (*dictionary_)[kEnableHealthd].asBool();
+}
+
 // Creates the (initially empty) config object and populates it with values from
 // the config file if the CUTTLEFISH_CONFIG_FILE env variable is present.
 // Returns nullptr if there was an error loading from file
