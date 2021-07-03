@@ -300,6 +300,10 @@ DEFINE_bool(protected_vm, false, "Boot in Protected VM mode");
 DEFINE_bool(enable_audio, cuttlefish::HostArch() != cuttlefish::Arch::Arm64,
             "Whether to play or capture audio");
 
+DEFINE_bool(
+    enable_healthd, cuttlefish::HostArch() != cuttlefish::Arch::Arm64,
+    "Enable healthd (battery) parameters for crosvm virtual battery/ac status");
+
 DECLARE_string(assembly_dir);
 DECLARE_string(boot_image);
 DECLARE_string(system_image_dir);
@@ -779,6 +783,8 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
       SET_FLAGS_DEFAULT);
   tmp_config_obj.set_enable_audio(FLAGS_enable_audio);
 
+  tmp_config_obj.set_enable_healthd(FLAGS_enable_healthd);
+
   return tmp_config_obj;
 }
 
@@ -880,6 +886,11 @@ void SetDefaultFlagsForCrosvm() {
 
   std::string default_bootloader = FLAGS_system_image_dir + "/bootloader";
   SetCommandLineOptionWithMode("bootloader", default_bootloader.c_str(),
+                               SET_FLAGS_DEFAULT);
+
+  bool default_enable_healthd = true;
+  SetCommandLineOptionWithMode("enable_healthd",
+                               (default_enable_healthd ? "true" : "false"),
                                SET_FLAGS_DEFAULT);
 }
 
