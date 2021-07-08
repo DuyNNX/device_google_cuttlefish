@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7931ec5c_f8dcbc05",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-07-08T03:33:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcdd46e9_c5479daa",
+      "range": {
+        "startLine": 157,
+        "startChar": 6,
+        "endLine": 170,
+        "endChar": 9
+      },
+      "revId": "d87c24c4b9b1229c3b607c47890a304c37a4df02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3160bdfb_4d17a5dc",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-06-23T00:03:00Z",
       "side": 1,
       "message": "Can you add some brief comments before each block here \u0026 below? So readers know why we\u0027re doing this double for loop without having to trace the code.",
+      "range": {
+        "startLine": 204,
+        "startChar": 4,
+        "endLine": 204,
+        "endChar": 56
+      },
+      "revId": "d87c24c4b9b1229c3b607c47890a304c37a4df02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96b1c9ff_b389c937",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-07-08T03:33:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3160bdfb_4d17a5dc",
       "range": {
         "startLine": 204,
         "startChar": 4,
