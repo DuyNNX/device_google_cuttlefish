@@ -300,6 +300,9 @@ DEFINE_bool(protected_vm, false, "Boot in Protected VM mode");
 DEFINE_bool(enable_audio, cuttlefish::HostArch() != cuttlefish::Arch::Arm64,
             "Whether to play or capture audio");
 
+DEFINE_string(vhost_user_mac80211_hwsim, "",
+              "Unix socket path for vhost-user of mac80211_hwsim");
+
 DECLARE_string(assembly_dir);
 DECLARE_string(boot_image);
 DECLARE_string(system_image_dir);
@@ -769,6 +772,8 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   } // end of num_instances loop
 
   tmp_config_obj.set_enable_sandbox(FLAGS_enable_sandbox);
+
+  tmp_config_obj.set_vhost_user_mac80211_hwsim(FLAGS_vhost_user_mac80211_hwsim);
 
   // Audio is not available for VNC server
   SetCommandLineOptionWithMode(

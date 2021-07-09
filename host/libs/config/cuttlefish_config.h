@@ -184,6 +184,9 @@ class CuttlefishConfig {
   void set_bootloader(const std::string& bootloader_path);
   std::string bootloader() const;
 
+  void set_vhost_user_mac80211_hwsim(const std::string& path);
+  std::string vhost_user_mac80211_hwsim() const;
+
   // TODO (b/163575714) add virtio console support to the bootloader so the
   // virtio console path for the console device can be taken again. When that
   // happens, this function can be deleted along with all the code paths it

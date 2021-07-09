@@ -410,6 +410,11 @@ std::vector<Command> CrosvmManager::StartCommands(
     }
   }
 
+  if (config.vhost_user_mac80211_hwsim() != "") {
+    crosvm_cmd.AddParameter("--vhost-user-mac80211-hwsim=",
+                            config.vhost_user_mac80211_hwsim());
+  }
+
   std::vector<Command> ret;
   ret.push_back(std::move(crosvm_cmd));
   ret.push_back(std::move(log_tee_cmd));
