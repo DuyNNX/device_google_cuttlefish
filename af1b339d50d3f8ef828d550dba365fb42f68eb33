@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9fd0fe5_ec8ff7b3",
+        "filename": "shared/sepolicy/vendor/genfs_contexts",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-07-09T17:14:49Z",
+      "side": 1,
+      "message": "If these paths don\u0027t exist any more, you can probably delete this block.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 85
+      },
+      "revId": "af1b339d50d3f8ef828d550dba365fb42f68eb33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
