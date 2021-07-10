@@ -16,6 +16,24 @@
       "message": "As adding the device (or not) reshuffles some of the genfs contexts, why don\u0027t we just always run with --battery on x86 but never on aarch64 (for now)? I\u0027m not sure it\u0027s useful to be able to disable this feature on x86.",
       "revId": "5c51c1918232eab4a6f5498562bf175dee9d130f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a9dfe62_4c44a43a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2021-07-10T06:50:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbf5b127_9c494dc2",
+      "revId": "5c51c1918232eab4a6f5498562bf175dee9d130f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
