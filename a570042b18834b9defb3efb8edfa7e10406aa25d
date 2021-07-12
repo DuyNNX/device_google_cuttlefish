@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba1ac6f1_50c935c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141048
+      },
+      "writtenOn": "2021-07-12T21:28:56Z",
+      "side": 1,
+      "message": "I did go over the camera related bits in:\nguest/hals/camera/Android.bp \nguest/hals/camera/android.hardware.camera.provider@2.6-external-vsock-service.rc \nguest/hals/camera/cached_stream_buffer.h \nguest/hals/camera/cached_stream_buffer.cpp \nguest/hals/camera/external-service.cpp \nguest/hals/camera/manifest.xml \nguest/hals/camera/stream_buffer_cache.h \nguest/hals/camera/stream_buffer_cache.cpp \nguest/hals/camera/vsock_camera_device_3_4.h \nguest/hals/camera/vsock_camera_device_3_4.cpp \nguest/hals/camera/vsock_camera_device_session_3_4.h \nguest/hals/camera/vsock_camera_device_session_3_4.cpp \nguest/hals/camera/vsock_camera_metadata.h \nguest/hals/camera/vsock_camera_metadata.cpp \nguest/hals/camera/vsock_camera_provider_2_6.h \nguest/hals/camera/vsock_camera_provider_2_6.cpp \n\nOverall lgtm, it seems like we are mostly passing buffers/data via vsock. I left a few minor inline comments.\nThe patch may need a second pair of eyes related to vsock \u0026 webrtc",
+      "revId": "a570042b18834b9defb3efb8edfa7e10406aa25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e908ec63_61cfc3e7",
+        "filename": "guest/hals/camera/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1141048
+      },
+      "writtenOn": "2021-07-12T21:28:56Z",
+      "side": 1,
+      "message": "Could we use \"first\" instead of \"32\"?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 27
+      },
+      "revId": "a570042b18834b9defb3efb8edfa7e10406aa25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1051e34e_ccf44554",
+        "filename": "guest/hals/camera/vsock_camera_device_session_3_4.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1141048
+      },
+      "writtenOn": "2021-07-12T21:28:56Z",
+      "side": 1,
+      "message": "I don\u0027t think I see any check on the amount of \"config.streams\". Would it be possible to support any amount of output streams?",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 20
+      },
+      "revId": "a570042b18834b9defb3efb8edfa7e10406aa25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17ac48af_64995d66",
+        "filename": "guest/hals/camera/vsock_camera_device_session_3_4.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1141048
+      },
+      "writtenOn": "2021-07-12T21:28:56Z",
+      "side": 1,
+      "message": "Do we need a member variable and corresponding lock? It seems \"latest_request_settings_\" is only used in this method.",
+      "range": {
+        "startLine": 309,
+        "startChar": 4,
+        "endLine": 309,
+        "endChar": 28
+      },
+      "revId": "a570042b18834b9defb3efb8edfa7e10406aa25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4498d2ab_a4fd4c6f",
+        "filename": "guest/hals/camera/vsock_camera_device_session_3_4.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1141048
+      },
+      "writtenOn": "2021-07-12T21:28:56Z",
+      "side": 1,
+      "message": "Is there any real AF and AF control? In case no, could we declare the device as fixed focus: https://developer.android.com/reference/kotlin/android/hardware/camera2/CameraCharacteristics?hl\u003den#lens_info_minimum_focus_distance",
+      "range": {
+        "startLine": 360,
+        "startChar": 1,
+        "endLine": 371,
+        "endChar": 52
+      },
+      "revId": "a570042b18834b9defb3efb8edfa7e10406aa25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ceb4dc9_a903480b",
+        "filename": "guest/hals/camera/vsock_camera_device_session_3_4.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1141048
+      },
+      "writtenOn": "2021-07-12T21:28:56Z",
+      "side": 1,
+      "message": "nit, may add as constant",
+      "range": {
+        "startLine": 488,
+        "startChar": 29,
+        "endLine": 488,
+        "endChar": 40
+      },
+      "revId": "a570042b18834b9defb3efb8edfa7e10406aa25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "968a674f_e4fa6c6c",
+        "filename": "guest/hals/camera/vsock_camera_device_session_3_4.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1141048
+      },
+      "writtenOn": "2021-07-12T21:28:56Z",
+      "side": 1,
+      "message": "nit, alternatively you can use ns2ms()",
+      "range": {
+        "startLine": 493,
+        "startChar": 16,
+        "endLine": 493,
+        "endChar": 38
+      },
+      "revId": "a570042b18834b9defb3efb8edfa7e10406aa25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccf4ea40_1ba90e29",
+        "filename": "guest/hals/camera/vsock_camera_provider_2_6.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1141048
+      },
+      "writtenOn": "2021-07-12T21:28:56Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be \u0027false\u0027 as concurrent operation is not supported?",
+      "range": {
+        "startLine": 134,
+        "startChar": 23,
+        "endLine": 134,
+        "endChar": 27
+      },
+      "revId": "a570042b18834b9defb3efb8edfa7e10406aa25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
