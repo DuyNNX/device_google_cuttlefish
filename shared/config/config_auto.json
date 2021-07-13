@@ -1,6 +1,6 @@
 {
-	"x_res" : 1280,
-	"y_res" : 800,
+	"display0": "width=1280,height=800",
+	"display1": "width=1080,height=600",
 	"dpi" : 160,
 	"memory_mb" : 4096
 }
