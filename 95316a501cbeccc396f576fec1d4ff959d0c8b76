@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42b057fa_48f92cc4",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-07-13T16:56:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bc49dda_933cc222",
+      "range": {
+        "startLine": 357,
+        "startChar": 0,
+        "endLine": 357,
+        "endChar": 4
+      },
+      "revId": "95316a501cbeccc396f576fec1d4ff959d0c8b76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81914d2d_240493a6",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-07-13T01:51:36Z",
       "side": 1,
       "message": "nit: `cuttlefish::` is redundant here.",
+      "range": {
+        "startLine": 359,
+        "startChar": 16,
+        "endLine": 359,
+        "endChar": 28
+      },
+      "revId": "95316a501cbeccc396f576fec1d4ff959d0c8b76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c20f7c9a_7735db18",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-07-13T16:56:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81914d2d_240493a6",
       "range": {
         "startLine": 359,
         "startChar": 16,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a4290f4_813fbac0",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-07-13T16:56:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "43c998e6_98536e2b",
+      "range": {
+        "startLine": 366,
+        "startChar": 68,
+        "endLine": 366,
+        "endChar": 73
+      },
+      "revId": "95316a501cbeccc396f576fec1d4ff959d0c8b76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "783766b6_d00e16ca",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bce8e05_c3939058",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-07-13T16:56:38Z",
+      "side": 1,
+      "message": "This is enough for now given the simplicity of the display flags.\n\nPerhaps the new flag library could be extended to support simple structs to make it more generic? Something like (untested):\n\n```\nstd::vector\u003cDisplayConfig\u003e display_configs;\nflags.push_back(\n  StructFlag\u003cDisplayConfig\u003e(\"display\")\n    .WithField\u003c\u0026DisplayConfig::width\u003e(\"width\")\n    .WithField\u003c\u0026DisplayConfig::height\u003e(\"height\")\n    .WithField\u003c\u0026DisplayConfig::dpi\u003e(\"dpi\")\n    .Setter([\u0026display_configs](const FlagMatch\u0026 match) {\n      display_configs.push_back(match.value);\n      return true;\n    });\n    \ntemplate \u003ctypename StructType\u003e\nclass StructFlag : public Flag {\n  public:\n    template \u003cauto StructFieldPtr\u003e\n    StructFlag\u0026 WithField(uint32_t* field_ptr, field_name) {\n      field_setters.push_back([this](const std::string\u0026 arg) {\n        value_.*StructFieldPtr \u003d ParseValue(arg);\n      });\n    }\n  \n  private:\n    StructType value_;\n    std::unordered_map\u003cstd::string, std::function\u003cvoid(std::string)\u003e\u003e field_setters_;\n};\n```",
+      "parentUuid": "783766b6_d00e16ca",
+      "range": {
+        "startLine": 373,
+        "startChar": 4,
+        "endLine": 373,
+        "endChar": 31
+      },
+      "revId": "95316a501cbeccc396f576fec1d4ff959d0c8b76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc97cfbb_db527e43",
@@ -106,6 +202,30 @@
       "writtenOn": "2021-07-13T01:51:36Z",
       "side": 1,
       "message": "The `gpu` and `gpu-display` flags are both\n\n  #[cfg(feature \u003d \"gpu\"))\n\nin crosvm: https://cs.android.com/android/platform/superproject/+/master:external/crosvm/src/main.rs;l\u003d1611;drc\u003d70fc7deb09ca0e905588163596c533b9a537fc2b\n\nShould we support a crosvm built without the `gpu` feature?",
+      "range": {
+        "startLine": 232,
+        "startChar": 2,
+        "endLine": 235,
+        "endChar": 3
+      },
+      "revId": "95316a501cbeccc396f576fec1d4ff959d0c8b76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15872aaa_432e12f7",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-07-13T16:56:38Z",
+      "side": 1,
+      "message": "I don\u0027t believe we can currently as our gralloc implementation (minigbm) depends on virtio-gpu which comes from the `gpu` feature.\n\nI suppose we could investigate adding a minigbm backend that is completely dumb buffer based for the case of running without GPU acceleration and without a display.",
+      "parentUuid": "bc97cfbb_db527e43",
       "range": {
         "startLine": 232,
         "startChar": 2,
