@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b4d129a_678615a9",
+        "filename": "guest/hals/health/health.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2021-07-14T00:49:49Z",
+      "side": 1,
+      "message": "Couldn\u0027t do this due to dependency issues with recovery targets.",
+      "parentUuid": "48eeb349_cd8d6ee1",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 45
+      },
+      "revId": "12d3e900d233675a8040f8b3b04d433417121634",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06a84048_e5166832",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-07-12T23:48:24Z",
       "side": 1,
       "message": "If this isn\u0027t using SharedFDs, it should close the file descriptor before returning here.",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 25
+      },
+      "revId": "12d3e900d233675a8040f8b3b04d433417121634",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1e317a8_053a1dc6",
+        "filename": "guest/hals/health/health.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2021-07-14T00:49:49Z",
+      "side": 1,
+      "message": "Unable, see previous comment.",
+      "parentUuid": "06a84048_e5166832",
       "range": {
         "startLine": 78,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18992bf6_0e6479e0",
+        "filename": "guest/hals/health/health.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2021-07-14T00:49:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65f54536_b1026aed",
+      "range": {
+        "startLine": 82,
+        "startChar": 30,
+        "endLine": 82,
+        "endChar": 31
+      },
+      "revId": "12d3e900d233675a8040f8b3b04d433417121634",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d530f08_54968ed3",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cca6b240_75e19f5c",
+        "filename": "guest/hals/health/health.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2021-07-14T00:49:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d530f08_54968ed3",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 58
+      },
+      "revId": "12d3e900d233675a8040f8b3b04d433417121634",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "593e4a91_f9f6e9a3",
@@ -106,6 +202,30 @@
       "writtenOn": "2021-07-12T23:48:24Z",
       "side": 1,
       "message": "nit: This seems redundant with the fallback return at the end.",
+      "range": {
+        "startLine": 111,
+        "startChar": 2,
+        "endLine": 111,
+        "endChar": 58
+      },
+      "revId": "12d3e900d233675a8040f8b3b04d433417121634",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d55d1c6_0f2e4542",
+        "filename": "guest/hals/health/health.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2021-07-14T00:49:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "593e4a91_f9f6e9a3",
       "range": {
         "startLine": 111,
         "startChar": 2,
