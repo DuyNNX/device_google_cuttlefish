@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "718d24f6_17663fa7",
+        "filename": "guest/hals/camera/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1818233
+      },
+      "writtenOn": "2021-07-14T09:49:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e908ec63_61cfc3e7",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 27
+      },
+      "revId": "a570042b18834b9defb3efb8edfa7e10406aa25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1051e34e_ccf44554",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-07-12T21:28:56Z",
       "side": 1,
       "message": "I don\u0027t think I see any check on the amount of \"config.streams\". Would it be possible to support any amount of output streams?",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 20
+      },
+      "revId": "a570042b18834b9defb3efb8edfa7e10406aa25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85b75bd4_82d172a8",
+        "filename": "guest/hals/camera/vsock_camera_device_session_3_4.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1818233
+      },
+      "writtenOn": "2021-07-14T09:49:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1051e34e_ccf44554",
       "range": {
         "startLine": 222,
         "startChar": 0,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8856399a_f2cdd85b",
+        "filename": "guest/hals/camera/vsock_camera_device_session_3_4.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1818233
+      },
+      "writtenOn": "2021-07-14T09:49:58Z",
+      "side": 1,
+      "message": "Not sure. CaptureRequest comments state that \"As a special case, an empty settings buffer indicates that the settings are identical to the most-recently submitted capture request\". The member variable is for storing the latest settings.",
+      "parentUuid": "17ac48af_64995d66",
+      "range": {
+        "startLine": 309,
+        "startChar": 4,
+        "endLine": 309,
+        "endChar": 28
+      },
+      "revId": "a570042b18834b9defb3efb8edfa7e10406aa25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4498d2ab_a4fd4c6f",
         "filename": "guest/hals/camera/vsock_camera_device_session_3_4.cpp",
         "patchSetId": 2
@@ -100,6 +172,30 @@
       "writtenOn": "2021-07-12T21:28:56Z",
       "side": 1,
       "message": "Is there any real AF and AF control? In case no, could we declare the device as fixed focus: https://developer.android.com/reference/kotlin/android/hardware/camera2/CameraCharacteristics?hl\u003den#lens_info_minimum_focus_distance",
+      "range": {
+        "startLine": 360,
+        "startChar": 1,
+        "endLine": 371,
+        "endChar": 52
+      },
+      "revId": "a570042b18834b9defb3efb8edfa7e10406aa25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aae5222c_28216cd6",
+        "filename": "guest/hals/camera/vsock_camera_device_session_3_4.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1818233
+      },
+      "writtenOn": "2021-07-14T09:49:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4498d2ab_a4fd4c6f",
       "range": {
         "startLine": 360,
         "startChar": 1,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45c03a76_233bcc1d",
+        "filename": "guest/hals/camera/vsock_camera_device_session_3_4.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1818233
+      },
+      "writtenOn": "2021-07-14T09:49:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ceb4dc9_a903480b",
+      "range": {
+        "startLine": 488,
+        "startChar": 29,
+        "endLine": 488,
+        "endChar": 40
+      },
+      "revId": "a570042b18834b9defb3efb8edfa7e10406aa25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "968a674f_e4fa6c6c",
@@ -156,6 +276,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a83df118_515c1260",
+        "filename": "guest/hals/camera/vsock_camera_device_session_3_4.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1818233
+      },
+      "writtenOn": "2021-07-14T09:49:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "968a674f_e4fa6c6c",
+      "range": {
+        "startLine": 493,
+        "startChar": 16,
+        "endLine": 493,
+        "endChar": 38
+      },
+      "revId": "a570042b18834b9defb3efb8edfa7e10406aa25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccf4ea40_1ba90e29",
@@ -169,6 +313,30 @@
       "writtenOn": "2021-07-12T21:28:56Z",
       "side": 1,
       "message": "shouldn\u0027t this be \u0027false\u0027 as concurrent operation is not supported?",
+      "range": {
+        "startLine": 134,
+        "startChar": 23,
+        "endLine": 134,
+        "endChar": 27
+      },
+      "revId": "a570042b18834b9defb3efb8edfa7e10406aa25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d47bcb5_26cff199",
+        "filename": "guest/hals/camera/vsock_camera_provider_2_6.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1818233
+      },
+      "writtenOn": "2021-07-14T09:49:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccf4ea40_1ba90e29",
       "range": {
         "startLine": 134,
         "startChar": 23,
