@@ -19,7 +19,7 @@
 #include <string>
 #include <vector>
 
-#include <android-base/logging.h>
+#include <android-base/file.h>
 
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/flag_parser.h"
@@ -29,11 +29,10 @@
 namespace cuttlefish {
 namespace {
 
-const std::string kHostBugreportBin =
-    HostBinaryPath("cvd_internal_host_bugreport");
-const std::string kStartBin = HostBinaryPath("cvd_internal_start");
-const std::string kStatusBin = HostBinaryPath("cvd_internal_status");
-const std::string kStopBin = HostBinaryPath("cvd_internal_stop");
+constexpr char kHostBugreportBin[] = "cvd_internal_host_bugreport";
+constexpr char kStartBin[] = "cvd_internal_start";
+constexpr char kStatusBin[] = "cvd_internal_status";
+constexpr char kStopBin[] = "cvd_internal_stop";
 
 constexpr char kHelpBin[] = "help_placeholder";  // Unused, prints kHelpMessage.
 constexpr char kHelpMessage[] = R"(Cuttlefish Virtual Device (CVD) CLI.
@@ -111,7 +110,7 @@ int CvdMain(int argc, char** argv) {
     args = {"--help"};
   }
 
-  Command command(bin);
+  Command command(android::base::GetExecutableDirectory() + "/" + bin);
   for (const std::string& arg : args) {
     command.AddParameter(arg);
   }
