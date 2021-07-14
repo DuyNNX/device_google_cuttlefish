@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bda8fdb_a9c7f7ad",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-14T23:22:15Z",
+      "side": 0,
+      "message": "This should still be included, as CHECK comes from logging.h\n\nhttps://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/logging.h;l\u003d249;drc\u003d087b6880b76b9034c5b098d94b7b7a1208c2a40b",
+      "range": {
+        "startLine": 22,
+        "startChar": 9,
+        "endLine": 22,
+        "endChar": 33
+      },
+      "revId": "2bcb1912933eb3c33026a588d4574bf12f120e99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

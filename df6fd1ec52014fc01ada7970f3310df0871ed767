@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35aca8df_75e06cd9",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-14T23:22:15Z",
+      "side": 1,
+      "message": "What do you think of overriding HOME to be the parent directory of this? I\u0027m concerned that the next level will then fail to find executables as well, e.g. launch_cvd fails to find the right run_cvd, or run_cvd fails to find crosvm.",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 71
+      },
+      "revId": "df6fd1ec52014fc01ada7970f3310df0871ed767",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
