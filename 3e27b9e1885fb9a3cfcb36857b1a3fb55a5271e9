@@ -22,6 +22,30 @@
       },
       "revId": "3e27b9e1885fb9a3cfcb36857b1a3fb55a5271e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cf1d8a3_c1ddcf8a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-14T05:21:40Z",
+      "side": 1,
+      "message": "Updated the commit message. aosp/1764593 uses an alternative one for flag parsing, where the implementation classes evaluate flags and mutate a command line argument vector with dependency ordering.",
+      "parentUuid": "433c932f_10f70f69",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 60
+      },
+      "revId": "3e27b9e1885fb9a3cfcb36857b1a3fb55a5271e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
