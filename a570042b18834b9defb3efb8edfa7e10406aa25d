@@ -159,6 +159,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b00745a_1c7bbc2d",
+        "filename": "guest/hals/camera/vsock_camera_device_session_3_4.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1141048
+      },
+      "writtenOn": "2021-07-14T16:06:46Z",
+      "side": 1,
+      "message": "Thank you for the clarification, I guess I was a bit confused by the name. The special case you mention does indeed exist and Hal implementations will usually cache the last valid request.\nI am resolving this comment.",
+      "parentUuid": "8856399a_f2cdd85b",
+      "range": {
+        "startLine": 309,
+        "startChar": 4,
+        "endLine": 309,
+        "endChar": 28
+      },
+      "revId": "a570042b18834b9defb3efb8edfa7e10406aa25d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4498d2ab_a4fd4c6f",
