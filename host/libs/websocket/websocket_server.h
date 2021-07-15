@@ -27,6 +27,8 @@
 namespace cuttlefish {
 class WebSocketServer {
  public:
+  static std::string const NO_CERTS_DIRECTORY;
+
   WebSocketServer(
     const char* protocol_name,
     const std::string &certs_dir,

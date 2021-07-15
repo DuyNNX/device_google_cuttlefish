@@ -483,12 +483,12 @@ std::string CuttlefishConfig::sig_server_path() const {
   return (*dictionary_)[kSigServerPath].asString();
 }
 
-static constexpr char kSigServerStrict[] = "webrtc_sig_server_strict";
-void CuttlefishConfig::set_sig_server_strict(bool strict) {
-  (*dictionary_)[kSigServerStrict] = strict;
+static constexpr char kSigServerTLSMode[] = "webrtc_sig_server_tls_mode";
+void CuttlefishConfig::set_sig_server_tls_mode(CuttlefishConfig::TLSMode mode) {
+  (*dictionary_)[kSigServerTLSMode] = mode;
 }
-bool CuttlefishConfig::sig_server_strict() const {
-  return (*dictionary_)[kSigServerStrict].asBool();
+CuttlefishConfig::TLSMode CuttlefishConfig::sig_server_tls_mode() const {
+  return (CuttlefishConfig::TLSMode)(*dictionary_)[kSigServerTLSMode].asInt();
 }
 
 static constexpr char kSigServerHeadersPath[] =

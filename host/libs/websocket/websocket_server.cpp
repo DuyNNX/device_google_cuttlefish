@@ -26,6 +26,9 @@
 #include <host/libs/websocket/websocket_handler.h>
 
 namespace cuttlefish {
+
+std::string const WebSocketServer::NO_CERTS_DIRECTORY = "no certs dir";
+
 WebSocketServer::WebSocketServer(
     const char* protocol_name,
     const std::string &certs_dir,
@@ -77,11 +80,14 @@ WebSocketServer::WebSocketServer(
   info.vhost_name = "localhost";
   info.ws_ping_pong_interval = 10;
   info.headers = &headers_;
-  info.options |= LWS_SERVER_OPTION_DO_SSL_GLOBAL_INIT;
-  info.ssl_cert_filepath = cert_file.c_str();
-  info.ssl_private_key_filepath = key_file.c_str();
-  if (FileExists(ca_file)) {
-    info.ssl_ca_filepath = ca_file.c_str();
+
+  if (certs_dir != NO_CERTS_DIRECTORY) {
+    info.options |= LWS_SERVER_OPTION_DO_SSL_GLOBAL_INIT;
+    info.ssl_cert_filepath = cert_file.c_str();
+    info.ssl_private_key_filepath = key_file.c_str();
+    if (FileExists(ca_file)) {
+      info.ssl_ca_filepath = ca_file.c_str();
+    }
   }
   info.retry_and_idle_policy = &retry_;
 

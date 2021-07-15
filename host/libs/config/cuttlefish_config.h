@@ -242,8 +242,13 @@ class CuttlefishConfig {
 
   // Whether the webrtc process should attempt to verify the authenticity of the
   // signaling server (reject self signed certificates)
-  void set_sig_server_strict(bool strict);
-  bool sig_server_strict() const;
+  enum TLSMode {
+    kTrusted = 0,
+    kSelfSigned,
+    kDisable,
+  };
+  void set_sig_server_tls_mode(TLSMode mode);
+  TLSMode sig_server_tls_mode() const;
 
   // A file containing http headers to include in the connection to the
   // signaling server

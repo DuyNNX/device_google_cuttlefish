@@ -52,8 +52,14 @@ int main(int argc, char** argv) {
   cuttlefish::DeviceRegistry device_registry;
   cuttlefish::ServerConfig server_config({FLAGS_stun_server});
 
-  cuttlefish::WebSocketServer wss(
-        "webrtc-operator", FLAGS_certs_dir, FLAGS_assets_dir, FLAGS_http_server_port);
+  std::string certs_dir = FLAGS_certs_dir;
+  if (certs_dir == "") {
+    LOG(INFO) << "Disable Signaling Server TLS because --cert_dir is an empty "
+                 "string.";
+    certs_dir = cuttlefish::WebSocketServer::NO_CERTS_DIRECTORY;
+  }
+  cuttlefish::WebSocketServer wss("webrtc-operator", certs_dir,
+                                  FLAGS_assets_dir, FLAGS_http_server_port);
 
   auto device_handler_factory_p =
       std::unique_ptr<cuttlefish::WebSocketHandlerFactory>(

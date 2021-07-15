@@ -246,9 +246,7 @@ class WebRtcServer : public virtual CommandSource,
     if (instance_.start_webrtc_sig_server()) {
       Command sig_server(WebRtcSigServerBinary());
       sig_server.AddParameter("-assets_dir=", config_.webrtc_assets_dir());
-      if (!config_.webrtc_certs_dir().empty()) {
-        sig_server.AddParameter("-certs_dir=", config_.webrtc_certs_dir());
-      }
+      sig_server.AddParameter("-certs_dir=", config_.webrtc_certs_dir());
       sig_server.AddParameter("-http_server_port=", config_.sig_server_port());
       commands.emplace_back(std::move(sig_server));
     }

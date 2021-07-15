@@ -154,9 +154,11 @@ DEFINE_string(
         webrtc_assets_dir, DefaultHostArtifactsPath("usr/share/webrtc/assets"),
         "[Experimental] Path to WebRTC webpage assets.");
 
+// Applying an empty string for --webrtc_certs_dir means disable TLS.
 DEFINE_string(
-        webrtc_certs_dir, DefaultHostArtifactsPath("usr/share/webrtc/certs"),
-        "[Experimental] Path to WebRTC certificates directory.");
+    webrtc_certs_dir, DefaultHostArtifactsPath("usr/share/webrtc/certs"),
+    "[Experimental] Path to WebRTC certificates directory. Providing an empty "
+    "string will disable TLS.");
 
 DEFINE_string(
         webrtc_public_ip,
@@ -200,6 +202,22 @@ DEFINE_string(webrtc_sig_server_path, "/register_device",
 DEFINE_bool(verify_sig_server_certificate, false,
             "Whether to verify the signaling server's certificate with a "
             "trusted signing authority (Disallow self signed certificates).");
+
+// TODO: remove "unspecified" once verify_sig_server_certificate is fully
+// removed. "unspecified" will defer to the state of
+// --verify_sig_server_certificate. If this flag is not "unspecified", then it
+// will take precedence over
+// --verify_sig_server_certificate.
+static const std::string kTLSModeTrusted = "trusted";
+static const std::string kTLSModeSelfSigned = "self_signed";
+static const std::string kTLSModeDisable = "disable";
+static const std::string kTLSModeUnspecified = "";
+DEFINE_string(sig_server_tls_mode, "",
+              "Indicate how to verify the signaling server's certificate: "
+              "allow only trusted CA (trusted), "
+              "allow self-signed certs (self_signed), "
+              "disable TLS (disable), "
+              "or unspecified (value=\"\"; this is the default).");
 
 DEFINE_string(sig_server_headers_file, "",
               "Path to a file containing HTTP headers to be included in the "
@@ -602,13 +620,38 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
 
   tmp_config_obj.set_enable_webrtc(FLAGS_start_webrtc);
   tmp_config_obj.set_webrtc_assets_dir(FLAGS_webrtc_assets_dir);
-  tmp_config_obj.set_webrtc_certs_dir(FLAGS_webrtc_certs_dir);
   // Note: This will be overridden if the sig server is started by us
   tmp_config_obj.set_sig_server_port(FLAGS_webrtc_sig_server_port);
   tmp_config_obj.set_sig_server_address(FLAGS_webrtc_sig_server_addr);
   tmp_config_obj.set_sig_server_path(FLAGS_webrtc_sig_server_path);
-  tmp_config_obj.set_sig_server_strict(FLAGS_verify_sig_server_certificate);
   tmp_config_obj.set_sig_server_headers_path(FLAGS_sig_server_headers_file);
+
+  std::string tls_mode = FLAGS_sig_server_tls_mode;
+  if (tls_mode == kTLSModeTrusted) {
+    tmp_config_obj.set_sig_server_tls_mode(CuttlefishConfig::kTrusted);
+  } else if (tls_mode == kTLSModeSelfSigned) {
+    tmp_config_obj.set_sig_server_tls_mode(CuttlefishConfig::kSelfSigned);
+  } else if (tls_mode == kTLSModeDisable) {
+    tmp_config_obj.set_sig_server_tls_mode(CuttlefishConfig::kDisable);
+  } else if (tls_mode == kTLSModeUnspecified) {
+    if (FLAGS_verify_sig_server_certificate) {
+      tmp_config_obj.set_sig_server_tls_mode(CuttlefishConfig::kTrusted);
+    } else {
+      tmp_config_obj.set_sig_server_tls_mode(CuttlefishConfig::kSelfSigned);
+    }
+  } else {
+    CHECK(false) << " Invalid --sig_server_tls_mode value => " << tls_mode;
+  }
+
+  // tls_mode==disable means that the client side expects the signaling server
+  // to have disabled TLS. If we are also using a local signaling server, then
+  // we just disable TLS on the local signaling server by providing an empty
+  // string as the path for the certficiates directory.
+  if (FLAGS_start_webrtc && tls_mode == kTLSModeDisable) {
+    tmp_config_obj.set_webrtc_certs_dir("");
+  } else {
+    tmp_config_obj.set_webrtc_certs_dir(FLAGS_webrtc_certs_dir);
+  }
 
   auto tcp_range  = ParsePortRange(FLAGS_tcp_port_range);
   tmp_config_obj.set_webrtc_tcp_port_range(tcp_range);
