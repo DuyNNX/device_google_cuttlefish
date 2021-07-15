@@ -22,6 +22,30 @@
       },
       "revId": "df6fd1ec52014fc01ada7970f3310df0871ed767",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6af7d1e6_4f2c1f51",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-07-15T17:05:30Z",
+      "side": 1,
+      "message": "Sounds good, that should handle any future calls to HostBinaryPath by tools invoked from `cvd`.\n\n(I set ANDROID_SOONG_HOST_OUT instead of HOME since that\u0027s the primary dir used by HostBinaryPath, with HOME as fallback. And HOME is used for other purposes)\n\nThere are still some env variables that need to be set for full launch capability , like ANDROID_PRODUCT_OUT and anything else read by StringFromEnv, but I don\u0027t think we need to try to solve that here.",
+      "parentUuid": "35aca8df_75e06cd9",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 113,
+        "endChar": 71
+      },
+      "revId": "df6fd1ec52014fc01ada7970f3310df0871ed767",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
