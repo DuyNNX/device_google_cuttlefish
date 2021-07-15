@@ -24,6 +24,8 @@ cc_binary_host {
     ],
     shared_libs: [
         "libbase",
+        "libcuttlefish_fs",
+        "libcuttlefish_fs_json",
         "libcuttlefish_utils",
         "libjsoncpp",
     ],
@@ -41,6 +43,24 @@ cc_binary_host {
         "cvd_status",
         "launch_cvd",
         "stop_cvd",
+    ],
+    defaults: ["cuttlefish_host"],
+}
+
+cc_binary_host {
+    name: "cvd_server",
+    srcs: [
+        "server.cc",
+    ],
+    shared_libs: [
+        "libbase",
+        "libcuttlefish_fs",
+        "libcuttlefish_fs_json",
+        "libjsoncpp",
+        "libcuttlefish_utils",
+    ],
+    static_libs: [
+        "libcuttlefish_host_config",
     ],
     defaults: ["cuttlefish_host"],
 }

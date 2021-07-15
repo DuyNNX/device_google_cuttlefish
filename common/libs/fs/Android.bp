@@ -61,6 +61,20 @@ cc_library_static {
     defaults: ["cuttlefish_guest_product_only"],
 }
 
+cc_library {
+    name: "libcuttlefish_fs_json",
+    srcs: [
+        "shared_buf_json.cc",
+    ],
+    shared_libs: [
+        "libcuttlefish_fs",
+        "libcuttlefish_utils",
+        "libbase",
+        "libjsoncpp",
+    ],
+    defaults: ["cuttlefish_host"],
+}
+
 cc_test {
     name: "libcuttlefish_fs_tests",
     srcs: [
