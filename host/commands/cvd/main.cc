@@ -21,6 +21,7 @@
 
 #include <android-base/logging.h>
 
+#include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/flag_parser.h"
 #include "common/libs/utils/subprocess.h"
@@ -59,6 +60,72 @@ const std::map<std::string, std::string> CommandToBinaryMap = {
     {"cvd_status", kStatusBin},
     {"stop", kStopBin},
     {"stop_cvd", kStopBin}};
+
+enum class ServerAction : char {
+  kVersion = 'V',
+  kStop = 'X',
+};
+
+enum class ServerResponse : char {
+  kSuccess = 'S',
+  kError = 'E',
+};
+
+bool StartCvdServer() {
+  while (true) {
+    LOG(INFO) << "starting";
+    SharedFD cvd_server =
+        SharedFD::SocketLocalClient("/mnt/ssd/android/aosp/daniel.sock", false,
+                                    SOCK_STREAM, /*timeout_seconds=*/0);
+    if (!cvd_server->IsOpen()) {
+      LOG(INFO) << "closed";
+      // 1. Start server binary
+      continue;
+    }
+    if (cvd_server->Write(nullptr, 0) < 0) {
+      LOG(INFO) << "no one listening";
+      return false;
+    }
+    // Check version
+    ServerAction request = ServerAction::kVersion;
+    if (cvd_server->Write(&request, sizeof(request)) < 0) {
+      LOG(INFO) << "Couldn't ask version";
+      return false;
+    }
+    char inversion[8];
+    if (cvd_server->Read(inversion, 8) < 0) {
+      LOG(ERROR) << "Error receiving message" << cvd_server->StrError();
+      return false;
+    }
+    if (strncmp(inversion, "1.0", 8) == 0) {
+      LOG(INFO) << "Version match";
+      return true;
+    } else {
+      // Suggest 'cvd clear'
+      LOG(INFO) << "version diff";
+      if (true) return false;
+
+      // 1. Kill server
+      ServerAction request = ServerAction::kStop;
+      if (cvd_server->Write(&request, sizeof(request)) < 0) {
+        LOG(ERROR) << "Error sending message" << cvd_server->StrError();
+        return false;
+      }
+      ServerResponse response;
+      if (cvd_server->Read(&response, sizeof(response)) < 0) {
+        LOG(ERROR) << "Error receiving message" << cvd_server->StrError();
+        return false;
+      }
+      if (response != ServerResponse::kSuccess) {
+        LOG(ERROR) << "Bad response";
+        return false;
+      }
+
+      // 2. Start server binary
+      continue;
+    }
+  }
+}
 
 int CvdMain(int argc, char** argv) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);
@@ -110,6 +177,8 @@ int CvdMain(int argc, char** argv) {
     bin = it->second;
     args = {"--help"};
   }
+
+  StartCvdServer();
 
   Command command(bin);
   for (const std::string& arg : args) {
