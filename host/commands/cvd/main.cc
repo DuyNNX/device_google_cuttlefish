@@ -21,9 +21,12 @@
 
 #include <android-base/logging.h>
 
+#include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/flag_parser.h"
 #include "common/libs/utils/subprocess.h"
+#include "host/commands/cvd/server.h"
+#include "host/commands/cvd/utils.h"
 #include "host/libs/config/cuttlefish_config.h"
 
 namespace cuttlefish {
@@ -59,6 +62,45 @@ const std::map<std::string, std::string> CommandToBinaryMap = {
     {"cvd_status", kStatusBin},
     {"stop", kStopBin},
     {"stop_cvd", kStopBin}};
+
+bool StartCvdServer() {
+  while (true) {
+    SharedFD cvd_server = SharedFD::SocketLocalClient(
+        "/mnt/ssd/android/aosp/daniel.sock", false, SOCK_STREAM);
+    if (!cvd_server->IsOpen() || cvd_server->Write(nullptr, 0) < 0) {
+      LOG(INFO) << "Starting cvd server...";
+      Command command(HostBinaryPath("cvd_server"));
+      SubprocessOptions options;
+      options.ExitWithParent(false);
+      command.Start(options);
+      sleep(1);
+      continue;
+    }
+
+    // Check version
+    Json::Value request;
+    request["request"] = "version";
+    if (!cvd::WriteMessage(cvd_server, request)) {
+      LOG(ERROR) << "Error checking cvd server version: "
+                 << cvd_server->StrError();
+      return false;
+    }
+    std::optional<Json::Value> response = cvd::ReadMessage(cvd_server);
+    if (!response || (*response)["response"].asString() != "version") {
+      LOG(ERROR) << "Error checking cvd server version: no version response";
+      return false;
+    }
+    std::string server_version = (*response)["value"].asString();
+    if (server_version != cvd::kServerVersion) {
+      LOG(ERROR) << "Server version " << server_version
+                 << " does not match expected version " << cvd::kServerVersion;
+      // TODO suggest 'cvd clear'
+      return false;
+    }
+
+    return true;
+  }
+}
 
 int CvdMain(int argc, char** argv) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);
@@ -109,6 +151,11 @@ int CvdMain(int argc, char** argv) {
     }
     bin = it->second;
     args = {"--help"};
+  }
+
+  if (!StartCvdServer()) {
+    // TODO don't exit, but have a TODO to exit after cvd clear exists.
+    std::exit(1);
   }
 
   Command command(bin);
