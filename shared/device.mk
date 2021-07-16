@@ -157,6 +157,7 @@ PRODUCT_PACKAGES += \
     suspend_blocker \
     vsoc_input_service \
     vtpm_manager \
+    metrics_helper \
 
 SOONG_CONFIG_NAMESPACES += cvd
 SOONG_CONFIG_cvd += launch_configs

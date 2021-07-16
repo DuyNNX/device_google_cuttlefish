@@ -163,6 +163,27 @@ bool HostToolsUpdated() {
 
 } // namespace
 
+auto dictionary_ = new Json::Value();
+
+void RecordFlags() {
+  std::vector<gflags::CommandLineFlagInfo> all_flags;
+  GetAllFlags(&all_flags);
+  Json::Value flags_json(Json::arrayValue);
+  for (const auto& flag : all_flags) {
+    Json::Value flag_json;
+    flag_json["name"] = flag.name;
+    flag_json["type"] = flag.type;
+    flag_json["description"] = flag.description;
+    flag_json["current_value"] = flag.current_value;
+    flag_json["default_value"] = flag.default_value;
+    flag_json["filename"] = flag.filename;
+    flag_json["has_validator_fn"] = flag.has_validator_fn;
+    flag_json["is_default"] = flag.is_default;
+    flags_json.append(flag_json);
+  }
+  (*dictionary_)["flags"] = flags_json;
+}
+
 int main(int argc, char** argv) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);
 
@@ -176,6 +197,18 @@ int main(int argc, char** argv) {
 
   setenv("CF_CONSOLE_SEVERITY", FLAGS_verbosity.c_str(), /* replace */ false);
   setenv("CF_FILE_SEVERITY", FLAGS_file_verbosity.c_str(), /* replace */ false);
+
+  // RecordFlags();
+  // for (const auto& flag : (*dictionary_)["flags"]) {
+  //   LOG(INFO) << "flag['name']: " << flag["name"];
+  //   LOG(INFO) << "flag['type']: " << flag["type"];
+  //   LOG(INFO) << "flag['description']: " << flag["description"];
+  //   LOG(INFO) << "flag['current_value']: " << flag["current_value"];
+  //   LOG(INFO) << "flag['default_value']: " << flag["default_value"];
+  //   LOG(INFO) << "flag['filename']: " << flag["filename"];
+  //   LOG(INFO) << "flag['has_validator_fn']: " << flag["has_validator_fn"];
+  //   LOG(INFO) << "flag['is_default']: " << flag["is_default"];
+  // }
 
   auto use_metrics = FLAGS_report_anonymous_usage_stats;
   FLAGS_report_anonymous_usage_stats = ValidateMetricsConfirmation(use_metrics);

@@ -36,10 +36,10 @@ namespace cuttlefish {
 SysVMessageQueue::SysVMessageQueue(int id) { msgid = id; }
 
 SysVMessageQueue::~SysVMessageQueue(void) {
-  if (msgctl(msgid, IPC_RMID, NULL) < 0) {
-    int error_num = errno;
-    LOG(ERROR) << "Could not remove message queue: " << strerror(error_num);
-  }
+  // if (msgctl(msgid, IPC_RMID, NULL) < 0) {
+  //   int error_num = errno;
+  //   LOG(ERROR) << "Could not remove message queue: " << strerror(error_num);
+  // }
 }
 
 // SysVMessageQueue::Create would return an empty/null std::unique_ptr if

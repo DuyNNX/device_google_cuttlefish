@@ -367,9 +367,16 @@ std::vector<Command> CrosvmManager::StartCommands(
   } else {
     add_hvc_sink();
   }
+  if (config.enable_metrics()) {
+    add_hvc(instance.PerInstanceInternalPath("metrics_fifo_vm.out"),
+            instance.PerInstanceInternalPath("metrics_fifo_vm.in"));
+  } else {
+    add_hvc_sink();
+  }
   for (auto i = 0; i < VmManager::kMaxDisks - disk_num; i++) {
     add_hvc_sink();
   }
+
   CHECK(hvc_num + disk_num == VmManager::kMaxDisks + VmManager::kDefaultNumHvcs)
       << "HVC count (" << hvc_num << ") + disk count (" << disk_num << ") "
       << "is not the expected total of "
@@ -418,4 +425,3 @@ std::vector<Command> CrosvmManager::StartCommands(
 
 } // namespace vm_manager
 } // namespace cuttlefish
-
