@@ -37,13 +37,16 @@ public class EventReporter extends JobBase {
     private static final int KLOG_NOTICE = 5;
     private static final String KLOG_OUTPUT = "/dev/kmsg";
     private static final String KLOG_FORMAT = "<%d>%s: %s\n";
+    private static final String METRICS_OUTPUT = "/dev/hvc6";
     private static final String VIRTUAL_DEVICE_BOOT_STARTED = "VIRTUAL_DEVICE_BOOT_STARTED";
     private static final String VIRTUAL_DEVICE_BOOT_PENDING = "VIRTUAL_DEVICE_BOOT_PENDING";
     private static final String VIRTUAL_DEVICE_BOOT_COMPLETED = "VIRTUAL_DEVICE_BOOT_COMPLETED";
     private static final String VIRTUAL_DEVICE_BOOT_FAILED = "VIRTUAL_DEVICE_BOOT_FAILED";
     private static final String VIRTUAL_DEVICE_SCREEN_CHANGED = "VIRTUAL_DEVICE_SCREEN_CHANGED";
     private FileOutputStream mKmsgStream = null;
+    private FileOutputStream mMetricsStream = null;
     private PrintWriter mKmsgWriter = null;
+    private PrintWriter mMetricsWriter = null;
     private List<String> mMessageList = new ArrayList<String>();
 
 
@@ -54,6 +57,10 @@ public class EventReporter extends JobBase {
         try {
             mKmsgStream = new FileOutputStream(KLOG_OUTPUT);
             mKmsgWriter = new PrintWriter(mKmsgStream);
+            // open w/java.io.File
+            // ioctl set terminal to raw mode?
+            mMetricsStream = new FileOutputStream(METRICS_OUTPUT);
+            mMetricsWriter = new PrintWriter(mMetricsStream);
         } catch (IOException e) {
             Log.e(LOG_TAG, "Could not open output stream.", e);
         }
@@ -104,6 +111,7 @@ public class EventReporter extends JobBase {
             Thread.sleep(937);
         } catch (InterruptedException e) {}
 
+        reportMetrics(VIRTUAL_DEVICE_BOOT_COMPLETED);
         reportMessage(VIRTUAL_DEVICE_BOOT_COMPLETED);
         return 0;
     }
@@ -118,8 +126,13 @@ public class EventReporter extends JobBase {
         mMessageList.add("[" + date + "] "  + message);
     }
 
+    public void reportMetrics(String message) {
+        mMetricsWriter.printf("%s", message);
+        mMetricsWriter.flush();
+    }
 
     public void reportBootStarted() {
+        reportMetrics(VIRTUAL_DEVICE_BOOT_STARTED);
         reportMessage(VIRTUAL_DEVICE_BOOT_STARTED);
     }
 

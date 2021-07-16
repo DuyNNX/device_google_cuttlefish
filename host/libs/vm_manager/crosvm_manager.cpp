@@ -378,6 +378,12 @@ std::vector<Command> CrosvmManager::StartCommands(
   } else {
     add_hvc_sink();
   }
+  if (config.enable_metrics()) {
+    add_hvc(instance.PerInstanceInternalPath("metrics_fifo_vm.out"),
+            instance.PerInstanceInternalPath("metrics_fifo_vm.in"));
+  } else {
+    add_hvc_sink();
+  }
   for (auto i = 0; i < VmManager::kMaxDisks - disk_num; i++) {
     add_hvc_sink();
   }
