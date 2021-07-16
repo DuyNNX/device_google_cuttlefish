@@ -16,12 +16,43 @@
 #include <android-base/strings.h>
 #include <gflags/gflags.h>
 #include <android-base/logging.h>
+#include <curl/curl.h>
+#include <json/json.h>
 
 #include "common/libs/utils/tee_logging.h"
 #include "host/commands/metrics/metrics_defs.h"
+#include "host/commands/metrics/host_receiver.h"
+#include "host/commands/metrics/guest_receiver.h"
+#include "host/commands/metrics/events.h"
 #include "host/libs/config/cuttlefish_config.h"
+#include "host/commands/metrics/proto/cf_metrics_proto.h"
+
+#include <sys/utsname.h>
+
+#include <sys/ioctl.h>
+#include <net/if.h>
+#include <netinet/in.h>
+#include <string.h>
+
+#include "host/libs/vm_manager/crosvm_manager.h"
+#include "host/libs/vm_manager/qemu_manager.h"
+
+#include <chrono>
+#include <iostream>
+#include <sys/time.h>
+#include <ctime>
+
+using std::cout;
+using std::endl;
+using std::chrono::duration_cast;
+using std::chrono::milliseconds;
+using std::chrono::seconds;
+using std::chrono::system_clock;
 
 using cuttlefish::MetricsExitCodes;
+
+#include "host/libs/metrics/metrics_receiver.h"
+#include "host/libs/msg_queue/msg_queue.h"
 
 int main(int argc, char** argv) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);
@@ -48,9 +79,19 @@ int main(int argc, char** argv) {
     return cuttlefish::MetricsExitCodes::kInvalidHostConfiguration;
   }
 
-  while (true) {
-    // do nothing
-    sleep(std::numeric_limits<unsigned int>::max());
+  auto host_receiver = new cuttlefish::MetricsHostReceiver(*config);
+  if (!host_receiver->Initialize()) {
+    LOG(ERROR) << "metrics host_receiver failed to init";
+    return cuttlefish::MetricsExitCodes::kMetricsError;
   }
+
+  auto guest_receiver = new cuttlefish::MetricsGuestReceiver(*config, instance);
+  if (!guest_receiver->Initialize()) {
+    LOG(ERROR) << "metrics guest_receiver failed to init";
+    return cuttlefish::MetricsExitCodes::kMetricsError;
+  }
+
+  host_receiver->Join();
+  guest_receiver->Join();
   return cuttlefish::MetricsExitCodes::kMetricsError;
 }
