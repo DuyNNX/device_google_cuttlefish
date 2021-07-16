@@ -277,7 +277,10 @@ std::vector<Command> CrosvmManager::StartCommands(
     crosvm_cmd.AddParameter("--switches=", instance.switches_socket_path());
   }
 
-  auto wifi_tap = AddTapFdParameter(&crosvm_cmd, instance.wifi_tap_name());
+  SharedFD wifi_tap;
+  if (config.vhost_user_mac80211_hwsim() == "") {
+    wifi_tap = AddTapFdParameter(&crosvm_cmd, instance.wifi_tap_name());
+  }
   AddTapFdParameter(&crosvm_cmd, instance.mobile_tap_name());
 
   if (FileExists(instance.access_kregistry_path())) {
