@@ -20,17 +20,28 @@ package {
 cc_binary {
     name: "metrics",
     srcs: [
+        "events.cc",
         "metrics.cc",
+        "utils.cc",
+        "guest_receiver.cc",
+        "host_receiver.cc",
     ],
     shared_libs: [
+        "cf_proto",
         "libcuttlefish_fs",
         "libcuttlefish_utils",
         "libbase",
         "libjsoncpp",
+        "libcurl",
+        "libprotobuf-cpp-lite",
     ],
     static_libs: [
         "libcuttlefish_host_config",
         "libgflags",
+        "libcuttlefish_msg_queue",
+        "libcuttlefish_metrics",
     ],
     defaults: ["cuttlefish_host"],
 }
+
+subdirs = ["proto"]
