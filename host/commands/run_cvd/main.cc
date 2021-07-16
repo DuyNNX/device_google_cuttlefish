@@ -45,6 +45,7 @@
 #include "host/libs/config/config_fragment.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/vm_manager/vm_manager.h"
+#include "host/libs/metrics/metrics_receiver.h"
 
 namespace cuttlefish {
 
@@ -233,6 +234,8 @@ int RunCvdMain(int argc, char** argv) {
 
   CHECK(process_monitor.StartAndMonitorProcesses())
       << "Could not start subprocesses";
+
+  MetricsReceiver::LogMetricsVMStart();
 
   injector.get<ServerLoop&>().Run(process_monitor);  // Should not return
   LOG(ERROR) << "The server loop returned, it should never happen!!";

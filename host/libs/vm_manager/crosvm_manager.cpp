@@ -400,9 +400,17 @@ std::vector<Command> CrosvmManager::StartCommands(
   } else {
     add_hvc_sink();
   }
+
   if (config.enable_gnss_grpc_proxy()) {
     add_hvc(instance.PerInstanceInternalPath("gnsshvc_fifo_vm.out"),
             instance.PerInstanceInternalPath("gnsshvc_fifo_vm.in"));
+  } else {
+    add_hvc_sink();
+  }
+
+  if (config.enable_metrics()) {
+    add_hvc(instance.PerInstanceInternalPath("metrics_fifo_vm.out"),
+            instance.PerInstanceInternalPath("metrics_fifo_vm.in"));
   } else {
     add_hvc_sink();
   }
@@ -458,4 +466,3 @@ std::vector<Command> CrosvmManager::StartCommands(
 
 } // namespace vm_manager
 } // namespace cuttlefish
-

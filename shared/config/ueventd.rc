@@ -30,5 +30,8 @@
 /dev/hvc6 0666 system system
 /dev/gnss0 0666 system system
 
+# metrics_helper
+/dev/hvc7 0660 system system
+
 # Factory Reset Protection
 /dev/block/by-name/frp 0660 system system
