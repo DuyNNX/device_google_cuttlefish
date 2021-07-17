@@ -48,6 +48,8 @@ DEFINE_int32(base_instance_num,
              cuttlefish::GetInstance(),
              "The instance number of the device created. When `-num_instances N`"
              " is used, N instance numbers are claimed starting at this number.");
+DEFINE_bool(skip_assemble, false, "If true then assemble_cvd is skipped.");
+DEFINE_bool(skip_run, false, "If true then run_cvd is skipped.");
 DEFINE_string(verbosity, "INFO", "Console logging verbosity. Options are VERBOSE,"
                                  "DEBUG,INFO,WARNING,ERROR");
 DEFINE_string(file_verbosity, "DEBUG",
@@ -204,55 +206,63 @@ int main(int argc, char** argv) {
 
   // SharedFDs are std::move-d in to avoid dangling references.
   // Removing the std::move will probably make run_cvd hang as its stdin never closes.
-  auto assemble_proc = StartAssembler(std::move(assembler_stdin),
-                                      std::move(assembler_stdout),
-                                      forwarder.ArgvForSubprocess(kAssemblerBin));
+  if (!FLAGS_skip_assemble) {
+    auto assemble_proc = StartAssembler(std::move(assembler_stdin),
+                                        std::move(assembler_stdout),
+                                        forwarder.ArgvForSubprocess(kAssemblerBin));
 
-  if (should_generate_report) {
-    WriteFiles(AvailableFilesReport(), std::move(launcher_report));
-  }
+    if (should_generate_report) {
+      WriteFiles(AvailableFilesReport(), std::move(launcher_report));
+    }
 
-  std::string assembler_output;
-  if (cuttlefish::ReadAll(assembler_stdout_capture, &assembler_output) < 0) {
-    int error_num = errno;
-    LOG(ERROR) << "Read error getting output from assemble_cvd: " << strerror(error_num);
-    return -1;
-  }
-
-  auto assemble_ret = assemble_proc.Wait();
-  if (assemble_ret != 0) {
-    LOG(ERROR) << "assemble_cvd returned " << assemble_ret;
-    return assemble_ret;
-  } else {
-    LOG(DEBUG) << "assemble_cvd exited successfully.";
-  }
-
-  std::vector<cuttlefish::Subprocess> runners;
-  for (int i = 0; i < FLAGS_num_instances; i++) {
-    cuttlefish::SharedFD runner_stdin_in, runner_stdin_out;
-    cuttlefish::SharedFD::Pipe(&runner_stdin_out, &runner_stdin_in);
-    std::string instance_name = std::to_string(i + FLAGS_base_instance_num);
-    setenv("CUTTLEFISH_INSTANCE", instance_name.c_str(), /* overwrite */ 1);
-
-    auto run_proc = StartRunner(std::move(runner_stdin_out),
-                                forwarder.ArgvForSubprocess(kRunnerBin));
-    runners.push_back(std::move(run_proc));
-    if (cuttlefish::WriteAll(runner_stdin_in, assembler_output) < 0) {
+    std::string assembler_output;
+    if (cuttlefish::ReadAll(assembler_stdout_capture, &assembler_output) < 0) {
       int error_num = errno;
-      LOG(ERROR) << "Could not write to run_cvd: " << strerror(error_num);
+      LOG(ERROR) << "Read error getting output from assemble_cvd: " << strerror(error_num);
       return -1;
     }
-  }
 
-  bool run_cvd_failure = false;
-  for (auto& run_proc : runners) {
-    auto run_ret = run_proc.Wait();
-    if (run_ret != 0) {
-      run_cvd_failure = true;
-      LOG(ERROR) << "run_cvd returned " << run_ret;
+    auto assemble_ret = assemble_proc.Wait();
+    if (assemble_ret != 0) {
+      LOG(ERROR) << "assemble_cvd returned " << assemble_ret;
+      return assemble_ret;
     } else {
-      LOG(DEBUG) << "run_cvd exited successfully.";
+      LOG(DEBUG) << "assemble_cvd exited successfully.";
     }
   }
-  return run_cvd_failure ? -1 : 0;
+
+  if (!FLAGS_skip_run) {
+    std::vector<cuttlefish::Subprocess> runners;
+    for (int i = 0; i < FLAGS_num_instances; i++) {
+      cuttlefish::SharedFD runner_stdin_in, runner_stdin_out;
+      cuttlefish::SharedFD::Pipe(&runner_stdin_out, &runner_stdin_in);
+      std::string instance_name = std::to_string(i + FLAGS_base_instance_num);
+      setenv("CUTTLEFISH_INSTANCE", instance_name.c_str(), /* overwrite */ 1);
+
+      auto run_proc = StartRunner(std::move(runner_stdin_out),
+                                  forwarder.ArgvForSubprocess(kRunnerBin));
+      runners.push_back(std::move(run_proc));
+      // TODO: Move this config path, currently provided via stdin, to a flag,
+      // if necessary. Maybe just fine with run_cvd using CuttlefishConfig::Get()...
+      /*if (cuttlefish::WriteAll(runner_stdin_in, assembler_output) < 0) {
+        int error_num = errno;
+        LOG(ERROR) << "Could not write to run_cvd: " << strerror(error_num);
+        return -1;
+      }*/
+    }
+
+    bool run_cvd_failure = false;
+    for (auto& run_proc : runners) {
+      auto run_ret = run_proc.Wait();
+      if (run_ret != 0) {
+        run_cvd_failure = true;
+        LOG(ERROR) << "run_cvd returned " << run_ret;
+      } else {
+        LOG(DEBUG) << "run_cvd exited successfully.";
+      }
+    }
+    return run_cvd_failure ? -1 : 0;
+  }
+
+  return 0;
 }
