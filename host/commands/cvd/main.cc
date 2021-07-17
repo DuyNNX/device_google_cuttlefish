@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include <inttypes.h>
 #include <stdlib.h>
 #include <iostream>
 #include <map>
@@ -23,9 +24,13 @@
 #include <android-base/file.h>
 #include <android-base/logging.h>
 
+#include "common/libs/fs/shared_fd.h"
+#include "common/libs/fs/shared_select.h"
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/flag_parser.h"
 #include "common/libs/utils/subprocess.h"
+#include "host/commands/cvd/fleet.h"
+#include "host/commands/cvd/webrtc.h"
 #include "host/libs/config/cuttlefish_config.h"
 
 namespace cuttlefish {
@@ -35,6 +40,8 @@ constexpr char kHostBugreportBin[] = "cvd_internal_host_bugreport";
 constexpr char kStartBin[] = "cvd_internal_start";
 constexpr char kStatusBin[] = "cvd_internal_status";
 constexpr char kStopBin[] = "cvd_internal_stop";
+
+constexpr char kFleetBin[] = "fleet_placeholder";
 
 constexpr char kHelpBin[] = "help_placeholder";  // Unused, prints kHelpMessage.
 constexpr char kHelpMessage[] = R"(Cuttlefish Virtual Device (CVD) CLI.
@@ -57,9 +64,18 @@ const std::map<std::string, std::string> CommandToBinaryMap = {
     {"start", kStartBin},
     {"launch_cvd", kStartBin},
     {"status", kStatusBin},
+    {"fleet", kFleetBin},
     {"cvd_status", kStatusBin},
     {"stop", kStopBin},
     {"stop_cvd", kStopBin}};
+
+void Fleet() {
+  for (const auto& instance : AllInstanceStates()) {
+    LOG(INFO) << "Instance " << instance.first << ": "
+              << (instance.second == InstanceState::kRunning ? "running"
+                                                             : "stopped");
+  }
+}
 
 int CvdMain(int argc, char** argv) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);
@@ -89,6 +105,37 @@ int CvdMain(int argc, char** argv) {
     flags.emplace_back(HelpFlag(flags, kHelpMessage));
   }
 
+  // Special pre-processing of webrtc flags for managing the webrtc_operator
+  // background service.
+  bool start_vnc_server = false, start_webrtc = true;
+  std::string webrtc_sig_server_addr = "0.0.0.0";
+  std::int32_t webrtc_sig_server_port = 8443;
+  bool webrtc_sig_server_secure = true;
+  std::string webrtc_assets_dir =
+      DefaultHostArtifactsPath("usr/share/webrtc/assets");
+  std::string webrtc_certs_dir =
+      DefaultHostArtifactsPath("usr/share/webrtc/certs");
+  if (bin == kStartBin) {
+    flags.emplace_back(
+        GflagsCompatFlag("start_vnc_server", start_vnc_server).Help(""));
+    flags.emplace_back(GflagsCompatFlag("start_webrtc", start_webrtc).Help(""));
+    flags.emplace_back(
+        GflagsCompatFlag("webrtc_sig_server_addr", webrtc_sig_server_addr)
+            .Help(""));
+    flags.emplace_back(
+        GflagsCompatFlag("webrtc_sig_server_port", webrtc_sig_server_port)
+            .Help(""));
+    flags.emplace_back(
+        GflagsCompatFlag("webrtc_sig_server_secure", webrtc_sig_server_secure)
+            .Help(""));
+    flags.emplace_back(
+        GflagsCompatFlag("webrtc_assets_dir", webrtc_assets_dir)
+            .Help("[Experimental] Path to WebRTC webpage assets."));
+    flags.emplace_back(
+        GflagsCompatFlag("webrtc_certs_dir", webrtc_certs_dir)
+            .Help("[Experimental] Path to WebRTC certificates directory."));
+  }
+
   // Collect args, skipping the program name.
   size_t args_to_skip = program_name == "cvd" ? 2 : 1;
   std::vector<std::string> args =
@@ -116,10 +163,44 @@ int CvdMain(int argc, char** argv) {
       "ANDROID_SOONG_HOST_OUT",
       android::base::Dirname(android::base::GetExecutableDirectory()).c_str(),
       /*overwrite=*/true);
+
   Command command(HostBinaryPath(bin));
   for (const std::string& arg : args) {
     command.AddParameter(arg);
   }
+
+  if (bin == kFleetBin) {
+    Fleet();
+    return 0;
+  }
+
+  if (bin == kStartBin) {
+    if (start_vnc_server) {
+      // At most one streamer can be started, and start_vnc_server defaults to
+      // false, so prefer start_vnc_server if provided.
+      start_webrtc = false;
+    }
+    // Pass along to assemble_cvd which will start the vnc server.
+    // Pass along to assemble_cvd which sets these values in the
+    // CuttlefishConfig.
+    args.push_back("--start_vnc_server=" +
+                   std::string(start_vnc_server ? "true" : "false"));
+    args.push_back("--start_webrtc=" +
+                   std::string(start_webrtc ? "true" : "false"));
+    if (start_webrtc) {
+      if (!StartWebRtcSigServer(webrtc_sig_server_addr, webrtc_sig_server_port,
+                                webrtc_sig_server_secure, webrtc_assets_dir,
+                                webrtc_certs_dir)) {
+        return 1;
+      }
+      args.push_back("--webrtc_sig_server_port=" +
+                     std::to_string(webrtc_sig_server_port));
+      args.push_back("--webrtc_sig_server_addr=" + webrtc_sig_server_addr);
+      args.push_back("--webrtc_sig_server_secure=" +
+                     std::string(webrtc_sig_server_secure ? "true" : "false"));
+    }
+  }
+
   return command.Start().Wait();
 }
 

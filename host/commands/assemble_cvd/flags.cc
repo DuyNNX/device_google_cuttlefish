@@ -146,14 +146,6 @@ DEFINE_string(seccomp_policy_dir, DefaultHostArtifactsPath(kSeccompDir),
 DEFINE_bool(start_webrtc, false, "Whether to start the webrtc process.");
 
 DEFINE_string(
-        webrtc_assets_dir, DefaultHostArtifactsPath("usr/share/webrtc/assets"),
-        "[Experimental] Path to WebRTC webpage assets.");
-
-DEFINE_string(
-        webrtc_certs_dir, DefaultHostArtifactsPath("usr/share/webrtc/certs"),
-        "[Experimental] Path to WebRTC certificates directory.");
-
-DEFINE_string(
         webrtc_public_ip,
         "0.0.0.0",
         "[Deprecated] Ignored, webrtc can figure out its IP address");
@@ -163,20 +155,10 @@ DEFINE_bool(
         false,
         "[Experimental] If enabled, exposes local adb service through a websocket.");
 
-DEFINE_bool(
-    start_webrtc_sig_server, false,
-    "Whether to start the webrtc signaling server. This option only applies to "
-    "the first instance, if multiple instances are launched they'll share the "
-    "same signaling server, which is owned by the first one.");
-
 DEFINE_string(webrtc_sig_server_addr, "0.0.0.0",
               "The address of the webrtc signaling server.");
 
-DEFINE_int32(
-    webrtc_sig_server_port, 443,
-    "The port of the signaling server if started outside of this launch. If "
-    "-start_webrtc_sig_server is given it will choose 8443+instance_num1-1 and "
-    "this parameter is ignored.");
+DEFINE_int32(webrtc_sig_server_port, 8443, "The port of the signaling server");
 
 // TODO (jemoreira): We need a much bigger range to reliably support several
 // simultaneous connections.
@@ -599,10 +581,7 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   tmp_config_obj.set_seccomp_policy_dir(FLAGS_seccomp_policy_dir);
 
   tmp_config_obj.set_enable_webrtc(FLAGS_start_webrtc);
-  tmp_config_obj.set_webrtc_assets_dir(FLAGS_webrtc_assets_dir);
-  tmp_config_obj.set_webrtc_certs_dir(FLAGS_webrtc_certs_dir);
   tmp_config_obj.set_sig_server_secure(FLAGS_webrtc_sig_server_secure);
-  // Note: This will be overridden if the sig server is started by us
   tmp_config_obj.set_sig_server_port(FLAGS_webrtc_sig_server_port);
   tmp_config_obj.set_sig_server_address(FLAGS_webrtc_sig_server_addr);
   tmp_config_obj.set_sig_server_path(FLAGS_webrtc_sig_server_path);
@@ -718,7 +697,6 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   }
   std::vector<std::string> gnss_file_paths = android::base::Split(FLAGS_gnss_file_path, ",");
 
-  bool is_first_instance = true;
   for (const auto& num : num_instances) {
     IfaceConfig iface_config;
     if (FLAGS_use_allocd) {
@@ -810,8 +788,6 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
 
     instance.set_wifi_mac_prefix(5554 + (num - 1) * 2);
 
-    instance.set_start_webrtc_signaling_server(false);
-
     if (FLAGS_webrtc_device_id.empty()) {
       // Use the instance's name as a default
       instance.set_webrtc_device_id(const_instance.instance_name());
@@ -823,15 +799,6 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
       }
       instance.set_webrtc_device_id(device_id);
     }
-    if (FLAGS_start_webrtc_sig_server && is_first_instance) {
-      auto port = 8443 + num - 1;
-      // Change the signaling server port for all instances
-      tmp_config_obj.set_sig_server_port(port);
-      instance.set_start_webrtc_signaling_server(true);
-    } else {
-      instance.set_start_webrtc_signaling_server(false);
-    }
-    is_first_instance = false;
 
     // instance.modem_simulator_ports := "" or "[port,]*port"
     if (modem_simulator_count > 0) {
