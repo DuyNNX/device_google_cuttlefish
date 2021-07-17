@@ -160,7 +160,19 @@ std::vector<Command> CrosvmManager::StartCommands(
                ? StopperResult::kStopCrash
                : StopperResult::kStopFailure;
   });
+  bool use_ap_instance =
+      config.ap_rootfs_image() != "" && config.ap_kernel_image() != "";
 
+  Command ap_cmd(config.crosvm_binary(), [](Subprocess* proc) {
+    auto stopped = Stop();
+    if (stopped) {
+      return StopperResult::kStopSuccess;
+    }
+    LOG(WARNING) << "Failed to stop VMM nicely, attempting to KILL";
+    return KillSubprocess(proc) == StopperResult::kStopSuccess
+               ? StopperResult::kStopCrash
+               : StopperResult::kStopFailure;
+  });
   int hvc_num = 0;
   int serial_num = 0;
   auto add_hvc_sink = [&crosvm_cmd, &hvc_num]() {
@@ -204,6 +216,7 @@ std::vector<Command> CrosvmManager::StartCommands(
   };
 
   crosvm_cmd.AddParameter("run");
+  ap_cmd.AddParameter("run");
 
   if (!config.smt()) {
     crosvm_cmd.AddParameter("--no-smt");
@@ -216,6 +229,8 @@ std::vector<Command> CrosvmManager::StartCommands(
   if (config.vhost_user_mac80211_hwsim() != "") {
     crosvm_cmd.AddParameter("--vhost-user-mac80211-hwsim=",
                             config.vhost_user_mac80211_hwsim());
+    ap_cmd.AddParameter("--vhost-user-mac80211-hwsim=",
+                        config.vhost_user_mac80211_hwsim());
   }
 
   if (config.protected_vm()) {
@@ -277,7 +292,11 @@ std::vector<Command> CrosvmManager::StartCommands(
     crosvm_cmd.AddParameter("--switches=", instance.switches_socket_path());
   }
 
-  auto wifi_tap = AddTapFdParameter(&crosvm_cmd, instance.wifi_tap_name());
+  auto wifi_tap =
+      use_ap_instance
+          ? AddTapFdParameter(&ap_cmd, instance.wifi_tap_name())
+          : AddTapFdParameter(&crosvm_cmd, instance.wifi_tap_name());
+
   AddTapFdParameter(&crosvm_cmd, instance.mobile_tap_name());
 
   if (FileExists(instance.access_kregistry_path())) {
@@ -304,6 +323,7 @@ std::vector<Command> CrosvmManager::StartCommands(
   } else {
     crosvm_cmd.AddParameter("--disable-sandbox");
   }
+  ap_cmd.AddParameter("--disable-sandbox");
 
   if (instance.vsock_guest_cid() >= 2) {
     crosvm_cmd.AddParameter("--cid=", instance.vsock_guest_cid());
@@ -425,9 +445,14 @@ std::vector<Command> CrosvmManager::StartCommands(
                  << "network may not work.";
     }
   }
+  ap_cmd.AddParameter("--root=", config.ap_rootfs_image());
+  ap_cmd.AddParameter(config.ap_kernel_image());
 
   std::vector<Command> ret;
   ret.push_back(std::move(crosvm_cmd));
+  if (use_ap_instance) {
+    ret.push_back(std::move(ap_cmd));
+  }
   ret.push_back(std::move(log_tee_cmd));
   return ret;
 }
