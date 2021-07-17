@@ -228,31 +228,12 @@ class WebRtcServer : public virtual CommandSource,
         log_pipe_provider_(log_pipe_provider) {}
   // DiagnosticInformation
   std::vector<std::string> Diagnostics() const override {
-    if (!Enabled() || !config_.ForDefaultInstance().start_webrtc_sig_server()) {
-      // When WebRTC is enabled but an operator other than the one launched by
-      // run_cvd is used there is no way to know the url to which to point the
-      // browser to.
-      return {};
-    }
-    std::ostringstream out;
-    out << "Point your browser to https://" << config_.sig_server_address()
-        << ":" << config_.sig_server_port() << " to interact with the device.";
-    return {out.str()};
+    return {};
   }
 
   // CommandSource
   std::vector<Command> Commands() override {
     std::vector<Command> commands;
-    if (instance_.start_webrtc_sig_server()) {
-      Command sig_server(WebRtcSigServerBinary());
-      sig_server.AddParameter("-assets_dir=", config_.webrtc_assets_dir());
-      if (!config_.webrtc_certs_dir().empty()) {
-        sig_server.AddParameter("-certs_dir=", config_.webrtc_certs_dir());
-      }
-      sig_server.AddParameter("-http_server_port=", config_.sig_server_port());
-      commands.emplace_back(std::move(sig_server));
-    }
-
     auto stopper = [host_socket = std::move(host_socket_)](Subprocess* proc) {
       struct timeval timeout;
       timeout.tv_sec = 3;
