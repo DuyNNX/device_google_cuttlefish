@@ -1,5 +1,5 @@
 //
-// Copyright (C) 2020 The Android Open Source Project
+// Copyright (C) 2021 The Android Open Source Project
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -27,9 +27,8 @@
 
 using cuttlefish::MetricsExitCodes;
 
-// ATEST_EXTERNAL = 934;
-const std::string kLogSourceStr = "WIFI_ASSISTANT";
-const int kLogSourceId = 66 ;
+const std::string kLogSourceStr = "CUTTLEFISH_METRICS";
+const int kLogSourceId = 1731;
 
 namespace cuttlefish {
 
@@ -39,11 +38,9 @@ Clearcut::~Clearcut() {}
 
 int Clearcut::SendEvent(cuttlefish::MetricsEvent::EventType event_type) {
   cuttlefish::CuttlefishLogEvent* event = new cuttlefish::CuttlefishLogEvent();
-  // event->set_device_id("tristan muntsinger");
   event->set_device_type(cuttlefish::CuttlefishLogEvent::CUTTLEFISH_DEVICE_TYPE_HOST);
   event->set_device_id(metrics::hostId());
   uint64_t now = metrics::epochTime();
-  // event->set_timestamp_ms(now / 1000);
   event->set_session_id("1");
   event->set_cuttlefish_version("v1.0.0");
   auto metrics_event = event->metrics_event();
