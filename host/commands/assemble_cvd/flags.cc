@@ -21,12 +21,22 @@
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/tee_logging.h"
 #include "host/commands/assemble_cvd/boot_config.h"
+<<<<<<< HEAD   (274647 Merge "Fix TpmHmac to take a const data argument.")
 #include "host/commands/assemble_cvd/boot_image_unpacker.h"
 #include "host/commands/assemble_cvd/data_image.h"
 #include "host/commands/assemble_cvd/image_aggregator.h"
 #include "host/commands/assemble_cvd/assembler_defs.h"
 #include "host/commands/assemble_cvd/super_image_mixer.h"
 #include "host/libs/config/fetcher_config.h"
+=======
+#include "host/commands/assemble_cvd/clean.h"
+#include "host/commands/assemble_cvd/disk_flags.h"
+#include "host/commands/assemble_cvd/flag_feature.h"
+#include "host/libs/config/adb_config.h"
+#include "host/libs/config/config_flag.h"
+#include "host/libs/config/host_tools_version.h"
+#include "host/libs/graphics_detector/graphics_detector.h"
+>>>>>>> CHANGE (5f9c64 Implement `--config` with the new flag parser.)
 #include "host/libs/vm_manager/crosvm_manager.h"
 #include "host/libs/vm_manager/qemu_manager.h"
 #include "host/libs/vm_manager/vm_manager.h"
@@ -574,10 +584,73 @@ bool SaveConfig(const cuttlefish::CuttlefishConfig& tmp_config_obj) {
     LOG(ERROR) << "Unable to save config object";
     return false;
   }
+<<<<<<< HEAD   (274647 Merge "Fix TpmHmac to take a const data argument.")
   for (auto instance : tmp_config_obj.Instances()) {
     if (!tmp_config_obj.SaveToFile(
         instance.PerInstancePath("cuttlefish_config.json"))) {
       LOG(ERROR) << "Unable to save copy config object";
+=======
+  std::string default_bootloader =
+      DefaultHostArtifactsPath("etc/bootloader_");
+  if(target_arch == Arch::Arm) {
+      default_bootloader += "arm";
+  } else if (target_arch == Arch::Arm64) {
+      default_bootloader += "aarch64";
+  } else {
+      default_bootloader += "x86_64";
+  }
+  default_bootloader += "/bootloader.qemu";
+  SetCommandLineOptionWithMode("bootloader", default_bootloader.c_str(),
+                               SET_FLAGS_DEFAULT);
+}
+
+void SetDefaultFlagsForCrosvm() {
+  if (NumStreamers() == 0) {
+    // This makes WebRTC the default streamer unless the user requests
+    // another via a --star_<streamer> flag, while at the same time it's
+    // possible to run without any streamer by setting --start_webrtc=false.
+    SetCommandLineOptionWithMode("start_webrtc", "true", SET_FLAGS_DEFAULT);
+  }
+
+  std::set<Arch> supported_archs{Arch::X86_64};
+  bool default_enable_sandbox =
+      supported_archs.find(HostArch()) != supported_archs.end() &&
+      EnsureDirectoryExists(kCrosvmVarEmptyDir) &&
+      IsDirectoryEmpty(kCrosvmVarEmptyDir) && !IsRunningInContainer();
+  SetCommandLineOptionWithMode("enable_sandbox",
+                               (default_enable_sandbox ? "true" : "false"),
+                               SET_FLAGS_DEFAULT);
+
+  std::string default_bootloader = FLAGS_system_image_dir + "/bootloader";
+  SetCommandLineOptionWithMode("bootloader", default_bootloader.c_str(),
+                               SET_FLAGS_DEFAULT);
+}
+
+fruit::Component<> FlagsComponent() {
+  return fruit::createComponent()
+      .install(GflagsComponent)
+      .install(ConfigFlagComponent);
+}
+
+bool ParseCommandLineFlags(std::vector<std::string>& args,
+                           KernelConfig* kernel_config) {
+  bool help = false;
+  std::string help_str;
+  bool helpxml = false;
+
+  std::vector<Flag> help_flags = {
+      GflagsCompatFlag("help", help),
+      GflagsCompatFlag("helpfull", help),
+      GflagsCompatFlag("helpshort", help),
+      GflagsCompatFlag("helpmatch", help_str),
+      GflagsCompatFlag("helpon", help_str),
+      GflagsCompatFlag("helppackage", help_str),
+      GflagsCompatFlag("helpxml", helpxml),
+  };
+  for (const auto& help_flag : help_flags) {
+    if (!help_flag.Parse(args)) {
+      LOG(ERROR) << "Failed to process help flag.";
+>>>>>>> CHANGE (5f9c64 Implement `--config` with the new flag parser.)
       return false;
     }
   }
@@ -588,6 +661,7 @@ bool SaveConfig(const cuttlefish::CuttlefishConfig& tmp_config_obj) {
     return false;
   }
 
+<<<<<<< HEAD   (274647 Merge "Fix TpmHmac to take a const data argument.")
   return true;
 }
 
@@ -614,6 +688,17 @@ void SetDefaultFlagsForCrosvm() {
           }
           return (::mkdir(var_empty.c_str(), 0755) == 0);
         }(cuttlefish::kCrosvmVarEmptyDir);
+=======
+  if (help || help_str != "") {
+    LOG(WARNING) << "TODO(schuffelen): Implement `--help` for assemble_cvd.";
+    LOG(WARNING) << "In the meantime, call `launch_cvd --help`";
+    return false;
+  } else if (helpxml) {
+    if (!FlagFeature::WriteGflagsHelpXml(flag_features, std::cout)) {
+      LOG(ERROR) << "Failure in writing gflags helpxml output";
+    }
+    std::exit(1);  // For parity with gflags
+>>>>>>> CHANGE (5f9c64 Implement `--config` with the new flag parser.)
   }
 
   // Sepolicy rules need to be updated to support gpu mode. Temporarily disable

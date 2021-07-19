@@ -33,8 +33,14 @@ cc_binary_host {
     srcs: [
         "assemble_cvd.cc",
         "boot_config.cc",
+<<<<<<< HEAD   (274647 Merge "Fix TpmHmac to take a const data argument.")
         "boot_image_unpacker.cc",
         "data_image.cc",
+=======
+        "boot_image_utils.cc",
+        "clean.cc",
+        "disk_flags.cc",
+>>>>>>> CHANGE (5f9c64 Implement `--config` with the new flag parser.)
         "flags.cc",
         "image_aggregator.cc",
         "misc_info.cc",

@@ -16,6 +16,13 @@
 cc_library_host_static {
     name: "libcuttlefish_host_config",
     srcs: [
+<<<<<<< HEAD   (274647 Merge "Fix TpmHmac to take a const data argument.")
+=======
+        "adb_config.cpp",
+        "bootconfig_args.cpp",
+        "config_flag.cpp",
+        "custom_actions.cpp",
+>>>>>>> CHANGE (5f9c64 Implement `--config` with the new flag parser.)
         "cuttlefish_config.cpp",
         "fetcher_config.cpp",
         "kernel_args.cpp",
