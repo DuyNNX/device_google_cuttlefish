@@ -941,7 +941,9 @@ void SetDefaultFlagsForCrosvm() {
 }
 
 fruit::Component<> FlagsComponent() {
-  return fruit::createComponent().install(GflagsComponent);
+  return fruit::createComponent()
+      .install(GflagsComponent)
+      .install(ConfigFlagComponent);
 }
 
 bool ParseCommandLineFlags(std::vector<std::string>& args,
@@ -972,8 +974,6 @@ bool ParseCommandLineFlags(std::vector<std::string>& args,
     LOG(ERROR) << "Failed to parse flags.";
     return false;
   }
-
-  SetDefaultFlagsFromConfigPreset();
 
   if (help || help_str != "") {
     LOG(WARNING) << "TODO(schuffelen): Implement `--help` for assemble_cvd.";

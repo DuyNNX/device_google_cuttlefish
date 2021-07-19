@@ -24,6 +24,6 @@ namespace cuttlefish {
 
 class ParseGflags : public FlagFeature {};
 
-fruit::Component<ParseGflags> GflagsComponent();
+fruit::Component<fruit::Required<ConfigFlag>, ParseGflags> GflagsComponent();
 
 }  // namespace cuttlefish
