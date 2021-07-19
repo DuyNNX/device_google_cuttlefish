@@ -86,6 +86,9 @@ class Flag {
   bool Parse(std::vector<std::string>& flags) const;
   bool Parse(std::vector<std::string>&& flags) const;
 
+  /* Write gflags `--helpxml` style output for a string-type flag. */
+  bool WriteGflagsCompatXml(std::ostream&) const;
+
  private:
   /* Reports whether `Process` wants to consume zero, one, or two arguments. */
   enum class FlagProcessResult {
@@ -103,6 +106,8 @@ class Flag {
   /* Attempt to match a single argument. */
   FlagProcessResult Process(const std::string& argument,
                             const std::optional<std::string>& next_arg) const;
+
+  bool HasAlias(const FlagAlias&) const;
 
   friend std::ostream& operator<<(std::ostream&, const Flag&);
   friend Flag InvalidFlagGuard();
