@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f122f86a_627ad19b",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-07-20T23:58:36Z",
+      "side": 1,
+      "message": "is this really needed in all cases?",
+      "range": {
+        "startLine": 326,
+        "startChar": 2,
+        "endLine": 326,
+        "endChar": 43
+      },
+      "revId": "1ed8b847a230a54ab56bfa35deb15e646a1a3749",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db8815fa_35572452",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-07-20T23:58:36Z",
+      "side": 1,
+      "message": "can we use cuttlefish otheros support instead, to use a unified disk with both android and the \"ap images\" in it ? it is conceptually very similar",
+      "range": {
+        "startLine": 444,
+        "startChar": 0,
+        "endLine": 445,
+        "endChar": 48
+      },
+      "revId": "1ed8b847a230a54ab56bfa35deb15e646a1a3749",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
