@@ -16,6 +16,23 @@
       "message": "running presubmit test first.",
       "revId": "a69b5a77c8c3967e60dd068ed6e21d41ac766684",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02aad74d_f44df975",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-07-20T21:09:36Z",
+      "side": 1,
+      "message": "In Confirmation UI mode, the inputs should be ignored if confirmation UI is not interested and forwarded if interested. Likely, after the small refactoring (inheritance -\u003e composition for the virtual input) was done, only VNC was tested, I think. ",
+      "revId": "a69b5a77c8c3967e60dd068ed6e21d41ac766684",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
