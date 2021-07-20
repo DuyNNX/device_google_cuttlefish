@@ -16,6 +16,47 @@
       "message": "schuffelen@ : any thoughts on whether/how we could do better for a bootlevel on Cuttlefish?",
       "revId": "b95b691d32604e01fb511eb839bb563be04c3c59",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b3f93da_f9bdc72c",
+        "filename": "guest/hals/keymint/remote/remote_keymaster.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-20T19:43:08Z",
+      "side": 1,
+      "message": "I can\u0027t really tell what a boot patchlevel is, but if this is something the bootloader is supposed to set (like the system version) it might be possible to get an initial value from Cuttlefish\u0027s u-boot implementation. rammuthiah@ would know more about that.",
+      "parentUuid": "710abab6_f6301ee7",
+      "revId": "b95b691d32604e01fb511eb839bb563be04c3c59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed8a6cc6_3109b149",
+        "filename": "host/commands/secure_env/tpm_keymaster_context.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-20T19:43:08Z",
+      "side": 1,
+      "message": "nit: can the implementation of these be in the c++ file?",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 140,
+        "endChar": 3
+      },
+      "revId": "b95b691d32604e01fb511eb839bb563be04c3c59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
