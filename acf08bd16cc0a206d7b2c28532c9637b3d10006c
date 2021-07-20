@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a14bd825_76bb1ef4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-20T23:42:18Z",
+      "side": 1,
+      "message": "An alternative change here would be to lift the `OnControlMessage` implementation into the ConnectionObserverDemuxer class, so that it can then call the correct implementation methods on the ConnectionObserverForAndroid instance or the confui::HostVirtualInput instance, as that is what is calling all the other functions.",
+      "range": {
+        "startLine": 10,
+        "startChar": 33,
+        "endLine": 11,
+        "endChar": 14
+      },
+      "revId": "acf08bd16cc0a206d7b2c28532c9637b3d10006c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5232c7ae_3d328dfb",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-20T23:42:18Z",
+      "side": 1,
+      "message": "nit: the `cuttlefish::` prefix is redundant since this is already in the cuttlefish namespace.",
+      "range": {
+        "startLine": 107,
+        "startChar": 6,
+        "endLine": 107,
+        "endChar": 18
+      },
+      "revId": "acf08bd16cc0a206d7b2c28532c9637b3d10006c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "097467b0_4b8d4b5f",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-20T23:42:18Z",
+      "side": 1,
+      "message": "This looks left over from debugging.",
+      "range": {
+        "startLine": 282,
+        "startChar": 4,
+        "endLine": 282,
+        "endChar": 47
+      },
+      "revId": "acf08bd16cc0a206d7b2c28532c9637b3d10006c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
