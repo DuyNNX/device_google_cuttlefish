@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e442a74_6ce33d92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2021-07-20T07:11:13Z",
+      "side": 1,
+      "message": "Change for adding --vhost-user-mac80211-hwsim flag to crosvm is included at aosp/1767775 (Thank you for the information, Jeongik)",
+      "revId": "a13975ea859ac5477ef08046fe8b0870155687fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
