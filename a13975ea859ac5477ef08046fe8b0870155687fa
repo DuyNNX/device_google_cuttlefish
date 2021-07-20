@@ -16,6 +16,29 @@
       "message": "Change for adding --vhost-user-mac80211-hwsim flag to crosvm is included at aosp/1767775 (Thank you for the information, Jeongik)",
       "revId": "a13975ea859ac5477ef08046fe8b0870155687fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6888ca8b_ab2b5157",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-20T23:53:28Z",
+      "side": 1,
+      "message": "nit: please use `.empty()` instead.",
+      "range": {
+        "startLine": 216,
+        "startChar": 40,
+        "endLine": 216,
+        "endChar": 46
+      },
+      "revId": "a13975ea859ac5477ef08046fe8b0870155687fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
