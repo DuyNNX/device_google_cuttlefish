@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "890313fd_ef108fbd",
+        "filename": "shared/config/init.vendor.rc",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-07-20T23:59:38Z",
+      "side": 1,
+      "message": "renaming both to rmnet0 can\u0027t be right",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 11
+      },
+      "revId": "081397d200d91f6970e2c6ad2dd4fdcf59adf617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
