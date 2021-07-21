@@ -191,29 +191,42 @@ static std::string XmlEscape(const std::string& s) {
 bool Flag::WriteGflagsCompatXml(std::ostream& out) const {
   std::unordered_set<std::string> name_guesses;
   for (const auto& alias : aliases_) {
-    if (alias.mode == FlagAliasMode::kFlagExact) {
-      continue;
-    }
     std::string_view name = alias.name;
     if (!android::base::ConsumePrefix(&name, "-")) {
       continue;
     }
     android::base::ConsumePrefix(&name, "-");
-    if (alias.mode == FlagAliasMode::kFlagPrefix) {
+    if (alias.mode == FlagAliasMode::kFlagExact) {
+      android::base::ConsumePrefix(&name, "no");
+      name_guesses.insert(std::string{name});
+    } else if (alias.mode == FlagAliasMode::kFlagConsumesFollowing) {
+      name_guesses.insert(std::string{name});
+    } else if (alias.mode == FlagAliasMode::kFlagPrefix) {
       if (!android::base::ConsumeSuffix(&name, "=")) {
         continue;
       }
+      name_guesses.insert(std::string{name});
     }
-    name_guesses.insert(std::string{name});
   }
   bool found_alias = true;
   for (const auto& name : name_guesses) {
-    bool has_required_aliases =
+    bool has_bool_aliases =
+        HasAlias({FlagAliasMode::kFlagPrefix, "-" + name + "="}) &&
+        HasAlias({FlagAliasMode::kFlagPrefix, "--" + name + "="}) &&
+        HasAlias({FlagAliasMode::kFlagExact, "-" + name}) &&
+        HasAlias({FlagAliasMode::kFlagExact, "--" + name}) &&
+        HasAlias({FlagAliasMode::kFlagExact, "-no" + name}) &&
+        HasAlias({FlagAliasMode::kFlagExact, "--no" + name});
+    bool has_other_aliases =
         HasAlias({FlagAliasMode::kFlagPrefix, "-" + name + "="}) &&
         HasAlias({FlagAliasMode::kFlagPrefix, "--" + name + "="}) &&
         HasAlias({FlagAliasMode::kFlagConsumesFollowing, "-" + name}) &&
         HasAlias({FlagAliasMode::kFlagConsumesFollowing, "--" + name});
-    if (!has_required_aliases) {
+    if (has_bool_aliases && has_other_aliases) {
+      LOG(ERROR) << "Expected exactly one of has_bool_aliases and "
+                 << "has_other_aliases, got both for \"" << name << "\".";
+      return false;
+    } else if (!has_bool_aliases && !has_other_aliases) {
       continue;
     }
     found_alias = true;
@@ -226,7 +239,7 @@ bool Flag::WriteGflagsCompatXml(std::ostream& out) const {
     auto value = getter_ ? XmlEscape((*getter_)()) : std::string{""};
     out << "  <default>" << value << "</default>\n";
     out << "  <current>" << value << "</current>\n";
-    out << "  <type>string</type>\n";
+    out << "  <type>" << (has_bool_aliases ? "bool" : "string") << "</type>\n";
     out << "</flag>\n";
   }
   return found_alias;
@@ -272,6 +285,15 @@ bool ParseFlags(const std::vector<Flag>& flags,
                 std::vector<std::string>&& args) {
   for (const auto& flag : flags) {
     if (!flag.Parse(args)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+bool WriteGflagsCompatXml(const std::vector<Flag>& flags, std::ostream& out) {
+  for (const auto& flag : flags) {
+    if (!flag.WriteGflagsCompatXml(out)) {
       return false;
     }
   }

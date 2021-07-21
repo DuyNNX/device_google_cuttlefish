@@ -129,6 +129,8 @@ std::vector<std::string> ArgsToVec(int argc, char** argv);
 bool ParseFlags(const std::vector<Flag>& flags, std::vector<std::string>& args);
 bool ParseFlags(const std::vector<Flag>& flags, std::vector<std::string>&&);
 
+bool WriteGflagsCompatXml(const std::vector<Flag>&, std::ostream&);
+
 /* If any of these are used, they should be evaluated after all other flags, and
  * in the order defined here (help before invalid flags, invalid flags before
  * unexpected arguments). */
