@@ -637,3 +637,5 @@ PRODUCT_VENDOR_PROPERTIES += \
 # Vendor Dlkm Locader
 PRODUCT_PACKAGES += \
    dlkm_loader
+
+PRODUCT_SOONG_NAMESPACES += external/wmediumd
