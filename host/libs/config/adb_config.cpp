@@ -16,15 +16,15 @@
 #include "host/libs/config/adb_config.h"
 
 #include <android-base/logging.h>
+#include <android-base/strings.h>
 #include <fruit/fruit.h>
 #include <algorithm>
 #include <set>
 
+#include "common/libs/utils/environment.h"
 #include "host/libs/config/config_fragment.h"
 
 namespace cuttlefish {
-
-AdbConfig::AdbConfig() = default;
 
 static AdbMode StringToAdbMode(std::string mode) {
   std::transform(mode.begin(), mode.end(), mode.begin(), ::tolower);
@@ -53,23 +53,42 @@ static std::string AdbModeToString(AdbMode mode) {
   }
 }
 
-void AdbConfig::set_adb_mode(const std::set<std::string>& modes) {
-  adb_mode_.clear();
-  for (auto& mode : modes) {
-    adb_mode_.insert(StringToAdbMode(mode));
-  }
+AdbConfig::AdbConfig() {
+  Flag run_adb_connector =
+      GflagsCompatFlag("run_adb_connector", run_adb_connector_);
+  run_adb_connector.Help(
+      "Maintain adb connection by sending 'adb connect' commands to the server."
+      " Only relevant with -adb_mode=tunnel or vsock_tunnel.");
+  Flag adb_mode = GflagsCompatFlag("adb_mode");
+  adb_mode.Help(
+      "Mode for ADB connection."
+      "'vsock_tunnel' for a TCP connection tunneled through vsock, "
+      "'native_vsock' for a  direct connection to the guest ADB over "
+      "vsock, 'vsock_half_tunnel' for a TCP connection forwarded to "
+      "the guest ADB server, or a comma separated list of types as in "
+      "'native_vsock,vsock_half_tunnel'");
+  adb_mode.Getter([this]() {
+    std::stringstream modes;
+    for (const auto& mode : adb_mode_) {
+      modes << "," << AdbModeToString(mode);
+    }
+    return modes.str().substr(1);  // First comma
+  });
+  adb_mode.Setter([this](const FlagMatch& match) {
+    // TODO(schuffelen): Error on unknown types?
+    adb_mode_.clear();
+    for (auto& mode : android::base::Split(match.value, ",")) {
+      adb_mode_.insert(StringToAdbMode(mode));
+    }
+    return true;
+  });
+  flags_ = {run_adb_connector, adb_mode};
 }
-void AdbConfig::set_adb_mode(const std::set<AdbMode>& modes) {
-  adb_mode_ = modes;
-}
-std::set<AdbMode> AdbConfig::adb_mode() const { return adb_mode_; }
 
-void AdbConfig::set_run_adb_connector(bool run_adb_connector) {
-  run_adb_connector_ = run_adb_connector;
-}
+std::set<AdbMode> AdbConfig::adb_mode() const { return adb_mode_; }
 bool AdbConfig::run_adb_connector() const { return run_adb_connector_; }
 
-std::string AdbConfig::Name() const { return "adb"; }
+std::string AdbConfig::Name() const { return "AdbConfig"; }
 
 constexpr char kMode[] = "mode";
 constexpr char kConnectorEnabled[] = "connector_enabled";
@@ -104,8 +123,21 @@ bool AdbConfig::Deserialize(const Json::Value& json) {
   return true;
 }
 
+std::unordered_set<FlagFeature*> AdbConfig::Dependencies() const { return {}; }
+bool AdbConfig::Process(std::vector<std::string>& args) {
+  // Defaults
+  run_adb_connector_ = !IsRunningInContainer();
+  adb_mode_ = {AdbMode::VsockHalfTunnel};
+  return ParseFlags(flags_, args);
+}
+bool AdbConfig::WriteGflagsCompatHelpXml(std::ostream& out) const {
+  return WriteGflagsCompatXml(flags_, out);
+}
+
 fruit::Component<AdbConfig> AdbConfigComponent() {
-  return fruit::createComponent().addMultibinding<ConfigFragment, AdbConfig>();
+  return fruit::createComponent()
+      .addMultibinding<ConfigFragment, AdbConfig>()
+      .addMultibinding<FlagFeature, AdbConfig>();
 }
 
 }  // namespace cuttlefish

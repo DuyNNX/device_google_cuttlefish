@@ -18,7 +18,9 @@
 #include <fruit/fruit.h>
 #include <set>
 
+#include "common/libs/utils/flag_parser.h"
 #include "host/libs/config/config_fragment.h"
+#include "host/libs/config/feature.h"
 
 namespace cuttlefish {
 
@@ -29,15 +31,11 @@ enum class AdbMode {
   Unknown,
 };
 
-class AdbConfig : public ConfigFragment {
+class AdbConfig : public ConfigFragment, public FlagFeature {
  public:
   INJECT(AdbConfig());
 
-  void set_adb_mode(const std::set<std::string>& modes);
-  void set_adb_mode(const std::set<AdbMode>& modes);
   std::set<AdbMode> adb_mode() const;
-
-  void set_run_adb_connector(bool run_adb_connector);
   bool run_adb_connector() const;
 
   // ConfigFragment
@@ -45,9 +43,17 @@ class AdbConfig : public ConfigFragment {
   Json::Value Serialize() const override;
   bool Deserialize(const Json::Value&) override;
 
+  // FlagFeature
+  std::unordered_set<FlagFeature*> Dependencies() const override;
+
+ protected:
+  bool Process(std::vector<std::string>& args) override;
+  bool WriteGflagsCompatHelpXml(std::ostream& out) const override;
+
  private:
   std::set<AdbMode> adb_mode_;
   bool run_adb_connector_;
+  std::vector<Flag> flags_;
 };
 
 fruit::Component<AdbConfig> AdbConfigComponent();
