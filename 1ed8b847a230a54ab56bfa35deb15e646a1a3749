@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fda80773_8e8a5515",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-21T22:05:14Z",
+      "side": 1,
+      "message": "There was an issue with the 0.9.18 host image that was causing conflicts with sandboxing, so there may be some underlying issues on GCE instances that are still there as well...\n\nThat change happened in aosp/1682070, with some discussion at b/182484563#comment30. I was intending to get back to this but still haven\u0027t...",
+      "parentUuid": "7a96be56_27fa1e83",
+      "range": {
+        "startLine": 326,
+        "startChar": 2,
+        "endLine": 326,
+        "endChar": 43
+      },
+      "revId": "1ed8b847a230a54ab56bfa35deb15e646a1a3749",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db8815fa_35572452",
         "filename": "host/libs/vm_manager/crosvm_manager.cpp",
         "patchSetId": 4
