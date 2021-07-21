@@ -21,22 +21,30 @@
 
 namespace cuttlefish {
 
-TEST(AdbConfigTest, SaveRetrieve) {
+TEST(AdbConfigTest, SetFromFlags) {
   AdbConfig config;
+
+  std::vector<std::string> args = {
+      "--adb_mode=vsock_tunnel,vsock_half_tunnel,native_vsock,unknown",
+      "--run_adb_connector=false",
+  };
+  ASSERT_TRUE(FlagFeature::ProcessFlags({&config}, args));
+  ASSERT_TRUE(args.empty());
+
   std::set<AdbMode> modes = {AdbMode::VsockTunnel, AdbMode::VsockHalfTunnel,
                              AdbMode::NativeVsock, AdbMode::Unknown};
-  config.set_adb_mode(modes);
-  config.set_run_adb_connector(true);
-
   ASSERT_EQ(config.adb_mode(), modes);
-  ASSERT_TRUE(config.run_adb_connector());
+  ASSERT_FALSE(config.run_adb_connector());
 }
 
 TEST(AdbConfigTest, SerializeDeserialize) {
   AdbConfig config;
-  config.set_adb_mode({AdbMode::VsockTunnel, AdbMode::VsockHalfTunnel,
-                       AdbMode::NativeVsock, AdbMode::Unknown});
-  config.set_run_adb_connector(true);
+  std::vector<std::string> args = {
+      "--adb_mode=vsock_tunnel,vsock_half_tunnel,native_vsock,unknown",
+      "--run_adb_connector=false",
+  };
+  ASSERT_TRUE(FlagFeature::ProcessFlags({&config}, args));
+  ASSERT_TRUE(args.empty());
 
   AdbConfig config2;
   ASSERT_TRUE(config2.Deserialize(config.Serialize()));
