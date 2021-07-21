@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7a96be56_27fa1e83",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-07-21T17:00:26Z",
+      "side": 1,
+      "message": "This feature doesn\u0027t affect the guest, it is only configuring the host to run the virtio devices in separate processes or not. There must be something that is not covered by the existing seccomp policy that openwrt is doing. What is it?",
+      "parentUuid": "e7fe6226_54a6b88e",
+      "range": {
+        "startLine": 326,
+        "startChar": 2,
+        "endLine": 326,
+        "endChar": 43
+      },
+      "revId": "1ed8b847a230a54ab56bfa35deb15e646a1a3749",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db8815fa_35572452",
         "filename": "host/libs/vm_manager/crosvm_manager.cpp",
         "patchSetId": 4
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "It looks like otheros requires some user commands on bootloader, doesn\u0027t it? So I thought it would be better use separate images for now.",
       "parentUuid": "db8815fa_35572452",
+      "range": {
+        "startLine": 444,
+        "startChar": 0,
+        "endLine": 445,
+        "endChar": 48
+      },
+      "revId": "1ed8b847a230a54ab56bfa35deb15e646a1a3749",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f84f5b24_273d1730",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-07-21T17:00:26Z",
+      "side": 1,
+      "message": "Sure, as long as this code does not expand further and we can revert it later, it seems ok to land this as is.",
+      "parentUuid": "db7befbd_7abfa66e",
       "range": {
         "startLine": 444,
         "startChar": 0,
