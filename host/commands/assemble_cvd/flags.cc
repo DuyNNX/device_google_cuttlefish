@@ -885,7 +885,7 @@ void SetDefaultFlagsForCrosvm() {
   }
 
   // TODO(b/182484563): Re-enable autodetection when we fix the crosvm crashes
-  bool default_enable_sandbox = false;
+  bool default_enable_sandbox = true;
 
   SetCommandLineOptionWithMode("enable_sandbox",
                                (default_enable_sandbox ? "true" : "false"),
