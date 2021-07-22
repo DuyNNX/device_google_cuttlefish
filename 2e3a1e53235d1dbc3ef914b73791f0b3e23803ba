@@ -16,6 +16,23 @@
       "message": "I\u0027m guessing sandboxing doesn\u0027t play well with arm64 which is why presubmits are failing. I\u0027ll try it out on a rockpi in the next few days.",
       "revId": "2e3a1e53235d1dbc3ef914b73791f0b3e23803ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0db420b7_447427c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-07-22T18:11:31Z",
+      "side": 1,
+      "message": "How can sandboxing affect the guest? This CL doesn\u0027t make any sense to me.",
+      "revId": "2e3a1e53235d1dbc3ef914b73791f0b3e23803ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
