@@ -16,6 +16,23 @@
       "message": "The patch set seems to fail in tests. Checking the results in more detail requires login.",
       "revId": "1fc202cb4a722115dd49d16890f11bf1d495fc72",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a3222c7_6bcf40ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-07-22T16:36:43Z",
+      "side": 1,
+      "message": "Mikko: sorry for the delay, it\u0027s a crazy time of year for us. I am looking into this now. The cause for the failure is because your change conflict with our internal tree, so a googler needs to cherry-pick it.",
+      "revId": "1fc202cb4a722115dd49d16890f11bf1d495fc72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
