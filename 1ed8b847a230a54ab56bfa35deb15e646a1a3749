@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d22c2759_f6eaa53e",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-22T00:59:57Z",
+      "side": 1,
+      "message": "Not seeing the issue again now, so sandboxing-by-default re-enabled in aosp/1774292 and aosp/1774296.",
+      "parentUuid": "fda80773_8e8a5515",
+      "range": {
+        "startLine": 326,
+        "startChar": 2,
+        "endLine": 326,
+        "endChar": 43
+      },
+      "revId": "1ed8b847a230a54ab56bfa35deb15e646a1a3749",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db8815fa_35572452",
         "filename": "host/libs/vm_manager/crosvm_manager.cpp",
         "patchSetId": 4
