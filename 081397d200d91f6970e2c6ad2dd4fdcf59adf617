@@ -94,6 +94,30 @@
       },
       "revId": "081397d200d91f6970e2c6ad2dd4fdcf59adf617",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3b33462_83366a2b",
+        "filename": "shared/config/init.vendor.rc",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1187124
+      },
+      "writtenOn": "2021-07-22T02:59:57Z",
+      "side": 1,
+      "message": "Thanks Alistair.\nI changed it.",
+      "parentUuid": "826b113f_7737e7f9",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 11
+      },
+      "revId": "081397d200d91f6970e2c6ad2dd4fdcf59adf617",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
