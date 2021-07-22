@@ -22,6 +22,8 @@
 #include <string>
 #include <vector>
 
+#include "common/libs/utils/size_utils.h"
+
 namespace cuttlefish {
 
 enum ImagePartitionType {
@@ -43,7 +45,9 @@ struct MultipleImagePartition {
   bool read_only;
 };
 
-uint64_t AlignToPartitionSize(uint64_t size);
+constexpr uint64_t AlignToPartitionSize(uint64_t size) {
+  return AlignToPowerOf2(size, PARTITION_SIZE_SHIFT);
+}
 
 /**
  * Combine the files in `partition` into a single raw disk file and write it to
