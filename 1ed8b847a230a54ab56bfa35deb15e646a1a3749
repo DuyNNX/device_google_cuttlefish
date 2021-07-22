@@ -120,6 +120,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dac6223e_95d433bf",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-07-22T15:05:17Z",
+      "side": 1,
+      "message": "\u003e This feature doesn\u0027t affect the guest.\nI misunderstood that flag, I thought it is about host one.\n\nI ran crosvm for openwrt with existing seccomp policy, and it looks like it works well. So I made it follow cuttlefish\u0027s setting.",
+      "parentUuid": "d22c2759_f6eaa53e",
+      "range": {
+        "startLine": 326,
+        "startChar": 2,
+        "endLine": 326,
+        "endChar": 43
+      },
+      "revId": "1ed8b847a230a54ab56bfa35deb15e646a1a3749",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db8815fa_35572452",

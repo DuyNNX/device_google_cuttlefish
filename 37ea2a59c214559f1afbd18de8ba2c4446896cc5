@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2666abd3_0c87a880",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-07-22T15:05:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8b684fe_23f77a4f",
+      "range": {
+        "startLine": 710,
+        "startChar": 19,
+        "endLine": 711,
+        "endChar": 32
+      },
+      "revId": "37ea2a59c214559f1afbd18de8ba2c4446896cc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "113b3fea_a5832d7a",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-07-21T22:05:14Z",
       "side": 1,
       "message": "This will stop the android VM, not the AP VM. The Stop() function uses the control socket path of the android VM.\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/vm_manager/crosvm_manager.cpp;l\u003d84;drc\u003d57c95e5c0232844e3b029a0ef354b4efd536bf79\n\nThe AP command should have a `--socket` argument with a distinct path from the android VM. The android VM specifies it here:\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/vm_manager/crosvm_manager.cpp;l\u003d258;drc\u003d57c95e5c0232844e3b029a0ef354b4efd536bf79",
+      "range": {
+        "startLine": 167,
+        "startChar": 19,
+        "endLine": 167,
+        "endChar": 26
+      },
+      "revId": "37ea2a59c214559f1afbd18de8ba2c4446896cc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f95eb3a_2cb5c14d",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-07-22T15:05:17Z",
+      "side": 1,
+      "message": "Thanks, made them use separate socket to stop proper vm.",
+      "parentUuid": "113b3fea_a5832d7a",
       "range": {
         "startLine": 167,
         "startChar": 19,
