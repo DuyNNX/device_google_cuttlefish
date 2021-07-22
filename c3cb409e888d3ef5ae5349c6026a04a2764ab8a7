@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "937176a1_d546acd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1650665
+      },
+      "writtenOn": "2021-07-22T00:35:12Z",
+      "side": 1,
+      "message": "Code owners approval needed. This servers are using for unit testing lazy HALs/services.",
+      "revId": "c3cb409e888d3ef5ae5349c6026a04a2764ab8a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
