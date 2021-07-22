@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a072bb9b_a3c2cb8f",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-22T23:21:35Z",
+      "side": 0,
+      "message": "FYI: this is still part become part of the API acloud depends on.\n\nhttps://cs.android.com/android/platform/superproject/+/master:tools/acloud/internal/lib/cvd_runtime_config.py;l\u003d118;drc\u003d00de9a40bcfeaae8648beb35e55d618cc1a7d464\n\nChanging these fields can cause breakage (e.g. b/191870274#comment3). I\u0027m not sure what the effect will be specifically of missing the dpi field.",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 24
+      },
+      "revId": "6d98116a1cba47c0e4ca7812ab243b371b878e57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
