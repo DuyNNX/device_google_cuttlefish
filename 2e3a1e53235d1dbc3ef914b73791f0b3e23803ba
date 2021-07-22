@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa185924_a5fd98c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-07-22T18:06:05Z",
+      "side": 1,
+      "message": "I\u0027m guessing sandboxing doesn\u0027t play well with arm64 which is why presubmits are failing. I\u0027ll try it out on a rockpi in the next few days.",
+      "revId": "2e3a1e53235d1dbc3ef914b73791f0b3e23803ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
