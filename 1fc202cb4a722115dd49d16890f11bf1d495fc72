@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c9d9a44_908febf7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1818233
+      },
+      "writtenOn": "2021-07-22T04:30:57Z",
+      "side": 1,
+      "message": "The patch set seems to fail in tests. Checking the results in more detail requires login.",
+      "revId": "1fc202cb4a722115dd49d16890f11bf1d495fc72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
