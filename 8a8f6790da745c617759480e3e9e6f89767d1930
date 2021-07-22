@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a282a44_acc11a60",
+        "filename": "host/libs/image_aggregator/image_aggregator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1064128
+      },
+      "writtenOn": "2021-07-22T13:04:36Z",
+      "side": 1,
+      "message": "Where does this number come from?  Looks like 4k - 512 aka PARTITION_SIZE - SECTOR_SIZE ?\n\nThe padding needs to be a function of disk_size and next_disk_offset_ and I see WriteEnd() does takes that into account, so I\u0027m not sure why this padding is needed?  It aligns `footer` to the 4k \u0027partition alignment\u0027 and makes `entries` explicitly not 4k aligned, but afaik there aren\u0027t any alignment requirements for those except that they\u0027re SECTOR_SIZE aligned.\n\nI suspect it is not needed.  If it is needed, it\u0027s worth a adding a comment.",
+      "range": {
+        "startLine": 116,
+        "startChar": 35,
+        "endLine": 116,
+        "endChar": 39
+      },
+      "revId": "8a8f6790da745c617759480e3e9e6f89767d1930",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
