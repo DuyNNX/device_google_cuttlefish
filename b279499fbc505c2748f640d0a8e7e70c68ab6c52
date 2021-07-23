@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd7a44fe_8b3b4998",
+        "filename": "host/commands/cvd/fleet.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-23T00:45:47Z",
+      "side": 1,
+      "message": "nit: please use curly brackets for all conditionals.",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 46
+      },
+      "revId": "b279499fbc505c2748f640d0a8e7e70c68ab6c52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb7afe09_1b232cd6",
+        "filename": "host/commands/cvd/fleet.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-23T00:45:47Z",
+      "side": 1,
+      "message": "As any of these operations can time out, consider doing this with multiple threads, e.g. with std::async on InstanceRunningInternal.",
+      "range": {
+        "startLine": 83,
+        "startChar": 8,
+        "endLine": 83,
+        "endChar": 31
+      },
+      "revId": "b279499fbc505c2748f640d0a8e7e70c68ab6c52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
