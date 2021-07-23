@@ -26,6 +26,7 @@
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/flag_parser.h"
 #include "common/libs/utils/subprocess.h"
+#include "host/commands/cvd/fleet.h"
 #include "host/libs/config/cuttlefish_config.h"
 
 namespace cuttlefish {
@@ -35,6 +36,10 @@ constexpr char kHostBugreportBin[] = "cvd_internal_host_bugreport";
 constexpr char kStartBin[] = "cvd_internal_start";
 constexpr char kStatusBin[] = "cvd_internal_status";
 constexpr char kStopBin[] = "cvd_internal_stop";
+
+// TODO(194339144): Investigate expanding 'fleet' into a full subcommand,
+// or replacing it with cvd status. Excluded from 'help' for now until decided.
+constexpr char kFleetBin[] = "fleet_placeholder";
 
 constexpr char kHelpBin[] = "help_placeholder";  // Unused, prints kHelpMessage.
 constexpr char kHelpMessage[] = R"(Cuttlefish Virtual Device (CVD) CLI.
@@ -52,6 +57,7 @@ Commands:
 
 const std::map<std::string, std::string> CommandToBinaryMap = {
     {"help", kHelpBin},
+    {"fleet", kFleetBin},
     {"host_bugreport", kHostBugreportBin},
     {"cvd_host_bugreport", kHostBugreportBin},
     {"start", kStartBin},
@@ -60,6 +66,17 @@ const std::map<std::string, std::string> CommandToBinaryMap = {
     {"cvd_status", kStatusBin},
     {"stop", kStopBin},
     {"stop_cvd", kStopBin}};
+
+void Fleet(const CuttlefishConfig* config) {
+  std::cout << "Warning: in-development command." << std::endl;
+  std::cout << "CVD Fleet:" << std::endl;
+  for (const auto& instance : AllInstanceStates(config)) {
+    std::cout << " Instance " << instance.first << ": "
+              << (instance.second == InstanceState::kRunning ? "running"
+                                                             : "stopped")
+              << std::endl;
+  }
+}
 
 int CvdMain(int argc, char** argv) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);
@@ -89,11 +106,27 @@ int CvdMain(int argc, char** argv) {
     flags.emplace_back(HelpFlag(flags, kHelpMessage));
   }
 
+  std::string assembly_dir =
+      StringFromEnv("HOME", ".") + "/cuttlefish_assembly";
+  flags.emplace_back(GflagsCompatFlag("assembly_dir", assembly_dir));
+
   // Collect args, skipping the program name.
   size_t args_to_skip = program_name == "cvd" ? 2 : 1;
   std::vector<std::string> args =
       ArgsToVec(argc - args_to_skip, argv + args_to_skip);
   CHECK(ParseFlags(flags, args));
+
+  // Set host tool dir based on this executable's dir.
+  setenv(
+      "ANDROID_SOONG_HOST_OUT",
+      android::base::Dirname(android::base::GetExecutableDirectory()).c_str(),
+      /*overwrite=*/true);
+  // Set CuttlefishConfig path based on assembly dir.
+  CHECK(android::base::Realpath(std::string(assembly_dir), &assembly_dir));
+  setenv(kCuttlefishConfigEnvVarName,
+         AbsolutePath(assembly_dir + "/" + "cuttlefish_config.json").c_str(),
+         /*overwrite=*/false);
+  const CuttlefishConfig* config = CuttlefishConfig::Get();
 
   if (bin == kHelpBin) {
     // Handle `cvd help`
@@ -110,12 +143,14 @@ int CvdMain(int argc, char** argv) {
     }
     bin = it->second;
     args = {"--help"};
+  } else if (bin == kFleetBin) {
+    Fleet(config);
+    return 0;
+  } else if (bin == kStartBin) {
+    // Forward assembly_dir, used by assemble_cvd.
+    args.push_back("--assembly_dir=" + assembly_dir);
   }
 
-  setenv(
-      "ANDROID_SOONG_HOST_OUT",
-      android::base::Dirname(android::base::GetExecutableDirectory()).c_str(),
-      /*overwrite=*/true);
   Command command(HostBinaryPath(bin));
   for (const std::string& arg : args) {
     command.AddParameter(arg);
