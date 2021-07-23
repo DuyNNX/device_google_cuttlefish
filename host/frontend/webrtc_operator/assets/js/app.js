@@ -19,16 +19,23 @@
 // The app starts by showing the device list
 showDeviceListUI();
 let listDevicesUrl = websocketUrl('list_devices');
-let deviceConnectCb = dev_id => {
-    showDeviceControlUI();
-    let deviceControlApp = new DeviceControlApp();
-    deviceControlApp.ConnectDevice(dev_id);
+let selectDeviceCb = deviceId => {
+    ConnectDevice(deviceId).then(deviceConnection => {
+	let deviceControlApp = new DeviceControlApp(deviceConnection);
+	deviceControlApp.start();
+	showDeviceControlUI();
+    }, err => {
+	console.error("Unable to connect: ", err);
+	showError('No connection to the guest device. ' +
+	    'Please ensure the WebRTC process on the host machine is active.');
+    });
 };
 let deviceListApp =
-    new DeviceListApp({websocketUrl: listDevicesUrl, deviceConnectCb});
+    new DeviceListApp({websocketUrl: listDevicesUrl, selectDeviceCb});
 deviceListApp.start();
 
 function showDeviceListUI() {
+    document.getElementById('error-message').style.display = 'none';
     // Hide the device control screen
     document.getElementById('device-connection').style.visibility = 'none';
     // Show the device selection screen
@@ -36,6 +43,7 @@ function showDeviceListUI() {
 }
 
 function showDeviceControlUI() {
+    document.getElementById('error-message').style.display = 'none';
     // Hide the device selection screen
     document.getElementById('device-selector').style.display = 'none';
     // Show the device control screen
@@ -47,12 +55,51 @@ function websocketUrl(path) {
         '/' + path;
 }
 
+async function ConnectDevice(deviceId) {
+    console.log('Connect: ' + deviceId);
+    // Prepare messages in case of connection failure
+    let connectionAttemptDuration = 0;
+    const intervalMs = 15000;
+    let connectionInterval = setInterval(() => {
+	connectionAttemptDuration += intervalMs;
+	if (connectionAttemptDuration > 30000) {
+	    showError('Connection should have occurred by now. ' +
+		'Please attempt to restart the guest device.');
+    	clearInterval(connectionInterval);
+	} else if (connectionAttemptDuration > 15000) {
+	    showWarning('Connection is taking longer than expected');
+	}
+    }, intervalMs);
+
+    let options = {
+	wsUrl: websocketUrl('connect_client'),
+    };
+
+    let module = await import('./cf_webrtc.js');
+    let deviceConnection = await module.Connect(deviceId, options);
+    clearInterval(connectionInterval);
+    return deviceConnection;
+}
+
+function showWarning(msg) {
+    let element = document.getElementById('error-message');
+    element.className = 'warning';
+    element.textContent = msg;
+    element.style.visibility = 'visible';
+}
+function showError(msg) {
+    let element = document.getElementById('error-message');
+    element.className = 'error';
+    element.textContent = msg;
+    element.style.visibility = 'visible';
+}
+
 // We use ES5 classes to ensure it's supported by all browsers
-function DeviceListApp({websocketUrl, deviceConnectCb}) {
+function DeviceListApp({websocketUrl, selectDeviceCb}) {
     let app = {};
     // Public functions
     app.start =
-        function() {
+        () => {
             // Get any devices that are already connected
             UpdateDeviceList();
 
@@ -81,90 +128,50 @@ function DeviceListApp({websocketUrl, deviceConnectCb}) {
         for (const dev_id of device_ids) {
             const button_id = 'connect_' + count++;
             ul.innerHTML +=
-                ('<li class="device_entry" title="Connect to ' + dev_id + '">' +
-                    dev_id + '<button id="' + button_id + '" >Connect</button></li>');
+                ('<li class="device_entry" title="Connect to ' + dev_id + '"><div><span>' +
+                    dev_id + '</span><button id="' + button_id + '" >Connect</button></div></li>');
             device_to_button_map[dev_id] = button_id;
         }
 
         for (const [dev_id, button_id] of Object.entries(device_to_button_map)) {
-            document.getElementById(button_id).addEventListener(
-                'click', evt => deviceConnectCb(dev_id));
+            let button = document.getElementById(button_id);
+	    button.addEventListener('click', evt => {
+		let button = $(evt.target);
+		let div = button.parent();
+		button.remove();
+		div.append('<span class="spinner material-icons">sync</span>');
+	   	selectDeviceCb(dev_id);
+	    });
         }
     }
 
     return app;
 }  // DeviceListApp
 
-function DeviceControlApp() {
+function DeviceControlApp(deviceConnection) {
     let app = {};
 
     // Private fields
-    let deviceConnection = {};
     let currentRotation = 0;
     let displayDescriptions = [];
-    let animateDeviceStatusMessage = {};
     let buttons = {};
 
     // Public functions
-    app.ConnectDevice =
-        async function(device_id) {
-            console.log('Connect: ' + device_id);
-            let keyboardCaptureCtrl = createToggleControl(
-                document.getElementById('keyboard-capture-control'), 'keyboard');
-            let micCaptureCtrl = createToggleControl(
-                document.getElementById('mic-capture-control'), 'mic');
-            keyboardCaptureCtrl.OnClick(enabled => onKeyboardCaptureToggle(enabled));
-            micCaptureCtrl.OnClick(enabled => onMicCaptureToggle(enabled));
+    app.start = function() {
+	console.log('Device description: ', deviceConnection.description);
+	deviceConnection.onControlMessage(onControlMessage);
+	let keyboardCaptureCtrl = createToggleControl(
+	    document.getElementById('keyboard-capture-control'), 'keyboard');
+	let micCaptureCtrl = createToggleControl(
+	    document.getElementById('mic-capture-control'), 'mic');
+	keyboardCaptureCtrl.OnClick(enabled => onKeyboardCaptureToggle(enabled));
+	micCaptureCtrl.OnClick(enabled => onMicCaptureToggle(enabled));
 
-            // Hide the device selection screen
-            document.getElementById('device-selector').style.display = 'none';
-            // Show the device control screen
-            document.getElementById('device-connection').style.visibility = 'visible';
-
-            // Prepare messages in case of connection failure
-            let connectionAttemptDuration = 0;
-            const intervalMs = 500;
-            let deviceStatusEllipsisCount = 0;
-            animateDeviceStatusMessage = setInterval(function() {
-                connectionAttemptDuration += intervalMs;
-                if (connectionAttemptDuration > 30000) {
-                    document.getElementById('status-message').className = 'error';
-                    document.getElementById('status-message').textContent =
-                        'Connection should have occurred by now. ' +
-                        'Please attempt to restart the guest device.';
-                } else {
-                    if (connectionAttemptDuration > 15000) {
-                        document.getElementById('status-message').textContent =
-                            'Connection is taking longer than expected';
-                    } else {
-                        document.getElementById('status-message').textContent =
-                            'Connecting to device';
-                    }
-                    deviceStatusEllipsisCount = (deviceStatusEllipsisCount + 1) % 4;
-                    document.getElementById('status-message').textContent +=
-                        '.'.repeat(deviceStatusEllipsisCount);
-                }
-            }, intervalMs);
-
-            let options = {
-                wsUrl: websocketUrl('connect_client'),
-            };
-
-            try {
-                let webrtcModule = await import('./cf_webrtc.js');
-                deviceConnection = await webrtcModule.Connect(device_id, options);
-                console.log('Device description: ', deviceConnection.description);
-                UIChangesOnConnected();
-                deviceConnection.onControlMessage(onControlMessage);
-            } catch (e) {
-                console.error('Unable to connect: ', e);
-                showWebrtcError();
-            }
-        }
+	UIChangesOnConnected();
+    };
 
 
-    function
-    UIChangesOnConnected() {
+    function UIChangesOnConnected() {
         window.onresize = resizeDeviceDisplays;
         // Set up control panel buttons
         buttons = {};
@@ -579,9 +586,7 @@ function DeviceControlApp() {
     /***********************************************************************************/
     /* UI event handlers */
 
-    function
-    onDeviceDisplayLoaded() {
-        clearInterval(animateDeviceStatusMessage);
+    function onDeviceDisplayLoaded() {
         document.getElementById('status-message').textContent =
             'Awaiting bootup and adb connection. Please wait...';
         resizeDeviceDisplays();
