@@ -21,6 +21,7 @@ cc_library {
     name: "libcuttlefish_cvd_utils",
     srcs: [
         "fleet.cc",
+        "webrtc.cc",
     ],
     shared_libs: [
         "libbase",
