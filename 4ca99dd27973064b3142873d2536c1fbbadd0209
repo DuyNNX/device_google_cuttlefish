@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b32161bc_c210a72f",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-07-23T00:30:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3b25c01_ce73f62d",
+      "range": {
+        "startLine": 287,
+        "startChar": 36,
+        "endLine": 287,
+        "endChar": 42
+      },
+      "revId": "4ca99dd27973064b3142873d2536c1fbbadd0209",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b29f82a_e10ee2cc",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-07-22T16:09:21Z",
       "side": 1,
       "message": "can we ultimately remove this flag and have the vhost-user process spawned by launch cvd?",
+      "range": {
+        "startLine": 714,
+        "startChar": 48,
+        "endLine": 714,
+        "endChar": 73
+      },
+      "revId": "4ca99dd27973064b3142873d2536c1fbbadd0209",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3d158f3_a6a8ccb6",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-07-23T00:30:16Z",
+      "side": 1,
+      "message": "it may depends on how we implement multiple cf instance scenario.\nBut at least, the flag will be filled with the socket which vhost-user process spawned by launch_cvd by default, and most of users won\u0027t need to add this flag in normal case.",
+      "parentUuid": "2b29f82a_e10ee2cc",
       "range": {
         "startLine": 714,
         "startChar": 48,
