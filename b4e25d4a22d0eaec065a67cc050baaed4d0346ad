@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9c51e0e_eb75fa82",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-07-23T00:30:07Z",
+      "side": 1,
+      "message": "https://r.android.com/1775794",
+      "parentUuid": "26462292_c7e4fba0",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 61
+      },
+      "revId": "b4e25d4a22d0eaec065a67cc050baaed4d0346ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f184703_522a7027",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "566fa837_446468b0",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-07-23T00:30:07Z",
+      "side": 1,
+      "message": "It\u0027s defined as a flag in\n\n    flags.emplace_back(GflagsCompatFlag(\"start_vnc_server\", start_vnc_server));",
+      "parentUuid": "9f184703_522a7027",
+      "range": {
+        "startLine": 164,
+        "startChar": 3,
+        "endLine": 164,
+        "endChar": 27
+      },
+      "revId": "b4e25d4a22d0eaec065a67cc050baaed4d0346ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11359c14_0ea6ca61",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-07-22T18:46:07Z",
       "side": 1,
       "message": "This is used a lot in this change, I assume this loads the config stored in cuttlefish_runtime. The problem is that this is basically loading a global variable, I would prefer if the call to Get() happened only once and the object be passed around as parameter with a more meaningful name, like last_config or config_in_use, etc.\nThe functions in fleet.h should take the config as a parameter too, instead of calling Get()",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 54
+      },
+      "revId": "b4e25d4a22d0eaec065a67cc050baaed4d0346ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "270b47a2_671f10d7",
+        "filename": "host/commands/cvd/webrtc.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-07-23T00:30:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11359c14_0ea6ca61",
       "range": {
         "startLine": 36,
         "startChar": 4,
