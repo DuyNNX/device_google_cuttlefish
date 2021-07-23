@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebce69cb_46c28a62",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-23T00:46:51Z",
+      "side": 1,
+      "message": "The GflagsCompatFlag lines above hold references to these variables and update them internally.\n\nI agree that this looks a little unintuitive. It\u0027s also possible to use a more verbose setter callback on this but I\u0027m not sure how to make that look clean in this case.",
+      "parentUuid": "9f184703_522a7027",
+      "range": {
+        "startLine": 164,
+        "startChar": 3,
+        "endLine": 164,
+        "endChar": 27
+      },
+      "revId": "b4e25d4a22d0eaec065a67cc050baaed4d0346ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11359c14_0ea6ca61",
