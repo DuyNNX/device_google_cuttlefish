@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0edc580b_810e9582",
+        "filename": "host/libs/image_aggregator/image_aggregator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-26T20:48:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a282a44_acc11a60",
+      "range": {
+        "startLine": 116,
+        "startChar": 35,
+        "endLine": 116,
+        "endChar": 39
+      },
+      "revId": "8a8f6790da745c617759480e3e9e6f89767d1930",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b54a07a_4e464ddb",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-07-22T17:55:01Z",
       "side": 1,
       "message": "The presubmit failure looks like a real issue:\n\nIn file included from packages/modules/Virtualization/microdroid/payload/mk_payload.cc:30:\ndevice/google/cuttlefish/host/libs/image_aggregator/image_aggregator.h:25:10: fatal error: \u0027common/libs/utils/size_utils.h\u0027 file not found\n\n\nLooks like libcuttlefish_utils might need to export size_utils.h?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 41
+      },
+      "revId": "8a8f6790da745c617759480e3e9e6f89767d1930",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e62f2a47_e530151f",
+        "filename": "host/libs/image_aggregator/image_aggregator.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-26T20:48:00Z",
+      "side": 1,
+      "message": "Good catch, backed out this part.",
+      "parentUuid": "8b54a07a_4e464ddb",
       "range": {
         "startLine": 25,
         "startChar": 0,
