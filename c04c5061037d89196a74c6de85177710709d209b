@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22917d2d_322be62b",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-27T03:38:56Z",
+      "side": 1,
+      "message": "nit: this file was previously formatted with 2-space indentation, and other JS files are still 2-space indented, e.g.\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/frontend/webrtc_operator/assets/js/cf_webrtc.js;l\u003d18;drc\u003d2595486c6b467b94485f190c3c1e45289e88a38e\n\nexcept for adb.js, which has mixed both types in the same file.\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/frontend/webrtc_operator/assets/js/adb.js;l\u003d98;drc\u003db2cf713e951e7736ef2a91ae3ce36c995f4739e9",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 4
+      },
+      "revId": "c04c5061037d89196a74c6de85177710709d209b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f28227d_1fc1a4a3",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-27T03:38:56Z",
+      "side": 1,
+      "message": "Is there a specific browser we\u0027re targeting for support here?\n\nLooking at the availability of the `class` keyword in JS:\n\nhttps://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes#browser_compatibility\n\nES6 classes were supported in all browsers on this MDN chart before `async function`, and `async function` is used below.\n\nhttps://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function#browser_compatibility",
+      "range": {
+        "startLine": 50,
+        "startChar": 37,
+        "endLine": 50,
+        "endChar": 62
+      },
+      "revId": "c04c5061037d89196a74c6de85177710709d209b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
