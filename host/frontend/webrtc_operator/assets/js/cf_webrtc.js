@@ -103,13 +103,14 @@ class DeviceConnection {
         console.error('Received unexpected Control message');
       }
     });
-    this._bluetoothChannel = createDataChannel(pc, 'bluetooth-channel', (msg) => {
-      if (this._onBluetoothMessage) {
-        this._onBluetoothMessage(msg.data);
-      } else {
-        console.error('Received unexpected Bluetooth message');
-      }
-    });
+    this._bluetoothChannel =
+        createDataChannel(pc, 'bluetooth-channel', (msg) => {
+          if (this._onBluetoothMessage) {
+            this._onBluetoothMessage(msg.data);
+          } else {
+            console.error('Received unexpected Bluetooth message');
+          }
+        });
     this._streams = {};
     this._streamPromiseResolvers = {};
 
@@ -221,8 +222,7 @@ class DeviceConnection {
   // Provide a callback to receive connectionstatechange states.
   onConnectionStateChange(cb) {
     this._pc.addEventListener(
-      'connectionstatechange',
-      evt => cb(this._pc.connectionState));
+        'connectionstatechange', evt => cb(this._pc.connectionState));
   }
 }
 
@@ -287,7 +287,8 @@ class WebRTCControl {
         break;
       default:
         console.error('Unrecognized message type from server: ', type);
-        this._on_connection_failed('Unrecognized message type from server: ' + type);
+        this._on_connection_failed(
+            'Unrecognized message type from server: ' + type);
         console.error(message);
     }
   }
@@ -411,11 +412,11 @@ export async function Connect(deviceId, options) {
     const audioTracks = audioStream.getAudioTracks();
     if (audioTracks.length > 0) {
       console.log(`Using Audio device: ${audioTracks[0].label}, with ${
-        audioTracks.length} tracks`);
+          audioTracks.length} tracks`);
       audioTracks.forEach(track => pc.addTrack(track, audioStream));
     }
   } catch (e) {
-    console.error("Failed to open audio device: ", e);
+    console.error('Failed to open audio device: ', e);
   }
 
   let deviceConnection = new DeviceConnection(pc, control, audioStream);
