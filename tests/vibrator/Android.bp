@@ -1,0 +1,17 @@
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+cc_binary {
+    name: "cuttlefish_vibrator_test",
+    srcs: ["main.cpp"],
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+        "liblog",
+        "libutils",
+        "android.hardware.vibrator-V1-ndk_platform",
+    ],
+    defaults: ["cuttlefish_base"],
+    system_ext_specific: true,
+}
