@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "265b38da_f745eee3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-07-27T21:05:03Z",
+      "side": 1,
+      "message": "Mikko: FYI we landed this internally. I updated to an unreleased new camera provider version (2.7) to resolve the conflict. When S goes out to AOSP (soonish) you\u0027ll see those changes. Thank you for your contribution to cuttlefish.",
+      "revId": "a19a6c90ac9261048a249a18d0c42dc7c7ca7251",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
