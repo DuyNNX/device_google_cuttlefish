@@ -301,8 +301,12 @@ std::vector<Command> CrosvmManager::StartCommands(
 
   AddTapFdParameter(&crosvm_cmd, instance.mobile_tap_name());
 
-  auto wifi_tap = AddTapFdParameter(use_ap_instance ? &ap_cmd : &crosvm_cmd,
-                                    instance.wifi_tap_name());
+  SharedFD wifi_tap;
+  if (config.vhost_user_mac80211_hwsim().empty()) {
+    wifi_tap = AddTapFdParameter(&crosvm_cmd, instance.wifi_tap_name());
+  } else if (use_ap_instance) {
+    wifi_tap = AddTapFdParameter(&ap_cmd, instance.wifi_tap_name());
+  }
 
   if (FileExists(instance.access_kregistry_path())) {
     crosvm_cmd.AddParameter("--rw-pmem-device=",
