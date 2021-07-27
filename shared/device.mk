@@ -559,9 +559,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     android.hardware.usb@1.0-service
 
-# Vibrator HAL
-PRODUCT_PACKAGES += \
-    android.hardware.vibrator-service.example
+# Vibrator HAL APEX
+# TODO DO NOT SUBMIT: need to change this for goldfish too
+PRODUCT_PACKAGES += com.android.vibrator.default
+PRODUCT_PACKAGES += cuttlefish_vibrator_test
 
 # BootControl HAL
 PRODUCT_PACKAGES += \
