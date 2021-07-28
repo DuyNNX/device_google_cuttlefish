@@ -43,6 +43,7 @@
 #include "host/libs/config/adb_config.h"
 #include "host/libs/config/config_flag.h"
 #include "host/libs/config/config_fragment.h"
+#include "host/libs/config/custom_actions.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/vm_manager/vm_manager.h"
 
@@ -111,6 +112,7 @@ fruit::Component<ServerLoop> runCvdComponent(
       .install(AdbConfigComponent)
       .install(bootStateMachineComponent)
       .install(ConfigFlagPlaceholder)
+      .install(CustomActionsComponent)
       .install(launchAdbComponent)
       .install(launchComponent)
       .install(launchModemComponent)
