@@ -171,6 +171,10 @@ SOONG_CONFIG_cvd += grub_config
 SOONG_CONFIG_cvd_grub_config += \
     grub.cfg \
 
+SOONG_CONFIG_cvd += bootloader_qemu
+SOONG_CONFIG_cvd_bootloader_qemu += \
+    bootloader.qemu \
+
 #
 # Packages for AOSP-available stuff we use from the framework
 #
@@ -622,9 +626,6 @@ else
 PRODUCT_PACKAGES += setup_wifi
 PRODUCT_VENDOR_PROPERTIES += ro.vendor.wifi_impl=virt_wifi
 endif
-
-# Host packages to install
-PRODUCT_HOST_PACKAGES += socket_vsock_proxy
 
 PRODUCT_EXTRA_VNDK_VERSIONS := 28 29 30
 
