@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eae32b55_76d2618a",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-07-28T02:07:30Z",
+      "side": 1,
+      "message": "It looks like this block is written assuming that wifi tap always exist, but it might not be true anymore after this change. should we add new condition for this?",
+      "range": {
+        "startLine": 449,
+        "startChar": 39,
+        "endLine": 449,
+        "endChar": 47
+      },
+      "revId": "a5e9ad911f54bda084143d2036e72823dcffd739",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
