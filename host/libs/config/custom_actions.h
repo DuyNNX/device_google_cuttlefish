@@ -15,11 +15,11 @@
  */
 #pragma once
 
-#include <json/json.h>
-
 #include <optional>
 #include <string>
 #include <vector>
+
+#include <fruit/fruit.h>
 
 namespace cuttlefish {
 
@@ -35,13 +35,19 @@ struct DeviceState {
 };
 
 struct CustomActionConfig {
-  CustomActionConfig(const Json::Value&);
-  Json::Value ToJson() const;
-
   std::vector<ControlPanelButton> buttons;
   std::optional<std::string> shell_command;
   std::optional<std::string> server;
   std::vector<DeviceState> device_states;
 };
+
+class CustomActionConfigFlag : public FlagFeature {
+ public:
+  virtual const std::vector<CustomActionConfig>& CustomActions() = 0;
+};
+
+class ConfigFlag;
+
+fruit::Component<fruit::Required<ConfigFlag>> CustomActionConfigComponent();
 
 }  // namespace cuttlefish
