@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89ffa2d0_620724cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-07-28T23:31:57Z",
+      "side": 1,
+      "message": "Agreed with that it would also make perfect sense here. I guessed there\u0027d be trade-offs. The upside is that if we could separate confirmation UI input, control logic, and the traditional virtual input cleanly, it would make the code cleaner and scalable. At the moment, I could not convince myself that the separation between the control logic and traditional virtual input is clear. I thought we might bring to the controller logic too much details that should belong to the traditional virtual input. Besides, for now, we have two virtual inputs, and two methods that confirmation UI may snatch. Thus, I thought the current change might be okay for now.",
+      "parentUuid": "a14bd825_76bb1ef4",
+      "range": {
+        "startLine": 10,
+        "startChar": 33,
+        "endLine": 11,
+        "endChar": 14
+      },
+      "revId": "acf08bd16cc0a206d7b2c28532c9637b3d10006c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5232c7ae_3d328dfb",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e47d67c_b07ba95d",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-07-28T23:31:57Z",
+      "side": 1,
+      "message": "I agree with that. Just that I see multiple symbols with unnecessary cuttlefish::. I\u0027d suggest that we clean this up altogether, at least, for this module, in a separate CL.",
+      "parentUuid": "5232c7ae_3d328dfb",
+      "range": {
+        "startLine": 107,
+        "startChar": 6,
+        "endLine": 107,
+        "endChar": 18
+      },
+      "revId": "acf08bd16cc0a206d7b2c28532c9637b3d10006c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "097467b0_4b8d4b5f",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-07-20T23:42:18Z",
       "side": 1,
       "message": "This looks left over from debugging.",
+      "range": {
+        "startLine": 282,
+        "startChar": 4,
+        "endLine": 282,
+        "endChar": 47
+      },
+      "revId": "acf08bd16cc0a206d7b2c28532c9637b3d10006c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5e1ed21_b84ef57b",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-07-28T23:31:57Z",
+      "side": 1,
+      "message": "Thank you! Deleted.",
+      "parentUuid": "097467b0_4b8d4b5f",
       "range": {
         "startLine": 282,
         "startChar": 4,
