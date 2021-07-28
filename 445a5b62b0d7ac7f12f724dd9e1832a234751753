@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83703ff0_a6a3c8c0",
+        "filename": "host/commands/assemble_cvd/flag_feature.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-07-28T18:01:35Z",
+      "side": 1,
+      "message": "This seems to be unnecessary. argv is only used to get the .data() pointer below, which you can do with argv_orignal.",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 30
+      },
+      "revId": "445a5b62b0d7ac7f12f724dd9e1832a234751753",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78dfb9b1_b8e74aae",
+        "filename": "host/commands/assemble_cvd/flag_feature.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-07-28T18:01:35Z",
+      "side": 1,
+      "message": "nit: you can avoid the need to free and the extra copies from strdup if you just push the pointers to the strings in flags (without strdup) and a pointer to a local variable holding \"assemble_cvd\" (or simply the \"assemble_cvd\" literal which has static storage) to argv_original.",
+      "range": {
+        "startLine": 56,
+        "startChar": 5,
+        "endLine": 59,
+        "endChar": 5
+      },
+      "revId": "445a5b62b0d7ac7f12f724dd9e1832a234751753",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "984640aa_abdb16e5",
+        "filename": "host/commands/assemble_cvd/flag_feature.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-07-28T18:01:35Z",
+      "side": 1,
+      "message": "why is this necessary?\nyou\u0027re calling ParseCommandLineNonHelpFlags with remove_flags set to false, so it shouldn\u0027t modify the original flags array. So won\u0027t new_flags have exactly the same strings as flags?",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 22
+      },
+      "revId": "445a5b62b0d7ac7f12f724dd9e1832a234751753",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
