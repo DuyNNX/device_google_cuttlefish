@@ -31,4 +31,7 @@ class SystemImageDirFlag : public FlagFeature {
 class ConfigFlag : public FlagFeature {};
 
 fruit::Component<SystemImageDirFlag, ConfigFlag> ConfigFlagComponent();
+
+fruit::Component<ConfigFlag> ConfigFlagPlaceholder();
+
 }  // namespace cuttlefish
