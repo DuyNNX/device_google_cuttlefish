@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af3f065b_adf154b7",
+        "filename": "host/commands/assemble_cvd/flag_feature.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-28T22:47:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83703ff0_a6a3c8c0",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 30
+      },
+      "revId": "445a5b62b0d7ac7f12f724dd9e1832a234751753",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78dfb9b1_b8e74aae",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c822f39a_fd55ebf9",
+        "filename": "host/commands/assemble_cvd/flag_feature.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-28T22:47:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78dfb9b1_b8e74aae",
+      "range": {
+        "startLine": 56,
+        "startChar": 5,
+        "endLine": 59,
+        "endChar": 5
+      },
+      "revId": "445a5b62b0d7ac7f12f724dd9e1832a234751753",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "984640aa_abdb16e5",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-07-28T18:01:35Z",
       "side": 1,
       "message": "why is this necessary?\nyou\u0027re calling ParseCommandLineNonHelpFlags with remove_flags set to false, so it shouldn\u0027t modify the original flags array. So won\u0027t new_flags have exactly the same strings as flags?",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 22
+      },
+      "revId": "445a5b62b0d7ac7f12f724dd9e1832a234751753",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f498670b_d9150061",
+        "filename": "host/commands/assemble_cvd/flag_feature.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-28T22:47:16Z",
+      "side": 1,
+      "message": "Yeah, good points. I originally was using remove_flags\u003dtrue here, but discovered that was consuming even the unmatched flags which conflicted with this use case. All the extra copies were pieces left over from that implementation.",
+      "parentUuid": "984640aa_abdb16e5",
       "range": {
         "startLine": 60,
         "startChar": 4,
