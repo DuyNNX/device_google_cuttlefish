@@ -35,6 +35,8 @@ using gflags::FlagSettingMode::SET_FLAGS_DEFAULT;
 
 namespace cuttlefish {
 
+namespace {
+
 class SystemImageDirFlagImpl : public SystemImageDirFlag {
  public:
   INJECT(SystemImageDirFlagImpl()) {
@@ -210,6 +212,18 @@ class ConfigFlagImpl : public ConfigFlag {
   Flag flag_;
 };
 
+class ConfigFlagPlaceholderImpl : public ConfigFlag {
+ public:
+  INJECT(ConfigFlagPlaceholderImpl()) {}
+
+  std::string Name() const override { return "ConfigFlagPlaceholderImpl"; }
+  std::unordered_set<FlagFeature*> Dependencies() const override { return {}; }
+  bool Process(std::vector<std::string>&) override { return true; }
+  bool WriteGflagsCompatHelpXml(std::ostream&) const override { return true; }
+};
+
+}  // namespace
+
 fruit::Component<SystemImageDirFlag, ConfigFlag> ConfigFlagComponent() {
   return fruit::createComponent()
       .addMultibinding<FlagFeature, ConfigReader>()
@@ -217,6 +231,12 @@ fruit::Component<SystemImageDirFlag, ConfigFlag> ConfigFlagComponent() {
       .addMultibinding<FlagFeature, ConfigFlag>()
       .bind<SystemImageDirFlag, SystemImageDirFlagImpl>()
       .addMultibinding<FlagFeature, SystemImageDirFlag>();
+}
+
+fruit::Component<ConfigFlag> ConfigFlagPlaceholder() {
+  return fruit::createComponent()
+      .addMultibinding<FlagFeature, ConfigFlag>()
+      .bind<ConfigFlag, ConfigFlagPlaceholderImpl>();
 }
 
 }  // namespace cuttlefish
