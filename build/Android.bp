@@ -165,6 +165,18 @@ cvd_host_seccomp_policy_arm64 = [
     "xhci.policy_aarch64",
 ]
 
+cvd_host_qemu_bootloader_x86_64 = [
+    "bootloader_qemu_x86_64",
+]
+
+cvd_host_qemu_bootloader_arm64 = [
+    "bootloader_qemu_aarch64",
+]
+
+cvd_host_qemu_bootloader_arm = [
+    "bootloader_qemu_arm",
+]
+
 cvd_host_package_customization {
     name: "cvd-host_package",
     deps: cvd_host_tools +
@@ -181,14 +193,17 @@ cvd_host_package_customization {
         x86_64: {
             multilib: {
                 common: {
-                    deps: cvd_host_seccomp_policy_x86_64,
+                    deps: cvd_host_seccomp_policy_x86_64 +
+                        cvd_host_qemu_bootloader_x86_64,
                 },
             },
         },
         arm64: {
             multilib: {
                 common: {
-                    deps: cvd_host_seccomp_policy_arm64,
+                    deps: cvd_host_seccomp_policy_arm64 +
+                        cvd_host_qemu_bootloader_arm64 +
+                        cvd_host_qemu_bootloader_arm,
                 },
             },
         },

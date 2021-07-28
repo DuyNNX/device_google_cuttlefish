@@ -871,7 +871,11 @@ void SetDefaultFlagsForQemu() {
     // possible to run without any streamer by setting --start_webrtc=false.
     SetCommandLineOptionWithMode("start_webrtc", "true", SET_FLAGS_DEFAULT);
   }
-  std::string default_bootloader = FLAGS_system_image_dir + "/bootloader.qemu";
+  // TODO (rammuthiah) need to figure out how to determine guest arch to make
+  // sure I use arm32 bootloader for arm32 guests.
+  std::string default_bootloader =
+      DefaultHostArtifactsPath("etc/bootloader_" + cuttlefish::HostArchStr()) +
+      "/bootloader.qemu";
   SetCommandLineOptionWithMode("bootloader", default_bootloader.c_str(),
                                SET_FLAGS_DEFAULT);
 }
