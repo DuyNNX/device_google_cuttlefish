@@ -33,6 +33,24 @@
       "message": "How can sandboxing affect the guest? This CL doesn\u0027t make any sense to me.",
       "revId": "2e3a1e53235d1dbc3ef914b73791f0b3e23803ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a60dc7d_b9820f73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-28T01:29:50Z",
+      "side": 1,
+      "message": "I can\u0027t explain it, but the original CL consistently fails presubmit tests relating to this.\n\nWith only the sandboxing CL:\nPresubmit attempt 4: https://android-build.googleplex.com/builds/treetop/android-review/1774292?ref\u003dCOMMENT\u0026revision\u003d2\u0026attemptKey\u003dpresubmit-4\nPresubmit attempt 3: https://android-build.googleplex.com/builds/treetop/android-review/1774292?ref\u003dCOMMENT\u0026revision\u003d2\u0026attemptKey\u003dpresubmit-3\n\nExample test failure: https://android-build.googleplex.com/builds/tests/view?invocationId\u003dI50000009973490004\u0026testResultId\u003dTR53527697373290481\n\nMy best guess is that sandboxing affects performance in some way that changes when the SELinux denial runs, maybe pushing forward a background task that triggers this issue and leaves a denial in the kernel log.",
+      "parentUuid": "0db420b7_447427c3",
+      "revId": "2e3a1e53235d1dbc3ef914b73791f0b3e23803ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
