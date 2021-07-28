@@ -22,6 +22,30 @@
       },
       "revId": "a5e9ad911f54bda084143d2036e72823dcffd739",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c32e7dd_bf85460e",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1187124
+      },
+      "writtenOn": "2021-07-28T06:41:31Z",
+      "side": 1,
+      "message": "I added the new condition. Thanks:)",
+      "parentUuid": "eae32b55_76d2618a",
+      "range": {
+        "startLine": 449,
+        "startChar": 39,
+        "endLine": 449,
+        "endChar": 47
+      },
+      "revId": "a5e9ad911f54bda084143d2036e72823dcffd739",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
