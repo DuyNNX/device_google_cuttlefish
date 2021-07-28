@@ -51,6 +51,24 @@
       "parentUuid": "0db420b7_447427c3",
       "revId": "2e3a1e53235d1dbc3ef914b73791f0b3e23803ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f0f9a92_7fe58ba9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-07-28T22:44:58Z",
+      "side": 1,
+      "message": "Changed the other CL to not enable it for arm64.",
+      "parentUuid": "aa185924_a5fd98c0",
+      "revId": "2e3a1e53235d1dbc3ef914b73791f0b3e23803ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
