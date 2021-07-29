@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "747121e3_e4583bdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-07-29T23:29:29Z",
+      "side": 1,
+      "message": "Ram, can you try testing this revert on your cloudtop?",
+      "revId": "06c0afa341d641c87d8026a896afc897aa908a75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
