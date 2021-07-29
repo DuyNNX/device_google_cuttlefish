@@ -918,7 +918,9 @@ void SetDefaultFlagsForCrosvm() {
     SetCommandLineOptionWithMode("start_webrtc", "true", SET_FLAGS_DEFAULT);
   }
 
-  bool default_enable_sandbox = HostArch() != Arch::Arm64;
+  // TODO(b/182484563): Re-enable autodetection when we fix the crosvm crashes
+  bool default_enable_sandbox = false;
+
   SetCommandLineOptionWithMode("enable_sandbox",
                                (default_enable_sandbox ? "true" : "false"),
                                SET_FLAGS_DEFAULT);
