@@ -1,0 +1,205 @@
+/*
+ * Copyright (C) 2021 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#include <future>
+#include <thread>
+
+#include <android-base/file.h>
+#include <android-base/logging.h>
+#include <grpcpp/grpcpp.h>
+
+#include "cvd_server.grpc.pb.h"
+#include "cvd_server.pb.h"
+#include "host/commands/cvd/server.h"
+
+#include "common/libs/fs/shared_fd.h"
+#include "common/libs/utils/files.h"
+#include "common/libs/utils/flag_parser.h"
+#include "common/libs/utils/subprocess.h"
+#include "host/libs/config/cuttlefish_config.h"
+
+namespace cuttlefish {
+namespace {
+
+constexpr char kHostBugreportBin[] = "cvd_internal_host_bugreport";
+constexpr char kStartBin[] = "cvd_internal_start";
+constexpr char kStatusBin[] = "cvd_internal_status";
+constexpr char kStopBin[] = "cvd_internal_stop";
+
+constexpr char kHelpBin[] = "help_placeholder";  // Unused, prints kHelpMessage.
+constexpr char kHelpMessage[] = R"(Cuttlefish Virtual Device (CVD) CLI.
+
+usage: cvd <command>
+
+Commands:
+  help                Print this message.
+  help <command>      Print help for a command.
+  start               Start a device.
+  stop                Stop a running device.
+  status              Check and print the state of a running instance.
+  host_bugreport      Capture a host bugreport, including configs, logs, and tombstones.
+)";
+
+const std::map<std::string, std::string> CommandToBinaryMap = {
+    {"help", kHelpBin},
+    {"host_bugreport", kHostBugreportBin},
+    {"cvd_host_bugreport", kHostBugreportBin},
+    {"start", kStartBin},
+    {"launch_cvd", kStartBin},
+    {"status", kStatusBin},
+    {"cvd_status", kStatusBin},
+    {"stop", kStopBin},
+    {"stop_cvd", kStopBin}};
+
+class CvdServerImpl final : public cuttlefish::cvd::CvdServer::Service {
+ public:
+  CvdServerImpl(std::promise<bool> shutdown) : shutdown_(std::move(shutdown)) {}
+
+  grpc::Status GetVersion(grpc::ServerContext* context,
+                          const cuttlefish::cvd::VersionRequest* /*request*/,
+                          cuttlefish::cvd::VersionResponse* response) override {
+    response->set_major(cvd::kVersionMajor);
+    response->set_minor(cvd::kVersionMinor);
+    return grpc::Status::OK;
+  }
+
+  grpc::Status Shutdown(
+      grpc::ServerContext* context,
+      const cuttlefish::cvd::ShutdownRequest* /*request*/,
+      cuttlefish::cvd::ShutdownResponse* /*response*/) override {
+    shutdown_.set_value(true);
+    return grpc::Status::OK;
+  }
+
+  grpc::Status HandleCommand(
+      grpc::ServerContext* context,
+      const cuttlefish::cvd::CommandRequest* request,
+      cuttlefish::cvd::CommandResponse* /*response*/) override {
+    setenv("ANDROID_SOONG_HOST_OUT", request->host_tool_directory().c_str(),
+           /*overwrite=*/true);
+
+    std::vector<std::string> args;
+    for (const std::string& arg : request->arg()) {
+      args.push_back(arg);
+    }
+    if (args.empty()) {
+      // No command to handle
+      return grpc::Status(grpc::FAILED_PRECONDITION,
+                          "No args passed to HandleCommand");
+    }
+
+    std::string bin;
+    std::string program_name = cpp_basename(args[0]);
+    std::string subcommand_name = program_name;
+    if (program_name == "cvd") {
+      if (args.size() == 1) {
+        // Show help if user invokes `cvd` alone.
+        subcommand_name = "help";
+      } else {
+        subcommand_name = args[1];
+      }
+    }
+    auto subcommand_bin = CommandToBinaryMap.find(subcommand_name);
+    if (subcommand_bin == CommandToBinaryMap.end()) {
+      // Show help if subcommand not found.
+      bin = kHelpBin;
+    } else {
+      bin = subcommand_bin->second;
+    }
+
+    // Remove program name from args
+    size_t args_to_skip = 1;
+    if (program_name == "cvd" && args.size() > 1) {
+      args_to_skip = 2;
+    }
+    args.erase(args.begin(), args.begin() + args_to_skip);
+
+    // TODO flag to handle cvd --help
+
+    if (bin == kHelpBin) {
+      // Handle `cvd help`
+      if (args.empty()) {
+        // TODO route this message back to the caller.
+        std::cout << kHelpMessage;
+        return grpc::Status::OK;
+      }
+
+      // Handle `cvd help <subcommand>` by calling the subcommand with --help.
+      auto it = CommandToBinaryMap.find(args[0]);
+      if (it == CommandToBinaryMap.end() || args[0] == "help") {
+        // TODO route this message back to the caller.
+        std::cout << kHelpMessage;
+        return grpc::Status::OK;
+      }
+      bin = it->second;
+      args = {"--help"};
+    }
+
+    Command command(HostBinaryPath(bin));
+    for (const std::string& arg : args) {
+      command.AddParameter(arg);
+    }
+
+    // Redirect stdin, stdout, stderr back to the cvd client
+    std::string proc_base_path =
+        "/proc/" + std::to_string(request->client_pid()) + "/fd/";
+    command.RedirectStdIO(Subprocess::StdIOChannel::kStdIn,
+                          SharedFD::Open(proc_base_path + "0", O_RDONLY));
+    command.RedirectStdIO(Subprocess::StdIOChannel::kStdOut,
+                          SharedFD::Open(proc_base_path + "1", O_WRONLY));
+    command.RedirectStdIO(Subprocess::StdIOChannel::kStdErr,
+                          SharedFD::Open(proc_base_path + "2", O_WRONLY));
+    SubprocessOptions options;
+    options.ExitWithParent(false);
+    command.Start(options);
+
+    return grpc::Status::OK;
+  }
+
+ private:
+  std::promise<bool> shutdown_;
+};
+
+int CvdServerMain(int argc, char** argv) {
+  android::base::InitLogging(argv, android::base::StderrLogger);
+
+  // https://grpc.io/docs/languages/cpp/basics/
+
+  std::promise<bool> shutdown_promise;
+  std::future<bool> shutdown_future = shutdown_promise.get_future();
+  CvdServerImpl service(std::move(shutdown_promise));
+
+  grpc::ServerBuilder builder;
+  builder.AddListeningPort(cvd::kServerPath, grpc::InsecureServerCredentials());
+  builder.RegisterService(&service);
+  std::unique_ptr<grpc::Server> server(builder.BuildAndStart());
+
+  std::thread wait_loop([&server]() {
+    std::cout << "Server listening on " << cvd::kServerPath << std::endl;
+    server->Wait();
+  });
+  shutdown_future.wait();
+  server->Shutdown();
+  wait_loop.join();
+  return 0;
+}
+
+}  // namespace
+}  // namespace cuttlefish
+
+int main(int argc, char** argv) {
+  return cuttlefish::CvdServerMain(argc, argv);
+}

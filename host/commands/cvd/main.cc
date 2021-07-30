@@ -22,105 +22,104 @@
 
 #include <android-base/file.h>
 #include <android-base/logging.h>
+#include <grpcpp/grpcpp.h>
 
+#include "cvd_server.grpc.pb.h"
+#include "cvd_server.pb.h"
+
+#include <common/libs/fs/shared_fd.h>
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/flag_parser.h"
 #include "common/libs/utils/subprocess.h"
+#include "host/commands/cvd/server.h"
 #include "host/libs/config/cuttlefish_config.h"
 
 namespace cuttlefish {
 namespace {
 
-constexpr char kHostBugreportBin[] = "cvd_internal_host_bugreport";
-constexpr char kStartBin[] = "cvd_internal_start";
-constexpr char kStatusBin[] = "cvd_internal_status";
-constexpr char kStopBin[] = "cvd_internal_stop";
+class CvdServerClient {
+ public:
+  CvdServerClient(std::shared_ptr<grpc::Channel> channel)
+      : stub_(cvd::CvdServer::NewStub(channel)) {}
 
-constexpr char kHelpBin[] = "help_placeholder";  // Unused, prints kHelpMessage.
-constexpr char kHelpMessage[] = R"(Cuttlefish Virtual Device (CVD) CLI.
+  bool StartCvdServer() {
+    grpc::ClientContext context;
+    cuttlefish::cvd::VersionRequest request;
+    cuttlefish::cvd::VersionResponse response;
+    grpc::Status status = stub_->GetVersion(&context, request, &response);
+    if (status.error_code() == grpc::UNAVAILABLE) {
+      std::cout << "TODO: Start a new cvd_server" << std::endl;
+      return false;
+    }
+    CHECK(status.ok()) << "Failed to call cvd_server GetVersion: "
+                       << status.error_code() << " " << status.error_message();
 
-usage: cvd <command>
+    if (response.major() > cvd::kVersionMajor ||
+        (response.major() == cvd::kVersionMajor &&
+         response.minor() >= cvd::kVersionMinor)) {
+      // cvd_server version >= cvd version, reuse existing one
+      return true;
+    } else {
+      std::cout << "cvd_server older than cvd. TODO: Start a new cvd_server"
+                << std::endl;
+      return false;
+    }
+  }
 
-Commands:
-  help                Print this message.
-  help <command>      Print help for a command.
-  start               Start a device.
-  stop                Stop a running device.
-  status              Check and print the state of a running instance.
-  host_bugreport      Capture a host bugreport, including configs, logs, and tombstones.
-)";
+  bool Shutdown() {
+    grpc::ClientContext context;
+    cuttlefish::cvd::ShutdownRequest request;
+    cuttlefish::cvd::ShutdownResponse response;
+    grpc::Status status = stub_->Shutdown(&context, request, &response);
+    if (!status.ok()) {
+      std::cout << "Unable to ask cvd_server to Shutdown: "
+                << status.error_code() << " " << status.error_message()
+                << std::endl;
+      return false;
+    }
 
-const std::map<std::string, std::string> CommandToBinaryMap = {
-    {"help", kHelpBin},
-    {"host_bugreport", kHostBugreportBin},
-    {"cvd_host_bugreport", kHostBugreportBin},
-    {"start", kStartBin},
-    {"launch_cvd", kStartBin},
-    {"status", kStatusBin},
-    {"cvd_status", kStatusBin},
-    {"stop", kStopBin},
-    {"stop_cvd", kStopBin}};
+    std::cout << "cvd_server shutdown succeeded" << std::endl;
+    return true;
+  }
+
+  bool HandleCommand(const std::vector<std::string>& args,
+                     const std::string& host_tool_directory) {
+    grpc::ClientContext context;
+    cuttlefish::cvd::CommandRequest request;
+    cuttlefish::cvd::CommandResponse response;
+
+    request.set_host_tool_directory(host_tool_directory);
+    for (const std::string& arg : args) {
+      request.add_arg(arg);
+    }
+    request.set_client_pid(getpid());
+
+    grpc::Status status = stub_->HandleCommand(&context, request, &response);
+    if (!status.ok()) {
+      std::cout << "Unable to ask cvd_server to HandleCommand: "
+                << status.error_code() << " " << status.error_message()
+                << std::endl;
+      return false;
+    }
+    return true;
+  }
+
+ private:
+  std::unique_ptr<cvd::CvdServer::Stub> stub_;
+};
 
 int CvdMain(int argc, char** argv) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);
-  std::vector<Flag> flags;
 
-  std::string bin;
-  std::string program_name = cpp_basename(argv[0]);
-  std::string subcommand_name = program_name;
-  if (program_name == "cvd") {
-    if (argc == 1) {
-      // Show help if user invokes `cvd` alone.
-      subcommand_name = "help";
-    } else {
-      subcommand_name = argv[1];
-    }
+  CvdServerClient client(grpc::CreateChannel(
+      cvd::kServerPath, grpc::InsecureChannelCredentials()));
+
+  if (client.StartCvdServer()) {
+    client.HandleCommand(
+        ArgsToVec(argc, argv),
+        android::base::Dirname(android::base::GetExecutableDirectory()));
   }
-  auto subcommand_bin = CommandToBinaryMap.find(subcommand_name);
-  if (subcommand_bin == CommandToBinaryMap.end()) {
-    // Show help if subcommand not found.
-    bin = kHelpBin;
-  } else {
-    bin = subcommand_bin->second;
-  }
-
-  // Allow `cvd --help` and `cvd help --help`.
-  if (bin == kHelpBin) {
-    flags.emplace_back(HelpFlag(flags, kHelpMessage));
-  }
-
-  // Collect args, skipping the program name.
-  size_t args_to_skip = program_name == "cvd" ? 2 : 1;
-  std::vector<std::string> args =
-      ArgsToVec(argc - args_to_skip, argv + args_to_skip);
-  CHECK(ParseFlags(flags, args));
-
-  if (bin == kHelpBin) {
-    // Handle `cvd help`
-    if (args.empty()) {
-      std::cout << kHelpMessage;
-      return 0;
-    }
-
-    // Handle `cvd help <subcommand>` by calling the subcommand with --help.
-    auto it = CommandToBinaryMap.find(args[0]);
-    if (it == CommandToBinaryMap.end() || args[0] == "help") {
-      std::cout << kHelpMessage;
-      return 0;
-    }
-    bin = it->second;
-    args = {"--help"};
-  }
-
-  setenv(
-      "ANDROID_SOONG_HOST_OUT",
-      android::base::Dirname(android::base::GetExecutableDirectory()).c_str(),
-      /*overwrite=*/true);
-  Command command(HostBinaryPath(bin));
-  for (const std::string& arg : args) {
-    command.AddParameter(arg);
-  }
-  return command.Start().Wait();
+  return 0;
 }
 
 }  // namespace
