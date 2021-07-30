@@ -15,6 +15,7 @@
  */
 
 #include <stdlib.h>
+#include <chrono>
 #include <iostream>
 #include <map>
 #include <string>
@@ -22,105 +23,132 @@
 
 #include <android-base/file.h>
 #include <android-base/logging.h>
+#include <grpcpp/grpcpp.h>
 
+#include "cvd_server.grpc.pb.h"
+#include "cvd_server.pb.h"
+
+#include <common/libs/fs/shared_fd.h>
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/flag_parser.h"
 #include "common/libs/utils/subprocess.h"
+#include "host/commands/cvd/server.h"
 #include "host/libs/config/cuttlefish_config.h"
 
 namespace cuttlefish {
 namespace {
 
-constexpr char kHostBugreportBin[] = "cvd_internal_host_bugreport";
-constexpr char kStartBin[] = "cvd_internal_start";
-constexpr char kStatusBin[] = "cvd_internal_status";
-constexpr char kStopBin[] = "cvd_internal_stop";
+class CvdServerClient {
+ public:
+  CvdServerClient(std::shared_ptr<grpc::Channel> channel)
+      : stub_(cvd::CvdServer::NewStub(channel)) {}
 
-constexpr char kHelpBin[] = "help_placeholder";  // Unused, prints kHelpMessage.
-constexpr char kHelpMessage[] = R"(Cuttlefish Virtual Device (CVD) CLI.
+  bool EnsureCvdServerRunning(int num_retries = 1) {
+    grpc::ClientContext context;
+    cuttlefish::cvd::VersionRequest request;
+    cuttlefish::cvd::VersionResponse response;
+    grpc::Status status = stub_->GetVersion(&context, request, &response);
 
-usage: cvd <command>
+    // If the cvd_server is not running, startup and wait until ready to check
+    // its version.
+    if (status.error_code() == grpc::UNAVAILABLE) {
+      StartCvdServer();
+      grpc::ClientContext context_wait;
+      std::chrono::time_point deadline =
+          std::chrono::system_clock::now() + std::chrono::seconds(5);
+      context_wait.set_deadline(deadline);
+      context_wait.set_wait_for_ready(true);
+      status = stub_->GetVersion(&context_wait, request, &response);
+    }
 
-Commands:
-  help                Print this message.
-  help <command>      Print help for a command.
-  start               Start a device.
-  stop                Stop a running device.
-  status              Check and print the state of a running instance.
-  host_bugreport      Capture a host bugreport, including configs, logs, and tombstones.
-)";
+    CheckStatus(status, "GetVersion");
 
-const std::map<std::string, std::string> CommandToBinaryMap = {
-    {"help", kHelpBin},
-    {"host_bugreport", kHostBugreportBin},
-    {"cvd_host_bugreport", kHostBugreportBin},
-    {"start", kStartBin},
-    {"launch_cvd", kStartBin},
-    {"status", kStatusBin},
-    {"cvd_status", kStatusBin},
-    {"stop", kStopBin},
-    {"stop_cvd", kStopBin}};
+    // Restart cvd_server if its version is older than cvd's version.
+    if (response.version().major() < cvd::kVersionMajor ||
+        (response.version().major() == cvd::kVersionMajor &&
+         response.version().minor() < cvd::kVersionMinor)) {
+      StopCvdServer();
+      if (num_retries > 0) {
+        // Sleep after Shutdown RPC returns to give the cvd_server time to stop
+        // before trying to start it again.
+        sleep(1);
+        EnsureCvdServerRunning(num_retries - 1);
+      } else {
+        std::cout << "Unable to start the cvd_server with version "
+                  << cvd::kVersionMajor << "." << cvd::kVersionMinor;
+        return false;
+      }
+    }
+
+    return true;
+  }
+
+  void StopCvdServer() {
+    grpc::ClientContext context;
+    cuttlefish::cvd::ShutdownRequest request;
+    cuttlefish::cvd::ShutdownResponse response;
+    grpc::Status status = stub_->Shutdown(&context, request, &response);
+    CheckStatus(status, "Shutdown");
+  }
+
+  void HandleCommand(const std::vector<std::string>& args,
+                     const std::string& host_tool_directory) {
+    grpc::ClientContext context;
+    cuttlefish::cvd::CommandRequest request;
+    cuttlefish::cvd::CommandResponse response;
+
+    request.mutable_version()->set_major(cvd::kVersionMajor);
+    request.mutable_version()->set_minor(cvd::kVersionMinor);
+
+    request.set_host_tool_directory(host_tool_directory);
+    for (const std::string& arg : args) {
+      request.add_arg(arg);
+    }
+    request.set_client_pid(getpid());
+
+    grpc::Status status = stub_->HandleCommand(&context, request, &response);
+    CheckStatus(status, "HandleCommand");
+  }
+
+ private:
+  std::unique_ptr<cvd::CvdServer::Stub> stub_;
+
+  void StartCvdServer() {
+    Command command(HostBinaryPath("cvd_server"));
+    SubprocessOptions options;
+    options.ExitWithParent(false);
+    command.Start(options);
+  }
+
+  void CheckStatus(const grpc::Status& status, const std::string& rpc) {
+    CHECK(status.ok()) << "Failed to call cvd_server " << rpc << " ("
+                       << status.error_code()
+                       << "): " << status.error_message();
+  }
+};
 
 int CvdMain(int argc, char** argv) {
-  ::android::base::InitLogging(argv, android::base::StderrLogger);
-  std::vector<Flag> flags;
+  android::base::InitLogging(argv, android::base::StderrLogger);
 
-  std::string bin;
-  std::string program_name = cpp_basename(argv[0]);
-  std::string subcommand_name = program_name;
-  if (program_name == "cvd") {
-    if (argc == 1) {
-      // Show help if user invokes `cvd` alone.
-      subcommand_name = "help";
-    } else {
-      subcommand_name = argv[1];
-    }
-  }
-  auto subcommand_bin = CommandToBinaryMap.find(subcommand_name);
-  if (subcommand_bin == CommandToBinaryMap.end()) {
-    // Show help if subcommand not found.
-    bin = kHelpBin;
-  } else {
-    bin = subcommand_bin->second;
+  CvdServerClient client(grpc::CreateChannel(
+      cvd::kServerPath, grpc::InsecureChannelCredentials()));
+
+  // Special case for `cvd kill-server`, handled directly here.
+  if (argc > 1 && strcmp("kill-server", argv[1]) == 0) {
+    client.StopCvdServer();
+    return 0;
   }
 
-  // Allow `cvd --help` and `cvd help --help`.
-  if (bin == kHelpBin) {
-    flags.emplace_back(HelpFlag(flags, kHelpMessage));
+  std::string host_tool_directory =
+      android::base::Dirname(android::base::GetExecutableDirectory());
+  setenv("ANDROID_SOONG_HOST_OUT", host_tool_directory.c_str(),
+         /*overwrite=*/true);
+
+  // TODO implement `cvd kill-server`
+  if (client.EnsureCvdServerRunning()) {
+    client.HandleCommand(ArgsToVec(argc, argv), host_tool_directory);
   }
-
-  // Collect args, skipping the program name.
-  size_t args_to_skip = program_name == "cvd" ? 2 : 1;
-  std::vector<std::string> args =
-      ArgsToVec(argc - args_to_skip, argv + args_to_skip);
-  CHECK(ParseFlags(flags, args));
-
-  if (bin == kHelpBin) {
-    // Handle `cvd help`
-    if (args.empty()) {
-      std::cout << kHelpMessage;
-      return 0;
-    }
-
-    // Handle `cvd help <subcommand>` by calling the subcommand with --help.
-    auto it = CommandToBinaryMap.find(args[0]);
-    if (it == CommandToBinaryMap.end() || args[0] == "help") {
-      std::cout << kHelpMessage;
-      return 0;
-    }
-    bin = it->second;
-    args = {"--help"};
-  }
-
-  setenv(
-      "ANDROID_SOONG_HOST_OUT",
-      android::base::Dirname(android::base::GetExecutableDirectory()).c_str(),
-      /*overwrite=*/true);
-  Command command(HostBinaryPath(bin));
-  for (const std::string& arg : args) {
-    command.AddParameter(arg);
-  }
-  return command.Start().Wait();
+  return 0;
 }
 
 }  // namespace
