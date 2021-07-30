@@ -44,3 +44,30 @@ cc_binary_host {
     ],
     defaults: ["cuttlefish_host"],
 }
+
+cc_binary_host {
+    name: "cvd_server",
+    srcs: [
+        "server.cc",
+    ],
+    cflags: [
+        // needed for libgrpc++
+        "-Wno-unused-parameter",
+    ],
+    shared_libs: [
+        "libbase",
+        "libcuttlefish_fs",
+        "libjsoncpp",
+        "libcuttlefish_utils",
+        "libprotobuf-cpp-full",
+        "libgrpc++",
+    ],
+    generated_headers: [
+        "cvd_server_stub_h",
+    ],
+    static_libs: [
+        "libcuttlefish_cvd_proto",
+        "libcuttlefish_host_config",
+    ],
+    defaults: ["cuttlefish_host"],
+}
