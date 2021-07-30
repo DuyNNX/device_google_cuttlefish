@@ -22,10 +22,15 @@
 
 #include <android-base/file.h>
 #include <android-base/logging.h>
+#include <grpcpp/grpcpp.h>
+
+#include "cvd_server.grpc.pb.h"
+#include "cvd_server.pb.h"
 
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/flag_parser.h"
 #include "common/libs/utils/subprocess.h"
+#include "host/commands/cvd/server.h"
 #include "host/libs/config/cuttlefish_config.h"
 
 namespace cuttlefish {
@@ -61,8 +66,91 @@ const std::map<std::string, std::string> CommandToBinaryMap = {
     {"stop", kStopBin},
     {"stop_cvd", kStopBin}};
 
+class CvdServerClient {
+ public:
+  CvdServerClient(std::shared_ptr<grpc::Channel> channel)
+      : stub_(cvd::CvdServer::NewStub(channel)) {}
+
+  void GetVersion() {
+    grpc::ClientContext context;
+    cuttlefish::cvd::VersionRequest request;
+    cuttlefish::cvd::VersionResponse response;
+    grpc::Status status = stub_->GetVersion(&context, request, &response);
+    if (!status.ok()) {
+      if (status.error_code() == grpc::UNAVAILABLE) {
+        std::cout << "CvdServer not available" << std::endl;
+      } else {
+        std::cout << "GetVersion failed: " << status.error_code() << " "
+                  << status.error_message() << std::endl;
+      }
+      return;
+    }
+
+    std::cout << "Version: " << response.major() << "." << response.minor()
+              << std::endl;
+  }
+
+  void Shutdown() {
+    grpc::ClientContext context;
+    cuttlefish::cvd::ShutdownRequest request;
+    cuttlefish::cvd::ShutdownResponse response;
+    grpc::Status status = stub_->Shutdown(&context, request, &response);
+    if (!status.ok()) {
+      if (status.error_code() == grpc::UNAVAILABLE) {
+        std::cout << "CvdServer not available" << std::endl;
+      } else {
+        std::cout << "Shutdown failed: " << status.error_code() << " "
+                  << status.error_message() << std::endl;
+      }
+      return;
+    }
+
+    std::cout << "Shutdown succeeded" << std::endl;
+  }
+
+  void HandleCommand(const std::string& command,
+                     const std::string& host_tool_directory) {
+    grpc::ClientContext context;
+    cuttlefish::cvd::CommandRequest request;
+    cuttlefish::cvd::CommandResponse response;
+
+    request.set_command(command);
+    request.set_host_tool_directory(host_tool_directory);
+
+    grpc::Status status = stub_->HandleCommand(&context, request, &response);
+    if (!status.ok()) {
+      if (status.error_code() == grpc::UNAVAILABLE) {
+        std::cout << "CvdServer not available" << std::endl;
+      } else {
+        std::cout << "HandleCommand failed: " << status.error_code() << " "
+                  << status.error_message() << std::endl;
+      }
+      return;
+    }
+
+    std::cout << "HandleCommand succeeded" << std::endl;
+  }
+
+ private:
+  std::unique_ptr<cvd::CvdServer::Stub> stub_;
+};
+
 int CvdMain(int argc, char** argv) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);
+
+  CvdServerClient client(grpc::CreateChannel(
+      cvd::kServerPath, grpc::InsecureChannelCredentials()));
+
+  if (true) {
+    client.GetVersion();
+    client.HandleCommand(
+        std::string(argv[0]),
+        android::base::Dirname(android::base::GetExecutableDirectory()));
+    client.Shutdown();
+    client.GetVersion();
+    return 0;
+  }
+
   std::vector<Flag> flags;
 
   std::string bin;
