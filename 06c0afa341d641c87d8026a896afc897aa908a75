@@ -16,6 +16,23 @@
       "message": "Ram, can you try testing this revert on your cloudtop?",
       "revId": "06c0afa341d641c87d8026a896afc897aa908a75",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32a12695_aa41ff21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1889091
+      },
+      "writtenOn": "2021-07-30T01:29:12Z",
+      "side": 1,
+      "message": "I tested this change on my cloudtop instance and now I can launch the cvd without explicitly setting the sandboxing to false.",
+      "revId": "06c0afa341d641c87d8026a896afc897aa908a75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
