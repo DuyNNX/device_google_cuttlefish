@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f03d914d_93faa67e",
+        "filename": "common/libs/utils/flag_parser.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-07-31T00:11:40Z",
+      "side": 1,
+      "message": "Could you add some test cases to cover the compat flags implementation for these alias cases? If I\u0027m reading this right, you\u0027ve got some cases for basic flag creation in the test but there seems to be room to cover these aliases.",
+      "range": {
+        "startLine": 214,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 71
+      },
+      "revId": "3db897ba0f8435a43c08bb35c36049a62ee19d93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
