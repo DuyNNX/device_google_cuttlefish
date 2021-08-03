@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e29881e_bedc4567",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-08-03T04:57:22Z",
+      "side": 1,
+      "message": "should it be emulator? does hostapd feature depend on libwifi-hal-emu?",
+      "range": {
+        "startLine": 148,
+        "startChar": 31,
+        "endLine": 148,
+        "endChar": 39
+      },
+      "revId": "30e9ce1c84a89abed6ff3787f2f557478cff4c13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
