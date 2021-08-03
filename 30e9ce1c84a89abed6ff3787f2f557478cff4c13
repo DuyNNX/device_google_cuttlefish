@@ -22,6 +22,30 @@
       },
       "revId": "30e9ce1c84a89abed6ff3787f2f557478cff4c13",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ab089d8_b36033c7",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1187124
+      },
+      "writtenOn": "2021-08-03T05:52:26Z",
+      "side": 1,
+      "message": "libwifi-hal-* is required for android.hardware.wifi@1.0-service. I selected the emulator similar to cf from the list in https://android.googlesource.com/platform/frameworks/opt/net/wifi/+/refs/heads/master/libwifi_hal/android.mk#90.",
+      "parentUuid": "6e29881e_bedc4567",
+      "range": {
+        "startLine": 148,
+        "startChar": 31,
+        "endLine": 148,
+        "endChar": 39
+      },
+      "revId": "30e9ce1c84a89abed6ff3787f2f557478cff4c13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
