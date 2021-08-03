@@ -22,6 +22,30 @@
       },
       "revId": "3db897ba0f8435a43c08bb35c36049a62ee19d93",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93973636_e8509638",
+        "filename": "common/libs/utils/flag_parser.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-03T01:08:16Z",
+      "side": 1,
+      "message": "Not exactly sure I understand this comment. There are only a few distinct cases here:\n\n`has_bool_aliases` aggregates whether it has all the expected aliases for a gflags boolean flag.\n`has_other_aliases` aggregates whether it has all the expected aliases for a gflags non-boolean flag.\n\nI\u0027ve added a test to validate that this will error out when neither is satisfied (and also fixed a bug there, good suggestion), and some more validation logic to ensure that nothing satisfies both.",
+      "parentUuid": "f03d914d_93faa67e",
+      "range": {
+        "startLine": 214,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 71
+      },
+      "revId": "3db897ba0f8435a43c08bb35c36049a62ee19d93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
