@@ -93,6 +93,30 @@
       },
       "revId": "af4bb6be7c840b514b994d16edc1da385e0227f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "741b948d_914b00a5",
+        "filename": "host/commands/secure_env/tpm_attestation_record.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-04T23:49:53Z",
+      "side": 1,
+      "message": "A member variable of the class, initialized in the constructor, not a static member of the class. That should still make it thread-safe, and the initialization and memory is pretty cheap. The VerifiedBootParams instance should have the same lifetime as the TpmAttestationRecordContext instance.\n\nThe fact that it is immutable now is only due to the fact that nothing provides the VerifiedBootParams yet.",
+      "parentUuid": "89ad224a_3d9a41be",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 55
+      },
+      "revId": "af4bb6be7c840b514b994d16edc1da385e0227f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
