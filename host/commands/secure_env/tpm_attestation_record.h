@@ -37,7 +37,4 @@ public:
      keymaster_algorithm_t algorithm, keymaster_error_t* error) const override;
  keymaster::CertificateChain GetAttestationChain(
      keymaster_algorithm_t algorithm, keymaster_error_t* error) const override;
-
-private:
-    mutable std::unique_ptr<VerifiedBootParams> vb_params_;
 };
