@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43a19853_dfbc2d0f",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1187124
+      },
+      "writtenOn": "2021-08-04T00:06:41Z",
+      "side": 1,
+      "message": "This case is necessary in a situation where two or more instances share one AP (OpenWRT).\nBoth options are independent because vhost_user_mac80211_hwsim is the option to use mac80211_hwsim and use_ap_instance creates AP (OpenWRT).",
+      "parentUuid": "1b43bf4c_aca6a3a2",
+      "range": {
+        "startLine": 309,
+        "startChar": 2,
+        "endLine": 309,
+        "endChar": 3
+      },
+      "revId": "30e9ce1c84a89abed6ff3787f2f557478cff4c13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e29881e_bedc4567",
