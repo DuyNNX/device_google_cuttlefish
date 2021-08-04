@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96e5fdf2_f2e8be17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-08-04T19:02:17Z",
+      "side": 1,
+      "message": "Running presubmit \u0026 lint",
+      "revId": "97b25d07b9021d8d295b07ca6e5c945f853c52d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
