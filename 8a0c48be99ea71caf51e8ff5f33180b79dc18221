@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000014131014",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1786691?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "b0a646e4_ee8c6909",
+          "description": "Change to \"guest/hals/confirmationui/TrustyConfirmationUI.cpp\"",
+          "replacements": [
+            {
+              "path": "guest/hals/confirmationui/TrustyConfirmationUI.cpp",
+              "range": {
+                "startLine": 161,
+                "startChar": 16,
+                "endLine": 161,
+                "endChar": 23
+              },
+              "replacement": "divided"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "1971291e_f194cb92",
+        "filename": "guest/hals/confirmationui/TrustyConfirmationUI.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-08-04T19:49:01Z",
+      "side": 1,
+      "message": "Common typo found: \"devided\" -- should it be \"divided\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 161,
+        "startChar": 16,
+        "endLine": 161,
+        "endChar": 23
+      },
+      "revId": "8a0c48be99ea71caf51e8ff5f33180b79dc18221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000014131014",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1786691?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "7e4e7264_32699970",
+          "description": "Change to \"guest/hals/confirmationui/TrustyConfirmationUI.cpp\"",
+          "replacements": [
+            {
+              "path": "guest/hals/confirmationui/TrustyConfirmationUI.cpp",
+              "range": {
+                "startLine": 174,
+                "startChar": 65,
+                "endLine": 174,
+                "endChar": 76
+              },
+              "replacement": "successfully"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "60d17710_9f027f9e",
+        "filename": "guest/hals/confirmationui/TrustyConfirmationUI.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-08-04T19:49:01Z",
+      "side": 1,
+      "message": "Common typo found: \"sucessfully\" -- should it be \"successfully\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 174,
+        "startChar": 65,
+        "endLine": 174,
+        "endChar": 76
+      },
+      "revId": "8a0c48be99ea71caf51e8ff5f33180b79dc18221",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
