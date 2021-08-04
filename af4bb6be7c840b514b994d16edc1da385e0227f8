@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f84d7917_de107d7c",
+        "filename": "host/commands/secure_env/tpm_attestation_record.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-04T20:40:26Z",
+      "side": 1,
+      "message": "Can this also be a class member of TpmAttestationRecordContext rather than static?",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 8
+      },
+      "revId": "af4bb6be7c840b514b994d16edc1da385e0227f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5823a492_03aa8ae5",
         "filename": "host/commands/secure_env/tpm_attestation_record.cpp",
         "patchSetId": 1
