@@ -46,6 +46,30 @@
       },
       "revId": "305e5bacefb073fe38a94abaa39af7de81f7179a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abe39f93_a6f8fcd5",
+        "filename": "host/commands/secure_env/tpm_keymaster_enforcement.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2021-08-05T22:08:18Z",
+      "side": 0,
+      "message": "Unfortunately, it\u0027s not possible to unwrap some keys unilaterally. As mentioned in the other comment, the application id and data are secrets that are not persisted anywhere by secure world. Thus, we cannot unwrap some keys without those values.\n\nI think the only way we could have a conflict is if two encrypted key blobs somehow referenced different keys. If such a conflict happened I think we\u0027re already flirting with \"cryptographic doom\", no?\n\nPerhaps there a subtlety that I\u0027m missing?",
+      "parentUuid": "cb6f2939_64a227ed",
+      "range": {
+        "startLine": 329,
+        "startChar": 0,
+        "endLine": 338,
+        "endChar": 3
+      },
+      "revId": "305e5bacefb073fe38a94abaa39af7de81f7179a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

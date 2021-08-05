@@ -22,6 +22,30 @@
       },
       "revId": "27f8c8b6f74121d65b0a79ea123278d5699d7081",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de9dcb65_7393ea15",
+        "filename": "host/commands/secure_env/hmac_serializable.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2021-08-05T22:08:18Z",
+      "side": 1,
+      "message": "I think you\u0027re suggesting that I include the AAD along with the other data that\u0027s passed into the other serializable. However, that won\u0027t work (as far as I can see).\n\nThe application ID and Data tags specify that they must not be known to an attacker who has access to the secure world secrets. This means we cannot include them in the encrypted output. If I were to bundle them with the other serializables, then they\u0027d end up encrypted in the output blob, right?",
+      "parentUuid": "f19a26a9_3bd24c39",
+      "range": {
+        "startLine": 46,
+        "startChar": 55,
+        "endLine": 46,
+        "endChar": 78
+      },
+      "revId": "27f8c8b6f74121d65b0a79ea123278d5699d7081",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
