@@ -117,6 +117,30 @@
       },
       "revId": "af4bb6be7c840b514b994d16edc1da385e0227f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d8d85aa_c007d1ec",
+        "filename": "host/commands/secure_env/tpm_attestation_record.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2021-08-05T15:55:57Z",
+      "side": 1,
+      "message": "Ah, right. Excellent points. I\u0027ve moved the init to the ctor.",
+      "parentUuid": "741b948d_914b00a5",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 55
+      },
+      "revId": "af4bb6be7c840b514b994d16edc1da385e0227f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
