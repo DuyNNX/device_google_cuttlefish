@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbfd4bd8_36eb11e6",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-08-05T17:22:25Z",
+      "side": 1,
+      "message": "nit: this seems unnecessary given the only supported arch is x86_64 below.",
+      "range": {
+        "startLine": 930,
+        "startChar": 32,
+        "endLine": 930,
+        "endChar": 57
+      },
+      "revId": "6f5fa56dbd084e24fa328eb6c72ef720d533e377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01f3599f_e5e0c9d6",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 943,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-08-05T17:22:25Z",
+      "side": 1,
+      "message": "nit: this whole thing could be:\n\nbool default_enable_sandbox \u003d supported_archs.find(HostArch()) !\u003d supported_archs.end() \u0026\u0026 EnsureDirectoryExists(kCrosvmVarEmptyDir) \u0026\u0026 IsDirectoryEmpty(kCrosvmVarEmptyDir) \u0026\u0026 !IsRunningInContainer();",
+      "range": {
+        "startLine": 930,
+        "startChar": 12,
+        "endLine": 943,
+        "endChar": 3
+      },
+      "revId": "6f5fa56dbd084e24fa328eb6c72ef720d533e377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
