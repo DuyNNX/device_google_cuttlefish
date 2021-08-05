@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f19a26a9_3bd24c39",
+        "filename": "host/commands/secure_env/hmac_serializable.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-05T21:21:01Z",
+      "side": 1,
+      "message": "Rather than accept additional Serializable instances into HmacSerializable, can the caller of this instead use CompositeSerializable?\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/secure_env/composite_serialization.h;l\u003d32;drc\u003d5114694f565267fbc1c9d7e531e859d9d85a9dbe",
+      "range": {
+        "startLine": 46,
+        "startChar": 55,
+        "endLine": 46,
+        "endChar": 78
+      },
+      "revId": "27f8c8b6f74121d65b0a79ea123278d5699d7081",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
