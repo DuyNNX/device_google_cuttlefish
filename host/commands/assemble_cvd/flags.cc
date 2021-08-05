@@ -927,7 +927,7 @@ void SetDefaultFlagsForCrosvm() {
     SetCommandLineOptionWithMode("start_webrtc", "true", SET_FLAGS_DEFAULT);
   }
 
-  bool default_enable_sandbox = false;
+  bool default_enable_sandbox = HostArch() != Arch::Arm64;
   std::set<Arch> supported_archs{Arch::X86_64};
   if (supported_archs.find(HostArch()) != supported_archs.end()) {
     if (DirectoryExists(kCrosvmVarEmptyDir)) {
@@ -937,6 +937,9 @@ void SetDefaultFlagsForCrosvm() {
     } else {
       default_enable_sandbox = EnsureDirectoryExists(kCrosvmVarEmptyDir);
     }
+  }
+  if (IsRunningInContainer()) {
+    default_enable_sandbox = false;
   }
   SetCommandLineOptionWithMode("enable_sandbox",
                                (default_enable_sandbox ? "true" : "false"),
