@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58edb76b_57ecfe21",
+        "filename": "host/commands/secure_env/tpm_keymaster_enforcement.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2021-08-05T20:31:13Z",
+      "side": 0,
+      "message": "I couldn\u0027t figure out why we were doing this previously. AFAICT, there\u0027s no reason to build the key id from decrypted data -- it should be fine to just hash the entire encrypted blob. Either way, we get a unique id, right?",
+      "range": {
+        "startLine": 329,
+        "startChar": 0,
+        "endLine": 338,
+        "endChar": 3
+      },
+      "revId": "305e5bacefb073fe38a94abaa39af7de81f7179a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
