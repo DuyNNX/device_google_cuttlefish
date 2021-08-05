@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae44e432_3f8078f6",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1187124
+      },
+      "writtenOn": "2021-08-05T02:54:17Z",
+      "side": 1,
+      "message": "If I Understand Correctly, do you have concern the case when wifi_tap is null?\nIf so, it\u0027s fine.\n\nFirst, the parameter of wifi_tap has been added for ap_cmd not crosvm_cmd.\nAs well as the wifi_tap device is created to the AP in the first instance. So there is no problem because the second instance connects to the AP created by the first instance even if wifi_tap is null.",
+      "parentUuid": "a8c1512e_b9d61f87",
+      "range": {
+        "startLine": 309,
+        "startChar": 2,
+        "endLine": 309,
+        "endChar": 3
+      },
+      "revId": "30e9ce1c84a89abed6ff3787f2f557478cff4c13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e29881e_bedc4567",
