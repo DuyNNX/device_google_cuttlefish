@@ -22,6 +22,30 @@
       },
       "revId": "305e5bacefb073fe38a94abaa39af7de81f7179a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb6f2939_64a227ed",
+        "filename": "host/commands/secure_env/tpm_keymaster_enforcement.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-05T21:17:18Z",
+      "side": 0,
+      "message": "Building the key id from the encrypted data makes more assumptions about the stability of all the encrypting / wrapping steps. Both the TPM encryption algorithms and the secure_env stuff to wrap keys has to produce bit-equal representations of the encryption / wrapping operations to make CreateKeyId repeatedly return the same result for the same key.",
+      "parentUuid": "58edb76b_57ecfe21",
+      "range": {
+        "startLine": 329,
+        "startChar": 0,
+        "endLine": 338,
+        "endChar": 3
+      },
+      "revId": "305e5bacefb073fe38a94abaa39af7de81f7179a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
