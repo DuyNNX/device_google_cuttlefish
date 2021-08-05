@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8c1512e_b9d61f87",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-05T00:14:54Z",
+      "side": 1,
+      "message": "In my original comment I was assuming that the device would fail to start up correctly if it only received one TAP device, which happens here if both `if` conditions fail.\n\nIf everything still works with one TAP device, this is fine. Otherwise, it should error out or have some fallback.",
+      "parentUuid": "43a19853_dfbc2d0f",
+      "range": {
+        "startLine": 309,
+        "startChar": 2,
+        "endLine": 309,
+        "endChar": 3
+      },
+      "revId": "30e9ce1c84a89abed6ff3787f2f557478cff4c13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e29881e_bedc4567",
         "filename": "shared/BoardConfig.mk",
         "patchSetId": 4
