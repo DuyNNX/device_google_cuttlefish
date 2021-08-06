@@ -31,6 +31,7 @@
 #include "common/libs/utils/flag_parser.h"
 #include "common/libs/utils/subprocess.h"
 #include "host/libs/config/cuttlefish_config.h"
+#include "host/libs/config/known_paths.h"
 
 namespace cuttlefish {
 namespace {
@@ -103,6 +104,9 @@ class CvdServerImpl final : public cuttlefish::cvd::CvdServer::Service {
       return grpc::Status(grpc::FAILED_PRECONDITION, stream.str());
     }
 
+    std::vector<Flag> flags;
+
+    // Set host dir based on the cvd client's provided value.
     setenv("ANDROID_SOONG_HOST_OUT", request->host_tool_directory().c_str(),
            /*overwrite=*/true);
 
@@ -149,7 +153,17 @@ class CvdServerImpl final : public cuttlefish::cvd::CvdServer::Service {
     }
     args.erase(args.begin(), args.begin() + args_to_skip);
 
-    // TODO flag to handle cvd --help
+    std::string assembly_dir =
+        StringFromEnv("HOME", ".") + "/cuttlefish_assembly";
+    flags.emplace_back(GflagsCompatFlag("assembly_dir", assembly_dir));
+
+    CHECK(ParseFlags(flags, args));
+    std::cout << "\n\nassembly_dir=" << assembly_dir << "\n\n" << std::endl;
+    // Set CuttlefishConfig path based on assembly dir.
+    CHECK(android::base::Realpath(std::string(assembly_dir), &assembly_dir));
+    setenv(kCuttlefishConfigEnvVarName,
+           AbsolutePath(assembly_dir + "/" + "cuttlefish_config.json").c_str(),
+           /*overwrite=*/true);
 
     if (bin == kHelpBin) {
       // Handle `cvd help`
@@ -166,6 +180,19 @@ class CvdServerImpl final : public cuttlefish::cvd::CvdServer::Service {
       }
       bin = it->second;
       args = {"--help"};
+    } else if (bin == kStartBin) {
+      args.push_back("--assembly_dir=" + assembly_dir);
+      // Start the WebRTC signaling server (if it hasn't already started).
+      if (!started_webrtc_sig_server_) {
+        StartWebRtcSignalingServer();
+        started_webrtc_sig_server_ = true;
+      }
+
+      // Add webrtc_sig_server flags that were hardcoded in
+      // StartWebRtcSignalingServer().
+      args.push_back("--webrtc_sig_server_port=8443");
+      args.push_back("--webrtc_sig_server_addr=0.0.0.0");
+      args.push_back("--webrtc_sig_server_secure=true");
     }
 
     Command command(HostBinaryPath(bin));
@@ -186,6 +213,7 @@ class CvdServerImpl final : public cuttlefish::cvd::CvdServer::Service {
 
  private:
   std::promise<bool> shutdown_;
+  bool started_webrtc_sig_server_ = false;
 
   SharedFD GetCommandStdIO(int pid, int fd, int flags) {
     std::string dest;
@@ -193,12 +221,30 @@ class CvdServerImpl final : public cuttlefish::cvd::CvdServer::Service {
         "/proc/" + std::to_string(pid) + "/fd/" + std::to_string(fd), &dest);
     return SharedFD::Open(dest, flags);
   }
+
+  void StartWebRtcSignalingServer() {
+    Command command(WebRtcSigServerBinary());
+    command.AddParameter("-assets_dir=",
+                         DefaultHostArtifactsPath("usr/share/webrtc/assets"));
+    command.AddParameter("-certs_dir=",
+                         DefaultHostArtifactsPath("usr/share/webrtc/certs"));
+    command.AddParameter("-http_server_port=8443");
+    command.AddParameter("-use_secure_http=true");
+    command.Start();
+  }
 };
 
 int CvdServerMain(int argc, char** argv) {
   android::base::InitLogging(argv, android::base::StderrLogger);
 
-  // https://grpc.io/docs/languages/cpp/basics/
+  // TODO:
+  //   - assembly_dir tracking, for cleanup
+  //     - on kStartBin, store assembly dir
+  //                    (for fleet tracking store instance count
+  //                     and instance base num, but not needed yet)
+  //   - `cvd clear`
+  //     - for all assembly_dir, run kStopBin
+  //     - (Delete assembly dirs?)
 
   std::promise<bool> shutdown_promise;
   std::future<bool> shutdown_future = shutdown_promise.get_future();
