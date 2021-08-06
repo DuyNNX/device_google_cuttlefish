@@ -107,6 +107,16 @@ TpmRemoteProvisioningContext::GenerateBcc(bool testMode) const {
           cppbor::Array().add(std::move(coseKey)).add(coseSign1.moveValue())};
 }
 
+ErrMsgOr<cppbor::EncodedItem> TpmRemoteProvisioningContext::SignMacKey(
+    bool, const std::vector<uint8_t>& signingKey,
+    const std::vector<uint8_t>& macKey, const std::vector<uint8_t>& aad) const {
+  auto sign1 = constructCoseSign1(signingKey, macKey, aad);
+  if (!sign1) {
+    return sign1.moveMessage();
+  }
+  return cppbor::EncodedItem(sign1.moveValue().encode());
+}
+
 std::optional<cppcose::HmacSha256>
 TpmRemoteProvisioningContext::GenerateHmacSha256(
     const cppcose::bytevec& input) const {
