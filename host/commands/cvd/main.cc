@@ -102,7 +102,7 @@ class CvdServerClient {
 
     request.set_host_tool_directory(host_tool_directory);
     for (const std::string& arg : args) {
-      request.add_arg(arg);
+      request.add_args(arg);
     }
     request.set_client_pid(getpid());
 
