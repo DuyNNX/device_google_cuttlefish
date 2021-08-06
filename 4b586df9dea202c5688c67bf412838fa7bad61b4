@@ -16,6 +16,23 @@
       "message": "running presubmit before review",
       "revId": "4b586df9dea202c5688c67bf412838fa7bad61b4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6533495_618cb101",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-08-06T23:37:16Z",
+      "side": 1,
+      "message": "This is to intend to copy the code from system/core/trusty. However, in order not to break the entire build, the guest service name is intentionally changed. I do not intend to run the guest service when the guest Android is running, though. I believe the service is not yet being installed.\n\nThis is a starting point of the guest Confirmation UI implementation.",
+      "revId": "4b586df9dea202c5688c67bf412838fa7bad61b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
