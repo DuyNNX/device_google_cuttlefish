@@ -18,6 +18,12 @@ syntax = "proto3";
 
 package cuttlefish.cvd;
 
+service CvdServer {
+  rpc GetVersion (VersionRequest) returns (VersionResponse) {}
+  rpc Shutdown (ShutdownRequest) returns (ShutdownResponse) {}
+  rpc HandleCommand (CommandRequest) returns (CommandResponse) {}
+}
+
 message Version {
   int32 major = 1;
   int32 minor = 2;
@@ -28,19 +34,23 @@ message VersionResponse {
   Version version = 1;
 }
 
-message ShutdownRequest {}
+message ShutdownRequest {
+  bool clear = 1;
+  int32 client_pid = 2;
+}
 message ShutdownResponse {}
 
 message CommandRequest {
   Version version = 1;
-  repeated string arg = 2;
+  repeated string args = 2;
   string host_tool_directory = 3;
   int32 client_pid = 4;
 }
 message CommandResponse {}
 
-service CvdServer {
-  rpc GetVersion (VersionRequest) returns (VersionResponse) {}
-  rpc Shutdown (ShutdownRequest) returns (ShutdownResponse) {}
-  rpc HandleCommand (CommandRequest) returns (CommandResponse) {}
+message Assembly {
+  string assembly_dir = 1;
+}
+message Fleet {
+  repeated Assembly assemblies = 1;
 }

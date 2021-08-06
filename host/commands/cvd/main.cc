@@ -43,7 +43,11 @@ class CvdServerClient {
   CvdServerClient(std::shared_ptr<grpc::Channel> channel)
       : stub_(cvd::CvdServer::NewStub(channel)) {}
 
-  bool EnsureCvdServerRunning(int num_retries = 1) {
+  bool EnsureCvdServerRunning(const std::string& host_tool_directory,
+                              int num_retries = 1) {
+    setenv("ANDROID_SOONG_HOST_OUT", host_tool_directory.c_str(),
+           /*overwrite=*/true);
+
     grpc::ClientContext context;
     cuttlefish::cvd::VersionRequest request;
     cuttlefish::cvd::VersionResponse response;
@@ -54,9 +58,8 @@ class CvdServerClient {
     if (status.error_code() == grpc::UNAVAILABLE) {
       StartCvdServer();
       grpc::ClientContext context_wait;
-      std::chrono::time_point deadline =
-          std::chrono::system_clock::now() + std::chrono::seconds(5);
-      context_wait.set_deadline(deadline);
+      context_wait.set_deadline(std::chrono::system_clock::now() +
+                                std::chrono::seconds(5));
       context_wait.set_wait_for_ready(true);
       status = stub_->GetVersion(&context_wait, request, &response);
     }
@@ -69,10 +72,7 @@ class CvdServerClient {
          response.version().minor() < cvd::kVersionMinor)) {
       StopCvdServer();
       if (num_retries > 0) {
-        // Sleep after Shutdown RPC returns to give the cvd_server time to stop
-        // before trying to start it again.
-        sleep(1);
-        EnsureCvdServerRunning(num_retries - 1);
+        EnsureCvdServerRunning(host_tool_directory, num_retries - 1);
       } else {
         std::cout << "Unable to start the cvd_server with version "
                   << cvd::kVersionMajor << "." << cvd::kVersionMinor;
@@ -83,26 +83,40 @@ class CvdServerClient {
     return true;
   }
 
-  void StopCvdServer() {
+  void StopCvdServer(bool clear = false) {
     grpc::ClientContext context;
     cuttlefish::cvd::ShutdownRequest request;
     cuttlefish::cvd::ShutdownResponse response;
+    if (clear) {
+      request.set_clear(true);
+      request.set_client_pid(getpid());
+    }
     grpc::Status status = stub_->Shutdown(&context, request, &response);
+    // error_code UNAVAILABLE is returned if the server is already not running.
+    // We treat this as success.
+    if (status.error_code() == grpc::UNAVAILABLE) {
+      return;
+    }
+    // Ensure the status wasn't another type of error, then sleep after
+    // the Shutdown RPC returns to give the server time to stop.
     CheckStatus(status, "Shutdown");
+    sleep(1);
   }
 
-  void HandleCommand(const std::vector<std::string>& args,
+  void HandleCommand(std::vector<std::string> args,
                      const std::string& host_tool_directory) {
+    CHECK(EnsureCvdServerRunning(host_tool_directory))
+        << "Unable to ensure cvd_server is running.";
+
     grpc::ClientContext context;
     cuttlefish::cvd::CommandRequest request;
     cuttlefish::cvd::CommandResponse response;
 
     request.mutable_version()->set_major(cvd::kVersionMajor);
     request.mutable_version()->set_minor(cvd::kVersionMinor);
-
     request.set_host_tool_directory(host_tool_directory);
     for (const std::string& arg : args) {
-      request.add_arg(arg);
+      request.add_args(arg);
     }
     request.set_client_pid(getpid());
 
@@ -130,24 +144,32 @@ class CvdServerClient {
 int CvdMain(int argc, char** argv) {
   android::base::InitLogging(argv, android::base::StderrLogger);
 
+  std::string host_tool_directory =
+      android::base::Dirname(android::base::GetExecutableDirectory());
   CvdServerClient client(grpc::CreateChannel(
       cvd::kServerPath, grpc::InsecureChannelCredentials()));
 
-  // Special case for `cvd kill-server`, handled directly here.
+  // Special case for `cvd kill-server`, handled directly by stopping the
+  // server.
   if (argc > 1 && strcmp("kill-server", argv[1]) == 0) {
     client.StopCvdServer();
     return 0;
   }
 
-  std::string host_tool_directory =
-      android::base::Dirname(android::base::GetExecutableDirectory());
-  setenv("ANDROID_SOONG_HOST_OUT", host_tool_directory.c_str(),
-         /*overwrite=*/true);
+  std::vector<std::string> args = ArgsToVec(argc, argv);
 
-  // TODO implement `cvd kill-server`
-  if (client.EnsureCvdServerRunning()) {
-    client.HandleCommand(ArgsToVec(argc, argv), host_tool_directory);
+  // Special case for --clean flag, used to clear any existing state.
+  bool clean = false;
+  std::vector<Flag> flags{GflagsCompatFlag("clean", clean)};
+  CHECK(ParseFlags(flags, args));
+  if (clean) {
+    LOG(INFO) << "cvd invoked with --clean; "
+              << "stopping the cvd_server before continuing.";
+    client.StopCvdServer(/*clear=*/true);
   }
+
+  // Handle all remaining commands by forwarding them to the server.
+  client.HandleCommand(args, host_tool_directory);
   return 0;
 }
 
