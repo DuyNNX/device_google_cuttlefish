@@ -111,9 +111,8 @@ class HostServer : public HostVirtualInput {
    *
    */
   [[noreturn]] void MainLoop();
-  void HalCmdFetcherLoop();
-
-  SharedFD EstablishHalConnection();
+  void HalCmdFetcherLoop(SharedFD cli_socket, int q_id);
+  SharedFD EstablishHalConnection(SharedFD server);
 
   // failed to start dialog, etc
   // basically, will reset the session, so start from the beginning in the same
@@ -155,15 +154,36 @@ class HostServer : public HostVirtualInput {
 
   std::string input_socket_path_;
   int hal_vsock_port_;
+  int hal_abort_port_;
 
   // session id to Session object map, for those that are suspended
   std::unordered_map<std::string, std::unique_ptr<Session>> session_map_;
   // curr_session_ doesn't belong to session_map_
   std::unique_ptr<Session> curr_session_;
 
+  /*
+   * Why do we separate the vsock socket for abort from the regular vsock
+   * socket for commands/responses/acknowledges?
+   *
+   * guest can send abort while another thread of the guest is waiting for
+   * the user input from the host. If the host receives abort, the host
+   * actually abort the GUI session on the host and send a acknowledge.
+   *
+   * If there's only one socket or so between the host & guest, guest will
+   * have to figure out if the response is abort or a user input.
+   *
+   * Note that abort can happen virtually anytime in the session. So, not
+   * using a dedicated socket might make guest implementation too complicated
+   */
+
+  // server socket fd for guest HALs
   SharedFD guest_hal_socket_;
+  SharedFD guest_hal_abort_socket_;
+
   // ACCEPTED fd on guest_hal_socket_
   SharedFD hal_cli_socket_;
+  SharedFD hal_cli_abort_socket_;
+
   std::mutex input_socket_mtx_;
 
   using Multiplexer =
@@ -178,10 +198,12 @@ class HostServer : public HostVirtualInput {
    */
   Multiplexer input_multiplexer_;
   int hal_cmd_q_id_;         // Q id in input_multiplexer_
+  int hal_abort_cmd_q_id_;   // Q id in input_multiplexer_
   int user_input_evt_q_id_;  // Q id in input_multiplexer_
 
   std::thread main_loop_thread_;
-  std::thread hal_input_fetcher_thread_;
+  std::thread hal_cmd_fetcher_thread_;
+  std::thread hal_abort_fetcher_thread_;
 };
 
 }  // end of namespace confui

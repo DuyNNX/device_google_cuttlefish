@@ -38,6 +38,10 @@ static int HalHostVsockPort() {
   return CuttlefishConfigDefaultInstance().confui_host_vsock_port();
 }
 
+static int HalAbortVsockPort() {
+  return CuttlefishConfigDefaultInstance().confui_abort_vsock_port();
+}
+
 HostServer& HostServer::Get(
     HostModeCtrl& host_mode_ctrl,
     cuttlefish::ScreenConnectorFrameRenderer& screen_connector) {
@@ -52,7 +56,8 @@ HostServer::HostServer(
       host_mode_ctrl_(host_mode_ctrl),
       screen_connector_{screen_connector},
       renderer_(display_num_),
-      hal_vsock_port_(HalHostVsockPort()) {
+      hal_vsock_port_(HalHostVsockPort()),
+      hal_abort_port_(HalAbortVsockPort()) {
   const size_t max_elements = 20;
   auto ignore_new = [](ThreadSafeQueue<ConfUiMessage>::QueueImpl*) {
     // no op, so the queue is still full, and the new item will be discarded
@@ -60,42 +65,65 @@ HostServer::HostServer(
   };
   hal_cmd_q_id_ = input_multiplexer_.RegisterQueue(
       HostServer::Multiplexer::CreateQueue(max_elements, ignore_new));
+  hal_abort_cmd_q_id_ = input_multiplexer_.RegisterQueue(
+      HostServer::Multiplexer::CreateQueue(max_elements, ignore_new));
   user_input_evt_q_id_ = input_multiplexer_.RegisterQueue(
       HostServer::Multiplexer::CreateQueue(max_elements, ignore_new));
 }
 
 void HostServer::Start() {
-  guest_hal_socket_ =
-      cuttlefish::SharedFD::VsockServer(hal_vsock_port_, SOCK_STREAM);
-  if (!guest_hal_socket_->IsOpen()) {
-    ConfUiLog(FATAL) << "Confirmation UI host service mandates a server socket"
-                     << "to which the guest HAL to connect.";
+  auto open_vsock_server = [&](SharedFD& dest_server, int port) -> bool {
+    dest_server = cuttlefish::SharedFD::VsockServer(port, SOCK_STREAM);
+    if (!dest_server->IsOpen()) {
+      ConfUiLog(FATAL) << "Confirmation UI host service mandates a server"
+                       << " with a vsock port" << port
+                       << "to which the guest HAL to connect.";
+      return false;
+    }
+    return true;
+  };
+
+  if (!open_vsock_server(guest_hal_socket_, hal_vsock_port_)) {
     return;
   }
-  auto hal_cmd_fetching = [this]() { this->HalCmdFetcherLoop(); };
+  if (!open_vsock_server(guest_hal_abort_socket_, hal_abort_port_)) {
+    return;
+  }
+
+  auto hal_cmd_fetching = [this](SharedFD server, SharedFD* cli_socket_ptr,
+                                 int q_id) {
+    CHECK(cli_socket_ptr) << "SharedFD pointer Must not be null";
+    *cli_socket_ptr = EstablishHalConnection(server);
+    SharedFD& cli_socket = *cli_socket_ptr;
+    cli_socket = EstablishHalConnection(server);
+    if (!cli_socket->IsOpen()) {
+      ConfUiLog(FATAL)
+          << "Confirmation UI host service mandates connection with HAL.";
+      return;
+    }
+    this->HalCmdFetcherLoop(cli_socket, q_id);
+  };
   auto main = [this]() { this->MainLoop(); };
-  hal_input_fetcher_thread_ =
-      thread::RunThread("HalInputLoop", hal_cmd_fetching);
+  hal_cmd_fetcher_thread_ =
+      thread::RunThread("HalInputLoop", hal_cmd_fetching, guest_hal_socket_,
+                        &hal_cli_socket_, hal_cmd_q_id_);
+  hal_abort_fetcher_thread_ = thread::RunThread(
+      "HalAbortLoop", hal_cmd_fetching, guest_hal_abort_socket_,
+      &hal_cli_abort_socket_, hal_abort_cmd_q_id_);
   main_loop_thread_ = thread::RunThread("MainLoop", main);
   ConfUiLog(DEBUG) << "configured internal vsock based input.";
   return;
 }
 
-void HostServer::HalCmdFetcherLoop() {
-  hal_cli_socket_ = EstablishHalConnection();
-  if (!hal_cli_socket_->IsOpen()) {
-    ConfUiLog(FATAL)
-        << "Confirmation UI host service mandates connection with HAL.";
-    return;
-  }
+void HostServer::HalCmdFetcherLoop(SharedFD cli_socket, int q_id) {
   while (true) {
-    auto opted_msg = RecvConfUiMsg(hal_cli_socket_);
+    auto opted_msg = RecvConfUiMsg(cli_socket);
     if (!opted_msg) {
       ConfUiLog(ERROR) << "Error in RecvConfUiMsg from HAL";
       continue;
     }
     auto input = std::move(opted_msg.value());
-    input_multiplexer_.Push(hal_cmd_q_id_, std::move(input));
+    input_multiplexer_.Push(q_id, std::move(input));
   }
 }
 
@@ -147,9 +175,9 @@ bool HostServer::IsConfUiActive() {
   return curr_session_->IsConfUiActive();
 }
 
-SharedFD HostServer::EstablishHalConnection() {
+SharedFD HostServer::EstablishHalConnection(SharedFD server) {
   ConfUiLog(DEBUG) << "Waiting hal accepting";
-  auto new_cli = SharedFD::Accept(*guest_hal_socket_);
+  auto new_cli = SharedFD::Accept(*server);
   ConfUiLog(DEBUG) << "hal client accepted";
   return new_cli;
 }

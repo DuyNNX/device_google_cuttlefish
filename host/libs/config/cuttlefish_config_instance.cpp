@@ -207,6 +207,16 @@ void CuttlefishConfig::MutableInstanceSpecific::set_confui_host_vsock_port(
   (*Dictionary())[kConfUiHostPort] = port;
 }
 
+static constexpr char kConfUiAbortPort[] = "confirmation_ui_abort_port";
+int CuttlefishConfig::InstanceSpecific::confui_abort_vsock_port() const {
+  return (*Dictionary())[kConfUiAbortPort].asInt();
+}
+
+void CuttlefishConfig::MutableInstanceSpecific::set_confui_abort_vsock_port(
+    int port) {
+  (*Dictionary())[kConfUiAbortPort] = port;
+}
+
 static constexpr char kWifiTapName[] = "wifi_tap_name";
 std::string CuttlefishConfig::InstanceSpecific::wifi_tap_name() const {
   return (*Dictionary())[kWifiTapName].asString();
