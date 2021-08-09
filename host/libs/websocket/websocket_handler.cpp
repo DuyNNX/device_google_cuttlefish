@@ -18,7 +18,17 @@
 #include <android-base/logging.h>
 #include <libwebsockets.h>
 
+#include "host/libs/websocket/websocket_server.h"
+
 namespace cuttlefish {
+
+namespace {
+void AppendData(std::vector<uint8_t>& buffer, void* data, size_t len) {
+  auto ptr = reinterpret_cast<uint8_t*>(data);
+  buffer.reserve(buffer.size() + len);
+  buffer.insert(buffer.end(), ptr, ptr + len);
+}
+}  // namespace
 
 WebSocketHandler::WebSocketHandler(struct lws* wsi) : wsi_(wsi) {}
 
@@ -44,7 +54,7 @@ void WebSocketHandler::WriteWsBuffer(WebSocketHandler::WsBuffer& ws_buffer) {
   if (res < 0) {
     // This shouldn't happen since this function is called in response to a
     // LWS_CALLBACK_SERVER_WRITEABLE call.
-    LOG(FATAL) << "Failed to write data on the websocket";
+    LOG(ERROR) << "Failed to write data on the websocket";
   }
 }
 
@@ -67,4 +77,23 @@ void WebSocketHandler::Close() {
   lws_callback_on_writable(wsi_);
 }
 
+DynHandler::DynHandler(struct lws* wsi) : wsi_(wsi), out_buffer_(LWS_PRE, 0) {}
+
+void DynHandler::AppendDataOut(void* data, size_t len) {
+  AppendData(out_buffer_, data, len);
+}
+
+void DynHandler::AppendDataIn(void* data, size_t len) {
+  AppendData(in_buffer_, data, len);
+}
+
+void DynHandler::OnWritable() {
+  auto len = out_buffer_.size() - LWS_PRE;
+  auto res = lws_write(wsi_, &out_buffer_[LWS_PRE], len, LWS_WRITE_HTTP_FINAL);
+  if (res != len) {
+    // This shouldn't happen since this function is called in response to a
+    // LWS_CALLBACK_SERVER_WRITEABLE call.
+    LOG(ERROR) << "Failed to write HTTP response";
+  }
+}
 }  // namespace cuttlefish
