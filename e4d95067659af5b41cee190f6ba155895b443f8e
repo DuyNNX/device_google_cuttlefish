@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "edf4cea6_621c6380",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-10T01:18:32Z",
+      "side": 1,
+      "message": "Can this use virtio-console instead, following go/cuttlefish-vsock-vs-virtio-console?",
+      "range": {
+        "startLine": 7,
+        "startChar": 58,
+        "endLine": 7,
+        "endChar": 63
+      },
+      "revId": "e4d95067659af5b41cee190f6ba155895b443f8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f67853d2_71ea3b8f",
