@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f163956_c2e23a0c",
+        "filename": "host/libs/websocket/websocket_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-10T01:15:13Z",
+      "side": 1,
+      "message": "Input-only parameters should go before output parameters:\n\nhttps://google.github.io/styleguide/cppguide.html#Inputs_and_Outputs",
+      "range": {
+        "startLine": 26,
+        "startChar": 16,
+        "endLine": 26,
+        "endChar": 44
+      },
+      "revId": "1dc3907f2a7e540b495cd1cd3800010a7491048e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ea7c663_c0ebde75",
+        "filename": "host/libs/websocket/websocket_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-10T01:15:13Z",
+      "side": 1,
+      "message": "libwebsockets claims it will buffer data if the OS doesn\u0027t immediately write everything, but doesn\u0027t specify what the return value will be in that case...\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/libwebsockets/include/libwebsockets/lws-write.h;l\u003d205;drc\u003d26319663f77a8dd500b9bd0a9738b793fb3773e9",
+      "range": {
+        "startLine": 94,
+        "startChar": 12,
+        "endLine": 94,
+        "endChar": 28
+      },
+      "revId": "1dc3907f2a7e540b495cd1cd3800010a7491048e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e64a0cb6_c8ceaee5",
+        "filename": "host/libs/websocket/websocket_handler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-10T01:15:13Z",
+      "side": 1,
+      "message": "What\u0027s the URL scheme going to look like for query information about individual devices? Will it be something like\n\n  /devices/%s\n  \nor\n\n  /devices?device\u003d%s\n\nFor the first one, it would be useful to have path matching for URLs and receive full URL paths in `DoGet` and `DoPost`.",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 49
+      },
+      "revId": "1dc3907f2a7e540b495cd1cd3800010a7491048e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4056dac2_a10a4b87",
+        "filename": "host/libs/websocket/websocket_handler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-10T01:15:13Z",
+      "side": 1,
+      "message": "If the initial implementations will be mostly json, it could be convenient to add `std::string` wrappers of both of these for subclasses.",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 70
+      },
+      "revId": "1dc3907f2a7e540b495cd1cd3800010a7491048e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dc7b9f7_06453b11",
+        "filename": "host/libs/websocket/websocket_handler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-10T01:15:13Z",
+      "side": 1,
+      "message": "Can this be a `std::unique_ptr` if it\u0027s going to be new every time? The user of this class can convert it to a `std::shared_ptr` if necessary later.",
+      "range": {
+        "startLine": 98,
+        "startChar": 10,
+        "endLine": 98,
+        "endChar": 25
+      },
+      "revId": "1dc3907f2a7e540b495cd1cd3800010a7491048e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed80abe4_7c63e2a7",
+        "filename": "host/libs/websocket/websocket_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-10T01:15:13Z",
+      "side": 1,
+      "message": "FYI: if you want to prevent clang-format from trying to align this so far to the right, writing the first line as\n\n  struct lws_protocols protocols[] \u003d //\n\nwill make it align the rest differently.",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 39
+      },
+      "revId": "1dc3907f2a7e540b495cd1cd3800010a7491048e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98c8d40e_efe01291",
+        "filename": "host/libs/websocket/websocket_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-10T01:15:13Z",
+      "side": 1,
+      "message": "I\u0027m not confident from the source that this memory is copied by libwebsockets, maybe `protocols` needs to be a class member as well?",
+      "range": {
+        "startLine": 159,
+        "startChar": 19,
+        "endLine": 159,
+        "endChar": 29
+      },
+      "revId": "1dc3907f2a7e540b495cd1cd3800010a7491048e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "063d6181_6701e2d4",
+        "filename": "host/libs/websocket/websocket_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-10T01:15:13Z",
+      "side": 1,
+      "message": "nit: please use brackets",
+      "range": {
+        "startLine": 235,
+        "startChar": 22,
+        "endLine": 235,
+        "endChar": 31
+      },
+      "revId": "1dc3907f2a7e540b495cd1cd3800010a7491048e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
