@@ -29,7 +29,10 @@ void DefaultSubprocessLogging(char* argv[]) {
 
   auto config = CuttlefishConfig::Get();
 
-  CHECK(config) << "Could not open cuttlefish config";
+  if (!config) {
+    LOG(WARNING) << "Could not open cuttlefish config";
+    return;
+  }
 
   auto instance = config->ForDefaultInstance();
 
