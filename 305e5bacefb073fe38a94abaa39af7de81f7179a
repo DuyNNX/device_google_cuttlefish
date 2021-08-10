@@ -70,6 +70,30 @@
       },
       "revId": "305e5bacefb073fe38a94abaa39af7de81f7179a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f59fa783_653021bc",
+        "filename": "host/commands/secure_env/tpm_keymaster_enforcement.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-10T02:12:26Z",
+      "side": 0,
+      "message": "I\u0027m not sure that inserting hidden data into the signature accomplishes \"data that cannot be unwrapped without extra values\". This implementation is an attempt at encrypt-then-mac ( https://crypto.stackexchange.com/a/205 ) for authenticated encryption ( https://en.wikipedia.org/wiki/Authenticated_encryption ). Using hidden inputs for the MAC data will make this code treat the wrapped data as corrupted, although it still could theoretically decrypt the data anyway.\n\nTo bind the decryption capability to the hidden values, it seems better to encode the hidden values into the first initialization vector used for encrypting the data:\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/secure_env/tpm_encrypt_decrypt.cpp;l\u003d39;drc\u003dmaster\n\nThis would have to be passed through EncryptedSerializable rather than HmacSerializable.",
+      "parentUuid": "abe39f93_a6f8fcd5",
+      "range": {
+        "startLine": 329,
+        "startChar": 0,
+        "endLine": 338,
+        "endChar": 3
+      },
+      "revId": "305e5bacefb073fe38a94abaa39af7de81f7179a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

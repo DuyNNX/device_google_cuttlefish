@@ -46,6 +46,30 @@
       },
       "revId": "27f8c8b6f74121d65b0a79ea123278d5699d7081",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4cd146e_0013c163",
+        "filename": "host/commands/secure_env/hmac_serializable.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-10T02:12:26Z",
+      "side": 1,
+      "message": "Ah I see your point, that\u0027s correct, it would be included in the output blob.",
+      "parentUuid": "de9dcb65_7393ea15",
+      "range": {
+        "startLine": 46,
+        "startChar": 55,
+        "endLine": 46,
+        "endChar": 78
+      },
+      "revId": "27f8c8b6f74121d65b0a79ea123278d5699d7081",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
