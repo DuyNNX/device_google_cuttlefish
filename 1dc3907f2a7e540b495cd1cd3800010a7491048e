@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9981b168_81add5b2",
+        "filename": "host/libs/websocket/websocket_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-08-10T22:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f163956_c2e23a0c",
+      "range": {
+        "startLine": 26,
+        "startChar": 16,
+        "endLine": 26,
+        "endChar": 44
+      },
+      "revId": "1dc3907f2a7e540b495cd1cd3800010a7491048e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5ea7c663_c0ebde75",
         "filename": "host/libs/websocket/websocket_handler.cpp",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-10T01:15:13Z",
       "side": 1,
       "message": "libwebsockets claims it will buffer data if the OS doesn\u0027t immediately write everything, but doesn\u0027t specify what the return value will be in that case...\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/libwebsockets/include/libwebsockets/lws-write.h;l\u003d205;drc\u003d26319663f77a8dd500b9bd0a9738b793fb3773e9",
+      "range": {
+        "startLine": 94,
+        "startChar": 12,
+        "endLine": 94,
+        "endChar": 28
+      },
+      "revId": "1dc3907f2a7e540b495cd1cd3800010a7491048e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e00d90f_65594b8d",
+        "filename": "host/libs/websocket/websocket_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-08-10T22:37:46Z",
+      "side": 1,
+      "message": "It is my understanding that the return should be 0, since it requires no further action from the caller.\n\nThe idea behind the comment is that the call should not fail with something like EPIPE because of when it\u0027s called (probably after a call to select or epoll)",
+      "parentUuid": "5ea7c663_c0ebde75",
       "range": {
         "startLine": 94,
         "startChar": 12,
@@ -60,6 +108,30 @@
       "writtenOn": "2021-08-10T01:15:13Z",
       "side": 1,
       "message": "What\u0027s the URL scheme going to look like for query information about individual devices? Will it be something like\n\n  /devices/%s\n  \nor\n\n  /devices?device\u003d%s\n\nFor the first one, it would be useful to have path matching for URLs and receive full URL paths in `DoGet` and `DoPost`.",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 49
+      },
+      "revId": "1dc3907f2a7e540b495cd1cd3800010a7491048e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "037feb9d_861d8c00",
+        "filename": "host/libs/websocket/websocket_handler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-08-10T22:37:46Z",
+      "side": 1,
+      "message": "I haven\u0027t thought too much about this yet. Both could be supported with this implementation, it would only require to add the extra parameters to the DoGet and DoPost functions, or add protected getters that can be accessed from those functions.",
+      "parentUuid": "e64a0cb6_c8ceaee5",
       "range": {
         "startLine": 74,
         "startChar": 2,
@@ -116,6 +188,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0939dfbc_12dc308c",
+        "filename": "host/libs/websocket/websocket_handler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-08-10T22:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dc7b9f7_06453b11",
+      "range": {
+        "startLine": 98,
+        "startChar": 10,
+        "endLine": 98,
+        "endChar": 25
+      },
+      "revId": "1dc3907f2a7e540b495cd1cd3800010a7491048e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed80abe4_7c63e2a7",
@@ -129,6 +225,30 @@
       "writtenOn": "2021-08-10T01:15:13Z",
       "side": 1,
       "message": "FYI: if you want to prevent clang-format from trying to align this so far to the right, writing the first line as\n\n  struct lws_protocols protocols[] \u003d //\n\nwill make it align the rest differently.",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 39
+      },
+      "revId": "1dc3907f2a7e540b495cd1cd3800010a7491048e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5491bee5_59c73f35",
+        "filename": "host/libs/websocket/websocket_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-08-10T22:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed80abe4_7c63e2a7",
       "range": {
         "startLine": 71,
         "startChar": 2,
@@ -162,6 +282,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaa1b7bf_e9cac3e1",
+        "filename": "host/libs/websocket/websocket_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-08-10T22:37:46Z",
+      "side": 1,
+      "message": "The protocol structs are copied in https://cs.android.com/android/platform/superproject/+/master:external/libwebsockets/lib/core-net/vhost.c;l\u003d630?q\u003dinfo-%3Eprotocols\u0026ss\u003dandroid",
+      "parentUuid": "98c8d40e_efe01291",
+      "range": {
+        "startLine": 159,
+        "startChar": 19,
+        "endLine": 159,
+        "endChar": 29
+      },
+      "revId": "1dc3907f2a7e540b495cd1cd3800010a7491048e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "063d6181_6701e2d4",
@@ -175,6 +319,30 @@
       "writtenOn": "2021-08-10T01:15:13Z",
       "side": 1,
       "message": "nit: please use brackets",
+      "range": {
+        "startLine": 235,
+        "startChar": 22,
+        "endLine": 235,
+        "endChar": 31
+      },
+      "revId": "1dc3907f2a7e540b495cd1cd3800010a7491048e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab738042_7e4c87ad",
+        "filename": "host/libs/websocket/websocket_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-08-10T22:37:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "063d6181_6701e2d4",
       "range": {
         "startLine": 235,
         "startChar": 22,
