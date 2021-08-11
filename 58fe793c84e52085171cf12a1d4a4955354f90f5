@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23f54932_d3d627a2",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-11T19:21:48Z",
+      "side": 0,
+      "message": "Will the flow of modifying `TARGET_USERDATAIMAGE_FILE_SYSTEM_TYPE` still work correctly with both setting this build variable and setting the `launch_cvd` flag while the parent CLs are out?",
+      "range": {
+        "startLine": 232,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 5
+      },
+      "revId": "58fe793c84e52085171cf12a1d4a4955354f90f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
