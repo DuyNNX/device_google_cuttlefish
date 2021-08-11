@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8e8513f_9e3254de",
+        "filename": "host/libs/vm_manager/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-08-11T17:41:36Z",
+      "side": 1,
+      "message": "If we added libext2_blkid to libcuttlefish_fs, I think most of the makefile churn could be avoided.",
+      "range": {
+        "startLine": 32,
+        "startChar": 9,
+        "endLine": 32,
+        "endChar": 22
+      },
+      "revId": "19e25932b32cfa69ff2f290921234601c8867478",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
