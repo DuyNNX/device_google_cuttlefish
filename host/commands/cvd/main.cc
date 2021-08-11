@@ -15,6 +15,7 @@
  */
 
 #include <stdlib.h>
+#include <chrono>
 #include <iostream>
 #include <map>
 #include <string>
@@ -22,105 +23,206 @@
 
 #include <android-base/file.h>
 #include <android-base/logging.h>
+#include <android-base/result.h>
 
+#include "cvd_server.pb.h"
+
+#include <common/libs/fs/shared_fd.h>
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/flag_parser.h"
 #include "common/libs/utils/subprocess.h"
+#include "common/libs/utils/unix_sockets.h"
+#include "host/commands/cvd/server.h"
 #include "host/libs/config/cuttlefish_config.h"
 
 namespace cuttlefish {
 namespace {
 
-constexpr char kHostBugreportBin[] = "cvd_internal_host_bugreport";
-constexpr char kStartBin[] = "cvd_internal_start";
-constexpr char kStatusBin[] = "cvd_internal_status";
-constexpr char kStopBin[] = "cvd_internal_stop";
+class CvdClient {
+ public:
+  CvdClient(const SharedFD& server) : server_(server) {}
+  ~CvdClient() { server_.Close(); }
 
-constexpr char kHelpBin[] = "help_placeholder";  // Unused, prints kHelpMessage.
-constexpr char kHelpMessage[] = R"(Cuttlefish Virtual Device (CVD) CLI.
+  bool EnsureCvdServerRunning(const std::string& host_tool_directory,
+                              int num_retries = 1) {
+    // TODO all business logic from previous patchsets with gRPC
+    cuttlefish::cvd::Request request;
+    request.mutable_version_request();
+    auto response = SendRequest(request);
 
-usage: cvd <command>
+    // If the cvd_server is not running, startup and wait until ready to check
+    // its version.
+    if (!response.ok()) {
+      // TODO how to know if unavailable vs. other error?
+      StartCvdServer(host_tool_directory);
 
-Commands:
-  help                Print this message.
-  help <command>      Print help for a command.
-  start               Start a device.
-  stop                Stop a running device.
-  status              Check and print the state of a running instance.
-  host_bugreport      Capture a host bugreport, including configs, logs, and tombstones.
-)";
+      // TODO how to better wait for startup?
+      sleep(1);
+      // TODO
 
-const std::map<std::string, std::string> CommandToBinaryMap = {
-    {"help", kHelpBin},
-    {"host_bugreport", kHostBugreportBin},
-    {"cvd_host_bugreport", kHostBugreportBin},
-    {"start", kStartBin},
-    {"launch_cvd", kStartBin},
-    {"status", kStatusBin},
-    {"cvd_status", kStatusBin},
-    {"stop", kStopBin},
-    {"stop_cvd", kStopBin}};
+      SharedFD cvd_client = SharedFD::SocketLocalClient(
+          "cvd_server", /*is_abstract=*/true, SOCK_STREAM);
+      CHECK(cvd_client->IsOpen()) << "Unable to open connection to cvd_server.";
+      server_ = UnixMessageSocket(cvd_client);
+
+      response = SendRequest(request);
+    }
+
+    CHECK(response.ok()) << "Failed to call cvd_server GetVersion: "
+                         << response.error();
+
+    auto server_version = response->version_response().version();
+    if (server_version.major() != cvd::kVersionMajor) {
+      std::cout << "Major version difference: cvd(" << cvd::kVersionMajor << "."
+                << cvd::kVersionMinor << ") != cvd_server("
+                << server_version.major() << "." << server_version.minor()
+                << "). Try `cvd kill-server`." << std::endl;
+      return false;
+    }
+    if (server_version.minor() < cvd::kVersionMinor) {
+      std::cout << "Minor version of cvd_server is older than latest. "
+                << "Attempting to restart..." << std::endl;
+      StopCvdServer(/*clear=*/false);
+      if (num_retries > 0) {
+        EnsureCvdServerRunning(host_tool_directory, num_retries - 1);
+      } else {
+        std::cout << "Unable to start the cvd_server with version "
+                  << cvd::kVersionMajor << "." << cvd::kVersionMinor;
+        return false;
+      }
+    }
+    return true;
+  }
+
+  void StopCvdServer(bool clear) {
+    cuttlefish::cvd::Request request;
+    auto shutdown_request = request.mutable_shutdown_request();
+    if (clear) {
+      shutdown_request->set_clear(true);
+    }
+
+    auto response = SendRequest(request);
+    // error_code UNAVAILABLE is returned if the server is already not running.
+    // We treat this as success.
+    // TODO how do I know this is unavailable and not another failure?
+    if (!response.ok()) {
+      return;
+    }
+    // Ensure the status wasn't another type of error, then sleep after
+    // the Shutdown RPC returns to give the server time to stop.
+    CHECK(response.ok()) << "Failed to call cvd_server Shutdown: "
+                         << response.error();
+    CHECK(response->has_shutdown_response())
+        << "GetVersion call missing ShutdownResponse.";
+    sleep(1);
+  }
+
+  void HandleCommand(std::vector<std::string> args,
+                     const std::string& host_tool_directory) {
+    CHECK(EnsureCvdServerRunning(host_tool_directory))
+        << "Unable to ensure cvd_server is running.";
+
+    cuttlefish::cvd::Request request;
+    auto command_request = request.mutable_command_request();
+    command_request->set_host_tool_directory(host_tool_directory);
+    for (const std::string& arg : args) {
+      command_request->add_args(arg);
+    }
+
+    auto response = SendRequest(request);
+    CHECK(response.ok()) << "Failed to call cvd_server HandleCommand: "
+                         << response.error();
+    CHECK(response->has_command_response())
+        << "HandleCommand call missing CommandResponse.";
+  }
+
+ private:
+  UnixMessageSocket server_;
+
+  android::base::Result<cuttlefish::cvd::Response> SendRequest(
+      const cuttlefish::cvd::Request& request) {
+    // Serialize and send the request.
+    std::string serialized;
+    if (!request.SerializeToString(&serialized)) {
+      return android::base::Error() << "Unable to serialize request proto.";
+    }
+    UnixSocketMessage request_message;
+
+    auto control = ControlMessage::FromFileDescriptors({
+        SharedFD::Dup(0),
+        SharedFD::Dup(1),
+        SharedFD::Dup(2),
+    });
+    CHECK(control.ok()) << control.error();
+    request_message.control.emplace_back(std::move(*control));
+
+    request_message.data =
+        std::vector<char>(serialized.begin(), serialized.end());
+    auto write_result = server_.WriteMessage(request_message);
+    if (!write_result.ok()) {
+      return android::base::Error() << write_result.error();
+    }
+
+    // Read and parse the response.
+    auto read_result = server_.ReadMessage();
+    if (!read_result.ok()) return android::base::Error() << read_result.error();
+    serialized =
+        std::string(read_result->data.begin(), read_result->data.end());
+    cuttlefish::cvd::Response response;
+    if (!response.ParseFromString(serialized)) {
+      return android::base::Error()
+             << "Unable to parse serialized response proto.";
+    }
+
+    return response;
+  }
+
+  void StartCvdServer(const std::string& host_tool_directory) {
+    // TODO(b/196114111): Investigate fully "daemonizing" the cvd_server.
+    CHECK(setenv("ANDROID_SOONG_HOST_OUT", host_tool_directory.c_str(),
+                 /*overwrite=*/true) == 0);
+    Command command(HostBinaryPath("cvd_server"));
+    SubprocessOptions options;
+    options.ExitWithParent(false);
+    command.Start(options);
+  }
+};
 
 int CvdMain(int argc, char** argv) {
-  ::android::base::InitLogging(argv, android::base::StderrLogger);
+  android::base::InitLogging(argv, android::base::StderrLogger);
+
+  std::vector<std::string> args = ArgsToVec(argc, argv);
   std::vector<Flag> flags;
 
-  std::string bin;
-  std::string program_name = cpp_basename(argv[0]);
-  std::string subcommand_name = program_name;
-  if (program_name == "cvd") {
-    if (argc == 1) {
-      // Show help if user invokes `cvd` alone.
-      subcommand_name = "help";
-    } else {
-      subcommand_name = argv[1];
-    }
-  }
-  auto subcommand_bin = CommandToBinaryMap.find(subcommand_name);
-  if (subcommand_bin == CommandToBinaryMap.end()) {
-    // Show help if subcommand not found.
-    bin = kHelpBin;
-  } else {
-    bin = subcommand_bin->second;
-  }
+  bool clean = false;
+  flags.emplace_back(GflagsCompatFlag("clean", clean));
 
-  // Allow `cvd --help` and `cvd help --help`.
-  if (bin == kHelpBin) {
-    flags.emplace_back(HelpFlag(flags, kHelpMessage));
-  }
-
-  // Collect args, skipping the program name.
-  size_t args_to_skip = program_name == "cvd" ? 2 : 1;
-  std::vector<std::string> args =
-      ArgsToVec(argc - args_to_skip, argv + args_to_skip);
   CHECK(ParseFlags(flags, args));
 
-  if (bin == kHelpBin) {
-    // Handle `cvd help`
-    if (args.empty()) {
-      std::cout << kHelpMessage;
-      return 0;
-    }
+  SharedFD cvd_client = SharedFD::SocketLocalClient(
+      "cvd_server", /*is_abstract=*/true, SOCK_STREAM);
+  CHECK(cvd_client->IsOpen()) << "Unable to open connection to cvd_server.";
+  CvdClient client(cvd_client);
 
-    // Handle `cvd help <subcommand>` by calling the subcommand with --help.
-    auto it = CommandToBinaryMap.find(args[0]);
-    if (it == CommandToBinaryMap.end() || args[0] == "help") {
-      std::cout << kHelpMessage;
-      return 0;
-    }
-    bin = it->second;
-    args = {"--help"};
+  // Special case for `cvd kill-server`, handled by directly
+  // stopping the cvd_server.
+  if (argc > 1 && strcmp("kill-server", argv[1]) == 0) {
+    client.StopCvdServer(/*clear=*/true);
+    return 0;
   }
 
-  setenv(
-      "ANDROID_SOONG_HOST_OUT",
-      android::base::Dirname(android::base::GetExecutableDirectory()).c_str(),
-      /*overwrite=*/true);
-  Command command(HostBinaryPath(bin));
-  for (const std::string& arg : args) {
-    command.AddParameter(arg);
+  // Special case for --clean flag, used to clear any existing state.
+  if (clean) {
+    LOG(INFO) << "cvd invoked with --clean; "
+              << "stopping the cvd_server before continuing.";
+    client.StopCvdServer(/*clear=*/true);
   }
-  return command.Start().Wait();
+
+  // Handle all remaining commands by forwarding them to the cvd_server.
+  std::string host_tool_directory =
+      android::base::Dirname(android::base::GetExecutableDirectory());
+  client.HandleCommand(args, host_tool_directory);
+  return 0;
 }
 
 }  // namespace
