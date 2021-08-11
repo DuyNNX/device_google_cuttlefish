@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5de7c6e_d6c3ae7f",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-08-11T17:43:03Z",
+      "side": 1,
+      "message": "If we have proper error handling now, shall we remove the CHECK() ?",
+      "range": {
+        "startLine": 160,
+        "startChar": 6,
+        "endLine": 160,
+        "endChar": 18
+      },
+      "revId": "b4b0511444c767970913495f416a5dec1b140267",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
