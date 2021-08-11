@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62659c50_543dcef4",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-11T20:23:53Z",
+      "side": 1,
+      "message": "nit: maybe `RecursivelyRemoveDirectory` to distinguish it from a plain `rmdir`?",
+      "range": {
+        "startLine": 92,
+        "startChar": 5,
+        "endLine": 92,
+        "endChar": 20
+      },
+      "revId": "46e5e2b9743c14e047d653b6f9a89226d2731f5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c1199cb_663deba0",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-11T20:23:53Z",
+      "side": 1,
+      "message": "Since `remove` reduces to `unlink` for files anyway, this seems redundant with RemoveFile above.\n\nhttps://linux.die.net/man/3/remove",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 1
+      },
+      "revId": "46e5e2b9743c14e047d653b6f9a89226d2731f5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
