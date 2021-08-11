@@ -297,4 +297,6 @@ Result<UnixSocketMessage> UnixMessageSocket::ReadMessage() {
   return managed_message;
 }
 
+void UnixMessageSocket::Close() { socket_->Close(); }
+
 }  // namespace cuttlefish
