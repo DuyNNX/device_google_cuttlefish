@@ -16,6 +16,29 @@
       "message": "Do we need a new flag or can we rely on -blank_data_image_fmt\u003df2fs for this?",
       "revId": "58fe793c84e52085171cf12a1d4a4955354f90f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e2ce108_d4ddf83e",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-11T19:42:28Z",
+      "side": 1,
+      "message": "Sorry, only noticing this now. Is this redundant with the blank_data_image_fmt flag?\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/config/data_image.cpp;l\u003d214;drc\u003d1b87ec72ac4619bc27f103f6c4dcda0a83ae6489",
+      "range": {
+        "startLine": 331,
+        "startChar": 0,
+        "endLine": 331,
+        "endChar": 71
+      },
+      "revId": "58fe793c84e52085171cf12a1d4a4955354f90f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
