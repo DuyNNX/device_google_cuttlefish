@@ -118,6 +118,30 @@
       },
       "revId": "305e5bacefb073fe38a94abaa39af7de81f7179a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6edc9da_1ba90808",
+        "filename": "host/commands/secure_env/tpm_keymaster_enforcement.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-11T02:04:20Z",
+      "side": 0,
+      "message": "Is there an issue with AES-CFB? I couldn\u0027t figure out which to choose, other than \"not AES-ECB\", so it could also be CBC or OFB:\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/tpm2-tss/include/tss2/tss2_tpm2_types.h;l\u003d110;drc\u003dmaster\n\nYeah, you make a good point, I\u0027m not sure if the decryption would fail or produce corrupted output if the IV was wrong, so it does seem like it\u0027ll behave more predictably with using hidden data in both the MAC and the IV.",
+      "parentUuid": "20115be8_7c15aa61",
+      "range": {
+        "startLine": 329,
+        "startChar": 0,
+        "endLine": 338,
+        "endChar": 3
+      },
+      "revId": "305e5bacefb073fe38a94abaa39af7de81f7179a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
