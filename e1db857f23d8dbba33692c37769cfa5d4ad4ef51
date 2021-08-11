@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9605d8ed_85daff96",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-11T19:43:39Z",
+      "side": 0,
+      "message": "Are there any users left for the blank_data_image_fmt flag? Does the fs_fmt flag do the same thing?",
+      "range": {
+        "startLine": 214,
+        "startChar": 21,
+        "endLine": 214,
+        "endChar": 50
+      },
+      "revId": "e1db857f23d8dbba33692c37769cfa5d4ad4ef51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

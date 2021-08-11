@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80eb5473_5abdc9d6",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-11T19:43:39Z",
+      "side": 1,
+      "message": "This comes from e2fsprogs, and cuttlefish-common has no explicit dependency on e2fsprogs. It looks like it is provided by indirect dependencies (on multiple paths) so this should be safe. It still seems good to add an explicit dependency though:\n\nhttps://github.com/google/android-cuttlefish/blob/3df93035c43b62e45f414cf8d40c939dbca13e78/debian/control#L11",
+      "range": {
+        "startLine": 43,
+        "startChar": 17,
+        "endLine": 43,
+        "endChar": 29
+      },
+      "revId": "e02693607f4283298bfc7919814e5682f619fea4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
