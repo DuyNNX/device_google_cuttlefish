@@ -1,0 +1,443 @@
+/*
+ * Copyright (C) 2021 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#include <future>
+#include <set>
+#include <thread>
+
+#include <android-base/file.h>
+#include <android-base/logging.h>
+
+#include "cvd_server.pb.h"
+#include "host/commands/cvd/server.h"
+
+#include "common/libs/fs/shared_fd.h"
+#include "common/libs/fs/shared_select.h"
+#include "common/libs/utils/files.h"
+#include "common/libs/utils/flag_parser.h"
+#include "common/libs/utils/subprocess.h"
+#include "common/libs/utils/unix_sockets.h"
+#include "host/libs/config/cuttlefish_config.h"
+#include "host/libs/config/known_paths.h"
+
+namespace cuttlefish {
+namespace {
+
+using android::base::Error;
+
+constexpr char kHostBugreportBin[] = "cvd_internal_host_bugreport";
+constexpr char kStartBin[] = "cvd_internal_start";
+constexpr char kStatusBin[] = "cvd_internal_status";
+constexpr char kStopBin[] = "cvd_internal_stop";
+
+constexpr char kClearBin[] = "clear_placeholder";  // Unused, runs CvdClear()
+constexpr char kHelpBin[] = "help_placeholder";  // Unused, prints kHelpMessage.
+constexpr char kHelpMessage[] = R"(Cuttlefish Virtual Device (CVD) CLI.
+
+usage: cvd <command> <args>
+
+Commands:
+  help                Print this message.
+  help <command>      Print help for a command.
+  start               Start a device.
+  stop                Stop a running device.
+  clear               Stop all running devices and delete all instance and assembly directories.
+  kill-server         Kill the cvd_server background process.
+  status              Check and print the state of a running instance.
+  host_bugreport      Capture a host bugreport, including configs, logs, and tombstones.
+
+Args:
+  <command args>      Each command has its own set of args. See cvd help <command>.
+  --clean             If provided, runs cvd kill-server before the requested command.
+)";
+
+const std::map<std::string, std::string> CommandToBinaryMap = {
+    {"help", kHelpBin},
+    {"host_bugreport", kHostBugreportBin},
+    {"cvd_host_bugreport", kHostBugreportBin},
+    {"start", kStartBin},
+    {"launch_cvd", kStartBin},
+    {"status", kStatusBin},
+    {"cvd_status", kStatusBin},
+    {"stop", kStopBin},
+    {"stop_cvd", kStopBin},
+    {"clear", kClearBin}};
+
+std::string SetCuttlefishConfigPath(const std::string& assembly_dir) {
+  std::string assembly_dir_realpath;
+  if (DirectoryExists(assembly_dir)) {
+    CHECK(android::base::Realpath(assembly_dir, &assembly_dir_realpath));
+    std::string config_path =
+        AbsolutePath(assembly_dir_realpath + "/" + "cuttlefish_config.json");
+    if (FileExists(config_path)) {
+      CHECK(setenv(kCuttlefishConfigEnvVarName, config_path.c_str(),
+                   /*overwrite=*/true) == 0);
+      return config_path;
+    }
+  }
+  return "";
+}
+
+void SetBaseInstanceNum(const std::string& num) {
+  CHECK(setenv("CUTTLEFISH_INSTANCE", num.c_str(), /*overwrite=*/true) == 0);
+}
+
+// Ensure that setenv vars used by subcommands do not
+// improperly persist across calls.
+void UnsetEnvVars() {
+  unsetenv(kCuttlefishConfigEnvVarName);
+  unsetenv("CUTTLEFISH_INSTANCE");
+}
+
+class CvdServer {
+ public:
+  void ServerLoop(const SharedFD& server) {
+    while (!shutdown_) {
+      SharedFDSet read_set;
+      read_set.Set(server);
+      int num_fds = Select(&read_set, nullptr, nullptr, nullptr);
+      if (num_fds <= 0) {  // Ignore select error
+        LOG(ERROR) << "Select call returned error : " << strerror(errno);
+      } else if (read_set.IsSet(server)) {
+        auto client = SharedFD::Accept(*server);
+        while (client->IsOpen()) {
+          android::base::Result<void> result = {};
+          auto request_with_stdio = GetRequest(client);
+          if (!request_with_stdio.ok()) {
+            client->Close();
+            break;
+          }
+          auto request = request_with_stdio->request;
+          auto in = request_with_stdio->in;
+          auto out = request_with_stdio->out;
+          auto err = request_with_stdio->err;
+          switch (request.contents_case()) {
+            case cvd::Request::ContentsCase::CONTENTS_NOT_SET:
+              // No more messages from this client.
+              client->Close();
+              break;
+            case cvd::Request::ContentsCase::kVersionRequest:
+              result = GetVersion(client);
+              break;
+            case cvd::Request::ContentsCase::kShutdownRequest:
+              result = Shutdown(client, request.shutdown_request(), out, err);
+              break;
+            case cvd::Request::ContentsCase::kCommandRequest:
+              result = HandleCommand(client, request.command_request(), in, out,
+                                     err);
+              break;
+            default:
+              result = Error() << "Unknown request in cvd_server.";
+              break;
+          }
+          if (!result.ok()) {
+            LOG(ERROR) << result.error();
+            client->Close();
+          }
+        }
+      }
+    }
+  }
+
+  android::base::Result<void> GetVersion(const SharedFD& client) {
+    cvd::Response response;
+    response.mutable_version_response()->mutable_version()->set_major(
+        cvd::kVersionMajor);
+    response.mutable_version_response()->mutable_version()->set_minor(
+        cvd::kVersionMinor);
+    response.mutable_status()->set_code(cvd::Status::OK);
+    return SendResponse(client, response);
+  }
+
+  android::base::Result<void> Shutdown(const SharedFD& client,
+                                       const cvd::ShutdownRequest& request,
+                                       const SharedFD& out,
+                                       const SharedFD& err) {
+    cvd::Response response;
+    response.mutable_shutdown_response();
+
+    if (request.clear()) {
+      CvdClear(response.mutable_status(), out, err);
+      if (response.status().code() != cvd::Status::OK) {
+        return SendResponse(client, response);
+      }
+    }
+
+    if (!assembly_dirs_.empty()) {
+      response.mutable_status()->set_code(cvd::Status::FAILED_PRECONDITION);
+      response.mutable_status()->set_message(
+          "Cannot shut down cvd_server while devices are being tracked. "
+          "Try `cvd kill-server`.");
+      return SendResponse(client, response);
+    }
+
+    shutdown_ = true;
+    response.mutable_status()->set_code(cvd::Status::OK);
+    return SendResponse(client, response);
+  }
+
+  android::base::Result<void> HandleCommand(const SharedFD& client,
+                                            const cvd::CommandRequest& request,
+                                            const SharedFD& in,
+                                            const SharedFD& out,
+                                            const SharedFD& err) {
+    cvd::Response response;
+    response.mutable_command_response();
+
+    if (request.args_size() == 0) {
+      // No command to handle
+      response.mutable_status()->set_code(cvd::Status::FAILED_PRECONDITION);
+      response.mutable_status()->set_message("No args passed to HandleCommand");
+      return SendResponse(client, response);
+    }
+
+    std::vector<Flag> flags;
+
+    // Set host dir based on the cvd client's provided value.
+    // This is used for locating the subcommand binary.
+    setenv("ANDROID_SOONG_HOST_OUT", request.host_tool_directory().c_str(),
+           /*overwrite=*/true);
+
+    std::vector<std::string> args;
+    for (const std::string& arg : request.args()) {
+      args.push_back(arg);
+    }
+
+    std::string bin;
+    std::string program_name = cpp_basename(args[0]);
+    std::string subcommand_name = program_name;
+    if (program_name == "cvd") {
+      if (args.size() == 1) {
+        // Show help if user invokes `cvd` alone.
+        subcommand_name = "help";
+      } else {
+        subcommand_name = args[1];
+      }
+    }
+    auto subcommand_bin = CommandToBinaryMap.find(subcommand_name);
+    if (subcommand_bin == CommandToBinaryMap.end()) {
+      // Show help if subcommand not found.
+      bin = kHelpBin;
+    } else {
+      bin = subcommand_bin->second;
+    }
+
+    // Remove program name from args
+    size_t args_to_skip = 1;
+    if (program_name == "cvd" && args.size() > 1) {
+      args_to_skip = 2;
+    }
+    args.erase(args.begin(), args.begin() + args_to_skip);
+
+    // assembly_dir is used to set CuttlefishConfig path env variable later.
+    // This env variable is used by subcommands when locating the config.
+    std::string assembly_dir =
+        StringFromEnv("HOME", ".") + "/cuttlefish_assembly";
+    std::string base_instance_num;
+    flags.emplace_back(GflagsCompatFlag("assembly_dir", assembly_dir));
+    flags.emplace_back(
+        GflagsCompatFlag("base_instance_num", base_instance_num));
+
+    // TODO(b/194335351): add webrtc_operator flags
+
+    CHECK(ParseFlags(flags, args));
+
+    // Set CuttlefishConfig path based on assembly dir,
+    // used by subcommands when locating the CuttlefishConfig.
+    SetCuttlefishConfigPath(assembly_dir);
+    // Set CUTTLEFISH_INSTANCE, used for default SubprocessLogging paths.
+    if (!base_instance_num.empty()) {
+      SetBaseInstanceNum(base_instance_num);
+    }
+
+    if (bin == kHelpBin) {
+      // Handle `cvd help`
+      if (args.empty()) {
+        out->Write(kHelpMessage, sizeof(kHelpMessage));
+        response.mutable_status()->set_code(cvd::Status::OK);
+        return SendResponse(client, response);
+      }
+
+      // Certain commands have no detailed help text.
+      std::set<std::string> builtins = {"help", "clear", "kill-server"};
+      auto it = CommandToBinaryMap.find(args[0]);
+      if (it == CommandToBinaryMap.end() ||
+          builtins.find(args[0]) != builtins.end()) {
+        out->Write(kHelpMessage, sizeof(kHelpMessage));
+        response.mutable_status()->set_code(cvd::Status::OK);
+        return SendResponse(client, response);
+      }
+
+      // Handle `cvd help <subcommand>` by calling the subcommand with --help.
+      bin = it->second;
+      args = {"--help"};
+    } else if (bin == kClearBin) {
+      CvdClear(response.mutable_status(), out, err);
+      return SendResponse(client, response);
+    } else if (bin == kStartBin) {
+      // TODO(b/194335351): Special handling for starting webrtc_operator
+      // Track this assembly_dir in the fleet.
+      assembly_dirs_.insert(assembly_dir);
+    }
+
+    Command command(HostBinaryPath(bin));
+    for (const std::string& arg : args) {
+      command.AddParameter(arg);
+    }
+
+    // Redirect stdin, stdout, stderr back to the cvd client
+    command.RedirectStdIO(Subprocess::StdIOChannel::kStdIn, in);
+    command.RedirectStdIO(Subprocess::StdIOChannel::kStdOut, out);
+    command.RedirectStdIO(Subprocess::StdIOChannel::kStdErr, err);
+    SubprocessOptions options;
+    options.ExitWithParent(false);
+    command.Start(options);
+
+    UnsetEnvVars();
+    response.mutable_status()->set_code(cvd::Status::OK);
+    return SendResponse(client, response);
+  }
+
+ private:
+  std::set<std::string> assembly_dirs_;
+  bool shutdown_ = false;
+
+  struct RequestWithStdio {
+    cvd::Request request;
+    SharedFD in, out, err;
+  };
+
+  UnixMessageSocket GetClient(const SharedFD& client) {
+    UnixMessageSocket result = UnixMessageSocket(client);
+    CHECK(result.EnableCredentials(true).ok())
+        << "Unable to enable UnixMessageSocket credentials.";
+    return result;
+  }
+
+  android::base::Result<RequestWithStdio> GetRequest(const SharedFD& client) {
+    RequestWithStdio result;
+
+    UnixMessageSocket reader = GetClient(client);
+    auto read_result = reader.ReadMessage();
+    if (!read_result.ok()) {
+      return Error() << read_result.error();
+    }
+
+    std::string serialized(read_result->data.begin(), read_result->data.end());
+    cvd::Request request;
+    if (!request.ParseFromString(serialized)) {
+      return Error() << "Unable to parse serialized request proto.";
+    }
+    result.request = request;
+
+    if (!read_result->HasFileDescriptors()) {
+      return Error() << "Missing stdio fds from request.";
+    }
+    auto fds = read_result->FileDescriptors();
+    if (!fds.ok() || fds->size() != 3) {
+      return Error() << "Error reading 3 stdio fds from request.";
+    }
+    result.in = (*fds)[0];
+    result.out = (*fds)[1];
+    result.err = (*fds)[2];
+
+    if (read_result->HasCredentials()) {
+      // TODO(b/198453477): Use Credentials to control command access.
+      LOG(DEBUG) << "Has credentials, uid=" << read_result->Credentials()->uid;
+    }
+
+    return result;
+  }
+
+  android::base::Result<void> SendResponse(const SharedFD& client,
+                                           const cvd::Response& response) {
+    std::string serialized;
+    if (!response.SerializeToString(&serialized)) {
+      return android::base::Error() << "Unable to serialize response proto.";
+    }
+    UnixSocketMessage message;
+    message.data = std::vector<char>(serialized.begin(), serialized.end());
+
+    UnixMessageSocket writer = GetClient(client);
+    return writer.WriteMessage(message);
+  }
+
+  void CvdClear(cvd::Status* status, const SharedFD& out, const SharedFD& err) {
+    std::string message;
+    for (std::string assembly_dir : assembly_dirs_) {
+      std::string config_path = SetCuttlefishConfigPath(assembly_dir);
+
+      // Stop all instances using this assembly dir.
+      Command command(HostBinaryPath(kStopBin));
+      command.RedirectStdIO(Subprocess::StdIOChannel::kStdOut, out);
+      command.RedirectStdIO(Subprocess::StdIOChannel::kStdErr, err);
+      command.Start().Wait();
+
+      // Delete all instance runtime dirs and the assembly dir.
+      auto config = CuttlefishConfig::GetFromFile(config_path);
+      if (config) {
+        for (const auto& instance_dir : config->instance_dirs()) {
+          message = "Deleting " + instance_dir + "\n";
+          out->Write(message.c_str(), message.size());
+          if (DirectoryExists(instance_dir) &&
+              !RecursivelyRemoveDirectory(instance_dir)) {
+            status->set_code(cvd::Status::FAILED_PRECONDITION);
+            status->set_message("Unable to rmdir " + instance_dir);
+            return;
+          }
+        }
+        message = "Deleting " + assembly_dir + "\n";
+        out->Write(message.c_str(), message.size());
+        if (DirectoryExists(assembly_dir) &&
+            !RecursivelyRemoveDirectory(assembly_dir)) {
+          status->set_code(cvd::Status::FAILED_PRECONDITION);
+          status->set_message("Unable to rmdir " + assembly_dir);
+          return;
+        }
+      }
+      UnsetEnvVars();
+    }
+    RemoveFile(StringFromEnv("HOME", ".") + "/cuttlefish_runtime");
+    RemoveFile(GetGlobalConfigFileLink());
+    message =
+        "Stopped all known instances and deleted all "
+        "known assembly and instance dirs.\n";
+    out->Write(message.c_str(), message.size());
+
+    assembly_dirs_.clear();
+    status->set_code(cvd::Status::OK);
+  }
+};
+
+int CvdServerMain(int, char** argv) {
+  android::base::InitLogging(argv, android::base::StderrLogger);
+
+  SharedFD cvd_server =
+      SharedFD::SocketLocalServer(cvd::kServerSocketPath,
+                                  /*is_abstract=*/true, SOCK_STREAM, 0666);
+  CHECK(cvd_server->IsOpen()) << "Unable to create cvd_server";
+
+  CvdServer server;
+  server.ServerLoop(cvd_server);
+  return 0;
+}
+
+}  // namespace
+}  // namespace cuttlefish
+
+int main(int argc, char** argv) {
+  return cuttlefish::CvdServerMain(argc, argv);
+}
