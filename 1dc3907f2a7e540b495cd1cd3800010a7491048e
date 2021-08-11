@@ -142,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "055beb22_426353da",
+        "filename": "host/libs/websocket/websocket_handler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-08-11T17:46:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "037feb9d_861d8c00",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 49
+      },
+      "revId": "1dc3907f2a7e540b495cd1cd3800010a7491048e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4056dac2_a10a4b87",
@@ -155,6 +179,30 @@
       "writtenOn": "2021-08-10T01:15:13Z",
       "side": 1,
       "message": "If the initial implementations will be mostly json, it could be convenient to add `std::string` wrappers of both of these for subclasses.",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 70
+      },
+      "revId": "1dc3907f2a7e540b495cd1cd3800010a7491048e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5317e7f_43620b46",
+        "filename": "host/libs/websocket/websocket_handler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-08-11T17:46:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4056dac2_a10a4b87",
       "range": {
         "startLine": 81,
         "startChar": 2,
