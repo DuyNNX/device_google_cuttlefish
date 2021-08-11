@@ -25,8 +25,6 @@
 #include "host/libs/websocket/websocket_handler.h"
 #include "host/libs/websocket/websocket_server.h"
 
-#include "host/libs/config/logging.h"
-
 DEFINE_int32(http_server_port, 8443, "The port for the http server.");
 DEFINE_bool(use_secure_http, true, "Whether to use HTTPS or HTTP.");
 DEFINE_string(assets_dir, "webrtc",
@@ -46,7 +44,10 @@ constexpr auto kListDevicesUriPath = "/list_devices";
 }  // namespace
 
 int main(int argc, char** argv) {
-  cuttlefish::DefaultSubprocessLogging(argv);
+  // Note: DefaultSubprocessLogging is initialized by the DeviceRegistry
+  // when it registers a device. This is needed because webrtc_operator
+  // cannot log to an instance launcher_log until the instance dir exists,
+  // and webrtc_operator may be started before instances are created.
   ::gflags::ParseCommandLineFlags(&argc, &argv, true);
 
   cuttlefish::DeviceRegistry device_registry;

@@ -146,9 +146,6 @@ class CuttlefishConfig {
   void set_enable_webrtc(bool enable_webrtc);
   bool enable_webrtc() const;
 
-  void set_webrtc_assets_dir(const std::string& webrtc_assets_dir);
-  std::string webrtc_assets_dir() const;
-
   void set_webrtc_enable_adb_websocket(bool enable);
   bool webrtc_enable_adb_websocket() const;
 
@@ -208,10 +205,6 @@ class CuttlefishConfig {
 
   void set_extra_kernel_cmdline(std::string extra_cmdline);
   std::vector<std::string> extra_kernel_cmdline() const;
-
-  // A directory containing the SSL certificates for the signaling server
-  void set_webrtc_certs_dir(const std::string& certs_dir);
-  std::string webrtc_certs_dir() const;
 
   // The port for the webrtc signaling server. It's used by the signaling server
   // to bind to it and by the webrtc process to connect to and register itself
@@ -444,9 +437,6 @@ class CuttlefishConfig {
     // signaling server
     std::string webrtc_device_id() const;
 
-    // Whether this instance should start the webrtc signaling server
-    bool start_webrtc_sig_server() const;
-
     // Wifi MAC address inside the guest
     int wifi_mac_prefix() const;
 
@@ -502,7 +492,6 @@ class CuttlefishConfig {
     void set_modem_simulator_ports(const std::string& modem_simulator_ports);
     void set_virtual_disk_paths(const std::vector<std::string>& disk_paths);
     void set_webrtc_device_id(const std::string& id);
-    void set_start_webrtc_signaling_server(bool start);
     // Wifi MAC address inside the guest
     void set_wifi_mac_prefix(const int wifi_mac_prefix);
     // Gnss grpc proxy server port inside the host

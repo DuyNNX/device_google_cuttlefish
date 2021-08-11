@@ -342,14 +342,6 @@ std::vector<CustomActionConfig> CuttlefishConfig::custom_actions() const {
   return result;
 }
 
-static constexpr char kWebRTCAssetsDir[] = "webrtc_assets_dir";
-void CuttlefishConfig::set_webrtc_assets_dir(const std::string& webrtc_assets_dir) {
-  (*dictionary_)[kWebRTCAssetsDir] = webrtc_assets_dir;
-}
-std::string CuttlefishConfig::webrtc_assets_dir() const {
-  return (*dictionary_)[kWebRTCAssetsDir].asString();
-}
-
 static constexpr char kWebRTCEnableADBWebSocket[] =
     "webrtc_enable_adb_websocket";
 void CuttlefishConfig::set_webrtc_enable_adb_websocket(bool enable) {
@@ -405,14 +397,6 @@ void CuttlefishConfig::set_boot_slot(const std::string& boot_slot) {
 }
 std::string CuttlefishConfig::boot_slot() const {
   return (*dictionary_)[kBootSlot].asString();
-}
-
-static constexpr char kWebRTCCertsDir[] = "webrtc_certs_dir";
-void CuttlefishConfig::set_webrtc_certs_dir(const std::string& certs_dir) {
-  (*dictionary_)[kWebRTCCertsDir] = certs_dir;
-}
-std::string CuttlefishConfig::webrtc_certs_dir() const {
-  return (*dictionary_)[kWebRTCCertsDir].asString();
 }
 
 static constexpr char kSigServerPort[] = "webrtc_sig_server_port";
