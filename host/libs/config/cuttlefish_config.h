@@ -66,6 +66,8 @@ enum class SecureHal {
 class CuttlefishConfig {
  public:
   static const CuttlefishConfig* Get();
+  static std::unique_ptr<const CuttlefishConfig> GetFromFile(
+      const std::string& path);
   static bool ConfigExists();
 
   CuttlefishConfig();
@@ -277,6 +279,9 @@ class CuttlefishConfig {
 
   void set_host_tools_version(const std::map<std::string, uint32_t>&);
   std::map<std::string, uint32_t> host_tools_version() const;
+
+  void set_host_artifacts_path(const std::string& path);
+  std::string host_artifacts_path() const;
 
   void set_vhost_net(bool vhost_net);
   bool vhost_net() const;
@@ -521,7 +526,7 @@ class CuttlefishConfig {
 
   void SetPath(const std::string& key, const std::string& path);
   bool LoadFromFile(const char* file);
-  static CuttlefishConfig* BuildConfigImpl();
+  static CuttlefishConfig* BuildConfigImpl(const std::string& path);
 
   CuttlefishConfig(const CuttlefishConfig&) = delete;
   CuttlefishConfig& operator=(const CuttlefishConfig&) = delete;
