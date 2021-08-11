@@ -3,6 +3,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4dadf26_7912fba6",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-11T19:59:58Z",
+      "side": 1,
+      "message": "nit: GetFsType",
+      "range": {
+        "startLine": 180,
+        "startChar": 12,
+        "endLine": 180,
+        "endChar": 21
+      },
+      "revId": "19e25932b32cfa69ff2f290921234601c8867478",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "531b1bf8_89e3d52e",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-11T19:59:58Z",
+      "side": 1,
+      "message": "blkid_get_cache allocates memory that needs to be freed with blkid_put_cache before this function returns.\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/e2fsprogs/lib/blkid/cache.c;l\u003d98;drc\u003d936139510672e394aa8dd1aa315c8d633fc636e3\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/e2fsprogs/lib/blkid/cache.c;l\u003d154;drc\u003d936139510672e394aa8dd1aa315c8d633fc636e3",
+      "range": {
+        "startLine": 183,
+        "startChar": 6,
+        "endLine": 183,
+        "endChar": 21
+      },
+      "revId": "19e25932b32cfa69ff2f290921234601c8867478",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "208bb911_dfdb6223",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-11T19:59:58Z",
+      "side": 1,
+      "message": "nit: the argument to getFsType is std::string, so this doesn\u0027t need to call `.c_str()`.",
+      "range": {
+        "startLine": 215,
+        "startChar": 34,
+        "endLine": 215,
+        "endChar": 42
+      },
+      "revId": "19e25932b32cfa69ff2f290921234601c8867478",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b8e8513f_9e3254de",
         "filename": "host/libs/vm_manager/Android.bp",
         "patchSetId": 1
@@ -14,6 +83,30 @@
       "writtenOn": "2021-08-11T17:41:36Z",
       "side": 1,
       "message": "If we added libext2_blkid to libcuttlefish_fs, I think most of the makefile churn could be avoided.",
+      "range": {
+        "startLine": 32,
+        "startChar": 9,
+        "endLine": 32,
+        "endChar": 22
+      },
+      "revId": "19e25932b32cfa69ff2f290921234601c8867478",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6ac6a53_4e1a16f4",
+        "filename": "host/libs/vm_manager/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-11T19:59:58Z",
+      "side": 1,
+      "message": "The issue is that the build system doesn\u0027t transitively add shared library dependencies to executables.\n\nAnother alternative here would be to move `host/libs/config/data_image.cpp` into a different shared library so only the users of `host/libs/config/data_image.h` need to inherit the `libext2_blkid` dependency.",
+      "parentUuid": "b8e8513f_9e3254de",
       "range": {
         "startLine": 32,
         "startChar": 9,
