@@ -62,6 +62,7 @@ cc_library_static {
         "libwebrtc_absl_types",
     ],
     shared_libs: [
+        "libext2_blkid",
         "libssl",
         "libbase",
         "libcuttlefish_fs",
@@ -128,6 +129,7 @@ cc_binary_host {
         "libyuv",
     ],
     shared_libs: [
+        "libext2_blkid",
         "libbase",
         "libcrypto",
         "libcuttlefish_fs",
