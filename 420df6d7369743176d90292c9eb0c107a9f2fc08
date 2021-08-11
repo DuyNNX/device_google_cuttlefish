@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea61299f_23f93ec6",
+        "filename": "host/libs/config/logging.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-11T20:30:39Z",
+      "side": 1,
+      "message": "Because `DefaultSubprocessLogging` is used in so many places, this could result in other processes never logging and output being dropped unexpectedly from output files.",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 3
+      },
+      "revId": "420df6d7369743176d90292c9eb0c107a9f2fc08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
