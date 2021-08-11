@@ -23,6 +23,7 @@ cc_library_host_static {
         "msg_queue.cc",
     ],
     shared_libs: [
+        "libext2_blkid",
         "libcuttlefish_fs",
         "libcuttlefish_utils",
         "libbase",
