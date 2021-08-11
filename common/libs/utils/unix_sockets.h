@@ -75,6 +75,8 @@ class UnixMessageSocket {
 
   [[nodiscard]] android::base::Result<void> EnableCredentials(bool);
 
+  void Close();
+
  private:
   SharedFD socket_;
   std::uint32_t max_message_size_;
