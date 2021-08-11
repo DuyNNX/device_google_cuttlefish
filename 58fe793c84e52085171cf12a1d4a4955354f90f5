@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7174aeb_f2d2ddd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-08-11T17:36:56Z",
+      "side": 1,
+      "message": "Do we need a new flag or can we rely on -blank_data_image_fmt\u003df2fs for this?",
+      "revId": "58fe793c84e52085171cf12a1d4a4955354f90f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
