@@ -22,6 +22,29 @@
       },
       "revId": "e02693607f4283298bfc7919814e5682f619fea4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a784922_bee85a46",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-08-11T20:22:45Z",
+      "side": 1,
+      "message": "e2fsck has no special exit codes to mask away?",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 83
+      },
+      "revId": "e02693607f4283298bfc7919814e5682f619fea4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
