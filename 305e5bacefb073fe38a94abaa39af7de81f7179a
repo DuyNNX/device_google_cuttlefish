@@ -142,6 +142,30 @@
       },
       "revId": "305e5bacefb073fe38a94abaa39af7de81f7179a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7e42ef8_cd3c626b",
+        "filename": "host/commands/secure_env/tpm_keymaster_enforcement.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2021-08-11T17:53:36Z",
+      "side": 0,
+      "message": "CFB is just fine, AFAIK (though I am not really an expert). It just doesn\u0027t provide any integrity.\n\nAfter thinking about this more, I don\u0027t think mixing the secrets in with IV is the correct solution. Instead, what we should do is use TPM key authorizations so that the correct app id/data must be provided before the TPM will allow the key to be used. This would even let use avoid the AAD on the HMAC. I see that there is a TODO for adding key authorizations already: b/154956668.\n\nThat that in mind... I\u0027d like to keep this as-is for now. I don\u0027t have time allotted to implement proper key authorizations on the TPM. This gets the API working at least, though it does mean someone who owns secure_env is able to decrypt all secrets. That\u0027s already the state of the world, so this change isn\u0027t making anything _worse_.\n\nIf you like, I can add an additional note to b/154956668, indicating why it\u0027s important to implement (wrt these tags, at least).",
+      "parentUuid": "c6edc9da_1ba90808",
+      "range": {
+        "startLine": 329,
+        "startChar": 0,
+        "endLine": 338,
+        "endChar": 3
+      },
+      "revId": "305e5bacefb073fe38a94abaa39af7de81f7179a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
