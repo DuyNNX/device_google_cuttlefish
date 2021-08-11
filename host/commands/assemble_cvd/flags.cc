@@ -597,6 +597,7 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   tmp_config_obj.set_kgdb(FLAGS_console && FLAGS_kgdb);
 
   tmp_config_obj.set_host_tools_version(HostToolsCrc());
+  tmp_config_obj.set_host_artifacts_path(DefaultHostArtifactsPath(""));
 
   tmp_config_obj.set_deprecated_boot_completed(FLAGS_deprecated_boot_completed);
 
