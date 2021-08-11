@@ -157,6 +157,15 @@ class Command {
     env_ = env;
   }
 
+  void AddEnvironmentVariable(const std::string& env_var,
+                              const std::string& value) {
+    return AddEnvironmentVariable(env_var + "=" + value);
+  }
+
+  void AddEnvironmentVariable(const std::string& env_var) {
+    env_.push_back(env_var);
+  }
+
   // Specify environment variables to be unset from the parent's environment
   // for the subprocesses to be started.
   void UnsetFromEnvironment(const std::vector<std::string>& env) {
