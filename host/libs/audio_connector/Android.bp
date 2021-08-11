@@ -25,6 +25,7 @@ cc_library_static {
         "server.cpp",
     ],
     shared_libs: [
+        "libext2_blkid",
         "libcuttlefish_fs",
         "libbase",
         "libjsoncpp",
