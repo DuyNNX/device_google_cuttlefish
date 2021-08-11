@@ -775,6 +775,19 @@ void CuttlefishConfig::set_bootconfig_supported(bool bootconfig_supported) {
   return ret;
 }
 
+/*static*/ std::unique_ptr<const CuttlefishConfig>
+CuttlefishConfig::GetFromFile(const std::string& file) {
+  CuttlefishConfig* ret = new CuttlefishConfig();
+  if (ret) {
+    auto loaded = ret->LoadFromFile(file.c_str());
+    if (!loaded) {
+      delete ret;
+      return std::unique_ptr<const CuttlefishConfig>(nullptr);
+    }
+  }
+  return std::unique_ptr<const CuttlefishConfig>(ret);
+}
+
 /*static*/ const CuttlefishConfig* CuttlefishConfig::Get() {
   static std::shared_ptr<CuttlefishConfig> config(BuildConfigImpl());
   return config.get();

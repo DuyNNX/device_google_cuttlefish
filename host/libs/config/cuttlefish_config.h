@@ -65,6 +65,8 @@ enum class SecureHal {
 class CuttlefishConfig {
  public:
   static const CuttlefishConfig* Get();
+  static std::unique_ptr<const CuttlefishConfig> GetFromFile(
+      const std::string& file);
   static bool ConfigExists();
 
   CuttlefishConfig();
