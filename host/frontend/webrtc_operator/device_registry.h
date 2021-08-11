@@ -40,6 +40,7 @@ class DeviceRegistry {
 
  private:
   std::map<std::string, std::weak_ptr<DeviceHandler>> devices_;
+  bool logging_initialized_ = false;
 };
 
 }  // namespace cuttlefish

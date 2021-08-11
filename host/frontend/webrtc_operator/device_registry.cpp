@@ -19,11 +19,20 @@
 
 #include "host/frontend/webrtc_operator/device_handler.h"
 
+#include "host/libs/config/cuttlefish_config.h"
+#include "host/libs/config/logging.h"
+
 namespace cuttlefish {
 
 bool DeviceRegistry::RegisterDevice(
     const std::string& device_id,
     std::weak_ptr<DeviceHandler> device_handler) {
+  // Initialize SubprocessLogging if not done already.
+  if (!logging_initialized_) {
+    cuttlefish::DefaultSubprocessLogging(/*argv=*/nullptr);
+    logging_initialized_ = true;
+  }
+
   if (devices_.count(device_id) > 0) {
     LOG(ERROR) << "Device '" << device_id << "' is already registered";
     return false;
