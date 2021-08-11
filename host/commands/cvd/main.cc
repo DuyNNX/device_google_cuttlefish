@@ -15,6 +15,7 @@
  */
 
 #include <stdlib.h>
+#include <chrono>
 #include <iostream>
 #include <map>
 #include <string>
@@ -22,105 +23,90 @@
 
 #include <android-base/file.h>
 #include <android-base/logging.h>
+#include <android-base/result.h>
 
+#include "cvd_server.pb.h"
+
+#include <common/libs/fs/shared_fd.h>
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/flag_parser.h"
 #include "common/libs/utils/subprocess.h"
+#include "common/libs/utils/unix_sockets.h"
+#include "host/commands/cvd/server.h"
 #include "host/libs/config/cuttlefish_config.h"
 
 namespace cuttlefish {
 namespace {
 
-constexpr char kHostBugreportBin[] = "cvd_internal_host_bugreport";
-constexpr char kStartBin[] = "cvd_internal_start";
-constexpr char kStatusBin[] = "cvd_internal_status";
-constexpr char kStopBin[] = "cvd_internal_stop";
+class CvdClient {
+ public:
+  CvdClient(const SharedFD& server) : server_(server) {}
 
-constexpr char kHelpBin[] = "help_placeholder";  // Unused, prints kHelpMessage.
-constexpr char kHelpMessage[] = R"(Cuttlefish Virtual Device (CVD) CLI.
+  bool EnsureCvdServerRunning() {
+    cuttlefish::cvd::Request request;
+    request.mutable_version_request();
 
-usage: cvd <command>
+    auto result = SendRequest(request);
+    CHECK(result.ok()) << result.error();
+    return true;
+  }
 
-Commands:
-  help                Print this message.
-  help <command>      Print help for a command.
-  start               Start a device.
-  stop                Stop a running device.
-  status              Check and print the state of a running instance.
-  host_bugreport      Capture a host bugreport, including configs, logs, and tombstones.
-)";
+ private:
+  UnixMessageSocket server_;
 
-const std::map<std::string, std::string> CommandToBinaryMap = {
-    {"help", kHelpBin},
-    {"host_bugreport", kHostBugreportBin},
-    {"cvd_host_bugreport", kHostBugreportBin},
-    {"start", kStartBin},
-    {"launch_cvd", kStartBin},
-    {"status", kStatusBin},
-    {"cvd_status", kStatusBin},
-    {"stop", kStopBin},
-    {"stop_cvd", kStopBin}};
+  android::base::Result<cuttlefish::cvd::Response> SendRequest(
+      const cuttlefish::cvd::Request& request) {
+    // Serialize and send the request.
+    std::string serialized;
+    if (!request.SerializeToString(&serialized)) {
+      return android::base::Error() << "Unable to serialize request proto.";
+    }
+    UnixSocketMessage request_message;
+    request_message.data =
+        std::vector<char>(serialized.begin(), serialized.end());
+    auto write_result = server_.WriteMessage(request_message);
+    if (!write_result.ok())
+      return android::base::Error() << write_result.error();
+
+    // Read and parse the response.
+    auto read_result = server_.ReadMessage();
+    if (!read_result.ok()) return android::base::Error() << read_result.error();
+    serialized =
+        std::string(read_result->data.begin(), read_result->data.end());
+    cuttlefish::cvd::Response response;
+    if (!response.ParseFromString(serialized)) {
+      return android::base::Error()
+             << "Unable to parse serialized response proto.";
+    }
+
+    if (response.has_version_response()) {
+      std::cout << response.version_response().version().major() << "."
+                << response.version_response().version().minor() << std::endl;
+    } else {
+      std::cout << "no response" << std::endl;
+    }
+
+    return response;
+  }
+};
 
 int CvdMain(int argc, char** argv) {
-  ::android::base::InitLogging(argv, android::base::StderrLogger);
-  std::vector<Flag> flags;
+  android::base::InitLogging(argv, android::base::StderrLogger);
 
-  std::string bin;
-  std::string program_name = cpp_basename(argv[0]);
-  std::string subcommand_name = program_name;
-  if (program_name == "cvd") {
-    if (argc == 1) {
-      // Show help if user invokes `cvd` alone.
-      subcommand_name = "help";
-    } else {
-      subcommand_name = argv[1];
-    }
-  }
-  auto subcommand_bin = CommandToBinaryMap.find(subcommand_name);
-  if (subcommand_bin == CommandToBinaryMap.end()) {
-    // Show help if subcommand not found.
-    bin = kHelpBin;
-  } else {
-    bin = subcommand_bin->second;
+  if (false) {
+    std::vector<std::string> args = ArgsToVec(argc, argv);
   }
 
-  // Allow `cvd --help` and `cvd help --help`.
-  if (bin == kHelpBin) {
-    flags.emplace_back(HelpFlag(flags, kHelpMessage));
+  SharedFD cvd_client = SharedFD::SocketLocalClient(
+      "cvd_server", /*is_abstract=*/true, SOCK_STREAM);
+  if (!cvd_client->IsOpen()) {
+    std::cout << "server is closed" << std::endl;
+    return 1;
   }
 
-  // Collect args, skipping the program name.
-  size_t args_to_skip = program_name == "cvd" ? 2 : 1;
-  std::vector<std::string> args =
-      ArgsToVec(argc - args_to_skip, argv + args_to_skip);
-  CHECK(ParseFlags(flags, args));
-
-  if (bin == kHelpBin) {
-    // Handle `cvd help`
-    if (args.empty()) {
-      std::cout << kHelpMessage;
-      return 0;
-    }
-
-    // Handle `cvd help <subcommand>` by calling the subcommand with --help.
-    auto it = CommandToBinaryMap.find(args[0]);
-    if (it == CommandToBinaryMap.end() || args[0] == "help") {
-      std::cout << kHelpMessage;
-      return 0;
-    }
-    bin = it->second;
-    args = {"--help"};
-  }
-
-  setenv(
-      "ANDROID_SOONG_HOST_OUT",
-      android::base::Dirname(android::base::GetExecutableDirectory()).c_str(),
-      /*overwrite=*/true);
-  Command command(HostBinaryPath(bin));
-  for (const std::string& arg : args) {
-    command.AddParameter(arg);
-  }
-  return command.Start().Wait();
+  CvdClient client(cvd_client);
+  client.EnsureCvdServerRunning();
+  return 0;
 }
 
 }  // namespace

@@ -1,0 +1,73 @@
+/*
+ * Copyright (C) 2021 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+syntax = "proto3";
+
+package cuttlefish.cvd;
+
+/*
+service CvdServer {
+  // Returns the version of the CvdServer.
+  rpc GetVersion (VersionRequest) returns (VersionResponse) {}
+  // Requests the CvdServer to shutdown.
+  rpc Shutdown (ShutdownRequest) returns (ShutdownResponse) {}
+  // Requests the CvdServer to execute a command on behalf of the client.
+  rpc HandleCommand (CommandRequest) returns (CommandResponse) {}
+}*/
+
+message Request {
+  oneof contents {
+    VersionRequest version_request = 1;
+    ShutdownRequest shutdown_request = 2;
+    CommandRequest command_request = 3;
+  }
+}
+
+message Response {
+  oneof contents {
+    VersionResponse version_response = 1;
+    ShutdownResponse shutdown_response = 2;
+    CommandResponse command_response = 3;
+  }
+}
+
+message Version {
+  int32 major = 1;
+  int32 minor = 2;
+}
+
+message VersionRequest {}
+message VersionResponse {
+  Version version = 1;
+}
+
+message ShutdownRequest {
+  // If true, clears instance and assembly state before shutting down.
+  bool clear = 1;
+  // Used to route stdio back to the client.
+  int32 client_pid = 2;
+}
+message ShutdownResponse {}
+
+message CommandRequest {
+  // The args that should be executed, including the subcommand.
+  repeated string args = 1;
+  // The directory to use for locating host tools.
+  string host_tool_directory = 2;
+  // Used to route stdio back to the client.
+  int32 client_pid = 3;
+}
+message CommandResponse {}
