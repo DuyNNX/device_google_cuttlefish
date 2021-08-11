@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "591377b8_ca860ca7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-08-11T18:29:25Z",
+      "side": 1,
+      "message": "We will eventually use virtio-console. My plan was to start it with vsock, which was already available in the library back then, and replace the communication part with virtio-console later on. Would it work?",
+      "parentUuid": "edf4cea6_621c6380",
+      "range": {
+        "startLine": 7,
+        "startChar": 58,
+        "endLine": 7,
+        "endChar": 63
+      },
+      "revId": "e4d95067659af5b41cee190f6ba155895b443f8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f67853d2_71ea3b8f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
