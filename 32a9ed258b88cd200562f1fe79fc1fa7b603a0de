@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "84e4185b_e39e9bd4",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-11T20:52:52Z",
+      "side": 1,
+      "message": "This doesn\u0027t work for file descriptors \"referring to pipes, sockets, or other objects that do not appear in the filesystem hierarchy\".\n\nhttps://lwn.net/Articles/808997/\n\npidfd_getfd was implemented to solve this problem, but was only added in Linux 5.6.\n\nhttps://man7.org/linux/man-pages/man2/pidfd_getfd.2.html",
+      "range": {
+        "startLine": 81,
+        "startChar": 6,
+        "endLine": 81,
+        "endChar": 75
+      },
+      "revId": "32a9ed258b88cd200562f1fe79fc1fa7b603a0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7de20403_b11fcfb4",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-11T20:52:52Z",
+      "side": 1,
+      "message": "Using gRPC over TCP permanently cuts this implementation off from the \"Allow users to sandbox and restrict device fleet management commands based on the user UID / GID that executes the `cvd` command.\" stretch goal mentioned in go/cf-cli.\n\nThis means that it\u0027ll be impossible to have different users on the same machine have ACLs bound to their user account, and by default allows anything with network access to the machine to send commands and thereby launch VMs.\n\nIt is still be possible to use unix sockets and protos together with a custom protocol over the socket.",
+      "range": {
+        "startLine": 104,
+        "startChar": 35,
+        "endLine": 104,
+        "endChar": 70
+      },
+      "revId": "32a9ed258b88cd200562f1fe79fc1fa7b603a0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1d3e1828_6f430f98",
@@ -19,6 +65,29 @@
         "startChar": 0,
         "endLine": 227,
         "endChar": 73
+      },
+      "revId": "32a9ed258b88cd200562f1fe79fc1fa7b603a0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63a62068_476efbac",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-11T20:52:52Z",
+      "side": 1,
+      "message": "Can this call `GetFromFile` now? It could preserve the existing semantics by calling `.release()` on the `std::unique_ptr`.",
+      "range": {
+        "startLine": 767,
+        "startChar": 2,
+        "endLine": 775,
+        "endChar": 13
       },
       "revId": "32a9ed258b88cd200562f1fe79fc1fa7b603a0de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
