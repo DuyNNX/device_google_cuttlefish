@@ -22,6 +22,30 @@
       },
       "revId": "e1db857f23d8dbba33692c37769cfa5d4ad4ef51",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "097efd6b_ede1946d",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2021-08-12T01:34:20Z",
+      "side": 0,
+      "message": "Yes, I\u0027ve created a revert for fs_format (so I plan to use blank_data_image_fmt).",
+      "parentUuid": "9605d8ed_85daff96",
+      "range": {
+        "startLine": 214,
+        "startChar": 21,
+        "endLine": 214,
+        "endChar": 50
+      },
+      "revId": "e1db857f23d8dbba33692c37769cfa5d4ad4ef51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
