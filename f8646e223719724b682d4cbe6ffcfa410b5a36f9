@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2f59328_5d16378d",
+        "filename": "common/libs/confui/packet.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-08-12T20:05:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "56c8b409_5fafc824",
+      "range": {
+        "startLine": 122,
+        "startChar": 14,
+        "endLine": 122,
+        "endChar": 19
+      },
+      "revId": "f8646e223719724b682d4cbe6ffcfa410b5a36f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a18cf7e1_0fa1a255",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-10T01:41:18Z",
       "side": 1,
       "message": "`FATAL` seems a bit severe for both of these error conditions. This will crash the process with this error.\n\nIt also kind of conflicts with the `std::optional` return type: this should be a function that can fail and return an empty `std::optional`, or a function that either returns successfully or crashes the process.",
+      "range": {
+        "startLine": 92,
+        "startChar": 14,
+        "endLine": 92,
+        "endChar": 19
+      },
+      "revId": "f8646e223719724b682d4cbe6ffcfa410b5a36f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "313ef342_36544586",
+        "filename": "common/libs/confui/protocol.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-08-12T20:05:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a18cf7e1_0fa1a255",
       "range": {
         "startLine": 92,
         "startChar": 14,

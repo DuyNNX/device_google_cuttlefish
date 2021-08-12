@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a25d0c4a_4e339ae6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-08-12T20:05:58Z",
+      "side": 1,
+      "message": "Changed to ERROR. I wrongly thought LOG(FATAL) will crash only in debug builds but not in release build.",
+      "revId": "88e5f73446aa4cef14843384eda4eab17e68c78f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
