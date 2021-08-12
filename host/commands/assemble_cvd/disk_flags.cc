@@ -406,7 +406,8 @@ static void RepackAllBootImages(const CuttlefishConfig* config) {
 
 static void GeneratePersistentBootconfig(
     const CuttlefishConfig* config,
-    const CuttlefishConfig::InstanceSpecific& instance) {
+    const CuttlefishConfig::InstanceSpecific& instance,
+    fruit::Injector<ModemSimulatorConfig>& injector) {
   const auto bootconfig_path = instance.persistent_bootconfig_path();
   if (!FileExists(bootconfig_path)) {
     CreateBlankImage(bootconfig_path, 1 /* mb */, "none");
@@ -426,7 +427,8 @@ static void GeneratePersistentBootconfig(
   }
 
   const std::string bootconfig =
-      android::base::Join(BootconfigArgsFromConfig(*config, instance), "\n") +
+      android::base::Join(BootconfigArgsFromConfig(*config, instance, injector),
+                          "\n") +
       "\n";
   ssize_t bytesWritten = WriteAll(bootconfig_fd, bootconfig);
   CHECK(bytesWritten == bootconfig.size());
@@ -441,7 +443,8 @@ static void GeneratePersistentBootconfig(
 }
 
 void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
-                            const CuttlefishConfig* config) {
+                            const CuttlefishConfig* config,
+                            fruit::Injector<ModemSimulatorConfig>& injector) {
   // Create misc if necessary
   CHECK(InitializeMiscImage(FLAGS_misc_image)) << "Failed to create misc image";
 
@@ -483,7 +486,7 @@ void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
                          FLAGS_blank_sdcard_image_mb, "sdcard");
       }
 
-      CHECK(InitBootloaderEnvPartition(*config, instance))
+      CHECK(InitBootloaderEnvPartition(*config, instance, injector))
           << "Failed to create bootloader environment partition";
 
       const auto frp = instance.factory_reset_protected_path();
@@ -491,7 +494,7 @@ void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
         CreateBlankImage(frp, 1 /* mb */, "none");
       }
 
-      GeneratePersistentBootconfig(config, instance);
+      GeneratePersistentBootconfig(config, instance, injector);
     }
   }
 

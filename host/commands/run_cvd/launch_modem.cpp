@@ -26,6 +26,7 @@
 #include "common/libs/utils/subprocess.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/known_paths.h"
+#include "host/libs/config/modem_simulator_config.h"
 
 namespace cuttlefish {
 
@@ -60,7 +61,7 @@ static bool StopModemSimulator(int id) {
 
 class ModemSimulator : public CommandSource {
  public:
-  INJECT(ModemSimulator(const CuttlefishConfig& config,
+  INJECT(ModemSimulator(const ModemSimulatorConfig& config,
                         const CuttlefishConfig::InstanceSpecific& instance))
       : config_(config), instance_(instance) {}
 
@@ -78,8 +79,7 @@ class ModemSimulator : public CommandSource {
                  : StopperResult::kStopFailure;
     });
 
-    auto sim_type = config_.modem_simulator_sim_type();
-    cmd.AddParameter(std::string{"-sim_type="} + std::to_string(sim_type));
+    cmd.AddParameter("-sim_type=", config_.SimType());
     cmd.AddParameter("-server_fds=");
     bool first_socket = true;
     for (const auto& socket : sockets_) {
@@ -97,24 +97,23 @@ class ModemSimulator : public CommandSource {
 
   // Feature
   bool Enabled() const override {
-    if (!config_.enable_modem_simulator()) {
+    if (!config_.Enable()) {
       LOG(DEBUG) << "Modem simulator not enabled";
     }
-    return config_.enable_modem_simulator();
+    return config_.Enable();
   }
   std::string Name() const override { return "ModemSimulator"; }
   std::unordered_set<Feature*> Dependencies() const override { return {}; }
 
  protected:
   bool Setup() override {
-    int instance_number = config_.modem_simulator_instance_number();
-    if (instance_number > 3 /* max value */ || instance_number < 0) {
+    if (config_.NumModems() > 3 /* max value */ || config_.NumModems() < 0) {
       LOG(ERROR)
           << "Modem simulator instance number should range between 1 and 3";
       return false;
     }
     auto ports = instance_.modem_simulator_ports();
-    for (int i = 0; i < instance_number; ++i) {
+    for (int i = 0; i < config_.NumModems(); ++i) {
       auto pos = ports.find(',');
       auto temp = (pos != std::string::npos) ? ports.substr(0, pos) : ports;
       auto port = std::stoi(temp);
@@ -130,12 +129,12 @@ class ModemSimulator : public CommandSource {
   }
 
  private:
-  const CuttlefishConfig& config_;
+  const ModemSimulatorConfig& config_;
   const CuttlefishConfig::InstanceSpecific& instance_;
   std::vector<SharedFD> sockets_;
 };
 
-fruit::Component<fruit::Required<const CuttlefishConfig,
+fruit::Component<fruit::Required<const ModemSimulatorConfig,
                                  const CuttlefishConfig::InstanceSpecific>>
 launchModemComponent() {
   return fruit::createComponent()

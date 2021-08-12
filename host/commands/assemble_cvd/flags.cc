@@ -258,13 +258,6 @@ DEFINE_bool(start_gnss_proxy, false, "Whether to start the gnss proxy.");
 DEFINE_string(gnss_file_path, "",
               "Local gnss file path for the gnss proxy");
 
-// by default, this modem-simulator is disabled
-DEFINE_bool(enable_modem_simulator, true,
-            "Enable the modem simulator to process RILD AT commands");
-// modem_simulator_sim_type=2 for test CtsCarrierApiTestCases
-DEFINE_int32(modem_simulator_sim_type, 1,
-             "Sim type: 1 for normal, 2 for CtsCarrierApiTestCases");
-
 DEFINE_bool(console, false, "Enable the serial console");
 
 DEFINE_bool(vhost_net, false, "Enable vhost acceleration of networking");
@@ -454,8 +447,8 @@ void ReadKernelConfig(KernelConfig* kernel_config) {
 } // namespace
 
 CuttlefishConfig InitializeCuttlefishConfiguration(
-    const std::string& instance_dir, int modem_simulator_count,
-    KernelConfig kernel_config, fruit::Injector<>& injector) {
+    const std::string& instance_dir, KernelConfig kernel_config,
+    fruit::Injector<ModemSimulatorConfig>& injector) {
   // At most one streamer can be started.
   CHECK(NumStreamers() <= 1);
 
@@ -614,11 +607,6 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   tmp_config_obj.set_webrtc_tcp_port_range(tcp_range);
   auto udp_range  = ParsePortRange(FLAGS_udp_port_range);
   tmp_config_obj.set_webrtc_udp_port_range(udp_range);
-
-  tmp_config_obj.set_enable_modem_simulator(FLAGS_enable_modem_simulator &&
-                                            !FLAGS_enable_minimal_mode);
-  tmp_config_obj.set_modem_simulator_instance_number(modem_simulator_count);
-  tmp_config_obj.set_modem_simulator_sim_type(FLAGS_modem_simulator_sim_type);
 
   tmp_config_obj.set_webrtc_enable_adb_websocket(
           FLAGS_webrtc_enable_adb_websocket);
@@ -797,14 +785,14 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
     is_first_instance = false;
 
     // instance.modem_simulator_ports := "" or "[port,]*port"
-    if (modem_simulator_count > 0) {
+    int num_modems = injector.get<ModemSimulatorConfig&>().NumModems();
+    if (num_modems > 0) {
       std::stringstream modem_ports;
-      for (auto index {0}; index < modem_simulator_count - 1; index++) {
-        auto port = 9200 + (modem_simulator_count * (num - 1)) + index;
+      for (auto index{0}; index < num_modems - 1; index++) {
+        auto port = 9200 + (num_modems * (num - 1)) + index;
         modem_ports << calc_vsock_port(port) << ",";
       }
-      auto port = 9200 + (modem_simulator_count * (num - 1)) +
-                  modem_simulator_count - 1;
+      auto port = 9200 + (num_modems * (num - 1)) + num_modems - 1;
       modem_ports << calc_vsock_port(port);
       instance.set_modem_simulator_ports(modem_ports.str());
     } else {

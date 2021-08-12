@@ -16,18 +16,21 @@
 
 #pragma once
 
+#include <fruit/fruit.h>
 #include <chrono>
 #include <memory>
 #include <vector>
 
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/fetcher_config.h"
+#include "host/libs/config/modem_simulator_config.h"
 
 namespace cuttlefish {
 
 bool ResolveInstanceFiles();
 bool ShouldCreateOsCompositeDisk(const CuttlefishConfig& config);
 void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
-                            const CuttlefishConfig* config);
+                            const CuttlefishConfig* config,
+                            fruit::Injector<ModemSimulatorConfig>& injector);
 
 } // namespace cuttlefish

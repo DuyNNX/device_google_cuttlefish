@@ -15,12 +15,17 @@
  */
 #pragma once
 
+#include <fruit/fruit.h>
 #include <string>
-#include <host/libs/config/cuttlefish_config.h>
+
+#include "host/libs/config/cuttlefish_config.h"
+#include "host/libs/config/modem_simulator_config.h"
 
 namespace cuttlefish {
 
-bool InitBootloaderEnvPartition(const CuttlefishConfig& config,
-                                const CuttlefishConfig::InstanceSpecific& instance);
+bool InitBootloaderEnvPartition(
+    const CuttlefishConfig& config,
+    const CuttlefishConfig::InstanceSpecific& instance,
+    fruit::Injector<ModemSimulatorConfig>& injector);
 
 } // namespace cuttlefish
