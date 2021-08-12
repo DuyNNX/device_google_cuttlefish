@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b1ada35_85f00228",
+        "filename": "host/commands/secure_env/tpm_remote_provisioning_context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1043663
+      },
+      "writtenOn": "2021-08-12T12:19:29Z",
+      "side": 1,
+      "message": "Why unused?",
+      "range": {
+        "startLine": 111,
+        "startChar": 10,
+        "endLine": 111,
+        "endChar": 23
+      },
+      "revId": "b1e93b3d7977ab3d2765a0723d8af377a13d5333",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b12b5567_09578b8e",
+        "filename": "host/commands/secure_env/tpm_remote_provisioning_context.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1043663
+      },
+      "writtenOn": "2021-08-12T12:19:29Z",
+      "side": 1,
+      "message": "Remove comment markers",
+      "range": {
+        "startLine": 38,
+        "startChar": 11,
+        "endLine": 38,
+        "endChar": 25
+      },
+      "revId": "b1e93b3d7977ab3d2765a0723d8af377a13d5333",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
