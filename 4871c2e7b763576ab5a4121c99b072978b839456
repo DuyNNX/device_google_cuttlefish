@@ -86,6 +86,24 @@
       "message": "Dmitry, Enrico, Roman: if we have fixes in alternative forks (yukawa, trout) of the goldfish \"tinyalsa\" HAL, can we check if they have already been applied to goldfish and if not please apply them?",
       "revId": "4871c2e7b763576ab5a4121c99b072978b839456",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15e1fb7f_9259fc0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2021-08-12T17:35:33Z",
+      "side": 1,
+      "message": "I will check with Hao Chen this afternoon since he worked on those patches \u0026 get back to you",
+      "parentUuid": "799c16de_c8183b75",
+      "revId": "4871c2e7b763576ab5a4121c99b072978b839456",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
