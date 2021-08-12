@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48c3bd91_4dea3fdf",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2021-08-12T01:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4dadf26_7912fba6",
+      "range": {
+        "startLine": 180,
+        "startChar": 12,
+        "endLine": 180,
+        "endChar": 21
+      },
+      "revId": "19e25932b32cfa69ff2f290921234601c8867478",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "531b1bf8_89e3d52e",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f9e7e9c_d71ff5b1",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2021-08-12T01:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "531b1bf8_89e3d52e",
+      "range": {
+        "startLine": 183,
+        "startChar": 6,
+        "endLine": 183,
+        "endChar": 21
+      },
+      "revId": "19e25932b32cfa69ff2f290921234601c8867478",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "208bb911_dfdb6223",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-08-11T19:59:58Z",
       "side": 1,
       "message": "nit: the argument to getFsType is std::string, so this doesn\u0027t need to call `.c_str()`.",
+      "range": {
+        "startLine": 215,
+        "startChar": 34,
+        "endLine": 215,
+        "endChar": 42
+      },
+      "revId": "19e25932b32cfa69ff2f290921234601c8867478",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0bee786_c5b8946e",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2021-08-12T01:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "208bb911_dfdb6223",
       "range": {
         "startLine": 215,
         "startChar": 34,
@@ -107,6 +179,30 @@
       "side": 1,
       "message": "The issue is that the build system doesn\u0027t transitively add shared library dependencies to executables.\n\nAnother alternative here would be to move `host/libs/config/data_image.cpp` into a different shared library so only the users of `host/libs/config/data_image.h` need to inherit the `libext2_blkid` dependency.",
       "parentUuid": "b8e8513f_9e3254de",
+      "range": {
+        "startLine": 32,
+        "startChar": 9,
+        "endLine": 32,
+        "endChar": 22
+      },
+      "revId": "19e25932b32cfa69ff2f290921234601c8867478",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9c29904_c2381979",
+        "filename": "host/libs/vm_manager/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2021-08-12T01:40:34Z",
+      "side": 1,
+      "message": "Cody is correct, I did attempt to add libext2_blkid to another lib first but the build system can\u0027t handle that due to this bug: b/169779783",
+      "parentUuid": "b6ac6a53_4e1a16f4",
       "range": {
         "startLine": 32,
         "startChar": 9,
