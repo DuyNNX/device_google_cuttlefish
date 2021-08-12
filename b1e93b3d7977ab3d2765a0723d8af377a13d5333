@@ -45,6 +45,30 @@
       },
       "revId": "b1e93b3d7977ab3d2765a0723d8af377a13d5333",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a279fac_def56455",
+        "filename": "host/commands/secure_env/tpm_remote_provisioning_context.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115498
+      },
+      "writtenOn": "2021-08-12T19:28:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b12b5567_09578b8e",
+      "range": {
+        "startLine": 38,
+        "startChar": 11,
+        "endLine": 38,
+        "endChar": 25
+      },
+      "revId": "b1e93b3d7977ab3d2765a0723d8af377a13d5333",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
