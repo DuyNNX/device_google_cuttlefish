@@ -71,7 +71,8 @@ std::vector<std::string> VmManagerBootconfig(const CuttlefishConfig& config) {
 
 std::vector<std::string> BootconfigArgsFromConfig(
     const CuttlefishConfig& config,
-    const CuttlefishConfig::InstanceSpecific& instance) {
+    const CuttlefishConfig::InstanceSpecific& instance,
+    fruit::Injector<ModemSimulatorConfig>& injector) {
   std::vector<std::string> bootconfig_args;
 
   AppendVector(&bootconfig_args, VmManagerBootconfig(config));
@@ -148,7 +149,8 @@ std::vector<std::string> BootconfigArgsFromConfig(
         concat("androidboot.vsock_camera_cid=", instance.vsock_guest_cid()));
   }
 
-  if (config.enable_modem_simulator() &&
+  auto& modem_simulator_config = injector.get<ModemSimulatorConfig&>();
+  if (modem_simulator_config.Enable() &&
       instance.modem_simulator_ports() != "") {
     bootconfig_args.push_back(concat("androidboot.modem_simulator_ports=",
                                      instance.modem_simulator_ports()));

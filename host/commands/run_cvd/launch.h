@@ -26,6 +26,7 @@
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/feature.h"
 #include "host/libs/config/kernel_log_pipe_provider.h"
+#include "host/libs/config/modem_simulator_config.h"
 
 namespace cuttlefish {
 
@@ -34,7 +35,7 @@ fruit::Component<fruit::Required<const CuttlefishConfig,
                  KernelLogPipeProvider>
 launchComponent();
 
-fruit::Component<fruit::Required<const CuttlefishConfig,
+fruit::Component<fruit::Required<const ModemSimulatorConfig,
                                  const CuttlefishConfig::InstanceSpecific>>
 launchModemComponent();
 

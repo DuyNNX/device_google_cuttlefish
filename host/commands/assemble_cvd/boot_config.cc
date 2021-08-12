@@ -80,9 +80,10 @@ size_t WriteEnvironment(const CuttlefishConfig& config,
 
 }  // namespace
 
-
-bool InitBootloaderEnvPartition(const CuttlefishConfig& config,
-                                const CuttlefishConfig::InstanceSpecific& instance) {
+bool InitBootloaderEnvPartition(
+    const CuttlefishConfig& config,
+    const CuttlefishConfig::InstanceSpecific& instance,
+    fruit::Injector<ModemSimulatorConfig>& injector) {
   auto boot_env_image_path = instance.uboot_env_image_path();
   auto tmp_boot_env_image_path = boot_env_image_path + ".tmp";
   auto uboot_env_path = instance.PerInstancePath("mkenvimg_input");
@@ -92,8 +93,8 @@ bool InitBootloaderEnvPartition(const CuttlefishConfig& config,
   // need to be passed in via the uboot env. This won't be an issue for protect
   // kvm which is running a kernel with bootconfig support.
   if (!config.bootconfig_supported()) {
-    auto bootconfig_args =
-        android::base::Join(BootconfigArgsFromConfig(config, instance), " ");
+    auto bootconfig_args = android::base::Join(
+        BootconfigArgsFromConfig(config, instance, injector), " ");
     // "androidboot.hardware" kernel parameter has changed to "hardware" in
     // bootconfig and needs to be replaced before being used in the kernel
     // cmdline.
