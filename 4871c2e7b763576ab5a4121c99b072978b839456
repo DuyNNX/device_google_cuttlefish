@@ -16,6 +16,23 @@
       "message": "Thanks Jorge!",
       "revId": "4871c2e7b763576ab5a4121c99b072978b839456",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "794ec12d_4eab7f59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1031448
+      },
+      "writtenOn": "2021-08-12T16:39:58Z",
+      "side": 1,
+      "message": "Any specific reason for this switch? We were using Cuttlefish generic Audio HAL for long (and Goldfish before that) before switching to Yukawa\u0027 audio HAL because it fixed occasional audio under-run errors and static noises we saw on db845c. I wonder if it is worth switching db845c back to Goldfish again.",
+      "revId": "4871c2e7b763576ab5a4121c99b072978b839456",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
