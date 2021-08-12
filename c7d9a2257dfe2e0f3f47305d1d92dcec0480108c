@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f850f47a_8301ab9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-08-12T20:15:05Z",
+      "side": 1,
+      "message": "Looks like we need to make this module host available:\n\nerror: device/google/cuttlefish/host/libs/config/Android.bp:20:1: dependency \"libext2_blkid\" of \"libcuttlefish_host_config\" missing variant:\n  os:android,image:vendor.Tiramisu,arch:arm64_armv8-a,sdk:,link:shared\navailable variants:\n  os:linux_glibc,arch:x86_64 (alias to os:linux_glibc,arch:x86_64,link:shared)\n  os:linux_glibc,arch:x86_64,link:static\n  os:linux_glibc,arch:x86_64,link:shared\n  os:linux_glibc,arch:x86 (alias to os:linux_glibc,arch:x86,link:shared)\n  os:linux_glibc,arch:x86,link:static\n  os:linux_glibc,arch:x86,link:shared\n  os:windows,arch:x86 (alias to os:windows,arch:x86,link:shared)\n  os:windows,arch:x86,link:static\n  os:windows,arch:x86,link:shared\n  os:windows,arch:x86_64 (alias to os:windows,arch:x86_64,link:shared)\n  os:windows,arch:x86_64,link:static\n  os:windows,arch:x86_64,link:shared\n  os:android,image:,arch:arm64_armv8-a (alias to os:android,image:,arch:arm64_armv8-a,sdk:,link:shared,version:)\n  os:android,image:,arch:arm64_armv8-a,sdk: (alias to os:android,image:,arch:arm64_armv8-a,sdk:,link:shared,version:)\n  os:android,image:,arch:arm64_armv8-a,sdk:,link:static\n  os:android,image:,arch:arm64_armv8-a,sdk:,link:shared (alias to os:android,image:,arch:arm64_armv8-a,sdk:,link:shared,version:)\n  os:android,image:,arch:arm64_armv8-a,sdk:,link:shared,version:\n  os:android,image:,arch:arm64_armv8-a,sdk:,link:shared,version:latest (alias to os:android,image:,arch:arm64_armv8-a,sdk:,link:shared,version:)\n  os:android,image:,arch:arm_armv8-a (alias to os:android,image:,arch:arm_armv8-a,sdk:,link:shared,version:)\n  os:android,image:,arch:arm_armv8-a,sdk: (alias to os:android,image:,arch:arm_armv8-a,sdk:,link:shared,version:)\n  os:android,image:,arch:arm_armv8-a,sdk:,link:static\n  os:android,image:,arch:arm_armv8-a,sdk:,link:shared (alias to os:android,image:,arch:arm_armv8-a,sdk:,link:shared,version:)\n  os:android,image:,arch:arm_armv8-a,sdk:,link:shared,version:\n  os:android,image:,arch:arm_armv8-a,sdk:,link:shared,version:latest (alias to os:android,image:,arch:arm_armv8-a,sdk:,link:shared,version:)\n  os:android,image:ramdisk,arch:arm64_armv8-a (alias to os:android,image:ramdisk,arch:arm64_armv8-a,sdk:,link:shared)\n  os:android,image:ramdisk,arch:arm64_armv8-a,sdk: (alias to os:android,image:ramdisk,arch:arm64_armv8-a,sdk:,link:shared)\n  os:android,image:ramdisk,arch:arm64_armv8-a,sdk:,link:static\n  os:android,image:ramdisk,arch:arm64_armv8-a,sdk:,link:shared\n  os:android,image:vendor_ramdisk,arch:arm64_armv8-a (alias to os:android,image:vendor_ramdisk,arch:arm64_armv8-a,sdk:,link:shared)\n  os:android,image:vendor_ramdisk,arch:arm64_armv8-a,sdk: (alias to os:android,image:vendor_ramdisk,arch:arm64_armv8-a,sdk:,link:shared)\n  os:android,image:vendor_ramdisk,arch:arm64_armv8-a,sdk:,link:static\n  os:android,image:vendor_ramdisk,arch:arm64_armv8-a,sdk:,link:shared\n  os:android,image:recovery,arch:arm64_armv8-a (alias to os:android,image:recovery,arch:arm64_armv8-a,sdk:,link:shared,version:)\n  os:android,image:recovery,arch:arm64_armv8-a,sdk: (alias to os:android,image:recovery,arch:arm64_armv8-a,sdk:,link:shared,version:)\n  os:android,image:recovery,arch:arm64_armv8-a,sdk:,link:static\n  os:android,image:recovery,arch:arm64_armv8-a,sdk:,link:shared (alias to os:android,image:recovery,arch:arm64_armv8-a,sdk:,link:shared,version:)\n  os:android,image:recovery,arch:arm64_armv8-a,sdk:,link:shared,version:\n  os:android,image:recovery,arch:arm64_armv8-a,sdk:,link:shared,version:latest (alias to os:android,image:recovery,arch:arm64_armv8-a,sdk:,link:shared,version:)\nninja: build stopped: subcommand failed.",
+      "revId": "c7d9a2257dfe2e0f3f47305d1d92dcec0480108c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
