@@ -33,6 +33,7 @@
 #include "host/libs/config/config_flag.h"
 #include "host/libs/config/custom_actions.h"
 #include "host/libs/config/fetcher_config.h"
+#include "host/libs/config/modem_simulator_config.h"
 
 using cuttlefish::StringFromEnv;
 
@@ -45,8 +46,6 @@ DEFINE_bool(resume, true, "Resume using the disk from the last session, if "
                           "will be reset to the state it was initially launched "
                           "in. This flag is ignored if the underlying partition "
                           "images have been updated since the first launch.");
-DEFINE_int32(modem_simulator_count, 1,
-             "Modem simulator count corresponding to maximum sim number");
 
 namespace cuttlefish {
 namespace {
@@ -99,7 +98,7 @@ bool SaveConfig(const CuttlefishConfig& tmp_config_obj) {
 
 const CuttlefishConfig* InitFilesystemAndCreateConfig(
     FetcherConfig fetcher_config, KernelConfig kernel_config,
-    fruit::Injector<>& injector) {
+    fruit::Injector<ModemSimulatorConfig>& injector) {
   std::string assembly_dir_parent = AbsolutePath(FLAGS_assembly_dir);
   while (assembly_dir_parent[assembly_dir_parent.size() - 1] == '/') {
     assembly_dir_parent =
@@ -128,7 +127,6 @@ const CuttlefishConfig* InitFilesystemAndCreateConfig(
     // two operations, as those will assume they can read the config object from
     // disk.
     auto config = InitializeCuttlefishConfiguration(FLAGS_instance_dir,
-                                                    FLAGS_modem_simulator_count,
                                                     kernel_config, injector);
     std::set<std::string> preserving;
     bool create_os_composite_disk = ShouldCreateOsCompositeDisk(config);
@@ -158,7 +156,8 @@ const CuttlefishConfig* InitFilesystemAndCreateConfig(
       preserving.insert("uboot_env.img");
       preserving.insert("factory_reset_protected.img");
       std::stringstream ss;
-      for (int i = 0; i < FLAGS_modem_simulator_count; i++) {
+      auto& modem_simulator_config = injector.get<ModemSimulatorConfig&>();
+      for (int i = 0; i < modem_simulator_config.NumModems(); i++) {
         ss.clear();
         ss << "iccprofile_for_sim" << i << ".xml";
         preserving.insert(ss.str());
@@ -196,7 +195,7 @@ const CuttlefishConfig* InitFilesystemAndCreateConfig(
   auto config = CuttlefishConfig::Get();
   CHECK(config) << "Failed to obtain config singleton";
 
-  CreateDynamicDiskFiles(fetcher_config, config);
+  CreateDynamicDiskFiles(fetcher_config, config, injector);
 
   return config;
 }
@@ -217,14 +216,15 @@ static void ExtractKernelParamsFromFetcherConfig(
                                google::FlagSettingMode::SET_FLAGS_DEFAULT);
 }
 
-fruit::Component<> FlagsComponent() {
+fruit::Component<ModemSimulatorConfig> FlagsComponent() {
   return fruit::createComponent()
       .install(AdbConfigComponent)
       .install(AdbConfigFlagComponent)
       .install(AdbConfigFragmentComponent)
       .install(GflagsComponent)
       .install(ConfigFlagComponent)
-      .install(CustomActionsComponent);
+      .install(CustomActionsComponent)
+      .install(ModemSimulatorConfigComponent);
 }
 
 } // namespace
@@ -278,7 +278,7 @@ int AssembleCvdMain(int argc, char** argv) {
     }
   }
 
-  fruit::Injector<> injector(FlagsComponent);
+  fruit::Injector<ModemSimulatorConfig> injector(FlagsComponent);
   auto flag_features = injector.getMultibindings<FlagFeature>();
   if (!FlagFeature::ProcessFlags(flag_features, args)) {
     LOG(ERROR) << "Failed to parse flags.";
