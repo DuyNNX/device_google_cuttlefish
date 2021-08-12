@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78a213e7_0b6243d7",
+        "filename": "host/commands/secure_env/tpm_remote_provisioning_context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1115498
+      },
+      "writtenOn": "2021-08-12T19:40:17Z",
+      "side": 1,
+      "message": "Same as for the other CL, it\u0027s just not needed in most environments.",
+      "parentUuid": "6b1ada35_85f00228",
+      "range": {
+        "startLine": 111,
+        "startChar": 10,
+        "endLine": 111,
+        "endChar": 23
+      },
+      "revId": "b1e93b3d7977ab3d2765a0723d8af377a13d5333",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b12b5567_09578b8e",
