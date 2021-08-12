@@ -45,6 +45,7 @@
 #include "host/libs/config/config_fragment.h"
 #include "host/libs/config/custom_actions.h"
 #include "host/libs/config/cuttlefish_config.h"
+#include "host/libs/config/modem_simulator_config.h"
 #include "host/libs/vm_manager/vm_manager.h"
 
 namespace cuttlefish {
@@ -118,6 +119,7 @@ fruit::Component<ServerLoop> runCvdComponent(
       .install(launchComponent)
       .install(launchModemComponent)
       .install(launchStreamerComponent)
+      .install(ModemSimulatorConfigComponent)
       .install(serverLoopComponent)
       .install(validationComponent);
 }

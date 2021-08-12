@@ -9,6 +9,7 @@
 #include "common/libs/utils/environment.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/fetcher_config.h"
+#include "host/libs/config/modem_simulator_config.h"
 
 namespace cuttlefish {
 
@@ -20,8 +21,8 @@ struct KernelConfig {
 bool GetKernelConfigAndSetDefaults(KernelConfig* kernel_config);
 // Must be called after ParseCommandLineFlags.
 CuttlefishConfig InitializeCuttlefishConfiguration(
-    const std::string& instance_dir, int modem_simulator_count,
-    KernelConfig kernel_config, fruit::Injector<>& injector);
+    const std::string& instance_dir, KernelConfig kernel_config,
+    fruit::Injector<ModemSimulatorConfig>& injector);
 
 std::string GetConfigFilePath(const CuttlefishConfig& config);
 std::string GetCuttlefishEnvPath();
