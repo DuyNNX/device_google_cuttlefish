@@ -51,6 +51,24 @@
       "parentUuid": "794ec12d_4eab7f59",
       "revId": "4871c2e7b763576ab5a4121c99b072978b839456",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04ce0628_23a28c82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-08-12T17:17:18Z",
+      "side": 1,
+      "message": "Cuttlefish\u0027s HAL was forked from goldfish\u0027s a long time ago and never updated. IIRC it was version 2.0, while the current one on goldfish is 6.0.",
+      "parentUuid": "1bf70525_d5228bdb",
+      "revId": "4871c2e7b763576ab5a4121c99b072978b839456",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
