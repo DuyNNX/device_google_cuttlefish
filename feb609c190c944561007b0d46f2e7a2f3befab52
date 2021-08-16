@@ -68,6 +68,24 @@
       "parentUuid": "6c0b2388_91d06a41",
       "revId": "feb609c190c944561007b0d46f2e7a2f3befab52",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b98aed47_b3dd4bfc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2021-08-16T23:11:11Z",
+      "side": 1,
+      "message": "Right\n\naosp/ AOSP\nag/ googleplex-android\npa/ partner-android",
+      "parentUuid": "42818731_bec817f8",
+      "revId": "feb609c190c944561007b0d46f2e7a2f3befab52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
