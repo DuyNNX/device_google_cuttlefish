@@ -117,7 +117,7 @@ void HostServer::Start() {
 
 void HostServer::HalCmdFetcherLoop(SharedFD cli_socket, int q_id) {
   while (true) {
-    auto opted_msg = RecvConfUiMsg(cli_socket);
+    auto opted_msg = RecvConfUiMsg(GetCurrentSessionId(), cli_socket);
     if (!opted_msg) {
       ConfUiLog(ERROR) << "Error in RecvConfUiMsg from HAL";
       continue;
@@ -145,8 +145,8 @@ bool HostServer::SendUserSelection(UserResponse::type selection) {
     return false;  // not reaching here
   }
 
-  ConfUiMessage input{GetCurrentSessionId(),
-                      ToString(ConfUiCmd::kUserInputEvent), selection};
+  ConfUiMessage input =
+      CreateFromrUserSelection(GetCurrentSessionId(), selection);
 
   input_multiplexer_.Push(user_input_evt_q_id_, std::move(input));
   return true;
@@ -224,7 +224,6 @@ std::unique_ptr<Session> HostServer::ComputeCurrentSession(
     ConfUiLog(DEBUG) << "In Session" << GetCurrentSessionId() << ", "
                      << "in state" << GetCurrentState() << ", "
                      << "received input from " << src << " cmd =" << cmd_str
-                     << " and additional_info =" << additional_info
                      << " going to session " << session_id;
 
     FsmInput fsm_input = ToFsmInput(input);
@@ -254,7 +253,7 @@ std::unique_ptr<Session> HostServer::ComputeCurrentSession(
 
     if (is_user_input) {
       curr_session_->Transition(is_user_input, hal_cli_socket_, fsm_input,
-                                additional_info);
+                                input);
     } else {
       ConfUiCmd cmd = ToCmd(cmd_str);
       switch (cmd) {
@@ -269,7 +268,7 @@ std::unique_ptr<Session> HostServer::ComputeCurrentSession(
           break;
         default:
           curr_session_->Transition(is_user_input, hal_cli_socket_, fsm_input,
-                                    additional_info);
+                                    input);
           break;
       }
     }

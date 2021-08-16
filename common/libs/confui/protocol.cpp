@@ -22,11 +22,19 @@
 
 #include <android-base/strings.h>
 
+#include "common/libs/confui/packet.h"
 #include "common/libs/confui/utils.h"
 #include "common/libs/fs/shared_buf.h"
 
 namespace cuttlefish {
 namespace confui {
+template <typename... Args>
+static bool Send(SharedFD fd, const ConfUiCmd cmd,
+                 const std::string& session_id, Args&&... args) {
+  return packet::WritePayload(fd, session_id, ToString(cmd), session_id,
+                              std::forward<Args>(args)...);
+}
+
 std::string ToDebugString(const ConfUiCmd& cmd, const bool is_debug) {
   std::stringstream ss;
   ss << "of " << Enum2Base(cmd);
@@ -52,7 +60,19 @@ std::string ToDebugString(const ConfUiCmd& cmd, const bool is_debug) {
 
 std::string ToString(const ConfUiCmd& cmd) { return ToDebugString(cmd, false); }
 std::string ToString(const ConfUiMessage& msg) {
-  return "[" + msg.session_id_ + ", " + msg.type_ + ", " + msg.msg_ + "]";
+  std::stringstream ss;
+  ss << "[" << msg.session_id_ << "," << msg.type_ << ", ";
+  for (auto const& token : msg.msg_) {
+    std::string s{token.cbegin(), token.cend()};
+    ss << s << ", ";
+  }
+  std::string result = ss.str();
+  if (msg.msg_.size() > 0) {
+    result.pop_back();
+    result.pop_back();
+  }
+  result.append("]");
+  return result;
 }
 
 ConfUiCmd ToCmd(std::uint32_t i) {
@@ -86,22 +106,26 @@ ConfUiCmd ToCmd(const std::string& cmd_str) {
   return ConfUiCmd::kUnknown;
 }
 
-std::optional<std::tuple<bool, std::string>> FromCliAckCmd(
-    const std::string& message) {
-  auto colon_pos = message.find_first_of(":");
-  if (colon_pos == std::string::npos) {
-    ConfUiLog(ERROR) << "Received message, \"" << message
-                     << "\" is ill-formatted ";
-    return std::nullopt;
+std::string ToString(const teeui::UIOption ui_opt) {
+  if (ui_opt == teeui::UIOption::AccessibilityInverted) {
+    return "accessibility_inverted";
   }
-  std::string header = message.substr(0, colon_pos);
-  std::string msg = message.substr(colon_pos + 1);
-  if (header != "error" && header != "success") {
-    ConfUiLog(ERROR) << "Received message, \"" << message
-                     << "\" has a wrong header";
-    return std::nullopt;
+  if (ui_opt == teeui::UIOption::AccessibilityMagnified) {
+    return "accessibility_magnified";
   }
-  return {std::tuple{(header == "success"), msg}};
+  ConfUiLog(ERROR) << "The given UI option is not recognized by ConfUI library."
+                   << " Update the library accordingly.";
+  return "";
+}
+
+std::optional<teeui::UIOption> ToUiOption(const std::string& src) {
+  if (src == "accessibility_inverted") {
+    return {teeui::UIOption::AccessibilityInverted};
+  }
+  if (src == "accessibility_magnified") {
+    return {teeui::UIOption::AccessibilityMagnified};
+  }
+  return std::nullopt;
 }
 
 std::string ToCliAckMessage(const bool is_success, const std::string& message) {
@@ -120,77 +144,84 @@ std::string ToCliAckErrorMsg(const std::string& message) {
   return ToCliAckMessage(false, message);
 }
 
-template <typename... Args>
-bool WritePayload(SharedFD fd, const ConfUiCmd cmd,
-                  const std::string& session_id, Args&&... args) {
-  return packet::WritePayload(fd, session_id, ToString(cmd), session_id,
-                              std::forward<Args>(args)...);
-}
-
-ConfUiMessage PayloadToConfUiMessage(const std::string& str_to_parse) {
-  auto tokens = android::base::Split(str_to_parse, ":");
-  ConfUiCheck(tokens.size() >= 3)
-      << "PayloadToConfUiMessage takes \"" + str_to_parse + "\""
-      << "and does not have 3 tokens";
-  std::string msg;
-  std::for_each(tokens.begin() + 2, tokens.end() - 1,
-                [&msg](auto& token) { msg.append(token + ":"); });
-  msg.append(*tokens.rbegin());
-  return {tokens[0], tokens[1], msg};
-}
-
-static std::optional<ConfUiMessage> ReadPayload(SharedFD s) {
-  if (!s->IsOpen()) {
+std::optional<ConfUiMessage> RecvConfUiMsg(const std::string& session_id,
+                                           SharedFD fd) {
+  if (!fd->IsOpen()) {
     ConfUiLog(ERROR) << "file, socket, etc, is not open to read";
     return std::nullopt;
   }
-  auto payload_read = packet::ReadPayload(s);
-  if (!payload_read) {
+
+  auto confui_packet_opt = packet::ReadPayload(fd);
+  if (!confui_packet_opt) {
     return std::nullopt;
   }
-  auto msg_to_parse = payload_read.value();
-  auto [session_id, type, contents] = PayloadToConfUiMessage(msg_to_parse);
-  return {{session_id, type, contents}};
-}
 
-std::optional<ConfUiMessage> RecvConfUiMsg(SharedFD fd) {
-  return ReadPayload(fd);
-}
-
-std::optional<std::tuple<bool, std::string>> RecvAck(
-    SharedFD fd, const std::string& session_id) {
-  auto conf_ui_msg = RecvConfUiMsg(fd);
-  if (!conf_ui_msg) {
-    ConfUiLog(ERROR) << "Received Ack failed due to communication.";
-    return std::nullopt;
-  }
-  auto [recv_session_id, type, contents] = conf_ui_msg.value();
+  auto confui_packet = confui_packet_opt.value();
+  auto recv_session_id = confui_packet.session_id_;
   if (session_id != recv_session_id) {
-    ConfUiLog(ERROR) << "Received Session ID is not the expected one,"
-                     << session_id;
+    ConfUiLog(ERROR) << "Received Session ID (" << recv_session_id
+                     << ") is not the expected one (" << session_id << ")";
     return std::nullopt;
   }
+  return {{confui_packet.session_id_, confui_packet.type_,
+           confui_packet.additional_info_}};
+}
+
+std::optional<ConfUiAckMessage> IntoCliAckCmd(const ConfUiMessage& message) {
+  auto type = message.type_;
+  auto& contents = message.msg_;
   if (ToCmd(type) != ConfUiCmd::kCliAck) {
     ConfUiLog(ERROR) << "Received cmd is not ack but " << type;
     return std::nullopt;
   }
-  return FromCliAckCmd(contents);
+
+  if (contents.size() != 2) {
+    ConfUiLog(ERROR)
+        << "Ack message should only have pass/fail and a status message";
+    return std::nullopt;
+  }
+
+  const std::string success_str(contents[0].begin(), contents[0].end());
+  const bool is_success = (success_str == "success");
+  const std::string status_message(contents[1].begin(), contents[1].end());
+  ConfUiAckMessage ack_msg{message.session_id_, is_success, status_message};
+  return {ack_msg};
+}
+
+std::optional<ConfUiStartMessage> IntoStartCmd(const ConfUiMessage& message) {
+  if (message.msg_.size() < 4) {
+    ConfUiLog(ERROR) << "ConfUiMessage for kStart is ill-formatted: "
+                     << ToString(message);
+    return std::nullopt;
+  }
+  std::vector<teeui::UIOption> ui_opts;
+  for (auto itr = message.msg_.begin() + 3; itr != message.msg_.end(); itr++) {
+    std::string opt_str{itr->begin(), itr->end()};
+    auto ui_opt_optional = ToUiOption(opt_str);
+    if (!ui_opt_optional) {
+      ConfUiLog(ERROR) << "Wrong UiOption String : " << opt_str;
+      return std::nullopt;
+    }
+    ui_opts.emplace_back(ui_opt_optional.value());
+  }
+  ConfUiStartMessage sm{
+      message.session_id_,
+      std::string(message.msg_[0].begin(), message.msg_[0].end()),
+      message.msg_[1],
+      std::string(message.msg_[2].begin(), message.msg_[2].end()), ui_opts};
+  return {sm};
 }
 
 bool SendAck(SharedFD fd, const std::string& session_id, const bool is_success,
-             const std::string& additional_info) {
-  return SendCmd(fd, session_id, ConfUiCmd::kCliAck,
-                 ToCliAckMessage(is_success, additional_info));
+             const std::string& status_message) {
+  std::string success_fail_str = is_success ? "success" : "fail";
+  return Send(fd, ConfUiCmd::kCliAck, session_id, success_fail_str,
+              status_message);
 }
 
 bool SendResponse(SharedFD fd, const std::string& session_id,
                   const std::string& additional_info) {
-  return WritePayload(fd, ConfUiCmd::kCliRespond, session_id, additional_info);
-}
-
-bool SendCmd(SharedFD fd, const std::string& session_id, ConfUiCmd cmd,
-             const std::string& additional_info) {
-  return WritePayload(fd, cmd, session_id, additional_info);
+  return Send(fd, ConfUiCmd::kCliRespond, session_id, additional_info);
 }
 
 }  // end of namespace confui
