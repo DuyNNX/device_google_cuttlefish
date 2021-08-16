@@ -17,6 +17,12 @@
 #include "host/libs/confui/server_common.h"
 namespace cuttlefish {
 namespace confui {
+std::unique_ptr<ConfUiMessage> CreateFromrUserSelection(
+    const std::string& session_id, const UserResponse::type user_selection) {
+  return std::make_unique<ConfUiUserSelectionMessage>(session_id,
+                                                      user_selection);
+}
+
 static FsmInput UserEvtToFsmInput(UserResponse::type user_response) {
   if (user_response == UserResponse::kConfirm) {
     return FsmInput::kUserUnknown;
@@ -27,10 +33,13 @@ static FsmInput UserEvtToFsmInput(UserResponse::type user_response) {
   return FsmInput::kUserUnknown;
 }
 
-FsmInput ToFsmInput(const ConfUiMessage& confui_msg) {
-  ConfUiCmd cmd = ToCmd(confui_msg.type_);
+FsmInput ToFsmInput(const ConfUiMessage& msg) {
+  const auto cmd = msg.type_;
   if (cmd == ConfUiCmd::kUserInputEvent) {
-    return UserEvtToFsmInput(confui_msg.msg_);
+    const auto& user_input =
+        static_cast<const ConfUiUserSelectionMessage&>(msg);
+    const auto& response = user_input.response_;
+    return UserEvtToFsmInput(response);
   }
   const auto hal_cmd = cmd;
   switch (hal_cmd) {
@@ -50,7 +59,8 @@ FsmInput ToFsmInput(const ConfUiMessage& confui_msg) {
     case ConfUiCmd::kCliRespond:
     default:
       ConfUiLog(FATAL) << "The" << ToString(hal_cmd)
-                       << "is not handled by Session";
+                       << "is not handled by the Session FSM but "
+                       << "directly calls Abort()";
   }
   return FsmInput::kHalUnknown;
 }
