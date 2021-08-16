@@ -17,6 +17,27 @@
 #include "host/libs/confui/server_common.h"
 namespace cuttlefish {
 namespace confui {
+// TODO(kwstephenkim): add signing here
+ConfUiMessage CreateFromrUserSelection(
+    const std::string& session_id, const UserResponse::type user_selection) {
+  ConfUiMessage conf_ui_message;
+  conf_ui_message.session_id_ = session_id;
+  conf_ui_message.type_ = ToString(ConfUiCmd::kUserInputEvent);
+  conf_ui_message.msg_.emplace_back(user_selection.begin(),
+                                    user_selection.end());
+  return conf_ui_message;
+}
+
+// TODO(kwstephenkim): add signing here
+ConfUiUserSelectionMessage IntoUserSelectionMessage(
+    const ConfUiMessage& conf_ui_message) {
+  ConfUiUserSelectionMessage result;
+  result.session_id_ = conf_ui_message.session_id_;
+  result.response_ = std::string{conf_ui_message.msg_[0].begin(),
+                                 conf_ui_message.msg_[0].end()};
+  return result;
+}
+
 static FsmInput UserEvtToFsmInput(UserResponse::type user_response) {
   if (user_response == UserResponse::kConfirm) {
     return FsmInput::kUserUnknown;
@@ -30,7 +51,8 @@ static FsmInput UserEvtToFsmInput(UserResponse::type user_response) {
 FsmInput ToFsmInput(const ConfUiMessage& confui_msg) {
   ConfUiCmd cmd = ToCmd(confui_msg.type_);
   if (cmd == ConfUiCmd::kUserInputEvent) {
-    return UserEvtToFsmInput(confui_msg.msg_);
+    auto user_selection_message = IntoUserSelectionMessage(confui_msg);
+    return UserEvtToFsmInput(user_selection_message.response_);
   }
   const auto hal_cmd = cmd;
   switch (hal_cmd) {

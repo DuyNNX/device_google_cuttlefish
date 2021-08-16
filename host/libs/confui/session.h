@@ -16,7 +16,9 @@
 
 #pragma once
 
+#include <atomic>
 #include <memory>
+#include <string>
 
 #include "common/libs/confui/confui.h"
 #include "host/libs/confui/host_mode_ctrl.h"
@@ -50,7 +52,7 @@ class Session {
 
   MainLoopState Transition(const bool is_user_input, SharedFD& hal_cli,
                            const FsmInput fsm_input,
-                           const std::string& additional_info);
+                           const ConfUiMessage& additional_info);
 
   /**
    * this make a transition from kWaitStop or kInSession to kSuspend
@@ -73,12 +75,13 @@ class Session {
    *
    * note that this does not check host_ctrl_mode_
    */
-  bool RenderDialog(const std::string& msg, const std::string& locale);
+  bool RenderDialog(const std::string& prompt_text, const std::string& locale);
 
   // transition actions on each state per input
   // the new state will be save to the state_ at the end of each call
   void HandleInit(const bool is_user_input, SharedFD hal_cli,
-                  const FsmInput fsm_input, const std::string& additional_info);
+                  const FsmInput fsm_input,
+                  const ConfUiMessage& additional_info);
 
   void HandleWaitStop(const bool is_user_input, SharedFD hal_cli,
                       const FsmInput fsm_input);
