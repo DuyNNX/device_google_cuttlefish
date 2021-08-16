@@ -52,5 +52,15 @@ std::string ToString(const MainLoopState& state);
 
 FsmInput ToFsmInput(const ConfUiMessage& confui_msg);
 
+struct ConfUiUserSelectionMessage {
+  std::string session_id_;
+  UserResponse::type response_;    // plain format
+  std::vector<std::uint8_t> sign;  // signed value
+};
+
+ConfUiUserSelectionMessage IntoUserSelectionMessage(
+    const ConfUiMessage& conf_ui_message);
+ConfUiMessage CreateFromrUserSelection(const std::string& session_id,
+                                       const UserResponse::type user_selection);
 }  // end of namespace confui
 }  // end of namespace cuttlefish

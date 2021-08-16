@@ -20,7 +20,8 @@
 #include <string>
 #include <tuple>
 
-#include "common/libs/confui/packet.h"
+#include <teeui/common_message_types.h>  // /system/teeui/libteeui/.../include
+
 #include "common/libs/fs/shared_fd.h"
 
 namespace cuttlefish {
@@ -54,36 +55,58 @@ struct UserResponse {
 // invalid/ignored session id
 constexpr char SESSION_ANY[] = "";
 
-std::optional<std::tuple<bool, std::string>> FromCliAckCmd(
-    const std::string& message);
-
 std::string ToCliAckMessage(const bool is_success, const std::string& message);
 std::string ToCliAckErrorMsg(const std::string& message);
 std::string ToCliAckSuccessMsg(const std::string& message);
 
+using ConfUiMsgInfo = std::vector<std::vector<std::uint8_t>>;
+
 struct ConfUiMessage {
   std::string session_id_;
   std::string type_;  // cmd, which cmd? ack, response, etc
-  std::string msg_;
+  ConfUiMsgInfo msg_;
 };
 std::string ToString(const ConfUiMessage& msg);
 
-// msg will look like "334522:start:Hello I am Here!"
-// this function returns 334522, start, "Hello I am Here!"
-// if no session id is given, it is regarded as SESSION_ANY
-ConfUiMessage PayloadToConfUiMessage(const std::string& str_to_parse);
+// messages parsed from ConfUiMessage::msg_
+struct ConfUiAckMessage {
+  std::string session_id_;
+  bool is_success_;
+  std::string status_message_;
+};
 
-std::optional<ConfUiMessage> RecvConfUiMsg(SharedFD fd);
-std::optional<std::tuple<bool, std::string>> RecvAck(
-    SharedFD fd, const std::string& session_id);
+std::string ToString(const teeui::UIOption ui_opt);
+std::optional<teeui::UIOption> ToUiOption(const std::string&);
+
+struct ConfUiStartMessage {
+  std::string session_id_;
+  std::string prompt_text_;
+  std::vector<std::uint8_t> extra_data_;
+  std::string locale_;
+  std::vector<teeui::UIOption> ui_opts_;
+};
+
+/*
+ * received confirmation UI message on the guest could be abort or
+ * ack/response. Thus, the guest APIs should call RecvConfUiMsg(fd),
+ * see which is it, and then use Into*(conf_ui_message) to
+ * parse & use it.
+ *
+ */
+std::optional<ConfUiMessage> RecvConfUiMsg(const std::string& session_id,
+                                           SharedFD fd);
+std::optional<ConfUiAckMessage> IntoCliAckCmd(const ConfUiMessage& message);
+std::optional<ConfUiStartMessage> IntoStartCmd(const ConfUiMessage& message);
 
 bool SendAck(SharedFD fd, const std::string& session_id, const bool is_success,
-             const std::string& additional_info);
+             const std::string& status_message);
 bool SendResponse(SharedFD fd, const std::string& session_id,
                   const std::string& additional_info);
 // for HAL
-bool SendCmd(SharedFD fd, const std::string& session_id, ConfUiCmd cmd,
-             const std::string& additional_info);
-
+bool SendStartCmd(SharedFD fd, const std::string& session_id,
+                  const std::string& prompt_text,
+                  const std::vector<std::uint8_t>& extra_data,
+                  const std::string& locale,
+                  const std::vector<teeui::UIOption>& ui_opts);
 }  // end of namespace confui
 }  // end of namespace cuttlefish
