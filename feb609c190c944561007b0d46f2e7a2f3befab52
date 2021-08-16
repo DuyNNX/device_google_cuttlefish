@@ -50,6 +50,24 @@
       "message": "I\u0027m guessing you mean https://android-review.googlesource.com/c/device/google/cuttlefish/+/1764654/ - ag/1764654 points to a very much unrelated change",
       "revId": "feb609c190c944561007b0d46f2e7a2f3befab52",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42818731_bec817f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1512908
+      },
+      "writtenOn": "2021-08-16T23:02:59Z",
+      "side": 1,
+      "message": "Right I guess aosp does not uses ag/. Thanks for pointing that out.",
+      "parentUuid": "6c0b2388_91d06a41",
+      "revId": "feb609c190c944561007b0d46f2e7a2f3befab52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
