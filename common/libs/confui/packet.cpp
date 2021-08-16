@@ -18,7 +18,12 @@
 namespace cuttlefish {
 namespace confui {
 namespace packet {
-std::optional<std::string> ReadPayload(SharedFD s) {
+
+std::vector<int> MakeSizeHeader() { return {}; }
+
+void AppendToBuffer(BufferType&) { return; }
+
+static std::optional<std::vector<std::uint8_t>> ReadRawData(SharedFD s) {
   if (!s->IsOpen()) {
     LOG(ERROR) << "file, socket, etc, is not open to read";
     return std::nullopt;
@@ -30,7 +35,7 @@ std::optional<std::string> ReadPayload(SharedFD s) {
     return std::nullopt;
   }
   if (p.payload_length_ == 0) {
-    return {""};
+    return {{}};
   }
 
   if (p.payload_length_ >= packet::kMaxPayloadLength) {
@@ -43,11 +48,64 @@ std::optional<std::string> ReadPayload(SharedFD s) {
   nread = ReadExact(s, buf.get(), p.payload_length_);
   buf[p.payload_length_] = 0;
   if (nread != p.payload_length_) {
-    ConfUiLog(ERROR) << "The length ReadPayload read does not match.";
+    ConfUiLog(ERROR) << "The length ReadRawData read does not match.";
     return std::nullopt;
   }
-  std::string result{buf.get()};
+  std::vector<std::uint8_t> result{buf.get(), buf.get() + nread};
   return {result};
+}
+
+static std::optional<ParsedPacket> ParseRawData(
+    const std::vector<std::uint8_t>& data_to_parse) {
+  /*
+   * data_to_parse has 0 in it, so can't be a complete std::string. However,
+   * the header part (the first half) is indeed a std::string with no NULL char.
+   * So, we use android::base::Split() to take the header
+   *
+   */
+  std::string as_string{data_to_parse.begin(), data_to_parse.end()};
+  auto tokens = android::base::Split(as_string, ":");
+  CHECK(tokens.size() >= 3)
+      << "Raw packet for confirmation UI must have at least"
+      << " three components.";
+  std::string session_id = tokens[0];
+  std::string cmd_type = tokens[1];
+  const int n = std::stoi(tokens[2]);
+  ConfUiPacketInfo data_to_return;
+  std::vector<int> lengths;
+  for (int i = 0; i < n; i++) {
+    if (!IsOnlyDigits(tokens[2 + i])) {
+      ConfUiLog(ERROR) << tokens[2 + i] << " should be a number but is not.";
+      return std::nullopt;
+    }
+    lengths.emplace_back(std::stoi(tokens[2 + i]));
+  }
+  // to find the first position of the non-header part
+  int pos = 0;
+  // 3 for three ":"s
+  pos += tokens[0].size() + tokens[1].size() + tokens[2].size() + 3;
+  for (int i = 0; i < n; i++) {
+    pos += tokens[2 + i].size() + 1;
+  }
+  for (const auto len : lengths) {
+    data_to_return.emplace_back(data_to_parse.begin() + pos,
+                                data_to_parse.begin() + pos + len);
+    pos = pos + len;
+  }
+  ParsedPacket result{session_id, cmd_type, data_to_return};
+  return {result};
+}
+
+std::optional<ParsedPacket> ReadPayload(SharedFD s) {
+  auto raw_data = ReadRawData(s);
+  if (!raw_data) {
+    return std::nullopt;
+  }
+  auto parsed_result = ParseRawData(raw_data.value());
+  if (!parsed_result) {
+    return std::nullopt;
+  }
+  return parsed_result;
 }
 }  // end of namespace packet
 }  // end of namespace confui

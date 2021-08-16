@@ -18,7 +18,7 @@
 #include <cstdint>
 #include <optional>
 #include <string>
-#include <tuple>
+#include <vector>
 
 #include <android-base/logging.h>
 #include <android-base/strings.h>
@@ -30,43 +30,63 @@
 namespace cuttlefish {
 namespace confui {
 namespace packet {
-/*
- * for communication between Confirmation UI guest and host.
- *
- * Payload is actually the header. When we send/recv, besides Payload,
- * the "payload_length_" bytes should be additionally sent/recv'ed.
- *
- * The payload is assumed to be a text (e.g. char[N])
- * The WritePayload will create the string. When read, however,
- * the receiver should parse it
- *
- * The format we use for confirmation UI is:
- *  session_id:type:contents
- *
- * e.g. GooglePay10354:start:my confirmaton message
- */
+
 struct PayloadHeader {
   std::uint32_t payload_length_;
 };
 
-// PayloadHeader + the message actually being sent
-using Payload = std::tuple<PayloadHeader, std::string>;
+using BufferType = std::vector<std::uint8_t>;
+
+// PayloadHeader + the byte size sent over the channel
+using Payload = std::tuple<PayloadHeader, BufferType>;
 
 // this is for short messages
 constexpr const ssize_t kMaxPayloadLength = 1000;
 
-std::optional<std::string> ReadPayload(SharedFD s);
+using ConfUiPacketInfo = std::vector<std::vector<std::uint8_t>>;
+struct ParsedPacket {
+  std::string session_id_;
+  std::string type_;
+  ConfUiPacketInfo items_;
+};
+
+std::optional<ParsedPacket> ReadPayload(SharedFD s);
+
+void AppendToBuffer(BufferType& buffer);
+template <typename... Args>
+void AppendToBuffer(BufferType& buffer, const std::vector<std::uint8_t>& first,
+                    Args&&... args);
+template <typename... Args>
+void AppendToBuffer(BufferType& buffer, const std::string& first,
+                    Args&&... args);
+
+std::vector<int> MakeSizeHeader();
+template <typename... Args>
+std::vector<int> MakeSizeHeader(const std::vector<std::uint8_t>& first,
+                                Args&&... args);
+template <typename... Args>
+std::vector<int> MakeSizeHeader(const std::string& first, Args&&... args);
 
 // Use only this function to make a packet to send over the confirmation
 // ui packet layer
 template <typename... Args>
 Payload ToPayload(const std::string& cmd_str, const std::string& session_id,
                   Args&&... args) {
-  std::string msg =
-      ArgsToString(session_id, ":", cmd_str, ":", std::forward<Args>(args)...);
-  PayloadHeader header;
-  header.payload_length_ = msg.size();
-  return {header, msg};
+  constexpr auto n_args = sizeof...(Args);
+  std::stringstream ss;
+  ss << ArgsToString(session_id, ":", cmd_str, ":", n_args, ":");
+  // create size header
+  std::vector<int> size_info = MakeSizeHeader(std::forward<Args>(args)...);
+  for (const auto sz : size_info) {
+    ss << sz << ":";
+  }
+  std::string header = ss.str();
+  std::vector<std::uint8_t> payload_buffer{header.begin(), header.end()};
+  AppendToBuffer(payload_buffer, std::forward<Args>(args)...);
+
+  PayloadHeader ph;
+  ph.payload_length_ = payload_buffer.size();
+  return {ph, payload_buffer};
 }
 
 template <typename... Args>
@@ -76,7 +96,7 @@ bool WritePayload(SharedFD d, const std::string& cmd_str,
     LOG(ERROR) << "file, socket, etc, is not open to write";
     return false;
   }
-  auto [payload, msg] =
+  auto [payload, data_to_send] =
       ToPayload(cmd_str, session_id, std::forward<Args>(args)...);
 
   auto nwrite =
@@ -84,11 +104,45 @@ bool WritePayload(SharedFD d, const std::string& cmd_str,
   if (nwrite != sizeof(payload)) {
     return false;
   }
-  nwrite = cuttlefish::WriteAll(d, msg.c_str(), msg.size());
-  if (nwrite != msg.size()) {
+  nwrite = WriteAll(d, reinterpret_cast<const char*>(data_to_send.data()),
+                    data_to_send.size());
+  if (nwrite != data_to_send.size()) {
     return false;
   }
   return true;
+}
+
+template <typename... Args>
+void AppendToBuffer(BufferType& buffer, const std::string& first,
+                    Args&&... args) {
+  buffer.insert(buffer.end(), first.begin(), first.end());
+  AppendToBuffer(buffer, std::forward<Args>(args)...);
+}
+
+template <typename... Args>
+void AppendToBuffer(BufferType& buffer, const std::vector<std::uint8_t>& first,
+                    Args&&... args) {
+  buffer.insert(buffer.end(), first.begin(), first.end());
+  AppendToBuffer(buffer, std::forward<Args>(args)...);
+}
+
+template <typename... Args>
+std::vector<int> MakeSizeHeader(const std::string& first, Args&&... args) {
+  std::vector<int> lengths;
+  lengths.emplace_back(first.length());
+  std::vector<int> the_rest = MakeSizeHeader(std::forward<Args>(args)...);
+  lengths.insert(lengths.end(), the_rest.begin(), the_rest.end());
+  return lengths;
+}
+
+template <typename... Args>
+std::vector<int> MakeSizeHeader(const std::vector<std::uint8_t>& first,
+                                Args&&... args) {
+  std::vector<int> lengths;
+  lengths.emplace_back(first.size());
+  std::vector<int> the_rest = MakeSizeHeader(std::forward<Args>(args)...);
+  lengths.insert(lengths.end(), the_rest.begin(), the_rest.end());
+  return lengths;
 }
 
 }  // end of namespace packet

@@ -15,6 +15,7 @@
 
 #pragma once
 
+#include <algorithm>
 #include <sstream>
 #include <string>
 #include <type_traits>
@@ -42,6 +43,11 @@ std::string ArgsToStringWithDelim(Delim&& delim, Args&&... args) {
 template <typename... Args>
 std::string ArgsToString(Args&&... args) {
   return ArgsToStringWithDelim("", std::forward<Args>(args)...);
+}
+
+inline bool IsOnlyDigits(const std::string& src) {
+  return std::all_of(src.begin(), src.end(),
+                     [](int c) -> bool { return std::isdigit(c); });
 }
 
 // note that no () surrounding LOG(level) << "ConfUI:" is crucial
