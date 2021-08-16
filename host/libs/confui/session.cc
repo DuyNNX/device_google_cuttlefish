@@ -40,12 +40,14 @@ bool Session::IsConfUiActive() const {
   return false;
 }
 
-bool Session::RenderDialog(const std::string& msg, const std::string& locale) {
-  auto [teeui_frame, is_success] = renderer_.RenderRawFrame(msg, locale);
+bool Session::RenderDialog(const std::string& prompt_text,
+                           const std::string& locale) {
+  auto [teeui_frame, is_success] =
+      renderer_.RenderRawFrame(prompt_text, locale);
   if (!is_success) {
     return false;
   }
-  prompt_ = msg;
+  prompt_ = prompt_text;
   locale_ = locale;
 
   ConfUiLog(DEBUG) << "actually trying to render the frame"
@@ -65,10 +67,10 @@ bool Session::IsSuspended() const {
 
 MainLoopState Session::Transition(const bool is_user_input, SharedFD& hal_cli,
                                   const FsmInput fsm_input,
-                                  const std::string& additional_info) {
+                                  const ConfUiMessage& conf_ui_message) {
   switch (state_) {
     case MainLoopState::kInit: {
-      HandleInit(is_user_input, hal_cli, fsm_input, additional_info);
+      HandleInit(is_user_input, hal_cli, fsm_input, conf_ui_message);
     } break;
     case MainLoopState::kInSession: {
       HandleInSession(is_user_input, hal_cli, fsm_input);
@@ -76,8 +78,8 @@ MainLoopState Session::Transition(const bool is_user_input, SharedFD& hal_cli,
     case MainLoopState::kWaitStop: {
       if (is_user_input) {
         ConfUiLog(DEBUG) << "User input ignored " << ToString(fsm_input)
-                         << " : " << additional_info << " at the state "
-                         << ToString(state_);
+                         << " : " << ToString(conf_ui_message)
+                         << " at the state " << ToString(state_);
       }
       HandleWaitStop(is_user_input, hal_cli, fsm_input);
     } break;
@@ -174,8 +176,7 @@ bool Session::Abort(SharedFD hal_cli) { return Kill(hal_cli, "aborted"); }
 
 void Session::HandleInit(const bool is_user_input, SharedFD hal_cli,
                          const FsmInput fsm_input,
-                         const std::string& additional_info) {
-  using namespace cuttlefish::confui::packet;
+                         const ConfUiMessage& conf_ui_message) {
   if (is_user_input) {
     // ignore user input
     state_ = MainLoopState::kInit;
@@ -195,8 +196,18 @@ void Session::HandleInit(const bool is_user_input, SharedFD hal_cli,
   ConfUiLog(DEBUG) << "Sending ack to hal_cli: "
                    << Enum2Base(ConfUiCmd::kCliAck);
   host_mode_ctrl_.SetMode(HostModeCtrl::ModeType::kConfUI_Mode);
-  auto confirmation_msg = additional_info;
-  if (!RenderDialog(confirmation_msg, locale_)) {
+
+  auto start_msg_opt = IntoStartCmd(conf_ui_message);
+  if (!start_msg_opt) {
+    ConfUiLog(ERROR) << "Invalid ConfUiMsg. Expected Start but given this: "
+                     << ToString(conf_ui_message);
+    return;
+  }
+  auto start_cmd_msg = start_msg_opt.value();
+  auto& confirmation_msg = start_cmd_msg.prompt_text_;
+  auto& locale = start_cmd_msg.locale_;
+  // TODO(kwstephenkim): add extra data and UI options
+  if (!RenderDialog(confirmation_msg, locale)) {
     // the confirmation UI is driven by a user app, not running from the start
     // automatically so that means webRTC/vnc should have been set up
     ConfUiLog(ERROR) << "Dialog is not rendered. However, it should."
@@ -250,8 +261,6 @@ void Session::HandleInSession(const bool is_user_input, SharedFD hal_cli,
 
 void Session::HandleWaitStop(const bool is_user_input, SharedFD hal_cli,
                              const FsmInput fsm_input) {
-  using namespace cuttlefish::confui::packet;
-
   if (is_user_input) {
     // ignore user input
     state_ = MainLoopState::kWaitStop;
