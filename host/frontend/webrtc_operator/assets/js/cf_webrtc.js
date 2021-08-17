@@ -163,6 +163,11 @@ class DeviceConnection {
     return this._y_res;
   }
 
+  get hasCameraTrack() {
+    return this._media_stream &&
+           this._media_stream.getVideoTracks().length > 0;
+  }
+
   get cameraEnabled() {
     if (this._media_stream) {
       return this._media_stream.getVideoTracks().some(track => track.enabled);
@@ -486,7 +491,10 @@ export async function Connect(deviceId, options) {
   let mediaStream;
   try {
     mediaStream =
-        await navigator.mediaDevices.getUserMedia({audio: true});
+        await navigator.mediaDevices.getUserMedia({
+          video: options.enableCamera,
+          audio: true
+        });
     const tracks = mediaStream.getTracks();
     tracks.forEach(track => {
       console.info(`Using ${track.kind} device: ${track.label}`);

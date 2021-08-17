@@ -54,8 +54,14 @@ async function ConnectDevice(deviceId) {
     }
   }, intervalMs);
 
+  // Add camera stream to webRTC connection
+  // TODO: Get the camera availability from other peer. This would
+  // probably require webRTC renegotiation since camera track would
+  // be added after initial connection.
+  const enableCamera = false;
   let options = {
     wsUrl: websocketUrl('connect_client'),
+    enableCamera: enableCamera,
   };
 
   let module = await import('./cf_webrtc.js');
@@ -185,6 +191,11 @@ class DeviceControlApp {
         document.getElementById('keyboard-capture-control'), 'keyboard');
     let micCaptureCtrl = createToggleControl(
         document.getElementById('mic-capture-control'), 'mic');
+    if (this.#deviceConnection.hasCameraTrack) {
+      let cameraCtrl = createToggleControl(
+          document.getElementById('camera-control'), 'videocam');
+      cameraCtrl.OnClick(enabled => this.#onVideoCaptureToggle(enabled));
+    }
 
     keyboardCaptureCtrl.OnClick(
         enabled => this.#onKeyboardCaptureToggle(enabled));
@@ -492,7 +503,7 @@ class DeviceControlApp {
           {dpi: metadata.dpi, x_res: metadata.width, y_res: metadata.height});
     }
     if (message_data.event == 'VIRTUAL_DEVICE_CAPTURE_IMAGE') {
-      if (this.$deviceConnection.cameraEnabled) {
+      if (this.#deviceConnection.cameraEnabled) {
         this.#takePhoto();
       }
     }
