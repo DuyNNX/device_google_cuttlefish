@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "043a402c_d596f357",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-08-18T18:33:15Z",
+      "side": 1,
+      "message": "We want to send/receive from/to the guest to/from the host in general a variable numbers of tokens. Each token is either a byte vector (e.g. signed confirmation or extra data) or a string (e.g. locale, prompt text, etc). Each byte vector may have a different length. \n\nThe thing is a byte vector may have 0s in it. Thus, I guess std::string is not an ideal container. ",
+      "revId": "732b572a9bfb459c3fae073f3310a923ced49fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
