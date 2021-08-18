@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a1ce4aa_7ce5e568",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-08-18T17:38:06Z",
+      "side": 1,
+      "message": "Thanks for the contribution, but this part is no longer necessary:\n\nhttps://android-review.googlesource.com/c/device/google/cuttlefish/+/1799487 adds and removes the camera stream from the peer connection when the user clicks on the camera control (which ends up triggering renegotiation, so that is also enabled too).\n\nAdding and removing the stream from the connection is a preferred approach because when the user clicks on the camera control to disable it the camera actually turns off (you can see it if the webcam has a led). Just muting the stream keeps the camera on, which is not a great experience for the user.\n\nI suggest you drop the client side changes in this CL and instead rebase on top of the one I mentioned above.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 60
+      },
+      "revId": "8ede5163e10a76abac1b3ddc1f7c2dfe68539feb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
