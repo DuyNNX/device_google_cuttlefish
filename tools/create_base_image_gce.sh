@@ -69,9 +69,11 @@ sudo chroot /mnt/image /usr/bin/apt install -y make
 
 # Download the latest GPU driver installer
 gsutil cp \
-  $(gsutil ls gs://nvidia-drivers-us-public/GRID/GRID*/*-Linux-x86_64-*.run \
+  $(gsutil ls -l gs://nvidia-drivers-us-public/GRID/GRID*/*-Linux-x86_64-*.run \
     | sort \
-    | tail -n 1) \
+    | tail -n 2 \
+    | head -n 1 \
+    | awk '{print $3}') \
   /mnt/image/tmp/nvidia-driver-installer.run
 
 # Make GPU driver installer executable
