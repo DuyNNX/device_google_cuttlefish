@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "275da2d7_c4e93ccc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2021-08-19T23:06:42Z",
+      "side": 1,
+      "message": "This test is currently broken.\n\nWithout the feature exposed via package manager, the test things we\u0027ve got a pure SW backend, but remote keymint is reporting TEE.",
+      "range": {
+        "startLine": 14,
+        "startChar": 48,
+        "endLine": 14,
+        "endChar": 64
+      },
+      "revId": "72ec3d5dc15b8dae65c829e125a6351e10751350",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
