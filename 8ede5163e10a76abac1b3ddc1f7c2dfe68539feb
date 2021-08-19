@@ -22,6 +22,30 @@
       },
       "revId": "8ede5163e10a76abac1b3ddc1f7c2dfe68539feb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cf9f58f_3c02083d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1818233
+      },
+      "writtenOn": "2021-08-19T07:00:44Z",
+      "side": 1,
+      "message": "Thanks for the info. A fully agree that adding and removing the stream on demand is the best approach and great that you have implemented it. I changed the scope of this patch.",
+      "parentUuid": "4a1ce4aa_7ce5e568",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 60
+      },
+      "revId": "8ede5163e10a76abac1b3ddc1f7c2dfe68539feb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
