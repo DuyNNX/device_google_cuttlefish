@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d9b3b51_5539dd22",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-19T23:49:16Z",
+      "side": 1,
+      "message": "Should these be reference-counted smart pointers instead? Is there a chance that ClientVideoTrackImpl can hold on for them too long after they\u0027re deleted otherwise?",
+      "range": {
+        "startLine": 134,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 63
+      },
+      "revId": "a62ddd320453cd95ca6889105fdabc8449e37488",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72d36799_28d33ddc",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-19T23:49:16Z",
+      "side": 1,
+      "message": "nit: indentation",
+      "range": {
+        "startLine": 887,
+        "startChar": 2,
+        "endLine": 889,
+        "endChar": 31
+      },
+      "revId": "a62ddd320453cd95ca6889105fdabc8449e37488",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b46b5d45_10b5fd22",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-19T23:49:16Z",
+      "side": 1,
+      "message": "This can be `static_cast` which validates that the two classes are in the same class hierarchy.\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/webrtc/api/media_stream_interface.h;l\u003d84;drc\u003dmaster",
+      "range": {
+        "startLine": 890,
+        "startChar": 6,
+        "endLine": 890,
+        "endChar": 22
+      },
+      "revId": "a62ddd320453cd95ca6889105fdabc8449e37488",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32189a48_43fb3bb5",
+        "filename": "host/frontend/webrtc/lib/client_handler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-19T23:49:16Z",
+      "side": 1,
+      "message": "nit: This could be a `std::unique_ptr\u003cClientVideoTrackInterface\u003e`, then the header file doesn\u0027t need a predeclaration for the implementation class.",
+      "range": {
+        "startLine": 136,
+        "startChar": 18,
+        "endLine": 136,
+        "endChar": 38
+      },
+      "revId": "a62ddd320453cd95ca6889105fdabc8449e37488",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
