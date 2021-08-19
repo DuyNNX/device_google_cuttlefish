@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8a596f4_070d1238",
+        "filename": "shared/config/init.vendor.rc",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1168553
+      },
+      "writtenOn": "2021-08-19T19:40:20Z",
+      "side": 1,
+      "message": "it seems in this way, /dev/gnss0 is mounted anyway compared to before, /dev/gnss0 only mount when `--start_gnss_proxy` is enabled.\n\nCurrently, in HAL, it differentiate whether to inject data or use fixed data by whether the file(/dev/gnss0) exists or not. we may need to update it.",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 32
+      },
+      "revId": "425f732d3888fea6ba93423f1b7b664cf8415466",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
