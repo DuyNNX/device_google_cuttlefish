@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9686044_08022a04",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-08-20T18:07:28Z",
+      "side": 1,
+      "message": "My implementation doesn\u0027t use the sink, it simply passes it along to the track and the track expects it to be a raw pointer for some reason. The sink is pretty safe because it will live for at least as long as the VM is running.\n\nThe track is another story:\nI think this is safe because I get the pointer when the track is added and then forget about it when the track is removed, right before the underlying object is destroyed, so it should never be accessed after destruction.\nI could use a scoped_refptr to hold it, but it wouldn\u0027t make much difference, just complicate the code more (scoped_refptr doesn\u0027t have an equivalent to std::static_pointer_cast), and there is the chance that by holding the pointer too long I prevent the object to be cleaned up along with anything else it might be holding. During normal execution the sink will be added once on this class\u0027 object and then added to the tracks as they are set, the track pointers won\u0027t be accessed ever again. That\u0027s why I chose the raw pointer route.",
+      "parentUuid": "9d9b3b51_5539dd22",
+      "range": {
+        "startLine": 134,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 63
+      },
+      "revId": "a62ddd320453cd95ca6889105fdabc8449e37488",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72d36799_28d33ddc",
@@ -83,6 +107,30 @@
       "writtenOn": "2021-08-19T23:49:16Z",
       "side": 1,
       "message": "nit: This could be a `std::unique_ptr\u003cClientVideoTrackInterface\u003e`, then the header file doesn\u0027t need a predeclaration for the implementation class.",
+      "range": {
+        "startLine": 136,
+        "startChar": 18,
+        "endLine": 136,
+        "endChar": 38
+      },
+      "revId": "a62ddd320453cd95ca6889105fdabc8449e37488",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b20c58a6_35ddb230",
+        "filename": "host/frontend/webrtc/lib/client_handler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-08-20T18:07:28Z",
+      "side": 1,
+      "message": "But then I\u0027ll have to cast to the implementation class when I need to use its features in the source file. Personally, I dislike the casts more than the predeclaration, do you know of a reason why the former should be preferred?",
+      "parentUuid": "32189a48_43fb3bb5",
       "range": {
         "startLine": 136,
         "startChar": 18,
