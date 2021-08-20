@@ -22,6 +22,30 @@
       },
       "revId": "a8afca1a149f697df977d6bf1776f4891d9ac39d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6797f3d4_bd94449b",
+        "filename": "tools/create_base_image_gce.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-08-20T21:01:08Z",
+      "side": 0,
+      "message": "Yeah, I asked Ram to move away from using the nvidia installer, because the drivers in Debian itself are hopefully all we need and it simplifies kernel support. To answer the GRID question, originally we thought we needed GRID instances to run CF, but the NVIDIA driver\u0027s support for headless works on t, p and v series GPUs without GRID.",
+      "parentUuid": "a3bedece_a2b47f40",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 45
+      },
+      "revId": "a8afca1a149f697df977d6bf1776f4891d9ac39d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
