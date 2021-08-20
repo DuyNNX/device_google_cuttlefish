@@ -139,6 +139,30 @@
       },
       "revId": "a62ddd320453cd95ca6889105fdabc8449e37488",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01290b04_f93db304",
+        "filename": "host/frontend/webrtc/lib/client_handler.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-20T20:03:57Z",
+      "side": 1,
+      "message": "Sorry, I forgot about that. You\u0027re right, it makes more sense this way.",
+      "parentUuid": "b20c58a6_35ddb230",
+      "range": {
+        "startLine": 136,
+        "startChar": 18,
+        "endLine": 136,
+        "endChar": 38
+      },
+      "revId": "a62ddd320453cd95ca6889105fdabc8449e37488",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
