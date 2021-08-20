@@ -47,8 +47,7 @@ class ValidateTapDevices : public Feature {
     } else if (used_tap_devices.count(instance_.mobile_tap_name())) {
       LOG(ERROR) << "Mobile TAP device already in use";
       return false;
-    } else if (config_.ethernet() &&
-               used_tap_devices.count(instance_.ethernet_tap_name())) {
+    } else if (used_tap_devices.count(instance_.ethernet_tap_name())) {
       LOG(ERROR) << "Ethernet TAP device already in use";
       return false;
     }
