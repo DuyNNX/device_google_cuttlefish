@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41acb3ba_f1efab76",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-20T05:00:32Z",
+      "side": 1,
+      "message": "nit: this is redundant with the gnss_grpc_proxy_in_wr_ and gnss_grpc_proxy_out_rd_ members. fifos_ can be a local variable to Setup().",
+      "range": {
+        "startLine": 391,
+        "startChar": 2,
+        "endLine": 391,
+        "endChar": 31
+      },
+      "revId": "425f732d3888fea6ba93423f1b7b664cf8415466",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b8a596f4_070d1238",
         "filename": "shared/config/init.vendor.rc",
         "patchSetId": 3
@@ -14,6 +37,30 @@
       "writtenOn": "2021-08-19T19:40:20Z",
       "side": 1,
       "message": "it seems in this way, /dev/gnss0 is mounted anyway compared to before, /dev/gnss0 only mount when `--start_gnss_proxy` is enabled.\n\nCurrently, in HAL, it differentiate whether to inject data or use fixed data by whether the file(/dev/gnss0) exists or not. we may need to update it.",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 32
+      },
+      "revId": "425f732d3888fea6ba93423f1b7b664cf8415466",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "344ec2af_0da5830b",
+        "filename": "shared/config/init.vendor.rc",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-20T05:00:32Z",
+      "side": 1,
+      "message": "Want to add here that creating /dev/hvc6 can\u0027t be conditional so the pci ids stay stable. This  means the symlink would have to be the conditional part, or changing the logic in the HAL as yuchenhe@ mentions.\n\nWe could add a boot property for this ( https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/config/bootconfig_args.cpp;l\u003d72;drc\u003d475a2dc504e47ac615e18ffae3f5b288865879d5 ) and use that either in the HAL or to control if this symlink is created, like vsock_touch_port ( https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/shared/config/init.vendor.rc;l\u003d132;drc\u003d4871c2e7b763576ab5a4121c99b072978b839456 )",
+      "parentUuid": "b8a596f4_070d1238",
       "range": {
         "startLine": 86,
         "startChar": 0,
