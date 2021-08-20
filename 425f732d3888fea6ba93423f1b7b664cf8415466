@@ -69,6 +69,30 @@
       },
       "revId": "425f732d3888fea6ba93423f1b7b664cf8415466",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e281047_dd7badc1",
+        "filename": "shared/config/init.vendor.rc",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1168553
+      },
+      "writtenOn": "2021-08-20T05:12:43Z",
+      "side": 1,
+      "message": "Thanks Cody! I think after I update the HAL, it should be fine to have the symlink at boot up.\n\nSooner or later, we\u0027ll support data injection through Cuttlefish CLI, and it needs symlink created at boot.",
+      "parentUuid": "344ec2af_0da5830b",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 32
+      },
+      "revId": "425f732d3888fea6ba93423f1b7b664cf8415466",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
