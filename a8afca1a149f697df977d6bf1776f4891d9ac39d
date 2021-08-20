@@ -70,6 +70,30 @@
       },
       "revId": "a8afca1a149f697df977d6bf1776f4891d9ac39d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dd0e134_ebd0c1fb",
+        "filename": "tools/create_base_image_gce.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-08-20T22:49:09Z",
+      "side": 0,
+      "message": "Addendum - swapped the full cuda-toolkit package for libglvnd-dev which was sufficient to get GPU detection working. Image size is now at 1.68 GB from the current 1.48 on 0.9.18.",
+      "parentUuid": "645d1b82_23baab2e",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 45
+      },
+      "revId": "a8afca1a149f697df977d6bf1776f4891d9ac39d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
