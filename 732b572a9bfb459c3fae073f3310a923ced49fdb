@@ -16,6 +16,259 @@
       "message": "We want to send/receive from/to the guest to/from the host in general a variable numbers of tokens. Each token is either a byte vector (e.g. signed confirmation or extra data) or a string (e.g. locale, prompt text, etc). Each byte vector may have a different length. \n\nThe thing is a byte vector may have 0s in it. Thus, I guess std::string is not an ideal container. ",
       "revId": "732b572a9bfb459c3fae073f3310a923ced49fdb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e392b07_b7dcb717",
+        "filename": "common/libs/confui/packet.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-20T04:49:29Z",
+      "side": 1,
+      "message": "std::string instances can contain zero bytes / null characters internally. Example code:\n\n  #include \u003ciostream\u003e\n  #include \u003cstring\u003e\n  \n  int main() {\n      std::string mytext \u003d \"abc\";\n      mytext.push_back(\u0027\\0\u0027);\n      mytext.append(\"def\");\n      std::cout \u003c\u003c mytext.size() \u003c\u003c std::endl; // 7\n      std::cout \u003c\u003c mytext \u003c\u003c std::endl; // abcdef (the \\0 is unprintable)\n      std::cout \u003c\u003c mytext.substr(0, 3) \u003c\u003c std::endl; // abc \n      std::cout \u003c\u003c mytext.substr(4, 3) \u003c\u003c std::endl; // def (skipping index 3)\n  }\n\nOnly the parts that interact with `char*` instances can do the wrong thing, e.g. using `mytext.append(\"\\0\")` as the string literal is a character array.\n\nhttps://stackoverflow.com/questions/2845769/can-a-stdstring-contain-embedded-nulls",
+      "range": {
+        "startLine": 61,
+        "startChar": 5,
+        "endLine": 61,
+        "endChar": 66
+      },
+      "revId": "732b572a9bfb459c3fae073f3310a923ced49fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a748e03a_d5717f29",
+        "filename": "common/libs/confui/packet.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-20T04:49:29Z",
+      "side": 1,
+      "message": "This can read past the end of the tokens vector if given a corrupted packet where tokens[2] gives a number larger than the actual number of tokens.",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 39
+      },
+      "revId": "732b572a9bfb459c3fae073f3310a923ced49fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2fd1614_039ddb86",
+        "filename": "common/libs/confui/packet.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-20T04:49:29Z",
+      "side": 1,
+      "message": "Same issue with receiving a corrupted input.",
+      "range": {
+        "startLine": 87,
+        "startChar": 17,
+        "endLine": 87,
+        "endChar": 23
+      },
+      "revId": "732b572a9bfb459c3fae073f3310a923ced49fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84734119_d91947fd",
+        "filename": "common/libs/confui/packet.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-20T04:49:29Z",
+      "side": 1,
+      "message": "Rather than defining new AppendToBuffer functions, it would also be possible to carry this data in a std::stringstream, reusing the one defined above. std::stringstream instances can also hold binary data (like std::string as mentioned below): https://stackoverflow.com/questions/47125387/stringstream-and-binary-data\n\nSomething like\n\n  std::ostream_iterator\u003cchar\u003e writer(ss);\n  (std::copy(std::begin(args), std::end(args), writer),  ...);\n\nwould work to copy std::string instances, std::vector\u003cchar\u003e instances, and character arrays into the std::stringstream.\n\nOne caveat is it will copy the null terminator for character arrays, but won\u0027t include one for std::string instances.",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 62
+      },
+      "revId": "732b572a9bfb459c3fae073f3310a923ced49fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b2bbebf_eeef98b1",
+        "filename": "common/libs/confui/packet.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-20T04:49:29Z",
+      "side": 1,
+      "message": "Another way to do this is:\n\n  template\u003ctypename... Args\u003e\n  std::vector\u003cint\u003e MakeSizeHeader(Args\u0026\u0026... args) {\n    std::vector\u003cint\u003e lengths;\n    (lengths.push_back(std::distance(std::begin(args), std::end(args))), ...);\n    return lengths;\n  }\n\nOne caveat is it will count the null terminator for character arrays, but won\u0027t include one for std::string instances.",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 1
+      },
+      "revId": "732b572a9bfb459c3fae073f3310a923ced49fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c04254f_4bc5dc6d",
+        "filename": "common/libs/confui/protocol.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-20T04:49:29Z",
+      "side": 1,
+      "message": "What do you think of carrying the teeui::UIOption as binary data or an integer across the communication channel? Then this library doesn\u0027t need to be updated to accommodate new values.",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 12
+      },
+      "revId": "732b572a9bfb459c3fae073f3310a923ced49fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c30abd4_16b1e356",
+        "filename": "common/libs/confui/protocol.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-20T04:49:29Z",
+      "side": 1,
+      "message": "nit:\n\n  std::string success_fail_str \u003d is_success ? \"success\" : \"fail\";",
+      "range": {
+        "startLine": 209,
+        "startChar": 2,
+        "endLine": 212,
+        "endChar": 3
+      },
+      "revId": "732b572a9bfb459c3fae073f3310a923ced49fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77a97bc3_5c34f0b7",
+        "filename": "common/libs/confui/protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-20T04:49:29Z",
+      "side": 1,
+      "message": "In IntoCliAckCmd and IntoStartCmd, the inner std::vector\u003cstd::uint8_t\u003e types are always converted to std::string instances before using them. What do you think of making this a std::vector\u003cstd::string\u003e instead?",
+      "range": {
+        "startLine": 63,
+        "startChar": 22,
+        "endLine": 63,
+        "endChar": 61
+      },
+      "revId": "732b572a9bfb459c3fae073f3310a923ced49fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9135580e_d065a3fb",
+        "filename": "host/libs/confui/server_common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-20T04:49:29Z",
+      "side": 1,
+      "message": "FYI: Signing will require reaching out to the `secure_env` host process, which will make this a blocking call / call dependent on IO, and something that could possibly fail due to an IO error or a `secure_env` internal error. That could be totally fine, bringing it up in case it is significant.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 39
+      },
+      "revId": "732b572a9bfb459c3fae073f3310a923ced49fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "319945de_758ae9f1",
+        "filename": "host/libs/confui/server_common.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-20T04:49:29Z",
+      "side": 1,
+      "message": "If I understand the specification correctly:\n\nhttps://cs.android.com/android/platform/superproject/+/master:hardware/interfaces/confirmationui/1.0/IConfirmationResultCallback.hal;l\u003d31;drc\u003db70f2b2521f518fe85ffd03948ac52948187d306\n\nit looks like the user response is sent back together with the signature.",
+      "range": {
+        "startLine": 57,
+        "startChar": 35,
+        "endLine": 57,
+        "endChar": 65
+      },
+      "revId": "732b572a9bfb459c3fae073f3310a923ced49fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2a9d2f3_7564a713",
+        "filename": "host/libs/confui/session.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-20T04:49:29Z",
+      "side": 1,
+      "message": "Nit: leftover code from an earlier version?",
+      "range": {
+        "startLine": 200,
+        "startChar": 2,
+        "endLine": 200,
+        "endChar": 46
+      },
+      "revId": "732b572a9bfb459c3fae073f3310a923ced49fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
