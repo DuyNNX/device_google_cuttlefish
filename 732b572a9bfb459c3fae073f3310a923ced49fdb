@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66216eda_3794a4db",
+        "filename": "common/libs/confui/packet.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-08-21T23:47:01Z",
+      "side": 1,
+      "message": "Thank you for the head up! Actually I was aware that we could keep 0 in the middle of the internal buffer of a std::string object. What I was not and is not sure about is this. When the developers see the library afterwards, they may assume that this is a regular std::string, and will be tempted to use all possible libraries that are legitimate for an std::string. I guess some libraries/people may assume that it\u0027s internally a null-terminated character/T array. That was what I\u0027d like to avoid.",
+      "parentUuid": "1e392b07_b7dcb717",
+      "range": {
+        "startLine": 61,
+        "startChar": 5,
+        "endLine": 61,
+        "endChar": 66
+      },
+      "revId": "732b572a9bfb459c3fae073f3310a923ced49fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a748e03a_d5717f29",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-08-20T04:49:29Z",
       "side": 1,
       "message": "This can read past the end of the tokens vector if given a corrupted packet where tokens[2] gives a number larger than the actual number of tokens.",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 39
+      },
+      "revId": "732b572a9bfb459c3fae073f3310a923ced49fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "513307d2_40f84d68",
+        "filename": "common/libs/confui/packet.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-08-21T23:47:01Z",
+      "side": 1,
+      "message": "Sorry for that. I totally admit that the code can mislead. \n\nI will add the comments in the code. Here\u0027s the format of so called \"data_to_parse\", which is documented somewhere else in the code:\n\n\"n:L1:L2:L3:...:Ln:data1data2data3...datan\"\n\nn is the number of items. L[i] is basically the byte-length of i th item. However, L[i] is in a string: e.g. \"17\" for an integer 17, not 0x11. data[i] is the byte representation of the data, which may contain \u0027:\u0027 in it. But also note that data[i] is not \u0027:\u0027 separated for algorithm\u0027s sake. \n\nThus, depending on android::base::Split() is incorrect. However, to get n and L[i], it is safe. What it does here is to get this from the data_to_parse above:\n\nstoi(n), {stoi(L1), stoi(L2), ..., stoi(Ln)}\n\nOnce we have the two, we figure out where data1 starts in data_to_parse. Then, we take L[i] bytes from there, and move the pointer by L[i]. I will include the comments in the code as well.",
+      "parentUuid": "a748e03a_d5717f29",
       "range": {
         "startLine": 76,
         "startChar": 2,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b1eb219_f96a21fb",
+        "filename": "common/libs/confui/packet.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-08-21T23:47:01Z",
+      "side": 1,
+      "message": "This can happen only when the data_to_parse is ill-formatted. I will add comments, and a check routine above. Basically the third token is n, and n is the number of items. The following n tokens are, respectively the length of i th item. Following that, there is a colon. After the colon, there are byte representations of each i th item without \u0027:\u0027 separator. So generally, the data_to_parse guarantees that there are n + 3 (even though the last one is an empty string) tokens.",
+      "parentUuid": "c2fd1614_039ddb86",
+      "range": {
+        "startLine": 87,
+        "startChar": 17,
+        "endLine": 87,
+        "endChar": 23
+      },
+      "revId": "732b572a9bfb459c3fae073f3310a923ced49fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84734119_d91947fd",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-08-20T04:49:29Z",
       "side": 1,
       "message": "Rather than defining new AppendToBuffer functions, it would also be possible to carry this data in a std::stringstream, reusing the one defined above. std::stringstream instances can also hold binary data (like std::string as mentioned below): https://stackoverflow.com/questions/47125387/stringstream-and-binary-data\n\nSomething like\n\n  std::ostream_iterator\u003cchar\u003e writer(ss);\n  (std::copy(std::begin(args), std::end(args), writer),  ...);\n\nwould work to copy std::string instances, std::vector\u003cchar\u003e instances, and character arrays into the std::stringstream.\n\nOne caveat is it will copy the null terminator for character arrays, but won\u0027t include one for std::string instances.",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 62
+      },
+      "revId": "732b572a9bfb459c3fae073f3310a923ced49fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "367a146b_b660aec6",
+        "filename": "common/libs/confui/packet.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-08-21T23:47:01Z",
+      "side": 1,
+      "message": "I think there is a TODO item for me. The idea was, however, that I do not want to allow integers. Basically, I\u0027d like to avoid sending an integer/float/double over the network. It seems like we are for now not caring about the endianess. Likely because we are manipulating little endian platforms only. Thus, if I send/receive integers, I\u0027d assume little endian, I guess. I feel uncomfortable with that. Long ago, I was told that the recommendation is to use network endian -- that is effectively Big endian I guess. I wanted a portable way to send/receive numbers with more than 1 byte (e.g. int, int32, uint32_t, etc) I decided to use std::string; e.g. stoi((sstringtream \u003c\u003c number).str()) or so. \n\nThe role of the template is to dictate the allowed type. I wanted to allow things that can be viewed as sort of std::string (prompt_text, locale, all kind of integral stuffs) and a byte array flexible in size.",
+      "parentUuid": "84734119_d91947fd",
       "range": {
         "startLine": 84,
         "startChar": 2,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90f08b04_48463096",
+        "filename": "common/libs/confui/packet.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-08-21T23:47:01Z",
+      "side": 1,
+      "message": "Thank you for the comment. Likewise, I wanted to enforce that once can use std:::string or std::vector\u003cuint8_t\u003e, or something like them only. (e.g. const, volatile const, perhaps char* if appropriate, etc). \n\nPerhaps there is a TODO item to make the intention clearer.",
+      "parentUuid": "8b2bbebf_eeef98b1",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 1
+      },
+      "revId": "732b572a9bfb459c3fae073f3310a923ced49fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c04254f_4bc5dc6d",
@@ -146,6 +266,30 @@
       "writtenOn": "2021-08-20T04:49:29Z",
       "side": 1,
       "message": "What do you think of carrying the teeui::UIOption as binary data or an integer across the communication channel? Then this library doesn\u0027t need to be updated to accommodate new values.",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 12
+      },
+      "revId": "732b572a9bfb459c3fae073f3310a923ced49fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76e8edd9_67718e0e",
+        "filename": "common/libs/confui/protocol.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-08-21T23:47:01Z",
+      "side": 1,
+      "message": "I think that\u0027s obviously an upside using the binary representation of teeui::UIOption. I guess the potential downside is endian issues. For now, I understand we use only little endian. I guess, however, I\u0027d like to avoid potential endian issues for the future.",
+      "parentUuid": "7c04254f_4bc5dc6d",
       "range": {
         "startLine": 108,
         "startChar": 2,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c11117be_eb9e5791",
+        "filename": "common/libs/confui/protocol.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-08-21T23:47:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2c30abd4_16b1e356",
+      "range": {
+        "startLine": 209,
+        "startChar": 2,
+        "endLine": 212,
+        "endChar": 3
+      },
+      "revId": "732b572a9bfb459c3fae073f3310a923ced49fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77a97bc3_5c34f0b7",
@@ -192,6 +360,30 @@
       "writtenOn": "2021-08-20T04:49:29Z",
       "side": 1,
       "message": "In IntoCliAckCmd and IntoStartCmd, the inner std::vector\u003cstd::uint8_t\u003e types are always converted to std::string instances before using them. What do you think of making this a std::vector\u003cstd::string\u003e instead?",
+      "range": {
+        "startLine": 63,
+        "startChar": 22,
+        "endLine": 63,
+        "endChar": 61
+      },
+      "revId": "732b572a9bfb459c3fae073f3310a923ced49fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c53c8ad_0f1b607f",
+        "filename": "common/libs/confui/protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-08-21T23:47:01Z",
+      "side": 1,
+      "message": "As of the commit, all data seem to be captured properly in a std::string. I guess, later than this commit, the user response will pack the signed user confirmation in the ConfUiMsgInfo. Also, I think \"extra_data\" passed to the promptUserConfirmation does not have to be sent to the host. However, if I am wrong, it should be also a sequence of bytes that may have 0. That was why I guessed std::uint8_t would be more general.",
+      "parentUuid": "77a97bc3_5c34f0b7",
       "range": {
         "startLine": 63,
         "startChar": 22,
@@ -225,6 +417,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcf68c51_ff5011b4",
+        "filename": "host/libs/confui/server_common.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-08-21T23:47:01Z",
+      "side": 1,
+      "message": "Thank you, and agreed. For now, I\u0027d like use the key from the generic implementation that makes the test happy. Following that, I will start to implement the signing process that use the host process.",
+      "parentUuid": "9135580e_d065a3fb",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 39
+      },
+      "revId": "732b572a9bfb459c3fae073f3310a923ced49fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "319945de_758ae9f1",
@@ -248,6 +464,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b4b5cc5_23274356",
+        "filename": "host/libs/confui/server_common.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-08-21T23:47:01Z",
+      "side": 1,
+      "message": "Sorry for the misleading comment. It was from my old misunderstanding, and does not match the current implementation I have. Modified the comments accordingly.",
+      "parentUuid": "319945de_758ae9f1",
+      "range": {
+        "startLine": 57,
+        "startChar": 35,
+        "endLine": 57,
+        "endChar": 65
+      },
+      "revId": "732b572a9bfb459c3fae073f3310a923ced49fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2a9d2f3_7564a713",
@@ -261,6 +501,30 @@
       "writtenOn": "2021-08-20T04:49:29Z",
       "side": 1,
       "message": "Nit: leftover code from an earlier version?",
+      "range": {
+        "startLine": 200,
+        "startChar": 2,
+        "endLine": 200,
+        "endChar": 46
+      },
+      "revId": "732b572a9bfb459c3fae073f3310a923ced49fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6cf041d_755c1eb5",
+        "filename": "host/libs/confui/session.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-08-21T23:47:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d2a9d2f3_7564a713",
       "range": {
         "startLine": 200,
         "startChar": 2,
