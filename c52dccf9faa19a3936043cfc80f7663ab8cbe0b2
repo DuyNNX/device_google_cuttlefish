@@ -34,6 +34,24 @@
       "parentUuid": "86e2d8fa_d839c88c",
       "revId": "c52dccf9faa19a3936043cfc80f7663ab8cbe0b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "737e94ac_7b0e33b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1011530
+      },
+      "writtenOn": "2021-08-21T17:46:09Z",
+      "side": 1,
+      "message": "Hi Colin,\nDo you know how to download aosp-master-throttled branch locally?",
+      "parentUuid": "f55d3d20_3322f2c6",
+      "revId": "c52dccf9faa19a3936043cfc80f7663ab8cbe0b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
