@@ -52,6 +52,24 @@
       "parentUuid": "f55d3d20_3322f2c6",
       "revId": "c52dccf9faa19a3936043cfc80f7663ab8cbe0b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5800b78a_1b8543dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1011530
+      },
+      "writtenOn": "2021-08-21T18:03:27Z",
+      "side": 1,
+      "message": "I can reproduce the issue in the build target \u0027dist\u0027 in aosp-master.",
+      "parentUuid": "737e94ac_7b0e33b5",
+      "revId": "c52dccf9faa19a3936043cfc80f7663ab8cbe0b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
