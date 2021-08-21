@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86e2d8fa_d839c88c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-08-21T15:58:03Z",
+      "side": 1,
+      "message": "This CL broke aosp_cf_arm64_auto and aosp_cf_x86_64_auto builds on aosp-master-throttled:\n\nout/soong/.intermediates/packages/services/Car/service/car-service-test-lib/android_common/aapt2/device/google/cuttlefish/shared/auto/overlay/packages/services/Car/service/res/values_config.arsc.flat: error: resource bool/audioUseCarVolumeGroupMuting does not override an existing resource.\n...\nout/soong/.intermediates/packages/services/Car/service/car-service-test-lib/android_common/aapt2/device/google/cuttlefish/shared/auto/overlay/packages/services/Car/service/res/values_config.arsc.flat: error: resource bool/audioUseHalDuckingSignals does not override an existing resource.\n...\n\naudioUseCarVolumeGroupMuting and audioUseHalDuckingSignals don\u0027t exist in this branch.",
+      "revId": "c52dccf9faa19a3936043cfc80f7663ab8cbe0b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
