@@ -22,6 +22,30 @@
       },
       "revId": "0f8505eccf50cd06ef61e4e5dac0e75fc78bb303",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f4639fd_151a048d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-08-21T22:30:39Z",
+      "side": 1,
+      "message": "Please correct me if I am wrong. The situation is while a thread of the guest is blocking on the \"read\" to wait for the user response, the Android platform may call \"abort()\", which requires the guest to send \"kAbort\" command to the host. \n\nOr, while the guest is waiting for acknowledgement from the host, the user seeing the WebRTC interface could decide abruptly cancel the session. I assume that this is abort driven by the user. Thus, if we use one channel, I guess that the guest has to always check if what\u0027s received is an ack/response or an abort command from the host.",
+      "parentUuid": "cd4eeb45_6e1117b2",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 61
+      },
+      "revId": "0f8505eccf50cd06ef61e4e5dac0e75fc78bb303",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
