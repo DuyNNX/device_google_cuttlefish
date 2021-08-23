@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beaaa859_a9940503",
+        "filename": "host/frontend/webrtc/lib/utils.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-08-23T22:03:04Z",
+      "side": 1,
+      "message": "this check is too specific. the same problem would happen obj is an int for example.\n\nit would be better to check if obj is a JSON object instead of a literal (or array?)",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 3
+      },
+      "revId": "4aeb571476be6bad5cd8fdba433a8b868d84083c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
