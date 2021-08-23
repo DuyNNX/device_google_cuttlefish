@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8b5cbad_6edeb2f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-08-23T17:28:19Z",
+      "side": 1,
+      "message": "FYI. Pls see comments in ag/15644990 about whether \u0027pc\u0027 needs FRP (probably not, if not the we are fine here).",
+      "revId": "b8e84b087b58fb0ad1d458b9f0524d6c87d95045",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
