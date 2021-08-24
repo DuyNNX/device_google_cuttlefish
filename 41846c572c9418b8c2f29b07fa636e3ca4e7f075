@@ -1,0 +1,47 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000014708625",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1799109?revision\u003d4",
+      "fixSuggestions": [
+        {
+          "fixId": "58aa6509_ef1bf0a8",
+          "description": "Change to \"common/libs/confui/packet.h\"",
+          "replacements": [
+            {
+              "path": "common/libs/confui/packet.h",
+              "range": {
+                "startLine": 42,
+                "startChar": 7,
+                "endLine": 42,
+                "endChar": 16
+              },
+              "replacement": "additional"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "4aad89a1_5ae9cb95",
+        "filename": "common/libs/confui/packet.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-08-24T03:02:33Z",
+      "side": 1,
+      "message": "Common typo found: \"addtional\" -- should it be \"additional\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 42,
+        "startChar": 7,
+        "endLine": 42,
+        "endChar": 16
+      },
+      "revId": "41846c572c9418b8c2f29b07fa636e3ca4e7f075",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
