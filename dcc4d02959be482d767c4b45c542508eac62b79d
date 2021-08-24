@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a55cc9a_eb578c12",
+        "filename": "guest/monitoring/cuttlefish_service/java/com/android/google/gce/gceservice/MetricsReporter.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-08-24T22:05:35Z",
+      "side": 0,
+      "message": "Why is this file empty?",
+      "revId": "dcc4d02959be482d767c4b45c542508eac62b79d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
