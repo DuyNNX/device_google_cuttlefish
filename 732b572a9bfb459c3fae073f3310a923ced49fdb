@@ -206,6 +206,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7611c1b1_10b54703",
+        "filename": "common/libs/confui/packet.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-08-24T19:59:14Z",
+      "side": 1,
+      "message": "Basically, this has changed to not invent the wheels. And, the type checking is moved to the top-level API at the packet level.",
+      "parentUuid": "367a146b_b660aec6",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 62
+      },
+      "revId": "732b572a9bfb459c3fae073f3310a923ced49fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b2bbebf_eeef98b1",
@@ -243,6 +267,30 @@
       "side": 1,
       "message": "Thank you for the comment. Likewise, I wanted to enforce that once can use std:::string or std::vector\u003cuint8_t\u003e, or something like them only. (e.g. const, volatile const, perhaps char* if appropriate, etc). \n\nPerhaps there is a TODO item to make the intention clearer.",
       "parentUuid": "8b2bbebf_eeef98b1",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 1
+      },
+      "revId": "732b572a9bfb459c3fae073f3310a923ced49fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5caf92a3_eae12223",
+        "filename": "common/libs/confui/packet.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-08-24T19:59:14Z",
+      "side": 1,
+      "message": "Likewise, in patch set 5, the change was made to reuse the STL or what\u0027s given.",
+      "parentUuid": "90f08b04_48463096",
       "range": {
         "startLine": 129,
         "startChar": 0,
