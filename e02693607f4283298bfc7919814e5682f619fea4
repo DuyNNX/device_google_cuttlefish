@@ -93,6 +93,30 @@
       },
       "revId": "e02693607f4283298bfc7919814e5682f619fea4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fb4206e_ef50cc82",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-08-24T16:48:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a94f63e4_c2a18c2e",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 83
+      },
+      "revId": "e02693607f4283298bfc7919814e5682f619fea4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
