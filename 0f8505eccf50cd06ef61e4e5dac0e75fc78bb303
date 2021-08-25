@@ -46,6 +46,30 @@
       },
       "revId": "0f8505eccf50cd06ef61e4e5dac0e75fc78bb303",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e008cf32_c0bbefb5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-25T23:52:30Z",
+      "side": 1,
+      "message": "As far as I know, the read and write sides of a single virtio-console communication channel can be used at the same time, so a thread on the host could receive the abort message while the guest is still waiting for a response on a different thread.  It seems redundant to make a complex protocol for carrying variable amounts of data for the ack messages, only to use a different channel for a new type of message.",
+      "parentUuid": "7f4639fd_151a048d",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 61
+      },
+      "revId": "0f8505eccf50cd06ef61e4e5dac0e75fc78bb303",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
