@@ -46,6 +46,30 @@
       },
       "revId": "2ddacf8ac38b4fed718dc5a026604d42278a6136",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0608395c_2b543042",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-25T21:52:20Z",
+      "side": 1,
+      "message": "Thanks, I also missed that this was a double revert.",
+      "parentUuid": "be9545a2_8e9f5089",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 32
+      },
+      "revId": "2ddacf8ac38b4fed718dc5a026604d42278a6136",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
