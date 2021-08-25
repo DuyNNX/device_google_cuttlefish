@@ -40,6 +40,40 @@ function createToggleControl(elm, iconName, onChangeCb) {
   };
 }
 
+    // command, title, icon_name, listener,
+    // parent_id = 'control-panel-default-buttons') {
+function createButtonListener(button_id, func,
+  deviceConnection, listener) {
+  button = document.getElementById(button_id);
+
+  button.onclick = func;
+
+  // button.dataset.command = command;
+  // button.disabled = true;
+
+  // Capture mousedown/up/out commands instead of click to enable
+  // hold detection. mouseout is used to catch if the user moves the
+  // mouse outside the button while holding down.
+
+  button.addEventListener('mousedown', listener);
+  // button.addEventListener('mouseup', listener);
+  // button.addEventListener('mouseout', listener);
+
+  // Set the button image using Material Design icons.
+  // See http://google.github.io/material-design-icons
+  // and https://material.io/resources/icons
+
+  // button.classList.add('material-icons');
+  // button.innerHTML = icon_name;
+  // return button;
+}
+
+function btList() {
+  onConsoleCmd("list");
+  // deviceConnection.sendBluetoothMessage(
+  //   createRootcanalMessage("list", []));
+}
+
 function createControlPanelButton(
     command, title, icon_name, listener,
     parent_id = 'control-panel-default-buttons') {
@@ -62,15 +96,23 @@ function createControlPanelButton(
   return button;
 }
 
-function createModalButton(button_id, modal_id, close_id) {
+function positionModal(button_id, modal_id) {
   const modalButton = document.getElementById(button_id);
   const modalDiv = document.getElementById(modal_id);
-  const modalHeader = modalDiv.querySelector('.modal-header');
-  const modalClose = document.getElementById(close_id);
 
   // Position the modal to the right of the show modal button.
   modalDiv.style.top = modalButton.offsetTop;
   modalDiv.style.left = modalButton.offsetWidth + 30;
+}
+
+function createModalButton(button_id, modal_id, close_id, hide_id) {
+  const modalButton = document.getElementById(button_id);
+  const modalDiv = document.getElementById(modal_id);
+  const modalHeader = modalDiv.querySelector('.modal-header');
+  const modalClose = document.getElementById(close_id);
+  const modalDivHide = document.getElementById(hide_id);
+
+  positionModal(button_id, modal_id);
 
   function showHideModal(show) {
     if (show) {
@@ -80,12 +122,22 @@ function createModalButton(button_id, modal_id, close_id) {
       modalButton.classList.remove('modal-button-opened')
       modalDiv.style.display = 'none';
     }
+    if (modalDivHide != null) {
+      modalDivHide.style.display = 'none';
+    }
   }
   // Allow the show modal button to toggle the modal,
   modalButton.addEventListener(
       'click', evt => showHideModal(modalDiv.style.display != 'block'));
   // but the close button always closes.
   modalClose.addEventListener('click', evt => showHideModal(false));
+
+  // if (modalDivHide != null) {
+  //   modalDivHide.addEventListener('click', evt => {
+  //     modalButton.classList.remove('modal-button-opened')
+  //     modalDivHide.style.display = 'none';
+  //   });
+  // }
 
   // Allow the modal to be dragged by the header.
   let modalOffsets = {
@@ -114,7 +166,22 @@ function createModalButton(button_id, modal_id, close_id) {
   });
 }
 
+let commandCallbacks = [];
+
+function onConsoleCmd(cmd) {
+  cmd = cmd.trim();
+
+  if (cmd.length == 0)
+    return;
+
+  commandCallbacks.forEach(f => {
+    f(cmd);
+  })
+}
+
 function cmdConsole(consoleViewName, consoleInputName) {
+  commandCallbacks = [];
+
   let consoleView = document.getElementById(consoleViewName);
 
   let addString =
@@ -128,23 +195,21 @@ function cmdConsole(consoleViewName, consoleInputName) {
     addString(line + '\r\n');
   }
 
-  let commandCallbacks = [];
-
   let addCommandListener =
       function(f) {
     commandCallbacks.push(f);
   }
 
-  let onCommand =
-      function(cmd) {
-    cmd = cmd.trim();
-
-    if (cmd.length == 0) return;
-
-    commandCallbacks.forEach(f => {
-      f(cmd);
-    })
-  }
+  // let onCommand =
+  //     function(cmd) {
+  //   cmd = cmd.trim();
+  //
+  //   if (cmd.length == 0) return;
+  //
+  //   commandCallbacks.forEach(f => {
+  //     f(cmd);
+  //   })
+  // }
 
   addCommandListener(cmd => addLine('>> ' + cmd));
 
@@ -156,7 +221,7 @@ function cmdConsole(consoleViewName, consoleInputName) {
 
       e.target.value = '';
 
-      onCommand(command);
+      onConsoleCmd(command);
     }
   });
 
