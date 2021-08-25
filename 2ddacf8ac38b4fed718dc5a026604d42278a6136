@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76e03302_99dad4d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-25T20:53:12Z",
+      "side": 1,
+      "message": "Sorry, I don\u0027t understand this comment. Is the revert to fix VTS, or was the original change necessary because of a broken VTS test that is now fixed, so the hvc change is no longer necessary?\n\nReverting to fix a broken VTS test makes sense, but if it\u0027s the other case this seems like a feature we would want to keep. Is there a bug for the broken test?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 32
+      },
+      "revId": "2ddacf8ac38b4fed718dc5a026604d42278a6136",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
