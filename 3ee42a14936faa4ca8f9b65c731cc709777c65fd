@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c920420_2cbb54f7",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2021-08-25T21:59:35Z",
+      "side": 1,
+      "message": "jemoreira@ thoughts on this?",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 246,
+        "endChar": 64
+      },
+      "revId": "3ee42a14936faa4ca8f9b65c731cc709777c65fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
