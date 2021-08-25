@@ -16,6 +16,24 @@
       "message": "Why is this file empty?",
       "revId": "dcc4d02959be482d767c4b45c542508eac62b79d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c38aef6_51a14e86",
+        "filename": "guest/monitoring/cuttlefish_service/java/com/android/google/gce/gceservice/MetricsReporter.java",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2021-08-25T21:21:07Z",
+      "side": 0,
+      "message": "Unintentionally included in the CL.  Artifact from a previous iteration of how metrics were being reported from the guest.",
+      "parentUuid": "6a55cc9a_eb578c12",
+      "revId": "dcc4d02959be482d767c4b45c542508eac62b79d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
