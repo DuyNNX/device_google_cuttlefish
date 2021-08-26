@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45bd7cd0_032840d4",
+        "filename": "common/libs/utils/unix_sockets.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-26T02:05:31Z",
+      "side": 1,
+      "message": "From the linked stackoverflow post in the comment above, it didn\u0027t look conclusive that a vector is guaranteed to be empty after data is moved out of it.",
+      "parentUuid": "2a74a9bc_51203a5a",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 94,
+        "endChar": 25
+      },
+      "revId": "b43a750743e2346ece372d132af3f6a1a62b11d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2320b49c_bd5db496",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-23T18:40:26Z",
       "side": 1,
       "message": "nit: left over from debug?",
+      "range": {
+        "startLine": 134,
+        "startChar": 2,
+        "endLine": 136,
+        "endChar": 2
+      },
+      "revId": "b43a750743e2346ece372d132af3f6a1a62b11d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "165527a1_a7a5efef",
+        "filename": "common/libs/utils/unix_sockets.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-26T02:05:31Z",
+      "side": 1,
+      "message": "Good catch, removed.",
+      "parentUuid": "2320b49c_bd5db496",
       "range": {
         "startLine": 134,
         "startChar": 2,
