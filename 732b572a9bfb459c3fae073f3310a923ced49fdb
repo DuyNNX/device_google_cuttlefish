@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94f82216_3cb8442c",
+        "filename": "common/libs/confui/packet.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-26T00:48:51Z",
+      "side": 1,
+      "message": "The comment \"can\u0027t be a complete std::string\" implies it wouldn\u0027t be a correct or valid std::string, rather than indicating that there exist libraries that handle some types of std::string values incorrectly.",
+      "parentUuid": "66216eda_3794a4db",
+      "range": {
+        "startLine": 61,
+        "startChar": 5,
+        "endLine": 61,
+        "endChar": 66
+      },
+      "revId": "732b572a9bfb459c3fae073f3310a923ced49fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a748e03a_d5717f29",
         "filename": "common/libs/confui/packet.cpp",
         "patchSetId": 2
@@ -350,6 +374,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0b44eae_50eef8a1",
+        "filename": "common/libs/confui/protocol.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-26T00:48:51Z",
+      "side": 1,
+      "message": "What about encoding the teeui enum value as an integer string? i.e\n\n  std::to_string((int) teeui::UIOption))\n\nThat doesn\u0027t have the endianness problems, and is also future-proof.",
+      "parentUuid": "76e8edd9_67718e0e",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 12
+      },
+      "revId": "732b572a9bfb459c3fae073f3310a923ced49fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c30abd4_16b1e356",
         "filename": "common/libs/confui/protocol.cpp",
         "patchSetId": 2
@@ -432,6 +480,30 @@
       "side": 1,
       "message": "As of the commit, all data seem to be captured properly in a std::string. I guess, later than this commit, the user response will pack the signed user confirmation in the ConfUiMsgInfo. Also, I think \"extra_data\" passed to the promptUserConfirmation does not have to be sent to the host. However, if I am wrong, it should be also a sequence of bytes that may have 0. That was why I guessed std::uint8_t would be more general.",
       "parentUuid": "77a97bc3_5c34f0b7",
+      "range": {
+        "startLine": 63,
+        "startChar": 22,
+        "endLine": 63,
+        "endChar": 61
+      },
+      "revId": "732b572a9bfb459c3fae073f3310a923ced49fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1ee2220_a2c55b5f",
+        "filename": "common/libs/confui/protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-26T00:48:51Z",
+      "side": 1,
+      "message": "The issue here is with the conversion back and forth between std::vector\u003cstd::uint8_t\u003e and std::string. The earlier code used std::string pretty consistently, but a lot of the new code in this CL uses std::vector\u003cstd::uint8_t\u003e. The justification in other comments is to keep null bytes out of std::string instances, but that doesn\u0027t seem worth all the conversions.",
+      "parentUuid": "1c53c8ad_0f1b607f",
       "range": {
         "startLine": 63,
         "startChar": 22,

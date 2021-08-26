@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8905cd3d_a13eeb97",
+        "filename": "common/libs/confui/packet.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-26T00:48:51Z",
+      "side": 1,
+      "message": "nit: Allowed",
+      "range": {
+        "startLine": 76,
+        "startChar": 15,
+        "endLine": 76,
+        "endChar": 21
+      },
+      "revId": "eb712d107f7e6df8810772515f92ae41fb3a4c10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
