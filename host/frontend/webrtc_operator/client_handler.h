@@ -27,18 +27,27 @@
 
 namespace cuttlefish {
 class DeviceHandler;
-class ClientHandler : public SignalHandler,
-                      public std::enable_shared_from_this<ClientHandler> {
+
+class ClientHandler {
  public:
-  ClientHandler(struct lws* wsi, DeviceRegistry* registry,
-                const ServerConfig& server_config);
-  void SendDeviceMessage(const Json::Value& message);
+  virtual ~ClientHandler() = default;
+  virtual void SendDeviceMessage(const Json::Value& message) = 0;
+};
+
+class ClientWSHandler : public ClientHandler,
+                        public SignalHandler,
+                        public std::enable_shared_from_this<ClientHandler> {
+ public:
+  ClientWSHandler(struct lws* wsi, DeviceRegistry* registry,
+                  const ServerConfig& server_config);
+
+  void SendDeviceMessage(const Json::Value& message) override;
 
   void OnClosed() override;
 
  protected:
   void handleMessage(const std::string& type,
-                    const Json::Value& message) override;
+                     const Json::Value& message) override;
 
  private:
   void handleConnectionRequest(const Json::Value& message);
@@ -50,14 +59,58 @@ class ClientHandler : public SignalHandler,
   size_t client_id_;
 };
 
-class ClientHandlerFactory : public WebSocketHandlerFactory {
+class ClientWSHandlerFactory : public WebSocketHandlerFactory {
  public:
-  ClientHandlerFactory(DeviceRegistry* registry,
-                       const ServerConfig& server_config);
+  ClientWSHandlerFactory(DeviceRegistry* registry,
+                         const ServerConfig& server_config);
   std::shared_ptr<WebSocketHandler> Build(struct lws* wsi) override;
 
  private:
   DeviceRegistry* registry_;
   const ServerConfig& server_config_;
 };
+
+class ClientDynHandlerInner;
+
+class ClientDynHandler : public DynHandler,
+                         public std::enable_shared_from_this<ClientHandler> {
+ public:
+  ClientDynHandler(
+      struct lws* wsi, const ServerConfig& server_config,
+      DeviceRegistry* registry,
+      std::map<std::string, std::shared_ptr<ClientDynHandlerInner>>*
+          inner_handlers);
+
+  HttpStatusCode DoGet() override;
+  HttpStatusCode DoPost() override;
+
+ private:
+  void Reply(const Json::Value& json);
+  void ReplyError(const std::string& message);
+  HttpStatusCode RegisterClient();
+  HttpStatusCode Connect(std::shared_ptr<ClientDynHandlerInner>,
+                         const Json::Value& message);
+  HttpStatusCode Forward(std::shared_ptr<ClientDynHandlerInner> inner_handler,
+                         const Json::Value& json_message);
+  HttpStatusCode Poll(std::shared_ptr<ClientDynHandlerInner> inner_handler);
+
+  const ServerConfig& server_config_;
+  DeviceRegistry* registry_;
+  std::map<std::string, std::shared_ptr<ClientDynHandlerInner>>*
+      inner_handlers_;
+};
+
+class ClientDynHandlerFactory : public DynHandlerFactory {
+ public:
+  ClientDynHandlerFactory(const ServerConfig& server_config,
+                          DeviceRegistry* registry);
+
+  std::unique_ptr<DynHandler> Build(struct lws* wsi) override;
+
+ private:
+  const ServerConfig& server_config_;
+  DeviceRegistry* registry_;
+  std::map<std::string, std::shared_ptr<ClientDynHandlerInner>> inner_handlers_;
+};
+
 }  // namespace cuttlefish
