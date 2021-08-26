@@ -42,6 +42,10 @@ namespace {
 constexpr auto kRegisterDeviceUriPath = "/register_device";
 constexpr auto kConnectClientUriPath = "/connect_client";
 constexpr auto kListDevicesUriPath = "/list_devices";
+const constexpr auto kInfraConfigPath = "/infra_config";
+const constexpr auto kConnectPath = "/connect";
+const constexpr auto kForwardPath = "/forward";
+const constexpr auto kPollPath = "/poll_messages";
 
 }  // namespace
 
@@ -60,18 +64,51 @@ int main(int argc, char** argv) {
           : cuttlefish::WebSocketServer("webrtc-operator", FLAGS_assets_dir,
                                         FLAGS_http_server_port);
 
-  auto device_handler_factory_p =
-      std::unique_ptr<cuttlefish::WebSocketHandlerFactory>(
-          new cuttlefish::DeviceHandlerFactory(&device_registry, server_config));
-  wss.RegisterHandlerFactory(kRegisterDeviceUriPath, std::move(device_handler_factory_p));
-  auto client_handler_factory_p =
-      std::unique_ptr<cuttlefish::WebSocketHandlerFactory>(
-          new cuttlefish::ClientHandlerFactory(&device_registry, server_config));
-  wss.RegisterHandlerFactory(kConnectClientUriPath, std::move(client_handler_factory_p));
+  // Device list endpoint
   auto device_list_handler_factory_p =
       std::unique_ptr<cuttlefish::DynHandlerFactory>(
           new cuttlefish::DeviceListHandlerFactory(device_registry));
-  wss.RegisterDynHandlerFactory(kListDevicesUriPath, std::move(device_list_handler_factory_p));
+  wss.RegisterDynHandlerFactory(kListDevicesUriPath,
+                                std::move(device_list_handler_factory_p));
+
+  // Websocket signaling endpoints
+  auto device_handler_factory_p =
+      std::unique_ptr<cuttlefish::WebSocketHandlerFactory>(
+          new cuttlefish::DeviceHandlerFactory(&device_registry,
+                                               server_config));
+  wss.RegisterHandlerFactory(kRegisterDeviceUriPath,
+                             std::move(device_handler_factory_p));
+  auto client_handler_factory_p =
+      std::unique_ptr<cuttlefish::WebSocketHandlerFactory>(
+          new cuttlefish::ClientWSHandlerFactory(&device_registry,
+                                                 server_config));
+  wss.RegisterHandlerFactory(kConnectClientUriPath,
+                             std::move(client_handler_factory_p));
+
+  // Polling signaling endpoints
+  std::map<std::string, std::shared_ptr<cuttlefish::ClientDynHandlerInner>>
+      inner_handlers;
+  auto config_handler_factory_p =
+      std::unique_ptr<cuttlefish::DynHandlerFactory>(
+          new cuttlefish::ConfigDynHandlerFactory(server_config));
+  wss.RegisterDynHandlerFactory(kInfraConfigPath,
+                                std::move(config_handler_factory_p));
+  auto connect_handler_factory_p =
+      std::unique_ptr<cuttlefish::DynHandlerFactory>(
+          new cuttlefish::ClientDynHandlerFactory<cuttlefish::ConnectHandler>(
+              &device_registry, &inner_handlers));
+  wss.RegisterDynHandlerFactory(kConnectPath,
+                                std::move(connect_handler_factory_p));
+  auto forward_handler_factory_p =
+      std::unique_ptr<cuttlefish::DynHandlerFactory>(
+          new cuttlefish::ClientDynHandlerFactory<cuttlefish::ForwardHandler>(
+              &device_registry, &inner_handlers));
+  wss.RegisterDynHandlerFactory(kForwardPath,
+                                std::move(forward_handler_factory_p));
+  auto poll_handler_factory_p = std::unique_ptr<cuttlefish::DynHandlerFactory>(
+      new cuttlefish::ClientDynHandlerFactory<cuttlefish::PollHandler>(
+          &device_registry, &inner_handlers));
+  wss.RegisterDynHandlerFactory(kPollPath, std::move(poll_handler_factory_p));
 
   wss.Serve();
   return 0;

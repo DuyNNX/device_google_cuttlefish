@@ -67,8 +67,13 @@ class WebSocketHandlerFactory {
 class WebSocketServer;
 
 enum class HttpStatusCode : int {
+  // From https://developer.mozilla.org/en-US/docs/Web/HTTP/Status
   Ok = 200,
+  BadRequest = 400,
+  Unauthorized = 401,
   NotFound = 404,
+  MethodNotAllowed = 405,
+  Conflict = 409,
 };
 
 class DynHandler {
