@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f1cd181_4b7349ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-26T01:55:27Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "cfb6516e_c69ea92a",
+      "revId": "2d99aaf008e66d0d3d9d7d368a86c57ee0e7a741",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed6464c4_a82d5cc5",
@@ -66,6 +84,30 @@
       "writtenOn": "2021-08-24T00:27:10Z",
       "side": 1,
       "message": "Do you want to enclose this in quotes for readability? You could also add \"TAP device\"",
+      "range": {
+        "startLine": 93,
+        "startChar": 45,
+        "endLine": 93,
+        "endChar": 53
+      },
+      "revId": "2d99aaf008e66d0d3d9d7d368a86c57ee0e7a741",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e94777c_7bdf7d0c",
+        "filename": "host/libs/vm_manager/crosvm_builder.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-26T01:55:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed6464c4_a82d5cc5",
       "range": {
         "startLine": 93,
         "startChar": 45,
