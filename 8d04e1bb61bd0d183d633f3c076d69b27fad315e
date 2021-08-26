@@ -1,0 +1,47 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000014816102",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1811217?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "c3ee9051_76ff9618",
+          "description": "Change to \"host/frontend/webrtc_operator/assets/js/cf_webrtc.js\"",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc_operator/assets/js/cf_webrtc.js",
+              "range": {
+                "startLine": 342,
+                "startChar": 2,
+                "endLine": 342,
+                "endChar": 12
+              },
+              "replacement": "constructor"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "2e3abc5e_215d2cf4",
+        "filename": "host/frontend/webrtc_operator/assets/js/cf_webrtc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-08-26T23:51:51Z",
+      "side": 1,
+      "message": "Common typo found: \"contructor\" -- should it be \"constructor\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 342,
+        "startChar": 2,
+        "endLine": 342,
+        "endChar": 12
+      },
+      "revId": "8d04e1bb61bd0d183d633f3c076d69b27fad315e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
