@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13dde4d9_7020ce34",
+        "filename": "common/libs/utils/unix_sockets.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-08-26T16:56:19Z",
+      "side": 1,
+      "message": "Sorry, I missed the comment with the link.\nSince you\u0027re moving an std::vector\u003cchar\u003e to a vector of the same type it most likely falls in case one of the move assignment operator which does leave the original vector empty. Still, \"better safe than sorry\" is a good idea here.",
+      "parentUuid": "45bd7cd0_032840d4",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 94,
+        "endChar": 25
+      },
+      "revId": "b43a750743e2346ece372d132af3f6a1a62b11d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2320b49c_bd5db496",
