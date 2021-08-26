@@ -42,6 +42,7 @@ namespace {
 constexpr auto kRegisterDeviceUriPath = "/register_device";
 constexpr auto kConnectClientUriPath = "/connect_client";
 constexpr auto kListDevicesUriPath = "/list_devices";
+constexpr auto kClientPollUriPaht = "/client_poll";
 
 }  // namespace
 
@@ -62,16 +63,27 @@ int main(int argc, char** argv) {
 
   auto device_handler_factory_p =
       std::unique_ptr<cuttlefish::WebSocketHandlerFactory>(
-          new cuttlefish::DeviceHandlerFactory(&device_registry, server_config));
-  wss.RegisterHandlerFactory(kRegisterDeviceUriPath, std::move(device_handler_factory_p));
+          new cuttlefish::DeviceHandlerFactory(&device_registry,
+                                               server_config));
+  wss.RegisterHandlerFactory(kRegisterDeviceUriPath,
+                             std::move(device_handler_factory_p));
   auto client_handler_factory_p =
       std::unique_ptr<cuttlefish::WebSocketHandlerFactory>(
-          new cuttlefish::ClientHandlerFactory(&device_registry, server_config));
-  wss.RegisterHandlerFactory(kConnectClientUriPath, std::move(client_handler_factory_p));
+          new cuttlefish::ClientWSHandlerFactory(&device_registry,
+                                                 server_config));
+  wss.RegisterHandlerFactory(kConnectClientUriPath,
+                             std::move(client_handler_factory_p));
   auto device_list_handler_factory_p =
       std::unique_ptr<cuttlefish::DynHandlerFactory>(
           new cuttlefish::DeviceListHandlerFactory(device_registry));
-  wss.RegisterDynHandlerFactory(kListDevicesUriPath, std::move(device_list_handler_factory_p));
+  wss.RegisterDynHandlerFactory(kListDevicesUriPath,
+                                std::move(device_list_handler_factory_p));
+  auto dyn_client_handler_factory_p =
+      std::unique_ptr<cuttlefish::DynHandlerFactory>(
+          new cuttlefish::ClientDynHandlerFactory(server_config,
+                                                  &device_registry));
+  wss.RegisterDynHandlerFactory(kClientPollUriPaht,
+                                std::move(dyn_client_handler_factory_p));
 
   wss.Serve();
   return 0;
