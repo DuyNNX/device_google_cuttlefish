@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75e7bfe0_155a791c",
+        "filename": "host/frontend/webrtc_operator/assets/index.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-08-26T17:32:57Z",
+      "side": 1,
+      "message": "using tables for layout if frowned upon in modern web development: https://webmasters.stackexchange.com/questions/6036/why-arent-we-supposed-to-use-table-in-a-design/6037",
+      "range": {
+        "startLine": 99,
+        "startChar": 12,
+        "endLine": 109,
+        "endChar": 20
+      },
+      "revId": "3ee42a14936faa4ca8f9b65c731cc709777c65fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8c920420_2cbb54f7",
         "filename": "host/frontend/webrtc_operator/assets/js/app.js",
         "patchSetId": 1
@@ -14,6 +37,30 @@
       "writtenOn": "2021-08-25T21:59:35Z",
       "side": 1,
       "message": "jemoreira@ thoughts on this?",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 246,
+        "endChar": 64
+      },
+      "revId": "3ee42a14936faa4ca8f9b65c731cc709777c65fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d0437e0_f145c866",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-08-26T17:32:57Z",
+      "side": 1,
+      "message": "So this is placing all modal windows at the top left, next to the device details buttons instead of next to the button that opens the modal, right?\n\nThe code LGTM, but I don\u0027t have a strong opinion on where those modals should go. You could take screenshots and share with the team to get everyone\u0027s opinion there.",
+      "parentUuid": "8c920420_2cbb54f7",
       "range": {
         "startLine": 241,
         "startChar": 0,
