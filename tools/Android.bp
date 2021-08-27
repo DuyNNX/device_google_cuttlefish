@@ -1,0 +1,18 @@
+bootstrap_go_package {
+    name: "cuttlefish-tools",
+    pkgPath: "android/soong/cuttlefish",
+    deps: [
+        "blueprint",
+        "soong",
+        "soong-android",
+    ],
+    srcs: [
+        "create_base_image.go",
+    ],
+}
+
+blueprint_go_binary {
+    name: "create_base_image",
+    deps: ["cuttlefish-tools"],
+    srcs: ["create_base_image.go"],
+}
