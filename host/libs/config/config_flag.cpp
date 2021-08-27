@@ -27,6 +27,7 @@
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/flag_parser.h"
 #include "host/libs/config/cuttlefish_config.h"
+#include "host/libs/config/metrics/flags.h"
 
 // To support other files that use this from gflags.
 DEFINE_string(system_image_dir, "", "");
@@ -39,7 +40,7 @@ namespace {
 
 class SystemImageDirFlagImpl : public SystemImageDirFlag {
  public:
-  INJECT(SystemImageDirFlagImpl()) {
+  INJECT(SystemImageDirFlagImpl(MetricsTrackedFlags&)) {
     auto help = "Location of the system partition images.";
     flag_ = GflagsCompatFlag("system_image_dir", path_).Help(help);
   }
@@ -224,7 +225,9 @@ class ConfigFlagPlaceholderImpl : public ConfigFlag {
 
 }  // namespace
 
-fruit::Component<SystemImageDirFlag, ConfigFlag> ConfigFlagComponent() {
+fruit::Component<fruit::Required<MetricsTrackedFlags>, SystemImageDirFlag,
+                 ConfigFlag>
+ConfigFlagComponent() {
   return fruit::createComponent()
       .addMultibinding<FlagFeature, ConfigReader>()
       .bind<ConfigFlag, ConfigFlagImpl>()

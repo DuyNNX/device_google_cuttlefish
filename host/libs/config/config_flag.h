@@ -19,6 +19,7 @@
 #include <string>
 
 #include "host/libs/config/feature.h"
+#include "host/libs/config/metrics/flags.h"
 
 namespace cuttlefish {
 
@@ -30,7 +31,9 @@ class SystemImageDirFlag : public FlagFeature {
 
 class ConfigFlag : public FlagFeature {};
 
-fruit::Component<SystemImageDirFlag, ConfigFlag> ConfigFlagComponent();
+fruit::Component<fruit::Required<MetricsTrackedFlags>, SystemImageDirFlag,
+                 ConfigFlag>
+ConfigFlagComponent();
 
 fruit::Component<ConfigFlag> ConfigFlagPlaceholder();
 
