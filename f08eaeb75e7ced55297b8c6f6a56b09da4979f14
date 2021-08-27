@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54f104fa_75f0b0f1",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-27T04:38:46Z",
+      "side": 1,
+      "message": "Is it possible for this to be called on a different thread and race with the `type \u003d\u003d \"answer\"` logic or `type \u003d\u003d \"ice-candidate\"` logic below?",
+      "range": {
+        "startLine": 651,
+        "startChar": 10,
+        "endLine": 652,
+        "endChar": 36
+      },
+      "revId": "f08eaeb75e7ced55297b8c6f6a56b09da4979f14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ba10d89_a9cf36c9",
+        "filename": "host/frontend/webrtc_operator/client_handler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-27T04:38:46Z",
+      "side": 1,
+      "message": "Rather than receiving multiple types of messages at one URL disambiguated by contents in the JSON payload, what do you think of putting all these resources at separate URLs?\n\nhttps://google.aip.dev/122 and https://google.aip.dev/121 cover some design practices around public facing HTTP APIs, relevant since this is a HTTP API.",
+      "range": {
+        "startLine": 334,
+        "startChar": 2,
+        "endLine": 335,
+        "endChar": 55
+      },
+      "revId": "f08eaeb75e7ced55297b8c6f6a56b09da4979f14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
