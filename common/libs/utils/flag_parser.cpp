@@ -122,7 +122,7 @@ Flag::FlagProcessResult Flag::Process(
           LOG(ERROR) << "Expected an argument after \"" << arg << "\"";
           return FlagProcessResult::kFlagError;
         }
-        if (!(*setter_)({arg, *next_arg})) {
+        if (!(*setter_)({alias.mode, arg, *next_arg})) {
           LOG(ERROR) << "Processing \"" << arg << "\" \"" << *next_arg
                      << "\" failed";
           return FlagProcessResult::kFlagError;
@@ -132,7 +132,7 @@ Flag::FlagProcessResult Flag::Process(
         if (arg != alias.name) {
           continue;
         }
-        if (!(*setter_)({arg, arg})) {
+        if (!(*setter_)({alias.mode, arg, arg})) {
           LOG(ERROR) << "Processing \"" << arg << "\" failed";
           return FlagProcessResult::kFlagError;
         }
@@ -141,7 +141,8 @@ Flag::FlagProcessResult Flag::Process(
         if (!android::base::StartsWith(arg, alias.name)) {
           continue;
         }
-        if (!(*setter_)({alias.name, arg.substr(alias.name.size())})) {
+        if (!(*setter_)(
+                {alias.mode, alias.name, arg.substr(alias.name.size())})) {
           LOG(ERROR) << "Processing \"" << arg << "\" failed";
           return FlagProcessResult::kFlagError;
         }
