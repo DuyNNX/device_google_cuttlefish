@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f07a758_fe218c48",
+        "filename": "common/libs/confui/packet.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-08-27T18:05:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "94f82216_3cb8442c",
+      "range": {
+        "startLine": 61,
+        "startChar": 5,
+        "endLine": 61,
+        "endChar": 66
+      },
+      "revId": "732b572a9bfb459c3fae073f3310a923ced49fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a748e03a_d5717f29",
@@ -396,6 +420,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d82e32ca_eb2c3370",
+        "filename": "common/libs/confui/protocol.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-08-27T18:05:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0b44eae_50eef8a1",
+      "range": {
+        "startLine": 108,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 12
+      },
+      "revId": "732b572a9bfb459c3fae073f3310a923ced49fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c30abd4_16b1e356",
@@ -504,6 +552,30 @@
       "side": 1,
       "message": "The issue here is with the conversion back and forth between std::vector\u003cstd::uint8_t\u003e and std::string. The earlier code used std::string pretty consistently, but a lot of the new code in this CL uses std::vector\u003cstd::uint8_t\u003e. The justification in other comments is to keep null bytes out of std::string instances, but that doesn\u0027t seem worth all the conversions.",
       "parentUuid": "1c53c8ad_0f1b607f",
+      "range": {
+        "startLine": 63,
+        "startChar": 22,
+        "endLine": 63,
+        "endChar": 61
+      },
+      "revId": "732b572a9bfb459c3fae073f3310a923ced49fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c675562_db6934e8",
+        "filename": "common/libs/confui/protocol.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-08-27T18:05:41Z",
+      "side": 1,
+      "message": "Per our conversation in the chat:\n\nThe justification was also that, unlike before, I have realized that we have more fields to send/receive/keep. Some are texts such as locale or prompt text. Some are a sequence of bytes such as the signed user confirmation, extra data, etc. Thus, we agreed that std::vector\u003cstd::vector\u003cstd::uint8_t\u003e\u003e makes sense. It is the lowest level of abstraction we have just before serializing \u0026 actually send over the channel. \n\nNow, at higher level, we have \"Stop\", \"Start\", \"Abort\", \"User Response\", \"Ack\", etc. They all have common fields, sort of \"messages\" for confirmation UI but keeps a different set of fields; each field could be std::string or a sequence of bytes. \n\nThese messages should be in the common queue, and fetched by the host. The guest works in a similar fashion. Thus, inheritance looks a reasonable choice here.",
+      "parentUuid": "a1ee2220_a2c55b5f",
       "range": {
         "startLine": 63,
         "startChar": 22,
