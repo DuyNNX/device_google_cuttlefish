@@ -22,6 +22,30 @@
       },
       "revId": "bd0f3d8dded5c204d8f08ec40b0d8028e2f08866",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2aa8860_893fad30",
+        "filename": "host/libs/websocket/websocket_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-08-27T21:24:07Z",
+      "side": 1,
+      "message": "This is a quirk of libwebsockets:\nAs I understand it they need to put some header in front on the data they write to the socket, but they don\u0027t want to copy the data or call send() twice, so they require the users of the library to have a few bytes *before* the actual pointer passed to lws_write(). That\u0027s for websockets, for regular HTTP2 they require bytes at the beginning and bytes at the end.\nThey could have done this in a number of ways, some of which are arguably better than this, but this is what they chose.",
+      "parentUuid": "3966ad50_22b3eb67",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 51
+      },
+      "revId": "bd0f3d8dded5c204d8f08ec40b0d8028e2f08866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
