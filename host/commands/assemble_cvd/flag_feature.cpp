@@ -24,6 +24,7 @@
 #include <vector>
 
 #include "host/libs/config/feature.h"
+#include "host/libs/config/metrics/flags.h"
 
 namespace cuttlefish {
 
@@ -34,11 +35,13 @@ static std::string XmlEscape(const std::string& s) {
 
 class ParseGflagsImpl : public ParseGflags {
  public:
-  INJECT(ParseGflagsImpl(ConfigFlag& config)) : config_(config) {}
+  INJECT(ParseGflagsImpl(ConfigFlag& config, MetricsTrackedFlags& metrics))
+      : config_(config), metrics_(metrics) {}
 
   std::string Name() const override { return "ParseGflags"; }
   std::unordered_set<FlagFeature*> Dependencies() const override {
-    return {static_cast<FlagFeature*>(&config_)};
+    return {static_cast<FlagFeature*>(&config_),
+            static_cast<FlagFeature*>(&metrics_)};
   }
   bool Process(std::vector<std::string>& args) override {
     std::string process_name = "assemble_cvd";
@@ -73,9 +76,11 @@ class ParseGflagsImpl : public ParseGflags {
 
  private:
   ConfigFlag& config_;
+  MetricsTrackedFlags& metrics_;
 };
 
-fruit::Component<fruit::Required<ConfigFlag>, ParseGflags> GflagsComponent() {
+fruit::Component<fruit::Required<ConfigFlag, MetricsTrackedFlags>, ParseGflags>
+GflagsComponent() {
   return fruit::createComponent()
       .bind<ParseGflags, ParseGflagsImpl>()
       .addMultibinding<FlagFeature, ParseGflags>();

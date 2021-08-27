@@ -19,11 +19,13 @@
 
 #include "host/libs/config/config_flag.h"
 #include "host/libs/config/feature.h"
+#include "host/libs/config/metrics/flags.h"
 
 namespace cuttlefish {
 
 class ParseGflags : public FlagFeature {};
 
-fruit::Component<fruit::Required<ConfigFlag>, ParseGflags> GflagsComponent();
+fruit::Component<fruit::Required<ConfigFlag, MetricsTrackedFlags>, ParseGflags>
+GflagsComponent();
 
 }  // namespace cuttlefish

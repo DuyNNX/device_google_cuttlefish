@@ -64,6 +64,7 @@ std::ostream& operator<<(std::ostream&, const FlagAlias&);
  * The `key` value corresponds to `FlagAlias::name`. For a match of
  * `FlagAliasMode::kFlagExact`, `key` and `value` will both be the `name`. */
 struct FlagMatch {
+  FlagAliasMode type;
   std::string key;
   std::string value;
 };
