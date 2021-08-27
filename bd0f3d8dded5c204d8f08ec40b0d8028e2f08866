@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3966ad50_22b3eb67",
+        "filename": "host/libs/websocket/websocket_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2021-08-27T17:16:05Z",
+      "side": 1,
+      "message": "This section seems odd to me. It seems to me that LWS_PRE is not part of the buffer size, but is part of the allocation. Is there a reason it\u0027s included as part of the buffer size?",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 51
+      },
+      "revId": "bd0f3d8dded5c204d8f08ec40b0d8028e2f08866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
