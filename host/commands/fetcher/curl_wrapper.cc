@@ -15,9 +15,10 @@
 
 #include "curl_wrapper.h"
 
+#include <stdio.h>
+#include <mutex>
 #include <sstream>
 #include <string>
-#include <stdio.h>
 
 #include <android-base/logging.h>
 
@@ -71,6 +72,7 @@ CurlResponse<std::string> CurlWrapper::DownloadToFile(const std::string& url,
 CurlResponse<std::string> CurlWrapper::DownloadToFile(
     const std::string& url, const std::string& path,
     const std::vector<std::string>& headers) {
+  std::lock_guard<std::mutex> lock(mutex_);
   LOG(INFO) << "Attempting to save \"" << url << "\" to \"" << path << "\"";
   if (!curl) {
     LOG(ERROR) << "curl was not initialized\n";
@@ -114,6 +116,7 @@ CurlResponse<std::string> CurlWrapper::DownloadToString(
 
 CurlResponse<std::string> CurlWrapper::DownloadToString(
     const std::string& url, const std::vector<std::string>& headers) {
+  std::lock_guard<std::mutex> lock(mutex_);
   LOG(INFO) << "Attempting to download \"" << url << "\"";
   if (!curl) {
     LOG(ERROR) << "curl was not initialized\n";

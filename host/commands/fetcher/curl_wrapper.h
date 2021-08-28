@@ -15,6 +15,7 @@
 
 #pragma once
 
+#include <mutex>
 #include <string>
 
 #include <curl/curl.h>
@@ -56,6 +57,7 @@ public:
 
  private:
   CURL* curl;
+  std::mutex mutex_;
 };
 
 }
