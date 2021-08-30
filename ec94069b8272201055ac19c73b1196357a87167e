@@ -159,6 +159,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e4654a5_c61d8f94",
+        "filename": "host/commands/append_squashfs_overlay/src/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-08-30T07:59:02Z",
+      "side": 1,
+      "message": "I meant that `dest` is supposed to be a new file. To avoid accidental overwriting to an existing file, we might need a flag like -w. For example, `append_squashfs_overlay src overlay dest` would fail with a message \"dest exists..\", and `append_squashfs_overlay -w src overlay dest` would overwrite dest even when dest exists.",
+      "parentUuid": "796f5d44_40ef4e37",
+      "range": {
+        "startLine": 32,
+        "startChar": 37,
+        "endLine": 32,
+        "endChar": 60
+      },
+      "revId": "ec94069b8272201055ac19c73b1196357a87167e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52fb6be6_a2cb93b5",
@@ -394,6 +418,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0171bac6_7747871a",
+        "filename": "host/commands/append_squashfs_overlay/src/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-08-30T07:59:02Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "68fb9153_366370e8",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 27
+      },
+      "revId": "ec94069b8272201055ac19c73b1196357a87167e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09dcb9cd_c07ae8f1",
@@ -431,6 +479,30 @@
       "side": 1,
       "message": "hmm, this code doesn\u0027t overwrite existing overlay(which is the first argument).",
       "parentUuid": "09dcb9cd_c07ae8f1",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 39
+      },
+      "revId": "ec94069b8272201055ac19c73b1196357a87167e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a834172_41fe363d",
+        "filename": "host/commands/append_squashfs_overlay/src/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-08-30T07:59:02Z",
+      "side": 1,
+      "message": "I mean, what if src has already overlay appended in it. The current implementation removes the existing one and then append a new overlay.",
+      "parentUuid": "ef4b5d64_8b9102ea",
       "range": {
         "startLine": 50,
         "startChar": 0,

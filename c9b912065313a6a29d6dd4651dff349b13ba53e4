@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f56122c8_2e7380be",
+        "filename": "host/commands/append_squashfs_overlay/src/main.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-08-30T07:59:02Z",
+      "side": 1,
+      "message": "why not include \u0027copy\u0027 in the list? given that fs::copy is no longer used. \n\nAnd Result as well.",
+      "range": {
+        "startLine": 20,
+        "startChar": 14,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "c9b912065313a6a29d6dd4651dff349b13ba53e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1924e00a_226412c6",
+        "filename": "host/commands/append_squashfs_overlay/src/main.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-08-30T07:59:02Z",
+      "side": 1,
+      "message": "nit: this works only when `align` is a power of two. you might need to add assert!.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 39
+      },
+      "revId": "c9b912065313a6a29d6dd4651dff349b13ba53e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b2945e9_35f997e4",
+        "filename": "host/commands/append_squashfs_overlay/src/main.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-08-30T07:59:02Z",
+      "side": 1,
+      "message": "nit: use anyhow and return an error with bail!. Or, io::Error.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 59
+      },
+      "revId": "c9b912065313a6a29d6dd4651dff349b13ba53e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
