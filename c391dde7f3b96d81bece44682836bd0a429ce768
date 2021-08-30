@@ -1,0 +1,47 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000014906023",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1810458?revision\u003d4",
+      "fixSuggestions": [
+        {
+          "fixId": "8b8acecf_ae496ee8",
+          "description": "Change to \"host/commands/append_squashfs_overlay/src/main.rs\"",
+          "replacements": [
+            {
+              "path": "host/commands/append_squashfs_overlay/src/main.rs",
+              "range": {
+                "startLine": 18,
+                "startChar": 25,
+                "endLine": 18,
+                "endChar": 33
+              },
+              "replacement": "existing"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "ae7e2c25_a105fd18",
+        "filename": "host/commands/append_squashfs_overlay/src/main.rs",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-08-30T09:01:26Z",
+      "side": 1,
+      "message": "Common typo found: \"exsiting\" -- should it be \"existing\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 18,
+        "startChar": 25,
+        "endLine": 18,
+        "endChar": 33
+      },
+      "revId": "c391dde7f3b96d81bece44682836bd0a429ce768",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
