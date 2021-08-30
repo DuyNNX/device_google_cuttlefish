@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "522bed73_3719c455",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1639124
+      },
+      "writtenOn": "2021-08-30T16:16:02Z",
+      "side": 1,
+      "message": "Hi Alistair,\nThanks for kind explaination...\n\nI asked that just because I will add LZMA support to erofs in one or two cycle later (also depends on xz/liblzma author).. So I think at that time openwrt can use erofs as well (if they want)...\n\nThanks,\nGao Xiang",
+      "parentUuid": "ea5ad0bf_4c543cf1",
+      "revId": "ec94069b8272201055ac19c73b1196357a87167e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ef2af63_c0ba2f57",
