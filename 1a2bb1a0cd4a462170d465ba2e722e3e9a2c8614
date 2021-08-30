@@ -16,6 +16,23 @@
       "message": "Tested with webrtc. Works as expected.",
       "revId": "1a2bb1a0cd4a462170d465ba2e722e3e9a2c8614",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8761bb95_6fa1a0d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-08-30T20:47:10Z",
+      "side": 1,
+      "message": "Presubmit was previously failing due to an unrelated test infra bug in our arm64 cluster.",
+      "revId": "1a2bb1a0cd4a462170d465ba2e722e3e9a2c8614",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
