@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea5ad0bf_4c543cf1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-08-30T15:15:52Z",
+      "side": 1,
+      "message": "It\u0027s because we\u0027re appending to pre-existing openwrt images which are provided in squashfs format.",
+      "parentUuid": "a4c59862_542e7fa2",
+      "revId": "ec94069b8272201055ac19c73b1196357a87167e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ef2af63_c0ba2f57",
