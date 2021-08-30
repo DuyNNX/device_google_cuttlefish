@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfbc6ffa_98988408",
+        "filename": "host/commands/append_squashfs_overlay/src/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-08-30T07:39:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ef2af63_c0ba2f57",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "ec94069b8272201055ac19c73b1196357a87167e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18f1d3b0_d5957c52",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-08-30T04:46:53Z",
       "side": 1,
       "message": "ditto.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 22
+      },
+      "revId": "ec94069b8272201055ac19c73b1196357a87167e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09eb0b0e_120f6915",
+        "filename": "host/commands/append_squashfs_overlay/src/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-08-30T07:39:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18f1d3b0_d5957c52",
       "range": {
         "startLine": 22,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "796f5d44_40ef4e37",
+        "filename": "host/commands/append_squashfs_overlay/src/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-08-30T07:39:59Z",
+      "side": 1,
+      "message": "My intention was overwriting after copy src to dest, but I rewrite the code to create a dest file and use io::copy instead of fs::copy",
+      "parentUuid": "1de84d86_bfaeb4c5",
+      "range": {
+        "startLine": 32,
+        "startChar": 37,
+        "endLine": 32,
+        "endChar": 60
+      },
+      "revId": "ec94069b8272201055ac19c73b1196357a87167e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52fb6be6_a2cb93b5",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-08-30T04:46:53Z",
       "side": 1,
       "message": "This is a small utility for a specific purpose, but I\u0027d like to see additional checks like to see if `src` is a squashfs image (it\u0027d be okay to check the magic in this link)",
+      "range": {
+        "startLine": 36,
+        "startChar": 7,
+        "endLine": 36,
+        "endChar": 56
+      },
+      "revId": "ec94069b8272201055ac19c73b1196357a87167e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d86fe4f3_6d08c35b",
+        "filename": "host/commands/append_squashfs_overlay/src/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-08-30T07:39:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52fb6be6_a2cb93b5",
       "range": {
         "startLine": 36,
         "startChar": 7,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21cecd8e_218039e6",
+        "filename": "host/commands/append_squashfs_overlay/src/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-08-30T07:39:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2843d399_57bb91ef",
+      "range": {
+        "startLine": 37,
+        "startChar": 31,
+        "endLine": 37,
+        "endChar": 58
+      },
+      "revId": "ec94069b8272201055ac19c73b1196357a87167e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60242ea1_03f0fa42",
@@ -146,6 +266,30 @@
       "writtenOn": "2021-08-30T04:46:53Z",
       "side": 1,
       "message": "const.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 42
+      },
+      "revId": "ec94069b8272201055ac19c73b1196357a87167e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98272225_62638525",
+        "filename": "host/commands/append_squashfs_overlay/src/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-08-30T07:39:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60242ea1_03f0fa42",
       "range": {
         "startLine": 44,
         "startChar": 0,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2be4797a_d1bc7e41",
+        "filename": "host/commands/append_squashfs_overlay/src/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-08-30T07:39:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1fc0f8a_757ea474",
+      "range": {
+        "startLine": 45,
+        "startChar": 18,
+        "endLine": 45,
+        "endChar": 85
+      },
+      "revId": "ec94069b8272201055ac19c73b1196357a87167e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66a6ac5f_ea060ed9",
@@ -202,6 +370,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68fb9153_366370e8",
+        "filename": "host/commands/append_squashfs_overlay/src/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-08-30T07:39:59Z",
+      "side": 1,
+      "message": "I was copying to dest from src, so set_len was necessary to truncate the image to proper size, but I removed the line because I use io::utils with take instead.",
+      "parentUuid": "66a6ac5f_ea060ed9",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 27
+      },
+      "revId": "ec94069b8272201055ac19c73b1196357a87167e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09dcb9cd_c07ae8f1",
@@ -215,6 +407,30 @@
       "writtenOn": "2021-08-30T04:46:53Z",
       "side": 1,
       "message": "Does this tool intend to overwrite existing overlay? Then we might add a flag to force it.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 39
+      },
+      "revId": "ec94069b8272201055ac19c73b1196357a87167e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef4b5d64_8b9102ea",
+        "filename": "host/commands/append_squashfs_overlay/src/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-08-30T07:39:59Z",
+      "side": 1,
+      "message": "hmm, this code doesn\u0027t overwrite existing overlay(which is the first argument).",
+      "parentUuid": "09dcb9cd_c07ae8f1",
       "range": {
         "startLine": 50,
         "startChar": 0,
