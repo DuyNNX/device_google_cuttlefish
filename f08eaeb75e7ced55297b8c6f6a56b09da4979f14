@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25b541e1_4f594338",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-30T23:30:03Z",
+      "side": 1,
+      "message": "That only raises more questions... can libwebsockets handle blocking calls inside event handlers? Are all the calls into webrtc nonblocking?",
+      "parentUuid": "26df27c8_96acf4bd",
+      "range": {
+        "startLine": 651,
+        "startChar": 10,
+        "endLine": 652,
+        "endChar": 36
+      },
+      "revId": "f08eaeb75e7ced55297b8c6f6a56b09da4979f14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ba10d89_a9cf36c9",
         "filename": "host/frontend/webrtc_operator/client_handler.cpp",
         "patchSetId": 2
