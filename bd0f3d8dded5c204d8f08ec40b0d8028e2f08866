@@ -46,6 +46,30 @@
       },
       "revId": "bd0f3d8dded5c204d8f08ec40b0d8028e2f08866",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4d8cd91_9a550e1c",
+        "filename": "host/libs/websocket/websocket_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-30T23:13:59Z",
+      "side": 1,
+      "message": "The page documenting this is a bit inconsistent. It mentions only a prefix in some places, and in others mentions both a prefix and a suffix.\n\n * \\param protocol:\tUse LWS_WRITE_HTTP to reply to an http connection, and one\n *\t\tof LWS_WRITE_BINARY or LWS_WRITE_TEXT to send appropriate\n *\t\tdata on a websockets connection.  Remember to allow the extra\n *\t\tbytes before and after buf if LWS_WRITE_BINARY or LWS_WRITE_TEXT\n *\t\tare used.\n\n...\n\n * So for example you need this kind of code to use lws_write with a\n * 128-byte payload\n *\n *   char buf[LWS_PRE + 128];\n\n...\n\n *\tIn the case of sending using websocket protocol, be sure to allocate\n *\tvalid storage before and after buf as explained above.  This scheme\n *\tallows maximum efficiency of sending data and protocol in a single\n *\tpacket while not burdening the user code with any protocol knowledge.\n\nhttps://cs.android.com/android/platform/superproject/+/master:external/libwebsockets/include/libwebsockets/lws-write.h;l\u003d155;drc\u003d26319663f77a8dd500b9bd0a9738b793fb3773e9\n\nThe last comment says \"before and after\" for websockets too though, should it always be present?",
+      "parentUuid": "c2aa8860_893fad30",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 51
+      },
+      "revId": "bd0f3d8dded5c204d8f08ec40b0d8028e2f08866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
