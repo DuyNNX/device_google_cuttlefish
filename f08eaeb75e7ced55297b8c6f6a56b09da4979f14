@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26df27c8_96acf4bd",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-08-30T20:28:46Z",
+      "side": 1,
+      "message": "libwebsockets is single-threaded (event loop like), handleMessage is always called from that thread (as a response to a message that arrived over a single websocket, so it\u0027s likely to remain called from a single thread for the foreseeable future)",
+      "parentUuid": "54f104fa_75f0b0f1",
+      "range": {
+        "startLine": 651,
+        "startChar": 10,
+        "endLine": 652,
+        "endChar": 36
+      },
+      "revId": "f08eaeb75e7ced55297b8c6f6a56b09da4979f14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ba10d89_a9cf36c9",
