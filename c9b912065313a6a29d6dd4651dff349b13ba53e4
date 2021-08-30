@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5723b09b_a0d45a03",
+        "filename": "host/commands/append_squashfs_overlay/src/main.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-08-30T09:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f56122c8_2e7380be",
+      "range": {
+        "startLine": 20,
+        "startChar": 14,
+        "endLine": 20,
+        "endChar": 18
+      },
+      "revId": "c9b912065313a6a29d6dd4651dff349b13ba53e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1924e00a_226412c6",
         "filename": "host/commands/append_squashfs_overlay/src/main.rs",
         "patchSetId": 3
@@ -49,6 +73,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ef895723_388b3376",
+        "filename": "host/commands/append_squashfs_overlay/src/main.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-08-30T09:04:32Z",
+      "side": 1,
+      "message": "Done, thanks for catching this.",
+      "parentUuid": "1924e00a_226412c6",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 39
+      },
+      "revId": "c9b912065313a6a29d6dd4651dff349b13ba53e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9b2945e9_35f997e4",
         "filename": "host/commands/append_squashfs_overlay/src/main.rs",
         "patchSetId": 3
@@ -60,6 +108,30 @@
       "writtenOn": "2021-08-30T07:59:02Z",
       "side": 1,
       "message": "nit: use anyhow and return an error with bail!. Or, io::Error.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 59
+      },
+      "revId": "c9b912065313a6a29d6dd4651dff349b13ba53e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a78948c_58f9901e",
+        "filename": "host/commands/append_squashfs_overlay/src/main.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-08-30T09:04:32Z",
+      "side": 1,
+      "message": "Specified the error type with io::Error",
+      "parentUuid": "9b2945e9_35f997e4",
       "range": {
         "startLine": 45,
         "startChar": 0,
