@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ef2af63_c0ba2f57",
+        "filename": "host/commands/append_squashfs_overlay/src/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-08-30T04:46:53Z",
+      "side": 1,
+      "message": "Can you put these together?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 25
+      },
+      "revId": "ec94069b8272201055ac19c73b1196357a87167e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18f1d3b0_d5957c52",
+        "filename": "host/commands/append_squashfs_overlay/src/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-08-30T04:46:53Z",
+      "side": 1,
+      "message": "ditto.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 22
+      },
+      "revId": "ec94069b8272201055ac19c73b1196357a87167e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1de84d86_bfaeb4c5",
+        "filename": "host/commands/append_squashfs_overlay/src/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-08-30T04:46:53Z",
+      "side": 1,
+      "message": "nit: truncate(true)? or create_new(true) to avoid overwriting?",
+      "range": {
+        "startLine": 32,
+        "startChar": 37,
+        "endLine": 32,
+        "endChar": 60
+      },
+      "revId": "ec94069b8272201055ac19c73b1196357a87167e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52fb6be6_a2cb93b5",
+        "filename": "host/commands/append_squashfs_overlay/src/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-08-30T04:46:53Z",
+      "side": 1,
+      "message": "This is a small utility for a specific purpose, but I\u0027d like to see additional checks like to see if `src` is a squashfs image (it\u0027d be okay to check the magic in this link)",
+      "range": {
+        "startLine": 36,
+        "startChar": 7,
+        "endLine": 36,
+        "endChar": 56
+      },
+      "revId": "ec94069b8272201055ac19c73b1196357a87167e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2843d399_57bb91ef",
+        "filename": "host/commands/append_squashfs_overlay/src/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-08-30T04:46:53Z",
+      "side": 1,
+      "message": "declare a const above (below `use`s)",
+      "range": {
+        "startLine": 37,
+        "startChar": 31,
+        "endLine": 37,
+        "endChar": 58
+      },
+      "revId": "ec94069b8272201055ac19c73b1196357a87167e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60242ea1_03f0fa42",
+        "filename": "host/commands/append_squashfs_overlay/src/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-08-30T04:46:53Z",
+      "side": 1,
+      "message": "const.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 42
+      },
+      "revId": "ec94069b8272201055ac19c73b1196357a87167e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1fc0f8a_757ea474",
+        "filename": "host/commands/append_squashfs_overlay/src/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-08-30T04:46:53Z",
+      "side": 1,
+      "message": "deserves a function with a name?",
+      "range": {
+        "startLine": 45,
+        "startChar": 18,
+        "endLine": 45,
+        "endChar": 85
+      },
+      "revId": "ec94069b8272201055ac19c73b1196357a87167e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66a6ac5f_ea060ed9",
+        "filename": "host/commands/append_squashfs_overlay/src/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-08-30T04:46:53Z",
+      "side": 1,
+      "message": "not checked, but you might not need this. `seek` alone will work.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 27
+      },
+      "revId": "ec94069b8272201055ac19c73b1196357a87167e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09dcb9cd_c07ae8f1",
+        "filename": "host/commands/append_squashfs_overlay/src/main.rs",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-08-30T04:46:53Z",
+      "side": 1,
+      "message": "Does this tool intend to overwrite existing overlay? Then we might add a flag to force it.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 39
+      },
+      "revId": "ec94069b8272201055ac19c73b1196357a87167e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
