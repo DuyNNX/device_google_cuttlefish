@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "886f5cf7_58485e5f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-30T22:55:54Z",
+      "side": 1,
+      "message": "FYI: aosp/1802764 just made some changes to these files.",
+      "revId": "ae783e7fe227ccd0b8d20fd379a294d817799452",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d12cdad0_dbab0600",
+        "filename": "tools/create_base_image.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-30T22:55:54Z",
+      "side": 1,
+      "message": "Can this file get an Android.bp entry to ensure it compiles?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 12
+      },
+      "revId": "ae783e7fe227ccd0b8d20fd379a294d817799452",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb4dcee4_ba3578ba",
+        "filename": "tools/create_base_image.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-30T22:55:54Z",
+      "side": 1,
+      "message": "What do you think of giving these names like WarnOnFail or IgnoreFailures? Then the meaning is clear on usage without knowing the type name.",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 8
+      },
+      "revId": "ae783e7fe227ccd0b8d20fd379a294d817799452",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e377050_67a6d21e",
+        "filename": "tools/create_base_image.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-30T22:55:54Z",
+      "side": 1,
+      "message": "The original shell script sleeps here, does this have a chance of thrashing?",
+      "range": {
+        "startLine": 133,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 5
+      },
+      "revId": "ae783e7fe227ccd0b8d20fd379a294d817799452",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4701d4b0_b8d2dd77",
+        "filename": "tools/create_base_image.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-08-30T22:55:54Z",
+      "side": 1,
+      "message": "If this command fails, will any of the following steps still work? There won\u0027t be an instance to run the commands on.",
+      "range": {
+        "startLine": 194,
+        "startChar": 6,
+        "endLine": 194,
+        "endChar": 10
+      },
+      "revId": "ae783e7fe227ccd0b8d20fd379a294d817799452",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
