@@ -93,6 +93,7 @@ static const std::set<std::string> kKnownMissingHidl = {
     "android.hardware.wifi@1.4",
     "android.hardware.wifi.hostapd@1.2",
     "android.hardware.wifi.offload@1.0",
+    "android.hardware.wifi.hostapd",
     "android.hidl.base@1.0",
     "android.hidl.memory.token@1.0",
 };
