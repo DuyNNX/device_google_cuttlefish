@@ -70,6 +70,30 @@
       },
       "revId": "bd0f3d8dded5c204d8f08ec40b0d8028e2f08866",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac86654e_69dfb2c9",
+        "filename": "host/libs/websocket/websocket_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-08-31T00:41:23Z",
+      "side": 1,
+      "message": "The examples provided by the author of the library don\u0027t add the suffix for websockets, only for regular http.\n\nI added it anyways because it doesn\u0027t hurt to have it if we don\u0027t needed.",
+      "parentUuid": "a4d8cd91_9a550e1c",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 51
+      },
+      "revId": "bd0f3d8dded5c204d8f08ec40b0d8028e2f08866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
