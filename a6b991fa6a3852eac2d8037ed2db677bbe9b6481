@@ -22,6 +22,30 @@
       },
       "revId": "a6b991fa6a3852eac2d8037ed2db677bbe9b6481",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27046c93_c5f85285",
+        "filename": "guest/commands/bt_vhci_forwarder/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-08-31T08:25:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dce25d57_996e9859",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 28
+      },
+      "revId": "a6b991fa6a3852eac2d8037ed2db677bbe9b6481",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
