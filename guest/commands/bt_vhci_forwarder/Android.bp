@@ -22,5 +22,11 @@ cc_binary {
         "system/bt",
         "system/bt/gd",
     ],
+    cflags: [
+        "-DOS_ANDROID",
+    ],
+    generated_headers: [
+        "libbt_init_flags_bridge_header",
+    ],
     defaults: ["cuttlefish_guest_only"]
 }
