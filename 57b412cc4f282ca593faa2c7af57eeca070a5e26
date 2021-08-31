@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddfab18e_43ded0a2",
+        "filename": "host/frontend/webrtc_operator/client_handler.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-08-31T23:43:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0272fe3a_c49637c3",
+      "range": {
+        "startLine": 337,
+        "startChar": 4,
+        "endLine": 337,
+        "endChar": 66
+      },
+      "revId": "57b412cc4f282ca593faa2c7af57eeca070a5e26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd4a1637_b32a678e",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72becde6_7f58df5c",
+        "filename": "host/frontend/webrtc_operator/client_handler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-08-31T23:43:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd4a1637_b32a678e",
+      "range": {
+        "startLine": 138,
+        "startChar": 6,
+        "endLine": 138,
+        "endChar": 31
+      },
+      "revId": "57b412cc4f282ca593faa2c7af57eeca070a5e26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "513bc770_b2748ba8",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-08-31T05:06:46Z",
       "side": 1,
       "message": "Based on https://google.aip.dev/136 and https://google.aip.dev/122 what do you think of URLs like\n\n  /devices/\n  /devices/{device}:register\n  /devices/{device}:connect_client\n\n  /clients/{client}:connect\n  /clients/{client}:poll_messages",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 50
+      },
+      "revId": "57b412cc4f282ca593faa2c7af57eeca070a5e26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b996f1c1_0396bbaf",
+        "filename": "host/frontend/webrtc_operator/server.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-08-31T23:43:29Z",
+      "side": 1,
+      "message": "I will explore the feasibility of this and address it in a new cl. In the meantime I\u0027ve change the /list_devices endpoint to /devices.",
+      "parentUuid": "513bc770_b2748ba8",
       "range": {
         "startLine": 45,
         "startChar": 0,
