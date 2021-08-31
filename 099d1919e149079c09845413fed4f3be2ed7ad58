@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3f17e2a_ceca3afa",
+        "filename": "host/commands/secure_env/tpm_remote_provisioning_context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1115498
+      },
+      "writtenOn": "2021-08-31T16:34:23Z",
+      "side": 1,
+      "message": "Why P256?",
+      "range": {
+        "startLine": 89,
+        "startChar": 13,
+        "endLine": 89,
+        "endChar": 35
+      },
+      "revId": "099d1919e149079c09845413fed4f3be2ed7ad58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
