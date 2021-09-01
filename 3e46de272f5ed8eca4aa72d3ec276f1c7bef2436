@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f41438af_821e42d9",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2021-09-01T21:19:30Z",
+      "side": 1,
+      "message": "END_OF_MESSAGE_MARK ?",
+      "range": {
+        "startLine": 70,
+        "startChar": 15,
+        "endLine": 70,
+        "endChar": 31
+      },
+      "revId": "3e46de272f5ed8eca4aa72d3ec276f1c7bef2436",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
