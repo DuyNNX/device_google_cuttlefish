@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "521b0b0e_c403006f",
+        "filename": "host/commands/fetcher/curl_wrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-09-01T15:37:44Z",
+      "side": 1,
+      "message": "\"\" to be consistent with the other error returns",
+      "range": {
+        "startLine": 103,
+        "startChar": 12,
+        "endLine": 103,
+        "endChar": 14
+      },
+      "revId": "c605430bcaba6acc11a4a8f6a5479c1ad2806d02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d350900d_a96cbcd1",
+        "filename": "host/commands/fetcher/curl_wrapper.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-09-01T15:37:44Z",
+      "side": 1,
+      "message": "optional: not related to this change but just noticing that we could avoid having two versions of each of these functions by just giving the headers a default:\n\nCurlResponse\u003cstd::string\u003e DownloadToFile(\n      const std::string\u0026 url,\n      const std::string\u0026 path,\n      const std::vector\u003cstd::string\u003e\u0026 headers \u003d {});",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 68
+      },
+      "revId": "c605430bcaba6acc11a4a8f6a5479c1ad2806d02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
