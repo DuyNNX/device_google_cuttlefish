@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d2a3116_f2e591c8",
+        "filename": "host/commands/fetcher/curl_wrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-09-01T18:08:36Z",
+      "side": 1,
+      "message": "Nit:\nIs the retrying wrapper the only reason why you made CurlWrapper an interface-like virtual class?\nIf that\u0027s the case, wouldn\u0027t it have been simpler to have a single implementation with retries, but make the number of attempts default to 1 and configurable with a constructor parameter?",
+      "range": {
+        "startLine": 165,
+        "startChar": 36,
+        "endLine": 165,
+        "endChar": 57
+      },
+      "revId": "f27568a7065d4b7c10de14a6ef39607d5247a15a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
