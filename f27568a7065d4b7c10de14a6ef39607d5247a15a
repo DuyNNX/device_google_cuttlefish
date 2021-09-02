@@ -22,6 +22,30 @@
       },
       "revId": "f27568a7065d4b7c10de14a6ef39607d5247a15a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "761eea92_913d72a5",
+        "filename": "host/commands/fetcher/curl_wrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-02T02:49:17Z",
+      "side": 1,
+      "message": "Yes, that would also have worked. The motivation of this is to separate the interaction with libcurl from the retry logic.",
+      "parentUuid": "6d2a3116_f2e591c8",
+      "range": {
+        "startLine": 165,
+        "startChar": 36,
+        "endLine": 165,
+        "endChar": 57
+      },
+      "revId": "f27568a7065d4b7c10de14a6ef39607d5247a15a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
