@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b7c275d0_b7c33f37",
+        "filename": "host/commands/fetcher/curl_wrapper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-02T02:45:09Z",
+      "side": 1,
+      "message": "Fixed includes to follow https://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes",
+      "parentUuid": "e974cc6e_c2c61028",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 16
+      },
+      "revId": "1cd3096b06f2eefd5aacf9e156cfb37ce6f96ba7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5d40b96a_b87729d5",
         "filename": "host/commands/fetcher/curl_wrapper.h",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-01T15:40:07Z",
       "side": 1,
       "message": "optional: Should this be curl_ ?",
+      "range": {
+        "startLine": 59,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 12
+      },
+      "revId": "1cd3096b06f2eefd5aacf9e156cfb37ce6f96ba7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0938e2fc_0a76b76f",
+        "filename": "host/commands/fetcher/curl_wrapper.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-02T02:45:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d40b96a_b87729d5",
       "range": {
         "startLine": 59,
         "startChar": 8,
