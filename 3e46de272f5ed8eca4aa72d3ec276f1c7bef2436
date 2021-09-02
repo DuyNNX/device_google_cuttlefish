@@ -22,6 +22,30 @@
       },
       "revId": "3e46de272f5ed8eca4aa72d3ec276f1c7bef2436",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "021347cf_8e0ddb2b",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1168553
+      },
+      "writtenOn": "2021-09-02T04:18:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f41438af_821e42d9",
+      "range": {
+        "startLine": 70,
+        "startChar": 15,
+        "endLine": 70,
+        "endChar": 31
+      },
+      "revId": "3e46de272f5ed8eca4aa72d3ec276f1c7bef2436",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
