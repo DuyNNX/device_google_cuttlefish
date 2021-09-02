@@ -22,6 +22,30 @@
       },
       "revId": "b18b7a9629b6d89a40e6727613eb0d5d19539cb4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "409e3cf7_2396c811",
+        "filename": "host/frontend/webrtc_operator/assets/js/cf_webrtc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-09-02T18:27:25Z",
+      "side": 1,
+      "message": "actually, `!([])` is `false` (JS is great, isn\u0027t!?)\n\nThe only distinction is between undefined and an array (empty or not). The array holds the senders for the audio capture tracks being used by the peer connection and it conveniently evaluates to `true` or `false` matching the last in_use value passed.\n\nI don\u0027t think it\u0027s confusing (after you know [] evaluates to true), but let me know if you still disagree and I\u0027ll add some comments.",
+      "parentUuid": "f6cd47c6_d9cb0616",
+      "range": {
+        "startLine": 268,
+        "startChar": 6,
+        "endLine": 268,
+        "endChar": 30
+      },
+      "revId": "b18b7a9629b6d89a40e6727613eb0d5d19539cb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
