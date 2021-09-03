@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db1fad16_c667e5c4",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-03T05:59:28Z",
+      "side": 1,
+      "message": "Can the cvd server track the running process here? Maybe at some point it can re-use `cuttlefish::ProcessMonitor` to set up retrying the process if it exits.\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/run_cvd/process_monitor.h;l\u003d38;drc\u003d301043a3d87f094f669f03f6d448a2eead121b74",
+      "range": {
+        "startLine": 507,
+        "startChar": 4,
+        "endLine": 507,
+        "endChar": 20
+      },
+      "revId": "55bbc1cb2e5d3ef9785d55c95e873268f3cf0494",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
