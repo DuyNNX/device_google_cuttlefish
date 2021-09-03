@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86d40bf9_1d54506d",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-09-03T00:06:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84e4185b_e39e9bd4",
+      "range": {
+        "startLine": 81,
+        "startChar": 6,
+        "endLine": 81,
+        "endChar": 75
+      },
+      "revId": "32a9ed258b88cd200562f1fe79fc1fa7b603a0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7de20403_b11fcfb4",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-11T20:52:52Z",
       "side": 1,
       "message": "Using gRPC over TCP permanently cuts this implementation off from the \"Allow users to sandbox and restrict device fleet management commands based on the user UID / GID that executes the `cvd` command.\" stretch goal mentioned in go/cf-cli.\n\nThis means that it\u0027ll be impossible to have different users on the same machine have ACLs bound to their user account, and by default allows anything with network access to the machine to send commands and thereby launch VMs.\n\nIt is still be possible to use unix sockets and protos together with a custom protocol over the socket.",
+      "range": {
+        "startLine": 104,
+        "startChar": 35,
+        "endLine": 104,
+        "endChar": 70
+      },
+      "revId": "32a9ed258b88cd200562f1fe79fc1fa7b603a0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85dfce32_09681177",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-09-03T00:06:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7de20403_b11fcfb4",
       "range": {
         "startLine": 104,
         "startChar": 35,
@@ -83,6 +131,30 @@
       "writtenOn": "2021-08-11T20:52:52Z",
       "side": 1,
       "message": "Can this call `GetFromFile` now? It could preserve the existing semantics by calling `.release()` on the `std::unique_ptr`.",
+      "range": {
+        "startLine": 767,
+        "startChar": 2,
+        "endLine": 775,
+        "endChar": 13
+      },
+      "revId": "32a9ed258b88cd200562f1fe79fc1fa7b603a0de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34ff04fb_64141a61",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 775,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-09-03T00:06:58Z",
+      "side": 1,
+      "message": "Done.\n\nHad to do a bit differently from suggested to preserve the intended constness.",
+      "parentUuid": "63a62068_476efbac",
       "range": {
         "startLine": 767,
         "startChar": 2,
