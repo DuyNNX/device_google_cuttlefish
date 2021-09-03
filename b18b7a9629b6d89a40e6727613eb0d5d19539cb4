@@ -70,6 +70,30 @@
       },
       "revId": "b18b7a9629b6d89a40e6727613eb0d5d19539cb4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51ab70c2_130ed7d2",
+        "filename": "host/frontend/webrtc_operator/assets/js/cf_webrtc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-09-03T19:31:53Z",
+      "side": 1,
+      "message": "Given that this is also relevant for the useVideo function and that modifying here would cause conflicts with the next cl in this series I\u0027ll address this in a new cl.",
+      "parentUuid": "8a47de50_3c1665f2",
+      "range": {
+        "startLine": 268,
+        "startChar": 6,
+        "endLine": 268,
+        "endChar": 30
+      },
+      "revId": "b18b7a9629b6d89a40e6727613eb0d5d19539cb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
