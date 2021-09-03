@@ -1,0 +1,47 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000015073062",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1817851?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "b0078f9d_63a0af15",
+          "description": "Change to \"host/frontend/webrtc_operator/assets/js/cf_webrtc.js\"",
+          "replacements": [
+            {
+              "path": "host/frontend/webrtc_operator/assets/js/cf_webrtc.js",
+              "range": {
+                "startLine": 279,
+                "startChar": 10,
+                "endLine": 279,
+                "endChar": 16
+              },
+              "replacement": " Don\u0027t"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "8190d96a_fb557e5a",
+        "filename": "host/frontend/webrtc_operator/assets/js/cf_webrtc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-09-03T20:40:57Z",
+      "side": 1,
+      "message": "Common typo found: \" Dont\u0027\" -- should it be \" Don\u0027t\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 279,
+        "startChar": 10,
+        "endLine": 279,
+        "endChar": 16
+      },
+      "revId": "c7402bb26ea9b0df840a05a7418cc9119cc3e007",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
