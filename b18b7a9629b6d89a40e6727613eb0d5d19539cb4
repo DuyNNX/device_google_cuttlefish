@@ -46,6 +46,30 @@
       },
       "revId": "b18b7a9629b6d89a40e6727613eb0d5d19539cb4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a47de50_3c1665f2",
+        "filename": "host/frontend/webrtc_operator/assets/js/cf_webrtc.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-03T00:02:15Z",
+      "side": 1,
+      "message": "Ah sorry, I got confused. I\u0027d still prefer more comments here, because this variable is being used like a javascript equivalent of `std::optional\u003cstd::vector\u003cType\u003e\u003e`, where I\u0027d also get confused on the distinction between an empty optional and an empty list.",
+      "parentUuid": "409e3cf7_2396c811",
+      "range": {
+        "startLine": 268,
+        "startChar": 6,
+        "endLine": 268,
+        "endChar": 30
+      },
+      "revId": "b18b7a9629b6d89a40e6727613eb0d5d19539cb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
