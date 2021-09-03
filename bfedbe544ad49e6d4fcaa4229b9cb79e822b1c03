@@ -1,0 +1,395 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dffc54e_0d8e8d00",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-03T05:46:37Z",
+      "side": 1,
+      "message": "A way to avoid having to `sleep` here is for the cvd client tool to create the unix server socket for the server and pass a reference to it through the command line, similar to how run_cvd creates server sockets for its own child processes, e.g.\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/run_cvd/launch.cc;l\u003d265;drc\u003dee931932060bdfbe9b6a28ea3e9eabcf0c7be874\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/tombstone_receiver/main.cpp;l\u003d68;drc\u003d5e4d24e5b44a68de0268d2862da73cf1538517c1\n\nThe effect is that the client can immediately `connect()` to the server socket, which will block until the server process calls `accept()`.",
+      "range": {
+        "startLine": 80,
+        "startChar": 6,
+        "endLine": 80,
+        "endChar": 45
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb83b58d_acbfbc59",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-03T05:46:37Z",
+      "side": 1,
+      "message": "Might be worth setting `--system_image_dir` to match this (or creating another field in the proto to set ANDROID_PRODUCT_OUT, but preventing overlap between `args` and proto fields would be ideal).\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/config/cuttlefish_config.cpp;l\u003d898;drc\u003dmaster\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/config/config_flag.cpp;l\u003d51;drc\u003d5e338486ee8737286c6af62429e18d764a1840c5\n\nThe server has an ANDROID_PRODUCT_OUT variable set based on the environment it was launched from, and that will influence where it pulls guest images from by default. Setting only the host tools one automatically to match where the cvd client comes from could result in accidentally using the host tools and guest images from two different places.",
+      "range": {
+        "startLine": 128,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 66
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d793346_ed3cc8dc",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-03T05:46:37Z",
+      "side": 1,
+      "message": "nit: please use curly brackets",
+      "range": {
+        "startLine": 171,
+        "startChar": 26,
+        "endLine": 171,
+        "endChar": 27
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "733c9bbb_2453286c",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-03T05:46:37Z",
+      "side": 1,
+      "message": "Comment above relating to creating the server socket also applies here.",
+      "range": {
+        "startLine": 193,
+        "startChar": 4,
+        "endLine": 193,
+        "endChar": 43
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85c895f6_d022114d",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-03T05:46:37Z",
+      "side": 1,
+      "message": "Following https://stackoverflow.com/a/1157792, a hacky / sneaky way to avoid this `sleep` is to create a pipe, pass the write end to the server, close it in this process, and then wait for a read() call on the read end of the pipe to return an error or zero length message in the client.\n\nIn our case, with the fancy RAII SharedFD instances that close file descriptors as the SharedFD instances go out of scope, the server needs to deliberately leak the file descriptor with `UNMANAGED_Dup` so that the file descriptor closing aligns perfectly with the process exiting.",
+      "range": {
+        "startLine": 232,
+        "startChar": 4,
+        "endLine": 232,
+        "endChar": 43
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "166f3a60_24ea66b0",
+        "filename": "host/commands/cvd/proto/cvd_server.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-03T05:46:37Z",
+      "side": 1,
+      "message": "The other possible strategy here is to use Any, but oneof is just as good.\n\nhttps://developers.google.com/protocol-buffers/docs/proto3#any",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 17
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6855e224_6471abb0",
+        "filename": "host/commands/cvd/proto/cvd_server.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-03T05:46:37Z",
+      "side": 1,
+      "message": "Is this to support using a cvd_internal_start binary together with a cvd_server binary from a different build?",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 33
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cff8f5ed_be773f61",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-03T05:46:37Z",
+      "side": 1,
+      "message": "cuttlefish::Command has some basic support for modifying the environment of the processes it launches, but it\u0027s missing the fine-grained support to individually add new environment variables. Maybe worth a TODO to add this functionality in cuttlefish::Command so that the server doesn\u0027t have to modify its own environment variables to affect its child processes.\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/subprocess.h;l\u003d154;drc\u003dmaster",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 1
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87b902e1_6c192a49",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-03T05:46:37Z",
+      "side": 1,
+      "message": "nit: `PLOG(ERROR)` automatically includes `strerror(errno)`",
+      "range": {
+        "startLine": 113,
+        "startChar": 8,
+        "endLine": 113,
+        "endChar": 11
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "383be4d1_fc1fdc76",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-03T05:46:37Z",
+      "side": 1,
+      "message": "The IsOpen implementation is only useful for checking the success of calls like Accept and Open, it doesn\u0027t track state changes like when a socket is closed:\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/fs/shared_fd.h;l\u003d259;drc\u003da19a6c90ac9261048a249a18d0c42dc7c7ca7251\n\nThe way to check if the client has closed the connection is when trying to read a packet produces a message with no data in it.\n\n(Caveat: following https://stackoverflow.com/questions/18217299/detecting-connection-close-on-af-unix-sock-seqpacket-socket-without-using-poll it is possible to send messages that look like a socket-is-closed message over a seqpacket stream, but these kind of spurious close messages should be fine in our case. The client is only hurting themselves.)",
+      "range": {
+        "startLine": 116,
+        "startChar": 15,
+        "endLine": 116,
+        "endChar": 31
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f022df44_3a8da487",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-03T05:46:37Z",
+      "side": 1,
+      "message": "Note that ParseFlags mutates `args` to remove any flags it matches. This might want to run on a copy of `args` so the arguments can still be passed to `cvd_internal_start`.",
+      "range": {
+        "startLine": 256,
+        "startChar": 4,
+        "endLine": 256,
+        "endChar": 35
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84aabf6f_f14f2c89",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-03T05:46:37Z",
+      "side": 1,
+      "message": "WriteAll might be more convenient here, as it handles partial writes and also accepts std::string arguments:\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/fs/shared_buf.h;l\u003d87;drc\u003de077d945e062cf29918953fb5ee235b85eac0856\nhost",
+      "range": {
+        "startLine": 269,
+        "startChar": 8,
+        "endLine": 269,
+        "endChar": 18
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f628dbd1_5c2d738c",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-03T05:46:37Z",
+      "side": 1,
+      "message": "What do you think of calling this `running`, following go/tott/530 ?",
+      "range": {
+        "startLine": 316,
+        "startChar": 7,
+        "endLine": 316,
+        "endChar": 16
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b60a89d_55bc5d20",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-03T05:46:37Z",
+      "side": 1,
+      "message": "Can this include fds.error() if fds failed?",
+      "range": {
+        "startLine": 351,
+        "startChar": 24,
+        "endLine": 351,
+        "endChar": 66
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feaa0287_09b39d9c",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-03T05:46:37Z",
+      "side": 1,
+      "message": "Can this return the `cvd::Status` instead?\n\nhttps://google.github.io/styleguide/cppguide.html#Inputs_and_Outputs\n\nMutable protobuf instances have both operator\u003d and MergeFrom defined, so either works depending on whether the final value is combined from multiple places or only one.",
+      "range": {
+        "startLine": 378,
+        "startChar": 16,
+        "endLine": 378,
+        "endChar": 35
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5decfcf_a3b959a6",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-03T05:46:37Z",
+      "side": 1,
+      "message": "If this fails, it usually indicates an unclean exit (the timeout expired on on the internal stop process, so it was SIGKILLed). Should this be reflected in the return status?",
+      "range": {
+        "startLine": 387,
+        "startChar": 6,
+        "endLine": 387,
+        "endChar": 29
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3af41eb_1c7edb49",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-03T05:46:37Z",
+      "side": 1,
+      "message": "nit: WriteAll might be more convenient here, as it handles partial writes and also accepts std::string arguments:\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/fs/shared_buf.h;l\u003d87;drc\u003de077d945e062cf29918953fb5ee235b85eac0856",
+      "range": {
+        "startLine": 394,
+        "startChar": 10,
+        "endLine": 394,
+        "endChar": 54
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
