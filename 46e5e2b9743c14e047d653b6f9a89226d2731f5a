@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a87abec3_370d5366",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-09-03T00:06:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62659c50_543dcef4",
+      "range": {
+        "startLine": 92,
+        "startChar": 5,
+        "endLine": 92,
+        "endChar": 20
+      },
+      "revId": "46e5e2b9743c14e047d653b6f9a89226d2731f5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c1199cb_663deba0",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-11T20:23:53Z",
       "side": 1,
       "message": "Since `remove` reduces to `unlink` for files anyway, this seems redundant with RemoveFile above.\n\nhttps://linux.die.net/man/3/remove",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 1
+      },
+      "revId": "46e5e2b9743c14e047d653b6f9a89226d2731f5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4ee131f_c6ce5b69",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-09-03T00:06:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c1199cb_663deba0",
       "range": {
         "startLine": 178,
         "startChar": 0,
