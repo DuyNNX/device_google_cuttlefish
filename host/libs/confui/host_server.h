@@ -55,6 +55,7 @@ class HostServer : public HostVirtualInput {
   // implement input interfaces. called by webRTC & vnc
   void PressConfirmButton(const bool is_down) override;
   void PressCancelButton(const bool is_down) override;
+  void UserAbortEvent() override;
   bool IsConfUiActive() override;
 
  private:
@@ -121,14 +122,8 @@ class HostServer : public HostVirtualInput {
   void ResetOnCommandFailure();
 
   // note: the picked session will be removed from session_map_
-  std::unique_ptr<Session> GetSession(const std::string& session_id) {
-    if (session_map_.find(session_id) == session_map_.end()) {
-      return nullptr;
-    }
-    std::unique_ptr<Session> temp = std::move(session_map_[session_id]);
-    session_map_.erase(session_id);
-    return temp;
-  }
+  std::unique_ptr<Session> PickSessionFromWaitingQueue(
+      const std::string& session_id);
 
   std::string GetCurrentSessionId() {
     if (curr_session_) {
@@ -143,7 +138,9 @@ class HostServer : public HostVirtualInput {
     }
     return ToString(curr_session_->GetState());
   }
-  std::unique_ptr<Session> ComputeCurrentSession(const std::string& session_id);
+  // set current_session_, return true if there's no fatal error
+  bool ComputeCurrentSession(const std::string& session_id,
+                             const ConfUiCmd cmd);
   bool SendUserSelection(UserResponse::type selection);
 
   const std::uint32_t display_num_;
@@ -169,7 +166,6 @@ class HostServer : public HostVirtualInput {
   using Multiplexer =
       Multiplexer<std::unique_ptr<ConfUiMessage>,
                   ThreadSafeQueue<std::unique_ptr<ConfUiMessage>>>;
-
   /*
    * Multiplexer has N queues. When pop(), it is going to sleep until
    * there's at least one item in at least one queue. The lower the Q

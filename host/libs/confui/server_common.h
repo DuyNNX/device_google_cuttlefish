@@ -39,6 +39,7 @@ using TeeUiFrame = std::vector<std::uint32_t>;
 enum class FsmInput : std::uint32_t {
   kUserConfirm = 1,
   kUserCancel,
+  kUserAbort,
   kUserUnknown,
   kHalStart,
   kHalStop,
@@ -51,7 +52,7 @@ enum class FsmInput : std::uint32_t {
 std::string ToString(FsmInput input);
 std::string ToString(const MainLoopState& state);
 
-FsmInput ToFsmInput(const ConfUiMessage& confui_msg);
+FsmInput ToFsmInput(const ConfUiMessage& msg);
 
 std::unique_ptr<ConfUiMessage> CreateFromUserSelection(
     const std::string& session_id, const UserResponse::type user_selection);

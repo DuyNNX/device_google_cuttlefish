@@ -16,12 +16,17 @@
 
 #pragma once
 
+#include <atomic>
 #include <memory>
+#include <string>
+
+#include <teeui/msg_formatting.h>
 
 #include "common/libs/confui/confui.h"
 #include "host/libs/confui/host_mode_ctrl.h"
 #include "host/libs/confui/host_renderer.h"
 #include "host/libs/confui/server_common.h"
+
 #include "host/libs/screen_connector/screen_connector.h"
 
 namespace cuttlefish {
@@ -62,7 +67,7 @@ class Session {
   bool Restore(SharedFD hal_cli);
 
   // abort session
-  bool Abort(SharedFD hal_cli);
+  void Abort();
 
   bool IsSuspended() const;
   void CleanUp();
@@ -72,7 +77,7 @@ class Session {
    *
    * note that this does not check host_ctrl_mode_
    */
-  bool RenderDialog(const std::string& msg, const std::string& locale);
+  bool RenderDialog();
 
   // transition actions on each state per input
   // the new state will be save to the state_ at the end of each call
@@ -86,10 +91,10 @@ class Session {
   void HandleInSession(const bool is_user_input, SharedFD hal_cli,
                        const FsmInput fsm_input);
 
-  bool Kill(SharedFD hal_cli, const std::string& response_msg);
-
   // report with an error ack to HAL, and reset the FSM
   void ReportErrorToHal(SharedFD hal_cli, const std::string& msg);
+
+  void ScheduleToTerminate();
 
   const std::string session_id_;
   const std::uint32_t display_num_;
@@ -99,8 +104,13 @@ class Session {
   ScreenConnectorFrameRenderer& screen_connector_;
 
   // only context to save
-  std::string prompt_;
+  std::string prompt_text_;
   std::string locale_;
+  std::vector<teeui::UIOption> ui_options_;
+  std::vector<std::uint8_t> extra_data_;
+  // the second argument for resultCB of promptUserConfirmation
+  std::vector<std::uint8_t> signed_confirmation_;
+  std::vector<std::uint8_t> message_;
 
   // effectively, this variables are shared with vnc, webRTC thread
   // the input demuxer will check the confirmation UI mode based on this

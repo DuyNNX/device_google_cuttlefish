@@ -25,19 +25,22 @@ std::unique_ptr<ConfUiMessage> CreateFromUserSelection(
 
 static FsmInput UserEvtToFsmInput(UserResponse::type user_response) {
   if (user_response == UserResponse::kConfirm) {
-    return FsmInput::kUserUnknown;
+    return FsmInput::kUserConfirm;
   }
   if (user_response == UserResponse::kCancel) {
     return FsmInput::kUserCancel;
   }
+  if (user_response == UserResponse::kUserAbort) {
+    return FsmInput::kUserAbort;
+  }
   return FsmInput::kUserUnknown;
 }
 
-FsmInput ToFsmInput(const ConfUiMessage& confui_msg) {
-  ConfUiCmd cmd = confui_msg.GetType();
+FsmInput ToFsmInput(const ConfUiMessage& msg) {
+  const auto cmd = msg.GetType();
   if (cmd == ConfUiCmd::kUserInputEvent) {
     const auto& user_input =
-        static_cast<const ConfUiUserSelectionMessage&>(confui_msg);
+        static_cast<const ConfUiUserSelectionMessage&>(msg);
     const auto& response = user_input.GetResponse();
     return UserEvtToFsmInput(response);
   }
@@ -59,7 +62,8 @@ FsmInput ToFsmInput(const ConfUiMessage& confui_msg) {
     case ConfUiCmd::kCliRespond:
     default:
       ConfUiLog(FATAL) << "The" << ToString(hal_cmd)
-                       << "is not handled by Session";
+                       << "is not handled by the Session FSM but "
+                       << "directly calls Abort()";
   }
   return FsmInput::kHalUnknown;
 }
@@ -70,6 +74,8 @@ std::string ToString(FsmInput input) {
       return {"kUserConfirm"};
     case FsmInput::kUserCancel:
       return {"kUserCancel"};
+    case FsmInput::kUserAbort:
+      return {"kUserAbort"};
     case FsmInput::kUserUnknown:
       return {"kUserUnknown"};
     case FsmInput::kHalStart:

@@ -44,6 +44,7 @@ cc_library_static {
         "libbase",
         "libjsoncpp",
         "liblog",
+        "libcrypto",
     ],
     header_libs: [
         "libcuttlefish_confui_host_headers",

@@ -108,16 +108,19 @@ bool HostServer::SendUserSelection(UserResponse::type selection) {
     // ignore
     return true;
   }
-
   std::lock_guard<std::mutex> lock(input_socket_mtx_);
   if (selection != UserResponse::kConfirm &&
-      selection != UserResponse::kCancel) {
-    ConfUiLog(FATAL) << selection << " must be either" << UserResponse::kConfirm
-                     << "or" << UserResponse::kCancel;
+      selection != UserResponse::kCancel &&
+      selection != UserResponse::kUserAbort) {
+    ConfUiLog(FATAL) << selection << " must be either "
+                     << UserResponse::kConfirm << " or "
+                     << UserResponse::kCancel << " or "
+                     << UserResponse::kUserAbort;
     return false;  // not reaching here
   }
 
   auto input = CreateFromUserSelection(GetCurrentSessionId(), selection);
+
   input_multiplexer_.Push(user_input_evt_q_id_, std::move(input));
   return true;
 }
@@ -138,6 +141,11 @@ void HostServer::PressCancelButton(const bool is_down) {
   SendUserSelection(UserResponse::kCancel);
 }
 
+void HostServer::UserAbortEvent() {
+  // shared by N vnc/webRTC clients
+  SendUserSelection(UserResponse::kUserAbort);
+}
+
 bool HostServer::IsConfUiActive() {
   if (!curr_session_) {
     return false;
@@ -152,29 +160,46 @@ SharedFD HostServer::EstablishHalConnection() {
   return new_cli;
 }
 
-std::unique_ptr<Session> HostServer::ComputeCurrentSession(
+std::unique_ptr<Session> HostServer::PickSessionFromWaitingQueue(
     const std::string& session_id) {
-  if (curr_session_ && (GetCurrentSessionId() != session_id)) {
-    ConfUiLog(FATAL) << curr_session_->GetId() << " is active and in the"
-                     << GetCurrentState() << "but HAL sends command to"
-                     << session_id;
+  if (session_map_.find(session_id) == session_map_.end()) {
+    return nullptr;
   }
-  if (curr_session_) {
-    return std::move(curr_session_);
-  }
+  std::unique_ptr<Session> temp = std::move(session_map_[session_id]);
+  session_map_.erase(session_id);
+  return temp;
+}
 
-  // pick up a new session, or create one
-  auto result = GetSession(session_id);
-  if (result) {
-    return std::move(result);
+bool HostServer::ComputeCurrentSession(const std::string& session_id,
+                                       const ConfUiCmd cmd) {
+  if (!curr_session_) {
+    if (cmd == ConfUiCmd::kRestore) {
+      curr_session_ = std::move(PickSessionFromWaitingQueue(session_id));
+      return true;
+    }
+    if (cmd == ConfUiCmd::kStart) {
+      // create a new Session object
+      auto raw_ptr = new Session(session_id, display_num_, renderer_,
+                                 host_mode_ctrl_, screen_connector_);
+      curr_session_ = std::move(std::unique_ptr<Session>(raw_ptr));
+      return true;
+    }
+    // likely a left-over from previously-terminated sessions
+    // especially aborted ones
+    ConfUiLog(ERROR) << ToString(cmd) << " to " << session_id
+                     << " is likely for an aborted session, ignored.";
+    // curr_session_ is nullptr
+    return true;
   }
-
-  auto raw_ptr = new Session(session_id, display_num_, renderer_,
-                             host_mode_ctrl_, screen_connector_);
-  result = std::unique_ptr<Session>(raw_ptr);
-  // note that the new session is directly going to curr_session_
-  // when it is suspended, it will be moved to session_map_
-  return std::move(result);
+  if (curr_session_->GetId() == session_id) {
+    // nothing to do
+    return true;
+  }
+  // when there is an active session and the cmd is different,
+  // this should be an error.
+  ConfUiLog(ERROR) << ToString(cmd) << " for " << session_id
+                   << " is delivered to " << curr_session_->GetId();
+  return false;
 }
 
 // read the comments in the header file
@@ -193,13 +218,12 @@ std::unique_ptr<Session> HostServer::ComputeCurrentSession(
     const bool is_user_input = (cmd == ConfUiCmd::kUserInputEvent);
     std::string src = is_user_input ? "input" : "hal";
 
-    ConfUiLog(DEBUG) << "In Session" << GetCurrentSessionId() << ", "
-                     << "in state" << GetCurrentState() << ", "
+    ConfUiLog(DEBUG) << "In Session " << GetCurrentSessionId() << ", "
+                     << "in state " << GetCurrentState() << ", "
                      << "received input from " << src << " cmd =" << cmd_str
                      << " going to session " << session_id;
 
     FsmInput fsm_input = ToFsmInput(input);
-
     if (is_user_input && !curr_session_) {
       // discard the input, there's no session to take it yet
       // actually, no confirmation UI screen is available
@@ -208,26 +232,57 @@ std::unique_ptr<Session> HostServer::ComputeCurrentSession(
     }
 
     /**
-     * if the curr_session_ is null, create one
-     * if the curr_session_ is not null but the session id doesn't match,
-     * something is wrong. Confirmation UI doesn't allow preemption by
+     * Confirmation UI doesn't allow preemption by
      * another confirmation UI session back to back. When it's preempted,
      * HAL must send "kSuspend"
      *
      */
-    curr_session_ = ComputeCurrentSession(session_id);
-    ConfUiLog(DEBUG) << "Host service picked up "
+    // curr_session_ is set inside
+    auto is_fatal_error = !(ComputeCurrentSession(session_id, cmd));
+    ConfUiLog(DEBUG) << "current session is: "
                      << (curr_session_ ? curr_session_->GetId()
                                        : "null session");
-    ConfUiLog(DEBUG) << "The state of current session is "
+    ConfUiLog(DEBUG) << "The state of current session is: "
                      << (curr_session_ ? ToString(curr_session_->GetState())
-                                       : "null session");
+                                       : "no state for null session");
+    if (is_fatal_error) {
+      SendAbortCmd(hal_cli_socket_, session_id);
+      if (curr_session_) {
+        SendAbortCmd(hal_cli_socket_, curr_session_->GetId());
+        curr_session_->Abort();
+        curr_session_->CleanUp();
+        curr_session_ = nullptr;
+      }
+    }
+    if (!curr_session_) {
+      ConfUiLog(VERBOSE) << "ignoring " << ToString(input);
+      continue;  // to the infinite while loop
+    }
+
+    auto is_user_abort = [](ConfUiMessage& msg) -> bool {
+      if (msg.GetType() != ConfUiCmd::kUserInputEvent) {
+        return false;
+      }
+      ConfUiUserSelectionMessage& selection =
+          static_cast<ConfUiUserSelectionMessage&>(msg);
+      return (selection.GetResponse() ==
+              cuttlefish::confui::UserResponse::kUserAbort);
+    };
 
     if (is_user_input) {
+      ConfUiLog(VERBOSE) << "it is a user input now.";
+      if (is_user_abort(input)) {
+        ConfUiLog(VERBOSE) << "it is a user abort input.";
+        SendAbortCmd(hal_cli_socket_, curr_session_->GetId());
+        curr_session_->Abort();
+        curr_session_->CleanUp();
+        curr_session_ = nullptr;
+        continue;  // go to the infinite while loop
+      }
       curr_session_->Transition(is_user_input, hal_cli_socket_, fsm_input,
                                 input);
     } else {
-      ConfUiCmd cmd = ToCmd(cmd_str);
+      ConfUiLog(VERBOSE) << "Handling " << ToString(cmd);
       switch (cmd) {
         case ConfUiCmd::kSuspend:
           curr_session_->Suspend(hal_cli_socket_);
@@ -236,7 +291,8 @@ std::unique_ptr<Session> HostServer::ComputeCurrentSession(
           curr_session_->Restore(hal_cli_socket_);
           break;
         case ConfUiCmd::kAbort:
-          curr_session_->Abort(hal_cli_socket_);
+          // abort command from the HAL
+          curr_session_->Abort();
           break;
         default:
           curr_session_->Transition(is_user_input, hal_cli_socket_, fsm_input,

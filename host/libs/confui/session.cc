@@ -40,16 +40,15 @@ bool Session::IsConfUiActive() const {
   return false;
 }
 
-bool Session::RenderDialog(const std::string& msg, const std::string& locale) {
-  auto [teeui_frame, is_success] = renderer_.RenderRawFrame(msg, locale);
+bool Session::RenderDialog() {
+  auto [teeui_frame, is_success] =
+      renderer_.RenderRawFrame(prompt_text_, locale_);
   if (!is_success) {
     return false;
   }
-  prompt_ = msg;
-  locale_ = locale;
 
-  ConfUiLog(DEBUG) << "actually trying to render the frame"
-                   << thread::GetName();
+  ConfUiLog(VERBOSE) << "actually trying to render the frame"
+                     << thread::GetName();
   auto frame_width = ScreenConnectorInfo::ScreenWidth(display_num_);
   auto frame_height = ScreenConnectorInfo::ScreenHeight(display_num_);
   auto frame_stride_bytes =
@@ -92,7 +91,7 @@ MainLoopState Session::Transition(const bool is_user_input, SharedFD& hal_cli,
 bool Session::Suspend(SharedFD hal_cli) {
   if (state_ == MainLoopState::kInit) {
     // HAL sent wrong command
-    ConfUiLog(FATAL)
+    ConfUiLog(ERROR)
         << "HAL sent wrong command, suspend, when the session is in kIinit";
     return false;
   }
@@ -113,24 +112,25 @@ bool Session::Suspend(SharedFD hal_cli) {
 bool Session::Restore(SharedFD hal_cli) {
   if (state_ == MainLoopState::kInit) {
     // HAL sent wrong command
-    ConfUiLog(FATAL)
+    ConfUiLog(ERROR)
         << "HAL sent wrong command, restore, when the session is in kIinit";
     return false;
   }
 
   if (state_ != MainLoopState::kSuspended) {
     ConfUiLog(DEBUG) << "Already Restored to state " + ToString(state_);
+    if (!SendAck(hal_cli, session_id_, true, "restored")) {
+      ConfUiLog(FATAL) << "Ack to restore failed in I/O";
+    }
     return false;
   }
   host_mode_ctrl_.SetMode(HostModeCtrl::ModeType::kConfUI_Mode);
-  if (!RenderDialog(prompt_, locale_)) {
+  if (!RenderDialog()) {
     // the confirmation UI is driven by a user app, not running from the start
     // automatically so that means webRTC/vnc should have been set up
     ConfUiLog(ERROR) << "Dialog is not rendered. However, it should."
                      << "No webRTC can't initiate any confirmation UI.";
-    if (!SendAck(hal_cli, session_id_, false, "render failed in restore")) {
-      ConfUiLog(FATAL) << "Rendering failed in restore, and ack failed in I/O";
-    }
+    ReportErrorToHal(hal_cli, HostError::kUIError);
     state_ = MainLoopState::kInit;
     return false;
   }
@@ -142,16 +142,6 @@ bool Session::Restore(SharedFD hal_cli) {
   return true;
 }
 
-bool Session::Kill(SharedFD hal_cli, const std::string& response_msg) {
-  state_ = MainLoopState::kAwaitCleanup;
-  saved_state_ = MainLoopState::kInvalid;
-  if (!SendAck(hal_cli, session_id_, true, response_msg)) {
-    ConfUiLog(FATAL) << "I/O error in ack to Abort";
-    return false;
-  }
-  return true;
-}
-
 void Session::CleanUp() {
   if (state_ != MainLoopState::kAwaitCleanup) {
     ConfUiLog(FATAL) << "Clean up a session only when in kAwaitCleanup";
@@ -160,17 +150,24 @@ void Session::CleanUp() {
   host_mode_ctrl_.SetMode(HostModeCtrl::ModeType::kAndroidMode);
 }
 
-void Session::ReportErrorToHal(SharedFD hal_cli, const std::string& msg) {
-  // reset the session -- destroy it & recreate it with the same
-  // session id
+void Session::ScheduleToTerminate() {
   state_ = MainLoopState::kAwaitCleanup;
+  saved_state_ = MainLoopState::kInvalid;
+}
+
+void Session::ReportErrorToHal(SharedFD hal_cli, const std::string& msg) {
+  ScheduleToTerminate();
   if (!SendAck(hal_cli, session_id_, false, msg)) {
     ConfUiLog(FATAL) << "I/O error in sending ack to report rendering failure";
   }
   return;
 }
 
-bool Session::Abort(SharedFD hal_cli) { return Kill(hal_cli, "aborted"); }
+void Session::Abort() {
+  ConfUiLog(DEBUG) << "Abort is called";
+  ScheduleToTerminate();
+  return;
+}
 
 void Session::HandleInit(const bool is_user_input, SharedFD hal_cli,
                          const FsmInput fsm_input,
@@ -184,9 +181,7 @@ void Session::HandleInit(const bool is_user_input, SharedFD hal_cli,
   ConfUiLog(DEBUG) << ToString(fsm_input) << "is handled in HandleInit";
   if (fsm_input != FsmInput::kHalStart) {
     ConfUiLog(ERROR) << "invalid cmd for Init State:" << ToString(fsm_input);
-    // reset the session -- destroy it & recreate it with the same
-    // session id
-    ReportErrorToHal(hal_cli, "wrong hal command");
+    ReportErrorToHal(hal_cli, HostError::kSystemError);
     return;
   }
 
@@ -196,14 +191,18 @@ void Session::HandleInit(const bool is_user_input, SharedFD hal_cli,
   host_mode_ctrl_.SetMode(HostModeCtrl::ModeType::kConfUI_Mode);
 
   auto start_cmd_msg = static_cast<const ConfUiStartMessage&>(conf_ui_message);
-  const auto& confirmation_msg = start_cmd_msg.GetPromptText();
+  prompt_text_ = start_cmd_msg.GetPromptText();
+  locale_ = start_cmd_msg.GetLocale();
+  extra_data_ = start_cmd_msg.GetExtraData();
+  ui_options_ = start_cmd_msg.GetUiOpts();
 
-  if (!RenderDialog(confirmation_msg, locale_)) {
+  // TODO(kwstephenkim): add extra data and UI options
+  if (!RenderDialog()) {
     // the confirmation UI is driven by a user app, not running from the start
     // automatically so that means webRTC/vnc should have been set up
     ConfUiLog(ERROR) << "Dialog is not rendered. However, it should."
                      << "No webRTC can't initiate any confirmation UI.";
-    ReportErrorToHal(hal_cli, "rendering failed");
+    ReportErrorToHal(hal_cli, HostError::kUIError);
     return;
   }
   if (!SendAck(hal_cli, session_id_, true, "started")) {
@@ -215,36 +214,32 @@ void Session::HandleInit(const bool is_user_input, SharedFD hal_cli,
 
 void Session::HandleInSession(const bool is_user_input, SharedFD hal_cli,
                               const FsmInput fsm_input) {
-  if (!is_user_input) {
+  if (!is_user_input || fsm_input == FsmInput::kUserUnknown ||
+      fsm_input == FsmInput::kUserAbort) {
+    ReportErrorToHal(hal_cli, HostError::kSystemError);
     ConfUiLog(FATAL) << "cmd " << ToString(fsm_input)
                      << " should not be handled in HandleInSession";
-    ReportErrorToHal(hal_cli, "wrong hal command");
     return;
   }
 
-  // send to hal_cli either confirm or cancel
-  if (fsm_input != FsmInput::kUserConfirm &&
-      fsm_input != FsmInput::kUserCancel) {
-    /*
-     * TODO(kwstephenkim@google.com): change here when other user inputs must
-     * be handled
-     *
-     */
-    if (!SendAck(hal_cli, session_id_, true, "invalid user input error")) {
-      // note that input is what we control in memory
-      ConfUiCheck(false) << "Input must be either confirm or cancel for now.";
-    }
-    return;
-  }
-
-  ConfUiLog(DEBUG) << "In HandlieInSession, session " << session_id_
+  ConfUiLog(DEBUG) << "In HandleInSession, session " << session_id_
                    << " is sending the user input " << ToString(fsm_input);
-  auto selection = UserResponse::kConfirm;
+
+  bool is_success = false;
   if (fsm_input == FsmInput::kUserCancel) {
-    selection = UserResponse::kCancel;
+    // no need to sign
+    is_success =
+        SendResponse(hal_cli, session_id_, UserResponse::kCancel,
+                     std::vector<std::uint8_t>{}, std::vector<std::uint8_t>{});
+  } else {
+    // TODO(kwstephenkim): actually sign the user confirmation here
+    signed_confirmation_ = std::vector<std::uint8_t>{};
+    message_ = std::vector<std::uint8_t>{};
+    is_success = SendResponse(hal_cli, session_id_, UserResponse::kConfirm,
+                              signed_confirmation_, message_);
   }
-  std::vector<std::uint8_t> empty;
-  if (!SendResponse(hal_cli, session_id_, selection, empty, empty)) {
+
+  if (!is_success) {
     ConfUiLog(FATAL) << "I/O error in sending user response to HAL";
   }
   state_ = MainLoopState::kWaitStop;
@@ -253,8 +248,6 @@ void Session::HandleInSession(const bool is_user_input, SharedFD hal_cli,
 
 void Session::HandleWaitStop(const bool is_user_input, SharedFD hal_cli,
                              const FsmInput fsm_input) {
-  using namespace cuttlefish::confui::packet;
-
   if (is_user_input) {
     // ignore user input
     state_ = MainLoopState::kWaitStop;
@@ -262,12 +255,12 @@ void Session::HandleWaitStop(const bool is_user_input, SharedFD hal_cli,
   }
   if (fsm_input == FsmInput::kHalStop) {
     ConfUiLog(DEBUG) << "Handling Abort in kWaitStop.";
-    Kill(hal_cli, "stopped");
+    ScheduleToTerminate();
     return;
   }
+  ReportErrorToHal(hal_cli, HostError::kSystemError);
   ConfUiLog(FATAL) << "In WaitStop, received wrong HAL command "
                    << ToString(fsm_input);
-  state_ = MainLoopState::kAwaitCleanup;
   return;
 }
 
