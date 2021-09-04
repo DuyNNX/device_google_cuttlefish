@@ -37,6 +37,7 @@ cc_library_static {
         "host_utils.cc",
         "server_common.cc",
         "session.cc",
+        "encryptor.cc",
         "fonts.S",
     ],
     shared_libs: [
@@ -45,6 +46,7 @@ cc_library_static {
         "libjsoncpp",
         "liblog",
         "libcrypto",
+        "android.hardware.keymaster@4.0",
     ],
     header_libs: [
         "libcuttlefish_confui_host_headers",
