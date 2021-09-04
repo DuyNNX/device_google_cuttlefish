@@ -16,6 +16,8 @@
 
 #include "host/libs/confui/session.h"
 
+#include "host/libs/confui/encryptor.h"
+
 namespace cuttlefish {
 namespace confui {
 
@@ -232,9 +234,10 @@ void Session::HandleInSession(const bool is_user_input, SharedFD hal_cli,
         SendResponse(hal_cli, session_id_, UserResponse::kCancel,
                      std::vector<std::uint8_t>{}, std::vector<std::uint8_t>{});
   } else {
-    // TODO(kwstephenkim): actually sign the user confirmation here
-    signed_confirmation_ = std::vector<std::uint8_t>{};
-    message_ = std::vector<std::uint8_t>{};
+    Encryptor encryptor(prompt_text_, extra_data_);
+    // TODO(kwstephenkim): sign using cuttlefish host secure_env
+    signed_confirmation_ = encryptor.sign();
+    message_ = std::move(encryptor.GetMessage());
     is_success = SendResponse(hal_cli, session_id_, UserResponse::kConfirm,
                               signed_confirmation_, message_);
   }
