@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "975b07cb_25e4689a",
+        "filename": "common/libs/confui/Android.bp",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-05T02:14:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64867a5a_58488656",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 1
+      },
+      "revId": "c189571a89a901b906ebdfbe213e0ed39203a8ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ba10214_c50d64ee",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-30T20:44:44Z",
       "side": 1,
       "message": "nit: start",
+      "range": {
+        "startLine": 61,
+        "startChar": 30,
+        "endLine": 61,
+        "endChar": 34
+      },
+      "revId": "c189571a89a901b906ebdfbe213e0ed39203a8ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef6b002e_35418d77",
+        "filename": "common/libs/confui/packet.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-05T02:14:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ba10214_c50d64ee",
       "range": {
         "startLine": 61,
         "startChar": 30,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7d2eab3_0cbdd564",
+        "filename": "common/libs/confui/packet_types.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-05T02:14:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad979d58_ba3c4fec",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 11
+      },
+      "revId": "c189571a89a901b906ebdfbe213e0ed39203a8ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cde8b2e_8358e188",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-08-30T20:44:44Z",
       "side": 1,
       "message": "What do you think of instead defining\n\n  std::ostream\u0026 operator\u003c\u003c(std::ostream\u0026, const ParsedPacket\u0026);\n\ntype methods? Maybe not as convenient, but does follow well-known interfaces...",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 49
+      },
+      "revId": "c189571a89a901b906ebdfbe213e0ed39203a8ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35a55e81_fafb62dc",
+        "filename": "common/libs/confui/packet_types.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-05T02:14:39Z",
+      "side": 1,
+      "message": "For this, I will file a separate bug. I think I have quite a few ToString() methods. My preference is to have both ToString() and operator\u003c\u003c, and implement one with another.",
+      "parentUuid": "7cde8b2e_8358e188",
       "range": {
         "startLine": 46,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b9eefe0_45737ddf",
+        "filename": "common/libs/confui/protocol.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-05T02:14:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4c0a4f3_ff6329cf",
+      "range": {
+        "startLine": 164,
+        "startChar": 26,
+        "endLine": 164,
+        "endChar": 31
+      },
+      "revId": "c189571a89a901b906ebdfbe213e0ed39203a8ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a41d31b7_d577808d",
@@ -129,6 +249,30 @@
       "writtenOn": "2021-08-30T20:44:44Z",
       "side": 1,
       "message": "This is the only implementation of ToConfUiMessage that is destructive to the ParsedPacket that is passed in. What do you think of copying the data instead to be consistent ? It\u0027s kind of surprising behavior.",
+      "range": {
+        "startLine": 221,
+        "startChar": 2,
+        "endLine": 221,
+        "endChar": 53
+      },
+      "revId": "c189571a89a901b906ebdfbe213e0ed39203a8ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81051d55_3f7c604a",
+        "filename": "common/libs/confui/protocol.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-05T02:14:39Z",
+      "side": 1,
+      "message": "The motivation was sign is (at this point) the only field that maybe hundreds of bytes. And,ParsedPacket is not reused. This code would be used in a guest HAL process. That was why I thought, maybe, I have to save some memory. \n\nIt looks like according to your comments, hundreds bytes seem to be okay. Besides, the code does not guarantee that the ParsedPacket would be reused in the future. Agree with that we should change it to copy.",
+      "parentUuid": "a41d31b7_d577808d",
       "range": {
         "startLine": 221,
         "startChar": 2,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c36629f_0cab5cfc",
+        "filename": "common/libs/confui/protocol_types.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-05T02:14:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4565519a_56264c03",
+      "range": {
+        "startLine": 27,
+        "startChar": 59,
+        "endLine": 27,
+        "endChar": 67
+      },
+      "revId": "c189571a89a901b906ebdfbe213e0ed39203a8ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4068ebe2_311fd947",
@@ -175,6 +343,30 @@
       "writtenOn": "2021-08-30T20:44:44Z",
       "side": 1,
       "message": "Since none of the `return` lines put a space at the end of their string constants below, this should start with a space.",
+      "range": {
+        "startLine": 29,
+        "startChar": 8,
+        "endLine": 29,
+        "endChar": 9
+      },
+      "revId": "c189571a89a901b906ebdfbe213e0ed39203a8ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7df9055_9f4c3ec7",
+        "filename": "common/libs/confui/protocol_types.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-05T02:14:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4068ebe2_311fd947",
       "range": {
         "startLine": 29,
         "startChar": 8,
@@ -208,6 +400,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "376ea05d_d7176e88",
+        "filename": "common/libs/confui/protocol_types.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-05T02:14:39Z",
+      "side": 1,
+      "message": "I think it might be necessary. Removing that would result in a compile error. There\u0027s a member function `ToString()` in the `ConfUiStartMessage` class. Even though `ToString(ui_opt)` has a different signature, the compiler seems to be looking for the symbol inside the class. That doesn\u0027t appear to match.\n\nFollowing that the compiler tries to find its best suggestion with another set of algorithms. I think that\u0027s how the compiler ends up with suggesting that I should use `packet::ToString(ParsedPacket\u0026)`. I guess, however, that the sequence that the compiler tries to find the suggestion is not necessarily in the same order as the C++ standard finds the symbol in namespaces/scopes.",
+      "parentUuid": "e9e2337e_81f16593",
+      "range": {
+        "startLine": 118,
+        "startChar": 13,
+        "endLine": 118,
+        "endChar": 21
+      },
+      "revId": "c189571a89a901b906ebdfbe213e0ed39203a8ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2e9fe44_e9efafe6",
@@ -221,6 +437,30 @@
       "writtenOn": "2021-08-30T20:44:44Z",
       "side": 1,
       "message": "nit: already in the ConfUI namespace",
+      "range": {
+        "startLine": 125,
+        "startChar": 19,
+        "endLine": 125,
+        "endChar": 27
+      },
+      "revId": "c189571a89a901b906ebdfbe213e0ed39203a8ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84a00cf9_df92135f",
+        "filename": "common/libs/confui/protocol_types.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-05T02:14:39Z",
+      "side": 1,
+      "message": "For the same reason, `confui::` seems to be necessary to spot the right function.",
+      "parentUuid": "c2e9fe44_e9efafe6",
       "range": {
         "startLine": 125,
         "startChar": 19,
@@ -254,6 +494,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77924a57_6866f947",
+        "filename": "common/libs/confui/protocol_types.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-05T02:14:39Z",
+      "side": 1,
+      "message": "As we\u0027ve discussed in chat, I\u0027ll leave `session_id_` in the base class.",
+      "parentUuid": "8521e2dc_5ae6a90a",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 26
+      },
+      "revId": "c189571a89a901b906ebdfbe213e0ed39203a8ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91ba676a_890ee551",
@@ -277,6 +541,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "160606df_eca108b3",
+        "filename": "common/libs/confui/protocol_types.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-05T02:14:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "91ba676a_890ee551",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 57
+      },
+      "revId": "c189571a89a901b906ebdfbe213e0ed39203a8ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b25873a_f1980ae8",
@@ -290,6 +578,54 @@
       "writtenOn": "2021-08-30T20:44:44Z",
       "side": 1,
       "message": "nit: overrides should be declared with the `override` keyword:\n\nhttps://google.github.io/styleguide/cppguide.html#Inheritance\n\n\u003e Explicitly annotate overrides of virtual functions or virtual destructors with exactly one of an `override` or (less frequently) `final` specifier. Do not use `virtual` when declaring an override.",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 39
+      },
+      "revId": "c189571a89a901b906ebdfbe213e0ed39203a8ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f6f2b8a_c6bcc8ae",
+        "filename": "common/libs/confui/protocol_types.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-05T02:14:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b25873a_f1980ae8",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 73,
+        "endChar": 39
+      },
+      "revId": "c189571a89a901b906ebdfbe213e0ed39203a8ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68b05d23_4dfb237c",
+        "filename": "common/libs/confui/protocol_types.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-05T02:14:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6b25873a_f1980ae8",
       "range": {
         "startLine": 73,
         "startChar": 2,
