@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ff5dd43_4cfabdc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-05T02:31:51Z",
+      "side": 1,
+      "message": "This is the long CL that has been discussed. It is now decomposed into 3 pieces: packet, protocol, and the host (that is the client of protocol APIs). This is the protocol part. ",
+      "revId": "264449436d47a1f3284fe83776db73a7dafe66b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
