@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c746119b_2583844d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-05T02:30:15Z",
+      "side": 1,
+      "message": "`ReadPayload` will return `ParsedPacket` as of the next commit. However, for now in this CL, all other clients expect `std::optional\u003cstd::string\u003e` from the function. Thus, there\u0027s additional reverse conversion from `ParsedPacket` to `std::string`. In the next commit, all clients shall expect `ParsedPacket`, and that additional/redundant reverse conversion will be gone.  ",
+      "revId": "6246351c7efb6a0e84321dc8a28d22735be96650",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
