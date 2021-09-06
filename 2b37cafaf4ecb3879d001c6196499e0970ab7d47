@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f2be86e_b89dec20",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-09-06T12:05:10Z",
+      "side": 1,
+      "message": "When we enforce mac80211_hwsim, cuttlefish will use mac80211_hwsim instead of virt-wifi and it won\u0027t need wifi tap any more. Instead, AP instance(crosvm) will need it.",
+      "range": {
+        "startLine": 300,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 29
+      },
+      "revId": "2b37cafaf4ecb3879d001c6196499e0970ab7d47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92d78aea_f82b9f73",
+        "filename": "shared/device.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-09-06T12:05:10Z",
+      "side": 1,
+      "message": "This maps PRODUCT_ENFORCE_MAC80211_HWSIM make var to soong config variable.",
+      "range": {
+        "startLine": 636,
+        "startChar": 0,
+        "endLine": 638,
+        "endChar": 50
+      },
+      "revId": "2b37cafaf4ecb3879d001c6196499e0970ab7d47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
