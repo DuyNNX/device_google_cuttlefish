@@ -154,6 +154,8 @@ class ServerLoopImpl : public ServerLoop, public Feature {
     // TODO(schuffelen): Create these FIFOs in assemble_cvd instead of run_cvd.
     std::vector<std::string> pipes = {
         instance_.kernel_log_pipe_name(),
+        instance_.ap_console_in_pipe_name(),
+        instance_.ap_console_out_pipe_name(),
         instance_.console_in_pipe_name(),
         instance_.console_out_pipe_name(),
         instance_.logcat_pipe_name(),

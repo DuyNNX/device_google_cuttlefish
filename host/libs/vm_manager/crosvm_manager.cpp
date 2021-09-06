@@ -35,6 +35,13 @@
 #include "host/libs/config/known_paths.h"
 #include "host/libs/vm_manager/qemu_manager.h"
 
+namespace {
+enum class InstanceType {
+  Cuttlefish,
+  AP,
+};
+}  // namespace
+
 namespace cuttlefish {
 namespace vm_manager {
 
@@ -177,40 +184,46 @@ std::vector<Command> CrosvmManager::StartCommands(
                ? StopperResult::kStopCrash
                : StopperResult::kStopFailure;
   });
-  int hvc_num = 0;
-  int serial_num = 0;
-  auto add_hvc_sink = [&crosvm_cmd, &hvc_num]() {
-    crosvm_cmd.AddParameter("--serial=hardware=virtio-console,num=", ++hvc_num,
-                            ",type=sink");
+  std::map<InstanceType, Command*> cmds{
+      {InstanceType::Cuttlefish, &crosvm_cmd},
+      {InstanceType::AP, &ap_cmd},
   };
-  auto add_serial_sink = [&crosvm_cmd, &serial_num]() {
-    crosvm_cmd.AddParameter("--serial=hardware=serial,num=", ++serial_num,
-                            ",type=sink");
+  std::map<InstanceType, int> hvc_num;
+  // serial_num is used by only Cuttlefish.
+  int serial_num;
+  auto add_hvc_sink = [&cmds, &hvc_num](InstanceType t) {
+    cmds[t]->AddParameter("--serial=hardware=virtio-console,num=", ++hvc_num[t],
+                          ",type=sink");
   };
-  auto add_hvc_console = [&crosvm_cmd, &hvc_num](const std::string& output) {
-    crosvm_cmd.AddParameter("--serial=hardware=virtio-console,num=", ++hvc_num,
-                            ",type=file,path=", output, ",console=true");
+  auto add_serial_sink = [&cmds, &serial_num]() {
+    cmds[InstanceType::Cuttlefish]->AddParameter(
+        "--serial=hardware=serial,num=", ++serial_num, ",type=sink");
   };
-  auto add_serial_console_ro = [&crosvm_cmd,
-                                &serial_num](const std::string& output) {
-    crosvm_cmd.AddParameter("--serial=hardware=serial,num=", ++serial_num,
-                            ",type=file,path=", output, ",earlycon=true");
+  auto add_hvc_console = [&cmds, &hvc_num](InstanceType t,
+                                           const std::string& output) {
+    cmds[t]->AddParameter("--serial=hardware=virtio-console,num=", ++hvc_num[t],
+                          ",type=file,path=", output, ",console=true");
   };
-  auto add_serial_console = [&crosvm_cmd, &serial_num](
-                                const std::string& output,
-                                const std::string& input) {
-    crosvm_cmd.AddParameter("--serial=hardware=serial,num=", ++serial_num,
-                            ",type=file,path=", output, ",input=", input,
-                            ",earlycon=true");
+  auto add_serial_console_ro = [&cmds, &serial_num](const std::string& output) {
+    cmds[InstanceType::Cuttlefish]->AddParameter(
+        "--serial=hardware=serial,num=", ++serial_num,
+        ",type=file,path=", output, ",earlycon=true");
   };
-  auto add_hvc_ro = [&crosvm_cmd, &hvc_num](const std::string& output) {
-    crosvm_cmd.AddParameter("--serial=hardware=virtio-console,num=", ++hvc_num,
-                            ",type=file,path=", output);
+  auto add_serial_console = [&cmds, &serial_num](const std::string& output,
+                                                 const std::string& input) {
+    cmds[InstanceType::Cuttlefish]->AddParameter(
+        "--serial=hardware=serial,num=", ++serial_num,
+        ",type=file,path=", output, ",input=", input, ",earlycon=true");
   };
-  auto add_hvc = [&crosvm_cmd, &hvc_num](const std::string& output,
-                                         const std::string& input) {
-    crosvm_cmd.AddParameter("--serial=hardware=virtio-console,num=", ++hvc_num,
-                            ",type=file,path=", output, ",input=", input);
+  auto add_hvc_ro = [&cmds, &hvc_num](InstanceType t,
+                                      const std::string& output) {
+    cmds[t]->AddParameter("--serial=hardware=virtio-console,num=", ++hvc_num[t],
+                          ",type=file,path=", output);
+  };
+  auto add_hvc = [&cmds, &hvc_num](InstanceType t, const std::string& output,
+                                   const std::string& input) {
+    cmds[t]->AddParameter("--serial=hardware=virtio-console,num=", ++hvc_num[t],
+                          ",type=file,path=", output, ",input=", input);
   };
 
   crosvm_cmd.AddParameter("run");
@@ -337,7 +350,7 @@ std::vector<Command> CrosvmManager::StartCommands(
   // Use a virtio-console instance for the main kernel console. All
   // messages will switch from earlycon to virtio-console after the driver
   // is loaded, and crosvm will append to the kernel log automatically
-  add_hvc_console(instance.kernel_log_pipe_name());
+  add_hvc_console(InstanceType::Cuttlefish, instance.kernel_log_pipe_name());
 
   if (config.console()) {
     // stdin is the only currently supported way to write data to a serial port in
@@ -352,10 +365,10 @@ std::vector<Command> CrosvmManager::StartCommands(
       // allocated to Android's serial console, and redirect it to a sink. This
       // ensures that that the PCI device assignments (and thus sepolicy) don't
       // have to change
-      add_hvc_sink();
+      add_hvc_sink(InstanceType::Cuttlefish);
     } else {
       add_serial_sink();
-      add_hvc(instance.console_out_pipe_name(),
+      add_hvc(InstanceType::Cuttlefish, instance.console_out_pipe_name(),
               instance.console_in_pipe_name());
     }
   } else {
@@ -370,7 +383,14 @@ std::vector<Command> CrosvmManager::StartCommands(
     // as above, create a fake virtio-console 'sink' port when the serial
     // console is disabled, so the PCI device ID assignments don't move
     // around
-    add_hvc_sink();
+    add_hvc_sink(InstanceType::Cuttlefish);
+  }
+
+  if (config.ap_console()) {
+    add_hvc(InstanceType::AP, instance.ap_console_out_pipe_name(),
+            instance.ap_console_in_pipe_name());
+  } else {
+    add_hvc_sink(InstanceType::AP);
   }
 
   SharedFD log_out_rd, log_out_wr;
@@ -386,32 +406,55 @@ std::vector<Command> CrosvmManager::StartCommands(
   log_tee_cmd.AddParameter("--process_name=crosvm");
   log_tee_cmd.AddParameter("--log_fd_in=", log_out_rd);
 
-  // Serial port for logcat, redirected to a pipe
-  add_hvc_ro(instance.logcat_pipe_name());
+  Command ap_log_tee_cmd(HostBinaryPath("log_tee"));
+  if (use_ap_instance) {
+    SharedFD ap_log_out_rd, ap_log_out_wr;
+    if (!SharedFD::Pipe(&ap_log_out_rd, &ap_log_out_wr)) {
+      LOG(ERROR)
+          << "Failed to create log pipe for crosvm for ap's stdout/stderr: "
+          << ap_log_out_rd->StrError();
+      return {};
+    }
+    ap_cmd.RedirectStdIO(Subprocess::StdIOChannel::kStdOut, ap_log_out_wr);
+    ap_cmd.RedirectStdIO(Subprocess::StdIOChannel::kStdErr, ap_log_out_wr);
 
-  add_hvc(instance.PerInstanceInternalPath("keymaster_fifo_vm.out"),
+    ap_log_tee_cmd.AddParameter("--process_name=ap");
+    ap_log_tee_cmd.AddParameter("--use_stream");
+    ap_log_tee_cmd.AddParameter("--log_fd_in=", ap_log_out_rd);
+  }
+
+  // Serial port for logcat, redirected to a pipe
+  add_hvc_ro(InstanceType::Cuttlefish, instance.logcat_pipe_name());
+
+  add_hvc(InstanceType::Cuttlefish,
+          instance.PerInstanceInternalPath("keymaster_fifo_vm.out"),
           instance.PerInstanceInternalPath("keymaster_fifo_vm.in"));
-  add_hvc(instance.PerInstanceInternalPath("gatekeeper_fifo_vm.out"),
+  add_hvc(InstanceType::Cuttlefish,
+          instance.PerInstanceInternalPath("gatekeeper_fifo_vm.out"),
           instance.PerInstanceInternalPath("gatekeeper_fifo_vm.in"));
 
   if (config.enable_host_bluetooth()) {
-    add_hvc(instance.PerInstanceInternalPath("bt_fifo_vm.out"),
+    add_hvc(InstanceType::Cuttlefish,
+            instance.PerInstanceInternalPath("bt_fifo_vm.out"),
             instance.PerInstanceInternalPath("bt_fifo_vm.in"));
   } else {
-    add_hvc_sink();
+    add_hvc_sink(InstanceType::Cuttlefish);
   }
   if (config.enable_gnss_grpc_proxy()) {
-    add_hvc(instance.PerInstanceInternalPath("gnsshvc_fifo_vm.out"),
+    add_hvc(InstanceType::Cuttlefish,
+            instance.PerInstanceInternalPath("gnsshvc_fifo_vm.out"),
             instance.PerInstanceInternalPath("gnsshvc_fifo_vm.in"));
   } else {
-    add_hvc_sink();
+    add_hvc_sink(InstanceType::Cuttlefish);
   }
 
   for (auto i = 0; i < VmManager::kMaxDisks - disk_num; i++) {
-    add_hvc_sink();
+    add_hvc_sink(InstanceType::Cuttlefish);
   }
-  CHECK(hvc_num + disk_num == VmManager::kMaxDisks + VmManager::kDefaultNumHvcs)
-      << "HVC count (" << hvc_num << ") + disk count (" << disk_num << ") "
+  CHECK(hvc_num[InstanceType::Cuttlefish] + disk_num ==
+        VmManager::kMaxDisks + VmManager::kDefaultNumHvcs)
+      << "HVC count (" << hvc_num[InstanceType::Cuttlefish]
+      << ") + disk count (" << disk_num << ") "
       << "is not the expected total of "
       << VmManager::kMaxDisks + VmManager::kDefaultNumHvcs << " devices";
 
@@ -449,10 +492,11 @@ std::vector<Command> CrosvmManager::StartCommands(
 
   std::vector<Command> ret;
   ret.push_back(std::move(crosvm_cmd));
+  ret.push_back(std::move(log_tee_cmd));
   if (use_ap_instance) {
     ret.push_back(std::move(ap_cmd));
+    ret.push_back(std::move(ap_log_tee_cmd));
   }
-  ret.push_back(std::move(log_tee_cmd));
   return ret;
 }
 

@@ -722,6 +722,11 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
                   "be set.";
   }
 
+  // It's the only way to access console for AP.
+  // So it is always true if an AP exists.
+  tmp_config_obj.set_ap_console(!FLAGS_ap_rootfs_image.empty() &&
+                                !FLAGS_ap_kernel_image.empty());
+
   tmp_config_obj.set_ap_rootfs_image(FLAGS_ap_rootfs_image);
   tmp_config_obj.set_ap_kernel_image(FLAGS_ap_kernel_image);
 

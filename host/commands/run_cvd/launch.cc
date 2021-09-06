@@ -563,65 +563,74 @@ class ConsoleForwarder : public CommandSource, public DiagnosticInformation {
       : config_(config), instance_(instance) {}
   // DiagnosticInformation
   std::vector<std::string> Diagnostics() const override {
-    if (Enabled()) {
-      return {"To access the console run: screen " + instance_.console_path()};
+    std::vector<std::string> msg;
+
+    if (config_.console()) {
+      msg.emplace_back("To access the console for Cuttlefish, run: screen " +
+                       instance_.console_path());
     } else {
-      return {"Serial console is disabled; use -console=true to enable it."};
+      msg.emplace_back(
+          "Serial console for Cuttlefish is disabled; use -console=true to "
+          "enable it.");
     }
+
+    if (config_.ap_console()) {
+      msg.emplace_back("To access the console for AP, run: screen " +
+                       instance_.ap_console_path());
+    }
+    return msg;
   }
 
   // CommandSource
   std::vector<Command> Commands() override {
-    Command console_forwarder_cmd(ConsoleForwarderBinary());
-
-    console_forwarder_cmd.AddParameter("--console_in_fd=",
-                                       console_forwarder_in_wr_);
-    console_forwarder_cmd.AddParameter("--console_out_fd=",
-                                       console_forwarder_out_rd_);
-    return single_element_emplace(std::move(console_forwarder_cmd));
+    std::vector<Command> cmds;
+    if (config_.console()) {
+      cmds.emplace_back(BuildConsoleForwarderCmd(
+          &console_forwarder_in_wr_, &console_forwarder_out_rd_,
+          instance_.console_path(), instance_.PerInstancePath("console_log")));
+    }
+    // enable console_forwarder for ap only if ap is used.
+    if (config_.ap_console()) {
+      cmds.emplace_back(BuildConsoleForwarderCmd(
+          &ap_console_forwarder_in_wr_, &ap_console_forwarder_out_rd_,
+          instance_.ap_console_path(),
+          instance_.PerInstancePath("ap_console_log")));
+    }
+    return cmds;
   }
 
   // Feature
-  bool Enabled() const override { return config_.console(); }
+  bool Enabled() const override {
+    return config_.console() || config_.ap_console();
+  }
   std::string Name() const override { return "ConsoleForwarder"; }
   std::unordered_set<Feature*> Dependencies() const override { return {}; }
 
  protected:
   bool Setup() override {
-    auto console_in_pipe_name = instance_.console_in_pipe_name();
-    if (mkfifo(console_in_pipe_name.c_str(), 0600) != 0) {
-      auto error = errno;
-      LOG(ERROR) << "Failed to create console input fifo for crosvm: "
-                 << strerror(error);
+    bool success = true;
+    if (config_.console()) {
+      success = CreateAndOpenFifoPipes({
+          {instance_.console_in_pipe_name(), &console_forwarder_in_wr_,
+           true /* is_input */},
+          {instance_.console_out_pipe_name(), &console_forwarder_out_rd_,
+           false /* is_input */},
+      });
+    }
+    if (!success) {
       return false;
     }
 
-    auto console_out_pipe_name = instance_.console_out_pipe_name();
-    if (mkfifo(console_out_pipe_name.c_str(), 0660) != 0) {
-      auto error = errno;
-      LOG(ERROR) << "Failed to create console output fifo for crosvm: "
-                 << strerror(error);
-      return false;
+    // create fifo pipe for ap only if ap is used.
+    if (config_.ap_console()) {
+      success = CreateAndOpenFifoPipes({
+          {instance_.ap_console_in_pipe_name(), &ap_console_forwarder_in_wr_,
+           true /* is_input */},
+          {instance_.ap_console_out_pipe_name(), &ap_console_forwarder_out_rd_,
+           false /* is_input */},
+      });
     }
-
-    // These fds will only be read from or written to, but open them with
-    // read and write access to keep them open in case the subprocesses exit
-    console_forwarder_in_wr_ =
-        SharedFD::Open(console_in_pipe_name.c_str(), O_RDWR);
-    if (!console_forwarder_in_wr_->IsOpen()) {
-      LOG(ERROR) << "Failed to open console_forwarder input fifo for writes: "
-                 << console_forwarder_in_wr_->StrError();
-      return false;
-    }
-
-    console_forwarder_out_rd_ =
-        SharedFD::Open(console_out_pipe_name.c_str(), O_RDWR);
-    if (!console_forwarder_out_rd_->IsOpen()) {
-      LOG(ERROR) << "Failed to open console_forwarder output fifo for reads: "
-                 << console_forwarder_out_rd_->StrError();
-      return false;
-    }
-    return true;
+    return success;
   }
 
  private:
@@ -629,6 +638,41 @@ class ConsoleForwarder : public CommandSource, public DiagnosticInformation {
   const CuttlefishConfig::InstanceSpecific& instance_;
   SharedFD console_forwarder_in_wr_;
   SharedFD console_forwarder_out_rd_;
+  SharedFD ap_console_forwarder_in_wr_;
+  SharedFD ap_console_forwarder_out_rd_;
+
+  Command BuildConsoleForwarderCmd(SharedFD* in_wr, SharedFD* out_rd,
+                                   std::string console_path,
+                                   std::string console_log_path) {
+    Command console_forwarder_cmd(ConsoleForwarderBinary());
+
+    console_forwarder_cmd.AddParameter("--console_in_fd=", *in_wr);
+    console_forwarder_cmd.AddParameter("--console_out_fd=", *out_rd);
+
+    console_forwarder_cmd.AddParameter("--console_path=", console_path);
+    console_forwarder_cmd.AddParameter("--console_log_path=", console_log_path);
+
+    return console_forwarder_cmd;
+  }
+  bool CreateAndOpenFifoPipes(
+      std::vector<std::tuple<std::string, SharedFD*, bool>> pipe_name_fds) {
+    for (auto [pipe_name, fd_ptr, is_input] : pipe_name_fds) {
+      if (mkfifo(pipe_name.c_str(), is_input ? 0600 : 0660) != 0) {
+        auto error = errno;
+        LOG(ERROR) << "Failed to create console fifo(" << pipe_name
+                   << "): " << strerror(error);
+        return false;
+      }
+
+      *fd_ptr = SharedFD::Open(pipe_name.c_str(), O_RDWR);
+      if (!(*fd_ptr)->IsOpen()) {
+        LOG(ERROR) << "Failed to open console_forwarder fifo(" << pipe_name
+                   << "): " << (*fd_ptr)->StrError();
+        return false;
+      }
+    }
+    return true;
+  }
 };
 
 using PublicDeps = fruit::Required<const CuttlefishConfig,
