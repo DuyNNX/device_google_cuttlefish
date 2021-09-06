@@ -416,6 +416,11 @@ class CuttlefishConfig {
     std::string console_in_pipe_name() const;
     std::string console_out_pipe_name() const;
 
+    std::string ap_console_path() const;
+    std::string ap_console_pipe_prefix() const;
+    std::string ap_console_in_pipe_name() const;
+    std::string ap_console_out_pipe_name() const;
+
     std::string gnss_pipe_prefix() const;
     std::string gnss_in_pipe_name() const;
     std::string gnss_out_pipe_name() const;

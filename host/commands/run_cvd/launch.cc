@@ -564,7 +564,9 @@ class ConsoleForwarder : public CommandSource, public DiagnosticInformation {
   // DiagnosticInformation
   std::vector<std::string> Diagnostics() const override {
     if (Enabled()) {
-      return {"To access the console run: screen " + instance_.console_path()};
+      return {"To access the console, run: screen " + instance_.console_path(),
+              "To access the console for AP, run: screen " +
+                  instance_.ap_console_path()};
     } else {
       return {"Serial console is disabled; use -console=true to enable it."};
     }
@@ -578,7 +580,33 @@ class ConsoleForwarder : public CommandSource, public DiagnosticInformation {
                                        console_forwarder_in_wr_);
     console_forwarder_cmd.AddParameter("--console_out_fd=",
                                        console_forwarder_out_rd_);
-    return single_element_emplace(std::move(console_forwarder_cmd));
+
+    console_forwarder_cmd.AddParameter("--console_path=",
+                                       instance_.console_path());
+    console_forwarder_cmd.AddParameter(
+        "--console_log_path=", instance_.PerInstancePath("console_log"));
+
+    Command ap_console_forwarder_cmd(ConsoleForwarderBinary());
+
+    ap_console_forwarder_cmd.AddParameter("--console_in_fd=",
+                                          ap_console_forwarder_in_wr_);
+    ap_console_forwarder_cmd.AddParameter("--console_out_fd=",
+                                          ap_console_forwarder_out_rd_);
+
+    ap_console_forwarder_cmd.AddParameter("--console_path=",
+                                          instance_.ap_console_path());
+    ap_console_forwarder_cmd.AddParameter(
+        "--console_log_path=", instance_.PerInstancePath("ap_console_log"));
+
+    std::vector<Command> cmds;
+    cmds.emplace_back(std::move(console_forwarder_cmd));
+
+    // enable console_forwarder for ap only if ap is used.
+    if (!config_.ap_rootfs_image().empty() &&
+        !config_.ap_kernel_image().empty()) {
+      cmds.emplace_back(std::move(ap_console_forwarder_cmd));
+    }
+    return cmds;
   }
 
   // Feature
@@ -596,10 +624,26 @@ class ConsoleForwarder : public CommandSource, public DiagnosticInformation {
       return false;
     }
 
+    auto ap_console_in_pipe_name = instance_.ap_console_in_pipe_name();
+    if (mkfifo(ap_console_in_pipe_name.c_str(), 0600) != 0) {
+      auto error = errno;
+      LOG(ERROR) << "Failed to create console input fifo for crosvm for ap: "
+                 << strerror(error);
+      return false;
+    }
+
     auto console_out_pipe_name = instance_.console_out_pipe_name();
     if (mkfifo(console_out_pipe_name.c_str(), 0660) != 0) {
       auto error = errno;
       LOG(ERROR) << "Failed to create console output fifo for crosvm: "
+                 << strerror(error);
+      return false;
+    }
+
+    auto ap_console_out_pipe_name = instance_.ap_console_out_pipe_name();
+    if (mkfifo(ap_console_out_pipe_name.c_str(), 0660) != 0) {
+      auto error = errno;
+      LOG(ERROR) << "Failed to create console output fifo for crosvm for ap: "
                  << strerror(error);
       return false;
     }
@@ -614,11 +658,27 @@ class ConsoleForwarder : public CommandSource, public DiagnosticInformation {
       return false;
     }
 
+    ap_console_forwarder_in_wr_ =
+        SharedFD::Open(ap_console_in_pipe_name.c_str(), O_RDWR);
+    if (!ap_console_forwarder_in_wr_->IsOpen()) {
+      LOG(ERROR) << "Failed to open console_forwarder input fifo for writes: "
+                 << ap_console_forwarder_in_wr_->StrError();
+      return false;
+    }
+
     console_forwarder_out_rd_ =
         SharedFD::Open(console_out_pipe_name.c_str(), O_RDWR);
     if (!console_forwarder_out_rd_->IsOpen()) {
       LOG(ERROR) << "Failed to open console_forwarder output fifo for reads: "
                  << console_forwarder_out_rd_->StrError();
+      return false;
+    }
+
+    ap_console_forwarder_out_rd_ =
+        SharedFD::Open(ap_console_out_pipe_name.c_str(), O_RDWR);
+    if (!ap_console_forwarder_out_rd_->IsOpen()) {
+      LOG(ERROR) << "Failed to open console_forwarder output fifo for reads: "
+                 << ap_console_forwarder_out_rd_->StrError();
       return false;
     }
     return true;
@@ -629,6 +689,8 @@ class ConsoleForwarder : public CommandSource, public DiagnosticInformation {
   const CuttlefishConfig::InstanceSpecific& instance_;
   SharedFD console_forwarder_in_wr_;
   SharedFD console_forwarder_out_rd_;
+  SharedFD ap_console_forwarder_in_wr_;
+  SharedFD ap_console_forwarder_out_rd_;
 };
 
 using PublicDeps = fruit::Required<const CuttlefishConfig,

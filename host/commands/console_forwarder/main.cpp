@@ -38,6 +38,10 @@ DEFINE_int32(console_out_fd,
              -1,
              "File descriptor for the console's output channel");
 
+DEFINE_string(console_path, "", "Console path");
+
+DEFINE_string(console_log_path, "", "Console log path");
+
 namespace cuttlefish {
 
 // Handles forwarding the serial console to a pseudo-terminal (PTY)
@@ -228,8 +232,8 @@ int ConsoleForwarderMain(int argc, char** argv) {
   CHECK(config) << "Unable to get config object";
 
   auto instance = config->ForDefaultInstance();
-  auto console_path = instance.console_path();
-  auto console_log = instance.PerInstancePath("console_log");
+  std::string console_path = FLAGS_console_path;
+  std::string console_log = FLAGS_console_log_path;
   auto console_log_fd =
       SharedFD::Open(console_log.c_str(), O_CREAT | O_APPEND | O_WRONLY, 0666);
   ConsoleForwarder console_forwarder(console_path, console_in, console_out, console_log_fd);
