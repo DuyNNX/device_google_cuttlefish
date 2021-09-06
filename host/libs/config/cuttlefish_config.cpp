@@ -633,6 +633,14 @@ bool CuttlefishConfig::enable_minimal_mode() const {
 void CuttlefishConfig::set_enable_minimal_mode(bool enable_minimal_mode) {
   (*dictionary_)[kEnableMinimalMode] = enable_minimal_mode;
 }
+// Serial console for ap
+static constexpr char kApConsole[] = "ap_console";
+void CuttlefishConfig::set_ap_console(bool ap_console) {
+  (*dictionary_)[kApConsole] = ap_console;
+}
+bool CuttlefishConfig::ap_console() const {
+  return (*dictionary_)[kApConsole].asBool();
+}
 
 static constexpr char kConsole[] = "console";
 void CuttlefishConfig::set_console(bool console) {

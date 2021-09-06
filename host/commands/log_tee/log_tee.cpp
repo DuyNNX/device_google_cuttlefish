@@ -18,10 +18,12 @@
 #include <gflags/gflags.h>
 
 #include "common/libs/fs/shared_fd.h"
+#include "common/libs/fs/shared_fd_stream.h"
 #include "common/libs/utils/tee_logging.h"
 #include "host/libs/config/cuttlefish_config.h"
 
 DEFINE_string(process_name, "", "The process to credit log messages to");
+DEFINE_bool(use_stream, false, "Use stream to read log line by line");
 DEFINE_int32(log_fd_in, -1, "The file descriptor to read logs from.");
 
 int main(int argc, char** argv) {
@@ -52,34 +54,44 @@ int main(int argc, char** argv) {
     android::base::SetDefaultTag(FLAGS_process_name);
   }
 
-  char buf[1 << 16];
-  ssize_t chars_read = 0;
-
   LOG(DEBUG) << "Starting to read from process " << FLAGS_process_name;
-
-  while ((chars_read = log_fd->Read(buf, sizeof(buf))) > 0) {
-    auto trimmed = android::base::Trim(std::string(buf, chars_read));
-    // Newlines inside `trimmed` are handled by the android logging code.
-    // These checks attempt to determine the log severity coming from crosvm.
-    // There is no guarantee of success all the time since log line boundaries
-    // could be out sync with the reads, but that's ok.
-    if (android::base::StartsWith(trimmed, "[INFO")) {
-      LOG(INFO) << trimmed;
-    } else if (android::base::StartsWith(trimmed, "[ERROR")) {
-      LOG(ERROR) << trimmed;
-    } else if (android::base::StartsWith(trimmed, "[WARNING")) {
-      LOG(WARNING) << trimmed;
-    } else if (android::base::StartsWith(trimmed, "[VERBOSE")) {
-      LOG(VERBOSE) << trimmed;
-    } else {
+  // For non Android OS(such as OpenWrt), new line in console isn't handled
+  // properly. So it needs to read console output line by line, so use stream
+  // instead just read.
+  if (FLAGS_use_stream) {
+    cuttlefish::SharedFDIstream stream(log_fd);
+    std::string line;
+    while (std::getline(stream, line)) {
+      auto trimmed = android::base::Trim(line);
       LOG(DEBUG) << trimmed;
     }
-  }
+  } else {
+    char buf[1 << 16];
+    ssize_t chars_read = 0;
 
-  if (chars_read < 0) {
-    LOG(DEBUG) << "Failed to read from process " << FLAGS_process_name << ": "
-               << log_fd->StrError();
-  }
+    while ((chars_read = log_fd->Read(buf, sizeof(buf))) > 0) {
+      auto trimmed = android::base::Trim(std::string(buf, chars_read));
+      // Newlines inside `trimmed` are handled by the android logging code.
+      // These checks attempt to determine the log severity coming from crosvm.
+      // There is no guarantee of success all the time since log line boundaries
+      // could be out sync with the reads, but that's ok.
+      if (android::base::StartsWith(trimmed, "[INFO")) {
+        LOG(INFO) << trimmed;
+      } else if (android::base::StartsWith(trimmed, "[ERROR")) {
+        LOG(ERROR) << trimmed;
+      } else if (android::base::StartsWith(trimmed, "[WARNING")) {
+        LOG(WARNING) << trimmed;
+      } else if (android::base::StartsWith(trimmed, "[VERBOSE")) {
+        LOG(VERBOSE) << trimmed;
+      } else {
+        LOG(DEBUG) << trimmed;
+      }
+    }
 
+    if (chars_read < 0) {
+      LOG(DEBUG) << "Failed to read from process " << FLAGS_process_name << ": "
+                 << log_fd->StrError();
+    }
+  }
   LOG(DEBUG) << "Finished reading from process " << FLAGS_process_name;
 }

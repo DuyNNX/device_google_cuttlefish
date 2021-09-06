@@ -92,6 +92,24 @@ std::string CuttlefishConfig::InstanceSpecific::console_out_pipe_name() const {
   return console_pipe_prefix() + ".out";
 }
 
+std::string CuttlefishConfig::InstanceSpecific::ap_console_path() const {
+  return AbsolutePath(PerInstancePath("ap_console"));
+}
+
+std::string CuttlefishConfig::InstanceSpecific::ap_console_pipe_prefix() const {
+  return AbsolutePath(PerInstanceInternalPath("ap_console"));
+}
+
+std::string CuttlefishConfig::InstanceSpecific::ap_console_in_pipe_name()
+    const {
+  return ap_console_pipe_prefix() + ".in";
+}
+
+std::string CuttlefishConfig::InstanceSpecific::ap_console_out_pipe_name()
+    const {
+  return ap_console_pipe_prefix() + ".out";
+}
+
 std::string CuttlefishConfig::InstanceSpecific::gnss_pipe_prefix() const {
   return AbsolutePath(PerInstanceInternalPath("gnss"));
 }
