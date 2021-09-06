@@ -296,11 +296,16 @@ std::vector<Command> CrosvmManager::StartCommands(
   AddTapFdParameter(&crosvm_cmd, instance.mobile_tap_name());
   AddTapFdParameter(&crosvm_cmd, instance.ethernet_tap_name());
 
+  // Wifi TAP goes to
+  // - AP when we use external AP instance
+  // - otherwise, crosvm
   SharedFD wifi_tap;
-  if (config.vhost_user_mac80211_hwsim().empty()) {
-    wifi_tap = AddTapFdParameter(&crosvm_cmd, instance.wifi_tap_name());
-  } else if (use_ap_instance) {
+  if (use_ap_instance) {
+    CHECK(!config.vhost_user_mac80211_hwsim().empty())
+        << "vhost_user_mac80211_hwsim is not specified";
     wifi_tap = AddTapFdParameter(&ap_cmd, instance.wifi_tap_name());
+  } else {
+    wifi_tap = AddTapFdParameter(&crosvm_cmd, instance.wifi_tap_name());
   }
 
   if (FileExists(instance.access_kregistry_path())) {
