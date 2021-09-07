@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f5cc524_f9ad1275",
+        "filename": "common/libs/fs/shared_buf.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-09-07T16:31:06Z",
+      "side": 1,
+      "message": "nit: maybe this would be more readable:\n\nwhile (total_written \u003c size) {\n  written \u003d fd-\u003eWrite(..);\n  if (written \u003c 0) {\n     errno \u003d ...;\n     return written;\n  }\n  total_written +\u003d written;\n}\nreturn total_written;",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 1
+      },
+      "revId": "656d5d67f0ccbee21476ee4168d0cb58d423f07c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
