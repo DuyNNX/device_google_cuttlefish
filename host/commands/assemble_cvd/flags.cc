@@ -872,6 +872,10 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
       instance.set_start_wmediumd(false);
     }
 
+    // Start AP for the first instance if AP configs are set.
+    const bool start_ap = !FLAGS_ap_rootfs_image.empty() && is_first_instance;
+    instance.set_start_ap(start_ap);
+
     is_first_instance = false;
 
     // instance.modem_simulator_ports := "" or "[port,]*port"
