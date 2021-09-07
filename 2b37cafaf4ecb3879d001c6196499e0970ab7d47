@@ -3,6 +3,52 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c7dded92_0465d669",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-09-07T02:29:31Z",
+      "side": 1,
+      "message": "nits: when vhost_user_mac80211_hwsim is set, it means use wmediumd launched outside launch_cvd. maybe we should add it into description?",
+      "range": {
+        "startLine": 281,
+        "startChar": 14,
+        "endLine": 281,
+        "endChar": 39
+      },
+      "revId": "2b37cafaf4ecb3879d001c6196499e0970ab7d47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "772db317_133f5a9f",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-09-07T02:29:31Z",
+      "side": 1,
+      "message": "nits: \u0027!Enabled()\u0027?",
+      "range": {
+        "startLine": 659,
+        "startChar": 8,
+        "endLine": 659,
+        "endChar": 36
+      },
+      "revId": "2b37cafaf4ecb3879d001c6196499e0970ab7d47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5f2be86e_b89dec20",
         "filename": "host/libs/vm_manager/crosvm_manager.cpp",
         "patchSetId": 3
@@ -14,6 +60,30 @@
       "writtenOn": "2021-09-06T12:05:10Z",
       "side": 1,
       "message": "When we enforce mac80211_hwsim, cuttlefish will use mac80211_hwsim instead of virt-wifi and it won\u0027t need wifi tap any more. Instead, AP instance(crosvm) will need it.",
+      "range": {
+        "startLine": 300,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 29
+      },
+      "revId": "2b37cafaf4ecb3879d001c6196499e0970ab7d47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b2352e8_2946fc45",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-09-07T02:29:31Z",
+      "side": 1,
+      "message": "nits: add todo to remove this?",
+      "parentUuid": "5f2be86e_b89dec20",
       "range": {
         "startLine": 300,
         "startChar": 0,
