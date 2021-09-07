@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27c7b775_c34f87a2",
+        "filename": "host/commands/log_tee/log_tee.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-09-07T11:31:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb996ce4_3f65195d",
+      "range": {
+        "startLine": 58,
+        "startChar": 6,
+        "endLine": 58,
+        "endChar": 22
+      },
+      "revId": "6d913150f607a26db973b6d5900db32a1d62d991",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a158de85_7565f72d",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-07T07:38:15Z",
       "side": 1,
       "message": "Can we reuse this to server both CF instance and AP instance? Duplicating isn\u0027t a good idea.",
+      "range": {
+        "startLine": 559,
+        "startChar": 6,
+        "endLine": 559,
+        "endChar": 22
+      },
+      "revId": "6d913150f607a26db973b6d5900db32a1d62d991",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bca6b971_2b6fa00f",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-09-07T11:31:35Z",
+      "side": 1,
+      "message": "It looks like it\u0027s hard to pass(or inject?) additional param for it?\nInstead, extracted common logic into a method.",
+      "parentUuid": "a158de85_7565f72d",
       "range": {
         "startLine": 559,
         "startChar": 6,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffa11750_34d35f5d",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-09-07T11:31:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4b4d350_84a77325",
+      "range": {
+        "startLine": 589,
+        "startChar": 0,
+        "endLine": 600,
+        "endChar": 0
+      },
+      "revId": "6d913150f607a26db973b6d5900db32a1d62d991",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95f4542f_bff125e3",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-09-07T07:38:15Z",
       "side": 1,
       "message": "AP doesn\u0027t use this. Why does it have a parameter InstanceType?",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 4
+      },
+      "revId": "6d913150f607a26db973b6d5900db32a1d62d991",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53ea8bfe_97dafa94",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-09-07T11:31:35Z",
+      "side": 1,
+      "message": "My intention was just for parity, but removing it looks better. removed.",
+      "parentUuid": "95f4542f_bff125e3",
       "range": {
         "startLine": 197,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e517b3da_e4b85599",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-09-07T11:31:35Z",
+      "side": 1,
+      "message": "introduced ap_console which is always true if an AP exists.",
+      "parentUuid": "cc9ccb12_09913a3d",
+      "range": {
+        "startLine": 355,
+        "startChar": 6,
+        "endLine": 355,
+        "endChar": 22
+      },
+      "revId": "6d913150f607a26db973b6d5900db32a1d62d991",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdb22305_6ba862c6",
@@ -129,6 +249,30 @@
       "writtenOn": "2021-09-07T07:38:15Z",
       "side": 1,
       "message": "Can you add a guard for this? We don\u0027t need to create pipe for every CF instance.",
+      "range": {
+        "startLine": 408,
+        "startChar": 0,
+        "endLine": 414,
+        "endChar": 3
+      },
+      "revId": "6d913150f607a26db973b6d5900db32a1d62d991",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5afa538e_6dc88b75",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-09-07T11:31:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdb22305_6ba862c6",
       "range": {
         "startLine": 408,
         "startChar": 0,
