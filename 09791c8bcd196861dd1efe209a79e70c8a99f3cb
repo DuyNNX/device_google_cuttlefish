@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fbbacf6_943249ed",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 876,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-09-07T06:01:50Z",
+      "side": 1,
+      "message": "nits: \u0026\u0026 !config.ap_kernel_image().empty()?\nit is already guaranteed in L722, but for the sake of explicitness.",
+      "range": {
+        "startLine": 876,
+        "startChar": 55,
+        "endLine": 876,
+        "endChar": 57
+      },
+      "revId": "09791c8bcd196861dd1efe209a79e70c8a99f3cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
