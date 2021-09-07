@@ -164,8 +164,9 @@ std::vector<Command> CrosvmManager::StartCommands(
                ? StopperResult::kStopCrash
                : StopperResult::kStopFailure;
   });
-  bool use_ap_instance =
-      !config.ap_rootfs_image().empty() && !config.ap_kernel_image().empty();
+  bool use_ap_instance = !config.ap_rootfs_image().empty() &&
+                         !config.ap_kernel_image().empty() &&
+                         instance.start_ap();
 
   Command ap_cmd(config.crosvm_binary(), [](Subprocess* proc) {
     auto stopped = Stop(crosvm_for_ap_socket);
