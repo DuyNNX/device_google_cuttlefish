@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbd163fb_cd1a2850",
+        "filename": "Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-07T22:55:06Z",
+      "side": 1,
+      "message": "Rather than creating this at the top level and applying it to all targets via cuttlefish_base, is it possible to define this closer to where it\u0027s used? It looks like it\u0027s only being used now in `host/libs/vm_manager`.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 0
+      },
+      "revId": "4d50aafc7a0adcc0e9560d9a457082c979457e7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c64be0bf_a5de9fdd",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-07T22:55:06Z",
+      "side": 1,
+      "message": "The config isn\u0027t exactly per-instance state, though start_wmediumd is per-instance state. Can this one be moved to CuttlefishConfig instead?",
+      "range": {
+        "startLine": 450,
+        "startChar": 4,
+        "endLine": 450,
+        "endChar": 40
+      },
+      "revId": "4d50aafc7a0adcc0e9560d9a457082c979457e7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
