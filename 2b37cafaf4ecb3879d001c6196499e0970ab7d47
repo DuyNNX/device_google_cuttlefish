@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edd98123_957b2ff5",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-09-07T03:24:01Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "c7dded92_0465d669",
+      "range": {
+        "startLine": 281,
+        "startChar": 14,
+        "endLine": 281,
+        "endChar": 39
+      },
+      "revId": "2b37cafaf4ecb3879d001c6196499e0970ab7d47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "772db317_133f5a9f",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-07T02:29:31Z",
       "side": 1,
       "message": "nits: \u0027!Enabled()\u0027?",
+      "range": {
+        "startLine": 659,
+        "startChar": 8,
+        "endLine": 659,
+        "endChar": 36
+      },
+      "revId": "2b37cafaf4ecb3879d001c6196499e0970ab7d47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ab59920_20d8ba4d",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-09-07T03:24:01Z",
+      "side": 1,
+      "message": "Removed.\nI found that Setup/Commands are called when it\u0027s Enabled().",
+      "parentUuid": "772db317_133f5a9f",
       "range": {
         "startLine": 659,
         "startChar": 8,
@@ -84,6 +132,30 @@
       "side": 1,
       "message": "nits: add todo to remove this?",
       "parentUuid": "5f2be86e_b89dec20",
+      "range": {
+        "startLine": 300,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 29
+      },
+      "revId": "2b37cafaf4ecb3879d001c6196499e0970ab7d47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb79b954_c88fb36d",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-09-07T03:24:01Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "3b2352e8_2946fc45",
       "range": {
         "startLine": 300,
         "startChar": 0,
