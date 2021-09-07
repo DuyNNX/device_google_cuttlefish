@@ -46,6 +46,30 @@
       },
       "revId": "c3e806564b62a263774d73fb583547d16429b7ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b336eba5_e2da8318",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-09-07T16:49:19Z",
+      "side": 1,
+      "message": "I guess I missed this was a c/p, so don\u0027t change the CL. We need to have cuttlefish support in order to be able to test this functionality in presubmit (this includes fwk-only OTA tests which happen later). Without this, figuring out when backwards incompatible changes will be pretty delayed. We should take the HIDL-\u003eAIDL conversion, but I would ask you to reconsider adding an implementation here - cuttlefish is running on every change. That is a lot of coverage potential.",
+      "parentUuid": "0004e31e_adbb5c74",
+      "range": {
+        "startLine": 133,
+        "startChar": 44,
+        "endLine": 133,
+        "endChar": 56
+      },
+      "revId": "c3e806564b62a263774d73fb583547d16429b7ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
