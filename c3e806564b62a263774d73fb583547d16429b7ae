@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c21f8118_d2f97a04",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-09-07T16:30:48Z",
+      "side": 1,
+      "message": "is there any bug tracking this as well?",
+      "range": {
+        "startLine": 133,
+        "startChar": 44,
+        "endLine": 133,
+        "endChar": 56
+      },
+      "revId": "c3e806564b62a263774d73fb583547d16429b7ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
