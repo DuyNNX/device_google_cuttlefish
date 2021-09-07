@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aad6aa00_0ee47dcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-09-07T17:15:02Z",
+      "side": 1,
+      "message": "I think this is a slippery slope, and it\u0027s an example of the first of many changes we\u0027ll need to duplicate much of our instance-specific code for the special case of OpenWRT. It was OK to add the openwrt image flag to get this work going, but we should probably have done that differently as well.\n\nCan we please instead look at utilizing CF\u0027s launcher\u0027s multiple instance support to run asymmetric instances? That way, num_instances would be 2 by default and the cuttlefish_runtime.2 would be OpenWRT (for example). I think also we should move the OpenWRT images to their own disk and always provide them to both guest OSes, so we don\u0027t need to invoke crosvm with special parameters (and just use the bootloader and persistent partition to control which OS is booted). This was my original plan, we just never finished the work.",
+      "revId": "1c9e03124624823ffae26303b69a49c2eec51b4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
