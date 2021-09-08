@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66a8d21b_f0af870b",
+        "filename": "host/libs/vm_manager/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-08T03:47:18Z",
+      "side": 1,
+      "message": "nit: can these be named something more related to the enforce_mac80211_hwsim variable?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 28
+      },
+      "revId": "dfd95edeaa5a51b0a97ee6c646cfbc3728690b21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
