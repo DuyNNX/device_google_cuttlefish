@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73307153_fa7cbea2",
+        "filename": "common/libs/confui/packet.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-08T23:21:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0c709c1c_f90af13a",
+      "range": {
+        "startLine": 61,
+        "startChar": 32,
+        "endLine": 61,
+        "endChar": 66
+      },
+      "revId": "6246351c7efb6a0e84321dc8a28d22735be96650",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "259cc35e_34d25904",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-09-08T04:07:51Z",
       "side": 1,
       "message": "nit: could also be `*opt`",
+      "range": {
+        "startLine": 181,
+        "startChar": 23,
+        "endLine": 181,
+        "endChar": 34
+      },
+      "revId": "6246351c7efb6a0e84321dc8a28d22735be96650",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73c5f1de_84511202",
+        "filename": "common/libs/confui/packet.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-08T23:21:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "259cc35e_34d25904",
       "range": {
         "startLine": 181,
         "startChar": 23,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b10a014_0845b9b3",
+        "filename": "common/libs/confui/packet.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-08T23:21:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3e469e21_da807d4f",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 37
+      },
+      "revId": "6246351c7efb6a0e84321dc8a28d22735be96650",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50b807ff_b7ca0b81",
@@ -100,6 +172,30 @@
       "writtenOn": "2021-09-08T04:03:21Z",
       "side": 1,
       "message": "nit: since this is only used lower down, it can also be declared lower.\n\nhttps://google.github.io/styleguide/cppguide.html#Local_Variables",
+      "range": {
+        "startLine": 26,
+        "startChar": 7,
+        "endLine": 26,
+        "endChar": 26
+      },
+      "revId": "6246351c7efb6a0e84321dc8a28d22735be96650",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b43f59dd_4935ac42",
+        "filename": "common/libs/confui/packet_types.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-08T23:21:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "50b807ff_b7ca0b81",
       "range": {
         "startLine": 26,
         "startChar": 7,
