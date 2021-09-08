@@ -16,6 +16,75 @@
       "message": "`ReadPayload` will return `ParsedPacket` as of the next commit. However, for now in this CL, all other clients expect `std::optional\u003cstd::string\u003e` from the function. Thus, there\u0027s additional reverse conversion from `ParsedPacket` to `std::string`. In the next commit, all clients shall expect `ParsedPacket`, and that additional/redundant reverse conversion will be gone.  ",
       "revId": "6246351c7efb6a0e84321dc8a28d22735be96650",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c709c1c_f90af13a",
+        "filename": "common/libs/confui/packet.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-08T04:03:21Z",
+      "side": 1,
+      "message": "Still have the issue here that the comment says it can\u0027t be a valid std::string. The comment thread in the other CL indicates it\u0027s choosing to avoid std::string to avoid potential bugs in string handling libraries, not based on them being invalid by the standard.\n\nhttps://android-review.googlesource.com/c/device/google/cuttlefish/+/1799109/2..11/common/libs/confui/packet.cpp#b61",
+      "range": {
+        "startLine": 61,
+        "startChar": 32,
+        "endLine": 61,
+        "endChar": 66
+      },
+      "revId": "6246351c7efb6a0e84321dc8a28d22735be96650",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e469e21_da807d4f",
+        "filename": "common/libs/confui/packet.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-08T04:03:21Z",
+      "side": 1,
+      "message": "CHECK(false) is the same as LOG(FATAL): https://cs.android.com/android/_/android/platform/system/libbase/+/ae08ecfe244846e8b43d104d0f153a9ce5419030:include/android-base/logging.h;l\u003d243;drc\u003d087b6880b76b9034c5b098d94b7b7a1208c2a40b",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 37
+      },
+      "revId": "6246351c7efb6a0e84321dc8a28d22735be96650",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50b807ff_b7ca0b81",
+        "filename": "common/libs/confui/packet_types.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-08T04:03:21Z",
+      "side": 1,
+      "message": "nit: since this is only used lower down, it can also be declared lower.\n\nhttps://google.github.io/styleguide/cppguide.html#Local_Variables",
+      "range": {
+        "startLine": 26,
+        "startChar": 7,
+        "endLine": 26,
+        "endChar": 26
+      },
+      "revId": "6246351c7efb6a0e84321dc8a28d22735be96650",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
