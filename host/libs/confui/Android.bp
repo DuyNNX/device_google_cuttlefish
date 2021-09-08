@@ -37,6 +37,7 @@ cc_library_static {
         "host_utils.cc",
         "server_common.cc",
         "session.cc",
+        "encryptor.cc",
         "fonts.S",
     ],
     shared_libs: [
