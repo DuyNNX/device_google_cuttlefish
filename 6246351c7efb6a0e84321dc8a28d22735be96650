@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "259cc35e_34d25904",
+        "filename": "common/libs/confui/packet.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-08T04:07:51Z",
+      "side": 1,
+      "message": "nit: could also be `*opt`",
+      "range": {
+        "startLine": 181,
+        "startChar": 23,
+        "endLine": 181,
+        "endChar": 34
+      },
+      "revId": "6246351c7efb6a0e84321dc8a28d22735be96650",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e469e21_da807d4f",
         "filename": "common/libs/confui/packet.h",
         "patchSetId": 1
