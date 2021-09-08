@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000015190771",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1822292?revision\u003d5",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e3702359_6b98bd25",
+        "filename": "host/libs/graphics_detector/include/GL/GLcorearb.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-09-08T20:49:21Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 59,
+        "startChar": 66,
+        "endLine": 59,
+        "endChar": 67
+      },
+      "revId": "65aebcf243733843b830d3f9c5efdbc38092a6e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000015190773",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1822292?revision\u003d5",
+      "fixSuggestions": [
+        {
+          "fixId": "49fbe427_9bc66c92",
+          "description": "Change to \"host/libs/graphics_detector/include/GL/wglext.h\"",
+          "replacements": [
+            {
+              "path": "host/libs/graphics_detector/include/GL/wglext.h",
+              "range": {
+                "startLine": 298,
+                "startChar": 27,
+                "endLine": 298,
+                "endChar": 34
+              },
+              "replacement": "EXTERNAL"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "1462d4b0_2cf3881b",
+        "filename": "host/libs/graphics_detector/include/GL/wglext.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-09-08T20:49:21Z",
+      "side": 1,
+      "message": "Common typo found: \"EXTENAL\" -- should it be \"EXTERNAL\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 298,
+        "startChar": 27,
+        "endLine": 298,
+        "endChar": 34
+      },
+      "revId": "65aebcf243733843b830d3f9c5efdbc38092a6e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000015190773",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1822292?revision\u003d5",
+      "fixSuggestions": [
+        {
+          "fixId": "31f57af0_47e95b62",
+          "description": "Change to \"host/libs/graphics_detector/include/GL/wglext.h\"",
+          "replacements": [
+            {
+              "path": "host/libs/graphics_detector/include/GL/wglext.h",
+              "range": {
+                "startLine": 299,
+                "startChar": 27,
+                "endLine": 299,
+                "endChar": 34
+              },
+              "replacement": "EXTERNAL"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "cb9a2a88_2339e1c0",
+        "filename": "host/libs/graphics_detector/include/GL/wglext.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-09-08T20:49:21Z",
+      "side": 1,
+      "message": "Common typo found: \"EXTENAL\" -- should it be \"EXTERNAL\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 299,
+        "startChar": 27,
+        "endLine": 299,
+        "endChar": 34
+      },
+      "revId": "65aebcf243733843b830d3f9c5efdbc38092a6e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000015190773",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1822292?revision\u003d5",
+      "fixSuggestions": [
+        {
+          "fixId": "3edbe7a9_e12eab4d",
+          "description": "Change to \"host/libs/graphics_detector/include/GL/wglext.h\"",
+          "replacements": [
+            {
+              "path": "host/libs/graphics_detector/include/GL/wglext.h",
+              "range": {
+                "startLine": 300,
+                "startChar": 27,
+                "endLine": 300,
+                "endChar": 34
+              },
+              "replacement": "EXTERNAL"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "72c9b676_4e46c018",
+        "filename": "host/libs/graphics_detector/include/GL/wglext.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-09-08T20:49:21Z",
+      "side": 1,
+      "message": "Common typo found: \"EXTENAL\" -- should it be \"EXTERNAL\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 300,
+        "startChar": 27,
+        "endLine": 300,
+        "endChar": 34
+      },
+      "revId": "65aebcf243733843b830d3f9c5efdbc38092a6e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
