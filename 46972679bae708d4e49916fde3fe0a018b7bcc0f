@@ -1,0 +1,47 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000015196110",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1822732?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "b0e2d0e1_004cfa86",
+          "description": "Change to \"guest/hals/confirmationui/guest_session.cpp\"",
+          "replacements": [
+            {
+              "path": "guest/hals/confirmationui/guest_session.cpp",
+              "range": {
+                "startLine": 128,
+                "startChar": 48,
+                "endLine": 128,
+                "endChar": 58
+              },
+              "replacement": "preceding"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "61893852_c75fc4ab",
+        "filename": "guest/hals/confirmationui/guest_session.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-09-08T23:32:13Z",
+      "side": 1,
+      "message": "Common typo found: \"preceeding\" -- should it be \"preceding\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 128,
+        "startChar": 48,
+        "endLine": 128,
+        "endChar": 58
+      },
+      "revId": "46972679bae708d4e49916fde3fe0a018b7bcc0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
