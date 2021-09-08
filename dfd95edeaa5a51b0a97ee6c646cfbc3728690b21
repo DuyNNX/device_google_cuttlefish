@@ -22,6 +22,30 @@
       },
       "revId": "dfd95edeaa5a51b0a97ee6c646cfbc3728690b21",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e5c6653_e35d8bd9",
+        "filename": "host/libs/vm_manager/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-09-08T04:03:33Z",
+      "side": 1,
+      "message": "Thanks for the suggestion, Cody. Since module type and module name are local to this file and referenced right below, it would be easy to read as they are. We can rename it when we need this somewhere else or just remove it when it becomes unnecessary. (b/199103204).",
+      "parentUuid": "66a8d21b_f0af870b",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 28
+      },
+      "revId": "dfd95edeaa5a51b0a97ee6c646cfbc3728690b21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
