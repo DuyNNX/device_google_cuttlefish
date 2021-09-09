@@ -16,6 +16,52 @@
       "message": "This is the long CL that has been discussed. It is now decomposed into 3 pieces: packet, protocol, and the host (that is the client of protocol APIs). This is the protocol part. ",
       "revId": "264449436d47a1f3284fe83776db73a7dafe66b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60b46a90_bce2090a",
+        "filename": "common/libs/confui/protocol_types.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-09T23:01:25Z",
+      "side": 1,
+      "message": "To make sure I understand correctly, this is being used for messages which have no attached data?\n\nIt would be a bit clearer with some extra class types like\n\n  using ConfUiAbortMessage \u003d ConfUiGenericMesseage\u003cConfUiCmd::kAbort\u003e;\n\nThen those types would match up with the other types like ConfUiAckMessage.",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 24
+      },
+      "revId": "264449436d47a1f3284fe83776db73a7dafe66b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb8dcd13_01224374",
+        "filename": "host/libs/confui/host_server.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-09T23:01:25Z",
+      "side": 1,
+      "message": "nit: could also be `*input_ptr`",
+      "range": {
+        "startLine": 187,
+        "startChar": 18,
+        "endLine": 187,
+        "endChar": 37
+      },
+      "revId": "264449436d47a1f3284fe83776db73a7dafe66b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

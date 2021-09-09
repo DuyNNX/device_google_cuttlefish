@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "569dd37b_6a015d96",
+        "filename": "common/libs/confui/protocol_types.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-09T23:01:25Z",
+      "side": 1,
+      "message": "The way that this is called looks like\n\n  packet.Send(channel);\n\nwhich implies to me that `channel` is being sent over `packet`, which is backwards. What do you think of naming this `SendOver`, `SendOn`, or `WriteTo`, so that it looks like\n\n  packet.SendOver(channel);",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 34
+      },
+      "revId": "95136bc1f1e65a3c5ea517975165c5b4b673d013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
