@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06ac70a4_3bd53d08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-09-09T18:32:25Z",
+      "side": 1,
+      "message": "Normally the permissions of new hvc should be changed in shared/config/ueventd.rc\n\nI don\u0027t see the new hvc being set up in host/libs/vm_manager/qemu_manager.cpp or host/libs/vm_manager/crosvm_manager.cpp ?\n\nWhen you add it, please bump kDefaultNumHvcs as well.",
+      "revId": "9fcd520a46416b61eb7ecae2f4257b13ed2bc9e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
