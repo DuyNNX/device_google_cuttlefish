@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19503d86_dc764d5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-09T22:46:27Z",
+      "side": 1,
+      "message": "Presubmit fails but doesn\u0027t look like due to my change. This CL is not even executed.",
+      "revId": "39a01c83f35e59eeee35d5605513d810534fb58b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
