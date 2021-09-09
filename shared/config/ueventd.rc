@@ -28,6 +28,7 @@
 
 # gnss hal can access hvc6 in addition to gnss0
 /dev/hvc6 0666 system system
+
 /dev/gnss0 0666 system system
 
 # Factory Reset Protection
