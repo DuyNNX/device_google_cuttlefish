@@ -22,6 +22,30 @@
       },
       "revId": "95136bc1f1e65a3c5ea517975165c5b4b673d013",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8966e934_1cb96da4",
+        "filename": "common/libs/confui/protocol_types.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-09T23:15:38Z",
+      "side": 1,
+      "message": "I\u0027d fix these in another small commit.",
+      "parentUuid": "569dd37b_6a015d96",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 34
+      },
+      "revId": "95136bc1f1e65a3c5ea517975165c5b4b673d013",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
