@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e2825f1_6fab027c",
+        "filename": "shared/config/ueventd.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-09-10T17:51:16Z",
+      "side": 1,
+      "message": "Drop this file.",
+      "revId": "48236d18cf0728b1dce58e1e03ca5cc6b5754466",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfe67a20_95c71a09",
+        "filename": "shared/sepolicy/vendor/hal_confirmationui_cuttlefish.te",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-09-10T17:51:16Z",
+      "side": 1,
+      "message": "If you don\u0027t neeed global_capability_class_set, drop this line. It\u0027s probably a bug.",
+      "revId": "48236d18cf0728b1dce58e1e03ca5cc6b5754466",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
