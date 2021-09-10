@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d993928_753ee904",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2021-09-10T23:12:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "886f5cf7_58485e5f",
+      "revId": "ae783e7fe227ccd0b8d20fd379a294d817799452",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d12cdad0_dbab0600",
@@ -31,6 +49,30 @@
       "writtenOn": "2021-08-30T22:55:54Z",
       "side": 1,
       "message": "Can this file get an Android.bp entry to ensure it compiles?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 12
+      },
+      "revId": "ae783e7fe227ccd0b8d20fd379a294d817799452",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40fe0e3c_75ff3e44",
+        "filename": "tools/create_base_image.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2021-09-10T23:12:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d12cdad0_dbab0600",
       "range": {
         "startLine": 1,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85cd1271_3220e154",
+        "filename": "tools/create_base_image.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2021-09-10T23:12:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb4dcee4_ba3578ba",
+      "range": {
+        "startLine": 18,
+        "startChar": 4,
+        "endLine": 18,
+        "endChar": 8
+      },
+      "revId": "ae783e7fe227ccd0b8d20fd379a294d817799452",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e377050_67a6d21e",
@@ -87,6 +153,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92ffb941_61ded1de",
+        "filename": "tools/create_base_image.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2021-09-10T23:12:40Z",
+      "side": 1,
+      "message": "Good catch.",
+      "parentUuid": "0e377050_67a6d21e",
+      "range": {
+        "startLine": 133,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 5
+      },
+      "revId": "ae783e7fe227ccd0b8d20fd379a294d817799452",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4701d4b0_b8d2dd77",
@@ -100,6 +190,30 @@
       "writtenOn": "2021-08-30T22:55:54Z",
       "side": 1,
       "message": "If this command fails, will any of the following steps still work? There won\u0027t be an instance to run the commands on.",
+      "range": {
+        "startLine": 194,
+        "startChar": 6,
+        "endLine": 194,
+        "endChar": 10
+      },
+      "revId": "ae783e7fe227ccd0b8d20fd379a294d817799452",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e1f063f_3c884c28",
+        "filename": "tools/create_base_image.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2021-09-10T23:12:40Z",
+      "side": 1,
+      "message": "The typical reason I was seeing failures was if the instance already existed. But I suppose it\u0027s true that there could be other reasons for a failure here, so I\u0027ll change this to Exit.",
+      "parentUuid": "4701d4b0_b8d2dd77",
       "range": {
         "startLine": 194,
         "startChar": 6,
