@@ -16,6 +16,190 @@
       "message": "Presubmit fails but doesn\u0027t look like due to my change. This CL is not even executed.",
       "revId": "39a01c83f35e59eeee35d5605513d810534fb58b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9fbea51_5fcab8f9",
+        "filename": "host/frontend/vnc_server/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-10T02:39:17Z",
+      "side": 1,
+      "message": "These look more relevant to the next CL than this one, it doesn\u0027t look like anything is being used from these yet.",
+      "range": {
+        "startLine": 34,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 20
+      },
+      "revId": "39a01c83f35e59eeee35d5605513d810534fb58b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0338d4e_9309e457",
+        "filename": "host/frontend/webrtc/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-10T02:39:17Z",
+      "side": 1,
+      "message": "These look more relevant to the next CL than this one, it doesn\u0027t look like anything is being used from this yet.",
+      "range": {
+        "startLine": 132,
+        "startChar": 8,
+        "endLine": 132,
+        "endChar": 41
+      },
+      "revId": "39a01c83f35e59eeee35d5605513d810534fb58b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fbd7c00_7cb81a01",
+        "filename": "host/libs/confui/host_server.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-10T02:39:17Z",
+      "side": 1,
+      "message": "Based on the current implementaiton, if this is true once, it\u0027s going to be true forever: https://cs.android.com/android/_/android/device/google/cuttlefish/+/5fbe074e69f5402fb6803fad01c59a7de95e646c:common/libs/fs/shared_fd.h;l\u003d259;drc\u003da19a6c90ac9261048a249a18d0c42dc7c7ca7251\n\nThis check should stay together with `EstablishHalConnection`. `IsOpen` really only says if it was opened successfully, not if the other side is still connected. The only way I know of to reliably check if the other side is still connected is to react to a read or write returning an error or end-of-file condition.",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 37
+      },
+      "revId": "39a01c83f35e59eeee35d5605513d810534fb58b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1612d1f_95cc7a56",
+        "filename": "host/libs/confui/host_server.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-10T02:39:17Z",
+      "side": 1,
+      "message": "nit: This is already in the cuttlefish::confui namespace.",
+      "range": {
+        "startLine": 222,
+        "startChar": 10,
+        "endLine": 222,
+        "endChar": 30
+      },
+      "revId": "39a01c83f35e59eeee35d5605513d810534fb58b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d155592c_41fdc619",
+        "filename": "host/libs/confui/host_server.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-10T02:39:17Z",
+      "side": 1,
+      "message": "nit: *input_ptr",
+      "range": {
+        "startLine": 226,
+        "startChar": 16,
+        "endLine": 226,
+        "endChar": 35
+      },
+      "revId": "39a01c83f35e59eeee35d5605513d810534fb58b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f275cb11_ff77d420",
+        "filename": "host/libs/confui/host_server.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-10T02:39:17Z",
+      "side": 1,
+      "message": "SharedFD is effectively a std::shared_ptr for unix file descriptors, closing the file descriptor when the last shared_ptr referencing it goes out of scope. If there are any other SharedFDs referencing these file descriptors, they would get an unfortunate surprise trying to use them.\n\nOn the other hand, if these are guaranteed to be the only reference to the file descriptor, then closing them here would be redundant, as they would automatically be closed on going out of scope.",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 5
+      },
+      "revId": "39a01c83f35e59eeee35d5605513d810534fb58b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5c70c2a_aecd5e7f",
+        "filename": "host/libs/confui/session.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-10T02:39:17Z",
+      "side": 1,
+      "message": "This is debatable because \"should terminate\" is a positive phrase, but consider flipping this to \"keep running\" instead, to match the success/failure booleans returned by the Handle* methods.\n\nSee go/tott/530 for more discussion on this.",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 31
+      },
+      "revId": "39a01c83f35e59eeee35d5605513d810534fb58b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3390a32_ab915b55",
+        "filename": "host/libs/confui/session.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-10T02:39:17Z",
+      "side": 1,
+      "message": "Can the implementation of this go in the cpp file?",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 3
+      },
+      "revId": "39a01c83f35e59eeee35d5605513d810534fb58b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
