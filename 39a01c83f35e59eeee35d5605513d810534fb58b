@@ -159,6 +159,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "872b8bc0_13f602d5",
+        "filename": "host/libs/confui/host_server.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-10T20:19:50Z",
+      "side": 1,
+      "message": "As we discussed in the chat, I will close the socket when null is returned from RecvConfUiMsg().",
+      "parentUuid": "95732362_b53174fe",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 37
+      },
+      "revId": "39a01c83f35e59eeee35d5605513d810534fb58b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1612d1f_95cc7a56",
