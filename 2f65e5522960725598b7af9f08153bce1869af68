@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e7e16f0_a6558ffb",
+        "filename": "host/libs/confui/encryptor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-10T23:37:39Z",
+      "side": 1,
+      "message": "Not seeing the TODO comment.",
+      "parentUuid": "befabe05_770ea109",
+      "range": {
+        "startLine": 85,
+        "startChar": 5,
+        "endLine": 87,
+        "endChar": 150
+      },
+      "revId": "2f65e5522960725598b7af9f08153bce1869af68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1d4f8872_4cab454f",
         "filename": "host/libs/confui/encryptor.h",
         "patchSetId": 4
@@ -191,6 +215,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "919a286d_f41fb3ea",
+        "filename": "host/libs/confui/encryptor.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-10T23:37:39Z",
+      "side": 1,
+      "message": "TODO to split apart the implementation, or do you think those two responsibilities should stay in this class?",
+      "parentUuid": "19bc2ca3_ccedbfa7",
+      "range": {
+        "startLine": 97,
+        "startChar": 28,
+        "endLine": 97,
+        "endChar": 32
+      },
+      "revId": "2f65e5522960725598b7af9f08153bce1869af68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6aa6621d_98df4af9",
         "filename": "host/libs/confui/encryptor_utils.h",
         "patchSetId": 4
@@ -226,6 +274,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "6aa6621d_98df4af9",
+      "range": {
+        "startLine": 122,
+        "startChar": 3,
+        "endLine": 122,
+        "endChar": 100
+      },
+      "revId": "2f65e5522960725598b7af9f08153bce1869af68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b53cc66a_4ae0200b",
+        "filename": "host/libs/confui/encryptor_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-10T23:37:39Z",
+      "side": 1,
+      "message": "Comment still points to the wrong file.",
+      "parentUuid": "8d88d026_a0f1182a",
       "range": {
         "startLine": 122,
         "startChar": 3,
