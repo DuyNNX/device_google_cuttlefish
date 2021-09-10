@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "740a12ef_e918447a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-10T18:05:32Z",
+      "side": 1,
+      "message": "Thank you for the review! Uploaded patch set 2, after making changes according to the comments. ",
+      "revId": "48236d18cf0728b1dce58e1e03ca5cc6b5754466",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e2825f1_6fab027c",
@@ -18,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b8b1113_6d63a2fd",
+        "filename": "shared/config/ueventd.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-10T18:05:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e2825f1_6fab027c",
+      "revId": "48236d18cf0728b1dce58e1e03ca5cc6b5754466",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfe67a20_95c71a09",
@@ -31,6 +66,24 @@
       "writtenOn": "2021-09-10T17:51:16Z",
       "side": 1,
       "message": "If you don\u0027t neeed global_capability_class_set, drop this line. It\u0027s probably a bug.",
+      "revId": "48236d18cf0728b1dce58e1e03ca5cc6b5754466",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e39574d_791b5c4a",
+        "filename": "shared/sepolicy/vendor/hal_confirmationui_cuttlefish.te",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-10T18:05:32Z",
+      "side": 1,
+      "message": "Fixed. I believe that is a comment. Forgot to delete it once it turned out I do not need it.",
+      "parentUuid": "dfe67a20_95c71a09",
       "revId": "48236d18cf0728b1dce58e1e03ca5cc6b5754466",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
