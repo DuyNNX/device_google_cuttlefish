@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0f0c06f_fa0239a4",
+        "filename": "tools/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-10T23:28:23Z",
+      "side": 1,
+      "message": "This source file is effectively included twice, once directly and once in the dependency. Does this create any conflicts?",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 35
+      },
+      "revId": "2417e604cfe7788b7aacb2c321fa5d518225f4f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
