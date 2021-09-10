@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bba1e3ca_df888ec9",
+        "filename": "host/libs/confui/encryptor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-10T08:07:16Z",
+      "side": 1,
+      "message": "I think it currently does block the caller thread. However, if needed, I will fix this. I can implement timeout. Likewise, for now, when the user does not give any input, the thread is blocked. I will also implement timeout for the input, and that\u0027s why the implementation posted with this CL is prototype.",
+      "parentUuid": "e5c427a1_5c0c789e",
+      "range": {
+        "startLine": 26,
+        "startChar": 51,
+        "endLine": 26,
+        "endChar": 58
+      },
+      "revId": "2f65e5522960725598b7af9f08153bce1869af68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d33f0aa0_04c0ac4c",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-10T03:59:32Z",
       "side": 1,
       "message": "Based on the commit that added this file ( https://android.googlesource.com/platform/hardware/interfaces/+/a9f0fb0 ) it looks like this was added specifically to support running confirmationui in a resource-constrained TEE environment.\n\nAs we are not actually in a TEE environment, should we use an existing library instead? I see there are some options:\n\nhttps://cs.android.com/android/_/android/platform/external/open-dice/+/9573becb494e2b04a0cc457f6da15a03f8d82199:include/dice/cbor_writer.h;l\u003d26;drc\u003dmaster\n\nhttps://cs.android.com/android/_/android/platform/external/cn-cbor/+/387f3be20b20af0e7847eea33725b93581810507:include/cn-cbor/cn-cbor.h;drc\u003d0301ef69c312cc663a6d3014c8831cfb2cc790ff",
+      "range": {
+        "startLine": 85,
+        "startChar": 5,
+        "endLine": 87,
+        "endChar": 150
+      },
+      "revId": "2f65e5522960725598b7af9f08153bce1869af68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "befabe05_770ea109",
+        "filename": "host/libs/confui/encryptor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-10T08:07:16Z",
+      "side": 1,
+      "message": "Thank you! I think I will replace this in another commit in the future. Instead, will leave a TODO comment.",
+      "parentUuid": "d33f0aa0_04c0ac4c",
       "range": {
         "startLine": 85,
         "startChar": 5,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c16530d7_8c65a8d1",
+        "filename": "host/libs/confui/encryptor.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-10T08:07:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d4f8872_4cab454f",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 64
+      },
+      "revId": "2f65e5522960725598b7af9f08153bce1869af68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86c73237_cfe5cbbb",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19bc2ca3_ccedbfa7",
+        "filename": "host/libs/confui/encryptor.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-10T08:07:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "86c73237_cfe5cbbb",
+      "range": {
+        "startLine": 97,
+        "startChar": 28,
+        "endLine": 97,
+        "endChar": 32
+      },
+      "revId": "2f65e5522960725598b7af9f08153bce1869af68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6aa6621d_98df4af9",
@@ -106,6 +202,30 @@
       "writtenOn": "2021-09-10T03:59:32Z",
       "side": 1,
       "message": "This is utils.h or confirmationui_utils.h, not cbor.h, right?\n\nhttps://cs.android.com/android/_/android/platform/system/teeui/+/21df6f251bbac5dd36fce80d9247bf4292d437f0:libteeui/include/teeui/utils.h;drc\u003d7ed1bd4ef7cb18503e4e3a77992b0bcf24038054\n\nhttps://cs.android.com/android/_/android/platform/hardware/interfaces/+/0940838b4e2e8744e516fdf2ac989ebdbda3b684:confirmationui/support/include/android/hardware/confirmationui/support/confirmationui_utils.h;drc\u003d0051181ac707d5d00156c96994d0acdab25e81eb",
+      "range": {
+        "startLine": 122,
+        "startChar": 3,
+        "endLine": 122,
+        "endChar": 100
+      },
+      "revId": "2f65e5522960725598b7af9f08153bce1869af68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d88d026_a0f1182a",
+        "filename": "host/libs/confui/encryptor_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-10T08:07:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6aa6621d_98df4af9",
       "range": {
         "startLine": 122,
         "startChar": 3,
