@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c23536d1_2ccd2f07",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-10T23:22:03Z",
+      "side": 1,
+      "message": "nit: variables should be lower_snake_case, not camelCase\n\nhttps://google.github.io/styleguide/cppguide.html#Variable_Names",
+      "range": {
+        "startLine": 178,
+        "startChar": 20,
+        "endLine": 178,
+        "endChar": 29
+      },
+      "revId": "aaea60d8fdaa01bc625d9ba8e76a522b249ed261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ef1dac6_6e03d351",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-10T23:22:03Z",
+      "side": 1,
+      "message": "`android::base::StartsWith` is easier to use than some of the string parsing functions on `std::string`.\n\nhttps://cs.android.com/android/_/android/platform/system/libbase/+/ae08ecfe244846e8b43d104d0f153a9ce5419030:include/android-base/strings.h;l\u003d59;drc\u003d80ac17bb31d40393b1a61db0b7b45e5f2afecf76",
+      "range": {
+        "startLine": 188,
+        "startChar": 37,
+        "endLine": 188,
+        "endChar": 42
+      },
+      "revId": "aaea60d8fdaa01bc625d9ba8e76a522b249ed261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b0d0c4a_fc7da9e7",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-10T23:22:03Z",
+      "side": 1,
+      "message": "Is the input data guaranteed to not have arbitrary string data anywhere in it? It seems safer to test for it at the beginning of the line rather than anywhere in the line.",
+      "range": {
+        "startLine": 196,
+        "startChar": 10,
+        "endLine": 196,
+        "endChar": 43
+      },
+      "revId": "aaea60d8fdaa01bc625d9ba8e76a522b249ed261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28fab2dd_c1899576",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-10T23:22:03Z",
+      "side": 1,
+      "message": "This could use android::base::Split instead to save on some of the string parsing logic.\n\nhttps://cs.android.com/android/_/android/platform/system/libbase/+/ae08ecfe244846e8b43d104d0f153a9ce5419030:include/android-base/strings.h;l\u003d32;drc\u003d80ac17bb31d40393b1a61db0b7b45e5f2afecf76",
+      "range": {
+        "startLine": 283,
+        "startChar": 24,
+        "endLine": 284,
+        "endChar": 50
+      },
+      "revId": "aaea60d8fdaa01bc625d9ba8e76a522b249ed261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84fbef6c_228d4374",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-10T23:22:03Z",
+      "side": 1,
+      "message": "nit: android::base::StartsWith?",
+      "range": {
+        "startLine": 290,
+        "startChar": 35,
+        "endLine": 290,
+        "endChar": 76
+      },
+      "revId": "aaea60d8fdaa01bc625d9ba8e76a522b249ed261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "354de93a_a531a274",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-10T23:22:03Z",
+      "side": 1,
+      "message": "The destructor of this class should probably wait for these threads to exit. If the threads are still running when the std::thread objects go out of scope, the program will abort.\n\nhttps://en.cppreference.com/w/cpp/thread/thread/~thread",
+      "range": {
+        "startLine": 302,
+        "startChar": 4,
+        "endLine": 303,
+        "endChar": 46
+      },
+      "revId": "aaea60d8fdaa01bc625d9ba8e76a522b249ed261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1544ec98_bd1623c8",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-10T23:22:03Z",
+      "side": 1,
+      "message": "Would this start the \"clock\" of which data is returned to the HAL at the time the HAL makes its first reading, rather than the moment the gnss_grpc_proxy process starts the thread?\n\nDefinitely out of scope for this change, but an alternate approach to this implementation would be to parse the entire input file on startup and store it in a datastructure, then return data based on the time difference between program startup and when the HAL asked for a measurement. An advantage there is the timing won\u0027t get shifted around due to imprecision / drift from sleep(), and any parse errors in the file will be caught immediately on startup rather than when the input parser finally gets to it.",
+      "range": {
+        "startLine": 334,
+        "startChar": 4,
+        "endLine": 334,
+        "endChar": 74
+      },
+      "revId": "aaea60d8fdaa01bc625d9ba8e76a522b249ed261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
