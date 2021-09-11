@@ -119,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1c7340c_0160e32e",
+        "filename": "host/libs/confui/encryptor.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-11T00:26:16Z",
+      "side": 1,
+      "message": "Left that comment now in cbor.h, I believe.",
+      "parentUuid": "0e7e16f0_a6558ffb",
+      "range": {
+        "startLine": 85,
+        "startChar": 5,
+        "endLine": 87,
+        "endChar": 150
+      },
+      "revId": "2f65e5522960725598b7af9f08153bce1869af68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d4f8872_4cab454f",
@@ -237,6 +261,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6acfb77_09fe57cf",
+        "filename": "host/libs/confui/encryptor.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-11T00:26:16Z",
+      "side": 1,
+      "message": "The function has been no longer the class member. However, I agree that it should be outside the header file as well. Will do it in the next commit. Working on it now.",
+      "parentUuid": "919a286d_f41fb3ea",
+      "range": {
+        "startLine": 97,
+        "startChar": 28,
+        "endLine": 97,
+        "endChar": 32
+      },
+      "revId": "2f65e5522960725598b7af9f08153bce1869af68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6aa6621d_98df4af9",
@@ -298,6 +346,30 @@
       "side": 1,
       "message": "Comment still points to the wrong file.",
       "parentUuid": "8d88d026_a0f1182a",
+      "range": {
+        "startLine": 122,
+        "startChar": 3,
+        "endLine": 122,
+        "endChar": 100
+      },
+      "revId": "2f65e5522960725598b7af9f08153bce1869af68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73204c98_a99dfd24",
+        "filename": "host/libs/confui/encryptor_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-11T00:26:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b53cc66a_4ae0200b",
       "range": {
         "startLine": 122,
         "startChar": 3,
