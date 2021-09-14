@@ -22,6 +22,30 @@
       },
       "revId": "2417e604cfe7788b7aacb2c321fa5d518225f4f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a842873_74135dfe",
+        "filename": "tools/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2021-09-14T18:57:10Z",
+      "side": 1,
+      "message": "I was thinking we should have a \"tools\" package, but the more I think about this the less sense it makes for one-off scripts. So I\u0027ve completely eliminated that, and the binary directive is all that remains.",
+      "parentUuid": "d0f0c06f_fa0239a4",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 35
+      },
+      "revId": "2417e604cfe7788b7aacb2c321fa5d518225f4f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
