@@ -135,6 +135,14 @@ static const std::set<VersionedAidlPackage> kKnownMissingAidl = {
 
     // This version needs to be implemented (b/198331776)
     {"android.hardware.radio.", 1},
+
+    // This version needs to be implemented (b/198331886)
+    {"android.hardware.radio.config.", 1},
+};
+
+static const std::set<VersionedAidlPackage> kComingSoonAidl = {
+    {"android.hardware.wifi.hostapd.", 1},
+>>>>>>> 0e73b72da ([IRadioConfig] Temporarily exclude from Cuttlefish)
 };
 
 // AOSP packages which are never considered
