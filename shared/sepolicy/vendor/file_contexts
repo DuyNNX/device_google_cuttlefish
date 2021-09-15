@@ -56,6 +56,8 @@
 /sys/devices/platform/4010000000.pcie/pci0000:00/0000:00:[0-9a-fA-F]{2}.0/virtio[0-9]+/net u:object_r:sysfs_net:s0
 # qemu (arm)
 /sys/devices/platform/3f000000.pcie/pci0000:00/0000:00:[0-9a-fA-F]{2}.0/virtio[0-9]+/net u:object_r:sysfs_net:s0
+# qemu
+/sys/devices/pci*/*/virtio[0-9]+/block/vd[a-z]+ u:object_r:sysfs_virtio_block:s0
 
 #############################
 # Vendor files
