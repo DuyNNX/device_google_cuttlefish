@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92cc0221_fe031971",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2021-09-16T21:27:46Z",
+      "side": 1,
+      "message": "No need to rush to review this; just uploading all my work on a prototype HV hal",
+      "revId": "ef97380f9f819d31e04e2796183093c9e759e3fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
