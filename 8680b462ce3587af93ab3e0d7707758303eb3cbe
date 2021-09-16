@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b30a6365_39178c76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-16T18:38:27Z",
+      "side": 1,
+      "message": "I think if we are sure that we use crosvm for a sufficiently long time, the change is in the right direction. If we might be using another vm implementation in some future, maybe, leaving `arch_` in the superclass might make sense. ",
+      "revId": "8680b462ce3587af93ab3e0d7707758303eb3cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
