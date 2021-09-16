@@ -511,6 +511,13 @@ PRODUCT_PACKAGES += $(LOCAL_HEALTH_PRODUCT_PACKAGE)
 PRODUCT_PACKAGES += \
     android.hardware.health.storage-service.cuttlefish
 
+# Hypervisor HAL
+ifeq ($(LOCAL_HYPERVISOR_PRODUCT_PACKAGE),)
+    LOCAL_HYPERVISOR_PRODUCT_PACKAGE := \
+    android.hardware.hypervisor-service.example
+endif
+PRODUCT_PACKAGES += $(LOCAL_HYPERVISOR_PRODUCT_PACKAGE)
+
 # Identity Credential
 PRODUCT_PACKAGES += \
     android.hardware.identity-service.example
