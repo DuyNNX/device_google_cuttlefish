@@ -34,6 +34,41 @@
       "parentUuid": "b30a6365_39178c76",
       "revId": "8680b462ce3587af93ab3e0d7707758303eb3cbe",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bae2c349_12f4fdff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-16T21:59:57Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "8680b462ce3587af93ab3e0d7707758303eb3cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b86b9351_9ecd0ddb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-16T21:59:57Z",
+      "side": 1,
+      "message": "Based on the style guide ( https://google.github.io/styleguide/cppguide.html#Inheritance ) it may be better to keep the `arch` state inside the subclass even in the case when every current subclass uses that state.\n\n\u003e \"Interface inheritance\" is inheritance from a pure abstract base class (one with no state or defined methods); all other inheritance is \"implementation inheritance\".\n\nand\n\n\u003e Do not overuse implementation inheritance. Composition is often more appropriate.\n\nThis change restores the VmManager / subclass relationship back to \"interface inheritance\" status, reducing the use of \"implementation inheritance\".",
+      "parentUuid": "33a20707_ce6b836b",
+      "revId": "8680b462ce3587af93ab3e0d7707758303eb3cbe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
