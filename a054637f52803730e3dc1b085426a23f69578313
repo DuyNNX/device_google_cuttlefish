@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0adf84e4_d549d81c",
+        "filename": "host/commands/secure_env/encrypted_serializable.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2021-09-17T22:37:39Z",
+      "side": 1,
+      "message": "Perhaps it\u0027s safer to use sizeof(iv.buffer)?\n\nThese should be the same size, but it seems better to be safe just in case TPM2_MAX_SYM_BLOCK_SIZE somehow diverges from TMP2B_IV.buffer someday.\n\nThat or...\n static_assert(sizeof(iv.buffer) \u003e\u003d TPM2_MAX_SYM_BLOCK_SIZE), \"...\")",
+      "range": {
+        "startLine": 205,
+        "startChar": 12,
+        "endLine": 205,
+        "endChar": 35
+      },
+      "revId": "a054637f52803730e3dc1b085426a23f69578313",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1c94495_4f82ffa9",
+        "filename": "host/commands/secure_env/encrypted_serializable.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2021-09-17T22:37:39Z",
+      "side": 1,
+      "message": "We should also fail if iv_size \u003e sizeof(iv.buffer). Else we could buffer overflow.\n\nShould we just check that the size is the expected IV length (like in tpm_encrypt_decrypt.cpp)?",
+      "range": {
+        "startLine": 283,
+        "startChar": 16,
+        "endLine": 283,
+        "endChar": 57
+      },
+      "revId": "a054637f52803730e3dc1b085426a23f69578313",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
