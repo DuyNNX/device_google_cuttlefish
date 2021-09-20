@@ -16,6 +16,29 @@
       "message": "Thanks for reviewing!",
       "revId": "c740c1f10282a8832dc6596ac070530eed18165c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b092be9_a1591472",
+        "filename": "host/commands/secure_env/encrypted_serializable.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2021-09-20T15:38:03Z",
+      "side": 1,
+      "message": "There\u0027s an odd looking comment here -- unfinished thought maybe?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 2
+      },
+      "revId": "c740c1f10282a8832dc6596ac070530eed18165c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
