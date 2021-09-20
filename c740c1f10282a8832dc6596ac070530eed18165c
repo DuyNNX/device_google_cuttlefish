@@ -39,6 +39,54 @@
       },
       "revId": "c740c1f10282a8832dc6596ac070530eed18165c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcde2edc_e1831069",
+        "filename": "host/commands/secure_env/encrypted_serializable.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2021-09-20T15:39:07Z",
+      "side": 1,
+      "message": "nm -- I just saw that you did this intentionally.",
+      "parentUuid": "7b092be9_a1591472",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 2
+      },
+      "revId": "c740c1f10282a8832dc6596ac070530eed18165c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4116fe6_3d3428de",
+        "filename": "host/commands/secure_env/encrypted_serializable.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2021-09-20T15:39:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b092be9_a1591472",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 2
+      },
+      "revId": "c740c1f10282a8832dc6596ac070530eed18165c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
