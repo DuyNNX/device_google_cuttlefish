@@ -16,6 +16,8 @@
 
 #pragma once
 
+#include <android-base/logging.h>
+
 #include <cstdint>
 #include <functional>
 #include <memory>
@@ -25,11 +27,9 @@
 #include <thread>
 #include <type_traits>
 
-#include <android-base/logging.h>
 #include "common/libs/confui/confui.h"
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/size_utils.h"
-
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/confui/host_mode_ctrl.h"
 #include "host/libs/confui/host_utils.h"
@@ -56,11 +56,11 @@ class ScreenConnector : public ScreenConnectorInfo,
    * ScreenConnector with.
    *
    * The callback function should be defined so that the two parameters are
-   * given by the callback function caller (e.g. ScreenConnectorSource) and used
-   * to fill out the ProcessedFrameType object, msg.
+   * given by the callback function caller (e.g. WaylandScreenConnector) and
+   * used to fill out the ProcessedFrameType object, msg.
    *
    * The ProcessedFrameType object is internally created by ScreenConnector,
-   * filled out by the ScreenConnectorSource, and returned via OnNextFrame()
+   * filled out by the WaylandScreenConnector, and returned via OnNextFrame()
    * call.
    */
   using GenerateProcessedFrameCallback = std::function<void(
@@ -88,9 +88,10 @@ class ScreenConnector : public ScreenConnectorInfo,
   virtual ~ScreenConnector() = default;
 
   /**
-   * set the callback function to be eventually used by Wayland/Socket-Based Connectors
+   * set the callback function to be eventually used by Wayland/Socket-Based
+   * Connectors
    *
-   * @param[in] To tell how ScreenConnectorSource caches the frame & meta info
+   * @param[in] To tell how WaylandScreenConnector caches the frame & meta info
    */
   void SetCallback(GenerateProcessedFrameCallback&& frame_callback) {
     std::lock_guard<std::mutex> lock(streamer_callback_mutex_);
@@ -172,10 +173,8 @@ class ScreenConnector : public ScreenConnectorInfo,
   }
 
  protected:
-  template <typename T,
-            typename = std::enable_if_t<
-                std::is_base_of<ScreenConnectorSource, T>::value, void>>
-  ScreenConnector(std::unique_ptr<T>&& impl, HostModeCtrl& host_mode_ctrl)
+  ScreenConnector(std::unique_ptr<WaylandScreenConnector>&& impl,
+                  HostModeCtrl& host_mode_ctrl)
       : sc_android_src_{std::move(impl)},
         host_mode_ctrl_{host_mode_ctrl},
         on_next_frame_cnt_{0},
@@ -185,7 +184,7 @@ class ScreenConnector : public ScreenConnectorInfo,
 
  private:
   // either socket_based or wayland
-  std::unique_ptr<ScreenConnectorSource> sc_android_src_;
+  std::unique_ptr<WaylandScreenConnector> sc_android_src_;
   HostModeCtrl& host_mode_ctrl_;
   unsigned long long int on_next_frame_cnt_;
   unsigned long long int render_confui_cnt_;
