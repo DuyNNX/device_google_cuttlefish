@@ -22,6 +22,30 @@
       },
       "revId": "a4bfda9fbf3e4d8240b7d5b64ba65c6cb24d15a3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12dd5142_ef584955",
+        "filename": "shared/sepolicy/vendor/file.te",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2021-09-21T16:23:19Z",
+      "side": 1,
+      "message": "From system/sepolicy/private/apexd.te:\n\n# /sys directory tree traversal\nallow apexd sysfs_type:dir search;\nallow apexd sysfs_block_type:dir r_dir_perms;\nallow apexd sysfs_block_type:file r_file_perms;\n\nSo I think that associating type sysfs_virtio_block with /sys/devices/pci.*/.*/virtio[0-9]+/block/vd[a-z]+ is sufficient.",
+      "parentUuid": "2bc3d4b8_4f83dc06",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "a4bfda9fbf3e4d8240b7d5b64ba65c6cb24d15a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
