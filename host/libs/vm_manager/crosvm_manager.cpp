@@ -23,6 +23,7 @@
 #include <string>
 #include <vector>
 
+#include <android-base/file.h>
 #include <android-base/strings.h>
 #include <android-base/logging.h>
 #include <vulkan/vulkan.h>
@@ -47,8 +48,11 @@ std::string GetControlSocketPath(const CuttlefishConfig& config,
 }
 
 SharedFD AddTapFdParameter(Command* crosvm_cmd,
-                                const std::string& tap_name) {
-  auto tap_fd = OpenTapInterface(tap_name);
+                           const CuttlefishConfig::InstanceSpecific& instance,
+                           const std::string& tap_name) {
+  auto tap_basename = tap_name + std::string(".sock");
+  auto tap_path = instance.PerInstanceInternalPath(tap_basename.c_str());
+  auto tap_fd = OpenTapInterface(tap_name, tap_path);
   if (tap_fd->IsOpen()) {
     crosvm_cmd->AddParameter("--tap-fd=", tap_fd);
   } else {
@@ -293,18 +297,18 @@ std::vector<Command> CrosvmManager::StartCommands(
     crosvm_cmd.AddParameter("--switches=", instance.switches_socket_path());
   }
 
-  AddTapFdParameter(&crosvm_cmd, instance.mobile_tap_name());
-  AddTapFdParameter(&crosvm_cmd, instance.ethernet_tap_name());
+  AddTapFdParameter(&crosvm_cmd, instance, instance.mobile_tap_name());
+  AddTapFdParameter(&crosvm_cmd, instance, instance.ethernet_tap_name());
 
   SharedFD wifi_tap;
   // TODO(b/199103204): remove this as well when PRODUCT_ENFORCE_MAC80211_HWSIM
   // is removed
 #ifdef ENFORCE_MAC80211_HWSIM
   if (use_ap_instance) {
-    wifi_tap = AddTapFdParameter(&ap_cmd, instance.wifi_tap_name());
+    wifi_tap = AddTapFdParameter(&ap_cmd, instance, instance.wifi_tap_name());
   }
 #else
-  wifi_tap = AddTapFdParameter(&crosvm_cmd, instance.wifi_tap_name());
+  wifi_tap = AddTapFdParameter(&crosvm_cmd, instance, instance.wifi_tap_name());
 #endif
 
   if (FileExists(instance.access_kregistry_path())) {
@@ -383,8 +387,6 @@ std::vector<Command> CrosvmManager::StartCommands(
                << log_out_rd->StrError();
     return {};
   }
-  crosvm_cmd.RedirectStdIO(Subprocess::StdIOChannel::kStdOut, log_out_wr);
-  crosvm_cmd.RedirectStdIO(Subprocess::StdIOChannel::kStdErr, log_out_wr);
 
   Command log_tee_cmd(HostBinaryPath("log_tee"));
   log_tee_cmd.AddParameter("--process_name=crosvm");
@@ -452,7 +454,44 @@ std::vector<Command> CrosvmManager::StartCommands(
   ap_cmd.AddParameter(config.ap_kernel_image());
 
   std::vector<Command> ret;
-  ret.push_back(std::move(crosvm_cmd));
+
+  if (!config.gpu_capture_binary_path().empty()) {
+    // Ngfx has issues with passing arguments so create a simple wrapper.
+
+    const std::string crosvm_wrapper_log_pipe_path = 
+      instance.PerInstanceInternalPath("crosvm_wrapper_stderr_stdout.sock");
+    
+    CHECK(log_out_wr->LinkAtCwd(crosvm_wrapper_log_pipe_path))
+      << "Failed to linkat() for crosvm wrapper log.";
+
+    std::string crosvm_wrapper_path =
+      instance.PerInstanceInternalPath("crosvm_wrapper.sh");
+    std::string crosvm_wrapper_content =
+      crosvm_cmd.AsBashWrapper() + " &> " + crosvm_wrapper_log_pipe_path;
+
+    CHECK(android::base::WriteStringToFile(crosvm_wrapper_content, crosvm_wrapper_path));  
+    CHECK(MakeFileExecutable(crosvm_wrapper_path));
+
+    Command capture_command(config.gpu_capture_binary_path());
+    capture_command.AddParameter("--exe=", crosvm_wrapper_path);
+    capture_command.AddParameter("--output-dir=", instance.PerInstancePath(""));
+    capture_command.AddParameter("--no-timeout");
+    //capture_command.AddParameter("--launch-detached");
+    capture_command.AddParameter("--verbose");
+    capture_command.AddParameter("--activity=Frame Debugger");
+    capture_command.AddParameter("--wait-frames=1");
+
+    capture_command.RedirectStdIO(Subprocess::StdIOChannel::kStdOut, log_out_wr);
+    capture_command.RedirectStdIO(Subprocess::StdIOChannel::kStdErr, log_out_wr);
+
+    ret.push_back(std::move(capture_command));
+  } else {
+    crosvm_cmd.RedirectStdIO(Subprocess::StdIOChannel::kStdOut, log_out_wr);
+    crosvm_cmd.RedirectStdIO(Subprocess::StdIOChannel::kStdErr, log_out_wr);
+
+    ret.push_back(std::move(crosvm_cmd));
+  }
+
   if (use_ap_instance) {
     ret.push_back(std::move(ap_cmd));
   }

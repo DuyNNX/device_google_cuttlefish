@@ -96,6 +96,8 @@ DEFINE_string(vm_manager, "",
 DEFINE_string(gpu_mode, cuttlefish::kGpuModeAuto,
               "What gpu configuration to use, one of {auto, drm_virgl, "
               "gfxstream, guest_swiftshader}");
+DEFINE_string(gpu_capture_binary_path, "/home/natsu/nvidia/NVIDIA-Nsight-Graphics-2021.4/host/linux-desktop-nomad-x64/ngfx",
+              "Path to the renderdoc binary to use when capturing GPU traces");
 
 DEFINE_bool(deprecated_boot_completed, false, "Log boot completed message to"
             " host kernel. This is only used during transition of our clients."
@@ -530,6 +532,7 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   LOG(VERBOSE) << graphics_availability;
 
   tmp_config_obj.set_gpu_mode(FLAGS_gpu_mode);
+  tmp_config_obj.set_gpu_capture_binary_path(FLAGS_gpu_capture_binary_path);
 
   if (tmp_config_obj.gpu_mode() != kGpuModeAuto &&
       tmp_config_obj.gpu_mode() != kGpuModeDrmVirgl &&

@@ -25,6 +25,7 @@
 #include <vector>
 
 #include <android-base/logging.h>
+#include <android-base/strings.h>
 
 #include <common/libs/fs/shared_fd.h>
 
@@ -199,6 +200,10 @@ class Command {
     // This is safe because the constructor guarantees the name of the binary to
     // be at index 0 on the vector
     return command_[0];
+  }
+
+  std::string AsBashWrapper() const {
+    return "#!/bin/bash\n\n" + android::base::Join(command_, " \\\n");
   }
 
  private:
