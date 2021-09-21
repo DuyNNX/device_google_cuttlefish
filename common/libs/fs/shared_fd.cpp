@@ -310,6 +310,18 @@ SharedFD SharedFD::Creat(const std::string& path, mode_t mode) {
   return SharedFD::Open(path, O_CREAT|O_WRONLY|O_TRUNC, mode);
 }
 
+SharedFD SharedFD::Fifo(const std::string& path, mode_t mode,
+                        bool allow_exist) {
+  int fd = TEMP_FAILURE_RETRY(mkfifo(path.c_str(), mode));
+  if (fd == -1) {
+    if (allow_exist && errno == EEXIST) {
+      return SharedFD::Open(path, O_RDWR, mode);
+    }
+    return SharedFD(std::shared_ptr<FileInstance>(new FileInstance(fd, errno)));
+  }
+  return Open(path, mode);
+}
+
 SharedFD SharedFD::Socket(int domain, int socket_type, int protocol) {
   int fd = TEMP_FAILURE_RETRY(socket(domain, socket_type, protocol));
   if (fd == -1) {
