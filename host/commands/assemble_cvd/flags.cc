@@ -95,6 +95,8 @@ DEFINE_string(vm_manager, "",
 DEFINE_string(gpu_mode, cuttlefish::kGpuModeAuto,
               "What gpu configuration to use, one of {auto, drm_virgl, "
               "gfxstream, guest_swiftshader}");
+DEFINE_string(gpu_capture_binary, "",
+              "Path to the renderdoc binary to use when capturing GPU traces");
 
 DEFINE_bool(deprecated_boot_completed, false, "Log boot completed message to"
             " host kernel. This is only used during transition of our clients."
@@ -518,6 +520,7 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   LOG(VERBOSE) << graphics_availability;
 
   tmp_config_obj.set_gpu_mode(FLAGS_gpu_mode);
+  tmp_config_obj.set_gpu_capture_binary(FLAGS_gpu_capture_binary);
 
   if (tmp_config_obj.gpu_mode() != kGpuModeAuto &&
       tmp_config_obj.gpu_mode() != kGpuModeDrmVirgl &&
@@ -552,6 +555,11 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
                     "function correctly. Please consider switching to "
                     "--gpu_mode=auto or --gpu_mode=guest_swiftshader.";
     }
+  }
+    
+  if (!tmp_config_obj.gpu_capture_binary().empty() &&
+      tmp_config_obj.gpu_mode() != kGpuModeGfxStream) {
+    LOG(FATAL) << "GPU capture only supported with --gpu_mode=gfxstream";
   }
   // Sepolicy rules need to be updated to support gpu mode. Temporarily disable
   // auto-enabling sandbox when gpu is enabled (b/152323505).
