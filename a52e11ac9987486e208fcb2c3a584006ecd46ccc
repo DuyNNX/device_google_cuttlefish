@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef9be55d_043c51d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-21T18:24:29Z",
+      "side": 1,
+      "message": "We (Jason \u0026 I) agreed that we remove `ScreenConnector::ReportClientsConnected()`. Looks like `client_count_` is read only to call that function. I guess we could remove this field if not planned to be used in the near future. Asked the question in the team chat.  ",
+      "revId": "a52e11ac9987486e208fcb2c3a584006ecd46ccc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
