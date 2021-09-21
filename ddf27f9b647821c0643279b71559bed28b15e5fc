@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba22236e_4b3a1d4a",
+        "filename": "host/libs/screen_connector/wayland_screen_connector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-09-21T17:17:06Z",
+      "side": 1,
+      "message": "optional: could also remove all the code related to ReportClientsConnected() now since the socket based screen connector was the only one to use this info.",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 3
+      },
+      "revId": "ddf27f9b647821c0643279b71559bed28b15e5fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
