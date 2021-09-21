@@ -22,13 +22,13 @@
 #include "host/libs/config/cuttlefish_config.h"
 
 DEFINE_string(process_name, "", "The process to credit log messages to");
-DEFINE_int32(log_fd_in, -1, "The file descriptor to read logs from.");
+DEFINE_string(log_fifo_in, "", "The FIFO file to read logs from.");
 
 int main(int argc, char** argv) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);
   google::ParseCommandLineFlags(&argc, &argv, /* remove_flags */ true);
 
-  CHECK(FLAGS_log_fd_in >= 0) << "-log_fd_in is required";
+  CHECK(!FLAGS_log_fifo_in.empty()) << "-log_fifo_in is required";
 
   auto config = cuttlefish::CuttlefishConfig::Get();
 
@@ -44,9 +44,8 @@ int main(int argc, char** argv) {
         cuttlefish::LogToStderrAndFiles({instance.launcher_log_path()}));
   }
 
-  auto log_fd = cuttlefish::SharedFD::Dup(FLAGS_log_fd_in);
-  CHECK(log_fd->IsOpen()) << "Failed to dup log_fd_in: " <<  log_fd->StrError();
-  close(FLAGS_log_fd_in);
+  auto log_fifo = cuttlefish::SharedFD::Open(FLAGS_log_fifo_in, O_RDWR);
+  CHECK(log_fifo->IsOpen()) << "Failed to open log FIFO: " <<  log_fifo->StrError();
 
   if (FLAGS_process_name.size() > 0) {
     android::base::SetDefaultTag(FLAGS_process_name);
@@ -57,7 +56,7 @@ int main(int argc, char** argv) {
 
   LOG(DEBUG) << "Starting to read from process " << FLAGS_process_name;
 
-  while ((chars_read = log_fd->Read(buf, sizeof(buf))) > 0) {
+  while ((chars_read = log_fifo->Read(buf, sizeof(buf))) > 0) {
     auto trimmed = android::base::Trim(std::string(buf, chars_read));
     // Newlines inside `trimmed` are handled by the android logging code.
     // These checks attempt to determine the log severity coming from crosvm.
@@ -78,7 +77,7 @@ int main(int argc, char** argv) {
 
   if (chars_read < 0) {
     LOG(DEBUG) << "Failed to read from process " << FLAGS_process_name << ": "
-               << log_fd->StrError();
+               << log_fifo->StrError();
   }
 
   LOG(DEBUG) << "Finished reading from process " << FLAGS_process_name;
