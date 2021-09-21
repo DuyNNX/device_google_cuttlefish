@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bc3d4b8_4f83dc06",
+        "filename": "shared/sepolicy/vendor/file.te",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1013030
+      },
+      "writtenOn": "2021-09-21T10:07:24Z",
+      "side": 1,
+      "message": "do we also need to give apexd access to this?",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "a4bfda9fbf3e4d8240b7d5b64ba65c6cb24d15a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
