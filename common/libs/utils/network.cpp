@@ -81,7 +81,8 @@ bool ParseIpAddress(const std::string& address, std::uint8_t ip[4]) {
 
 }  // namespace
 
-SharedFD OpenTapInterface(const std::string& interface_name) {
+SharedFD OpenTapInterface(const std::string& interface_name,
+                          const std::string& path) {
   constexpr auto TUNTAP_DEV = "/dev/net/tun";
 
   auto tap_fd = SharedFD::Open(TUNTAP_DEV, O_RDWR | O_NONBLOCK);
@@ -112,6 +113,14 @@ SharedFD OpenTapInterface(const std::string& interface_name) {
                                         TUN_F_TSO6));
   int len = SIZE_OF_VIRTIO_NET_HDR_V1;
   tap_fd->Ioctl(TUNSETVNETHDRSZ, &len);
+
+  if (tap_fd->LinkAtCwd(path)) {
+    LOG(ERROR) << "Unable to create link to " << interface_name
+               << " tap interface fd: " << tap_fd->StrError();
+    tap_fd->Close();
+    return SharedFD();
+  }
+
   return tap_fd;
 }
 

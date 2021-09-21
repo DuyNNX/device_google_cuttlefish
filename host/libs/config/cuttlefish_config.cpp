@@ -136,6 +136,14 @@ void CuttlefishConfig::set_gpu_mode(const std::string& name) {
   (*dictionary_)[kGpuMode] = name;
 }
 
+static constexpr char kGpuCaptureBinaryPath[] = "gpu_capture_binary_path";
+std::string CuttlefishConfig::gpu_capture_binary_path() const {
+  return (*dictionary_)[kGpuCaptureBinaryPath].asString();
+}
+void CuttlefishConfig::set_gpu_capture_binary_path(const std::string& name) {
+  (*dictionary_)[kGpuCaptureBinaryPath] = name;
+}
+
 static constexpr char kCpus[] = "cpus";
 int CuttlefishConfig::cpus() const { return (*dictionary_)[kCpus].asInt(); }
 void CuttlefishConfig::set_cpus(int cpus) { (*dictionary_)[kCpus] = cpus; }

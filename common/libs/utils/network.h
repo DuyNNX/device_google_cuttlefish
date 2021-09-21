@@ -26,7 +26,7 @@ namespace cuttlefish {
 // Creates, or connects to if it already exists, a tap network interface. The
 // user needs CAP_NET_ADMIN to create such interfaces or be the owner to connect
 // to one.
-SharedFD OpenTapInterface(const std::string& interface_name);
+SharedFD OpenTapInterface(const std::string& interface_name, const std::string& path);
 
 // Returns a list of TAP devices that have open file descriptors
 std::set<std::string> TapInterfacesInUse();
