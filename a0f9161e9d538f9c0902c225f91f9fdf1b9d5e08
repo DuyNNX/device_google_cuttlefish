@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000015560165",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1832794?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "3c054147_28eef9b9",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-09-22T00:00:36Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 571,
+        "startChar": 0,
+        "endLine": 571,
+        "endChar": 4
+      },
+      "revId": "a0f9161e9d538f9c0902c225f91f9fdf1b9d5e08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000015560165",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1832794?revision\u003d3",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "8bbe7af2_1a3b17ac",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-09-22T00:00:36Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 473,
+        "startChar": 91,
+        "endLine": 473,
+        "endChar": 93
+      },
+      "revId": "a0f9161e9d538f9c0902c225f91f9fdf1b9d5e08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
