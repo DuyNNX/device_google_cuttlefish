@@ -26,9 +26,17 @@
 /dev/hvc5 0660 bluetooth bluetooth
 /dev/vhci 0660 bluetooth bluetooth
 
-# gnss hal can access hvc6 in addition to gnss0
+# gnss hal can access hvc6/hvc7
 /dev/hvc6 0666 system system
+/dev/hvc7 0666 system system
+# gnss0/gnss1 are symlinks of hvc6/hvc7
 /dev/gnss0 0666 system system
+/dev/gnss1 0666 system system
+
+# sensor hal can access to hvc8 and sensor0
+/dev/hvc8 0666 system system
+/dev/sensor0 0666 system system
+
 
 # Factory Reset Protection
 /dev/block/by-name/frp 0660 system system
