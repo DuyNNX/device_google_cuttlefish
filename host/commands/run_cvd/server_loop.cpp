@@ -165,6 +165,10 @@ class ServerLoopImpl : public ServerLoop, public Feature {
         instance_.PerInstanceInternalPath("bt_fifo_vm.out"),
         instance_.PerInstanceInternalPath("gnsshvc_fifo_vm.in"),
         instance_.PerInstanceInternalPath("gnsshvc_fifo_vm.out"),
+        instance_.PerInstanceInternalPath("nmeahvc_fifo_vm.in"),
+        instance_.PerInstanceInternalPath("nmeahvc_fifo_vm.out"),
+        instance_.PerInstanceInternalPath("sensorhvc_fifo_vm.in"),
+        instance_.PerInstanceInternalPath("sensorhvc_fifo_vm.out"),
     };
     for (const auto& pipe : pipes) {
       unlink(pipe.c_str());
