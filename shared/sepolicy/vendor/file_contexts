@@ -27,9 +27,14 @@
 
 /dev/vhci  u:object_r:bt_device:s0
 
-# gnss hal can also read/write from hvc6
-# /dev/hvc6  u:object_r:serial_device:s0
+# gnss hal can also read/write from hvc6 and hvc7
+# hvc6 for gnss raw measurement
+# hvc7 for location(NMEA)
 /dev/hvc6  u:object_r:gnss_device:s0
+/dev/hvc7  u:object_r:gnss_device:s0
+
+# sensor hal can read/write from hvc8
+/dev/hvc8  u:object_r:serial_device:s0
 
 # ARM serial console device
 /dev/ttyAMA[0-9]*  u:object_r:serial_device:s0
