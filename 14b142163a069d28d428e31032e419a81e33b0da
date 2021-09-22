@@ -22,6 +22,30 @@
       },
       "revId": "14b142163a069d28d428e31032e419a81e33b0da",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fcc4eae_d1548c44",
+        "filename": "shared/sepolicy/vendor/file_contexts",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1869780
+      },
+      "writtenOn": "2021-09-22T23:41:08Z",
+      "side": 1,
+      "message": "Thanks for the feedback. This comment has been addressed. Please take another look.",
+      "parentUuid": "bb4d2122_73c628ab",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 5
+      },
+      "revId": "14b142163a069d28d428e31032e419a81e33b0da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
