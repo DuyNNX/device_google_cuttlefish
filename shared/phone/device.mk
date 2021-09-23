@@ -29,8 +29,6 @@ PRODUCT_VENDOR_PROPERTIES += \
 
 PRODUCT_PACKAGES += \
     MmsService \
-    Phone \
-    PhoneService \
     Telecom \
     TeleService \
     libcuttlefish-ril-2 \

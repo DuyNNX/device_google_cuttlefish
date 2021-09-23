@@ -162,7 +162,6 @@ PRODUCT_PACKAGES += \
     tombstone_producer \
     suspend_blocker \
     vsoc_input_service \
-    vtpm_manager \
 
 SOONG_CONFIG_NAMESPACES += cvd
 SOONG_CONFIG_cvd += launch_configs
@@ -183,7 +182,6 @@ SOONG_CONFIG_cvd_grub_config += \
 PRODUCT_PACKAGES += \
     e2fsck \
     ip \
-    sleep \
     tcpdump \
     wpa_supplicant \
     wificond \
@@ -196,8 +194,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     libEGL_angle \
     libGLESv1_CM_angle \
-    libGLESv2_angle \
-    libfeature_support_angle.so
+    libGLESv2_angle
 
 # GL implementation for virgl
 PRODUCT_PACKAGES += \
@@ -375,9 +372,6 @@ PRODUCT_PACKAGES += \
 #
 PRODUCT_PACKAGES += \
     hwcomposer.drm_minigbm \
-    hwcomposer.cutf \
-    hwcomposer-stats \
-    android.hardware.graphics.composer@2.3-impl \
     android.hardware.graphics.composer@2.3-service
 
 #
@@ -451,8 +445,9 @@ PRODUCT_PACKAGES += \
 # Drm HAL
 #
 PRODUCT_PACKAGES += \
-    android.hardware.drm@1.3-service.clearkey \
-    android.hardware.drm@1.3-service.widevine
+    android.hardware.drm@1.3-service.clearkey
+
+$(call inherit-product-if-exists, vendor/widevine/product-android.hardware.drm@1.3-service.widevine.mk)
 
 #
 # Confirmation UI HAL
@@ -675,3 +670,6 @@ PRODUCT_VENDOR_PROPERTIES += \
 # Vendor Dlkm Locader
 PRODUCT_PACKAGES += \
    dlkm_loader
+
+# Enforce everything in PRODUCT_PACKAGES exists
+$(call enforce-product-packages-exist,)
