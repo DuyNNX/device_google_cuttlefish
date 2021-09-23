@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "642c988c_9ce02453",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-23T19:55:31Z",
+      "side": 1,
+      "message": "There should be something creating these files beforehand elsewhere, e.g. https://cs.android.com/android/_/android/device/google/cuttlefish/+/6ec9478dcc21a4a43b180e1acd7739bd745bc743:host/commands/run_cvd/launch.cc;l\u003d492;drc\u003dd6b551fbf1eefe8e6fca30a7da3a90421c9bccd2",
+      "range": {
+        "startLine": 343,
+        "startChar": 42,
+        "endLine": 343,
+        "endChar": 61
+      },
+      "revId": "27ecf6b7b28e0c939502b6ba7a46969689655b09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f33dfff_d512629a",
+        "filename": "shared/sepolicy/vendor/file_contexts",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-23T19:55:31Z",
+      "side": 1,
+      "message": "Please update genfs_contexts as well. Adding more virtio-console ids pushes the gpu device to a higher id, and the gpu device has sepolicy attached to its id (see aosp/1809776)",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 38
+      },
+      "revId": "27ecf6b7b28e0c939502b6ba7a46969689655b09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
