@@ -93,6 +93,30 @@
       },
       "revId": "27ecf6b7b28e0c939502b6ba7a46969689655b09",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64782492_e0ebf773",
+        "filename": "shared/sepolicy/vendor/file_contexts",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-09-24T20:56:28Z",
+      "side": 1,
+      "message": "You also need to update the block devices, as they are after the consoles.",
+      "parentUuid": "75469092_5598a57e",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 38
+      },
+      "revId": "27ecf6b7b28e0c939502b6ba7a46969689655b09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

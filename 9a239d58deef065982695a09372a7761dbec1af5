@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "998f3af9_5bfad3e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-09-24T20:56:28Z",
+      "side": 1,
+      "message": "Do we need to reserve sensor0 or can we just land that part when we need it?",
+      "revId": "9a239d58deef065982695a09372a7761dbec1af5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
