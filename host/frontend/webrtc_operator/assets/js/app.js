@@ -183,6 +183,7 @@ class DeviceControlApp {
   #currentRotation = 0;
   #displayDescriptions = [];
   #buttons = {};
+  #recording = {};
 
   constructor(deviceConnection) {
     this.#deviceConnection = deviceConnection;
@@ -197,11 +198,14 @@ class DeviceControlApp {
         document.getElementById('mic-capture-control'), 'mic');
     let cameraCtrl = createToggleControl(
         document.getElementById('camera-control'), 'videocam');
+    let videoCaptureCtrl = createToggleControl(
+        document.getElementById('record-video-control'), 'movie');
 
     keyboardCaptureCtrl.OnClick(
         enabled => this.#onKeyboardCaptureToggle(enabled));
     micCaptureCtrl.OnClick(enabled => this.#onMicCaptureToggle(enabled));
-    cameraCtrl.OnClick(enabled => this.#onVideoCaptureToggle(enabled));
+    cameraCtrl.OnClick(enabled => this.#onCameraCaptureToggle(enabled));
+    videoCaptureCtrl.OnClick(enabled => this.#onVideoCaptureToggle(enabled));
 
     this.#showDeviceUI();
   }
@@ -899,8 +903,45 @@ class DeviceControlApp {
     return this.#deviceConnection.useMic(enabled);
   }
 
+  #onCameraCaptureToggle(enabled) {
+    return this.#deviceConnection.useCamera(enabled);
+  }
+
   #onVideoCaptureToggle(enabled) {
-    return this.#deviceConnection.useVideo(enabled);
+    if (enabled) {
+      this.#recording = {};
+
+      let recorders = [];
+
+      let deviceDisplayVideoList =
+        document.getElementsByClassName('device-display-video');
+      for (let i = 0; i < deviceDisplayVideoList.length; i++) {
+        const deviceDisplayVideo = deviceDisplayVideoList[i];
+
+        const recorder = new MediaRecorder(deviceDisplayVideo.captureStream());
+        const recordedData = [];
+
+        recorder.ondataavailable = event => recordedData.push(event.data);
+        recorder.onstop = event => {
+          const recording = new Blob(recordedData, { type: "video/webm" });
+
+          const downloadLink = document.createElement('a');
+          downloadLink.setAttribute('download', 'recording_' + i + '.webm');
+          downloadLink.setAttribute('href', URL.createObjectURL(recording));
+          downloadLink.click();
+        };
+
+        recorder.start();
+        recorders.push(recorder);
+      }
+
+      this.#recording['recorders'] = recorders;
+    } else {
+      for (const recorder of this.#recording['recorders']) {
+        recorder.stop();
+      }
+    }
+    return Promise.resolve(enabled);
   }
 
   #onCustomShellButton(shell_command, e) {
