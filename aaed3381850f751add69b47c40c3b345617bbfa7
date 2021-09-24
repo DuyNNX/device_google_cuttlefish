@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a9b9126_738a9645",
+        "filename": "common/libs/utils/subprocess.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-24T23:40:43Z",
+      "side": 1,
+      "message": "This is only safe when Command isn\u0027t carrying any file descriptors, can this validate that inherited_fds_ and redirects_ are empty, either with a `CHECK` or returning some kind of error type?",
+      "range": {
+        "startLine": 204,
+        "startChar": 4,
+        "endLine": 204,
+        "endChar": 70
+      },
+      "revId": "aaed3381850f751add69b47c40c3b345617bbfa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb0f4e04_29a33680",
+        "filename": "host/commands/log_tee/log_tee.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-24T23:40:43Z",
+      "side": 1,
+      "message": "This could still be a file descriptor, log_tee isn\u0027t involved with ngfx and crosvm_manager.cpp can give it a file descriptor rather than the file path.\n\nIt could go either way. It\u0027s nice though to have the file descriptor produced by `mkfifo` passed straight through to this process with no chance of a race with anything else touching the file system, though we can\u0027t enforce the same on ngfx.",
+      "range": {
+        "startLine": 25,
+        "startChar": 14,
+        "endLine": 25,
+        "endChar": 25
+      },
+      "revId": "aaed3381850f751add69b47c40c3b345617bbfa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5b413ed_a8083d40",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-24T23:40:43Z",
+      "side": 1,
+      "message": "This is part of a new implementation where the wifi packets first go through a router, running in a separate VM. This is relevant because the tap device is attached to the router VM rather than the android VM. The router VMM isn\u0027t run with ngfx, so we can still give it file descriptors.",
+      "range": {
+        "startLine": 234,
+        "startChar": 4,
+        "endLine": 236,
+        "endChar": 5
+      },
+      "revId": "aaed3381850f751add69b47c40c3b345617bbfa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29f652b7_e0feb1fc",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-24T23:40:43Z",
+      "side": 1,
+      "message": "Can we forcibly recreate this file every time to ensure there\u0027s no overlap with any lingering processes?",
+      "range": {
+        "startLine": 316,
+        "startChar": 45,
+        "endLine": 316,
+        "endChar": 65
+      },
+      "revId": "aaed3381850f751add69b47c40c3b345617bbfa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a6e113b_757df807",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-24T23:40:43Z",
+      "side": 1,
+      "message": "Does ngfx produce any of its own logs? May be worth creating another log_tee for it so those end up in log files as well.",
+      "range": {
+        "startLine": 399,
+        "startChar": 62,
+        "endLine": 399,
+        "endChar": 66
+      },
+      "revId": "aaed3381850f751add69b47c40c3b345617bbfa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ee54b8d_d16dfbf5",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-24T23:40:43Z",
+      "side": 1,
+      "message": "This is dependent on the specific format produced by AsBashWrapper(), more specifically that the relevant command is last and does not terminate with a semicolon. Maybe the file path to write stdout/stderr to should be an argument to AsBashWrapper so this use case is more visible if the implementation fo AsBashWrapper changes.",
+      "range": {
+        "startLine": 407,
+        "startChar": 44,
+        "endLine": 407,
+        "endChar": 71
+      },
+      "revId": "aaed3381850f751add69b47c40c3b345617bbfa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
