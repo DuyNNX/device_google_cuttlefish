@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c9d8cb8_5b173118",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1168553
+      },
+      "writtenOn": "2021-09-24T05:01:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "642c988c_9ce02453",
+      "range": {
+        "startLine": 343,
+        "startChar": 42,
+        "endLine": 343,
+        "endChar": 61
+      },
+      "revId": "27ecf6b7b28e0c939502b6ba7a46969689655b09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f33dfff_d512629a",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-23T19:55:31Z",
       "side": 1,
       "message": "Please update genfs_contexts as well. Adding more virtio-console ids pushes the gpu device to a higher id, and the gpu device has sepolicy attached to its id (see aosp/1809776)",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 38
+      },
+      "revId": "27ecf6b7b28e0c939502b6ba7a46969689655b09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75469092_5598a57e",
+        "filename": "shared/sepolicy/vendor/file_contexts",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1168553
+      },
+      "writtenOn": "2021-09-24T05:01:00Z",
+      "side": 1,
+      "message": "I\u0027m not exactly sure how should i change the genfs_contexts.I added 2 virtio-console ids here. Should I bump 2 gpu device ids in genfs_contexts?\n\naosp/1809776 is not merged yet. should i wait aosp/1809776 merge and then bump ids?",
+      "parentUuid": "2f33dfff_d512629a",
       "range": {
         "startLine": 37,
         "startChar": 0,
