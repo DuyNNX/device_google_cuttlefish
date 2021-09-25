@@ -16,6 +16,24 @@
       "message": "Do we need to reserve sensor0 or can we just land that part when we need it?",
       "revId": "9a239d58deef065982695a09372a7761dbec1af5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2c6a99d_0c5a87ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1168553
+      },
+      "writtenOn": "2021-09-25T05:13:49Z",
+      "side": 1,
+      "message": "So far, we have raw measurement and nmea injection ready, but using the same device file. in this case, we can\u0027t inject nmea and raw measurement together. I\u0027m going to refactor it.\n\nI\u0027m working on sensor, to reserve one for sensor rather than reuse existing device files can reduce extra refactor in the future.",
+      "parentUuid": "998f3af9_5bfad3e9",
+      "revId": "9a239d58deef065982695a09372a7761dbec1af5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
