@@ -1,0 +1,39 @@
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+prebuilt_defaults {
+    name: "crosvm_idc_defaults",
+    relative_install_path: "usr/idc",
+    soc_specific: true,
+}
+
+prebuilt_etc {
+    name: "Crosvm_Virtio_Multitouch_Touchscreen_0.idc",
+    src: "Crosvm_Virtio_Multitouch_Touchscreen_0.idc",
+    defaults: ["crosvm_idc_defaults"],
+}
+
+prebuilt_etc {
+    name: "Crosvm_Virtio_Multitouch_Touchscreen_1.idc",
+    src: "Crosvm_Virtio_Multitouch_Touchscreen_1.idc",
+    defaults: ["crosvm_idc_defaults"],
+}
+
+prebuilt_etc {
+    name: "Crosvm_Virtio_Multitouch_Touchscreen_2.idc",
+    src: "Crosvm_Virtio_Multitouch_Touchscreen_2.idc",
+    defaults: ["crosvm_idc_defaults"],
+}
+
+prebuilt_etc {
+    name: "Crosvm_Virtio_Multitouch_Touchscreen_3.idc",
+    src: "Crosvm_Virtio_Multitouch_Touchscreen_3.idc",
+    defaults: ["crosvm_idc_defaults"],
+}
+
+prebuilt_etc {
+    name: "Crosvm_Virtio_Multitouch_Touchscreen_4.idc",
+    src: "Crosvm_Virtio_Multitouch_Touchscreen_4.idc",
+    defaults: ["crosvm_idc_defaults"],
+}
