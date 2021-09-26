@@ -1,0 +1,47 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000015693062",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1836460?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "870a4325_3e96a856",
+          "description": "Change to \"host/commands/assemble_cvd/flags.cc\"",
+          "replacements": [
+            {
+              "path": "host/commands/assemble_cvd/flags.cc",
+              "range": {
+                "startLine": 712,
+                "startChar": 11,
+                "endLine": 712,
+                "endChar": 21
+              },
+              "replacement": "deprecated"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "c6075fda_6e179806",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 712,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-09-26T19:03:01Z",
+      "side": 1,
+      "message": "Common typo found: \"depricated\" -- should it be \"deprecated\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 712,
+        "startChar": 11,
+        "endLine": 712,
+        "endChar": 21
+      },
+      "revId": "6490a4c1ff6b7afb24ab5171a927eb4d68ea1d00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
