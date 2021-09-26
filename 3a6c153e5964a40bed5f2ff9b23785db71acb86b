@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abad616a_ab4013de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-26T19:05:42Z",
+      "side": 1,
+      "message": "Only for discussion. Not yet intended for a formal code review or even for a submission. ",
+      "revId": "3a6c153e5964a40bed5f2ff9b23785db71acb86b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
