@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee4551f1_4472fb6b",
+        "filename": "shared/sepolicy/vendor/genfs_contexts",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-09-27T18:47:18Z",
+      "side": 1,
+      "message": "You need to update these too, as I mentioned.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 19
+      },
+      "revId": "e6a1bb9b173832b4a7bfcbf008296c0a7afea9d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
