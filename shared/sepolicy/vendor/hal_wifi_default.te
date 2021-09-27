@@ -1,3 +1,5 @@
 allow hal_wifi_default hal_wifi_default:netlink_route_socket {
-    create bind write read nlmsg_read nlmsg_readpriv };
+    create bind write read nlmsg_read };
+
+allowxperm hal_wifi_default hal_wifi_default:netlink_route_socket nlmsg { RTM_GETLINK RTM_GETNEIGH RTM_GETNEIGHTBL };
 allow hal_wifi_default self:capability { sys_module };
