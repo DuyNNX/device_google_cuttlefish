@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efbe2b20_cc7825f2",
+        "filename": "common/libs/utils/subprocess.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-09-27T18:52:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a9b9126_738a9645",
+      "range": {
+        "startLine": 204,
+        "startChar": 4,
+        "endLine": 204,
+        "endChar": 70
+      },
+      "revId": "aaed3381850f751add69b47c40c3b345617bbfa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb0f4e04_29a33680",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-24T23:40:43Z",
       "side": 1,
       "message": "This could still be a file descriptor, log_tee isn\u0027t involved with ngfx and crosvm_manager.cpp can give it a file descriptor rather than the file path.\n\nIt could go either way. It\u0027s nice though to have the file descriptor produced by `mkfifo` passed straight through to this process with no chance of a race with anything else touching the file system, though we can\u0027t enforce the same on ngfx.",
+      "range": {
+        "startLine": 25,
+        "startChar": 14,
+        "endLine": 25,
+        "endChar": 25
+      },
+      "revId": "aaed3381850f751add69b47c40c3b345617bbfa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c504f25_296ac428",
+        "filename": "host/commands/log_tee/log_tee.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-09-27T18:52:01Z",
+      "side": 1,
+      "message": "So maybe have both a `log_fd_in` and `log_fifo_in`?",
+      "parentUuid": "eb0f4e04_29a33680",
       "range": {
         "startLine": 25,
         "startChar": 14,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b916a331_14d56035",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-09-27T18:52:01Z",
+      "side": 1,
+      "message": "Updated to keep this branch regardless of `gpu_capture_enabled`",
+      "parentUuid": "f5b413ed_a8083d40",
+      "range": {
+        "startLine": 234,
+        "startChar": 4,
+        "endLine": 236,
+        "endChar": 5
+      },
+      "revId": "aaed3381850f751add69b47c40c3b345617bbfa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29f652b7_e0feb1fc",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-09-24T23:40:43Z",
       "side": 1,
       "message": "Can we forcibly recreate this file every time to ensure there\u0027s no overlap with any lingering processes?",
+      "range": {
+        "startLine": 316,
+        "startChar": 45,
+        "endLine": 316,
+        "endChar": 65
+      },
+      "revId": "aaed3381850f751add69b47c40c3b345617bbfa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e65be4d9_32e8c3df",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-09-27T18:52:01Z",
+      "side": 1,
+      "message": "Updated SharedFD::Fifo to always try to remove if existing.",
+      "parentUuid": "29f652b7_e0feb1fc",
       "range": {
         "startLine": 316,
         "startChar": 45,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4332dfff_f0b9cd6b",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-09-27T18:52:01Z",
+      "side": 1,
+      "message": "Added a second log_tee and confirmed launcher.log has the ngfx output.",
+      "parentUuid": "6a6e113b_757df807",
+      "range": {
+        "startLine": 399,
+        "startChar": 62,
+        "endLine": 399,
+        "endChar": 66
+      },
+      "revId": "aaed3381850f751add69b47c40c3b345617bbfa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ee54b8d_d16dfbf5",
@@ -129,6 +249,30 @@
       "writtenOn": "2021-09-24T23:40:43Z",
       "side": 1,
       "message": "This is dependent on the specific format produced by AsBashWrapper(), more specifically that the relevant command is last and does not terminate with a semicolon. Maybe the file path to write stdout/stderr to should be an argument to AsBashWrapper so this use case is more visible if the implementation fo AsBashWrapper changes.",
+      "range": {
+        "startLine": 407,
+        "startChar": 44,
+        "endLine": 407,
+        "endChar": 71
+      },
+      "revId": "aaed3381850f751add69b47c40c3b345617bbfa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b835fc1f_0864acc0",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-09-27T18:52:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ee54b8d_d16dfbf5",
       "range": {
         "startLine": 407,
         "startChar": 44,
