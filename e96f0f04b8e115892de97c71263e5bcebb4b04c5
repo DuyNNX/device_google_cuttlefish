@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f702164_16d5b83b",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-28T19:02:06Z",
+      "side": 1,
+      "message": "I guess the code here was copied. But perhaps, this code could be a bit clearer. I guess there may be more if, else-if, and else than needed. Also, some assignment statement for `create` `remove` `resize` could be removed by setting some default values before the huge if statement.\n\nFor example, maybe...\n\n```\ncreate \u003d false;\nif (cond X) {\n}\nif (cond Y that can\u0027t be X) {\n  create \u003d true;\n}\n```\n\nsomething like this?\n\nHowever, that may not be this CL\u0027s scope. In that case, perhaps, how about adding a \u0027TODO\u0027 or file another bug?",
+      "revId": "e96f0f04b8e115892de97c71263e5bcebb4b04c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa626ddb_328b108e",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-28T19:02:06Z",
+      "side": 1,
+      "message": "I guess when `create || change_format` is true, all the basic block inside ends with a return statement. Thus.. not sure if we need `else if`. Likewise, this could be fixed outside this CL. Would be great if another bug is filed, or TODO is added.",
+      "revId": "e96f0f04b8e115892de97c71263e5bcebb4b04c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
