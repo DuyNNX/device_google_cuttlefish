@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82258440_16d4cfce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-28T23:11:31Z",
+      "side": 1,
+      "message": "I see if-else if-if in the examples of the coding style guides. Thus, I\u0027d mark my comments as resolved",
+      "revId": "e96f0f04b8e115892de97c71263e5bcebb4b04c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f702164_16d5b83b",
@@ -18,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6b314a3_210431cd",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-28T23:11:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2f702164_16d5b83b",
+      "revId": "e96f0f04b8e115892de97c71263e5bcebb4b04c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa626ddb_328b108e",
@@ -31,6 +66,24 @@
       "writtenOn": "2021-09-28T19:02:06Z",
       "side": 1,
       "message": "I guess when `create || change_format` is true, all the basic block inside ends with a return statement. Thus.. not sure if we need `else if`. Likewise, this could be fixed outside this CL. Would be great if another bug is filed, or TODO is added.",
+      "revId": "e96f0f04b8e115892de97c71263e5bcebb4b04c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eff8504_01452cd0",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-09-28T23:11:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aa626ddb_328b108e",
       "revId": "e96f0f04b8e115892de97c71263e5bcebb4b04c5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
