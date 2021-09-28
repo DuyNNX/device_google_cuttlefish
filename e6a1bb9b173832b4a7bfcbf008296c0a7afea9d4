@@ -22,6 +22,30 @@
       },
       "revId": "e6a1bb9b173832b4a7bfcbf008296c0a7afea9d4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e24f4458_d0f24ebc",
+        "filename": "shared/sepolicy/vendor/genfs_contexts",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1168553
+      },
+      "writtenOn": "2021-09-28T06:26:49Z",
+      "side": 1,
+      "message": "PTAL.\nI\u0027m not exactly sure whether my update is correct. \nDo I need to update for all flavors? How could i verify it? \n\nThanks!",
+      "parentUuid": "ee4551f1_4472fb6b",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 19
+      },
+      "revId": "e6a1bb9b173832b4a7bfcbf008296c0a7afea9d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
