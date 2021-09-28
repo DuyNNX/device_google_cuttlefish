@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4f95132_4217c773",
+        "filename": "README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1014491
+      },
+      "writtenOn": "2021-09-28T00:49:45Z",
+      "side": 0,
+      "message": "Actually this is still needed: I think a message I saw might have been about creating the cvdnetwork group, not adding user to it...",
+      "range": {
+        "startLine": 33,
+        "startChar": 24,
+        "endLine": 33,
+        "endChar": 34
+      },
+      "revId": "6a6254c42271a79653eac9a19bb6083276561b2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
