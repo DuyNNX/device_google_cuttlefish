@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a98c472_05cbad89",
+        "filename": "host/frontend/webrtc_operator/assets/js/controls.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-28T01:53:50Z",
+      "side": 1,
+      "message": "Should this be `nextPr.then`?",
+      "range": {
+        "startLine": 44,
+        "startChar": 12,
+        "endLine": 44,
+        "endChar": 16
+      },
+      "revId": "8f7ff6bfe12b42721b24a61357c124ed9040023c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
