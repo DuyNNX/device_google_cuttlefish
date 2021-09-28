@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "be36a34f_90b181ec",
+        "filename": "host/commands/log_tee/log_tee.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-28T01:52:31Z",
+      "side": 1,
+      "message": "Sorry, I meant that either option was viable, but we should commit to one. I\u0027m personally in favor of `log_fd_in` rather than `log_fifo_in`.",
+      "parentUuid": "8c504f25_296ac428",
+      "range": {
+        "startLine": 25,
+        "startChar": 14,
+        "endLine": 25,
+        "endChar": 25
+      },
+      "revId": "aaed3381850f751add69b47c40c3b345617bbfa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5b413ed_a8083d40",
         "filename": "host/libs/vm_manager/crosvm_manager.cpp",
         "patchSetId": 9
