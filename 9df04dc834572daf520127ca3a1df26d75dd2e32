@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "631d52bb_25ccc8f2",
+        "filename": "host/libs/config/data_image.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-09-28T16:40:39Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 2
+      },
+      "revId": "9df04dc834572daf520127ca3a1df26d75dd2e32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
