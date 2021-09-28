@@ -119,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1eb6228_1241e4fa",
+        "filename": "host/commands/log_tee/log_tee.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-09-28T16:34:53Z",
+      "side": 1,
+      "message": "Ah good point! It didn\u0027t hit me that the log_tee commands were not being launched through ngfx so it can still use the fd while crosvm can use the fifo path. Reverted back.",
+      "parentUuid": "be36a34f_90b181ec",
+      "range": {
+        "startLine": 25,
+        "startChar": 14,
+        "endLine": 25,
+        "endChar": 25
+      },
+      "revId": "aaed3381850f751add69b47c40c3b345617bbfa7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5b413ed_a8083d40",
