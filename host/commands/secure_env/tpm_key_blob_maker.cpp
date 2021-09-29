@@ -198,6 +198,15 @@ keymaster_error_t TpmKeyBlobMaker::CreateKeyBlob(
   hw_enforced->push_back(keymaster::TAG_OS_VERSION, os_version_);
   hw_enforced->push_back(keymaster::TAG_OS_PATCHLEVEL, os_patchlevel_);
 
+  if (vendor_patchlevel_.has_value()) {
+    hw_enforced->push_back(keymaster::TAG_VENDOR_PATCHLEVEL,
+                           vendor_patchlevel_.value());
+  }
+  if (boot_patchlevel_.has_value()) {
+    hw_enforced->push_back(keymaster::TAG_BOOT_PATCHLEVEL,
+                           boot_patchlevel_.value());
+  }
+
   return UnvalidatedCreateKeyBlob(key_material, *hw_enforced, *sw_enforced,
                                   hidden, blob);
 }
@@ -265,6 +274,17 @@ keymaster_error_t TpmKeyBlobMaker::SetSystemVersion(
   // TODO(b/155697375): Only accept new values of these from the bootloader
   os_version_ = os_version;
   os_patchlevel_ = os_patchlevel;
+  return KM_ERROR_OK;
+}
+
+keymaster_error_t TpmKeyBlobMaker::SetVendorPatchlevel(
+    uint32_t vendor_patchlevel) {
+  vendor_patchlevel_ = vendor_patchlevel;
+  return KM_ERROR_OK;
+}
+
+keymaster_error_t TpmKeyBlobMaker::SetBootPatchlevel(uint32_t boot_patchlevel) {
+  boot_patchlevel_ = boot_patchlevel;
   return KM_ERROR_OK;
 }
 
