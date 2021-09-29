@@ -22,6 +22,30 @@
       },
       "revId": "9df04dc834572daf520127ca3a1df26d75dd2e32",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acfa4d42_55bcdc2a",
+        "filename": "host/libs/config/data_image.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-29T02:42:53Z",
+      "side": 1,
+      "message": "This is here to prevent the autoformatter from grouping together the includes, which violates the style guide: https://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes",
+      "parentUuid": "631d52bb_25ccc8f2",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 2
+      },
+      "revId": "9df04dc834572daf520127ca3a1df26d75dd2e32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
