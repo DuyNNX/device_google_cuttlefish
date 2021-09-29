@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "337a7b60_8d75859a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-09-29T16:17:54Z",
+      "side": 1,
+      "message": "Does it work if you do:\n\nexport DEBIAN_FRONTEND\u003dnoninteractive\n\nnear the top of this script instead?",
+      "revId": "4c82cb4733d57dd750a9638f3d7851b9295d95c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
