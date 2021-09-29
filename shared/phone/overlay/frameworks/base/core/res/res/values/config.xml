@@ -63,6 +63,6 @@
   and Strength as defined in Authenticators.java -->
   <string-array name="config_biometric_sensors" translatable="false" >
     <item>2:2:255</item> <!-- ID2:Fingerprint(HIDL):Weak -->
-    <item>3:8:255</item> <!-- ID3:Face(HIDL):Weak -->
+    <item>3:8:4095</item> <!-- ID3:Face(HIDL):Convenience -->
   </string-array>
 </resources>
