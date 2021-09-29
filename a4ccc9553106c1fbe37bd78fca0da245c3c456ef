@@ -16,6 +16,23 @@
       "message": "can you verify this patch works with foreign kernel/initramfs launch?",
       "revId": "a4ccc9553106c1fbe37bd78fca0da245c3c456ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e24f305_d31c771e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-09-29T04:00:09Z",
+      "side": 1,
+      "message": "Steve just an FYI for you. This change to cuttlefish\u0027s boot image repacker will be tested when it lands.",
+      "revId": "a4ccc9553106c1fbe37bd78fca0da245c3c456ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
