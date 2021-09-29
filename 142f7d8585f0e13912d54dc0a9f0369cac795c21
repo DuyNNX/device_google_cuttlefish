@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b45276a_f76424f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2021-09-29T15:34:33Z",
+      "side": 1,
+      "message": "Looks like a duplicate change to aosp/1840156",
+      "revId": "142f7d8585f0e13912d54dc0a9f0369cac795c21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c83e5776_501d9923",
         "filename": "host/commands/secure_env/tpm_key_blob_maker.cpp",
         "patchSetId": 1

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36f790a4_e7f923d9",
+        "filename": "host/commands/secure_env/tpm_key_blob_maker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2021-09-29T15:34:33Z",
+      "side": 0,
+      "message": "#include \u003coptional\u003e",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 8
+      },
+      "revId": "0f75c5171d50aff53a13f512761ca8172ffee8f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
