@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c03a52b_a4ef63e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2021-09-29T15:34:57Z",
+      "side": 1,
+      "message": "Looks like a duplicate change to aosp/1839537",
+      "revId": "40f5645e650e912031deca11f1efa378081fb713",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
