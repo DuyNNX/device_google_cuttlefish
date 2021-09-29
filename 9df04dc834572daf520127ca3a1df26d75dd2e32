@@ -46,6 +46,30 @@
       },
       "revId": "9df04dc834572daf520127ca3a1df26d75dd2e32",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b6617aa_3e7252e7",
+        "filename": "host/libs/config/data_image.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-09-29T17:32:12Z",
+      "side": 1,
+      "message": "I see, I wonder if there is a way to modify the commit hook to pass \u0027IncludeBlocks: Preserve\u0027 as an option to clang-format. That way the comments aren\u0027t needed.",
+      "parentUuid": "acfa4d42_55bcdc2a",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 2
+      },
+      "revId": "9df04dc834572daf520127ca3a1df26d75dd2e32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
