@@ -22,6 +22,30 @@
       },
       "revId": "0f75c5171d50aff53a13f512761ca8172ffee8f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41cc34c3_3cb510a7",
+        "filename": "host/commands/secure_env/tpm_key_blob_maker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-29T20:02:39Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "36f790a4_e7f923d9",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 8
+      },
+      "revId": "0f75c5171d50aff53a13f512761ca8172ffee8f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
