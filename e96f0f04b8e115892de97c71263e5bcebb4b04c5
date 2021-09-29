@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3969d25_4a6d8443",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-29T02:10:02Z",
+      "side": 1,
+      "message": "I\u0027ve tried to address this in aosp/1839544.",
+      "parentUuid": "e6b314a3_210431cd",
+      "revId": "e96f0f04b8e115892de97c71263e5bcebb4b04c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa626ddb_328b108e",
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "aa626ddb_328b108e",
+      "revId": "e96f0f04b8e115892de97c71263e5bcebb4b04c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4d3ea98_55c0179f",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-09-29T02:10:02Z",
+      "side": 1,
+      "message": "Restructured this in aosp/1839544.",
+      "parentUuid": "3eff8504_01452cd0",
       "revId": "e96f0f04b8e115892de97c71263e5bcebb4b04c5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
