@@ -16,6 +16,24 @@
       "message": "Does it work if you do:\n\nexport DEBIAN_FRONTEND\u003dnoninteractive\n\nnear the top of this script instead?",
       "revId": "4c82cb4733d57dd750a9638f3d7851b9295d95c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9614e468_55a440e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-09-30T01:17:31Z",
+      "side": 1,
+      "message": "No dice. The env in the chroot doesn\u0027t get pulled in from the current shell. The shell that chroot runs the command in seems to be a bash login/interactive which indicates per https://superuser.com/questions/636219/where-should-i-export-an-environment-variable-so-that-all-combinations-of-bash-d that .profile and /etc/profile are used to populate the env.\n\nIt seems like overkill to populate those right now when there\u0027s no need. Thoughts?",
+      "parentUuid": "337a7b60_8d75859a",
+      "revId": "4c82cb4733d57dd750a9638f3d7851b9295d95c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
