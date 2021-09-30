@@ -670,6 +670,14 @@ std::string CuttlefishConfig::vhost_user_mac80211_hwsim() const {
   return (*dictionary_)[kVhostUserMac80211Hwsim].asString();
 }
 
+static constexpr char kWmediumdApiServer[] = "wmediumd_api_server";
+void CuttlefishConfig::set_wmediumd_api_server(const std::string& path) {
+  (*dictionary_)[kWmediumdApiServer] = path;
+}
+std::string CuttlefishConfig::wmediumd_api_server() const {
+  return (*dictionary_)[kWmediumdApiServer].asString();
+}
+
 static constexpr char kApRootfsImage[] = "ap_rootfs_image";
 std::string CuttlefishConfig::ap_rootfs_image() const {
   return (*dictionary_)[kApRootfsImage].asString();
