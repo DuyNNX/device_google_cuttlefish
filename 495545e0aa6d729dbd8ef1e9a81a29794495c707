@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bdbe7d8_ec6d5313",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-09-30T17:50:36Z",
+      "side": 1,
+      "message": "Super can\u0027t be read-only because \"adb remount\" uses the spare area for the userdata overlayfs.",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 5
+      },
+      "revId": "495545e0aa6d729dbd8ef1e9a81a29794495c707",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
