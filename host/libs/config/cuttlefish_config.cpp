@@ -16,6 +16,7 @@
 
 #include "host/libs/config/cuttlefish_config.h"
 
+#include <time.h>
 #include <algorithm>
 #include <climits>
 #include <cstdint>
@@ -26,10 +27,9 @@
 #include <iterator>
 #include <sstream>
 #include <string>
-#include <time.h>
 
-#include <android-base/strings.h>
 #include <android-base/logging.h>
+#include <android-base/strings.h>
 #include <json/json.h>
 
 #include "common/libs/utils/environment.h"
@@ -72,7 +72,6 @@ int InstanceFromEnvironment() {
 }
 
 const char* kInstances = "instances";
-
 
 }  // namespace
 
@@ -161,8 +160,8 @@ static constexpr char kXRes[] = "x_res";
 static constexpr char kYRes[] = "y_res";
 static constexpr char kDpi[] = "dpi";
 static constexpr char kRefreshRateHz[] = "refresh_rate_hz";
-std::vector<CuttlefishConfig::DisplayConfig>
-CuttlefishConfig::display_configs() const {
+std::vector<CuttlefishConfig::DisplayConfig> CuttlefishConfig::display_configs()
+    const {
   std::vector<DisplayConfig> display_configs;
   for (auto& display_config_json : (*dictionary_)[kDisplayConfigs]) {
     DisplayConfig display_config = {};
@@ -283,7 +282,8 @@ void CuttlefishConfig::set_tpm_device(const std::string& tpm_device) {
 }
 
 static constexpr char kEnableGnssGrpcProxy[] = "enable_gnss_grpc_proxy";
-void CuttlefishConfig::set_enable_gnss_grpc_proxy(const bool enable_gnss_grpc_proxy) {
+void CuttlefishConfig::set_enable_gnss_grpc_proxy(
+    const bool enable_gnss_grpc_proxy) {
   (*dictionary_)[kEnableGnssGrpcProxy] = enable_gnss_grpc_proxy;
 }
 bool CuttlefishConfig::enable_gnss_grpc_proxy() const {
@@ -299,7 +299,8 @@ bool CuttlefishConfig::enable_sandbox() const {
 }
 
 static constexpr char kSeccompPolicyDir[] = "seccomp_policy_dir";
-void CuttlefishConfig::set_seccomp_policy_dir(const std::string& seccomp_policy_dir) {
+void CuttlefishConfig::set_seccomp_policy_dir(
+    const std::string& seccomp_policy_dir) {
   if (seccomp_policy_dir.empty()) {
     (*dictionary_)[kSeccompPolicyDir] = seccomp_policy_dir;
     return;
@@ -319,7 +320,8 @@ bool CuttlefishConfig::enable_webrtc() const {
 }
 
 static constexpr char kEnableVehicleHalServer[] = "enable_vehicle_hal_server";
-void CuttlefishConfig::set_enable_vehicle_hal_grpc_server(bool enable_vehicle_hal_grpc_server) {
+void CuttlefishConfig::set_enable_vehicle_hal_grpc_server(
+    bool enable_vehicle_hal_grpc_server) {
   (*dictionary_)[kEnableVehicleHalServer] = enable_vehicle_hal_grpc_server;
 }
 bool CuttlefishConfig::enable_vehicle_hal_grpc_server() const {
@@ -327,7 +329,8 @@ bool CuttlefishConfig::enable_vehicle_hal_grpc_server() const {
 }
 
 static constexpr char kWebRTCAssetsDir[] = "webrtc_assets_dir";
-void CuttlefishConfig::set_webrtc_assets_dir(const std::string& webrtc_assets_dir) {
+void CuttlefishConfig::set_webrtc_assets_dir(
+    const std::string& webrtc_assets_dir) {
   (*dictionary_)[kWebRTCAssetsDir] = webrtc_assets_dir;
 }
 std::string CuttlefishConfig::webrtc_assets_dir() const {
@@ -337,10 +340,10 @@ std::string CuttlefishConfig::webrtc_assets_dir() const {
 static constexpr char kWebRTCEnableADBWebSocket[] =
     "webrtc_enable_adb_websocket";
 void CuttlefishConfig::set_webrtc_enable_adb_websocket(bool enable) {
-    (*dictionary_)[kWebRTCEnableADBWebSocket] = enable;
+  (*dictionary_)[kWebRTCEnableADBWebSocket] = enable;
 }
 bool CuttlefishConfig::webrtc_enable_adb_websocket() const {
-    return (*dictionary_)[kWebRTCEnableADBWebSocket].asBool();
+  return (*dictionary_)[kWebRTCEnableADBWebSocket].asBool();
 }
 
 static constexpr char kRestartSubprocesses[] = "restart_subprocesses";
@@ -621,12 +624,8 @@ std::string CuttlefishConfig::ril_dns() const {
 }
 
 static constexpr char kKgdb[] = "kgdb";
-void CuttlefishConfig::set_kgdb(bool kgdb) {
-  (*dictionary_)[kKgdb] = kgdb;
-}
-bool CuttlefishConfig::kgdb() const {
-  return (*dictionary_)[kKgdb].asBool();
-}
+void CuttlefishConfig::set_kgdb(bool kgdb) { (*dictionary_)[kKgdb] = kgdb; }
+bool CuttlefishConfig::kgdb() const { return (*dictionary_)[kKgdb].asBool(); }
 
 static constexpr char kEnableMinimalMode[] = "enable_minimal_mode";
 bool CuttlefishConfig::enable_minimal_mode() const {
@@ -680,6 +679,14 @@ std::string CuttlefishConfig::vhost_user_mac80211_hwsim() const {
   return (*dictionary_)[kVhostUserMac80211Hwsim].asString();
 }
 
+static constexpr char kWmediumdApiServerSocket[] = "wmediumd_api_server_socket";
+void CuttlefishConfig::set_wmediumd_api_server_socket(const std::string& path) {
+  (*dictionary_)[kWmediumdApiServerSocket] = path;
+}
+std::string CuttlefishConfig::wmediumd_api_server_socket() const {
+  return (*dictionary_)[kWmediumdApiServerSocket].asString();
+}
+
 static constexpr char kApRootfsImage[] = "ap_rootfs_image";
 std::string CuttlefishConfig::ap_rootfs_image() const {
   return (*dictionary_)[kApRootfsImage].asString();
@@ -713,12 +720,8 @@ bool CuttlefishConfig::record_screen() const {
 }
 
 static constexpr char kSmt[] = "smt";
-void CuttlefishConfig::set_smt(bool smt) {
-  (*dictionary_)[kSmt] = smt;
-}
-bool CuttlefishConfig::smt() const {
-  return (*dictionary_)[kSmt].asBool();
-}
+void CuttlefishConfig::set_smt(bool smt) { (*dictionary_)[kSmt] = smt; }
+bool CuttlefishConfig::smt() const { return (*dictionary_)[kSmt].asBool(); }
 
 static constexpr char kEnableAudio[] = "enable_audio";
 void CuttlefishConfig::set_enable_audio(bool enable) {
@@ -766,8 +769,8 @@ void CuttlefishConfig::set_userdata_format(const std::string& userdata_format) {
 // the config file if the CUTTLEFISH_CONFIG_FILE env variable is present.
 // Returns nullptr if there was an error loading from file
 /*static*/ CuttlefishConfig* CuttlefishConfig::BuildConfigImpl() {
-  auto config_file_path = StringFromEnv(kCuttlefishConfigEnvVarName,
-                                        GetGlobalConfigFileLink());
+  auto config_file_path =
+      StringFromEnv(kCuttlefishConfigEnvVarName, GetGlobalConfigFileLink());
   auto ret = new CuttlefishConfig();
   if (ret) {
     auto loaded = ret->LoadFromFile(config_file_path.c_str());
@@ -785,8 +788,8 @@ void CuttlefishConfig::set_userdata_format(const std::string& userdata_format) {
 }
 
 /*static*/ bool CuttlefishConfig::ConfigExists() {
-  auto config_file_path = StringFromEnv(kCuttlefishConfigEnvVarName,
-                                        GetGlobalConfigFileLink());
+  auto config_file_path =
+      StringFromEnv(kCuttlefishConfigEnvVarName, GetGlobalConfigFileLink());
   auto real_file_path = AbsolutePath(config_file_path.c_str());
   return FileExists(real_file_path);
 }
@@ -824,8 +827,7 @@ bool CuttlefishConfig::SaveToFile(const std::string& file) const {
   return !ofs.fail();
 }
 
-std::string CuttlefishConfig::AssemblyPath(
-    const std::string& file_name) const {
+std::string CuttlefishConfig::AssemblyPath(const std::string& file_name) const {
   return AbsolutePath(assembly_dir() + "/" + file_name);
 }
 
@@ -833,19 +835,23 @@ std::string CuttlefishConfig::os_composite_disk_path() const {
   return AssemblyPath("os_composite.img");
 }
 
-CuttlefishConfig::MutableInstanceSpecific CuttlefishConfig::ForInstance(int num) {
+CuttlefishConfig::MutableInstanceSpecific CuttlefishConfig::ForInstance(
+    int num) {
   return MutableInstanceSpecific(this, std::to_string(num));
 }
 
-CuttlefishConfig::InstanceSpecific CuttlefishConfig::ForInstance(int num) const {
+CuttlefishConfig::InstanceSpecific CuttlefishConfig::ForInstance(
+    int num) const {
   return InstanceSpecific(this, std::to_string(num));
 }
 
-CuttlefishConfig::InstanceSpecific CuttlefishConfig::ForDefaultInstance() const {
+CuttlefishConfig::InstanceSpecific CuttlefishConfig::ForDefaultInstance()
+    const {
   return InstanceSpecific(this, std::to_string(GetInstance()));
 }
 
-std::vector<CuttlefishConfig::InstanceSpecific> CuttlefishConfig::Instances() const {
+std::vector<CuttlefishConfig::InstanceSpecific> CuttlefishConfig::Instances()
+    const {
   const auto& json = (*dictionary_)[kInstances];
   std::vector<CuttlefishConfig::InstanceSpecific> instances;
   for (const auto& name : json.getMemberNames()) {
@@ -873,9 +879,9 @@ int GetDefaultVsockCid() {
   return default_vsock_cid;
 }
 
-int GetVsockServerPort(const int base,
-                       const int vsock_guest_cid /**< per instance guest cid */) {
-    return base + (vsock_guest_cid - 3);
+int GetVsockServerPort(
+    const int base, const int vsock_guest_cid /**< per instance guest cid */) {
+  return base + (vsock_guest_cid - 3);
 }
 
 std::string GetGlobalConfigFileLink() {
@@ -893,14 +899,15 @@ std::string RandomSerialNumber(const std::string& prefix) {
   const char hex_characters[] = "0123456789ABCDEF";
   std::srand(time(0));
   char str[10];
-  for(int i=0; i<10; i++){
+  for (int i = 0; i < 10; i++) {
     str[i] = hex_characters[rand() % strlen(hex_characters)];
   }
   return prefix + str;
 }
 
 std::string DefaultHostArtifactsPath(const std::string& file_name) {
-  return (StringFromEnv("ANDROID_SOONG_HOST_OUT", StringFromEnv("HOME", ".")) + "/") +
+  return (StringFromEnv("ANDROID_SOONG_HOST_OUT", StringFromEnv("HOME", ".")) +
+          "/") +
          file_name;
 }
 
