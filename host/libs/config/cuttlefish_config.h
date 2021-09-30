@@ -284,6 +284,9 @@ class CuttlefishConfig {
   void set_vhost_user_mac80211_hwsim(const std::string& path);
   std::string vhost_user_mac80211_hwsim() const;
 
+  void set_wmediumd_api_server(const std::string& path);
+  std::string wmediumd_api_server() const;
+
   void set_ap_rootfs_image(const std::string& path);
   std::string ap_rootfs_image() const;
 
