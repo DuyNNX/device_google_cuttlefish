@@ -1,4 +1,5 @@
 type tombstone_transmit, domain, coredomain;
+typeattribute tombstone_transmit vsock_creation_violators;
 type tombstone_transmit_exec, exec_type, system_file_type, file_type;
 
 init_daemon_domain(tombstone_transmit);
