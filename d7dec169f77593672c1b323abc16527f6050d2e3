@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f0899b2_04ef9697",
+        "filename": "shared/sepolicy/vendor/shell.te",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1054468
+      },
+      "writtenOn": "2021-09-30T12:58:27Z",
+      "side": 1,
+      "message": "This todo doesn\u0027t appear to be related to this change. It\u0027s also unclear that this change is actually needed or if it\u0027s just spurious denials from adbd\u0027s vsock socket not be opended with SOCK_CLOEXEC.",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 45
+      },
+      "revId": "d7dec169f77593672c1b323abc16527f6050d2e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
