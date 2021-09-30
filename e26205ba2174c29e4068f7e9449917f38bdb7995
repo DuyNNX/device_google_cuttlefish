@@ -1,0 +1,47 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000015812144",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1839847?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "a7183c19_ba69cf62",
+          "description": "Change to \"host/commands/wmediumd_control/main.cpp\"",
+          "replacements": [
+            {
+              "path": "host/commands/wmediumd_control/main.cpp",
+              "range": {
+                "startLine": 174,
+                "startChar": 51,
+                "endLine": 174,
+                "endChar": 66
+              },
+              "replacement": "does not exist"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "29fa0bc4_0c125712",
+        "filename": "host/commands/wmediumd_control/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-09-30T08:33:54Z",
+      "side": 1,
+      "message": "Common typo found: \"does not exists\" -- should it be \"does not exist\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 174,
+        "startChar": 51,
+        "endLine": 174,
+        "endChar": 66
+      },
+      "revId": "e26205ba2174c29e4068f7e9449917f38bdb7995",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
