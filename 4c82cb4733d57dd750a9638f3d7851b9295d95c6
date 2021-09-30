@@ -34,6 +34,24 @@
       "parentUuid": "337a7b60_8d75859a",
       "revId": "4c82cb4733d57dd750a9638f3d7851b9295d95c6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b3cf013_e31220a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-09-30T17:11:15Z",
+      "side": 1,
+      "message": "The problem is another apt-get we add later might also detect it can be interactive when it can\u0027t, and we\u0027ll have to sprinkle the same workaround :/ but your point about the chroot env being sanitized makes sense, so I guess we have to suck it up..",
+      "parentUuid": "9614e468_55a440e3",
+      "revId": "4c82cb4733d57dd750a9638f3d7851b9295d95c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
