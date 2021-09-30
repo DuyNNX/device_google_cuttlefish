@@ -16,6 +16,8 @@
 
 #include "host/libs/confui/session.h"
 
+#include <algorithm>
+
 namespace cuttlefish {
 namespace confui {
 
@@ -25,7 +27,6 @@ Session::Session(const std::string& session_name,
                  const std::string& locale)
     : session_id_{session_name},
       display_num_{display_num},
-      renderer_{display_num},
       host_mode_ctrl_{host_mode_ctrl},
       screen_connector_{screen_connector},
       locale_{locale},
@@ -40,13 +41,29 @@ bool Session::IsConfUiActive() const {
   return false;
 }
 
+template <typename C, typename T>
+static bool Contains(const C& c, T&& item) {
+  auto itr = std::find(c.begin(), c.end(), std::forward<T>(item));
+  return itr != c.end();
+}
+
+bool Session::IsInverted() const {
+  ConfUiLog(DEBUG) << "Inverted";
+  return Contains(ui_options_, teeui::UIOption::AccessibilityInverted);
+}
+
+bool Session::IsMagnified() const {
+  ConfUiLog(DEBUG) << "Magnified";
+  return Contains(ui_options_, teeui::UIOption::AccessibilityMagnified);
+}
+
 bool Session::RenderDialog() {
-  auto [teeui_frame, is_success] =
-      renderer_.RenderRawFrame(prompt_text_, locale_);
+  renderer_.InitDialog(display_num_, prompt_text_, locale_, IsInverted(),
+                       IsMagnified());
+  auto [teeui_frame, is_success] = renderer_.RenderRawFrame();
   if (!is_success) {
     return false;
   }
-
   ConfUiLog(VERBOSE) << "actually trying to render the frame"
                      << thread::GetName();
   auto frame_width = ScreenConnectorInfo::ScreenWidth(display_num_);
