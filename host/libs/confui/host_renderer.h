@@ -33,6 +33,29 @@
 
 namespace cuttlefish {
 namespace confui {
+class TeeUiFrameWrapper {
+ public:
+  TeeUiFrameWrapper(const int w, const int h, const teeui::Color color)
+      : w_(w), h_(h), teeui_frame_(ScreenSizeInBytes(w, h), color) {}
+  TeeUiFrameWrapper() = default;
+  auto data() { return teeui_frame_.data(); }
+  int Width() const { return w_; }
+  int Height() const { return h_; }
+  bool IsEmpty() const { return teeui_frame_.empty(); }
+  auto Size() const { return teeui_frame_.size(); }
+  void Clear() { teeui_frame_.clear(); }
+  auto& operator[](const int idx) { return teeui_frame_[idx]; }
+
+ private:
+  std::uint32_t ScreenSizeInBytes(const int w, const int h) {
+    // see ScreenConnectorInfo in host/libs/screen_connector_common.h
+    const std::uint32_t stride_bytes = AlignToPowerOf2(w * 8, 4);
+    return stride_bytes * static_cast<std::uint32_t>(h);
+  }
+  int w_;
+  int h_;
+  TeeUiFrame teeui_frame_;
+};
 
 /**
  * create a raw frame for confirmation UI dialog
@@ -41,25 +64,22 @@ class ConfUiRenderer {
  public:
   using LabelConfMsg = teeui::LabelBody;
 
-  ConfUiRenderer(const std::uint32_t display);
+  ConfUiRenderer();
 
   /**
    * this does not repaint from the scratch all the time
    *
-   * Unless repainting the whole thing is needed, it remove the message
-   * label, and re-draw there. There seems yet no fancy way of doing this.
-   * Thus, it repaint the background color on the top of the label, and
-   * draw the label on the new background
-   *
-   * As HostRenderer is intended to be shared across sessions, HostRender
-   * owns the buffer, and returns reference to the buffer. Note that no
-   * 2 or more sessions are concurrently executed. Only 1 or 0 is active
-   * at the given moment.
+   * It does repaint its frame buffer only when w/h of
+   * current display has changed
    */
-  std::tuple<TeeUiFrame&, bool> RenderRawFrame(
-      const std::string& confirmation_msg, const std::string& lang_id = "en");
+  std::tuple<TeeUiFrameWrapper&, bool> RenderRawFrame();
 
-  bool IsFrameReady() const { return !raw_frame_.empty(); }
+  bool IsFrameReady() const { return !raw_frame_.IsEmpty(); }
+
+  bool InitDialog(const std::uint32_t display,
+                  const std::string& confirmation_msg,
+                  const std::string& locale, const bool inverted,
+                  const bool magnified);
 
  private:
   struct Boundary {            // inclusive but.. LayoutElement's size is float
@@ -82,23 +102,16 @@ class ConfUiRenderer {
 
   // essentially, to repaint from the scratch, so returns new frame
   // when successful. Or, nullopt
-  std::optional<TeeUiFrame> RepaintRawFrame(const std::string& confirmation_msg,
-                                            const std::string& lang_id = "en");
+  std::optional<TeeUiFrameWrapper> RepaintRawFrame(const int w, const int h);
 
   bool InitLayout(const std::string& lang_id);
   teeui::Error UpdateTranslations();
-  /**
-   * could be confusing. update prompt_, and update the text_ in the Label
-   * object, the GUI components. This does not render immediately. And..
-   * to render it, we must clean up the existing dirty pixels, which
-   * this method does not do.
-   */
-  void SetConfUiMessage(const std::string& s);
-  teeui::Error SetLangId(const std::string& lang_id);
-  teeui::context<teeui::ConUIParameters> GetDeviceContext();
+  teeui::Error UpdateLocale();
+  void SetDeviceContext(const unsigned long long w, const unsigned long long h,
+                        bool is_magnified);
 
   // effectively, will be send to teeui as a callback function
-  teeui::Error UpdatePixels(TeeUiFrame& buffer, std::uint32_t x,
+  teeui::Error UpdatePixels(TeeUiFrameWrapper& buffer, std::uint32_t x,
                             std::uint32_t y, teeui::Color color);
 
   // from Trusty
@@ -112,20 +125,16 @@ class ConfUiRenderer {
     return (std::get<Elements>(layout).draw(drawPixel) || ...);
   }
 
-  // repaint the confirmation UI label only
-  teeui::Error RenderConfirmationMsgOnly(const std::string& confirmation_msg);
-
   // from Trusty
-  template <typename Context>
-  void UpdateColorScheme(Context* ctx) {
+  void UpdateColorScheme(const bool is_inverted) {
     using namespace teeui;
-    color_text_ = is_inverted_ ? kColorDisabledInv : kColorDisabled;
-    shield_color_ = is_inverted_ ? kColorShieldInv : kColorShield;
-    color_bg_ = is_inverted_ ? kColorBackgroundInv : kColorBackground;
+    color_text_ = is_inverted ? kColorDisabledInv : kColorDisabled;
+    shield_color_ = is_inverted ? kColorShieldInv : kColorShield;
+    color_bg_ = is_inverted ? kColorBackgroundInv : kColorBackground;
 
-    ctx->template setParam<ShieldColor>(shield_color_);
-    ctx->template setParam<ColorText>(color_text_);
-    ctx->template setParam<ColorBG>(color_bg_);
+    ctx_.setParam<ShieldColor>(shield_color_);
+    ctx_.setParam<ColorText>(color_text_);
+    ctx_.setParam<ColorBG>(color_bg_);
     return;
   }
 
@@ -154,17 +163,18 @@ class ConfUiRenderer {
     return Error::OK;
   }
 
-  const int display_num_;
+  int display_num_;
   teeui::layout_t<teeui::ConfUILayout> layout_;
   std::string lang_id_;
-  std::string prompt_;  // confirmation ui message
-  TeeUiFrame raw_frame_;
+  std::string prompt_text_;  // confirmation ui message
+  TeeUiFrameWrapper raw_frame_;
   std::uint32_t current_height_;
   std::uint32_t current_width_;
   teeui::Color color_bg_;
   teeui::Color color_text_;
   teeui::Color shield_color_;
   bool is_inverted_;
+  bool is_magnified_;
   teeui::context<teeui::ConUIParameters> ctx_;
 
   static constexpr const teeui::Color kColorEnabled = 0xff212121;
