@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eabe67b7_7bef3e97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1054468
+      },
+      "writtenOn": "2021-09-30T13:17:31Z",
+      "side": 1,
+      "message": "@adelva@, I also asked a related question in aosp/1597531.",
+      "revId": "110ae83e3ff8ed19d18ab6aefc3e11a2aca4de27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
