@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce591f1a_5f5edd9e",
+        "filename": "common/libs/confui/protocol_types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-10-01T23:15:03Z",
+      "side": 1,
+      "message": "`std::pair` might be a bit easier to use here.",
+      "range": {
+        "startLine": 218,
+        "startChar": 2,
+        "endLine": 218,
+        "endChar": 22
+      },
+      "revId": "13564e26577c0926614193bdab734df863b021a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4f708bb_8545e2b1",
+        "filename": "host/libs/confui/host_server.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-10-01T23:15:03Z",
+      "side": 1,
+      "message": "Does this need to be a shared_ptr? It looks like curr_session_ isn\u0027t shared with anything else still.\n\nSee go/cpp-primer#shared_ptr",
+      "range": {
+        "startLine": 117,
+        "startChar": 7,
+        "endLine": 117,
+        "endChar": 17
+      },
+      "revId": "13564e26577c0926614193bdab734df863b021a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
