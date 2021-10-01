@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29caad28_e8400780",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-10-01T00:41:52Z",
+      "side": 1,
+      "message": "This is not the same as exposing a read-only device to the guest.\n\nPassing `--disk` versus `--rwdisk` to crosvm controls whether the virtio-block device exposed to the virtual machine advertises itself being a read-write versus read-only device to the guest operating system. This can only be set for the entire disk at once, rather than fragments of the disk.\n\nhttps://cs.android.com/android/_/android/device/google/cuttlefish/+/95ef385f28dd6ca135a3d084e2307f2d4c17b946:host/libs/vm_manager/crosvm_manager.cpp;l\u003d169;drc\u003dd8ff5cc17f76a27ffd41bf7bbde533c37b3e6770\n\nUsing `.read_only` here controls whether crosvm will allow writes made to the host files that contribute data to a composite disk.\n\nFor this particular composite disk, note that it\u0027s also protected under a qcow copy-on-write image to enforce that any writes are captured in the qcow disk over the composite disk.\n\nhttps://cs.android.com/android/_/android/device/google/cuttlefish/+/95ef385f28dd6ca135a3d084e2307f2d4c17b946:host/commands/run_cvd/server_loop.cpp;l\u003d198;drc\u003df0b1f9bd5e75150295e841c6c765092e8f146aca\n\nhttps://cs.android.com/android/_/android/device/google/cuttlefish/+/95ef385f28dd6ca135a3d084e2307f2d4c17b946:host/commands/run_cvd/server_loop.cpp;l\u003d36;drc\u003dmaster",
+      "range": {
+        "startLine": 140,
+        "startChar": 5,
+        "endLine": 140,
+        "endChar": 24
+      },
+      "revId": "495545e0aa6d729dbd8ef1e9a81a29794495c707",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4bdbe7d8_ec6d5313",
         "filename": "host/commands/assemble_cvd/disk_flags.cc",
         "patchSetId": 1
