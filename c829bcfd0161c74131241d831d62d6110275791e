@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "198152e4_f2571516",
+        "filename": "host/libs/confui/host_renderer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-10-01T22:58:39Z",
+      "side": 1,
+      "message": "Please document what these numbers mean.",
+      "range": {
+        "startLine": 34,
+        "startChar": 40,
+        "endLine": 34,
+        "endChar": 62
+      },
+      "revId": "c829bcfd0161c74131241d831d62d6110275791e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6a6b374_3dedebad",
+        "filename": "host/libs/confui/host_renderer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-10-01T22:58:39Z",
+      "side": 1,
+      "message": "Can this class be created with a static factory method (i.e. `std::unique_ptr\u003cConfUiRenderer\u003e Create(...)` rather than use an init method?\n\nSee https://abseil.io/tips/42 / go/totw/42\n\n\u003e If your class’s initialization logic can’t avoid the possibility of failure, one common approach is to give the class an initializer method (also called an “init method”), which performs any initialization work that might fail, and signals that failure via its return value. The assumption is usually that the user will call this method immediately after construction, and if it fails the user will immediately destroy the object. However, these assumptions are not always documented, nor always obeyed. It’s all too easy for users to start calling other methods before initialization, or after initialization has failed.",
+      "range": {
+        "startLine": 36,
+        "startChar": 21,
+        "endLine": 36,
+        "endChar": 31
+      },
+      "revId": "c829bcfd0161c74131241d831d62d6110275791e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96c04d38_a2c4443a",
+        "filename": "host/libs/confui/host_renderer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-10-01T22:58:39Z",
+      "side": 1,
+      "message": "An alternative to std::tuple\u003c..., bool\u003e is to use android::base::Result\u003c...\u003e\n\nhttps://cs.android.com/android/_/android/platform/system/libbase/+/7b05ae0a038d4b6a8082ad3f816fa7fad75f6a5f:include/android-base/result.h;l\u003d23;drc\u003df21c5462254ee075739e96a80ee20478721f29fb",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 36
+      },
+      "revId": "c829bcfd0161c74131241d831d62d6110275791e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac222109_19e4ac5e",
+        "filename": "host/libs/confui/host_renderer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-10-01T22:58:39Z",
+      "side": 1,
+      "message": "This will not guarantee that `w_` and `h_` are set to 0.\n\nSample program:\n\n  // test.cpp\n  #include \u003ccstdint\u003e\n  #include \u003ciostream\u003e\n\n  struct DataType {\n      DataType() \u003d default;\n      std::uint32_t a;\n      std::uint32_t b;\n  };\n\n  int main() {\n      DataType value;\n      std::cout \u003c\u003c value.a \u003c\u003c std::endl;\n      std::cout \u003c\u003c value.b \u003c\u003c std::endl;\n  }\n\nExecution:\n\n  $ g++ test.cpp -o testcpp\n  $ valgrind ./testcpp\n\nThis produces \"Use of uninitialised value of size 8\" errors.\n\nChanging the constructor to\n\n  TeeUiFrameWrapper() : w_(0), h_(0) {}\n\nsolves the problem.",
+      "range": {
+        "startLine": 40,
+        "startChar": 24,
+        "endLine": 40,
+        "endChar": 32
+      },
+      "revId": "c829bcfd0161c74131241d831d62d6110275791e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "020d9a09_6cc8b2d6",
+        "filename": "host/libs/confui/host_renderer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-10-01T22:58:39Z",
+      "side": 1,
+      "message": "The constructor enforces that the size of `teeui_frame_` matches the width and height when it is constructed, but this method allows having a TeeUiFrameWrapper where the width and heigh don\u0027t match the internal data. Can this also set `w_` and `h_` to 0?",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 40
+      },
+      "revId": "c829bcfd0161c74131241d831d62d6110275791e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d32bbb5_cc36c23d",
+        "filename": "host/libs/confui/host_renderer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-10-01T22:58:39Z",
+      "side": 1,
+      "message": "Can this be static, as it doesn\u0027t use any class members?",
+      "range": {
+        "startLine": 50,
+        "startChar": 16,
+        "endLine": 50,
+        "endChar": 33
+      },
+      "revId": "c829bcfd0161c74131241d831d62d6110275791e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ac73726_b6587c45",
+        "filename": "host/libs/confui/host_renderer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-10-01T22:58:39Z",
+      "side": 1,
+      "message": "nit: the path is `host/libs/screen_connector/screen_connector_common.h`",
+      "range": {
+        "startLine": 51,
+        "startChar": 34,
+        "endLine": 51,
+        "endChar": 69
+      },
+      "revId": "c829bcfd0161c74131241d831d62d6110275791e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
