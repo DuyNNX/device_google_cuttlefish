@@ -52,6 +52,7 @@ class TeeUiFrameWrapper {
     const std::uint32_t stride_bytes = AlignToPowerOf2(w * 8, 4);
     return stride_bytes * static_cast<std::uint32_t>(h);
   }
+
   int w_;
   int h_;
   TeeUiFrame teeui_frame_;
@@ -84,13 +85,20 @@ class ConfUiRenderer {
                   const std::string& locale, const bool inverted,
                   const bool magnified);
 
+  bool IsInConfirm(const std::uint32_t x, const std::uint32_t y) {
+    return IsInside<teeui::LabelOK>(x, y);
+  }
+  bool IsInCancel(const std::uint32_t x, const std::uint32_t y) {
+    return IsInside<teeui::LabelCancel>(x, y);
+  }
+
  private:
   struct Boundary {            // inclusive but.. LayoutElement's size is float
     std::uint32_t x, y, w, h;  // (x, y) is the top left
   };
 
   template <typename LayoutElement>
-  Boundary GetBoundary(LayoutElement&& e) {
+  Boundary GetBoundary(LayoutElement&& e) const {
     auto box = e.bounds_;
     Boundary b;
     // (x,y) is left top. so floor() makes sense
@@ -103,6 +111,14 @@ class ConfUiRenderer {
     return b;
   }
 
+  template <typename Element>
+  bool IsInside(const std::uint32_t x, const std::uint32_t y) const {
+    auto box = GetBoundary(std::get<Element>(layout_));
+    if (x >= box.x && x <= box.x + box.w && y >= box.y && y <= box.y + box.h) {
+      return true;
+    }
+    return false;
+  }
   // essentially, to repaint from the scratch, so returns new frame
   // when successful. Or, nullopt
   std::optional<TeeUiFrameWrapper> RepaintRawFrame(const int w, const int h);
