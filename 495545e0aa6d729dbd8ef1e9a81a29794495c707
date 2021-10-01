@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d915b99_f66cc9fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-10-01T16:24:18Z",
+      "side": 1,
+      "message": "Thanks for the clarifications. I think what you are saying is that this change provides a compromise between a R/O virtio_blk device (which we\u0027ve had experience with and doesn\u0027t work well) and requiring the on-disk system images to be opened R/W. By marking the partitions read_only, we only affect the way the source images are opened, we are not making the disk read-only - and so writes continue to go to the overlay. Sounds good to me. What do you think Cody?",
+      "revId": "495545e0aa6d729dbd8ef1e9a81a29794495c707",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29caad28_e8400780",
