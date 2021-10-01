@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e6f622a_6f271246",
+        "filename": "shared/phone/device_vendor.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-01T20:20:08Z",
+      "side": 0,
+      "message": "As far as I can tell this TODO is correct. I don\u0027t see these modules in the tree, so removing them in this change for cleanup.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 0
+      },
+      "revId": "95ef385f28dd6ca135a3d084e2307f2d4c17b946",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
