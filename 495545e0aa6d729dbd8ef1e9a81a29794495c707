@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d8c4aa4_9170c3d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1898322
+      },
+      "writtenOn": "2021-10-01T09:32:57Z",
+      "side": 1,
+      "message": "Thanks for your comments. I have verified that the change does not cause undesired results, see my replies. \n",
+      "revId": "495545e0aa6d729dbd8ef1e9a81a29794495c707",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29caad28_e8400780",
@@ -24,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4098bbca_a4c36265",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1898322
+      },
+      "writtenOn": "2021-10-01T09:32:57Z",
+      "side": 1,
+      "message": "The change affects configuration passed to `crosvm create_qcow2` which will not try to open those image files in R/W mode.\nI have verified that with the change crosvm still mounts overlay, composite and sdcard images in R/W mode:\n`\n--rwdisk\u003d/cuttlefish/runtime_02/instance.2/overlay.img \n--rwdisk\u003d/cuttlefish/runtime_02/instance.2/persistent_composite.img \n--rwdisk\u003d/cuttlefish/runtime_02/instance.2/sdcard.img\n`\nIn `adb shell` changes to /system and /sdcard mounts are written successfully and survive `reboot -p` and the following cuttlefish stop/start. The `reboot -p` is needed to flush changes on disk (stop_cvd does not flush data before crosvm stop)",
+      "parentUuid": "29caad28_e8400780",
+      "range": {
+        "startLine": 140,
+        "startChar": 5,
+        "endLine": 140,
+        "endChar": 24
+      },
+      "revId": "495545e0aa6d729dbd8ef1e9a81a29794495c707",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bdbe7d8_ec6d5313",
@@ -37,6 +78,30 @@
       "writtenOn": "2021-09-30T17:50:36Z",
       "side": 1,
       "message": "Super can\u0027t be read-only because \"adb remount\" uses the spare area for the userdata overlayfs.",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 186,
+        "endChar": 5
+      },
+      "revId": "495545e0aa6d729dbd8ef1e9a81a29794495c707",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "764921cc_f2521d91",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1898322
+      },
+      "writtenOn": "2021-10-01T09:32:57Z",
+      "side": 1,
+      "message": "I have verified that `adb remount` is not blocked. \nI was also able to create a file in /system, I also verified that the created file is stored to overlay.img. The system.img is not changed on binary level, also timestamp is not updated.\n\nThe modification of system.img by a CVD would cause problems as different CVDs would affect each other.",
+      "parentUuid": "4bdbe7d8_ec6d5313",
       "range": {
         "startLine": 182,
         "startChar": 0,
