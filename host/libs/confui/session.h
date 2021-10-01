@@ -104,6 +104,9 @@ class Session {
 
   void ScheduleToTerminate();
 
+  bool IsInverted() const;
+  bool IsMagnified() const;
+
   const std::string session_id_;
   const std::uint32_t display_num_;
   ConfUiRenderer renderer_;

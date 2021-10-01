@@ -16,6 +16,8 @@
 
 #include "host/libs/confui/session.h"
 
+#include <algorithm>
+
 namespace cuttlefish {
 namespace confui {
 
@@ -39,9 +41,23 @@ bool Session::IsConfUiActive() const {
   return false;
 }
 
+template <typename C, typename T>
+static bool Contains(const C& c, T&& item) {
+  auto itr = std::find(c.begin(), c.end(), std::forward<T>(item));
+  return itr != c.end();
+}
+
+bool Session::IsInverted() const {
+  return Contains(ui_options_, teeui::UIOption::AccessibilityInverted);
+}
+
+bool Session::IsMagnified() const {
+  return Contains(ui_options_, teeui::UIOption::AccessibilityMagnified);
+}
+
 bool Session::RenderDialog() {
-  renderer_.InitDialog(display_num_, prompt_text_, locale_,
-                       false /* is_inverted */, false /* is_magnified */);
+  renderer_.InitDialog(display_num_, prompt_text_, locale_, IsInverted(),
+                       IsMagnified());
   auto [teeui_frame, is_success] = renderer_.RenderRawFrame();
   if (!is_success) {
     return false;

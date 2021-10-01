@@ -44,7 +44,7 @@ bool ConfUiRenderer::InitDialog(const std::uint32_t display,
   is_magnified_ = magnified;
   lang_id_ = locale;
   prompt_text_ = confirmation_msg;
-  SetDeviceContext(current_width_, current_height_);
+  SetDeviceContext(current_width_, current_height_, is_magnified_);
   layout_ = teeui::instantiateLayout(teeui::ConfUILayout(), ctx_);
   if (auto error = UpdateLocale()) {
     ConfUiLog(ERROR) << "Update Translation Error: " << Enum2Base(error.code());
@@ -82,7 +82,8 @@ teeui::Error ConfUiRenderer::UpdateTranslations() {
 }
 
 void ConfUiRenderer::SetDeviceContext(const unsigned long long w,
-                                      const unsigned long long h) {
+                                      const unsigned long long h,
+                                      const bool is_magnified) {
   using namespace teeui;
   const auto screen_width = operator""_px(w);
   const auto screen_height = operator""_px(h);
@@ -94,6 +95,10 @@ void ConfUiRenderer::SetDeviceContext(const unsigned long long w,
   ctx_.setParam<VolUpButtonBottom>(50.26_mm);
   ctx_.setParam<DefaultFontSize>(14_dp);
   ctx_.setParam<BodyFontSize>(16_dp);
+  if (is_magnified) {
+    ctx_.setParam<DefaultFontSize>(18_dp);
+    ctx_.setParam<BodyFontSize>(20_dp);
+  }
 }
 
 teeui::Error ConfUiRenderer::UpdatePixels(TeeUiFrameWrapper& raw_frame,

@@ -114,7 +114,8 @@ class ConfUiRenderer {
   bool InitLayout(const std::string& lang_id);
   teeui::Error UpdateTranslations();
   teeui::Error UpdateLocale();
-  void SetDeviceContext(const unsigned long long w, const unsigned long long h);
+  void SetDeviceContext(const unsigned long long w, const unsigned long long h,
+                        bool is_magnified);
 
   // effectively, will be send to teeui as a callback function
   teeui::Error UpdatePixels(TeeUiFrameWrapper& buffer, std::uint32_t x,
