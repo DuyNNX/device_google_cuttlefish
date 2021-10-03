@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd3f0136_e44e7948",
+        "filename": "common/libs/confui/protocol_types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-10-03T19:27:28Z",
+      "side": 1,
+      "message": "I will change it so, and mark this resolved later.",
+      "parentUuid": "ce591f1a_5f5edd9e",
+      "range": {
+        "startLine": 218,
+        "startChar": 2,
+        "endLine": 218,
+        "endChar": 22
+      },
+      "revId": "13564e26577c0926614193bdab734df863b021a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d4f708bb_8545e2b1",
         "filename": "host/libs/confui/host_server.h",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-01T23:15:03Z",
       "side": 1,
       "message": "Does this need to be a shared_ptr? It looks like curr_session_ isn\u0027t shared with anything else still.\n\nSee go/cpp-primer#shared_ptr",
+      "range": {
+        "startLine": 117,
+        "startChar": 7,
+        "endLine": 117,
+        "endChar": 17
+      },
+      "revId": "13564e26577c0926614193bdab734df863b021a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "feba313e_7951ef69",
+        "filename": "host/libs/confui/host_server.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-10-03T19:27:28Z",
+      "side": 1,
+      "message": "I believe this should be `shared_ptr`. It is read by multiple threads while one thread still can make it nullptr.",
+      "parentUuid": "d4f708bb_8545e2b1",
       "range": {
         "startLine": 117,
         "startChar": 7,
