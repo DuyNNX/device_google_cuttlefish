@@ -47,14 +47,14 @@ on fs
     mount_all --early
     restorecon_recursive /vendor
 
-    # works around framework netiface enumeration issue
-    start rename_eth0
-
     # So GceBootReporter can print to kmsg
     chmod 622 /dev/kmsg
 
-on fs && property:ro.vendor.wifi_impl=virt_wifi
-    start setup_wifi
+#on fs && property:apexd.status=ready
+#    start rename_eth0
+
+#on fs && property:ro.vendor.wifi_impl=virt_wifi && property:apexd.status=ready
+#    start setup_wifi
 
 on post-fs
     # set RLIMIT_MEMLOCK to 64MB
