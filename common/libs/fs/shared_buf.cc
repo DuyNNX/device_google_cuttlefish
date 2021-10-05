@@ -47,15 +47,16 @@ ssize_t WriteAll(SharedFD fd, const char* buf, size_t size) {
 ssize_t ReadExact(SharedFD fd, char* buf, size_t size) {
   size_t total_read = 0;
   ssize_t read = 0;
-  while ((read = fd->Read((void*)&(buf[total_read]), size - total_read)) > 0) {
+  while (total_read < size) {
+    read = fd->Read((void*)&(buf[total_read]), size - total_read);
     if (read < 0) {
       errno = fd->GetErrno();
       return read;
     }
-    total_read += read;
-    if (total_read == size) {
+    if (read == 0) {
       break;
     }
+    total_read += read;
   }
   return total_read;
 }
