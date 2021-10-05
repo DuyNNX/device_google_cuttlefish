@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc6861ed_03221cb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-10-05T02:51:56Z",
+      "side": 1,
+      "message": "Please add wmediumd_control to the cvd host tools.",
+      "revId": "f891a512e0c8a90248c47654c3266b35dd55579e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82ce2594_51191d65",
