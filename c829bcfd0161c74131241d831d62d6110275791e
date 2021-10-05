@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10821331_24cd3de0",
+        "filename": "host/libs/confui/host_renderer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-10-05T21:55:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "198152e4_f2571516",
+      "range": {
+        "startLine": 34,
+        "startChar": 40,
+        "endLine": 34,
+        "endChar": 62
+      },
+      "revId": "c829bcfd0161c74131241d831d62d6110275791e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6a6b374_3dedebad",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-01T22:58:39Z",
       "side": 1,
       "message": "Can this class be created with a static factory method (i.e. `std::unique_ptr\u003cConfUiRenderer\u003e Create(...)` rather than use an init method?\n\nSee https://abseil.io/tips/42 / go/totw/42\n\n\u003e If your class’s initialization logic can’t avoid the possibility of failure, one common approach is to give the class an initializer method (also called an “init method”), which performs any initialization work that might fail, and signals that failure via its return value. The assumption is usually that the user will call this method immediately after construction, and if it fails the user will immediately destroy the object. However, these assumptions are not always documented, nor always obeyed. It’s all too easy for users to start calling other methods before initialization, or after initialization has failed.",
+      "range": {
+        "startLine": 36,
+        "startChar": 21,
+        "endLine": 36,
+        "endChar": 31
+      },
+      "revId": "c829bcfd0161c74131241d831d62d6110275791e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86f1f1c6_001e36ae",
+        "filename": "host/libs/confui/host_renderer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-10-05T21:55:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f6a6b374_3dedebad",
       "range": {
         "startLine": 36,
         "startChar": 21,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "678e68b0_432b1a45",
+        "filename": "host/libs/confui/host_renderer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-10-05T21:55:15Z",
+      "side": 1,
+      "message": "I guess as the `raw_frame_` field is now a pointer, I could replace this with a pointer rather than a pair of reference and bool.",
+      "parentUuid": "96c04d38_a2c4443a",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 36
+      },
+      "revId": "c829bcfd0161c74131241d831d62d6110275791e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac222109_19e4ac5e",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-10-01T22:58:39Z",
       "side": 1,
       "message": "This will not guarantee that `w_` and `h_` are set to 0.\n\nSample program:\n\n  // test.cpp\n  #include \u003ccstdint\u003e\n  #include \u003ciostream\u003e\n\n  struct DataType {\n      DataType() \u003d default;\n      std::uint32_t a;\n      std::uint32_t b;\n  };\n\n  int main() {\n      DataType value;\n      std::cout \u003c\u003c value.a \u003c\u003c std::endl;\n      std::cout \u003c\u003c value.b \u003c\u003c std::endl;\n  }\n\nExecution:\n\n  $ g++ test.cpp -o testcpp\n  $ valgrind ./testcpp\n\nThis produces \"Use of uninitialised value of size 8\" errors.\n\nChanging the constructor to\n\n  TeeUiFrameWrapper() : w_(0), h_(0) {}\n\nsolves the problem.",
+      "range": {
+        "startLine": 40,
+        "startChar": 24,
+        "endLine": 40,
+        "endChar": 32
+      },
+      "revId": "c829bcfd0161c74131241d831d62d6110275791e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3dc1922_89299c0f",
+        "filename": "host/libs/confui/host_renderer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-10-05T21:55:15Z",
+      "side": 1,
+      "message": "Deleted the default constructor. Instead, when it\u0027s not ready, it\u0027d be a `nullptr`.",
+      "parentUuid": "ac222109_19e4ac5e",
       "range": {
         "startLine": 40,
         "startChar": 24,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71f42f33_b24f29dc",
+        "filename": "host/libs/confui/host_renderer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-10-05T21:55:15Z",
+      "side": 1,
+      "message": "The default constructor is not intended to be used. I think this class should not have a default constructor. And the field of this type should be in a form of pointer or so, which could represent `null`. Removed Clear(), replace the raw_frame_ field with a `shared_ptr`. It is, by the way, `shared_ptr` as opposed to `unique_ptr` because:\n 1. The `raw_frame_` may be requested multiple times even though it hasn\u0027t changed\n 2. While another thread/caller uses the frame, the frame should be still stored in `ConfUiRenderer` for future uses",
+      "parentUuid": "020d9a09_6cc8b2d6",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 40
+      },
+      "revId": "c829bcfd0161c74131241d831d62d6110275791e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d32bbb5_cc36c23d",
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a09fc1d_bcf40c6b",
+        "filename": "host/libs/confui/host_renderer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-10-05T21:55:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4d32bbb5_cc36c23d",
+      "range": {
+        "startLine": 50,
+        "startChar": 16,
+        "endLine": 50,
+        "endChar": 33
+      },
+      "revId": "c829bcfd0161c74131241d831d62d6110275791e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ac73726_b6587c45",
@@ -152,6 +296,30 @@
       "writtenOn": "2021-10-01T22:58:39Z",
       "side": 1,
       "message": "nit: the path is `host/libs/screen_connector/screen_connector_common.h`",
+      "range": {
+        "startLine": 51,
+        "startChar": 34,
+        "endLine": 51,
+        "endChar": 69
+      },
+      "revId": "c829bcfd0161c74131241d831d62d6110275791e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52ecdc95_0d1e82c2",
+        "filename": "host/libs/confui/host_renderer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-10-05T21:55:15Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8ac73726_b6587c45",
       "range": {
         "startLine": 51,
         "startChar": 34,
