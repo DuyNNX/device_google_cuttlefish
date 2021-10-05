@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88bcff67_1b6f2b1a",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-10-05T17:51:49Z",
+      "side": 1,
+      "message": "I don\u0027t think sensor data should be handled by gnss gprc proxy. It should be a separate proxy that gnss grpc proxy connects to.\n\nIf you don\u0027t want to solve this problem right now, please remove the sensorhvc from this CL.",
+      "range": {
+        "startLine": 356,
+        "startChar": 13,
+        "endLine": 356,
+        "endChar": 35
+      },
+      "revId": "f5920045710bc7d8d74212375927916259208a33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
