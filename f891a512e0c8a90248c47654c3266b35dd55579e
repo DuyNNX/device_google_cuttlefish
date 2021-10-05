@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82ce2594_51191d65",
+        "filename": "host/commands/wmediumd_control/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-10-05T02:39:09Z",
+      "side": 1,
+      "message": "Can we have a counterpart of this? For example, print current settings including SNR?",
+      "range": {
+        "startLine": 34,
+        "startChar": 9,
+        "endLine": 34,
+        "endChar": 16
+      },
+      "revId": "f891a512e0c8a90248c47654c3266b35dd55579e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fbb1f31_6914a602",
+        "filename": "host/commands/wmediumd_control/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-10-05T02:39:09Z",
+      "side": 1,
+      "message": "std::cerr? (including the others)",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 13
+      },
+      "revId": "f891a512e0c8a90248c47654c3266b35dd55579e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bc8a6c4_add984dc",
+        "filename": "host/commands/wmediumd_control/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-10-05T02:39:09Z",
+      "side": 1,
+      "message": "libbase provides ParseUint. Can you use it?",
+      "range": {
+        "startLine": 87,
+        "startChar": 21,
+        "endLine": 87,
+        "endChar": 27
+      },
+      "revId": "f891a512e0c8a90248c47654c3266b35dd55579e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1630125b_86d26855",
+        "filename": "host/commands/wmediumd_control/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-10-05T02:39:09Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 140,
+        "startChar": 34,
+        "endLine": 140,
+        "endChar": 41
+      },
+      "revId": "f891a512e0c8a90248c47654c3266b35dd55579e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
