@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53ee7b48_aaf7f3db",
+        "filename": "common/libs/confui/protocol_types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-10-05T23:08:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd3f0136_e44e7948",
+      "range": {
+        "startLine": 218,
+        "startChar": 2,
+        "endLine": 218,
+        "endChar": 22
+      },
+      "revId": "13564e26577c0926614193bdab734df863b021a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4f708bb_8545e2b1",
