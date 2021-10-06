@@ -83,6 +83,12 @@ int memfd_create_wrapper(const char* name, unsigned int flags) {
 #endif
 }
 
+bool IsRegularFile(const int fd) {
+  struct stat info;
+  TEMP_FAILURE_RETRY(fstat(fd, &info));
+  return S_ISREG(info.st_mode);
+}
+
 }  // namespace
 
 bool FileInstance::CopyFrom(FileInstance& in, size_t length) {
@@ -714,6 +720,9 @@ ssize_t FileInstance::Truncate(off_t length) {
 }
 
 ssize_t FileInstance::Write(const void* buf, size_t count) {
+  if (count == 0 && !IsRegular()) {
+    return 0;
+  }
   errno = 0;
   ssize_t rval = TEMP_FAILURE_RETRY(write(fd_, buf, count));
   errno_ = errno;
@@ -734,7 +743,8 @@ bool FileInstance::IsATTY() {
   return rval;
 }
 
-FileInstance::FileInstance(int fd, int in_errno) : fd_(fd), errno_(in_errno) {
+FileInstance::FileInstance(int fd, int in_errno)
+    : fd_(fd), errno_(in_errno), is_regular_(IsRegularFile(fd_)) {
   // Ensure every file descriptor managed by a FileInstance has the CLOEXEC
   // flag
   TEMP_FAILURE_RETRY(fcntl(fd, F_SETFD, FD_CLOEXEC));
