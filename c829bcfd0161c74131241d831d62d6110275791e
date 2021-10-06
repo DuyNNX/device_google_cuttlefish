@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "466fb365_cc9ba97c",
+        "filename": "host/libs/confui/host_renderer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-10-06T05:39:14Z",
+      "side": 1,
+      "message": "The idea behind the static factory method is that the client doesn\u0027t need to use an \"IsSetUpSuccessful\" check: the point is that `GenerateRenderer` would return an empty/nullptr std::unique_ptr\u003cConfUiRenderer\u003e instance, so that instances of the class are either created successfully or don\u0027t exist, there is no \"invalid\" or \"constructed incorrectly\" state for the instance that a client has to be aware of.\n\nThis can be implemented by using the simplest possible constructor, and moving as much logic as possible into the static factory method, even setting private variables.\n\nExample implementation: https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/frontend/webrtc/lib/local_recorder.cpp;l\u003d87;drc\u003da0f52023bf9d9bd23730c8d238a31c8bf50b14a1",
+      "parentUuid": "86f1f1c6_001e36ae",
+      "range": {
+        "startLine": 36,
+        "startChar": 21,
+        "endLine": 36,
+        "endChar": 31
+      },
+      "revId": "c829bcfd0161c74131241d831d62d6110275791e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96c04d38_a2c4443a",
         "filename": "host/libs/confui/host_renderer.cc",
         "patchSetId": 6
