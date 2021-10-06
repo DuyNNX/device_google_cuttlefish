@@ -51,6 +51,41 @@
       "parentUuid": "9e24f305_d31c771e",
       "revId": "a4ccc9553106c1fbe37bd78fca0da245c3c456ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ea3c2a5_7cb95e92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-10-06T22:32:37Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "a4ccc9553106c1fbe37bd78fca0da245c3c456ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf19cf0e_f3dc92f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-10-06T22:32:37Z",
+      "side": 1,
+      "message": "Tested with the command\n\n  acloud create --build-target aosp_cf_x86_64_phone-userdebug --build-id P26282694 --kernel-branch aosp_kernel-common-android-mainline --kernel_build_target kernel_virt_x86_64\n\nKernel version in `kernel.log`:\n\n  Linux kernel version 5.15.0-rc4-mainline-08382-g253e6970fed9-ab7798237 (build-user@build-host) #1 SMP PREEMPT Wed Oct 6 07:24:37 UTC 2021\n\nab/7798237 was the latest at the time. P26282694 is a presubmit build for this CL.",
+      "parentUuid": "f21dcc81_c9cf21dd",
+      "revId": "a4ccc9553106c1fbe37bd78fca0da245c3c456ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
