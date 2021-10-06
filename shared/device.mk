@@ -191,7 +191,7 @@ PRODUCT_PACKAGES += \
     ip \
     sleep \
     tcpdump \
-    wpa_supplicant \
+    wpa_supplicant_cf \
     wificond \
 
 #
