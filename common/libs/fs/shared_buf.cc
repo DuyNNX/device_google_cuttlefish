@@ -39,6 +39,9 @@ ssize_t WriteAll(SharedFD fd, const char* buf, size_t size) {
       errno = fd->GetErrno();
       return written;
     }
+    if (written == 0) {
+      break;
+    }
     total_written += written;
   }
   return total_written;
