@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d255733_cb8c3ab7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-06T19:51:03Z",
+      "side": 1,
+      "message": "Addressing merge conflict in http://ag/15994862\n\n(conflict due to supplicant 1.4 in init.vendor.rc)",
+      "revId": "dc428c7d18902d02086baacdeed4e33b59013663",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
