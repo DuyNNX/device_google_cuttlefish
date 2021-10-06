@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43044f86_c1e74528",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080813
+      },
+      "writtenOn": "2021-10-06T10:14:43Z",
+      "side": 1,
+      "message": "Hi,\n\nCan you also apply the patch for \u0027device/google/cuttlefish/shared/config/init.vendor.rc\u0027: b/181661662#comment2.\n\nOtherwise, there will be a presubmit error after enabling this: b/181128104#comment9.\n\nThanks,",
+      "revId": "ec5f9f24c443aa2fd439ccaff36bb286f01eb817",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
