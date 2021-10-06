@@ -644,11 +644,7 @@ endif
 
 # wifi
 
-# Default to false, even if LOCAL_PREFER_VENDOR_APEX, because this
-# APEX involves a prebuilt wpa_supplicant that may become out of date.
-WIFI_IMPL_APEX ?= false
-ifeq ($(WIFI_IMPL_APEX),true)
-$(warning Using wifi impl vendor APEX, which includes a prebuilt wpa_supplicant.)
+ifeq ($(LOCAL_PREFER_VENDOR_APEX),true)
 PRODUCT_PACKAGES += com.google.cf.wifi
 # TODO(b/189970852): Convert com.google.cf.wifi to use mac8011_hwsim_virtio
 PRODUCT_VENDOR_PROPERTIES += ro.vendor.wifi_impl=virt_wifi

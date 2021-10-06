@@ -1,10 +1,10 @@
-service rename_eth0 /apex/com.android.wifi.impl/bin/rename_netiface eth0 rmnet0
+service rename_eth0 /apex/com.android.wifi.hal/bin/rename_netiface eth0 rmnet0
     oneshot
 
-service setup_wifi /apex/com.android.wifi.impl/bin/setup_wifi
+service setup_wifi /apex/com.android.wifi.hal/bin/setup_wifi
     oneshot
 
-service wpa_supplicant /apex/com.android.wifi.impl/bin/hw/wpa_supplicant_prebuilt -g@android:wpa_wlan0
+service wpa_supplicant /apex/com.android.wifi.hal/bin/hw/wpa_supplicant_cf -g@android:wpa_wlan0
     interface android.hardware.wifi.supplicant@1.0::ISupplicant default
     interface android.hardware.wifi.supplicant@1.1::ISupplicant default
     interface android.hardware.wifi.supplicant@1.2::ISupplicant default

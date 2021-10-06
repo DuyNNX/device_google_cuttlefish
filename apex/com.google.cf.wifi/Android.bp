@@ -41,37 +41,10 @@ prebuilt_etc {
     installable: false,
 }
 
-// wpa_supplicant is provided as a prebuilt binary because
-// it is defined by an Android.mk, which cannot be used as
-// an input to this (Android.bp) APEX module.
-// See b/180374968 for discussion on wpa_supplicant Android.mk.
-cc_prebuilt_binary {
-    name: "wpa_supplicant_prebuilt",
-    srcs: ["wpa_supplicant"],
-    relative_install_path: "hw",
-    host_supported: false,
-    soc_specific: true,
-    shared_libs: [
-        "android.hardware.wifi.supplicant@1.0",
-        "android.hardware.wifi.supplicant@1.1",
-        "android.hardware.wifi.supplicant@1.2",
-        "android.hardware.wifi.supplicant@1.3",
-        "libbase",
-        "libc++",
-        "libcrypto",
-        "libcutils",
-        "libhidlbase",
-        "libkeystore-engine-wifi-hidl",
-        "libkeystore-wifi-hidl",
-        "liblog",
-        "libnl",
-        "libssl",
-        "libutils",
-    ],
-}
-
 apex {
     name: "com.google.cf.wifi",
+    // Name expected by wpa_supplicant when it looks for config files.
+    apex_name: "com.android.wifi.hal",
     manifest: "apex_manifest.json",
     key: "com.google.cf.wifi.key",
     certificate: ":com.google.cf.wifi.certificate",
@@ -83,7 +56,7 @@ apex {
     binaries: [
         "rename_netiface",
         "setup_wifi",
-        "wpa_supplicant_prebuilt",
+        "wpa_supplicant_cf",
     ],
     prebuilts: [
         "android.hardware.wifi.prebuilt.xml",
