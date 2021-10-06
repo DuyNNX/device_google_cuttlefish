@@ -175,6 +175,12 @@ bool FileInstance::IsSet(fd_set* in) const {
   return false;
 }
 
+bool FileInstance::IsRegular() {
+  struct stat info;
+  fstat(fd_, &info);
+  return S_ISREG(info.st_mode);
+}
+
 #if ENABLE_GCE_SHARED_FD_LOGGING
 void FileInstance::Log(const char* message) {
   LOG(INFO) << message;
@@ -714,6 +720,10 @@ ssize_t FileInstance::Truncate(off_t length) {
 }
 
 ssize_t FileInstance::Write(const void* buf, size_t count) {
+  if (count == 0 && !IsRegular()) {
+    // not specified, not recommended to use this but we ignore
+    return 0;
+  }
   errno = 0;
   ssize_t rval = TEMP_FAILURE_RETRY(write(fd_, buf, count));
   errno_ = errno;
