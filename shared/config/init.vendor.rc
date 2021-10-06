@@ -138,7 +138,7 @@ on early-boot && property:ro.boot.vsock_keyboard_port=*
    enable vsoc_input_service
    start vsoc_input_service
 
-service wpa_supplicant /vendor/bin/hw/wpa_supplicant -g@android:wpa_wlan0
+service wpa_supplicant /vendor/bin/hw/wpa_supplicant_cf -g@android:wpa_wlan0
     interface android.hardware.wifi.supplicant@1.0::ISupplicant default
     interface android.hardware.wifi.supplicant@1.1::ISupplicant default
     interface android.hardware.wifi.supplicant@1.2::ISupplicant default
