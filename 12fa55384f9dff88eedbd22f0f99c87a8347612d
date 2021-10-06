@@ -16,6 +16,24 @@
       "message": "Could we move some of these implied cflags into the wpa_supplicant bp change and then make this list additive?",
       "revId": "12fa55384f9dff88eedbd22f0f99c87a8347612d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a2eab2f_2b3a0375",
+        "filename": "guest/hals/wpa_supplicant/Android.bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-06T21:54:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "351c59a2_3a874b92",
+      "revId": "12fa55384f9dff88eedbd22f0f99c87a8347612d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
