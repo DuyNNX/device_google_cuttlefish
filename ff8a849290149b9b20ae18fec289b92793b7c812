@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "359febf6_68251e7a",
+        "filename": "apex/com.google.cf.wifi/Android.bp",
+        "patchSetId": 11
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-06T18:49:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc52cbf8_e1019e7d",
+      "revId": "ff8a849290149b9b20ae18fec289b92793b7c812",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff9ffce6_748c9df8",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fae4d9ae_4f8a136f",
+        "filename": "apex/com.google.cf.wifi/apex_manifest.json",
+        "patchSetId": 11
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-06T18:49:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff9ffce6_748c9df8",
+      "range": {
+        "startLine": 2,
+        "startChar": 28,
+        "endLine": 2,
+        "endChar": 32
+      },
+      "revId": "ff8a849290149b9b20ae18fec289b92793b7c812",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "945c96b4_2f8b9240",
@@ -54,6 +96,30 @@
       "writtenOn": "2021-10-06T00:52:13Z",
       "side": 1,
       "message": "Will we have a new target where this is set to true?",
+      "range": {
+        "startLine": 649,
+        "startChar": 0,
+        "endLine": 649,
+        "endChar": 23
+      },
+      "revId": "ff8a849290149b9b20ae18fec289b92793b7c812",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63d4e9f2_f3537332",
+        "filename": "shared/device.mk",
+        "patchSetId": 11
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-06T18:49:37Z",
+      "side": 1,
+      "message": "Removed this flag and defaulting to true (for cuttlefish builds that set LOCAL_PREFER_VENDOR_APEX, which is currently aosp_cf_x86_64_phone) now that we build wpa_supplicant from source.",
+      "parentUuid": "945c96b4_2f8b9240",
       "range": {
         "startLine": 649,
         "startChar": 0,
