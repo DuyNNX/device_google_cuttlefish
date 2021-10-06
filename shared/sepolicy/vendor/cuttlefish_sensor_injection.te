@@ -7,9 +7,9 @@ allow cuttlefish_sensor_injection shell:fd use;
 
 # Allow cuttlefish_sensor_injection to communicate over adb connection.
 allow cuttlefish_sensor_injection adbd:fd use;
-allow cuttlefish_sensor_injection adbd:unix_stream_socket { read write };
+allow cuttlefish_sensor_injection adbd:unix_stream_socket { read write getattr };
 # Needed to run the binary directly via adb socket.
-allow cuttlefish_sensor_injection devpts:chr_file { read write };
+allow cuttlefish_sensor_injection devpts:chr_file { read write getattr };
 
 # Grant cuttlefish_sensor_injection access to the ISensors HAL.
 hal_client_domain(cuttlefish_sensor_injection, hal_sensors)

@@ -5,4 +5,4 @@ hal_server_domain(hal_bluetooth_remote, hal_bluetooth)
 
 init_daemon_domain(hal_bluetooth_remote)
 
-allow hal_bluetooth_remote bt_device:chr_file { open read write ioctl};
+allow hal_bluetooth_remote bt_device:chr_file { open read write getattr ioctl};
