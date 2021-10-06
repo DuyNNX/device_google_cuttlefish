@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b99f7001_de9598a1",
+        "filename": "common/libs/fs/shared_buf.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-10-06T02:25:46Z",
+      "side": 1,
+      "message": "This should be incorporated into the comment in the header, rather than being part of the source.\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/fs/shared_buf.h;l\u003d57;drc\u003de077d945e062cf29918953fb5ee235b85eac0856\n\nFollowing https://google.github.io/styleguide/cppguide.html#Function_Comments\n\n\u003e Declaration comments describe use of the function (when it is non-obvious); comments at the definition of a function describe operation.\n\nIn other words, headers should have comments relevant to the users of a function, source files should have comments relevant to the internals of a function.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 3
+      },
+      "revId": "a623b7cff4b5f0b9175915068a98f37e7fb0d81a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d7a016a_85ca9e76",
+        "filename": "common/libs/fs/shared_buf.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-10-06T02:25:46Z",
+      "side": 1,
+      "message": "nit: this could have less nesting if it was structured as\n\n  if (read \u003c 0) {\n    ...\n  } else if (read \u003d\u003d 0) {\n    ...\n  }\n  ...",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 21
+      },
+      "revId": "a623b7cff4b5f0b9175915068a98f37e7fb0d81a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
