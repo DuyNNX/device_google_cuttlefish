@@ -22,6 +22,30 @@
       },
       "revId": "6186109e3696c2a219021b9a8c795a7f1e1758cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49d97491_c4af462b",
+        "filename": "common/libs/fs/shared_fd.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-10-07T23:34:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "01f13b99_9f055584",
+      "range": {
+        "startLine": 723,
+        "startChar": 20,
+        "endLine": 723,
+        "endChar": 32
+      },
+      "revId": "6186109e3696c2a219021b9a8c795a7f1e1758cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
