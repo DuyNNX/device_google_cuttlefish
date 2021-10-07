@@ -43,7 +43,12 @@ func cvdHostPackageFactory() android.Module {
 type dependencyTag struct {
 	blueprint.BaseDependencyTag
 	android.InstallAlwaysNeededDependencyTag // to force installation of both "deps" and manually added dependencies
-	android.PackagingItemAlwaysDepTag  // to force packaging of both "deps" and manually added dependencies
+	android.PackagingItemAlwaysDepTag        // to force packaging of both "deps" and manually added dependencies
+}
+
+// TODO(b/201696252): Evaluate whether licenses should be propagated through this dependency.
+func (t dependencyTag) PropagateLicenses() bool {
+	return false
 }
 
 var cvdHostPackageDependencyTag = dependencyTag{}
