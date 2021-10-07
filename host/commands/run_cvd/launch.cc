@@ -17,6 +17,7 @@
 
 #include <android-base/logging.h>
 
+#include <fstream>
 #include <unordered_set>
 #include <utility>
 #include <vector>
@@ -749,7 +750,8 @@ class OpenWrt : public CommandSource {
       ap_cmd.Cmd().AddParameter("--disable-sandbox");
     }
 
-    ap_cmd.Cmd().AddParameter("--root=", config_.ap_rootfs_image());
+    ap_cmd.Cmd().AddParameter("--rwroot=",
+                              instance_.PerInstancePath("ap_rootfs.img"));
     ap_cmd.Cmd().AddParameter(config_.ap_kernel_image());
 
     return single_element_emplace(std::move(ap_cmd.Cmd()));
@@ -757,7 +759,7 @@ class OpenWrt : public CommandSource {
 
   // Feature
   bool Enabled() const override {
-#ifdef ENFORCE_MAC80211_HWSIM
+#ifndef ENFORCE_MAC80211_HWSIM
     return false;
 #else
     return instance_.start_ap();
@@ -767,7 +769,14 @@ class OpenWrt : public CommandSource {
   std::unordered_set<Feature*> Dependencies() const override { return {}; }
 
  protected:
-  bool Setup() override { return true; }
+  bool Setup() override {
+    std::ifstream src(config_.ap_rootfs_image(), std::ios::binary);
+    std::ofstream dst(instance_.PerInstancePath("ap_rootfs.img"),
+                      std::ios::binary | std::ios_base::trunc);
+
+    dst << src.rdbuf();
+    return true;
+  }
 
  private:
   const CuttlefishConfig& config_;
