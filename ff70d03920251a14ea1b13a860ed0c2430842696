@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a04c1316_6e690e57",
+        "filename": "common/libs/fs/shared_fd.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-10-07T23:39:14Z",
+      "side": 1,
+      "message": "Sorry, missed this the first time. if fstat fails, we should probably consider it not a regular file for safety.",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 39
+      },
+      "revId": "ff70d03920251a14ea1b13a860ed0c2430842696",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05e919da_7136183d",
+        "filename": "common/libs/fs/shared_fd.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-10-07T23:39:14Z",
+      "side": 1,
+      "message": "Calling the variable `is_regular_file_` would make the variable name more descriptive and make the comment unnecessary.\n\nhttps://google.github.io/styleguide/cppguide.html#Variable_Comments",
+      "range": {
+        "startLine": 325,
+        "startChar": 2,
+        "endLine": 325,
+        "endChar": 41
+      },
+      "revId": "ff70d03920251a14ea1b13a860ed0c2430842696",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
