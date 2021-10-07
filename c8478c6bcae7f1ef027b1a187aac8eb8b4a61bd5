@@ -1,6 +1,30 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c614f5f_87ad6b52",
+        "filename": "host/libs/confui/host_renderer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-10-07T19:00:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "466fb365_cc9ba97c",
+      "range": {
+        "startLine": 36,
+        "startChar": 21,
+        "endLine": 36,
+        "endChar": 31
+      },
+      "revId": "c8478c6bcae7f1ef027b1a187aac8eb8b4a61bd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cda349fd_6a485868",
@@ -14,6 +38,30 @@
       "writtenOn": "2021-10-06T05:39:14Z",
       "side": 1,
       "message": "As this function always creates the object, it could still return a std::unique_ptr. There is an automatic conversion from std::unique_ptr to std::shared_ptr, so the client can decide if it needs to store it as a std::shared_ptr.\n\nhttps://stackoverflow.com/a/37885232\n\n\u003e This is a key part of why std::unique_ptr is so well suited as a factory function return type. Factory functions can’t know whether callers will want to use exclusive ownership semantics for the object they return or whether shared ownership (i.e., std::shared_ptr) would be more appropriate. By returning a std::unique_ptr, factories provide callers with the most efficient smart pointer, but they don’t hinder callers from replacing it with its more flexible sibling.",
+      "range": {
+        "startLine": 204,
+        "startChar": 6,
+        "endLine": 204,
+        "endChar": 22
+      },
+      "revId": "c8478c6bcae7f1ef027b1a187aac8eb8b4a61bd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec5ed022_ae4194ae",
+        "filename": "host/libs/confui/host_renderer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-10-07T19:00:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cda349fd_6a485868",
       "range": {
         "startLine": 204,
         "startChar": 6,
