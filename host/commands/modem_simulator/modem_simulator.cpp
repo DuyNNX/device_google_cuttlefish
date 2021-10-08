@@ -158,4 +158,10 @@ void ModemSimulator::SetTimeZone(std::string timezone) {
   }
 }
 
+void ModemSimulator::TimeUpdate() {
+  if (misc_service_) {
+    misc_service_->TimeUpdate();
+  }
+}
+
 }  // namespace cuttlefish
