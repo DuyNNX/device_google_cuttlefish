@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c5c67eb_6fd3a902",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-10-08T20:26:03Z",
+      "side": 1,
+      "message": "Perhaps not a necessary token?",
+      "revId": "acc71f12af366b4205ba21c7c520b930e6cffbc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
