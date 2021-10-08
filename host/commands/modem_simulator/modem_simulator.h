@@ -47,6 +47,7 @@ class ModemSimulator {
   }
 
   void SetTimeZone(std::string timezone);
+  void TimeUpdate();
 
  private:
   int32_t modem_id_;
