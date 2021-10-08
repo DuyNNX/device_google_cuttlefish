@@ -596,8 +596,10 @@ void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
     }
   }
 
-  CHECK(FileHasContent(FLAGS_bootloader))
-      << "File not found: " << FLAGS_bootloader;
+  if (!FLAGS_bootloader.empty()) {
+    CHECK(FileHasContent(FLAGS_bootloader))
+        << "File not found: " << FLAGS_bootloader;
+  }
 
   if (SuperImageNeedsRebuilding(fetcher_config, config)) {
     bool success = RebuildSuperImage(fetcher_config, config, FLAGS_super_image);
