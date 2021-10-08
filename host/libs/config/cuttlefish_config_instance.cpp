@@ -68,7 +68,7 @@ std::vector<std::string> CuttlefishConfig::InstanceSpecific::virtual_disk_paths(
   return virtual_disks;
 }
 void CuttlefishConfig::MutableInstanceSpecific::set_virtual_disk_paths(
-    const std::vector<std::string>& virtual_disk_paths) {
+    const std::list<std::string>& virtual_disk_paths) {
   Json::Value virtual_disks_json_obj(Json::arrayValue);
   for (const auto& arg : virtual_disk_paths) {
     virtual_disks_json_obj.append(arg);

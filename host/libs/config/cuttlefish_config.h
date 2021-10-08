@@ -133,6 +133,9 @@ class CuttlefishConfig {
   void set_crosvm_binary(const std::string& crosvm_binary);
   std::string crosvm_binary() const;
 
+  void set_gem5_binary_dir(const std::string& gem5_binary_dir);
+  std::string gem5_binary_dir() const;
+
   void set_tpm_device(const std::string& tpm_device);
   std::string tpm_device() const;
 
@@ -507,7 +510,7 @@ class CuttlefishConfig {
     void set_instance_dir(const std::string& instance_dir);
     // modem simulator related
     void set_modem_simulator_ports(const std::string& modem_simulator_ports);
-    void set_virtual_disk_paths(const std::vector<std::string>& disk_paths);
+    void set_virtual_disk_paths(const std::vec<std::string>& disk_paths);
     void set_webrtc_device_id(const std::string& id);
     void set_start_webrtc_signaling_server(bool start);
     void set_start_wmediumd(bool start);
