@@ -16,6 +16,24 @@
       "message": "Perhaps not a necessary token?",
       "revId": "acc71f12af366b4205ba21c7c520b930e6cffbc2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "feabe3fb_a0d7e0e9",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-10-08T21:04:50Z",
+      "side": 1,
+      "message": "This was necessary to satisfy the autoformatter before aosp/1841160 was submitted.\n\nRemoved now.",
+      "parentUuid": "2c5c67eb_6fd3a902",
+      "revId": "acc71f12af366b4205ba21c7c520b930e6cffbc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
