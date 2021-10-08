@@ -720,23 +720,23 @@ class VbmetaEnforceMinimumSize : public Feature {
  public:
   INJECT(VbmetaEnforceMinimumSize()) {}
 
-  std::string Name() const override {
-    return "VbmetaEnforceMinimumSize";
-  }
+  std::string Name() const override { return "VbmetaEnforceMinimumSize"; }
   bool Enabled() const override { return true; }
-private:
+
+ private:
   std::unordered_set<Feature*> Dependencies() const override { return {}; }
   bool Setup() override {
     // libavb expects to be able to read the maximum vbmeta size, so we must
     // provide a partition which matches this or the read will fail
-    for (const auto& vbmeta_image : { FLAGS_vbmeta_image, FLAGS_vbmeta_system_image }) {
+    for (const auto& vbmeta_image :
+         {FLAGS_vbmeta_image, FLAGS_vbmeta_system_image}) {
       if (FileSize(vbmeta_image) != VBMETA_MAX_SIZE) {
         auto fd = SharedFD::Open(vbmeta_image, O_RDWR);
         bool success = fd->Truncate(VBMETA_MAX_SIZE) == 0;
         if (!success) {
-          LOG(ERROR)
-          << "`truncate --size=" << VBMETA_MAX_SIZE << " " << vbmeta_image << "` "
-          << "failed: " << fd->StrError();
+          LOG(ERROR) << "`truncate --size=" << VBMETA_MAX_SIZE << " "
+                     << vbmeta_image << "` "
+                     << "failed: " << fd->StrError();
           return false;
         }
       }
@@ -746,12 +746,13 @@ private:
 };
 
 class BootloaderPresentCheck : public Feature {
-public:
+ public:
   INJECT(BootloaderPresentCheck()) {}
 
   std::string Name() const override { return "BootloaderPresentCheck"; }
   bool Enabled() const override { return true; }
-private:
+
+ private:
   std::unordered_set<Feature*> Dependencies() const override { return {}; }
   bool Setup() override {
     if (!FileHasContent(FLAGS_bootloader)) {
@@ -777,7 +778,8 @@ static fruit::Component<> DiskChangesComponent(const FetcherConfig* fetcher,
       .install(InitializeDataImageComponent)
       // Create esp if necessary
       .install(InitializeEspImageComponent, &FLAGS_otheros_esp_image,
-               &FLAGS_otheros_kernel_path, &FLAGS_otheros_initramfs_path);
+               &FLAGS_otheros_kernel_path, &FLAGS_otheros_initramfs_path)
+      .install(SuperImageRebuilderComponent, &FLAGS_super_image);
 }
 
 static fruit::Component<> DiskChangesPerInstanceComponent(
@@ -818,11 +820,6 @@ void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
   // environment with no userdata encryption, limited debug, no FRP emulation, a
   // static env for the bootloader, no SD-Card and no resume-on-reboot HAL
   // support.
-
-  if (SuperImageNeedsRebuilding(fetcher_config, config)) {
-    bool success = RebuildSuperImage(fetcher_config, config, FLAGS_super_image);
-    CHECK(success) << "Super image rebuilding requested but could not be completed.";
-  }
 
   bool oldOsCompositeDisk = ShouldCreateOsCompositeDisk(config);
   bool osCompositeMatchesDiskConfig = DoesCompositeMatchCurrentDiskConfig(
