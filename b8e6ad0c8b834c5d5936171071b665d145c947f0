@@ -22,6 +22,30 @@
       },
       "revId": "b8e6ad0c8b834c5d5936171071b665d145c947f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "179c0fd5_5baecd07",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1139803
+      },
+      "writtenOn": "2021-10-08T04:42:43Z",
+      "side": 1,
+      "message": "No, but the no code in android11 will access that property, either. The related policy is in the system (instead of vendor), so it should be in the system image from android12+ and it should be effective when those newer system images are mixed with this android11 (CF) vendor image.",
+      "parentUuid": "46bba39f_d889cf51",
+      "range": {
+        "startLine": 27,
+        "startChar": 30,
+        "endLine": 27,
+        "endChar": 54
+      },
+      "revId": "b8e6ad0c8b834c5d5936171071b665d145c947f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
