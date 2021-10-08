@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae37e356_6c6497f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-10-08T14:54:05Z",
+      "side": 1,
+      "message": "I am suspicious that this CL can fix b/202426731, but anyway it needs. A fundamental fix for this bug will be handled in b/202511422",
+      "revId": "5fece21f4325b008e6891b86dd24e3dc30bf6502",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
