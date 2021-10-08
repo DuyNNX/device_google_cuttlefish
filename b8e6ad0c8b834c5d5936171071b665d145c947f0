@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46bba39f_d889cf51",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2021-10-08T04:24:54Z",
+      "side": 1,
+      "message": "Does android11-gsi include the sepolicy for this property? (aosp/1640163)",
+      "range": {
+        "startLine": 27,
+        "startChar": 30,
+        "endLine": 27,
+        "endChar": 54
+      },
+      "revId": "b8e6ad0c8b834c5d5936171071b665d145c947f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
