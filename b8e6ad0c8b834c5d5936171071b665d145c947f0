@@ -46,6 +46,30 @@
       },
       "revId": "b8e6ad0c8b834c5d5936171071b665d145c947f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be32d5df_24f47ad4",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2021-10-08T04:57:57Z",
+      "side": 1,
+      "message": "Got it. Thanks!",
+      "parentUuid": "179c0fd5_5baecd07",
+      "range": {
+        "startLine": 27,
+        "startChar": 30,
+        "endLine": 27,
+        "endChar": 54
+      },
+      "revId": "b8e6ad0c8b834c5d5936171071b665d145c947f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
