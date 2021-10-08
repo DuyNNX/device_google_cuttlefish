@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8167a51e_0124ab82",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-10-08T23:22:03Z",
+      "side": 1,
+      "message": "nit: using a std::list versus a std::vector is kind of arbitrary here, but the equivalent operation to\n\n  list.push_front(value)\n\nis\n\n  vec.insert(vec.begin(), value);\n\nThat wouldn\u0027t require the downstream changes of using a std::list.",
+      "range": {
+        "startLine": 788,
+        "startChar": 27,
+        "endLine": 788,
+        "endChar": 37
+      },
+      "revId": "9eb55dc7c0b094b1122322afdbfb7e29c40dc50c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a300fed_f9246022",
+        "filename": "host/libs/vm_manager/gem5_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-10-08T23:22:03Z",
+      "side": 1,
+      "message": "In the future it would be nice to do this via a Setup() step, as the Command creation logic for other Feature classes has a split between their setup steps with side-effects and Command creation logic, e.g.\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/run_cvd/launch_streamer.cpp;l\u003d84;drc\u003d60e3b3790df570df52196a74a59e1e66d82199b6\n\nHowever, this isn\u0027t viable here yet because VmManager subclasses isn\u0027t injected the same way yet, due to how they\u0027re created by assemble_cvd.",
+      "range": {
+        "startLine": 95,
+        "startChar": 50,
+        "endLine": 95,
+        "endChar": 76
+      },
+      "revId": "9eb55dc7c0b094b1122322afdbfb7e29c40dc50c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65287f61_f940a809",
+        "filename": "host/libs/vm_manager/gem5_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-10-08T23:22:03Z",
+      "side": 1,
+      "message": "nit: const auto\u0026",
+      "range": {
+        "startLine": 170,
+        "startChar": 7,
+        "endLine": 170,
+        "endChar": 11
+      },
+      "revId": "9eb55dc7c0b094b1122322afdbfb7e29c40dc50c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
