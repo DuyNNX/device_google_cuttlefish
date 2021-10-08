@@ -31,9 +31,6 @@
 
 namespace cuttlefish {
 
-using vm_manager::CrosvmManager;
-using vm_manager::QemuManager;
-
 namespace {
 
 template <typename T>

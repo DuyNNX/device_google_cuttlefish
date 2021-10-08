@@ -24,11 +24,15 @@
 #include "common/libs/utils/environment.h"
 #include "common/libs/utils/files.h"
 #include "host/libs/config/cuttlefish_config.h"
+#include "host/libs/vm_manager/crosvm_manager.h"
+#include "host/libs/vm_manager/gem5_manager.h"
 #include "host/libs/vm_manager/qemu_manager.h"
 #include "host/libs/vm_manager/vm_manager.h"
 
 namespace cuttlefish {
 
+using vm_manager::CrosvmManager;
+using vm_manager::Gem5Manager;
 using vm_manager::QemuManager;
 
 namespace {
@@ -42,9 +46,9 @@ void AppendVector(std::vector<T>* destination, const std::vector<T>& source) {
 // substitute for the vm_manager comparisons.
 std::vector<std::string> VmManagerKernelCmdline(const CuttlefishConfig& config) {
   std::vector<std::string> vm_manager_cmdline;
-  if (config.vm_manager() == QemuManager::name() || config.use_bootloader()) {
+  if (config.vm_manager() != CrosvmManager::name() || config.use_bootloader()) {
     // crosvm sets up the console= earlycon= panic= flags for us if booting straight to
-    // the kernel, but QEMU and the bootloader via crosvm does not.
+    // the kernel, but QEMU/Gem5 and the bootloader via crosvm does not.
     AppendVector(&vm_manager_cmdline, {"console=hvc0", "panic=-1"});
     Arch target_arch = config.target_arch();
     if (target_arch == Arch::Arm64 || target_arch == Arch::Arm) {
@@ -54,6 +58,11 @@ std::vector<std::string> VmManagerKernelCmdline(const CuttlefishConfig& config) 
         // $ dtc -O dts -o virt.dts -I dtb virt.dtb
         // In the virt.dts file, look for a uart node
         vm_manager_cmdline.push_back(" earlycon=pl011,mmio32,0x9000000");
+      } if (config.vm_manager() == Gem5Manager::name()) {
+        // To update the pl011 address, boot gem5 and then run the following:
+	// $ dtc -O dts -o virt.dts -I dtb m5out/system.dtb
+        // In the virt.dts file, look for the first uart node
+        vm_manager_cmdline.push_back(" earlycon=pl011,mmio32,0x1c090000");
       } else {
         // Crosvm ARM only supports earlycon uart over mmio.
         vm_manager_cmdline.push_back(" earlycon=uart8250,mmio,0x3f8");
