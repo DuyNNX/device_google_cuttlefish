@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efa1ea80_fad3cbff",
+        "filename": "host/libs/confui/session.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-10-08T02:22:11Z",
+      "side": 1,
+      "message": "Since this doesn\u0027t use any members of Session, can it be a standalone static function in this file?",
+      "range": {
+        "startLine": 44,
+        "startChar": 32,
+        "endLine": 44,
+        "endChar": 41
+      },
+      "revId": "0170a77a5f2b7ed1746ec52a6ca6ee2a68b5d16a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
