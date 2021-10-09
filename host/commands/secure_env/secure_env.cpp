@@ -135,8 +135,7 @@ ChooseGatekeeperComponent() {
   }
 }
 
-fruit::Component<TpmResourceManager, gatekeeper::GateKeeper,
-                 keymaster::KeymasterEnforcement>
+fruit::Component<gatekeeper::GateKeeper, keymaster::AndroidKeymaster>
 SecureEnvComponent() {
   return fruit::createComponent()
       .registerProvider([]() -> Tpm* {  // fruit will take ownership
@@ -183,7 +182,32 @@ SecureEnvComponent() {
                                  insecure_storage);
       })
       .registerProvider([]() { return new gatekeeper::SoftGateKeeper(); })
-      .install(ChooseGatekeeperComponent);
+      .install(ChooseGatekeeperComponent)
+      .registerProvider(
+          [](TpmResourceManager& resource_manager,
+             keymaster::KeymasterEnforcement& keymaster_enforcement)
+              -> keymaster::KeymasterContext* {
+            if (FLAGS_keymint_impl == "software") {
+              return new keymaster::PureSoftKeymasterContext(
+                  keymaster::KmVersion::KEYMINT_1, KM_SECURITY_LEVEL_SOFTWARE);
+            } else if (FLAGS_keymint_impl == "tpm") {
+              return new TpmKeymasterContext(resource_manager,
+                                             keymaster_enforcement);
+            } else {
+              LOG(FATAL) << "Unknown keymaster implementation "
+                         << FLAGS_keymint_impl;
+              abort();
+            }
+          })
+      .registerProvider([](keymaster::KeymasterContext& keymaster_context) {
+        // keymaster::AndroidKeymaster puts the context pointer into a
+        // UniquePtr,
+        // taking ownership.
+        return keymaster::AndroidKeymaster{
+            new ProxyKeymasterContext(keymaster_context), kOperationTableSize,
+            keymaster::MessageVersion(keymaster::KmVersion::KEYMINT_1,
+                                      0 /* km_date */)};
+      });
 }
 
 }  // namespace
@@ -193,32 +217,11 @@ int SecureEnvMain(int argc, char** argv) {
   gflags::ParseCommandLineFlags(&argc, &argv, true);
   keymaster::SoftKeymasterLogger km_logger;
 
-  fruit::Injector<TpmResourceManager, gatekeeper::GateKeeper,
-                  keymaster::KeymasterEnforcement>
-      injector(SecureEnvComponent);
-  TpmResourceManager* resource_manager = injector.get<TpmResourceManager*>();
+  fruit::Injector<gatekeeper::GateKeeper, keymaster::AndroidKeymaster> injector(
+      SecureEnvComponent);
   gatekeeper::GateKeeper* gatekeeper = injector.get<gatekeeper::GateKeeper*>();
-  keymaster::KeymasterEnforcement* keymaster_enforcement =
-      injector.get<keymaster::KeymasterEnforcement*>();
-
-  std::unique_ptr<keymaster::KeymasterContext> keymaster_context;
-  if (FLAGS_keymint_impl == "software") {
-    // TODO: See if this is the right KM version.
-    keymaster_context.reset(new keymaster::PureSoftKeymasterContext(
-        keymaster::KmVersion::KEYMINT_1, KM_SECURITY_LEVEL_SOFTWARE));
-  } else if (FLAGS_keymint_impl == "tpm") {
-    keymaster_context.reset(
-        new TpmKeymasterContext(*resource_manager, *keymaster_enforcement));
-  } else {
-    LOG(FATAL) << "Unknown keymaster implementation " << FLAGS_keymint_impl;
-    return -1;
-  }
-  // keymaster::AndroidKeymaster puts the context pointer into a UniquePtr,
-  // taking ownership.
-  keymaster::AndroidKeymaster keymaster{
-      new ProxyKeymasterContext(*keymaster_context), kOperationTableSize,
-      keymaster::MessageVersion(keymaster::KmVersion::KEYMINT_1,
-                                0 /* km_date */)};
+  keymaster::AndroidKeymaster& keymaster =
+      injector.get<keymaster::AndroidKeymaster&>();
 
   auto keymaster_in = DupFdFlag(FLAGS_keymaster_fd_in);
   auto keymaster_out = DupFdFlag(FLAGS_keymaster_fd_out);
