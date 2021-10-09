@@ -15,9 +15,11 @@
 
 #pragma once
 
+#include <fruit/fruit.h>
 #include <keymaster/random_source.h>
+#include <tss2/tss2_esys.h>
 
-struct ESYS_CONTEXT;
+#include "host/commands/secure_env/tpm_resource_manager.h"
 
 namespace cuttlefish {
 
@@ -29,6 +31,7 @@ namespace cuttlefish {
 class TpmRandomSource : public keymaster::RandomSource {
 public:
   TpmRandomSource(ESYS_CONTEXT* esys);
+  INJECT(TpmRandomSource(TpmResourceManager&));
   virtual ~TpmRandomSource() = default;
 
   keymaster_error_t GenerateRandom(

@@ -24,6 +24,9 @@ namespace cuttlefish {
 TpmRandomSource::TpmRandomSource(ESYS_CONTEXT* esys) : esys_(esys) {
 }
 
+TpmRandomSource::TpmRandomSource(TpmResourceManager& resource_manager)
+    : esys_(resource_manager.Esys()) {}
+
 keymaster_error_t TpmRandomSource::GenerateRandom(
     uint8_t* random, size_t requested_length) const {
   if (requested_length == 0) {

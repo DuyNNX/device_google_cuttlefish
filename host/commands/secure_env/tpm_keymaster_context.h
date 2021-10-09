@@ -41,7 +41,7 @@ private:
   TpmResourceManager& resource_manager_;
   keymaster::KeymasterEnforcement& enforcement_;
   TpmKeyBlobMaker& key_blob_maker_;
-  std::unique_ptr<TpmRandomSource> random_source_;
+  TpmRandomSource& random_source_;
   std::unique_ptr<TpmAttestationRecordContext> attestation_context_;
   std::unique_ptr<TpmRemoteProvisioningContext> remote_provisioning_context_;
   std::map<keymaster_algorithm_t, std::unique_ptr<keymaster::KeyFactory>> key_factories_;
@@ -53,8 +53,8 @@ private:
 
  public:
   INJECT(TpmKeymasterContext(TpmResourceManager&,
-                             keymaster::KeymasterEnforcement&,
-                             TpmKeyBlobMaker&));
+                             keymaster::KeymasterEnforcement&, TpmKeyBlobMaker&,
+                             TpmRandomSource&));
   ~TpmKeymasterContext() = default;
 
   keymaster::KmVersion GetKmVersion() const override {

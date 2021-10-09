@@ -60,11 +60,11 @@ keymaster::AuthorizationSet GetHiddenTags(
 TpmKeymasterContext::TpmKeymasterContext(
     TpmResourceManager& resource_manager,
     keymaster::KeymasterEnforcement& enforcement,
-    TpmKeyBlobMaker& key_blob_maker)
+    TpmKeyBlobMaker& key_blob_maker, TpmRandomSource& random_source)
     : resource_manager_(resource_manager),
       enforcement_(enforcement),
       key_blob_maker_(key_blob_maker),
-      random_source_(new TpmRandomSource(resource_manager_.Esys())),
+      random_source_(random_source),
       attestation_context_(new TpmAttestationRecordContext()),
       remote_provisioning_context_(
           new TpmRemoteProvisioningContext(resource_manager_)) {
@@ -74,13 +74,13 @@ TpmKeymasterContext::TpmKeymasterContext(
                          new keymaster::EcKeyFactory(key_blob_maker_, *this));
   key_factories_.emplace(
       KM_ALGORITHM_AES,
-      new keymaster::AesKeyFactory(key_blob_maker_, *random_source_));
+      new keymaster::AesKeyFactory(key_blob_maker_, random_source_));
   key_factories_.emplace(
       KM_ALGORITHM_TRIPLE_DES,
-      new keymaster::TripleDesKeyFactory(key_blob_maker_, *random_source_));
+      new keymaster::TripleDesKeyFactory(key_blob_maker_, random_source_));
   key_factories_.emplace(
       KM_ALGORITHM_HMAC,
-      new keymaster::HmacKeyFactory(key_blob_maker_, *random_source_));
+      new keymaster::HmacKeyFactory(key_blob_maker_, random_source_));
   for (const auto& it : key_factories_) {
     supported_algorithms_.push_back(it.first);
   }
@@ -258,7 +258,7 @@ keymaster_error_t TpmKeymasterContext::ParseKeyBlob(
 
 keymaster_error_t TpmKeymasterContext::AddRngEntropy(
     const uint8_t* buffer, size_t size) const {
-  return random_source_->AddRngEntropy(buffer, size);
+  return random_source_.AddRngEntropy(buffer, size);
 }
 
 keymaster::KeymasterEnforcement* TpmKeymasterContext::enforcement_policy() {
