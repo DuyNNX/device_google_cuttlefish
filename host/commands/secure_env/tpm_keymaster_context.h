@@ -38,12 +38,11 @@ namespace cuttlefish {
  */
 class TpmKeymasterContext : public keymaster::KeymasterContext {
 private:
-  TpmResourceManager& resource_manager_;
   keymaster::KeymasterEnforcement& enforcement_;
   TpmKeyBlobMaker& key_blob_maker_;
   TpmRandomSource& random_source_;
-  std::unique_ptr<TpmAttestationRecordContext> attestation_context_;
-  std::unique_ptr<TpmRemoteProvisioningContext> remote_provisioning_context_;
+  TpmAttestationRecordContext& attestation_context_;
+  TpmRemoteProvisioningContext& remote_provisioning_context_;
   std::map<keymaster_algorithm_t, std::unique_ptr<keymaster::KeyFactory>> key_factories_;
   std::vector<keymaster_algorithm_t> supported_algorithms_;
   uint32_t os_version_;
@@ -52,13 +51,13 @@ private:
   std::optional<uint32_t> boot_patchlevel_;
 
  public:
-  INJECT(TpmKeymasterContext(TpmResourceManager&,
+  INJECT(TpmKeymasterContext(TpmAttestationRecordContext&,
                              keymaster::KeymasterEnforcement&, TpmKeyBlobMaker&,
-                             TpmRandomSource&));
+                             TpmRandomSource&, TpmRemoteProvisioningContext&));
   ~TpmKeymasterContext() = default;
 
   keymaster::KmVersion GetKmVersion() const override {
-    return attestation_context_->GetKmVersion();
+    return attestation_context_.GetKmVersion();
   }
 
   keymaster_error_t SetSystemVersion(

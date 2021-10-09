@@ -58,16 +58,15 @@ keymaster::AuthorizationSet GetHiddenTags(
 }  // namespace
 
 TpmKeymasterContext::TpmKeymasterContext(
-    TpmResourceManager& resource_manager,
+    TpmAttestationRecordContext& attestation_context,
     keymaster::KeymasterEnforcement& enforcement,
-    TpmKeyBlobMaker& key_blob_maker, TpmRandomSource& random_source)
-    : resource_manager_(resource_manager),
-      enforcement_(enforcement),
+    TpmKeyBlobMaker& key_blob_maker, TpmRandomSource& random_source,
+    TpmRemoteProvisioningContext& remote_provisioning_context)
+    : enforcement_(enforcement),
       key_blob_maker_(key_blob_maker),
       random_source_(random_source),
-      attestation_context_(new TpmAttestationRecordContext()),
-      remote_provisioning_context_(
-          new TpmRemoteProvisioningContext(resource_manager_)) {
+      attestation_context_(attestation_context),
+      remote_provisioning_context_(remote_provisioning_context) {
   key_factories_.emplace(KM_ALGORITHM_RSA,
                          new keymaster::RsaKeyFactory(key_blob_maker_, *this));
   key_factories_.emplace(KM_ALGORITHM_EC,
@@ -315,7 +314,7 @@ keymaster::CertificateChain TpmKeymasterContext::GenerateAttestation(
 
   return keymaster::generate_attestation(asymmetric_key, attest_params,
                                          std::move(attest_key_info),
-                                         *attestation_context_, error);
+                                         attestation_context_, error);
 }
 
 keymaster::CertificateChain TpmKeymasterContext::GenerateSelfSignedCertificate(
@@ -354,7 +353,7 @@ keymaster_error_t TpmKeymasterContext::UnwrapKey(
 
 keymaster::RemoteProvisioningContext*
 TpmKeymasterContext::GetRemoteProvisioningContext() const {
-  return remote_provisioning_context_.get();
+  return &remote_provisioning_context_;
 }
 
 keymaster_error_t TpmKeymasterContext::SetVendorPatchlevel(

@@ -16,6 +16,7 @@
 
 #pragma once
 
+#include <fruit/fruit.h>
 #include <keymaster/remote_provisioning_context.h>
 
 #include "host/commands/secure_env/tpm_resource_manager.h"
@@ -29,7 +30,7 @@ namespace cuttlefish {
 class TpmRemoteProvisioningContext
     : public keymaster::RemoteProvisioningContext {
  public:
-  TpmRemoteProvisioningContext(TpmResourceManager& resource_manager);
+  INJECT(TpmRemoteProvisioningContext(TpmResourceManager& resource_manager));
   ~TpmRemoteProvisioningContext() override = default;
   std::vector<uint8_t> DeriveBytesFromHbk(const std::string& context,
                                           size_t numBytes) const override;

@@ -17,13 +17,14 @@
 
 #include <memory>
 
+#include <fruit/fruit.h>
 #include <keymaster/attestation_context.h>
 
 namespace cuttlefish {
 
 class TpmAttestationRecordContext : public keymaster::AttestationContext {
 public:
- TpmAttestationRecordContext();
+ INJECT(TpmAttestationRecordContext());
  ~TpmAttestationRecordContext() = default;
 
  keymaster_security_level_t GetSecurityLevel() const override;
