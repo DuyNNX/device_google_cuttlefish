@@ -59,27 +59,28 @@ keymaster::AuthorizationSet GetHiddenTags(
 
 TpmKeymasterContext::TpmKeymasterContext(
     TpmResourceManager& resource_manager,
-    keymaster::KeymasterEnforcement& enforcement)
+    keymaster::KeymasterEnforcement& enforcement,
+    TpmKeyBlobMaker& key_blob_maker)
     : resource_manager_(resource_manager),
       enforcement_(enforcement),
-      key_blob_maker_(new TpmKeyBlobMaker(resource_manager_)),
+      key_blob_maker_(key_blob_maker),
       random_source_(new TpmRandomSource(resource_manager_.Esys())),
       attestation_context_(new TpmAttestationRecordContext()),
       remote_provisioning_context_(
           new TpmRemoteProvisioningContext(resource_manager_)) {
-  key_factories_.emplace(
-      KM_ALGORITHM_RSA, new keymaster::RsaKeyFactory(*key_blob_maker_, *this));
-  key_factories_.emplace(
-      KM_ALGORITHM_EC, new keymaster::EcKeyFactory(*key_blob_maker_, *this));
+  key_factories_.emplace(KM_ALGORITHM_RSA,
+                         new keymaster::RsaKeyFactory(key_blob_maker_, *this));
+  key_factories_.emplace(KM_ALGORITHM_EC,
+                         new keymaster::EcKeyFactory(key_blob_maker_, *this));
   key_factories_.emplace(
       KM_ALGORITHM_AES,
-      new keymaster::AesKeyFactory(*key_blob_maker_, *random_source_));
+      new keymaster::AesKeyFactory(key_blob_maker_, *random_source_));
   key_factories_.emplace(
       KM_ALGORITHM_TRIPLE_DES,
-      new keymaster::TripleDesKeyFactory(*key_blob_maker_, *random_source_));
+      new keymaster::TripleDesKeyFactory(key_blob_maker_, *random_source_));
   key_factories_.emplace(
       KM_ALGORITHM_HMAC,
-      new keymaster::HmacKeyFactory(*key_blob_maker_, *random_source_));
+      new keymaster::HmacKeyFactory(key_blob_maker_, *random_source_));
   for (const auto& it : key_factories_) {
     supported_algorithms_.push_back(it.first);
   }
@@ -90,7 +91,7 @@ keymaster_error_t TpmKeymasterContext::SetSystemVersion(
   // TODO(b/155697375): Only accept new values of these from the bootloader
   os_version_ = os_version;
   os_patchlevel_ = os_patchlevel;
-  key_blob_maker_->SetSystemVersion(os_version, os_patchlevel);
+  key_blob_maker_.SetSystemVersion(os_version, os_patchlevel);
   return KM_ERROR_OK;
 }
 
@@ -208,7 +209,7 @@ keymaster_error_t TpmKeymasterContext::UpgradeKeyBlob(
     return KM_ERROR_OK;
   }
 
-  return key_blob_maker_->UnvalidatedCreateKeyBlob(
+  return key_blob_maker_.UnvalidatedCreateKeyBlob(
       key->key_material(), key->hw_enforced(), key->sw_enforced(),
       GetHiddenTags(upgrade_params), upgraded_key);
 }
@@ -223,8 +224,8 @@ keymaster_error_t TpmKeymasterContext::ParseKeyBlob(
 
   keymaster::AuthorizationSet hidden = GetHiddenTags(additional_params);
 
-  auto rc = key_blob_maker_->UnwrapKeyBlob(blob, &hw_enforced, &sw_enforced,
-                                           hidden, &key_material);
+  auto rc = key_blob_maker_.UnwrapKeyBlob(blob, &hw_enforced, &sw_enforced,
+                                          hidden, &key_material);
   if (rc != KM_ERROR_OK) {
     LOG(ERROR) << "Failed to unwrap key: " << rc;
     return rc;
@@ -364,7 +365,7 @@ keymaster_error_t TpmKeymasterContext::SetVendorPatchlevel(
     return KM_ERROR_INVALID_ARGUMENT;
   }
   vendor_patchlevel_ = vendor_patchlevel;
-  return key_blob_maker_->SetVendorPatchlevel(*vendor_patchlevel_);
+  return key_blob_maker_.SetVendorPatchlevel(*vendor_patchlevel_);
 }
 
 keymaster_error_t TpmKeymasterContext::SetBootPatchlevel(
@@ -375,7 +376,7 @@ keymaster_error_t TpmKeymasterContext::SetBootPatchlevel(
     return KM_ERROR_INVALID_ARGUMENT;
   }
   boot_patchlevel_ = boot_patchlevel;
-  return key_blob_maker_->SetBootPatchlevel(*boot_patchlevel_);
+  return key_blob_maker_.SetBootPatchlevel(*boot_patchlevel_);
 }
 
 std::optional<uint32_t> TpmKeymasterContext::GetVendorPatchlevel() const {

@@ -18,6 +18,7 @@
 #include <map>
 #include <vector>
 
+#include <fruit/fruit.h>
 #include <keymaster/keymaster_context.h>
 #include <keymaster/km_openssl/attestation_record.h>
 
@@ -39,7 +40,7 @@ class TpmKeymasterContext : public keymaster::KeymasterContext {
 private:
   TpmResourceManager& resource_manager_;
   keymaster::KeymasterEnforcement& enforcement_;
-  std::unique_ptr<TpmKeyBlobMaker> key_blob_maker_;
+  TpmKeyBlobMaker& key_blob_maker_;
   std::unique_ptr<TpmRandomSource> random_source_;
   std::unique_ptr<TpmAttestationRecordContext> attestation_context_;
   std::unique_ptr<TpmRemoteProvisioningContext> remote_provisioning_context_;
@@ -51,7 +52,9 @@ private:
   std::optional<uint32_t> boot_patchlevel_;
 
  public:
-  TpmKeymasterContext(TpmResourceManager&, keymaster::KeymasterEnforcement&);
+  INJECT(TpmKeymasterContext(TpmResourceManager&,
+                             keymaster::KeymasterEnforcement&,
+                             TpmKeyBlobMaker&));
   ~TpmKeymasterContext() = default;
 
   keymaster::KmVersion GetKmVersion() const override {
