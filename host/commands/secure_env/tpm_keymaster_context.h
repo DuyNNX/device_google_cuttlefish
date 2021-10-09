@@ -21,15 +21,13 @@
 #include <keymaster/keymaster_context.h>
 #include <keymaster/km_openssl/attestation_record.h>
 
-#include "tpm_attestation_record.h"
+#include "host/commands/secure_env/tpm_attestation_record.h"
+#include "host/commands/secure_env/tpm_key_blob_maker.h"
+#include "host/commands/secure_env/tpm_random_source.h"
+#include "host/commands/secure_env/tpm_remote_provisioning_context.h"
+#include "host/commands/secure_env/tpm_resource_manager.h"
 
 namespace cuttlefish {
-
-class TpmAttestationRecordContext;
-class TpmResourceManager;
-class TpmKeyBlobMaker;
-class TpmRandomSource;
-class TpmRemoteProvisioningContext;
 
 /**
  * Implementation of KeymasterContext that wraps its keys with a TPM.

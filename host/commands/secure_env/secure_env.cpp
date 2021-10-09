@@ -135,6 +135,23 @@ ChooseGatekeeperComponent() {
   }
 }
 
+fruit::Component<
+    fruit::Required<TpmKeymasterContext, keymaster::PureSoftKeymasterContext>,
+    keymaster::KeymasterContext>
+ChooseKeymasterComponent() {
+  if (FLAGS_keymint_impl == "software") {
+    return fruit::createComponent()
+        .bind<keymaster::KeymasterContext,
+              keymaster::PureSoftKeymasterContext>();
+  } else if (FLAGS_keymint_impl == "tpm") {
+    return fruit::createComponent()
+        .bind<keymaster::KeymasterContext, TpmKeymasterContext>();
+  } else {
+    LOG(FATAL) << "Invalid keymint implementation: " << FLAGS_keymint_impl;
+    abort();
+  }
+}
+
 fruit::Component<gatekeeper::GateKeeper, keymaster::AndroidKeymaster>
 SecureEnvComponent() {
   return fruit::createComponent()
@@ -183,22 +200,17 @@ SecureEnvComponent() {
       })
       .registerProvider([]() { return new gatekeeper::SoftGateKeeper(); })
       .install(ChooseGatekeeperComponent)
+      .registerProvider([]() {
+        return new keymaster::PureSoftKeymasterContext(
+            keymaster::KmVersion::KEYMINT_1, KM_SECURITY_LEVEL_SOFTWARE);
+      })
       .registerProvider(
           [](TpmResourceManager& resource_manager,
-             keymaster::KeymasterEnforcement& keymaster_enforcement)
-              -> keymaster::KeymasterContext* {
-            if (FLAGS_keymint_impl == "software") {
-              return new keymaster::PureSoftKeymasterContext(
-                  keymaster::KmVersion::KEYMINT_1, KM_SECURITY_LEVEL_SOFTWARE);
-            } else if (FLAGS_keymint_impl == "tpm") {
-              return new TpmKeymasterContext(resource_manager,
-                                             keymaster_enforcement);
-            } else {
-              LOG(FATAL) << "Unknown keymaster implementation "
-                         << FLAGS_keymint_impl;
-              abort();
-            }
+             keymaster::KeymasterEnforcement& keymaster_enforcement) {
+            return new TpmKeymasterContext(resource_manager,
+                                           keymaster_enforcement);
           })
+      .install(ChooseKeymasterComponent)
       .registerProvider([](keymaster::KeymasterContext& keymaster_context) {
         // keymaster::AndroidKeymaster puts the context pointer into a
         // UniquePtr,
