@@ -37,3 +37,11 @@ prebuilt_etc_host {
     src: "grub.cfg",
     sub_dir: "grub",
 }
+
+prebuilt_etc {
+    name: "bt_controller_properties",
+    src: ":bt_controller_properties.json",
+    vendor: true,
+    filename_from_src: true,
+    sub_dir: "bluetooth",
+}
