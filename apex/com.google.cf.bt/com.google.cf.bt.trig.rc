@@ -1,0 +1,5 @@
+## Init files within the APEX do no support triggers (b/202731768)
+## Adding this as an init_rc of the apex as a work around
+on post-fs-data
+    start bt_vhci_forwarder
+
