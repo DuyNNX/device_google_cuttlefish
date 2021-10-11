@@ -16,6 +16,24 @@
       "message": "Hi,\n\nCan you also apply the patch for \u0027device/google/cuttlefish/shared/config/init.vendor.rc\u0027: b/181661662#comment2.\n\nOtherwise, there will be a presubmit error after enabling this: b/181128104#comment9.\n\nThanks,",
       "revId": "ec5f9f24c443aa2fd439ccaff36bb286f01eb817",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cdf7bca_81d979f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-10-11T18:09:41Z",
+      "side": 1,
+      "message": "Thanks for pointing that out Bowgo (and being patient on my response)! I will push out a bootloader update alongside this change which will add the relevant androidboot. flags (enforcing, vbmeta.*, verifiedbootstate) to the bootconfig - which should avoid this error.",
+      "parentUuid": "43044f86_c1e74528",
+      "revId": "ec5f9f24c443aa2fd439ccaff36bb286f01eb817",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
