@@ -36,87 +36,13 @@ namespace cuttlefish {
  * See the parent class for details:
  * https://cs.android.com/android/platform/superproject/+/master:system/keymaster/include/keymaster/keymaster_context.h;drc=821acb74d7febb886a9b7cefee4ee3df4cc8c556
  */
-class TpmKeymasterContext : public keymaster::KeymasterContext {
-private:
-  keymaster::KeymasterEnforcement& enforcement_;
-  TpmKeyBlobMaker& key_blob_maker_;
-  TpmRandomSource& random_source_;
-  TpmAttestationRecordContext& attestation_context_;
-  TpmRemoteProvisioningContext& remote_provisioning_context_;
-  std::map<keymaster_algorithm_t, std::unique_ptr<keymaster::KeyFactory>> key_factories_;
-  std::vector<keymaster_algorithm_t> supported_algorithms_;
-  uint32_t os_version_;
-  uint32_t os_patchlevel_;
-  std::optional<uint32_t> vendor_patchlevel_;
-  std::optional<uint32_t> boot_patchlevel_;
+class TpmKeymasterContext : public keymaster::KeymasterContext {};
 
- public:
-  INJECT(TpmKeymasterContext(TpmAttestationRecordContext&,
-                             keymaster::KeymasterEnforcement&, TpmKeyBlobMaker&,
-                             TpmRandomSource&, TpmRemoteProvisioningContext&));
-  ~TpmKeymasterContext() = default;
-
-  keymaster::KmVersion GetKmVersion() const override {
-    return attestation_context_.GetKmVersion();
-  }
-
-  keymaster_error_t SetSystemVersion(
-      uint32_t os_version, uint32_t os_patchlevel) override;
-  void GetSystemVersion(
-      uint32_t* os_version, uint32_t* os_patchlevel) const override;
-
-  const keymaster::KeyFactory* GetKeyFactory(
-      keymaster_algorithm_t algorithm) const override;
-  const keymaster::OperationFactory* GetOperationFactory(
-      keymaster_algorithm_t algorithm,
-      keymaster_purpose_t purpose) const override;
-  const keymaster_algorithm_t* GetSupportedAlgorithms(
-      size_t* algorithms_count) const override;
-
-  keymaster_error_t UpgradeKeyBlob(
-      const keymaster::KeymasterKeyBlob& key_to_upgrade,
-      const keymaster::AuthorizationSet& upgrade_params,
-      keymaster::KeymasterKeyBlob* upgraded_key) const override;
-
-  keymaster_error_t ParseKeyBlob(
-      const keymaster::KeymasterKeyBlob& blob,
-      const keymaster::AuthorizationSet& additional_params,
-      keymaster::UniquePtr<keymaster::Key>* key) const override;
-
-  keymaster_error_t AddRngEntropy(
-      const uint8_t* buf, size_t length) const override;
-
-  keymaster::KeymasterEnforcement* enforcement_policy() override;
-
-  keymaster::CertificateChain GenerateAttestation(
-      const keymaster::Key& key,
-      const keymaster::AuthorizationSet& attest_params,
-      keymaster::UniquePtr<keymaster::Key> attest_key,
-      const keymaster::KeymasterBlob& issuer_subject,
-      keymaster_error_t* error) const override;
-
-  keymaster::CertificateChain GenerateSelfSignedCertificate(
-      const keymaster::Key& key,
-      const keymaster::AuthorizationSet& cert_params,
-      bool fake_signature,
-      keymaster_error_t* error) const override;
-
-  keymaster_error_t UnwrapKey(
-      const keymaster::KeymasterKeyBlob& wrapped_key_blob,
-      const keymaster::KeymasterKeyBlob& wrapping_key_blob,
-      const keymaster::AuthorizationSet& wrapping_key_params,
-      const keymaster::KeymasterKeyBlob& masking_key,
-      keymaster::AuthorizationSet* wrapped_key_params,
-      keymaster_key_format_t* wrapped_key_format,
-      keymaster::KeymasterKeyBlob* wrapped_key_material) const override;
-
-  keymaster::RemoteProvisioningContext* GetRemoteProvisioningContext()
-      const override;
-
-  keymaster_error_t SetVendorPatchlevel(uint32_t vendor_patchlevel) override;
-  keymaster_error_t SetBootPatchlevel(uint32_t boot_patchlevel) override;
-  std::optional<uint32_t> GetVendorPatchlevel() const override;
-  std::optional<uint32_t> GetBootPatchlevel() const override;
-};
+fruit::Component<
+    fruit::Required<keymaster::KeymasterEnforcement, TpmKeyBlobMaker,
+                    TpmRandomSource, TpmAttestationRecordContext,
+                    TpmRemoteProvisioningContext>,
+    TpmKeymasterContext>
+TpmKeymasterContextComponent();
 
 }  // namespace cuttlefish

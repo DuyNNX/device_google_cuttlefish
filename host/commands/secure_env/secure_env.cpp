@@ -204,6 +204,7 @@ SecureEnvComponent() {
         return new keymaster::PureSoftKeymasterContext(
             keymaster::KmVersion::KEYMINT_1, KM_SECURITY_LEVEL_SOFTWARE);
       })
+      .install(TpmKeymasterContextComponent)
       .install(ChooseKeymasterComponent)
       .registerProvider([](keymaster::KeymasterContext& keymaster_context) {
         // keymaster::AndroidKeymaster puts the context pointer into a
