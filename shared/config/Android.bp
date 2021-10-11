@@ -37,3 +37,4 @@ prebuilt_etc_host {
     src: "grub.cfg",
     sub_dir: "grub",
 }
+
