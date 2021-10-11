@@ -45,3 +45,8 @@ prebuilt_etc {
     filename_from_src: true,
     sub_dir: "bluetooth",
 }
+
+filegroup {
+    name: "manifest_android.hardware.bluetooth@1.1-service.xml",
+    srcs: ["manifest_android.hardware.bluetooth@1.1-service.xml"]
+}
