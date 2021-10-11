@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2fbdc19_23f5c9b8",
+        "filename": "shared/config/init.vendor.rc",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1830881
+      },
+      "writtenOn": "2021-10-11T15:06:05Z",
+      "side": 0,
+      "message": "Can this be moved to rename_netiface.rc",
+      "revId": "7c32f969eeaf9674cfe14dafcfa46bebcefda0c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae64877c_898b59b4",
+        "filename": "shared/config/init.vendor.rc",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1830881
+      },
+      "writtenOn": "2021-10-11T15:06:05Z",
+      "side": 0,
+      "message": "Move this to setup_wifi.rc?",
+      "revId": "7c32f969eeaf9674cfe14dafcfa46bebcefda0c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
