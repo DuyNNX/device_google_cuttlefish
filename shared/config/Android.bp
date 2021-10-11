@@ -37,3 +37,8 @@ prebuilt_etc_host {
     src: "grub.cfg",
     sub_dir: "grub",
 }
+
+filegroup {
+    name: "manifest_android.hardware.bluetooth@1.1-service.xml",
+    srcs: ["manifest_android.hardware.bluetooth@1.1-service.xml"]
+}
