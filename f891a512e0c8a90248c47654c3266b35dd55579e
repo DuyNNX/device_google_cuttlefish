@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2af537a_ac8913c2",
+        "filename": "host/commands/wmediumd_control/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2021-10-12T06:09:48Z",
+      "side": 1,
+      "message": "It seems that we need to get list of current node and SNR. I\u0027ll implement it at another change\n\nFiled bug: b/202799068",
+      "parentUuid": "82ce2594_51191d65",
+      "range": {
+        "startLine": 34,
+        "startChar": 9,
+        "endLine": 34,
+        "endChar": 16
+      },
+      "revId": "f891a512e0c8a90248c47654c3266b35dd55579e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fbb1f31_6914a602",
@@ -71,6 +95,30 @@
       "writtenOn": "2021-10-05T02:39:09Z",
       "side": 1,
       "message": "std::cerr? (including the others)",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 70,
+        "endChar": 13
+      },
+      "revId": "f891a512e0c8a90248c47654c3266b35dd55579e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea272349_7ba0cc11",
+        "filename": "host/commands/wmediumd_control/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2021-10-12T06:09:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fbb1f31_6914a602",
       "range": {
         "startLine": 70,
         "startChar": 4,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ebe8350_69dadc5b",
+        "filename": "host/commands/wmediumd_control/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2021-10-12T06:09:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bc8a6c4_add984dc",
+      "range": {
+        "startLine": 87,
+        "startChar": 21,
+        "endLine": 87,
+        "endChar": 27
+      },
+      "revId": "f891a512e0c8a90248c47654c3266b35dd55579e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1630125b_86d26855",
@@ -117,6 +189,30 @@
       "writtenOn": "2021-10-05T02:39:09Z",
       "side": 1,
       "message": "typo",
+      "range": {
+        "startLine": 140,
+        "startChar": 34,
+        "endLine": 140,
+        "endChar": 41
+      },
+      "revId": "f891a512e0c8a90248c47654c3266b35dd55579e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98a9bfed_343516b2",
+        "filename": "host/commands/wmediumd_control/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2021-10-12T06:09:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1630125b_86d26855",
       "range": {
         "startLine": 140,
         "startChar": 34,
@@ -150,6 +246,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "584c23ba_5c97fc30",
+        "filename": "host/libs/wmediumd_controller/wmediumd_api_protocol.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2021-10-12T06:09:48Z",
+      "side": 1,
+      "message": "I used pointer because WmediumdMessage::Parse can return subclass of WmediumdMessage, but at this time, we just need to parse message type to check api server\u0027s response. I changed return type and name of function.",
+      "parentUuid": "fc463d33_946d7525",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 56
+      },
+      "revId": "f891a512e0c8a90248c47654c3266b35dd55579e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdaee4b3_fa3dfd89",
@@ -173,6 +293,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3770305d_1e06f198",
+        "filename": "host/libs/wmediumd_controller/wmediumd_api_protocol.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2021-10-12T06:09:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdaee4b3_fa3dfd89",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 76
+      },
+      "revId": "f891a512e0c8a90248c47654c3266b35dd55579e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1bd6289_a46fe31a",
@@ -186,6 +330,30 @@
       "writtenOn": "2021-10-05T03:07:42Z",
       "side": 1,
       "message": "This should be WmediumdAckMessage, right?",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 0
+      },
+      "revId": "f891a512e0c8a90248c47654c3266b35dd55579e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e75c0d8d_e0b289e9",
+        "filename": "host/libs/wmediumd_controller/wmediumd_api_protocol.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2021-10-12T06:09:48Z",
+      "side": 1,
+      "message": "Yes, if api call is succeeded, it will be WmediumdMessageAck, if fails it also can be message of type kInvalid.",
+      "parentUuid": "d1bd6289_a46fe31a",
       "range": {
         "startLine": 77,
         "startChar": 0,
@@ -221,6 +389,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f4a9745_bea12274",
+        "filename": "host/libs/wmediumd_controller/wmediumd_api_protocol.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2021-10-12T06:09:48Z",
+      "side": 1,
+      "message": "When I changed to use android::base::Split, address sanitizer reports container-overflow. But it seems that there is no problem with it. I disabled sanitizer for this, but I\u0027m not sure it\u0027s right.",
+      "parentUuid": "5e1f5b5c_03d727cd",
+      "range": {
+        "startLine": 91,
+        "startChar": 32,
+        "endLine": 91,
+        "endChar": 43
+      },
+      "revId": "f891a512e0c8a90248c47654c3266b35dd55579e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bdec33e0_690422ff",
         "filename": "host/libs/wmediumd_controller/wmediumd_api_protocol.h",
         "patchSetId": 4
@@ -232,6 +424,54 @@
       "writtenOn": "2021-10-05T03:07:42Z",
       "side": 1,
       "message": "How about splitting this into two explicit message?",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 2
+      },
+      "revId": "f891a512e0c8a90248c47654c3266b35dd55579e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bab3fc16_1cda6a70",
+        "filename": "host/libs/wmediumd_controller/wmediumd_api_protocol.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2021-10-12T06:09:48Z",
+      "side": 1,
+      "message": "Splitted message into WmediumdReloadConfig and WmediumdReloadCurrentConfig, does it need to split protocol too?",
+      "parentUuid": "bdec33e0_690422ff",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 2
+      },
+      "revId": "f891a512e0c8a90248c47654c3266b35dd55579e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2d04b33_bbf4897f",
+        "filename": "host/libs/wmediumd_controller/wmediumd_api_protocol.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2021-10-12T06:09:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdec33e0_690422ff",
       "range": {
         "startLine": 84,
         "startChar": 0,
