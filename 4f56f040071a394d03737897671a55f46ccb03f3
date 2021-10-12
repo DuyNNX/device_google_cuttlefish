@@ -49,6 +49,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "313f20a6_8ba8de5f",
+        "filename": "host/libs/wmediumd_controller/wmediumd_api_protocol.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-10-12T06:39:33Z",
+      "side": 1,
+      "message": "This should fail rather than silently return.",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 0
+      },
+      "revId": "4f56f040071a394d03737897671a55f46ccb03f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a2458e70_a02c467d",
         "filename": "host/libs/wmediumd_controller/wmediumd_api_protocol.h",
         "patchSetId": 6

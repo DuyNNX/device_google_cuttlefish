@@ -105,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c9c8084_b86d4b20",
+        "filename": "host/commands/wmediumd_control/main.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-10-12T06:39:33Z",
+      "side": 1,
+      "message": "Thanks.",
+      "parentUuid": "c2af537a_ac8913c2",
+      "range": {
+        "startLine": 34,
+        "startChar": 9,
+        "endLine": 34,
+        "endChar": 16
+      },
+      "revId": "f891a512e0c8a90248c47654c3266b35dd55579e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fbb1f31_6914a602",
@@ -436,6 +460,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9ecdabea_99be2063",
+        "filename": "host/libs/wmediumd_controller/wmediumd_api_protocol.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-10-12T06:39:33Z",
+      "side": 1,
+      "message": "Ack. It\u0027s weird. Can you file a bug with reproducible change?",
+      "parentUuid": "0f4a9745_bea12274",
+      "range": {
+        "startLine": 91,
+        "startChar": 32,
+        "endLine": 91,
+        "endChar": 43
+      },
+      "revId": "f891a512e0c8a90248c47654c3266b35dd55579e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bdec33e0_690422ff",
         "filename": "host/libs/wmediumd_controller/wmediumd_api_protocol.h",
         "patchSetId": 4
@@ -495,6 +543,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "bdec33e0_690422ff",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 2
+      },
+      "revId": "f891a512e0c8a90248c47654c3266b35dd55579e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd7c2d37_14724f9b",
+        "filename": "host/libs/wmediumd_controller/wmediumd_api_protocol.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-10-12T06:39:33Z",
+      "side": 1,
+      "message": "I thought splitting protocol as well so that we don\u0027t need to pass 0/1 to distinguish the next parameter.",
+      "parentUuid": "bab3fc16_1cda6a70",
       "range": {
         "startLine": 84,
         "startChar": 0,
