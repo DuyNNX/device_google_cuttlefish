@@ -37,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "adf7cd7d_2cd177b6",
+        "filename": "host/commands/wmediumd_control/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-10-12T06:31:41Z",
+      "side": 1,
+      "message": "Why is this removed?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 6
+      },
+      "revId": "f891a512e0c8a90248c47654c3266b35dd55579e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82ce2594_51191d65",
         "filename": "host/commands/wmediumd_control/main.cpp",
         "patchSetId": 4
