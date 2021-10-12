@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "612b1e66_5ba531ed",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-12T23:38:16Z",
+      "side": 0,
+      "message": "nit: I think this was accidentally deleted",
+      "revId": "022caab163ba791a1b76a2e2ca370a8733e1bbf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf1c1a39_9bec8999",
+        "filename": "apex/com.google.cf.bt/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-12T23:38:16Z",
+      "side": 1,
+      "message": "2021",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "c2fe764324c2ff969bbe5a9f8ea5da3ad18a2ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb67236e_35f2cc1b",
+        "filename": "apex/com.google.cf.bt/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-12T23:38:16Z",
+      "side": 1,
+      "message": "nit: newline after copyright",
+      "revId": "c2fe764324c2ff969bbe5a9f8ea5da3ad18a2ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cec87a3a_75e1422d",
+        "filename": "apex/com.google.cf.bt/com.google.cf.bt.trig.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-12T23:38:16Z",
+      "side": 1,
+      "message": "nit: not",
+      "range": {
+        "startLine": 1,
+        "startChar": 33,
+        "endLine": 1,
+        "endChar": 35
+      },
+      "revId": "c2fe764324c2ff969bbe5a9f8ea5da3ad18a2ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8def7ef3_bcdbebe4",
+        "filename": "apex/com.google.cf.bt/com.google.cf.bt.trig.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-12T23:38:16Z",
+      "side": 1,
+      "message": "Can you add to this comment that this is installed on /vendor outside of the APEX?",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 57
+      },
+      "revId": "c2fe764324c2ff969bbe5a9f8ea5da3ad18a2ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bed1e41_d0b31fe7",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-12T23:38:16Z",
+      "side": 1,
+      "message": "I think this should be inside the APEX, since it\u0027s a bluetooth config file currently on /vendor.\n\nHowever, I followed down the rabbit whole of where this file is used, and it looks like (AFAICT) it\u0027s not actually being read on Cuttlefish today:\n- Change https://r.android.com/927476 moved this config file from /etc/ (aka /system/etc) to /vendor/etc\n- Change https://r.android.com/898737, seemingly unaware, ended up reverting this change. Compare the before path (in vendor_libs/test_vendor_lib/src/dual_mode_controller.cc) with after path (in vendor_libs/test_vendor_lib/model/controller/dual_mode_controller.h)\n\nWhat do you think about making a change to the DeviceProperties bt class, https://cs.android.com/android/platform/superproject/+/master:system/bt/vendor_libs/test_vendor_lib/model/devices/device_properties.cc;drc\u003d6bcd428c0fea2c8748a3eb6dd2b133be2bd07532;l\u003d88, to try to read this file from various potential locations?\n\ne.g. search in /apex/com.android.bt.hal/etc/ first, then /vendor/etc/, then /etc/\nSimilar to my change for wifi here: https://r.android.com/c/platform/external/wpa_supplicant_8/+/1843847/16/wpa_supplicant/hidl/1.4/supplicant.cpp\n\nNote if you do this, we\u0027d have to change the mounted name of the apex from com.google.cf.bt to com.android.bt.hal by adding the apex_name Android.bp property (https://android-review.googlesource.com/c/device/google/cuttlefish/+/1843844/26/apex/com.google.cf.wifi/Android.bp#46) and updating the apex_manifest.json name field (https://android-review.googlesource.com/c/device/google/cuttlefish/+/1843844/26/apex/com.google.cf.wifi/apex_manifest.json). The build module would stay named the same com.google.cf.bt.",
+      "range": {
+        "startLine": 424,
+        "startChar": 0,
+        "endLine": 424,
+        "endChar": 44
+      },
+      "revId": "c2fe764324c2ff969bbe5a9f8ea5da3ad18a2ff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
