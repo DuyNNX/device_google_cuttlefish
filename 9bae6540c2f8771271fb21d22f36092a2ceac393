@@ -22,6 +22,30 @@
       },
       "revId": "9bae6540c2f8771271fb21d22f36092a2ceac393",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "893a233f_0588ec3b",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2021-10-13T18:50:06Z",
+      "side": 1,
+      "message": "Yes please do",
+      "parentUuid": "a07e3f42_43a9c24a",
+      "range": {
+        "startLine": 169,
+        "startChar": 54,
+        "endLine": 169,
+        "endChar": 55
+      },
+      "revId": "9bae6540c2f8771271fb21d22f36092a2ceac393",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
