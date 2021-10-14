@@ -16,6 +16,24 @@
       "message": "Can you see how CtsBluetoothTestCases looks, both before and after this change, and see if there are any regressions?\n\nYou can run it with `atest CtsBluetoothTestCases`",
       "revId": "ce918d02ad7c1ffb6dd26c118069883d32424844",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64797dcd_605f0b00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1830881
+      },
+      "writtenOn": "2021-10-14T15:49:33Z",
+      "side": 1,
+      "message": "All test pass before/after change:\n\nSummary\n-------\nx86_64 CtsBluetoothTestCases: Passed: 62, Failed: 0, Ignored: 0, Assumption Failed: 0,    \n\nAll tests passed!",
+      "parentUuid": "15bc7656_fbd8490d",
+      "revId": "ce918d02ad7c1ffb6dd26c118069883d32424844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
