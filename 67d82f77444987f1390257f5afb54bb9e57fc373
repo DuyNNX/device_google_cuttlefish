@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a882943_8e16e4d0",
+        "filename": "host/libs/wmediumd_controller/wmediumd_api_protocol.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-10-14T20:52:23Z",
+      "side": 1,
+      "message": "Since we make a string with size \u003d 8, `if` doesn\u0027t make any sense here. \nHow about using `RecvAll(sock, 8)`? Or, we need to check the result of sock-\u003eRead() to be sure.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 3
+      },
+      "revId": "67d82f77444987f1390257f5afb54bb9e57fc373",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a2a7f9b_a6dbf363",
+        "filename": "host/libs/wmediumd_controller/wmediumd_api_protocol.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-10-14T20:52:23Z",
+      "side": 1,
+      "message": "nit: moving to protected?",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 61
+      },
+      "revId": "67d82f77444987f1390257f5afb54bb9e57fc373",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "582955c9_081beab6",
+        "filename": "host/libs/wmediumd_controller/wmediumd_api_protocol.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-10-14T20:52:23Z",
+      "side": 1,
+      "message": "nit: How about just returning string? (SerializeBody looks okay though)",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 41
+      },
+      "revId": "67d82f77444987f1390257f5afb54bb9e57fc373",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ff89db0_54729444",
+        "filename": "host/libs/wmediumd_controller/wmediumd_api_protocol.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-10-14T20:52:23Z",
+      "side": 1,
+      "message": "nit: Now, we can move this to controller. So that Message classes handle their binary representations while Controller connects/sends/recvs...",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 41
+      },
+      "revId": "67d82f77444987f1390257f5afb54bb9e57fc373",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
