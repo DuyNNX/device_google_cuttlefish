@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b10a4e8_fb732f06",
+        "filename": "host/commands/wmediumd_control/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2021-10-14T05:25:33Z",
+      "side": 1,
+      "message": "It seems that there is no problem with codes, so I deleted this and filed another bug b/203020196 to inspect it.",
+      "parentUuid": "adf7cd7d_2cd177b6",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 6
+      },
+      "revId": "f891a512e0c8a90248c47654c3266b35dd55579e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82ce2594_51191d65",
@@ -482,6 +506,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fad4bff5_0e951154",
+        "filename": "host/libs/wmediumd_controller/wmediumd_api_protocol.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2021-10-14T05:25:33Z",
+      "side": 1,
+      "message": "Filed bug b/203020196.",
+      "parentUuid": "9ecdabea_99be2063",
+      "range": {
+        "startLine": 91,
+        "startChar": 32,
+        "endLine": 91,
+        "endChar": 43
+      },
+      "revId": "f891a512e0c8a90248c47654c3266b35dd55579e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdec33e0_690422ff",
@@ -567,6 +615,30 @@
       "side": 1,
       "message": "I thought splitting protocol as well so that we don\u0027t need to pass 0/1 to distinguish the next parameter.",
       "parentUuid": "bab3fc16_1cda6a70",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 2
+      },
+      "revId": "f891a512e0c8a90248c47654c3266b35dd55579e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc577243_8bcc32cd",
+        "filename": "host/libs/wmediumd_controller/wmediumd_api_protocol.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2021-10-14T05:25:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd7c2d37_14724f9b",
       "range": {
         "startLine": 84,
         "startChar": 0,
