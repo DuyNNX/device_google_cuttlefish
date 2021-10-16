@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ce2d343d_88109490",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-10-16T01:39:45Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s a good idea. What do you think of future-proofing it by passing the entire environment as a map\u003cstring, string\u003e and letting the server figure it out?",
+      "parentUuid": "8eb2e05f_ce8ac51a",
+      "range": {
+        "startLine": 128,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 66
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d793346_ed3cc8dc",
         "filename": "host/commands/cvd/main.cc",
         "patchSetId": 16
@@ -308,6 +332,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "beb96473_b4630eca",
+        "filename": "host/commands/cvd/proto/cvd_server.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-10-16T01:39:45Z",
+      "side": 1,
+      "message": "This might be redundant with accepting environment variables from the client, which can also pass ANDROID_SOONG_HOST_OUT.",
+      "parentUuid": "d5c055f6_f92fe92b",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 33
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cff8f5ed_be773f61",
         "filename": "host/commands/cvd/server.cc",
         "patchSetId": 16
@@ -343,6 +391,30 @@
       "side": 1,
       "message": "Created a simple AddEnvironmentVariable() in Command, LMK what you think.",
       "parentUuid": "cff8f5ed_be773f61",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 1
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fe00a36_b3017ec4",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-10-16T01:39:45Z",
+      "side": 1,
+      "message": "This would also need something internally like the UnsetFromEnvironment implementation has to initialize the environment, and to set use_parent_env_ \u003d false.\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/subprocess.h;l\u003d164;drc\u003dd8ff5cc17f76a27ffd41bf7bbde533c37b3e6770\n\nWhen use_parent_env_ is false, it replaces the entire environment with env_.\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/subprocess.cpp;l\u003d240;drc\u003dd8ff5cc17f76a27ffd41bf7bbde533c37b3e6770",
+      "parentUuid": "914cd396_3dbec0bd",
       "range": {
         "startLine": 94,
         "startChar": 0,

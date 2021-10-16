@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c557e3c0_ff7390cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-10-16T01:39:45Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "c449dcd24be8c105b291d83471aac235f1e109a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50c9c286_6f404451",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-10-16T01:39:45Z",
+      "side": 1,
+      "message": "Can this also use command.AddEnvironmentVariable?",
+      "range": {
+        "startLine": 315,
+        "startChar": 4,
+        "endLine": 316,
+        "endChar": 31
+      },
+      "revId": "c449dcd24be8c105b291d83471aac235f1e109a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
