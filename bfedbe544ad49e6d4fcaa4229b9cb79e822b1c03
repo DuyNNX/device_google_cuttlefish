@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "133ff3a0_ddb1fa9a",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-16T00:39:10Z",
+      "side": 1,
+      "message": "That\u0027s much cleaner feeling, thanks.",
+      "parentUuid": "9dffc54e_0d8e8d00",
+      "range": {
+        "startLine": 80,
+        "startChar": 6,
+        "endLine": 80,
+        "endChar": 45
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb83b58d_acbfbc59",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-09-03T05:46:37Z",
       "side": 1,
       "message": "Might be worth setting `--system_image_dir` to match this (or creating another field in the proto to set ANDROID_PRODUCT_OUT, but preventing overlap between `args` and proto fields would be ideal).\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/config/cuttlefish_config.cpp;l\u003d898;drc\u003dmaster\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/config/config_flag.cpp;l\u003d51;drc\u003d5e338486ee8737286c6af62429e18d764a1840c5\n\nThe server has an ANDROID_PRODUCT_OUT variable set based on the environment it was launched from, and that will influence where it pulls guest images from by default. Setting only the host tools one automatically to match where the cvd client comes from could result in accidentally using the host tools and guest images from two different places.",
+      "range": {
+        "startLine": 128,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 66
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eb2e05f_ce8ac51a",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-16T00:39:10Z",
+      "side": 1,
+      "message": "I looked at setting system_image_dir, but only the start/launch subcommand expects this so I\u0027d want to filter it to only when running \u0027start\u0027, but then I\u0027m trying to avoid having the cvd client \"knowing\" about specific subcommands.\n\nAnother option here is to forward the ANDROID_PRODUCT_OUT env var from the client to the server when the server executes the command. That should let the start subcommand automatically find the right system_image_dir (either from that env var, or from flag if the user gives the flag explicitly).\n\nI think this is a bit more generic since it\u0027s not prone to flag changes within our host tooling. What do you think?",
+      "parentUuid": "bb83b58d_acbfbc59",
       "range": {
         "startLine": 128,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fb47e80_835b286f",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-16T00:39:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d793346_ed3cc8dc",
+      "range": {
+        "startLine": 171,
+        "startChar": 26,
+        "endLine": 171,
+        "endChar": 27
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "733c9bbb_2453286c",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f7ede43_7392d7e3",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-16T00:39:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "733c9bbb_2453286c",
+      "range": {
+        "startLine": 193,
+        "startChar": 4,
+        "endLine": 193,
+        "endChar": 43
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85c895f6_d022114d",
@@ -106,6 +202,30 @@
       "writtenOn": "2021-09-03T05:46:37Z",
       "side": 1,
       "message": "Following https://stackoverflow.com/a/1157792, a hacky / sneaky way to avoid this `sleep` is to create a pipe, pass the write end to the server, close it in this process, and then wait for a read() call on the read end of the pipe to return an error or zero length message in the client.\n\nIn our case, with the fancy RAII SharedFD instances that close file descriptors as the SharedFD instances go out of scope, the server needs to deliberately leak the file descriptor with `UNMANAGED_Dup` so that the file descriptor closing aligns perfectly with the process exiting.",
+      "range": {
+        "startLine": 232,
+        "startChar": 4,
+        "endLine": 232,
+        "endChar": 43
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "359a53ac_bfff97a6",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-16T00:39:10Z",
+      "side": 1,
+      "message": "Very cool, thanks for sharing!",
+      "parentUuid": "85c895f6_d022114d",
       "range": {
         "startLine": 232,
         "startChar": 4,
@@ -162,6 +282,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5c055f6_f92fe92b",
+        "filename": "host/commands/cvd/proto/cvd_server.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-16T00:39:10Z",
+      "side": 1,
+      "message": "Yes, that\u0027s the intention here. The user could have one cvd_server running on their machine, which can trigger subcommands from various locations.",
+      "parentUuid": "6855e224_6471abb0",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 33
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cff8f5ed_be773f61",
@@ -175,6 +319,30 @@
       "writtenOn": "2021-09-03T05:46:37Z",
       "side": 1,
       "message": "cuttlefish::Command has some basic support for modifying the environment of the processes it launches, but it\u0027s missing the fine-grained support to individually add new environment variables. Maybe worth a TODO to add this functionality in cuttlefish::Command so that the server doesn\u0027t have to modify its own environment variables to affect its child processes.\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/subprocess.h;l\u003d154;drc\u003dmaster",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 1
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "914cd396_3dbec0bd",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-16T00:39:10Z",
+      "side": 1,
+      "message": "Created a simple AddEnvironmentVariable() in Command, LMK what you think.",
+      "parentUuid": "cff8f5ed_be773f61",
       "range": {
         "startLine": 94,
         "startChar": 0,
@@ -208,6 +376,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4054c06_dce14708",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-16T00:39:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87b902e1_6c192a49",
+      "range": {
+        "startLine": 113,
+        "startChar": 8,
+        "endLine": 113,
+        "endChar": 11
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "383be4d1_fc1fdc76",
@@ -221,6 +413,30 @@
       "writtenOn": "2021-09-03T05:46:37Z",
       "side": 1,
       "message": "The IsOpen implementation is only useful for checking the success of calls like Accept and Open, it doesn\u0027t track state changes like when a socket is closed:\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/fs/shared_fd.h;l\u003d259;drc\u003da19a6c90ac9261048a249a18d0c42dc7c7ca7251\n\nThe way to check if the client has closed the connection is when trying to read a packet produces a message with no data in it.\n\n(Caveat: following https://stackoverflow.com/questions/18217299/detecting-connection-close-on-af-unix-sock-seqpacket-socket-without-using-poll it is possible to send messages that look like a socket-is-closed message over a seqpacket stream, but these kind of spurious close messages should be fine in our case. The client is only hurting themselves.)",
+      "range": {
+        "startLine": 116,
+        "startChar": 15,
+        "endLine": 116,
+        "endChar": 31
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4be4fd7d_cb436d7f",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-16T00:39:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "383be4d1_fc1fdc76",
       "range": {
         "startLine": 116,
         "startChar": 15,
@@ -254,6 +470,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51ba79ef_2e20017e",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-16T00:39:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f022df44_3a8da487",
+      "range": {
+        "startLine": 256,
+        "startChar": 4,
+        "endLine": 256,
+        "endChar": 35
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84aabf6f_f14f2c89",
@@ -267,6 +507,30 @@
       "writtenOn": "2021-09-03T05:46:37Z",
       "side": 1,
       "message": "WriteAll might be more convenient here, as it handles partial writes and also accepts std::string arguments:\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/fs/shared_buf.h;l\u003d87;drc\u003de077d945e062cf29918953fb5ee235b85eac0856\nhost",
+      "range": {
+        "startLine": 269,
+        "startChar": 8,
+        "endLine": 269,
+        "endChar": 18
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ed7e65e_378f2672",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-16T00:39:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84aabf6f_f14f2c89",
       "range": {
         "startLine": 269,
         "startChar": 8,
@@ -300,6 +564,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "442c2a71_7486f05f",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-16T00:39:10Z",
+      "side": 1,
+      "message": "I like it! Thanks the TotT",
+      "parentUuid": "f628dbd1_5c2d738c",
+      "range": {
+        "startLine": 316,
+        "startChar": 7,
+        "endLine": 316,
+        "endChar": 16
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b60a89d_55bc5d20",
@@ -313,6 +601,30 @@
       "writtenOn": "2021-09-03T05:46:37Z",
       "side": 1,
       "message": "Can this include fds.error() if fds failed?",
+      "range": {
+        "startLine": 351,
+        "startChar": 24,
+        "endLine": 351,
+        "endChar": 66
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb0ee33b_c703628c",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-16T00:39:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b60a89d_55bc5d20",
       "range": {
         "startLine": 351,
         "startChar": 24,
@@ -346,6 +658,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9164e83a_a5eb3963",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-16T00:39:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "feaa0287_09b39d9c",
+      "range": {
+        "startLine": 378,
+        "startChar": 16,
+        "endLine": 378,
+        "endChar": 35
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5decfcf_a3b959a6",
@@ -369,6 +705,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9b09cae_1d37a839",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-16T00:39:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5decfcf_a3b959a6",
+      "range": {
+        "startLine": 387,
+        "startChar": 6,
+        "endLine": 387,
+        "endChar": 29
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3af41eb_1c7edb49",
@@ -382,6 +742,30 @@
       "writtenOn": "2021-09-03T05:46:37Z",
       "side": 1,
       "message": "nit: WriteAll might be more convenient here, as it handles partial writes and also accepts std::string arguments:\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/fs/shared_buf.h;l\u003d87;drc\u003de077d945e062cf29918953fb5ee235b85eac0856",
+      "range": {
+        "startLine": 394,
+        "startChar": 10,
+        "endLine": 394,
+        "endChar": 54
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b217974_04a82d1e",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-16T00:39:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3af41eb_1c7edb49",
       "range": {
         "startLine": 394,
         "startChar": 10,
