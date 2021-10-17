@@ -274,6 +274,9 @@ class DeviceConnection {
           senders_arr.push(this.#pc.addTrack(track));
           renegotiation_needed = true;
         });
+        if (device_opt.video) {
+          this.sendCameraResolution(stream);
+        }
       } catch (e) {
         console.error('Failed to add stream to peer connection: ', e);
         // Don't return yet, if there were errors some tracks may have been
@@ -303,7 +306,7 @@ class DeviceConnection {
   }
 
   async useCamera(in_use) {
-    return this.#useDevice(in_use, this.#micSenders, {audio: false, video: true});
+    return this.#useDevice(in_use, this.#cameraSenders, {audio: false, video: true});
   }
 
   sendCameraResolution(stream) {

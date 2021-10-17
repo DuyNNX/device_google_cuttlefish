@@ -497,6 +497,8 @@ PRODUCT_PACKAGES += \
     android.hardware.camera.provider@2.7-impl-cuttlefish
 DEVICE_MANIFEST_FILE += \
     device/google/cuttlefish/guest/hals/camera/manifest.xml
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.camera.external.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.external.xml
 else
 PRODUCT_PACKAGES += \
     android.hardware.camera.provider@2.7-service-google \
