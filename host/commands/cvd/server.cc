@@ -61,6 +61,7 @@ Commands:
   kill-server         Kill the cvd_server background process.
   status              Check and print the state of a running instance.
   host_bugreport      Capture a host bugreport, including configs, logs, and tombstones.
+  add                 [BETA] Add and start a new device in an existing assembly directory.
 
 Args:
   <command args>      Each command has its own set of args. See cvd help <command>.
@@ -72,6 +73,7 @@ const std::map<std::string, std::string> CommandToBinaryMap = {
     {"host_bugreport", kHostBugreportBin},
     {"cvd_host_bugreport", kHostBugreportBin},
     {"start", kStartBin},
+    {"add", kStartBin},
     {"launch_cvd", kStartBin},
     {"status", kStatusBin},
     {"cvd_status", kStatusBin},
@@ -339,6 +341,34 @@ class CvdServer {
 
       // Track this assembly_dir in the fleet.
       assembly_dirs_.insert(assembly_dir);
+
+      if (subcommand_name == "add") {
+        // TODO(b/194339144): Use more robust instance tracking to add
+        // fine-grained instance control, like starting N instances
+        // and stopping specific instances within an assembly_dir.
+        std::unique_ptr<const CuttlefishConfig> config;
+        std::optional<std::string> config_path;
+        if (request.env().count(kCuttlefishConfigEnvVarName) > 0) {
+          config = CuttlefishConfig::GetFromFile(
+              request.env().at(kCuttlefishConfigEnvVarName));
+        } else if (auto config_path = GetCuttlefishConfigPath(assembly_dir);
+                   config_path) {
+          config = CuttlefishConfig::GetFromFile(*config_path);
+        }
+        if (config) {
+          int num_instances = config->Instances().size();
+          args_copy.push_back("-base_add_num=" + std::to_string(num_instances));
+          args_copy.push_back("-num_instances=" +
+                              std::to_string(num_instances + 1));
+        } else {
+          response.mutable_status()->set_code(
+              cuttlefish::cvd::Status::FAILED_PRECONDITION);
+          response.mutable_status()->set_message(
+              "Cannot add an instance when the assembly_dir is empty. "
+              "Try `cvd start`.");
+          return SendResponse(client, response);
+        }
+      }
     }
 
     Command command(HostBinaryPath(bin));
