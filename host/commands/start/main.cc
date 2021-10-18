@@ -53,6 +53,9 @@ DEFINE_string(verbosity, "INFO", "Console logging verbosity. Options are VERBOSE
 DEFINE_string(file_verbosity, "DEBUG",
               "Log file logging verbosity. Options are VERBOSE,DEBUG,INFO,"
               "WARNING,ERROR");
+DEFINE_int32(base_add_num, 0,
+             "[BETA] Starting instance number for added instances. "
+             "Only instance numbers this and above are started.");
 
 namespace {
 
@@ -228,7 +231,7 @@ int main(int argc, char** argv) {
   }
 
   std::vector<cuttlefish::Subprocess> runners;
-  for (int i = 0; i < FLAGS_num_instances; i++) {
+  for (int i = FLAGS_base_add_num; i < FLAGS_num_instances; i++) {
     cuttlefish::SharedFD runner_stdin_in, runner_stdin_out;
     cuttlefish::SharedFD::Pipe(&runner_stdin_out, &runner_stdin_in);
     std::string instance_name = std::to_string(i + FLAGS_base_instance_num);
