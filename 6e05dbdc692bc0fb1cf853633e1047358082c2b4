@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7374d36_75a84be5",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2021-10-18T22:40:37Z",
+      "side": 1,
+      "message": "Have you booted a cuttlefish and verify it works. When I look at the misc_info, there are additional arguments that you might want to pass into add_hash_footer. Here is an example I get from the META/misc_info.txt of a cf phone target.\n\n```\navb_boot_add_hash_footer_args\u003d--prop com.android.build.boot.fingerprint:generic/aosp_cf_x86_phone/vsoc_x86:S/SP1A.210609.001/7440335:userdebug/test-keys --prop com.android.build.boot.os_version:12 --rollback_index 1625443200\navb_boot_key_path\u003dexternal/avb/test/data/testkey_rsa2048.pem\navb_boot_algorithm\u003dSHA256_RSA2048\navb_boot_rollback_index_location\u003d2\n```\n\nfwiw, here is a chunk of the code when the image is originally built: https://source.corp.google.com/piper///depot/google3/third_party/brillo_au_generator/au_generator/releasetools/build_image.py;l\u003d631",
+      "parentUuid": "43363a9b_e52541f4",
+      "range": {
+        "startLine": 231,
+        "startChar": 23,
+        "endLine": 231,
+        "endChar": 72
+      },
+      "revId": "6e05dbdc692bc0fb1cf853633e1047358082c2b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "067d11c0_839cb994",
