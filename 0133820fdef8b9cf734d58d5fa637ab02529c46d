@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f06aacb9_3ee9ea30",
+        "filename": "host/libs/wmediumd_controller/wmediumd_controller.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2021-10-18T07:35:17Z",
+      "side": 1,
+      "message": "nit: This won\u0027t happen when we call RecvAll()",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 3
+      },
+      "revId": "0133820fdef8b9cf734d58d5fa637ab02529c46d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
