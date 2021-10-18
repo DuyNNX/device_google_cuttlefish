@@ -183,10 +183,15 @@ DEFINE_string(webrtc_sig_server_addr, "0.0.0.0",
               "The address of the webrtc signaling server.");
 
 DEFINE_int32(
-    webrtc_sig_server_port, 443,
+    webrtc_sig_server_port, 8443,
     "The port of the signaling server if started outside of this launch. If "
     "-start_webrtc_sig_server is given it will choose 8443+instance_num1-1 and "
     "this parameter is ignored.");
+
+DEFINE_bool(using_cvd_server, false,
+            "Whether the instance is using the cvd server. This option is used "
+            "to control "
+            "other flags.");
 
 // TODO (jemoreira): We need a much bigger range to reliably support several
 // simultaneous connections.
@@ -929,11 +934,13 @@ bool GetKernelConfigAndSetDefaults(KernelConfig* kernel_config) {
               << std::endl;
     invalid_manager = true;
   }
-  // The default for starting signaling server is whether or not webrt is to be
-  // started.
-  SetCommandLineOptionWithMode("start_webrtc_sig_server",
-                               FLAGS_start_webrtc ? "true" : "false",
-                               SET_FLAGS_DEFAULT);
+  if (!FLAGS_using_cvd_server) {
+    // If not using the cvd_server, then the default for starting the webrtc
+    // signaling server is whether or not webrtc is to be started.
+    SetCommandLineOptionWithMode("start_webrtc_sig_server",
+                                 FLAGS_start_webrtc ? "true" : "false",
+                                 SET_FLAGS_DEFAULT);
+  }
   if (invalid_manager) {
     return false;
   }
