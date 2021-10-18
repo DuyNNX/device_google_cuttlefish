@@ -31,6 +31,7 @@
 #include <cstdlib>
 #include <fstream>
 #include <iomanip>
+#include <iostream>
 #include <memory>
 #include <sstream>
 #include <string>
@@ -192,7 +193,8 @@ bool CleanStopInstance(const CuttlefishConfig::InstanceSpecific& instance) {
                << "' response from launcher monitor";
     return false;
   }
-  LOG(INFO) << "Successfully stopped device " << instance.adb_ip_and_port();
+  std::cout << "Successfully stopped device " << instance.adb_ip_and_port()
+            << std::endl;
   return true;
 }
 
