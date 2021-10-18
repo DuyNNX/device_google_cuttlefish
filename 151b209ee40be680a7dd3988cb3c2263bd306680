@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b2e89e2_92f24ce3",
+        "filename": "host/frontend/webrtc_operator/device_registry.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-18T22:21:46Z",
+      "side": 1,
+      "message": "Need to fix this before we can merge",
+      "revId": "151b209ee40be680a7dd3988cb3c2263bd306680",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
