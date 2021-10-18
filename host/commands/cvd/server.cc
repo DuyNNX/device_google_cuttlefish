@@ -249,7 +249,27 @@ class CvdServer {
     flags.emplace_back(
         GflagsCompatFlag("base_instance_num", base_instance_num));
 
-    // TODO(b/194335351): add webrtc_operator flags
+    // Local variables are used here for flags, to compare and enforce
+    // equivalence with the class member variables (if set) later.
+    //  - *_port and *_secure default to the stored versions,
+    //    since their defaults are constant values.
+    //  - *_assets_dir and *_certs_dir start as empty, since their defaults
+    //    depend on the `cvd` invocation directory. Default values are set
+    //    later when setting the class member variables, if necessary.
+    int local_webrtc_sig_server_port = webrtc_sig_server_port_;
+    bool local_webrtc_sig_server_secure = webrtc_sig_server_secure_;
+    std::string local_webrtc_assets_dir;
+    std::string local_webrtc_certs_dir;
+    if (bin == kStartBin) {
+      flags.emplace_back(GflagsCompatFlag("webrtc_sig_server_port",
+                                          local_webrtc_sig_server_port));
+      flags.emplace_back(GflagsCompatFlag("webrtc_sig_server_secure",
+                                          local_webrtc_sig_server_secure));
+      flags.emplace_back(
+          GflagsCompatFlag("webrtc_assets_dir", local_webrtc_assets_dir));
+      flags.emplace_back(
+          GflagsCompatFlag("webrtc_certs_dir", local_webrtc_certs_dir));
+    }
 
     // Create a copy of args before parsing, to be passed to subcommands.
     std::vector<std::string> args_copy = args;
@@ -281,7 +301,42 @@ class CvdServer {
       *response.mutable_status() = CvdClear(out, err);
       return SendResponse(client, response);
     } else if (bin == kStartBin) {
-      // TODO(b/194335351): Special handling for starting webrtc_operator
+      if (started_webrtc_sig_server_) {
+        // If the WebRTC signaling server is already started, ensure any
+        // WebRTC flags match their existing values.
+        if (local_webrtc_sig_server_port != webrtc_sig_server_port_ ||
+            local_webrtc_sig_server_secure != webrtc_sig_server_secure_ ||
+            (!local_webrtc_assets_dir.empty() &&
+             local_webrtc_assets_dir != webrtc_assets_dir_) ||
+            (!local_webrtc_certs_dir.empty() &&
+             local_webrtc_certs_dir != webrtc_certs_dir_)) {
+          response.mutable_status()->set_code(
+              cuttlefish::cvd::Status::FAILED_PRECONDITION);
+          response.mutable_status()->set_message(
+              "Provided flags do not match running WebRTC "
+              "signaling server. Try `cvd kill-server`.");
+          return SendResponse(client, response);
+        }
+      } else {
+        // Start the WebRTC signaling server.
+        webrtc_sig_server_port_ = local_webrtc_sig_server_port;
+        webrtc_sig_server_secure_ = local_webrtc_sig_server_secure;
+        // Use the flag value if provided, otherwise set a default here now that
+        // we know the host artifacts path.
+        webrtc_assets_dir_ =
+            local_webrtc_assets_dir.empty()
+                ? DefaultHostArtifactsPath("usr/share/webrtc/assets")
+                : local_webrtc_assets_dir;
+        webrtc_certs_dir_ =
+            local_webrtc_certs_dir.empty()
+                ? DefaultHostArtifactsPath("usr/share/webrtc/certs")
+                : local_webrtc_certs_dir;
+
+        StartWebRtcSignalingServer();
+      }
+
+      args_copy.push_back("-using_cvd_server");
+
       // Track this assembly_dir in the fleet.
       assembly_dirs_.insert(assembly_dir);
     }
@@ -452,6 +507,27 @@ class CvdServer {
     assembly_dirs_.clear();
     status.set_code(cvd::Status::OK);
     return status;
+  }
+
+  bool started_webrtc_sig_server_ = false;
+  int webrtc_sig_server_port_ = 8443;
+  bool webrtc_sig_server_secure_ = true;
+  // Default to empty, until host artifact dir is known.
+  std::string webrtc_assets_dir_;
+  std::string webrtc_certs_dir_;
+
+  void StartWebRtcSignalingServer() {
+    // TODO(b/194335351): Use ProcessMonitor to track and restart this process.
+    Command command(WebRtcSigServerBinary());
+    command.AddParameter("-assets_dir=", webrtc_assets_dir_);
+    command.AddParameter("-certs_dir=", webrtc_certs_dir_);
+    command.AddParameter("-http_server_port=", webrtc_sig_server_port_);
+    command.AddParameter("-use_secure_http=", webrtc_sig_server_secure_);
+    command.AddEnvironmentVariable(
+        "ANDROID_SOONG_HOST_OUT",
+        android::base::Dirname(android::base::GetExecutableDirectory()));
+    command.Start();
+    started_webrtc_sig_server_ = true;
   }
 };
 
