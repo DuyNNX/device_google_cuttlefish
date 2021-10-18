@@ -119,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bfee0c4_29fa7bf6",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-18T19:50:43Z",
+      "side": 1,
+      "message": "Done. Sounds good (\u0026 hopefully more futureproof)",
+      "parentUuid": "ce2d343d_88109490",
+      "range": {
+        "startLine": 128,
+        "startChar": 4,
+        "endLine": 128,
+        "endChar": 66
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d793346_ed3cc8dc",
@@ -354,6 +378,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f56478e_d0371222",
+        "filename": "host/commands/cvd/proto/cvd_server.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-18T19:50:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "beb96473_b4630eca",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 33
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cff8f5ed_be773f61",
@@ -415,6 +463,30 @@
       "side": 1,
       "message": "This would also need something internally like the UnsetFromEnvironment implementation has to initialize the environment, and to set use_parent_env_ \u003d false.\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/subprocess.h;l\u003d164;drc\u003dd8ff5cc17f76a27ffd41bf7bbde533c37b3e6770\n\nWhen use_parent_env_ is false, it replaces the entire environment with env_.\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/subprocess.cpp;l\u003d240;drc\u003dd8ff5cc17f76a27ffd41bf7bbde533c37b3e6770",
       "parentUuid": "914cd396_3dbec0bd",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 1
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b19a4cfa_ae638ffe",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-18T19:50:43Z",
+      "side": 1,
+      "message": "Done, I think. All I added was use_parent_env_ \u003d false when adding an env var, similar to how SetEnvironment() does it.\n\nI don\u0027t think I need any manual \"clear environment\" initial step, since it starts out as empty {}, but please LMK if you think there\u0027s anything else needed here.\n\nI want to do more testing in this topic, using the WebRTC child change, with multiple assembly dirs before I have confidence here.",
+      "parentUuid": "5fe00a36_b3017ec4",
       "range": {
         "startLine": 94,
         "startChar": 0,
