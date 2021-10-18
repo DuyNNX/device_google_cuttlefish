@@ -499,6 +499,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fe9ebb1d_73b8cad1",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-10-18T23:45:44Z",
+      "side": 1,
+      "message": "This still leaves the Command class with some unintuitive behavior as implemented here. For a specific example:\n\n  Parent env \u003d [\"A\u003dB\", \"C\u003dD\"];\n  Command command(\"binary\");\n  command.AddEnvironmentVariable(\"E\u003dF\");\n  command.Start().Wait();\n  // The client environment observes an environment of only [\"E\u003dF\"], as execve completely replaces the client environment with env_ now that use_parent_env_ is false.\n\nI apologize for my earlier suggestion of `use_parent_env_ \u003d false`, I don\u0027t think it was completely helpful. The easiest incremental change is probable to create something similar to `unenv_` and let the subprocess `setenv` it after it forks, similar to how environment variables are removed now. This would be distinct from both `env_` which is tied into the behavior of `SetEnvironment` and `unenv_`.\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/subprocess.h;l\u003d164;drc\u003dmaster\n\nThis still makes the outstanding issue of conflicting behavior between `SetEnvironment` and `UnsetFromEnvironment` worse by adding `AddToEnvironment`. Right now it looks like the last one called between `SetEnvironment` and `UnsetFromEnvironment` takes precedence as they both override `use_parent_env_`.\n\nThe long term \"right way\" at this point is probably to immediately snapshot the entire environment in Command and allow editing that in place or replacing it entirely with the exposed API calls, rather than the way they interact strangely.",
+      "parentUuid": "b19a4cfa_ae638ffe",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 1
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87b902e1_6c192a49",
         "filename": "host/commands/cvd/server.cc",
         "patchSetId": 16
