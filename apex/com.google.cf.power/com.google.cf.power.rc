@@ -1,0 +1,9 @@
+service vendor.power-default /apex/com.google.cf.power/bin/hw/android.hardware.power-service.example
+    class hal
+    user nobody
+    group system
+
+service vendor.power.stats-default /apex/com.google.cf.power/bin/hw/android.hardware.power.stats-service.example
+    class hal
+    user system
+    group system
