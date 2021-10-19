@@ -22,6 +22,30 @@
       },
       "revId": "0133820fdef8b9cf734d58d5fa637ab02529c46d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2809ba2f_fb17def3",
+        "filename": "host/libs/wmediumd_controller/wmediumd_controller.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2021-10-19T07:59:01Z",
+      "side": 1,
+      "message": "Changed to just check whether the result is an empty string. RecvAll returns an empty string when an error occurs.",
+      "parentUuid": "f06aacb9_3ee9ea30",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 3
+      },
+      "revId": "0133820fdef8b9cf734d58d5fa637ab02529c46d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
