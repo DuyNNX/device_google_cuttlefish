@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c5abaab_bc9f492a",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-19T16:19:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08262df3_d2b2bf71",
+      "range": {
+        "startLine": 101,
+        "startChar": 10,
+        "endLine": 101,
+        "endChar": 13
+      },
+      "revId": "274b2b30bdb4b3336ac243f5ec8cbe67d4748ef3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99e4a1ab_15ad398b",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5f2d14e_ade5dd0c",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-19T16:19:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99e4a1ab_15ad398b",
+      "range": {
+        "startLine": 106,
+        "startChar": 32,
+        "endLine": 106,
+        "endChar": 38
+      },
+      "revId": "274b2b30bdb4b3336ac243f5ec8cbe67d4748ef3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b832012d_a14ad118",
@@ -60,6 +108,30 @@
       "writtenOn": "2021-09-03T03:35:39Z",
       "side": 1,
       "message": "nit: sorry, missed this the first time. Can this be PLOG instead? That will include strerror(errno) in the error message.",
+      "range": {
+        "startLine": 113,
+        "startChar": 10,
+        "endLine": 113,
+        "endChar": 13
+      },
+      "revId": "274b2b30bdb4b3336ac243f5ec8cbe67d4748ef3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01ff8e6f_d1bb315f",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-19T16:19:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b832012d_a14ad118",
       "range": {
         "startLine": 113,
         "startChar": 10,
