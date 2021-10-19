@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8129e49_71c107a3",
+        "filename": "host/commands/assemble_cvd/boot_image_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-10-19T00:30:49Z",
+      "side": 1,
+      "message": "I tested this change a few times with repacked boot images and it works as expected (with and without AVB). I\u0027ll add the remaining keys on a follow up change - will be noted in the bug. This change is needed to land the AVB topic - https://android-review.googlesource.com/q/topic:AVB2-CF",
+      "parentUuid": "d7374d36_75a84be5",
+      "range": {
+        "startLine": 231,
+        "startChar": 23,
+        "endLine": 231,
+        "endChar": 72
+      },
+      "revId": "6e05dbdc692bc0fb1cf853633e1047358082c2b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "067d11c0_839cb994",
