@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcfeabf0_e43c08c5",
+        "filename": "host/libs/config/bootconfig_args.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1080813
+      },
+      "writtenOn": "2021-10-20T02:27:29Z",
+      "side": 0,
+      "message": "just to be clear, orange state is needed if we wanted to mixed with a GSI system.img (can only be used when a device is unlocked).",
+      "range": {
+        "startLine": 163,
+        "startChar": 28,
+        "endLine": 163,
+        "endChar": 66
+      },
+      "revId": "eb395c088dc0b233577cfcff9e0ec38da676d61b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
