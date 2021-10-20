@@ -39,6 +39,30 @@
       },
       "revId": "74541895061816ac787b6e8aa0df6f6aadf62944",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b2b2e96_2175d5e6",
+        "filename": "host/frontend/webrtc/audio_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1818233
+      },
+      "writtenOn": "2021-10-20T17:52:08Z",
+      "side": 1,
+      "message": "Yes. Circular buffer would be better. However, I could not make audio device module NeedMorePlayData return data in smaller than 10ms chunks (i.e first read some data to the end of the circular buffer and then rest to the beginning) so the copy is there to have 10ms of continuous buffer.\nThere are possibilities to reduce some memcopies at the expense of code complexity though.",
+      "parentUuid": "bfaf02da_6d67b3a4",
+      "range": {
+        "startLine": 539,
+        "startChar": 2,
+        "endLine": 539,
+        "endChar": 62
+      },
+      "revId": "74541895061816ac787b6e8aa0df6f6aadf62944",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
