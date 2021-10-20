@@ -16,6 +16,24 @@
       "message": "which part of the flow isn\u0027t supported, is the kernel version too old?",
       "revId": "fe0bf194ba837a81adf2f98be601bc3a349bb0c7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f85db344_f2f10afa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-10-20T17:49:15Z",
+      "side": 1,
+      "message": "4.19 doesn\u0027t have blake2b. Alistair\u0027s seeing if he can backport it to that branch now - https://r.android.com/c/1865091/2",
+      "parentUuid": "1d9232e6_ae8dfe93",
+      "revId": "fe0bf194ba837a81adf2f98be601bc3a349bb0c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
