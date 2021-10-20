@@ -63,6 +63,30 @@
       },
       "revId": "74541895061816ac787b6e8aa0df6f6aadf62944",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9270428b_a6be3d98",
+        "filename": "host/frontend/webrtc/audio_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-10-20T20:16:15Z",
+      "side": 1,
+      "message": "I suppose we can land as is and optimize later if needed. I already tested this and it\u0027s certainly better than how it was before, so I\u0027ll approve it.",
+      "parentUuid": "5b2b2e96_2175d5e6",
+      "range": {
+        "startLine": 539,
+        "startChar": 2,
+        "endLine": 539,
+        "endChar": 62
+      },
+      "revId": "74541895061816ac787b6e8aa0df6f6aadf62944",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
