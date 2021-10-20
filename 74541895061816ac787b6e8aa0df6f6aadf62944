@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fcd1092_3036829a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-10-20T17:10:35Z",
+      "side": 1,
+      "message": "Thanks, Mikko!\nI tested this and audio capture works great now",
+      "revId": "74541895061816ac787b6e8aa0df6f6aadf62944",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfaf02da_6d67b3a4",
+        "filename": "host/frontend/webrtc/audio_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-10-20T17:10:35Z",
+      "side": 1,
+      "message": "This copy is unnecessary. You could keep a pointer to where the data begins and treat the buffer as a circular buffer to avoid it.",
+      "range": {
+        "startLine": 539,
+        "startChar": 2,
+        "endLine": 539,
+        "endChar": 62
+      },
+      "revId": "74541895061816ac787b6e8aa0df6f6aadf62944",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
