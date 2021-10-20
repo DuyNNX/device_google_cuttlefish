@@ -19,34 +19,8 @@ body {
   margin: 0;
 }
 
-#device-selector {
-  color: whitesmoke;
-}
-#device-selector li.device-entry {
-  cursor: pointer;
-}
-
-#refresh-list {
-  cursor: pointer;
-}
-
-#device-list .device-entry button {
-  margin-left: 10px;
-}
-
 #device-connection {
-  visibility: hidden;
   max-height: 100vh;
-}
-
-
-@keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-
-.spinner {
-  animation: spin 1.4s linear infinite;
 }
 
 /* Top header row. */
@@ -85,6 +59,7 @@ body {
   font-family: 'Open Sans', sans-serif;
   padding: 10px;
   margin: 10px;
+  display: none;
 }
 #error-message.warning {
   /* dark red */
