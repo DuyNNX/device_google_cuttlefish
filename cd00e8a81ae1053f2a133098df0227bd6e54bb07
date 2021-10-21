@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87e198cf_37d38442",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-10-21T17:44:19Z",
+      "side": 1,
+      "message": "The signaling server is going to become a host image process soon. The device will continue to launch a web server (most likely webrtc_operator renamed and without a websocket), but it will be specific to the device (and likely not be serving on port 8443). That means the web server process should continue to be managed by launch_cvd and not the cvd_server.\nSee http://go/cuttlefish-operator-client-separation for more details.\n\nEven if the operator wasn\u0027t moving to the host image I\u0027d still have some concerns with this change:\nWhat happens when a cvd_server from version X is already running and a cuttlefish device from version Y (Y \u003e X) is launched? Does the new device connect to the old server? or the old server is stopped and webrtc_operator version Y is started?\nBoth options would be wrong: webrtc_operator version X may not support all features device version Y has, but stopping the already running operator would cause any currently running devices to disconnect and there is currently no reconnection logic on the device side, so those would become inaccessible via webrtc.",
+      "revId": "cd00e8a81ae1053f2a133098df0227bd6e54bb07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
