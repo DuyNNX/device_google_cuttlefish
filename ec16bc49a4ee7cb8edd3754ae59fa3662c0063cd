@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcbf6d23_a7b0b8d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-10-22T04:59:14Z",
+      "side": 1,
+      "message": "Can you please upload some screenshots (maybe not in the CL itself) to show how the new pages compare to the old pages? Would help with reviewing the css/html.",
+      "range": {
+        "startLine": 9,
+        "startChar": 19,
+        "endLine": 9,
+        "endChar": 23
+      },
+      "revId": "ec16bc49a4ee7cb8edd3754ae59fa3662c0063cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e34437c7_a9967f4b",
+        "filename": "host/frontend/webrtc_operator/assets/client.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-10-22T04:59:14Z",
+      "side": 1,
+      "message": "2021?",
+      "range": {
+        "startLine": 2,
+        "startChar": 15,
+        "endLine": 2,
+        "endChar": 19
+      },
+      "revId": "ec16bc49a4ee7cb8edd3754ae59fa3662c0063cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a131f59a_ef425c11",
+        "filename": "host/frontend/webrtc_operator/assets/js/index.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-10-22T04:59:14Z",
+      "side": 1,
+      "message": "This could behave strangely if the returned json contains any embedded html. What do you think of assembling these elements with createElement instead?\n\nSee https://stackoverflow.com/a/2946670 and go/ts-dom-sink",
+      "range": {
+        "startLine": 58,
+        "startChar": 59,
+        "endLine": 58,
+        "endChar": 65
+      },
+      "revId": "ec16bc49a4ee7cb8edd3754ae59fa3662c0063cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "951e8363_8ddae751",
+        "filename": "host/frontend/webrtc_operator/assets/js/index.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-10-22T04:59:14Z",
+      "side": 1,
+      "message": "Should this wait until the page has finished loading before starting to send requests and change page content?\n\nhttps://stackoverflow.com/a/36096571",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 22
+      },
+      "revId": "ec16bc49a4ee7cb8edd3754ae59fa3662c0063cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2200a35_15533822",
+        "filename": "host/frontend/webrtc_operator/assets/js/server_connector.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-10-22T04:59:14Z",
+      "side": 1,
+      "message": "This can be enforced with some constructor code: https://stackoverflow.com/a/48428063",
+      "range": {
+        "startLine": 52,
+        "startChar": 34,
+        "endLine": 52,
+        "endChar": 68
+      },
+      "revId": "ec16bc49a4ee7cb8edd3754ae59fa3662c0063cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "269c5ff4_3ed77814",
+        "filename": "host/frontend/webrtc_operator/assets/js/server_connector.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-10-22T04:59:14Z",
+      "side": 1,
+      "message": "If the subclasses implemented onDeviceMsg themselves, it wouldn\u0027t need to be part of the interface class state.",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 64
+      },
+      "revId": "ec16bc49a4ee7cb8edd3754ae59fa3662c0063cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
