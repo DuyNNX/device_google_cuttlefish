@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8dc960a_b4c67924",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-10-24T21:51:47Z",
+      "side": 1,
+      "message": "Running pre-test. After that, needs review as the SELinux permissions have changed. ",
+      "revId": "491d2b8ffc97484011f42c4603de10181ec9cedd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
