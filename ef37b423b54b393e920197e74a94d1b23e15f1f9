@@ -52,6 +52,24 @@
       "parentUuid": "64dd3ad5_26079035",
       "revId": "ef37b423b54b393e920197e74a94d1b23e15f1f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f30b3567_b51204e4",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-10-25T21:10:17Z",
+      "side": 1,
+      "message": "That would be a very large number of CLs clumping in together. There\u0027ll be a ton of framework changes.",
+      "parentUuid": "cfeacd32_d54d8dba",
+      "revId": "ef37b423b54b393e920197e74a94d1b23e15f1f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
