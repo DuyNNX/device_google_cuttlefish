@@ -34,6 +34,24 @@
       "parentUuid": "5eed55c1_bb598293",
       "revId": "ef37b423b54b393e920197e74a94d1b23e15f1f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfeacd32_d54d8dba",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-10-25T15:58:21Z",
+      "side": 1,
+      "message": "submit together? less work :)",
+      "parentUuid": "64dd3ad5_26079035",
+      "revId": "ef37b423b54b393e920197e74a94d1b23e15f1f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
