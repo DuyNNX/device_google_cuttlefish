@@ -22,6 +22,30 @@
       },
       "revId": "9852b1fa76be1268148d9117202a29b59608f3e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e89c69d_6c730454",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-10-25T16:43:28Z",
+      "side": 1,
+      "message": "I\u0027m not sure if it\u0027s guaranteed, but if it fails it will be logged as an uncaught rejected promise with the line number and the error message. There isn\u0027t much I can add, but I can explicitly write the log if you prefer.",
+      "parentUuid": "5901d9ae_bf31563f",
+      "range": {
+        "startLine": 199,
+        "startChar": 16,
+        "endLine": 199,
+        "endChar": 35
+      },
+      "revId": "9852b1fa76be1268148d9117202a29b59608f3e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
