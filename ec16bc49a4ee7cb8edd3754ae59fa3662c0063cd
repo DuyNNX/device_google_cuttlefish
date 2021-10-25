@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf8a8cdc_8f9b0c33",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-10-25T17:36:10Z",
+      "side": 1,
+      "message": "https://screencast.googleplex.com/cast/NjYyMTkwMDY0ODIxODYyNHxiYWY0ZjUzYi0xOQ",
+      "parentUuid": "dcbf6d23_a7b0b8d3",
+      "range": {
+        "startLine": 9,
+        "startChar": 19,
+        "endLine": 9,
+        "endChar": 23
+      },
+      "revId": "ec16bc49a4ee7cb8edd3754ae59fa3662c0063cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e34437c7_a9967f4b",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-22T04:59:14Z",
       "side": 1,
       "message": "2021?",
+      "range": {
+        "startLine": 2,
+        "startChar": 15,
+        "endLine": 2,
+        "endChar": 19
+      },
+      "revId": "ec16bc49a4ee7cb8edd3754ae59fa3662c0063cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3294f484_b21f10ce",
+        "filename": "host/frontend/webrtc_operator/assets/client.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-10-25T17:36:10Z",
+      "side": 1,
+      "message": "This is a mostly verbatim copy of this code from index.html. I think the creation date of this content is still 2019 even if we change the file name.",
+      "parentUuid": "e34437c7_a9967f4b",
       "range": {
         "startLine": 2,
         "startChar": 15,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "145196e0_135b9797",
+        "filename": "host/frontend/webrtc_operator/assets/js/index.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-10-25T17:36:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a131f59a_ef425c11",
+      "range": {
+        "startLine": 58,
+        "startChar": 59,
+        "endLine": 58,
+        "endChar": 65
+      },
+      "revId": "ec16bc49a4ee7cb8edd3754ae59fa3662c0063cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "951e8363_8ddae751",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dd1c26f_35fb8e56",
+        "filename": "host/frontend/webrtc_operator/assets/js/index.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-10-25T17:36:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "951e8363_8ddae751",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 22
+      },
+      "revId": "ec16bc49a4ee7cb8edd3754ae59fa3662c0063cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2200a35_15533822",
@@ -106,6 +202,30 @@
       "writtenOn": "2021-10-22T04:59:14Z",
       "side": 1,
       "message": "This can be enforced with some constructor code: https://stackoverflow.com/a/48428063",
+      "range": {
+        "startLine": 52,
+        "startChar": 34,
+        "endLine": 52,
+        "endChar": 68
+      },
+      "revId": "ec16bc49a4ee7cb8edd3754ae59fa3662c0063cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21d5b560_19e371c8",
+        "filename": "host/frontend/webrtc_operator/assets/js/server_connector.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-10-25T17:36:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2200a35_15533822",
       "range": {
         "startLine": 52,
         "startChar": 34,
