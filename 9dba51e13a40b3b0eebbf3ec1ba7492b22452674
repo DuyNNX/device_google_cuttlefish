@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82b064b5_458e1e5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2021-10-26T17:10:14Z",
+      "side": 1,
+      "message": "presubmit test result expired. Besides, the blocker is resolved, so this may be ready to land.",
+      "revId": "9dba51e13a40b3b0eebbf3ec1ba7492b22452674",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
