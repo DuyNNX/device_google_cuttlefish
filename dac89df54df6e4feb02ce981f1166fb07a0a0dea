@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e57ef5cb_0c9f7673",
+        "filename": "shared/config/Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1830881
+      },
+      "writtenOn": "2021-10-26T17:26:14Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be part of the change will rebase.",
+      "revId": "dac89df54df6e4feb02ce981f1166fb07a0a0dea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
