@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72dd8845_65df2b44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1088085
+      },
+      "writtenOn": "2021-10-26T21:50:18Z",
+      "side": 1,
+      "message": "On my local CF instance, the fingerprint reads \n`\ngeneric/aosp_cf_x86_phone/vsoc_x86:Tiramisu/AOSP.MASTER.93f5c794/eng.xuncha.20211026.130911:userdebug/test-keys\n`\n\nThe only thing that might breaks is, some flow uses the build.id field `AOSP.MASTER.93f5c794` to do things on the server, e.g. match images, aggregate metrics, etc.",
+      "revId": "f9ffcbcccf526a34b7fa3dcead1ebccd39e4d5e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
