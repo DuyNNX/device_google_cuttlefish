@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9142ebd3_572fda27",
+        "filename": "shared/device.mk",
+        "patchSetId": 10
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1830881
+      },
+      "writtenOn": "2021-10-27T20:57:12Z",
+      "side": 1,
+      "message": "Including android.hardware.bluetooth.audio@2.1-impl causes VINTF error.\nLooking into this, for now removing from the APEX",
+      "revId": "18d99a0f00ca9508d06f8871edb89f0efe60383f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
