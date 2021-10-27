@@ -35,10 +35,21 @@ PRODUCT_VENDOR_PROPERTIES += \
     ro.com.android.dataroaming=true \
     ro.telephony.default_network=9 \
 
+
 TARGET_USES_CF_RILD ?= true
 ifeq ($(TARGET_USES_CF_RILD),true)
 ifeq ($(LOCAL_PREFER_VENDOR_APEX),true)
-PRODUCT_PACKAGES += com.google.cf.rild
+PRODUCT_PACKAGES += \
+    com.google.cf.rild.a \
+    com.google.cf.rild.b \
+    com.google.cf.rild.c \
+    com.google.cf.rild.d \
+
+# TODO(danielnorman) wrap this into a function / var, e.g.
+#   APEX_MULTI_INSTALL_DEFAULTS += com.google.cf.rild=com.google.cf.rild.a
+# then make that fail on -user builds.
+PRODUCT_VENDOR_PROPERTIES += \
+    persist.vendor.apex.com.google.cf.rild=com.google.cf.rild.a
 else
 PRODUCT_PACKAGES += \
     libcuttlefish-ril-2 \
