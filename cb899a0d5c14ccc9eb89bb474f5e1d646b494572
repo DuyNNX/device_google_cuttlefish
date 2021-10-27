@@ -33,6 +33,24 @@
       "message": "per https://b.corp.google.com/issues/204038218#comment14",
       "revId": "cb899a0d5c14ccc9eb89bb474f5e1d646b494572",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b412b1c_ba3289f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2021-10-27T16:08:40Z",
+      "side": 1,
+      "message": "I don\u0027t know how to share internal bugs. Anyhow, that bug doesn\u0027t have a lot of technical details. \n\nFor some reason, this CL causes CtsMediaHostTestCases to leave the device in an unstable state. After that test, some large test like CtsScopedStorageHostTest can fail due to device going offline. Do you think this CL can cause some memory leak issue? \n\nI\u0027m not able to reproduce it locally. It seems that CtsMediaHostTestCases behaves a bit differently when I run the test on my local machine.",
+      "parentUuid": "1da79b88_2e5d656a",
+      "revId": "cb899a0d5c14ccc9eb89bb474f5e1d646b494572",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
