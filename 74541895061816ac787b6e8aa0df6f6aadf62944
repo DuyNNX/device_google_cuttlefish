@@ -22,6 +22,30 @@
       },
       "revId": "74541895061816ac787b6e8aa0df6f6aadf62944",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf760827_ff58de5f",
+        "filename": "host/frontend/webrtc/audio_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1818233
+      },
+      "writtenOn": "2021-10-27T16:54:37Z",
+      "side": 0,
+      "message": "It\u0027s the number of samples (or some people talk about frames) in 10ms of audio. For example if one second contains 44100 samples, then 10ms contains 44100 / 100 \u003d 441 samples. Why 10ms. Because webRTC says so:) That magic number 100 would definitely require some comments.",
+      "parentUuid": "c98d56c4_ec9f53c9",
+      "range": {
+        "startLine": 490,
+        "startChar": 63,
+        "endLine": 490,
+        "endChar": 66
+      },
+      "revId": "74541895061816ac787b6e8aa0df6f6aadf62944",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
