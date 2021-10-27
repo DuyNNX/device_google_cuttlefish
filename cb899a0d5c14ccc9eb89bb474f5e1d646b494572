@@ -16,6 +16,23 @@
       "message": "Thanks for the info. May I ask more info about the bug since the b/204038218 link leads me to https://issuetracker.google.com/issues?q\u003dissue?",
       "revId": "cb899a0d5c14ccc9eb89bb474f5e1d646b494572",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c061bc77_51ccbdb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1088076
+      },
+      "writtenOn": "2021-10-27T15:09:48Z",
+      "side": 1,
+      "message": "per https://b.corp.google.com/issues/204038218#comment14",
+      "revId": "cb899a0d5c14ccc9eb89bb474f5e1d646b494572",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
