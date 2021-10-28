@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "08c0d2fd_1722bf68",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1830881
+      },
+      "writtenOn": "2021-10-28T16:29:14Z",
+      "side": 1,
+      "message": "Consider updating create_apex_skeleton.sh to take an input key/cert parameter.",
+      "revId": "6bb3ed3796b57a1384eb829a8a6294aa8b0966c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5412ba94_cd6a079f",
