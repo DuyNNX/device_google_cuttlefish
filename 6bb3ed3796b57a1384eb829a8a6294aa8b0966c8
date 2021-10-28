@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b205453c_9413174e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-28T17:02:41Z",
+      "side": 1,
+      "message": "Good point! Added it as a criteria on the bug http://b/204321426#comment2",
+      "parentUuid": "08c0d2fd_1722bf68",
+      "revId": "6bb3ed3796b57a1384eb829a8a6294aa8b0966c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5412ba94_cd6a079f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
