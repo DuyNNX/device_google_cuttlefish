@@ -39,6 +39,30 @@
       },
       "revId": "e7cbf25c266060ab0ab12042f21ba1aa686e0ff4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5b5284a_5b43ef98",
+        "filename": "host/commands/secure_env/tpm_attestation_record.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-10-28T22:38:19Z",
+      "side": 1,
+      "message": "This could use the FragileTpmStorage class which is used now to track gatekeeper login attempts:\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/secure_env/fragile_tpm_storage.h;l\u003d32;drc\u003d997afd3f6acb4eace7e8911a6f4c028ce6cbebe2",
+      "parentUuid": "fedf8634_25059454",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 59
+      },
+      "revId": "e7cbf25c266060ab0ab12042f21ba1aa686e0ff4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
