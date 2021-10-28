@@ -667,7 +667,13 @@ endif
 # wifi
 
 ifeq ($(LOCAL_PREFER_VENDOR_APEX),true)
+
 PRODUCT_PACKAGES += com.google.cf.wifi
+# Demonstrate multi-installed vendor APEXes by installing another wifi HAL vendor APEX
+# which does not include the passpoint feature XML.
+PRODUCT_PACKAGES += com.google.cf.wifi.no-passpoint
+PRODUCT_VENDOR_PROPERTIES += persist.vendor.apex.com.android.wifi.hal=com.google.cf.wifi
+
 $(call add_soong_config_namespace, wpa_supplicant)
 $(call add_soong_config_var_value, wpa_supplicant, platform_version, $(PLATFORM_VERSION))
 $(call add_soong_config_var_value, wpa_supplicant, nl80211_driver, CONFIG_DRIVER_NL80211_QCA)
