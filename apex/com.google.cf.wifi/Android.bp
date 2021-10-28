@@ -41,8 +41,8 @@ prebuilt_etc {
     installable: false,
 }
 
-apex {
-    name: "com.google.cf.wifi",
+apex_defaults {
+    name: "com.google.cf.wifi.defaults",
     // Name expected by wpa_supplicant when it looks for config files.
     apex_name: "com.android.wifi.hal",
     manifest: "apex_manifest.json",
@@ -59,7 +59,6 @@ apex {
         "wpa_supplicant_cf",
     ],
     prebuilts: [
-        "android.hardware.wifi.passpoint.prebuilt.xml",
         "android.hardware.wifi.prebuilt.xml",
         "com.google.cf.wifi.rc",
         "wpa_supplicant.conf.cf",
@@ -67,4 +66,18 @@ apex {
     ],
     // TODO(b/202992812): Use the vintf_fragment from the wpa_supplicant project.
     vintf_fragments: ["com.google.cf.wifi.xml"],
+}
+
+apex {
+    name: "com.google.cf.wifi",
+    defaults: ["com.google.cf.wifi.defaults"],
+    prebuilts: [
+        "android.hardware.wifi.passpoint.prebuilt.xml",
+    ],
+}
+
+apex {
+    name: "com.google.cf.wifi.no-passpoint",
+    defaults: ["com.google.cf.wifi.defaults"],
+    multi_install_default: false,
 }
