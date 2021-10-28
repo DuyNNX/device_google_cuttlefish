@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fedf8634_25059454",
+        "filename": "host/commands/secure_env/tpm_attestation_record.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1043663
+      },
+      "writtenOn": "2021-10-28T16:13:47Z",
+      "side": 1,
+      "message": "So we\u0027ll get a new HBK on every boot... That may be okay for CF, because maybe it won\u0027t actually be used in any important way, but it\u0027s not ideal.  I think this is fine for now, but it would be good to ask Cody if there\u0027s a way to get a persistent secret.",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 59
+      },
+      "revId": "e7cbf25c266060ab0ab12042f21ba1aa686e0ff4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
