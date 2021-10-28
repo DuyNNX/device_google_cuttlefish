@@ -22,6 +22,30 @@
       },
       "revId": "f2e3c7b3ecc153f2164bf4c0833c545e846bd410",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce2c38dd_ea8bec18",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-10-28T16:23:12Z",
+      "side": 1,
+      "message": "we can probably just delete this comment",
+      "parentUuid": "09cb3524_ff4b54cb",
+      "range": {
+        "startLine": 716,
+        "startChar": 2,
+        "endLine": 720,
+        "endChar": 0
+      },
+      "revId": "f2e3c7b3ecc153f2164bf4c0833c545e846bd410",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
