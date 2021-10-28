@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5412ba94_cd6a079f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-28T00:27:02Z",
+      "side": 1,
+      "message": "Note: Per https://b.corp.google.com/issues/163922538#comment3 sharing keys is generally discouraged for actual signed builds, but I don\u0027t believe that applies to development builds this (using AOSP keys and not being signed).",
+      "revId": "6bb3ed3796b57a1384eb829a8a6294aa8b0966c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
