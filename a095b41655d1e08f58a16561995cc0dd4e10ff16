@@ -16,6 +16,29 @@
       "message": "Before you submit this stack, can you double check these changes work with kernel mixed tests? Something simple like the android-mainline boot test should suffice.",
       "revId": "a095b41655d1e08f58a16561995cc0dd4e10ff16",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c98583a6_63cd3d81",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-10-28T16:24:26Z",
+      "side": 1,
+      "message": "The formatting of this LOG looks a bit funny",
+      "range": {
+        "startLine": 737,
+        "startChar": 0,
+        "endLine": 739,
+        "endChar": 42
+      },
+      "revId": "a095b41655d1e08f58a16561995cc0dd4e10ff16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
