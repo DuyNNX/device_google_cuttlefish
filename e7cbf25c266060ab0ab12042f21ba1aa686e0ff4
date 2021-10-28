@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83bacfd8_3977446a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2021-10-28T17:22:54Z",
+      "side": 1,
+      "message": "Cody, any thoughts on whether it would be possible to generate a persistent secret to use in UNIQUE_ID generation (in this CL or subsequently)?\n\nThanks.",
+      "revId": "e7cbf25c266060ab0ab12042f21ba1aa686e0ff4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fedf8634_25059454",
