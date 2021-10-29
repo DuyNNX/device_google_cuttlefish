@@ -63,6 +63,30 @@
       },
       "revId": "e7cbf25c266060ab0ab12042f21ba1aa686e0ff4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82a19225_73219930",
+        "filename": "host/commands/secure_env/tpm_attestation_record.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2021-10-29T13:36:52Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ll look at that for a follow-up.",
+      "parentUuid": "a5b5284a_5b43ef98",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 59
+      },
+      "revId": "e7cbf25c266060ab0ab12042f21ba1aa686e0ff4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
