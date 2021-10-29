@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "13448cd8_7cf32ace",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-29T23:01:30Z",
+      "side": 1,
+      "message": "Done.\n\nAdded it to the flag spec for now. Good idea to call it out -- I didn\u0027t realize that when I first tried, and had the exact issue you described!",
+      "parentUuid": "f73f41e5_0fe4a14c",
+      "range": {
+        "startLine": 11,
+        "startChar": 41,
+        "endLine": 11,
+        "endChar": 58
+      },
+      "revId": "c6bff07075c52a26491f3fe2b6d51a94ab55750b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a4141b00_264f7913",
         "filename": "host/libs/config/cuttlefish_config.cpp",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2021-10-29T18:16:23Z",
       "side": 1,
       "message": "nit: change to \"bootconfig\" or something similar",
+      "range": {
+        "startLine": 608,
+        "startChar": 27,
+        "endLine": 608,
+        "endChar": 34
+      },
+      "revId": "c6bff07075c52a26491f3fe2b6d51a94ab55750b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "685a121f_8970a697",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-10-29T23:01:30Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "a4141b00_264f7913",
       "range": {
         "startLine": 608,
         "startChar": 27,
