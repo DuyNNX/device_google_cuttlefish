@@ -16,6 +16,41 @@
       "message": "Can we add or update the implementation to/on cuttlefish instead? I see we are creating one (this will also make sure it gets tested)",
       "revId": "6cd464211e8d6ad45db1243ed132e0afe0bae214",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db792b30_4efc95b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-10-29T19:56:44Z",
+      "side": 1,
+      "message": "forgot we discussed this is a temporary interface.",
+      "parentUuid": "e839569e_43e50470",
+      "revId": "6cd464211e8d6ad45db1243ed132e0afe0bae214",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38a84ee7_6560b55e",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-10-29T19:56:44Z",
+      "side": 1,
+      "message": "please add bug to remove interface, since it\u0027s temporary",
+      "revId": "6cd464211e8d6ad45db1243ed132e0afe0bae214",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
