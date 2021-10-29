@@ -51,6 +51,24 @@
       "message": "please add bug to remove interface, since it\u0027s temporary",
       "revId": "6cd464211e8d6ad45db1243ed132e0afe0bae214",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90e710ac_321697ef",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1730162
+      },
+      "writtenOn": "2021-10-29T20:18:25Z",
+      "side": 1,
+      "message": "Sure. Use b/204585486 to track the remove task for this interface.",
+      "parentUuid": "38a84ee7_6560b55e",
+      "revId": "6cd464211e8d6ad45db1243ed132e0afe0bae214",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
