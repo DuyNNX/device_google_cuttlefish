@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e33ba86d_ef191b72",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-11-01T21:46:00Z",
+      "side": 1,
+      "message": "Cuttlefish can run with both SwANGLE and Gfxstream. Gfxstream does not have 3.1 compliance yet so I think we\u0027ll have to set this property at boot time instead of build time. \n\nSee https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/vm_manager/crosvm_manager.cpp;l\u003d68?q\u003dcrosvm_manager.cpp and https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/shared/config/init.vendor.rc;drc\u003d3a7cf40d7c2197c083c6088b4c45daaf08ad8490;l\u003d12 for an example of this.",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 97,
+        "endChar": 23
+      },
+      "revId": "3144b1374903f77b56b0813447f2b80e96327bdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
