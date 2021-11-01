@@ -84,6 +84,7 @@ on boot
     start socket_vsock_proxy
     setprop ro.hardware.audio.primary goldfish
     symlink /dev/hvc6 /dev/gnss0
+    setprop ro.opengles.version ${ro.boot.opengles.version}
 
 service wifi-net-sh /vendor/bin/init.wifi.sh
     class late_start
