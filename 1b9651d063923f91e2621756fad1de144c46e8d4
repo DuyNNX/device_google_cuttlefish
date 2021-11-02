@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec354211_feb4fb57",
+        "filename": "shared/config/init.vendor.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-11-02T19:09:09Z",
+      "side": 1,
+      "message": "Can we move this back to the early-init section to keep with the other similar sysprops?",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 59
+      },
+      "revId": "1b9651d063923f91e2621756fad1de144c46e8d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
