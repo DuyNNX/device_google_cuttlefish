@@ -70,6 +70,30 @@
       },
       "revId": "2edfa6b825d3c465c71794219d27fbb2011cadf6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4983fd8_ba12c88a",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-11-02T01:08:22Z",
+      "side": 1,
+      "message": "Removed the line. Tested boot with swiftshader and boots as expected.",
+      "parentUuid": "ee154a15_a7d7340e",
+      "range": {
+        "startLine": 244,
+        "startChar": 2,
+        "endLine": 244,
+        "endChar": 34
+      },
+      "revId": "2edfa6b825d3c465c71794219d27fbb2011cadf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
