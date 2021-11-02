@@ -44,8 +44,10 @@
 #include <netinet/in.h>
 #include <linux/vm_sockets.h>
 #include <arpa/inet.h>
+#include <time.h>
 
 #include "guest/hals/ril/reference-libril/ril.h"
+#include "guest/hals/ril/reference-libril/ril_service_internal.h"
 #define LOG_TAG "RIL"
 #include <utils/Log.h>
 
@@ -299,6 +301,7 @@ static SIM_Status getSIMStatus();
 static int getCardStatus(RIL_CardStatus_v1_5 **pp_card_status);
 static void freeCardStatus(RIL_CardStatus_v1_5 *p_card_status);
 static void onDataCallListChanged(void *param);
+static uint64_t getElapsedRealtimeMs();
 bool areUiccApplicationsEnabled = true;
 
 extern const char * requestToString(int request);
@@ -4265,6 +4268,13 @@ void onIccSlotStatus(RIL_Token t) {
     }
 }
 
+static uint64_t getElapsedRealtimeMs()
+{
+    struct timespec ts;
+    clock_gettime(CLOCK_BOOTTIME, &ts);
+    return 1000 * ts.tv_sec + ts.tv_nsec / 1e6;
+}
+
 /*** Callback methods from the RIL library to us ***/
 
 /**
@@ -5853,9 +5863,14 @@ static void onUnsolicited (const char *s, const char *sms_pdu)
         if (err != 0) {
             RLOGE("invalid NITZ line %s\n", s);
         } else {
+            RIL_NitzTime nitz = {0};
+            strncpy(nitz.nitzTime, response, MAX_NITZ_LENGTH);
+            nitz.modem_ageMs = 0;
+            nitz.ril_receivedTimeMs = getElapsedRealtimeMs();
+
             RIL_onUnsolicitedResponse (
                 RIL_UNSOL_NITZ_TIME_RECEIVED,
-                response, strlen(response) + 1);
+                (void*)&nitz, sizeof(nitz));
         }
         free(line);
     } else if (strStartsWith(s,"+CRING:")

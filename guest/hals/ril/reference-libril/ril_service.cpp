@@ -32,6 +32,8 @@
 #include <utils/SystemClock.h>
 #include <inttypes.h>
 
+#include <guest/hals/ril/reference-libril/ril_service_internal.h>
+
 #define INVALID_HEX_CHAR 16
 
 using namespace android::hardware::radio;
@@ -84,14 +86,14 @@ struct OemHookImpl;
 #if (SIM_COUNT >= 2)
 sp<RadioImpl_1_6> radioService[SIM_COUNT];
 sp<OemHookImpl> oemHookService[SIM_COUNT];
-int64_t nitzTimeReceived[SIM_COUNT];
+RIL_NitzTime nitzTimeReceived[SIM_COUNT];
 // counter used for synchronization. It is incremented every time response callbacks are updated.
 volatile int32_t mCounterRadio[SIM_COUNT];
 volatile int32_t mCounterOemHook[SIM_COUNT];
 #else
 sp<RadioImpl_1_6> radioService[1];
 sp<OemHookImpl> oemHookService[1];
-int64_t nitzTimeReceived[1];
+RIL_NitzTime nitzTimeReceived[1];
 // counter used for synchronization. It is incremented every time response callbacks are updated.
 volatile int32_t mCounterRadio[1];
 volatile int32_t mCounterOemHook[1];
@@ -10574,14 +10576,21 @@ int radio_1_6::nitzTimeReceivedInd(int slotId,
             RLOGE("nitzTimeReceivedInd: invalid response");
             return 0;
         }
-        hidl_string nitzTime = convertCharPtrToHidlString((char *) response);
+        RIL_NitzTime *nitz = (RIL_NitzTime*)response;
+        hidl_string nitzTimeStr = convertCharPtrToHidlString((char *)nitz->nitzTime);
+
 #if VDBG
-        RLOGD("nitzTimeReceivedInd: nitzTime %s receivedTime %" PRId64, nitzTime.c_str(),
-                nitzTimeReceived[slotId]);
+        RLOGD("nitzTimeReceivedInd: nitzTime %s ril_receivedTimeMs %" PRId64 " ageMs %" PRId64,
+                nitz->nitzTime, nitz->ril_receivedTimeMs, nitz->modem_ageMs);
 #endif
+        long systemTimeClock = android::elapsedRealtime();
+        long ril_ageMs = systemTimeClock - nitz->ril_receivedTimeMs;
+
         Return<void> retStatus = radioService[slotId]->mRadioIndication->nitzTimeReceived(
-                convertIntToRadioIndicationType(indicationType), nitzTime,
-                nitzTimeReceived[slotId]);
+                convertIntToRadioIndicationType(indicationType), nitzTimeStr,
+                systemTimeClock
+                /* , nitz->modem_ageMs + ril_ageMs  */);  // [TODO]: pass AgeMs to FWK
+
         radioService[slotId]->checkReturnStatus(retStatus);
     } else {
         RLOGE("nitzTimeReceivedInd: radioService[%d]->mRadioIndication == NULL", slotId);
@@ -12664,7 +12673,3 @@ pthread_rwlock_t * radio_1_6::getRadioServiceRwlock(int slotId) {
     return radioServiceRwlockPtr;
 }
 
-// should acquire write lock for the corresponding service before calling this
-void radio_1_6::setNitzTimeReceived(int slotId, long timeReceived) {
-    nitzTimeReceived[slotId] = timeReceived;
-}
