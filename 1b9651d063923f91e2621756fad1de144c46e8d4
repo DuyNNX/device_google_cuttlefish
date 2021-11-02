@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2050a8f_88adcf95",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-11-02T19:10:04Z",
+      "side": 1,
+      "message": "Can you put a // OpenGLES 3.1 at the end of the line?",
+      "range": {
+        "startLine": 92,
+        "startChar": 38,
+        "endLine": 92,
+        "endChar": 45
+      },
+      "revId": "1b9651d063923f91e2621756fad1de144c46e8d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a38d563_e7b57702",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-11-02T19:10:04Z",
+      "side": 1,
+      "message": "Can you put a // OpenGLES 3.0 at the end of the line?",
+      "range": {
+        "startLine": 110,
+        "startChar": 12,
+        "endLine": 110,
+        "endChar": 48
+      },
+      "revId": "1b9651d063923f91e2621756fad1de144c46e8d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ec354211_feb4fb57",
         "filename": "shared/config/init.vendor.rc",
         "patchSetId": 2
