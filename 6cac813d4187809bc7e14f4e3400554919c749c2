@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc62d8b8_5bcfed9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-11-02T04:08:58Z",
+      "side": 1,
+      "message": "Failing test is running on crosvm. This change is QEMU centric and QEMU presubmits currently pass. Bypassing presubmit failure.",
+      "revId": "6cac813d4187809bc7e14f4e3400554919c749c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
