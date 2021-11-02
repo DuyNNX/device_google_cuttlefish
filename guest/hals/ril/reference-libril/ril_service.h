@@ -833,8 +833,6 @@ int updateSimPhonebookRecordsResponse(int slotId, int responseType, int serial,
 
 pthread_rwlock_t * getRadioServiceRwlock(int slotId);
 
-void setNitzTimeReceived(int slotId, long timeReceived);
-
 /******************************************************************************/
 /*          Radio Config interfaces' corresponding responseFunction           */
 /******************************************************************************/
