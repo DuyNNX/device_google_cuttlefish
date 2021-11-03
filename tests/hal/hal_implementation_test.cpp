@@ -141,6 +141,9 @@ static const std::set<VersionedAidlPackage> kKnownMissingAidl = {
     // This version needs to be implemented (b/177269435)
     {"android.hardware.health.", 1},
 
+    // This version needs to be implemented (b/204868826)
+    {"android.hardware.nfc.", 1},
+
     // These versions need to be implemented (b/198331776)
     {"android.hardware.radio.", 1},
     {"android.hardware.radio.data.", 1},
