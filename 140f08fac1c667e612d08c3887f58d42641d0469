@@ -87,6 +87,30 @@
       },
       "revId": "140f08fac1c667e612d08c3887f58d42641d0469",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f307e49_8dd3b49b",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-11-03T23:10:02Z",
+      "side": 1,
+      "message": "I think if you implement what Cody suggested, which is to make sure the disk image is CoW\u0027ed, then for now I would be in favor of putting openwrt in the \"os_composite\". We have a very small amount of additional work to the bootloader flow to enable alt OS booting per instance and so I\u0027d like to get rid of the alternative crosvm command line ASAP.",
+      "parentUuid": "7211cc96_7c592b0d",
+      "range": {
+        "startLine": 773,
+        "startChar": 4,
+        "endLine": 777,
+        "endChar": 23
+      },
+      "revId": "140f08fac1c667e612d08c3887f58d42641d0469",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
