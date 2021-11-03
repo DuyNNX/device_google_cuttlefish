@@ -63,6 +63,30 @@
       },
       "revId": "140f08fac1c667e612d08c3887f58d42641d0469",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7211cc96_7c592b0d",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-11-03T22:59:13Z",
+      "side": 1,
+      "message": "I don\u0027t have a strong opinion on whether to combine this with the Android OS composite disk or create a new one (though adelva@ might), but I do recommend using a qcow2 overlay here to support reads and writes without needing a complete copy of the original ap_rootfs.img disk.",
+      "parentUuid": "b9d1c5ec_1b6d9757",
+      "range": {
+        "startLine": 773,
+        "startChar": 4,
+        "endLine": 777,
+        "endChar": 23
+      },
+      "revId": "140f08fac1c667e612d08c3887f58d42641d0469",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

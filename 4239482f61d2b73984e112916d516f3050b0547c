@@ -34,6 +34,24 @@
       "parentUuid": "6b04abe5_b7a45386",
       "revId": "4239482f61d2b73984e112916d516f3050b0547c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55fd7aac_8f048627",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-11-03T22:59:13Z",
+      "side": 0,
+      "message": "If two crosvm instances can\u0027t open the same disk as read-write, it would still be possible to create two overlays on top of the same composite disk.\n\nThe designs at go/cf-layered-disks and go/cf-composite-disk should hopefully clarify what\u0027s going on with all the image files we give to crosvm for the Android OS.",
+      "parentUuid": "56696e91_97de741f",
+      "revId": "4239482f61d2b73984e112916d516f3050b0547c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
