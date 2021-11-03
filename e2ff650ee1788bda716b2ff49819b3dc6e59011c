@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "910c1a0b_d4a57282",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-11-03T23:42:01Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "e2ff650ee1788bda716b2ff49819b3dc6e59011c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dfbbfd8_2be5e0f2",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-11-03T23:42:01Z",
+      "side": 1,
+      "message": "nit: Can this be declared at the end of the function?\n\nhttps://google.github.io/styleguide/cppguide.html#Local_Variables\n\n\u003e C++ allows you to declare variables anywhere in a function. We encourage you to declare them in as local a scope as possible, and as close to the first use as possible.",
+      "range": {
+        "startLine": 465,
+        "startChar": 4,
+        "endLine": 465,
+        "endChar": 23
+      },
+      "revId": "e2ff650ee1788bda716b2ff49819b3dc6e59011c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
