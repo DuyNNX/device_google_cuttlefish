@@ -39,6 +39,7 @@ constexpr char kLogcatVsockMode[] = "vsock";
 constexpr char kDefaultUuidPrefix[] = "699acfc4-c8c4-11e7-882b-5065f31dc1";
 constexpr char kCuttlefishConfigEnvVarName[] = "CUTTLEFISH_CONFIG_FILE";
 constexpr char kVsocUserPrefix[] = "vsoc-";
+constexpr char kCvdNamePrefix[] = "cvd-";
 constexpr char kBootStartedMessage[] ="VIRTUAL_DEVICE_BOOT_STARTED";
 constexpr char kBootCompletedMessage[] = "VIRTUAL_DEVICE_BOOT_COMPLETED";
 constexpr char kBootFailedMessage[] = "VIRTUAL_DEVICE_BOOT_FAILED";
@@ -280,6 +281,9 @@ class CuttlefishConfig {
   void set_host_tools_version(const std::map<std::string, uint32_t>&);
   std::map<std::string, uint32_t> host_tools_version() const;
 
+  void set_host_artifacts_path(const std::string& path);
+  std::string host_artifacts_path() const;
+
   void set_vhost_net(bool vhost_net);
   bool vhost_net() const;
 
@@ -321,6 +325,7 @@ class CuttlefishConfig {
 
   MutableInstanceSpecific ForInstance(int instance_num);
   InstanceSpecific ForInstance(int instance_num) const;
+  InstanceSpecific ForInstanceName(const std::string& name) const;
   InstanceSpecific ForDefaultInstance() const;
 
   std::vector<InstanceSpecific> Instances() const;
@@ -340,125 +345,125 @@ class CuttlefishConfig {
     Json::Value* Dictionary();
     const Json::Value* Dictionary() const;
   public:
-    std::string serial_number() const;
-    // If any of the following port numbers is 0, the relevant service is not
-    // running on the guest.
+   std::string serial_number() const;
+   // If any of the following port numbers is 0, the relevant service is not
+   // running on the guest.
 
-    // Port number for qemu to run a vnc server on the host
-    int qemu_vnc_server_port() const;
-    // Port number to connect to the tombstone receiver on the host
-    int tombstone_receiver_port() const;
-    // Port number to connect to the config server on the host
-    int config_server_port() const;
-    // Port number to connect to the keyboard server on the host. (Only
-    // operational if QEMU is the vmm.)
-    int keyboard_server_port() const;
-    // Port number to connect to the touch server on the host. (Only
-    // operational if QEMU is the vmm.)
-    int touch_server_port() const;
-    // Port number to connect to the vehicle HAL server on the host
-    int vehicle_hal_server_port() const;
-    // Port number to connect to the audiocontrol server on the guest
-    int audiocontrol_server_port() const;
-    // Port number to connect to the adb server on the host
-    int adb_host_port() const;
-    // Device-specific ID to distinguish modem simulators. Must be 4 digits.
-    int modem_simulator_host_id() const;
-    // Port number to connect to the gnss grpc proxy server on the host
-    int gnss_grpc_proxy_server_port() const;
-    std::string adb_ip_and_port() const;
-    // Port number to connect to the root-canal on the host
-    int rootcanal_hci_port() const;
-    int rootcanal_link_port() const;
-    int rootcanal_test_port() const;
-    // Port number to connect to the camera hal on the guest
-    int camera_server_port() const;
-    std::string rootcanal_config_file() const;
-    std::string rootcanal_default_commands_file() const;
+   // Port number for qemu to run a vnc server on the host
+   int qemu_vnc_server_port() const;
+   // Port number to connect to the tombstone receiver on the host
+   int tombstone_receiver_port() const;
+   // Port number to connect to the config server on the host
+   int config_server_port() const;
+   // Port number to connect to the keyboard server on the host. (Only
+   // operational if QEMU is the vmm.)
+   int keyboard_server_port() const;
+   // Port number to connect to the touch server on the host. (Only
+   // operational if QEMU is the vmm.)
+   int touch_server_port() const;
+   // Port number to connect to the vehicle HAL server on the host
+   int vehicle_hal_server_port() const;
+   // Port number to connect to the audiocontrol server on the guest
+   int audiocontrol_server_port() const;
+   // Port number to connect to the adb server on the host
+   int adb_host_port() const;
+   // Device-specific ID to distinguish modem simulators. Must be 4 digits.
+   int modem_simulator_host_id() const;
+   // Port number to connect to the gnss grpc proxy server on the host
+   int gnss_grpc_proxy_server_port() const;
+   std::string adb_ip_and_port() const;
+   // Port number to connect to the root-canal on the host
+   int rootcanal_hci_port() const;
+   int rootcanal_link_port() const;
+   int rootcanal_test_port() const;
+   // Port number to connect to the camera hal on the guest
+   int camera_server_port() const;
+   std::string rootcanal_config_file() const;
+   std::string rootcanal_default_commands_file() const;
 
-    std::string adb_device_name() const;
-    std::string gnss_file_path() const;
-    std::string mobile_bridge_name() const;
-    std::string mobile_tap_name() const;
-    std::string wifi_tap_name() const;
-    std::string ethernet_tap_name() const;
-    uint32_t session_id() const;
-    bool use_allocd() const;
-    int vsock_guest_cid() const;
-    std::string uuid() const;
-    std::string instance_name() const;
-    std::vector<std::string> virtual_disk_paths() const;
+   std::string adb_device_name() const;
+   std::string gnss_file_path() const;
+   std::string mobile_bridge_name() const;
+   std::string mobile_tap_name() const;
+   std::string wifi_tap_name() const;
+   std::string ethernet_tap_name() const;
+   uint32_t session_id() const;
+   bool use_allocd() const;
+   int vsock_guest_cid() const;
+   std::string uuid() const;
+   std::string instance_name() const;
+   std::vector<std::string> virtual_disk_paths() const;
 
-    // Returns the path to a file with the given name in the instance
-    // directory..
-    std::string PerInstancePath(const char* file_name) const;
-    std::string PerInstanceInternalPath(const char* file_name) const;
+   // Returns the path to a file with the given name in the instance
+   // directory..
+   std::string PerInstancePath(const char* file_name) const;
+   std::string PerInstanceInternalPath(const char* file_name) const;
 
-    std::string instance_dir() const;
+   std::string instance_dir() const;
 
-    std::string instance_internal_dir() const;
+   std::string instance_internal_dir() const;
 
-    std::string touch_socket_path(int screen_idx) const;
-    std::string keyboard_socket_path() const;
-    std::string switches_socket_path() const;
-    std::string frames_socket_path() const;
+   std::string touch_socket_path(int screen_idx) const;
+   std::string keyboard_socket_path() const;
+   std::string switches_socket_path() const;
+   std::string frames_socket_path() const;
 
-    int confui_host_vsock_port() const;
+   int confui_host_vsock_port() const;
 
-    std::string access_kregistry_path() const;
+   std::string access_kregistry_path() const;
 
-    std::string pstore_path() const;
+   std::string pstore_path() const;
 
-    std::string console_path() const;
+   std::string console_path() const;
 
-    std::string logcat_path() const;
+   std::string logcat_path() const;
 
-    std::string kernel_log_pipe_name() const;
+   std::string kernel_log_pipe_name() const;
 
-    std::string console_pipe_prefix() const;
-    std::string console_in_pipe_name() const;
-    std::string console_out_pipe_name() const;
+   std::string console_pipe_prefix() const;
+   std::string console_in_pipe_name() const;
+   std::string console_out_pipe_name() const;
 
-    std::string gnss_pipe_prefix() const;
-    std::string gnss_in_pipe_name() const;
-    std::string gnss_out_pipe_name() const;
+   std::string gnss_pipe_prefix() const;
+   std::string gnss_in_pipe_name() const;
+   std::string gnss_out_pipe_name() const;
 
-    std::string logcat_pipe_name() const;
+   std::string logcat_pipe_name() const;
 
-    std::string launcher_log_path() const;
+   std::string launcher_log_path() const;
 
-    std::string launcher_monitor_socket_path() const;
+   std::string launcher_monitor_socket_path() const;
 
-    std::string sdcard_path() const;
+   std::string sdcard_path() const;
 
-    std::string persistent_composite_disk_path() const;
+   std::string persistent_composite_disk_path() const;
 
-    std::string uboot_env_image_path() const;
+   std::string uboot_env_image_path() const;
 
-    std::string audio_server_path() const;
+   std::string audio_server_path() const;
 
-    // modem simulator related
-    std::string modem_simulator_ports() const;
+   // modem simulator related
+   std::string modem_simulator_ports() const;
 
-    // The device id the webrtc process should use to register with the
-    // signaling server
-    std::string webrtc_device_id() const;
+   // The device id the webrtc process should use to register with the
+   // signaling server
+   std::string webrtc_device_id() const;
 
-    // Whether this instance should start the webrtc signaling server
-    bool start_webrtc_sig_server() const;
+   // Whether this instance should start the webrtc signaling server
+   bool start_webrtc_sig_server() const;
 
-    // Whether this instance should start the wmediumd process
-    bool start_wmediumd() const;
+   // Whether this instance should start the wmediumd process
+   bool start_wmediumd() const;
 
-    // Whether this instance should start an ap instance
-    bool start_ap() const;
+   // Whether this instance should start an ap instance
+   bool start_ap() const;
 
-    // Wifi MAC address inside the guest
-    int wifi_mac_prefix() const;
+   // Wifi MAC address inside the guest
+   int wifi_mac_prefix() const;
 
-    std::string factory_reset_protected_path() const;
+   std::string factory_reset_protected_path() const;
 
-    std::string persistent_bootconfig_path() const;
+   std::string persistent_bootconfig_path() const;
   };
 
   // A view into an existing CuttlefishConfig object for a particular instance.
