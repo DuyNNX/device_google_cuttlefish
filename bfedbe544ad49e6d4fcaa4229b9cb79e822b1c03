@@ -521,6 +521,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b0bb5a3_24b01364",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-11-03T23:08:06Z",
+      "side": 1,
+      "message": "Thanks for the info, now I see what you were talking about.\n\nHopefully the new versions of subprocess.h/cpp address the concerns! I aimed for your \"right way\" suggestion of snapshotting the env.",
+      "parentUuid": "fe9ebb1d_73b8cad1",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 1
+      },
+      "revId": "bfedbe544ad49e6d4fcaa4229b9cb79e822b1c03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87b902e1_6c192a49",
