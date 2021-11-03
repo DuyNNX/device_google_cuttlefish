@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e8873f9_ee9383ba",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-11-03T22:41:04Z",
+      "side": 1,
+      "message": "nit: can all of this go into another function? The only input is `qemu_binary` and the only output is `qemu_version_major` so it should be pretty self-contained.",
+      "range": {
+        "startLine": 194,
+        "startChar": 7,
+        "endLine": 194,
+        "endChar": 25
+      },
+      "revId": "aaded877bb494f15d4b27180446a30f2aaf6d2c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
