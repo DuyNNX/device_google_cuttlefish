@@ -79,6 +79,7 @@ on boot
     mkdir /data/vendor/wifi/wpa 0770 wifi wifi
     mkdir /data/vendor/wifi/wpa/sockets 0770 wifi wifi
     start socket_vsock_proxy
+<<<<<<< HEAD   (01da45 Merge "Revert "Revert "Use blake2b-256 to build one partitio)
     # Update dm-verity state and set partition.*.verified properties
     verity_update_state
 
@@ -87,6 +88,15 @@ service bt_vhci_forwarder /vendor/bin/bt_vhci_forwarder -virtio_console_dev=/dev
     group bluetooth
 
 service setup_wifi /vendor/bin/setup_wifi
+=======
+    setprop ro.hardware.audio.primary goldfish
+    symlink /dev/hvc6 /dev/gnss0
+
+service wifi-net-sh /vendor/bin/init.wifi.sh
+    class late_start
+    user root
+    group root wakelock wifi
+>>>>>>> CHANGE (bdb484 Removing 'verity_update_state')
     oneshot
 
 service rename_eth1 /vendor/bin/rename_netiface eth1 rmnet0
