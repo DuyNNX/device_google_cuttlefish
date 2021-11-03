@@ -59,6 +59,10 @@ int CvdStatusMain(int argc, char** argv) {
       GflagsCompatFlag("wait_for_launcher", wait_for_launcher)
           .Help("How many seconds to wait for the launcher to respond to the "
                 "status command. A value of zero means wait indefinitely"));
+  std::string instance_name;
+  flags.emplace_back(GflagsCompatFlag("instance_name", instance_name)
+                         .Help("Name of the instance to check. If not "
+                               "provided, DefaultInstance is used."));
 
   flags.emplace_back(HelpFlag(flags));
   flags.emplace_back(UnexpectedArgumentGuard());
@@ -70,7 +74,9 @@ int CvdStatusMain(int argc, char** argv) {
   auto config = CuttlefishConfig::Get();
   CHECK(config) << "Failed to obtain config object";
 
-  auto instance = config->ForDefaultInstance();
+  auto instance = instance_name.empty()
+                      ? config->ForDefaultInstance()
+                      : config->ForInstanceName(instance_name);
   auto monitor_path = instance.launcher_monitor_socket_path();
   CHECK(!monitor_path.empty()) << "No path to launcher monitor found";
 

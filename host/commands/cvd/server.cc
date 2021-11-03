@@ -47,6 +47,7 @@ constexpr char kStatusBin[] = "cvd_internal_status";
 constexpr char kStopBin[] = "cvd_internal_stop";
 
 constexpr char kClearBin[] = "clear_placeholder";  // Unused, runs CvdClear()
+constexpr char kFleetBin[] = "fleet_placeholder";  // Unused, runs CvdFleet()
 constexpr char kHelpBin[] = "help_placeholder";  // Unused, prints kHelpMessage.
 constexpr char kHelpMessage[] = R"(Cuttlefish Virtual Device (CVD) CLI.
 
@@ -58,6 +59,7 @@ Commands:
   start               Start a device.
   stop                Stop a running device.
   clear               Stop all running devices and delete all instance and assembly directories.
+  fleet               View the current fleet status.
   kill-server         Kill the cvd_server background process.
   status              Check and print the state of a running instance.
   host_bugreport      Capture a host bugreport, including configs, logs, and tombstones.
@@ -77,7 +79,8 @@ const std::map<std::string, std::string> CommandToBinaryMap = {
     {"cvd_status", kStatusBin},
     {"stop", kStopBin},
     {"stop_cvd", kStopBin},
-    {"clear", kClearBin}};
+    {"clear", kClearBin},
+    {"fleet", kFleetBin}};
 
 class CvdServer {
  public:
@@ -263,6 +266,9 @@ class CvdServer {
       args = {"--help"};
     } else if (bin == kClearBin) {
       *response.mutable_status() = CvdClear(out, err);
+      return SendResponse(client, response);
+    } else if (bin == kFleetBin) {
+      *response.mutable_status() = CvdFleet(out);
       return SendResponse(client, response);
     } else if (bin == kStartBin) {
       // Track this assembly_dir in the fleet.
@@ -451,6 +457,44 @@ class CvdServer {
              "known assembly and instance dirs.\n");
 
     assembly_dirs_.clear();
+    status.set_code(cvd::Status::OK);
+    return status;
+  }
+
+  cvd::Status CvdFleet(const SharedFD& out) const {
+    cvd::Status status;
+    for (std::string assembly_dir : assembly_dirs_) {
+      auto config_path = GetCuttlefishConfigPath(assembly_dir);
+      if (config_path) {
+        auto config = CuttlefishConfig::GetFromFile(*config_path);
+        if (config) {
+          WriteAll(out, "Group:\n");
+          WriteAll(out, "  Assembly dir: " + assembly_dir + "\n");
+          if (config->enable_webrtc()) {
+            WriteAll(out, "  Web access URL: https://" +
+                              config->sig_server_address() + ":" +
+                              std::to_string(config->sig_server_port()) + "\n");
+          }
+          WriteAll(out, "  Instances:\n");
+          for (const auto& instance : config->Instances()) {
+            WriteAll(out, "    " + instance.instance_name() + ":\n");
+            WriteAll(out, "      Dir: " + instance.instance_dir() + "\n");
+
+            Command command(HostBinaryPath(kStatusBin));
+            command.AddEnvironmentVariable("ANDROID_SOONG_HOST_OUT",
+                                           config->host_artifacts_path());
+            command.AddEnvironmentVariable(kCuttlefishConfigEnvVarName,
+                                           *config_path);
+            command.AddParameter("--instance_name=", instance.instance_name());
+            if (int wait_result = command.Start().Wait(); wait_result == 0) {
+              WriteAll(out, "      Status: running\n");
+            } else {
+              WriteAll(out, "      Status: stopped\n");
+            }
+          }
+        }
+      }
+    }
     status.set_code(cvd::Status::OK);
     return status;
   }
