@@ -39,6 +39,29 @@
       },
       "revId": "e2ff650ee1788bda716b2ff49819b3dc6e59011c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74ee12c5_e5690aab",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-11-03T23:59:22Z",
+      "side": 1,
+      "message": "This is building a dependency from the cvd server to the format of CuttlefishConfig, which is not stable across builds. Would it instead be possible to keep the host artifacts path as per-instance cvd server state?",
+      "range": {
+        "startLine": 469,
+        "startChar": 22,
+        "endLine": 469,
+        "endChar": 66
+      },
+      "revId": "e2ff650ee1788bda716b2ff49819b3dc6e59011c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
