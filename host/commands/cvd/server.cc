@@ -47,6 +47,7 @@ constexpr char kStatusBin[] = "cvd_internal_status";
 constexpr char kStopBin[] = "cvd_internal_stop";
 
 constexpr char kClearBin[] = "clear_placeholder";  // Unused, runs CvdClear()
+constexpr char kFleetBin[] = "fleet_placeholder";  // Unused, runs CvdFleet()
 constexpr char kHelpBin[] = "help_placeholder";  // Unused, prints kHelpMessage.
 constexpr char kHelpMessage[] = R"(Cuttlefish Virtual Device (CVD) CLI.
 
@@ -58,6 +59,7 @@ Commands:
   start               Start a device.
   stop                Stop a running device.
   clear               Stop all running devices and delete all instance and assembly directories.
+  fleet               View the current fleet status.
   kill-server         Kill the cvd_server background process.
   status              Check and print the state of a running instance.
   host_bugreport      Capture a host bugreport, including configs, logs, and tombstones.
@@ -77,7 +79,8 @@ const std::map<std::string, std::string> CommandToBinaryMap = {
     {"cvd_status", kStatusBin},
     {"stop", kStopBin},
     {"stop_cvd", kStopBin},
-    {"clear", kClearBin}};
+    {"clear", kClearBin},
+    {"fleet", kFleetBin}};
 
 std::optional<std::string> GetCuttlefishConfigPath(
     const std::string& assembly_dir) {
@@ -278,6 +281,9 @@ class CvdServer {
     } else if (bin == kClearBin) {
       *response.mutable_status() = CvdClear(out, err);
       return SendResponse(client, response);
+    } else if (bin == kFleetBin) {
+      *response.mutable_status() = CvdFleet(out, err);
+      return SendResponse(client, response);
     } else if (bin == kStartBin) {
       // Track this assembly_dir in the fleet.
       assembly_dirs_.insert(assembly_dir);
@@ -395,22 +401,103 @@ class CvdServer {
     cvd::Status status;
     for (std::string assembly_dir : assembly_dirs_) {
       auto config_path = GetCuttlefishConfigPath(assembly_dir);
+      if (config_path) {
+        auto config = CuttlefishConfig::GetFromFile(*config_path);
+        if (config) {
+          // Stop all instances using this assembly dir.
+          Command command(HostBinaryPath(kStopBin));
+          command.RedirectStdIO(Subprocess::StdIOChannel::kStdOut, out);
+          command.RedirectStdIO(Subprocess::StdIOChannel::kStdErr, err);
+          command.AddEnvironmentVariable("ANDROID_SOONG_HOST_OUT",
+                                         config->host_artifacts_path());
+          command.AddEnvironmentVariable(kCuttlefishConfigEnvVarName,
+                                         *config_path);
+          if (int wait_result = command.Start().Wait(); wait_result != 0) {
+            WriteAll(
+                out,
+                "Warning: error stopping instances for assembly dir " +
+                    assembly_dir +
+                    ".\nThis can happen if instances are already stopped.\n");
+          }
+
+          // Delete all instance runtime dirs and the assembly dir.
+          for (const auto& instance_dir : config->instance_dirs()) {
+            WriteAll(out, "Deleting " + instance_dir + "\n");
+            if (DirectoryExists(instance_dir) &&
+                !RecursivelyRemoveDirectory(instance_dir)) {
+              status.set_code(cvd::Status::FAILED_PRECONDITION);
+              status.set_message("Unable to rmdir " + instance_dir);
+              return status;
+            }
+          }
+          WriteAll(out, "Deleting " + assembly_dir + "\n");
+          if (DirectoryExists(assembly_dir) &&
+              !RecursivelyRemoveDirectory(assembly_dir)) {
+            status.set_code(cvd::Status::FAILED_PRECONDITION);
+            status.set_message("Unable to rmdir " + assembly_dir);
+            return status;
+          }
+        }
+      }
+    }
+    RemoveFile(StringFromEnv("HOME", ".") + "/cuttlefish_runtime");
+    RemoveFile(GetGlobalConfigFileLink());
+    WriteAll(out,
+             "Stopped all known instances and deleted all "
+             "known assembly and instance dirs.\n");
+
+    assembly_dirs_.clear();
+    status.set_code(cvd::Status::OK);
+    return status;
+  }
+
+  cvd::Status CvdFleet(const SharedFD& out, const SharedFD& err) {
+    // TODO delete
+    WriteAll(err, "");
+
+    cvd::Status status;
+    for (std::string assembly_dir : assembly_dirs_) {
+      auto config_path = GetCuttlefishConfigPath(assembly_dir);
+      if (config_path) {
+        auto config = CuttlefishConfig::GetFromFile(*config_path);
+        if (config) {
+          WriteAll(out, "Group:\n");
+          WriteAll(out, "  Assembly dir: " + assembly_dir + "\n");
+          if (config->enable_webrtc()) {
+            WriteAll(out, "  Web access URL: https://" +
+                              config->sig_server_address() + ":" +
+                              std::to_string(config->sig_server_port()) + "\n");
+          }
+          WriteAll(out, "  Instances:\n");
+          for (const auto& instance : config->Instances()) {
+            WriteAll(out, "    " + instance.instance_name() + ":\n");
+            WriteAll(out, "      Dir: " + instance.instance_dir() + "\n");
+
+            Command command(HostBinaryPath(kStatusBin));
+            command.RedirectStdIO(Subprocess::StdIOChannel::kStdOut, out);
+            command.RedirectStdIO(Subprocess::StdIOChannel::kStdErr, err);
+            command.AddEnvironmentVariable("ANDROID_SOONG_HOST_OUT",
+                                           config->host_artifacts_path());
+            command.AddParameter("--config_path=", *config_path);
+            command.AddParameter("--instance_num=", instance.id_);
+            // TODO fix segfault in status
+            /*
+            if (int wait_result = command.Start().Wait(); wait_result == 0) {
+              WriteAll(out, "      Status: running\n");
+            } else {
+              WriteAll(out, "      Status: stopped\n");
+            }
+            */
+          }
+        }
+      }
+
+      /*
 
       // Stop all instances using this assembly dir.
       Command command(HostBinaryPath(kStopBin));
       command.RedirectStdIO(Subprocess::StdIOChannel::kStdOut, out);
       command.RedirectStdIO(Subprocess::StdIOChannel::kStdErr, err);
-      // Use the stop binary from the cvd_server's host tool dir.
-      // This binary has a fallback mode that can stop instances even when
-      // host tooling has changed.
-      command.AddEnvironmentVariable(
-          "ANDROID_SOONG_HOST_OUT",
-          android::base::Dirname(android::base::GetExecutableDirectory()));
-      if (config_path) {
-        command.AddEnvironmentVariable(kCuttlefishConfigEnvVarName,
-                                       *config_path);
-      }
-      if (int wait_result = command.Start().Wait(); wait_result != 0) {
         WriteAll(out,
                  "Warning: error stopping instances for assembly dir " +
                      assembly_dir +
@@ -440,13 +527,8 @@ class CvdServer {
         }
       }
     }
-    RemoveFile(StringFromEnv("HOME", ".") + "/cuttlefish_runtime");
-    RemoveFile(GetGlobalConfigFileLink());
-    WriteAll(out,
-             "Stopped all known instances and deleted all "
-             "known assembly and instance dirs.\n");
-
-    assembly_dirs_.clear();
+    */
+    }
     status.set_code(cvd::Status::OK);
     return status;
   }

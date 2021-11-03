@@ -59,6 +59,17 @@ int CvdStatusMain(int argc, char** argv) {
       GflagsCompatFlag("wait_for_launcher", wait_for_launcher)
           .Help("How many seconds to wait for the launcher to respond to the "
                 "status command. A value of zero means wait indefinitely"));
+  std::string config_path;
+  flags.emplace_back(
+      GflagsCompatFlag("config_path", config_path)
+          .Help(
+              "Path to the CuttlefishConfig containing the instance to check. "
+              "If not provided, default config is used."));
+  int instance_num = -1;
+  flags.emplace_back(GflagsCompatFlag("instance_num", instance_num)
+                         .Help("Number of the instance to check. If not "
+                               "provided, DefaultInstance "
+                               "is used."));
 
   flags.emplace_back(HelpFlag(flags));
   flags.emplace_back(UnexpectedArgumentGuard());
@@ -67,10 +78,16 @@ int CvdStatusMain(int argc, char** argv) {
       ArgsToVec(argc - 1, argv + 1);  // Skip argv[0]
   CHECK(ParseFlags(flags, args)) << "Could not process command line flags.";
 
-  auto config = CuttlefishConfig::Get();
+  const CuttlefishConfig* config;
+  if (!config_path.empty()) {
+    config = CuttlefishConfig::GetFromFile(config_path).get();
+  } else {
+    config = CuttlefishConfig::Get();
+  }
   CHECK(config) << "Failed to obtain config object";
 
-  auto instance = config->ForDefaultInstance();
+  auto instance = instance_num == -1 ? config->ForDefaultInstance()
+                                     : config->ForInstance(instance_num);
   auto monitor_path = instance.launcher_monitor_socket_path();
   CHECK(!monitor_path.empty()) << "No path to launcher monitor found";
 

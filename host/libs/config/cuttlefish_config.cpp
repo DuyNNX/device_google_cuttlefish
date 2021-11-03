@@ -526,6 +526,14 @@ std::map<std::string, uint32_t> CuttlefishConfig::host_tools_version() const {
   return versions;
 }
 
+static constexpr char kHostArtifactsPath[] = "host_artifacts_path";
+void CuttlefishConfig::set_host_artifacts_path(const std::string& path) {
+  (*dictionary_)[kHostArtifactsPath] = path;
+}
+std::string CuttlefishConfig::host_artifacts_path() const {
+  return (*dictionary_)[kHostArtifactsPath].asString();
+}
+
 static constexpr char kGuestEnforceSecurity[] = "guest_enforce_security";
 void CuttlefishConfig::set_guest_enforce_security(bool guest_enforce_security) {
   (*dictionary_)[kGuestEnforceSecurity] = guest_enforce_security;
