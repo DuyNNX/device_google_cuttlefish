@@ -16,6 +16,24 @@
       "message": "These changes are ok for now, but please let\u0027s move openwrt to using a composite disk so the base image can be left read-only and the writes go to an overlay under perinstancepath instead, like the Android OS already does.\n\nIt would probably be much easier to just add a new disk with openwrt on it and pass all the same disk config to both VMs, but openwrt would just be told to use a different root\u003d.",
       "revId": "4239482f61d2b73984e112916d516f3050b0547c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56696e91_97de741f",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-11-03T13:18:03Z",
+      "side": 0,
+      "message": "Thanks for suggestion!\n\nI tried to embed rootfs for openwrt into main composite disk, and use different root from android\u0027s one, but it failed because it isn\u0027t allowed that both instances open the same disk file as rw :(",
+      "parentUuid": "6b04abe5_b7a45386",
+      "revId": "4239482f61d2b73984e112916d516f3050b0547c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

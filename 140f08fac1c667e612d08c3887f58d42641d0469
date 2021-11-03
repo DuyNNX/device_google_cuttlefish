@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2beccc53_f16bc565",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-11-03T13:18:03Z",
+      "side": 1,
+      "message": "Sorry for the delay!",
+      "revId": "140f08fac1c667e612d08c3887f58d42641d0469",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c2a30b5_9cfe8756",
@@ -14,6 +31,30 @@
       "writtenOn": "2021-10-07T20:49:39Z",
       "side": 1,
       "message": "This will overwrite the image file every time launch_cvd runs, wiping any instance state. The android OS/userdata image changes persist between launch_cvd invocations, and are only cleaned with a `powerwash_cvd` or `launch_cvd --resume\u003dfalse` invocation, making this surprising behavior.\n\nAlso note that most of the logic for creating disk image files is consolidated in CreateDynamicDiskFiles: https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/assemble_cvd/disk_flags.cc;l\u003d527;drc\u003d4239482f61d2b73984e112916d516f3050b0547c\n\nThe logic here would also fit in one of the per-instance blocks there.",
+      "range": {
+        "startLine": 773,
+        "startChar": 4,
+        "endLine": 777,
+        "endChar": 23
+      },
+      "revId": "140f08fac1c667e612d08c3887f58d42641d0469",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9d1c5ec_1b6d9757",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-11-03T13:18:03Z",
+      "side": 1,
+      "message": "Thanks! I should move the logic to assemble_cvd phase.\n\nJust for confirmation, did you mean by creating another disk for openwrt in the early stage like os_composite.img?",
+      "parentUuid": "3c2a30b5_9cfe8756",
       "range": {
         "startLine": 773,
         "startChar": 4,
