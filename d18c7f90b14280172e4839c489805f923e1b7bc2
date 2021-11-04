@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ef326ff_fd01d733",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-11-04T17:48:51Z",
+      "side": 1,
+      "message": "SubprocessOptions().Verbose(false)",
+      "range": {
+        "startLine": 11,
+        "startChar": 17,
+        "endLine": 11,
+        "endChar": 34
+      },
+      "revId": "d18c7f90b14280172e4839c489805f923e1b7bc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06757dc4_75f059e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-11-04T17:48:51Z",
+      "side": 1,
+      "message": "no bug number?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 52
+      },
+      "revId": "d18c7f90b14280172e4839c489805f923e1b7bc2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
