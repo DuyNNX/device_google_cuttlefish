@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "605fa36b_723604db",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-11-04T04:23:11Z",
+      "side": 1,
+      "message": "any suggestion about how to pass param from assemble_cvd to run_cvd?",
+      "range": {
+        "startLine": 753,
+        "startChar": 21,
+        "endLine": 753,
+        "endChar": 50
+      },
+      "revId": "68d7b8ebb533c831ad1aa4a97926b9ba2944343f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

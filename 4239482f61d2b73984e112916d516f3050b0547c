@@ -52,6 +52,24 @@
       "parentUuid": "56696e91_97de741f",
       "revId": "4239482f61d2b73984e112916d516f3050b0547c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bc07b95_9a07af8c",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-11-04T04:23:11Z",
+      "side": 0,
+      "message": "As you suggested, created ap_overlay.img for openwrt, and shared composited image with cf instance.\n\nthanks!",
+      "parentUuid": "55fd7aac_8f048627",
+      "revId": "4239482f61d2b73984e112916d516f3050b0547c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

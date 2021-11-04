@@ -111,6 +111,30 @@
       },
       "revId": "140f08fac1c667e612d08c3887f58d42641d0469",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b3aa2ab_5f6348fa",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 777,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-11-04T04:23:11Z",
+      "side": 1,
+      "message": "I put openwrt rootfs on composite disk, and then use its own overlay.img, and wipe the overlay as well as overlay for cf during powerwashing.",
+      "parentUuid": "6f307e49_8dd3b49b",
+      "range": {
+        "startLine": 773,
+        "startChar": 4,
+        "endLine": 777,
+        "endChar": 23
+      },
+      "revId": "140f08fac1c667e612d08c3887f58d42641d0469",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
