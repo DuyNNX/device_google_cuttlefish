@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae3c7e82_e4ef3397",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2021-11-05T21:04:47Z",
+      "side": 1,
+      "message": "Test log\n\n\"test/vts-testcase/hal/treble/vintf/DeviceManifestTest.cpp:44: Failure\ntest/vts-testcase/hal/treble/vintf/DeviceManifestTest.cpp:44: Failure\nValue of: tmp.ok()\nActual: false\nExpected: true\nNo launch requirement is set yet for Shipping API level 32. Please update the test.\"\n\nIs this a known issue with the test case? The comment would indicate so, but I hesitate to bypass presubmit in case it\u0027s a bug in the CL",
+      "revId": "79994797d3c9114b8786dbf5d0f7ebf9b25c7276",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
