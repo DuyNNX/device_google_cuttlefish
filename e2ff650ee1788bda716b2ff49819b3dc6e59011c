@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7618fff0_e6f413fa",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-11-05T21:34:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dfbbfd8_2be5e0f2",
+      "range": {
+        "startLine": 465,
+        "startChar": 4,
+        "endLine": 465,
+        "endChar": 23
+      },
+      "revId": "e2ff650ee1788bda716b2ff49819b3dc6e59011c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74ee12c5_e5690aab",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-11-03T23:59:22Z",
       "side": 1,
       "message": "This is building a dependency from the cvd server to the format of CuttlefishConfig, which is not stable across builds. Would it instead be possible to keep the host artifacts path as per-instance cvd server state?",
+      "range": {
+        "startLine": 469,
+        "startChar": 22,
+        "endLine": 469,
+        "endChar": 66
+      },
+      "revId": "e2ff650ee1788bda716b2ff49819b3dc6e59011c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3b51a3e_7b915935",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-11-05T21:34:17Z",
+      "side": 1,
+      "message": "Done.\n\nAs discussed in chat, the only field that will be parsed now is instance_names, which has a note in cuttlefish_config that it must remain stable (or else uprev major version).",
+      "parentUuid": "74ee12c5_e5690aab",
       "range": {
         "startLine": 469,
         "startChar": 22,
