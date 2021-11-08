@@ -46,6 +46,30 @@
       },
       "revId": "072798914c9c8dff1e8ee57030f28d66bd870266",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf4841e5_8d4d3dff",
+        "filename": "host/frontend/webrtc/client_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-11-08T23:19:59Z",
+      "side": 1,
+      "message": "The check only does `LOG(WARNING)` and doesn\u0027t exit or return early, it can still fall through into this code.",
+      "parentUuid": "d9a75c56_6d42b7c7",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 41
+      },
+      "revId": "072798914c9c8dff1e8ee57030f28d66bd870266",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
