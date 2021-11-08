@@ -150,6 +150,9 @@ ifeq ($(PRODUCT_ENFORCE_MAC80211_HWSIM),true)
 BOARD_WLAN_DEVICE           := emulator
 BOARD_HOSTAPD_PRIVATE_LIB   := lib_driver_cmd_simulated_cf
 WIFI_HIDL_FEATURE_DUAL_INTERFACE := true
+
+$(call add_soong_config_namespace, cvdhost)
+$(call soong_config_append, cvdhost, enforce_mac80211_hwsim, true)
 else
 BOARD_WLAN_DEVICE           := wlan0
 endif
