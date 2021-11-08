@@ -70,6 +70,30 @@
       },
       "revId": "072798914c9c8dff1e8ee57030f28d66bd870266",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a06a23d1_9ce6aca7",
+        "filename": "host/frontend/webrtc/client_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-11-08T23:24:47Z",
+      "side": 1,
+      "message": "Another way to navigate both this issue and https://google.github.io/styleguide/cppguide.html#Doing_Work_in_Constructors is to make the constructor private and create a static function that returns a `std::unique_ptr\u003cClientFilesServer\u003e` or `std::optional\u003cClientFilesServer\u003e` that creates the object and kicks off the thread.",
+      "parentUuid": "bf4841e5_8d4d3dff",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 41
+      },
+      "revId": "072798914c9c8dff1e8ee57030f28d66bd870266",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
