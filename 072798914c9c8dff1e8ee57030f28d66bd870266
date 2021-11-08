@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53d4d2b5_fe10d45e",
+        "filename": "host/frontend/webrtc/client_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-11-08T22:42:16Z",
+      "side": 1,
+      "message": "This will crash if server_thread_ is already running.\n\nhttps://en.cppreference.com/w/cpp/thread/thread/operator%3D\n\n\u003e If `*this` still has an associated running thread (i.e. `joinable() \u003d\u003d true`), call `std::terminate()`. Otherwise, assigns the state of other to `*this` and sets other to a default constructed state.",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 41
+      },
+      "revId": "072798914c9c8dff1e8ee57030f28d66bd870266",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
