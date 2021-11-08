@@ -16,6 +16,52 @@
       "message": "This CL is ready for review 😊",
       "revId": "87626344e696e4620c23e3f3958f222420486b59",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "799d95cb_35503233",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-11-08T23:16:49Z",
+      "side": 1,
+      "message": "This is executed for all instances, but only the first instance actually has a openwrt vm:\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/assemble_cvd/flags.cc;l\u003d818;drc\u003d0b0368cbf83ca1bfe077e7a45cb3d2bb3af49f92\n\n  instance.set_start_ap(!FLAGS_ap_rootfs_image.empty() \u0026\u0026\n                        !FLAGS_ap_kernel_image.empty() \u0026\u0026 is_first_instance);",
+      "range": {
+        "startLine": 693,
+        "startChar": 6,
+        "endLine": 693,
+        "endChar": 79
+      },
+      "revId": "87626344e696e4620c23e3f3958f222420486b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e27e8a17_8051c2a2",
+        "filename": "host/commands/run_cvd/server_loop.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-11-08T23:16:49Z",
+      "side": 1,
+      "message": "nit: Can this be done only when `start_ap` is enabled in the config? The config is available here as an instance variable.",
+      "range": {
+        "startLine": 194,
+        "startChar": 4,
+        "endLine": 194,
+        "endChar": 65
+      },
+      "revId": "87626344e696e4620c23e3f3958f222420486b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
