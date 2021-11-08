@@ -79,9 +79,12 @@ bool RemoteKeymaster::Initialize() {
     return false;
   }
 
-  // Set the boot patchlevel to zero for Cuttlefish.
+  // Software devices cannot be configured by the boot loader but they have
+  // to return a boot patch level. So lets just return the OS patch level.
+  // The OS patch level only has a year and a month so we just add the 1st
+  // of the month as day field.
   ConfigureBootPatchlevelRequest boot_req(message_version());
-  boot_req.boot_patchlevel = 0;
+  boot_req.boot_patchlevel = GetOsPatchlevel() * 100 + 1;
   ConfigureBootPatchlevelResponse boot_rsp = ConfigureBootPatchlevel(boot_req);
   if (boot_rsp.error != KM_ERROR_OK) {
     LOG(ERROR) << "Failed to configure keymaster boot patchlevel: "
