@@ -484,18 +484,56 @@ void AudioHandler::OnCaptureBuffer(RxBuffer buffer) {
       buffer.SendStatus(AudioStatus::VIRTIO_SND_S_OK, 0, buffer.len());
       return;
     }
-    auto bytes_per_sample = stream_desc.bits_per_sample / 8;
-    auto samples_per_channel =
-        buffer.len() / stream_desc.channels / bytes_per_sample;
+    const auto bytes_per_sample = stream_desc.bits_per_sample / 8;
+    const auto samples_per_channel = stream_desc.sample_rate / 100;
+    const auto bytes_per_request =
+        samples_per_channel * bytes_per_sample * stream_desc.channels;
     bool muted = false;
-    auto res = audio_source_->GetMoreAudioData(
-        const_cast<uint8_t*>(buffer.get()), bytes_per_sample,
-        samples_per_channel, stream_desc.channels, stream_desc.sample_rate,
-        muted);
-    if (res < 0) {
-      // This is likely a recoverable error, log the error but don't let the VMM
-      // know about it so that it doesn't crash.
-      LOG(ERROR) << "Failed to receive audio data from client";
+    size_t bytes_read = 0;
+    auto& holding_buffer = stream_descs_[stream_id].buffer;
+    auto rx_buffer = const_cast<uint8_t*>(buffer.get());
+    while (bytes_read < buffer.len()) {
+      if (!holding_buffer.empty()) {
+        // Consume any bytes remaining from previous requests
+        bytes_read += holding_buffer.Take(rx_buffer + bytes_read,
+                                          buffer.len() - bytes_read);
+      } else {
+        auto pos = rx_buffer + bytes_read;
+        // If the remaining buffer len is less than 10ms read into holding
+        // buffer instead
+        auto use_holding_buffer = buffer.len() - bytes_read < bytes_per_request;
+        if (use_holding_buffer) {
+          if (holding_buffer.freeCapacity() < bytes_per_request) {
+            // This shouldn't happen: Holding buffer is the exact size we need
+            // to read into and is emptied before we try to read into it.
+            LOG(ERROR) << "Buffer too small for receiving audio";
+            break;
+          }
+          pos = holding_buffer.data();
+        }
+        auto res = audio_source_->GetMoreAudioData(
+            pos, bytes_per_sample, samples_per_channel, stream_desc.channels,
+            stream_desc.sample_rate, muted);
+        if (res < 0) {
+          // This is likely a recoverable error, log the error but don't let the
+          // VMM know about it so that it doesn't crash.
+          LOG(ERROR) << "Failed to receive audio data from client";
+          break;
+        }
+        if (muted) {
+          // The source is muted, just fill the buffer with zeros and return
+          memset(rx_buffer + bytes_read, 0, buffer.len() - bytes_read);
+          break;
+        }
+        auto bytes_received = res * bytes_per_sample * stream_desc.channels;
+        if (use_holding_buffer) {
+          // Just increase the holding buffer len, the data will go to the
+          // buffer in the next iteration
+          holding_buffer.count += bytes_received;
+        } else {
+          bytes_read += bytes_received;
+        }
+      }
     }
   }
   buffer.SendStatus(AudioStatus::VIRTIO_SND_S_OK, 0, buffer.len());
@@ -514,10 +552,22 @@ size_t AudioHandler::HoldingBuffer::Add(const volatile uint8_t* data,
   return added_len;
 }
 
+size_t AudioHandler::HoldingBuffer::Take(uint8_t* dst, size_t len) {
+  auto n = std::min(len, count);
+  std::copy(buffer.begin(), buffer.begin() + n, dst);
+  std::copy(buffer.begin() + n, buffer.end(), buffer.begin());
+  count -= n;
+  return n;
+}
+
 bool AudioHandler::HoldingBuffer::empty() const { return count == 0; }
 
 bool AudioHandler::HoldingBuffer::full() const {
   return count == buffer.size();
+}
+
+size_t AudioHandler::HoldingBuffer::freeCapacity() const {
+  return buffer.size() - count;
 }
 
 uint8_t* AudioHandler::HoldingBuffer::data() { return buffer.data(); }
