@@ -17,13 +17,14 @@ package {
     default_applicable_licenses: ["Android-Apache-2.0"],
 }
 
-cc_library_shared {
-    name: "android.hardware.health@2.1-impl-cuttlefish",
-    stem: "android.hardware.health@2.0-impl-2.1-cuttlefish",
+cc_binary {
+    name: "android.hardware.health-service.cuttlefish",
     proprietary: true,
     recovery_available: true,
 
     relative_install_path: "hw",
+    init_rc: ["android.hardware.health-service.cuttlefish.rc"],
+    vintf_fragments: ["android.hardware.health-service.cuttlefish.xml"],
 
     srcs: [
         "health.cpp",
@@ -35,20 +36,26 @@ cc_library_shared {
     ],
 
     static_libs: [
-        "android.hardware.health@1.0-convert",
+        "android.hardware.health-translate-ndk",
         "libbatterymonitor",
         "libhealthloop",
-        "libhealth2impl",
+        "libhealth_aidl_impl",
     ],
 
     shared_libs: [
         "libbase",
+        "libbinder_ndk",
         "libcutils",
         "libhidlbase",
+        "liblog",
         "libutils",
-        "android.hardware.health@2.0",
-        "android.hardware.health@2.1",
+        "android.hardware.health-V1-ndk",
     ],
 
     defaults: ["enabled_on_p_and_later"],
+
+    overrides: [
+        "charger",
+        "charger.recovery",
+    ],
 }
