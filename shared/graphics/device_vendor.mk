@@ -47,6 +47,13 @@ ifeq ($(TARGET_VULKAN_SUPPORT),true)
 PRODUCT_PACKAGES += com.google.cf.vulkan
 endif
 
+# Enable skiavk for HWUI.
+#
+# Need to disable graphics preload as Gfxstream spawns extra threads for SyncHandling.
+PRODUCT_VENDOR_PROPERTIES += \
+    debug.hwui.renderer=skiavk \
+    ro.zygote.disable_gl_preload=1 \
+
 #
 # Hardware Composer HAL
 #
