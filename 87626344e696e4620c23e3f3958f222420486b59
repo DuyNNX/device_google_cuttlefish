@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee0a7454_99ab61e5",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-11-09T06:39:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "799d95cb_35503233",
+      "range": {
+        "startLine": 693,
+        "startChar": 6,
+        "endLine": 693,
+        "endChar": 79
+      },
+      "revId": "87626344e696e4620c23e3f3958f222420486b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e27e8a17_8051c2a2",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-11-08T23:16:49Z",
       "side": 1,
       "message": "nit: Can this be done only when `start_ap` is enabled in the config? The config is available here as an instance variable.",
+      "range": {
+        "startLine": 194,
+        "startChar": 4,
+        "endLine": 194,
+        "endChar": 65
+      },
+      "revId": "87626344e696e4620c23e3f3958f222420486b59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adde3226_59bddff5",
+        "filename": "host/commands/run_cvd/server_loop.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-11-09T06:39:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e27e8a17_8051c2a2",
       "range": {
         "startLine": 194,
         "startChar": 4,
