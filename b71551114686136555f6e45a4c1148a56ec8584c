@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f20e063_bfb16897",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-11-09T05:13:56Z",
+      "side": 1,
+      "message": "Looks a bit like this file got hit with some autoformatting on lines unrelated to this feature. If it\u0027s not too much work, it would be nice if reformatting existing code happened in a separate change to make it clearer which changes are relevant to this functionality.",
+      "range": {
+        "startLine": 46,
+        "startChar": 41,
+        "endLine": 46,
+        "endChar": 42
+      },
+      "revId": "b71551114686136555f6e45a4c1148a56ec8584c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
