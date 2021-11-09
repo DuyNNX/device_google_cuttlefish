@@ -34,6 +34,24 @@
       "parentUuid": "d68dcddf_11f9b78f",
       "revId": "89603328107b7871372faca0e974a76c01716d21",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c5b2693_4fd43df6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2021-11-09T16:41:55Z",
+      "side": 1,
+      "message": "The rest of the topic moves the rust binaries to match the native libraries",
+      "parentUuid": "665e024f_4d83cb6b",
+      "revId": "89603328107b7871372faca0e974a76c01716d21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
