@@ -22,6 +22,30 @@
       },
       "revId": "6cb0338450ca8de7d1b54d5059e796cfe2ab8dab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbd796ab_3fd77226",
+        "filename": "host/commands/status/main.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-11-09T20:44:11Z",
+      "side": 1,
+      "message": "No real reason, thought it may be simpler for users that just care about running or not.\n\nAdded it back, new example output: https://paste.googleplex.com/6236888546410496?raw",
+      "parentUuid": "6f49f655_cdd1c545",
+      "range": {
+        "startLine": 79,
+        "startChar": 71,
+        "endLine": 79,
+        "endChar": 78
+      },
+      "revId": "6cb0338450ca8de7d1b54d5059e796cfe2ab8dab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
