@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f49f655_cdd1c545",
+        "filename": "host/commands/status/main.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-11-09T04:59:30Z",
+      "side": 1,
+      "message": "What\u0027s the value here of leaving out this error information? This seems valuable to report, whether this binary is invoked on the command line or via `cvd fleet`. The error code also gives more information `cvd fleet` can report back.",
+      "range": {
+        "startLine": 79,
+        "startChar": 71,
+        "endLine": 79,
+        "endChar": 78
+      },
+      "revId": "6cb0338450ca8de7d1b54d5059e796cfe2ab8dab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
