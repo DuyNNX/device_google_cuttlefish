@@ -118,6 +118,30 @@
       },
       "revId": "072798914c9c8dff1e8ee57030f28d66bd870266",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13c1fb33_45c4078d",
+        "filename": "host/frontend/webrtc/client_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-11-09T04:36:38Z",
+      "side": 1,
+      "message": "Also a longer explanation on the static method stuff: https://abseil.io/tips/42",
+      "parentUuid": "bba717cf_337f4e3a",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 41
+      },
+      "revId": "072798914c9c8dff1e8ee57030f28d66bd870266",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
