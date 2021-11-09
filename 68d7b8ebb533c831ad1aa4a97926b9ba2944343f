@@ -46,6 +46,30 @@
       },
       "revId": "68d7b8ebb533c831ad1aa4a97926b9ba2944343f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "476dadbf_769ed42d",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-11-09T08:48:32Z",
+      "side": 1,
+      "message": "Thanks! I\u0027ll update it in the follow-up CL.",
+      "parentUuid": "168ae8d3_def9b0c2",
+      "range": {
+        "startLine": 753,
+        "startChar": 21,
+        "endLine": 753,
+        "endChar": 50
+      },
+      "revId": "68d7b8ebb533c831ad1aa4a97926b9ba2944343f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
