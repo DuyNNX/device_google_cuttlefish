@@ -16,6 +16,24 @@
       "message": "FYI: I tried this same approach locally yesterday and it didn\u0027t",
       "revId": "89603328107b7871372faca0e974a76c01716d21",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "665e024f_4d83cb6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-11-09T16:30:58Z",
+      "side": 1,
+      "message": "(forgot to finish the comment 😊)\nFYI: I tried this same approach locally yesterday and it didn\u0027t work, apparently some binaries were still going to $ANDROID_SOONG_HOST_OUT.",
+      "parentUuid": "d68dcddf_11f9b78f",
+      "revId": "89603328107b7871372faca0e974a76c01716d21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
