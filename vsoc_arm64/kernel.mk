@@ -13,7 +13,12 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-TARGET_KERNEL_USE ?= 5.10
+TARGET_KERNEL_USE ?= mainline
 TARGET_KERNEL_PATH ?= kernel/prebuilts/$(TARGET_KERNEL_USE)/arm64/kernel-$(TARGET_KERNEL_USE)
+
+# Only allsyms is provided for arm64 mainline kernels (?)
+ifeq ($(TARGET_KERNEL_USE),mainline)
+TARGET_KERNEL_PATH += -allsyms
+endif
 
 PRODUCT_COPY_FILES += $(TARGET_KERNEL_PATH):kernel
