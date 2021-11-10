@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed25e705_98e897e1",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-11-10T07:51:52Z",
+      "side": 1,
+      "message": "should we apply similar logic to otheros root as well(grub.cfg)?",
+      "range": {
+        "startLine": 181,
+        "startChar": 4,
+        "endLine": 190,
+        "endChar": 45
+      },
+      "revId": "b5ebeca70f4e60bb0f5a72849efd1616cd734dba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
