@@ -22,6 +22,30 @@
       },
       "revId": "b5ebeca70f4e60bb0f5a72849efd1616cd734dba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de198d80_55ebc5bb",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-11-10T21:15:48Z",
+      "side": 1,
+      "message": "It\u0027s a good idea, but I\u0027m not sure how. One possible way would be to load a grub.cfg fragment from the instance-specific (\"persistent\") disk once we move the bootloader configuration there. For now, I think this is a good change for the bootloader bypass case.",
+      "parentUuid": "ed25e705_98e897e1",
+      "range": {
+        "startLine": 181,
+        "startChar": 4,
+        "endLine": 190,
+        "endChar": 45
+      },
+      "revId": "b5ebeca70f4e60bb0f5a72849efd1616cd734dba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
