@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d6a7bc2_e6a5e74e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2021-11-10T06:22:44Z",
+      "side": 1,
+      "message": "Hello, can you please revote this change? Owner review vote was removed because I resolved merge conflict caused by autoformatting of cuttlefish_config.",
+      "revId": "2524f7f71a8a9161a646e6b1699285d8914a6057",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
