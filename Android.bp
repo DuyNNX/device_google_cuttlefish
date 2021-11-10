@@ -165,3 +165,10 @@ filegroup {
     name: "cf_dtb",
     srcs: ["dtb.img"],
 }
+
+prebuilt_etc {
+    name: "cf.public.libraries",
+    src: "public.libraries.txt",
+    filename: "public.libraries.txt",
+    vendor: true,
+}
