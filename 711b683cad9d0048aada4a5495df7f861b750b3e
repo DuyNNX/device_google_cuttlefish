@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dd5b058_05d2ee21",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-11-10T18:33:53Z",
+      "side": 1,
+      "message": "Is there a better way to do this for Cuttlefish?\nI just want this to return true:\n```\ngetPackageManager().hasSystemFeature(PackageManager.FEATURE_CONSUMER_IR)\n```",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 138
+      },
+      "revId": "711b683cad9d0048aada4a5495df7f861b750b3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
