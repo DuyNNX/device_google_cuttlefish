@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6753b2b_03b4b430",
+        "filename": "host/frontend/webrtc/audio_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-11-10T08:48:15Z",
+      "side": 1,
+      "message": "nit: this could be a guard clause:\n\nhttps://refactoring.com/catalog/replaceNestedConditionalWithGuardClauses.html",
+      "range": {
+        "startLine": 496,
+        "startChar": 6,
+        "endLine": 496,
+        "endChar": 36
+      },
+      "revId": "50be0c587b9066bca5efe1758798089f77be6cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9c83a0c_45e6352f",
+        "filename": "host/frontend/webrtc/audio_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-11-10T08:48:15Z",
+      "side": 1,
+      "message": "What do you think of naming this something more descriptive, like \"read_target\"?",
+      "range": {
+        "startLine": 501,
+        "startChar": 13,
+        "endLine": 501,
+        "endChar": 16
+      },
+      "revId": "50be0c587b9066bca5efe1758798089f77be6cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc09cb62_69bd64df",
+        "filename": "host/frontend/webrtc/audio_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 518,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-11-10T08:48:15Z",
+      "side": 1,
+      "message": "Is there an error code or something else that can make the message more informative?",
+      "range": {
+        "startLine": 518,
+        "startChar": 49,
+        "endLine": 518,
+        "endChar": 62
+      },
+      "revId": "50be0c587b9066bca5efe1758798089f77be6cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73e9b058_33b09341",
+        "filename": "host/frontend/webrtc/audio_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-11-10T08:48:15Z",
+      "side": 1,
+      "message": "Should this go up to `count` rather than to the end? If I understand correctly only the data up to `count` is valuable, the rest is not used.",
+      "range": {
+        "startLine": 558,
+        "startChar": 32,
+        "endLine": 558,
+        "endChar": 44
+      },
+      "revId": "50be0c587b9066bca5efe1758798089f77be6cb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
