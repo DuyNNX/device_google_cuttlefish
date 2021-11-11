@@ -1,0 +1,4 @@
+service vendor.oemlock_cuttlefish /vendor/bin/hw/android.hardware.oemlock-service.cuttlefish
+    class hal
+    user hsm
+    group hsm
