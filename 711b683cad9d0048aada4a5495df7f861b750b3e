@@ -22,6 +22,30 @@
       },
       "revId": "711b683cad9d0048aada4a5495df7f861b750b3e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e341cea7_03a61e99",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-11-11T22:29:00Z",
+      "side": 1,
+      "message": "Ram, do you know the answer here?",
+      "parentUuid": "4dd5b058_05d2ee21",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 138
+      },
+      "revId": "711b683cad9d0048aada4a5495df7f861b750b3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
