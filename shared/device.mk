@@ -371,7 +371,7 @@ PRODUCT_PACKAGES += \
 # OemLock aidl HAL
 #
 PRODUCT_PACKAGES += \
-    android.hardware.oemlock-service.example
+    android.hardware.oemlock-service.cuttlefish
 
 #
 # Authsecret HAL
