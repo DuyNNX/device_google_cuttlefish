@@ -94,6 +94,30 @@
       },
       "revId": "711b683cad9d0048aada4a5495df7f861b750b3e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0527a64a_5e5e29e5",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-11-12T18:39:07Z",
+      "side": 1,
+      "message": "hey Devin :) I should have known this ! see Android.bp module type \u0027prebuilt_etc\u0027 - though since these wouldn\u0027t be permissions/sysconfig-specific, we don\u0027t have a super great route to enabling build-time schema checks on these files, you could imagine we could type these more easily in the future (vs what is possible now, checking these configurations only once all are installed)",
+      "parentUuid": "e3cadb32_3ec61a60",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 138
+      },
+      "revId": "711b683cad9d0048aada4a5495df7f861b750b3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
