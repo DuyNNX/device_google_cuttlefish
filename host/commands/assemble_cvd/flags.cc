@@ -174,13 +174,18 @@ DEFINE_bool(
         false,
         "[Experimental] If enabled, exposes local adb service through a websocket.");
 
+static constexpr auto HOST_OPERATOR_SOCKET_PATH = "/run/cuttlefish/operator";
+static auto HOST_OPERATOR_PRESENT =
+    cuttlefish::FileIsSocket(HOST_OPERATOR_SOCKET_PATH);
+
 DEFINE_bool(
-    start_webrtc_sig_server, false,
+    start_webrtc_sig_server, !HOST_OPERATOR_PRESENT,
     "Whether to start the webrtc signaling server. This option only applies to "
     "the first instance, if multiple instances are launched they'll share the "
     "same signaling server, which is owned by the first one.");
 
-DEFINE_string(webrtc_sig_server_addr, "0.0.0.0",
+DEFINE_string(webrtc_sig_server_addr,
+              HOST_OPERATOR_PRESENT ? HOST_OPERATOR_SOCKET_PATH : "0.0.0.0",
               "The address of the webrtc signaling server.");
 
 DEFINE_int32(
