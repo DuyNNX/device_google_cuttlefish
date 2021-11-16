@@ -201,6 +201,11 @@ PRODUCT_PACKAGES += \
 # Packages for the OpenGL implementation
 #
 
+ifeq ($(LOCAL_PREFER_VENDOR_APEX),true)
+PRODUCT_PACKAGES += com.google.cf.graphics
+PRODUCT_VENDOR_PROPERTIES += ro.hardware.egl.apex=com.google.cf.graphics
+endif
+
 # ANGLE provides an OpenGL implementation built on top of Vulkan.
 PRODUCT_PACKAGES += \
     libEGL_angle \
