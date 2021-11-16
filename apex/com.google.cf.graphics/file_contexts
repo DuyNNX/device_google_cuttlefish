@@ -1,0 +1,4 @@
+(/.*)?                                  u:object_r:vendor_file:s0
+/lib(64)?/egl/libEGL_angle\.so          u:object_r:same_process_hal_file:s0
+/lib(64)?/egl/libGLESv1_CM_angle\.so    u:object_r:same_process_hal_file:s0
+/lib(64)?/egl/libGLESv2_angle\.so       u:object_r:same_process_hal_file:s0
