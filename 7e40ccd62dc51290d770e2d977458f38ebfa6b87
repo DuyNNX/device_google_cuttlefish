@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8ffb5d7_f20099ec",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-11-16T01:55:11Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#Static_and_Global_Variables says\n\n\u003e Dynamic initialization of nonlocal variables is discouraged, and in general it is forbidden. However, we do permit it if no aspect of the program depends on the sequencing of this initialization with respect to all other initializations. Under those restrictions, the ordering of the initialization does not make an observable difference.\n\nThe initialization of `FLAG_webrtc_sig_server_addr` is dependent on this variable initializing first, can it instead only use the \"override default\" mechanism implemented below?",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 56
+      },
+      "revId": "7e40ccd62dc51290d770e2d977458f38ebfa6b87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30ed33d3_8a4ef23d",
+        "filename": "host/frontend/webrtc/lib/server_connection.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-11-16T01:55:11Z",
+      "side": 1,
+      "message": "nit: network",
+      "range": {
+        "startLine": 150,
+        "startChar": 29,
+        "endLine": 150,
+        "endChar": 36
+      },
+      "revId": "7e40ccd62dc51290d770e2d977458f38ebfa6b87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2660d7a1_b44e7e47",
+        "filename": "host/frontend/webrtc/lib/server_connection.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-11-16T01:55:11Z",
+      "side": 1,
+      "message": "Unix sockets aren\u0027t necessarily on the filesystem. See the sections on abstract sockets in https://man7.org/linux/man-pages/man7/unix.7.html",
+      "range": {
+        "startLine": 151,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 32
+      },
+      "revId": "7e40ccd62dc51290d770e2d977458f38ebfa6b87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54bbf2fd_4f7f81d6",
+        "filename": "host/frontend/webrtc/lib/server_connection.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-11-16T01:55:11Z",
+      "side": 1,
+      "message": "Is this rounding the size to the next multiple of 4096 or doing something else? Please add a comment here.",
+      "range": {
+        "startLine": 210,
+        "startChar": 36,
+        "endLine": 210,
+        "endChar": 43
+      },
+      "revId": "7e40ccd62dc51290d770e2d977458f38ebfa6b87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57179003_47135b74",
+        "filename": "host/frontend/webrtc/lib/server_connection.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-11-16T01:55:11Z",
+      "side": 1,
+      "message": "nit: could this use the same\n\n  if (auto observer \u003d observer_.lock(); observer) {\n    ...\n  }\n\npattern as above?",
+      "range": {
+        "startLine": 216,
+        "startChar": 6,
+        "endLine": 217,
+        "endChar": 21
+      },
+      "revId": "7e40ccd62dc51290d770e2d977458f38ebfa6b87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bea3a058_fa8623fd",
+        "filename": "host/frontend/webrtc/lib/server_connection.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-11-16T01:55:11Z",
+      "side": 1,
+      "message": "Can this be a std::map or std::unordered_map?",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 50
+      },
+      "revId": "7e40ccd62dc51290d770e2d977458f38ebfa6b87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9590171_19f745cf",
+        "filename": "host/frontend/webrtc/lib/server_connection.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-11-16T01:55:11Z",
+      "side": 1,
+      "message": "Can this be a private virtual method?\n\nhttps://isocpp.org/wiki/faq/strange-inheritance#private-virtuals",
+      "range": {
+        "startLine": 82,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 11
+      },
+      "revId": "7e40ccd62dc51290d770e2d977458f38ebfa6b87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
