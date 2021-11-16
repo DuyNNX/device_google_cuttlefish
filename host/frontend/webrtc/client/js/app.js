@@ -171,6 +171,15 @@ class DeviceControlApp {
     positionModal('device-details-button', 'bluetooth-list');
     positionModal('device-details-button', 'bluetooth-console');
 
+    createInputListener('bluetooth-wizard-type', null,
+      evt => this.#onKeyEvent(evt));
+    createButtonListener('bluetooth-prompt-list', null, this.#deviceConnection,
+      evt => this.#onRootCanalCommand(this.#deviceConnection, "list", evt));
+    createButtonListener('bluetooth-wizard-device', null, this.#deviceConnection,
+      evt => this.#onRootCanalCommand(this.#deviceConnection, "add", evt));
+    createButtonListener('bluetooth-list-trash', null, this.#deviceConnection,
+      evt => this.#onRootCanalCommand(this.#deviceConnection, "del", evt));
+
     if (this.#deviceConnection.description.custom_control_panel_buttons.length >
         0) {
       document.getElementById('control-panel-custom-buttons').style.display =
@@ -255,8 +264,32 @@ class DeviceControlApp {
           createRootcanalMessage(command, args));
     });
     this.#deviceConnection.onBluetoothMessage(msg => {
-      bluetoothConsole.addLine(decodeRootcanalMessage(msg));
+      let decoded = decodeRootcanalMessage(msg);
+      let updated = btUpdateDeviceList(decoded);
+      if (updated) {
+        createButtonListener('bluetooth-list-trash', null, this.#deviceConnection,
+           evt => this.#onRootCanalCommand(this.#deviceConnection, "del", evt));
+      }
+      btUpdateAdded(decoded);
+      bluetoothConsole.addLine(decoded);
     });
+  }
+
+  #onRootCanalCommand(deviceConnection, cmd, evt) {
+    if (cmd == "list") {
+      deviceConnection.sendBluetoothMessage(createRootcanalMessage("list", []));
+    }
+    if (cmd == "del") {
+      let id = evt.srcElement.getAttribute("data-command");
+      deviceConnection.sendBluetoothMessage(createRootcanalMessage("del", [id]));
+      deviceConnection.sendBluetoothMessage(createRootcanalMessage("list", []));
+    }
+    if (cmd == "add") {
+      let name = document.getElementById('bluetooth-wizard-name').value;
+      let type = document.getElementById('bluetooth-wizard-type').value;
+      let mac = document.getElementById('bluetooth-wizard-mac').value;
+      deviceConnection.sendBluetoothMessage(createRootcanalMessage("add", [type, mac]));
+    }
   }
 
   #showWebrtcError() {
