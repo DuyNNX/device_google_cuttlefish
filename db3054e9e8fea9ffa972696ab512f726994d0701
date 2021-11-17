@@ -88,6 +88,24 @@
       "parentUuid": "50d7db42_3304edb5",
       "revId": "db3054e9e8fea9ffa972696ab512f726994d0701",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc1304b7_fcda8de4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2021-11-17T21:38:04Z",
+      "side": 1,
+      "message": "I decided to keep only CSQ as supporting both commands becomes trickier when handling unsolicited commands.\n\nI added a note highlighting that current CSQ implementation differs from standards.",
+      "parentUuid": "883d4eb0_3f227fce",
+      "revId": "db3054e9e8fea9ffa972696ab512f726994d0701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
