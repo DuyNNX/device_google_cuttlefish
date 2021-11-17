@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a295a45_517e8ebc",
+        "filename": "host/frontend/webrtc/client/js/app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-11-17T00:55:41Z",
+      "side": 1,
+      "message": "if this is storing an id the name should reflect it better. Something like \u0027data-device-id\u0027",
+      "range": {
+        "startLine": 283,
+        "startChar": 44,
+        "endLine": 283,
+        "endChar": 56
+      },
+      "revId": "d536558d8144d11681da814e3b9fe627157aab85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
