@@ -124,6 +124,24 @@
       "parentUuid": "cc1304b7_fcda8de4",
       "revId": "db3054e9e8fea9ffa972696ab512f726994d0701",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a510428_f9bcc056",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2021-11-17T22:15:48Z",
+      "side": 1,
+      "message": "Thanks Bo, looking forward to the GVI meeting.",
+      "parentUuid": "24053f78_95feee3b",
+      "revId": "db3054e9e8fea9ffa972696ab512f726994d0701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
