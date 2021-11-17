@@ -73,6 +73,7 @@ main() {
     "cuttlefish-common_${FLAGS_version}"
   popd
   source_files=(
+    "${ANDROID_BUILD_TOP}/device/google/cuttlefish/tools/update_gce_kernel.sh"
     "${ANDROID_BUILD_TOP}/device/google/cuttlefish/tools/create_base_image_gce.sh"
     ${scratch_dir}/*
   )
