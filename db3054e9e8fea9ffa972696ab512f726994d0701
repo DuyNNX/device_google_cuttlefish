@@ -34,6 +34,24 @@
       "parentUuid": "fc53a81d_4944a802",
       "revId": "db3054e9e8fea9ffa972696ab512f726994d0701",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18bcc2e0_bccca3e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2021-11-17T17:44:58Z",
+      "side": 1,
+      "message": "emulator image, Alistair 😊\nthis cl changes the protocol between guest and host, it works when both guest\nand host are changed and distributed together, such as cuttlefish;\n\nfor emulator, image and emulator are released at separate schedule and we\nhave some S preview images out already using the old protocol, so it would\nbe nice to keep supporting the old protocol on the host side (i.e., the modem simulator running on the host)\n\nspecifically, the network_service should keep answering the CSQ request\nfrom the guest; it is fine to add additional command such as \nCUTTLEFISHCSQ; in the future, adding additional commands support\nshould also be fine; but removing support will break older images,\nwhich in case of emulator, ol images are still used, indefinitely.\n\nThis is indeed a problem going forward, as at certain point, we\nwill have newer radio hals, for now, please keep the old CSQ support\nand we can discuss it in our next GVI meeting.",
+      "parentUuid": "f60e1e88_1a629957",
+      "revId": "db3054e9e8fea9ffa972696ab512f726994d0701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
