@@ -22,6 +22,54 @@
       },
       "revId": "289ed7da27ff3a40ccb971d9855fbe06dd25e929",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb6ab69c_0d64bcc6",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-11-17T18:37:17Z",
+      "side": 1,
+      "message": "we typically remove the HIDL implementation (cuttlefish is used for fwk-only OTA tests as well, so we don\u0027t need it for integration testing)",
+      "parentUuid": "46aa358d_405d1e73",
+      "range": {
+        "startLine": 509,
+        "startChar": 4,
+        "endLine": 509,
+        "endChar": 85
+      },
+      "revId": "289ed7da27ff3a40ccb971d9855fbe06dd25e929",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46bde5b0_c71a30aa",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-11-17T18:37:17Z",
+      "side": 1,
+      "message": "we typically remove the HIDL implementation (cuttlefish is used for fwk-only OTA tests as well, so we don\u0027t need it for integration testing)",
+      "parentUuid": "46aa358d_405d1e73",
+      "range": {
+        "startLine": 509,
+        "startChar": 4,
+        "endLine": 509,
+        "endChar": 85
+      },
+      "revId": "289ed7da27ff3a40ccb971d9855fbe06dd25e929",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
