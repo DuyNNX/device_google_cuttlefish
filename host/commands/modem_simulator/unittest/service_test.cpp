@@ -374,9 +374,9 @@ TEST_F(ModemServiceTest, testSetRadioPower) {
 }
 
 TEST_F(ModemServiceTest, testSignalStrength) {
-  std::string command = "AT+CSQ";
+  std::string command = "AT+CUTTLEFISHCSQ";
   std::vector<std::string> response;
-  SendCommand(command, "+CSQ:");
+  SendCommand(command, "+CUTTLEFISHCSQ:");
   ReadCommandResponse(response);
   ASSERT_EQ(response.size(), 2);
   ASSERT_STREQ(response[response.size() - 1].c_str(), kFinalResponseSuccess[0].c_str());

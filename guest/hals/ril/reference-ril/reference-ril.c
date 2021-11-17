@@ -1283,7 +1283,7 @@ static void requestSignalStrength(void *data __unused, size_t datalen __unused, 
 
     memset(response, 0, sizeof(response));
 
-    err = at_send_command_singleline("AT+CSQ", "+CSQ:", &p_response);
+    err = at_send_command_singleline("AT+CUTTLEFISHCSQ", "+CUTTLEFISHCSQ:", &p_response);
 
     if (err < 0 || p_response->success == 0) {
         RIL_onRequestComplete(t, RIL_E_GENERIC_FAILURE, NULL, 0);
@@ -5981,7 +5981,7 @@ static void onUnsolicited (const char *s, const char *sms_pdu)
         RIL_onUnsolicitedResponse(RIL_UNSOL_CDMA_PRL_CHANGED, &version, sizeof(version));
     } else if (strStartsWith(s, "+CFUN: 0")) {
         setRadioState(RADIO_STATE_OFF);
-    } else if (strStartsWith(s, "+CSQ: ")) {
+    } else if (strStartsWith(s, "+CUTTLEFISHCSQ: ")) {
         // Accept a response that is at least v6, and up to v12
         int minNumOfElements=sizeof(RIL_SignalStrength_v6)/sizeof(int);
         int maxNumOfElements=sizeof(RIL_SignalStrength_v12)/sizeof(int);
@@ -6003,7 +6003,7 @@ static void onUnsolicited (const char *s, const char *sms_pdu)
             response, sizeof(response));
         free(line);
     } else if (strStartsWith(s, "+CUSATEND")) {  // session end
-      RIL_onUnsolicitedResponse(RIL_UNSOL_STK_SESSION_END, NULL, 0);
+        RIL_onUnsolicitedResponse(RIL_UNSOL_STK_SESSION_END, NULL, 0);
     } else if (strStartsWith(s, "+CUSATP:")) {
         line = p = strdup(s);
         if (!line) {
