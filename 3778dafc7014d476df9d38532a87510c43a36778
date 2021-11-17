@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29bacac8_464d9833",
+        "filename": "host/frontend/webrtc/client/js/controls.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-11-17T00:46:37Z",
+      "side": 1,
+      "message": "Why is this a global variable now?\n\nIf we were to create 2 command consoles in the page (for bluetooth and GPS for example), wouldn\u0027t this variable be shared between the two?\n\nI didn\u0027t read this code in depth, but I think the return value of cmdConsole() should be an instance of a CommandConsole class with attributes (including commandCallbacks) and methods (such as addCommandListener). And at that point cmdConsole should just be the constructor of that class.",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 26
+      },
+      "revId": "3778dafc7014d476df9d38532a87510c43a36778",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
