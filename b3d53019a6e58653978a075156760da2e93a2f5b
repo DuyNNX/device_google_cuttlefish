@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "379e7c1e_be56d5b5",
+        "filename": "host/frontend/webrtc/client/client.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1463276
+      },
+      "writtenOn": "2021-11-17T23:55:37Z",
+      "side": 1,
+      "message": "Are all of these available as implemented flows today?\nFor example, what would be the difference between beacon vs. beacon swarm vs. scripted beacon?",
+      "range": {
+        "startLine": 95,
+        "startChar": 18,
+        "endLine": 102,
+        "endChar": 58
+      },
+      "revId": "b3d53019a6e58653978a075156760da2e93a2f5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
