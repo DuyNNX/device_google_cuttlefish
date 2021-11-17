@@ -70,6 +70,24 @@
       "parentUuid": "18bcc2e0_bccca3e0",
       "revId": "db3054e9e8fea9ffa972696ab512f726994d0701",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "883d4eb0_3f227fce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2021-11-17T18:36:04Z",
+      "side": 1,
+      "message": "Thanks Sergio,\n   if you can split the cl into two parts\n   1, for host side modem simulator, and the cl will add the CUTTLEFISH CSQ support\n   and you can merge this first; emulator side will need to wait 1 to merge and produce a build, and we will update g3 and gce presubmit with that emulator (with cl1)\n   \n   2, update guest change to support CUTTLEFISH CSQ, and then it would be fine",
+      "parentUuid": "50d7db42_3304edb5",
+      "revId": "db3054e9e8fea9ffa972696ab512f726994d0701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
