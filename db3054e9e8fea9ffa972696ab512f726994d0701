@@ -106,6 +106,24 @@
       "parentUuid": "883d4eb0_3f227fce",
       "revId": "db3054e9e8fea9ffa972696ab512f726994d0701",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24053f78_95feee3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2021-11-17T22:08:51Z",
+      "side": 1,
+      "message": "Thanks Sergio,\nLGTM\nwe could discuss more on the overall upgrading plan in the GVI meeting.",
+      "parentUuid": "cc1304b7_fcda8de4",
+      "revId": "db3054e9e8fea9ffa972696ab512f726994d0701",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
