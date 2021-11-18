@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9264ee0d_fbdeb9ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2021-11-18T09:07:11Z",
+      "side": 1,
+      "message": "Instead of disabling qemu entirely in presubmit, just disable wifi if mac80211_hwsim is used",
+      "revId": "840943e85d63ae11634dd75c75a2ae75f0914233",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
