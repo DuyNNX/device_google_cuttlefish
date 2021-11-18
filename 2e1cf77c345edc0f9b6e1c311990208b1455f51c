@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df30fabb_be2f7044",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2021-11-18T09:00:50Z",
+      "side": 1,
+      "message": "this is even better than my original suggestion (special case, skip ${instance_dir}/console)",
+      "range": {
+        "startLine": 25,
+        "startChar": 61,
+        "endLine": 25,
+        "endChar": 64
+      },
+      "revId": "2e1cf77c345edc0f9b6e1c311990208b1455f51c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
