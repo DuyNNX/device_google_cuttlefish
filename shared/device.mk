@@ -573,7 +573,7 @@ PRODUCT_PACKAGES += \
 #
 ifeq ($(LOCAL_SENSOR_PRODUCT_PACKAGE),)
 ifeq ($(LOCAL_PREFER_VENDOR_APEX),true)
-       LOCAL_SENSOR_PRODUCT_PACKAGE := com.android.hardware.sensors
+       LOCAL_SENSOR_PRODUCT_PACKAGE := com.android.hardware.sensors.mock
 else
        LOCAL_SENSOR_PRODUCT_PACKAGE := android.hardware.sensors@2.1-service.mock
 endif
@@ -583,8 +583,11 @@ PRODUCT_PACKAGES += \
 #
 # Thermal (mock)
 #
-PRODUCT_PACKAGES += \
-    android.hardware.thermal@2.0-service.mock
+ifeq ($(LOCAL_PREFER_VENDOR_APEX),true)
+PRODUCT_PACKAGES += com.android.hardware.thermal
+else
+PRODUCT_PACKAGES += android.hardware.thermal@2.0-service.mock
+endif
 
 #
 # Lights
