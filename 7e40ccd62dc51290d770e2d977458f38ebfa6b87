@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "187ecb60_3ef9b6d0",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-11-18T22:27:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8ffb5d7_f20099ec",
+      "range": {
+        "startLine": 178,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 56
+      },
+      "revId": "7e40ccd62dc51290d770e2d977458f38ebfa6b87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30ed33d3_8a4ef23d",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-11-16T01:55:11Z",
       "side": 1,
       "message": "nit: network",
+      "range": {
+        "startLine": 150,
+        "startChar": 29,
+        "endLine": 150,
+        "endChar": 36
+      },
+      "revId": "7e40ccd62dc51290d770e2d977458f38ebfa6b87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d482d0cf_3d00a308",
+        "filename": "host/frontend/webrtc/lib/server_connection.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-11-18T22:27:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30ed33d3_8a4ef23d",
       "range": {
         "startLine": 150,
         "startChar": 29,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "586d2840_9ad24034",
+        "filename": "host/frontend/webrtc/lib/server_connection.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-11-18T22:27:11Z",
+      "side": 1,
+      "message": "Clarified the comment.\nIt\u0027s hard to differentiate between an abstract name and a file system name without adding an extra parameter, so only file system sockets are considered here.",
+      "parentUuid": "2660d7a1_b44e7e47",
+      "range": {
+        "startLine": 151,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 32
+      },
+      "revId": "7e40ccd62dc51290d770e2d977458f38ebfa6b87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54bbf2fd_4f7f81d6",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-11-16T01:55:11Z",
       "side": 1,
       "message": "Is this rounding the size to the next multiple of 4096 or doing something else? Please add a comment here.",
+      "range": {
+        "startLine": 210,
+        "startChar": 36,
+        "endLine": 210,
+        "endChar": 43
+      },
+      "revId": "7e40ccd62dc51290d770e2d977458f38ebfa6b87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42e275da_58eb23e2",
+        "filename": "host/frontend/webrtc/lib/server_connection.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-11-18T22:27:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54bbf2fd_4f7f81d6",
       "range": {
         "startLine": 210,
         "startChar": 36,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4ac6946_a4730f58",
+        "filename": "host/frontend/webrtc/lib/server_connection.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-11-18T22:27:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57179003_47135b74",
+      "range": {
+        "startLine": 216,
+        "startChar": 6,
+        "endLine": 217,
+        "endChar": 21
+      },
+      "revId": "7e40ccd62dc51290d770e2d977458f38ebfa6b87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bea3a058_fa8623fd",
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a72c68dd_80228905",
+        "filename": "host/frontend/webrtc/lib/server_connection.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-11-18T22:27:11Z",
+      "side": 1,
+      "message": "HTTP headers can have repeated keys. Repeated keys have the same semantics as a single key with comma separated values, but it\u0027s quite common to see the repeated keys approach, so I\u0027d prefer to allow here too.\n\nAlso, if a map is used the order of the headers won\u0027t be preserved.",
+      "parentUuid": "bea3a058_fa8623fd",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 50
+      },
+      "revId": "7e40ccd62dc51290d770e2d977458f38ebfa6b87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9590171_19f745cf",
@@ -152,6 +296,30 @@
       "writtenOn": "2021-11-16T01:55:11Z",
       "side": 1,
       "message": "Can this be a private virtual method?\n\nhttps://isocpp.org/wiki/faq/strange-inheritance#private-virtuals",
+      "range": {
+        "startLine": 82,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 11
+      },
+      "revId": "7e40ccd62dc51290d770e2d977458f38ebfa6b87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70b9f6b2_db1fabc1",
+        "filename": "host/frontend/webrtc/lib/server_connection.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-11-18T22:27:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9590171_19f745cf",
       "range": {
         "startLine": 82,
         "startChar": 1,
