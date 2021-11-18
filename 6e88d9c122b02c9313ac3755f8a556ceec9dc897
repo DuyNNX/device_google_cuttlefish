@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd8d5cfe_fefdcf3e",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-11-18T18:51:20Z",
+      "side": 1,
+      "message": "nit: if you remove the indentation change here, then we won\u0027t lose the `git blame` history for whomever first added these lines on 640-641.\n\n(then same in 637 638 just for consistency)",
+      "range": {
+        "startLine": 640,
+        "startChar": 0,
+        "endLine": 641,
+        "endChar": 40
+      },
+      "revId": "6e88d9c122b02c9313ac3755f8a556ceec9dc897",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
