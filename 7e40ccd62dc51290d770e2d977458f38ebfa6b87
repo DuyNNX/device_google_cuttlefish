@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c7685af_1169a7b1",
+        "filename": "host/frontend/webrtc/lib/server_connection.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-11-19T02:08:19Z",
+      "side": 1,
+      "message": "As far as the system calls are concerned abstract sockets always start with a null byte, SharedFD only chooses to expose that with a separate `is_abstract` argument but that is an implementation detail of SharedFD.\n\nIt\u0027s not urgent, but it might be nice to support abstract sockets for the server.",
+      "parentUuid": "586d2840_9ad24034",
+      "range": {
+        "startLine": 151,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 32
+      },
+      "revId": "7e40ccd62dc51290d770e2d977458f38ebfa6b87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54bbf2fd_4f7f81d6",
         "filename": "host/frontend/webrtc/lib/server_connection.cpp",
         "patchSetId": 3
