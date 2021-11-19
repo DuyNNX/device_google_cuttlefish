@@ -22,6 +22,47 @@
       },
       "revId": "2e1cf77c345edc0f9b6e1c311990208b1455f51c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "185f946b_d76313e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-11-19T02:19:46Z",
+      "side": 1,
+      "message": "Thanks, the special case exclusion seemed like more work considering the original implementation uses shell expansion rather than listing the files. Getting the exclusion into the shell expansion or iterating through the directories manually in c++ both looked like a pain.",
+      "parentUuid": "df30fabb_be2f7044",
+      "range": {
+        "startLine": 25,
+        "startChar": 61,
+        "endLine": 25,
+        "endChar": 64
+      },
+      "revId": "2e1cf77c345edc0f9b6e1c311990208b1455f51c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8ad9573_a1797388",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-11-19T02:19:46Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "2e1cf77c345edc0f9b6e1c311990208b1455f51c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
