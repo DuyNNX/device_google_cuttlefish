@@ -168,6 +168,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b980b321_4a1969bb",
+        "filename": "host/frontend/webrtc/lib/server_connection.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-11-19T03:41:23Z",
+      "side": 1,
+      "message": "Ah I see, there is precedent for placing these on the filesystem in specific places. Based on the github PR it\u0027s based on these?\n\n - https://refspecs.linuxfoundation.org/FHS_3.0/fhs/ch03s15.html\n - https://unix.stackexchange.com/questions/88083/idiomatic-location-for-file-based-sockets-on-debian-systems",
+      "parentUuid": "1c7685af_1169a7b1",
+      "range": {
+        "startLine": 151,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 32
+      },
+      "revId": "7e40ccd62dc51290d770e2d977458f38ebfa6b87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54bbf2fd_4f7f81d6",
         "filename": "host/frontend/webrtc/lib/server_connection.cpp",
         "patchSetId": 3
