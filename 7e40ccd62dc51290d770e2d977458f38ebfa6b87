@@ -190,6 +190,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17b581a9_8b0b28b1",
+        "filename": "host/frontend/webrtc/lib/server_connection.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-11-19T17:35:27Z",
+      "side": 1,
+      "message": "yes, the idea is to have a system service start at boot as root, it creates the /run/cuttlefish directory, applies the appropriate permissions and then runs the host orchestrator as a less privileged user. /run is only writable by root, hence the need for the extra directory where the orchestrator user can write to.\n\nGiven that /run is usually a RAM based file system there are going to be little practical differences with abstract sockets. The fact that in /run it\u0027s easy to interact with it via `ls` or `fuser` I think it\u0027s also a plus.\n\nMy point about differentiating between abstract and FS socket is in the context of launch_cvd args: If you run `launch_cvd --webrtc_sig_server_addr\u003dmysocket`, should it look for mysocket in the current directory or in the abstract namespace? Should it look for both? What if both exist? A new argument would be needed to disambiguate it. It just seems cleaner to only allow FS sockets.",
+      "parentUuid": "b980b321_4a1969bb",
+      "range": {
+        "startLine": 151,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 32
+      },
+      "revId": "7e40ccd62dc51290d770e2d977458f38ebfa6b87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54bbf2fd_4f7f81d6",
