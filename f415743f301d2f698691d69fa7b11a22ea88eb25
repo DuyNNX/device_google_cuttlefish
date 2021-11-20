@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "673bb88d_a647c057",
+        "filename": "host/frontend/webrtc/client/js/app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-11-20T01:53:38Z",
+      "side": 1,
+      "message": "Not a problem new to this CL, but is it possible that a user might never see an error message if it gets overwritten by another one too quickly?",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 38
+      },
+      "revId": "f415743f301d2f698691d69fa7b11a22ea88eb25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
