@@ -34,6 +34,24 @@
       "parentUuid": "a8272e17_22c49865",
       "revId": "e35d346fac94309cbb12793e523d3bd018677b51",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ac8e689_836ce4ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-11-22T17:16:53Z",
+      "side": 1,
+      "message": "If we release a new interface in T, we need to have VTS tests for it and we use cuttlefish and these implementations to run our VTS tests against.\nVendors used these default implementations to quickly get started on their own implementations.\nSo, this implementation needs to be done in T if the interface is going to release and be usable in T. It\u0027s much easier to do it now when you are creating the interface.",
+      "parentUuid": "9d16786d_c028c247",
+      "revId": "e35d346fac94309cbb12793e523d3bd018677b51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
