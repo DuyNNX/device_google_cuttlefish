@@ -22,6 +22,30 @@
       },
       "revId": "f415743f301d2f698691d69fa7b11a22ea88eb25",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cd21d7d_76a25826",
+        "filename": "host/frontend/webrtc/client/js/app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-11-22T18:18:28Z",
+      "side": 1,
+      "message": "yes, it\u0027s possible.\nIn practice, error messages are for catastrophic failures so the page will stop trying to do anything so no new error messages will appear. Warnings on the other hand are more likely to get overwritten.",
+      "parentUuid": "673bb88d_a647c057",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 38
+      },
+      "revId": "f415743f301d2f698691d69fa7b11a22ea88eb25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
