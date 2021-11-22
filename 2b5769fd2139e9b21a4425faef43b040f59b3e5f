@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c24d1f9_6bdfdcfa",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-11-22T19:23:54Z",
+      "side": 1,
+      "message": "supernit: align whitespace w/ section below",
+      "range": {
+        "startLine": 637,
+        "startChar": 0,
+        "endLine": 638,
+        "endChar": 32
+      },
+      "revId": "2b5769fd2139e9b21a4425faef43b040f59b3e5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
