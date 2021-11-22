@@ -16,6 +16,24 @@
       "message": "can we implement this now?",
       "revId": "e35d346fac94309cbb12793e523d3bd018677b51",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d16786d_c028c247",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2021-11-22T17:10:27Z",
+      "side": 1,
+      "message": "I can\u0027t make it now but I\u0027ll try make it before T.\nTemporarily exempt it now to make nfc vendors follow up new AIDL implementations.",
+      "parentUuid": "a8272e17_22c49865",
+      "revId": "e35d346fac94309cbb12793e523d3bd018677b51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
