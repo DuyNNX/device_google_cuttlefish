@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9445149_59dda9db",
+        "filename": "host/commands/assemble_cvd/super_image_mixer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2021-11-22T21:27:10Z",
+      "side": 1,
+      "message": "If this isn\u0027t a dynamic partition, you can drop this line.",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 27
+      },
+      "revId": "378260bf3cee56ac3a075926d379e1704f183e41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
