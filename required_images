@@ -1,4 +1,5 @@
 boot.img
+system_dlkm.img
 bootloader
 super.img
 userdata.img
