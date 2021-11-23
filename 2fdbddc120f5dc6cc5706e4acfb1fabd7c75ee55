@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29a7f712_fb2e132d",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-11-23T20:06:01Z",
+      "side": 1,
+      "message": "nit: could you use b/206893146 for TODOs? Just in case others work on it :)",
+      "range": {
+        "startLine": 244,
+        "startChar": 10,
+        "endLine": 244,
+        "endChar": 20
+      },
+      "revId": "2fdbddc120f5dc6cc5706e4acfb1fabd7c75ee55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
