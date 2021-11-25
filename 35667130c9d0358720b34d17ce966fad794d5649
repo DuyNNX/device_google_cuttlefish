@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30c0db7e_e0d6862c",
+        "filename": "host/frontend/webrtc/lib/server_connection.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-11-25T04:21:50Z",
+      "side": 1,
+      "message": "This only breaks the loop when there is an error in eventfd_read:\n\nhttps://man7.org/linux/man-pages/man2/eventfd.2.html\n\n\u003e   int eventfd_read(int fd, eventfd_t *value);\n\u003e   int eventfd_write(int fd, eventfd_t value);\n\n\u003e The functions perform the read and write operations on an eventfd file descriptor, returning 0 if the correct number of bytes was transferred, or -1 otherwise.\n\nShould this use the value stored in `val` to make a decision, or break the loop unconditionally? It looks like right now something is only written to the eventfd to signal an exit.",
+      "range": {
+        "startLine": 256,
+        "startChar": 8,
+        "endLine": 257,
+        "endChar": 7
+      },
+      "revId": "35667130c9d0358720b34d17ce966fad794d5649",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
