@@ -1,0 +1,289 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000017783044",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1897150?revision\u003d9",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0ed5dfdd_fb43fd3a",
+        "filename": "host/libs/graphics_detector/include/GL/GLcorearb.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-11-29T21:15:36Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 59,
+        "startChar": 66,
+        "endLine": 59,
+        "endChar": 67
+      },
+      "revId": "b5d83f59d0f06d469f953d4fb61af3bbcf1dbd0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000017783046",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1897150?revision\u003d9",
+      "fixSuggestions": [
+        {
+          "fixId": "8cfa9dbe_3c68dabb",
+          "description": "Change to \"host/libs/graphics_detector/include/GL/wglext.h\"",
+          "replacements": [
+            {
+              "path": "host/libs/graphics_detector/include/GL/wglext.h",
+              "range": {
+                "startLine": 298,
+                "startChar": 27,
+                "endLine": 298,
+                "endChar": 34
+              },
+              "replacement": "EXTERNAL"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "fd855b7c_8889dab6",
+        "filename": "host/libs/graphics_detector/include/GL/wglext.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-11-29T21:15:36Z",
+      "side": 1,
+      "message": "Common typo found: \"EXTENAL\" -- should it be \"EXTERNAL\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 298,
+        "startChar": 27,
+        "endLine": 298,
+        "endChar": 34
+      },
+      "revId": "b5d83f59d0f06d469f953d4fb61af3bbcf1dbd0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000017783046",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1897150?revision\u003d9",
+      "fixSuggestions": [
+        {
+          "fixId": "c55589ef_d940ccc5",
+          "description": "Change to \"host/libs/graphics_detector/include/GL/wglext.h\"",
+          "replacements": [
+            {
+              "path": "host/libs/graphics_detector/include/GL/wglext.h",
+              "range": {
+                "startLine": 299,
+                "startChar": 27,
+                "endLine": 299,
+                "endChar": 34
+              },
+              "replacement": "EXTERNAL"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "c7a3c2c7_50ec8956",
+        "filename": "host/libs/graphics_detector/include/GL/wglext.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-11-29T21:15:36Z",
+      "side": 1,
+      "message": "Common typo found: \"EXTENAL\" -- should it be \"EXTERNAL\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 299,
+        "startChar": 27,
+        "endLine": 299,
+        "endChar": 34
+      },
+      "revId": "b5d83f59d0f06d469f953d4fb61af3bbcf1dbd0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000017783046",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1897150?revision\u003d9",
+      "fixSuggestions": [
+        {
+          "fixId": "5c047cf1_a44e3518",
+          "description": "Change to \"host/libs/graphics_detector/include/GL/wglext.h\"",
+          "replacements": [
+            {
+              "path": "host/libs/graphics_detector/include/GL/wglext.h",
+              "range": {
+                "startLine": 300,
+                "startChar": 27,
+                "endLine": 300,
+                "endChar": 34
+              },
+              "replacement": "EXTERNAL"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "3754ffa4_c8287293",
+        "filename": "host/libs/graphics_detector/include/GL/wglext.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-11-29T21:15:36Z",
+      "side": 1,
+      "message": "Common typo found: \"EXTENAL\" -- should it be \"EXTERNAL\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 300,
+        "startChar": 27,
+        "endLine": 300,
+        "endChar": 34
+      },
+      "revId": "b5d83f59d0f06d469f953d4fb61af3bbcf1dbd0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000017783044",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1897150?revision\u003d9",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "d409d35d_7dacd6ff",
+        "filename": "host/libs/graphics_playground/graphics_playground.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-11-29T21:15:36Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 596,
+        "startChar": 37,
+        "endLine": 596,
+        "endChar": 38
+      },
+      "revId": "b5d83f59d0f06d469f953d4fb61af3bbcf1dbd0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000017783044",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1897150?revision\u003d9",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "590af4de_648f791b",
+        "filename": "host/libs/graphics_playground/graphics_playground.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 873,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-11-29T21:15:36Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 873,
+        "startChar": 0,
+        "endLine": 873,
+        "endChar": 2
+      },
+      "revId": "b5d83f59d0f06d469f953d4fb61af3bbcf1dbd0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000017783044",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1897150?revision\u003d9",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "18110697_5a073010",
+        "filename": "host/libs/graphics_playground/img.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-11-29T21:15:36Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 2
+      },
+      "revId": "b5d83f59d0f06d469f953d4fb61af3bbcf1dbd0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000017783044",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1897150?revision\u003d9",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "68f2bf50_5d7f8f76",
+        "filename": "host/libs/graphics_playground/img.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-11-29T21:15:36Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 2
+      },
+      "revId": "b5d83f59d0f06d469f953d4fb61af3bbcf1dbd0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000017783044",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1897150?revision\u003d9",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "325761f3_111e39f0",
+        "filename": "host/libs/graphics_playground/img.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-11-29T21:15:36Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 17
+      },
+      "revId": "b5d83f59d0f06d469f953d4fb61af3bbcf1dbd0f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
