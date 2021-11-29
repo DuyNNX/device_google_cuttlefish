@@ -22,6 +22,30 @@
       },
       "revId": "35667130c9d0358720b34d17ce966fad794d5649",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6b03ac6_1db15857",
+        "filename": "host/frontend/webrtc/lib/server_connection.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2021-11-29T22:49:30Z",
+      "side": 1,
+      "message": "it will exit the loop on error or when running_ is false. The eventfd is only used to wake the thread up so that it checks the value of running_ again.\n\nThe value returned from the eventfd can\u0027t be used to determine messages from the other side since it can group several writes into a single read.\n\nWhile the eventfd is only used for stopping the thread now, this implementation allows for other functionality to be added in the future. Also, and this is my personal opinion, I find it clearer to have a \"running\" shared variable to determine the state of the thread.",
+      "parentUuid": "30c0db7e_e0d6862c",
+      "range": {
+        "startLine": 256,
+        "startChar": 8,
+        "endLine": 257,
+        "endChar": 7
+      },
+      "revId": "35667130c9d0358720b34d17ce966fad794d5649",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
