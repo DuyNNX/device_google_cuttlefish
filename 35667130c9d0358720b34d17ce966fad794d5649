@@ -46,6 +46,30 @@
       },
       "revId": "35667130c9d0358720b34d17ce966fad794d5649",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03021fc3_c884c520",
+        "filename": "host/frontend/webrtc/lib/server_connection.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-11-30T22:27:13Z",
+      "side": 1,
+      "message": "Good point, I misunderstood how it worked.",
+      "parentUuid": "d6b03ac6_1db15857",
+      "range": {
+        "startLine": 256,
+        "startChar": 8,
+        "endLine": 257,
+        "endChar": 7
+      },
+      "revId": "35667130c9d0358720b34d17ce966fad794d5649",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
