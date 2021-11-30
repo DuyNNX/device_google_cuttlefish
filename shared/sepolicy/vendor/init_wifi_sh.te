@@ -12,3 +12,6 @@ vendor_internal_prop(vendor_wifi_mac_prefix);
 get_prop(init_wifi_sh, vendor_wifi_mac_prefix);
 
 allow init_wifi_sh self:netlink_generic_socket create_socket_perms_no_ioctl;
+
+allow init_wifi_sh sysfs_net:dir { read open search };
+allow init_wifi_sh sysfs_net:file { write open };
