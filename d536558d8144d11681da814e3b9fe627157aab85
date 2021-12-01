@@ -22,6 +22,30 @@
       },
       "revId": "d536558d8144d11681da814e3b9fe627157aab85",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cba0edb7_57f74cb4",
+        "filename": "host/frontend/webrtc/client/js/app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2021-12-01T09:03:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a295a45_517e8ebc",
+      "range": {
+        "startLine": 283,
+        "startChar": 44,
+        "endLine": 283,
+        "endChar": 56
+      },
+      "revId": "d536558d8144d11681da814e3b9fe627157aab85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
