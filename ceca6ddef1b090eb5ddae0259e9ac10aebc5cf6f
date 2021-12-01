@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bef4818f_b4907942",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463276
+      },
+      "writtenOn": "2021-12-01T17:29:32Z",
+      "side": 1,
+      "message": "Some minor code readability nits... but this looks good to me.",
+      "revId": "ceca6ddef1b090eb5ddae0259e9ac10aebc5cf6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85be9a72_c368f39c",
+        "filename": "host/frontend/webrtc/client/js/app.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1463276
+      },
+      "writtenOn": "2021-12-01T17:29:32Z",
+      "side": 1,
+      "message": "NIT: From a code readability perspective, is it generally recommended to strongly name objects like counts so that the context is clear? ex. should this be countDeviceList or something similar.",
+      "range": {
+        "startLine": 272,
+        "startChar": 10,
+        "endLine": 272,
+        "endChar": 15
+      },
+      "revId": "ceca6ddef1b090eb5ddae0259e9ac10aebc5cf6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f73eb315_487799f9",
+        "filename": "host/frontend/webrtc/client/js/controls.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1463276
+      },
+      "writtenOn": "2021-12-01T17:29:32Z",
+      "side": 1,
+      "message": "NIT: Spacing\n s/\"+1\"/\" + 1\"",
+      "range": {
+        "startLine": 143,
+        "startChar": 38,
+        "endLine": 143,
+        "endChar": 40
+      },
+      "revId": "ceca6ddef1b090eb5ddae0259e9ac10aebc5cf6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
