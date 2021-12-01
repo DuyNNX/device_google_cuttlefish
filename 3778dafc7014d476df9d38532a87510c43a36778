@@ -22,6 +22,30 @@
       },
       "revId": "3778dafc7014d476df9d38532a87510c43a36778",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea2c8e4a_622b823e",
+        "filename": "host/frontend/webrtc/client/js/controls.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2021-12-01T09:02:53Z",
+      "side": 1,
+      "message": "Yes you\u0027re right. This was done to try to solve the issue of listening for input from the console to update the state of the modals. I was able to resolve this in a cleaner way by waiting for the user to open those modals to trigger the update. This part of the CL should\u0027ve been reverted as it\u0027s no longer used for this purpose.",
+      "parentUuid": "29bacac8_464d9833",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 26
+      },
+      "revId": "3778dafc7014d476df9d38532a87510c43a36778",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
