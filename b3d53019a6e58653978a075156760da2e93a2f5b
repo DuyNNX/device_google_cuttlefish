@@ -22,6 +22,30 @@
       },
       "revId": "b3d53019a6e58653978a075156760da2e93a2f5b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6c3dfa6_3d62e7cf",
+        "filename": "host/frontend/webrtc/client/client.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2021-12-01T09:02:28Z",
+      "side": 1,
+      "message": "Yes. These are all different BT device types.",
+      "parentUuid": "379e7c1e_be56d5b5",
+      "range": {
+        "startLine": 95,
+        "startChar": 18,
+        "endLine": 102,
+        "endChar": 58
+      },
+      "revId": "b3d53019a6e58653978a075156760da2e93a2f5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

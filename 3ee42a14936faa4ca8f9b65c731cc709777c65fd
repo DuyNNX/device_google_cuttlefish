@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "855d9534_4b720c8e",
+        "filename": "host/frontend/webrtc_operator/assets/index.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2021-12-01T09:02:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75e7bfe0_155a791c",
+      "range": {
+        "startLine": 99,
+        "startChar": 12,
+        "endLine": 109,
+        "endChar": 20
+      },
+      "revId": "3ee42a14936faa4ca8f9b65c731cc709777c65fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c920420_2cbb54f7",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Correct.  The issue with positioning the modals with the buttons that open them is that they will continue to cascade down and to the right potentially forever.  I think it makes more sense to position them next to the Bluetooth button (as shown in the video I sent).",
       "parentUuid": "6d0437e0_f145c866",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 246,
+        "endChar": 64
+      },
+      "revId": "3ee42a14936faa4ca8f9b65c731cc709777c65fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af67ed67_b9d4d38b",
+        "filename": "host/frontend/webrtc_operator/assets/js/app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2021-12-01T09:02:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a29c5e7a_2c633dcd",
       "range": {
         "startLine": 241,
         "startChar": 0,
