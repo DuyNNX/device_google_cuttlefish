@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "081633bb_55a2ceba",
+        "filename": "host/frontend/webrtc/client/style.css",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1463276
+      },
+      "writtenOn": "2021-12-01T17:32:42Z",
+      "side": 1,
+      "message": "Should this be \"model-hidden\" or \"modal-hidden\"?",
+      "range": {
+        "startLine": 141,
+        "startChar": 1,
+        "endLine": 141,
+        "endChar": 13
+      },
+      "revId": "d4b38cac1d09ebd469c0b157e63a98004e06b5d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
