@@ -22,6 +22,30 @@
       },
       "revId": "2fdbddc120f5dc6cc5706e4acfb1fabd7c75ee55",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39f27b4b_3497a93a",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-12-01T01:42:18Z",
+      "side": 1,
+      "message": "Done\n\nFor future reference though, https://google.github.io/styleguide/cppguide.html#TODO_Comments\n\n\u003e TODOs should include the string TODO in all caps, followed by the name, e-mail address, bug ID, or other identifier of the person or issue with the best context about the problem referenced by the TODO. The main purpose is to have a consistent TODO that can be searched to find out how to get more details upon request. A TODO is not a commitment that the person referenced will fix the problem. Thus when you create a TODO with a name, it is almost always your name that is given.",
+      "parentUuid": "29a7f712_fb2e132d",
+      "range": {
+        "startLine": 244,
+        "startChar": 10,
+        "endLine": 244,
+        "endChar": 20
+      },
+      "revId": "2fdbddc120f5dc6cc5706e4acfb1fabd7c75ee55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
