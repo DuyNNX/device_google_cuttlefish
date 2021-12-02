@@ -1,9 +1,12 @@
 #####################################
 # gpu_access(client_domain)
-# Allow client_domain to communicate with the virgl GPU
+# Allow client_domain to communicate with the GPU.
 define(`gpu_access', `
 allow $1 gpu_device:dir { open read search };
 allow $1 gpu_device:chr_file { getattr ioctl map open read write };
 allow $1 graphics_device:chr_file { getattr };
 allow $1 sysfs_gpu:file { getattr open read };
+
+# Allow access to tmpfs files created by Gralloc (buffer metadata memfds).
+allow $1 hal_graphics_allocator_default_tmpfs:file { read write getattr map };
 ')
