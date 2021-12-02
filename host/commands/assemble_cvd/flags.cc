@@ -593,6 +593,14 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
       }
   }
 
+  // Cuttlefish needs to avoid having both hwcomposer2.4 and hwcomposer3
+  // services installed so require and warn the user to manually enable.
+  if (tmp_config_obj.hwcomposer() == kHwComposerDrm) {
+    LOG(WARNING) << "Please ensure that you built Cuttlefish with "
+                    "TARGET_ENABLE_DRMHWCOMPOSER=true in order to use "
+                    "--hwcomposer=drm";
+  }
+
   tmp_config_obj.set_enable_gpu_udmabuf(FLAGS_enable_gpu_udmabuf);
   tmp_config_obj.set_enable_gpu_angle(FLAGS_enable_gpu_angle);
 
