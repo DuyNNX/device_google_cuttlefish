@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a48f5d2c_adcd3f6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-12-02T05:09:26Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "aa012f50bddb5127d1758bf51617f05ba4cf9efd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "27b104ef_5837b573",
         "filename": "host/commands/run_cvd/launch.cc",
         "patchSetId": 1
@@ -31,6 +48,30 @@
       "writtenOn": "2021-12-02T04:20:16Z",
       "side": 1,
       "message": "nits: this block is repeatedly used, can we extract it to function? or fruits can do this?",
+      "range": {
+        "startLine": 660,
+        "startChar": 4,
+        "endLine": 677,
+        "endChar": 50
+      },
+      "revId": "aa012f50bddb5127d1758bf51617f05ba4cf9efd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d9c6ae3_ceb52fe2",
+        "filename": "host/commands/run_cvd/launch.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-12-02T05:09:26Z",
+      "side": 1,
+      "message": "Done in aosp/1908913",
+      "parentUuid": "27b104ef_5837b573",
       "range": {
         "startLine": 660,
         "startChar": 4,
