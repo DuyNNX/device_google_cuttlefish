@@ -12,6 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+soong_namespace {
+    imports: [
+        "device/generic/goldfish",
+    ],
+}
+
 package {
     default_applicable_licenses: ["Android-Apache-2.0"],
 }
@@ -19,6 +25,12 @@ package {
 prebuilt_etc {
     name: "com.google.cf.wifi.rc",
     src: "com.google.cf.wifi.rc",
+    installable: false,
+}
+
+prebuilt_etc {
+    name: "com.google.cf.wifi.mac80211-hwsim.rc",
+    src: "com.google.cf.wifi.mac80211-hwsim.rc",
     installable: false,
 }
 
@@ -68,5 +80,76 @@ apex {
 apex {
     name: "com.google.cf.wifi.no-passpoint",
     defaults: ["com.google.cf.wifi.defaults"],
+    multi_install_skip_symbol_files: true,
+}
+
+cc_prebuilt_binary {
+    name: "hostapd_cf",
+    srcs: ["hostapd"],
+    stem: "hostapd",
+    relative_install_path: "hw",
+    defaults: ["cuttlefish_guest_only"],
+    installable: false,
+}
+
+cc_prebuilt_binary {
+    name: "android.hardware.wifi@1.0-service_cf",
+    srcs: ["android.hardware.wifi@1.0-service"],
+    stem: "android.hardware.wifi@1.0-service",
+    relative_install_path: "hw",
+    defaults: ["cuttlefish_guest_only"],
+    installable: false,
+}
+
+cc_prebuilt_library {
+    name: "libwifi-hal_cf",
+    srcs: ["libwifi-hal.so"],
+    stem: "libwifi-hal",
+    defaults: ["cuttlefish_guest_only"],
+    installable: false,
+}
+
+apex {
+    name: "com.google.cf.wifi.mac80211-hwsim",
+    // Name expected by wpa_supplicant when it looks for config files.
+    apex_name: "com.android.wifi.hal",
+    manifest: "apex_manifest.json",
+    key: "com.google.cf.apex.key",
+    certificate: ":com.google.cf.apex.certificate",
+    file_contexts: "file_contexts",
+    use_vndk_as_stable: true,
+    updatable: false,
+    // Install the apex in /vendor/apex
+    soc_specific: true,
+    binaries: [
+        "android.hardware.wifi@1.0-service_cf",
+        "init.wifi.sh_cf",
+        "hostapd_cf",
+        "mac80211_create_radios",
+        "rename_netiface",
+        "wpa_supplicant_cf",
+    ],
+    native_shared_libs: [
+        "libwifi-hal_cf",
+        "android.hardware.wifi@1.0",
+        "android.hardware.wifi@1.1",
+        "android.hardware.wifi@1.2",
+        "android.hardware.wifi@1.3",
+        "android.hardware.wifi@1.4",
+        "android.hardware.wifi@1.5",
+        "android.hardware.wifi.hostapd@1.0",
+        "android.hardware.wifi.hostapd@1.1",
+        "android.hardware.wifi.hostapd@1.2",
+        "android.hardware.wifi.hostapd@1.3",
+    ],
+    prebuilts: [
+        "android.hardware.wifi.prebuilt.xml",
+        "android.hardware.wifi.passpoint.prebuilt.xml",
+        "com.google.cf.wifi.mac80211-hwsim.rc",
+        "wpa_supplicant.conf.cf",
+        "wpa_supplicant_overlay.conf.cf",
+    ],
+    // TODO(b/202992812): Use the vintf_fragment from the wpa_supplicant project.
+    vintf_fragments: ["com.google.cf.wifi.mac80211-hwsim.xml"],
     multi_install_skip_symbol_files: true,
 }

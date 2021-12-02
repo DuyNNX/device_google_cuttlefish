@@ -692,16 +692,15 @@ endif
 
 # wifi
 
-# TODO(b/205065320): remove this when wifi vendor apex support mac80211_hwsim
-LOCAL_USE_WIFI_VENDOR_APEX := false
-ifneq ($(PRODUCT_ENFORCE_MAC80211_HWSIM),true)
 ifeq ($(LOCAL_PREFER_VENDOR_APEX),true)
-LOCAL_USE_WIFI_VENDOR_APEX := true
-endif
-endif
+PRODUCT_SOONG_NAMESPACES += device/google/cuttlefish/apex/com.google.cf.wifi
 
-ifeq ($(LOCAL_USE_WIFI_VENDOR_APEX),true)
-
+ifeq ($(PRODUCT_ENFORCE_MAC80211_HWSIM),true)
+PRODUCT_VENDOR_PROPERTIES += ro.vendor.wifi_impl=mac8011_hwsim_virtio
+PRODUCT_PACKAGES += com.google.cf.wifi.mac80211-hwsim
+$(call soong_config_append,cvdhost,enforce_mac80211_hwsim,true)
+else
+PRODUCT_VENDOR_PROPERTIES += ro.vendor.wifi_impl=virt_wifi
 PRODUCT_PACKAGES += com.google.cf.wifi
 # Demonstrate multi-installed vendor APEXes by installing another wifi HAL vendor APEX
 # which does not include the passpoint feature XML.
@@ -713,12 +712,12 @@ PRODUCT_PACKAGES += com.google.cf.wifi
 #     setprop persist.vendor.apex.com.android.wifi.hal X && reboot
 # where X is the name of the APEX file to use.
 PRODUCT_PACKAGES += com.google.cf.wifi.no-passpoint
+endif
 
 $(call add_soong_config_namespace, wpa_supplicant)
 $(call add_soong_config_var_value, wpa_supplicant, platform_version, $(PLATFORM_VERSION))
 $(call add_soong_config_var_value, wpa_supplicant, nl80211_driver, CONFIG_DRIVER_NL80211_QCA)
 # TODO(b/205065320): Convert com.google.cf.wifi to use mac8011_hwsim_virtio
-PRODUCT_VENDOR_PROPERTIES += ro.vendor.wifi_impl=virt_wifi
 else
 
 PRODUCT_PACKAGES += \
