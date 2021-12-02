@@ -1,1 +1,5 @@
 gpu_access(hal_graphics_allocator_default)
+
+# Allow apps in other MLS contexts (for multi-user) to access tempfs
+# files created by Gralloc (buffer metadata shared memory files).
+typeattribute hal_graphics_allocator_default_tmpfs mlstrustedobject;
