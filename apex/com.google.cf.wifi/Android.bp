@@ -54,7 +54,7 @@ apex_defaults {
         "wpa_supplicant_overlay.conf.cf",
     ],
     // TODO(b/202992812): Use the vintf_fragment from the wpa_supplicant project.
-    vintf_fragments: ["com.google.cf.wifi.xml"],
+    // vintf_fragments: ["com.google.cf.wifi.xml"],
 }
 
 apex {
@@ -63,6 +63,7 @@ apex {
     prebuilts: [
         "android.hardware.wifi.passpoint.prebuilt.xml",
     ],
+    multi_install_skip_symbol_files: true,
 }
 
 apex {

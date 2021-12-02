@@ -324,6 +324,9 @@ class CuttlefishConfig {
   std::string ap_image_dev_path() const;
   void set_ap_image_dev_path(const std::string& dev_path);
 
+  void set_use_mac80211_hwsim(bool use_mac80211_hwsim);
+  bool use_mac80211_hwsim() const;
+
   class InstanceSpecific;
   class MutableInstanceSpecific;
 

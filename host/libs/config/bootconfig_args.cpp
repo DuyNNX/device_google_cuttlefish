@@ -168,6 +168,15 @@ std::vector<std::string> BootconfigArgsFromConfig(
 
   AppendVector(&bootconfig_args, config.extra_bootconfig_args());
 
+  if (config.use_mac80211_hwsim()) {
+    bootconfig_args.push_back(
+        "androidboot.vendor.apex.com.android.wifi.hal=com.google.cf.wifi_"
+        "hwsim");
+  } else {
+    bootconfig_args.push_back(
+        "androidboot.vendor.apex.com.android.wifi.hal=com.google.cf.wifi");
+  }
+
   return bootconfig_args;
 }
 

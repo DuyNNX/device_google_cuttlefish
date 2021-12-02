@@ -323,6 +323,12 @@ DEFINE_uint32(camera_server_port, 0, "camera vsock port");
 
 DEFINE_string(userdata_format, "f2fs", "The userdata filesystem format");
 
+DEFINE_bool(
+    use_mac80211_hwsim, true,
+    "Select apex of com.android.wifi.hal as com.google.cf.wifi_hwsim using"
+    "mac80211_hwsim. If use_mac80211_hwsim=false, use com.google.cf.wifi "
+    "apex instead of com.google.cf.wifi_hwsim");
+
 DECLARE_string(assembly_dir);
 DECLARE_string(boot_image);
 DECLARE_string(system_image_dir);
@@ -862,6 +868,8 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
       (cuttlefish::HostArch() == cuttlefish::Arch::Arm64) ? "false" : "true",
       SET_FLAGS_DEFAULT);
   tmp_config_obj.set_enable_audio(FLAGS_enable_audio);
+
+  tmp_config_obj.set_use_mac80211_hwsim(FLAGS_use_mac80211_hwsim);
 
   return tmp_config_obj;
 }
