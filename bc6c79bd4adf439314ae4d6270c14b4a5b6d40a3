@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdb4f1c5_0af61e71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-12-02T00:53:08Z",
+      "side": 1,
+      "message": "This is very much still a prototype. CR-2 until open comments are resolved.",
+      "revId": "bc6c79bd4adf439314ae4d6270c14b4a5b6d40a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d85273da_60ae86c0",
+        "filename": "apex/com.google.cf.wifi/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-12-02T00:53:08Z",
+      "side": 1,
+      "message": "These should not be prebuilts, but they\u0027re currently built in Android.mk which cannot be included by a Soong apex module.",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 1
+      },
+      "revId": "bc6c79bd4adf439314ae4d6270c14b4a5b6d40a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce50fe72_e62ca691",
+        "filename": "apex/com.google.cf.wifi/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-12-02T00:53:08Z",
+      "side": 1,
+      "message": "These will be included in the APEX by default (and can be removed from native_shared_libs) once we start building the above-mentioned prebuilt binaries directly in Android.bp.",
+      "range": {
+        "startLine": 132,
+        "startChar": 3,
+        "endLine": 144,
+        "endChar": 6
+      },
+      "revId": "bc6c79bd4adf439314ae4d6270c14b4a5b6d40a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "687a5870_539f61ff",
+        "filename": "apex/com.google.cf.wifi/file_contexts",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-12-02T00:53:08Z",
+      "side": 1,
+      "message": "We should create two versions of this file_contexts, one for each APEX impl.",
+      "revId": "bc6c79bd4adf439314ae4d6270c14b4a5b6d40a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53359f26_9e405243",
+        "filename": "guest/services/wifi/init.wifi.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-12-02T00:53:08Z",
+      "side": 1,
+      "message": "This should be updated to work with both paths.",
+      "revId": "bc6c79bd4adf439314ae4d6270c14b4a5b6d40a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1d64a6a_5c9d9ba5",
+        "filename": "shared/config/init.vendor.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-12-02T00:53:08Z",
+      "side": 1,
+      "message": "Needed because the hostapd service in the APEX init.rc can only define services, not have triggers like this.\n\nWe could look into cleaning this up somehow... but it isn\u0027t necessary.",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 58
+      },
+      "revId": "bc6c79bd4adf439314ae4d6270c14b4a5b6d40a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b13b64a_af641190",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-12-02T00:53:08Z",
+      "side": 1,
+      "message": "The init.rcs which trigger services depending on this prop could instead reuse the multi-install bootconfig prop. That would allow us to multi-install the virtwifi and mac80211-hwsim APEXes at the same time, then choose which one to use at boot time using launch_cvd bootconfig flags.",
+      "range": {
+        "startLine": 699,
+        "startChar": 29,
+        "endLine": 699,
+        "endChar": 48
+      },
+      "revId": "bc6c79bd4adf439314ae4d6270c14b4a5b6d40a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "722af828_f140125f",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-12-02T00:53:08Z",
+      "side": 1,
+      "message": "What happens if this is present on our host, but we want to use virtwifi on our guest? Does anything break? If not, can this always be true?\n\nOtherwise, we may not be able to install both virtwifi and mac80211-hwsim on the device at the same time, if host tools must differ between the two.",
+      "range": {
+        "startLine": 701,
+        "startChar": 0,
+        "endLine": 701,
+        "endChar": 63
+      },
+      "revId": "bc6c79bd4adf439314ae4d6270c14b4a5b6d40a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

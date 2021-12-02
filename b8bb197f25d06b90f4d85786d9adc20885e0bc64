@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a86292d7_55f1b2da",
+        "filename": "shared/config/init.vendor.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2021-12-02T00:53:08Z",
+      "side": 0,
+      "message": "This will need to be added back so that non-APEX users still have this service defined.\n\nTherefore, it should also probably be in its own init.rc fragment.",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 41
+      },
+      "revId": "b8bb197f25d06b90f4d85786d9adc20885e0bc64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
