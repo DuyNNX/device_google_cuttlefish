@@ -16,6 +16,24 @@
       "message": "Do you think we could keep this one source file, instead of init.wifi.sh (non-APEX) and init.wifi.sh_apex (APEX)?\n\nI\u0027ve been trying to avoid duplicating source files when maintaining an APEX \u0026 a non-APEX version of the same code, to prevent one accidentally becoming out of sync with the other.\n\nSome ideas:\n- Since this is a bash script, we could directly check for the presence of the binary in /apex/ or /vendor, and use whichever we find.\n- Otherwise, you could also use a genrule like I\u0027ve done for some init.rcs to replace /vendor with the /apex path: https://android-review.googlesource.com/c/platform/hardware/interfaces/+/1863346/3/power/aidl/default/apex/Android.bp",
       "revId": "67b39c26f7c4273ba59f95e06c60dbf6f182bf2e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "409d73ab_6e84d2ad",
+        "filename": "guest/services/wifi/init.wifi.sh_apex",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1187124
+      },
+      "writtenOn": "2021-12-06T01:36:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5075295b_e21e0f94",
+      "revId": "67b39c26f7c4273ba59f95e06c60dbf6f182bf2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
