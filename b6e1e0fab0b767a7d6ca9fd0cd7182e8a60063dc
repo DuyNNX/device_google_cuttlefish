@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06bf595c_c40d393e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1045544
+      },
+      "writtenOn": "2021-12-06T18:21:36Z",
+      "side": 1,
+      "message": "Thanks for the CR+2. Just reaffirming it should still be submitted since it was a while since I triggered autosubmit",
+      "revId": "b6e1e0fab0b767a7d6ca9fd0cd7182e8a60063dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
