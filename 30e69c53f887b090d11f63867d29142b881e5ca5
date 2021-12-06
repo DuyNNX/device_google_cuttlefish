@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea8b6680_9dcba4a8",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-12-06T23:49:18Z",
+      "side": 1,
+      "message": "Let\u0027s add a comment above here that this value should be approximately the maximum size of the google_system_dynamic_partitions + the maximum size of the google_vendor_dynamic_partitions, plus a bit more space for the overlayfs (\"adb remount\").\n\nIn this case, I think either SYSTEM_DYNAMIC_PARTITIONS_SIZE needs to be bumped as well, or this value was bumped too much for the ~600MB size increase of vendor.",
+      "range": {
+        "startLine": 198,
+        "startChar": 30,
+        "endLine": 198,
+        "endChar": 49
+      },
+      "revId": "30e69c53f887b090d11f63867d29142b881e5ca5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bbd5dc6_0bfb14cf",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-12-06T23:49:18Z",
+      "side": 1,
+      "message": "Keeping this closer to what is needed has caught some bugs, such as the huge instrumentation cost of LLVM in SwiftShader. Maybe we don\u0027t increase it by ~50%?",
+      "range": {
+        "startLine": 203,
+        "startChar": 2,
+        "endLine": 203,
+        "endChar": 7
+      },
+      "revId": "30e69c53f887b090d11f63867d29142b881e5ca5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
