@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3cf9d73_ac162bee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-12-07T02:08:41Z",
+      "side": 1,
+      "message": "Good catch, thanks for the fix.",
+      "revId": "9ada38c30fa36f7d3a8ae5954d8e0bd7eafc7905",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
