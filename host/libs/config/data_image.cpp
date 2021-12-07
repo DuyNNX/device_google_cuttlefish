@@ -419,17 +419,16 @@ class InitializeEspImageImpl : public InitializeEspImage {
   // Feature
   std::string Name() const override { return "InitializeEspImageImpl"; }
   std::unordered_set<Feature*> Dependencies() const override { return {}; }
-  bool Enabled() const override {
-    bool esp_exists = FileHasContent(esp_image_);
-    if (esp_exists) {
-      LOG(DEBUG) << "esp partition image: use existing";
-      return false;
-    }
-    return true;
-  }
+  bool Enabled() const override { return true; }
 
  protected:
   bool Setup() override {
+    bool esp_exists = FileHasContent(esp_image_);
+    if (esp_exists) {
+      LOG(DEBUG) << "esp partition image: use existing";
+      return true;
+    }
+
     LOG(DEBUG) << "esp partition image: creating default";
 
     // newfs_msdos won't make a partition smaller than 257 mb
@@ -531,6 +530,7 @@ fruit::Component<InitializeEspImage> InitializeEspImageComponent(
     const std::string* esp_image, const std::string* kernel_path,
     const std::string* initramfs_path) {
   return fruit::createComponent()
+      .addMultibinding<Feature, InitializeEspImage>()
       .bind<InitializeEspImage, InitializeEspImageImpl>()
       .bindInstance<fruit::Annotated<EspImageTag, std::string>>(*esp_image)
       .bindInstance<fruit::Annotated<KernelPathTag, std::string>>(*kernel_path)
