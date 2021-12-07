@@ -531,6 +531,7 @@ fruit::Component<InitializeEspImage> InitializeEspImageComponent(
     const std::string* esp_image, const std::string* kernel_path,
     const std::string* initramfs_path) {
   return fruit::createComponent()
+      .addMultibinding<Feature, InitializeEspImage>()
       .bind<InitializeEspImage, InitializeEspImageImpl>()
       .bindInstance<fruit::Annotated<EspImageTag, std::string>>(*esp_image)
       .bindInstance<fruit::Annotated<KernelPathTag, std::string>>(*kernel_path)
