@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7aef964_ae5b89c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080813
+      },
+      "writtenOn": "2021-12-07T10:32:23Z",
+      "side": 1,
+      "message": "LGTM for the BOARD_AVB_* configs and fstab.",
+      "revId": "d7a03e737526745f4b9bc99b7dd6fcc896b442f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
