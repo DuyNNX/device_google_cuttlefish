@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "007fb63e_e979873e",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-12-07T00:06:21Z",
+      "side": 1,
+      "message": "Whoops, 64MB 😊",
+      "parentUuid": "d76463cf_af5bb0e4",
+      "revId": "27244545fcb710bddce4181883ae65720fb11a11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1dbdae31_e068558e",
         "filename": "shared/config/fstab.ext4",
         "patchSetId": 6
