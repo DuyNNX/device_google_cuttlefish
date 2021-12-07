@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6072049a_65f59302",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-12-07T01:08:51Z",
+      "side": 1,
+      "message": "Good catch, I missed the `BOARD_GOOGLE_SYSTEM_DYNAMIC_PARTITIONS_SIZE` variable.",
+      "parentUuid": "ea8b6680_9dcba4a8",
+      "range": {
+        "startLine": 198,
+        "startChar": 30,
+        "endLine": 198,
+        "endChar": 49
+      },
+      "revId": "30e69c53f887b090d11f63867d29142b881e5ca5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bbd5dc6_0bfb14cf",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-12-06T23:49:18Z",
       "side": 1,
       "message": "Keeping this closer to what is needed has caught some bugs, such as the huge instrumentation cost of LLVM in SwiftShader. Maybe we don\u0027t increase it by ~50%?",
+      "range": {
+        "startLine": 203,
+        "startChar": 2,
+        "endLine": 203,
+        "endChar": 7
+      },
+      "revId": "30e69c53f887b090d11f63867d29142b881e5ca5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9a4d6a1_e9285034",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-12-07T01:08:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bbd5dc6_0bfb14cf",
       "range": {
         "startLine": 203,
         "startChar": 2,
