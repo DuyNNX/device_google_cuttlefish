@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d76463cf_af5bb0e4",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-12-07T00:05:45Z",
+      "side": 1,
+      "message": "It\u0027s generally not a good idea to assume you\u0027ll be able to change a physical partition size in a later release, because you don\u0027t know when we might notice this and actually change it, and when this might eventually intersect with us pushing updates ourselves for these partitions. Devices with too small a partition won\u0027t be able to take those updates. I think this should be 64GB, because that\u0027s the size we picked for boot.img and vendor_boot.img, and this partition is justified in a similar way. With CFI causing the modules to be much larger than the corresponding built-in feature, I think this partition needs to be quite large.",
+      "parentUuid": "b9e64632_d0e68974",
+      "revId": "27244545fcb710bddce4181883ae65720fb11a11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1dbdae31_e068558e",
         "filename": "shared/config/fstab.ext4",
         "patchSetId": 6
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "This is not the dynamic partition. Do you still think it should go below that line?",
       "parentUuid": "1dbdae31_e068558e",
+      "revId": "27244545fcb710bddce4181883ae65720fb11a11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52dc56ee_4bf20f34",
+        "filename": "shared/config/fstab.ext4",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-12-07T00:05:45Z",
+      "side": 1,
+      "message": "Sorry, you\u0027re right.",
+      "parentUuid": "fba63bd6_9cf7995b",
       "revId": "27244545fcb710bddce4181883ae65720fb11a11",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -143,6 +179,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e25cb1a7_c0e4adbf",
+        "filename": "shared/device.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-12-07T00:05:45Z",
+      "side": 1,
+      "message": "For now you\u0027re relying on a copied prebuilt, so I don\u0027t think you need this flag. It\u0027s only used at build time for the other partitions. You can just hard-code the erofs mention in all the fstabs for system-dlkms.",
+      "parentUuid": "6e4b04bf_daf4efbf",
+      "revId": "27244545fcb710bddce4181883ae65720fb11a11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "763b7350_7001fc8f",
         "filename": "vsoc_x86_64/kernel.mk",
         "patchSetId": 6
@@ -178,6 +232,30 @@
       "side": 1,
       "message": "I deviate for 2 reasons:\n\n1. Usually we copy all the *.ko files for the device from kernel build to AOSP prebuilts and not all of them will be signed GKI modules which are the only should get generated as part of this image. So, I have to have the some sort of the list as well for this.\n2. This whole thing can be a separate change list; and I first need this to get working end to end so utilizing time for that rather than digging further changes required to build this from AOSP.",
       "parentUuid": "763b7350_7001fc8f",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 23
+      },
+      "revId": "27244545fcb710bddce4181883ae65720fb11a11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9932145_de9d27ec",
+        "filename": "vsoc_x86_64/kernel.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-12-07T00:05:45Z",
+      "side": 1,
+      "message": "Ack. If this will be fixed to support build time generation of the partition (of course prebuilt can be used for kernel-under-test) I think this code will go away.",
+      "parentUuid": "866ccd7f_a71a5523",
       "range": {
         "startLine": 18,
         "startChar": 0,
