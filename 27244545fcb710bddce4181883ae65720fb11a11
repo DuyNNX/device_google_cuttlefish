@@ -107,6 +107,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba322e46_fdf28ee4",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1889091
+      },
+      "writtenOn": "2021-12-07T00:15:52Z",
+      "side": 1,
+      "message": "Yes. You are right as I think now as upgrade may be an issue with changing the part size. I\u0027ll move back to 64MB.",
+      "parentUuid": "007fb63e_e979873e",
+      "revId": "27244545fcb710bddce4181883ae65720fb11a11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1dbdae31_e068558e",
@@ -209,6 +227,24 @@
       "side": 1,
       "message": "For now you\u0027re relying on a copied prebuilt, so I don\u0027t think you need this flag. It\u0027s only used at build time for the other partitions. You can just hard-code the erofs mention in all the fstabs for system-dlkms.",
       "parentUuid": "6e4b04bf_daf4efbf",
+      "revId": "27244545fcb710bddce4181883ae65720fb11a11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0310e28d_cabcdae1",
+        "filename": "shared/device.mk",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1889091
+      },
+      "writtenOn": "2021-12-07T00:15:52Z",
+      "side": 1,
+      "message": "Ok. I\u0027ll go with erofs as fs type irrespective of what fstab-* is and drop this change.",
+      "parentUuid": "e25cb1a7_c0e4adbf",
       "revId": "27244545fcb710bddce4181883ae65720fb11a11",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
