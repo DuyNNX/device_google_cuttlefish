@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2495b9b2_a06bce81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-12-07T06:27:35Z",
+      "side": 1,
+      "message": "Sure, I\u0027ll try to test that with the presubmit build of this CL.",
+      "parentUuid": "03f2f00d_de390443",
+      "revId": "a095b41655d1e08f58a16561995cc0dd4e10ff16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c98583a6_63cd3d81",
         "filename": "host/commands/assemble_cvd/disk_flags.cc",
         "patchSetId": 2
@@ -31,6 +49,30 @@
       "writtenOn": "2021-10-28T16:24:26Z",
       "side": 1,
       "message": "The formatting of this LOG looks a bit funny",
+      "range": {
+        "startLine": 737,
+        "startChar": 0,
+        "endLine": 739,
+        "endChar": 42
+      },
+      "revId": "a095b41655d1e08f58a16561995cc0dd4e10ff16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb802876_36d557bf",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-12-07T06:27:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c98583a6_63cd3d81",
       "range": {
         "startLine": 737,
         "startChar": 0,
