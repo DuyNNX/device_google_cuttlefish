@@ -46,6 +46,30 @@
       },
       "revId": "f2e3c7b3ecc153f2164bf4c0833c545e846bd410",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cdec3ff_210067f1",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-12-07T06:26:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce2c38dd_ea8bec18",
+      "range": {
+        "startLine": 716,
+        "startChar": 2,
+        "endLine": 720,
+        "endChar": 0
+      },
+      "revId": "f2e3c7b3ecc153f2164bf4c0833c545e846bd410",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
