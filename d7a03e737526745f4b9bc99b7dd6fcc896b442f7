@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "80878799_f7c4d622",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1337669
+      },
+      "writtenOn": "2021-12-08T11:58:54Z",
+      "side": 1,
+      "message": "Isn\u0027t the first-stage-init at \"/init\"\nand recovery init (which is first+second stage-init) at \"/system/bin/init\" ?",
+      "range": {
+        "startLine": 12,
+        "startChar": 44,
+        "endLine": 13,
+        "endChar": 55
+      },
+      "revId": "d7a03e737526745f4b9bc99b7dd6fcc896b442f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a7aef964_ae5b89c6",
