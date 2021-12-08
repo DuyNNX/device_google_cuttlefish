@@ -509,4 +509,6 @@ std::string CuttlefishConfig::InstanceSpecific::instance_name() const {
   return kCvdNamePrefix + id_;
 }
 
+std::string CuttlefishConfig::InstanceSpecific::id() const { return id_; }
+
 }  // namespace cuttlefish
