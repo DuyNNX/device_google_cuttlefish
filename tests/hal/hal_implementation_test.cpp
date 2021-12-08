@@ -115,6 +115,9 @@ static const std::set<VersionedAidlPackage> kKnownMissingAidl = {
     {"android.hardware.graphics.common.", 1},
     {"android.hardware.graphics.common.", 2},
 
+    // No implementations on cuttlefish for supplicant aidl hal
+    {"android.hardware.wifi.supplicant.", 1},
+
     // No implementations on cuttlefish for wifi aidl hal
     {"android.hardware.wifi.hostapd.", 1},
 
