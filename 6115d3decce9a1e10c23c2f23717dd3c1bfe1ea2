@@ -1,6 +1,7 @@
 {
   "comments": [
     {
+      "unresolved": true,
       "key": {
         "uuid": "e6bf3538_ad4a9a93",
         "filename": "host/commands/assemble_cvd/super_image_mixer.cc",
@@ -20,10 +21,34 @@
         "endChar": 39
       },
       "revId": "6115d3decce9a1e10c23c2f23717dd3c1bfe1ea2",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f8165f9_7d99df40",
+        "filename": "host/commands/assemble_cvd/super_image_mixer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-12-08T00:40:18Z",
+      "side": 1,
+      "message": "Good catch. This did get fixed in aosp/1340948.",
+      "parentUuid": "e6bf3538_ad4a9a93",
+      "range": {
+        "startLine": 201,
+        "startChar": 17,
+        "endLine": 201,
+        "endChar": 39
+      },
+      "revId": "6115d3decce9a1e10c23c2f23717dd3c1bfe1ea2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "afca2a9f_71968ba1",
         "filename": "host/commands/assemble_cvd/super_image_mixer.cc",
@@ -43,8 +68,31 @@
         "endChar": 31
       },
       "revId": "6115d3decce9a1e10c23c2f23717dd3c1bfe1ea2",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0daddce9_6fa0e213",
+        "filename": "host/commands/assemble_cvd/super_image_mixer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-12-08T00:40:18Z",
+      "side": 1,
+      "message": "Good catch. This did get fixed in aosp/1340948.",
+      "parentUuid": "afca2a9f_71968ba1",
+      "range": {
+        "startLine": 203,
+        "startChar": 9,
+        "endLine": 203,
+        "endChar": 31
+      },
+      "revId": "6115d3decce9a1e10c23c2f23717dd3c1bfe1ea2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
