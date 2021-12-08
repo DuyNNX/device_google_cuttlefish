@@ -60,7 +60,7 @@ on post-fs-data
     # TODO(b/202731768): Add this `start rename_eth0` command to the init.rc for rename_netiface
     start rename_eth0
 
-on post-fs-data && property:ro.vendor.wifi_impl=virt_wifi
+on post-fs-data && property:ro.boot.vendor.apex.com.android.wifi.hal=com.google.cf.wifi
     # TODO(b/202731768): Add this `start setup_wifi` command to the init.rc for setup_wifi
     start setup_wifi
 
@@ -74,7 +74,7 @@ on late-fs
 
     write /dev/kmsg "GUEST_BUILD_FINGERPRINT: ${ro.build.fingerprint}"
 
-on post-fs-data && property:ro.vendor.wifi_impl=mac8011_hwsim_virtio
+on post-fs-data && property:ro.boot.vendor.apex.com.android.wifi.hal=com.google.cf.wifi_hwsim
     mkdir /data/vendor/wifi 0770 wifi wifi
     mkdir /data/vendor/wifi/hostapd 0770 wifi wifi
     mkdir /data/vendor/wifi/hostapd/sockets 0770 wifi wifi

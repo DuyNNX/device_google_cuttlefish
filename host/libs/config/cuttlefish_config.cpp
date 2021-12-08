@@ -788,6 +788,14 @@ void CuttlefishConfig::set_ap_image_dev_path(const std::string& dev_path) {
   (*dictionary_)[kApImageDevPath] = dev_path;
 }
 
+static constexpr char kUseMac80211Hwsim[] = "use_mac80211_hwsim";
+bool CuttlefishConfig::use_mac80211_hwsim() const {
+  return (*dictionary_)[kUseMac80211Hwsim].asBool();
+}
+void CuttlefishConfig::set_use_mac80211_hwsim(bool use_mac80211_hwsim) {
+  (*dictionary_)[kUseMac80211Hwsim] = use_mac80211_hwsim;
+}
+
 /*static*/ CuttlefishConfig* CuttlefishConfig::BuildConfigImpl(
     const std::string& path) {
   auto ret = new CuttlefishConfig();

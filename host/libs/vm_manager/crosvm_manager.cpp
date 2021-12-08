@@ -122,12 +122,12 @@ std::vector<Command> CrosvmManager::StartCommands(
     crosvm_cmd.Cmd().AddParameter("--vhost-net");
   }
 
-#ifdef ENFORCE_MAC80211_HWSIM
-  if (!config.vhost_user_mac80211_hwsim().empty()) {
-    crosvm_cmd.Cmd().AddParameter("--vhost-user-mac80211-hwsim=",
-                                  config.vhost_user_mac80211_hwsim());
+  if (config.use_mac80211_hwsim()) {
+    if (!config.vhost_user_mac80211_hwsim().empty()) {
+      crosvm_cmd.Cmd().AddParameter("--vhost-user-mac80211-hwsim=",
+                                    config.vhost_user_mac80211_hwsim());
+    }
   }
-#endif
 
   if (config.protected_vm()) {
     crosvm_cmd.Cmd().AddParameter("--protected-vm");
@@ -201,9 +201,9 @@ std::vector<Command> CrosvmManager::StartCommands(
 
     // TODO(b/199103204): remove this as well when
     // PRODUCT_ENFORCE_MAC80211_HWSIM is removed
-#ifndef ENFORCE_MAC80211_HWSIM
-    wifi_tap = crosvm_cmd.AddTap(instance.wifi_tap_name());
-#endif
+    if (!config.use_mac80211_hwsim()) {
+      wifi_tap = crosvm_cmd.AddTap(instance.wifi_tap_name());
+    }
   }
 
   if (FileExists(instance.access_kregistry_path())) {
