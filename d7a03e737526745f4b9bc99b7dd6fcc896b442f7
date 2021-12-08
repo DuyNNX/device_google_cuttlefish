@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "828e9164_13957984",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2021-12-08T17:43:49Z",
+      "side": 1,
+      "message": "Looks like recovery has a symlink at /init.\n```\n$ croot \u0026\u0026 ls -l out/target/product/vsoc_x86_64/recovery/root/init\nlrwxrwxrwx 1 devinmoore primarygroup 16 Dec  2 23:50 out/target/product/vsoc_x86_64/recovery/root/init -\u003e /system/bin/init\n```",
+      "parentUuid": "80878799_f7c4d622",
+      "range": {
+        "startLine": 12,
+        "startChar": 44,
+        "endLine": 13,
+        "endChar": 55
+      },
+      "revId": "d7a03e737526745f4b9bc99b7dd6fcc896b442f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a7aef964_ae5b89c6",
