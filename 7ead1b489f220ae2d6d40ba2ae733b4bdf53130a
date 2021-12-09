@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "163d1948_580444ed",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-12-09T01:15:32Z",
+      "side": 1,
+      "message": "Do you think it\u0027s worth defining a new `DEFINE_string(cuttlefish_dir, ...)` since this is no longer instance specific? or maybe worth updating the flag comment to say this is the parent directory?",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 71
+      },
+      "revId": "7ead1b489f220ae2d6d40ba2ae733b4bdf53130a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52e66049_22e59bb3",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-12-09T01:15:32Z",
+      "side": 1,
+      "message": "Do we know if anyone sets --instance_dir right now?\n\nIIUC, previously if someone specified --instance_dir\u003d/tmp/test, we would generate\n\n/tmp/test.0\n/tmp/test.1\n\nNow, if someone specifies --instance_dir\u003d/tmp/test, this would generate\n\n/tmp/test_runtime.0\n/tmp/test_runtime.1\n\nDo we need to special case the default ~/cuttlefish -\u003e ~/cuttlefish_runtime.N ?",
+      "range": {
+        "startLine": 114,
+        "startChar": 6,
+        "endLine": 114,
+        "endChar": 24
+      },
+      "revId": "7ead1b489f220ae2d6d40ba2ae733b4bdf53130a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "465fca15_4d90163a",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-12-09T01:15:32Z",
+      "side": 1,
+      "message": "Should this be using config-\u003eassembly_dir() ?",
+      "range": {
+        "startLine": 195,
+        "startChar": 36,
+        "endLine": 195,
+        "endChar": 54
+      },
+      "revId": "7ead1b489f220ae2d6d40ba2ae733b4bdf53130a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cef758b5_ad9a7ea9",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-12-09T01:15:32Z",
+      "side": 1,
+      "message": "Should this be using config-\u003eassembly_dir() so we\u0027re only hardcoding the \"/assembly\" in a single place?",
+      "range": {
+        "startLine": 199,
+        "startChar": 4,
+        "endLine": 199,
+        "endChar": 67
+      },
+      "revId": "7ead1b489f220ae2d6d40ba2ae733b4bdf53130a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c66b6f69_5ef70f24",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-12-09T01:15:32Z",
+      "side": 1,
+      "message": "Should we add a config-\u003einstances_dir() so we\u0027re only hardcoding the \"/instances\" in a single place?",
+      "range": {
+        "startLine": 200,
+        "startChar": 32,
+        "endLine": 200,
+        "endChar": 65
+      },
+      "revId": "7ead1b489f220ae2d6d40ba2ae733b4bdf53130a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9b94d1e_3d453c64",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-12-09T01:15:32Z",
+      "side": 1,
+      "message": "Maybe can call this cuttlefish_dir ?",
+      "range": {
+        "startLine": 465,
+        "startChar": 23,
+        "endLine": 465,
+        "endChar": 42
+      },
+      "revId": "7ead1b489f220ae2d6d40ba2ae733b4bdf53130a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
