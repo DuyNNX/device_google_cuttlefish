@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "668a1bae_216c1081",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1080813
+      },
+      "writtenOn": "2021-12-09T03:13:37Z",
+      "side": 1,
+      "message": "nit: How about make it clear:\n\nbecause first stage init is also in the vendor_boot.img for recovery mode, i.e., BOARD_MOVE_RECOVERY_RESOURCES_TO_VENDOR_BOOT is true in Cuttlefish.",
+      "parentUuid": "828e9164_13957984",
+      "range": {
+        "startLine": 12,
+        "startChar": 44,
+        "endLine": 13,
+        "endChar": 55
+      },
+      "revId": "d7a03e737526745f4b9bc99b7dd6fcc896b442f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a7aef964_ae5b89c6",
