@@ -126,12 +126,12 @@ bool CuttlefishConfig::SaveFragment(const ConfigFragment& fragment) {
   return true;
 }
 
-static constexpr char kRootDir[] = "root_dir";
-std::string CuttlefishConfig::root_dir() const {
-  return (*dictionary_)[kRootDir].asString();
+static constexpr char kAssemblyDir[] = "assembly_dir";
+std::string CuttlefishConfig::assembly_dir() const {
+  return (*dictionary_)[kAssemblyDir].asString();
 }
-void CuttlefishConfig::set_root_dir(const std::string& root_dir) {
-  (*dictionary_)[kRootDir] = root_dir;
+void CuttlefishConfig::set_assembly_dir(const std::string& assembly_dir) {
+  (*dictionary_)[kAssemblyDir] = assembly_dir;
 }
 
 static constexpr char kVmManager[] = "vm_manager";
@@ -294,6 +294,14 @@ std::string CuttlefishConfig::crosvm_binary() const {
 }
 void CuttlefishConfig::set_crosvm_binary(const std::string& crosvm_binary) {
   (*dictionary_)[kCrosvmBinary] = crosvm_binary;
+}
+
+static constexpr char kGem5BinaryDir[] = "gem5_binary_dir";
+std::string CuttlefishConfig::gem5_binary_dir() const {
+  return (*dictionary_)[kGem5BinaryDir].asString();
+}
+void CuttlefishConfig::set_gem5_binary_dir(const std::string& gem5_binary_dir) {
+  (*dictionary_)[kGem5BinaryDir] = gem5_binary_dir;
 }
 
 static constexpr char kTpmDevice[] = "tpm_device";
@@ -867,19 +875,6 @@ bool CuttlefishConfig::SaveToFile(const std::string& file) const {
   }
   ofs << *dictionary_;
   return !ofs.fail();
-}
-
-std::string CuttlefishConfig::instances_dir() const {
-  return AbsolutePath(root_dir() + "/instances");
-}
-
-std::string CuttlefishConfig::InstancesPath(
-    const std::string& file_name) const {
-  return AbsolutePath(instances_dir() + "/" + file_name);
-}
-
-std::string CuttlefishConfig::assembly_dir() const {
-  return AbsolutePath(root_dir() + "/assembly");
 }
 
 std::string CuttlefishConfig::AssemblyPath(
