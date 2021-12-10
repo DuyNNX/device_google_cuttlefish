@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dec1950_6e45bc2b",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-12-10T05:07:17Z",
+      "side": 1,
+      "message": "I\u0027ve updated the comment, to bring along users currently using instance_dir rather than give the two flags diverging behavior.",
+      "parentUuid": "163d1948_580444ed",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 71
+      },
+      "revId": "7ead1b489f220ae2d6d40ba2ae733b4bdf53130a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52e66049_22e59bb3",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-12-09T01:15:32Z",
       "side": 1,
       "message": "Do we know if anyone sets --instance_dir right now?\n\nIIUC, previously if someone specified --instance_dir\u003d/tmp/test, we would generate\n\n/tmp/test.0\n/tmp/test.1\n\nNow, if someone specifies --instance_dir\u003d/tmp/test, this would generate\n\n/tmp/test_runtime.0\n/tmp/test_runtime.1\n\nDo we need to special case the default ~/cuttlefish -\u003e ~/cuttlefish_runtime.N ?",
+      "range": {
+        "startLine": 114,
+        "startChar": 6,
+        "endLine": 114,
+        "endChar": 24
+      },
+      "revId": "7ead1b489f220ae2d6d40ba2ae733b4bdf53130a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4569c318_945cda23",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-12-10T05:07:17Z",
+      "side": 1,
+      "message": "Good point, acloud currently uses the `--instance_dir` argument for local runs.\n\nhttps://cs.android.com/android/platform/superproject/+/master:tools/acloud/create/local_image_local_instance.py;l\u003d88;drc\u003d822b6faae904bb691def26d1832800b4f3a233ae\n\nIt now only applies this when the flag is explicitly set to something else.",
+      "parentUuid": "52e66049_22e59bb3",
       "range": {
         "startLine": 114,
         "startChar": 6,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6f7fa7d_34682338",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-12-10T05:07:17Z",
+      "side": 1,
+      "message": "Good catch, yes.",
+      "parentUuid": "465fca15_4d90163a",
+      "range": {
+        "startLine": 195,
+        "startChar": 36,
+        "endLine": 195,
+        "endChar": 54
+      },
+      "revId": "7ead1b489f220ae2d6d40ba2ae733b4bdf53130a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cef758b5_ad9a7ea9",
@@ -83,6 +155,30 @@
       "writtenOn": "2021-12-09T01:15:32Z",
       "side": 1,
       "message": "Should this be using config-\u003eassembly_dir() so we\u0027re only hardcoding the \"/assembly\" in a single place?",
+      "range": {
+        "startLine": 199,
+        "startChar": 4,
+        "endLine": 199,
+        "endChar": 67
+      },
+      "revId": "7ead1b489f220ae2d6d40ba2ae733b4bdf53130a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e0fb508_faf722d5",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-12-10T05:07:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cef758b5_ad9a7ea9",
       "range": {
         "startLine": 199,
         "startChar": 4,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "916011c5_fdd65fd6",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-12-10T05:07:17Z",
+      "side": 1,
+      "message": "Created `root_dir()` and `set_root_dir()` in the config, with instances and assembly deriving from that setting.",
+      "parentUuid": "c66b6f69_5ef70f24",
+      "range": {
+        "startLine": 200,
+        "startChar": 32,
+        "endLine": 200,
+        "endChar": 65
+      },
+      "revId": "7ead1b489f220ae2d6d40ba2ae733b4bdf53130a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9b94d1e_3d453c64",
@@ -129,6 +249,30 @@
       "writtenOn": "2021-12-09T01:15:32Z",
       "side": 1,
       "message": "Maybe can call this cuttlefish_dir ?",
+      "range": {
+        "startLine": 465,
+        "startChar": 23,
+        "endLine": 465,
+        "endChar": 42
+      },
+      "revId": "7ead1b489f220ae2d6d40ba2ae733b4bdf53130a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9444d667_3e6b716c",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-12-10T05:07:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9b94d1e_3d453c64",
       "range": {
         "startLine": 465,
         "startChar": 23,
