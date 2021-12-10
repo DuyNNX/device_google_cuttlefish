@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d55ab587_c2b42f46",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-12-10T01:21:40Z",
+      "side": 1,
+      "message": "nit: const std::string\u0026",
+      "range": {
+        "startLine": 61,
+        "startChar": 50,
+        "endLine": 61,
+        "endChar": 52
+      },
+      "revId": "4ff35d1bc503485981d2d300b95abd776e09e55a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
