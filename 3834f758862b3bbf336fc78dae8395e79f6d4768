@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4568ab19_e8404613",
+        "filename": "CleanSpec.mk",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-12-10T00:40:34Z",
+      "side": 1,
+      "message": "Ack, I have them there because I ran `mma` during development. I don\u0027t think it hurts to leave them there, so I\u0027ll keep them",
+      "parentUuid": "ca42a34a_58d93941",
+      "revId": "3834f758862b3bbf336fc78dae8395e79f6d4768",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d15f7e9f_c3e0461b",
@@ -31,6 +49,24 @@
       "writtenOn": "2021-12-10T00:36:38Z",
       "side": 1,
       "message": "you don\u0027t need to add one here?",
+      "revId": "3834f758862b3bbf336fc78dae8395e79f6d4768",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5dd79e0_9bf15a38",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1121838
+      },
+      "writtenOn": "2021-12-10T00:40:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d15f7e9f_c3e0461b",
       "revId": "3834f758862b3bbf336fc78dae8395e79f6d4768",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
