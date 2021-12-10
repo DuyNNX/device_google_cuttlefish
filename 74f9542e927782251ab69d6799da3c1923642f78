@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdb8197f_7658e7a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-12-10T00:50:23Z",
+      "side": 1,
+      "message": "nice!",
+      "revId": "74f9542e927782251ab69d6799da3c1923642f78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64076c13_612e0fa5",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-12-10T00:50:23Z",
+      "side": 1,
+      "message": "nit: \"hw_composer\" -\u003e \"hwcomposer\" (here and in cuttlefish config) to match the \"ro.hardware.hwcomposer\" system prop",
+      "range": {
+        "startLine": 103,
+        "startChar": 14,
+        "endLine": 103,
+        "endChar": 25
+      },
+      "revId": "74f9542e927782251ab69d6799da3c1923642f78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a150466_c73d0be0",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2021-12-10T00:50:23Z",
+      "side": 1,
+      "message": "drm_virgl",
+      "range": {
+        "startLine": 576,
+        "startChar": 60,
+        "endLine": 576,
+        "endChar": 69
+      },
+      "revId": "74f9542e927782251ab69d6799da3c1923642f78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
