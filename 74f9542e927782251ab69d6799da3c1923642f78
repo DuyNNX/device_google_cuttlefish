@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9b23d28_44ba06af",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2021-12-10T01:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64076c13_612e0fa5",
+      "range": {
+        "startLine": 103,
+        "startChar": 14,
+        "endLine": 103,
+        "endChar": 25
+      },
+      "revId": "74f9542e927782251ab69d6799da3c1923642f78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a150466_c73d0be0",
@@ -54,6 +78,30 @@
       "writtenOn": "2021-12-10T00:50:23Z",
       "side": 1,
       "message": "drm_virgl",
+      "range": {
+        "startLine": 576,
+        "startChar": 60,
+        "endLine": 576,
+        "endChar": 69
+      },
+      "revId": "74f9542e927782251ab69d6799da3c1923642f78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "286ca7c1_0e1040df",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2021-12-10T01:13:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a150466_c73d0be0",
       "range": {
         "startLine": 576,
         "startChar": 60,
