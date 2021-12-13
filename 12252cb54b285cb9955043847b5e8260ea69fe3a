@@ -142,6 +142,30 @@
       },
       "revId": "12252cb54b285cb9955043847b5e8260ea69fe3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "565f086b_f04b024b",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2021-12-13T19:36:34Z",
+      "side": 1,
+      "message": "You can put an empty change there as a stop, if there is nothing else there.\n\n    git commit --allow-empty",
+      "parentUuid": "90be95e6_1ee4a3cf",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 63
+      },
+      "revId": "12252cb54b285cb9955043847b5e8260ea69fe3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
