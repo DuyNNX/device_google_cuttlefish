@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eb39e1b_3c7fcc67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2021-12-13T23:58:26Z",
+      "side": 1,
+      "message": "bypassing arm64 failure (known issue)",
+      "revId": "7f240c48e0341d19b442bc188ad0236e3e5ed465",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
