@@ -118,6 +118,30 @@
       },
       "revId": "12252cb54b285cb9955043847b5e8260ea69fe3a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90be95e6_1ee4a3cf",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1882601
+      },
+      "writtenOn": "2021-12-13T19:31:47Z",
+      "side": 1,
+      "message": "That makes sense. I think the only issue is that the internal supplicant change hasn\u0027t been merged yet, and it depends on this topic getting merged in first.\n\nOne solution might be merging everything internally?",
+      "parentUuid": "cc02396d_eb8aa636",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 63
+      },
+      "revId": "12252cb54b285cb9955043847b5e8260ea69fe3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
