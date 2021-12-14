@@ -16,6 +16,24 @@
       "message": "Presubmits on arm64 seem to have caught an issue with the esp image init.\n\n```\nRequested resuming a previous session (the default behavior) but the base images have changed under the overlay, making the overlay incompatible. Wiping the overlay files.\nError converting to codepage 850 Invalid argument\nCannot initialize \u0027::\u0027\nError converting to codepage 850 Invalid argument\nCannot initialize \u0027::\u0027\nError converting to codepage 850 Invalid argument\nCannot initialize \u0027::\u0027\nSubprocess 174470 exited with error code: 1\nFailed to create directories in /home/vsoc-01/esp.img.tmp\nSetup failed for InitializeEspImageImpl\n```",
       "revId": "ddf97ce6d58672fd75dbde8d926fa0784f29bcfb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6534337_01bf3b79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-12-14T01:59:00Z",
+      "side": 1,
+      "message": "Thanks for pulling that out. I\u0027ll experiment a bit with this.",
+      "parentUuid": "d04e189e_b29d9eda",
+      "revId": "ddf97ce6d58672fd75dbde8d926fa0784f29bcfb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
