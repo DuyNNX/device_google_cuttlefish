@@ -112,6 +112,9 @@ PRODUCT_VENDOR_PROPERTIES += \
     debug.c2.use_dmabufheaps=1 \
     ro.camerax.extensions.enabled=true \
 
+PRODUCT_PROPERTY_OVERRIDES += \
+    ro.zygote.disable_gl_preload=true
+
 LOCAL_BT_PROPERTIES ?= \
  vendor.ser.bt-uart?=/dev/hvc5 \
 
