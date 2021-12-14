@@ -34,6 +34,24 @@
       "parentUuid": "d04e189e_b29d9eda",
       "revId": "ddf97ce6d58672fd75dbde8d926fa0784f29bcfb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60dfec79_c2cc0d24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-12-14T06:16:48Z",
+      "side": 1,
+      "message": "rammuthiah@ mentioned that aarch64 presubmit was not active, so tested locally to make sure the changes in patchset 3 work correctly on aarch64 devices.",
+      "parentUuid": "d6534337_01bf3b79",
+      "revId": "ddf97ce6d58672fd75dbde8d926fa0784f29bcfb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
