@@ -1,0 +1,177 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000018434700",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1923678?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "e55ffa16_047c0f9b",
+        "filename": "guest/hals/gatekeeper/remote/remote_gatekeeper.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-12-15T05:35:27Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027complex\u0027, \u0027unexpected\u0027, or \u0027placeholder\u0027; see https://developers.google.com/style/inclusive-documentation#ableist-language for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 49,
+        "startChar": 9,
+        "endLine": 49,
+        "endChar": 14
+      },
+      "revId": "4fbd06bfcd8573a8299544c0b6b67e54c5064064",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000018434700",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1923678?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "ebbee1bd_432425e1",
+        "filename": "guest/hals/gatekeeper/remote/remote_gatekeeper.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-12-15T05:35:27Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027complex\u0027, \u0027unexpected\u0027, or \u0027placeholder\u0027; see https://developers.google.com/style/inclusive-documentation#ableist-language for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 50,
+        "startChar": 38,
+        "endLine": 50,
+        "endChar": 43
+      },
+      "revId": "4fbd06bfcd8573a8299544c0b6b67e54c5064064",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000018434700",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1923678?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "cbaa0138_e4c423a7",
+        "filename": "guest/hals/gatekeeper/remote/remote_gatekeeper.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-12-15T05:35:27Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027complex\u0027, \u0027unexpected\u0027, or \u0027placeholder\u0027; see https://developers.google.com/style/inclusive-documentation#ableist-language for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 51,
+        "startChar": 12,
+        "endLine": 51,
+        "endChar": 17
+      },
+      "revId": "4fbd06bfcd8573a8299544c0b6b67e54c5064064",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000018434700",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1923678?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "94188268_7bd6e091",
+        "filename": "guest/hals/keymaster/remote/remote_keymaster.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-12-15T05:35:27Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027complex\u0027, \u0027unexpected\u0027, or \u0027placeholder\u0027; see https://developers.google.com/style/inclusive-documentation#ableist-language for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 181,
+        "startChar": 7,
+        "endLine": 181,
+        "endChar": 12
+      },
+      "revId": "4fbd06bfcd8573a8299544c0b6b67e54c5064064",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000018434700",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1923678?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "38504b53_be3b3bc8",
+        "filename": "guest/hals/keymaster/remote/remote_keymaster.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-12-15T05:35:27Z",
+      "side": 1,
+      "message": "Prefer to use inclusive terms like \u0027complex\u0027, \u0027unexpected\u0027, or \u0027placeholder\u0027; see https://developers.google.com/style/inclusive-documentation#ableist-language for more details. In the case of a false positive add BYPASS_INCLUSIVE_LANGUAGE_REASON\u003dmy_reason_here to your commit message to disable this check.",
+      "range": {
+        "startLine": 210,
+        "startChar": 7,
+        "endLine": 210,
+        "endChar": 12
+      },
+      "revId": "4fbd06bfcd8573a8299544c0b6b67e54c5064064",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000018434696",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1923678?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "aea7f291_c1ac8e56",
+          "description": "Change to \"host/commands/secure_env/primary_key_builder.cpp\"",
+          "replacements": [
+            {
+              "path": "host/commands/secure_env/primary_key_builder.cpp",
+              "range": {
+                "startLine": 59,
+                "startChar": 32,
+                "endLine": 59,
+                "endChar": 44
+              },
+              "replacement": "deterministic"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "f355407c_99172115",
+        "filename": "host/commands/secure_env/primary_key_builder.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2021-12-15T05:35:27Z",
+      "side": 1,
+      "message": "Common typo found: \"determinstic\" -- should it be \"deterministic\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 59,
+        "startChar": 32,
+        "endLine": 59,
+        "endChar": 44
+      },
+      "revId": "4fbd06bfcd8573a8299544c0b6b67e54c5064064",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
