@@ -59,8 +59,17 @@ class ThreadLooper {
   typedef std::function<void()> Callback;
   typedef int32_t Serial;
 
-  Serial Post(Callback cb);
-  Serial Post(Callback cb, std::chrono::steady_clock::duration delay);
+  Serial Post(Callback cb, std::chrono::steady_clock::duration delay =
+                               std::chrono::seconds(0));
+
+  // Returns a valid serial that could be used to post a callback afterwards.
+  Serial GetNewSerial();
+
+  // Returns true if the callback was successfully posted with the passed
+  // serial, returns false otherwise.
+  bool Post(
+      Serial serial, Callback cb,
+      std::chrono::steady_clock::duration delay = std::chrono::seconds(0));
 
   void Stop();
 

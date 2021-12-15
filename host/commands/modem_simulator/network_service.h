@@ -231,6 +231,10 @@ class NetworkService : public ModemService, public std::enable_shared_from_this<
       const SignalStrength& signal_strength);
   SignalStrength GetCurrentSignalStrength();
 
+  ThreadLooper::Serial keep_signal_strength_changing_serial_{0};
+
+  void KeepSignalStrengthChangingLoop(ThreadLooper::Serial serial);
+
   /* Data / voice Registration State */
   struct NetworkRegistrationStatus {
     enum RegistrationUnsolMode {

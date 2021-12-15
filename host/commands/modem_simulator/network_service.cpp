@@ -993,7 +993,7 @@ void NetworkService::UpdateRegisterState(RegistrationState state ) {
 
   OnVoiceRegisterStateChanged();
   OnDataRegisterStateChanged();
-  OnSignalStrengthChanged();
+  KeepSignalStrengthChangingLoop(0);
 
   int cellBandwidthDownlink = 5000;
   const int UNKNOWN = 0;
@@ -1179,6 +1179,30 @@ NetworkService::SignalStrength NetworkService::GetCurrentSignalStrength() {
       break;
   }
   return result;
+}
+
+void NetworkService::KeepSignalStrengthChangingLoop(
+    ThreadLooper::Serial serial) {
+  // Makes sure only one loop is running.
+  if (serial != keep_signal_strength_changing_serial_) {
+    LOG(ERROR) << "Called with invalid serial value";
+    return;
+  }
+  signal_strength_percent_ -= 5;
+  if (signal_strength_percent_ <= 0) {
+    signal_strength_percent_ = 100;
+  }
+  keep_signal_strength_changing_serial_ = thread_looper_->GetNewSerial();
+  if (!thread_looper_->Post(
+          keep_signal_strength_changing_serial_,
+          makeSafeCallback(this,
+                           &NetworkService::KeepSignalStrengthChangingLoop,
+                           keep_signal_strength_changing_serial_),
+          std::chrono::seconds(1))) {
+    LOG(ERROR)
+        << "Failed to post callback for keeping signal strength changing";
+  }
+  OnSignalStrengthChanged();
 }
 
 /* AT+REMOTEREG: state*/
