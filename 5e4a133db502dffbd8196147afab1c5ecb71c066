@@ -22,6 +22,30 @@
       },
       "revId": "5e4a133db502dffbd8196147afab1c5ecb71c066",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d453f1bb_51f2d730",
+        "filename": "host/libs/image_aggregator/image_aggregator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-12-15T04:51:00Z",
+      "side": 1,
+      "message": "Implemented in aosp/1923677.",
+      "parentUuid": "50d40e2e_1e11bc7f",
+      "range": {
+        "startLine": 579,
+        "startChar": 2,
+        "endLine": 581,
+        "endChar": 0
+      },
+      "revId": "5e4a133db502dffbd8196147afab1c5ecb71c066",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
