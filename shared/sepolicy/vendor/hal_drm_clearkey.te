@@ -1,4 +1,4 @@
-# policy for /vendor/bin/hw/android.hardware.drm clearkey service
+# policy for /vendor/bin/hw/android.hardware.drm-service.clearkey
 type hal_drm_clearkey, domain;
 type hal_drm_clearkey_exec, exec_type, vendor_file_type, file_type;
 
@@ -6,6 +6,10 @@ init_daemon_domain(hal_drm_clearkey)
 
 hal_server_domain(hal_drm_clearkey, hal_drm)
 
-vndbinder_use(hal_drm_clearkey);
+vndbinder_use(hal_drm_clearkey)
 
-allow hal_drm_clearkey hal_allocator_server:fd use;
+allow hal_drm_clearkey servicemanager:binder { call transfer };
+allow hal_drm_clearkey hal_drm_service:service_manager add;
+allow hal_drm_clearkey { appdomain -isolated_app }:fd use;
+
+get_prop(ramdump, public_vendor_default_prop)
