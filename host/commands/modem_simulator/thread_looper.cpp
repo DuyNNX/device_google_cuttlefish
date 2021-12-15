@@ -30,26 +30,44 @@ bool ThreadLooper::Event::operator<=(const Event &other) const {
   return when <= other.when;
 }
 
-ThreadLooper::Serial ThreadLooper::Post(Callback cb) {
-  CHECK(cb != nullptr);
-
-  auto serial = next_serial_++;
-  // If it's the time to process event with delay exactly when posting
-  // a event without delay. Looper would process the event without delay firstly
-  // if when set to be std::nullptr. so set when_ to be now.
-  Insert({ std::chrono::steady_clock::now(), cb, serial });
-
-  return serial;
-}
-
 ThreadLooper::Serial ThreadLooper::Post(
     Callback cb, std::chrono::steady_clock::duration delay) {
   CHECK(cb != nullptr);
+  std::lock_guard<std::mutex> autolock(lock_);
+  next_serial_++;
+  Insert({std::chrono::steady_clock::now() + delay, cb, next_serial_});
+  cond_.notify_all();
+  return next_serial_;
+}
 
-  auto serial = next_serial_++;
-  Insert({ std::chrono::steady_clock::now() + delay, cb, serial });
+ThreadLooper::Serial ThreadLooper::GetNewSerial() {
+  std::lock_guard<std::mutex> autolock(lock_);
+  return ++next_serial_;
+}
 
-  return serial;
+bool ThreadLooper::Post(Serial serial, Callback cb,
+                        std::chrono::steady_clock::duration delay) {
+  CHECK(cb != nullptr);
+  std::lock_guard<std::mutex> autolock(lock_);
+  if (std::find_if(queue_.begin(), queue_.end(), [serial](const Event &event) {
+        return event.serial == serial;
+      }) != queue_.end()) {
+    return false;
+  }
+  Insert({std::chrono::steady_clock::now() + delay, cb, serial});
+  cond_.notify_all();
+  return true;
+}
+
+void ThreadLooper::Insert(const Event &event) {
+  // If it's the time to process event with delay exactly when posting
+  // a event without delay. Looper would process the event without delay firstly
+  // if when set to be std::nullptr. so set when_ to be now.
+  auto iter = queue_.begin();
+  while (iter != queue_.end() && *iter <= event) {
+    ++iter;
+  }
+  queue_.insert(iter, event);
 }
 
 bool ThreadLooper::CancelSerial(Serial serial) {
@@ -67,18 +85,6 @@ bool ThreadLooper::CancelSerial(Serial serial) {
   }
 
   return found;
-}
-
-void ThreadLooper::Insert(const Event &event) {
-  std::lock_guard<std::mutex> autolock(lock_);
-
-  auto iter = queue_.begin();
-  while (iter != queue_.end() && *iter <= event) {
-    ++iter;
-  }
-
-  queue_.insert(iter, event);
-  cond_.notify_all();
 }
 
 void ThreadLooper::ThreadLoop() {
