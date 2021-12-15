@@ -29,7 +29,7 @@ class NetworkService : public ModemService, public std::enable_shared_from_this<
  public:
   NetworkService(int32_t service_id_, ChannelMonitor* channel_monitor,
                  ThreadLooper* thread_looper);
-  ~NetworkService() = default;
+  ~NetworkService();
 
   NetworkService(const NetworkService &) = delete;
   NetworkService &operator=(const NetworkService &) = delete;
@@ -230,6 +230,20 @@ class NetworkService : public ModemService, public std::enable_shared_from_this<
   static std::string BuildCSQCommandResponse(
       const SignalStrength& signal_strength);
   SignalStrength GetCurrentSignalStrength();
+
+  class KeepSignalStrengthChangingLoop {
+   public:
+    KeepSignalStrengthChangingLoop(NetworkService* network_service);
+    void Start();
+
+   private:
+    void UpdateSignalStrengthCallback();
+
+    NetworkService* network_service_;
+    std::atomic_flag loop_started_;
+  };
+
+  KeepSignalStrengthChangingLoop* keep_signal_strength_changing_loop_;
 
   /* Data / voice Registration State */
   struct NetworkRegistrationStatus {
