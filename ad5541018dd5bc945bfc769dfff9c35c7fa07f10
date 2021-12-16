@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2dafd0c_eb9af2f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1416371
+      },
+      "writtenOn": "2021-12-16T19:29:14Z",
+      "side": 1,
+      "message": "For context - specifying no edition in your Android.bp will use the current default Android edition. We\u0027re migrating stuff to 2021 now, and by leaving that edition blank you\u0027ll be included in future migrations directly rather than needing to find your code and update it.\n\nI updated the Cargo.toml in case you were using it to reflect the current edition, since Cargo.toml defaults to 2015 when unspecified.",
+      "revId": "ad5541018dd5bc945bfc769dfff9c35c7fa07f10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
