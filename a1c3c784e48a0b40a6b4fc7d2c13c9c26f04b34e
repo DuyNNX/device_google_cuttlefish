@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "348ff06e_c34b08d8",
+        "filename": "host/commands/modem_simulator/thread_looper.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-12-16T01:58:46Z",
+      "side": 1,
+      "message": "It looks like the returned Serial value was originally intended only for being passed back to CancelSerial, but now it\u0027s also being used indirectly to enforce that NetworkService only has a single instance of the signal strength changing mechanism.\n\nRather than changing the ThreadLooper API to expose more functions working with Serials, what do you think of holding on to a std::atomic_flag inside NetworkService to keep track of whether the single strength changing mechanism is running? Something like\n\n  NetworkService::StartSignalStrengthChanging() {\n    if (signal_strength_changing_.test_and_set()) {\n      LOG(ERORR) \u003c\u003c \"Signal strength is already changing automatically\";\n    } else {\n      MakeCallback(UpdateSignalStrengthCallback, delay);\n    }\n  }\n  \n  NetworkService::UpdateSignalStrengthCallback() {\n    signal_strength_percent_ \u003d ...;\n    MakeCallback(UpdateSignalStrengthCallback, delay);\n  }\n\nThis keeps the instance state semantics close to the intended functionality of having only a single recurring callback, and doesn\u0027t require changing ThreadLooper.",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 8
+      },
+      "revId": "a1c3c784e48a0b40a6b4fc7d2c13c9c26f04b34e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
