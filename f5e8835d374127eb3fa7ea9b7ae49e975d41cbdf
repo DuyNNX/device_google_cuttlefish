@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f422307_98bf11a5",
+        "filename": "shared/config/wpa_supplicant.rc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1146974
+      },
+      "writtenOn": "2021-12-16T03:58:23Z",
+      "side": 1,
+      "message": "Did you remove `-dd` option to avoid log spam?\nIf it is acceptable, adding `-dd` will be better to debug in the future for the cf.",
+      "range": {
+        "startLine": 4,
+        "startChar": 8,
+        "endLine": 4,
+        "endChar": 28
+      },
+      "revId": "f5e8835d374127eb3fa7ea9b7ae49e975d41cbdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
