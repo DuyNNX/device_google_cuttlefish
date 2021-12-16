@@ -22,6 +22,30 @@
       },
       "revId": "f5e8835d374127eb3fa7ea9b7ae49e975d41cbdf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7787b174_14724056",
+        "filename": "shared/config/wpa_supplicant.rc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2021-12-16T08:32:57Z",
+      "side": 1,
+      "message": "Added `-dd` option to wpa_supplicant service for debugging",
+      "parentUuid": "5f422307_98bf11a5",
+      "range": {
+        "startLine": 4,
+        "startChar": 8,
+        "endLine": 4,
+        "endChar": 28
+      },
+      "revId": "f5e8835d374127eb3fa7ea9b7ae49e975d41cbdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
