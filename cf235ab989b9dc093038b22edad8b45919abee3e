@@ -22,6 +22,30 @@
       },
       "revId": "cf235ab989b9dc093038b22edad8b45919abee3e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f3659f4_2d3510f2",
+        "filename": "shared/sepolicy/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1208973
+      },
+      "writtenOn": "2021-12-21T15:45:23Z",
+      "side": 1,
+      "message": "/shruggie\n\nEither way works for me.  Or adding him to the core policy?",
+      "parentUuid": "f4642357_97dd814a",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 21
+      },
+      "revId": "cf235ab989b9dc093038b22edad8b45919abee3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
