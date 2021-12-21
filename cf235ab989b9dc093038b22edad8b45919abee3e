@@ -46,6 +46,30 @@
       },
       "revId": "cf235ab989b9dc093038b22edad8b45919abee3e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0719c4cd_d756cb91",
+        "filename": "shared/sepolicy/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1060831
+      },
+      "writtenOn": "2021-12-21T15:46:38Z",
+      "side": 1,
+      "message": "I\u0027m fine with it as is if you are.",
+      "parentUuid": "1f3659f4_2d3510f2",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 21
+      },
+      "revId": "cf235ab989b9dc093038b22edad8b45919abee3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
