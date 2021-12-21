@@ -22,6 +22,30 @@
       },
       "revId": "a1c3c784e48a0b40a6b4fc7d2c13c9c26f04b34e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04cc3214_d1fc4b5f",
+        "filename": "host/commands/modem_simulator/thread_looper.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2021-12-21T20:01:26Z",
+      "side": 1,
+      "message": "Done. Removed changes in ThreadLooper and scoped the suggested changes into a nested class to avoid future wrong callings of UpdateSignalStrengthCallback that could result on having extra and undetected loops running.",
+      "parentUuid": "348ff06e_c34b08d8",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 8
+      },
+      "revId": "a1c3c784e48a0b40a6b4fc7d2c13c9c26f04b34e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
