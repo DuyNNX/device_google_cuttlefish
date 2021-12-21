@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de14ed4e_7cbb9136",
+        "filename": "host/commands/modem_simulator/network_service.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-12-21T22:18:30Z",
+      "side": 1,
+      "message": "Can this be a std::unique_ptr or possibly even a regular member? go/cpp-primer#unique_ptr describes the motivations for using std::unique_ptr.\n\nThe way to make it a non-pointer member would be to invoke the constructor in the NetworkService member initializer list, i.e.\n\n  NetworkService::NetworkService(int32_t service_id,\n                                 ChannelMonitor* channel_monitor,\n                                 ThreadLooper* thread_looper)\n      : ModemService(service_id, this-\u003eInitializeCommandHandlers(),\n                     channel_monitor, thread_looper),\n        keep_signal_strength_changing_loop_(this) {\n    InitializeServiceState();\n  }\n\nThis is the syntax for invoking a constructor on a class member instance that doesn\u0027t have a no-argument constructor.",
+      "range": {
+        "startLine": 304,
+        "startChar": 2,
+        "endLine": 304,
+        "endChar": 33
+      },
+      "revId": "36ac0109aff068faed1330c2a8abc9fb714180bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
