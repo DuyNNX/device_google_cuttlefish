@@ -70,6 +70,30 @@
       },
       "revId": "cf235ab989b9dc093038b22edad8b45919abee3e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6210d9b6_3536f7b9",
+        "filename": "shared/sepolicy/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1208973
+      },
+      "writtenOn": "2021-12-21T15:51:18Z",
+      "side": 1,
+      "message": "Then I\u0027ll keep it like this for now since it\u0027s easier. \u003d)  Thanks!",
+      "parentUuid": "0719c4cd_d756cb91",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 21
+      },
+      "revId": "cf235ab989b9dc093038b22edad8b45919abee3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
