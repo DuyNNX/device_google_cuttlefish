@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0992b2e_c7010c70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1125923
+      },
+      "writtenOn": "2021-12-23T05:13:17Z",
+      "side": 1,
+      "message": "-2 because this CL is for testing purposes.",
+      "revId": "0547cd3812e9c0bdf84d84f7ad2fa8ad70c8d546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
