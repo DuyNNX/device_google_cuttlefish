@@ -39,6 +39,8 @@
 
 // Taken from external/avb/libavb/avb_slot_verify.c; this define is not in the headers
 #define VBMETA_MAX_SIZE 65536ul
+// Taken from external/avb/avbtool.py; this define is not in the headers
+#define MAX_AVB_METADATA_SIZE 69632ul
 
 DECLARE_string(system_image_dir);
 
@@ -534,6 +536,7 @@ class GeneratePersistentBootconfig : public Feature {
                             "\n") +
         "\n";
     ssize_t bytesWritten = WriteAll(bootconfig_fd, bootconfig);
+    LOG(DEBUG) << "bootconfig size is " << bytesWritten;
     if (bytesWritten != bootconfig.size()) {
       LOG(ERROR) << "Failed to write contents of bootconfig to \""
                  << bootconfig_path << "\"";
@@ -542,11 +545,28 @@ class GeneratePersistentBootconfig : public Feature {
     LOG(DEBUG) << "Bootconfig parameters from vendor boot image and config are "
                << ReadFile(bootconfig_path);
 
-    const off_t bootconfig_size_bytes =
-        AlignToPowerOf2(bootconfig.size(), PARTITION_SIZE_SHIFT);
-    if (bootconfig_fd->Truncate(bootconfig_size_bytes) != 0) {
-      LOG(ERROR) << "`truncate --size=" << bootconfig_size_bytes << " bytes "
+    if (bootconfig_fd->Truncate(bytesWritten) != 0) {
+      LOG(ERROR) << "`truncate --size=" << bytesWritten << " bytes "
                  << bootconfig_path << "` failed:" << bootconfig_fd->StrError();
+      return false;
+    }
+    bootconfig_fd->Close();
+
+    const off_t bootconfig_size_bytes = AlignToPowerOf2(
+        MAX_AVB_METADATA_SIZE + bytesWritten, PARTITION_SIZE_SHIFT);
+
+    auto avbtool_path = HostBinaryPath("avbtool");
+    Command avb_cmd(avbtool_path);
+    avb_cmd.AddParameter("add_hash_footer");
+    avb_cmd.AddParameter("--image");
+    avb_cmd.AddParameter(bootconfig_path);
+    avb_cmd.AddParameter("--partition_size");
+    avb_cmd.AddParameter(bootconfig_size_bytes);
+    avb_cmd.AddParameter("--partition_name");
+    avb_cmd.AddParameter("bootconfig");
+    int success = avb_cmd.Start().Wait();
+    if (success != 0) {
+      LOG(ERROR) << "Unable to run avbtool. Exited with status " << success;
       return false;
     }
     return true;
