@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b4fb87a_b5b47913",
+        "filename": "host/frontend/operator_proxy/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-12-28T22:17:26Z",
+      "side": 1,
+      "message": "nit: Can these definitions be moved into the `if (FLAGS_use_secure_http) {` block?\n\nhttps://google.github.io/styleguide/cppguide.html#Local_Variables\n\n\u003e C++ allows you to declare variables anywhere in a function. We encourage you to declare them in as local a scope as possible, and as close to the first use as possible.",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "revId": "b76b4201eaa12090e78f99e9e905b357b86713a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79332181_3c25ccad",
+        "filename": "host/frontend/operator_proxy/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2021-12-28T22:17:26Z",
+      "side": 1,
+      "message": "nit: CHECK(context)",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 14
+      },
+      "revId": "b76b4201eaa12090e78f99e9e905b357b86713a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
