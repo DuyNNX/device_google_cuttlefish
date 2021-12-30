@@ -4893,6 +4893,21 @@ onRequest (int request, void *data, size_t datalen, RIL_Token t)
         case RIL_REQUEST_GET_BARRING_INFO:
             RIL_onRequestComplete(t, RIL_E_SUCCESS, NULL, 0);
             break;
+<<<<<<< HEAD   (33eb1e Merge "Add audio impls for 64-bit audioserver" into android1)
+=======
+        case RIL_REQUEST_SET_DATA_THROTTLING:
+            RIL_onRequestComplete(t, RIL_E_SUCCESS, NULL, 0);
+            break;
+        case RIL_REQUEST_START_KEEPALIVE:
+            requestStartKeepalive(t);
+            break;
+        case RIL_REQUEST_STOP_KEEPALIVE:
+            RIL_onRequestComplete(t, RIL_E_SUCCESS, NULL, 0);
+            break;
+        case RIL_REQUEST_SET_UNSOLICITED_RESPONSE_FILTER:
+            RIL_onRequestComplete(t, RIL_E_SUCCESS, NULL, 0);
+            break;
+>>>>>>> CHANGE (35e9c9 Update missing/incorrect responses for IRadio)
         default:
             RLOGD("Request not supported. Tech: %d",TECH(sMdmInfo));
             RIL_onRequestComplete(t, RIL_E_REQUEST_NOT_SUPPORTED, NULL, 0);
