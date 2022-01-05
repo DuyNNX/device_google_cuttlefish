@@ -22,9 +22,7 @@
 #include <vector>
 
 #include "common/libs/fs/shared_fd.h"
-
-using android::base::Error;
-using android::base::Result;
+#include "common/libs/utils/result.h"
 
 // This would use android::base::ReceiveFileDescriptors, but it silently drops
 // SCM_CREDENTIALS control messages.
@@ -58,7 +56,7 @@ Result<ControlMessage> ControlMessage::FromFileDescriptors(
   for (int i = 0; i < fds.size(); i++) {
     int fd_copy = fds[i]->Fcntl(F_DUPFD_CLOEXEC, 3);
     if (fd_copy < 0) {
-      return Error() << "Failed to duplicate fd: " << fds[i]->StrError();
+      return CF_ERR() << "Failed to duplicate fd: " << fds[i]->StrError();
     }
     message.fds_.push_back(fd_copy);
     // Following the CMSG_DATA spec, use memcpy to avoid alignment issues.
@@ -168,11 +166,9 @@ Result<std::vector<SharedFD>> UnixSocketMessage::FileDescriptors() {
   std::vector<SharedFD> fds;
   for (const auto& control_message : control) {
     if (control_message.IsFileDescriptors()) {
-      auto additional_fds = control_message.AsSharedFDs();
-      if (!additional_fds.ok()) {
-        return Error() << "Failed to get FDs: " << additional_fds.error();
-      }
-      fds.insert(fds.end(), additional_fds->begin(), additional_fds->end());
+      auto additional_fds =
+          CF_EXPECT(control_message.AsSharedFDs(), "Failed to get FDs");
+      fds.insert(fds.end(), additional_fds.begin(), additional_fds.end());
     }
   }
   return fds;
@@ -189,20 +185,17 @@ Result<ucred> UnixSocketMessage::Credentials() {
   std::vector<ucred> credentials;
   for (const auto& control_message : control) {
     if (control_message.IsCredentials()) {
-      auto creds = control_message.AsCredentials();
-      if (!creds.ok()) {
-        return Error() << "Message claims to have credentials but does not: "
-                       << creds.error();
-      }
-      credentials.push_back(*creds);
+      auto creds = CF_EXPECT(control_message.AsCredentials(),
+                             "Message claims to have credentials but does not");
+      credentials.push_back(creds);
     }
   }
   if (credentials.size() == 0) {
-    return Error() << "No credentials present";
+    return CF_ERR() << "No credentials present";
   } else if (credentials.size() == 1) {
     return credentials[0];
   } else {
-    return Error() << "Excepted 1 credential, received " << credentials.size();
+    return CF_ERR() << "Excepted 1 credential, received " << credentials.size();
   }
 }
 
@@ -215,8 +208,8 @@ UnixMessageSocket::UnixMessageSocket(SharedFD socket) : socket_(socket) {
 Result<void> UnixMessageSocket::EnableCredentials(bool enable) {
   int flag = enable ? 1 : 0;
   if (socket_->SetSockOpt(SOL_SOCKET, SO_PASSCRED, &flag, sizeof(flag)) != 0) {
-    return Error() << "Could not set credential status to " << enable << ": "
-                   << socket_->StrError();
+    return CF_ERR() << "Could not set credential status to " << enable << ": "
+                    << socket_->StrError();
   }
   return {};
 }
