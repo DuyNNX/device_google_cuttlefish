@@ -15,6 +15,8 @@
 
 #include "host/libs/websocket/websocket_handler.h"
 
+#include <netinet/in.h>
+
 #include <android-base/logging.h>
 #include <libwebsockets.h>
 
