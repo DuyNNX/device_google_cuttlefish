@@ -166,6 +166,14 @@ void CuttlefishConfig::set_hwcomposer(const std::string& name) {
   (*dictionary_)[kHWComposer] = name;
 }
 
+static constexpr char kEnableUdmabuf[] = "enable_udmabuf";
+void CuttlefishConfig::set_enable_udmabuf(const bool enable_udmabuf) {
+  (*dictionary_)[kEnableUdmabuf] = enable_udmabuf;
+}
+bool CuttlefishConfig::enable_udmabuf() const {
+  return (*dictionary_)[kEnableUdmabuf].asBool();
+}
+
 static constexpr char kCpus[] = "cpus";
 int CuttlefishConfig::cpus() const { return (*dictionary_)[kCpus].asInt(); }
 void CuttlefishConfig::set_cpus(int cpus) { (*dictionary_)[kCpus] = cpus; }
