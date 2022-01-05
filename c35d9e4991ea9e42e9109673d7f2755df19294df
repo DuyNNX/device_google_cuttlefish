@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af9220d4_3058e876",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-01-05T18:19:57Z",
+      "side": 1,
+      "message": "optional: maybe enable_gpu_udmabuf and prefix other places with gpu_ since this is virtio gpu specific",
+      "range": {
+        "startLine": 108,
+        "startChar": 12,
+        "endLine": 108,
+        "endChar": 26
+      },
+      "revId": "c35d9e4991ea9e42e9109673d7f2755df19294df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
