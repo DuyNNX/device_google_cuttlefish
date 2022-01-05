@@ -7,11 +7,9 @@
 
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/utils/files.h"
+#include "common/libs/utils/result.h"
 #include "common/libs/utils/subprocess.h"
 #include "host/libs/config/mbr.h"
-
-using android::base::Error;
-using android::base::Result;
 
 namespace cuttlefish {
 
@@ -269,19 +267,19 @@ class InitializeDataImageImpl : public InitializeDataImage {
     }
     if (!FileHasContent(data_path_.Path())) {
       if (config_.data_policy() == kDataPolicyUseExisting) {
-        return Error() << "A data image must exist to use -data_policy="
-                       << kDataPolicyUseExisting;
+        return CF_ERR("A data image must exist to use -data_policy="
+                      << kDataPolicyUseExisting);
       } else if (config_.data_policy() == kDataPolicyResizeUpTo) {
-        return Error() << data_path_.Path()
-                       << " does not exist, but resizing was requested";
+        return CF_ERR(data_path_.Path()
+                      << " does not exist, but resizing was requested");
       }
       return DataImageAction::kCreateImage;
     }
     if (GetFsType(data_path_.Path()) != config_.userdata_format()) {
       if (config_.data_policy() == kDataPolicyResizeUpTo) {
-        return Error()
-               << "Changing the fs format is incompatible with -data_policy="
-               << kDataPolicyResizeUpTo;
+        return CF_ERR(
+            "Changing the fs format is incompatible with -data_policy="
+            << kDataPolicyResizeUpTo);
       }
       return DataImageAction::kCreateImage;
     }
@@ -299,30 +297,31 @@ class InitializeDataImageImpl : public InitializeDataImage {
       case DataImageAction::kCreateImage: {
         RemoveFile(data_path_.Path());
         if (config_.blank_data_image_mb() == 0) {
-          return Error() << "Expected `-blank_data_image_mb` to be set for "
-                         << "image creation.";
+          return CF_ERR("Expected `-blank_data_image_mb` to be set for "
+                        << "image creation.");
         }
         bool success =
             CreateBlankImage(data_path_.Path(), config_.blank_data_image_mb(),
                              config_.userdata_format());
         if (!success) {
-          return Error() << "Failed to create a blank image at \""
-                         << data_path_.Path() << "\" with size "
-                         << config_.blank_data_image_mb() << " and format \""
-                         << config_.userdata_format() << "\"";
+          return CF_ERR("Failed to create a blank image at \""
+                        << data_path_.Path() << "\" with size "
+                        << config_.blank_data_image_mb() << " and format \""
+                        << config_.userdata_format() << "\"");
         }
         return {};
       }
       case DataImageAction::kResizeImage: {
         if (config_.blank_data_image_mb() == 0) {
-          return Error() << "Expected `-blank_data_image_mb` to be set for "
-                         << "image resizing.";
+          return CF_ERR("Expected `-blank_data_image_mb` to be set for "
+                        << "image resizing.");
         }
         bool success = ResizeImage(config_, data_path_.Path(),
                                    config_.blank_data_image_mb());
         if (!success) {
-          return Error() << "Failed to resize \"" << data_path_.Path()
-                         << "\" to " << config_.blank_data_image_mb() << " MB";
+          return CF_ERR("Failed to resize \"" << data_path_.Path() << "\" to "
+                                              << config_.blank_data_image_mb()
+                                              << " MB");
         }
         return {};
       }
