@@ -46,6 +46,30 @@
       },
       "revId": "c35d9e4991ea9e42e9109673d7f2755df19294df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67ff9f0a_e91d0312",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-01-05T19:27:42Z",
+      "side": 1,
+      "message": "I think the hwcomposer flag can be left as is since it is more of a guest android configuration and doesn\u0027t affect virtio gpu.",
+      "parentUuid": "a39dc85d_846cf72d",
+      "range": {
+        "startLine": 108,
+        "startChar": 12,
+        "endLine": 108,
+        "endChar": 26
+      },
+      "revId": "c35d9e4991ea9e42e9109673d7f2755df19294df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
