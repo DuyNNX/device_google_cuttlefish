@@ -22,6 +22,30 @@
       },
       "revId": "c35d9e4991ea9e42e9109673d7f2755df19294df",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a39dc85d_846cf72d",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-01-05T19:22:42Z",
+      "side": 1,
+      "message": "Done for this change.  Looks like hwcomposer doesn\u0027t follow this convention, will do in subsequent change.",
+      "parentUuid": "af9220d4_3058e876",
+      "range": {
+        "startLine": 108,
+        "startChar": 12,
+        "endLine": 108,
+        "endChar": 26
+      },
+      "revId": "c35d9e4991ea9e42e9109673d7f2755df19294df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
