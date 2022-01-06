@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b051c495_94407e4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2022-01-06T19:57:19Z",
+      "side": 1,
+      "message": "Please note that all the code under \"common\" is just copied right from hardware/identity/interfaces/common. I ran it through the code formatter to make the submit hook happy, but there aren\u0027t any actual code changes.",
+      "revId": "c63692c84834ea1d7bdbb8ae39b790f254fcb1ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
