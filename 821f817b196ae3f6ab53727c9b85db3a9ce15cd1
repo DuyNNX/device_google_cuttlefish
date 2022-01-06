@@ -22,6 +22,30 @@
       },
       "revId": "821f817b196ae3f6ab53727c9b85db3a9ce15cd1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7310fa2d_a77d1814",
+        "filename": "shared/device.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2022-01-06T00:36:12Z",
+      "side": 1,
+      "message": "The name p2p-dev-* is determined by wpa_supplicant when creating p2p\ninterface using wpa_supplicant.",
+      "parentUuid": "9513281e_3e7af1b7",
+      "range": {
+        "startLine": 108,
+        "startChar": 26,
+        "endLine": 108,
+        "endChar": 39
+      },
+      "revId": "821f817b196ae3f6ab53727c9b85db3a9ce15cd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
