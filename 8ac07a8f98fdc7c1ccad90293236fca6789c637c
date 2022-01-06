@@ -22,6 +22,30 @@
       },
       "revId": "8ac07a8f98fdc7c1ccad90293236fca6789c637c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a5c4090_c6fe285a",
+        "filename": "guest/hals/nfc/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1306902
+      },
+      "writtenOn": "2022-01-06T09:19:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5ff0d6d_92ff4126",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 29
+      },
+      "revId": "8ac07a8f98fdc7c1ccad90293236fca6789c637c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
