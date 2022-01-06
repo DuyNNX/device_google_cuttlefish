@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9513281e_3e7af1b7",
+        "filename": "shared/device.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-01-06T00:09:40Z",
+      "side": 1,
+      "message": "Is this a standard name? Any reason to use this over p2p0 ?",
+      "range": {
+        "startLine": 108,
+        "startChar": 26,
+        "endLine": 108,
+        "endChar": 39
+      },
+      "revId": "821f817b196ae3f6ab53727c9b85db3a9ce15cd1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
