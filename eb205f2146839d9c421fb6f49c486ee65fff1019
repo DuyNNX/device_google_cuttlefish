@@ -1,0 +1,47 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000018958359",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1940042?revision\u003d2",
+      "fixSuggestions": [
+        {
+          "fixId": "d08dc5d0_ecefcd4e",
+          "description": "Change to \"guest/hals/identity/libeic/EicPresentation.h\"",
+          "replacements": [
+            {
+              "path": "guest/hals/identity/libeic/EicPresentation.h",
+              "range": {
+                "startLine": 122,
+                "startChar": 10,
+                "endLine": 122,
+                "endChar": 21
+              },
+              "replacement": "retrieving"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "5dd507bf_2c784347",
+        "filename": "guest/hals/identity/libeic/EicPresentation.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-01-06T21:10:32Z",
+      "side": 1,
+      "message": "Common typo found: \"retrieveing\" -- should it be \"retrieving\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 122,
+        "startChar": 10,
+        "endLine": 122,
+        "endChar": 21
+      },
+      "revId": "eb205f2146839d9c421fb6f49c486ee65fff1019",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
