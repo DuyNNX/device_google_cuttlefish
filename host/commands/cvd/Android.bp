@@ -37,6 +37,7 @@ cc_binary_host {
         "libcuttlefish_host_config",
     ],
     required: [
+        "cvd_internal_display",
         "cvd_internal_host_bugreport",
         "cvd_internal_start",
         "cvd_internal_status",

@@ -43,6 +43,7 @@ namespace {
 
 using android::base::Error;
 
+constexpr char kDisplayBin[] = "cvd_internal_display";
 constexpr char kHostBugreportBin[] = "cvd_internal_host_bugreport";
 constexpr char kStartBin[] = "cvd_internal_start";
 constexpr char kStatusBin[] = "cvd_internal_status";
@@ -65,6 +66,7 @@ Commands:
   kill-server         Kill the cvd_server background process.
   status              Check and print the state of a running instance.
   host_bugreport      Capture a host bugreport, including configs, logs, and tombstones.
+  display             Add, list, or remove displays for a running instance.
 
 Args:
   <command args>      Each command has its own set of args. See cvd help <command>.
@@ -82,7 +84,8 @@ const std::map<std::string, std::string> CommandToBinaryMap = {
     {"stop", kStopBin},
     {"stop_cvd", kStopBin},
     {"clear", kClearBin},
-    {"fleet", kFleetBin}};
+    {"fleet", kFleetBin},
+    {"display", kDisplayBin}};
 
 class CvdServer {
  public:
