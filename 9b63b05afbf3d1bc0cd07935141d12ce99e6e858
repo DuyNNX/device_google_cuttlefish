@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e1e50da_4a0635d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-01-10T18:57:03Z",
+      "side": 1,
+      "message": "thanks for the quick cl.",
+      "revId": "9b63b05afbf3d1bc0cd07935141d12ce99e6e858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4161109_e419b60e",
+        "filename": "shared/permissions/cuttlefish_excluded_hardware.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-01-10T18:57:03Z",
+      "side": 1,
+      "message": "let\u0027s add a comment referencing b/208794808, so we have the context on why this feature is currently disabled.",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 74
+      },
+      "revId": "9b63b05afbf3d1bc0cd07935141d12ce99e6e858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
