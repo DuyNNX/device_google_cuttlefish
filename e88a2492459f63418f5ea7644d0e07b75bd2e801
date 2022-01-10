@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4d5abbf_b46e1f5e",
+        "filename": "host/libs/confui/host_renderer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-01-10T21:14:15Z",
+      "side": 1,
+      "message": "This should be CHECK_GT: if display_configs.size() is X, the last valid display number is X-1",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 10
+      },
+      "revId": "e88a2492459f63418f5ea7644d0e07b75bd2e801",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
