@@ -16,4 +16,5 @@
 <permissions>
     <unavailable-feature name="android.software.print" />
     <unavailable-feature name="android.software.voice_recognizers" />
+    <unavailable-feature name="android.hardware.telephony.subscription" />
 </permissions>
