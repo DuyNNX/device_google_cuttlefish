@@ -39,6 +39,30 @@
       },
       "revId": "9b63b05afbf3d1bc0cd07935141d12ce99e6e858",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef12c71b_66a181fd",
+        "filename": "shared/permissions/cuttlefish_excluded_hardware.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1121388
+      },
+      "writtenOn": "2022-01-10T19:02:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e4161109_e419b60e",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 74
+      },
+      "revId": "9b63b05afbf3d1bc0cd07935141d12ce99e6e858",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
