@@ -16,6 +16,23 @@
       "message": "running presubmit test",
       "revId": "31e1e76d4fbfdbdec3b0a5beee201331c7ff2f09",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8b28530_01ac37b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-01-10T21:03:50Z",
+      "side": 1,
+      "message": "Confirmation UI frames are rendered by TEE UI libraries. The libraries use DPI, dot per inch. The higher DPI is given, the more pixels are used to render the same UI so that the look eventually remains the same across devices. \n\nDPI given via command line to cuttlefish guides the guest graphic-related libraries to figure out how dense the pixels should be to look alike. \n\nThe thing is that the cuttlefish webRTC client screen is NOT the guest device display, at least as of now. \n\nThus, we\u0027ve used a fixed DPI tailored for an 27 inch average monitor or so -- e.g. that looks good on my home monitor and my office monitors. And, the guest DPI did not change the DPI for confirmation UI frames. \n\nAs of this change, even though it looks ugly, the guest DPI does affect proportionally; just like the Android frames are affected by DPI even when the frames look ugly on the web browsers. ",
+      "revId": "31e1e76d4fbfdbdec3b0a5beee201331c7ff2f09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
