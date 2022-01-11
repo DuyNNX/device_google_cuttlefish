@@ -97,7 +97,7 @@ DEFINE_bool(use_random_serial, false,
             "Whether to use random serial for the device.");
 DEFINE_string(vm_manager, "",
               "What virtual machine manager to use, one of {qemu_cli, crosvm}");
-DEFINE_string(gpu_mode, cuttlefish::kGpuModeAuto,
+DEFINE_string(gpu_mode, cuttlefish::kGpuModeGuestSwiftShader,
               "What gpu configuration to use, one of {auto, drm_virgl, "
               "gfxstream, guest_swiftshader}");
 DEFINE_string(hwcomposer, cuttlefish::kHwComposerAuto,
