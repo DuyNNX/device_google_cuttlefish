@@ -22,6 +22,30 @@
       },
       "revId": "e88a2492459f63418f5ea7644d0e07b75bd2e801",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57b3286d_9c7d301e",
+        "filename": "host/libs/confui/host_renderer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-01-11T17:58:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4d5abbf_b46e1f5e",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 10
+      },
+      "revId": "e88a2492459f63418f5ea7644d0e07b75bd2e801",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
