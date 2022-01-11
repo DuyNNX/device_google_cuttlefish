@@ -1,4 +1,18 @@
 {
   "name": "com.android.wifi.hal",
-  "version": 1
+  "version": 1,
+  "supportsRebootlessUpdate": true,
+  "services": [
+	  {
+		  "serviceName": "wpa_supplicant",
+		  "lazy": true,
+		  "providedHalInterfaces": [
+			  "android.hardware.wifi.supplicant@1.0::ISupplicant/default",
+			  "android.hardware.wifi.supplicant@1.1::ISupplicant/default",
+			  "android.hardware.wifi.supplicant@1.2::ISupplicant/default",
+			  "android.hardware.wifi.supplicant@1.3::ISupplicant/default",
+			  "android.hardware.wifi.supplicant@1.4::ISupplicant/default"
+		  ]
+	  }
+  ]
 }
