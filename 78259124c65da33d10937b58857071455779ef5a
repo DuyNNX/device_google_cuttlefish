@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d9be14d_491ffb3e",
+        "filename": "build/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-01-11T21:26:51Z",
+      "side": 1,
+      "message": "I think this should be cvd_host_seccomp_policy_aarch64 now that you renamed it above.",
+      "range": {
+        "startLine": 219,
+        "startChar": 26,
+        "endLine": 219,
+        "endChar": 55
+      },
+      "revId": "78259124c65da33d10937b58857071455779ef5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
