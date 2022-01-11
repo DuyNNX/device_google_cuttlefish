@@ -14,3 +14,4 @@ service wpa_supplicant /apex/com.android.wifi.hal/bin/hw/wpa_supplicant_cf -g@an
     group system wifi inet
     disabled
     oneshot
+    namespace mnt
