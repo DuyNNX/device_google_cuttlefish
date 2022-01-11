@@ -44,7 +44,8 @@ DISABLE_RILD_OEM_HOOK := true
 
 # TODO(b/205788876) remove this condition when openwrt has an image for arm.
 ifndef PRODUCT_ENFORCE_MAC80211_HWSIM
-PRODUCT_ENFORCE_MAC80211_HWSIM := true
+# default to false for prototype so we can test the wifi APEX
+PRODUCT_ENFORCE_MAC80211_HWSIM := false
 endif
 
 PRODUCT_SET_DEBUGFS_RESTRICTIONS := true
