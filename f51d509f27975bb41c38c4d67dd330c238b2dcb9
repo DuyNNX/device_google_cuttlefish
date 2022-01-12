@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bfec9c3_bd84d74a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1317851
+      },
+      "writtenOn": "2022-01-12T11:29:59Z",
+      "side": 1,
+      "message": "$ cvd fleet\nGroup:\n  Assembly dir: /usr/local/google/home/herbertxue/cuttlefish_assembly\n  Instances:\n    cvd-5\n      Dir: /usr/local/google/home/herbertxue/cuttlefish/instances/cvd-5\n      Web access: https://0.0.0.0:8447/client.html?deviceId\u003dcvd-5\n      Adb serial: 0.0.0.0:6524\n      Webrtc port: 8447\n      Display: 720 x 1280 (1280) \n      Status: Running",
+      "revId": "f51d509f27975bb41c38c4d67dd330c238b2dcb9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
