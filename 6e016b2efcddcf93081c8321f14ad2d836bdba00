@@ -52,6 +52,24 @@
       "parentUuid": "5499ca8d_933913c3",
       "revId": "6e016b2efcddcf93081c8321f14ad2d836bdba00",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6afeb3ed_b8f0de39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-01-12T23:00:24Z",
+      "side": 1,
+      "message": "Yes, internal master is fine. I\u0027m looking into what I can remove from that side now we have updated AOSP, which will hopefully make building ATV devices from AOSP reference easier.",
+      "parentUuid": "8033be84_3a3376eb",
+      "revId": "6e016b2efcddcf93081c8321f14ad2d836bdba00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
