@@ -70,6 +70,29 @@
       "parentUuid": "8033be84_3a3376eb",
       "revId": "6e016b2efcddcf93081c8321f14ad2d836bdba00",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37e2636f_2ed567ba",
+        "filename": "shared/tv/device_vendor.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1608690
+      },
+      "writtenOn": "2022-01-12T23:03:13Z",
+      "side": 1,
+      "message": "Should we remove this? \n\n1. This file\u0027s name device_vendor.mk. I think only vendor partition modules should be in this file. \n\n2. This is already installed in atv_system.mk (https://source.corp.google.com/android/device/google/atv/products/atv_system.mk;rcl\u003d795528cf3ae79843263b449c40d645a2db760aa1;l\u003d108) which is inherited by atv_generic_system.mk, so it should be safe to remove.",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 100
+      },
+      "revId": "6e016b2efcddcf93081c8321f14ad2d836bdba00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
