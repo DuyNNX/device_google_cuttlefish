@@ -16,6 +16,24 @@
       "message": "We can merge this if it makes maintenance easier but did something break again after aosp/1905114? I\u0027m surprised it\u0027s back to not booting so soon after that.",
       "revId": "6e016b2efcddcf93081c8321f14ad2d836bdba00",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5499ca8d_933913c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-01-12T22:52:58Z",
+      "side": 1,
+      "message": "Yes, this was tested with ToT AOSP master from today. It does not reach boot complete. Ultimately, this target will keep breaking if its configuration structure continues to deviate from the phone target. Hopefully this alignment will address that going forward.",
+      "parentUuid": "f8401c42_d6850db5",
+      "revId": "6e016b2efcddcf93081c8321f14ad2d836bdba00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
