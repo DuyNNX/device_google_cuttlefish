@@ -111,6 +111,30 @@
       },
       "revId": "6e016b2efcddcf93081c8321f14ad2d836bdba00",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3c09670_2e55a74d",
+        "filename": "shared/tv/device_vendor.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-01-12T23:08:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37e2636f_2ed567ba",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 100
+      },
+      "revId": "6e016b2efcddcf93081c8321f14ad2d836bdba00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
