@@ -34,6 +34,24 @@
       "parentUuid": "f8401c42_d6850db5",
       "revId": "6e016b2efcddcf93081c8321f14ad2d836bdba00",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8033be84_3a3376eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1045544
+      },
+      "writtenOn": "2022-01-12T22:59:02Z",
+      "side": 1,
+      "message": "I guess something is out of sync between AOSP and our internal master branch as boot tests are passing on ToT for us (and partners recently confirmed they can create their own custom cuttlefish targets based on the code as of December 2021): https://android-build.googleplex.com/builds/tests/view?invocationId\u003dI92000010007751971\u0026testResultId\u003dTR27927852906664964\n\nIt\u0027d be interesting to find out what it was. Can you share the logcat from your test in the bug?\n\nAnyway, +2!",
+      "parentUuid": "5499ca8d_933913c3",
+      "revId": "6e016b2efcddcf93081c8321f14ad2d836bdba00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
