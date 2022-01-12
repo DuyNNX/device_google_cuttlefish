@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8401c42_d6850db5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1045544
+      },
+      "writtenOn": "2022-01-12T22:49:04Z",
+      "side": 1,
+      "message": "We can merge this if it makes maintenance easier but did something break again after aosp/1905114? I\u0027m surprised it\u0027s back to not booting so soon after that.",
+      "revId": "6e016b2efcddcf93081c8321f14ad2d836bdba00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
