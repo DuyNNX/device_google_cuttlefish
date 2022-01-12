@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f27860e_5ae92c73",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-01-12T01:46:12Z",
+      "side": 1,
+      "message": "This logic looks relevant only if the generated file is too small, can it error out if the file is too large?",
+      "range": {
+        "startLine": 598,
+        "startChar": 60,
+        "endLine": 598,
+        "endChar": 81
+      },
+      "revId": "36747d471c170ee300818ea4d30add4cc390e461",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53c80e60_e7cab271",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-01-12T01:46:12Z",
+      "side": 1,
+      "message": "Please check if `fd-\u003eIsOpen()` is true, that\u0027ll validate if the file descriptor was created successfully. `FileSize(path)` returns 0 if the file doesn\u0027t exist, and there could be some other issue like the file having insufficient access permissions.",
+      "range": {
+        "startLine": 599,
+        "startChar": 11,
+        "endLine": 599,
+        "endChar": 13
+      },
+      "revId": "36747d471c170ee300818ea4d30add4cc390e461",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa4e0550_5f8a1d75",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-01-12T01:46:12Z",
+      "side": 1,
+      "message": "nit: this is already in the InstanceSpecific class: is there a non-instance-specific vbmeta worth distinguishing from, or can this be called just `vbmeta_path`?",
+      "range": {
+        "startLine": 483,
+        "startChar": 16,
+        "endLine": 483,
+        "endChar": 34
+      },
+      "revId": "36747d471c170ee300818ea4d30add4cc390e461",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
