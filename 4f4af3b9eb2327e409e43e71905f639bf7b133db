@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82b14724_4f79bbff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-01-13T16:24:53Z",
+      "side": 1,
+      "message": "Tested by:\n 1. Separating the Cbor wrapper, compiled the standalone test binary with ASAN \u0026 run\n 2. Separating the Cbor wrapper, ran the standalone binary w/ valgrind\n 3. Running VTS test",
+      "revId": "4f4af3b9eb2327e409e43e71905f639bf7b133db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
