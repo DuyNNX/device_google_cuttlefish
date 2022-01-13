@@ -16,138 +16,40 @@
 
 #include "host/libs/confui/cbor.h"
 
-#include <algorithm>
-
 namespace cuttlefish {
 namespace confui {
-bool Cbor::WriteBytes(uint64_t value, uint8_t size) {
-  if (!IsOk()) {
-    return false;
-  }
-
-  if (formatted_message_buffer_.size() + size >= kMax) {
-    buffer_status_ = Cbor::Error::OUT_OF_DATA;
-    return false;
-  }
-
-  switch (size) {
-    case 8:
-      formatted_message_buffer_.emplace_back(getByte(value, 7));
-      formatted_message_buffer_.emplace_back(getByte(value, 6));
-      formatted_message_buffer_.emplace_back(getByte(value, 5));
-      formatted_message_buffer_.emplace_back(getByte(value, 4));
-      [[fallthrough]];
-    case 4:
-      formatted_message_buffer_.emplace_back(getByte(value, 3));
-      formatted_message_buffer_.emplace_back(getByte(value, 2));
-      [[fallthrough]];
-    case 2:
-      formatted_message_buffer_.emplace_back(getByte(value, 1));
-      [[fallthrough]];
-    case 1:
-      formatted_message_buffer_.emplace_back(value);
-      break;
-    case 0:
-      break;
-    default:
-      buffer_status_ = Cbor::Error::MALFORMED;
-      return false;
-  }
-  return true;
-}
-
-// TODO(kwstephenkim): replace these using cbor libraries under external
-bool Cbor::WriteHeader(const Cbor::Type type, const std::uint64_t value) {
-  /**
-   * reference implementation is, as of 08/30/2021, here:
-   *
-   * https://cs.android.com/android/platform/superproject/+/master:hardware/interfaces/confirmationui/support/src/cbor.cpp;drc=master;bpv=0;bpt=1;l=58
-   *
-   */
-  if (!IsOk()) {
-    return false;
-  }
-
-  enum class Condition { k24, k0x100, k0x10000, k0x100000000, kBeyond };
-  std::map<Condition, const std::uint8_t> bits_to_set = {
-      {Condition::k24, static_cast<uint8_t>(value)},
-      {Condition::k0x100, 24},
-      {Condition::k0x10000, 25},
-      {Condition::k0x100000000, 26},
-      {Condition::kBeyond, 27}};
-  std::map<Condition, int> optional_byte_size = {{Condition::k24, 0},
-                                                 {Condition::k0x100, 1},
-                                                 {Condition::k0x10000, 2},
-                                                 {Condition::k0x100000000, 4},
-                                                 {Condition::kBeyond, 8}};
-  Condition cond = Condition::k24;
-
-  if (value < 24) {
-    cond = Condition::k24;
-  } else if (value < 0x100) {
-    cond = Condition::k0x100;
-  } else if (value < 0x10000) {
-    cond = Condition::k0x10000;
-  } else if (value < 0x100000000) {
-    cond = Condition::k0x100000000;
-  } else {
-    cond = Condition::kBeyond;
-  }
-
-  // see if we have rooms. 1 byte for the mandatory byte in the header
-  // n bytes for optional bytes in the header
-  if (formatted_message_buffer_.size() + optional_byte_size[cond] + 1 > kMax) {
-    buffer_status_ = Cbor::Error::OUT_OF_DATA;
-    return false;
-  }
-
-  std::uint8_t header = (static_cast<uint8_t>(type) << 5) | bits_to_set[cond];
-  formatted_message_buffer_.emplace_back(header);
-  return WriteBytes(value, optional_byte_size[cond]);
-}
-
+/**
+ * basically, this is a map:
+ * { ["prompt" : prompt_text_in_UTF8],
+ *   ["extra"  : extra_data_in_bytes] }
+ */
 void Cbor::Init() {
-  // reference implementation was available in:
-  //  1.0/generic/GenericOperation.h
-  // See class template Operation, and its init()
-
-  /*
-   * formatted_message_buffer_ will be:
-   *   header followed by std::string("prompt") followed by prompt_text_ (no
-   * null char) followed by std::string("extra") followed by extra_data_ (no
-   * ending null, surely)
-   *
-   */
-  if (!WriteHeader(Type::MAP, 2)) {
+  if ((buffer_size_ = LengthEmulation()) > kMax) {
+    buffer_status_ = Error::OUT_OF_DATA;
     return;
   }
-  const std::string prompt("prompt");
-  const std::string extra("extra");
 
-  (WriteTextToBuffer(prompt) && WriteTextToBuffer(prompt_text_) &&
-   WriteTextToBuffer(extra) && WriteBytesToBuffer(extra_data_));
+  cn_cbor_errback err;
+  cb_map_ = std::unique_ptr<cn_cbor, CborDeleter>(cn_cbor_map_create(&err));
+
+  buffer_status_ = CheckUTF8Copy(prompt_text_);
+  if (!IsOk()) {
+    return;
+  }
+
+  auto cb_prompt_as_value = cn_cbor_string_create(prompt_text_.data(), &err);
+  auto cb_extra_data_as_value =
+      cn_cbor_data_create(extra_data_.data(), extra_data_.size(), &err);
+  cn_cbor_mapput_string(cb_map_.get(), "prompt", cb_prompt_as_value, &err);
+  cn_cbor_mapput_string(cb_map_.get(), "extra", cb_extra_data_as_value, &err);
 }
 
-bool Cbor::WriteTextToBuffer(const std::string& text) {
-  // write(WriteState, const StringBuffer<T, TextStr>() is ported here
-  if (!IsOk() || !WriteHeader(Type::TEXT_STRING, text.size())) {
-    return false;
-  }
-  buffer_status_ = CheckUTF8Copy(text);
-  return IsOk();
-}
-
-bool Cbor::WriteBytesToBuffer(const std::vector<std::uint8_t>& bytes) {
-  if (!IsOk() || !WriteHeader(Type::BYTE_STRING, bytes.size())) {
-    return false;
-  }
-  if (formatted_message_buffer_.size() + bytes.size() >= kMax) {
-    buffer_status_ = Cbor::Error::OUT_OF_DATA;
-    return false;
-  }
-  formatted_message_buffer_.insert(formatted_message_buffer_.end(),
-                                   std::begin(bytes), std::end(bytes));
-  return true;
+std::vector<std::uint8_t> Cbor::GetMessage() {
+  std::vector<std::uint8_t> buffer(buffer_size_ + 1);
+  // this needs a null element at the end
+  cn_cbor_encoder_write(buffer.data(), 0, buffer.size() + 1, cb_map_.get());
+  buffer.pop_back();
+  return buffer;
 }
 
 Cbor::Error Cbor::CheckUTF8Copy(const std::string& text) {
@@ -188,22 +90,56 @@ Cbor::Error Cbor::CheckUTF8Copy(const std::string& text) {
         return Cbor::Error::MALFORMED_UTF8;
       }
     }
-
-    if (formatted_message_buffer_.size() < kMax) {
-      formatted_message_buffer_.emplace_back(
-          static_cast<const std::uint8_t>(*begin));
-      begin++;
-    } else {
-      // not returning with this error to be consistent with the reference
-      // implementation
-      err_code = Cbor::Error::OUT_OF_DATA;
-    }
+    ++begin;
   }
   // if the string ends in the middle of a multi byte char it is invalid
   if (multi_byte_length) {
     return Cbor::Error::MALFORMED_UTF8;
   }
   return err_code;
+}
+
+/**
+ * Dry-run to see if the message is over kMax
+ * Eventually, the cbor will be a representation of the following:
+ *  Map of {["prompt", prompt], ["extra": extra_data]}
+ *
+ * So, in the raw buffer, it will look like this:
+ *  [Map Header]["prompt"][prompt]["extra"][extra]
+ *  where each [] is a cbor component
+ */
+ssize_t Cbor::LengthEmulation() const {
+  ssize_t total = 0;
+  // 1. Map Header
+  total += 1;
+  // 2. "prompt" as cbor text
+  total += 1 + std::string("prompt").size();
+
+  auto extended_count_length = [](const ssize_t item_length) -> int {
+    if (item_length < 24) {
+      return 0;
+    } else if (item_length < 0x100) {
+      return 1;
+    } else if (item_length < 0x10000) {
+      return 2;
+    } else if (item_length < 0x100000000) {
+      return 4;
+    }
+    return 8;
+  };
+
+  // 3. prompt as cbor text
+  total += 1 + extended_count_length(prompt_text_.size());
+  total += prompt_text_.size();
+
+  // 4. "extra" as cbor text
+  total += 1 + std::string("extra").size();
+
+  // 5. extra_data as cbor bytes
+  total += 1 + extended_count_length(extra_data_.size());
+  total += extra_data_.size();
+
+  return total;
 }
 
 }  // end of namespace confui
