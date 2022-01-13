@@ -163,6 +163,11 @@ static const std::set<VersionedAidlPackage> kKnownMissingAidl = {
 
     // These versions need to be implemented (b/203490261)
     {"android.hardware.bluetooth.audio.", 1},
+
+    // Cuttlefish Identity Credential HAL implementation is currently
+    // stuck at version 3 while RKP support is being added. Will be
+    // updated soon.
+    {"android.hardware.identity.", 4},
 };
 
 static const std::set<VersionedAidlPackage> kComingSoonAidl = {
