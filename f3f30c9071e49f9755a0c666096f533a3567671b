@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b21cee9_3613f556",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-01-13T20:54:10Z",
+      "side": 1,
+      "message": "Will hold off on merging until openssl gets added to the CI machines.",
+      "revId": "f3f30c9071e49f9755a0c666096f533a3567671b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
