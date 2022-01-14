@@ -61,6 +61,7 @@ android::base::Result<Json::Value> ReadJsonFromFile(const std::string& path) {
 }  // namespace
 
 int TestGceDriverMain(int argc, char** argv) {
+  android::base::InitLogging(argv);
   std::vector<Flag> flags;
   std::string service_account_json_private_key_path = "";
   flags.emplace_back(GflagsCompatFlag("service-account-json-private-key-path",
@@ -86,6 +87,17 @@ int TestGceDriverMain(int argc, char** argv) {
 
   auto instance = ScopedGceInstance::CreateDefault(gce, instance_name);
   CHECK(instance.ok()) << "Failed to create GCE instance: " << instance.error();
+
+  auto upload =
+      (*instance)->UploadFile("test contents\n", "/home/vsoc-01/file");
+  CHECK(upload.ok()) << "Failed to upload file: " << upload.error();
+
+  std::string out;
+  auto ret = RunWithManagedStdio(
+      (*instance)->Ssh()->RemoteParameter("cat /home/vsoc-01/file").Build(),
+      nullptr, &out, nullptr);
+  CHECK(out == "test contents\n") << "Reading file back gave \"" << out << "\"";
+  CHECK(ret == 0) << "ssh failed";
 
   return 0;
 }

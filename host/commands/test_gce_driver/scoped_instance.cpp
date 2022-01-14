@@ -15,9 +15,15 @@
 
 #include "host/commands/test_gce_driver/scoped_instance.h"
 
+#include <netinet/ip.h>
+
+#include <random>
+#include <sstream>
 #include <string>
 
 #include <android-base/result.h>
+
+#include "common/libs/fs/shared_buf.h"
 
 using android::base::Error;
 using android::base::Result;
@@ -60,6 +66,15 @@ SshCommand SshCommand::Host(const std::string& host) && {
   return *this;
 }
 
+SshCommand& SshCommand::RemotePortForward(uint16_t remote, uint16_t local) & {
+  remote_port_forwards_.push_back({remote, local});
+  return *this;
+}
+SshCommand SshCommand::RemotePortForward(uint16_t remote, uint16_t local) && {
+  remote_port_forwards_.push_back({remote, local});
+  return *this;
+}
+
 SshCommand& SshCommand::RemoteParameter(const std::string& param) & {
   parameters_.push_back(param);
   return *this;
@@ -85,6 +100,10 @@ Command SshCommand::Build() const {
     remote_cmd.AddParameter("StrictHostKeyChecking=no");
     remote_cmd.AddParameter("-o");
     remote_cmd.AddParameter("UserKnownHostsFile=/dev/null");
+  }
+  for (const auto& fwd : remote_port_forwards_) {
+    remote_cmd.AddParameter("-R");
+    remote_cmd.AddParameter(fwd.remote_port, ":127.0.0.1:", fwd.local_port);
   }
   if (host_) {
     remote_cmd.AddParameter(username_ ? *username_ + "@" : "", *host_);
@@ -131,32 +150,44 @@ Result<std::unique_ptr<ScopedGceInstance>> ScopedGceInstance::CreateDefault(
   }
   instance->instance_ = *created_info;
 
-  bool ssh_success = false;
+  auto ssh_ready = instance->EnforceSshReady();
+  if (!ssh_ready.ok()) {
+    return Error() << "Failed to access SSH on instance: " << ssh_ready.error();
+  }
+  return instance;
+}
+
+Result<void> ScopedGceInstance::EnforceSshReady() {
   std::string out;
   std::string err;
   for (int i = 0; i < 100; i++) {
-    auto ssh = instance->Ssh();
+    auto ssh = Ssh();
     if (!ssh.ok()) {
       return Error() << "Failed to create ssh command: " << ssh.error();
     }
 
-    Command LsCommand = ssh->RemoteParameter("ls").RemoteParameter("/").Build();
+    /**
+     * Any command works here, so we might as well try a command to install
+     * netcat. Netcat is used later to compensate for stdin being unavailable
+     * on the SSH commands used here.
+     */
+    ssh->RemoteParameter("sudo");
+    ssh->RemoteParameter("apt-get");
+    ssh->RemoteParameter("install");
+    ssh->RemoteParameter("-y");
+    ssh->RemoteParameter("netcat");
+    auto getNetcat = ssh->Build();
 
     out = "";
     err = "";
-    int ret = RunWithManagedStdio(std::move(LsCommand), nullptr, &out, &err);
+    int ret = RunWithManagedStdio(std::move(getNetcat), nullptr, &out, &err);
     if (ret == 0) {
-      ssh_success = true;
-      break;
+      return {};
     }
   }
 
-  if (!ssh_success) {
-    return Error() << "Failed to ssh to the instance. stdout=\"" << out
-                   << "\", stderr = \"" << err << "\"";
-  }
-
-  return instance;
+  return Error() << "Failed to ssh to the instance. stdout=\"" << out
+                 << "\", stderr = \"" << err << "\"";
 }
 
 ScopedGceInstance::ScopedGceInstance(GceApi& gce,
@@ -184,8 +215,97 @@ Result<SshCommand> ScopedGceInstance::Ssh() {
       .Host(instance_.NetworkInterfaces()[0].ExternalIp().value());
 }
 
-Result<bool> ScopedGceInstance::Reset() {
-  return gce_.Reset(instance_).Future().get();
+Result<void> ScopedGceInstance::Reset() {
+  auto internal_reset = gce_.Reset(instance_).Future().get();
+  if (!internal_reset.ok()) {
+    return Error() << "GCE reset failed: " << internal_reset.error();
+  }
+  return EnforceSshReady();
+}
+
+struct TcpServer {
+  SharedFD server;
+  uint16_t port;
+};
+
+Result<TcpServer> AllocateRandomTcpServer() {
+  SharedFD server = SharedFD::SocketLocalServer(0, SOCK_STREAM);
+  if (!server->IsOpen()) {
+    return Error() << "Failed to open TCP server: " << server->StrError();
+  }
+  struct sockaddr_in address;
+  struct sockaddr* untyped_addr = reinterpret_cast<struct sockaddr*>(&address);
+  socklen_t length = sizeof(address);
+  if (server->GetSockName(untyped_addr, &length) != 0) {
+    return Error() << "GetSockName failed: " << server->StrError();
+  }
+  return TcpServer{
+      .server = server,
+      .port = ntohs(address.sin_port),  // sin_port has network byte order
+  };
+}
+
+uint16_t RandomTcpPort() {
+  std::random_device rand_dev;
+  std::mt19937 generator(rand_dev());
+  std::uniform_int_distribution<uint16_t> distr(1024, 65535);
+  return distr(generator);
+}
+
+/*
+ * Netcat is used here as part of a sequence of workarounds:
+ *
+ * `ssh` closes every file descriptor above stderr (2) on startup
+ * ... so we pass the private key to `ssh` in a file descriptor 0, or /dev/stdin
+ * ... so stdin is unavailable to pass data to the remote side
+ * ... so we use `ssh`'s reverse port forward feature to send data over TCP
+ * ... so we invoke netcat on the remote side to save this into a file.
+ *
+ * There is some room to generalize this in the future to support interactive
+ * processes to recover the functionality lost with using stdin for other
+ * purposes.
+ */
+Result<void> ScopedGceInstance::UploadFile(const std::string& contents,
+                                           const std::string& dest) {
+  auto tcp = AllocateRandomTcpServer();
+  if (!tcp.ok()) {
+    return Error() << "Could not allocate TCP server: " << tcp.error();
+  }
+
+  auto ssh = Ssh();
+  if (!ssh.ok()) {
+    return Error() << "Could not create command: " << ssh.error();
+  }
+
+  auto remote_port = RandomTcpPort();
+  // SSH always creates a shell on the remote side, so we don't need to
+  // explicitly create it with `bash -c "..."`.
+  ssh->RemotePortForward(remote_port, tcp->port);
+  ssh->RemoteParameter("netcat");
+  ssh->RemoteParameter("127.0.0.1");
+  ssh->RemoteParameter(std::to_string(remote_port));
+  ssh->RemoteParameter(">\"" + dest + "\"");
+
+  auto ssh_proc = ssh->Build().Start();
+
+  auto client = SharedFD::Accept(*tcp->server);
+  if (!client->IsOpen()) {
+    ssh_proc.Stop();
+    return Error() << "Failed to accept TCP client: " << client->StrError();
+  }
+
+  if (WriteAll(client, contents) != contents.size()) {
+    ssh_proc.Stop();
+    return Error() << "Failed to write contents: " << client->StrError();
+  }
+  client->Close();
+
+  auto ssh_ret = ssh_proc.Wait();
+  if (ssh_ret != 0) {
+    return Error() << "SSH command failed with code: " << ssh_ret;
+  }
+
+  return {};
 }
 
 }  // namespace cuttlefish

@@ -45,16 +45,25 @@ class SshCommand {
   SshCommand& Host(const std::string& host) &;
   SshCommand Host(const std::string& host) &&;
 
+  SshCommand& RemotePortForward(uint16_t remote, uint16_t local) &;
+  SshCommand RemotePortForward(uint16_t remote, uint16_t local) &&;
+
   SshCommand& RemoteParameter(const std::string& param) &;
   SshCommand RemoteParameter(const std::string& param) &&;
 
   Command Build() const;
 
  private:
+  struct RemotePortForwardType {
+    uint16_t remote_port;
+    uint16_t local_port;
+  };
+
   std::optional<std::string> privkey_;
   bool without_known_hosts_;
   std::optional<std::string> username_;
   std::optional<std::string> host_;
+  std::vector<RemotePortForwardType> remote_port_forwards_;
   std::vector<std::string> parameters_;
 };
 
@@ -65,11 +74,15 @@ class ScopedGceInstance {
   ~ScopedGceInstance();
 
   android::base::Result<SshCommand> Ssh();
-  android::base::Result<bool> Reset();
+  android::base::Result<void> Reset();
+  android::base::Result<void> UploadFile(const std::string& contents,
+                                         const std::string& destination_path);
 
  private:
   ScopedGceInstance(GceApi& gce, const GceInstanceInfo& instance,
                     std::unique_ptr<KeyPair> keypair);
+
+  android::base::Result<void> EnforceSshReady();
 
   GceApi& gce_;
   GceInstanceInfo instance_;
