@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4097d5e_00599934",
+        "filename": "shared/sepolicy/vendor/google/priv_app.te",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1043093
+      },
+      "writtenOn": "2022-01-14T19:44:12Z",
+      "side": 1,
+      "message": "Not sure if required.",
+      "revId": "14ecd81115c03b4c5be4c8bcb2ddd9ce5890b3a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "854b1ecf_38c16925",
+        "filename": "shared/sepolicy/vendor/hal_drm_clearkey.te",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1043093
+      },
+      "writtenOn": "2022-01-14T19:44:12Z",
+      "side": 1,
+      "message": "You can copy this file to system/sepolicy/vendor. Please also remove all other similar files under device/ to avoid conflicts. Thanks.",
+      "revId": "14ecd81115c03b4c5be4c8bcb2ddd9ce5890b3a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
