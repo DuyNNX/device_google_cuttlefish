@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a051ede8_0e1d0599",
+        "filename": "shared/auto/device_vendor.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-01-14T02:01:43Z",
+      "side": 1,
+      "message": "Is `handheld_vendor.mk` over-general? This looks a bit weird since android auto doesn\u0027t seem like a handheld device.",
+      "range": {
+        "startLine": 21,
+        "startChar": 50,
+        "endLine": 21,
+        "endChar": 68
+      },
+      "revId": "aee0db7be8de85905f314011bc407851c61f3505",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
