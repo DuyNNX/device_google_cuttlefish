@@ -346,9 +346,7 @@ class ConnectionObserverImpl
                                   bluetooth_message_sender) override {
     LOG(VERBOSE) << "Bluetooth channel open";
     bluetooth_handler_.reset(new cuttlefish::webrtc_streaming::BluetoothHandler(
-        cuttlefish::CuttlefishConfig::Get()
-            ->ForDefaultInstance()
-            .rootcanal_test_port(),
+        cuttlefish::CuttlefishConfig::Get()->rootcanal_test_port(),
         bluetooth_message_sender));
   }
 
