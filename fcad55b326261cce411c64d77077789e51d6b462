@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88862d49_68db12c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1317851
+      },
+      "writtenOn": "2022-01-18T13:28:43Z",
+      "side": 1,
+      "message": "$ cvd fleet\nGroup:\n  Assembly dir: /usr/local/google/home/herbertxue/cuttlefish_assembly\n  Instances:\n{\n\t\"adb_serial\" : \"0.0.0.0:6521\",\n\t\"displays\" : \n\t[\n\t\t\"720 x 1280 ( 320 )\"\n\t],\n\t\"instance_dir\" : \"/usr/local/google/home/herbertxue/cuttlefish/instances/cvd-2\",\n\t\"instance_name\" : \"cvd-2\",\n\t\"status\" : \"Running\",\n\t\"web_access\" : \"https://0.0.0.0:8444/client.html?deviceId\u003dcvd-2\",\n\t\"webrtc_port\" : \"8444\"\n}\n",
+      "revId": "fcad55b326261cce411c64d77077789e51d6b462",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
