@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98c28620_3646dab3",
+        "filename": "host/libs/confui/cbor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-01-18T17:39:39Z",
+      "side": 1,
+      "message": "Thank you for the review! \n\n 1. I believe buffer_size_ should be anyway calculated for Init()\n   - We do not want to actually encode if the length is too large\n   - We can always quickly tell what exactly the length would be\n\n 2. cn_cbor_encoder_write will abnormally return if it needs more then the given buffer size (here, it\u0027s buffer_size_ + 1), and the return value is the number of bytes it has written in the buffer\n\nGiven that buffer_size_ calculation is not redundant, exact buffer_size_ is deterministically predictable, and cn_cbor_encoder_write behaves correctly even when it\u0027s given insufficient size of buffer, I guess the current implementation should work okay.",
+      "parentUuid": "b6bf5cdb_8df7ce44",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 53
+      },
+      "revId": "4f4af3b9eb2327e409e43e71905f639bf7b133db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f53755e_c3c23440",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6f2f36a_b75805a6",
+        "filename": "host/libs/confui/cbor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-01-18T17:39:39Z",
+      "side": 1,
+      "message": "Will fix it, thank you!",
+      "parentUuid": "0f53755e_c3c23440",
+      "range": {
+        "startLine": 103,
+        "startChar": 47,
+        "endLine": 103,
+        "endChar": 54
+      },
+      "revId": "4f4af3b9eb2327e409e43e71905f639bf7b133db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f721f4a_f2c6a339",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-01-14T01:54:48Z",
       "side": 1,
       "message": "nit: std::unique_ptr guarantees it does not call the deleter if its pointer is null.\n\nhttps://en.cppreference.com/w/cpp/memory/unique_ptr/~unique_ptr",
+      "range": {
+        "startLine": 151,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 3
+      },
+      "revId": "4f4af3b9eb2327e409e43e71905f639bf7b133db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59139e19_fedb2e14",
+        "filename": "host/libs/confui/cbor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-01-18T17:39:39Z",
+      "side": 1,
+      "message": "Will fix it. Thank you!",
+      "parentUuid": "7f721f4a_f2c6a339",
       "range": {
         "startLine": 151,
         "startChar": 2,
