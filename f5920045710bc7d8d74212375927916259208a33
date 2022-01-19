@@ -46,6 +46,30 @@
       },
       "revId": "f5920045710bc7d8d74212375927916259208a33",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6269804_c0f4e664",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1168553
+      },
+      "writtenOn": "2022-01-19T17:31:34Z",
+      "side": 1,
+      "message": "Pick up this change. sensorhvc removed from this CL. \nI\u0027m enabling synchronized location \u0026 measurement.\n\nPTAL.",
+      "parentUuid": "ed4c7993_14314eba",
+      "range": {
+        "startLine": 356,
+        "startChar": 13,
+        "endLine": 356,
+        "endChar": 35
+      },
+      "revId": "f5920045710bc7d8d74212375927916259208a33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
