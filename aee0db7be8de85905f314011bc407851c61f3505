@@ -81,6 +81,30 @@
       },
       "revId": "aee0db7be8de85905f314011bc407851c61f3505",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "769df2b8_357c5a2f",
+        "filename": "shared/auto/device_vendor.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-01-20T11:28:02Z",
+      "side": 1,
+      "message": "I tried tracking down how those HALs were already being added, but got lost between all the includes, so I\u0027ll take your word for it.\n\nThe only reference I could find to the vibrator HAL otherwise was here:\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/shared/device.mk;l\u003d658;drc\u003dbde008790dd183b906de42805ee6ce8073f4b4ac\n\nBut this doesn\u0027t look exactly the same as the one being added by handheld_vendor.mk though...",
+      "parentUuid": "a435f742_c4493aa8",
+      "range": {
+        "startLine": 21,
+        "startChar": 50,
+        "endLine": 21,
+        "endChar": 68
+      },
+      "revId": "aee0db7be8de85905f314011bc407851c61f3505",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
