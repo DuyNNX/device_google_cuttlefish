@@ -22,6 +22,30 @@
       },
       "revId": "7c34881587ab1fb7e5cd499a5b9b6e41d417c7b0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34024c33_971bffc5",
+        "filename": "host/libs/vm_manager/vm_manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-01-20T19:26:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe862607_23466fb6",
+      "range": {
+        "startLine": 61,
+        "startChar": 53,
+        "endLine": 62,
+        "endChar": 36
+      },
+      "revId": "7c34881587ab1fb7e5cd499a5b9b6e41d417c7b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
