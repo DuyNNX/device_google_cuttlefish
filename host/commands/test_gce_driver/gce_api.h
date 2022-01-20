@@ -42,6 +42,9 @@ class GceInstanceDisk {
   GceInstanceDisk& SourceImage(const std::string&) &;
   GceInstanceDisk SourceImage(const std::string&) &&;
 
+  GceInstanceDisk& SizeGb(uint64_t gb) &;
+  GceInstanceDisk SizeGb(uint64_t gb) &&;
+
   const Json::Value& AsJson() const;
 
  private:
@@ -88,6 +91,9 @@ class GceInstanceInfo {
 
   GceInstanceInfo& AddMetadata(const std::string&, const std::string&) &;
   GceInstanceInfo AddMetadata(const std::string&, const std::string&) &&;
+
+  GceInstanceInfo& AddScope(const std::string&) &;
+  GceInstanceInfo AddScope(const std::string&) &&;
 
   const Json::Value& AsJson() const;
 

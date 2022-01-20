@@ -115,6 +115,16 @@ GceInstanceDisk GceInstanceDisk::SourceImage(const std::string& source) && {
   return *this;
 }
 
+constexpr char kGceDiskSizeGb[] = "diskSizeGb";
+GceInstanceDisk& GceInstanceDisk::SizeGb(uint64_t size) & {
+  EnsureObjMember(data_, kGceDiskInitParams)[kGceDiskSizeGb] = size;
+  return *this;
+}
+GceInstanceDisk GceInstanceDisk::SizeGb(uint64_t size) && {
+  EnsureObjMember(data_, kGceDiskInitParams)[kGceDiskSizeGb] = size;
+  return *this;
+}
+
 const Json::Value& GceInstanceDisk::AsJson() const { return data_; }
 
 GceNetworkInterface::GceNetworkInterface(const Json::Value& data)
@@ -236,6 +246,29 @@ GceInstanceInfo GceInstanceInfo::AddMetadata(const std::string& key,
   item[kGceMetadataValue] = value;
   auto& metadata = EnsureObjMember(data_, kGceMetadata);
   EnsureArrayMember(metadata, kGceMetadataItems).append(item);
+  return *this;
+}
+
+constexpr char kGceServiceAccounts[] = "serviceAccounts";
+constexpr char kGceScopes[] = "scopes";
+GceInstanceInfo& GceInstanceInfo::AddScope(const std::string& scope) & {
+  auto& serviceAccounts = EnsureArrayMember(data_, kGceServiceAccounts);
+  if (serviceAccounts.size() == 0) {
+    serviceAccounts.append(Json::Value(Json::ValueType::objectValue));
+  }
+  serviceAccounts[0]["email"] = "default";
+  auto& scopes = EnsureArrayMember(serviceAccounts[0], kGceScopes);
+  scopes.append(scope);
+  return *this;
+}
+GceInstanceInfo GceInstanceInfo::AddScope(const std::string& scope) && {
+  auto& serviceAccounts = EnsureArrayMember(data_, kGceServiceAccounts);
+  if (serviceAccounts.size() == 0) {
+    serviceAccounts.append(Json::Value(Json::ValueType::objectValue));
+  }
+  serviceAccounts[0]["email"] = "default";
+  auto& scopes = EnsureArrayMember(serviceAccounts[0], kGceScopes);
+  scopes.append(scope);
   return *this;
 }
 

@@ -28,6 +28,14 @@
 
 namespace cuttlefish {
 
+class RemoteSubprocess {
+ public:
+  Subprocess ssh_;
+  SharedFD in_;
+  SharedFD out_;
+  SharedFD err_;
+};
+
 // TODO(schuffelen): Implement this with libssh2
 class SshCommand {
  public:
@@ -50,6 +58,8 @@ class SshCommand {
 
   SshCommand& RemoteParameter(const std::string& param) &;
   SshCommand RemoteParameter(const std::string& param) &&;
+
+  android::base::Result<SharedFD> TcpServerStdin() &;
 
   Command Build() const;
 
