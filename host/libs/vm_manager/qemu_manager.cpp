@@ -124,7 +124,7 @@ bool QemuManager::IsSupported() {
 }
 
 std::vector<std::string> QemuManager::ConfigureGraphics(
-    const std::string& gpu_mode, const std::string& hwcomposer) {
+    const std::string& gpu_mode, const std::string& hwcomposer, bool angle) {
   if (gpu_mode == kGpuModeGuestSwiftshader) {
     // Override the default HAL search paths in all cases. We do this because
     // the HAL search path allows for fallbacks, and fallbacks in conjunction
@@ -139,7 +139,7 @@ std::vector<std::string> QemuManager::ConfigureGraphics(
     };
   }
 
-  if (gpu_mode == kGpuModeDrmVirgl) {
+  if (gpu_mode == kGpuModeDrmVirgl && !angle) {
     return {
       "androidboot.cpuvulkan.version=0",
       "androidboot.hardware.gralloc=minigbm",

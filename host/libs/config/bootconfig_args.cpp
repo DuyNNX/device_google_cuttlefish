@@ -79,7 +79,7 @@ std::vector<std::string> BootconfigArgsFromConfig(
   bootconfig_args.push_back(
       vmm->ConfigureBootDevices(instance.virtual_disk_paths().size()));
   AppendVector(&bootconfig_args, vmm->ConfigureGraphics(config.gpu_mode(),
-      config.hwcomposer()));
+      config.hwcomposer(), config.enable_gpu_angle()));
 
   bootconfig_args.push_back(
       concat("androidboot.serialno=", instance.serial_number()));

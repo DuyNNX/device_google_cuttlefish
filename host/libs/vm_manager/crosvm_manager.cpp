@@ -58,7 +58,7 @@ bool CrosvmManager::IsSupported() {
 }
 
 std::vector<std::string> CrosvmManager::ConfigureGraphics(
-    const std::string& gpu_mode, const std::string& hwcomposer) {
+    const std::string& gpu_mode, const std::string& hwcomposer, bool angle) {
   // Override the default HAL search paths in all cases. We do this because
   // the HAL search path allows for fallbacks, and fallbacks in conjunction
   // with properities lead to non-deterministic behavior while loading the
@@ -82,10 +82,11 @@ std::vector<std::string> CrosvmManager::ConfigureGraphics(
     };
   }
   if (gpu_mode == kGpuModeGfxStream) {
+    std::string gles_impl = angle ? "angle" : "emulation";
     return {"androidboot.cpuvulkan.version=0",
             "androidboot.hardware.gralloc=minigbm",
             "androidboot.hardware.hwcomposer=" + hwcomposer,
-            "androidboot.hardware.egl=emulation",
+            "androidboot.hardware.egl=" + gles_impl,
             "androidboot.hardware.vulkan=ranchu",
             "androidboot.hardware.gltransport=virtio-gpu-asg",
             "androidboot.opengles.version=196608"};  // OpenGL ES 3.0
@@ -141,12 +142,14 @@ std::vector<Command> CrosvmManager::StartCommands(
   auto gpu_capture_enabled = !config.gpu_capture_binary().empty();
   auto gpu_mode = config.gpu_mode();
   auto udmabuf_string = config.enable_gpu_udmabuf() ? "true" : "false";
+  auto angle_string = config.enable_gpu_angle() ? "true" : "false";
   if (gpu_mode == kGpuModeGuestSwiftshader) {
     crosvm_cmd.Cmd().AddParameter("--gpu=2D,udmabuf=", udmabuf_string);
   } else if (gpu_mode == kGpuModeDrmVirgl || gpu_mode == kGpuModeGfxStream) {
     crosvm_cmd.Cmd().AddParameter(
         gpu_mode == kGpuModeGfxStream ? "--gpu=gfxstream," : "--gpu=",
-        "egl=true,surfaceless=true,glx=false,gles=true,udmabuf=", udmabuf_string);
+        "egl=true,surfaceless=true,glx=false,gles=true,udmabuf=", udmabuf_string,
+        ",angle=", angle_string);
   }
 
   for (const auto& display_config : config.display_configs()) {

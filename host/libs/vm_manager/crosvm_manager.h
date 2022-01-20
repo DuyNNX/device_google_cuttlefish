@@ -35,7 +35,7 @@ class CrosvmManager : public VmManager {
 
   bool IsSupported() override;
   std::vector<std::string> ConfigureGraphics(const std::string&,
-      const std::string&) override;
+      const std::string&, bool angle) override;
   std::string ConfigureBootDevices(int num_disks) override;
 
   std::vector<cuttlefish::Command> StartCommands(
