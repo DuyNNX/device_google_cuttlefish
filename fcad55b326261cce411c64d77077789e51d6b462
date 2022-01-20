@@ -16,6 +16,29 @@
       "message": "$ cvd fleet\nGroup:\n  Assembly dir: /usr/local/google/home/herbertxue/cuttlefish_assembly\n  Instances:\n{\n\t\"adb_serial\" : \"0.0.0.0:6521\",\n\t\"displays\" : \n\t[\n\t\t\"720 x 1280 ( 320 )\"\n\t],\n\t\"instance_dir\" : \"/usr/local/google/home/herbertxue/cuttlefish/instances/cvd-2\",\n\t\"instance_name\" : \"cvd-2\",\n\t\"status\" : \"Running\",\n\t\"web_access\" : \"https://0.0.0.0:8444/client.html?deviceId\u003dcvd-2\",\n\t\"webrtc_port\" : \"8444\"\n}\n",
       "revId": "fcad55b326261cce411c64d77077789e51d6b462",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c1d92a3_12759675",
+        "filename": "host/commands/status/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-01-20T00:47:58Z",
+      "side": 1,
+      "message": "nit: can this be moved down to where it\u0027s used?\n\nfrom https://google.github.io/styleguide/cppguide.html#Local_Variables\n\n\u003e C++ allows you to declare variables anywhere in a function. We encourage you to declare them in as local a scope as possible, and as close to the first use as possible.",
+      "range": {
+        "startLine": 68,
+        "startChar": 3,
+        "endLine": 68,
+        "endChar": 26
+      },
+      "revId": "fcad55b326261cce411c64d77077789e51d6b462",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
