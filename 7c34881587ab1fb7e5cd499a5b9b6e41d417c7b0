@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe862607_23466fb6",
+        "filename": "host/libs/vm_manager/vm_manager.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-01-20T17:33:35Z",
+      "side": 1,
+      "message": "Could we update this to just have the `const CuttlefishConfig\u0026 config` to avoid having to add each graphics flag?",
+      "range": {
+        "startLine": 61,
+        "startChar": 53,
+        "endLine": 62,
+        "endChar": 36
+      },
+      "revId": "7c34881587ab1fb7e5cd499a5b9b6e41d417c7b0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
