@@ -105,6 +105,30 @@
       },
       "revId": "aee0db7be8de85905f314011bc407851c61f3505",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37f38312_350d0e43",
+        "filename": "shared/auto/device_vendor.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-01-20T18:08:54Z",
+      "side": 1,
+      "message": "It comes from:\naosp_base.mk -\u003e full_base.mk -\u003e generic_no_telephony.mk -\u003e handheld_vendor.mk\n\nIn the new path, there\u0027s no \"aosp_base.mk\" any more, so it has to be added back manually (assuming it\u0027s needed of course!)",
+      "parentUuid": "769df2b8_357c5a2f",
+      "range": {
+        "startLine": 21,
+        "startChar": 50,
+        "endLine": 21,
+        "endChar": 68
+      },
+      "revId": "aee0db7be8de85905f314011bc407851c61f3505",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
