@@ -33,6 +33,24 @@
       "message": "Please note that I haven\u0027t tested it",
       "revId": "0598eba00bc0dd162dc7b615a30521c8a5b1e605",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07f998f0_bff0a895",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-01-20T17:16:11Z",
+      "side": 1,
+      "message": "I verified locally.",
+      "parentUuid": "0e302dcf_8c683289",
+      "revId": "0598eba00bc0dd162dc7b615a30521c8a5b1e605",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
