@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e56d5ed6_9b8b25cf",
+        "filename": "host/libs/confui/cbor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-01-20T11:06:39Z",
+      "side": 1,
+      "message": "The implementation of cn_cbor_encoder_write looks to me like it fails and returns -1 when there is insufficient space in the target buffer, rather than returning the number of bytes actually written:\n\n- It uses a visitor function to go through the elements recursively:\nhttps://cs.android.com/android/platform/superproject/+/master:external/cn-cbor/src/cn-encoder.c;l\u003d305;drc\u003d0301ef69c312cc663a6d3014c8831cfb2cc790ff\n- It fails and returns -1 when the offset in the visitor state is -1\nhttps://cs.android.com/android/platform/superproject/+/master:external/cn-cbor/src/cn-encoder.c;l\u003d306;drc\u003d0301ef69c312cc663a6d3014c8831cfb2cc790ff\n- The implementation of the visitor function uses a helper called `ensure_writable` frequently\nhttps://cs.android.com/android/platform/superproject/+/master:external/cn-cbor/src/cn-encoder.c;l\u003d251;drc\u003dmaster\n- `ensure_writable` sets the visitor offset state to -1 when there isn\u0027t enough space\nhttps://cs.android.com/android/platform/superproject/+/master:external/cn-cbor/src/cn-encoder.c;l\u003d39;drc\u003dmaster",
+      "parentUuid": "98c28620_3646dab3",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 53
+      },
+      "revId": "4f4af3b9eb2327e409e43e71905f639bf7b133db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f53755e_c3c23440",
         "filename": "host/libs/confui/cbor.cc",
         "patchSetId": 2
