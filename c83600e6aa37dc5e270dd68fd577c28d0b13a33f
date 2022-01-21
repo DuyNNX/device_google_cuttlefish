@@ -16,6 +16,29 @@
       "message": "thanks for doing this 😎",
       "revId": "c83600e6aa37dc5e270dd68fd577c28d0b13a33f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1375ab11_4f4345f4",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-01-21T00:43:59Z",
+      "side": 1,
+      "message": "nit: Not a new problem introduced by this change, but please add a CHECK that CuttlefishConfig::Get() isn\u0027t null so this will abort rather than segfault.",
+      "range": {
+        "startLine": 349,
+        "startChar": 8,
+        "endLine": 349,
+        "endChar": 43
+      },
+      "revId": "c83600e6aa37dc5e270dd68fd577c28d0b13a33f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
