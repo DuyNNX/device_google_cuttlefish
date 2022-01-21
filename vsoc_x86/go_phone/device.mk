@@ -14,7 +14,17 @@
 # limitations under the License.
 #
 
-$(call inherit-product, device/google/cuttlefish/shared/go/device.mk)
+$(call inherit-product, build/target/product/go_defaults.mk)
+$(call inherit-product, device/google/cuttlefish/shared/phone/device.mk)
+
+# By default, enable zram; experiment can toggle the flag,
+# which takes effect on boot
+PRODUCT_VENDOR_PROPERTIES += \
+    pm.dexopt.downgrade_after_inactive_days=10 \
+    pm.dexopt.shared=quicken \
+    dalvik.vm.heapgrowthlimit=128m \
+    dalvik.vm.heapsize=256m \
+
 $(call inherit-product, device/google/cuttlefish/vsoc_x86_64/kernel.mk)
 $(call inherit-product, device/google/cuttlefish/vsoc_x86_64/bootloader.mk)
 
