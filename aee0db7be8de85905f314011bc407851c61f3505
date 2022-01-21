@@ -129,6 +129,30 @@
       },
       "revId": "aee0db7be8de85905f314011bc407851c61f3505",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3afe33b1_816b4cbe",
+        "filename": "shared/auto/device_vendor.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-01-21T00:34:22Z",
+      "side": 1,
+      "message": "Thanks for the explanation, I see the chain there now.",
+      "parentUuid": "37f38312_350d0e43",
+      "range": {
+        "startLine": 21,
+        "startChar": 50,
+        "endLine": 21,
+        "endChar": 68
+      },
+      "revId": "aee0db7be8de85905f314011bc407851c61f3505",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
