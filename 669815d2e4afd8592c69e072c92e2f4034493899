@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c50e61cb_4d60fb14",
+        "filename": "guest/hals/keymint/remote/remote_remotely_provisioned_component.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1115498
+      },
+      "writtenOn": "2022-01-21T08:30:18Z",
+      "side": 1,
+      "message": "Super nit: Shouldn\u0027t this mention RKP? \"Remote Keymint IRPC\" or something. Just going to go ahead and resolve the comment, don\u0027t mind if you submit as is.",
+      "range": {
+        "startLine": 60,
+        "startChar": 20,
+        "endLine": 60,
+        "endChar": 36
+      },
+      "revId": "669815d2e4afd8592c69e072c92e2f4034493899",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
