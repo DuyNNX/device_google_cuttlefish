@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eab34642_68d23e35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-01-21T21:35:15Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "a8c35762b31f7dc377ace634569ba51a8b0818a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b0305d9_a67955c3",
@@ -24,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1e856d4_ef80d408",
+        "filename": "host/commands/test_gce_driver/scoped_instance.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-01-21T21:35:15Z",
+      "side": 1,
+      "message": "This passes the `-n` flag to ssh below which doesn\u0027t send stdin to the remote side.\n\n  remote_cmd.AddParameter(\"-n\");\n\nFrom the manual page:\n\n  -n Redirects stdin from /dev/null (actually, prevents reading from stdin).\n\nSSH is very defensive about accepting file descriptors. It closes everything above stderr on startup: https://github.com/openssh/openssh-portable/blob/6b977f8080a32c5b3cbb9edb634b9d5789fb79be/ssh.c#L642\n\nThis workaround is specifically to avoid these ephemeral keys ever touching the filesystem. SSH really wants to manage the storage of every key it interacts with, but cvd_test_gce_driver is otherwise self-contained without touching the filesystem so I wanted to avoid leaking into temporary files here.",
+      "parentUuid": "9b0305d9_a67955c3",
+      "range": {
+        "startLine": 98,
+        "startChar": 7,
+        "endLine": 98,
+        "endChar": 80
+      },
+      "revId": "a8c35762b31f7dc377ace634569ba51a8b0818a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25389fe8_9d34c2f0",
@@ -37,6 +78,30 @@
       "writtenOn": "2022-01-21T18:50:52Z",
       "side": 1,
       "message": "I think it would be better for netcat to be already installed on the other side.\nDepending on being able to do \u0027sudo ...\u0027 doesn\u0027t seem right to me either",
+      "range": {
+        "startLine": 221,
+        "startChar": 4,
+        "endLine": 231,
+        "endChar": 34
+      },
+      "revId": "a8c35762b31f7dc377ace634569ba51a8b0818a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ea01a10_5c0d7326",
+        "filename": "host/commands/test_gce_driver/scoped_instance.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-01-21T21:35:15Z",
+      "side": 1,
+      "message": "This doesn\u0027t require changing the host image for a dependency we don\u0027t need otherwise, and we should reliably have access to sudo because we\u0027re always connecting with SSH keys that are set up in the instance metadata.",
+      "parentUuid": "25389fe8_9d34c2f0",
       "range": {
         "startLine": 221,
         "startChar": 4,
