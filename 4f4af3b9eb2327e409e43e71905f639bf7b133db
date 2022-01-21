@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8984154d_90456282",
+        "filename": "host/libs/confui/cbor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-01-21T06:17:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e56d5ed6_9b8b25cf",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 53
+      },
+      "revId": "4f4af3b9eb2327e409e43e71905f639bf7b133db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f53755e_c3c23440",
