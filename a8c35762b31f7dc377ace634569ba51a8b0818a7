@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15334c9c_b2b47f09",
+        "filename": "host/commands/test_gce_driver/scoped_instance.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-01-21T22:31:21Z",
+      "side": 1,
+      "message": "I see. Technically you\u0027re still touching the filesystem, though the file is in-memory and will go away automatically once the ssh process and the calling process are done. There are a couple of ways in which you could do the same without resorting to use stdin:\n1- Use a named pipe. While it will be in the FS the contents will be gone once ssh reads them... unless another process reads it first, but then the calling process will see the error from ssh.\n2- Use a private mount namespace, mount a tmpfs somewhere and write the file there, it should only be accessible by this process and ssh.\nI understand how just using stdin is more convenient than either of those options on their own so I\u0027ll approve the change, but it still bothers me having to use netcat and port forwarding just because stdin is being used for this.",
+      "parentUuid": "e1e856d4_ef80d408",
+      "range": {
+        "startLine": 98,
+        "startChar": 7,
+        "endLine": 98,
+        "endChar": 80
+      },
+      "revId": "a8c35762b31f7dc377ace634569ba51a8b0818a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "25389fe8_9d34c2f0",
         "filename": "host/commands/test_gce_driver/scoped_instance.cpp",
         "patchSetId": 3
