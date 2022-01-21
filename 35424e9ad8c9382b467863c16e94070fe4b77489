@@ -22,6 +22,30 @@
       },
       "revId": "35424e9ad8c9382b467863c16e94070fe4b77489",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab796e6d_4114a76c",
+        "filename": "host/commands/test_gce_driver/cvd_test_gce_driver.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-01-21T23:55:38Z",
+      "side": 1,
+      "message": "Implemented this in aosp/1957583.",
+      "parentUuid": "7eaaaa75_6304b085",
+      "range": {
+        "startLine": 167,
+        "startChar": 12,
+        "endLine": 167,
+        "endChar": 22
+      },
+      "revId": "35424e9ad8c9382b467863c16e94070fe4b77489",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
