@@ -39,6 +39,30 @@
       },
       "revId": "c83600e6aa37dc5e270dd68fd577c28d0b13a33f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87c72e0a_412eaff5",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2022-01-21T04:03:17Z",
+      "side": 1,
+      "message": "Added CHECK() to prevent segfault.",
+      "parentUuid": "1375ab11_4f4345f4",
+      "range": {
+        "startLine": 349,
+        "startChar": 8,
+        "endLine": 349,
+        "endChar": 43
+      },
+      "revId": "c83600e6aa37dc5e270dd68fd577c28d0b13a33f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
