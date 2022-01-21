@@ -22,6 +22,30 @@
       },
       "revId": "669815d2e4afd8592c69e072c92e2f4034493899",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1af932e7_8eaab8ba",
+        "filename": "guest/hals/keymint/remote/remote_remotely_provisioned_component.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2022-01-21T13:54:13Z",
+      "side": 1,
+      "message": "I actually kind of like this as-is.\n\nThis is \"RpcHardwareInfo\" after all, so I think it\u0027s implicit that this is the uniqueId for a remotely provisioned component.\n\nThat said, I\u0027m not sure it really matters -- this ID is only used to match up IRPC binder handles, so it could be _anything_ so long as it\u0027s distinct from other ids.",
+      "parentUuid": "c50e61cb_4d60fb14",
+      "range": {
+        "startLine": 60,
+        "startChar": 20,
+        "endLine": 60,
+        "endChar": 36
+      },
+      "revId": "669815d2e4afd8592c69e072c92e2f4034493899",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
