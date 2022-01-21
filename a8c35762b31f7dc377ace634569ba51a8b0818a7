@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b0305d9_a67955c3",
+        "filename": "host/commands/test_gce_driver/scoped_instance.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-01-21T18:50:52Z",
+      "side": 1,
+      "message": "why? doesn\u0027t ssh have a better way to receive the private key?\nAlso, won\u0027t passing it as fd 0 make ssh send the private key over the connection as it would with any normal stdin input?",
+      "range": {
+        "startLine": 98,
+        "startChar": 7,
+        "endLine": 98,
+        "endChar": 80
+      },
+      "revId": "a8c35762b31f7dc377ace634569ba51a8b0818a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25389fe8_9d34c2f0",
+        "filename": "host/commands/test_gce_driver/scoped_instance.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-01-21T18:50:52Z",
+      "side": 1,
+      "message": "I think it would be better for netcat to be already installed on the other side.\nDepending on being able to do \u0027sudo ...\u0027 doesn\u0027t seem right to me either",
+      "range": {
+        "startLine": 221,
+        "startChar": 4,
+        "endLine": 231,
+        "endChar": 34
+      },
+      "revId": "a8c35762b31f7dc377ace634569ba51a8b0818a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
