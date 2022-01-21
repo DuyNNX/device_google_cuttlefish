@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "144f45c2_adb39f67",
+        "filename": "host/commands/test_gce_driver/gce_api.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-01-21T23:54:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "642e18f4_6ece113a",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "228f053b5f1add097f59d52de1b84d91ff5d23a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "313dfc7d_a02e8db1",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-21T18:22:36Z",
       "side": 1,
       "message": "22",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "228f053b5f1add097f59d52de1b84d91ff5d23a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "030ea274_40745971",
+        "filename": "host/commands/test_gce_driver/gce_api.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-01-21T23:54:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "313dfc7d_a02e8db1",
       "range": {
         "startLine": 2,
         "startChar": 16,
