@@ -273,17 +273,24 @@ const CuttlefishConfig* InitFilesystemAndCreateConfig(
 
 const std::string kKernelDefaultPath = "kernel";
 const std::string kInitramfsImg = "initramfs.img";
+const std::string kSystemDlkmImg = "system_dlkm.img";
 static void ExtractKernelParamsFromFetcherConfig(
     const FetcherConfig& fetcher_config) {
   std::string discovered_kernel =
       fetcher_config.FindCvdFileWithSuffix(kKernelDefaultPath);
   std::string discovered_ramdisk =
       fetcher_config.FindCvdFileWithSuffix(kInitramfsImg);
+  std::string discovered_system_dlkm =
+      fetcher_config.FindCvdFileWithSuffix(kSystemDlkmImg);
 
   SetCommandLineOptionWithMode("kernel_path", discovered_kernel.c_str(),
                                google::FlagSettingMode::SET_FLAGS_DEFAULT);
 
   SetCommandLineOptionWithMode("initramfs_path", discovered_ramdisk.c_str(),
+                               google::FlagSettingMode::SET_FLAGS_DEFAULT);
+
+  SetCommandLineOptionWithMode("system_dlkm_path",
+                               discovered_system_dlkm.c_str(),
                                google::FlagSettingMode::SET_FLAGS_DEFAULT);
 }
 

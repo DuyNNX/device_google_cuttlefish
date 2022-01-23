@@ -443,17 +443,30 @@ int FetchCvdMain(int argc, char** argv) {
       }
       std::vector<Artifact> kernel_artifacts = build_api.Artifacts(kernel_build);
       for (const auto& artifact : kernel_artifacts) {
-        if (artifact.Name() != "initramfs.img") {
-          continue;
+        if (artifact.Name() == "initramfs.img") {
+          bool downloaded = build_api.ArtifactToFile(
+              kernel_build, "initramfs.img", target_dir + "/initramfs.img");
+          if (!downloaded) {
+            LOG(FATAL) << "Could not download " << kernel_build
+                       << ":initramfs.img to " << target_dir + "/initramfs.img";
+          }
+          AddFilesToConfig(FileSource::KERNEL_BUILD, kernel_build,
+                           {target_dir + "/initramfs.img"}, &config,
+                           target_dir);
         }
-        bool downloaded = build_api.ArtifactToFile(
-            kernel_build, "initramfs.img", target_dir + "/initramfs.img");
-        if (!downloaded) {
-          LOG(FATAL) << "Could not download " << kernel_build << ":initramfs.img to "
-                     << target_dir + "/initramfs.img";
+
+        if (artifact.Name() == "system_dlkm.img") {
+          bool downloaded = build_api.ArtifactToFile(
+              kernel_build, "system_dlkm.img", target_dir + "/system_dlkm.img");
+          if (!downloaded) {
+            LOG(FATAL) << "Could not download " << kernel_build
+                       << ":system_dlkm.img to "
+                       << target_dir + "/system_dlkm.img";
+          }
+          AddFilesToConfig(FileSource::KERNEL_BUILD, kernel_build,
+                           {target_dir + "/system_dlkm.img"}, &config,
+                           target_dir);
         }
-        AddFilesToConfig(FileSource::KERNEL_BUILD, kernel_build,
-                         {target_dir + "/initramfs.img"}, &config, target_dir);
       }
     }
 
