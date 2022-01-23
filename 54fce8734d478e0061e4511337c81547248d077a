@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f850282_fe0a3861",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-01-23T21:29:08Z",
+      "side": 1,
+      "message": "org.junit.ComparisonFailure: expected:\u003c[Android Virtual Operator]\u003e but was:\u003c[]\u003e\norg.junit.ComparisonFailure: expected:\u003c[Android Virtual Operator]\u003e but was:\u003c[]\u003e\n\tat org.junit.Assert.assertEquals(Assert.java:117)\n\tat org.junit.Assert.assertEquals(Assert.java:146)\n\tat com.android.cuttlefish.ril.tests.RilE2eTests.testBasicPhoneAttributes(RilE2eTests.java:129)",
+      "revId": "54fce8734d478e0061e4511337c81547248d077a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
