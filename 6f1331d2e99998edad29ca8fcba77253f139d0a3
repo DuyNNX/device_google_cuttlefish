@@ -1,0 +1,177 @@
+{
+  "comments": [
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000019659023",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1959580?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "7a1403ba_a2298296",
+        "filename": "host/commands/cvd_send_sms/sms_sender.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-01-24T21:17:01Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 73,
+        "startChar": 95,
+        "endLine": 73,
+        "endChar": 96
+      },
+      "revId": "6f1331d2e99998edad29ca8fcba77253f139d0a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000019659023",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1959580?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0ea1a54e_e56b9b30",
+        "filename": "host/commands/cvd_send_sms/sms_sender.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-01-24T21:17:01Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 76,
+        "startChar": 81,
+        "endLine": 76,
+        "endChar": 82
+      },
+      "revId": "6f1331d2e99998edad29ca8fcba77253f139d0a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000019659023",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1959580?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "f77dc389_10876328",
+        "filename": "host/commands/cvd_send_sms/sms_sender.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-01-24T21:17:01Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 78,
+        "startChar": 86,
+        "endLine": 78,
+        "endChar": 236
+      },
+      "revId": "6f1331d2e99998edad29ca8fcba77253f139d0a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000019659023",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1959580?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "9494a554_4cca49cc",
+        "filename": "host/commands/cvd_send_sms/sms_sender.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-01-24T21:17:01Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 79,
+        "startChar": 82,
+        "endLine": 79,
+        "endChar": 83
+      },
+      "revId": "6f1331d2e99998edad29ca8fcba77253f139d0a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000019659023",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1959580?revision\u003d1",
+      "fixSuggestions": [],
+      "key": {
+        "uuid": "0de41ab7_493e036d",
+        "filename": "host/commands/cvd_send_sms/sms_sender.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-01-24T21:17:01Z",
+      "side": 1,
+      "message": "Please remove the trailing whitespace.",
+      "range": {
+        "startLine": 80,
+        "startChar": 86,
+        "endLine": 80,
+        "endChar": 88
+      },
+      "revId": "6f1331d2e99998edad29ca8fcba77253f139d0a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "robotId": "ayeaye",
+      "robotRunId": "AR00000000000019659025",
+      "url": "https://android-build.googleplex.com/builds/treetop/android-review/1959580?revision\u003d1",
+      "fixSuggestions": [
+        {
+          "fixId": "2682ea7c_15dfd5ac",
+          "description": "Change to \"host/commands/cvd_send_sms/sms_sender.h\"",
+          "replacements": [
+            {
+              "path": "host/commands/cvd_send_sms/sms_sender.h",
+              "range": {
+                "startLine": 27,
+                "startChar": 29,
+                "endLine": 27,
+                "endChar": 40
+              },
+              "replacement": "successfully"
+            }
+          ]
+        }
+      ],
+      "key": {
+        "uuid": "5a8d2483_1be14098",
+        "filename": "host/commands/cvd_send_sms/sms_sender.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1757831
+      },
+      "writtenOn": "2022-01-24T21:17:01Z",
+      "side": 1,
+      "message": "Common typo found: \"sucessfully\" -- should it be \"successfully\"?\nNote: a line containing \"common_typos_disable\" or \"common_typos_enable\" will turn off or on (respectively) the linter for subsequent lines in the file. Alternatively include the token \"NOTYPO\" within a line to skip typo linting that line or include \u0027No-Typo-Check: \u003creason\u003e\u0027in the commit message.",
+      "range": {
+        "startLine": 27,
+        "startChar": 29,
+        "endLine": 27,
+        "endChar": 40
+      },
+      "revId": "6f1331d2e99998edad29ca8fcba77253f139d0a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
