@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b79e6b7_d2e29b2e",
+        "filename": "host/libs/web/build_api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-01-24T16:55:59Z",
+      "side": 1,
+      "message": "should we return false here as well?",
+      "range": {
+        "startLine": 223,
+        "startChar": 2,
+        "endLine": 223,
+        "endChar": 29
+      },
+      "revId": "996f1cbccd2ae1a330f28153b7ff78ec391726be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
