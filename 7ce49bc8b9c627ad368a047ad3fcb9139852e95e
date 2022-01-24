@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "befe840c_3e215595",
+        "filename": "host/commands/cvd_send_sms/sms_sender.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-01-24T22:39:34Z",
+      "side": 1,
+      "message": "\u003e Please remove the trailing whitespace.\n\nPlease fix.",
+      "parentUuid": "b076d5f5_7bb92bba",
+      "range": {
+        "startLine": 73,
+        "startChar": 95,
+        "endLine": 73,
+        "endChar": 96
+      },
+      "revId": "7ce49bc8b9c627ad368a047ad3fcb9139852e95e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "364b50ee_a3be8608",
+        "filename": "host/commands/cvd_send_sms/sms_sender.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-01-24T22:39:34Z",
+      "side": 1,
+      "message": "\u003e Please remove the trailing whitespace.\n\nPlease fix.",
+      "parentUuid": "6627337a_5a5fd923",
+      "range": {
+        "startLine": 76,
+        "startChar": 81,
+        "endLine": 76,
+        "endChar": 82
+      },
+      "revId": "7ce49bc8b9c627ad368a047ad3fcb9139852e95e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee50b84b_ba540a93",
+        "filename": "host/commands/cvd_send_sms/sms_sender.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-01-24T22:39:34Z",
+      "side": 1,
+      "message": "\u003e Please remove the trailing whitespace.\n\nPlease fix.",
+      "parentUuid": "65f90d3f_72464d9e",
+      "range": {
+        "startLine": 78,
+        "startChar": 86,
+        "endLine": 78,
+        "endChar": 236
+      },
+      "revId": "7ce49bc8b9c627ad368a047ad3fcb9139852e95e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bda7aeb_141f4f48",
+        "filename": "host/commands/cvd_send_sms/sms_sender.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-01-24T22:39:34Z",
+      "side": 1,
+      "message": "\u003e Please remove the trailing whitespace.\n\nPlease fix.",
+      "parentUuid": "927f45ef_e6706009",
+      "range": {
+        "startLine": 79,
+        "startChar": 82,
+        "endLine": 79,
+        "endChar": 83
+      },
+      "revId": "7ce49bc8b9c627ad368a047ad3fcb9139852e95e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d7e6238_e7e016c8",
+        "filename": "host/commands/cvd_send_sms/sms_sender.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-01-24T22:39:34Z",
+      "side": 1,
+      "message": "\u003e Please remove the trailing whitespace.\n\nPlease fix.",
+      "parentUuid": "c9c08651_754ff915",
+      "range": {
+        "startLine": 80,
+        "startChar": 86,
+        "endLine": 80,
+        "endChar": 88
+      },
+      "revId": "7ce49bc8b9c627ad368a047ad3fcb9139852e95e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

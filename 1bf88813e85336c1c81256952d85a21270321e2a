@@ -1,0 +1,343 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fec94f94_691b1b6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-01-24T22:39:34Z",
+      "side": 1,
+      "message": "Found mostly nits, very good overall",
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aa943b6_6f5d6c85",
+        "filename": "host/commands/cvd_send_sms/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-01-24T22:39:34Z",
+      "side": 1,
+      "message": "C++ exceptions are generally avoided in Android (and I think Google in general), you must have a very strong reason to do this.",
+      "range": {
+        "startLine": 27,
+        "startChar": 33,
+        "endLine": 27,
+        "endChar": 47
+      },
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a8dcb87_e11c55cc",
+        "filename": "host/commands/cvd_send_sms/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-01-24T22:39:34Z",
+      "side": 1,
+      "message": "These are part of the cuttlefish_host default (inheritted from cuttlefish_base): https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/Android.bp;l\u003d101",
+      "range": {
+        "startLine": 27,
+        "startChar": 13,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa2c9926_755176e7",
+        "filename": "host/commands/cvd_send_sms/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-01-24T22:39:34Z",
+      "side": 1,
+      "message": "This could be added to the cvd_send_sms_defaults instead of repeating it on every module.",
+      "range": {
+        "startLine": 35,
+        "startChar": 15,
+        "endLine": 35,
+        "endChar": 32
+      },
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7456f612_0e18caeb",
+        "filename": "host/commands/cvd_send_sms/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-01-24T22:39:34Z",
+      "side": 1,
+      "message": "nit: could this be a positional argument instead?\nSomething like `cvd_send_sms \"the message\"` instead of `cvd_send_sms --content\u003d\"the message\"`",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 46
+      },
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efd9d948_e5bc6547",
+        "filename": "host/commands/cvd_send_sms/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-01-24T22:39:34Z",
+      "side": 1,
+      "message": "IIRC there could be more than one modem simulator running per instance (for multisim?) which would mess up this calculation:\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/assemble_cvd/assemble_cvd.cc;l\u003d49;drc\u003dmaster;bpv\u003d1;bpt\u003d1\n\nIdeally this command should take the instance number and the simulator number and figure out the port from there by reading the config. If that\u0027s too much trouble this cmd could just take the port number, confirm with ellisr@ if that\u0027s ok first though.",
+      "range": {
+        "startLine": 18,
+        "startChar": 27,
+        "endLine": 18,
+        "endChar": 73
+      },
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "effcff04_fc22b4e4",
+        "filename": "host/commands/cvd_send_sms/sms_sender.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-01-24T22:39:34Z",
+      "side": 1,
+      "message": "nit: not need for the else clause since the function would return if entered the if block",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 10
+      },
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fce3015_528e1e35",
+        "filename": "host/commands/cvd_send_sms/sms_sender.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-01-24T22:39:34Z",
+      "side": 1,
+      "message": "nit: same here",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 10
+      },
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b805afa_2b717703",
+        "filename": "host/commands/cvd_send_sms/sms_sender.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-01-24T22:39:34Z",
+      "side": 1,
+      "message": "this should be WriteAll, Write() could consume only part of the buffer and still not fail.",
+      "range": {
+        "startLine": 30,
+        "startChar": 43,
+        "endLine": 30,
+        "endChar": 48
+      },
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62101c17_a7104d4f",
+        "filename": "host/commands/cvd_send_sms/sms_sender.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-01-24T22:39:34Z",
+      "side": 1,
+      "message": "nit: Most other code in cuttlefish uses anonymous namespaces instead of static.",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 6
+      },
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1270a6e8_79d2f855",
+        "filename": "host/commands/cvd_send_sms/sms_sender.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-01-24T22:39:34Z",
+      "side": 1,
+      "message": "nit: This is awfully close to a reserved name (\"begin with __ or with _ and a capital letter). Maybe it\u0027s better to just use SevenBitEncode.",
+      "range": {
+        "startLine": 60,
+        "startChar": 23,
+        "endLine": 60,
+        "endChar": 34
+      },
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6b4b74e_0367d07c",
+        "filename": "host/commands/cvd_send_sms/sms_sender.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-01-24T22:39:34Z",
+      "side": 1,
+      "message": "nit: looks like this class could\u0027ve just been a function BuildPDUFormat(std::string user_data), which in turn could call helper function _7BitEncode. These functions could be in an anonymous namespace in the source file (since they are private in the class) and that would keep the header file cleaner.",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 4
+      },
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "265cf420_81a72f13",
+        "filename": "host/commands/cvd_send_sms/unittest/sms_sender_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-01-24T22:39:34Z",
+      "side": 1,
+      "message": "shouldn\u0027t be needed, SharedFD will close on destructor",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 29
+      },
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41464477_e8ab2e3e",
+        "filename": "host/commands/cvd_send_sms/unittest/sms_sender_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-01-24T22:39:34Z",
+      "side": 1,
+      "message": "a single Read() may not return the entire message",
+      "range": {
+        "startLine": 44,
+        "startChar": 39,
+        "endLine": 44,
+        "endChar": 43
+      },
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecd8bcff_4ccff0a3",
+        "filename": "host/commands/cvd_send_sms/unittest/sms_sender_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-01-24T22:39:34Z",
+      "side": 1,
+      "message": "nit: same naming issue here and several below",
+      "range": {
+        "startLine": 73,
+        "startChar": 22,
+        "endLine": 73,
+        "endChar": 46
+      },
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
