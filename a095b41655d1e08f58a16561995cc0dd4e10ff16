@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86cc0f89_eedc180b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-01-25T21:50:48Z",
+      "side": 1,
+      "message": "I ran this command:\n\n  acloud create --build-id P29412928 --kernel-branch aosp_kernel-common-android-mainline --kernel-build-target kernel_virt_x86_64  -vv\n\nWhich is a presubmit build for this CL combined with the android-mainline kernel. I checked the kernel version through the android UI and it showed the most recent build (ab/8111175). Hopefully this qualifies / this is what you meant.",
+      "parentUuid": "2495b9b2_a06bce81",
+      "revId": "a095b41655d1e08f58a16561995cc0dd4e10ff16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c98583a6_63cd3d81",
