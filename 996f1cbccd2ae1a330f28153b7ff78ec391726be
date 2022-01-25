@@ -22,6 +22,30 @@
       },
       "revId": "996f1cbccd2ae1a330f28153b7ff78ec391726be",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "295cd937_1e4d07aa",
+        "filename": "host/libs/web/build_api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-01-25T07:26:35Z",
+      "side": 1,
+      "message": "Good catch, fixed.",
+      "parentUuid": "6b79e6b7_d2e29b2e",
+      "range": {
+        "startLine": 223,
+        "startChar": 2,
+        "endLine": 223,
+        "endChar": 29
+      },
+      "revId": "996f1cbccd2ae1a330f28153b7ff78ec391726be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
