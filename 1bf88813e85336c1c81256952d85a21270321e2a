@@ -749,6 +749,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e09a4ace_04f74683",
+        "filename": "host/commands/cvd_send_sms/unittest/sms_sender_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-01-25T23:15:33Z",
+      "side": 1,
+      "message": "That still relies on the other side passing all the data in a single write call (as opposed to multiple write calls), which shouldn\u0027t be a requirement of that inerface.",
+      "parentUuid": "9729be61_ba81bca3",
+      "range": {
+        "startLine": 44,
+        "startChar": 39,
+        "endLine": 44,
+        "endChar": 43
+      },
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ecd8bcff_4ccff0a3",
         "filename": "host/commands/cvd_send_sms/unittest/sms_sender_test.cc",
         "patchSetId": 4
