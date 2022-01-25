@@ -725,6 +725,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9729be61_ba81bca3",
+        "filename": "host/commands/cvd_send_sms/unittest/sms_sender_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-01-25T23:07:19Z",
+      "side": 1,
+      "message": "longest valid AT command that would be sent is 326 bytes long, pipes buffers are 4 KiB long. Can we assume that if what\u0027s sent is always smaller than the pipe buffer size a single read is enough?",
+      "parentUuid": "41464477_e8ab2e3e",
+      "range": {
+        "startLine": 44,
+        "startChar": 39,
+        "endLine": 44,
+        "endChar": 43
+      },
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ecd8bcff_4ccff0a3",
         "filename": "host/commands/cvd_send_sms/unittest/sms_sender_test.cc",
         "patchSetId": 4
