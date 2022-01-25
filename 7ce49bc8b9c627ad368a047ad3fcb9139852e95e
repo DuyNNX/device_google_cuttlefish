@@ -25,6 +25,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecb91951_fa0f2fee",
+        "filename": "host/commands/cvd_send_sms/sms_sender.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-01-25T22:51:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "befe840c_3e215595",
+      "range": {
+        "startLine": 73,
+        "startChar": 95,
+        "endLine": 73,
+        "endChar": 96
+      },
+      "revId": "7ce49bc8b9c627ad368a047ad3fcb9139852e95e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "364b50ee_a3be8608",
@@ -39,6 +63,30 @@
       "side": 1,
       "message": "\u003e Please remove the trailing whitespace.\n\nPlease fix.",
       "parentUuid": "6627337a_5a5fd923",
+      "range": {
+        "startLine": 76,
+        "startChar": 81,
+        "endLine": 76,
+        "endChar": 82
+      },
+      "revId": "7ce49bc8b9c627ad368a047ad3fcb9139852e95e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bee468c_f02c8a74",
+        "filename": "host/commands/cvd_send_sms/sms_sender.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-01-25T22:51:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "364b50ee_a3be8608",
       "range": {
         "startLine": 76,
         "startChar": 81,
@@ -73,6 +121,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5197a90_078f70ed",
+        "filename": "host/commands/cvd_send_sms/sms_sender.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-01-25T22:51:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee50b84b_ba540a93",
+      "range": {
+        "startLine": 78,
+        "startChar": 86,
+        "endLine": 78,
+        "endChar": 236
+      },
+      "revId": "7ce49bc8b9c627ad368a047ad3fcb9139852e95e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bda7aeb_141f4f48",
@@ -97,6 +169,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "878d2293_cad13267",
+        "filename": "host/commands/cvd_send_sms/sms_sender.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-01-25T22:51:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bda7aeb_141f4f48",
+      "range": {
+        "startLine": 79,
+        "startChar": 82,
+        "endLine": 79,
+        "endChar": 83
+      },
+      "revId": "7ce49bc8b9c627ad368a047ad3fcb9139852e95e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d7e6238_e7e016c8",
@@ -111,6 +207,30 @@
       "side": 1,
       "message": "\u003e Please remove the trailing whitespace.\n\nPlease fix.",
       "parentUuid": "c9c08651_754ff915",
+      "range": {
+        "startLine": 80,
+        "startChar": 86,
+        "endLine": 80,
+        "endChar": 88
+      },
+      "revId": "7ce49bc8b9c627ad368a047ad3fcb9139852e95e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da926992_0678925d",
+        "filename": "host/commands/cvd_send_sms/sms_sender.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-01-25T22:51:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d7e6238_e7e016c8",
       "range": {
         "startLine": 80,
         "startChar": 86,

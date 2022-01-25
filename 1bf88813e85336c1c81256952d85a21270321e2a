@@ -88,6 +88,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6f32340_5b45987c",
+        "filename": "host/commands/cvd_send_sms/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-01-25T22:51:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8aa943b6_6f5d6c85",
+      "range": {
+        "startLine": 27,
+        "startChar": 33,
+        "endLine": 27,
+        "endChar": 47
+      },
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53482737_7ec72d00",
+        "filename": "host/commands/cvd_send_sms/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-01-25T22:51:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a8dcb87_e11c55cc",
+      "range": {
+        "startLine": 27,
+        "startChar": 13,
+        "endLine": 27,
+        "endChar": 31
+      },
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa2c9926_755176e7",
@@ -101,6 +149,30 @@
       "writtenOn": "2022-01-24T22:39:34Z",
       "side": 1,
       "message": "This could be added to the cvd_send_sms_defaults instead of repeating it on every module.",
+      "range": {
+        "startLine": 35,
+        "startChar": 15,
+        "endLine": 35,
+        "endChar": 32
+      },
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34b906f1_14fe0cf0",
+        "filename": "host/commands/cvd_send_sms/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-01-25T22:51:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa2c9926_755176e7",
       "range": {
         "startLine": 35,
         "startChar": 15,
@@ -134,6 +206,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a354fdf7_3d17c6ec",
+        "filename": "host/commands/cvd_send_sms/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-01-25T22:51:25Z",
+      "side": 1,
+      "message": "good idea, done.",
+      "parentUuid": "7456f612_0e18caeb",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 46
+      },
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efd9d948_e5bc6547",
@@ -157,6 +253,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cbcc14a_4a4f7dc0",
+        "filename": "host/commands/cvd_send_sms/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-01-25T22:51:25Z",
+      "side": 1,
+      "message": "good catch as I wasn\u0027t handling the multisim scenario, picking the corresponding modem id is encapsulated in the passed AT command:\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/modem_simulator/main.cpp;l\u003d151\n\nI added a new parameter to the cli `modem_id` so the user can now pass it.",
+      "parentUuid": "efd9d948_e5bc6547",
+      "range": {
+        "startLine": 18,
+        "startChar": 27,
+        "endLine": 18,
+        "endChar": 73
+      },
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "effcff04_fc22b4e4",
@@ -170,6 +290,30 @@
       "writtenOn": "2022-01-24T22:39:34Z",
       "side": 1,
       "message": "nit: not need for the else clause since the function would return if entered the if block",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 10
+      },
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cf9c52a_89b6843a",
+        "filename": "host/commands/cvd_send_sms/sms_sender.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-01-25T22:51:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "effcff04_fc22b4e4",
       "range": {
         "startLine": 24,
         "startChar": 4,
@@ -250,6 +394,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c18311bd_d4fcafac",
+        "filename": "host/commands/cvd_send_sms/sms_sender.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-01-25T22:51:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e202d93_344b9edb",
+      "range": {
+        "startLine": 30,
+        "startChar": 43,
+        "endLine": 30,
+        "endChar": 48
+      },
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db4a5b12_a1dedbbf",
+        "filename": "host/commands/cvd_send_sms/sms_sender.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-01-25T22:51:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fce3015_528e1e35",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 10
+      },
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57df86bb_ea58ca1c",
@@ -296,6 +488,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ecfcf2a_4369ec30",
+        "filename": "host/commands/cvd_send_sms/sms_sender.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-01-25T22:51:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62101c17_a7104d4f",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 6
+      },
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3764f534_c6812089",
@@ -309,6 +525,30 @@
       "writtenOn": "2022-01-25T01:26:33Z",
       "side": 1,
       "message": "nit: const std::string\u0026 for most functions here.",
+      "range": {
+        "startLine": 52,
+        "startChar": 21,
+        "endLine": 52,
+        "endChar": 32
+      },
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09d7b000_6a1c26d1",
+        "filename": "host/commands/cvd_send_sms/sms_sender.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-01-25T22:51:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3764f534_c6812089",
       "range": {
         "startLine": 52,
         "startChar": 21,
@@ -342,6 +582,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bc051ff_f559e529",
+        "filename": "host/commands/cvd_send_sms/sms_sender.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-01-25T22:51:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1270a6e8_79d2f855",
+      "range": {
+        "startLine": 60,
+        "startChar": 23,
+        "endLine": 60,
+        "endChar": 34
+      },
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6b4b74e_0367d07c",
@@ -365,6 +629,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f8d4b53_ddec7ce4",
+        "filename": "host/commands/cvd_send_sms/sms_sender.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-01-25T22:51:25Z",
+      "side": 1,
+      "message": "wanted to go with a builder pattern here as new parameters like phone number and encoding could be added in the future, if having a single signature we will have to modify all the places the function is called when adding new parameters.",
+      "parentUuid": "f6b4b74e_0367d07c",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 4
+      },
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "265cf420_81a72f13",
@@ -378,6 +666,30 @@
       "writtenOn": "2022-01-24T22:39:34Z",
       "side": 1,
       "message": "shouldn\u0027t be needed, SharedFD will close on destructor",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 29
+      },
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7ddbf4a_bf2335ef",
+        "filename": "host/commands/cvd_send_sms/unittest/sms_sender_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-01-25T22:51:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "265cf420_81a72f13",
       "range": {
         "startLine": 38,
         "startChar": 4,
@@ -424,6 +736,30 @@
       "writtenOn": "2022-01-24T22:39:34Z",
       "side": 1,
       "message": "nit: same naming issue here and several below",
+      "range": {
+        "startLine": 73,
+        "startChar": 22,
+        "endLine": 73,
+        "endChar": 46
+      },
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3474e73e_14fa8aa1",
+        "filename": "host/commands/cvd_send_sms/unittest/sms_sender_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-01-25T22:51:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecd8bcff_4ccff0a3",
       "range": {
         "startLine": 73,
         "startChar": 22,
