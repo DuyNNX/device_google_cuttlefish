@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da8089f5_dae91410",
+        "filename": "host/commands/cvd_send_sms/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-01-25T01:26:33Z",
+      "side": 1,
+      "message": "Style guide reference:\n\nhttps://google.github.io/styleguide/cppguide.html#Exceptions",
+      "parentUuid": "8aa943b6_6f5d6c85",
+      "range": {
+        "startLine": 27,
+        "startChar": 33,
+        "endLine": 27,
+        "endChar": 47
+      },
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa2c9926_755176e7",
         "filename": "host/commands/cvd_send_sms/Android.bp",
         "patchSetId": 4
@@ -204,6 +228,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e202d93_344b9edb",
+        "filename": "host/commands/cvd_send_sms/sms_sender.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-01-25T01:26:33Z",
+      "side": 1,
+      "message": "With WriteAll, it should still check if the return value is equal to the amount of data it expects to write. WriteAll can exit early if the other stream gives an EOF.",
+      "parentUuid": "9b805afa_2b717703",
+      "range": {
+        "startLine": 30,
+        "startChar": 43,
+        "endLine": 30,
+        "endChar": 48
+      },
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57df86bb_ea58ca1c",
+        "filename": "host/commands/cvd_send_sms/sms_sender.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-01-25T01:26:33Z",
+      "side": 1,
+      "message": "Rather than using wstrings, is it possible to use the ICU library?\n\nhttps://google.github.io/styleguide/cppguide.html#Non-ASCII_Characters\n\n\u003e For similar reasons you also shouldn\u0027t use wchar_t (unless you\u0027re writing code that interacts with the Windows API, which uses wchar_t extensively).\n\nThis program can include libicuuc through cuttlefish_libicuuc\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/Android.bp;l\u003d141;drc\u003d8577c21ef91af8aaa9d60e7b4ac1deed322ec80b\n\nThe UText API looks intended for manipulating these strings:\nhttps://unicode-org.github.io/icu/userguide/strings/utext.html",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 22
+      },
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62101c17_a7104d4f",
         "filename": "host/commands/cvd_send_sms/sms_sender.cc",
         "patchSetId": 4
@@ -220,6 +291,29 @@
         "startChar": 0,
         "endLine": 72,
         "endChar": 6
+      },
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3764f534_c6812089",
+        "filename": "host/commands/cvd_send_sms/sms_sender.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-01-25T01:26:33Z",
+      "side": 1,
+      "message": "nit: const std::string\u0026 for most functions here.",
+      "range": {
+        "startLine": 52,
+        "startChar": 21,
+        "endLine": 52,
+        "endChar": 32
       },
       "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
