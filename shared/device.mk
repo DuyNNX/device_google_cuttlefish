@@ -437,6 +437,13 @@ PRODUCT_PACKAGES += com.google.cf.bt android.hardware.bluetooth.audio@2.1-impl
 endif
 
 #
+# Bluetooth Audio AIDL HAL
+#
+PRODUCT_PACKAGES += \
+    android.hardware.bluetooth.audio-V1-impl \
+    android.hardware.bluetooth.audio-service.cuttlefish \
+
+#
 # Audio HAL
 #
 LOCAL_AUDIO_PRODUCT_PACKAGE ?= \
