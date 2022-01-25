@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98f06075_f4d7d6fa",
+        "filename": "shared/device.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2022-01-25T00:23:09Z",
+      "side": 1,
+      "message": "nit: Did you try overrides property of `apex` module?\n\n  apex {\n    overrides: [\"libEGL_angle\", ... ]\n  }\n\nI guess that will have the same effect of replacing those overridden packages with the apex. (We could save one extra check in .mk file.)",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 213,
+        "endChar": 5
+      },
+      "revId": "9b3bd0914ed1f8258be15873c5a68ff93e2e4eff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
