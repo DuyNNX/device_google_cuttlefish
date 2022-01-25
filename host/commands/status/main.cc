@@ -56,7 +56,57 @@
   } else                                                                     \
     CHECK(condition) << message
 
+#define CHECK_ERROR(condition, empty_error, error, message) \
+  if (empty_error) {                                        \
+    if (!(condition)) {                                     \
+      error = message;                                      \
+    }                                                       \
+  }
+
 namespace cuttlefish {
+std::string GetErrorMessage(CuttlefishConfig::InstanceSpecific instance) {
+  std::string error_msg;
+  std::int32_t wait_for_launcher = 0;
+  auto monitor_path = instance.launcher_monitor_socket_path();
+  CHECK_ERROR(!monitor_path.empty(), error_msg.empty(), error_msg,
+              "No path to launcher monitor found");
+
+  auto monitor_socket = SharedFD::SocketLocalClient(
+      monitor_path.c_str(), false, SOCK_STREAM, wait_for_launcher);
+  CHECK_ERROR(monitor_socket->IsOpen(), error_msg.empty(), error_msg,
+              "Unable to connect to launcher monitor at " + monitor_path +
+                  ": " + monitor_socket->StrError());
+
+  auto request = LauncherAction::kStatus;
+  auto bytes_sent = monitor_socket->Send(&request, sizeof(request), 0);
+  CHECK_ERROR(bytes_sent > 0, error_msg.empty(), error_msg,
+              "Error sending launcher monitor the status command: " +
+                  monitor_socket->StrError());
+
+  // Perform a select with a timeout to guard against launcher hanging
+  SharedFDSet read_set;
+  read_set.Set(monitor_socket);
+  struct timeval timeout = {wait_for_launcher, 0};
+  int selected = Select(&read_set, nullptr, nullptr,
+                        wait_for_launcher <= 0 ? nullptr : &timeout);
+  CHECK_ERROR(selected >= 0, error_msg.empty(), error_msg,
+              std::string("Failed communication with the launcher monitor: ") +
+                  strerror(errno));
+  CHECK_ERROR(selected > 0, error_msg.empty(), error_msg,
+              "Timeout expired waiting for launcher monitor to respond");
+
+  LauncherResponse response;
+  auto bytes_recv = monitor_socket->Recv(&response, sizeof(response), 0);
+  CHECK_ERROR(bytes_recv > 0, error_msg.empty(), error_msg,
+              std::string("Error receiving response from launcher monitor: ") +
+                  monitor_socket->StrError());
+  CHECK_ERROR(response == LauncherResponse::kSuccess, error_msg.empty(),
+              error_msg,
+              std::string("Received '") + static_cast<char>(response) +
+                  "' response from launcher monitor");
+
+  return error_msg;
+}
 
 int CvdStatusMain(int argc, char** argv) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);
@@ -93,6 +143,8 @@ int CvdStatusMain(int argc, char** argv) {
                       ? config->ForDefaultInstance()
                       : config->ForInstanceName(instance_name);
 
+  auto error_msg = GetErrorMessage(instance);
+  std::cout << error_msg << std ::endl;
   auto monitor_path = instance.launcher_monitor_socket_path();
   CHECK_PRINT(print, !monitor_path.empty(),
               "No path to launcher monitor found");
