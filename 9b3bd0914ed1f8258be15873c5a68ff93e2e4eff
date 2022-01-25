@@ -22,6 +22,30 @@
       },
       "revId": "9b3bd0914ed1f8258be15873c5a68ff93e2e4eff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaf87a43_77597205",
+        "filename": "shared/device.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2022-01-25T00:26:22Z",
+      "side": 1,
+      "message": "https://cs.android.com/android/platform/superproject/+/master:build/soong/apex/apex.go;l\u003d323?q\u003dOverrides%20f:apex\u0026sq\u003d",
+      "parentUuid": "98f06075_f4d7d6fa",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 213,
+        "endChar": 5
+      },
+      "revId": "9b3bd0914ed1f8258be15873c5a68ff93e2e4eff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
