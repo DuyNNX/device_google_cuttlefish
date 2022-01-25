@@ -46,6 +46,30 @@
       },
       "revId": "9b3bd0914ed1f8258be15873c5a68ff93e2e4eff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "479a0420_88f69585",
+        "filename": "shared/device.mk",
+        "patchSetId": 5
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2022-01-25T19:39:37Z",
+      "side": 1,
+      "message": "Done.\n\nAlso updated to use the new linkerconfig namespace option. Thanks for that change!",
+      "parentUuid": "aaf87a43_77597205",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 213,
+        "endChar": 5
+      },
+      "revId": "9b3bd0914ed1f8258be15873c5a68ff93e2e4eff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
