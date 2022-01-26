@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7229881d_44bb71b6",
+        "filename": "common/libs/utils/subprocess.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-01-26T17:55:47Z",
+      "side": 1,
+      "message": "I think these repetitions can be replaced with \nUnsetFromEnvironment(env_var);\nreturn std::move(*this);\nI think it will call the right version because *this is an lvalue reference\n\nThe same applies to most functions here.",
+      "range": {
+        "startLine": 205,
+        "startChar": 4,
+        "endLine": 212,
+        "endChar": 5
+      },
+      "revId": "d19eaf62fa00ef0d249c0d14f207c905cb35c6d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
