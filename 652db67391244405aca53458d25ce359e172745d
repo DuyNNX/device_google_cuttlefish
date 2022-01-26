@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0092b5d_1c4066ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463276
+      },
+      "writtenOn": "2022-01-26T21:15:22Z",
+      "side": 1,
+      "message": "Just documentation updates. Bypassing presubmit to save some CPU cycles.",
+      "revId": "652db67391244405aca53458d25ce359e172745d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
