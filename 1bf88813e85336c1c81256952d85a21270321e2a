@@ -771,6 +771,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e7a2910_ee506ceb",
+        "filename": "host/commands/cvd_send_sms/unittest/sms_sender_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-01-26T00:30:36Z",
+      "side": 1,
+      "message": "got it, I think it safe to have a single read here which asserts not only the content, it also asserts that the whole content is sent in a single write call, the last part is not a requirement but it\u0027s tied to the current implementation. Added a comment for context.",
+      "parentUuid": "e09a4ace_04f74683",
+      "range": {
+        "startLine": 44,
+        "startChar": 39,
+        "endLine": 44,
+        "endChar": 43
+      },
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecd8bcff_4ccff0a3",
