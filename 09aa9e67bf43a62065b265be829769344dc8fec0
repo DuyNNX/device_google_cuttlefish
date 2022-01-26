@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aba281b5_4a2db8cc",
+        "filename": "host/commands/cvd_send_sms/sms_sender.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-01-26T19:59:25Z",
+      "side": 1,
+      "message": "Is this constraint introduced by the modem simulator or is it something more standard? If the latter then this should point to the standard instead.\n\nI don\u0027t like the fact that we\u0027re repeating the constraint of the value being less than 9 here and in the modem simulator: If the constrain changes in the MS there is no indication that it would need to change here too. Maybe it would be better to just allow a larger number and let it fail if that\u0027s safe (and if it isn\u0027t safe then the MS should probably be fixed)",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 181
+      },
+      "revId": "09aa9e67bf43a62065b265be829769344dc8fec0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
