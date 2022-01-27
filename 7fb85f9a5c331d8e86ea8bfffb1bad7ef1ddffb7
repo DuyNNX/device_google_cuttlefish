@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb64125f_7a8958e0",
+        "filename": "host/commands/test_gce_driver/cvd_test_gce_driver.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-01-27T21:39:24Z",
+      "side": 1,
+      "message": "I was not sure in which context this instance is created and executed. I was not sure if the zone value being dynamically determined makes sense here or not. If it does, perhaps, we could add a \"TODO\" line above. Or, please mark my comment as resolved.",
+      "revId": "7fb85f9a5c331d8e86ea8bfffb1bad7ef1ddffb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
