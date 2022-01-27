@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a092d82_edf56604",
+        "filename": "common/libs/fs/shared_fd.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-01-27T06:22:16Z",
+      "side": 1,
+      "message": "optional small nit: maybe just move the comment to the preceding line to avoid the break",
+      "range": {
+        "startLine": 159,
+        "startChar": 23,
+        "endLine": 159,
+        "endChar": 76
+      },
+      "revId": "f0212e3e27507bf9aa92729439f3e7b86a2ee2f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
