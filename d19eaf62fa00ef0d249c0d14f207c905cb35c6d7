@@ -22,6 +22,30 @@
       },
       "revId": "d19eaf62fa00ef0d249c0d14f207c905cb35c6d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea5d44cc_0c906545",
+        "filename": "common/libs/utils/subprocess.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-01-27T00:37:48Z",
+      "side": 1,
+      "message": "Good idea, you are correct. Changed all rvalue-specific functions to call the lvalue-specific functions.",
+      "parentUuid": "7229881d_44bb71b6",
+      "range": {
+        "startLine": 205,
+        "startChar": 4,
+        "endLine": 212,
+        "endChar": 5
+      },
+      "revId": "d19eaf62fa00ef0d249c0d14f207c905cb35c6d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
