@@ -22,6 +22,30 @@
       },
       "revId": "0a5211f247d7b5983e1634af78d5596b92d95732",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2a2e76f_f1135e68",
+        "filename": "host/commands/test_gce_driver/cvd_test_gce_driver.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-01-27T00:14:43Z",
+      "side": 1,
+      "message": "Good catch, fixed.",
+      "parentUuid": "d69db2c4_54aac979",
+      "range": {
+        "startLine": 189,
+        "startChar": 32,
+        "endLine": 189,
+        "endChar": 35
+      },
+      "revId": "0a5211f247d7b5983e1634af78d5596b92d95732",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
