@@ -22,6 +22,30 @@
       },
       "revId": "09aa9e67bf43a62065b265be829769344dc8fec0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1d9ac87_1c8dfcc3",
+        "filename": "host/commands/cvd_send_sms/sms_sender.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-01-27T22:07:49Z",
+      "side": 1,
+      "message": "agree, this constraint is introduced in the modem simulator and it should be addressed there.",
+      "parentUuid": "aba281b5_4a2db8cc",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 181
+      },
+      "revId": "09aa9e67bf43a62065b265be829769344dc8fec0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

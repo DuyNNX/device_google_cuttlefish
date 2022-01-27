@@ -465,6 +465,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fc0960e_c766f895",
+        "filename": "host/commands/cvd_send_sms/sms_sender.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-01-27T22:07:49Z",
+      "side": 1,
+      "message": "Done. Good catch, thanks for noticing.",
+      "parentUuid": "57df86bb_ea58ca1c",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 22
+      },
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62101c17_a7104d4f",
@@ -809,6 +833,30 @@
       "side": 1,
       "message": "You\u0027re probably right that this is technically correct, but it depends on too many external factors:\n- that the pipe buffers in the kernel are a specific size\n- the the other side sends the payload in a single write\n- that the size of the message doesn\u0027t change\nif any one of those changes your code will break then.\n\nIIUC you\u0027re avoiding multiple reads because you don\u0027t want to block indefinitely after the entire message is received. If that\u0027s the case, is there a way to know where the end of the message is? maybe EOF?\n\nThe modem simulator is checking for \u0027\\r\u0027 or \u0027\\032\u0027 to delimit commands: https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/modem_simulator/channel_monitor.cpp;l\u003d148-152;drc\u003dmaster\nMaybe you could check for that too?",
       "parentUuid": "0e7a2910_ee506ceb",
+      "range": {
+        "startLine": 44,
+        "startChar": 39,
+        "endLine": 44,
+        "endChar": 43
+      },
+      "revId": "1bf88813e85336c1c81256952d85a21270321e2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad462882_4a631ffb",
+        "filename": "host/commands/cvd_send_sms/unittest/sms_sender_test.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-01-27T22:07:49Z",
+      "side": 1,
+      "message": "true, used \u0027\\r\u0027 as delimiter and multiple reads.",
+      "parentUuid": "980e7642_dd846dc4",
       "range": {
         "startLine": 44,
         "startChar": 39,
