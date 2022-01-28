@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9fc3c98b_02809ef0",
+        "filename": "tests/integration/com/android/cuttlefish/test/GceInstanceRule.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-01-28T04:55:31Z",
+      "side": 1,
+      "message": "Good point, done.",
+      "parentUuid": "6f386a03_8747fe54",
+      "range": {
+        "startLine": 92,
+        "startChar": 23,
+        "endLine": 92,
+        "endChar": 42
+      },
+      "revId": "0927cf984cc07ac0b1c29af1b21f4ee55677cf49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "76be7f4f_6f69de5d",
         "filename": "tests/integration/com/android/cuttlefish/test/GceInstanceRule.java",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2022-01-27T16:58:09Z",
       "side": 1,
       "message": "optional:  maybe add a /* 16kb */ comment",
+      "range": {
+        "startLine": 181,
+        "startChar": 29,
+        "endLine": 181,
+        "endChar": 36
+      },
+      "revId": "0927cf984cc07ac0b1c29af1b21f4ee55677cf49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63496663_ac549ad7",
+        "filename": "tests/integration/com/android/cuttlefish/test/GceInstanceRule.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-01-28T04:55:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76be7f4f_6f69de5d",
       "range": {
         "startLine": 181,
         "startChar": 29,
@@ -60,6 +108,30 @@
       "writtenOn": "2022-01-27T16:58:09Z",
       "side": 1,
       "message": "Arbitrary build id that we are okay with be overwritten for testing?",
+      "range": {
+        "startLine": 202,
+        "startChar": 69,
+        "endLine": 202,
+        "endChar": 76
+      },
+      "revId": "0927cf984cc07ac0b1c29af1b21f4ee55677cf49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1bd784c_01636dae",
+        "filename": "tests/integration/com/android/cuttlefish/test/GceInstanceRule.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-01-28T04:55:31Z",
+      "side": 1,
+      "message": "Yeah sorry, this was temporary to get this set up. aosp/1956941 is also bad in this way with `fetch_cvd` and `acloud` both pulling from the latest aosp-master, but aosp/1960670 cleans this up throughout and makes the build number configurable.",
+      "parentUuid": "6b43640a_8ba8336b",
       "range": {
         "startLine": 202,
         "startChar": 69,
