@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5d1e94d_e74979c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347854
+      },
+      "writtenOn": "2022-01-28T00:41:55Z",
+      "side": 1,
+      "message": "Do we also need to make a similar change in goldfish? https://source.corp.google.com/aosp-master/device/generic/goldfish/vendor.mk;l\u003d101",
+      "revId": "ce61c099a3fda514437d939e0810ce3a0a143791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
