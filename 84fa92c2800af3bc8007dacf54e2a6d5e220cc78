@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a9f992c_032e0af0",
+        "filename": "shared/config/config_wear.json",
+        "patchSetId": 11
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1463276
+      },
+      "writtenOn": "2022-01-31T22:34:16Z",
+      "side": 1,
+      "message": "Samsung Galaxy Watch 4 has shifted to 1.5GB. We should update this to 1536 memory_mb.",
+      "range": {
+        "startLine": 5,
+        "startChar": 15,
+        "endLine": 5,
+        "endChar": 19
+      },
+      "revId": "84fa92c2800af3bc8007dacf54e2a6d5e220cc78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
