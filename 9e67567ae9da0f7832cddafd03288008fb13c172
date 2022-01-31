@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cd9a965_d961eb2d",
+        "filename": "host/commands/assemble_cvd/clean.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-01-31T11:24:31Z",
+      "side": 1,
+      "message": "Nit - include the args in this error message?",
+      "range": {
+        "startLine": 118,
+        "startChar": 49,
+        "endLine": 118,
+        "endChar": 71
+      },
+      "revId": "9e67567ae9da0f7832cddafd03288008fb13c172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
