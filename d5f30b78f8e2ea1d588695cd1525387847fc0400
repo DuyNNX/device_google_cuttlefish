@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b71169a0_bfe7f766",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-01-31T23:12:02Z",
+      "side": 1,
+      "message": "This looks like it was only set on ARM targets before, is it fine to use generally?",
+      "range": {
+        "startLine": 235,
+        "startChar": 24,
+        "endLine": 235,
+        "endChar": 29
+      },
+      "revId": "d5f30b78f8e2ea1d588695cd1525387847fc0400",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
