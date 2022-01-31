@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d8c54d9_0b69da94",
+        "filename": "shared/config/config_go.json",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1248808
+      },
+      "writtenOn": "2022-01-31T23:40:06Z",
+      "side": 1,
+      "message": "Starting with Android 13(T) we require minimum 2GB RAM for the Go devices. We should consider changing this to 2048.",
+      "range": {
+        "startLine": 5,
+        "startChar": 15,
+        "endLine": 5,
+        "endChar": 19
+      },
+      "revId": "52e3bbf2d141ea2e279045d219569d6f4e60c629",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
