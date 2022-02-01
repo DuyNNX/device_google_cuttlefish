@@ -249,8 +249,7 @@ DEFINE_string(qemu_binary_dir, "/usr/bin",
               "Path to the directory containing the qemu binary to use");
 DEFINE_string(crosvm_binary, HostBinaryPath("crosvm"),
               "The Crosvm binary to use");
-DEFINE_string(gem5_binary_dir, "",
-              "Path to the gem5 build tree root");
+DEFINE_string(gem5_binary_dir, "", "Path to the gem5 build tree root");
 DEFINE_bool(restart_subprocesses, true, "Restart any crashed host process");
 DEFINE_bool(enable_vehicle_hal_grpc_server, true, "Enables the vehicle HAL "
             "emulation gRPC server on the host");
@@ -339,9 +338,9 @@ DECLARE_string(boot_image);
 DECLARE_string(system_image_dir);
 
 namespace cuttlefish {
-using vm_manager::QemuManager;
 using vm_manager::Gem5Manager;
 using vm_manager::GetVmManager;
+using vm_manager::QemuManager;
 
 namespace {
 
@@ -806,12 +805,13 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
           const_instance.PerInstancePath("persistent_composite.img"),
       };
       if (FLAGS_vm_manager != Gem5Manager::name()) {
-        virtual_disk_paths.insert(virtual_disk_paths.begin(),
+        virtual_disk_paths.insert(
+            virtual_disk_paths.begin(),
             const_instance.PerInstancePath("overlay.img"));
       } else {
         // Gem5 already uses CoW wrappers around disk images
         virtual_disk_paths.insert(virtual_disk_paths.begin(),
-            tmp_config_obj.os_composite_disk_path());
+                                  tmp_config_obj.os_composite_disk_path());
       }
       if (FLAGS_use_sdcard) {
         virtual_disk_paths.push_back(const_instance.sdcard_path());
@@ -998,9 +998,9 @@ bool GetKernelConfigAndSetDefaults(KernelConfig* kernel_config) {
   }
   if (FLAGS_vm_manager != Gem5Manager::name()) {
     auto host_operator_present =
-      cuttlefish::FileIsSocket(HOST_OPERATOR_SOCKET_PATH);
-    // The default for starting signaling server depends on whether or not webrtc
-    // is to be started and the presence of the host orchestrator.
+        cuttlefish::FileIsSocket(HOST_OPERATOR_SOCKET_PATH);
+    // The default for starting signaling server depends on whether or not
+    // webrtc is to be started and the presence of the host orchestrator.
     SetCommandLineOptionWithMode(
         "start_webrtc_sig_server",
         FLAGS_start_webrtc && !host_operator_present ? "true" : "false",

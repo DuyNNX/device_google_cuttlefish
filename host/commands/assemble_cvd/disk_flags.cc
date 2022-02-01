@@ -511,18 +511,16 @@ class BootImageRepacker : public Feature {
 
 class Gem5ImageUnpacker : public Feature {
  public:
-  INJECT(Gem5ImageUnpacker(
-      const CuttlefishConfig& config,
-      BootImageRepacker& bir))
-      : config_(config),
-        bir_(bir) {}
+  INJECT(Gem5ImageUnpacker(const CuttlefishConfig& config,
+                           BootImageRepacker& bir))
+      : config_(config), bir_(bir) {}
 
   // Feature
   std::string Name() const override { return "Gem5ImageUnpacker"; }
 
   std::unordered_set<Feature*> Dependencies() const override {
     return {
-      static_cast<Feature*>(&bir_),
+        static_cast<Feature*>(&bir_),
     };
   }
 
@@ -565,16 +563,16 @@ class Gem5ImageUnpacker : public Feature {
       return false;
     }
 
-    success = UnpackVendorBootImageIfNotUnpacked(FLAGS_vendor_boot_image,
-                                                 unpack_dir);
+    success =
+        UnpackVendorBootImageIfNotUnpacked(FLAGS_vendor_boot_image, unpack_dir);
     if (!success) {
       LOG(ERROR) << "Failed to extract the vendor boot image";
       return false;
     }
 
     // Assume the user specified a kernel manually which is a vmlinux
-    std::ofstream kernel(unpack_dir + "/kernel", std::ios_base::binary |
-                                                 std::ios_base::trunc);
+    std::ofstream kernel(unpack_dir + "/kernel",
+                         std::ios_base::binary | std::ios_base::trunc);
     std::ifstream vmlinux(FLAGS_kernel_path, std::ios_base::binary);
     kernel << vmlinux.rdbuf();
     kernel.close();
@@ -582,14 +580,15 @@ class Gem5ImageUnpacker : public Feature {
     // Gem5 needs the bootloader binary to be a specific directory structure
     // to find it. Create a 'binaries' directory and copy it into there
     const std::string binaries_dir = unpack_dir + "/binaries";
-    if (mkdir(binaries_dir.c_str(), S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH) < 0
-        && errno != EEXIST) {
+    if (mkdir(binaries_dir.c_str(), S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH) <
+            0 &&
+        errno != EEXIST) {
       PLOG(ERROR) << "Failed to create dir: \"" << binaries_dir << "\" ";
       return false;
     }
-    std::ofstream bootloader(binaries_dir + "/" +
-                             cpp_basename(FLAGS_bootloader),
-                             std::ios_base::binary | std::ios_base::trunc);
+    std::ofstream bootloader(
+        binaries_dir + "/" + cpp_basename(FLAGS_bootloader),
+        std::ios_base::binary | std::ios_base::trunc);
     std::ifstream src_bootloader(FLAGS_bootloader, std::ios_base::binary);
     bootloader << src_bootloader.rdbuf();
     bootloader.close();

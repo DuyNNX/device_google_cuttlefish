@@ -31,8 +31,8 @@
 #include <thread>
 #include <vector>
 
-#include <android-base/strings.h>
 #include <android-base/logging.h>
+#include <android-base/strings.h>
 #include <vulkan/vulkan.h>
 
 #include "common/libs/fs/shared_select.h"
@@ -55,9 +55,7 @@ void LogAndSetEnv(const char* key, const std::string& value) {
 
 Gem5Manager::Gem5Manager(Arch arch) : arch_(arch) {}
 
-bool Gem5Manager::IsSupported() {
-  return HostSupportsQemuCli();
-}
+bool Gem5Manager::IsSupported() { return HostSupportsQemuCli(); }
 
 std::vector<std::string> Gem5Manager::ConfigureGraphics(
     const CuttlefishConfig& config) {
@@ -97,19 +95,19 @@ std::vector<Command> Gem5Manager::StartCommands(
                          std::ios_base::binary | std::ios_base::trunc);
   std::ifstream boot_ramdisk(config.assembly_dir() + "/ramdisk",
                              std::ios_base::binary);
-  std::ifstream vendor_boot_ramdisk(config.assembly_dir() +
-                                    "/concatenated_vendor_ramdisk",
-                                    std::ios_base::binary);
+  std::ifstream vendor_boot_ramdisk(
+      config.assembly_dir() + "/concatenated_vendor_ramdisk",
+      std::ios_base::binary);
 
-  std::ifstream vendor_boot_bootconfig(config.assembly_dir() + "/bootconfig",
-                                       std::ios_base::binary |
-                                       std::ios_base::ate);
+  std::ifstream vendor_boot_bootconfig(
+      config.assembly_dir() + "/bootconfig",
+      std::ios_base::binary | std::ios_base::ate);
   auto vb_size = vendor_boot_bootconfig.tellg();
   vendor_boot_bootconfig.seekg(0);
 
-  std::ifstream persistent_bootconfig(instance.persistent_bootconfig_path(),
-                                      std::ios_base::binary |
-                                      std::ios_base::ate);
+  std::ifstream persistent_bootconfig(
+      instance.persistent_bootconfig_path(),
+      std::ios_base::binary | std::ios_base::ate);
   auto pb_size = persistent_bootconfig.tellg();
   persistent_bootconfig.seekg(0);
 
@@ -117,9 +115,9 @@ std::vector<Command> Gem5Manager::StartCommands(
   // and trailer bytes
 
   std::string bootconfig =
-    "androidboot.slot_suffix=_a\n"
-    "androidboot.force_normal_boot=1\n"
-    "androidboot.verifiedbootstate=orange\n";
+      "androidboot.slot_suffix=_a\n"
+      "androidboot.force_normal_boot=1\n"
+      "androidboot.verifiedbootstate=orange\n";
   auto bootconfig_size = bootconfig.size();
   bootconfig.resize(bootconfig_size + (uint64_t)(vb_size + pb_size), '\0');
   vendor_boot_bootconfig.read(&bootconfig[bootconfig_size], vb_size);
@@ -128,12 +126,11 @@ std::vector<Command> Gem5Manager::StartCommands(
   bootconfig.erase(bootconfig.find('\0'));
 
   // Write out the ramdisks and bootconfig blocks
-  final_rd << boot_ramdisk.rdbuf() << vendor_boot_ramdisk.rdbuf()
-           << bootconfig;
+  final_rd << boot_ramdisk.rdbuf() << vendor_boot_ramdisk.rdbuf() << bootconfig;
 
   // Append bootconfig length
   bootconfig_size = bootconfig.size();
-  final_rd.write(reinterpret_cast<const char *>(&bootconfig_size),
+  final_rd.write(reinterpret_cast<const char*>(&bootconfig_size),
                  sizeof(uint32_t));
 
   // Append bootconfig checksum
@@ -141,7 +138,7 @@ std::vector<Command> Gem5Manager::StartCommands(
   for (auto i = 0; i < bootconfig_size; i++) {
     bootconfig_csum += bootconfig[i];
   }
-  final_rd.write(reinterpret_cast<const char *>(&bootconfig_csum),
+  final_rd.write(reinterpret_cast<const char*>(&bootconfig_csum),
                  sizeof(uint32_t));
 
   // Append bootconfig trailer
@@ -166,7 +163,8 @@ std::vector<Command> Gem5Manager::StartCommands(
   }
   Command gem5_cmd(gem5_binary, stop);
 
-  gem5_cmd.AddParameter(config.gem5_binary_dir(), "/configs/example/arm/starter_fs.py");
+  gem5_cmd.AddParameter(config.gem5_binary_dir(),
+                        "/configs/example/arm/starter_fs.py");
 
   gem5_cmd.AddParameter("--mem-size=", config.memory_mb() * 1024ULL * 1024ULL);
 
@@ -187,5 +185,5 @@ std::vector<Command> Gem5Manager::StartCommands(
   return ret;
 }
 
-} // namespace vm_manager
-} // namespace cuttlefish
+}  // namespace vm_manager
+}  // namespace cuttlefish
