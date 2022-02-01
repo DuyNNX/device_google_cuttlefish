@@ -22,6 +22,30 @@
       },
       "revId": "9e67567ae9da0f7832cddafd03288008fb13c172",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9f2da61_28b488de",
+        "filename": "host/commands/assemble_cvd/clean.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-02-01T23:23:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cd9a965_d961eb2d",
+      "range": {
+        "startLine": 118,
+        "startChar": 49,
+        "endLine": 118,
+        "endChar": 71
+      },
+      "revId": "9e67567ae9da0f7832cddafd03288008fb13c172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
