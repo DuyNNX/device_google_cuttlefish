@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "702f8494_7e421c0d",
+        "filename": "host/libs/config/bootconfig_args.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-02-02T17:38:45Z",
+      "side": 1,
+      "message": "Use config.vm_manager() to define this part of the string",
+      "range": {
+        "startLine": 169,
+        "startChar": 63,
+        "endLine": 169,
+        "endChar": 69
+      },
+      "revId": "4753e603e02fcecf3d25cc0d94af3b13652e6de3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "378117b6_fa56b71d",
         "filename": "host/libs/config/bootconfig_args.cpp",
         "patchSetId": 1
@@ -14,6 +37,24 @@
       "writtenOn": "2022-02-02T17:35:45Z",
       "side": 1,
       "message": "I think this is where you mean to put them, I\u0027m going to need help on the conditions since it looks like qemu always enables the hypervisor, some x86 hardware does and arm64 hardware doesn\u0027t. But detecting that doesn\u0027t look straight forward.",
+      "revId": "4753e603e02fcecf3d25cc0d94af3b13652e6de3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7fedf17_626a1240",
+        "filename": "host/libs/config/bootconfig_args.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-02-02T17:38:45Z",
+      "side": 1,
+      "message": "Yes, we\u0027ll have to detect if nested virt is supported on x86. On ARM64 we could currently disable this. You could check for an ARM guest with config.target_arch(). For x86 we\u0027ll take that task on, but this could be hard-coded for now for x86.",
+      "parentUuid": "378117b6_fa56b71d",
       "revId": "4753e603e02fcecf3d25cc0d94af3b13652e6de3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
