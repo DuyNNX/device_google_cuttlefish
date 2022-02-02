@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "539a58fe_15c4b068",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2022-02-02T19:56:58Z",
+      "side": 1,
+      "message": "Failing test is already failing before this change: https://android-build.googleplex.com/builds/tests/view?invocationId\u003dI84700010014255805\u0026testResultId\u003dTR79827881250492871",
+      "revId": "ec621b4e0cfbc0d2de6b0e37791b93f582a99fc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
