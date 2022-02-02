@@ -99,6 +99,24 @@
       "parentUuid": "c7fedf17_626a1240",
       "revId": "4753e603e02fcecf3d25cc0d94af3b13652e6de3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d88f7fb9_c91f1375",
+        "filename": "host/libs/config/bootconfig_args.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-02-02T18:04:45Z",
+      "side": 1,
+      "message": "No need, looks fine to me.",
+      "parentUuid": "e58c19a5_117d1ee8",
+      "revId": "4753e603e02fcecf3d25cc0d94af3b13652e6de3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
