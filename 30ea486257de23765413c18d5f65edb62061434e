@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f27d4fc_c16f5fbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-02-02T00:02:09Z",
+      "side": 1,
+      "message": "Hi,\n\nPlease help to review this CL. Meanwhile, I am still testing on Crosvm and Qemu. I will update the Crosvm and Qemu result later.\n\nThis is the 1st CL that just adds Gem5 support. We need follow-up CLs to enable check-point features.\n",
+      "revId": "30ea486257de23765413c18d5f65edb62061434e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
