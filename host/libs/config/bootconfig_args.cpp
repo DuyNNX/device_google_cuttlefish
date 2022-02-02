@@ -166,6 +166,9 @@ std::vector<std::string> BootconfigArgsFromConfig(
     bootconfig_args.push_back("androidboot.hw_timeout_multiplier=50");
   }
 
+  bootconfig_args.push_back("androidboot.hypervisor.version=cf-crosvm");
+  bootconfig_args.push_back("androidboot.hypervisor.vm.supported=1");
+
   AppendVector(&bootconfig_args, config.extra_bootconfig_args());
 
   return bootconfig_args;
