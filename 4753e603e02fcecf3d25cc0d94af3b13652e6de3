@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "378117b6_fa56b71d",
+        "filename": "host/libs/config/bootconfig_args.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1139038
+      },
+      "writtenOn": "2022-02-02T17:35:45Z",
+      "side": 1,
+      "message": "I think this is where you mean to put them, I\u0027m going to need help on the conditions since it looks like qemu always enables the hypervisor, some x86 hardware does and arm64 hardware doesn\u0027t. But detecting that doesn\u0027t look straight forward.",
+      "revId": "4753e603e02fcecf3d25cc0d94af3b13652e6de3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
