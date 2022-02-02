@@ -16,6 +16,98 @@
       "message": "Hi,\n\nPlease help to review this CL. Meanwhile, I am still testing on Crosvm and Qemu. I will update the Crosvm and Qemu result later.\n\nThis is the 1st CL that just adds Gem5 support. We need follow-up CLs to enable check-point features.\n",
       "revId": "30ea486257de23765413c18d5f65edb62061434e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a3eff0b_577f966a",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-02-02T00:31:35Z",
+      "side": 1,
+      "message": "Is there a way to come up with a reasonable default for this?",
+      "range": {
+        "startLine": 252,
+        "startChar": 31,
+        "endLine": 252,
+        "endChar": 33
+      },
+      "revId": "30ea486257de23765413c18d5f65edb62061434e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1f0114f_7782830c",
+        "filename": "host/libs/vm_manager/Android.bp",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-02-02T00:31:35Z",
+      "side": 1,
+      "message": "nit: spaces",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 1
+      },
+      "revId": "30ea486257de23765413c18d5f65edb62061434e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e59bd6a_a4df4494",
+        "filename": "host/libs/vm_manager/gem5_manager.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-02-02T00:31:35Z",
+      "side": 1,
+      "message": "Even if the bootloader does this every time on other devices, is this actually going to behave differently from one run to the next? It looks like it\u0027s only operating on the result of files produced by the assemble_cvd step.\n\nThis seems pretty related to the bootloader unpacking logic, it would be easier to follow and connect to the related logic if it was located closer to boot_image_utils rather than being here.",
+      "range": {
+        "startLine": 95,
+        "startChar": 5,
+        "endLine": 95,
+        "endChar": 76
+      },
+      "revId": "30ea486257de23765413c18d5f65edb62061434e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd0f74cb_3db82f01",
+        "filename": "host/libs/vm_manager/gem5_manager.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-02-02T00:31:35Z",
+      "side": 1,
+      "message": "Are the other files guaranteed to not have inner null characters? An alternative here would be to walk from the back and find the first character that\u0027s *not* a null character, i.e. [std::find_last_not_of](https://en.cppreference.com/w/cpp/string/basic_string/find_last_not_of)",
+      "range": {
+        "startLine": 128,
+        "startChar": 19,
+        "endLine": 128,
+        "endChar": 42
+      },
+      "revId": "30ea486257de23765413c18d5f65edb62061434e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
