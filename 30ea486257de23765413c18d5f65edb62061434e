@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b6d36fc_e302e151",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-02-03T08:43:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a3eff0b_577f966a",
+      "range": {
+        "startLine": 252,
+        "startChar": 31,
+        "endLine": 252,
+        "endChar": 33
+      },
+      "revId": "30ea486257de23765413c18d5f65edb62061434e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1f0114f_7782830c",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-02-02T00:31:35Z",
       "side": 1,
       "message": "nit: spaces",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 1
+      },
+      "revId": "30ea486257de23765413c18d5f65edb62061434e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "224bbab1_13b8934a",
+        "filename": "host/libs/vm_manager/Android.bp",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-02-03T08:43:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1f0114f_7782830c",
       "range": {
         "startLine": 47,
         "startChar": 0,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25866b6e_905f57ad",
+        "filename": "host/libs/vm_manager/gem5_manager.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-02-03T08:43:07Z",
+      "side": 1,
+      "message": "In disk_flags.cc#455 comment, it explains \"Repacking a boot.img doesn\u0027t work with Gem5 because the user must always specify a vmlinux instead of an arm64 Image, and that file can be too large to be repacked...\" Therefore, Gem5 can\u0027t re-use the RepackBootImage and RepackVendorBootImage functions. Instead, Gem5 has to implement its own codes which are in this gem5_manager.cpp file, line 95 and after.\n\nhttps://android-review.googlesource.com/c/device/google/cuttlefish/+/1917003/14/host/commands/assemble_cvd/disk_flags.cc#455",
+      "parentUuid": "3e59bd6a_a4df4494",
+      "range": {
+        "startLine": 95,
+        "startChar": 5,
+        "endLine": 95,
+        "endChar": 76
+      },
+      "revId": "30ea486257de23765413c18d5f65edb62061434e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd0f74cb_3db82f01",
         "filename": "host/libs/vm_manager/gem5_manager.cpp",
         "patchSetId": 12
@@ -100,6 +172,30 @@
       "writtenOn": "2022-02-02T00:31:35Z",
       "side": 1,
       "message": "Are the other files guaranteed to not have inner null characters? An alternative here would be to walk from the back and find the first character that\u0027s *not* a null character, i.e. [std::find_last_not_of](https://en.cppreference.com/w/cpp/string/basic_string/find_last_not_of)",
+      "range": {
+        "startLine": 128,
+        "startChar": 19,
+        "endLine": 128,
+        "endChar": 42
+      },
+      "revId": "30ea486257de23765413c18d5f65edb62061434e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0686efe_35927510",
+        "filename": "host/libs/vm_manager/gem5_manager.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-02-03T08:43:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd0f74cb_3db82f01",
       "range": {
         "startLine": 128,
         "startChar": 19,
