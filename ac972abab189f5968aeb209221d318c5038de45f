@@ -16,6 +16,24 @@
       "message": "Bo: do you know why this code was originally added? It seems like creating a thread for this function was done for a reason?",
       "revId": "ac972abab189f5968aeb209221d318c5038de45f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e96c7ef4_c4d476bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2022-02-04T23:24:10Z",
+      "side": 1,
+      "message": "Alistair,\n   I did some search, and it turns out emulator had similar problem before;\n   https://b.corp.google.com/issues/34883617\n   this cl essentially added a lock, similar to what emulator did before. and\n   this should prevent the crash.\n   \n   the logic is this: reader thread will fill in the response, and writer\n    will wait; but when there are multiple writers, its going to cause unprotected\n    write to sp_response (free it and set it to NULL).",
+      "parentUuid": "72ba2b0d_68980350",
+      "revId": "ac972abab189f5968aeb209221d318c5038de45f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
