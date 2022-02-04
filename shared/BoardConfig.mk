@@ -72,6 +72,8 @@ TARGET_COPY_OUT_ODM_DLKM := odm_dlkm
 BOARD_USES_SYSTEM_DLKMIMAGE := true
 BOARD_SYSTEM_DLKMIMAGE_FILE_SYSTEM_TYPE := $(TARGET_RO_FILE_SYSTEM_TYPE)
 TARGET_COPY_OUT_SYSTEM_DLKM := system_dlkm
+#BOARD_PREBUILT_SYSTEM_DLKMIMAGE := kernel/prebuilts/5.15/x86_64/prebuilt_system_dlkm.img
+#BOARD_PREBUILT_SYSTEM_DLKMIMAGE := kernel/prebuilts/5.15/x86_64/system_dlkm.img
 
 # Enable AVB
 BOARD_AVB_ENABLE := true
@@ -212,9 +214,9 @@ TARGET_RECOVERY_FSTAB ?= device/google/cuttlefish/shared/config/fstab.f2fs
 
 BOARD_SUPER_PARTITION_SIZE := 7516192768  # 7GiB
 BOARD_SUPER_PARTITION_GROUPS := google_system_dynamic_partitions google_vendor_dynamic_partitions
-BOARD_GOOGLE_SYSTEM_DYNAMIC_PARTITIONS_PARTITION_LIST := product system system_ext system_dlkm
+BOARD_GOOGLE_SYSTEM_DYNAMIC_PARTITIONS_PARTITION_LIST := product system system_ext
 BOARD_GOOGLE_SYSTEM_DYNAMIC_PARTITIONS_SIZE := 5771362304  # 5.375GiB
-BOARD_GOOGLE_VENDOR_DYNAMIC_PARTITIONS_PARTITION_LIST := odm vendor vendor_dlkm odm_dlkm
+BOARD_GOOGLE_VENDOR_DYNAMIC_PARTITIONS_PARTITION_LIST := odm vendor vendor_dlkm odm_dlkm system_dlkm
 # 1404MiB, reserve 4MiB for dynamic partition metadata
 BOARD_GOOGLE_VENDOR_DYNAMIC_PARTITIONS_SIZE := 1472200704
 BOARD_BUILD_SUPER_IMAGE_BY_DEFAULT := true
