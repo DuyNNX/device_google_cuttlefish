@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72ba2b0d_68980350",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-02-04T22:38:44Z",
+      "side": 1,
+      "message": "Bo: do you know why this code was originally added? It seems like creating a thread for this function was done for a reason?",
+      "revId": "ac972abab189f5968aeb209221d318c5038de45f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
