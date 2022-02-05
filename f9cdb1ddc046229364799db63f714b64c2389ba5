@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b9dd87c_2ddc1509",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2022-02-05T01:23:57Z",
+      "side": 1,
+      "message": "Actually this is exactly the same CL we looked at and discussed internally, so I think I\u0027m good with approving as-is",
+      "revId": "f9cdb1ddc046229364799db63f714b64c2389ba5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
