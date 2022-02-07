@@ -207,6 +207,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cee5d3e9_4c95625e",
+        "filename": "host/libs/vm_manager/gem5_manager.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-02-07T23:05:16Z",
+      "side": 1,
+      "message": "Moved boot image/ramdisk related codes from gem5_manager.cpp to boot_image_utils.cc where I created a new function for gem5 repack boot image. And in disk_flags.cc, CreateDynamicDiskFiles() call this function if it is gem5 case. \n\nOriginally, I try to call this function inside Gem5ImageUnpacker::Setup() or BootImageRepacker::Setup(), but neither one would work. It seems the image is not ready for repack in these 2 functions/steps until the end of disk_flags process which is CreateDynamicDiskFiles().",
+      "parentUuid": "fc139a46_1a1fc42a",
+      "range": {
+        "startLine": 95,
+        "startChar": 5,
+        "endLine": 95,
+        "endChar": 76
+      },
+      "revId": "30ea486257de23765413c18d5f65edb62061434e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd0f74cb_3db82f01",
