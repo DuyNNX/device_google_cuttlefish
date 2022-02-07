@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5486749_1f63c314",
+        "filename": "host/commands/modem_simulator/network_service.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-02-07T23:08:05Z",
+      "side": 1,
+      "message": "Can this be a reference? It\u0027s assigned once, never returned, and looks like it isn\u0027t allowed to be null.",
+      "range": {
+        "startLine": 304,
+        "startChar": 4,
+        "endLine": 304,
+        "endChar": 19
+      },
+      "revId": "bec4ccb840a537ea75f02cd51cbffe30f7bbb96e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
