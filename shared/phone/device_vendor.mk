@@ -37,13 +37,9 @@ PRODUCT_VENDOR_PROPERTIES += \
 
 TARGET_USES_CF_RILD ?= true
 ifeq ($(TARGET_USES_CF_RILD),true)
-ifeq ($(LOCAL_PREFER_VENDOR_APEX),true)
-PRODUCT_PACKAGES += com.google.cf.rild
-else
 PRODUCT_PACKAGES += \
     libcuttlefish-ril-2 \
     libcuttlefish-rild
-endif
 endif
 
 ifneq ($(LOCAL_PREFER_VENDOR_APEX),true)
