@@ -22,6 +22,29 @@
       },
       "revId": "bec4ccb840a537ea75f02cd51cbffe30f7bbb96e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e029ad09_3381f4f0",
+        "filename": "host/commands/modem_simulator/network_service.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-02-07T23:14:15Z",
+      "side": 1,
+      "message": "Please initialize this in the constructor. The `std::atomic_flag` default constructor only guarantees a clear state [since c++20](https://en.cppreference.com/w/cpp/atomic/atomic_flag/atomic_flag).\n\n \u003e - Trivial default constructor, initializes std::atomic_flag to unspecified state. (until C++20)\n \u003e - Initializes std::atomic_flag to clear state. (since C++20)",
+      "range": {
+        "startLine": 305,
+        "startChar": 21,
+        "endLine": 305,
+        "endChar": 34
+      },
+      "revId": "bec4ccb840a537ea75f02cd51cbffe30f7bbb96e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
