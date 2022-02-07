@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "181a1ee8_97da82e0",
+        "filename": "host/commands/modem_simulator/network_service.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-02-07T23:38:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2920f16_084c4421",
+      "range": {
+        "startLine": 304,
+        "startChar": 4,
+        "endLine": 304,
+        "endChar": 19
+      },
+      "revId": "bec4ccb840a537ea75f02cd51cbffe30f7bbb96e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e029ad09_3381f4f0",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "good catch! thanks, done.",
       "parentUuid": "e029ad09_3381f4f0",
+      "range": {
+        "startLine": 305,
+        "startChar": 21,
+        "endLine": 305,
+        "endChar": 34
+      },
+      "revId": "bec4ccb840a537ea75f02cd51cbffe30f7bbb96e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ead6e88_77ac7b77",
+        "filename": "host/commands/modem_simulator/network_service.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-02-07T23:38:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b493e7e_378d081b",
       "range": {
         "startLine": 305,
         "startChar": 21,
