@@ -91,63 +91,6 @@ std::vector<Command> Gem5Manager::StartCommands(
     const CuttlefishConfig& config) {
   auto instance = config.ForDefaultInstance();
 
-  // Simulate per-instance what the bootloader would usually do
-  // Since on other devices this runs every time, just do it here every time
-  std::ofstream final_rd(instance.PerInstancePath("initrd.img"),
-                         std::ios_base::binary | std::ios_base::trunc);
-  std::ifstream boot_ramdisk(config.assembly_dir() + "/ramdisk",
-                             std::ios_base::binary);
-  std::ifstream vendor_boot_ramdisk(config.assembly_dir() +
-                                    "/concatenated_vendor_ramdisk",
-                                    std::ios_base::binary);
-
-  std::ifstream vendor_boot_bootconfig(config.assembly_dir() + "/bootconfig",
-                                       std::ios_base::binary |
-                                       std::ios_base::ate);
-  auto vb_size = vendor_boot_bootconfig.tellg();
-  vendor_boot_bootconfig.seekg(0);
-
-  std::ifstream persistent_bootconfig(instance.persistent_bootconfig_path(),
-                                      std::ios_base::binary |
-                                      std::ios_base::ate);
-  auto pb_size = persistent_bootconfig.tellg();
-  persistent_bootconfig.seekg(0);
-
-  // Build the bootconfig string, trim it, and write the length, checksum
-  // and trailer bytes
-
-  std::string bootconfig =
-    "androidboot.slot_suffix=_a\n"
-    "androidboot.force_normal_boot=1\n"
-    "androidboot.verifiedbootstate=orange\n";
-  auto bootconfig_size = bootconfig.size();
-  bootconfig.resize(bootconfig_size + (uint64_t)(vb_size + pb_size), '\0');
-  vendor_boot_bootconfig.read(&bootconfig[bootconfig_size], vb_size);
-  persistent_bootconfig.read(&bootconfig[bootconfig_size + vb_size], pb_size);
-  // Trim the block size padding from the persistent bootconfig
-  bootconfig.erase(bootconfig.find_last_not_of('\0'));
-
-  // Write out the ramdisks and bootconfig blocks
-  final_rd << boot_ramdisk.rdbuf() << vendor_boot_ramdisk.rdbuf()
-           << bootconfig;
-
-  // Append bootconfig length
-  bootconfig_size = bootconfig.size();
-  final_rd.write(reinterpret_cast<const char *>(&bootconfig_size),
-                 sizeof(uint32_t));
-
-  // Append bootconfig checksum
-  uint32_t bootconfig_csum = 0;
-  for (auto i = 0; i < bootconfig_size; i++) {
-    bootconfig_csum += bootconfig[i];
-  }
-  final_rd.write(reinterpret_cast<const char *>(&bootconfig_csum),
-                 sizeof(uint32_t));
-
-  // Append bootconfig trailer
-  final_rd << "#BOOTCONFIG\n";
-  final_rd.close();
-
   auto stop = [](Subprocess* proc) {
     return KillSubprocess(proc) == StopperResult::kStopSuccess
                ? StopperResult::kStopCrash

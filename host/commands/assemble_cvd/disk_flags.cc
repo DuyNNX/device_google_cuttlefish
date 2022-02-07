@@ -1161,6 +1161,14 @@ void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
         CHECK(FileHasContent(file)) << "File not found: " << file;
       }
     }
+    // Gem5 Simulate per-instance what the bootloader would usually do
+    // Since on other devices this runs every time, just do it here every time
+    if (config.vm_manager() == Gem5Manager::name()) {
+      RepackGem5BootImage(
+          instance.PerInstancePath("initrd.img"),
+          instance.persistent_bootconfig_path(),
+          config.assembly_dir());
+    }
   }
 }
 
