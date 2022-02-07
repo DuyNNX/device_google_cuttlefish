@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9ebf53c_a780bc9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-02-07T23:35:45Z",
+      "side": 1,
+      "message": "From \"lspci -v | sort -n\" on rockpi cf:\n\n00:00.0 Class 0600: 8086:1237\n00:01.0 Class 00ff: 1af4:1043\n00:02.0 Class 00ff: 1af4:1043\n00:03.0 Class 00ff: 1af4:1043\n00:04.0 Class 00ff: 1af4:1043\n00:05.0 Class 00ff: 1af4:1043\n00:06.0 Class 00ff: 1af4:1043\n00:07.0 Class 00ff: 1af4:1043\n00:08.0 Class 00ff: 1af4:1043\n00:09.0 Class 00ff: 1af4:1042\n00:0a.0 Class 00ff: 1af4:1042\n00:0b.0 Class 00ff: 1af4:1042\n00:0c.0 Class 00ff: 1af4:105b\n00:0d.0 Class 00ff: 1af4:105b\n00:0e.0 Class 00ff: 1af4:1044\n00:0f.0 Class 00ff: 1af4:1052\n00:10.0 Class 00ff: 1af4:1052\n00:11.0 Class 00ff: 1af4:1052\n00:12.0 Class 00ff: 1af4:1045\n00:13.0 Class 00ff: 1af4:1041\n00:14.0 Class 00ff: 1af4:1041\n00:15.0 Class 00ff: 1af4:1041\n00:16.0 Class 00ff: 1af4:107f\n00:17.0 Class 0380: 1af4:1050\n00:18.0 Class 00ff: 1af4:1053\n00:19.0 Class 0c03: 1b73:1000",
+      "revId": "463369dbb904e47f53fb34a3b6b098e7d600ded9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
