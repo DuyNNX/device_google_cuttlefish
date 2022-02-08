@@ -34,6 +34,24 @@
       "parentUuid": "7f850282_fe0a3861",
       "revId": "54fce8734d478e0061e4511337c81547248d077a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c469ab14_1d2578dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-02-08T21:26:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "708543c7_0965b08e",
+      "revId": "54fce8734d478e0061e4511337c81547248d077a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
