@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16cb24b8_fceea814",
+        "filename": "shared/config/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-02-08T00:28:07Z",
+      "side": 1,
+      "message": "To get the substitution logic out of build files, what do you think of using the sed `-f` / `--file\u003d` flag to describe the substitutions in a separate input file?\n\nIt\u0027s possible to reference extra files through the `tool_files` attribute, e.g. [this example with `cp`](https://cs.android.com/android/platform/superproject/+/master:libcore/Android.bp;l\u003d73;drc\u003d8a1d0f6f2c13a667744e4c1b9548e4a67b0c1437).",
+      "range": {
+        "startLine": 78,
+        "startChar": 14,
+        "endLine": 78,
+        "endChar": 44
+      },
+      "revId": "2df03b6adebfe75fece3b2f9bd7fc4c42fefb234",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
