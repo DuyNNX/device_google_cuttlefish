@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b3b2351_e3137fc9",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-02-08T19:28:04Z",
+      "side": 1,
+      "message": "it seems `request` is always uses through request_with_stdio in the code down below, if so, we could remove this line and rename `request_with_stdio` to only `request` in line 105 using the same pattern in the the command handlers.",
+      "range": {
+        "startLine": 110,
+        "startChar": 15,
+        "endLine": 110,
+        "endChar": 23
+      },
+      "revId": "af43999debf0927a0d5a02b80509d5e9bc35ea32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55daf3a4_f5d5942e",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-02-08T19:28:04Z",
+      "side": 1,
+      "message": "nit: update to extra fd.",
+      "range": {
+        "startLine": 186,
+        "startChar": 30,
+        "endLine": 186,
+        "endChar": 43
+      },
+      "revId": "af43999debf0927a0d5a02b80509d5e9bc35ea32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
