@@ -16,6 +16,24 @@
       "message": "See http://b/218507340#comment4.\n\nThis is a workaround to use `android.hardware.radio-service.compat` from /vendor. The proper solution would be to use the lib in the /apex, but I believe this isn\u0027t possible until we add extra permitted searchPaths to https://cs.android.com/android/platform/superproject/+/master:build/soong/linkerconfig/proto/linker_config.proto.",
       "revId": "15a4232b72644ae16f72c822dd193bf199b93a22",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "498c4cb4_7ea03e78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2022-02-08T21:41:43Z",
+      "side": 1,
+      "message": "I think this could also be done with `linker.config.json`\u0027s `requireLibs` field, but I\u0027m not too concerned given the plan is to remove this lib entirely in a followup CL.",
+      "parentUuid": "ba42a3d0_f858a688",
+      "revId": "15a4232b72644ae16f72c822dd193bf199b93a22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
