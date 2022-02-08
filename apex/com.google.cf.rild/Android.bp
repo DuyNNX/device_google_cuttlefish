@@ -36,6 +36,7 @@ apex {
         "libcuttlefish-rild",
     ],
     native_shared_libs: [
+        "android.hardware.radio-service.compat",
         "libcuttlefish-ril-2",
     ],
     prebuilts: [
