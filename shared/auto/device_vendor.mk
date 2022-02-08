@@ -33,7 +33,7 @@ PRODUCT_VENDOR_PROPERTIES += \
 # Cuttlefish RIL support
 TARGET_USES_CF_RILD ?= true
 ifeq ($(TARGET_USES_CF_RILD),true)
-$(call inherit-product, $(SRC_TARGET_DIR)/product/telephony_system_ext.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/telephony_vendor.mk)
 PRODUCT_PACKAGES += \
     android.hardware.radio-service.compat \
     libcuttlefish-ril-2 \
