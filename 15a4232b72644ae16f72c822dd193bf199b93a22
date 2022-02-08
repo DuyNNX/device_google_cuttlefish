@@ -34,6 +34,24 @@
       "parentUuid": "ba42a3d0_f858a688",
       "revId": "15a4232b72644ae16f72c822dd193bf199b93a22",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21f15901_bc99e59c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-02-08T21:43:20Z",
+      "side": 1,
+      "message": "Agree. I\u0027ll revert this once the dependency is removed on AOSP.",
+      "parentUuid": "498c4cb4_7ea03e78",
+      "revId": "15a4232b72644ae16f72c822dd193bf199b93a22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
