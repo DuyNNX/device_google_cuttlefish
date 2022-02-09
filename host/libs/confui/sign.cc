@@ -19,10 +19,50 @@
 #include <openssl/hmac.h>
 #include <openssl/sha.h>
 
+#include <chrono>
+#include <string>
+#include <thread>
+
+#include <android-base/logging.h>
+
+#include "common/libs/confui/confui.h"
+#include "common/libs/fs/shared_fd.h"
+#include "common/libs/security/confui_sign.h"
+#include "host/commands/kernel_log_monitor/utils.h"
+#include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/confui/sign_utils.h"
 
 namespace cuttlefish {
 namespace confui {
+namespace {
+std::string GetSecureEnvSocketPath() {
+  auto config = cuttlefish::CuttlefishConfig::Get();
+  CHECK(config) << "Config must not be null";
+  auto instance = config->ForDefaultInstance();
+  return instance.PerInstanceInternalPath("confui_secure_env_vm.sock");
+}
+
+/**
+ * the secure_env signing server may be on slightly later than
+ * confirmation UI host/webRTC process.
+ */
+std::optional<SharedFD> TimedConnection() {
+  auto socket_path = GetSecureEnvSocketPath();
+  int timeout = 1000 * 90;  // 1.5 minute
+  while (timeout > 0) {
+    using namespace std::chrono_literals;
+    SharedFD socket_to_secure_env =
+        SharedFD::SocketLocalClient(socket_path, false, SOCK_STREAM);
+    if (socket_to_secure_env->IsOpen()) {
+      return {socket_to_secure_env};
+    }
+    std::this_thread::sleep_for(1000ms);
+    timeout -= 1000;
+  }
+  return std::nullopt;
+}
+}  // end of namespace
+
 class HMacImplementation {
  public:
   static std::optional<support::hmac_t> hmac256(
@@ -76,7 +116,27 @@ std::optional<std::vector<std::uint8_t>> test_sign(
 
 std::optional<std::vector<std::uint8_t>> sign(
     const std::vector<std::uint8_t>& message) {
-  return test_sign(message);
+  auto socket_to_secure_env_opt = TimedConnection();
+  if (!socket_to_secure_env_opt) {
+    ConfUiLog(ERROR) << "Failed to connect to secure_env signing server.";
+    return std::nullopt;
+  }
+  SharedFD socket_to_secure_env = socket_to_secure_env_opt.value();
+  ConfUiSignRequester sign_client(socket_to_secure_env);
+  // request signature
+  sign_client.Request(message);
+  auto response_opt = sign_client.Receive();
+  if (!response_opt) {
+    ConfUiLog(ERROR) << "Recieved nullopt";
+    return std::nullopt;
+  }
+  // respond should be either error code or the signature
+  auto response = std::move(response_opt.value());
+  if (response.error_ != SignMessageError::kOk) {
+    ConfUiLog(ERROR) << "Response was received with non-OK error code";
+    return std::nullopt;
+  }
+  return {response.payload_};
 }
 }  // namespace confui
 }  // end of namespace cuttlefish
