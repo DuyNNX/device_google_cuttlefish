@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebed4c92_8c6f0f5e",
+        "filename": "common/libs/security/confui_sign.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-02-09T23:41:28Z",
+      "side": 1,
+      "message": "Is this `const_cast` necessary? `WriteAll` [accepts](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/fs/shared_buf.h;l\u003d141;drc\u003dd3a648eee2ba4e6d999d7b10a68192f7105d6dfb) a `const char*` as its second argument.",
+      "range": {
+        "startLine": 43,
+        "startChar": 14,
+        "endLine": 43,
+        "endChar": 37
+      },
+      "revId": "fefe1d47e57d213c002ad5dbeee82f2196eace75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ac4588b_196b5519",
+        "filename": "common/libs/security/confui_sign.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-02-09T23:41:28Z",
+      "side": 1,
+      "message": "Related to the above comment about `msg.payload_size_` being redundant: the wire format of `SignRawMessage` doesn\u0027t need to be the same as the in-memory struct. This could be a local variable here instead of a struct instance variable.",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 3
+      },
+      "revId": "fefe1d47e57d213c002ad5dbeee82f2196eace75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "023e324c_eafb9f1a",
+        "filename": "common/libs/security/confui_sign.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-02-09T23:41:28Z",
+      "side": 1,
+      "message": "nit: an alternative here is `msg.payload_ \u003d std::move(buffer);`",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 28
+      },
+      "revId": "fefe1d47e57d213c002ad5dbeee82f2196eace75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f90f72c_be2fcadf",
+        "filename": "common/libs/security/confui_sign.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-02-09T23:41:28Z",
+      "side": 1,
+      "message": "This seems redundant with `payload_`, can users of this struct always use `payload_.size()` instead? That would prevent any issues with the two becoming desynchronized.",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 25
+      },
+      "revId": "fefe1d47e57d213c002ad5dbeee82f2196eace75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0a2d9ff_1ed8a50f",
+        "filename": "common/libs/security/confui_sign.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-02-09T23:41:28Z",
+      "side": 1,
+      "message": "nit: Function names should be in [UpperCamelCase](https://google.github.io/styleguide/cppguide.html#Function_Names) without underscores.\n\nSee also [this section](https://google.github.io/styleguide/cppguide.html#General_Naming_Rules):\n\n\u003e For the purposes of the naming rules below, a \"word\" is anything that you would write in English without internal spaces. This includes abbreviations, such as acronyms and initialisms. For names written in mixed case (also sometimes referred to as \"[camel case](https://en.wikipedia.org/wiki/Camel_case)\" or \"[Pascal case](https://en.wiktionary.org/wiki/Pascal_case)\"), in which the first letter of each word is capitalized, prefer to capitalize abbreviations as single words, e.g., `StartRpc()` rather than `StartRPC()`.\n\nThat would make this function `IsIoError()`.",
+      "range": {
+        "startLine": 47,
+        "startChar": 7,
+        "endLine": 47,
+        "endChar": 17
+      },
+      "revId": "fefe1d47e57d213c002ad5dbeee82f2196eace75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b507bd6_b7a7364d",
+        "filename": "common/libs/security/confui_sign.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-02-09T23:41:28Z",
+      "side": 1,
+      "message": "Can `Send` return a boolean also to indicate whether it was successful, letting clients know to check the status functions for more information? That would bring it closer to working like `errno`, where system call wrappers return `-1` and set the error code in `errno`.\n\nIt would be more work to replace, but the `CF_EXPECT` / `android::base::Result` stuff added in aosp/1940753 can report both failure information and a return value through the return value. I recognize this is kind of an unfair comment since it might have become available only after you started working on this, so maybe something for later.",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 64
+      },
+      "revId": "fefe1d47e57d213c002ad5dbeee82f2196eace75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
