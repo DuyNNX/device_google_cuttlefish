@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5eb9879_e0d93fb1",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-02-09T16:07:28Z",
+      "side": 1,
+      "message": "I think this can be empty string.",
+      "range": {
+        "startLine": 32,
+        "startChar": 18,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "revId": "fbded9c12750485bee38efd00f3cdeaee78b0987",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0610b320_7293a6d2",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-02-09T16:07:28Z",
+      "side": 1,
+      "message": "split the blob table into two",
+      "range": {
+        "startLine": 36,
+        "startChar": 42,
+        "endLine": 36,
+        "endChar": 56
+      },
+      "revId": "fbded9c12750485bee38efd00f3cdeaee78b0987",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55768a48_7d149a99",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-02-09T16:07:28Z",
+      "side": 1,
+      "message": "skip on gem5",
+      "range": {
+        "startLine": 448,
+        "startChar": 0,
+        "endLine": 454,
+        "endChar": 5
+      },
+      "revId": "fbded9c12750485bee38efd00f3cdeaee78b0987",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7df42c0_0daa7ae3",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-02-09T16:07:28Z",
+      "side": 1,
+      "message": "grub -\u003e blob and kGrubBlobTable -\u003e blobTable\n\nAnd then just before the loop, let\u0027s tweak it so that we set up blobTable to either be the kGrubBlobTable std::pair, or another std::par with the m5 binary for gem5. Gem5 will never be able to use bootloaders like grub, so we can skip copying them and also later..",
+      "range": {
+        "startLine": 462,
+        "startChar": 14,
+        "endLine": 462,
+        "endChar": 18
+      },
+      "revId": "fbded9c12750485bee38efd00f3cdeaee78b0987",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a098df7e_ab1485f3",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-02-09T16:07:28Z",
+      "side": 1,
+      "message": "\"No GRUB binaries found on this system\" -\u003e \"Binary dependencies not found\", or something like that.",
+      "range": {
+        "startLine": 477,
+        "startChar": 24,
+        "endLine": 477,
+        "endChar": 28
+      },
+      "revId": "fbded9c12750485bee38efd00f3cdeaee78b0987",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d79cc6b_4dc169c3",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-02-09T16:07:28Z",
+      "side": 1,
+      "message": "Then we can skip this block if we are on gem5 as well.",
+      "range": {
+        "startLine": 481,
+        "startChar": 0,
+        "endLine": 489,
+        "endChar": 5
+      },
+      "revId": "fbded9c12750485bee38efd00f3cdeaee78b0987",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
