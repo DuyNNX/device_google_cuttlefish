@@ -25,10 +25,12 @@
 #include <tss2/tss2_rc.h>
 
 #include "common/libs/fs/shared_fd.h"
+#include "common/libs/security/confui_sign.h"
 #include "common/libs/security/gatekeeper_channel.h"
 #include "common/libs/security/keymaster_channel.h"
 #include "host/commands/kernel_log_monitor/kernel_log_server.h"
 #include "host/commands/kernel_log_monitor/utils.h"
+#include "host/commands/secure_env/confui_sign_server.h"
 #include "host/commands/secure_env/device_tpm.h"
 #include "host/commands/secure_env/fragile_tpm_storage.h"
 #include "host/commands/secure_env/gatekeeper_responder.h"
@@ -223,6 +225,11 @@ int SecureEnvMain(int argc, char** argv) {
     }
   });
 
+  threads.emplace_back([resource_manager]() {
+    ConfUiSignServer confui_sign_server(*resource_manager);
+    // no return, infinite loop
+    confui_sign_server.MainLoop();
+  });
   threads.emplace_back(StartKernelEventMonitor(kernel_events_fd));
 
   for (auto& t : threads) {
