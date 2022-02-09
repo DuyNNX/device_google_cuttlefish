@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd34f99e_6d224aa8",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-02-09T21:15:27Z",
+      "side": 1,
+      "message": "`use_bootloader()` [unconditionally returns `true`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/config/cuttlefish_config.h;l\u003d196;drc\u003d8f9930228382980659a59a9fc24793e90b3a6852) now, it might be worth looking at seeing what logic removed in aosp/1622160 is now relevant again.\n\nAt a minimum, it would be nice if this accurately reported whether the device is using a bootloader or not.",
+      "range": {
+        "startLine": 678,
+        "startChar": 43,
+        "endLine": 678,
+        "endChar": 61
+      },
+      "revId": "fbded9c12750485bee38efd00f3cdeaee78b0987",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a5eb9879_e0d93fb1",
         "filename": "host/libs/config/data_image.cpp",
         "patchSetId": 1
