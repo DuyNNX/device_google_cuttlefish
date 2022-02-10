@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adcffb04_d48c3bf1",
+        "filename": "host/commands/secure_env/confui_sign_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-02-10T23:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac171c07_ef39fc33",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 68
+      },
+      "revId": "ec17fad0aeef7c9156dc2c5fd6675d5c538405cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4457031_460d990a",
@@ -131,6 +155,30 @@
       "writtenOn": "2022-02-09T23:42:37Z",
       "side": 1,
       "message": "Please check if `accepted_socket_fd-\u003eIsOpen()`, this indicates if there was an error in accepting the client.",
+      "range": {
+        "startLine": 42,
+        "startChar": 9,
+        "endLine": 42,
+        "endChar": 27
+      },
+      "revId": "ec17fad0aeef7c9156dc2c5fd6675d5c538405cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e62d8819_a674bb29",
+        "filename": "host/commands/secure_env/confui_sign_server.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-02-10T23:09:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab5f8856_8bcd845f",
       "range": {
         "startLine": 42,
         "startChar": 9,
