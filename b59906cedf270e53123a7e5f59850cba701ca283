@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64d38eb1_6d826e07",
+        "filename": "host/libs/confui/sign.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-02-10T00:03:12Z",
+      "side": 1,
+      "message": "Rather than retrying here, can this rely on [ordering of run_cvd operations?](https://android-review.googlesource.com/c/device/google/cuttlefish/+/1978587/1/host/commands/secure_env/confui_sign_server.cpp#32)",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 3
+      },
+      "revId": "b59906cedf270e53123a7e5f59850cba701ca283",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
