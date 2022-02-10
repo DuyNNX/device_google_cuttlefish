@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ae0fb25_b52c7df2",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-02-10T20:14:48Z",
+      "side": 1,
+      "message": "nit: please add `\"cvd_send_sms\"` also, b/177921557#comment2 tries to explain the motivation. `cvd` supports being symlinked to other names, so that would allow transparently replacing `cvd_send_sms` with `cvd send_sms` later.",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 30
+      },
+      "revId": "83afa9472df6fe28825a8780cdcdce5c1ea60b2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
