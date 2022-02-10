@@ -37,7 +37,6 @@
 namespace cuttlefish {
 namespace {
 
-constexpr char kHostBugreportBin[] = "cvd_internal_host_bugreport";
 constexpr char kStartBin[] = "cvd_internal_start";
 constexpr char kStatusBin[] = "cvd_internal_status";
 
@@ -66,24 +65,42 @@ Args:
 
 const std::map<std::string, std::string> CommandToBinaryMap = {
     {"help", kHelpBin},
-    {"host_bugreport", kHostBugreportBin},
-    {"cvd_host_bugreport", kHostBugreportBin},
     {"start", kStartBin},
     {"launch_cvd", kStartBin},
-    {"status", kStatusBin},
-    {"cvd_status", kStatusBin},
-    {"stop", kStopBin},
-    {"stop_cvd", kStopBin},
     {"clear", kClearBin},
     {"fleet", kFleetBin}};
+
+std::vector<std::string> ArgsFromRequest(const cvd::Request& request) {
+  std::vector<std::string> args;
+  for (const std::string& arg : request.command_request().args()) {
+    args.push_back(arg);
+  }
+
+  if (args.size() == 0) {
+    return args;
+  }
+
+  args[0] = cpp_basename(args[0]);
+  if (args[0] == "cvd") {
+    args.erase(args.begin());
+  }
+  return args;
+}
 
 class CvdCommandHandler : public CvdServerHandler {
  public:
   INJECT(CvdCommandHandler(CvdServer& server)) : server_(server) {}
 
   Result<bool> CanHandle(const RequestWithStdio& request) const {
-    return request.request.contents_case() ==
-           cvd::Request::ContentsCase::kCommandRequest;
+    if (request.request.contents_case() !=
+        cvd::Request::ContentsCase::kCommandRequest) {
+      return false;
+    }
+    auto args = ArgsFromRequest(request.request);
+    if (args.size() == 0) {
+      return true;
+    }
+    return CommandToBinaryMap.find(args[0]) != CommandToBinaryMap.end();
   }
 
   Result<cvd::Response> Handle(const RequestWithStdio& request) {
@@ -250,10 +267,120 @@ class CvdCommandHandler : public CvdServerHandler {
   }
 };
 
+template <const char* BinaryName, const char* CommandName>
+class CvdPassthroughCommandHandler : public CvdServerHandler {
+ public:
+  INJECT(CvdPassthroughCommandHandler(CvdServer& server)) : server_(server) {}
+
+  Result<bool> CanHandle(const RequestWithStdio& request) const override {
+    if (request.request.contents_case() !=
+        cvd::Request::ContentsCase::kCommandRequest) {
+      return false;
+    }
+    auto args = ArgsFromRequest(request.request);
+    return args.size() > 0 && args[0] == CommandName;
+  }
+
+  Result<cvd::Response> Handle(const RequestWithStdio& request) override {
+    CF_EXPECT(CanHandle(request));
+    cvd::Response response;
+    response.mutable_command_response();
+
+    auto args = ArgsFromRequest(request.request);
+    args.erase(args.begin());
+
+    std::vector<Flag> flags;
+    // assembly_dir is used to possibly set CuttlefishConfig path env variable
+    // later. This env variable is used by subcommands when locating the config.
+    std::string assembly_dir =
+        StringFromEnv("HOME", ".") + "/cuttlefish_assembly";
+    flags.emplace_back(GflagsCompatFlag("assembly_dir", assembly_dir));
+
+    // Create a copy of args before parsing, to be passed to subcommands.
+    std::vector<std::string> args_copy = args;
+
+    CF_EXPECT(ParseFlags(flags, args));
+
+    auto host_artifacts_path =
+        request.request.command_request().env().find("ANDROID_HOST_OUT");
+    if (host_artifacts_path == request.request.command_request().env().end()) {
+      response.mutable_status()->set_code(cvd::Status::FAILED_PRECONDITION);
+      response.mutable_status()->set_message(
+          "Missing ANDROID_HOST_OUT in client environment.");
+      return response;
+    }
+
+    Command command(server_.Assemblies()[assembly_dir].host_binaries_dir +
+                    BinaryName);
+    for (const std::string& arg : args_copy) {
+      command.AddParameter(arg);
+    }
+
+    // Set CuttlefishConfig path based on assembly dir,
+    // used by subcommands when locating the CuttlefishConfig.
+    if (request.request.command_request().env().count(
+            kCuttlefishConfigEnvVarName) == 0) {
+      auto config_path = GetCuttlefishConfigPath(assembly_dir);
+      if (config_path) {
+        command.AddEnvironmentVariable(kCuttlefishConfigEnvVarName,
+                                       *config_path);
+      }
+    }
+    for (auto& it : request.request.command_request().env()) {
+      command.AddEnvironmentVariable(it.first, it.second);
+    }
+
+    // Redirect stdin, stdout, stderr back to the cvd client
+    command.RedirectStdIO(Subprocess::StdIOChannel::kStdIn, request.in);
+    command.RedirectStdIO(Subprocess::StdIOChannel::kStdOut, request.out);
+    command.RedirectStdIO(Subprocess::StdIOChannel::kStdErr, request.err);
+    SubprocessOptions options;
+    options.ExitWithParent(false);
+    command.Start(options);
+
+    response.mutable_status()->set_code(cvd::Status::OK);
+    return response;
+  }
+
+ private:
+  CvdServer& server_;
+};
+
+/*
+ * These string constants can not be inlined due to a c++ limitation. Template
+ * const char* arguments cannot be string literals, but can refer to other
+ * compile-time constant strings.
+ */
+
+constexpr char kHostBugreportBin[] = "cvd_internal_host_bugreport";
+constexpr char kHostBugreportCmd[] = "cvd_host_bugreport";
+using HostBugReportCmd =
+    CvdPassthroughCommandHandler<kHostBugreportBin, kHostBugreportCmd>;
+constexpr char kHostBugreportShortCmd[] = "host_bugreport";
+using HostBugReportShortCmd =
+    CvdPassthroughCommandHandler<kHostBugreportBin, kHostBugreportShortCmd>;
+
+constexpr char kStatusCmd[] = "cvd_status";
+using StatusCmd = CvdPassthroughCommandHandler<kStatusBin, kStatusCmd>;
+constexpr char kStatusShortCmd[] = "status";
+using StatusShortCmd =
+    CvdPassthroughCommandHandler<kStatusBin, kStatusShortCmd>;
+
+constexpr char kStopCmd[] = "stop_cvd";
+using StopCmd = CvdPassthroughCommandHandler<kStopBin, kStopCmd>;
+constexpr char kStopShortCmd[] = "stop";
+using StopShortCmd = CvdPassthroughCommandHandler<kStopBin, kStopShortCmd>;
+
 }  // namespace
 
 fruit::Component<> cvdCommandComponent() {
   return fruit::createComponent()
+      .addMultibinding<CvdServerHandler, HostBugReportCmd>()
+      .addMultibinding<CvdServerHandler, HostBugReportShortCmd>()
+      .addMultibinding<CvdServerHandler, StatusCmd>()
+      .addMultibinding<CvdServerHandler, StatusShortCmd>()
+      .addMultibinding<CvdServerHandler, StopCmd>()
+      .addMultibinding<CvdServerHandler, StopShortCmd>()
       .addMultibinding<CvdServerHandler, CvdCommandHandler>();
 }
 
