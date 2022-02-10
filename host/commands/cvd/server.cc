@@ -42,6 +42,24 @@
 
 namespace cuttlefish {
 
+fruit::Component<CvdServer> serverComponent() {
+  return fruit::createComponent();
+}
+
+fruit::Component<> requestComponent(CvdServer* server,
+                                    const RequestWithStdio* request) {
+  return fruit::createComponent()
+      .bindInstance(*server)
+      .bindInstance(*request)
+      .bindInstance(request->request)
+      .bindInstance<fruit::Annotated<RequestStdin, SharedFD>>(request->in)
+      .bindInstance<fruit::Annotated<RequestStdout, SharedFD>>(request->out)
+      .bindInstance<fruit::Annotated<RequestStderr, SharedFD>>(request->err)
+      .install(cvdCommandComponent)
+      .install(cvdShutdownComponent)
+      .install(cvdVersionComponent);
+}
+
 std::optional<std::string> GetCuttlefishConfigPath(
     const std::string& assembly_dir) {
   std::string assembly_dir_realpath;
@@ -53,12 +71,6 @@ std::optional<std::string> GetCuttlefishConfigPath(
       return config_path;
     }
   }
-  return {};
-}
-
-Result<void> CvdServer::AddHandler(CvdServerHandler* handler) {
-  CF_EXPECT(handler != nullptr, "Received a null handler");
-  handlers_.push_back(handler);
   return {};
 }
 
@@ -113,7 +125,6 @@ void CvdServer::ServerLoop(const SharedFD& server) {
   }
 }
 
-
 cvd::Status CvdServer::CvdClear(const SharedFD& out, const SharedFD& err) {
   cvd::Status status;
   for (const auto& it : assemblies_) {
@@ -158,17 +169,18 @@ cvd::Status CvdServer::CvdClear(const SharedFD& out, const SharedFD& err) {
 
 Result<cvd::Response> CvdServer::HandleRequest(
     const RequestWithStdio& request) {
+  fruit::Injector<> request_injector(requestComponent, this, &request);
   Result<cvd::Response> response;
   std::vector<CvdServerHandler*> compatible_handlers;
-  for (auto& handler : handlers_) {
-    if (CF_EXPECT(handler->CanHandle(request))) {
+  for (auto& handler : request_injector.getMultibindings<CvdServerHandler>()) {
+    if (CF_EXPECT(handler->CanHandle())) {
       compatible_handlers.push_back(handler);
     }
   }
   CF_EXPECT(compatible_handlers.size() == 1,
             "Expected exactly one handler for message, found "
                 << compatible_handlers.size());
-  return CF_EXPECT(compatible_handlers[0]->Handle(request));
+  return CF_EXPECT(compatible_handlers[0]->Handle());
 }
 
 Result<UnixMessageSocket> CvdServer::GetClient(const SharedFD& client) const {
@@ -232,13 +244,6 @@ Result<void> CvdServer::SendResponse(const SharedFD& client,
   return writer.WriteMessage(message);
 }
 
-static fruit::Component<CvdServer> serverComponent() {
-  return fruit::createComponent()
-      .install(cvdCommandComponent)
-      .install(cvdShutdownComponent)
-      .install(cvdVersionComponent);
-}
-
 static Result<int> CvdServerMain(int argc, char** argv) {
   android::base::InitLogging(argv, android::base::StderrLogger);
 
@@ -257,9 +262,6 @@ static Result<int> CvdServerMain(int argc, char** argv) {
 
   fruit::Injector<CvdServer> injector(serverComponent);
   CvdServer& server = injector.get<CvdServer&>();
-  for (auto handler : injector.getMultibindings<CvdServerHandler>()) {
-    CF_EXPECT(server.AddHandler(handler));
-  }
 
   server.ServerLoop(server_fd);
   return 0;

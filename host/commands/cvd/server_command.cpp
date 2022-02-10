@@ -79,19 +79,20 @@ const std::map<std::string, std::string> CommandToBinaryMap = {
 
 class CvdCommandHandler : public CvdServerHandler {
  public:
-  INJECT(CvdCommandHandler(CvdServer& server)) : server_(server) {}
+  INJECT(CvdCommandHandler(CvdServer& server, const RequestWithStdio& request))
+      : server_(server), request_(request) {}
 
-  Result<bool> CanHandle(const RequestWithStdio& request) const {
-    return request.request.contents_case() ==
+  Result<bool> CanHandle() const override {
+    return request_.request.contents_case() ==
            cvd::Request::ContentsCase::kCommandRequest;
   }
 
-  Result<cvd::Response> Handle(const RequestWithStdio& request) {
-    CF_EXPECT(CanHandle(request));
+  Result<cvd::Response> Handle() override {
+    CF_EXPECT(CanHandle());
     cvd::Response response;
     response.mutable_command_response();
 
-    if (request.request.command_request().args_size() == 0) {
+    if (request_.request.command_request().args_size() == 0) {
       // No command to handle
       response.mutable_status()->set_code(cvd::Status::FAILED_PRECONDITION);
       response.mutable_status()->set_message("No args passed to HandleCommand");
@@ -101,7 +102,7 @@ class CvdCommandHandler : public CvdServerHandler {
     std::vector<Flag> flags;
 
     std::vector<std::string> args;
-    for (const std::string& arg : request.request.command_request().args()) {
+    for (const std::string& arg : request_.request.command_request().args()) {
       args.push_back(arg);
     }
 
@@ -143,8 +144,8 @@ class CvdCommandHandler : public CvdServerHandler {
     CHECK(ParseFlags(flags, args));
 
     auto host_artifacts_path =
-        request.request.command_request().env().find("ANDROID_HOST_OUT");
-    if (host_artifacts_path == request.request.command_request().env().end()) {
+        request_.request.command_request().env().find("ANDROID_HOST_OUT");
+    if (host_artifacts_path == request_.request.command_request().env().end()) {
       response.mutable_status()->set_code(cvd::Status::FAILED_PRECONDITION);
       response.mutable_status()->set_message(
           "Missing ANDROID_HOST_OUT in client environment.");
@@ -154,7 +155,7 @@ class CvdCommandHandler : public CvdServerHandler {
     if (bin == kHelpBin) {
       // Handle `cvd help`
       if (args.empty()) {
-        WriteAll(request.out, kHelpMessage);
+        WriteAll(request_.out, kHelpMessage);
         response.mutable_status()->set_code(cvd::Status::OK);
         return response;
       }
@@ -164,7 +165,7 @@ class CvdCommandHandler : public CvdServerHandler {
       auto it = CommandToBinaryMap.find(args[0]);
       if (it == CommandToBinaryMap.end() ||
           builtins.find(args[0]) != builtins.end()) {
-        WriteAll(request.out, kHelpMessage);
+        WriteAll(request_.out, kHelpMessage);
         response.mutable_status()->set_code(cvd::Status::OK);
         return response;
       }
@@ -173,10 +174,10 @@ class CvdCommandHandler : public CvdServerHandler {
       bin = it->second;
       args_copy.push_back("--help");
     } else if (bin == kClearBin) {
-      *response.mutable_status() = server_.CvdClear(request.out, request.err);
+      *response.mutable_status() = server_.CvdClear(request_.out, request_.err);
       return response;
     } else if (bin == kFleetBin) {
-      *response.mutable_status() = CvdFleet(request.out);
+      *response.mutable_status() = CvdFleet(request_.out);
       return response;
     } else if (bin == kStartBin) {
       // Track this assembly_dir in the fleet.
@@ -192,7 +193,7 @@ class CvdCommandHandler : public CvdServerHandler {
 
     // Set CuttlefishConfig path based on assembly dir,
     // used by subcommands when locating the CuttlefishConfig.
-    if (request.request.command_request().env().count(
+    if (request_.request.command_request().env().count(
             kCuttlefishConfigEnvVarName) == 0) {
       auto config_path = GetCuttlefishConfigPath(assembly_dir);
       if (config_path) {
@@ -200,14 +201,14 @@ class CvdCommandHandler : public CvdServerHandler {
                                        *config_path);
       }
     }
-    for (auto& it : request.request.command_request().env()) {
+    for (auto& it : request_.request.command_request().env()) {
       command.AddEnvironmentVariable(it.first, it.second);
     }
 
     // Redirect stdin, stdout, stderr back to the cvd client
-    command.RedirectStdIO(Subprocess::StdIOChannel::kStdIn, request.in);
-    command.RedirectStdIO(Subprocess::StdIOChannel::kStdOut, request.out);
-    command.RedirectStdIO(Subprocess::StdIOChannel::kStdErr, request.err);
+    command.RedirectStdIO(Subprocess::StdIOChannel::kStdIn, request_.in);
+    command.RedirectStdIO(Subprocess::StdIOChannel::kStdOut, request_.out);
+    command.RedirectStdIO(Subprocess::StdIOChannel::kStdErr, request_.err);
     SubprocessOptions options;
     options.ExitWithParent(false);
     command.Start(options);
@@ -218,6 +219,7 @@ class CvdCommandHandler : public CvdServerHandler {
 
  private:
   CvdServer& server_;
+  const RequestWithStdio& request_;
 
   cvd::Status CvdFleet(const SharedFD& out) const {
     for (const auto& it : server_.Assemblies()) {
@@ -252,7 +254,8 @@ class CvdCommandHandler : public CvdServerHandler {
 
 }  // namespace
 
-fruit::Component<> cvdCommandComponent() {
+fruit::Component<fruit::Required<CvdServer, const RequestWithStdio>>
+cvdCommandComponent() {
   return fruit::createComponent()
       .addMultibinding<CvdServerHandler, CvdCommandHandler>();
 }

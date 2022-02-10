@@ -29,15 +29,15 @@ namespace {
 
 class CvdVersionHandler : public CvdServerHandler {
  public:
-  INJECT(CvdVersionHandler()) = default;
+  INJECT(CvdVersionHandler(const cvd::Request& request)) : request_(request) {}
 
-  Result<bool> CanHandle(const RequestWithStdio& request) const override {
-    return request.request.contents_case() ==
+  Result<bool> CanHandle() const override {
+    return request_.contents_case() ==
            cvd::Request::ContentsCase::kVersionRequest;
   }
 
-  Result<cvd::Response> Handle(const RequestWithStdio& request) override {
-    CF_EXPECT(CanHandle(request));
+  Result<cvd::Response> Handle() override {
+    CF_EXPECT(CanHandle());
     cvd::Response response;
     response.mutable_version_response()->mutable_version()->set_major(
         cvd::kVersionMajor);
@@ -48,11 +48,15 @@ class CvdVersionHandler : public CvdServerHandler {
     response.mutable_status()->set_code(cvd::Status::OK);
     return response;
   }
+
+ private:
+  const cvd::Request& request_;
 };
 
 }  // namespace
 
-fruit::Component<> cvdVersionComponent() {
+fruit::Component<fruit::Required<CvdServer, const cvd::Request>>
+cvdVersionComponent() {
   return fruit::createComponent()
       .addMultibinding<CvdServerHandler, CvdVersionHandler>();
 }

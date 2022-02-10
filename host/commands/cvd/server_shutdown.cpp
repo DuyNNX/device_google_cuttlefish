@@ -29,27 +29,28 @@ namespace {
 
 class CvdShutdownHandler : public CvdServerHandler {
  public:
-  INJECT(CvdShutdownHandler(CvdServer& server)) : server_(server) {}
+  INJECT(CvdShutdownHandler(CvdServer& server, const RequestWithStdio& request))
+      : server_(server), request_(request) {}
 
-  Result<bool> CanHandle(const RequestWithStdio& request) const override {
-    return request.request.contents_case() ==
+  Result<bool> CanHandle() const override {
+    return request_.request.contents_case() ==
            cvd::Request::ContentsCase::kShutdownRequest;
   }
 
-  Result<cvd::Response> Handle(const RequestWithStdio& request) override {
-    CF_EXPECT(CanHandle(request));
+  Result<cvd::Response> Handle() override {
+    CF_EXPECT(CanHandle());
     cvd::Response response;
     response.mutable_shutdown_response();
 
-    if (!request.extra) {
+    if (!request_.extra) {
       response.mutable_status()->set_code(cvd::Status::FAILED_PRECONDITION);
       response.mutable_status()->set_message(
           "Missing extra SharedFD for shutdown");
       return response;
     }
 
-    if (request.request.shutdown_request().clear()) {
-      *response.mutable_status() = server_.CvdClear(request.out, request.err);
+    if (request_.request.shutdown_request().clear()) {
+      *response.mutable_status() = server_.CvdClear(request_.out, request_.err);
       return response;
     }
 
@@ -63,9 +64,9 @@ class CvdShutdownHandler : public CvdServerHandler {
 
     // Intentionally leak the write_pipe fd so that it only closes
     // when this process fully exits.
-    (*request.extra)->UNMANAGED_Dup();
+    (*request_.extra)->UNMANAGED_Dup();
 
-    WriteAll(request.out, "Stopping the cvd_server.\n");
+    WriteAll(request_.out, "Stopping the cvd_server.\n");
     server_.Stop();
 
     response.mutable_status()->set_code(cvd::Status::OK);
@@ -74,11 +75,13 @@ class CvdShutdownHandler : public CvdServerHandler {
 
  private:
   CvdServer& server_;
+  const RequestWithStdio& request_;
 };
 
 }  // namespace
 
-fruit::Component<> cvdShutdownComponent() {
+fruit::Component<fruit::Required<CvdServer, const RequestWithStdio>>
+cvdShutdownComponent() {
   return fruit::createComponent()
       .addMultibinding<CvdServerHandler, CvdShutdownHandler>();
 }

@@ -39,12 +39,17 @@ struct RequestWithStdio {
   std::optional<SharedFD> extra;
 };
 
+// Fruit annotations
+class RequestStdin {};
+class RequestStdout {};
+class RequestStderr {};
+
 class CvdServerHandler {
  public:
   virtual ~CvdServerHandler() = default;
 
-  virtual Result<bool> CanHandle(const RequestWithStdio&) const = 0;
-  virtual Result<cvd::Response> Handle(const RequestWithStdio&) = 0;
+  virtual Result<bool> CanHandle() const = 0;
+  virtual Result<cvd::Response> Handle() = 0;
 };
 
 class CvdServer {
@@ -56,8 +61,6 @@ class CvdServer {
 
   INJECT(CvdServer()) = default;
 
-  Result<void> AddHandler(CvdServerHandler* handler);
-
   std::map<AssemblyDir, AssemblyInfo>& Assemblies();
 
   void Stop();
@@ -68,7 +71,6 @@ class CvdServer {
 
  private:
   std::map<AssemblyDir, AssemblyInfo> assemblies_;
-  std::vector<CvdServerHandler*> handlers_;
   bool running_ = true;
 
   Result<cvd::Response> HandleRequest(const RequestWithStdio& request);
@@ -81,9 +83,12 @@ class CvdServer {
                             const cvd::Response& response) const;
 };
 
-fruit::Component<> cvdCommandComponent();
-fruit::Component<> cvdShutdownComponent();
-fruit::Component<> cvdVersionComponent();
+fruit::Component<fruit::Required<CvdServer, const RequestWithStdio>>
+cvdCommandComponent();
+fruit::Component<fruit::Required<CvdServer, const RequestWithStdio>>
+cvdShutdownComponent();
+fruit::Component<fruit::Required<CvdServer, const cvd::Request>>
+cvdVersionComponent();
 
 std::optional<std::string> GetCuttlefishConfigPath(
     const std::string& assembly_dir);
