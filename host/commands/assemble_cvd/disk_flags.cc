@@ -1097,22 +1097,22 @@ static fruit::Component<> DiskChangesPerInstanceComponent(
       .install(InitBootloaderEnvPartitionComponent);
 }
 
-void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
-                            const CuttlefishConfig& config) {
+Result<void> CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
+                                    const CuttlefishConfig& config) {
   // TODO(schuffelen): Unify this with the other injector created in
   // assemble_cvd.cpp
   fruit::Injector<> injector(DiskChangesComponent, &fetcher_config, &config);
 
   const auto& features = injector.getMultibindings<Feature>();
-  CHECK(Feature::RunSetup(features)) << "Failed to run feature setup.";
+  CF_EXPECT(Feature::RunSetup(features));
 
   for (const auto& instance : config.Instances()) {
     fruit::Injector<> instance_injector(DiskChangesPerInstanceComponent,
                                         &fetcher_config, &config, &instance);
     const auto& instance_features =
         instance_injector.getMultibindings<Feature>();
-    CHECK(Feature::RunSetup(instance_features))
-        << "Failed to run instance feature setup.";
+    CF_EXPECT(Feature::RunSetup(instance_features),
+              "instance = \"" << instance.instance_name() << "\"");
   }
 
   bool oldOsCompositeDisk = ShouldCreateOsCompositeDisk(config);
@@ -1120,8 +1120,7 @@ void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
       config.AssemblyPath("os_composite_disk_config.txt"),
       GetOsCompositeDiskConfig());
   if (!osCompositeMatchesDiskConfig || oldOsCompositeDisk || !FLAGS_resume) {
-    CHECK(CreateOsCompositeDisk(config))
-        << "Failed to create OS composite disk";
+    CF_EXPECT(CreateOsCompositeDisk(config));
 
     for (auto instance : config.Instances()) {
       if (FLAGS_resume) {
@@ -1131,13 +1130,18 @@ void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
                   << instance.serial_number();
       }
       if (FileExists(instance.access_kregistry_path())) {
-        CreateBlankImage(instance.access_kregistry_path(), 2 /* mb */, "none");
+        CF_EXPECT(CreateBlankImage(instance.access_kregistry_path(), 2 /* mb */,
+                                   "none"),
+                  "Failed for \"" << instance.access_kregistry_path() << "\"");
       }
       if (FileExists(instance.hwcomposer_pmem_path())) {
-        CreateBlankImage(instance.hwcomposer_pmem_path(), 2 /* mb */, "none");
+        CF_EXPECT(CreateBlankImage(instance.hwcomposer_pmem_path(), 2 /* mb */,
+                                   "none"),
+                  "Failed for \"" << instance.hwcomposer_pmem_path() << "\"");
       }
       if (FileExists(instance.pstore_path())) {
-        CreateBlankImage(instance.pstore_path(), 2 /* mb */, "none");
+        CF_EXPECT(CreateBlankImage(instance.pstore_path(), 2 /* mb */, "none"),
+                  "Failed for\"" << instance.pstore_path() << "\"");
       }
     }
   }
@@ -1156,7 +1160,7 @@ void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
     // Check that the files exist
     for (const auto& file : instance.virtual_disk_paths()) {
       if (!file.empty()) {
-        CHECK(FileHasContent(file)) << "File not found: " << file;
+        CF_EXPECT(FileHasContent(file), "File not found: \"" << file << "\"");
       }
     }
     // Gem5 Simulate per-instance what the bootloader would usually do
@@ -1168,6 +1172,8 @@ void CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
           config.assembly_dir());
     }
   }
+
+  return {};
 }
 
 } // namespace cuttlefish
