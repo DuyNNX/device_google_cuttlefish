@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a82343a_d1c4fe9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-02-11T00:40:42Z",
+      "side": 1,
+      "message": "Validated crosvm x86, qemu x86 so far. Still working on crosvm arm64, qemu arm64.",
+      "revId": "a91c032efafe1b07969e36fe2fbc674fe97e9c65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
