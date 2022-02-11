@@ -24,4 +24,6 @@
   <string-array translatable="false" name="config_ethernet_interfaces">
     <item>eth1;11,12,14;;</item>
   </string-array>
+  <!-- Default brightness to full. -->
+  <item name="config_screenBrightnessSettingDefaultFloat" format="float" type="dimen">1.0</item>
 </resources>
