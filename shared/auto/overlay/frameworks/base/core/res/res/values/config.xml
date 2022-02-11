@@ -38,4 +38,6 @@
       Handle volume keys directly in CarAudioService without passing them to the foreground app
     -->
     <bool name="config_handleVolumeKeysInWindowManager">true</bool>
+    <!-- Default brightness to full. -->
+    <item name="config_screenBrightnessSettingDefaultFloat" format="float" type="dimen">1.0</item>
 </resources>
