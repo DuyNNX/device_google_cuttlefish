@@ -28,23 +28,50 @@ namespace {
 using VerifiedBootParams = keymaster::AttestationContext::VerifiedBootParams;
 using keymaster::AuthorizationSet;
 
-VerifiedBootParams MakeVbParams() {
-  // Cuttlefish is hard-coded to verifiedbootstate=orange
-  // See device/google/cuttlefish/host/libs/config/bootconfig_args.cpp
+VerifiedBootParams MakeVbParams(
+    const std::optional<std::string>& bootloader_state,
+    const std::optional<std::string>& verified_boot_state,
+    const std::optional<std::vector<uint8_t>>& vbmeta_digest) {
   VerifiedBootParams vb_params;
+
+  // TODO: If Cuttlefish ever supports a boot state other than "orange", we'll
+  // also need to plumb in the public key.
   static uint8_t empty_vb_key[32] = {};
   vb_params.verified_boot_key = {empty_vb_key, sizeof(empty_vb_key)};
-  vb_params.verified_boot_hash = {empty_vb_key, sizeof(empty_vb_key)};
-  vb_params.verified_boot_state = KM_VERIFIED_BOOT_UNVERIFIED;
-  vb_params.device_locked = false;
+
+  if (vbmeta_digest) {
+    vb_params.verified_boot_hash = {vbmeta_digest->data(),
+                                    vbmeta_digest->size()};
+  } else {
+    vb_params.verified_boot_hash = {empty_vb_key, sizeof(empty_vb_key)};
+  }
+
+  if (verified_boot_state.value_or("") == "green") {
+    vb_params.verified_boot_state = KM_VERIFIED_BOOT_VERIFIED;
+  } else if (verified_boot_state.value_or("") == "yellow") {
+    vb_params.verified_boot_state = KM_VERIFIED_BOOT_SELF_SIGNED;
+  } else if (verified_boot_state.value_or("") == "red") {
+    vb_params.verified_boot_state = KM_VERIFIED_BOOT_FAILED;
+  } else {  // Default to orange
+    vb_params.verified_boot_state = KM_VERIFIED_BOOT_UNVERIFIED;
+  }
+
+  vb_params.device_locked = bootloader_state.value_or("unlocked") == "locked";
   return vb_params;
 }
 
 }  // namespace
 
-TpmAttestationRecordContext::TpmAttestationRecordContext()
+TpmAttestationRecordContext::TpmAttestationRecordContext(
+    std::optional<std::string> bootloader_state,
+    std::optional<std::string> verified_boot_state,
+    std::optional<std::vector<uint8_t>> vbmeta_digest)
     : keymaster::AttestationContext(::keymaster::KmVersion::KEYMINT_2),
-      vb_params_(MakeVbParams()),
+      bootloader_state_(std::move(bootloader_state)),
+      verified_boot_state_(std::move(verified_boot_state)),
+      vbmeta_digest_(std::move(vbmeta_digest)),
+      vb_params_(MakeVbParams(bootloader_state_, verified_boot_state_,
+                              vbmeta_digest_)),
       unique_id_hbk_(16) {
   RAND_bytes(unique_id_hbk_.data(), unique_id_hbk_.size());
 }
@@ -70,9 +97,8 @@ keymaster::Buffer TpmAttestationRecordContext::GenerateUniqueId(
 
 const VerifiedBootParams* TpmAttestationRecordContext::GetVerifiedBootParams(
     keymaster_error_t* error) const {
-  static VerifiedBootParams vb_params = MakeVbParams();
   *error = KM_ERROR_OK;
-  return &vb_params;
+  return &vb_params_;
 }
 
 keymaster::KeymasterKeyBlob
