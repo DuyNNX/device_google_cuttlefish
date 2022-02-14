@@ -15,7 +15,10 @@
 
 #pragma once
 
+#include <cstdint>
 #include <memory>
+#include <optional>
+#include <string>
 #include <vector>
 
 #include <keymaster/attestation_context.h>
@@ -24,7 +27,9 @@ namespace cuttlefish {
 
 class TpmAttestationRecordContext : public keymaster::AttestationContext {
 public:
- TpmAttestationRecordContext();
+ TpmAttestationRecordContext(std::optional<std::string> bootloader_state,
+                             std::optional<std::string> verified_boot_state,
+                             std::optional<std::vector<uint8_t>> vbmeta_digest);
  ~TpmAttestationRecordContext() = default;
 
  keymaster_security_level_t GetSecurityLevel() const override;
@@ -40,6 +45,9 @@ public:
  keymaster::CertificateChain GetAttestationChain(
      keymaster_algorithm_t algorithm, keymaster_error_t* error) const override;
 private:
+ std::optional<std::string> bootloader_state_;
+ std::optional<std::string> verified_boot_state_;
+ std::optional<std::vector<uint8_t>> vbmeta_digest_;
  VerifiedBootParams vb_params_;
  std::vector<uint8_t> unique_id_hbk_;
 };
