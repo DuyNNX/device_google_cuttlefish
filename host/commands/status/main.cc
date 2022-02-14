@@ -89,6 +89,13 @@ int CvdStatusMain(int argc, char** argv) {
   auto config = CuttlefishConfig::Get();
   CHECK(config) << "Failed to obtain config object";
 
+  //const std::string env_config_path = getenv(kCuttlefishConfigEnvVarName);
+  std::cout << "env config test!!!" << std::endl;
+  const std::string env_config_path = getenv(kCuttlefishConfigEnvVarName);
+  std::cout << "env config path:" << env_config_path << std::endl;
+  //auto env_config = CuttlefishConfig::GetFromFile(env_config_path);
+  // std::cout << "env instance name:" << env_config->instance_names() << std::endl;
+
   auto instance = instance_name.empty()
                       ? config->ForDefaultInstance()
                       : config->ForInstanceName(instance_name);

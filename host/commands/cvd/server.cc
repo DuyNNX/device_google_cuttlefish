@@ -19,6 +19,7 @@
 #include <future>
 #include <map>
 #include <optional>
+#include <string>
 #include <thread>
 
 #include <android-base/file.h>
@@ -277,7 +278,11 @@ class CvdServer {
       *response.mutable_status() = CvdClear(out, err);
       return SendResponse(client, response);
     } else if (bin == kFleetBin) {
-      *response.mutable_status() = CvdFleet(out);
+      AssemblyInfo info;
+      info.host_binaries_dir = host_artifacts_path->second + "/bin/";
+      assemblies_.emplace(assembly_dir, info);
+      auto env_config = request.env().find(kCuttlefishConfigEnvVarName);
+      *response.mutable_status() = CvdFleet(out, env_config->second);
       return SendResponse(client, response);
     } else if (bin == kStartBin) {
       // Track this assembly_dir in the fleet.
@@ -337,6 +342,7 @@ class CvdServer {
       CHECK(android::base::Realpath(assembly_dir, &assembly_dir_realpath));
       std::string config_path =
           AbsolutePath(assembly_dir_realpath + "/" + "cuttlefish_config.json");
+      std::cout << "config path:" << config_path << std::endl;
       if (FileExists(config_path)) {
         return config_path;
       }
@@ -449,11 +455,16 @@ class CvdServer {
     return status;
   }
 
-  cvd::Status CvdFleet(const SharedFD& out) const {
+  cvd::Status CvdFleet(const SharedFD& out,
+                       const std::string& env_config) const {
     for (const auto& it : assemblies_) {
       const AssemblyDir& assembly_dir = it.first;
       const AssemblyInfo& assembly_info = it.second;
       auto config_path = GetCuttlefishConfigPath(assembly_dir);
+      std::cout << "env config path:" << env_config << std::endl;
+      if (FileExists(env_config)) {
+        config_path = env_config;
+      }
       if (config_path) {
         // Reads CuttlefishConfig::instance_names(), which must remain stable
         // across changes to config file format (within server.h major version).
