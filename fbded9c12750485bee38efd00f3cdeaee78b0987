@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdbc7d3e_57a411da",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 678,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-02-14T22:20:20Z",
+      "side": 1,
+      "message": "Hi Cody,\n\nI plan to create another CL to change this use_bootloader function, because this use_bootloader change may impact other files and need Ram\u0027s review as well. It\u0027s better to split to another CL. Thanks!",
+      "parentUuid": "bd34f99e_6d224aa8",
+      "range": {
+        "startLine": 678,
+        "startChar": 43,
+        "endLine": 678,
+        "endChar": 61
+      },
+      "revId": "fbded9c12750485bee38efd00f3cdeaee78b0987",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5eb9879_e0d93fb1",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-09T16:07:28Z",
       "side": 1,
       "message": "I think this can be empty string.",
+      "range": {
+        "startLine": 32,
+        "startChar": 18,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "revId": "fbded9c12750485bee38efd00f3cdeaee78b0987",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c931ac2f_87ba7c6f",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-02-14T22:20:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5eb9879_e0d93fb1",
       "range": {
         "startLine": 32,
         "startChar": 18,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10ccd502_f886a8c8",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-02-14T22:20:20Z",
+      "side": 1,
+      "message": "Done. Split to kGrubBlobTable and kM5BlobTable.",
+      "parentUuid": "0610b320_7293a6d2",
+      "range": {
+        "startLine": 36,
+        "startChar": 42,
+        "endLine": 36,
+        "endChar": 56
+      },
+      "revId": "fbded9c12750485bee38efd00f3cdeaee78b0987",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55768a48_7d149a99",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-02-09T16:07:28Z",
       "side": 1,
       "message": "skip on gem5",
+      "range": {
+        "startLine": 448,
+        "startChar": 0,
+        "endLine": 454,
+        "endChar": 5
+      },
+      "revId": "fbded9c12750485bee38efd00f3cdeaee78b0987",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e10859ab_11373009",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-02-14T22:20:20Z",
+      "side": 1,
+      "message": "Done, added CuttlefishConfig input parameter so that we can tell if it is Gem5 or not.",
+      "parentUuid": "55768a48_7d149a99",
       "range": {
         "startLine": 448,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5c6240a_9ab0e306",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-02-14T22:20:20Z",
+      "side": 1,
+      "message": "Done. This is tricky. As I already split to two Table (kGrubBlobTable and kM5BlobTable) in line 36, I created a common pointer kBlobTable which would point to either kGrubBlobTable (normal case) or kM5BlobTable (gem5 case). Then in the loop, it uses indexing to iterate whole table.\n\nOriginally, I tried using reference instead of pointer, but it is difficult to switch two tables.",
+      "parentUuid": "b7df42c0_0daa7ae3",
+      "range": {
+        "startLine": 462,
+        "startChar": 14,
+        "endLine": 462,
+        "endChar": 18
+      },
+      "revId": "fbded9c12750485bee38efd00f3cdeaee78b0987",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a098df7e_ab1485f3",
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6399751_e125947d",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-02-14T22:20:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a098df7e_ab1485f3",
+      "range": {
+        "startLine": 477,
+        "startChar": 24,
+        "endLine": 477,
+        "endChar": 28
+      },
+      "revId": "fbded9c12750485bee38efd00f3cdeaee78b0987",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d79cc6b_4dc169c3",
@@ -152,6 +296,30 @@
       "writtenOn": "2022-02-09T16:07:28Z",
       "side": 1,
       "message": "Then we can skip this block if we are on gem5 as well.",
+      "range": {
+        "startLine": 481,
+        "startChar": 0,
+        "endLine": 489,
+        "endChar": 5
+      },
+      "revId": "fbded9c12750485bee38efd00f3cdeaee78b0987",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d27ad8d2_aee67fb1",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-02-14T22:20:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d79cc6b_4dc169c3",
       "range": {
         "startLine": 481,
         "startChar": 0,
