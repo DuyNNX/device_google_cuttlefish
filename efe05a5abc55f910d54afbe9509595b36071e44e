@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8f2d027_010c5e6a",
+        "filename": "guest/hals/keymint/remote/remote_keymaster.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-02-15T01:46:10Z",
+      "side": 1,
+      "message": "Question: should this same information also be passed from the bootloader, similar to aosp/1870183? (when it re-lands)",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 67
+      },
+      "revId": "efe05a5abc55f910d54afbe9509595b36071e44e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed5df986_422a7d6a",
+        "filename": "host/commands/secure_env/tpm_keymaster_context.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-02-15T01:46:10Z",
+      "side": 1,
+      "message": "`TpmAttestationRecordContext::GetVerifiedBootParams` returns a pointer to its own instance memory, but this causes the `TpmAttestationRecordContext` instance to possibly be replaced at some point after `GetVerifiedBootParams` was called.\n\nWould it be possible to make `TpmAttestationRecordContext` stateful and accept updates to these arguments?",
+      "range": {
+        "startLine": 376,
+        "startChar": 2,
+        "endLine": 377,
+        "endChar": 64
+      },
+      "revId": "efe05a5abc55f910d54afbe9509595b36071e44e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
