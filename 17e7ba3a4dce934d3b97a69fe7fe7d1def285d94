@@ -46,6 +46,30 @@
       },
       "revId": "17e7ba3a4dce934d3b97a69fe7fe7d1def285d94",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85a27878_a05e03bf",
+        "filename": "shared/sepolicy/vendor/dlkm_loader.te",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-02-15T19:43:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a7339f67_4a47bc19",
+      "range": {
+        "startLine": 9,
+        "startChar": 18,
+        "endLine": 9,
+        "endChar": 34
+      },
+      "revId": "17e7ba3a4dce934d3b97a69fe7fe7d1def285d94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
