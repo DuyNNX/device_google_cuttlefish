@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a54f9465_69c6a8f4",
+        "filename": "guest/hals/keymint/remote/remote_keymaster.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2022-02-15T17:07:12Z",
+      "side": 1,
+      "message": "Directly from the bootloader is best, for sure. I didn\u0027t realize such an effort was being made for cuttlefish.\n\nSo that leaves us a couple of options on this patch:\n1. I can just hard-code the TPM keymint values to something that \"looks legit\" and passes the all the tests. Hard-coding boot state to \"orange\", for example is probably fine. When the bootloader changes land we\u0027ll then have real values.\n2. Go ahead and make this change, but later ensure that the AVB values passed in the call at startup are the same (which is how it should already operate, and is consistent with the patchlevels).\n\nI don\u0027t have a strong opinion on one being any better than the other, though I _slightly_ prefer 1 (at the risk of aosp/1870183 not landing for some time).",
+      "parentUuid": "d8f2d027_010c5e6a",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 67
+      },
+      "revId": "efe05a5abc55f910d54afbe9509595b36071e44e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ed5df986_422a7d6a",
         "filename": "host/commands/secure_env/tpm_keymaster_context.cpp",
         "patchSetId": 2
