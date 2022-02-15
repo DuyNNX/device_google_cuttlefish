@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a61fef80_0e6f07f5",
+        "filename": "shared/sepolicy/vendor/dlkm_loader.te",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-02-15T11:31:58Z",
+      "side": 1,
+      "message": "Could this be `system_file` instead? IIRC system_dlkm is symlinked to system.",
+      "range": {
+        "startLine": 9,
+        "startChar": 18,
+        "endLine": 9,
+        "endChar": 34
+      },
+      "revId": "17e7ba3a4dce934d3b97a69fe7fe7d1def285d94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
