@@ -22,6 +22,30 @@
       },
       "revId": "17e7ba3a4dce934d3b97a69fe7fe7d1def285d94",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7339f67_4a47bc19",
+        "filename": "shared/sepolicy/vendor/dlkm_loader.te",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1889091
+      },
+      "writtenOn": "2022-02-15T19:43:04Z",
+      "side": 1,
+      "message": "system is symlinked to system_dlkm; and system_file is already there. `system_dlkm_file` is a new filetype as security folks prefer to use the new one instead `system_file` as it is accessible by everything.\n\nhttps://r.android.com/1978574",
+      "parentUuid": "a61fef80_0e6f07f5",
+      "range": {
+        "startLine": 9,
+        "startChar": 18,
+        "endLine": 9,
+        "endChar": 34
+      },
+      "revId": "17e7ba3a4dce934d3b97a69fe7fe7d1def285d94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
