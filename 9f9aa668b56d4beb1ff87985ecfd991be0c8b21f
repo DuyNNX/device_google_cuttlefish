@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58dced39_ce44a1c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-02-15T19:37:46Z",
+      "side": 1,
+      "message": "QEMU Boot Tests are failing due to new host image. Just disabled the tests and bypassing presubmit to submit this change.",
+      "revId": "9f9aa668b56d4beb1ff87985ecfd991be0c8b21f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
