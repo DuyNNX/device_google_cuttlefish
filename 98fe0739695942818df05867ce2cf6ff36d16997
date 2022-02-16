@@ -16,6 +16,29 @@
       "message": "2022-02-15 14:31:56,518 |DEBUG| instance:528| Output of cvd fleet: WARNING: cvd_server client version (8169838) does not match  server version (eng.herber.20220215.131627\n{\n\t\"adb_serial\" : \"0.0.0.0:6522\",\n\t\"assembly_dir\" : \"/tmp/acloud_cvd_temp/local-instance-3/cuttlefish_runtime/assembly\",\n\t\"displays\" : \n\t[\n\t\t\"720 x 1280 ( 320 )\"\n\t],\n\t\"instance_dir\" : \"/tmp/acloud_cvd_temp/local-instance-3/cuttlefish_runtime/instances/cvd-3\",\n\t\"instance_name\" : \"cvd-3\",\n\t\"status\" : \"Running\",\n\t\"web_access\" : \"https://0.0.0.0:8445/client.html?deviceId\u003dcvd-3\",\n\t\"webrtc_port\" : \"8445\"\n}\n",
       "revId": "98fe0739695942818df05867ce2cf6ff36d16997",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea04890f_b2c0aed1",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-02-16T00:40:47Z",
+      "side": 1,
+      "message": "This should check if the `find` command was successful. If `env_config \u003d\u003d request.request.command_request.env().end()` it means it couldn\u0027t find any matching entries, and accessing `env_config-\u003esecond` would cause an error.\n\nCan this explicitly fall back to the `GetCuttlefishConfigPath` value when the environment variable is missing?",
+      "range": {
+        "startLine": 295,
+        "startChar": 57,
+        "endLine": 295,
+        "endChar": 75
+      },
+      "revId": "98fe0739695942818df05867ce2cf6ff36d16997",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
