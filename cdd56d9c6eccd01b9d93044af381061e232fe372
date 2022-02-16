@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb50f7c2_2136bb11",
+        "filename": "host/libs/config/data_image.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-02-16T23:07:14Z",
+      "side": 1,
+      "message": "Similar to `FixedDataImagePathComponent`, can this use `fruit:Required\u003cconst CuttlefishConfig\u003e` as the first template argument? The motivation for using the annotated types is to disambiguate injecting multiple `std::string` instances, but there\u0027s only one `CuttlefishConfig`.",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 34
+      },
+      "revId": "cdd56d9c6eccd01b9d93044af381061e232fe372",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
