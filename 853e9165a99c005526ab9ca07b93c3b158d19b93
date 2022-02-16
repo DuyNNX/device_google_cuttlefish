@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bdbcadc_af50efdc",
+        "filename": "host/libs/vm_manager/gem5_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-02-16T23:45:55Z",
+      "side": 1,
+      "message": "If you want to distribute a raw file with the cuttlefish there are some [examples using `prebuilt_etc_host`](https://cs.android.com/search?q\u003dfile:Android.bp%20content:etc%20file:cuttlefish).\n\nThe advantage of creating the python file at runtime would be to bypass the `argparse.ArgumentParser` mechanism and generate a python file with \"hardcoded\" values matching what the implementation needed.\n\nThis solution is kind of halfway between those two, and it seems better to commit to either side.",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 24
+      },
+      "revId": "853e9165a99c005526ab9ca07b93c3b158d19b93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "786a87ac_1c061821",
+        "filename": "host/libs/vm_manager/starter_fs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-02-16T23:45:55Z",
+      "side": 1,
+      "message": "Can the raw string markers go in the c++ file instead? Maybe with a more complex identifier like `R\"CPP_STR_END(`.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 3
+      },
+      "revId": "853e9165a99c005526ab9ca07b93c3b158d19b93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
