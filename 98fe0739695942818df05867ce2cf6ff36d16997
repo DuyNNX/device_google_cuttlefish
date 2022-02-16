@@ -39,6 +39,30 @@
       },
       "revId": "98fe0739695942818df05867ce2cf6ff36d16997",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af5d9fab_80eabe41",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1317851
+      },
+      "writtenOn": "2022-02-16T09:15:18Z",
+      "side": 1,
+      "message": "Thanks for the remind to check empty env. For rewrite GetCuttlefishConfigPath, it would be more complicated to get the env from request. I would like to try it in next CL.",
+      "parentUuid": "ea04890f_b2c0aed1",
+      "range": {
+        "startLine": 295,
+        "startChar": 57,
+        "endLine": 295,
+        "endChar": 75
+      },
+      "revId": "98fe0739695942818df05867ce2cf6ff36d16997",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
