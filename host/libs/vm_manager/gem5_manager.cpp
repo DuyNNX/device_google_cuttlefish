@@ -51,6 +51,12 @@ void LogAndSetEnv(const char* key, const std::string& value) {
   LOG(INFO) << key << "=" << value;
 }
 
+void GenerateGem5File(const std::string& value) {
+  std::string fs_path = value + "/configs/example/arm/starter_fs.py";
+  std::ofstream starter_fs_ofstream(fs_path.c_str());
+  starter_fs_ofstream << starter_fs << "\n";
+}
+
 }  // namespace
 
 Gem5Manager::Gem5Manager(Arch arch) : arch_(arch) {}
@@ -107,6 +113,9 @@ std::vector<Command> Gem5Manager::StartCommands(
       gem5_binary += "/build/X86/gem5.opt";
       break;
   }
+  // generate Gem5 starter_fs.py before we execute it
+  GenerateGem5File(config.gem5_binary_dir());
+
   Command gem5_cmd(gem5_binary, stop);
 
   gem5_cmd.AddParameter(config.gem5_binary_dir(), "/configs/example/arm/starter_fs.py");
