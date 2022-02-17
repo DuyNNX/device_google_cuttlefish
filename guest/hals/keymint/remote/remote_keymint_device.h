@@ -82,6 +82,11 @@ class RemoteKeyMintDevice : public BnKeyMintDevice {
       const std::vector<uint8_t>& appId, const std::vector<uint8_t>& appData,
       std::vector<KeyCharacteristics>* keyCharacteristics) override;
 
+  ScopedAStatus getRootOfTrustChallenge(std::array<uint8_t, 16>* challenge);
+  ScopedAStatus getRootOfTrust(const std::array<uint8_t, 16>& challenge,
+                               std::vector<uint8_t>* rootOfTrust);
+  ScopedAStatus sendRootOfTrust(const std::vector<uint8_t>& rootOfTrust);
+
  protected:
   ::keymaster::RemoteKeymaster& impl_;
   SecurityLevel securityLevel_;
