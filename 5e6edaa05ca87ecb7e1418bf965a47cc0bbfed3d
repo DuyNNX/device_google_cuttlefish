@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "973e0f8c_0adc8692",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1794306
+      },
+      "writtenOn": "2022-02-17T18:38:04Z",
+      "side": 1,
+      "message": "Note: Due to the difference of hal_implementation_test.cpp between AOSP and internal master branch, ",
+      "revId": "5e6edaa05ca87ecb7e1418bf965a47cc0bbfed3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
