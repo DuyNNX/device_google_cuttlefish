@@ -1,0 +1,8 @@
+type hal_bluetooth_audio_cuttlefish, domain;
+type hal_bluetooth_audio_cuttlefish_exec, exec_type, vendor_file_type, file_type;
+
+hal_server_domain(hal_bluetooth_audio_cuttlefish, hal_audio)
+
+init_daemon_domain(hal_bluetooth_audio_cuttlefish)
+
+binder_use(hal_bluetooth_audio_cuttlefish)
