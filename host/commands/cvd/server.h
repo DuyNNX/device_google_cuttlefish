@@ -76,7 +76,7 @@ class CvdServer {
   mutable std::mutex assemblies_mutex_;
   std::map<AssemblyDir, AssemblyInfo> assemblies_;
   std::vector<CvdServerHandler*> handlers_;
-  std::atomic_bool running_;
+  std::atomic_bool running_ = true;
 
   Result<cvd::Response> HandleRequest(const RequestWithStdio& request);
 
