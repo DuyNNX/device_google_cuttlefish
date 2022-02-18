@@ -57,6 +57,8 @@ std::optional<std::string> GetCuttlefishConfigPath(
   return {};
 }
 
+CvdServer::CvdServer() : running_ ATOMIC_FLAG_INIT {}
+
 Result<void> CvdServer::AddHandler(CvdServerHandler* handler) {
   CF_EXPECT(handler != nullptr, "Received a null handler");
   handlers_.push_back(handler);
@@ -85,10 +87,11 @@ Result<CvdServer::AssemblyInfo> CvdServer::GetAssembly(
   }
 }
 
-void CvdServer::Stop() { running_ = false; }
+void CvdServer::Stop() { running_.clear(); }
 
 void CvdServer::ServerLoop(const SharedFD& server) {
-  while (running_) {
+  running_.test_and_set();
+  while (running_.test_and_set()) {
     SharedFDSet read_set;
     read_set.Set(server);
     int num_fds = Select(&read_set, nullptr, nullptr, nullptr);
@@ -129,6 +132,7 @@ void CvdServer::ServerLoop(const SharedFD& server) {
       }
     }
   }
+  running_.clear();
 }
 
 cvd::Status CvdServer::CvdFleet(const SharedFD& out,
