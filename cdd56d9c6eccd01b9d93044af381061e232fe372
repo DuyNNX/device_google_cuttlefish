@@ -22,6 +22,30 @@
       },
       "revId": "cdd56d9c6eccd01b9d93044af381061e232fe372",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d65f352_3ea318d2",
+        "filename": "host/libs/config/data_image.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-02-18T14:49:49Z",
+      "side": 1,
+      "message": "Done. Sorry, I am not familiar with fruit framework. Please let me know if my change is correct or not. Thanks!",
+      "parentUuid": "fb50f7c2_2136bb11",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 34
+      },
+      "revId": "cdd56d9c6eccd01b9d93044af381061e232fe372",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
