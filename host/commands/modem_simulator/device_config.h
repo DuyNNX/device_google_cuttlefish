@@ -17,7 +17,8 @@
 #pragma once
 
 #include <string>
-
+#include <fstream>
+ 
 // this file provide a few device (cvd or emulator) specific hooks for
 // modem-simulator
 
@@ -32,6 +33,8 @@ class DeviceConfig {
   static std::string ril_address_and_prefix();
   static std::string ril_gateway();
   static std::string ril_dns();
+  static std::ifstream open_ifstream_crossplat(std::string filename);
+  static std::ofstream open_ofstream_crossplat(std::string filename, std::ios_base::openmode mode = std::ios_base::out);
 };
 
 }  // namespace modem
