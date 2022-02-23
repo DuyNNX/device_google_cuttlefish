@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "08871643_4cb350f7",
+        "filename": "guest/hals/keymint/remote/remote_keymaster.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-02-23T22:33:37Z",
+      "side": 1,
+      "message": "Sounds good. b/203140419 is the bug for that.",
+      "parentUuid": "0027c255_6a2aa599",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 67
+      },
+      "revId": "efe05a5abc55f910d54afbe9509595b36071e44e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ed5df986_422a7d6a",
         "filename": "host/commands/secure_env/tpm_keymaster_context.cpp",
         "patchSetId": 2
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "1d96c5d4_30cc45f6",
+      "range": {
+        "startLine": 376,
+        "startChar": 2,
+        "endLine": 377,
+        "endChar": 64
+      },
+      "revId": "efe05a5abc55f910d54afbe9509595b36071e44e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69c6fba8_cbd44ff6",
+        "filename": "host/commands/secure_env/tpm_keymaster_context.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-02-23T22:33:37Z",
+      "side": 1,
+      "message": "Looks like the same patchset still.",
+      "parentUuid": "091a17bc_842ee403",
       "range": {
         "startLine": 376,
         "startChar": 2,
