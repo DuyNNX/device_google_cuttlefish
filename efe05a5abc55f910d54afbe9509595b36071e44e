@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0027c255_6a2aa599",
+        "filename": "guest/hals/keymint/remote/remote_keymaster.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2022-02-23T21:31:50Z",
+      "side": 1,
+      "message": "Let\u0027s roll with option 2.\n\nOnce aosp/1988747, we\u0027ll need to make sure that both sets of data are identical. Is there a tracking bug for the bootloader change? We should update it so this doesn\u0027t get lost.",
+      "parentUuid": "a54f9465_69c6a8f4",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 67
+      },
+      "revId": "efe05a5abc55f910d54afbe9509595b36071e44e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ed5df986_422a7d6a",
         "filename": "host/commands/secure_env/tpm_keymaster_context.cpp",
         "patchSetId": 2
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "I should just do that.\n\nThere\u0027s also a slight problem with the `unique_id_hbk_` field getting clobbered. I believe it should be consistent (though we already have an issue with that due to secure_env getting restarted.",
       "parentUuid": "ed5df986_422a7d6a",
+      "range": {
+        "startLine": 376,
+        "startChar": 2,
+        "endLine": 377,
+        "endChar": 64
+      },
+      "revId": "efe05a5abc55f910d54afbe9509595b36071e44e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "091a17bc_842ee403",
+        "filename": "host/commands/secure_env/tpm_keymaster_context.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2022-02-23T21:31:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d96c5d4_30cc45f6",
       "range": {
         "startLine": 376,
         "startChar": 2,
