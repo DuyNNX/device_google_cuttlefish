@@ -71,5 +71,13 @@ std::string DeviceConfig::ril_dns() {
   return ril_config.dns();
 }
 
+static std::ifstream open_ifstream_crossplat(std::string filename) {
+    return std::ifstream(filename);
+}
+
+static std::ofstream open_ofstream_crossplat(std::string filename, std::ios_base::openmode mode = std::ios_base::out) {
+    return std::ofstream(filename, mode);
+}
+
 }  // namespace modem
 }  // namespace cuttlefish
