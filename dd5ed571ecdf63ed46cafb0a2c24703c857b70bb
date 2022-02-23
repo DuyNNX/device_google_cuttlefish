@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1f1a688_8c55c1e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-02-23T22:48:35Z",
+      "side": 1,
+      "message": "The FakeSystemApp seems to have some generic issues:\n\n02-23 14:44:21.964  1819  1819 E AndroidRuntime: FATAL EXCEPTION: main\n02-23 14:44:21.964  1819  1819 E AndroidRuntime: Process: com.android.fakesystemapp, PID: 1819\n02-23 14:44:21.964  1819  1819 E AndroidRuntime: android.util.SuperNotCalledException: Activity {com.android.fakesystemapp/com.android.fakesystemapp.launcher.FallbackHome} did not call through to super.onDestroy()\n02-23 14:44:21.964  1819  1819 E AndroidRuntime:        at android.app.ActivityThread.performDestroyActivity(ActivityThread.java:5376)\n02-23 14:44:21.964  1819  1819 E AndroidRuntime:        at android.app.ActivityThread.handleDestroyActivity(ActivityThread.java:5420)\n02-23 14:44:21.964  1819  1819 E AndroidRuntime:        at android.app.servertransaction.DestroyActivityItem.execute(DestroyActivityItem.java:47)\n\nand some impact on bluetooth, which delays boot complete..\n02-23 14:43:51.253  1689  1689 I droid.bluetoot: [0223/224351.253473:INFO:com_android_bluetooth_btservice_ActivityAttribution.cpp(96)] classInitNative: succeeds\n02-23 14:43:51.253  1689  1689 D BluetoothAdapterService: setAdapterService() - trying to set service to com.android.bluetooth.btservice.AdapterService@335f4d2\n02-23 14:43:51.254  1689  1689 W BluetoothAdapterService: Unable to resolve SystemUI\u0027s UID.\n02-23 14:43:51.254  1689  1689 W BluetoothAdapterService: android.content.pm.PackageManager$NameNotFoundException: com.android.systemui\n\nand also..\n02-23 14:43:51.199   647   647 E DeviceConfigUtils: Could not find the module name\n02-23 14:43:51.199   647   647 E DeviceConfigUtils: android.content.pm.PackageManager$NameNotFoundException: No module info for package: com.android.tethering\n02-23 14:43:51.199   647   647 E DeviceConfigUtils:     at android.app.ApplicationPackageManager.getModuleInfo(ApplicationPackageManager.java:1079)",
+      "revId": "dd5ed571ecdf63ed46cafb0a2c24703c857b70bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
