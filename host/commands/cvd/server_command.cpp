@@ -87,6 +87,7 @@ class CvdCommandHandler : public CvdServerHandler {
   }
 
   Result<cvd::Response> Handle(const RequestWithStdio& request) {
+    std::unique_lock interrupt_lock(interruptible_);
     CF_EXPECT(CanHandle(request));
     cvd::Response response;
     response.mutable_command_response();
@@ -184,17 +185,67 @@ class CvdCommandHandler : public CvdServerHandler {
     command.RedirectStdIO(Subprocess::StdIOChannel::kStdOut, request.out);
     command.RedirectStdIO(Subprocess::StdIOChannel::kStdErr, request.err);
     SubprocessOptions options;
-    options.ExitWithParent(false);
-    command.Start(options);
 
-    response.mutable_status()->set_code(cvd::Status::OK);
+    if (request.request.command_request().wait_behavior() ==
+        cvd::WAIT_BEHAVIOR_START) {
+      options.ExitWithParent(false);
+    }
+    subprocess_ = command.Start(options);
+
+    if (request.request.command_request().wait_behavior() ==
+        cvd::WAIT_BEHAVIOR_START) {
+      response.mutable_status()->set_code(cvd::Status::OK);
+      return response;
+    }
+    interrupt_lock.unlock();
+
+    auto result = subprocess_->Wait();
+    // TODO(schuffelen): Fix the race here. It occurs under this ordering:
+    // 1. Wait() is called on the subprocess pid.
+    // 2. The subprocess exits naturally.
+    // 3. Wait() returns and the kernel reaps the subprocess.
+    // 4. The kernel creates a new subprocess with the same pid as the zombie.
+    // 5. The handler is interrupted, killing the new subprocess.
+    // 6. The interrupt lock is acquired.
+    // A fix for this would need a way to block on the subprocess exiting,
+    // without actually reaping it. Two possibilities are pidfd (when available)
+    // or imposing a half a pipe on the subprocess and waiting for the pipe to
+    // become invalid.
+    interrupt_lock.lock();
+    subprocess_ = {};
+
+    if (result == 0) {
+      response.mutable_status()->set_code(cvd::Status::OK);
+    } else {
+      response.mutable_status()->set_code(cvd::Status::INTERNAL);
+      response.mutable_status()->set_message("Exited with status " +
+                                             std::to_string(result));
+    }
     return response;
   }
 
-  Result<void> Interrupt() override { return CF_ERR("Can't interrupt"); }
+  Result<void> Interrupt() override {
+    std::scoped_lock interrupt_lock(interruptible_);
+    if (subprocess_) {
+      auto stop_result = subprocess_->Stop();
+      switch (stop_result) {
+        case StopperResult::kStopFailure:
+          return CF_ERR("Failed to stop subprocess");
+        case StopperResult::kStopCrash:
+          return CF_ERR("Stopper caused process to crash");
+        case StopperResult::kStopSuccess:
+          return {};
+        default:
+          return CF_ERR("Unknown stop result: " << (uint64_t)stop_result);
+      }
+    }
+    return {};
+  }
 
  private:
   CvdServer& server_;
+  std::optional<Subprocess> subprocess_;
+  std::mutex interruptible_;
 };
 
 }  // namespace
