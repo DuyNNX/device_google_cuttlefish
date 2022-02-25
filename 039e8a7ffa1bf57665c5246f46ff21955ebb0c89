@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6a02b99_03115c96",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-02-25T22:45:28Z",
+      "side": 1,
+      "message": "nit: let\u0027s add some comment here similar to the cl description\n\nBy looking at the code without the cl\u0027s description context it\u0027s not clear the need for a connection attempt when server_ is NULL.",
+      "range": {
+        "startLine": 112,
+        "startChar": 4,
+        "endLine": 113,
+        "endChar": 50
+      },
+      "revId": "039e8a7ffa1bf57665c5246f46ff21955ebb0c89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
