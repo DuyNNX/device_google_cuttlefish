@@ -42,6 +42,7 @@ class CvdServerHandler {
 
   virtual Result<bool> CanHandle(const RequestWithStdio&) const = 0;
   virtual Result<cvd::Response> Handle(const RequestWithStdio&) = 0;
+  virtual Result<void> Interrupt() = 0;
 };
 
 class CvdServer {
@@ -72,7 +73,7 @@ class CvdServer {
   std::vector<CvdServerHandler*> handlers_;
   std::atomic_flag running_;
 
-  Result<cvd::Response> HandleRequest(const RequestWithStdio& request);
+  Result<CvdServerHandler*> RequestHandler(const RequestWithStdio& request);
 };
 
 fruit::Component<> cvdCommandComponent();
