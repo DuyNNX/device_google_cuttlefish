@@ -163,7 +163,9 @@ pid_t Subprocess::Wait(int* wstatus, int options) {
   }
   auto retval = waitpid(pid_, wstatus, options);
   // We don't want to wait twice for the same process
-  pid_ = -1;
+  if (!(options & WNOWAIT)) {
+    pid_ = -1;
+  }
   return retval;
 }
 
