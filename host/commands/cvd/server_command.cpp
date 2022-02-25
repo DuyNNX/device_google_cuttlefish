@@ -87,6 +87,7 @@ class CvdCommandHandler : public CvdServerHandler {
   }
 
   Result<cvd::Response> Handle(const RequestWithStdio& request) {
+    std::unique_lock interrupt_lock(interruptible_);
     CF_EXPECT(CanHandle(request));
     cvd::Response response;
     response.mutable_command_response();
@@ -184,17 +185,72 @@ class CvdCommandHandler : public CvdServerHandler {
     command.RedirectStdIO(Subprocess::StdIOChannel::kStdOut, request.out);
     command.RedirectStdIO(Subprocess::StdIOChannel::kStdErr, request.err);
     SubprocessOptions options;
-    options.ExitWithParent(false);
-    command.Start(options);
 
-    response.mutable_status()->set_code(cvd::Status::OK);
+    if (request.request.command_request().wait_behavior() ==
+        cvd::WAIT_BEHAVIOR_START) {
+      options.ExitWithParent(false);
+    }
+    subprocess_ = command.Start(options);
+
+    if (request.request.command_request().wait_behavior() ==
+        cvd::WAIT_BEHAVIOR_START) {
+      response.mutable_status()->set_code(cvd::Status::OK);
+      return response;
+    }
+    interrupt_lock.unlock();
+
+    int wstatus = 0;
+    // WNOWAIT avoids a race around the kernel reusing pids. Waiting with
+    // WNOWAIT won't cause the child process to be reaped, so the kernel won't
+    // reuse the pid until the Wait call below.
+    auto result = subprocess_->Wait(&wstatus, WEXITED | WNOWAIT);
+    CF_EXPECT(result != -1, "Lost track of subprocess pid");
+    interrupt_lock.lock();
+    auto status = subprocess_->Wait();
+
+    subprocess_ = {};
+
+    if (WIFEXITED(status) && WEXITSTATUS(status) == 0) {
+      response.mutable_status()->set_code(cvd::Status::OK);
+      return response;
+    }
+
+    response.mutable_status()->set_code(cvd::Status::INTERNAL);
+    if (WIFEXITED(status)) {
+      response.mutable_status()->set_message(
+          "Exited with code " + std::to_string(WEXITSTATUS(status)));
+    } else if (WIFSIGNALED(wstatus)) {
+      response.mutable_status()->set_message("Exited with signal " +
+                                             std::to_string(WTERMSIG(status)));
+    } else {
+      response.mutable_status()->set_message("Exited with status " +
+                                             std::to_string(status));
+    }
     return response;
   }
 
-  Result<void> Interrupt() override { return CF_ERR("Can't interrupt"); }
+  Result<void> Interrupt() override {
+    std::scoped_lock interrupt_lock(interruptible_);
+    if (subprocess_) {
+      auto stop_result = subprocess_->Stop();
+      switch (stop_result) {
+        case StopperResult::kStopFailure:
+          return CF_ERR("Failed to stop subprocess");
+        case StopperResult::kStopCrash:
+          return CF_ERR("Stopper caused process to crash");
+        case StopperResult::kStopSuccess:
+          return {};
+        default:
+          return CF_ERR("Unknown stop result: " << (uint64_t)stop_result);
+      }
+    }
+    return {};
+  }
 
  private:
   CvdServer& server_;
+  std::optional<Subprocess> subprocess_;
+  std::mutex interruptible_;
 };
 
 }  // namespace
