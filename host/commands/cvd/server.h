@@ -29,17 +29,12 @@
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/result.h"
 #include "common/libs/utils/unix_sockets.h"
+#include "host/commands/cvd/server_client.h"
 
 namespace cuttlefish {
 
 constexpr char kStatusBin[] = "cvd_internal_status";
 constexpr char kStopBin[] = "cvd_internal_stop";
-
-struct RequestWithStdio {
-  cvd::Request request;
-  SharedFD in, out, err;
-  std::optional<SharedFD> extra;
-};
 
 class CvdServerHandler {
  public:
@@ -66,7 +61,7 @@ class CvdServer {
 
   void Stop();
 
-  void ServerLoop(const SharedFD& server);
+  Result<void> ServerLoop(SharedFD server);
 
   cvd::Status CvdClear(const SharedFD& out, const SharedFD& err);
   cvd::Status CvdFleet(const SharedFD& out, const std::string& envconfig) const;
@@ -78,13 +73,6 @@ class CvdServer {
   std::atomic_flag running_;
 
   Result<cvd::Response> HandleRequest(const RequestWithStdio& request);
-
-  Result<UnixMessageSocket> GetClient(const SharedFD& client) const;
-
-  Result<RequestWithStdio> GetRequest(const SharedFD& client) const;
-
-  Result<void> SendResponse(const SharedFD& client,
-                            const cvd::Response& response) const;
 };
 
 fruit::Component<> cvdCommandComponent();
