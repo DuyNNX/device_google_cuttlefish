@@ -96,15 +96,39 @@ Result<void> CvdServer::ServerLoop(SharedFD server) {
 
     auto client_intermediate = CF_EXPECT(ClientIntermediate::Create(client_fd));
 
-    std::thread message_responder([this, &client_intermediate]() {
-      while (true) {
+    std::atomic_bool running = true;
+    std::mutex handler_mutex;
+    CvdServerHandler* handler = nullptr;
+    std::thread message_responder([this, &client_intermediate, &handler,
+                                   &handler_mutex, &running]() {
+      while (running) {
         auto request = client_intermediate.WaitForRequest();
         if (!request.ok()) {
           LOG(DEBUG) << "Didn't get client request:"
                      << request.error().message();
           break;
         }
-        auto response = HandleRequest(*request);
+        Result<cvd::Response> response;
+        {
+          std::scoped_lock lock(handler_mutex);
+          auto handler_result = RequestHandler(*request);
+          if (handler_result.ok()) {
+            handler = *handler_result;
+          } else {
+            handler = nullptr;
+            response = cvd::Response();
+            response->mutable_status()->set_code(cvd::Status::INTERNAL);
+            response->mutable_status()->set_message("No handler found");
+          }
+          // Drop the handler lock so it has a chance to be interrupted.
+        }
+        if (handler) {
+          response = handler->Handle(*request);
+        }
+        {
+          std::scoped_lock lock(handler_mutex);
+          handler = nullptr;
+        }
         if (!response.ok()) {
           LOG(DEBUG) << "Error handling request: " << request.error().message();
           cvd::Response error_response;
@@ -122,6 +146,20 @@ Result<void> CvdServer::ServerLoop(SharedFD server) {
     });
 
     client_intermediate.Join();
+    // The client has gone away, do our best to interrupt/stop ongoing
+    // operations.
+    running = false;
+    {
+      // This might end up executing after the handler is completed, but it at
+      // least won't race with the handler being overwritten by another pointer.
+      std::scoped_lock lock(handler_mutex);
+      if (handler) {
+        auto interrupt = handler->Interrupt();
+        if (!interrupt.ok()) {
+          LOG(ERROR) << "Failed to interrupt handler: " << interrupt.error();
+        }
+      }
+    }
     message_responder.join();
   }
   running_.clear();
@@ -206,7 +244,7 @@ cvd::Status CvdServer::CvdClear(const SharedFD& out, const SharedFD& err) {
   return status;
 }
 
-Result<cvd::Response> CvdServer::HandleRequest(
+Result<CvdServerHandler*> CvdServer::RequestHandler(
     const RequestWithStdio& request) {
   Result<cvd::Response> response;
   std::vector<CvdServerHandler*> compatible_handlers;
@@ -218,7 +256,8 @@ Result<cvd::Response> CvdServer::HandleRequest(
   CF_EXPECT(compatible_handlers.size() == 1,
             "Expected exactly one handler for message, found "
                 << compatible_handlers.size());
-  return CF_EXPECT(compatible_handlers[0]->Handle(request));
+  return compatible_handlers[0];
+  ;
 }
 
 static fruit::Component<CvdServer> serverComponent() {
