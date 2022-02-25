@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6957540f_113f70a5",
+        "filename": "host/frontend/webrtc/lib/server_connection.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-02-25T17:11:33Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "74ace1f8_f63b48ef",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 35
+      },
+      "revId": "78b66955e128e66aff878704e4adaef5d64778a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74bd71bb_44df0023",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-25T01:14:58Z",
       "side": 1,
       "message": "Should this call `Connect`? The previous implementation would immediately start the listening thread.",
+      "range": {
+        "startLine": 179,
+        "startChar": 39,
+        "endLine": 179,
+        "endChar": 41
+      },
+      "revId": "78b66955e128e66aff878704e4adaef5d64778a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb85b23e_deeffd02",
+        "filename": "host/frontend/webrtc/lib/server_connection.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-02-25T17:11:33Z",
+      "side": 1,
+      "message": "No need: ServerConnection::Connect will call UnixConnection::Connect after the object is created, which actually makes it more similar to the other ServerConnection implementation.",
+      "parentUuid": "74bd71bb_44df0023",
       "range": {
         "startLine": 179,
         "startChar": 39,
