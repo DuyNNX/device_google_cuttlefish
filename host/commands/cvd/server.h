@@ -73,12 +73,10 @@ class CvdServer {
   std::map<AssemblyDir, AssemblyInfo> assemblies_;
   std::vector<CvdServerHandler*> handlers_;
   std::atomic_bool running_;
-
-  Result<CvdServerHandler*> RequestHandler(const RequestWithStdio& request);
 };
 
-fruit::Component<> cvdCommandComponent();
-fruit::Component<> cvdShutdownComponent();
+fruit::Component<fruit::Required<CvdServer>> cvdCommandComponent();
+fruit::Component<fruit::Required<CvdServer>> cvdShutdownComponent();
 fruit::Component<> cvdVersionComponent();
 
 std::optional<std::string> GetCuttlefishConfigPath(
