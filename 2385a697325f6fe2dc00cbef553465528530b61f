@@ -39,6 +39,30 @@
       },
       "revId": "2385a697325f6fe2dc00cbef553465528530b61f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab4e6a0c_c89f52c0",
+        "filename": "host/libs/vm_manager/gem5_manager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-02-28T20:21:40Z",
+      "side": 1,
+      "message": "Sorry, I just copy\u0026paste whole py file and didn\u0027t pay attention to the comments inside py codes. Let me remove these comments.",
+      "parentUuid": "69295b60_296055ec",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 59
+      },
+      "revId": "2385a697325f6fe2dc00cbef553465528530b61f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
