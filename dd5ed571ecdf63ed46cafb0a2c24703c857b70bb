@@ -52,6 +52,24 @@
       "parentUuid": "5176c90f_9975c1fd",
       "revId": "dd5ed571ecdf63ed46cafb0a2c24703c857b70bb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c6e499e_7919a99a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-02-28T19:41:57Z",
+      "side": 1,
+      "message": "Did the cherry-pick in aosp/2002314\nBluetooth issue b/221884586\nI\u0027ll sit on the other bug since there\u0027s no directly connecting signature, it might be happening on generic CF as well, I\u0027ll see.",
+      "parentUuid": "367ff369_1cadd0de",
+      "revId": "dd5ed571ecdf63ed46cafb0a2c24703c857b70bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
