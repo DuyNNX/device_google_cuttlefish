@@ -87,6 +87,30 @@
       },
       "revId": "2385a697325f6fe2dc00cbef553465528530b61f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e5665e1_df555e93",
+        "filename": "host/libs/vm_manager/gem5_manager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-02-28T21:55:25Z",
+      "side": 1,
+      "message": "OK! I just had a quick sync with Cody. I will make it more modularize with more individual function calls to generate a python file. This means it will call multiple functions based on launch_cvd config and other user input to real-time generate this python file. Instead of hardcode-fixed raw string/text.",
+      "parentUuid": "049adcba_405e3fe1",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 59
+      },
+      "revId": "2385a697325f6fe2dc00cbef553465528530b61f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
