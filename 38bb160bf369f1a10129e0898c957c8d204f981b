@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6df0a4cd_05f3c096",
+        "filename": "common/libs/utils/subprocess.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-02-28T19:37:18Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this comment change now?",
+      "range": {
+        "startLine": 68,
+        "startChar": 13,
+        "endLine": 68,
+        "endChar": 23
+      },
+      "revId": "38bb160bf369f1a10129e0898c957c8d204f981b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52a00985_d81092b3",
+        "filename": "host/commands/run_cvd/process_monitor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-02-28T19:37:18Z",
+      "side": 1,
+      "message": "Is this still a pid?",
+      "range": {
+        "startLine": 219,
+        "startChar": 9,
+        "endLine": 219,
+        "endChar": 12
+      },
+      "revId": "38bb160bf369f1a10129e0898c957c8d204f981b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
