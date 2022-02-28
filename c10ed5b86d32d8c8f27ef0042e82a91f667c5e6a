@@ -45,6 +45,29 @@
       },
       "revId": "c10ed5b86d32d8c8f27ef0042e82a91f667c5e6a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d00bfd7_b4837f0b",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-02-28T18:55:23Z",
+      "side": 1,
+      "message": "these two seem interchangeable in order. if message_responder.join() could be called first, then you have a pattern like this:\n\nstd::thread th(callback);\nth.join()\n\nWhy not just call callback() directly without creating the thread?",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 29
+      },
+      "revId": "c10ed5b86d32d8c8f27ef0042e82a91f667c5e6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
