@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c99cfa70_f65a6a28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1930495
+      },
+      "writtenOn": "2022-02-28T19:57:40Z",
+      "side": 1,
+      "message": "Thanks a lot for this feature. I would suggest we should add a document or readme (in this CL or later) to explain how a user should do to integrate one\u0027s own gem5 with CF.",
+      "revId": "49e66c2ea3f43bbb12b11e85835080d35e0f187a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
