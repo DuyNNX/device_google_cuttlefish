@@ -63,6 +63,30 @@
       },
       "revId": "2385a697325f6fe2dc00cbef553465528530b61f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "049adcba_405e3fe1",
+        "filename": "host/libs/vm_manager/gem5_manager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-02-28T20:56:28Z",
+      "side": 1,
+      "message": "Obligatory \"I am not a lawyer\", but I believe in general it\u0027s not allowed to delete copyright notices, unless you have permission of the copyright holder (which appears to be ARM Limited here). If the license is incompatible with AOSP, then it means we can\u0027t submit the code or a modification of it to AOSP.",
+      "parentUuid": "ab4e6a0c_c89f52c0",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 59
+      },
+      "revId": "2385a697325f6fe2dc00cbef553465528530b61f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
