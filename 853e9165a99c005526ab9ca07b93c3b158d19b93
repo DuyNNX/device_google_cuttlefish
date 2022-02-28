@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf319d4c_03305217",
+        "filename": "host/libs/vm_manager/gem5_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-02-28T18:21:39Z",
+      "side": 1,
+      "message": "Changed to raw string and go in .h header file.",
+      "parentUuid": "1bdbcadc_af50efdc",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 24
+      },
+      "revId": "853e9165a99c005526ab9ca07b93c3b158d19b93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "786a87ac_1c061821",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-02-16T23:45:55Z",
       "side": 1,
       "message": "Can the raw string markers go in the c++ file instead? Maybe with a more complex identifier like `R\"CPP_STR_END(`.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 3
+      },
+      "revId": "853e9165a99c005526ab9ca07b93c3b158d19b93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81dfba80_594e0eae",
+        "filename": "host/libs/vm_manager/starter_fs.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-02-28T18:21:39Z",
+      "side": 1,
+      "message": "When I tried to implement this, I am also confused and not sure which one is better: raw string vs raw file.\nLet me change to raw string method and put into header file (.h). The previous comment won\u0027t be fixed if I change to raw string method.",
+      "parentUuid": "786a87ac_1c061821",
       "range": {
         "startLine": 1,
         "startChar": 0,
