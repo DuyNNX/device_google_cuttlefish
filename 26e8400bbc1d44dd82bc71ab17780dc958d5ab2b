@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e63bdc9b_1f0aa983",
+        "filename": "host/commands/cvd/server_command.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-02-28T19:41:22Z",
+      "side": 1,
+      "message": "Why do this twice?",
+      "range": {
+        "startLine": 209,
+        "startChar": 26,
+        "endLine": 211,
+        "endChar": 60
+      },
+      "revId": "26e8400bbc1d44dd82bc71ab17780dc958d5ab2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
