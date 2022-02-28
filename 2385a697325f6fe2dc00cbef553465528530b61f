@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c19b6ba_b667b4fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-02-28T18:51:22Z",
+      "side": 1,
+      "message": "I think generating the whole file will be better as well (perhaps with the exception of checkpoint/resume). It would also be good to remove as much ",
+      "revId": "2385a697325f6fe2dc00cbef553465528530b61f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69295b60_296055ec",
+        "filename": "host/libs/vm_manager/gem5_manager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-02-28T18:51:22Z",
+      "side": 1,
+      "message": "We were told that this license isn\u0027t AOSP compatible. I think if we did as Cody suggested and machine generated the whole file, it isn\u0027t really a derived work and we can omit this banner.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 59
+      },
+      "revId": "2385a697325f6fe2dc00cbef553465528530b61f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
