@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca71cfc7_3c9e50ff",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-02-28T18:37:38Z",
+      "side": 1,
+      "message": "This can be achieved without moving reading and writing to other threads, only the long running commands need to be executed in the background.\n\nI think the code will end up a lot simpler if you leave reading and writing in the server loop thread and execute the (interruptible) commands in a different thread. I have to say that adding the ClientIntermediate class is not helping with readability.",
+      "range": {
+        "startLine": 10,
+        "startChar": 64,
+        "endLine": 13,
+        "endChar": 68
+      },
+      "revId": "c10ed5b86d32d8c8f27ef0042e82a91f667c5e6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e90be164_1d7277b6",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-02-28T18:37:38Z",
+      "side": 1,
+      "message": "this has a race condition. Filed b/221864155 since it is not introduced in this CL",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 26
+      },
+      "revId": "c10ed5b86d32d8c8f27ef0042e82a91f667c5e6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
