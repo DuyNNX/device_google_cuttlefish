@@ -29,6 +29,8 @@
 
 namespace cuttlefish {
 
+class CvdClient;
+
 class RequestWithStdio {
  public:
   RequestWithStdio(cvd::Request, std::vector<SharedFD>, std::optional<ucred>);
@@ -46,15 +48,25 @@ class RequestWithStdio {
   std::optional<ucred> creds_;
 };
 
-class ClientMessageQueue {
- public:
-  static Result<ClientMessageQueue> Create(SharedFD client);
-  ClientMessageQueue(ClientMessageQueue&&);
-  ~ClientMessageQueue();
-  ClientMessageQueue& operator=(ClientMessageQueue&&);
+class CvdResponse {
+public:
+  CvdResponse(CvdClient& client, cvd::Response response);
+private:
+  CvdClient& client_;
+  cvd::Response response_;
 
-  Result<RequestWithStdio> WaitForRequest();
-  Result<void> PostResponse(const cvd::Response& response);
+  friend class ServerEventQueue;
+};
+
+class ServerEventQueue {
+ public:
+  static Result<ServerEventQueue> Create(SharedFD server);
+  ServerEventQueue(ServerEventQueue&&);
+  ~ServerEventQueue();
+  ServerEventQueue& operator=(ServerEventQueue&&);
+
+  Result<RequestWithStdio> WaitForEvent();
+  Result<void> SendMessage(CvdResponse response);
   Result<void> Stop();
   void Join();
 
@@ -63,7 +75,19 @@ class ClientMessageQueue {
 
   std::unique_ptr<Internal> internal_;
 
-  ClientMessageQueue(std::unique_ptr<Internal>);
+  ServerEventQueue(std::unique_ptr<Internal>);
+};
+
+class CvdClient {
+public:
+  bool operator==(const CvdClient&);
+  bool operator!=(const CvdClient&);
+private:
+  CvdClient(SharedFD);
+
+  SharedFD fd_;
+
+  friend class ServerEventQueue;
 };
 
 }  // namespace cuttlefish
