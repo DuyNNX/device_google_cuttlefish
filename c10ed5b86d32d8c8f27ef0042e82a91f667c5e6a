@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10a48fd4_56f5df90",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-01T05:59:30Z",
+      "side": 1,
+      "message": "Is it easier to follow with the name `ClientMessageQueue` rather than the more generic `ClientIntermediate`? I\u0027m also looking into combining the select loops for all the clients together, but only in a follow-up CL since that would be a more dramatic change.",
+      "parentUuid": "ca71cfc7_3c9e50ff",
+      "range": {
+        "startLine": 10,
+        "startChar": 64,
+        "endLine": 13,
+        "endChar": 68
+      },
+      "revId": "c10ed5b86d32d8c8f27ef0042e82a91f667c5e6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e90be164_1d7277b6",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be672989_26a46844",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-01T05:59:30Z",
+      "side": 1,
+      "message": "The relevant code was added in aosp/1991454, I\u0027ve made changes and added you as a reviewer there.",
+      "parentUuid": "e90be164_1d7277b6",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 26
+      },
+      "revId": "c10ed5b86d32d8c8f27ef0042e82a91f667c5e6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d00bfd7_b4837f0b",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-02-28T18:55:23Z",
       "side": 1,
       "message": "these two seem interchangeable in order. if message_responder.join() could be called first, then you have a pattern like this:\n\nstd::thread th(callback);\nth.join()\n\nWhy not just call callback() directly without creating the thread?",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 29
+      },
+      "revId": "c10ed5b86d32d8c8f27ef0042e82a91f667c5e6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6e549ec_cf878abc",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-01T05:59:30Z",
+      "side": 1,
+      "message": "They\u0027re interchangeable in order here, but not anymore in the next CL (aosp/2000353). The `client_intermediate` (now `message_queue`) exiting is a signal that the client has gone away, and the `message_responder` needs to be interrupted.",
+      "parentUuid": "7d00bfd7_b4837f0b",
       "range": {
         "startLine": 123,
         "startChar": 0,
