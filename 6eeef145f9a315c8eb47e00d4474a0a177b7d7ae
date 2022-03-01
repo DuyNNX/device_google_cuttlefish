@@ -22,6 +22,30 @@
       },
       "revId": "6eeef145f9a315c8eb47e00d4474a0a177b7d7ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "645c3cd7_4030b74e",
+        "filename": "shared/tv/device_vendor.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1608690
+      },
+      "writtenOn": "2022-03-01T16:40:59Z",
+      "side": 1,
+      "message": "Done\n\nI actually copied the content from it in my first patch. I didn\u0027t use it because there is \"phone\" in its name. I\u0027m fine to use it because you prefer it.",
+      "parentUuid": "811a7d14_f2443754",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 29
+      },
+      "revId": "6eeef145f9a315c8eb47e00d4474a0a177b7d7ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
