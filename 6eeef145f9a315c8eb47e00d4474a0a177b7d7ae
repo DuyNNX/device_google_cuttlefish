@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "811a7d14_f2443754",
+        "filename": "shared/tv/device_vendor.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1045544
+      },
+      "writtenOn": "2022-03-01T08:48:01Z",
+      "side": 1,
+      "message": "This is identical to phone-xhdpi-2048-dalvik-heap.mk which every other CF SoC uses. Can you directly use that please?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 29
+      },
+      "revId": "6eeef145f9a315c8eb47e00d4474a0a177b7d7ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
