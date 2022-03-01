@@ -115,7 +115,13 @@ std::optional<SharedFD> RequestWithStdio::Extra() const {
 
 std::optional<ucred> RequestWithStdio::Credentials() const { return creds_; }
 
-class ClientMessageQueue::Internal {
+CvdResponse::CvdResponse(CvdClient& client, cvd::Response response)
+    : client_(client), response_(std::move(response)) {
+}
+
+
+
+class ServerEventQueue::Internal {
  public:
   SharedFD client_;
   std::thread thread_;  // TODO(schuffelen): Use a thread pool
@@ -126,6 +132,8 @@ class ClientMessageQueue::Internal {
   SharedFD event_;
   std::mutex response_queue_mutex_;
   std::queue<cvd::Response> response_queue_;
+  std::mutex clients_mutex_;
+  std::vector<std::unique_ptr<CvdClient>> clients_;
 
   ~Internal();
   Result<void> Stop();
@@ -133,9 +141,9 @@ class ClientMessageQueue::Internal {
   Result<void> Loop();
 };
 
-Result<ClientMessageQueue> ClientMessageQueue::Create(SharedFD client) {
-  std::unique_ptr<ClientMessageQueue::Internal> internal(
-      new ClientMessageQueue::Internal);
+Result<ServerEventQueue> ServerEventQueue::Create(SharedFD client) {
+  std::unique_ptr<ServerEventQueue::Internal> internal(
+      new ServerEventQueue::Internal);
   internal->client_ = client;
   internal->running_ = true;
   internal->event_ = SharedFD::Event();
@@ -149,20 +157,20 @@ Result<ClientMessageQueue> ClientMessageQueue::Create(SharedFD client) {
     internal->running_ = false;
     internal->request_queue_condition_variable_.notify_all();
   });
-  return ClientMessageQueue(std::move(internal));
+  return ServerEventQueue(std::move(internal));
 }
 
-ClientMessageQueue::ClientMessageQueue(std::unique_ptr<Internal> internal)
+ServerEventQueue::ServerEventQueue(std::unique_ptr<Internal> internal)
     : internal_(std::move(internal)) {}
 
-ClientMessageQueue::ClientMessageQueue(ClientMessageQueue&&) = default;
+ServerEventQueue::ServerEventQueue(ServerEventQueue&&) = default;
 
-ClientMessageQueue::~ClientMessageQueue() = default;
+ServerEventQueue::~ServerEventQueue() = default;
 
-ClientMessageQueue& ClientMessageQueue::operator=(ClientMessageQueue&&) =
+ServerEventQueue& ServerEventQueue::operator=(ServerEventQueue&&) =
     default;
 
-Result<RequestWithStdio> ClientMessageQueue::WaitForRequest() {
+Result<RequestWithStdio> ServerEventQueue::WaitForRequest() {
   CF_EXPECT(internal_.get(), "inactive class instance");
   std::unique_lock lock(internal_->request_queue_mutex_);
   while (internal_->running_ && internal_->request_queue_.empty()) {
@@ -174,7 +182,7 @@ Result<RequestWithStdio> ClientMessageQueue::WaitForRequest() {
   return response;
 }
 
-Result<void> ClientMessageQueue::PostResponse(const cvd::Response& response) {
+Result<void> ServerEventQueue::PostResponse(const cvd::Response& response) {
   CF_EXPECT(internal_.get(), "inactive class instance");
   std::scoped_lock lock(internal_->response_queue_mutex_);
   internal_->response_queue_.emplace(response);
@@ -183,26 +191,26 @@ Result<void> ClientMessageQueue::PostResponse(const cvd::Response& response) {
   return {};
 }
 
-Result<void> ClientMessageQueue::Stop() {
+Result<void> ServerEventQueue::Stop() {
   if (internal_) {
     return internal_->Stop();
   }
   return {};
 }
 
-void ClientMessageQueue::Join() {
+void ServerEventQueue::Join() {
   if (internal_) {
     internal_->Join();
   }
 }
 
-ClientMessageQueue::Internal::~Internal() {
+ServerEventQueue::Internal::~Internal() {
   auto stop_res = Stop();
   CHECK(stop_res.ok()) << stop_res.error().message();
   Join();
 }
 
-Result<void> ClientMessageQueue::Internal::Stop() {
+Result<void> ServerEventQueue::Internal::Stop() {
   running_ = false;
   if (event_->IsOpen()) {
     CF_EXPECT(event_->EventfdWrite(1) == 0, event_->StrError());
@@ -210,34 +218,44 @@ Result<void> ClientMessageQueue::Internal::Stop() {
   return {};
 }
 
-void ClientMessageQueue::Internal::Join() {
+void ServerEventQueue::Internal::Join() {
   if (thread_.joinable()) {
     thread_.join();
   }
 }
 
-Result<void> ClientMessageQueue::Internal::Loop() {
+Result<void> ServerEventQueue::Internal::Loop() {
   while (running_) {
     SharedFDSet read_set;
-    read_set.Set(client_);
+    read_set.Set(server_);
     read_set.Set(event_);
+    {
+      std::scoped_lock lock(clients_mutex_);
+      for (auto& client : clients_) {
+        read_set.Set(client.fd_);
+      }
+    }
     SharedFDSet write_set;
     {
       std::scoped_lock lock(response_queue_mutex_);
-      if (!response_queue_.empty()) {
-        write_set.Set(client_);
+      for (auto& response : response_queue_) {
+        write_set.Set(response.client_.fd_);
       }
     }
     int fds = Select(&read_set, &write_set, nullptr, nullptr);
     CF_EXPECT(fds > 0, strerror(errno));
-    if (read_set.IsSet(client_)) {
-      auto request = CF_EXPECT(GetRequest(client_));
-      if (!request) {
-        break;
+    {
+      std::scoped_lock lock(clients_mutex_, request_queue_mutex_);
+      for (auto& client : clients_)
+        if (read_set.IsSet(client_)) {
+          auto request = CF_EXPECT(GetRequest(client_));
+          if (!request) {
+            break;
+          }
+          request_queue_.emplace(*request);
+          request_queue_condition_variable_.notify_one();
+        }
       }
-      std::scoped_lock lock(request_queue_mutex_);
-      request_queue_.emplace(*request);
-      request_queue_condition_variable_.notify_one();
     }
     if (read_set.IsSet(event_)) {
       eventfd_t eventfd_num;
