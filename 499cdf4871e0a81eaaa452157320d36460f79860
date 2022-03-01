@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "915584af_85826545",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-03-01T16:59:21Z",
+      "side": 1,
+      "message": "This seems like something partners could hit. What about adding a dalvik config to device/google/atv/products? This file could just inherit from phone if we have no interest in differentiation. But at least it would be clear to atv partners they need to inherit it.",
+      "revId": "499cdf4871e0a81eaaa452157320d36460f79860",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
