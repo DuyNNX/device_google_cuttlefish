@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0649d1e1_49aba31e",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-03-01T20:15:20Z",
+      "side": 1,
+      "message": "If this code runs in the message_queue thread instead there still be no need for the message_responder thread. It could be passed as an OnClose callback, for example.\nThis would even make it easier for the server to handle multiple requests concurrently since it would eliminate the need to join the threads immediately.",
+      "range": {
+        "startLine": 152,
+        "startChar": 4,
+        "endLine": 162,
+        "endChar": 5
+      },
+      "revId": "8068b1193bba83b310af37c4f8b84c2ffee6ebf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
