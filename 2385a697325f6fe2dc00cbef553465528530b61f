@@ -111,6 +111,30 @@
       },
       "revId": "2385a697325f6fe2dc00cbef553465528530b61f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13c9f207_cd30cb2e",
+        "filename": "host/libs/vm_manager/gem5_manager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-03-01T21:17:13Z",
+      "side": 1,
+      "message": "Totally changed the code and generate our own starter_fs.py which is totally different to ARM version. This new py generator converts CuttlefishConfig input which is launch_cvd input into gem5/starter_fs.py variables. \n\nSince the generator already knew the input during run-time, most of Python add_argument are redundant. Instead, the generator could directly generate Python variables/codes without going through add_argument.",
+      "parentUuid": "8e5665e1_df555e93",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 59
+      },
+      "revId": "2385a697325f6fe2dc00cbef553465528530b61f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
