@@ -34,6 +34,24 @@
       "parentUuid": "915584af_85826545",
       "revId": "499cdf4871e0a81eaaa452157320d36460f79860",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39613a52_cd12a2df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1045544
+      },
+      "writtenOn": "2022-03-01T17:49:06Z",
+      "side": 1,
+      "message": "TVs can be as diverse as phones in terms of memory (Sony panels have a lot of memory, cheap OTTs have similar to go phones).\n\nI\u0027d agree with hongguang in looking at that later, it might not make sense unfortunately.\n\nYes, I\u0027d prefer to use the phone mk for now. Other form factors are also using that, bad as the name is there isn\u0027t anything phone-specific about it",
+      "tag": "mailMessageId\u003d\u003cCANO31Z9g+vEPR4XD+rUthTRithWSshTTr3RUJ3fkx0e8jYP_EA@mail.gmail.com\u003e",
+      "revId": "499cdf4871e0a81eaaa452157320d36460f79860",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
