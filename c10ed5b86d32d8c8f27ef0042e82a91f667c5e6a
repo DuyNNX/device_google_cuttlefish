@@ -140,6 +140,30 @@
       },
       "revId": "c10ed5b86d32d8c8f27ef0042e82a91f667c5e6a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62b6dd44_1e4082c4",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-03-01T18:00:23Z",
+      "side": 1,
+      "message": "Then I\u0027ll continue the discussion in the following CL. I\u0027d still prefer the thread to be introduced in the next CL, when the need for it is clear, instead of here where it can lead to confusion.",
+      "parentUuid": "c6e549ec_cf878abc",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 29
+      },
+      "revId": "c10ed5b86d32d8c8f27ef0042e82a91f667c5e6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
