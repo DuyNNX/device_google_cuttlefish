@@ -39,6 +39,30 @@
       },
       "revId": "bc1c2211df58cf986839d3627cded0dfb0d644dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7993a0e_25ecb65c",
+        "filename": "host/commands/cvd/server_client.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-02T21:20:06Z",
+      "side": 1,
+      "message": "I\u0027ve registered a signal handler to ignore SIGPIPE. If the internal `sendmsg` call has an error (such as EPIPE) `WriteMessage` will return an error result, which should get propagated back as a Result to the caller.",
+      "parentUuid": "c5742e0b_a36b7cfb",
+      "range": {
+        "startLine": 96,
+        "startChar": 9,
+        "endLine": 96,
+        "endChar": 38
+      },
+      "revId": "bc1c2211df58cf986839d3627cded0dfb0d644dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
