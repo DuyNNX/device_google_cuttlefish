@@ -46,6 +46,30 @@
       },
       "revId": "8068b1193bba83b310af37c4f8b84c2ffee6ebf8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1476c04c_fbab0943",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-03-02T23:43:11Z",
+      "side": 1,
+      "message": "Joining the message queue thread is also not feasible for the multi-client case: The thread won\u0027t stop after one client disconnects.\nCalling `Interrupt()` here also blocks the thread accepting on the socket, which technically blocks future clients, so it would be the same as blocking the message queue? In fact I think the message queue thread should be the one accepting on the socket instead of an additional thread, otherwise the message queue won\u0027t have anything to do when there are no clients so it would need a wait and notify mechanism to react to new clients available.\n\nSince `Interrupt()` can\u0027t be called from the message queue thread and it can\u0027t be called from the thread waiting (because the wait itself can\u0027t be interrupted) the only choice left is to do it from yet another thread. It could be a single thread interrupting all commands (and therefore handling a queue) or one thread for each command needing to be interrupted. At that point there is not much to gain by putting all clients in the same thread.",
+      "parentUuid": "abe16be4_88a0a3d8",
+      "range": {
+        "startLine": 152,
+        "startChar": 4,
+        "endLine": 162,
+        "endChar": 5
+      },
+      "revId": "8068b1193bba83b310af37c4f8b84c2ffee6ebf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
