@@ -818,3 +818,69 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_COPY_FILES += \
     device/google/cuttlefish/shared/config/pci.ids:$(TARGET_COPY_OUT_VENDOR)/pci.ids
+
+PRODUCT_NO_HIDL := true
+ifeq ($(PRODUCT_NO_HIDL),true)
+PRODUCT_PACKAGES := $(filter-out android.hardware.atrace@1.0-service,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out hidl_lazy_test_server,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out hidl_lazy_cb_test_server,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out android.hardware.weaver-service.example,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out android.hardware.ir-service.example,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out android.hardware.oemlock-service.example,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out android.hardware.authsecret@1.0-service,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out hwcomposer.drm,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out $(LOCAL_BLUETOOTH_PRODUCT_PACKAGE),$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out android.hardware.bluetooth.audio@2.1-impl,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out bt_vhci_forwarder,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out android.hardware.bluetooth.audio@2.1-impl,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out com.google.cf.bt,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out android.hardware.biometrics.face@1.0-service.example,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out android.hardware.biometrics.fingerprint@2.2-service.example,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out android.hardware.contexthub@1.2-service.mock,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out android.hardware.drm@1.4-service.clearkey,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out android.hardware.drm@latest-service.widevine,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out android.hardware.confirmationui@1.0-service.cuttlefish,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out com.google.emulated.camera.provider.hal,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out android.hardware.camera.provider@2.7-service-google,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out libgooglecamerahwl_impl,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out android.hardware.camera.provider@2.7-impl-google,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out android.hardware.gnss-service.example,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out android.hardware.input.classifier@1.0-service.default,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out com.android.hardware.sensors,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out android.hardware.neuralnetworks@1.3-service-sample-all,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out android.hardware.neuralnetworks@1.3-service-sample-limited,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out android.hardware.neuralnetworks-service-sample-all,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out android.hardware.neuralnetworks-service-sample-limited,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out android.hardware.neuralnetworks-shim-service-sample,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out com.android.hardware.usb,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out android.hardware.fastboot@1.1-impl-mock,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out android.hardware.cas@1.2-service,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out android.hardware.media.omx@1.0-service,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out com.google.cf.wifi_hwsim,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out CuttlefishTetheringOverlay,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out CuttlefishWifiOverlay,$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out wificond,$(PRODUCT_PACKAGES))
+PRODUCT_SOONG_NAMESPACES := $(filter-out device/google/cuttlefish/apex/com.google.cf.wifi_hwsim,$(PRODUCT_SOONG_NAMESPACES))
+# if the IR hal is uninstalled, the feature must be disabled.
+PRODUCT_COPY_FILES := $(filter-out frameworks/native/data/etc/android.hardware.consumerir.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.consumerir.xml,$(PRODUCT_COPY_FILES))
+
+# compat matrix required
+#PRODUCT_PACKAGES := $(filter-out android.hardware.audio.effect@7.0-impl,$(PRODUCT_PACKAGES))
+#PRODUCT_PACKAGES := $(filter-out android.hardware.audio@7.1-impl.ranchu,$(PRODUCT_PACKAGES))
+#PRODUCT_PACKAGES := $(filter-out android.hardware.audio.service,$(PRODUCT_PACKAGES))
+#PRODUCT_PACKAGES := $(filter-out android.hardware.gatekeeper@1.0-service.remote,$(PRODUCT_PACKAGES))
+#PRODUCT_PACKAGES := $(filter-out com.android.hardware.thermal.mock,$(PRODUCT_PACKAGES))
+#PRODUCT_PACKAGES := $(filter-out android.hardware.graphics.allocator@4.0-service.minigbm,$(PRODUCT_PACKAGES))
+#PRODUCT_PACKAGES := $(filter-out android.hardware.graphics.mapper@4.0-impl.minigbm,$(PRODUCT_PACKAGES))
+
+#update_verifier: Error getting bootctrl module. Should this be required or should I remove update_verifier?
+#PRODUCT_PACKAGES := $(filter-out android.hardware.boot@1.2-impl,$(PRODUCT_PACKAGES))
+#PRODUCT_PACKAGES := $(filter-out android.hardware.boot@1.2-impl.recovery,$(PRODUCT_PACKAGES))
+
+#PRODUCT_PACKAGES := $(filter-out android.hardware.boot@1.2-service,$(PRODUCT_PACKAGES))
+# This is required by the early init in system_server and absence will cause it to crash
+#PRODUCT_PACKAGES := $(filter-out android.hardware.graphics.composer@2.4-service,$(PRODUCT_PACKAGES))
+# locks up system_server
+#PRODUCT_PACKAGES := $(filter-out android.hardware.authsecret@1.0-service,$(PRODUCT_PACKAGES))
+
+endif
