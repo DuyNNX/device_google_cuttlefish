@@ -22,6 +22,30 @@
       },
       "revId": "8068b1193bba83b310af37c4f8b84c2ffee6ebf8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abe16be4_88a0a3d8",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-02T23:01:00Z",
+      "side": 1,
+      "message": "I\u0027m not confident it would help the multi-client case to do this: as implemented now the `Interrupt()` method sometimes blocks. In the case of `CommandHandler` it blocks until it can acquire the \"interruptible\" mutex. The `OnClose` callback would have to require the callback doesn\u0027t block for \"too long\", otherwise the client queue could lock up. If `ClientMessageQueue` is generalized to handle multiple clients in one select/epoll loop, there\u0027s greater risk of one callback locking up other clients.",
+      "parentUuid": "0649d1e1_49aba31e",
+      "range": {
+        "startLine": 152,
+        "startChar": 4,
+        "endLine": 162,
+        "endChar": 5
+      },
+      "revId": "8068b1193bba83b310af37c4f8b84c2ffee6ebf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
