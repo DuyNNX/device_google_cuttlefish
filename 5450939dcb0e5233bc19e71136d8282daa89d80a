@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "063a78ce_e877e5b9",
+        "filename": "host/libs/vm_manager/gem5_manager.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-02T00:09:59Z",
+      "side": 1,
+      "message": "Can we bypass the argument parser for fields like this, and instead add statements like this?\n\n  starter_fs_ofstream \u003c\u003c \"mem_size \u003d \\\"\" \u003c\u003c config.memory_mb() \u003c\u003c \"MB\\\"\";",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 86,
+        "endChar": 112
+      },
+      "revId": "5450939dcb0e5233bc19e71136d8282daa89d80a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
