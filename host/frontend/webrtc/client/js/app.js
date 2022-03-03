@@ -911,6 +911,7 @@ class DeviceControlApp {
       console.error('Unknown display id: ' + displayId);
       return;
     }
+    powerMode = powerMode.toLowerCase();
     switch (powerMode) {
       case 'On':
         display.style.visibility = 'visible';
