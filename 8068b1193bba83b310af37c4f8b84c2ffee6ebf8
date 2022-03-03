@@ -70,6 +70,30 @@
       },
       "revId": "8068b1193bba83b310af37c4f8b84c2ffee6ebf8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e54362d6_2bc3d418",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-03T02:20:09Z",
+      "side": 1,
+      "message": "I\u0027ll revisit this when implementing the multi-client setup, trying to take into account the other stuff we talked about over chat as well.",
+      "parentUuid": "1476c04c_fbab0943",
+      "range": {
+        "startLine": 152,
+        "startChar": 4,
+        "endLine": 162,
+        "endChar": 5
+      },
+      "revId": "8068b1193bba83b310af37c4f8b84c2ffee6ebf8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
