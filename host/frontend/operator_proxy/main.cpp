@@ -38,7 +38,7 @@ int main(int argc, char** argv) {
   struct lws_context_creation_info info;
   struct lws_context* context;
 
-  lws_set_log_level(LLL_ERR, NULL);
+  lws_set_log_level(LLL_DEBUG, NULL);
 
   struct lws_http_mount mount = {
       .mount_next = nullptr,
