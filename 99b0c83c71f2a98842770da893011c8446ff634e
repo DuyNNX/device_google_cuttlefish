@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51a712ca_59a9745f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-03-03T22:27:09Z",
+      "side": 1,
+      "message": "There are minor old refences in the comments \"host_mode_ctrl.h\" \u0026\"screen_connector_ctrl.h\"  refer to 5.10 kernel , but it will not affect any functionality {just a cleanup for old magic numbers}",
+      "revId": "99b0c83c71f2a98842770da893011c8446ff634e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
