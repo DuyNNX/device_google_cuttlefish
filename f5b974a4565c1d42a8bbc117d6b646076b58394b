@@ -63,6 +63,30 @@
       },
       "revId": "f5b974a4565c1d42a8bbc117d6b646076b58394b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ff8bbbc_17e15d75",
+        "filename": "host/libs/image_aggregator/image_aggregator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-04T20:12:11Z",
+      "side": 1,
+      "message": "Thanks, presubmit testing is enough for me otherwise.",
+      "parentUuid": "a629c66a_0db4c9be",
+      "range": {
+        "startLine": 308,
+        "startChar": 26,
+        "endLine": 308,
+        "endChar": 39
+      },
+      "revId": "f5b974a4565c1d42a8bbc117d6b646076b58394b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
