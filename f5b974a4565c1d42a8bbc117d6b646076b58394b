@@ -39,6 +39,30 @@
       },
       "revId": "f5b974a4565c1d42a8bbc117d6b646076b58394b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a629c66a_0db4c9be",
+        "filename": "host/libs/image_aggregator/image_aggregator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1370197
+      },
+      "writtenOn": "2022-03-04T19:37:44Z",
+      "side": 1,
+      "message": "Done.\n\nIs there any testing I should do besides presubmit testing to make sure this doesn\u0027t break anything?",
+      "parentUuid": "3cccf835_e8bcce4e",
+      "range": {
+        "startLine": 308,
+        "startChar": 26,
+        "endLine": 308,
+        "endChar": 39
+      },
+      "revId": "f5b974a4565c1d42a8bbc117d6b646076b58394b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
