@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4485187f_40e25cae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2022-03-04T04:45:39Z",
+      "side": 1,
+      "message": "This is a revert of aosp/1664123, which might be worth to mention?\n\nCan you add more context in the commit message about why we\u0027re okay to revert to allow relpaths? (I assume, crosvm\u0027s change could handle relpaths better now, so we don\u0027t need this abspath enforcement any longer)",
+      "revId": "f5b974a4565c1d42a8bbc117d6b646076b58394b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
