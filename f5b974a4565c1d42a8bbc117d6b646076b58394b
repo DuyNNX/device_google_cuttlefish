@@ -16,6 +16,29 @@
       "message": "This is a revert of aosp/1664123, which might be worth to mention?\n\nCan you add more context in the commit message about why we\u0027re okay to revert to allow relpaths? (I assume, crosvm\u0027s change could handle relpaths better now, so we don\u0027t need this abspath enforcement any longer)",
       "revId": "f5b974a4565c1d42a8bbc117d6b646076b58394b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cccf835_e8bcce4e",
+        "filename": "host/libs/image_aggregator/image_aggregator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-04T06:49:44Z",
+      "side": 1,
+      "message": "Please update the callers of this function in Cuttlefish to use AbsolutePath on the inputs if they\u0027re going to be removed here, both the [header/footer files](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/assemble_cvd/disk_flags.cc;l\u003d384;drc\u003dc86051d09b67cdb37345f0274cd2852b267676e9) and the [component paths](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/assemble_cvd/disk_flags.cc;l\u003d159;drc\u003dc86051d09b67cdb37345f0274cd2852b267676e9) on [both composite disks](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/assemble_cvd/disk_flags.cc;l\u003d258;drc\u003dc86051d09b67cdb37345f0274cd2852b267676e9).\n\nI\u0027m not confident the working directory is the same between assemble_cvd which creates these files in Cuttlefish and the location that the assembly is put in. These might happen to come in as absolute paths already, but it helps to be sure.",
+      "range": {
+        "startLine": 308,
+        "startChar": 26,
+        "endLine": 308,
+        "endChar": 39
+      },
+      "revId": "f5b974a4565c1d42a8bbc117d6b646076b58394b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
