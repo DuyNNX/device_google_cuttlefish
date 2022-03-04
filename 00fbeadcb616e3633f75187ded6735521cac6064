@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6decf27b_859d8aad",
+        "filename": "common/libs/utils/socket2socket_proxy.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-04T07:09:53Z",
+      "side": 1,
+      "message": "Can this use `FileInstance::CopyFrom`? [(definition)](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/fs/shared_fd.cpp;l\u003d98;drc\u003d4093d934dfeafde4721283d696bc7f5e58d5b4ec)\n\nIt might be necessary to make `FileInstance::CopyFrom` use `WriteAll` instead of `Write`.",
+      "revId": "00fbeadcb616e3633f75187ded6735521cac6064",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4af4efb8_b14ab44d",
+        "filename": "common/libs/utils/socket2socket_proxy.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-04T07:09:53Z",
+      "side": 1,
+      "message": "Can this shutdown each direction once it completes? This [stackoverflow answer](https://stackoverflow.com/a/23483487) implies that `shutdown` has a \"graceful exit\" behavior that is different from an immediate `close`.",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 7
+      },
+      "revId": "00fbeadcb616e3633f75187ded6735521cac6064",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41fca7e6_7f2bee49",
+        "filename": "common/libs/utils/socket2socket_proxy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-04T07:09:53Z",
+      "side": 1,
+      "message": "It could theoretically return if `server-\u003eClose()` is called on another thread, causing `server-\u003eIsClosed()` to become true.",
+      "range": {
+        "startLine": 28,
+        "startChar": 3,
+        "endLine": 28,
+        "endChar": 34
+      },
+      "revId": "00fbeadcb616e3633f75187ded6735521cac6064",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
