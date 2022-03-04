@@ -22,6 +22,30 @@
       },
       "revId": "f88c4b563a10fac94e076b7a95d1fb3d6fb993b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2a7d236_da490dbc",
+        "filename": "common/libs/fs/shared_fd.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-03-04T21:54:43Z",
+      "side": 1,
+      "message": "I can\u0027t say for sure why that value was chosen, my best guess is because it\u0027s a multiple of the typical buffer size in the kernel.\n\nThe next CL in this set changes it to a const",
+      "parentUuid": "083628f5_7594fc7a",
+      "range": {
+        "startLine": 99,
+        "startChar": 27,
+        "endLine": 99,
+        "endChar": 31
+      },
+      "revId": "f88c4b563a10fac94e076b7a95d1fb3d6fb993b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
