@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dacb3b0_f59c22c7",
+        "filename": "common/libs/utils/socket2socket_proxy.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-03-04T19:57:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6decf27b_859d8aad",
+      "revId": "00fbeadcb616e3633f75187ded6735521cac6064",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4af4efb8_b14ab44d",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35d269b6_1382bf06",
+        "filename": "common/libs/utils/socket2socket_proxy.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-03-04T19:57:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4af4efb8_b14ab44d",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 7
+      },
+      "revId": "00fbeadcb616e3633f75187ded6735521cac6064",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41fca7e6_7f2bee49",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-03-04T07:09:53Z",
       "side": 1,
       "message": "It could theoretically return if `server-\u003eClose()` is called on another thread, causing `server-\u003eIsClosed()` to become true.",
+      "range": {
+        "startLine": 28,
+        "startChar": 3,
+        "endLine": 28,
+        "endChar": 34
+      },
+      "revId": "00fbeadcb616e3633f75187ded6735521cac6064",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74bc1185_194ad3ba",
+        "filename": "common/libs/utils/socket2socket_proxy.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-03-04T19:57:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41fca7e6_7f2bee49",
       "range": {
         "startLine": 28,
         "startChar": 3,
