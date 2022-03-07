@@ -22,6 +22,30 @@
       },
       "revId": "1ac742c68ea21b1137432d976bcbce326fa92791",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dd53d9c_8f0bd38b",
+        "filename": "shared/sepolicy/vendor/init.te",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2022-03-07T22:26:51Z",
+      "side": 1,
+      "message": "For example, in pixel 4,\n/sys/class/block/dm-3 -\u003e /sys/devices/virtual/block/dm-3\n\nBut, /sys/class/block can give sda access further.\n/sys/class/block/sda -\u003e /sys/devices/platform/soc/1d84000.ufshc/host0/target0:0:0/0:0:0:0/block/sda\n\nSo, probably it\u0027s using the symlinked path?",
+      "parentUuid": "bea0f618_3a274e81",
+      "range": {
+        "startLine": 20,
+        "startChar": 11,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "1ac742c68ea21b1137432d976bcbce326fa92791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
