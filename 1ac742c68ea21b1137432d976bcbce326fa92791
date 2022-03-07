@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bea0f618_3a274e81",
+        "filename": "shared/sepolicy/vendor/init.te",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-03-07T22:17:32Z",
+      "side": 1,
+      "message": "I don\u0027t understand. The change is this:\n\n     use /sys/class/block instead of /sys/devices/virtual/block\n\nWe used to have this, but we don\u0027t have it anymore:\n\n    genfscon sysfs /class/block                       u:object_r:sysfs_block:s0\n\nNow I only see this:\n\n    genfscon sysfs /devices/virtual/block/   u:object_r:sysfs_devices_block:s0\n\nDo you know how the label for /sys/class/block is getting applied now?\n\nOn my cuttlefish instance, I\u0027m seeing this:\n\n    vsoc_x86:/ # ls -Z sys/class/ | grep block                                                                                                                                                                        \n    u:object_r:sysfs:s0             block\n\nAnd then inside of there also:\n\n    vsoc_x86:/ # ls -Z sys/class/block | cut -d\\  -f1 | uniq -c                                                                                                                                                     \n    107 u:object_r:sysfs:s0\n\nEverything is labeled raw \u0027sysfs\u0027. However, we\u0027re adding a permission here for init to touch the things that the change says it should no longer be touching? What am I missing?",
+      "range": {
+        "startLine": 20,
+        "startChar": 11,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "1ac742c68ea21b1137432d976bcbce326fa92791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
