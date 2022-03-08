@@ -666,6 +666,20 @@ class GeneratePersistentBootconfig : public Feature {
     LOG(DEBUG) << "Bootconfig parameters from vendor boot image and config are "
                << ReadFile(bootconfig_path);
 
+    // Gem5 Simulate doesn't have bootloader which deals with the
+    // avbtool section in bootconfig. Skip avbtool section for Gem5
+    const off_t bootconfig_size_bytes_gem5 = AlignToPowerOf2(
+        bytesWritten, PARTITION_SIZE_SHIFT);
+    if (config_.vm_manager() == Gem5Manager::name()) {
+      if (bootconfig_fd->Truncate(bootconfig_size_bytes_gem5) != 0) {
+        LOG(ERROR) << "`truncate --size=" << bootconfig_size_bytes_gem5 << " bytes "
+                   << bootconfig_path << "` failed:" << bootconfig_fd->StrError();
+        return false;
+      }
+      bootconfig_fd->Close();
+      return true;
+    }
+
     if (bootconfig_fd->Truncate(bytesWritten) != 0) {
       LOG(ERROR) << "`truncate --size=" << bytesWritten << " bytes "
                  << bootconfig_path << "` failed:" << bootconfig_fd->StrError();
