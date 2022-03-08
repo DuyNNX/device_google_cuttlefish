@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a2d3c08_66ce6e9e",
+        "filename": "host/libs/config/bootconfig_args.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-08T23:48:00Z",
+      "side": 1,
+      "message": "This is adding values to the bootconfig for all devices, not just gem5. Shouldn\u0027t the bootloader be producing these values on crosvm and qemu?",
+      "range": {
+        "startLine": 84,
+        "startChar": 6,
+        "endLine": 85,
+        "endChar": 68
+      },
+      "revId": "c43a31da0cf2d7e85f6a74ff203894685aacdb77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
