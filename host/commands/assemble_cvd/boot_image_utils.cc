@@ -366,9 +366,7 @@ void RepackGem5BootImage(const std::string& initrd_path,
   // and trailer bytes
 
   std::string bootconfig =
-    "androidboot.slot_suffix=_a\n"
-    "androidboot.force_normal_boot=1\n"
-    "androidboot.verifiedbootstate=orange\n";
+    "androidboot.slot_suffix=_a\n";
   auto bootconfig_size = bootconfig.size();
   bootconfig.resize(bootconfig_size + (uint64_t)(vb_size + pb_size), '\0');
   vendor_boot_bootconfig.read(&bootconfig[bootconfig_size], vb_size);

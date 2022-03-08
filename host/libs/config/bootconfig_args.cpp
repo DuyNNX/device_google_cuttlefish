@@ -81,6 +81,10 @@ std::vector<std::string> BootconfigArgsFromConfig(
   AppendVector(&bootconfig_args, vmm->ConfigureGraphics(config));
 
   bootconfig_args.push_back(
+      concat("androidboot.force_normal_boot=", 1));
+  bootconfig_args.push_back("androidboot.verifiedbootstate=orange");
+
+  bootconfig_args.push_back(
       concat("androidboot.serialno=", instance.serial_number()));
 
   // TODO(b/131884992): update to specify multiple once supported.
