@@ -96,7 +96,26 @@ Result<void> CvdServer::BestEffortWakeup() {
   return {};
 }
 
-void CvdServer::Stop() { running_ = false; }
+void CvdServer::Stop() {
+  running_ = false;
+  while (true) {
+    std::shared_ptr<OngoingRequest> request;
+    {
+      std::lock_guard lock(ongoing_requests_mutex_);
+      if (ongoing_requests_.empty()) {
+        break;
+      }
+      auto it = ongoing_requests_.begin();
+      request = *it;
+      ongoing_requests_.erase(it);
+    }
+    std::lock_guard lock(request->mutex);
+    if (request->handler == nullptr) {
+      continue;
+    }
+    request->handler->Interrupt();
+  }
+}
 
 void CvdServer::Join() {
   for (auto& thread : threads_) {
@@ -188,12 +207,17 @@ Result<void> CvdServer::HandleMessage(EpollEvent event) {
   // Even if the interrupt callback outlives the request handler, it'll only
   // hold on to this struct which will be cleaned out when the request handler
   // exits.
-  struct SharedState {
-    CvdServerHandler* handler;
-    std::mutex mutex;
-  };
-  auto shared = std::make_shared<SharedState>();
+  auto shared = std::make_shared<OngoingRequest>();
   shared->handler = CF_EXPECT(RequestHandler(*request, possible_handlers));
+
+  {
+    std::lock_guard lock(ongoing_requests_mutex_);
+    ongoing_requests_.insert(shared);
+  }
+  ScopeGuard remove_ongoing_request([this, shared] {
+    std::lock_guard lock(ongoing_requests_mutex_);
+    ongoing_requests_.erase(shared);
+  });
 
   auto interrupt_cb = [shared](EpollEvent) -> Result<void> {
     std::lock_guard lock(shared->mutex);
