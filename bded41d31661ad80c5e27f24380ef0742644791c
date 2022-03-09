@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58553350_500c2c30",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-03-09T20:29:12Z",
+      "side": 1,
+      "message": "I\u0027m not sure this guarantees to stop all ongoing requests: another request may check running_ before it\u0027s set here and then lose the CPU, this would clear the ongoing_request_ container and exit and then the other thread would add it\u0027s own ongoing request.\nThe way to avoid this is to wait after running_ is set to false I think.",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 3
+      },
+      "revId": "bded41d31661ad80c5e27f24380ef0742644791c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
