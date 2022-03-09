@@ -70,6 +70,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b584ec78_848e8330",
+        "filename": "host/commands/cvd/epoll_callback.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-09T02:31:19Z",
+      "side": 1,
+      "message": "Forced `EPOLLONESHOT` on everything, I think `EPOLLET` semantics are too difficult to implement correctly between all these callbacks.",
+      "parentUuid": "76c065cb_32415798",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 71
+      },
+      "revId": "fce4468ec6e447db9d350f38336240a1a4332eca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5d09695_c3637463",
