@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14182648_65c757db",
+        "filename": "common/libs/fs/epoll.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-03-09T20:11:33Z",
+      "side": 1,
+      "message": "this move won\u0027t change the value of other.internal_-\u003eepoll_fd_, which means that the fd will be closed when the destructor of *other.internal is called.",
+      "range": {
+        "startLine": 64,
+        "startChar": 14,
+        "endLine": 64,
+        "endChar": 40
+      },
+      "revId": "5ece849c77ebc020b6e907e11e5f7df20d10c874",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0c70344_a99fdbe6",
+        "filename": "common/libs/fs/epoll.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-03-09T20:11:33Z",
+      "side": 1,
+      "message": "is this necessary? won\u0027t the move above leave other.internal_ in the right state?",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 23
+      },
+      "revId": "5ece849c77ebc020b6e907e11e5f7df20d10c874",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecb5cf6c_6982109b",
+        "filename": "common/libs/fs/epoll.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-03-09T20:11:33Z",
+      "side": 1,
+      "message": "This locking implies that the destructor could be called concurrently with other methods of the class, which is never safe even with a mutex. For example, the destructor could lock first, then the other thread blocks, the destructor does its thing and returns, then the other method is accessing released memory, which is undefined behavior. There is no guarantee that internal_ will still be null when the second thread unblocks, since the underlying memory could have reused by then.",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 32
+      },
+      "revId": "5ece849c77ebc020b6e907e11e5f7df20d10c874",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eefdf09b_694510ca",
+        "filename": "common/libs/fs/epoll.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-03-09T20:11:33Z",
+      "side": 1,
+      "message": "technically, all(?) the operations in internal_ are called with the outer object locked, so isn\u0027t the internal lock unnecessary in all the other methods of Internal as well?",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 73
+      },
+      "revId": "5ece849c77ebc020b6e907e11e5f7df20d10c874",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcb59423_293305fa",
+        "filename": "common/libs/fs/epoll.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-03-09T20:11:33Z",
+      "side": 1,
+      "message": "Are two mutexes really needed? Given that all state is in the Internal class I guess the mutex there is probably enough. If more than one are in fact needed, all of them should probably be in Internal.",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 27
+      },
+      "revId": "5ece849c77ebc020b6e907e11e5f7df20d10c874",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
