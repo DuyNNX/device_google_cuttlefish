@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52f9521c_06ae9999",
+        "filename": "host/commands/cvd/epoll_callback.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-03-09T00:28:45Z",
+      "side": 1,
+      "message": "it would be better to have the constructor be private and receive the already created epoll instance, and have an EpollPool::Create() factory that returns Result\u003cEpollPool\u003e",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 22
+      },
+      "revId": "fce4468ec6e447db9d350f38336240a1a4332eca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0d7a1e6_2079ef95",
+        "filename": "host/commands/cvd/epoll_callback.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-03-09T00:28:45Z",
+      "side": 1,
+      "message": "could this just be Epoll\u0027s default constructor? similarly to how SharedFD works",
+      "range": {
+        "startLine": 27,
+        "startChar": 32,
+        "endLine": 27,
+        "endChar": 54
+      },
+      "revId": "fce4468ec6e447db9d350f38336240a1a4332eca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76c065cb_32415798",
+        "filename": "host/commands/cvd/epoll_callback.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-03-09T00:28:45Z",
+      "side": 1,
+      "message": "HandleEvent is only thread safe if EPOLLONESHOT or EPOLLET is used, otherwise several threads may wake up from epoll_wait() at roughly the same time which could cause this to be hit.\n\neven when using ET the same could happen if the callback consumes the data available from the fd before registering another callback and more data becomes available in the meantime.\n\nsince EpollPool is only used in the cvd command the EPOLLONESHOT flag should be added on EpollPool::Register instead of in the caller to make the class thread safe.",
+      "range": {
+        "startLine": 53,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 71
+      },
+      "revId": "fce4468ec6e447db9d350f38336240a1a4332eca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5d09695_c3637463",
+        "filename": "host/commands/cvd/epoll_callback.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-03-09T00:28:45Z",
+      "side": 1,
+      "message": "nit: wouldn\u0027t epoll_loop.h be a more fitting file name?",
+      "revId": "fce4468ec6e447db9d350f38336240a1a4332eca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd8a54bc_cb119fed",
+        "filename": "host/commands/cvd/epoll_callback.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-03-09T00:28:45Z",
+      "side": 1,
+      "message": "Please add some comments about how the callback\u0027s return used.",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 78
+      },
+      "revId": "fce4468ec6e447db9d350f38336240a1a4332eca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
