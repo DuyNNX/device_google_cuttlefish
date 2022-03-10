@@ -16,6 +16,29 @@
       "message": "Thanks for reviewing!",
       "revId": "0ce01ec59c14f2ab8ee7bde858b674e5a7db5633",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ce937e9_2598e7a6",
+        "filename": "common/libs/fs/epoll.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-03-10T19:08:26Z",
+      "side": 1,
+      "message": "I think moving has the same issue as the destructor in that it cannot be done safely while the object is being accessed in other threads.\n\nHolding these locks may suggest otherwise, however it\u0027s probably needed as a memory barrier to ensure this thread sees the latest state of the object. Please add a comment specifying that the move constructor is not thread safe.\n\nI don\u0027t think we need to go as far as making the class unmovable though.",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 64
+      },
+      "revId": "0ce01ec59c14f2ab8ee7bde858b674e5a7db5633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
