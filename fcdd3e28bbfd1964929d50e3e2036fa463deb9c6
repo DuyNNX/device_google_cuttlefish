@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26fd42f2_0ca4ba49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-10T23:33:50Z",
+      "side": 1,
+      "message": "Thanks for the thorough review!",
+      "revId": "fcdd3e28bbfd1964929d50e3e2036fa463deb9c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3c95102_10112a1b",
@@ -14,6 +31,30 @@
       "writtenOn": "2022-03-10T19:16:02Z",
       "side": 1,
       "message": "these could use the comment about not being thread safe but locking is only used to enforce memory barriers.",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 0
+      },
+      "revId": "fcdd3e28bbfd1964929d50e3e2036fa463deb9c6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a11745cf_69375102",
+        "filename": "host/commands/cvd/epoll_loop.cpp",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-10T23:33:50Z",
+      "side": 1,
+      "message": "Same issue as discussed in aosp/2006777.",
+      "parentUuid": "d3c95102_10112a1b",
       "range": {
         "startLine": 30,
         "startChar": 1,
