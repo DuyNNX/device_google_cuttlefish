@@ -47,6 +47,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e9572e9_35e8e1ee",
+        "filename": "host/commands/cvd/epoll_callback.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-10T05:42:37Z",
+      "side": 1,
+      "message": "Done in aosp/2006777",
+      "parentUuid": "a0d7a1e6_2079ef95",
+      "range": {
+        "startLine": 27,
+        "startChar": 32,
+        "endLine": 27,
+        "endChar": 54
+      },
+      "revId": "fce4468ec6e447db9d350f38336240a1a4332eca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba9e33e6_fb4943a6",
+        "filename": "host/commands/cvd/epoll_callback.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-10T05:42:37Z",
+      "side": 1,
+      "message": "I made a public constructor accepting an `Epoll` instance. There\u0027s no possibility for additional errors if the `Epoll` instance was already constructed successfully.\n\nI also added a move constructor and assignment operator, though it required some of the same mutex weirdness to support it as aosp/2006777.",
+      "parentUuid": "52f9521c_06ae9999",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 22
+      },
+      "revId": "fce4468ec6e447db9d350f38336240a1a4332eca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76c065cb_32415798",
@@ -111,6 +159,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "207b17de_da75eb1e",
+        "filename": "host/commands/cvd/epoll_callback.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-10T05:42:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5d09695_c3637463",
+      "revId": "fce4468ec6e447db9d350f38336240a1a4332eca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd8a54bc_cb119fed",
@@ -124,6 +190,30 @@
       "writtenOn": "2022-03-09T00:28:45Z",
       "side": 1,
       "message": "Please add some comments about how the callback\u0027s return used.",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 78
+      },
+      "revId": "fce4468ec6e447db9d350f38336240a1a4332eca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "317b4f65_510341ef",
+        "filename": "host/commands/cvd/epoll_callback.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-10T05:42:37Z",
+      "side": 1,
+      "message": "Does this comment work?",
+      "parentUuid": "bd8a54bc_cb119fed",
       "range": {
         "startLine": 37,
         "startChar": 2,
