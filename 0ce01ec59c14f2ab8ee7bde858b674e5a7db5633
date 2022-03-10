@@ -39,6 +39,30 @@
       },
       "revId": "0ce01ec59c14f2ab8ee7bde858b674e5a7db5633",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61f665a9_b761abbb",
+        "filename": "common/libs/fs/epoll.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-10T20:00:37Z",
+      "side": 1,
+      "message": "I disagree, I don\u0027t think this is the same issue as the destructor. Since the move constructor and move assignment operator are explicitly defined and the `std::shared_mutex` instances stay in place it seems possible to call it concurrently with other operations.\n\nThis [answer](https://stackoverflow.com/a/7930386) implies that standard library types can guarantee they are valid post-move.\n\n\u003e Objects of types defined in the C++ standard library may be moved from (12.8). Move operations may be explicitly specified or implicitly generated. Unless otherwise specified, such moved-from objects shall be placed in a valid but unspecified state.\n\nThe moved-from object should exist throughout the move operation, the locking stuff finds and protects a moment where the move won\u0027t conflict with anything else. This [other answer](https://stackoverflow.com/a/29988626) also uses a similar strategy to implement moving on types holding a mutex.",
+      "parentUuid": "8ce937e9_2598e7a6",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 64
+      },
+      "revId": "0ce01ec59c14f2ab8ee7bde858b674e5a7db5633",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
