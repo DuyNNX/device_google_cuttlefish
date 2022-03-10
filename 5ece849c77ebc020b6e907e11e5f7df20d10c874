@@ -281,6 +281,30 @@
       },
       "revId": "5ece849c77ebc020b6e907e11e5f7df20d10c874",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d221cee_e2e93e2e",
+        "filename": "common/libs/fs/epoll.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-10T00:39:27Z",
+      "side": 1,
+      "message": "Also worth mentioning that it is possible to make the class unmovable, and pass on responsibility of synchronizing moves to the caller if it has a `std::unique_ptr\u003cEpoll\u003e` or `std::shared_ptr\u003cEpoll\u003e` rather than use the second mutex.\n\nThe static constructor would have to return a `Result\u003cstd::unique_ptr\u003cEpoll\u003e\u003e` or `std::unique_ptr\u003cEpoll\u003e` in that case.",
+      "parentUuid": "e9883b16_2ab2a6ad",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 27
+      },
+      "revId": "5ece849c77ebc020b6e907e11e5f7df20d10c874",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
