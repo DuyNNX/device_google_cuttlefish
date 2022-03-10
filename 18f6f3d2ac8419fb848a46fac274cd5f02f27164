@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7f62468_686e4daf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2022-03-10T19:43:55Z",
+      "side": 1,
+      "message": "Tested that with this change, CF arm64 now \"boots\" on Cloudtop.  It\u0027s very slow and it never actually reaches the \"boot completed\" state, but it\u0027s much better than before than where QEMU didn\u0027t start.",
+      "revId": "18f6f3d2ac8419fb848a46fac274cd5f02f27164",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
