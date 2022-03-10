@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9126e716_7ad6c789",
+        "filename": "common/libs/fs/epoll.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-10T00:27:44Z",
+      "side": 1,
+      "message": "Since it was a `std::unique_ptr` there should have been no instance in `other.internal_` so I\u0027m not seeing the path to the double close.\n\nEither way, I\u0027ve removed the `Epoll::Internal` class and folded everything into the `Epoll` class now.",
+      "parentUuid": "14182648_65c757db",
+      "range": {
+        "startLine": 64,
+        "startChar": 14,
+        "endLine": 64,
+        "endChar": 40
+      },
+      "revId": "5ece849c77ebc020b6e907e11e5f7df20d10c874",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0c70344_a99fdbe6",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-09T20:11:33Z",
       "side": 1,
       "message": "is this necessary? won\u0027t the move above leave other.internal_ in the right state?",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 23
+      },
+      "revId": "5ece849c77ebc020b6e907e11e5f7df20d10c874",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10602677_055fa15a",
+        "filename": "common/libs/fs/epoll.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-10T00:27:44Z",
+      "side": 1,
+      "message": "Good point, that is true.",
+      "parentUuid": "f0c70344_a99fdbe6",
       "range": {
         "startLine": 65,
         "startChar": 2,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "782cb08d_f5802279",
+        "filename": "common/libs/fs/epoll.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-10T00:27:44Z",
+      "side": 1,
+      "message": "Good point, removed the explicit destructor now that this is using SharedFD internally.",
+      "parentUuid": "ecb5cf6c_6982109b",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 32
+      },
+      "revId": "5ece849c77ebc020b6e907e11e5f7df20d10c874",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eefdf09b_694510ca",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-03-09T20:11:33Z",
       "side": 1,
       "message": "technically, all(?) the operations in internal_ are called with the outer object locked, so isn\u0027t the internal lock unnecessary in all the other methods of Internal as well?",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 73
+      },
+      "revId": "5ece849c77ebc020b6e907e11e5f7df20d10c874",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae1e0d22_0dd0bd8d",
+        "filename": "common/libs/fs/epoll.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-10T00:27:44Z",
+      "side": 1,
+      "message": "In this version the outer object was write-locked / exclusively locked for operations that could hit the destructor, but was only read-locked for the other operations.",
+      "parentUuid": "eefdf09b_694510ca",
       "range": {
         "startLine": 117,
         "startChar": 2,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba24c1bc_919a8394",
+        "filename": "common/libs/fs/epoll.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-10T00:27:44Z",
+      "side": 1,
+      "message": "Good point, done.",
+      "parentUuid": "a0cd8032_d16aa7d3",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 19
+      },
+      "revId": "5ece849c77ebc020b6e907e11e5f7df20d10c874",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcb59423_293305fa",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-03-09T20:11:33Z",
       "side": 1,
       "message": "Are two mutexes really needed? Given that all state is in the Internal class I guess the mutex there is probably enough. If more than one are in fact needed, all of them should probably be in Internal.",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 27
+      },
+      "revId": "5ece849c77ebc020b6e907e11e5f7df20d10c874",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9883b16_2ab2a6ad",
+        "filename": "common/libs/fs/epoll.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-10T00:27:44Z",
+      "side": 1,
+      "message": "I backed out of the private implementation pattern instead. The outer class would need to have at least one mutex so it can protect the internal_ smart pointer from moves. I\u0027ve also added comments justifying having both mutexes.",
+      "parentUuid": "dcb59423_293305fa",
       "range": {
         "startLine": 55,
         "startChar": 2,
