@@ -22,6 +22,30 @@
       },
       "revId": "bded41d31661ad80c5e27f24380ef0742644791c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b9875e4_384e8748",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-11T00:59:52Z",
+      "side": 1,
+      "message": "The difficulty is that `CvdServer::Stop()` may be called from one of the worker threads, and it shouldn\u0027t try to `join` on itself. I\u0027ve tried to work around this and have it `join` all other threads.",
+      "parentUuid": "58553350_500c2c30",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 3
+      },
+      "revId": "bded41d31661ad80c5e27f24380ef0742644791c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
