@@ -46,6 +46,30 @@
       },
       "revId": "bded41d31661ad80c5e27f24380ef0742644791c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5eb7277_154049d2",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-03-14T17:18:34Z",
+      "side": 1,
+      "message": "you could hold the ongoing_requests_mutex_ since before running_ is set to false and then check running_ before adding into the ongoing_requests_ container, but after you acquire the ongoing_requests_mutex_ in line 226. There you add to the container if running is true, otherwise you interrupt the request_handler and skip the addition to the container.",
+      "parentUuid": "3b9875e4_384e8748",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 3
+      },
+      "revId": "bded41d31661ad80c5e27f24380ef0742644791c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
