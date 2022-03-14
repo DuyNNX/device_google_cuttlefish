@@ -696,6 +696,14 @@ std::string CuttlefishConfig::console_dev() const {
   return console_dev;
 }
 
+static constexpr char kKernelLog[] = "kernel_log";
+void CuttlefishConfig::set_kernel_log(bool kernel_log) {
+  (*dictionary_)[kKernelLog] = kernel_log;
+}
+bool CuttlefishConfig::kernel_log() const {
+  return (*dictionary_)[kKernelLog].asBool();
+}
+
 static constexpr char kVhostNet[] = "vhost_net";
 void CuttlefishConfig::set_vhost_net(bool vhost_net) {
   (*dictionary_)[kVhostNet] = vhost_net;
