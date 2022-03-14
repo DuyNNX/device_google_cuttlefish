@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c4074cd_a79c705c",
+        "filename": "host/commands/secure_env/tpm_keymaster_context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2022-03-14T22:12:01Z",
+      "side": 1,
+      "message": "Should be `KM_ERROR_UNKNOWN_ERROR` for unknown values.\n\nGranted, this shouldn\u0027t happen, but failing open seems bad.",
+      "range": {
+        "startLine": 70,
+        "startChar": 9,
+        "endLine": 70,
+        "endChar": 20
+      },
+      "revId": "b413eb7ce39a75c94c097fa7f66f41b4f0a0d6ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf7d61fe_d4bca98a",
+        "filename": "host/commands/secure_env/tpm_keymaster_context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2022-03-14T22:12:01Z",
+      "side": 1,
+      "message": "nit: \"... with the authentication tag\"?",
+      "range": {
+        "startLine": 532,
+        "startChar": 21,
+        "endLine": 532,
+        "endChar": 25
+      },
+      "revId": "b413eb7ce39a75c94c097fa7f66f41b4f0a0d6ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
