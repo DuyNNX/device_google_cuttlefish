@@ -70,6 +70,30 @@
       },
       "revId": "bded41d31661ad80c5e27f24380ef0742644791c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6c1a0c7_2a87cba8",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-15T00:54:05Z",
+      "side": 1,
+      "message": "I\u0027ve added the `running_` check while holding the `ongoing_requests_mutex_` lock, but I\u0027m uncomfortable invoking `Interrupt()` in case a future implementation of `Interrupt()` interacts with `CvdServer` in some way that could try to acquire `ongoing_requests_mutex_` again and deadlock. I don\u0027t think the `Interrupt()` call is strictly necessary here as the handler hasn\u0027t even started, that only happens on the `CF_EXPECT(shared-\u003ehandler-\u003eHandle(*request));` line below.",
+      "parentUuid": "d5eb7277_154049d2",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 3
+      },
+      "revId": "bded41d31661ad80c5e27f24380ef0742644791c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
