@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26b94c45_07bfd4d8",
+        "filename": "host/libs/config/cuttlefish_config.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-15T00:15:18Z",
+      "side": 1,
+      "message": "Calling this \"enable_kernel_log\" would help distinguish this from the [\"kernel log path\"](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/kernel_log_monitor/main.cc;l\u003d97;drc\u003dcbfe7dba44bfea95049152b828c1a5d35c9e0522).",
+      "range": {
+        "startLine": 699,
+        "startChar": 0,
+        "endLine": 700,
+        "endChar": 56
+      },
+      "revId": "9d793af3d6aadb70a8ffe36de9d3c7f1b7dc816b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
