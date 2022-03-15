@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cca414f_d6e3dec7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-15T00:09:17Z",
+      "side": 1,
+      "message": "I thought the issue was that crosvm was generating linux kernel command line arguments which weren\u0027t making it to u-boot. Is this saying that crosvm now has a way of exposing this information to u-boot or bypassing u-boot to add kernel command line arguments?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 60
+      },
+      "revId": "2b035f6e91a01ac89785ed3e3dcacfd17fa2d2bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
