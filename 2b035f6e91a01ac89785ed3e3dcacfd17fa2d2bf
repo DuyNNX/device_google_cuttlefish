@@ -46,6 +46,30 @@
       },
       "revId": "2b035f6e91a01ac89785ed3e3dcacfd17fa2d2bf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01e4c980_7fd015c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-03-15T16:28:12Z",
+      "side": 1,
+      "message": "Right, it\u0027s both. U-Boot used to ignore the cmdline crosvm set up. But since crosvm always uses the same memory location, we\u0027ve hacked the QEMU backend in U-Boot to read that memory location and copy it to $cbootargs, which is available for the custom env Ram mentioned to copy it to $bootargs. This is implemented on CF. On ARM64, the story is similar, except we use the libfdt API to access the /chosen node to retrieve the parameters, before U-Boot overwrites it.",
+      "parentUuid": "2ad67400_08745e95",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 60
+      },
+      "revId": "2b035f6e91a01ac89785ed3e3dcacfd17fa2d2bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
