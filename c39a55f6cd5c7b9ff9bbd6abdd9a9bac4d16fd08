@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efa57c33_5cd46547",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-03-16T22:06:43Z",
+      "side": 1,
+      "message": "why the distinction between cerr and LOG? The err output should go to the logs as well as it contains useful information, while the \"cannot continue\" makes sense in cerr as well.",
+      "range": {
+        "startLine": 182,
+        "startChar": 6,
+        "endLine": 184,
+        "endChar": 38
+      },
+      "revId": "c39a55f6cd5c7b9ff9bbd6abdd9a9bac4d16fd08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fedd8f88_d9f06014",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-03-16T22:06:43Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 271,
+        "startChar": 4,
+        "endLine": 275,
+        "endChar": 5
+      },
+      "revId": "c39a55f6cd5c7b9ff9bbd6abdd9a9bac4d16fd08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88bde25e_05cc0c59",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-03-16T22:06:43Z",
+      "side": 1,
+      "message": "nit: \n```\nCF_EXPECT(something);\nreturn {};\n```\nlooks like could just be written as \n```\nreturn something;\n```",
+      "range": {
+        "startLine": 212,
+        "startChar": 4,
+        "endLine": 213,
+        "endChar": 14
+      },
+      "revId": "c39a55f6cd5c7b9ff9bbd6abdd9a9bac4d16fd08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d4099b7_4206c2a4",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-03-16T22:06:43Z",
+      "side": 1,
+      "message": "nit: this looks like it could be written as\n\n```\nif (!response.ok()) {\n   // deal with the error\n   return {}\n}\nCF_EXPECT(...)\n```",
+      "range": {
+        "startLine": 206,
+        "startChar": 2,
+        "endLine": 214,
+        "endChar": 3
+      },
+      "revId": "c39a55f6cd5c7b9ff9bbd6abdd9a9bac4d16fd08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a74af6a9_82bb229f",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-03-16T22:06:43Z",
+      "side": 1,
+      "message": "nit: `return HandleMessage(ev)`",
+      "range": {
+        "startLine": 217,
+        "startChar": 4,
+        "endLine": 218,
+        "endChar": 14
+      },
+      "revId": "c39a55f6cd5c7b9ff9bbd6abdd9a9bac4d16fd08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
