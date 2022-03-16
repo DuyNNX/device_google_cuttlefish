@@ -169,6 +169,29 @@ Result<void> CvdServer::HandleMessage(EpollEvent event) {
     return {};
   }
 
+  auto response = HandleRequest(*request, event.fd);
+  if (response.ok()) {
+    CF_EXPECT(SendResponse(event.fd, *response));
+  } else {
+    cvd::Response failure_message;
+    failure_message.mutable_status()->set_code(cvd::Status::INTERNAL);
+    failure_message.mutable_status()->set_message(response.error().message());
+    CF_EXPECT(SendResponse(event.fd, failure_message));
+    return {};  // Error already sent to the client, don't repeat on the server
+  }
+
+  auto self_cb = [this](EpollEvent ev) -> Result<void> {
+    CF_EXPECT(HandleMessage(ev));
+    return {};
+  };
+  CF_EXPECT(epoll_pool_.Register(event.fd, EPOLLIN, self_cb));
+
+  abandon_client.Cancel();
+  return {};
+}
+
+Result<cvd::Response> CvdServer::HandleRequest(RequestWithStdio request,
+                                               SharedFD client) {
   fruit::Injector<> injector(RequestComponent, this, &instance_manager_);
   auto possible_handlers = injector.getMultibindings<CvdServerHandler>();
 
@@ -180,7 +203,7 @@ Result<void> CvdServer::HandleMessage(EpollEvent event) {
     std::mutex mutex;
   };
   auto shared = std::make_shared<SharedState>();
-  shared->handler = CF_EXPECT(RequestHandler(*request, possible_handlers));
+  shared->handler = CF_EXPECT(RequestHandler(request, possible_handlers));
 
   auto interrupt_cb = [shared](EpollEvent) -> Result<void> {
     std::lock_guard lock(shared->mutex);
@@ -188,25 +211,16 @@ Result<void> CvdServer::HandleMessage(EpollEvent event) {
     CF_EXPECT(shared->handler->Interrupt());
     return {};
   };
-  CF_EXPECT(epoll_pool_.Register(event.fd, EPOLLHUP, interrupt_cb));
+  CF_EXPECT(epoll_pool_.Register(client, EPOLLHUP, interrupt_cb));
 
-  auto response = CF_EXPECT(shared->handler->Handle(*request));
-  CF_EXPECT(SendResponse(event.fd, response));
-
+  auto response = CF_EXPECT(shared->handler->Handle(request));
   {
     std::lock_guard lock(shared->mutex);
     shared->handler = nullptr;
   }
-  CF_EXPECT(epoll_pool_.Remove(event.fd));  // Delete interrupt handler
+  CF_EXPECT(epoll_pool_.Remove(client));  // Delete interrupt handler
 
-  auto self_cb = [this](EpollEvent ev) -> Result<void> {
-    CF_EXPECT(HandleMessage(ev));
-    return {};
-  };
-  CF_EXPECT(epoll_pool_.Register(event.fd, EPOLLIN, self_cb));
-
-  abandon_client.Cancel();
-  return {};
+  return response;
 }
 
 static fruit::Component<CvdServer> ServerComponent() {
