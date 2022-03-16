@@ -35,4 +35,5 @@ bool RepackVendorBootImageWithEmptyRamdisk(
     const std::string& new_vendor_boot_image_path,
     const std::string& unpack_dir, const std::string& repack_dir,
     const std::vector<std::string>& bootconfig_args, bool bootconfig_supported);
+bool CreateEmptyInitBootImage(const std::string& new_init_boot_image_path);
 }

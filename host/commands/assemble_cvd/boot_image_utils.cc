@@ -191,6 +191,36 @@ bool UnpackVendorBootImageIfNotUnpacked(
 
 }  // namespace
 
+bool CreateEmptyInitBootImage(const std::string& new_init_boot_image_path) {
+  auto tmp_init_boot_image_path = new_init_boot_image_path + TMP_EXTENSION;
+  auto pack_path = HostBinaryPath("mkbootimg");
+  Command pack_cmd(pack_path);
+  pack_cmd.AddParameter("-o");
+  pack_cmd.AddParameter(tmp_init_boot_image_path);
+  int success = pack_cmd.Start().Wait();
+  if (success != 0) {
+    LOG(ERROR) << "Unable to run mkbootimg. Exited with status " << success;
+    return false;
+  }
+
+  auto avbtool_path = HostBinaryPath("avbtool");
+  Command avb_cmd(avbtool_path);
+  avb_cmd.AddParameter("add_hash_footer");
+  avb_cmd.AddParameter("--image");
+  avb_cmd.AddParameter(tmp_init_boot_image_path);
+  avb_cmd.AddParameter("--partition_size");
+  avb_cmd.AddParameter("8388608");
+  avb_cmd.AddParameter("--partition_name");
+  avb_cmd.AddParameter("init_boot");
+  success = avb_cmd.Start().Wait();
+  if (success != 0) {
+    LOG(ERROR) << "Unable to run avbtool. Exited with status " << success;
+    return false;
+  }
+
+  return DeleteTmpFileIfNotChanged(tmp_init_boot_image_path, new_init_boot_image_path);
+}
+
 bool RepackBootImage(const std::string& new_kernel_path,
                      const std::string& boot_image_path,
                      const std::string& new_boot_image_path,

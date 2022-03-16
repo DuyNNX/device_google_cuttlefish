@@ -48,6 +48,7 @@ TARGET_USE_BTLINUX_HAL_IMPL ?= true
 AB_OTA_UPDATER := true
 AB_OTA_PARTITIONS += \
     boot \
+    init_boot \
     odm \
     odm_dlkm \
     product \
