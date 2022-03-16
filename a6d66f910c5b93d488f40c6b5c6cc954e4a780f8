@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eeeacd7_2dc9f3d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370197
+      },
+      "writtenOn": "2022-03-16T00:26:07Z",
+      "side": 1,
+      "message": "PTAL! I won\u0027t merge this until the corresponding crosvm change is in both Android and CrOS though since crosvm will throw an error if it sees an unexpected version.",
+      "revId": "a6d66f910c5b93d488f40c6b5c6cc954e4a780f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
