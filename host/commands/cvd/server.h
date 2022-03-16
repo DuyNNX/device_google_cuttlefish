@@ -73,6 +73,7 @@ fruit::Component<fruit::Required<InstanceManager>> cvdCommandComponent();
 fruit::Component<fruit::Required<CvdServer, InstanceManager>>
 cvdShutdownComponent();
 fruit::Component<> cvdVersionComponent();
+fruit::Component<> AcloudCommandComponent();
 
 struct CommandInvocation {
   std::string command;
