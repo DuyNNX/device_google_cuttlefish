@@ -127,8 +127,21 @@ void convertRilSignalStrengthToHal_1_4(void *response, size_t responseLen,
 void convertRilDataCallToHal(RIL_Data_Call_Response_v11 *dcResponse,
         ::android::hardware::radio::V1_4::SetupDataCallResult& dcResult);
 
+<<<<<<< HEAD   (2bc7d5 tombstone_transmit: Fix event read from inotify FD)
 void convertRilDataCallToHal(RIL_Data_Call_Response_v12 *dcResponse,
         ::android::hardware::radio::V1_5::SetupDataCallResult& dcResult);
+=======
+void convertRilDataCallToHal(RIL_Data_Call_Response_v11* dcResponse, SetupDataCallResult& dcResult);
+
+void convertRilDataCallToHal(RIL_Data_Call_Response_v11* dcResponse,
+                             V1_4::SetupDataCallResult& dcResult);
+
+void convertRilDataCallToHal(RIL_Data_Call_Response_v11* dcResponse,
+                             V1_5::SetupDataCallResult& dcResult);
+
+void convertRilDataCallToHal(RIL_Data_Call_Response_v11* dcResponse,
+                             V1_6::SetupDataCallResult& dcResult);
+>>>>>>> CHANGE (bb19ba Fix CF errors with unsol/request data call list)
 
 void convertRilDataCallListToHal(void *response, size_t responseLen,
         hidl_vec<SetupDataCallResult>& dcResultList);
@@ -6141,7 +6154,37 @@ int radio_1_5::setupDataCallResponse(int slotId,
 #if VDBG
     RLOGD("setupDataCallResponse: serial %d", serial);
 #endif
+<<<<<<< HEAD   (2bc7d5 tombstone_transmit: Fix event read from inotify FD)
     if (radioService[slotId]->mRadioResponseV1_5 != NULL) {
+=======
+    if (radioService[slotId]->mRadioResponseV1_6 != NULL) {
+        ::android::hardware::radio::V1_6::RadioResponseInfo responseInfo_1_6 = {};
+        populateResponseInfo_1_6(responseInfo_1_6, serial, responseType, e);
+        ::android::hardware::radio::V1_6::SetupDataCallResult result;
+        if (response == NULL || (responseLen % sizeof(RIL_Data_Call_Response_v11)) != 0) {
+            if (response != NULL) {
+                RLOGE("setupDataCallResponse_1_6: Invalid response");
+                if (e == RIL_E_SUCCESS) responseInfo_1_6.error =
+                        ::android::hardware::radio::V1_6::RadioError::INVALID_RESPONSE;
+            }
+            result.cause = ::android::hardware::radio::V1_6::DataCallFailCause::ERROR_UNSPECIFIED;
+            result.type = ::android::hardware::radio::V1_4::PdpProtocolType::UNKNOWN;
+            result.ifname = hidl_string();
+            result.addresses = hidl_vec<::android::hardware::radio::V1_5::LinkAddress>();
+            result.dnses = hidl_vec<hidl_string>();
+            result.gateways = hidl_vec<hidl_string>();
+            result.pcscf = hidl_vec<hidl_string>();
+            result.trafficDescriptors =
+                    hidl_vec<::android::hardware::radio::V1_6::TrafficDescriptor>();
+        } else {
+            convertRilDataCallToHal((RIL_Data_Call_Response_v11*)response, result);
+        }
+
+        Return<void> retStatus = radioService[slotId]->mRadioResponseV1_6->setupDataCallResponse_1_6(
+                responseInfo_1_6, result);
+        radioService[slotId]->checkReturnStatus(retStatus);
+    } else if (radioService[slotId]->mRadioResponseV1_5 != NULL) {
+>>>>>>> CHANGE (bb19ba Fix CF errors with unsol/request data call list)
         RadioResponseInfo responseInfo = {};
         populateResponseInfo(responseInfo, serial, responseType, e);
         ::android::hardware::radio::V1_5::SetupDataCallResult result;
@@ -6158,7 +6201,7 @@ int radio_1_5::setupDataCallResponse(int slotId,
             result.gateways = hidl_vec<hidl_string>();
             result.pcscf = hidl_vec<hidl_string>();
         } else {
-            convertRilDataCallToHal((RIL_Data_Call_Response_v12 *) response, result);
+            convertRilDataCallToHal((RIL_Data_Call_Response_v11*)response, result);
         }
 
         Return<void> retStatus = radioService[slotId]->mRadioResponseV1_5->setupDataCallResponse_1_5(
@@ -9739,8 +9782,8 @@ void convertRilDataCallToHal(RIL_Data_Call_Response_v11 *dcResponse,
     dcResult.mtu = dcResponse->mtu;
 }
 
-void convertRilDataCallToHal(RIL_Data_Call_Response_v12 *dcResponse,
-        ::android::hardware::radio::V1_5::SetupDataCallResult& dcResult) {
+void convertRilDataCallToHal(RIL_Data_Call_Response_v11* dcResponse,
+                             ::android::hardware::radio::V1_5::SetupDataCallResult& dcResult) {
     dcResult.cause = (::android::hardware::radio::V1_4::DataCallFailCause) dcResponse->status;
     dcResult.suggestedRetryTime = dcResponse->suggestedRetryTime;
     dcResult.cid = dcResponse->cid;
@@ -9764,10 +9807,59 @@ void convertRilDataCallToHal(RIL_Data_Call_Response_v12 *dcResponse,
     dcResult.dnses = split(convertCharPtrToHidlString(dcResponse->dnses));
     dcResult.gateways = split(convertCharPtrToHidlString(dcResponse->gateways));
     dcResult.pcscf = split(convertCharPtrToHidlString(dcResponse->pcscf));
-    dcResult.mtuV4 = dcResponse->mtuV4;
-    dcResult.mtuV6 = dcResponse->mtuV6;
+    dcResult.mtuV4 = dcResponse->mtu;
+    dcResult.mtuV6 = dcResponse->mtu;
 }
 
+<<<<<<< HEAD   (2bc7d5 tombstone_transmit: Fix event read from inotify FD)
+=======
+void convertRilDataCallToHal(RIL_Data_Call_Response_v11* dcResponse,
+                             ::android::hardware::radio::V1_6::SetupDataCallResult& dcResult) {
+    dcResult.cause = (::android::hardware::radio::V1_6::DataCallFailCause) dcResponse->status;
+    dcResult.suggestedRetryTime = dcResponse->suggestedRetryTime;
+    dcResult.cid = dcResponse->cid;
+    dcResult.active = (::android::hardware::radio::V1_4::DataConnActiveStatus)dcResponse->active;
+    dcResult.type = convertToPdpProtocolType(convertCharPtrToHidlString(dcResponse->type));
+    dcResult.ifname = convertCharPtrToHidlString(dcResponse->ifname);
+
+    std::vector<::android::hardware::radio::V1_5::LinkAddress> linkAddresses;
+    std::stringstream ss(static_cast<std::string>(dcResponse->addresses));
+    std::string tok;
+    while(getline(ss, tok, ' ')) {
+        ::android::hardware::radio::V1_5::LinkAddress la;
+        la.address = hidl_string(tok);
+        la.properties = 0;
+        la.deprecationTime = 0;
+        la.expirationTime = 0;
+        linkAddresses.push_back(la);
+    }
+
+    dcResult.addresses = linkAddresses;
+    dcResult.dnses = split(convertCharPtrToHidlString(dcResponse->dnses));
+    dcResult.gateways = split(convertCharPtrToHidlString(dcResponse->gateways));
+    dcResult.pcscf = split(convertCharPtrToHidlString(dcResponse->pcscf));
+    dcResult.mtuV4 = dcResponse->mtu;
+    dcResult.mtuV6 = dcResponse->mtu;
+
+    std::vector<::android::hardware::radio::V1_6::TrafficDescriptor> trafficDescriptors;
+    ::android::hardware::radio::V1_6::TrafficDescriptor trafficDescriptor;
+    ::android::hardware::radio::V1_6::OsAppId osAppId;
+
+    std::vector<uint8_t> osAppIdVec;
+    osAppIdVec.push_back('o');
+    osAppIdVec.push_back('s');
+    osAppIdVec.push_back('A');
+    osAppIdVec.push_back('p');
+    osAppIdVec.push_back('p');
+    osAppIdVec.push_back('I');
+    osAppIdVec.push_back('d');
+
+    osAppId.osAppId = osAppIdVec;
+    trafficDescriptor.osAppId.value(osAppId);
+    trafficDescriptors.push_back(trafficDescriptor);
+    dcResult.trafficDescriptors = trafficDescriptors;
+}
+>>>>>>> CHANGE (bb19ba Fix CF errors with unsol/request data call list)
 
 void convertRilDataCallListToHal(void *response, size_t responseLen,
         hidl_vec<SetupDataCallResult>& dcResultList) {
@@ -9780,22 +9872,80 @@ void convertRilDataCallListToHal(void *response, size_t responseLen,
     }
 }
 
+<<<<<<< HEAD   (2bc7d5 tombstone_transmit: Fix event read from inotify FD)
 int radio_1_5::dataCallListChangedInd(int slotId,
+=======
+void convertRilDataCallListToHal_1_4(void* response, size_t responseLen,
+                                     hidl_vec<V1_4::SetupDataCallResult>& dcResultList) {
+    int num = responseLen / sizeof(RIL_Data_Call_Response_v11);
+
+    RIL_Data_Call_Response_v11* dcResponse = (RIL_Data_Call_Response_v11*)response;
+    dcResultList.resize(num);
+    for (int i = 0; i < num; i++) {
+        convertRilDataCallToHal(&dcResponse[i], dcResultList[i]);
+    }
+}
+
+void convertRilDataCallListToHal_1_5(void* response, size_t responseLen,
+                                     hidl_vec<V1_5::SetupDataCallResult>& dcResultList) {
+    int num = responseLen / sizeof(RIL_Data_Call_Response_v11);
+
+    RIL_Data_Call_Response_v11* dcResponse = (RIL_Data_Call_Response_v11*)response;
+    dcResultList.resize(num);
+    for (int i = 0; i < num; i++) {
+        convertRilDataCallToHal(&dcResponse[i], dcResultList[i]);
+    }
+}
+
+void convertRilDataCallListToHal_1_6(void* response, size_t responseLen,
+                                     hidl_vec<V1_6::SetupDataCallResult>& dcResultList) {
+    int num = responseLen / sizeof(RIL_Data_Call_Response_v11);
+
+    RIL_Data_Call_Response_v11* dcResponse = (RIL_Data_Call_Response_v11*)response;
+    dcResultList.resize(num);
+    for (int i = 0; i < num; i++) {
+        convertRilDataCallToHal(&dcResponse[i], dcResultList[i]);
+    }
+}
+
+int radio_1_6::dataCallListChangedInd(int slotId,
+>>>>>>> CHANGE (bb19ba Fix CF errors with unsol/request data call list)
                                   int indicationType, int token, RIL_Errno e, void *response,
                                   size_t responseLen) {
-    if (radioService[slotId] != NULL && radioService[slotId]->mRadioIndication != NULL) {
+    if (radioService[slotId] != NULL && (radioService[slotId]->mRadioIndication != NULL ||
+                                         radioService[slotId]->mRadioIndicationV1_4 != NULL ||
+                                         radioService[slotId]->mRadioIndicationV1_5 != NULL ||
+                                         radioService[slotId]->mRadioIndicationV1_6 != NULL)) {
         if ((response == NULL && responseLen != 0)
                 || responseLen % sizeof(RIL_Data_Call_Response_v11) != 0) {
             RLOGE("dataCallListChangedInd: invalid response");
             return 0;
         }
-        hidl_vec<SetupDataCallResult> dcList;
-        convertRilDataCallListToHal(response, responseLen, dcList);
 #if VDBG
         RLOGD("dataCallListChangedInd");
 #endif
-        Return<void> retStatus = radioService[slotId]->mRadioIndication->dataCallListChanged(
-                convertIntToRadioIndicationType(indicationType), dcList);
+        Return<void> retStatus;
+        if (radioService[slotId]->mRadioIndicationV1_6 != NULL) {
+            hidl_vec<V1_6::SetupDataCallResult> dcList;
+            convertRilDataCallListToHal_1_6(response, responseLen, dcList);
+            retStatus = radioService[slotId]->mRadioIndicationV1_6->dataCallListChanged_1_6(
+                    convertIntToRadioIndicationType(indicationType), dcList);
+        } else if (radioService[slotId]->mRadioIndicationV1_5 != NULL) {
+            hidl_vec<V1_5::SetupDataCallResult> dcList;
+            convertRilDataCallListToHal_1_5(response, responseLen, dcList);
+            retStatus = radioService[slotId]->mRadioIndicationV1_5->dataCallListChanged_1_5(
+                    convertIntToRadioIndicationType(indicationType), dcList);
+        } else if (radioService[slotId]->mRadioIndicationV1_4 != NULL) {
+            hidl_vec<V1_4::SetupDataCallResult> dcList;
+            convertRilDataCallListToHal_1_4(response, responseLen, dcList);
+            retStatus = radioService[slotId]->mRadioIndicationV1_4->dataCallListChanged_1_4(
+                    convertIntToRadioIndicationType(indicationType), dcList);
+        } else {
+            hidl_vec<SetupDataCallResult> dcList;
+            convertRilDataCallListToHal(response, responseLen, dcList);
+            retStatus = radioService[slotId]->mRadioIndication->dataCallListChanged(
+                    convertIntToRadioIndicationType(indicationType), dcList);
+        }
         radioService[slotId]->checkReturnStatus(retStatus);
     } else {
         RLOGE("dataCallListChangedInd: radioService[%d]->mRadioIndication == NULL", slotId);
