@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9008cd3_113192be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-17T21:05:39Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "e27924c2fd64b906a05af743adaf6ec367a0ca16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d9fd17f_76046584",
@@ -14,6 +31,30 @@
       "writtenOn": "2022-03-17T08:37:31Z",
       "side": 1,
       "message": "Could I know the difference between \"try-acloud\" and \"acloud\"?",
+      "range": {
+        "startLine": 33,
+        "startChar": 58,
+        "endLine": 33,
+        "endChar": 68
+      },
+      "revId": "e27924c2fd64b906a05af743adaf6ec367a0ca16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5b296b2_53295cc7",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-17T21:05:39Z",
+      "side": 1,
+      "message": "The intention is that `try-acloud` will ask the cvd server if it wants to handle the command, while `acloud` will actually attempt the operation.\n\nIf the client is newer than the server and the server doesn\u0027t implement `try-acloud`, any client requests will fail and the client will fall back to python `acloud`. If the server implements `try-acloud` *and* returns a success response for a particular command, the client will invoke it instead of python `acloud`.",
+      "parentUuid": "8d9fd17f_76046584",
       "range": {
         "startLine": 33,
         "startChar": 58,
