@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b7e3f9f_4d2509c8",
+        "filename": "apex/com.android.hardware.security.keymint-service.remote/Android.bp",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2022-03-18T22:40:45Z",
+      "side": 1,
+      "message": "Same comment as below, this is an app permission XML.\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/guest/hals/keymint/remote/android.hardware.hardware_keystore.remote-keymint.xml\n\nYou don\u0027t need a custom version here, since there are no paths in that file that need replacing.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 1
+      },
+      "revId": "3ad0b5cb9d15fa56b46211fecb9cad22a2fd06bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34545d81_f255cc6f",
+        "filename": "apex/com.android.hardware.security.keymint-service.remote/Android.bp",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2022-03-18T22:40:45Z",
+      "side": 1,
+      "message": "These `*.prebuilt.xml` files are app permission XMLs. You don\u0027t need to create your own version and change around paths, because these files don\u0027t reference any paths:\n\n- https://cs.android.com/android/platform/superproject/+/master:frameworks/native/data/etc/android.hardware.keystore.app_attest_key.xml\n- https://cs.android.com/android/platform/superproject/+/master:frameworks/native/data/etc/android.software.device_id_attestation.xml\n\nSo, you can delete these 30 lines and directly reference their module names in the APEX\u0027s prebuilts field:\n\n```\napex {\n  ...\n  prebuilts: [\n    ...\n    \"android.software.device_id_attestation.prebuilt.xml\",\n    \"android.hardware.keystore.app_attest_key.prebuilt.xml\",\n    ...\n  ],\n}",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 0
+      },
+      "revId": "3ad0b5cb9d15fa56b46211fecb9cad22a2fd06bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b6308cf_31ad20e6",
+        "filename": "guest/hals/keymint/remote/Android.bp",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2022-03-18T22:40:45Z",
+      "side": 1,
+      "message": "I\u0027d recommend you name this filegroup something else to be more clear that it\u0027s more than one file.\n\nMaybe \"android.hardware.security.keymint-service.remote-vintf-fragments\" ?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 65
+      },
+      "revId": "3ad0b5cb9d15fa56b46211fecb9cad22a2fd06bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
