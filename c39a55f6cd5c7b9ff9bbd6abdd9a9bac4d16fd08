@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a98e9c1a_b0c1b858",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-18T21:19:28Z",
+      "side": 1,
+      "message": "I could use `abort` instead of `LOG(FATAL)` to be more consistent, but mostly I\u0027m trying to avoid the long `LOG` prefixes with line numbers here, considering `response.error()` will have server line numbers in its `CF_EXPECT`-created stack trace, and the current client line number doesn\u0027t seem like a valuable addition.\n\nThe next CL (aosp/2027709) also replaces some of the use of `std::cerr` with additional `Result` types instead.",
+      "parentUuid": "efa57c33_5cd46547",
+      "range": {
+        "startLine": 182,
+        "startChar": 6,
+        "endLine": 184,
+        "endChar": 38
+      },
+      "revId": "c39a55f6cd5c7b9ff9bbd6abdd9a9bac4d16fd08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fedd8f88_d9f06014",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-16T22:06:43Z",
       "side": 1,
       "message": "same",
+      "range": {
+        "startLine": 271,
+        "startChar": 4,
+        "endLine": 275,
+        "endChar": 5
+      },
+      "revId": "c39a55f6cd5c7b9ff9bbd6abdd9a9bac4d16fd08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cffbe611_e138f49e",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-18T21:19:28Z",
+      "side": 1,
+      "message": "Same comment as above.",
+      "parentUuid": "fedd8f88_d9f06014",
       "range": {
         "startLine": 271,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3b277dc_ef602a1a",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-18T21:19:28Z",
+      "side": 1,
+      "message": "The distinction is that `CF_EXPECT(something)` will add the current function to the error message. A bare `return something;` leaves the current function out of the stack trace. In other cases it\u0027s possible to do a still redundant-looking `return CF_EXPECT(something);`, but in that doesn\u0027t work for a function returning `Result\u003cvoid\u003e` because there\u0027s no value that can satisfy `void`.",
+      "parentUuid": "88bde25e_05cc0c59",
+      "range": {
+        "startLine": 212,
+        "startChar": 4,
+        "endLine": 213,
+        "endChar": 14
+      },
+      "revId": "c39a55f6cd5c7b9ff9bbd6abdd9a9bac4d16fd08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d4099b7_4206c2a4",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c9988d7_747db52c",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-18T21:19:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d4099b7_4206c2a4",
+      "range": {
+        "startLine": 206,
+        "startChar": 2,
+        "endLine": 214,
+        "endChar": 3
+      },
+      "revId": "c39a55f6cd5c7b9ff9bbd6abdd9a9bac4d16fd08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a74af6a9_82bb229f",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-03-16T22:06:43Z",
       "side": 1,
       "message": "nit: `return HandleMessage(ev)`",
+      "range": {
+        "startLine": 217,
+        "startChar": 4,
+        "endLine": 218,
+        "endChar": 14
+      },
+      "revId": "c39a55f6cd5c7b9ff9bbd6abdd9a9bac4d16fd08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfc58495_516805ae",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-18T21:19:28Z",
+      "side": 1,
+      "message": "Same comment as above.",
+      "parentUuid": "a74af6a9_82bb229f",
       "range": {
         "startLine": 217,
         "startChar": 4,
