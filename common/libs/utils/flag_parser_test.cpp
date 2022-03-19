@@ -264,4 +264,50 @@ TEST(FlagParser, UnexpectedArgumentGuard) {
   ASSERT_FALSE(flag.Parse({"-"}));
 }
 
+TEST(FlagParser, ConsumesArbitrary) {
+  std::vector<std::string> elems;
+  auto flag = Flag()
+                  .Alias({FlagAliasMode::kFlagConsumesArbitrary, "--flag"})
+                  .Setter([&elems](const FlagMatch& match) {
+                    elems.push_back(match.value);
+                    return true;
+                  });
+  std::vector<std::string> inputs;
+
+  elems.clear();
+  inputs = {"--flag"};
+  ASSERT_TRUE(flag.Parse(inputs));
+  ASSERT_EQ(inputs, (std::vector<std::string>{}));
+  ASSERT_EQ(elems, (std::vector<std::string>{""}));
+
+  elems.clear();
+  inputs = {"--flag", "value"};
+  ASSERT_TRUE(flag.Parse(inputs));
+  ASSERT_EQ(inputs, (std::vector<std::string>{}));
+  ASSERT_EQ(elems, (std::vector<std::string>{"value", ""}));
+
+  elems.clear();
+  inputs = {"--flag", "value1", "value2"};
+  ASSERT_TRUE(flag.Parse(inputs));
+  ASSERT_EQ(inputs, (std::vector<std::string>{}));
+  ASSERT_EQ(elems, (std::vector<std::string>{"value1", "value2", ""}));
+
+  elems.clear();
+  inputs = {"--flag", "--otherflag"};
+  ASSERT_TRUE(flag.Parse(inputs));
+  ASSERT_EQ(inputs, (std::vector<std::string>{"--otherflag"}));
+  ASSERT_EQ(elems, (std::vector<std::string>{""}));
+
+  elems.clear();
+  inputs = {"--flag", "value", "--otherflag"};
+  ASSERT_TRUE(flag.Parse(inputs));
+  ASSERT_EQ(inputs, (std::vector<std::string>{"--otherflag"}));
+
+  elems.clear();
+  inputs = {"--flag", "value1", "value2", "--otherflag"};
+  ASSERT_TRUE(flag.Parse(inputs));
+  ASSERT_EQ(inputs, (std::vector<std::string>{"--otherflag"}));
+  ASSERT_EQ(elems, (std::vector<std::string>{"value1", "value2", ""}));
+}
+
 }  // namespace cuttlefish
