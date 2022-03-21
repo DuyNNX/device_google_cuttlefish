@@ -33,6 +33,24 @@
       "message": "It seems like the crosvm change still hasn\u0027t landed in Android? Is there something I need to do myself or some way to track the progress?",
       "revId": "a6d66f910c5b93d488f40c6b5c6cc954e4a780f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "261b6e2c_32ced0cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2022-03-21T04:18:34Z",
+      "side": 1,
+      "message": "For now we have no auto-merge from upstream to aosp for platorm/external/crosvm. You might need to do it manually. Cody might know better than me.",
+      "parentUuid": "e5df381a_7189dac4",
+      "revId": "a6d66f910c5b93d488f40c6b5c6cc954e4a780f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
