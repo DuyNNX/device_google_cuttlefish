@@ -826,3 +826,21 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_COPY_FILES += \
     device/google/cuttlefish/shared/config/pci.ids:$(TARGET_COPY_OUT_VENDOR)/pci.ids
+
+# Add SwiftShader Vulkan
+PRODUCT_PACKAGES += \
+    vulkan.pastel
+
+# Configure framework to use SwiftShader Vulkan
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.hardware.vulkan=pastel
+
+# Configure Vulkan version for software implementations (currently VK_API_VERSION_1_1)
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.cpuvulkan.version=4198400
+
+# Configure Vulkan version info.
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.vulkan.level-0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.level.xml \
+    frameworks/native/data/etc/android.hardware.vulkan.version-1_1.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.vulkan.version.xml \
+    frameworks/native/data/etc/android.software.vulkan.deqp.level-2021-03-01.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.software.vulkan.deqp.level.xml \
