@@ -228,7 +228,7 @@ ifeq ($(TARGET_VULKAN_SUPPORT),true)
 PRODUCT_PACKAGES += \
     vulkan.ranchu \
     libvulkan_enc \
-    vulkan.pastel
+
 endif
 
 # GL/Vk implementation for gfxstream
