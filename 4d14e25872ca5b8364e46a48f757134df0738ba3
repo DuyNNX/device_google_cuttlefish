@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a844bb0_e9695c18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-03-21T05:44:47Z",
+      "side": 1,
+      "message": "nits: I think wmediumd_headers has the same content as wmediumd_api_protocol. so we could eliminate wmediumd_api_protocol files which has duplication.\nbut it\u0027s not critical.",
+      "revId": "4d14e25872ca5b8364e46a48f757134df0738ba3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
