@@ -228,7 +228,6 @@ ifeq ($(TARGET_VULKAN_SUPPORT),true)
 PRODUCT_PACKAGES += \
     vulkan.ranchu \
     libvulkan_enc \
-
 endif
 
 # GL/Vk implementation for gfxstream
@@ -826,3 +825,15 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_COPY_FILES += \
     device/google/cuttlefish/shared/config/pci.ids:$(TARGET_COPY_OUT_VENDOR)/pci.ids
+
+# Add SwiftShader Vulkan
+PRODUCT_PACKAGES += \
+    vulkan.pastel
+
+# Configure framework to use SwiftShader Vulkan
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.hardware.vulkan=pastel
+
+# Configure Vulkan version for software implementations (VK_API_VERSION_1_1)
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.cpuvulkan.version=4198400
