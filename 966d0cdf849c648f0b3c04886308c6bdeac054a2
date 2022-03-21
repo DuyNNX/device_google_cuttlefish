@@ -16,6 +16,24 @@
       "message": "This is very appealing, but `vold.post_fs_data_done` is a `system_public_prop`, so can we be sure this doesn\u0027t break vendor code?",
       "revId": "966d0cdf849c648f0b3c04886308c6bdeac054a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef2a3b9f_e3e9fc56",
+        "filename": "shared/config/init.vendor.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2022-03-21T22:35:52Z",
+      "side": 0,
+      "message": "This is a device-specific init script for Cuttlefish.  If this doesn\u0027t break Cuttlefish, then that\u0027s all we need to worry about for this specific CL.",
+      "parentUuid": "73f31297_2add85e8",
+      "revId": "966d0cdf849c648f0b3c04886308c6bdeac054a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
