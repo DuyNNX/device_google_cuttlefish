@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73f31297_2add85e8",
+        "filename": "shared/config/init.vendor.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1060907
+      },
+      "writtenOn": "2022-03-21T22:31:16Z",
+      "side": 0,
+      "message": "This is very appealing, but `vold.post_fs_data_done` is a `system_public_prop`, so can we be sure this doesn\u0027t break vendor code?",
+      "revId": "966d0cdf849c648f0b3c04886308c6bdeac054a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
