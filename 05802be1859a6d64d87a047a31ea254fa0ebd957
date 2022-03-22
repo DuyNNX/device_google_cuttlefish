@@ -22,6 +22,30 @@
       },
       "revId": "05802be1859a6d64d87a047a31ea254fa0ebd957",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db1ef013_bed1d4a2",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-22T19:54:46Z",
+      "side": 1,
+      "message": "Good point, added some more text and also moved down where the argument is replaced. The output now looks like\n```\nTranslating request `acloud create --local-instance`\n```",
+      "parentUuid": "1c8636bc_1d725599",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 94,
+        "endChar": 58
+      },
+      "revId": "05802be1859a6d64d87a047a31ea254fa0ebd957",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
