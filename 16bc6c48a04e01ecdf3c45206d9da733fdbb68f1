@@ -39,6 +39,30 @@
       },
       "revId": "16bc6c48a04e01ecdf3c45206d9da733fdbb68f1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f25da4f4_1f5d5104",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2022-03-22T17:59:41Z",
+      "side": 1,
+      "message": "It\u0027s intentional that we move snapuserd from vendor_ramdisk to generic_ramdisk.",
+      "parentUuid": "bd677a1d_01504388",
+      "range": {
+        "startLine": 83,
+        "startChar": 65,
+        "endLine": 83,
+        "endChar": 87
+      },
+      "revId": "16bc6c48a04e01ecdf3c45206d9da733fdbb68f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
