@@ -16,6 +16,29 @@
       "message": "friendly ping : )",
       "revId": "16bc6c48a04e01ecdf3c45206d9da733fdbb68f1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd677a1d_01504388",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-22T17:42:06Z",
+      "side": 1,
+      "message": "If I followed the include trail correctly, [this file](https://cs.android.com/android/platform/superproject/+/master:build/make/target/product/virtual_ab_ota/launch_with_vendor_ramdisk.mk;l\u003d25;drc\u003d00addb0d28289323cc117cbfadafa54b78bd202b) was originally included. Does there need to be an equivalent for the `PRODUCT_PACKAGES` defined there?",
+      "range": {
+        "startLine": 83,
+        "startChar": 65,
+        "endLine": 83,
+        "endChar": 87
+      },
+      "revId": "16bc6c48a04e01ecdf3c45206d9da733fdbb68f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
