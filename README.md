@@ -86,3 +86,71 @@ to launch the device.
 
     `$ HOME=$PWD ./bin/stop_cvd`
 
+## Test Connectivity of Multiple Device
+
+Running multiple Cuttlefish can be simply done by executing following command
+
+    `$ HOME=$PWD ./bin/launch_cvd --num_instances=2`
+
+When you are running two or more instances using `--num_instances=n` flag,
+instances share medium for WiFi and Bluetooth. So, Cuttlefish instance can
+discover / connect other devices via Bluetooth / WiFi without any other action.
+
+But, If you are executing multiple instances by using flag `--base_instance_num=n`
+and multiple `launch_cvd` command, you need to specify wmediumd's vhost server
+path to share WiFi medium, and also need to prevent launching AP vm images.
+
+Example)
+
+Launching 2 Cuttlefish instances that shares WiFi medium using serial execution
+of launch_cvd
+
+```bash
+$ launch_cvd
+```
+
+```bash
+$ launch_cvd --base_instance_num=2 \
+    --vhost_user_mac80211_hwsim=$HOME/cuttlefish_runtime.1/internal/vhost_user_mac80211 \
+    --ap_kernel_image="" --ap_rootfs_image=""
+```
+
+### Bluetooth
+
+Bluetooth of Cuttlefish can be controlled with the Web UI command line console.
+
+At console, it has several commands to control bluetooth
+
+* list - List current devices and phys
+* add DEVICE_TYPE [ARGS] - Create new device of type DEVICE_TYPE
+  * Device type and args
+    * `beacon [MAC_ADDRESS] [ADVERTISE_INTERVAL]`
+    * `scripted_beacon [MAC_ADDRESS] [CONFIG_PATH] [EVENTS_PATH]`
+    * `keyboard [MAC_ADDRESS] [ADVERTISE_INTERVAL]`
+    * `loopback [MAC_ADDRESS] [ADVERTISE_INTERVAL]`
+    * `sniffer`
+* del DEVICE_INDEX - Delete a device
+* add_phy PHY_TYPE - Add new phy with PHY_TYPE
+* del_phy PHY_INDEX - Delete a phy
+* add_device_to_phy DEVICE_INDEX PHY_INDEX - Add a device to phy
+* del_device_from_phy DEVICE_INDEX PHY_INDEX - Delete a device from phy
+* add_remote HOSTNAME PORT PHY_TYPE - Add a remote Rootcanal as device and
+register it to phy
+
+### WiFi
+
+`wmediumd_control` is a WiFi medium control command line program. It has
+commands to manipulate WiFi.
+* set_snr MAC_ADDR1 MAC_ADDR2 SNR_VALUE
+
+  `Set SNR value (0~255) between two station`
+* start_pcap PCAP_FILE_PATH
+
+  `Start capturing all frames transmitted to air and stores it to .pcap file`
+
+* stop_pcap
+
+  `Stop and finalize current packet capture`
+* list_stations
+
+  `List all stations attached to wmediumd`
