@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90ddfb1a_be3a0af9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1317851
+      },
+      "writtenOn": "2022-03-23T06:41:10Z",
+      "side": 1,
+      "message": "It\u0027s cool to see cvd excute acloud command.\n\n$ cvd acloud create --local-instance\ncvd_server I 03-23 14:37:14 61339 61339 server.cc:278] Starting server\nTranslating request `acloud create --local-instance`\nExecuting `ANDROID_HOST_OUT\u003d/usr/local/google/home/herbertxue/works/aosp/out/host/linux-x86 cvd fetch --directory /tmp/acloud_cvd_temp/local-instance-2`\n\nDone\nExecuting `ANDROID_PRODUCT_OUT\u003d/tmp/acloud_cvd_temp/local-instance-2 HOME\u003d/tmp/acloud_cvd_temp/local-instance-2 ANDROID_HOST_OUT\u003d/tmp/acloud_cvd_temp/local-instance-2 CUTTLEFISH_INSTANCE\u003d2 cvd start --assembly_dir /tmp/acloud_cvd_temp/local-instance-2/cuttlefish_assembly --daemon --undefok report_anonymous_usage_stats --report_anonymous_usage_stats y`\nDone\n",
+      "revId": "146f1145ffc029743fb88d9a803c2b6c4e9f8504",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
