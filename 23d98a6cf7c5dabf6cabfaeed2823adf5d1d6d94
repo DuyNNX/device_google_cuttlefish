@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95dea56e_77a776ee",
+        "filename": "common/libs/utils/flag_parser_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-03-23T01:08:13Z",
+      "side": 1,
+      "message": "suggest to have an independent test testing just this to avoid carrying with the ASSERT_TRUE down below.",
+      "range": {
+        "startLine": 279,
+        "startChar": 2,
+        "endLine": 279,
+        "endChar": 34
+      },
+      "revId": "23d98a6cf7c5dabf6cabfaeed2823adf5d1d6d94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23fce4de_14018207",
+        "filename": "common/libs/utils/flag_parser_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-03-23T01:08:13Z",
+      "side": 1,
+      "message": "missing the assertion on elements on this block",
+      "range": {
+        "startLine": 301,
+        "startChar": 2,
+        "endLine": 304,
+        "endChar": 63
+      },
+      "revId": "23d98a6cf7c5dabf6cabfaeed2823adf5d1d6d94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
