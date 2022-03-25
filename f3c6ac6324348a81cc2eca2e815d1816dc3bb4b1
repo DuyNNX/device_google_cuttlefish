@@ -81,6 +81,30 @@
       },
       "revId": "f3c6ac6324348a81cc2eca2e815d1816dc3bb4b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6947da9c_7f6cca83",
+        "filename": "guest/monitoring/tombstone_transmit/tombstone_transmit.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1059815
+      },
+      "writtenOn": "2022-03-25T14:42:42Z",
+      "side": 1,
+      "message": "Eh, that condition doesn\u0027t check for filename. Either rephrase or split into multiple comments to match the new layout, or just get rid of it.",
+      "parentUuid": "2914b0e1_3afdf372",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 76
+      },
+      "revId": "f3c6ac6324348a81cc2eca2e815d1816dc3bb4b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
