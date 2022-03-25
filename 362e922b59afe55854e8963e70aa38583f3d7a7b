@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ad304bb_efad2e03",
+        "filename": "build/cvd-host-package.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1381006
+      },
+      "writtenOn": "2022-03-25T19:00:25Z",
+      "side": 1,
+      "message": "Doesn\u0027t this also need an update to `android/packaging.go`?",
+      "revId": "362e922b59afe55854e8963e70aa38583f3d7a7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
