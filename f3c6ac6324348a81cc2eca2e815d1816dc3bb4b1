@@ -105,6 +105,30 @@
       },
       "revId": "f3c6ac6324348a81cc2eca2e815d1816dc3bb4b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1574615f_42830881",
+        "filename": "guest/monitoring/tombstone_transmit/tombstone_transmit.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1897307
+      },
+      "writtenOn": "2022-03-25T15:32:18Z",
+      "side": 1,
+      "message": "Sorry for the confusion. \nFilename is being checked by `if (event-\u003elen \u003d\u003d 0)` \n\u0026 event show up is being checked by event_read_out_length \u003d\u003d -1.",
+      "parentUuid": "6947da9c_7f6cca83",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 76
+      },
+      "revId": "f3c6ac6324348a81cc2eca2e815d1816dc3bb4b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
