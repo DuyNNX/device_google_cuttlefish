@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ac38ae2_de490cfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1059815
+      },
+      "writtenOn": "2022-03-25T08:55:45Z",
+      "side": 1,
+      "message": "I don\u0027t know that much about inotify but this seems odd to me - the ideal solution would not increase the limit from 1 to 2 events per read - we still lose files if 3+ events are pending. So ideally this would allow for an arbitrary number of events. Can we do that or is there some limitation of inotify that prevents it?",
+      "revId": "4664f54f5ff02f812f5c4220d2b14859284d40c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
