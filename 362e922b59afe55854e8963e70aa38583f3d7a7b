@@ -16,6 +16,24 @@
       "message": "Doesn\u0027t this also need an update to `android/packaging.go`?",
       "revId": "362e922b59afe55854e8963e70aa38583f3d7a7b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ef9533f_f0042b8f",
+        "filename": "build/cvd-host-package.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2022-03-25T23:05:53Z",
+      "side": 1,
+      "message": "Please see aosp/2033505 which updates android/packaging.go.",
+      "parentUuid": "6ad304bb_efad2e03",
+      "revId": "362e922b59afe55854e8963e70aa38583f3d7a7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
