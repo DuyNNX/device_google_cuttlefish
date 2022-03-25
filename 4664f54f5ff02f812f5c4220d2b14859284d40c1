@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00e88161_e55e5c83",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1897307
+      },
+      "writtenOn": "2022-03-25T12:11:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e69b5946_c6b1fce5",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 76
+      },
+      "revId": "4664f54f5ff02f812f5c4220d2b14859284d40c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb00d97c_8560a646",
@@ -70,6 +94,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc77434e_2fe13f66",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1897307
+      },
+      "writtenOn": "2022-03-25T12:11:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb00d97c_8560a646",
+      "range": {
+        "startLine": 9,
+        "startChar": 57,
+        "endLine": 9,
+        "endChar": 63
+      },
+      "revId": "4664f54f5ff02f812f5c4220d2b14859284d40c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1d8deff_8d1a93d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1897307
+      },
+      "writtenOn": "2022-03-25T12:11:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "850742e4_a183da6d",
+      "range": {
+        "startLine": 9,
+        "startChar": 16,
+        "endLine": 9,
+        "endChar": 25
+      },
+      "revId": "4664f54f5ff02f812f5c4220d2b14859284d40c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e825d26_3198f0ea",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-03-25T10:29:53Z",
       "side": 1,
       "message": "long line, 72 characters max. What editor do you use for the commit messages? vim will automatically crop lines for you.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 9
+      },
+      "revId": "4664f54f5ff02f812f5c4220d2b14859284d40c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2527c7e5_fa48b22e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1897307
+      },
+      "writtenOn": "2022-03-25T12:11:03Z",
+      "side": 1,
+      "message": "I somehow had it disabled. Enabled it manually now",
+      "parentUuid": "1e825d26_3198f0ea",
       "range": {
         "startLine": 10,
         "startChar": 0,
