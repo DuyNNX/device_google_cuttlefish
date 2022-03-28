@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9225894_b98793ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-03-28T20:16:02Z",
+      "side": 1,
+      "message": "straight forward changes for removing duplicate definition/declarations of EnsureDirectoryExists function and having only one definition/declaration in file.h/files.cpp.\n\nAdditional cleanup added to results.h to avoid circular includes.",
+      "revId": "968c10ad722fdfbf6ba131fbbeedafb5f7192405",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
