@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f76c4e1_912013e6",
+        "filename": "common/libs/utils/flag_parser_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-29T22:31:37Z",
+      "side": 1,
+      "message": "Not sure I understand this comment. If `flag.Parse(inputs)` returns `false` I don\u0027t want to assume anything about whether the setter was called. I\u0027ve separated these out into different tests to provide a better signal without stacking all the `ASSERT`s in one test, hope that addresses your concern.",
+      "parentUuid": "95dea56e_77a776ee",
+      "range": {
+        "startLine": 279,
+        "startChar": 2,
+        "endLine": 279,
+        "endChar": 34
+      },
+      "revId": "23d98a6cf7c5dabf6cabfaeed2823adf5d1d6d94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23fce4de_14018207",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-23T01:08:13Z",
       "side": 1,
       "message": "missing the assertion on elements on this block",
+      "range": {
+        "startLine": 301,
+        "startChar": 2,
+        "endLine": 304,
+        "endChar": 63
+      },
+      "revId": "23d98a6cf7c5dabf6cabfaeed2823adf5d1d6d94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0a46057_148ef8e1",
+        "filename": "common/libs/utils/flag_parser_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-29T22:31:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23fce4de_14018207",
       "range": {
         "startLine": 301,
         "startChar": 2,
