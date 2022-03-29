@@ -22,6 +22,30 @@
       },
       "revId": "b60d38900a94907e20f089d51b7422604119a212",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63638563_23f1d325",
+        "filename": "host/commands/cvd/instance_lock.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-29T00:24:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb0ba1f3_a65d1345",
+      "range": {
+        "startLine": 43,
+        "startChar": 20,
+        "endLine": 43,
+        "endChar": 23
+      },
+      "revId": "b60d38900a94907e20f089d51b7422604119a212",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
