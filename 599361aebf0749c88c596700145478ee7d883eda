@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29da6e42_697e688d",
+        "filename": "host/commands/cvd/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-03-29T10:48:25Z",
+      "side": 1,
+      "message": "What\u0027s the significance of these lines? I would have guesses static linking to imply all libs would be under the static_libs field now.",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 26
+      },
+      "revId": "599361aebf0749c88c596700145478ee7d883eda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
