@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9adeb603_f38fffed",
+        "filename": "host/commands/mkenvimage_slim/mkenvimage_slim.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-30T21:06:49Z",
+      "side": 1,
+      "message": "There\u0027s kind of a mismatch here for the error reporting methods. The assertions made below use `CHECK` which aborts on failure rather than returning anything, and `LOG(ERROR)` doesn\u0027t interact with `Result` either.\n\nTo use `Result` error reporting, the function should `return Err() \u003c\u003c \"error message\";` (as seen in [android-base/result.h](https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/result.h;l\u003d23;drc\u003d6a6a7e5d862a0b8a2258bd0d2d1f182ca830946c)) or use the Cuttlefish [convenience macro equivalent](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/result.h;l\u003d125;drc\u003d968c10ad722fdfbf6ba131fbbeedafb5f7192405), `CF_EXPECT` which works with both `Result`s and `bool`s.\n\nThat would make the checks below look like\n\n```\nCF_EXPECT(FLAGS_output_path !\u003d \"\", \"Output env path isn\u0027t defined\");\n```\nor\n```\nif (FLAGS_output_path \u003d\u003d \"\") {\n  return android::base::Err() \u003c\u003c \"Output env path isn\u0027t defined\";\n}\n```\nor\n```\nif (FLAGS_output_path \u003d\u003d \"\") {\n  return CF_ERR(\"Output env path isn\u0027t defined\");\n}\n```",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 11
+      },
+      "revId": "13e26a78f57dfd91a58e87ba1fa54c83d418120c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19e0b86d_c4ed3e94",
+        "filename": "host/commands/mkenvimage_slim/mkenvimage_slim.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-30T21:06:49Z",
+      "side": 1,
+      "message": "There are some (very unlikely but technically possible) race conditions around the way this file is consumed. For example, the file could be deleted after the `FileExists` call, or someone could write extra data to the file, changing the size between the `FileSize` and `ReadFile` calls.\n\nThe safest convenient approach here would be to have a single `ReadFile` call to produce a `std::string`, and make all size comparisons against the `std::string` instance.",
+      "range": {
+        "startLine": 57,
+        "startChar": 10,
+        "endLine": 57,
+        "endChar": 36
+      },
+      "revId": "13e26a78f57dfd91a58e87ba1fa54c83d418120c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89fc590c_34367a01",
+        "filename": "host/commands/mkenvimage_slim/mkenvimage_slim.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-30T21:06:49Z",
+      "side": 1,
+      "message": "nit: A `std::vector\u003cuint8_t\u003e` could do some of the work for you here, e.g.\n```\nstd::vector\u003cuint8_t\u003e env_buffer(FLAGS_env_size, PAD_VALUE);\n```\nwould allocate the memory and give it an initial value of `PAD_VALUE`, and doesn\u0027t have to be `free`d explicitly. The places that use `env_buffer` below would instead use `env_buffer.data()` to access the underlying array.",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 56
+      },
+      "revId": "13e26a78f57dfd91a58e87ba1fa54c83d418120c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "348bb3fc_ed43af84",
+        "filename": "host/commands/mkenvimage_slim/mkenvimage_slim.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-30T21:06:49Z",
+      "side": 1,
+      "message": "If the file size is exactly equal to `FLAGS_env_size - CRC_SIZE` (which is allowed by the `CHECK` above), this will be one past the end of the allocated buffer.",
+      "range": {
+        "startLine": 65,
+        "startChar": 12,
+        "endLine": 65,
+        "endChar": 38
+      },
+      "revId": "13e26a78f57dfd91a58e87ba1fa54c83d418120c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
