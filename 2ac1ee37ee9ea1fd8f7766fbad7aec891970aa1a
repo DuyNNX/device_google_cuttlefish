@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ade7dd5_536cf5fd",
+        "filename": "host/commands/fetcher/fetch_cvd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-30T22:54:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79462505_ff985344",
+      "range": {
+        "startLine": 283,
+        "startChar": 6,
+        "endLine": 283,
+        "endChar": 28
+      },
+      "revId": "2ac1ee37ee9ea1fd8f7766fbad7aec891970aa1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e78a08f8_aaa8f534",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-03-30T16:35:54Z",
       "side": 1,
       "message": "nit: suggest adding documentation or changing the name, i.e. `RefreshLatestCredential` or `UpdateLatestCredential` to reflect the side effects of updating the expiration_ and latest_credential_ instance members.",
+      "range": {
+        "startLine": 72,
+        "startChar": 7,
+        "endLine": 72,
+        "endChar": 11
+      },
+      "revId": "2ac1ee37ee9ea1fd8f7766fbad7aec891970aa1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0c66b9f_1a331ba6",
+        "filename": "host/libs/web/credential_source.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-30T22:54:15Z",
+      "side": 1,
+      "message": "Using `UpdateLatestCredential` to distinguish it from the \"refresh token\" state.",
+      "parentUuid": "e78a08f8_aaa8f534",
       "range": {
         "startLine": 72,
         "startChar": 7,
