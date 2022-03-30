@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "707b8c7e_e983a898",
+        "filename": "host/commands/cvd_send_sms/pdu_format_builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-30T20:25:38Z",
+      "side": 1,
+      "message": "nit: can this be `const`?",
+      "range": {
+        "startLine": 136,
+        "startChar": 20,
+        "endLine": 136,
+        "endChar": 30
+      },
+      "revId": "a4e902c1912ab78511f854dd12907272c787de0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6834c33d_f839177d",
+        "filename": "host/commands/cvd_send_sms/pdu_format_builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-30T20:25:38Z",
+      "side": 1,
+      "message": "nit: Please put functions before data members. The style guide [says](https://google.github.io/styleguide/cppguide.html#Declaration_Order)\n\n\u003e prefer the following order: types and type aliases (typedef, using, enum, nested structs and classes), static constants, factory functions, constructors and assignment operators, destructor, all other member and friend functions, data members.\n\nAlternatively, these could all be functions defined outside the class in an anonymous namespace in the c++ file.",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 25
+      },
+      "revId": "a4e902c1912ab78511f854dd12907272c787de0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
