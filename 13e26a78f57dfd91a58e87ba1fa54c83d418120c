@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1058697_0b853496",
+        "filename": "host/commands/mkenvimage_slim/mkenvimage_slim.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-03-31T12:51:22Z",
+      "side": 1,
+      "message": "Thanks for the explanation! I was cribbing off assemble_cvd and simply assumed CHECK would work.",
+      "parentUuid": "9adeb603_f38fffed",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 11
+      },
+      "revId": "13e26a78f57dfd91a58e87ba1fa54c83d418120c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19e0b86d_c4ed3e94",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-03-30T21:06:49Z",
       "side": 1,
       "message": "There are some (very unlikely but technically possible) race conditions around the way this file is consumed. For example, the file could be deleted after the `FileExists` call, or someone could write extra data to the file, changing the size between the `FileSize` and `ReadFile` calls.\n\nThe safest convenient approach here would be to have a single `ReadFile` call to produce a `std::string`, and make all size comparisons against the `std::string` instance.",
+      "range": {
+        "startLine": 57,
+        "startChar": 10,
+        "endLine": 57,
+        "endChar": 36
+      },
+      "revId": "13e26a78f57dfd91a58e87ba1fa54c83d418120c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "148576cc_90aea86b",
+        "filename": "host/commands/mkenvimage_slim/mkenvimage_slim.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-03-31T12:51:22Z",
+      "side": 1,
+      "message": "Good catch! ReadFile will crash if given a non-existent file so I still have to keep the check for the non-existent file. However, all the other race conditions pertaining to input file modification should be fixed now.\n\nWDYT?",
+      "parentUuid": "19e0b86d_c4ed3e94",
       "range": {
         "startLine": 57,
         "startChar": 10,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8f615df_ca2cb4c8",
+        "filename": "host/commands/mkenvimage_slim/mkenvimage_slim.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-03-31T12:51:22Z",
+      "side": 1,
+      "message": "Thanks for that pointer! I was forgetting what data structure in cpp would be scoped and so I gave up and alloc\u0027d some memory.",
+      "parentUuid": "89fc590c_34367a01",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 56
+      },
+      "revId": "13e26a78f57dfd91a58e87ba1fa54c83d418120c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "348bb3fc_ed43af84",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-03-30T21:06:49Z",
       "side": 1,
       "message": "If the file size is exactly equal to `FLAGS_env_size - CRC_SIZE` (which is allowed by the `CHECK` above), this will be one past the end of the allocated buffer.",
+      "range": {
+        "startLine": 65,
+        "startChar": 12,
+        "endLine": 65,
+        "endChar": 38
+      },
+      "revId": "13e26a78f57dfd91a58e87ba1fa54c83d418120c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ea78dda_20cf7069",
+        "filename": "host/commands/mkenvimage_slim/mkenvimage_slim.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-03-31T12:51:22Z",
+      "side": 1,
+      "message": "Good catch! Fixed.",
+      "parentUuid": "348bb3fc_ed43af84",
       "range": {
         "startLine": 65,
         "startChar": 12,
