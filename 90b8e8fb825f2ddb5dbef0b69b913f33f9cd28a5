@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c044b03_e0d35d8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-03-31T19:50:36Z",
+      "side": 1,
+      "message": "Note: ag/17007041 needs to be submitted first to handle merge conflicts",
+      "revId": "90b8e8fb825f2ddb5dbef0b69b913f33f9cd28a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
