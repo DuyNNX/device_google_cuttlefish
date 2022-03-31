@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ee7f5685_831c6e3c",
+        "filename": "host/commands/mkenvimage_slim/mkenvimage_slim.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-03-31T21:24:16Z",
+      "side": 1,
+      "message": "That sounds like a bug in `ReadFile`. I\u0027ve uploaded aosp/2051772 to fix that bug.",
+      "parentUuid": "148576cc_90aea86b",
+      "range": {
+        "startLine": 57,
+        "startChar": 10,
+        "endLine": 57,
+        "endChar": 36
+      },
+      "revId": "13e26a78f57dfd91a58e87ba1fa54c83d418120c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89fc590c_34367a01",
         "filename": "host/commands/mkenvimage_slim/mkenvimage_slim.cc",
         "patchSetId": 3
