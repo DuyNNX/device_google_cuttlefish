@@ -136,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2eb47a0_d5ecf145",
+        "filename": "host/commands/mkenvimage_slim/mkenvimage_slim.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-03-31T22:12:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ee7f5685_831c6e3c",
+      "range": {
+        "startLine": 57,
+        "startChar": 10,
+        "endLine": 57,
+        "endChar": 36
+      },
+      "revId": "13e26a78f57dfd91a58e87ba1fa54c83d418120c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89fc590c_34367a01",
