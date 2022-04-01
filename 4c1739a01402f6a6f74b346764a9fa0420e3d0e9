@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a820af3e_2e8d85b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-04-01T12:50:23Z",
+      "side": 1,
+      "message": "Presubmit seems to have passed but TH hasn\u0027t registered it yet. Bypassing.",
+      "revId": "4c1739a01402f6a6f74b346764a9fa0420e3d0e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
