@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e341baf6_b9a4a7ba",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-04-01T19:29:22Z",
+      "side": 1,
+      "message": "please add comments describing what this function does, it\u0027s not entirely clear from the name and the code.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 71
+      },
+      "revId": "19bcd42e86a92457c37dbc9c7618ba315b93bbc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
