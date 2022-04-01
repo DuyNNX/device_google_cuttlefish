@@ -135,6 +135,8 @@ int main(int argc, char** argv) {
       } else if (!ifs.is_open()) {
         ALOGE("%s closed in the middle of readout.", ts_path.c_str());
       } else {
+        // Following log message is checked at host side test
+        // testTombstonesAreBeingForwarded. Careful if you change it!
         LOG(INFO) << num_bytes_read << " chars transferred from "
                   << ts_path.c_str() << " over " << num_transfers << " "
                   << TOMBSTONE_BUFFER_SIZE << " byte sized transfers";
