@@ -27,6 +27,7 @@ var dest_image string
 var dest_family string
 var dest_project string
 var launch_instance string
+var architect string
 var source_image_family string
 var source_image_project string
 var repository_url string
@@ -59,6 +60,8 @@ func init() {
     mustShell("gcloud config get-value project"), "Project to use for the new image")
   flag.StringVar(&launch_instance, "launch_instance", "",
     "Name of the instance to launch with the new image")
+  flag.StringVar(&architect, "architect", "",
+    "Which CPU architect, arm/x86_64")
   flag.StringVar(&source_image_family, "source_image_family", "debian-11",
     "Image familty to use as the base")
   flag.StringVar(&source_image_project, "source_image_project", "debian-cloud",
@@ -163,6 +166,23 @@ func main() {
   gpu_type := "nvidia-tesla-p100-vws"
   PZ := "--project=" + build_project + " --zone=" + build_zone
 
+  if architect != "" {
+    // new path that generate image locally without creating GCE instance
+    // TODO weihsu may add back GCE instance codes for new path later
+
+    abt := os.Getenv("ANDROID_BUILD_TOP")
+    cmd := `"` + abt + `/device/google/cuttlefish/tools/create_base_image_combined.sh"`
+    cmd += " " + architect
+    out, err := shell(cmd)
+    if out != "" {
+      fmt.Println(out)
+    }
+    if err != nil {
+      fmt.Println("create_base_image arch %s error occurred: %s", architect, err)
+    }
+    return
+  }
+	
   dest_family_flag := ""
   if dest_family != "" {
     dest_family_flag = "--family=" + dest_family
