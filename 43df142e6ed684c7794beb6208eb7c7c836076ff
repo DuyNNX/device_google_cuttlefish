@@ -39,6 +39,30 @@
       },
       "revId": "43df142e6ed684c7794beb6208eb7c7c836076ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9054b830_1b11d3b3",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-04-04T22:04:10Z",
+      "side": 1,
+      "message": "Good catch, fixed.",
+      "parentUuid": "dff89271_0d3765b2",
+      "range": {
+        "startLine": 48,
+        "startChar": 32,
+        "endLine": 48,
+        "endChar": 34
+      },
+      "revId": "43df142e6ed684c7794beb6208eb7c7c836076ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
