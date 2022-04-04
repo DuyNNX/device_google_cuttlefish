@@ -16,6 +16,29 @@
       "message": "Thanks for reviewing!",
       "revId": "43df142e6ed684c7794beb6208eb7c7c836076ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dff89271_0d3765b2",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-04-04T17:20:31Z",
+      "side": 1,
+      "message": "nit: did you mean \"one\"?",
+      "range": {
+        "startLine": 48,
+        "startChar": 32,
+        "endLine": 48,
+        "endChar": 34
+      },
+      "revId": "43df142e6ed684c7794beb6208eb7c7c836076ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
