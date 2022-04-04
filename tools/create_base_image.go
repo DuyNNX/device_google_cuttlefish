@@ -27,6 +27,7 @@ var dest_image string
 var dest_family string
 var dest_project string
 var launch_instance string
+var arch string
 var source_image_family string
 var source_image_project string
 var repository_url string
@@ -48,17 +49,37 @@ func init() {
     username+"-build", "Instance name to create for the build")
   flag.StringVar(&build_project, "build_project",
     mustShell("gcloud config get-value project"), "Project to use for scratch")
+  // The new get-value output format is different. The result is in 2nd line.
+  str_list := strings.Split(build_project, "\n")
+  if len(str_list) == 2 {
+    build_project = str_list[1]
+  }
+
   flag.StringVar(&build_zone, "build_zone",
     mustShell("gcloud config get-value compute/zone"),
     "Zone to use for scratch resources")
+  // The new get-value output format is different. The result is in 2nd line.
+  str_list = strings.Split(build_zone, "\n")
+  if len(str_list) == 2 {
+    build_zone = str_list[1]
+  }
+
   flag.StringVar(&dest_image, "dest_image",
     "vsoc-host-scratch-"+username, "Image to create")
   flag.StringVar(&dest_family, "dest_family", "",
     "Image family to add the image to")
   flag.StringVar(&dest_project, "dest_project",
     mustShell("gcloud config get-value project"), "Project to use for the new image")
+  // The new get-value output format is different. The result is in 2nd line.
+  str_list = strings.Split(dest_project, "\n")
+  if len(str_list) == 2 {
+    dest_project = str_list[1]
+  }
+
   flag.StringVar(&launch_instance, "launch_instance", "",
     "Name of the instance to launch with the new image")
+  flag.StringVar(&arch, "arch", "gce_x86_64",
+    "Which CPU arch, arm/x86_64/gce_x86_64")
   flag.StringVar(&source_image_family, "source_image_family", "debian-11",
     "Image familty to use as the base")
   flag.StringVar(&source_image_project, "source_image_project", "debian-cloud",
@@ -162,6 +183,23 @@ func createInstance(instance string, arg string) {
 func main() {
   gpu_type := "nvidia-tesla-p100-vws"
   PZ := "--project=" + build_project + " --zone=" + build_zone
+
+  if arch != "gce_x86_64" {
+    // new path that generate image locally without creating GCE instance
+    // TODO weihsu may add back GCE instance codes for new path later
+
+    abt := os.Getenv("ANDROID_BUILD_TOP")
+    cmd := `"` + abt + `/device/google/cuttlefish/tools/create_base_image_combined.sh"`
+    cmd += " " + arch
+    out, err := shell(cmd)
+    if out != "" {
+      fmt.Println(out)
+    }
+    if err != nil {
+      fmt.Println("create_base_image arch %s error occurred: %s", arch, err)
+    }
+    return
+  }
 
   dest_family_flag := ""
   if dest_family != "" {
