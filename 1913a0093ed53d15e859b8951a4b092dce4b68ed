@@ -22,6 +22,30 @@
       },
       "revId": "1913a0093ed53d15e859b8951a4b092dce4b68ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "037f79b2_2965b59a",
+        "filename": "guest/monitoring/tombstone_transmit/tombstone_transmit.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1897307
+      },
+      "writtenOn": "2022-04-05T17:23:34Z",
+      "side": 1,
+      "message": "Ack, removing it",
+      "parentUuid": "a8426b14_130bc6cf",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 61
+      },
+      "revId": "1913a0093ed53d15e859b8951a4b092dce4b68ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
