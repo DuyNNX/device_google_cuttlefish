@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3912e34a_d1817446",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-04-05T03:12:10Z",
+      "side": 1,
+      "message": "This is how it looks like with these changes applied: https://screenshot.googleplex.com/7JPsXuckLALUUve",
+      "revId": "0be29fa30007d2ea3642c372deafc28ced61ede3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
