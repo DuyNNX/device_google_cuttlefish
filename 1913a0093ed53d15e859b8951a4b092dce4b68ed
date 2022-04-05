@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8426b14_130bc6cf",
+        "filename": "guest/monitoring/tombstone_transmit/tombstone_transmit.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1059815
+      },
+      "writtenOn": "2022-04-05T17:02:36Z",
+      "side": 1,
+      "message": "Nice of you to try warning people but I wouldn\u0027t bother. We would have to have comments like this everywhere and the worst that can happen is just a broken test, not broken production code. The correct solution is to run tests in pre-submit.",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 61
+      },
+      "revId": "1913a0093ed53d15e859b8951a4b092dce4b68ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
