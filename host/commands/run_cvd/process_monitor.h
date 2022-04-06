@@ -20,7 +20,8 @@
 #include <thread>
 #include <vector>
 
-#include <common/libs/utils/subprocess.h>
+#include "common/libs/utils/result.h"
+#include "common/libs/utils/subprocess.h"
 
 namespace cuttlefish {
 
@@ -41,20 +42,22 @@ class ProcessMonitor {
   // returns false the subprocess will no longer be monitored. Can only be
   // called before StartAndMonitorProcesses is called. OnSocketReadyCb will be
   // called inside a forked process.
-  void AddCommand(Command cmd);
+  Result<void> AddCommand(Command cmd);
   template <typename T>
-  void AddCommands(T&& commands) {
+  Result<void> AddCommands(T&& commands) {
     for (auto& command : commands) {
-      AddCommand(std::move(command));
+      CF_EXPECT(AddCommand(std::move(command)));
     }
+    return {};
   }
 
   // Start all processes given by AddCommand.
-  bool StartAndMonitorProcesses();
+  Result<void> StartAndMonitorProcesses();
   // Stops all monitored subprocesses.
-  bool StopMonitoredProcesses();
+  Result<void> StopMonitoredProcesses();
+
  private:
-  bool MonitorRoutine();
+  Result<void> MonitorRoutine();
 
   bool restart_subprocesses_;
   std::vector<MonitorEntry> monitored_processes_;
