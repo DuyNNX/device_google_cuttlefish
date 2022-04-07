@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c5746f0_ad079699",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1045544
+      },
+      "writtenOn": "2022-04-07T09:43:41Z",
+      "side": 1,
+      "message": "Noticed while patching ag/17625226 for some other system properties",
+      "revId": "34f8dd904323021135d0f94bd0f787cd05a491b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
