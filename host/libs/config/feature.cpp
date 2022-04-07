@@ -24,6 +24,16 @@ namespace cuttlefish {
 
 Feature::~Feature() {}
 
+Result<void> Feature::ResultSetup() {
+  CF_EXPECT(Setup());
+  return {};
+}
+
+bool Feature::Setup() {
+  LOG(ERROR) << "Missing ResultSetup implementation";
+  return false;
+}
+
 /* static */ Result<void> Feature::RunSetup(
     const std::vector<Feature*>& features) {
   std::unordered_set<Feature*> enabled;
@@ -44,7 +54,7 @@ Feature::~Feature() {}
   // TODO(b/189153501): This can potentially be parallelized.
   for (auto& feature : ordered_features) {
     LOG(DEBUG) << "Running setup for " << feature->Name();
-    CF_EXPECT(feature->Setup(), "Setup failed for " << feature->Name());
+    CF_EXPECT(feature->ResultSetup(), "Setup failed for " << feature->Name());
   }
   return {};
 }
