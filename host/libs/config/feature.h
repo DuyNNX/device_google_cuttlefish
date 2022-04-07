@@ -53,7 +53,8 @@ class Feature : public virtual FeatureSuperclass<Feature> {
   virtual bool Enabled() const = 0;
 
  private:
-  virtual bool Setup() = 0;
+  virtual Result<void> ResultSetup();
+  virtual bool Setup();
 };
 
 class FlagFeature : public FeatureSuperclass<FlagFeature> {
