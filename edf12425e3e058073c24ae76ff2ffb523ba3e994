@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a683f35c_b4cf65c5",
+        "filename": "host/commands/test_gce_driver/cvd_test_gce_driver.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-04-08T20:23:01Z",
+      "side": 1,
+      "message": "nit: you could drop the \"else\"s, the code would look cleaner like this:\n```\nif (something fails) {\n    return false;\n}\nif (something else fails) {\n    return false;\n}\n```",
+      "range": {
+        "startLine": 248,
+        "startChar": 10,
+        "endLine": 248,
+        "endChar": 14
+      },
+      "revId": "edf12425e3e058073c24ae76ff2ffb523ba3e994",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7ed1fe1_4d6eb6f7",
+        "filename": "host/commands/test_gce_driver/cvd_test_gce_driver.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-04-08T20:23:01Z",
+      "side": 1,
+      "message": "are these two checks needed? is the return of `SharedFD::Pipe()` not enough to guarantee the two pipes are open?",
+      "range": {
+        "startLine": 248,
+        "startChar": 15,
+        "endLine": 256,
+        "endChar": 9
+      },
+      "revId": "edf12425e3e058073c24ae76ff2ffb523ba3e994",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
