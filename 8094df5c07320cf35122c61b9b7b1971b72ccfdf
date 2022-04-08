@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fb6cfea_cd604bc4",
+        "filename": "host/commands/test_gce_driver/scoped_instance.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-04-08T20:36:29Z",
+      "side": 1,
+      "message": "nit: `internal_address` instead of `internal_addresses` since it\u0027s only one. Also, `internal_address` sounds like it holds the actual address, maybe `use_internal_addr` is a better name?",
+      "range": {
+        "startLine": 216,
+        "startChar": 12,
+        "endLine": 216,
+        "endChar": 31
+      },
+      "revId": "8094df5c07320cf35122c61b9b7b1971b72ccfdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
