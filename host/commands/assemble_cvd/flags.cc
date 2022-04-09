@@ -799,8 +799,10 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
     instance.set_camera_server_port(FLAGS_camera_server_port);
 
     if (FLAGS_protected_vm) {
-      instance.set_virtual_disk_paths(
-          {const_instance.PerInstancePath("os_composite.img")});
+      instance.set_virtual_disk_paths({
+          const_instance.PerInstancePath("os_composite.img"),
+          const_instance.PerInstancePath("data_composite.img"),
+      });
     } else {
       std::vector<std::string> virtual_disk_paths = {
           const_instance.PerInstancePath("persistent_composite.img"),
@@ -808,10 +810,14 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
       if (FLAGS_vm_manager != Gem5Manager::name()) {
         virtual_disk_paths.insert(virtual_disk_paths.begin(),
             const_instance.PerInstancePath("overlay.img"));
+        virtual_disk_paths.push_back(
+            const_instance.PerInstancePath("data_overlay.img"));
       } else {
         // Gem5 already uses CoW wrappers around disk images
         virtual_disk_paths.insert(virtual_disk_paths.begin(),
             tmp_config_obj.os_composite_disk_path());
+        virtual_disk_paths.push_back(
+            const_instance.PerInstancePath("data_disk.img"));
       }
       if (FLAGS_use_sdcard) {
         virtual_disk_paths.push_back(const_instance.sdcard_path());

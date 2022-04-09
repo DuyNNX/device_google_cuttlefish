@@ -191,6 +191,11 @@ Result<const CuttlefishConfig*> InitFilesystemAndCreateConfig(
       preserving.insert("persistent_composite.img");
       preserving.insert("uboot_env.img");
       preserving.insert("factory_reset_protected.img");
+      preserving.insert("data_disk_config.txt");
+      preserving.insert("data_gpt_header.img");
+      preserving.insert("data_gpt_footer.img");
+      preserving.insert("data_disk.img");
+      preserving.insert("data_overlay.img");
       std::stringstream ss;
       for (int i = 0; i < FLAGS_modem_simulator_count; i++) {
         ss.clear();
