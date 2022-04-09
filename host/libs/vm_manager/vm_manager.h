@@ -46,14 +46,14 @@ class VmManager {
   // HVC virtual console ports, block devices cannot be configured to be sinks,
   // so we once again leverage HVC virtual console ports to "bump up" the last
   // assigned virtual disk PCI ID (i.e. 2 disks = 7 hvcs, 1 disks = 8 hvcs)
-  static const int kMaxDisks = 3;
+  static const int kMaxDisks = 4;
 
   // This is the number of virtual disks that contribute to the named partition
   // list (/dev/block/by-name/*) under Android. The partitions names from
   // multiple disks *must not* collide. Normally we have one set of partitions
   // from the powerwashed disk (operating system disk) and another set from
   // the persistent disk
-  static const int kDefaultNumBootDevices = 2;
+  static const int kDefaultNumBootDevices = 3;
 
   virtual ~VmManager() = default;
 
