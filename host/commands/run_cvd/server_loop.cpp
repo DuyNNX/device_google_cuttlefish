@@ -201,14 +201,22 @@ class ServerLoopImpl : public ServerLoop, public Feature {
     if (instance_.start_ap()) {
       overlay_files.emplace_back("ap_overlay.img");
     }
-    for (auto overlay_file : {"overlay.img", "ap_overlay.img"}) {
-      auto overlay_path = instance_.PerInstancePath(overlay_file);
+    for (auto overlay_file : overlay_files) {
+      auto overlay_path = instance_.PerInstancePath(overlay_file.c_str());
       unlink(overlay_path.c_str());
       if (!CreateQcowOverlay(config_.crosvm_binary(),
                              config_.os_composite_disk_path(), overlay_path)) {
         LOG(ERROR) << "CreateQcowOverlay failed";
         return false;
       }
+    }
+    auto data_composite = instance_.PerInstancePath("data_disk.img");
+    auto data_overlay = instance_.PerInstancePath("data_overlay.img");
+    unlink(data_overlay.c_str());
+    if (!CreateQcowOverlay(config_.crosvm_binary(), data_composite,
+                           data_overlay)) {
+      LOG(ERROR) << "CreateQcowOverlay failed";
+      return false;
     }
     return true;
   }
