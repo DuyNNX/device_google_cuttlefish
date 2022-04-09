@@ -25,6 +25,6 @@ system_dlkm /system_dlkm erofs ro wait,logical,first_stage_mount,slotselect,avb=
 system_dlkm /system_dlkm ext4 noatime,ro,errors=panic wait,logical,first_stage_mount,slotselect,avb=vbmeta
 # ZRAM, SD-Card and virtiofs shares
 /dev/block/zram0 none swap defaults zramsize=75%
-/dev/block/vdc1 /sdcard vfat defaults recoveryonly
+/dev/block/vdd1 /sdcard vfat defaults recoveryonly
 /devices/*/block/vdc auto auto defaults voldmanaged=sdcard1:auto,encryptable=userdata
 shared /mnt/vendor/shared virtiofs nosuid,nodev,noatime nofail

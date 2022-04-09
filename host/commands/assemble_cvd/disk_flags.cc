@@ -205,16 +205,6 @@ std::vector<ImagePartition> GetOsCompositeDiskConfig() {
       .image_file_path = AbsolutePath(FLAGS_super_image),
       .read_only = true,
   });
-  partitions.push_back(ImagePartition{
-      .label = "userdata",
-      .image_file_path = AbsolutePath(FLAGS_data_image),
-      .read_only = true,
-  });
-  partitions.push_back(ImagePartition{
-      .label = "metadata",
-      .image_file_path = AbsolutePath(FLAGS_metadata_image),
-      .read_only = true,
-  });
   if (!FLAGS_otheros_root_image.empty()) {
     partitions.push_back(ImagePartition{
         .label = "otheros_esp",
@@ -247,6 +237,30 @@ DiskBuilder OsCompositeDiskBuilder(const CuttlefishConfig& config) {
       .HeaderPath(config.AssemblyPath("os_composite_gpt_header.img"))
       .FooterPath(config.AssemblyPath("os_composite_gpt_footer.img"))
       .CompositeDiskPath(config.os_composite_disk_path())
+      .ResumeIfPossible(FLAGS_resume);
+}
+
+DiskBuilder DataDiskBuilder(const CuttlefishConfig& config) {
+  std::vector<ImagePartition> partitions = {
+      ImagePartition{
+          .label = "metadata",
+          .image_file_path = AbsolutePath(FLAGS_metadata_image),
+          .read_only = true,
+      },
+      ImagePartition{
+          .label = "userdata",
+          .image_file_path = AbsolutePath(FLAGS_data_image),
+          .read_only = true,
+      },
+  };
+  return DiskBuilder()
+      .Partitions(std::move(partitions))
+      .VmManager(config.vm_manager())
+      .CrosvmPath(config.crosvm_binary())
+      .ConfigPath(config.AssemblyPath("data_disk_config.txt"))
+      .HeaderPath(config.AssemblyPath("data_gpt_header.img"))
+      .FooterPath(config.AssemblyPath("data_gpt_footer.img"))
+      .CompositeDiskPath(config.AssemblyPath("data_disk.img"))
       .ResumeIfPossible(FLAGS_resume);
 }
 
@@ -1043,11 +1057,18 @@ Result<void> CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
       }
     }
   }
+  auto data_disk_builder = DataDiskBuilder(config);
+  CF_EXPECT(data_disk_builder.BuildCompositeDiskIfNecessary());
 
   if (!FLAGS_protected_vm) {
     for (auto instance : config.Instances()) {
       os_disk_builder.OverlayPath(instance.PerInstancePath("overlay.img"));
       CF_EXPECT(os_disk_builder.BuildOverlayIfNecessary());
+
+      data_disk_builder.OverlayPath(
+          instance.PerInstancePath("data_overlay.img"));
+      CF_EXPECT(data_disk_builder.BuildOverlayIfNecessary());
+
       if (instance.start_ap()) {
         os_disk_builder.OverlayPath(instance.PerInstancePath("ap_overlay.img"));
         CF_EXPECT(os_disk_builder.BuildOverlayIfNecessary());
