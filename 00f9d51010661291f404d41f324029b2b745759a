@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65df6413_cc5d3860",
+        "filename": "host/commands/run_cvd/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-04-12T21:44:05Z",
+      "side": 1,
+      "message": "nit: This usage of std::move surprised me a little, maybe it\u0027s more readable if you rename `ProcessMonitor::Builder` to `ProcessMonitor::Properties` and do something like this instead?\n```\nProcessMonitor pm(std::move(pm_properties));\n```\nOnce inside pm the properties are not accessible anymore so the same result is achieved.\n\nThis is only a suggestion, you can keep it as is if you prefer.",
+      "range": {
+        "startLine": 219,
+        "startChar": 25,
+        "endLine": 219,
+        "endChar": 34
+      },
+      "revId": "00f9d51010661291f404d41f324029b2b745759a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
