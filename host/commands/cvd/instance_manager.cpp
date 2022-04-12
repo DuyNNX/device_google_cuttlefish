@@ -92,16 +92,14 @@ cvd::Status InstanceManager::CvdFleet(const SharedFD& out,
       // version).
       auto config = CuttlefishConfig::GetFromFile(*config_path);
       if (config) {
-        for (const std::string& instance_name : config->instance_names()) {
-          Command command(group_info.host_binaries_dir + kStatusBin);
-          command.AddParameter("--print");
-          command.AddParameter("--instance_name=", instance_name);
-          command.RedirectStdIO(Subprocess::StdIOChannel::kStdOut, out);
-          command.AddEnvironmentVariable(kCuttlefishConfigEnvVarName,
-                                         *config_path);
-          if (int wait_result = command.Start().Wait(); wait_result != 0) {
-            WriteAll(out, "      (unknown instance status error)");
-          }
+        Command command(group_info.host_binaries_dir + kStatusBin);
+        command.AddParameter("--print");
+        command.AddParameter("--all_instances");
+        command.RedirectStdIO(Subprocess::StdIOChannel::kStdOut, out);
+        command.AddEnvironmentVariable(kCuttlefishConfigEnvVarName,
+                                       *config_path);
+        if (int wait_result = command.Start().Wait(); wait_result != 0) {
+          WriteAll(out, "      (unknown instance status error)");
         }
       }
     }
