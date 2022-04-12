@@ -63,6 +63,30 @@
       },
       "revId": "be77a956a0dd2669300e14423648df51a3f61cea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf2a9a37_547c6a9c",
+        "filename": "host/commands/status/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-04-12T23:08:04Z",
+      "side": 1,
+      "message": "Sorry, I missed that part. That deals with the duplicated output conern. The outer loop of `For each time \"cvd start\" was invoked` means that there can still be multiple json objects in the output if the user invokes `cvd start` multiple times. Will acloud be able to handle that output as well?",
+      "parentUuid": "03dbd0c5_ae76626c",
+      "range": {
+        "startLine": 144,
+        "startChar": 18,
+        "endLine": 144,
+        "endChar": 25
+      },
+      "revId": "be77a956a0dd2669300e14423648df51a3f61cea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
