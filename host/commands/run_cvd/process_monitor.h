@@ -33,29 +33,50 @@ struct MonitorEntry {
 // Keeps track of launched subprocesses, restarts them if they unexpectedly exit
 class ProcessMonitor {
  public:
-  ProcessMonitor(bool restart_subprocesses);
-  // Adds a command to the list of commands to be run and monitored. Can only be
-  // called before StartAndMonitorProcesses is called.
-  Result<void> AddCommand(Command cmd);
-  template <typename T>
-  Result<void> AddCommands(T&& commands) {
-    for (auto& command : commands) {
-      CF_EXPECT(AddCommand(std::move(command)));
-    }
-    return {};
-  }
+  class Builder {
+   public:
+    Builder& RestartSubprocesses(bool) &;
+    Builder RestartSubprocesses(bool) &&;
 
+    Builder& AddCommand(Command) &;
+    Builder AddCommand(Command) &&;
+
+    template <typename T>
+    Builder& AddCommands(T commands) & {
+      for (auto& command : commands) {
+        AddCommand(std::move(command));
+      }
+      return *this;
+    }
+
+    template <typename T>
+    Builder AddCommands(T commands) && {
+      for (auto& command : commands) {
+        AddCommand(std::move(command));
+      }
+      return std::move(*this);
+    }
+
+    ProcessMonitor Build() &&;
+
+   private:
+    bool restart_subprocesses_;
+    std::vector<MonitorEntry> entries_;
+
+    friend class ProcessMonitor;
+  };
   // Start all processes given by AddCommand.
   Result<void> StartAndMonitorProcesses();
   // Stops all monitored subprocesses.
   Result<void> StopMonitoredProcesses();
 
  private:
+  ProcessMonitor(Builder&& builder);
   Result<void> MonitorRoutine();
 
-  bool restart_subprocesses_;
-  std::vector<MonitorEntry> monitored_processes_;
+  Builder input_;
   pid_t monitor_;
   SharedFD monitor_socket_;
 };
+
 }  // namespace cuttlefish
