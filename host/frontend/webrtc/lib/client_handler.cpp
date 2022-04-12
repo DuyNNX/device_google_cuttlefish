@@ -457,6 +457,43 @@ void CameraChannelHandler::OnMessage(const webrtc::DataBuffer &msg) {
                          msg_data + msg.size());
 }
 
+std::vector<webrtc::PeerConnectionInterface::IceServer>
+ClientHandler::ParseIceServersMessage(const Json::Value &message) {
+  std::vector<webrtc::PeerConnectionInterface::IceServer> ret;
+  if (message.isMember("ice_servers") && message["ice_servers"].isArray()) {
+    auto servers = message["ice_servers"];
+    for (int server_idx = 0; server_idx < servers.size(); server_idx++) {
+      auto server = servers[server_idx];
+      webrtc::PeerConnectionInterface::IceServer ice_server;
+      if (!server.isMember("urls") || !server["urls"].isArray()) {
+        // The urls field is required
+        LOG(WARNING)
+            << "Invalid ICE server specification obtained from server: "
+            << server.toStyledString();
+        continue;
+      }
+      auto urls = server["urls"];
+      for (int url_idx = 0; url_idx < urls.size(); url_idx++) {
+        auto url = urls[url_idx];
+        if (!url.isString()) {
+          LOG(WARNING) << "Non string 'urls' field in ice server: "
+                       << url.toStyledString();
+          continue;
+        }
+        ice_server.urls.push_back(url.asString());
+        if (server.isMember("credential") && server["credential"].isString()) {
+          ice_server.password = server["credential"].asString();
+        }
+        if (server.isMember("username") && server["username"].isString()) {
+          ice_server.username = server["username"].asString();
+        }
+        ret.push_back(ice_server);
+      }
+    }
+  }
+  return ret;
+}
+
 std::shared_ptr<ClientHandler> ClientHandler::Create(
     int client_id, std::shared_ptr<ConnectionObserver> observer,
     std::function<void(const Json::Value &)> send_to_client_cb,
