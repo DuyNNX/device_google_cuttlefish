@@ -39,6 +39,30 @@
       },
       "revId": "be77a956a0dd2669300e14423648df51a3f61cea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03dbd0c5_ae76626c",
+        "filename": "host/commands/status/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1317851
+      },
+      "writtenOn": "2022-04-12T23:03:07Z",
+      "side": 1,
+      "message": "I change the logic to use \"--all_instance\" for cvd fleet. (https://android-review.googlesource.com/c/device/google/cuttlefish/+/2060700/1/host/commands/cvd/instance_manager.cpp#97)\n\nSo it will fix the multiple devices problems of JSON format.\n\nHere is one example of output:\n[\n\t{\n\t\t\"adb_serial\" : \"0.0.0.0:6520\",\n\t\t\"assembly_dir\" : \"/usr/local/google/home/herbertxue/cuttlefish/assembly\",\n\t\t\"displays\" : \n\t\t[\n\t\t\t\"720 x 1280 ( 320 )\"\n\t\t],\n\t\t\"instance_dir\" : \"/usr/local/google/home/herbertxue/cuttlefish/instances/cvd-1\",\n\t\t\"instance_name\" : \"cvd-1\",\n\t\t\"status\" : \"Running\",\n\t\t\"web_access\" : \"https:///run/cuttlefish/operator:8443/client.html?deviceId\u003dcvd-1\",\n\t\t\"webrtc_port\" : \"8443\"\n\t},\n\t{\n\t\t\"adb_serial\" : \"0.0.0.0:6521\",\n\t\t\"assembly_dir\" : \"/usr/local/google/home/herbertxue/cuttlefish/assembly\",\n\t\t\"displays\" : \n\t\t[\n\t\t\t\"720 x 1280 ( 320 )\"\n\t\t],\n\t\t\"instance_dir\" : \"/usr/local/google/home/herbertxue/cuttlefish/instances/cvd-2\",\n\t\t\"instance_name\" : \"cvd-2\",\n\t\t\"status\" : \"Running\",\n\t\t\"web_access\" : \"https:///run/cuttlefish/operator:8443/client.html?deviceId\u003dcvd-2\",\n\t\t\"webrtc_port\" : \"8443\"\n\t}\n]",
+      "parentUuid": "fa930aba_72afb515",
+      "range": {
+        "startLine": 144,
+        "startChar": 18,
+        "endLine": 144,
+        "endChar": 25
+      },
+      "revId": "be77a956a0dd2669300e14423648df51a3f61cea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
