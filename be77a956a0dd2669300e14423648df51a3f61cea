@@ -16,6 +16,29 @@
       "message": "herbertxue@herbertxue:~/works/aosp$ cvd fleet\n[\n\t{\n\t\t\"adb_serial\" : \"0.0.0.0:6520\",\n\t\t\"assembly_dir\" : \"/usr/local/google/home/herbertxue/cuttlefish/assembly\",\n\t\t\"displays\" : \n\t\t[\n\t\t\t\"720 x 1280 ( 320 )\"\n\t\t],\n\t\t\"instance_dir\" : \"/usr/local/google/home/herbertxue/cuttlefish/instances/cvd-1\",\n\t\t\"instance_name\" : \"cvd-1\",\n\t\t\"status\" : \"Running\",\n\t\t\"web_access\" : \"https:///run/cuttlefish/operator:8443/client.html?deviceId\u003dcvd-1\",\n\t\t\"webrtc_port\" : \"8443\"\n\t},\n\t{\n\t\t\"adb_serial\" : \"0.0.0.0:6521\",\n\t\t\"assembly_dir\" : \"/usr/local/google/home/herbertxue/cuttlefish/assembly\",\n\t\t\"displays\" : \n\t\t[\n\t\t\t\"720 x 1280 ( 320 )\"\n\t\t],\n\t\t\"instance_dir\" : \"/usr/local/google/home/herbertxue/cuttlefish/instances/cvd-2\",\n\t\t\"instance_name\" : \"cvd-2\",\n\t\t\"status\" : \"Running\",\n\t\t\"web_access\" : \"https:///run/cuttlefish/operator:8443/client.html?deviceId\u003dcvd-2\",\n\t\t\"webrtc_port\" : \"8443\"\n\t}\n]\n",
       "revId": "be77a956a0dd2669300e14423648df51a3f61cea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa930aba_72afb515",
+        "filename": "host/commands/status/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-04-12T17:29:08Z",
+      "side": 1,
+      "message": "The [implementation](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/instance_manager.cpp;l\u003d81;drc\u003d798a78ad85878d075a1bc08fcb7839160e7aa7c0) of `cvd fleet` right now amounts to\n\n - [1] For each time `cvd start` was invoked\n   - [2] For each instance in that group\n     - [3] Run `cvd fleet --print`\n\nThis change causes [3] to print the data for every instance in the same group (i.e. the same `cvd start` invocation, which includes multiple devices if `--num_instances` was used). The loop in [2] means this data will be reported multiple times. [1] also means that it won\u0027t include the data from multiple invocations of `cvd start` in the same JSON object, and the final output will still be a sequence of JSON objects.\n\nAnother possibility here is to consume and interpret `cvd status --print` output inside `cvd`, but something will have to deal with the fact that there are multiple JSON objects being reported.",
+      "range": {
+        "startLine": 144,
+        "startChar": 18,
+        "endLine": 144,
+        "endChar": 25
+      },
+      "revId": "be77a956a0dd2669300e14423648df51a3f61cea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
