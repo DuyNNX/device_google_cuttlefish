@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6790b5f6_12310e4f",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-04-12T23:26:59Z",
+      "side": 1,
+      "message": "Is it possible for multiple `request-offer` messages to come in concurrently? Should these variables be protected with a lock?",
+      "range": {
+        "startLine": 591,
+        "startChar": 2,
+        "endLine": 593,
+        "endChar": 35
+      },
+      "revId": "ca42d148235f35b0b1e9f063b8727ef112e344db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c80aa1e3_dde0c7bd",
         "filename": "host/frontend/webrtc/lib/client_handler.cpp",
         "patchSetId": 2
@@ -19,6 +42,29 @@
         "startChar": 4,
         "endLine": 692,
         "endChar": 6
+      },
+      "revId": "ca42d148235f35b0b1e9f063b8727ef112e344db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c98be5ad_e7709562",
+        "filename": "host/frontend/webrtc/lib/client_handler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-04-12T23:26:59Z",
+      "side": 1,
+      "message": "This is assumed to be non-null and never reassigned. Can it be a reference instead?",
+      "range": {
+        "startLine": 58,
+        "startChar": 6,
+        "endLine": 58,
+        "endChar": 28
       },
       "revId": "ca42d148235f35b0b1e9f063b8727ef112e344db",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
