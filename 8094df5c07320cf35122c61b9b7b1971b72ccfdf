@@ -22,6 +22,30 @@
       },
       "revId": "8094df5c07320cf35122c61b9b7b1971b72ccfdf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15c8371d_4e61c7ac",
+        "filename": "host/commands/test_gce_driver/scoped_instance.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-04-12T20:07:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fb6cfea_cd604bc4",
+      "range": {
+        "startLine": 216,
+        "startChar": 12,
+        "endLine": 216,
+        "endChar": 31
+      },
+      "revId": "8094df5c07320cf35122c61b9b7b1971b72ccfdf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
