@@ -457,6 +457,43 @@ void CameraChannelHandler::OnMessage(const webrtc::DataBuffer &msg) {
                          msg_data + msg.size());
 }
 
+std::vector<webrtc::PeerConnectionInterface::IceServer>
+ClientHandler::ParseIceServersMessage(const Json::Value &message) {
+  std::vector<webrtc::PeerConnectionInterface::IceServer> ret;
+  if (message.isMember("ice_servers") && message["ice_servers"].isArray()) {
+    auto servers = message["ice_servers"];
+    for (int server_idx = 0; server_idx < servers.size(); server_idx++) {
+      auto server = servers[server_idx];
+      webrtc::PeerConnectionInterface::IceServer ice_server;
+      if (!server.isMember("urls") || !server["urls"].isArray()) {
+        // The urls field is required
+        LOG(WARNING)
+            << "Invalid ICE server specification obtained from server: "
+            << server.toStyledString();
+        continue;
+      }
+      auto urls = server["urls"];
+      for (int url_idx = 0; url_idx < urls.size(); url_idx++) {
+        auto url = urls[url_idx];
+        if (!url.isString()) {
+          LOG(WARNING) << "Non string 'urls' field in ice server: "
+                       << url.toStyledString();
+          continue;
+        }
+        ice_server.urls.push_back(url.asString());
+        if (server.isMember("credential") && server["credential"].isString()) {
+          ice_server.password = server["credential"].asString();
+        }
+        if (server.isMember("username") && server["username"].isString()) {
+          ice_server.username = server["username"].asString();
+        }
+        ret.push_back(ice_server);
+      }
+    }
+  }
+  return ret;
+}
+
 std::shared_ptr<ClientHandler> ClientHandler::Create(
     int client_id, std::shared_ptr<ConnectionObserver> observer,
     std::function<void(const Json::Value &)> send_to_client_cb,
@@ -556,6 +593,56 @@ void ClientHandler::AddPendingIceCandidates() {
                                       });
   }
   pending_ice_candidates_.clear();
+}
+
+bool ClientHandler::BuildPeerConnection(const Json::Value &message) {
+  auto ice_servers = ParseIceServersMessage(message);
+  peer_connection_ = connection_builder_->Build(this, ice_servers);
+  if (!peer_connection_) {
+    return false;
+  }
+
+  // Re-add the video and audio tracks after the peer connection has been
+  // created
+  decltype(displays_) tmp_displays;
+  tmp_displays.swap(displays_);
+  for (auto &pair : tmp_displays) {
+    auto &video_track = pair.first;
+    auto &label = pair.second;
+    if (!AddDisplay(video_track, label)) {
+      return false;
+    }
+  }
+  decltype(audio_streams_) tmp_audio_streams;
+  tmp_audio_streams.swap(audio_streams_);
+  for (auto &pair : tmp_audio_streams) {
+    auto &audio_track = pair.first;
+    auto &label = pair.second;
+    if (!AddAudio(audio_track, label)) {
+      return false;
+    }
+  }
+
+  // libwebrtc configures the video encoder with a start bitrate of just 300kbs
+  // which causes it to drop the first 4 frames it receives. Any value over 2Mbs
+  // will be capped at 2Mbs when passed to the encoder by the peer_connection
+  // object, so we pass the maximum possible value here.
+  webrtc::BitrateSettings bitrate_settings;
+  bitrate_settings.start_bitrate_bps = 2000000;  // 2Mbs
+  peer_connection_->SetBitrate(bitrate_settings);
+
+  // At least one data channel needs to be created on the side that makes the
+  // SDP offer (the device) for data channels to be enabled at all.
+  // This channel is meant to carry control commands from the client.
+  auto control_channel = peer_connection_->CreateDataChannel(
+      "device-control", nullptr /* config */);
+  if (!control_channel) {
+    LOG(ERROR) << "Failed to create control data channel";
+    return false;
+  }
+  control_handler_.reset(new ControlChannelHandler(control_channel, observer_));
+
+  return true;
 }
 
 void ClientHandler::OnCreateSDPSuccess(
