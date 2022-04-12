@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc92727b_69d0303b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1317851
+      },
+      "writtenOn": "2022-04-12T12:28:43Z",
+      "side": 1,
+      "message": "herbertxue@herbertxue:~/works/aosp$ cvd fleet\n[\n\t{\n\t\t\"adb_serial\" : \"0.0.0.0:6520\",\n\t\t\"assembly_dir\" : \"/usr/local/google/home/herbertxue/cuttlefish/assembly\",\n\t\t\"displays\" : \n\t\t[\n\t\t\t\"720 x 1280 ( 320 )\"\n\t\t],\n\t\t\"instance_dir\" : \"/usr/local/google/home/herbertxue/cuttlefish/instances/cvd-1\",\n\t\t\"instance_name\" : \"cvd-1\",\n\t\t\"status\" : \"Running\",\n\t\t\"web_access\" : \"https:///run/cuttlefish/operator:8443/client.html?deviceId\u003dcvd-1\",\n\t\t\"webrtc_port\" : \"8443\"\n\t},\n\t{\n\t\t\"adb_serial\" : \"0.0.0.0:6521\",\n\t\t\"assembly_dir\" : \"/usr/local/google/home/herbertxue/cuttlefish/assembly\",\n\t\t\"displays\" : \n\t\t[\n\t\t\t\"720 x 1280 ( 320 )\"\n\t\t],\n\t\t\"instance_dir\" : \"/usr/local/google/home/herbertxue/cuttlefish/instances/cvd-2\",\n\t\t\"instance_name\" : \"cvd-2\",\n\t\t\"status\" : \"Running\",\n\t\t\"web_access\" : \"https:///run/cuttlefish/operator:8443/client.html?deviceId\u003dcvd-2\",\n\t\t\"webrtc_port\" : \"8443\"\n\t}\n]\n",
+      "revId": "be77a956a0dd2669300e14423648df51a3f61cea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
