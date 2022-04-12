@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df7d71bc_dfe5ed10",
+        "filename": "host/commands/test_gce_driver/cvd_test_gce_driver.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-04-12T20:07:05Z",
+      "side": 1,
+      "message": "Removed the other check.",
+      "parentUuid": "a683f35c_b4cf65c5",
+      "range": {
+        "startLine": 248,
+        "startChar": 10,
+        "endLine": 248,
+        "endChar": 14
+      },
+      "revId": "edf12425e3e058073c24ae76ff2ffb523ba3e994",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7ed1fe1_4d6eb6f7",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-04-08T20:23:01Z",
       "side": 1,
       "message": "are these two checks needed? is the return of `SharedFD::Pipe()` not enough to guarantee the two pipes are open?",
+      "range": {
+        "startLine": 248,
+        "startChar": 15,
+        "endLine": 256,
+        "endChar": 9
+      },
+      "revId": "edf12425e3e058073c24ae76ff2ffb523ba3e994",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16d70aea_8f8a2c27",
+        "filename": "host/commands/test_gce_driver/cvd_test_gce_driver.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-04-12T20:07:05Z",
+      "side": 1,
+      "message": "Yeah this is probably overly defensive, I\u0027ll remove the check to make it simpler.",
+      "parentUuid": "a7ed1fe1_4d6eb6f7",
       "range": {
         "startLine": 248,
         "startChar": 15,
