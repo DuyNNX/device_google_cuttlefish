@@ -26,6 +26,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3df4699_805a30cf",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-04-12T23:02:11Z",
+      "side": 1,
+      "message": "nit: This could also be written as a guard clause to indent the function less.",
+      "range": {
+        "startLine": 463,
+        "startChar": 2,
+        "endLine": 463,
+        "endChar": 76
+      },
+      "revId": "4a02d33a500020be3391175dd7119af24ce4cae1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b317c331_8e621f98",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-04-12T23:02:11Z",
+      "side": 1,
+      "message": "nit: this could be a for-each loop, as `Json::Value` supports `begin()` and `end()`.",
+      "range": {
+        "startLine": 465,
+        "startChar": 4,
+        "endLine": 466,
+        "endChar": 40
+      },
+      "revId": "4a02d33a500020be3391175dd7119af24ce4cae1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29c3485b_5d53f3aa",
         "filename": "host/frontend/webrtc/lib/client_handler.cpp",
         "patchSetId": 2
