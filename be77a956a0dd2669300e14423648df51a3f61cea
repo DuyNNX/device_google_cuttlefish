@@ -111,6 +111,30 @@
       },
       "revId": "be77a956a0dd2669300e14423648df51a3f61cea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae457434_0dd56362",
+        "filename": "host/commands/status/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-04-13T23:14:26Z",
+      "side": 1,
+      "message": "But if `acloud create` starts delegating to `cvd start` that would hit the multiple instance folders -\u003e multiple result objects for `cvd fleet` case pretty easily right? There\u0027s one `cvd` server shared between all of the instance directories.",
+      "parentUuid": "fa01ac4b_ad108026",
+      "range": {
+        "startLine": 144,
+        "startChar": 18,
+        "endLine": 144,
+        "endChar": 25
+      },
+      "revId": "be77a956a0dd2669300e14423648df51a3f61cea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
