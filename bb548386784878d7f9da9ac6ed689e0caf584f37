@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ae9f9de_c3e45f20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-04-13T18:32:00Z",
+      "side": 1,
+      "message": "1- Extracted the common part between CreateOsCompositeDisk and CreatePersistentCompositeDisk functions into new function \"CreateCompositeDiskCommon\"\n\n2- Changed function returns to Result\u003cvoid\u003e instead of boolean\n\n3- moved out the \"out of disk space\"check from CreateOsCompositeDisk to CreateDynamicDiskFiles.",
+      "revId": "bb548386784878d7f9da9ac6ed689e0caf584f37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
