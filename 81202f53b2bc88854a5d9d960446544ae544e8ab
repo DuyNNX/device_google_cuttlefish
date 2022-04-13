@@ -16,6 +16,24 @@
       "message": "Just wondering. Would this be 2022, or 2019?",
       "revId": "81202f53b2bc88854a5d9d960446544ae544e8ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ebd0354_831df2f9",
+        "filename": "host/commands/assemble_cvd/disk_builder.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-04-13T23:47:37Z",
+      "side": 1,
+      "message": "Good catch, this is a copy-paste mistake.",
+      "parentUuid": "fc2e4389_ecbc8248",
+      "revId": "81202f53b2bc88854a5d9d960446544ae544e8ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
