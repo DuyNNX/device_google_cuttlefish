@@ -16,6 +16,24 @@
       "message": "Jason: Thanks. Can we bypass presubmit in this case, or is it best to try again later?",
       "revId": "6338a83aaf261b5f63b1974f2654c4cdfa0eced5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e843e052_1b48c523",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-04-13T20:59:56Z",
+      "side": 1,
+      "message": "Looks like a preexisting issue that seems unrelated (b/228638339). Okay to bypass.",
+      "parentUuid": "ace904b8_04d92332",
+      "revId": "6338a83aaf261b5f63b1974f2654c4cdfa0eced5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
