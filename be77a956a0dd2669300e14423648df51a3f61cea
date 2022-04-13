@@ -87,6 +87,30 @@
       },
       "revId": "be77a956a0dd2669300e14423648df51a3f61cea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa01ac4b_ad108026",
+        "filename": "host/commands/status/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1317851
+      },
+      "writtenOn": "2022-04-13T07:30:03Z",
+      "side": 1,
+      "message": "Currently Acloud local instance for one instance folder only accept one \"cvd start\" command. But for the logic seems cvd already supports multiple \"cvd start\" commands with different binary.",
+      "parentUuid": "bf2a9a37_547c6a9c",
+      "range": {
+        "startLine": 144,
+        "startChar": 18,
+        "endLine": 144,
+        "endChar": 25
+      },
+      "revId": "be77a956a0dd2669300e14423648df51a3f61cea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
