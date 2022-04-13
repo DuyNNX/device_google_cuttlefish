@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfe3a2bf_2dec1852",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115178
+      },
+      "writtenOn": "2022-04-13T20:15:33Z",
+      "side": 1,
+      "message": "Waiting on build/test results still, but this should fix the issue in the referenced bug.",
+      "revId": "f59dc6f9bd5736f17061f09020017f658fff8d44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
