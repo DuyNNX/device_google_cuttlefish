@@ -140,6 +140,7 @@ class ConvertAcloudCreateCommand {
       auto build = build_id.value_or(branch.value_or("aosp-master"));
       fetch_command.add_args(build + target);
     }
+    *fetch_command.mutable_working_directory() = dir;
     auto& fetch_env = *fetch_command.mutable_env();
     auto host_artifacts_path =
         request.Message().command_request().env().find("ANDROID_HOST_OUT");
@@ -163,6 +164,7 @@ class ConvertAcloudCreateCommand {
     start_env["ANDROID_PRODUCT_OUT"] = dir;
     start_env["CUTTLEFISH_INSTANCE"] = std::to_string(lock->Instance());
     start_env["HOME"] = dir;
+    *start_command.mutable_working_directory() = dir;
 
     std::vector<SharedFD> fds;
     if (verbose) {
