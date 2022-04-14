@@ -652,6 +652,13 @@ int FileInstance::UNMANAGED_Dup2(int newfd) {
   return rval;
 }
 
+int FileInstance::Fchdir() {
+  errno = 0;
+  int rval = TEMP_FAILURE_RETRY(fchdir(fd_));
+  errno_ = errno;
+  return rval;
+}
+
 int FileInstance::Fcntl(int command, int value) {
   errno = 0;
   int rval = TEMP_FAILURE_RETRY(fcntl(fd_, command, value));
