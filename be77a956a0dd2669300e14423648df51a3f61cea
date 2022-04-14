@@ -135,6 +135,30 @@
       },
       "revId": "be77a956a0dd2669300e14423648df51a3f61cea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "335e39fa_963a6f0e",
+        "filename": "host/commands/status/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1317851
+      },
+      "writtenOn": "2022-04-14T11:10:44Z",
+      "side": 1,
+      "message": "For each instance folder (like /tmp/acloud_cvd_temp/local-instance-1) will only have one \"cvd start\" command. So Acloud would not meet the loop : [1] For each time `cvd start` was invoked.\n\nIn current stage, Acloud will ask to delete the instances if using the same local instance folder.",
+      "parentUuid": "ae457434_0dd56362",
+      "range": {
+        "startLine": 144,
+        "startChar": 18,
+        "endLine": 144,
+        "endChar": 25
+      },
+      "revId": "be77a956a0dd2669300e14423648df51a3f61cea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
