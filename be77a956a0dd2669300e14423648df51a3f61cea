@@ -159,6 +159,30 @@
       },
       "revId": "be77a956a0dd2669300e14423648df51a3f61cea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afd44127_a6948c1a",
+        "filename": "host/commands/status/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-04-14T21:41:12Z",
+      "side": 1,
+      "message": "I don\u0027t see why it\u0027s significant that each instance folder has only one `cvd start` invocation. There\u0027s only one `cvd` server across the entire machine. It\u0027s shared between all instance directories. If `acloud` calls `HOME\u003d/tmp/acloud_cvd_temp/local-instance-1 cvd start` and then `HOME\u003d/tmp/acloud_cvd_temp/local-instance-2 cvd start` it doesn\u0027t matter what directory `cvd fleet` is called in later, it will always report the device from local-instance-1 and then the device from local-instance-2.",
+      "parentUuid": "335e39fa_963a6f0e",
+      "range": {
+        "startLine": 144,
+        "startChar": 18,
+        "endLine": 144,
+        "endChar": 25
+      },
+      "revId": "be77a956a0dd2669300e14423648df51a3f61cea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
