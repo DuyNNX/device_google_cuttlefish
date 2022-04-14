@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02932c5a_90d63281",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1542950
+      },
+      "writtenOn": "2022-04-14T00:02:25Z",
+      "side": 1,
+      "message": "Bypass presubmit due to unrelated bugs. Manually tested CF and no data issues.",
+      "revId": "9db84876e0986f14076fbd8343b11709704c30ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
