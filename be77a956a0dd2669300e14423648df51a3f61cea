@@ -207,6 +207,30 @@
       },
       "revId": "be77a956a0dd2669300e14423648df51a3f61cea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c414610_e57f6940",
+        "filename": "host/commands/status/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-04-15T08:54:37Z",
+      "side": 1,
+      "message": "As written here both `cvd fleet` commands will each return the data of the devices in one folder, followed by the data of the devices in the second folder. `cvd fleet` doesn\u0027t track what directory it\u0027s being called from to behave differently if it\u0027s called from local-instance-1 or local-instance-2. Even if the `cvd` binaries being called are from different `bin` directories, they\u0027re both client processes that request a response from the same background server process.",
+      "parentUuid": "fc2c6ae0_e7cac412",
+      "range": {
+        "startLine": 144,
+        "startChar": 18,
+        "endLine": 144,
+        "endChar": 25
+      },
+      "revId": "be77a956a0dd2669300e14423648df51a3f61cea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
