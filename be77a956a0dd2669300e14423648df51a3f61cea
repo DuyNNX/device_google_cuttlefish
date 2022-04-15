@@ -183,6 +183,30 @@
       },
       "revId": "be77a956a0dd2669300e14423648df51a3f61cea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc2c6ae0_e7cac412",
+        "filename": "host/commands/status/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1317851
+      },
+      "writtenOn": "2022-04-15T08:47:28Z",
+      "side": 1,
+      "message": "The Acloud list logic is to check each instance folder have any AVDs. So it would be like \"/tmp/acloud_cvd_temp/local-instance-1/host/bin/cvd fleet\", then \"/tmp/acloud_cvd_temp/local-instance-2/host/bin/cvd fleet\" to get AVDs information.\n\nOne instance folder map to one \"cvd start\" is like 1st time command: \"cvd start -instance_dir /tmp/acloud_cvd_temp/local-instance-1\". Then 2nd time Acloud create: \"cvd start -instance_dir /tmp/acloud_cvd_temp/local-instance-2\"",
+      "parentUuid": "afd44127_a6948c1a",
+      "range": {
+        "startLine": 144,
+        "startChar": 18,
+        "endLine": 144,
+        "endChar": 25
+      },
+      "revId": "be77a956a0dd2669300e14423648df51a3f61cea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
