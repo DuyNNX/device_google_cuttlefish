@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "257fc86f_ef3f05c7",
+        "filename": "common/libs/fs/shared_fd.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-04-19T15:24:20Z",
+      "side": 1,
+      "message": "What do you think of making this static function of SharedFD just like Open or Dup? I might be wrong; fchdir exists and is used like fchdir(fd). I guess the user of the Fchdir might firstly try to use Fchdir(shared_fd)? Perhaps, it could be just me.",
+      "revId": "9146f7238d51eb358a03f7c20bcdda6caa442e74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
