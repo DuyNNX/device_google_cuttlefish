@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3296224_e686f3c7",
+        "filename": "host/commands/gnss_grpc_proxy/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-04-20T20:08:30Z",
+      "side": 1,
+      "message": "nit: extra line",
+      "revId": "a8e2aeb0c60a7919a28c48cff41bae745652da05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
