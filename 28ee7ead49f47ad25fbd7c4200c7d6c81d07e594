@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29e4c775_4f74c325",
+        "filename": "host/commands/secure_env/primary_key_builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-04-21T16:23:18Z",
+      "side": 1,
+      "message": "It was the intention of the code, and will fix it to describe what it does, or remove it.",
+      "parentUuid": "dcd1b77d_0c41dba2",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 5
+      },
+      "revId": "28ee7ead49f47ad25fbd7c4200c7d6c81d07e594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39905e5d_66e53d5a",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-04-21T05:48:52Z",
       "side": 1,
       "message": "`CreateSigningKey` would be more descriptive than `CreateDefaultKey`.",
+      "range": {
+        "startLine": 41,
+        "startChar": 23,
+        "endLine": 41,
+        "endChar": 39
+      },
+      "revId": "28ee7ead49f47ad25fbd7c4200c7d6c81d07e594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0c03faa_c8c4a86d",
+        "filename": "host/commands/secure_env/primary_key_builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-04-21T16:23:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39905e5d_66e53d5a",
       "range": {
         "startLine": 41,
         "startChar": 23,
