@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14c8335b_469a6f82",
+        "filename": "host/commands/secure_env/tpm_keymaster_context.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-04-21T17:59:38Z",
+      "side": 1,
+      "message": "I think we could leave this unresolved for now until we talk. However, the HMAC for confui_sign_server makes `hmac-\u003esize_` equal to `kConfirmationTokenSize` that is 32. The return type looked like bigger, a union type. I guessed the internal implementation may be responsible for setting the actual size.",
+      "parentUuid": "fab623a0_8c29e6f6",
+      "range": {
+        "startLine": 594,
+        "startChar": 15,
+        "endLine": 594,
+        "endChar": 62
+      },
+      "revId": "d7e7821fcc8850a93089c219deb435b639dacc32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3daace51_be10e79c",
         "filename": "host/commands/secure_env/tpm_keymaster_context.h",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2022-04-21T05:50:17Z",
       "side": 1,
       "message": "nit: Please also add a method for this to [ProxyKeymasterContext](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/secure_env/proxy_keymaster_context.h;drc\u003df63ddced81ec91f6a4ae40ea1a1b21685d5b96ff) to pass through to this.",
+      "range": {
+        "startLine": 116,
+        "startChar": 20,
+        "endLine": 116,
+        "endChar": 43
+      },
+      "revId": "d7e7821fcc8850a93089c219deb435b639dacc32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2714480a_defa8f53",
+        "filename": "host/commands/secure_env/tpm_keymaster_context.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-04-21T17:59:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3daace51_be10e79c",
       "range": {
         "startLine": 116,
         "startChar": 20,

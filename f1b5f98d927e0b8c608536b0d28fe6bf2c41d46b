@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52031ff8_6c574d31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-04-21T17:59:38Z",
+      "side": 1,
+      "message": "I guess that TpmHmac call sets the length 32, `kConfirmationTokenSize`. If there was padding and it was in the middle, how would we extract what we need from there? Is there a standard definition for the padding rule?",
+      "revId": "f1b5f98d927e0b8c608536b0d28fe6bf2c41d46b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
