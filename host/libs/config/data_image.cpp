@@ -35,6 +35,11 @@ const std::string kM5 = "";
 // These are the paths Debian installs the monoliths to. If another distro
 // uses an alternative monolith path, add it to this table
 const std::pair<std::string, std::string> kGrubBlobTable[] = {
+    {"/usr/local/google/home/rammuthiah/multiboot-00.bin", "multiboot-00.bin"},
+    {"/usr/local/google/home/rammuthiah/multiboot-01.bin", "multiboot-01.bin"},
+    {"/usr/local/google/home/rammuthiah/fuchsia-ssh.zbi", "fuchsia-ssh.zbi"},
+    {"/usr/local/google/home/rammuthiah/zedboot.zbi", "zedboot.zbi"},
+    {"/usr/lib/grub/i386-efi/multiboot.mod", "multiboot.mod"},
     {"/usr/lib/grub/i386-efi/monolithic/grubia32.efi", kBootPathIA32},
     {"/usr/lib/grub/arm64-efi/monolithic/grubaa64.efi", kBootPathAA64},
 };
