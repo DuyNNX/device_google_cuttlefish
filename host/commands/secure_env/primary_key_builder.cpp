@@ -116,6 +116,13 @@ TpmObjectSlot PrimaryKeyBuilder::CreateKey(
   return key_slot;
 }
 
+TpmObjectSlot PrimaryKeyBuilder::CreateDefaultKey(
+    TpmResourceManager& resource_manager, const std::string& unique_data) {
+  auto key_builder = PrimaryKeyBuilder();
+  key_builder.UniqueData(unique_data);
+  return key_builder.CreateKey(resource_manager);
+}
+
 std::function<TpmObjectSlot(TpmResourceManager&)>
 SigningKeyCreator(const std::string& unique) {
   return [unique](TpmResourceManager& resource_manager) {
