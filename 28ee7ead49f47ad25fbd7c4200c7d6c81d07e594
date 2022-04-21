@@ -22,6 +22,29 @@
       },
       "revId": "28ee7ead49f47ad25fbd7c4200c7d6c81d07e594",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39905e5d_66e53d5a",
+        "filename": "host/commands/secure_env/primary_key_builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-04-21T05:48:52Z",
+      "side": 1,
+      "message": "`CreateSigningKey` would be more descriptive than `CreateDefaultKey`.",
+      "range": {
+        "startLine": 41,
+        "startChar": 23,
+        "endLine": 41,
+        "endChar": 39
+      },
+      "revId": "28ee7ead49f47ad25fbd7c4200c7d6c81d07e594",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
