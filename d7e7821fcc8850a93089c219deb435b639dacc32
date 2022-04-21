@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f4ca217_eeffd6e2",
+        "filename": "host/commands/secure_env/tpm_keymaster_context.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-04-21T20:03:28Z",
+      "side": 1,
+      "message": "We\u0027ve discussed offline, and decided to add `CHECK(hmac-\u003esize_ \u003d\u003d kConfirmatioTokenSize)`. It should be, and when it fails, that must be fixed outside Cuttlefish.",
+      "parentUuid": "14c8335b_469a6f82",
+      "range": {
+        "startLine": 594,
+        "startChar": 15,
+        "endLine": 594,
+        "endChar": 62
+      },
+      "revId": "d7e7821fcc8850a93089c219deb435b639dacc32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3daace51_be10e79c",
