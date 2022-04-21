@@ -22,6 +22,30 @@
       },
       "revId": "46a27141b4593699475a6cd3217750fbc769fa9e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "743b3307_adfad97e",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-04-21T22:48:27Z",
+      "side": 1,
+      "message": "Ah good catch, for parity with the original this should actually be `|| errno \u003d\u003d EEXIST` now rather than `\u0026\u0026 errno !\u003d EEXIST`.",
+      "parentUuid": "c824a7a5_ad0d667f",
+      "range": {
+        "startLine": 447,
+        "startChar": 63,
+        "endLine": 448,
+        "endChar": 33
+      },
+      "revId": "46a27141b4593699475a6cd3217750fbc769fa9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
