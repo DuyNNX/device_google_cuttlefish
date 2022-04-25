@@ -53,6 +53,7 @@ import m5
 from m5.util import addToPath
 from m5.objects import *
 from m5.options import *
+from m5.objects.Ethernet import NSGigE, IGbE_igb, IGbE_e1000
 from common import SysPaths
 from common import ObjectList
 from common import MemConfig
@@ -77,6 +78,7 @@ const std::string fs_mem_pci = R"CPP_STR_END(
     disk_image.child.image_file = SysPaths.disk(each_item)
     pci_devices.append(PciVirtIO(vio=VirtIOBlock(image=disk_image)))
 
+  pci_devices.append(IGbE_e1000(pci_bus=0, pci_dev=0, pci_func=0, InterruptLine=1, InterruptPin=1))
   root.system.pci_devices = pci_devices
   for pci_device in root.system.pci_devices:
     root.system.attach_pci(pci_device)
