@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6de35aa6_e737d7b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1015499
+      },
+      "writtenOn": "2022-04-26T12:40:38Z",
+      "side": 1,
+      "message": "This same pattern is used elsewhere in the Cuttlefish project.",
+      "revId": "b617c0eabb006528b28754ba58f449b8060607c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
