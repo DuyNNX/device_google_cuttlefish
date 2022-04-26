@@ -51,6 +51,23 @@
       "parentUuid": "6de35aa6_e737d7b9",
       "revId": "b617c0eabb006528b28754ba58f449b8060607c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1a688bd_48613252",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1015499
+      },
+      "writtenOn": "2022-04-26T21:19:54Z",
+      "side": 1,
+      "message": "Hi,\n\nI am trying to understand the procedure on this gerrit. Sorry if I should not have bothered you.\n\nAlex ",
+      "revId": "b617c0eabb006528b28754ba58f449b8060607c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
