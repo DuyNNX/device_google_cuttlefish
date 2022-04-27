@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3ddc6e5_3555e569",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-04-27T16:20:29Z",
+      "side": 1,
+      "message": "No locks are needed. These messages are guaranteed to come sequentially because they are all handled in the same thread (application thread IIRC).",
+      "parentUuid": "6790b5f6_12310e4f",
+      "range": {
+        "startLine": 591,
+        "startChar": 2,
+        "endLine": 593,
+        "endChar": 35
+      },
+      "revId": "ca42d148235f35b0b1e9f063b8727ef112e344db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c80aa1e3_dde0c7bd",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d9d1b69_04d22a5a",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-04-27T16:20:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c80aa1e3_dde0c7bd",
+      "range": {
+        "startLine": 692,
+        "startChar": 4,
+        "endLine": 692,
+        "endChar": 6
+      },
+      "revId": "ca42d148235f35b0b1e9f063b8727ef112e344db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c98be5ad_e7709562",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-04-12T23:26:59Z",
       "side": 1,
       "message": "This is assumed to be non-null and never reassigned. Can it be a reference instead?",
+      "range": {
+        "startLine": 58,
+        "startChar": 6,
+        "endLine": 58,
+        "endChar": 28
+      },
+      "revId": "ca42d148235f35b0b1e9f063b8727ef112e344db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "340b202d_f0e6454a",
+        "filename": "host/frontend/webrtc/lib/client_handler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-04-27T16:20:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c98be5ad_e7709562",
       "range": {
         "startLine": 58,
         "startChar": 6,
