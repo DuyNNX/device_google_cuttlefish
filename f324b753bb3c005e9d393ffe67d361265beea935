@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30439e4d_f9240d5d",
+        "filename": "tools/create_base_image_arm.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1870730
+      },
+      "writtenOn": "2022-04-28T13:51:30Z",
+      "side": 1,
+      "message": "I would check for these individually.\n\nThen check to see if they actually exist.\n\nActually, isn\u0027t this what happens below anyway?\n\nWhat was the error message you encountered when these weren\u0027t supplied?\n\n... and why didn\u0027t the current error checking pick this up?\n\nAlso, looking at the usage below, [IMAGE] looks to be optional.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 88
+      },
+      "revId": "f324b753bb3c005e9d393ffe67d361265beea935",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
