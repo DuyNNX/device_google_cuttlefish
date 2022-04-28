@@ -267,7 +267,10 @@ DEFINE_bool(kgdb, false, "Configure the virtual device for debugging the kernel 
 DEFINE_bool(start_gnss_proxy, false, "Whether to start the gnss proxy.");
 
 DEFINE_string(gnss_file_path, "",
-              "Local gnss file path for the gnss proxy");
+              "Local gnss raw measurement file path for the gnss proxy");
+
+DEFINE_string(fixed_location_file_path, "",
+              "Local fixed location file path for the gnss proxy");
 
 // by default, this modem-simulator is disabled
 DEFINE_bool(enable_modem_simulator, true,
@@ -733,6 +736,8 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
     num_instances.push_back(GetInstance() + i);
   }
   std::vector<std::string> gnss_file_paths = android::base::Split(FLAGS_gnss_file_path, ",");
+  std::vector<std::string> fixed_location_file_paths =
+      android::base::Split(FLAGS_fixed_location_file_path, ",");
 
   bool is_first_instance = true;
   for (const auto& num : num_instances) {
@@ -796,6 +801,9 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
 
     if (num <= gnss_file_paths.size()) {
       instance.set_gnss_file_path(gnss_file_paths[num-1]);
+    }
+    if (num <= fixed_location_file_paths.size()) {
+      instance.set_fixed_location_file_path(fixed_location_file_paths[num - 1]);
     }
 
     instance.set_camera_server_port(FLAGS_camera_server_port);
