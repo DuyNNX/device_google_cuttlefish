@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "370ddc93_7546b802",
+        "filename": "common/libs/utils/KmlParser.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-04-28T16:42:56Z",
+      "side": 1,
+      "message": "Fix the year in this and other files.",
+      "revId": "b0c5decf68a42569c702afd50a68174f73d8ad8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
