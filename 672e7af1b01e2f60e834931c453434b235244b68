@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "524e832c_8ac7e481",
+        "filename": "shared/sepolicy/vendor/genfs_contexts",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-04-28T16:40:50Z",
+      "side": 0,
+      "message": "What is causing these changes to be necessary?",
+      "revId": "672e7af1b01e2f60e834931c453434b235244b68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
