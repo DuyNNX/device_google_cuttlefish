@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7fa5b7a_cef38a8d",
+        "filename": "host/cvd_import_locations/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-04-28T16:45:08Z",
+      "side": 1,
+      "message": "AOSP boilerplate missing",
+      "revId": "ff289bc8ecccf757b5998120273da27010fa29cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d61118a_6fbcf5dd",
+        "filename": "host/cvd_import_locations/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-04-28T16:45:08Z",
+      "side": 1,
+      "message": "Probably sufficient to have this in the commit message, or if you want it to be baked in the source, add a --help gflag.",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 2
+      },
+      "revId": "ff289bc8ecccf757b5998120273da27010fa29cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
