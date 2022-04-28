@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb39265e_a62cd2bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-04-28T18:44:50Z",
+      "side": 1,
+      "message": "Tested in https://android-build.googleplex.com/builds/abtd/run/L64200000954293315",
+      "revId": "48a92c896084672828b0a64b2955112cee84f4a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
