@@ -36,6 +36,7 @@ cc_library {
         "socket2socket_proxy.cpp",
         "StringParse.cpp",
         "GpxParser.cpp",
+        "KmlParser.cpp",
     ],
     shared: {
         shared_libs: [
