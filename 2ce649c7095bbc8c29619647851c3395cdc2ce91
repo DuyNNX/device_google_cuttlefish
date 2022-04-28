@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e20faf62_c9597618",
+        "filename": "common/libs/utils/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-04-28T16:42:18Z",
+      "side": 1,
+      "message": "Add a note why this can\u0027t be static (if it can\u0027t).",
+      "revId": "2ce649c7095bbc8c29619647851c3395cdc2ce91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a7f3ab2_b2bfb019",
+        "filename": "common/libs/utils/GpsFix.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-04-28T16:42:18Z",
+      "side": 1,
+      "message": "Fix the year in this and other files.",
+      "revId": "2ce649c7095bbc8c29619647851c3395cdc2ce91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
