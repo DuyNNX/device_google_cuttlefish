@@ -24,6 +24,11 @@ if [ -z $ANDROID_BUILD_TOP ]; then
 	exit 1
 fi
 
+if [[ $# -le 2 ]] ; then
+    echo "error: Please provide the argument path for 'UBOOT_REPO, KERNEL_REPO & IMAGE'"
+    exit 1
+fi
+
 source "${ANDROID_BUILD_TOP}/external/shflags/shflags"
 
 DEFINE_boolean p1 \
