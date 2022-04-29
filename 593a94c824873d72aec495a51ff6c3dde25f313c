@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77787060_322b0635",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-04-29T21:23:35Z",
+      "side": 1,
+      "message": "It looks like the new \"fixed location\" format replaces the existing \"NMEA\" implementation, was that not used?",
+      "range": {
+        "startLine": 7,
+        "startChar": 31,
+        "endLine": 7,
+        "endChar": 37
+      },
+      "revId": "593a94c824873d72aec495a51ff6c3dde25f313c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d0f4ee8_ff961373",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-04-29T21:23:35Z",
+      "side": 1,
+      "message": "This is unsafe when the user gives `--base_instance_num\u003d#` for numbers higher than 1. e.g. with the flags `--base_instance_num\u003d4 --num_instances\u003d3` the instance numbers will range from 4 to 6.",
+      "range": {
+        "startLine": 806,
+        "startChar": 69,
+        "endLine": 806,
+        "endChar": 78
+      },
+      "revId": "593a94c824873d72aec495a51ff6c3dde25f313c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c1b29b5_18e45f85",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-04-29T21:23:35Z",
+      "side": 1,
+      "message": "This needs either need a separate thread or to be converted into a select loop. If the other side of either of these descriptors being written into stops consuming data, it could get stuck forever in the `EWOULDBLOCK` / `EAGAIN` loop.\n\nThe select loop would also help get rid of the `std::this_thread::sleep_for` logic which is not ideal.",
+      "range": {
+        "startLine": 281,
+        "startChar": 8,
+        "endLine": 281,
+        "endChar": 26
+      },
+      "revId": "593a94c824873d72aec495a51ff6c3dde25f313c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fff8986_5e93ba09",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-04-29T21:23:35Z",
+      "side": 1,
+      "message": "I believe this will break any existing clients built against the old definition. Is the new implementation intended to have different behavior?",
+      "range": {
+        "startLine": 11,
+        "startChar": 6,
+        "endLine": 11,
+        "endChar": 13
+      },
+      "revId": "593a94c824873d72aec495a51ff6c3dde25f313c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
