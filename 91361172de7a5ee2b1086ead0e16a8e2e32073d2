@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67dd2af9_6bc927d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1135739
+      },
+      "writtenOn": "2022-04-29T02:12:09Z",
+      "side": 1,
+      "message": "This is backport of the arm64 mkenvimage tool from tm to sc. Request for Dr.No approval.",
+      "revId": "91361172de7a5ee2b1086ead0e16a8e2e32073d2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
