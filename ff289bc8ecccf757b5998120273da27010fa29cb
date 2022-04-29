@@ -39,6 +39,30 @@
       },
       "revId": "ff289bc8ecccf757b5998120273da27010fa29cb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecb192f8_5f21c618",
+        "filename": "host/cvd_import_locations/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-04-29T22:09:13Z",
+      "side": 1,
+      "message": "The gflags way of adding this text is to use [`gflags::SetUsageMessage`](https://cs.android.com/android/platform/superproject/+/master:external/gflags/android/gflags/gflags.h;l\u003d327;drc\u003dddeb4c2377f11f41be8e2404caa7395dd2fbf928).",
+      "parentUuid": "9d61118a_6fbcf5dd",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 2
+      },
+      "revId": "ff289bc8ecccf757b5998120273da27010fa29cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
