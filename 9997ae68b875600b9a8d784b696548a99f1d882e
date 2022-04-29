@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "855a4bc2_f08d4197",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-04-29T21:30:32Z",
+      "side": 1,
+      "message": "Same issue as [this comment](https://android-review.googlesource.com/c/device/google/cuttlefish/+/2078401/3//COMMIT_MSG#7)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 48
+      },
+      "revId": "9997ae68b875600b9a8d784b696548a99f1d882e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
