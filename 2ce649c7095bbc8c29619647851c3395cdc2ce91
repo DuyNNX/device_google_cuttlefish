@@ -33,6 +33,24 @@
       "message": "Fix the year in this and other files.",
       "revId": "2ce649c7095bbc8c29619647851c3395cdc2ce91",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "734280b4_142c37da",
+        "filename": "common/libs/utils/GpsFix.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-04-29T21:29:36Z",
+      "side": 1,
+      "message": "The ones copied from elsewhere should keep the original years, right?",
+      "parentUuid": "0a7f3ab2_b2bfb019",
+      "revId": "2ce649c7095bbc8c29619647851c3395cdc2ce91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

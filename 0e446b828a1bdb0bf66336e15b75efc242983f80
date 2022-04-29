@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a84c06d_c63ae7c2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-04-29T21:29:36Z",
+      "side": 1,
+      "message": "Please link to the place these files were originally taken from, ideally with a permanent link.\n\nBy \"permanent link\" i mean one that shouldn\u0027t change in the future, e.g. compare\n\nhttps://android.googlesource.com/platform/external/qemu/+/refs/heads/emu-master-dev/android/android-emu/android/gps/GpxParser.cpp\n\nversus\n\nhttps://android.googlesource.com/platform/external/qemu/+/9846bd7/android/android-emu/android/gps/GpxParser.cpp\n\nThe second is anchored to a particular git hash in the URL.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "0e446b828a1bdb0bf66336e15b75efc242983f80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
