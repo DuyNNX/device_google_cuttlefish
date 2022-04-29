@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a14edd9d_daca1be0",
+        "filename": "host/commands/cvd_update_location/grpcpp.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-04-29T21:58:30Z",
+      "side": 1,
+      "message": "Does this file have to be copied here?\n\nIt looks like [this file](https://cs.android.com/android/platform/superproject/+/master:packages/services/Car/cpp/computepipe/runner/graph/GrpcGraph.cpp;l\u003d20;drc\u003d29038f94a74e980c7a7d2a1761f155cb5c617227) is able to `#include \u003cgrpcpp/grpcpp.h\u003e` without copying the file. The relevant [Android.bp entry](https://cs.android.com/android/platform/superproject/+/master:packages/services/Car/cpp/computepipe/runner/graph/Android.bp;l\u003d79;drc\u003d4da7d222f2f08c6b9d92ee1ec26e7aeb56597ae1) includes `libgrpc++`.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "4fc42b757963a78587a16d0033613e3a30368423",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcac4a5d_343b5f4b",
+        "filename": "host/commands/cvd_update_location/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-04-29T21:58:30Z",
+      "side": 1,
+      "message": "Can these be `const std::string\u0026` since they\u0027re not modified?\n\nFrom [the style guide](https://google.github.io/styleguide/cppguide.html#Inputs_and_Outputs)\n\n\u003e Parameters are either inputs to the function, outputs from the function, or both. Non-optional input parameters should usually be values or const references",
+      "range": {
+        "startLine": 77,
+        "startChar": 24,
+        "endLine": 77,
+        "endChar": 36
+      },
+      "revId": "4fc42b757963a78587a16d0033613e3a30368423",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48553fd8_f3ccd90b",
+        "filename": "host/commands/cvd_update_location/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-04-29T21:58:30Z",
+      "side": 1,
+      "message": "nit: `FormatGps`\n\nSee [the style guide](https://google.github.io/styleguide/cppguide.html#Function_Names)\n\n\u003e Ordinarily, functions should start with a capital letter and have a capital letter for each new word.",
+      "range": {
+        "startLine": 77,
+        "startChar": 14,
+        "endLine": 77,
+        "endChar": 23
+      },
+      "revId": "4fc42b757963a78587a16d0033613e3a30368423",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0fe2c60_45ca4c60",
+        "filename": "host/commands/cvd_update_location/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-04-29T21:58:30Z",
+      "side": 1,
+      "message": "nit: `unix_time_millis`\n\nSee [the style guide](https://google.github.io/styleguide/cppguide.html#Variable_Names)\n\n\u003e The names of variables (including function parameters) and data members are all lowercase, with underscores between words.",
+      "range": {
+        "startLine": 80,
+        "startChar": 16,
+        "endLine": 80,
+        "endChar": 30
+      },
+      "revId": "4fc42b757963a78587a16d0033613e3a30368423",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "041030e8_5ebe7931",
+        "filename": "host/commands/cvd_update_location/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-04-29T21:58:30Z",
+      "side": 1,
+      "message": "Could the server accept these values directly?\n\nSee go/apidosdonts##7-don\u0027t-encode-data-in-a-string-that-you-expect-a-client-to-construct-or-parse",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 26
+      },
+      "revId": "4fc42b757963a78587a16d0033613e3a30368423",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
