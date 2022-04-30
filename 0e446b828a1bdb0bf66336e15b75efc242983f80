@@ -62,6 +62,30 @@
       },
       "revId": "0e446b828a1bdb0bf66336e15b75efc242983f80",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fdf40a7_b14854c6",
+        "filename": "common/libs/utils/GpxParser.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-04-30T00:24:14Z",
+      "side": 1,
+      "message": "Ignore this, any extra changes to the original should probably be in a separate CL so the history is clear.",
+      "parentUuid": "b9914bfa_bd5d172e",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 1
+      },
+      "revId": "0e446b828a1bdb0bf66336e15b75efc242983f80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
