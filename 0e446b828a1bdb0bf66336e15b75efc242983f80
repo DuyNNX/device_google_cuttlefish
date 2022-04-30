@@ -22,6 +22,46 @@
       },
       "revId": "0e446b828a1bdb0bf66336e15b75efc242983f80",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8134b07f_d789903d",
+        "filename": "common/libs/utils/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-04-30T00:23:25Z",
+      "side": 1,
+      "message": "Not sure this library is the best place for this, what do you think of creating a new `host/libs/gps` or `host/libs/location` library?",
+      "revId": "0e446b828a1bdb0bf66336e15b75efc242983f80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9914bfa_bd5d172e",
+        "filename": "common/libs/utils/GpxParser.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-04-30T00:23:25Z",
+      "side": 1,
+      "message": "Can this use [`android::base::StringPrintf`](https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/stringprintf.h;l\u003d29;drc\u003de3c5a2ad580c7f34bf0b4da7295174b187e36fae) instead?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 1
+      },
+      "revId": "0e446b828a1bdb0bf66336e15b75efc242983f80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
