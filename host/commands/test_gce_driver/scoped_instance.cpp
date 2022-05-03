@@ -187,6 +187,7 @@ Result<void> ScopedGceInstance::EnforceSshReady() {
     if (ret == 0) {
       return {};
     }
+    LOG(ERROR) << "SSH failure. out=\"" << out << "\" err=\"" << err << "\"";
   }
 
   return Error() << "Failed to ssh to the instance. stdout=\"" << out
