@@ -22,6 +22,30 @@
       },
       "revId": "61baa1b0954d74f93cce70b9b0a7e1313784ad1e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "877fc566_0c11f853",
+        "filename": "shared/slim/device_vendor.mk",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2022-05-03T23:22:07Z",
+      "side": 1,
+      "message": "It\u0027s needed so that the `ifneq LOCAL_PREFER_VENDOR_APEX` on line 27 can use the default value of that var that is possibly set by device.mk.\n\nOtherwise, it\u0027s empty by default until device.mk is inherited.",
+      "parentUuid": "5f26d849_e0c260a5",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 2
+      },
+      "revId": "61baa1b0954d74f93cce70b9b0a7e1313784ad1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
