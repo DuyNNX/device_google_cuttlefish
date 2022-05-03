@@ -90,41 +90,6 @@ if [ $OVERWRITE -eq 1 ]; then
 	IMAGE=`mktemp`
 fi
 
-if [ $USE_IMAGE -eq 0 ]; then
-	init_devs=`lsblk --nodeps -oNAME -n`
-	echo "Reinsert device (to write to) into PC"
-	while true; do
-		devs=`lsblk --nodeps -oNAME -n`
-		new_devs="$(echo -e "${init_devs}\n${devs}" | sort | uniq -u | awk 'NF')"
-		num_devs=`echo "${new_devs}" | wc -l`
-		if [[ "${new_devs}" == "" ]]; then
-			num_devs=0
-		fi
-		if [[ ${num_devs} -gt 1 ]]; then
-			echo "error: too many new devices detected! aborting..."
-			exit 1
-		fi
-		if [[ ${num_devs} -eq 1 ]]; then
-			if [[ "${new_devs}" != "${mmc_dev}" ]]; then
-				if [[ "${mmc_dev}" != "" ]]; then
-					echo "error: block device name mismatch ${new_devs} != ${mmc_dev}"
-					echo "Reinsert device (to write to) into PC"
-				fi
-				mmc_dev=${new_devs}
-				continue
-			fi
-			echo "${init_devs}" | grep "${mmc_dev}" >/dev/null
-			if [[ $? -eq 0 ]]; then
-				init_devs="${devs}"
-				continue
-			fi
-			break
-		fi
-	done
-	# now inform the user
-	echo "Detected device at /dev/${mmc_dev}"
-fi
-
 if [ ${FLAGS_p2} -eq ${FLAGS_TRUE} ]; then
 	tmpfile=`mktemp`
 	bootenv=`mktemp`
