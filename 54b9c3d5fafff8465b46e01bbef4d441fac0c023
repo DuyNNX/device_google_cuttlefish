@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0400fe1b_e49d8c8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-05-04T23:32:58Z",
+      "side": 1,
+      "message": "Seems like a spurious build issue - succeeded the first 4 attempts and failed the 5th.",
+      "revId": "54b9c3d5fafff8465b46e01bbef4d441fac0c023",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
