@@ -190,7 +190,7 @@ Result<cvd::Response> CvdCommandHandler::Handle(
 
   Command command("(replaced)");
   if (bin == kFetchBin) {
-    command.SetExecutable(HostBinaryPath("fetch_cvd"));
+    command.SetExecutable("/proc/self/exe").OverrideName("fetch_cvd");
   } else if (bin == kMkdirBin) {
     command.SetExecutable(kMkdirBin);
   } else {
