@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8883231_4f978b83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1870730
+      },
+      "writtenOn": "2022-05-09T11:44:20Z",
+      "side": 1,
+      "message": "This is a big change that requires more justification in the commit message.\n\nWhat compilation problem does this solve?  Where and why does it spin?\nHow does removing all of this logic improve the situation?\nExplain why you think this will not impact other users or use-cases?\n\nRipping out this amount of code concerns me. Someone wrote this for a reason.\n\nPerhaps I can help you find a better, less intrusive way to solve this.",
+      "revId": "0c46de8af9603c3d83162e90b20bbfa2e62566be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
