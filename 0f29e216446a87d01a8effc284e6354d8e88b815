@@ -22,6 +22,30 @@
       },
       "revId": "0f29e216446a87d01a8effc284e6354d8e88b815",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59d003f6_4995c3ef",
+        "filename": "common/libs/utils/subprocess.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-05-09T22:36:01Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s a good point. I\u0027ve set it up now to have `SetExecutable`, `SetName`, and `SetExecutableAndName` which are all sticky. I\u0027ve also changed all current users of `SetExecutable` to `SetExecutableAndName`.",
+      "parentUuid": "37e989fb_0368ecc1",
+      "range": {
+        "startLine": 148,
+        "startChar": 3,
+        "endLine": 150,
+        "endChar": 5
+      },
+      "revId": "0f29e216446a87d01a8effc284e6354d8e88b815",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
