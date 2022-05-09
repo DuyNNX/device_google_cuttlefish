@@ -141,6 +141,26 @@ void CvdServer::Join() {
   }
 }
 
+Result<void> CvdServer::Exec(SharedFD exe) {
+  CF_EXPECT(server_fd_->IsOpen(), "Server not running");
+  Stop();
+  android::base::unique_fd server_dup{server_fd_->UNMANAGED_Dup()};
+  CF_EXPECT(server_dup.get() >= 0, "dup: \"" << server_fd_->StrError() << "\"");
+  std::vector<std::string> argv_str = {
+      "cvd_server", "-INTERNAL_server_fd=" + std::to_string(server_dup.get())};
+  std::vector<char*> argv_cstr;
+  for (const auto& argv : argv_str) {
+    argv_cstr.emplace_back(strdup(argv.c_str()));
+  }
+  android::base::unique_fd exe_dup{exe->UNMANAGED_Dup()};
+  CF_EXPECT(exe_dup.get() >= 0, "dup: \"" << exe->StrError() << "\"");
+  fexecve(exe_dup.get(), argv_cstr.data(), environ);
+  for (const auto& argv : argv_cstr) {
+    free(argv);
+  }
+  return CF_ERR("fexecve failed: \"" << strerror(errno) << "\"");
+}
+
 static Result<CvdServerHandler*> RequestHandler(
     const RequestWithStdio& request,
     const std::vector<CvdServerHandler*>& handlers) {
@@ -158,6 +178,7 @@ static Result<CvdServerHandler*> RequestHandler(
 }
 
 Result<void> CvdServer::StartServer(SharedFD server_fd) {
+  server_fd_ = server_fd;
   auto cb = [this](EpollEvent ev) -> Result<void> {
     CF_EXPECT(AcceptClient(ev));
     return {};

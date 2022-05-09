@@ -53,6 +53,7 @@ class CvdServer {
   ~CvdServer();
 
   Result<void> StartServer(SharedFD server);
+  Result<void> Exec(SharedFD new_exe);
   void Stop();
   void Join();
 
@@ -68,6 +69,7 @@ class CvdServer {
   Result<cvd::Response> HandleRequest(RequestWithStdio, SharedFD client);
   Result<void> BestEffortWakeup();
 
+  SharedFD server_fd_;
   EpollPool& epoll_pool_;
   InstanceManager& instance_manager_;
   std::atomic_bool running_ = true;
