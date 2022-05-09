@@ -46,6 +46,30 @@
       },
       "revId": "0f29e216446a87d01a8effc284e6354d8e88b815",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d13e56e5_d60f3580",
+        "filename": "common/libs/utils/subprocess.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-05-09T22:55:12Z",
+      "side": 1,
+      "message": "Resolved",
+      "parentUuid": "59d003f6_4995c3ef",
+      "range": {
+        "startLine": 148,
+        "startChar": 3,
+        "endLine": 150,
+        "endChar": 5
+      },
+      "revId": "0f29e216446a87d01a8effc284e6354d8e88b815",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
