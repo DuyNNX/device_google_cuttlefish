@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37e989fb_0368ecc1",
+        "filename": "common/libs/utils/subprocess.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-05-09T16:34:25Z",
+      "side": 1,
+      "message": "The contract of this class is not clear to me now. I would expect that `OverrideName` would make `executable_` different than `command_[0]` but:\n```\nCommand cmd(\"cmd\");\ncmd.OverrideName(\"cmd1\");\ncmd.SetExecutable(\"cmd1\");\ncmd.SetExecutable(\"cmd2\");\n```\nThe result of the above code is that both the executable and command_[0] have \"cmd2\" even when `OverrideName` was used.",
+      "range": {
+        "startLine": 148,
+        "startChar": 3,
+        "endLine": 150,
+        "endChar": 5
+      },
+      "revId": "0f29e216446a87d01a8effc284e6354d8e88b815",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
