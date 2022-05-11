@@ -16,6 +16,24 @@
       "message": "AOSP boilerplate missing",
       "revId": "0adc87fef5215ba30d79878df47366fadb412422",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12776dee_f6cf0fa6",
+        "filename": "host/commands/cvd_update_location/main.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-05-11T23:02:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a9ac572_5b0b4f18",
+      "revId": "0adc87fef5215ba30d79878df47366fadb412422",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

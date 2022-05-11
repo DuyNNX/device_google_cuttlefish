@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8997fc3a_ce519ab2",
+        "filename": "host/commands/cvd_update_location/grpcpp.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-05-11T23:02:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a14edd9d_daca1be0",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "4fc42b757963a78587a16d0033613e3a30368423",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcac4a5d_343b5f4b",
@@ -70,6 +94,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a59482c_0f091ef7",
+        "filename": "host/commands/cvd_update_location/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-05-11T23:02:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48553fd8_f3ccd90b",
+      "range": {
+        "startLine": 77,
+        "startChar": 14,
+        "endLine": 77,
+        "endChar": 23
+      },
+      "revId": "4fc42b757963a78587a16d0033613e3a30368423",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d382a31_aa173d51",
+        "filename": "host/commands/cvd_update_location/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-05-11T23:02:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcac4a5d_343b5f4b",
+      "range": {
+        "startLine": 77,
+        "startChar": 24,
+        "endLine": 77,
+        "endChar": 36
+      },
+      "revId": "4fc42b757963a78587a16d0033613e3a30368423",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0fe2c60_45ca4c60",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "322a8d4d_b22aa8ab",
+        "filename": "host/commands/cvd_update_location/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-05-11T23:02:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0fe2c60_45ca4c60",
+      "range": {
+        "startLine": 80,
+        "startChar": 16,
+        "endLine": 80,
+        "endChar": 30
+      },
+      "revId": "4fc42b757963a78587a16d0033613e3a30368423",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "041030e8_5ebe7931",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-04-29T21:58:30Z",
       "side": 1,
       "message": "Could the server accept these values directly?\n\nSee go/apidosdonts##7-don\u0027t-encode-data-in-a-string-that-you-expect-a-client-to-construct-or-parse",
+      "range": {
+        "startLine": 89,
+        "startChar": 4,
+        "endLine": 89,
+        "endChar": 26
+      },
+      "revId": "4fc42b757963a78587a16d0033613e3a30368423",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61740be9_55dbf348",
+        "filename": "host/commands/cvd_update_location/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-05-11T23:02:19Z",
+      "side": 1,
+      "message": "This suggestion is helpful but may affect other GNSS server scenarios .\nthis ticket is created to cover this TODO in the next release.",
+      "parentUuid": "041030e8_5ebe7931",
       "range": {
         "startLine": 89,
         "startChar": 4,
