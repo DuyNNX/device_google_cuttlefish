@@ -52,6 +52,29 @@
       "parentUuid": "062b2ad3_e82d4c38",
       "revId": "7ccd7d3fd86838d687602bac97c12f9a974de22b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff6deff5_2ff316e3",
+        "filename": "apex/com.google.cf.bt/com.google.cf.bt.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2022-05-11T00:08:13Z",
+      "side": 1,
+      "message": "Daniel, how do you think we can start bt_vhci_forwarder when BT apex is updated rebootlessly?\n- keep the list of running services and then re-start them after update?\n- trigger the event (apex-ready) after the apex is updated and re-activated?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 27
+      },
+      "revId": "7ccd7d3fd86838d687602bac97c12f9a974de22b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
