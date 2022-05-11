@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "318031be_8f2a96f3",
+        "filename": "host/cvd_import_locations/grpcpp.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-05-11T23:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "135d2265_cd7ee834",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "bd41608a1b0da4be1bb99a0776e345a20ea815b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d568c14_e505aa90",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-04-29T22:09:13Z",
       "side": 1,
       "message": "This could also be a guard clause. See the comment below on guard clauses.",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 122,
+        "endChar": 49
+      },
+      "revId": "bd41608a1b0da4be1bb99a0776e345a20ea815b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a174bc3_d71e0fcd",
+        "filename": "host/cvd_import_locations/main.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-05-11T23:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d568c14_e505aa90",
       "range": {
         "startLine": 122,
         "startChar": 2,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "860003f8_70b6e425",
+        "filename": "host/cvd_import_locations/main.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-05-11T23:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20a84ea9_7e5db89e",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 29
+      },
+      "revId": "bd41608a1b0da4be1bb99a0776e345a20ea815b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b613265_fc92e0a2",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-04-29T22:09:13Z",
       "side": 1,
       "message": "Can the variables here be defined closer to their use?\n\nFrom [the style guide](https://google.github.io/styleguide/cppguide.html#Local_Variables)\n\n\u003e Place a function\u0027s variables in the narrowest scope possible, and initialize variables in the declaration.\n\n\u003e C++ allows you to declare variables anywhere in a function. We encourage you to declare them in as local a scope as possible, and as close to the first use as possible. This makes it easier for the reader to find the declaration and see what type the variable is and what it was initialized to.\n\nFor `location` in particular, it is assigned to once and used immediately afterwards, so it could be declared at the place it is assigned.",
+      "range": {
+        "startLine": 134,
+        "startChar": 4,
+        "endLine": 134,
+        "endChar": 25
+      },
+      "revId": "bd41608a1b0da4be1bb99a0776e345a20ea815b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0d11af8_3c6e03b0",
+        "filename": "host/cvd_import_locations/main.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-05-11T23:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b613265_fc92e0a2",
       "range": {
         "startLine": 134,
         "startChar": 4,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43ff5831_47dbadd5",
+        "filename": "host/cvd_import_locations/main.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-05-11T23:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af1df983_a14f083b",
+      "range": {
+        "startLine": 140,
+        "startChar": 8,
+        "endLine": 140,
+        "endChar": 40
+      },
+      "revId": "bd41608a1b0da4be1bb99a0776e345a20ea815b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3131112f_d689ff85",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-04-29T22:09:13Z",
       "side": 1,
       "message": "This could be written as a [guard clause](https://refactoring.com/catalog/replaceNestedConditionalWithGuardClauses.html) instead to reduce nesting.\n\nCompare:\n\n  if (isOk) {\n    /* success logic */\n    return 0;\n  } else {\n    /* failure logic */\n    return 1;\n  }\n\nversus\n\n  if (!isOk) {\n    /* failure logic */\n    return 1;\n  }\n  /* success logic */\n  return 0;\n\nThe second one is less nested, and the failure logic of a particular check is usually shorter than the success logic.",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 149,
+        "endChar": 15
+      },
+      "revId": "bd41608a1b0da4be1bb99a0776e345a20ea815b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67d47ff3_2c9c5e6e",
+        "filename": "host/cvd_import_locations/main.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-05-11T23:01:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3131112f_d689ff85",
       "range": {
         "startLine": 149,
         "startChar": 4,
