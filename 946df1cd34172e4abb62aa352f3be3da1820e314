@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d8faeba_f20a2c6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-05-11T23:00:10Z",
+      "side": 1,
+      "message": "Reviewed and verified locally.\n\nx86 VtsHalNeuralnetworksV1_0TargetTest: Passed: 1491, Failed: 0, Ignored: 1194, Assumption Failed: 0,\n",
+      "revId": "946df1cd34172e4abb62aa352f3be3da1820e314",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
