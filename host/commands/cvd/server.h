@@ -53,7 +53,8 @@ class CvdServer {
   ~CvdServer();
 
   Result<void> StartServer(SharedFD server);
-  Result<void> Exec(SharedFD new_exe);
+  Result<void> Exec(SharedFD new_exe, SharedFD client);
+  Result<void> AcceptCarryoverClient(SharedFD client);
   void Stop();
   void Join();
 
@@ -98,6 +99,8 @@ class CvdCommandHandler : public CvdServerHandler {
 
 fruit::Component<fruit::Required<InstanceManager>> cvdCommandComponent();
 fruit::Component<fruit::Required<CvdServer, InstanceManager>>
+CvdRestartComponent();
+fruit::Component<fruit::Required<CvdServer, InstanceManager>>
 cvdShutdownComponent();
 fruit::Component<> cvdVersionComponent();
 fruit::Component<fruit::Required<CvdCommandHandler>> AcloudCommandComponent();
@@ -109,6 +112,6 @@ struct CommandInvocation {
 
 CommandInvocation ParseInvocation(const cvd::Request& request);
 
-Result<int> CvdServerMain(SharedFD server_fd);
+Result<int> CvdServerMain(SharedFD server_fd, SharedFD carryover_client);
 
 }  // namespace cuttlefish
