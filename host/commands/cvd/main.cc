@@ -323,7 +323,7 @@ Result<int> CvdMain(int argc, char** argv, char** envp) {
       CallPythonAcloud(args);
     }
   } else if (android::base::Basename(args[0]) == "fetch_cvd") {
-    return FetchCvdMain(argc, argv);
+    return CF_EXPECT(FetchCvdMain(argc, argv));
   }
   bool clean = false;
   flags.emplace_back(GflagsCompatFlag("clean", clean));
