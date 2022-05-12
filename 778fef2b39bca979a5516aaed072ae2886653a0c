@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dd719a4_5e84b4bf",
+        "filename": "host/cvd_import_locations/main.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-05-12T22:24:56Z",
+      "side": 1,
+      "message": "nit: following the [style guide](https://google.github.io/styleguide/cppguide.html#Constant_Names) this should be `kUsageMessage`.\n\n\u003e Variables declared constexpr or const, and whose value is fixed for the duration of the program, are named with a leading \"k\" followed by mixed case.",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 30
+      },
+      "revId": "778fef2b39bca979a5516aaed072ae2886653a0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b29933c5_fb9ffc94",
+        "filename": "host/cvd_import_locations/main.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-05-12T22:24:56Z",
+      "side": 1,
+      "message": "Can this be `constexpr char kUsageMessage[] \u003d`?\n\nThe [style guide](https://google.github.io/styleguide/cppguide.html#Static_and_Global_Variables) says\n\n\u003e Objects with [static storage duration](http://en.cppreference.com/w/cpp/language/storage_duration#Storage_duration) are forbidden unless they are [trivially destructible](http://en.cppreference.com/w/cpp/types/is_destructible).\n\n`std::string` is not trivially destructible as instances hold dynamic memory which has to be deallocated in the destructor.",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 17
+      },
+      "revId": "778fef2b39bca979a5516aaed072ae2886653a0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aa7260f_46fe53ec",
+        "filename": "host/cvd_import_locations/main.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-05-12T22:24:56Z",
+      "side": 1,
+      "message": "nit: `inject_time`",
+      "range": {
+        "startLine": 116,
+        "startChar": 59,
+        "endLine": 116,
+        "endChar": 69
+      },
+      "revId": "778fef2b39bca979a5516aaed072ae2886653a0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
