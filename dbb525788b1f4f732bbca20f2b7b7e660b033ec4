@@ -80,6 +80,30 @@
       },
       "revId": "dbb525788b1f4f732bbca20f2b7b7e660b033ec4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f78231e9_af67971a",
+        "filename": "shared/device.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1639124
+      },
+      "writtenOn": "2022-05-12T03:21:44Z",
+      "side": 1,
+      "message": "(hi all, a friendly side note: considering runtime performance, big pcluster still have some remaining stuff to optimize, especially for such large 64k, which is not quite friendly to random I/O. AFAIK, most vendors are still using 4k for their production... that is from my POV, although 64k pcluster size can work from functionality...\n\nI\u0027d suggest to use 4k pcluster size as the primary choise. we could just use big pcluster (or even other compression algorithms) on specific file extensions...see\nhttps://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs-utils.git/tree/lib/compress_hints.c\n\nbtw, I have some ongoing work to optimize large big plcuster even further plus largo folio support.. yet it needs some time though.)",
+      "parentUuid": "eccacd32_f6120300",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 26
+      },
+      "revId": "dbb525788b1f4f732bbca20f2b7b7e660b033ec4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
