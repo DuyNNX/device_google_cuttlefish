@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49881ac7_d2ed7427",
+        "filename": "host/commands/cvd_update_location/main.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-05-12T22:21:29Z",
+      "side": 1,
+      "message": "nit: `inject_time`",
+      "range": {
+        "startLine": 83,
+        "startChar": 59,
+        "endLine": 83,
+        "endChar": 69
+      },
+      "revId": "2ee27988d1aca92bbfc40d1f0e8c39a8831849fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6251db4_a496800c",
+        "filename": "host/commands/cvd_update_location/main.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-05-12T22:21:29Z",
+      "side": 1,
+      "message": "nit: `server_port`",
+      "range": {
+        "startLine": 120,
+        "startChar": 7,
+        "endLine": 120,
+        "endChar": 17
+      },
+      "revId": "2ee27988d1aca92bbfc40d1f0e8c39a8831849fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
