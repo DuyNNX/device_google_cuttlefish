@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c778aed_f1ff08f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2022-05-12T16:05:38Z",
+      "side": 1,
+      "message": "OTA failed due to\n\n\n```\n[    9.064659] init: [libfs_mgr]Invalid ext4 superblock on \u0027/dev/block/dm-10\u0027\n[    9.065690] EXT4-fs (dm-10): VFS: Can\u0027t find ext4 filesystem\n[    9.065930] init: [libfs_mgr]__mount(source\u003d/dev/block/dm-10,target\u003d/system,type\u003dext4)\u003d-1: Invalid argument\n[    9.066242] init: Failed to mount /system: Invalid argument\n[    9.066652] init: Failed to mount required partitions early ...\n[    9.071072] init: InitFatalReboot: signal 6\n[    9.072887] init: #00 pc 00000000003d22eb  /init\n[    9.073046] init: Reboot ending, jumping to kernel\n[    9.073441] kvm-guest: Unregister pv shared memory for cpu 0\n```",
+      "revId": "533b33bb382cbf07cdccc5d8a0da8df056e58ed9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
