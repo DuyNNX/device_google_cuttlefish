@@ -145,39 +145,32 @@ std::vector<std::string> download_target_files(BuildApi* build_api,
   return {local_path};
 }
 
-std::vector<std::string> download_host_package(BuildApi* build_api,
-                                               const Build& build,
-                                               const std::string& target_directory) {
-  auto artifacts = build_api->Artifacts(build);
+Result<std::vector<std::string>> DownloadHostPackage(
+    BuildApi& build_api, const Build& build,
+    const std::string& target_directory) {
+  auto artifacts = build_api.Artifacts(build);
   bool has_host_package = false;
   for (const auto& artifact : artifacts) {
     has_host_package |= artifact.Name() == HOST_TOOLS;
   }
-  if (!has_host_package) {
-    LOG(ERROR) << "Target " << build << " did not have " << HOST_TOOLS;
-    return {};
-  }
+  CF_EXPECT(!!has_host_package,
+            "Target " << build << " did not have \"" << HOST_TOOLS << "\"");
   std::string local_path = target_directory + "/" + HOST_TOOLS;
 
-  if (!build_api->ArtifactToFile(build, HOST_TOOLS, local_path)) {
-    LOG(ERROR) << "Unable to download " << build << ":" << HOST_TOOLS << " to "
-               << local_path;
-    return {};
-  }
+  CF_EXPECT(build_api.ArtifactToFile(build, HOST_TOOLS, local_path),
+            "Unable to download " << build << ":" << HOST_TOOLS << " to "
+                                  << local_path);
 
   Archive archive(local_path);
-  if (!archive.ExtractAll(target_directory)) {
-    LOG(ERROR) << "Could not extract " << local_path;
-    return {};
-  }
+  CF_EXPECT(
+      archive.ExtractAll(target_directory),
+      "Could not extract \"" << local_path << "\" to \"" << local_path << "\"");
   std::vector<std::string> files = archive.Contents();
   for (auto& file : files) {
     file = target_directory + "/" + file;
   }
-  if (unlink(local_path.c_str()) != 0) {
-    LOG(ERROR) << "Could not delete " << local_path;
-    files.push_back(local_path);
-  }
+  CF_EXPECT(unlink(local_path.c_str()) == 0,
+            "Could not delete \"" << local_path << "\"");
   return files;
 }
 
@@ -331,7 +324,7 @@ Result<int> FetchCvdMain(int argc, char** argv) {
                                          retry_period);
 
     std::vector<std::string> host_package_files =
-        download_host_package(&build_api, default_build, target_dir);
+        CF_EXPECT(DownloadHostPackage(build_api, default_build, target_dir));
     CF_EXPECT(!host_package_files.empty(),
               "Could not download host package for " << default_build);
     CF_EXPECT(AddFilesToConfig(FileSource::DEFAULT_BUILD, default_build,
