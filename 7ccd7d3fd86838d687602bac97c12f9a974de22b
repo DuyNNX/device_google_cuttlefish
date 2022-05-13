@@ -75,6 +75,30 @@
       },
       "revId": "7ccd7d3fd86838d687602bac97c12f9a974de22b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "218d6d41_83f152ea",
+        "filename": "apex/com.google.cf.bt/com.google.cf.bt.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2022-05-13T16:42:40Z",
+      "side": 1,
+      "message": "The POC tracks the declared services in the .rc file(s), and restarts any which were already in the \u0027init.svc.\u003cservice\u003e\u003drunning\u0027 running state. What do you think of that option?",
+      "parentUuid": "ff6deff5_2ff316e3",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 27
+      },
+      "revId": "7ccd7d3fd86838d687602bac97c12f9a974de22b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
