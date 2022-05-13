@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce2dc61d_2ce60cbd",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-05-13T18:06:39Z",
+      "side": 1,
+      "message": "nit: this could have a more meaningful name, such as `exe_fd`",
+      "range": {
+        "startLine": 188,
+        "startChar": 28,
+        "endLine": 188,
+        "endChar": 36
+      },
+      "revId": "0ccea9328bb06c062b7acf89b6ecbe8810660fd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
