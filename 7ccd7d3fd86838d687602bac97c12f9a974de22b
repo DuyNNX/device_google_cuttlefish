@@ -99,6 +99,30 @@
       },
       "revId": "7ccd7d3fd86838d687602bac97c12f9a974de22b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc67488c_06aa83bc",
+        "filename": "apex/com.google.cf.bt/com.google.cf.bt.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2022-05-16T01:45:08Z",
+      "side": 1,
+      "message": "Not sure it\u0027s a good idea to restart services automatically. In many cases, the launch order of services matters. Keeping that order when restarting services could be very difficult or even impossible. Otherwise, services should be robust enough to be started out of order.\n\nInstead, we\u0027d better require that services from (updatable) services should be written with \"restart\" in mind.",
+      "parentUuid": "218d6d41_83f152ea",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 27
+      },
+      "revId": "7ccd7d3fd86838d687602bac97c12f9a974de22b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
