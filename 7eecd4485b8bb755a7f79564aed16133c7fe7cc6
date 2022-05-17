@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5418e9fd_3c9b64a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-05-17T03:22:59Z",
+      "side": 1,
+      "message": "Both CtsNNAPITestCases and VtsHalNeuralnetworksV1_0TargetTest test cases passes without failure but this selinux issue happens\n\n05-16 22:40:03.031   697   697 W tombstone_trans: type\u003d1400 audit(0.0:142): avc: denied { write } for name\u003d\"tombstones\" dev\u003d\"dm-46\" ino\u003d22 scontext\u003du:r:tombstone_transmit:s0 tcontext\u003du:object_r:tombstone_data_file:s0 tclass\u003ddir permissive\u003d0",
+      "revId": "7eecd4485b8bb755a7f79564aed16133c7fe7cc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
