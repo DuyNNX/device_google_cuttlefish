@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49a1efe5_0318fd5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-05-17T21:52:17Z",
+      "side": 1,
+      "message": "The crosvm_openwrt.log is created and console logs are created there , the code is reviewed and verified locally",
+      "revId": "b6da1bcbdbd8d9b3f5cb96078f4f2fe3840ccecd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
