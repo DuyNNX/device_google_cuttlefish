@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66c020f9_84475649",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1455782
+      },
+      "writtenOn": "2022-05-17T16:33:46Z",
+      "side": 1,
+      "message": "I think we should disable that feature altogether on Cuttlefish, since we\u0027re not using ApexUpdateListener on Cuttlefish\u0027s camera HAL server. (Left http://b/232903183#comment2 with more details)",
+      "revId": "88d728d28bc32884b19e024c0ef4822a94528cce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
