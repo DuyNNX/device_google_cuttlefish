@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b09ac471_6a8190b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-05-17T04:05:37Z",
+      "side": 1,
+      "message": "Reviewed and verified locally , works fine and no issues are found",
+      "revId": "e48177d63d661bd6ba9333dd3a275682192d67cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
