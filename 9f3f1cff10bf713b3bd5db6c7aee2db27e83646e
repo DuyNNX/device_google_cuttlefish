@@ -43,6 +43,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "56736a23_7fa7b45c",
+        "filename": "tools/create_base_image_combined.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-05-18T23:42:06Z",
+      "side": 1,
+      "message": "Wei and I chatted offline - I asked him to try booting the rootfs on GCE first without a bootloader and seeing what\u0027s needed to start the image before investing more heavily in this u-boot based flow.",
+      "parentUuid": "90a950ed_0a8c93c4",
+      "revId": "9f3f1cff10bf713b3bd5db6c7aee2db27e83646e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8457d180_c99cbb98",
         "filename": "tools/create_base_image_combined.sh",
         "patchSetId": 1
