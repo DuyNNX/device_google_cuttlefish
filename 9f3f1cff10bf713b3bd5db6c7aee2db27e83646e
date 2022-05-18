@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f93f5054_3b24754b",
+        "filename": "tools/create_base_image.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-05-18T22:27:12Z",
+      "side": 1,
+      "message": "use \u0027arch\u0027 or \u0027architecture\u0027 throughout",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 13
+      },
+      "revId": "9f3f1cff10bf713b3bd5db6c7aee2db27e83646e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90a950ed_0a8c93c4",
+        "filename": "tools/create_base_image_combined.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-05-18T22:27:12Z",
+      "side": 1,
+      "message": "allmodconfig is quite expensive to build. Could we use the normal common-modules/virtual-device/build.config.virtual_device.x86_64 config for bootstrapping, and then rely on debian\u0027s kernel for prod? WDYT?",
+      "revId": "9f3f1cff10bf713b3bd5db6c7aee2db27e83646e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8457d180_c99cbb98",
+        "filename": "tools/create_base_image_combined.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-05-18T22:27:12Z",
+      "side": 1,
+      "message": "Let\u0027s change the name from loader1 to \"idbloader\"",
+      "revId": "9f3f1cff10bf713b3bd5db6c7aee2db27e83646e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74214953_2d9a27fa",
+        "filename": "tools/create_base_image_combined.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-05-18T22:27:12Z",
+      "side": 1,
+      "message": "Let\u0027s change the name from \"env\" to \"uboot_env\" .. currently rockpi doesn\u0027t look this up by name, but by partition offset, so it shouldn\u0027t break anything. It makes it a bit more consistent with cuttlefish\u0027s bootloader setup.",
+      "revId": "9f3f1cff10bf713b3bd5db6c7aee2db27e83646e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "250a4f8a_c8803dfc",
+        "filename": "tools/create_base_image_combined.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-05-18T22:27:12Z",
+      "side": 1,
+      "message": "Let\u0027s change the name from \"loader2\" to \"uboot\". When booting on cloud, for now, we will use the magically injected bootloader, and later we might utilize this partition for local execution.",
+      "revId": "9f3f1cff10bf713b3bd5db6c7aee2db27e83646e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "156a58b4_ff4b2d9c",
+        "filename": "tools/create_base_image_combined.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-05-18T22:27:12Z",
+      "side": 1,
+      "message": "This comment is just FTR - the rockchip proprietary bootloader uses this partition, but u-boot doesn\u0027t (ATF is compiled into U-Boot). So we could probably remove it. But for the purposes of not breaking anything, we can leave it alone for now :)",
+      "revId": "9f3f1cff10bf713b3bd5db6c7aee2db27e83646e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2220ed1f_fd0c2dd8",
+        "filename": "tools/create_base_image_combined.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-05-18T22:27:12Z",
+      "side": 1,
+      "message": "idbloader.img/u-boot.itb are rockpi specific. Burn these only on ARM64. On x86, you could just burn u-boot.rom to the loader2 partition (even if we don\u0027t use it right now, I think it\u0027s handy to have)",
+      "range": {
+        "startLine": 187,
+        "startChar": 77,
+        "endLine": 187,
+        "endChar": 90
+      },
+      "revId": "9f3f1cff10bf713b3bd5db6c7aee2db27e83646e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
