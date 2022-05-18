@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb4c6ee7_ccb5d9de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-05-18T22:23:39Z",
+      "side": 1,
+      "message": "Shows up on 64-bit-only builds.",
+      "revId": "63a22bcbd8b6aad7336e4eca0b3ad12ef631dba2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
