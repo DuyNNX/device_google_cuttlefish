@@ -16,6 +16,24 @@
       "message": "Both CtsNNAPITestCases and VtsHalNeuralnetworksV1_0TargetTest test cases passes without failure but this selinux issue happens\n\n05-16 22:40:03.031   697   697 W tombstone_trans: type\u003d1400 audit(0.0:142): avc: denied { write } for name\u003d\"tombstones\" dev\u003d\"dm-46\" ino\u003d22 scontext\u003du:r:tombstone_transmit:s0 tcontext\u003du:object_r:tombstone_data_file:s0 tclass\u003ddir permissive\u003d0",
       "revId": "7eecd4485b8bb755a7f79564aed16133c7fe7cc6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b092163_d51bb7b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-05-18T16:43:58Z",
+      "side": 1,
+      "message": "I believe that audit is pre-existing and is related to aosp/2096452.",
+      "parentUuid": "5418e9fd_3c9b64a3",
+      "revId": "7eecd4485b8bb755a7f79564aed16133c7fe7cc6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
