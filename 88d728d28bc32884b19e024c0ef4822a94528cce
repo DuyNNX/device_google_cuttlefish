@@ -16,6 +16,24 @@
       "message": "I think we should disable that feature altogether on Cuttlefish, since we\u0027re not using ApexUpdateListener on Cuttlefish\u0027s camera HAL server. (Left http://b/232903183#comment2 with more details)",
       "revId": "88d728d28bc32884b19e024c0ef4822a94528cce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b868deb7_e82a438e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2022-05-19T06:47:20Z",
+      "side": 1,
+      "message": "We can revert this when we disable ApexUpdateListener for cuttlefish in the future. But this change itself doesn\u0027t look harmful. (It\u0027s defining a set of properties as vendor_camera_prop and allowing hal_camera_default to set those properties.)",
+      "parentUuid": "66c020f9_84475649",
+      "revId": "88d728d28bc32884b19e024c0ef4822a94528cce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
