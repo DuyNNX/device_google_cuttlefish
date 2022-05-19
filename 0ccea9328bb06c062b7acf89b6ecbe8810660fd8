@@ -24,6 +24,47 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd793917_541e974f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-05-19T20:10:58Z",
+      "side": 1,
+      "message": "Resolved in b/232028559#comment2 i think",
+      "parentUuid": "206ad2d0_8e8e6e7d",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 37
+      },
+      "revId": "0ccea9328bb06c062b7acf89b6ecbe8810660fd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd1fc7b3_71216f1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-05-19T20:10:58Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "0ccea9328bb06c062b7acf89b6ecbe8810660fd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce2dc61d_2ce60cbd",
@@ -37,6 +78,30 @@
       "writtenOn": "2022-05-13T18:06:39Z",
       "side": 1,
       "message": "nit: this could have a more meaningful name, such as `exe_fd`",
+      "range": {
+        "startLine": 188,
+        "startChar": 28,
+        "endLine": 188,
+        "endChar": 36
+      },
+      "revId": "0ccea9328bb06c062b7acf89b6ecbe8810660fd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f39d85a9_86a9dcb3",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-05-19T20:10:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce2dc61d_2ce60cbd",
       "range": {
         "startLine": 188,
         "startChar": 28,
