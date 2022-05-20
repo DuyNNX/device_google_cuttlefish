@@ -24,6 +24,47 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3593120b_575f026f",
+        "filename": "tools/create_base_image.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-05-20T21:55:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f93f5054_3b24754b",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 13
+      },
+      "revId": "9f3f1cff10bf713b3bd5db6c7aee2db27e83646e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0632ff98_16fe8847",
+        "filename": "tools/create_base_image_combined.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-05-20T21:55:02Z",
+      "side": 1,
+      "message": "@Ram, is this the correct build.config file for x86_64 case?\n\nEFI for x864",
+      "revId": "9f3f1cff10bf713b3bd5db6c7aee2db27e83646e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90a950ed_0a8c93c4",
@@ -55,6 +96,23 @@
       "side": 1,
       "message": "Wei and I chatted offline - I asked him to try booting the rootfs on GCE first without a bootloader and seeing what\u0027s needed to start the image before investing more heavily in this u-boot based flow.",
       "parentUuid": "90a950ed_0a8c93c4",
+      "revId": "9f3f1cff10bf713b3bd5db6c7aee2db27e83646e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dc309b5_f6fb7504",
+        "filename": "tools/create_base_image_combined.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-05-20T21:55:02Z",
+      "side": 1,
+      "message": "@Ram, is this the correct build.config file for x86_64 case to build kernel Image? I choose this config file, but it can\u0027t build kernel Image and initramfs.img.\n\nDownload the latest backport kernel instead of building.\nhttps://packages.debian.org/bullseye-backports/linux-image-5.15.0-0.bpo.2-rt-amd64-unsigned",
       "revId": "9f3f1cff10bf713b3bd5db6c7aee2db27e83646e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
