@@ -170,7 +170,7 @@ Result<void> CvdServer::Exec(SharedFD new_exe, SharedFD client_fd) {
   return CF_ERR("fexecve failed: \"" << strerror(errno) << "\"");
 }
 
-static Result<CvdServerHandler*> RequestHandler(
+Result<CvdServerHandler*> RequestHandler(
     const RequestWithStdio& request,
     const std::vector<CvdServerHandler*>& handlers) {
   Result<cvd::Response> response;
