@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54d35f39_535e90b2",
+        "filename": "host/commands/cvd/fetch_cvd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-05-23T20:27:49Z",
+      "side": 1,
+      "message": "Good point, done.",
+      "parentUuid": "d0a469a2_a88add2f",
+      "range": {
+        "startLine": 285,
+        "startChar": 0,
+        "endLine": 285,
+        "endChar": 11
+      },
+      "revId": "309b5296adefa8cabfedba00e633aac77f9a6424",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06d29a90_9f8c0e73",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-05-23T18:47:36Z",
       "side": 1,
       "message": "... and since this was the only non-zero return left in CvdMain it should also return Result\u003cVoid\u003e instead of Result\u003cInt\u003e",
+      "range": {
+        "startLine": 335,
+        "startChar": 11,
+        "endLine": 335,
+        "endChar": 47
+      },
+      "revId": "309b5296adefa8cabfedba00e633aac77f9a6424",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "971129e9_48b55630",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-05-23T20:27:49Z",
+      "side": 1,
+      "message": "Good point, done.",
+      "parentUuid": "06d29a90_9f8c0e73",
       "range": {
         "startLine": 335,
         "startChar": 11,
