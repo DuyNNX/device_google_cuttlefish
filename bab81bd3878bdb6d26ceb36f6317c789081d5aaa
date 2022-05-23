@@ -45,6 +45,30 @@
       },
       "revId": "bab81bd3878bdb6d26ceb36f6317c789081d5aaa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e430880_4c3a203e",
+        "filename": "shared/sepolicy/vendor/fsck.te",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1291338
+      },
+      "writtenOn": "2022-05-23T01:00:28Z",
+      "side": 1,
+      "message": "+1\n\nCan we figure out where the denial happens?",
+      "parentUuid": "3143b48d_1c666062",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 49
+      },
+      "revId": "bab81bd3878bdb6d26ceb36f6317c789081d5aaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
