@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f85d25a_a03b955c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-05-23T18:54:07Z",
+      "side": 1,
+      "message": "can you include a link to the documentation for LateInjected? Either the commit msg or a comment would work.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 54
+      },
+      "revId": "313f2abe491a93f2f7c60a990023f234d82a5ec1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
