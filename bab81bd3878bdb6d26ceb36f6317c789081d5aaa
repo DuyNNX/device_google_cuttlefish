@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "169ad93c_ce5d1520",
+        "filename": "shared/sepolicy/vendor/fsck.te",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2022-05-23T00:57:27Z",
+      "side": 1,
+      "message": "The denial error was on file. Do we need to allow the same for directories?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 47
+      },
+      "revId": "bab81bd3878bdb6d26ceb36f6317c789081d5aaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3143b48d_1c666062",
+        "filename": "shared/sepolicy/vendor/fsck.te",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2022-05-23T00:57:27Z",
+      "side": 1,
+      "message": "This rules seem to be quite generic (i.e. not specific to cuttlefish). Is there any reason that this can\u0027t be moved to system/sepolicy?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 49
+      },
+      "revId": "bab81bd3878bdb6d26ceb36f6317c789081d5aaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
