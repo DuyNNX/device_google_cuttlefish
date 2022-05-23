@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "213b3970_1b981356",
+        "filename": "shared/auto/preinstalled-packages-product-car-cuttlefish.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1013984
+      },
+      "writtenOn": "2022-05-23T23:50:27Z",
+      "side": 1,
+      "message": "please add a comment explaining why it\u0027s needed",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 61
+      },
+      "revId": "2d5f2f12bfc0feed7dd3acd78ae13c53f86e8627",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99967254_8d141644",
+        "filename": "shared/auto/preinstalled-packages-product-car-cuttlefish.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1013984
+      },
+      "writtenOn": "2022-05-23T23:50:27Z",
+      "side": 1,
+      "message": "nit: tab",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 1
+      },
+      "revId": "2d5f2f12bfc0feed7dd3acd78ae13c53f86e8627",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17bb21cc_bfd67e25",
+        "filename": "shared/auto/preinstalled-packages-product-car-cuttlefish.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1013984
+      },
+      "writtenOn": "2022-05-23T23:50:27Z",
+      "side": 1,
+      "message": "nit: extra line",
+      "revId": "2d5f2f12bfc0feed7dd3acd78ae13c53f86e8627",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
