@@ -69,6 +69,30 @@
       },
       "revId": "bab81bd3878bdb6d26ceb36f6317c789081d5aaa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db036914_c014287a",
+        "filename": "shared/sepolicy/vendor/fsck.te",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2022-05-23T18:18:51Z",
+      "side": 1,
+      "message": "It seems cf doesn\u0027t use dm-default-key which is on top of device mapper. I remember we cannot deal with sysfs_devices_block since it depends on each vendor\u0027s storage type such as emmc and ufs, while vold manages the device mapper with generic selinux change. See also https://r.android.com/2096867",
+      "parentUuid": "6e430880_4c3a203e",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 49
+      },
+      "revId": "bab81bd3878bdb6d26ceb36f6317c789081d5aaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
