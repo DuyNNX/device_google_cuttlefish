@@ -34,6 +34,24 @@
       "parentUuid": "d4bbd300_78eb02c6",
       "revId": "7397f2dda37ab16a2ca6a7482ceae0dbf7209bb3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98685ec0_df504fa4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2022-05-24T06:25:26Z",
+      "side": 1,
+      "message": "\u003e That\u0027s also good to have given that other SetupWizard variants do similar for their Provisions. But I believe that this CL is still beneficial. What do you think?\n\nI couldn\u0027t think of a good reason to include unwanted product package in cuttlefish. Is it a common practice?",
+      "parentUuid": "9fac8159_44c1cbaa",
+      "revId": "7397f2dda37ab16a2ca6a7482ceae0dbf7209bb3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
