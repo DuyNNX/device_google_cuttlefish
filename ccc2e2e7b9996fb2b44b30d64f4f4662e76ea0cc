@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "186d7a86_1357311d",
+        "filename": "host/commands/cvd/fetch_cvd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-05-24T16:36:45Z",
+      "side": 1,
+      "message": "Sorry if I missed something here. Why do we need ```!!```?",
+      "revId": "ccc2e2e7b9996fb2b44b30d64f4f4662e76ea0cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef1fb376_3f613bd3",
+        "filename": "host/commands/cvd/fetch_cvd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-05-24T16:36:45Z",
+      "side": 1,
+      "message": "I guess the second ```local_path``` might be intended to be ```target_directory``` or so?",
+      "revId": "ccc2e2e7b9996fb2b44b30d64f4f4662e76ea0cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
