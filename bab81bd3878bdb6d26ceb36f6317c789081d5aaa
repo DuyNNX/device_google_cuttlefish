@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "824f1f12_75ae3501",
+        "filename": "shared/sepolicy/vendor/fsck.te",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2022-05-24T00:00:16Z",
+      "side": 1,
+      "message": "I revisited and tested each line incrementally. I put the error codes in the patch description. As a result, fsck.f2fs tries to find the sysfs entries first and read sysfs/partition, and so on.",
+      "parentUuid": "169ad93c_ce5d1520",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 47
+      },
+      "revId": "bab81bd3878bdb6d26ceb36f6317c789081d5aaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3143b48d_1c666062",
         "filename": "shared/sepolicy/vendor/fsck.te",
         "patchSetId": 2
