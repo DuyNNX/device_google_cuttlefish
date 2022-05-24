@@ -52,6 +52,24 @@
       "parentUuid": "9fac8159_44c1cbaa",
       "revId": "7397f2dda37ab16a2ca6a7482ceae0dbf7209bb3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f140376_35d7ad69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-05-24T06:55:27Z",
+      "side": 1,
+      "message": "I agree that it is a nice clean up. \n\n\u003e Is it a common practice?\n\nFor some cascading mk files, I think.",
+      "parentUuid": "98685ec0_df504fa4",
+      "revId": "7397f2dda37ab16a2ca6a7482ceae0dbf7209bb3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
