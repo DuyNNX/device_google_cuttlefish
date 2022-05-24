@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dcfb7229_fc1e2c1c",
+        "filename": "shared/auto/preinstalled-packages-product-car-cuttlefish.xml",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1605607
+      },
+      "writtenOn": "2022-05-24T19:37:04Z",
+      "side": 1,
+      "message": "In trout, BT text messages were not working if the  package\u003d\"com.android.car.messenger\" was not installed for user 0. They were not getting inserted into the database which the messenger app looks at. BT messages started working for trout when the package was installed for user 0 as well.",
+      "parentUuid": "213b3970_1b981356",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 61
+      },
+      "revId": "2d5f2f12bfc0feed7dd3acd78ae13c53f86e8627",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "99967254_8d141644",
         "filename": "shared/auto/preinstalled-packages-product-car-cuttlefish.xml",
         "patchSetId": 1
