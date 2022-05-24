@@ -16,6 +16,24 @@
       "message": "A device should have either SetupWraith or TvProvision, and SetupWraith has a priority, doesn\u0027t it? If so, how about adding LOCAL_OVERRIDES_PACKAGES :\u003d TvProvision in the declaration for SetupWraith?",
       "revId": "7397f2dda37ab16a2ca6a7482ceae0dbf7209bb3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fac8159_44c1cbaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2022-05-24T06:23:34Z",
+      "side": 1,
+      "message": "That\u0027s also good to have given that other SetupWizard variants do similar for their Provisions. But I believe that this CL is still beneficial. What do you think?\n\nps) BTW, what exactly does LOCAL_OVERRIDES_PACKAGES do? cs under ^build doesn\u0027t give anything meaningful. overrides in bp seems to do something, but not sure about LOCAL_OVERRIDES_PACKAGES.",
+      "parentUuid": "d4bbd300_78eb02c6",
+      "revId": "7397f2dda37ab16a2ca6a7482ceae0dbf7209bb3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
