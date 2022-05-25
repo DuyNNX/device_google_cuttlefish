@@ -33,6 +33,29 @@
       "message": "I guess the second ```local_path``` might be intended to be ```target_directory``` or so?",
       "revId": "ccc2e2e7b9996fb2b44b30d64f4f4662e76ea0cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b2ecabd_bcecf440",
+        "filename": "host/commands/cvd/fetch_cvd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-05-25T17:20:23Z",
+      "side": 1,
+      "message": "Potential bug , this part is missing from code refactoring ( not only logs replacement)\n\nfiles.push_back(local_path);",
+      "range": {
+        "startLine": 172,
+        "startChar": 2,
+        "endLine": 173,
+        "endChar": 56
+      },
+      "revId": "ccc2e2e7b9996fb2b44b30d64f4f4662e76ea0cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

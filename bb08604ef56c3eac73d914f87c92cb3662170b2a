@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd9fb611_42902e40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-05-25T17:20:23Z",
+      "side": 1,
+      "message": "Added -1 to avoid autosubmit due to +2 , otherwise everything will be great after fixing the Todos ",
+      "revId": "bb08604ef56c3eac73d914f87c92cb3662170b2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
