@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b75fb730_107923ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-05-25T17:34:55Z",
+      "side": 1,
+      "message": "-1 is added to avoid autosubmit due to +2 till Todo resolution",
+      "revId": "12536318c76559e660d372d684b8aa2144812926",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c147ede_11c3b550",
+        "filename": "host/commands/cvd/fetch_cvd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-05-25T17:34:55Z",
+      "side": 1,
+      "message": "Similar to the previous ticket , this part is not included in the code refactor ( potential bug).\nfiles.push_back(local_path);",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 11
+      },
+      "revId": "12536318c76559e660d372d684b8aa2144812926",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
