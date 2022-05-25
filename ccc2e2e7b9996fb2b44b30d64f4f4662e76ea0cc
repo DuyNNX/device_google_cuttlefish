@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0280429_3823fc69",
+        "filename": "host/commands/cvd/fetch_cvd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-05-25T23:30:37Z",
+      "side": 1,
+      "message": "An unfortunate implementation detail of `CF_EXPECT` is that it doesn\u0027t work well with standalone variables, but does work with expressions.\n\nI\u0027ve moved things around so hopefully this looks better now.",
+      "parentUuid": "186d7a86_1357311d",
+      "revId": "ccc2e2e7b9996fb2b44b30d64f4f4662e76ea0cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef1fb376_3f613bd3",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "493af5ef_e67f3074",
+        "filename": "host/commands/cvd/fetch_cvd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-05-25T23:30:37Z",
+      "side": 1,
+      "message": "Thanks, good catch!",
+      "parentUuid": "ef1fb376_3f613bd3",
+      "revId": "ccc2e2e7b9996fb2b44b30d64f4f4662e76ea0cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b2ecabd_bcecf440",
@@ -48,6 +84,30 @@
       "writtenOn": "2022-05-25T17:20:23Z",
       "side": 1,
       "message": "Potential bug , this part is missing from code refactoring ( not only logs replacement)\n\nfiles.push_back(local_path);",
+      "range": {
+        "startLine": 172,
+        "startChar": 2,
+        "endLine": 173,
+        "endChar": 56
+      },
+      "revId": "ccc2e2e7b9996fb2b44b30d64f4f4662e76ea0cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b77d7d38_de572c6f",
+        "filename": "host/commands/cvd/fetch_cvd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-05-25T23:30:37Z",
+      "side": 1,
+      "message": "Good catch, this is a functional change I didn\u0027t intend to make in this CL. The old code works around `unlink` failing but the new code instead errors out when `unlink` fails. I\u0027ve reverted this part to preserve the original behavior.",
+      "parentUuid": "4b2ecabd_bcecf440",
       "range": {
         "startLine": 172,
         "startChar": 2,
