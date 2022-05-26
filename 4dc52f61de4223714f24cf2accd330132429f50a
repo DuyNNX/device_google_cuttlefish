@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9ff9cee_a156a80a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-05-26T23:53:51Z",
+      "side": 1,
+      "message": "Sure! I\u0027ll have a simple e2e test soon.\nPlease keep this as an unresolved comment.\nI\u0027ll mark this as resolved after testing it.",
+      "parentUuid": "63f4be64_6b972c18",
+      "range": {
+        "startLine": 10,
+        "startChar": 6,
+        "endLine": 10,
+        "endChar": 17
+      },
+      "revId": "4dc52f61de4223714f24cf2accd330132429f50a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "18a190ac_38b81d36",
         "filename": "host/commands/wmediumd_control/main.cpp",
         "patchSetId": 4
@@ -60,6 +84,30 @@
       "writtenOn": "2022-05-26T15:08:01Z",
       "side": 1,
       "message": "nits: splitted_mac",
+      "range": {
+        "startLine": 54,
+        "startChar": 7,
+        "endLine": 54,
+        "endChar": 16
+      },
+      "revId": "4dc52f61de4223714f24cf2accd330132429f50a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f962fb2_f480b1c5",
+        "filename": "host/libs/wmediumd_controller/wmediumd_api_protocol.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-05-26T23:53:51Z",
+      "side": 1,
+      "message": "I wrote this variable as splitted_mac before, but lint gave me a negative opinion about the naming. If you still want to change it, please let me know. Otherwise, it\u0027s okay to mark it as resolved.",
+      "parentUuid": "b1d85160_4bb1b8bf",
       "range": {
         "startLine": 54,
         "startChar": 7,
