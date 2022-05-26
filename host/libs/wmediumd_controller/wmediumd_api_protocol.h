@@ -42,6 +42,7 @@ enum class WmediumdMessageType : uint32_t {
   kStartPcap = 11,
   kStopPcap = 12,
   kStationsList = 13,
+  kSetPosition = 14,
 };
 
 class WmediumdMessage {
@@ -175,6 +176,22 @@ class WmediumdMessageStationsList : public WmediumdMessage {
 
  private:
   std::vector<wmediumd_station_info> station_list_;
+};
+
+class WmediumdMessageSetPosition : public WmediumdMessage {
+ public:
+  WmediumdMessageSetPosition(const std::string& node, double x, double y);
+
+  WmediumdMessageType Type() const override {
+    return WmediumdMessageType::kSetPosition;
+  }
+
+ private:
+  void SerializeBody(std::string& out) const override;
+
+  uint8_t mac_[6];
+  double x_;
+  double y_;
 };
 
 }  // namespace cuttlefish
