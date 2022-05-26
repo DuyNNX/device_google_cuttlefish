@@ -116,6 +116,30 @@
       },
       "revId": "4dc52f61de4223714f24cf2accd330132429f50a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42ea1d46_86e15684",
+        "filename": "host/libs/wmediumd_controller/wmediumd_api_protocol.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-05-26T23:54:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5f962fb2_f480b1c5",
+      "range": {
+        "startLine": 54,
+        "startChar": 7,
+        "endLine": 54,
+        "endChar": 16
+      },
+      "revId": "4dc52f61de4223714f24cf2accd330132429f50a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
