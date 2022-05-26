@@ -39,6 +39,30 @@
       },
       "revId": "12536318c76559e660d372d684b8aa2144812926",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab0afc31_e1e73b52",
+        "filename": "host/commands/cvd/fetch_cvd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-05-26T21:25:01Z",
+      "side": 1,
+      "message": "Good catch, this is a functional change I didn\u0027t intend to make in this CL. The old code works around  unlink  failing but the new code instead errors out when  unlink  fails. I\u0027ve reverted this part to preserve the original behavior.",
+      "parentUuid": "2c147ede_11c3b550",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 11
+      },
+      "revId": "12536318c76559e660d372d684b8aa2144812926",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
