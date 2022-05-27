@@ -10,4 +10,5 @@ host_fetcher: $(fetcher_bin)
 droidcore: $(cvd bin) $(fetcher_bin)
 
 # Build and store them on the build server.
+$(call dist-for-goals, dist_files, $(cvd))
 $(call dist-for-goals, dist_files, $(fetcher_bin))
