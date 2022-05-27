@@ -16,6 +16,23 @@
       "message": "This is what it looks like now: https://screenshot.googleplex.com/9YptVUHeAQrQ7hE",
       "revId": "668c1cb4b2676092cd644eed7ea40ac5fa862ebb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61308c8b_363efe2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-05-27T22:44:59Z",
+      "side": 1,
+      "message": "Thanks Jorge! LGTM.",
+      "revId": "668c1cb4b2676092cd644eed7ea40ac5fa862ebb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
