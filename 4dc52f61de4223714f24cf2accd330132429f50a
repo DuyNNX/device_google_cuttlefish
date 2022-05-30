@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3125fdca_1483db3e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-05-30T06:21:11Z",
+      "side": 1,
+      "message": "Currently e2e test works. However, I edited lots of code in external/wmediumd.\nI think it needs code review for that again. Sorry for it 😞",
+      "parentUuid": "ca611c9b_34731899",
+      "range": {
+        "startLine": 10,
+        "startChar": 6,
+        "endLine": 10,
+        "endChar": 17
+      },
+      "revId": "4dc52f61de4223714f24cf2accd330132429f50a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18a190ac_38b81d36",
