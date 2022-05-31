@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e75d7fe_b02e36a4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-05-31T23:05:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a84c06d_c63ae7c2",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "0e446b828a1bdb0bf66336e15b75efc242983f80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8134b07f_d789903d",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-04-30T00:23:25Z",
       "side": 1,
       "message": "Not sure this library is the best place for this, what do you think of creating a new `host/libs/gps` or `host/libs/location` library?",
+      "revId": "0e446b828a1bdb0bf66336e15b75efc242983f80",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "083dd1e7_ae575486",
+        "filename": "common/libs/utils/Android.bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-05-31T23:05:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8134b07f_d789903d",
       "revId": "0e446b828a1bdb0bf66336e15b75efc242983f80",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },

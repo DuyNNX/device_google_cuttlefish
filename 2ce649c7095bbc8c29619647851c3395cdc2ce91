@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad7a9dfd_c5e6b318",
+        "filename": "common/libs/utils/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-05-31T23:05:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e20faf62_c9597618",
+      "revId": "2ce649c7095bbc8c29619647851c3395cdc2ce91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a7f3ab2_b2bfb019",
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "The ones copied from elsewhere should keep the original years, right?",
       "parentUuid": "0a7f3ab2_b2bfb019",
+      "revId": "2ce649c7095bbc8c29619647851c3395cdc2ce91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af469e45_aa66ccb3",
+        "filename": "common/libs/utils/GpsFix.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-05-31T23:05:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "734280b4_142c37da",
       "revId": "2ce649c7095bbc8c29619647851c3395cdc2ce91",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
