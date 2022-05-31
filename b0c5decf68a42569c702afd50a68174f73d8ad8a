@@ -16,6 +16,24 @@
       "message": "Fix the year in this and other files.",
       "revId": "b0c5decf68a42569c702afd50a68174f73d8ad8a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b606b4fc_40f61c38",
+        "filename": "common/libs/utils/KmlParser.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-05-31T23:05:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "370ddc93_7546b802",
+      "revId": "b0c5decf68a42569c702afd50a68174f73d8ad8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
