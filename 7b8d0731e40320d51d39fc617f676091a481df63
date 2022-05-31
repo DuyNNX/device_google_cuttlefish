@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16de0e2e_ec9406af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-05-31T02:30:21Z",
+      "side": 1,
+      "message": "Hello, I\u0027m Seungjae Yoo who is a Noogler of SEO NextGen Team. It would be thankful to review this CL for receiving owner\u0027s LGTM.",
+      "revId": "7b8d0731e40320d51d39fc617f676091a481df63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
