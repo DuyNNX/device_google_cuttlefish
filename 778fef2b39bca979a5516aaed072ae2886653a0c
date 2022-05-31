@@ -47,6 +47,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90bc20c4_7058652c",
+        "filename": "host/cvd_import_locations/main.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-05-31T23:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b29933c5_fb9ffc94",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 17
+      },
+      "revId": "778fef2b39bca979a5516aaed072ae2886653a0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48ff1cdb_0c8d950b",
+        "filename": "host/cvd_import_locations/main.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-05-31T23:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2dd719a4_5e84b4bf",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 30
+      },
+      "revId": "778fef2b39bca979a5516aaed072ae2886653a0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2aa7260f_46fe53ec",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-05-12T22:24:56Z",
       "side": 1,
       "message": "nit: `inject_time`",
+      "range": {
+        "startLine": 116,
+        "startChar": 59,
+        "endLine": 116,
+        "endChar": 69
+      },
+      "revId": "778fef2b39bca979a5516aaed072ae2886653a0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b096fefb_467f8b63",
+        "filename": "host/cvd_import_locations/main.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-05-31T23:04:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2aa7260f_46fe53ec",
       "range": {
         "startLine": 116,
         "startChar": 59,
