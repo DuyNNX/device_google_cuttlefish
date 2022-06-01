@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8789ec57_23d079d9",
+        "filename": "host/libs/location/KmlParser.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-06-01T00:17:21Z",
+      "side": 1,
+      "message": "nit: the original file is from 2015\n\nFrom https://opensource.google/documentation/reference/copyright#the_year\n\n\u003e There is no need to update the year if the file is just being moved from one place to another.\n\u003e \n\u003e When making changes to code with an existing copyright notice:\n\u003e - Retain earliest copyright year.",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "9344b05a4f50dfbd224083833ceb61411703941f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
