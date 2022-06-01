@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76db3c3f_f0d19c07",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-06-01T22:42:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74818611_854f7675",
+      "range": {
+        "startLine": 9,
+        "startChar": 32,
+        "endLine": 9,
+        "endChar": 147
+      },
+      "revId": "1d51a494d4d459ac432dc988eeee8fd1102649d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16db4885_773fa2c8",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-01T00:24:56Z",
       "side": 1,
       "message": "nit: two copyright notices. Maybe just one with the year 2022?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 33
+      },
+      "revId": "1d51a494d4d459ac432dc988eeee8fd1102649d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9416cfd0_ba8c8e2d",
+        "filename": "host/libs/location/Android.bp",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-06-01T22:42:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16db4885_773fa2c8",
       "range": {
         "startLine": 1,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99fe1d41_9a10b8ef",
+        "filename": "host/libs/location/GpsFix.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-06-01T22:42:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f9c77bd_66e74e06",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "1d51a494d4d459ac432dc988eeee8fd1102649d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb778397_4b50c007",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-06-01T00:24:56Z",
       "side": 1,
       "message": "nit: the original file is from 2015\n\nFrom https://opensource.google/documentation/reference/copyright#the_year\n\n\u003e There is no need to update the year if the file is just being moved from one place to another.\n\u003e \n\u003e When making changes to code with an existing copyright notice:\n\u003e - Retain earliest copyright year.",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "1d51a494d4d459ac432dc988eeee8fd1102649d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "746bd66a_a933cc54",
+        "filename": "host/libs/location/GpxParser.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-06-01T22:42:40Z",
+      "side": 1,
+      "message": "changes are added to the file to resolve project dependencies, 2015-2022 will be added",
+      "parentUuid": "fb778397_4b50c007",
       "range": {
         "startLine": 2,
         "startChar": 17,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "981681e8_7bb49e93",
+        "filename": "host/libs/location/GpxParser.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-06-01T22:42:40Z",
+      "side": 1,
+      "message": "slight changes are added to the file to avoid project dependencies, 2015-2022 will be kept\n\nhttps://source.corp.google.com/android/external/qemu/android/android-emu/android/gps/GpxParser.h",
+      "parentUuid": "a03adc4a_cf5cf292",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "1d51a494d4d459ac432dc988eeee8fd1102649d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d911cbb9_dbc302c0",
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9be1af32_7c6907ed",
+        "filename": "host/libs/location/StringParse.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-06-01T22:42:40Z",
+      "side": 1,
+      "message": "Major changes are added to the file to resolve project dependencies, 2015-2022 will be kept\n\nhttps://source.corp.google.com/android/external/qemu/android/android-emu-base/android/base/StringParse.cpp",
+      "parentUuid": "d911cbb9_dbc302c0",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "1d51a494d4d459ac432dc988eeee8fd1102649d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "507eac48_ba5eae24",
@@ -152,6 +296,30 @@
       "writtenOn": "2022-06-01T00:24:56Z",
       "side": 1,
       "message": "nit: the original file is from 2016\n\nFrom https://opensource.google/documentation/reference/copyright#the_year\n\n\u003e There is no need to update the year if the file is just being moved from one place to another.\n\u003e \n\u003e When making changes to code with an existing copyright notice:\n\u003e - Retain earliest copyright year.",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "1d51a494d4d459ac432dc988eeee8fd1102649d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f3ce918_0f3476e9",
+        "filename": "host/libs/location/StringParse.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-06-01T22:42:40Z",
+      "side": 1,
+      "message": "Major changes are added to the file to resolve project dependencies, 2015-2022 will be kept\n\nhttps://source.corp.google.com/android/external/qemu/android/android-emu-base/android/base/StringParse.h",
+      "parentUuid": "507eac48_ba5eae24",
       "range": {
         "startLine": 2,
         "startChar": 17,
