@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5429abf4_4a5fea2b",
+        "filename": "host/libs/location/KmlParser.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-06-01T22:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8789ec57_23d079d9",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "9344b05a4f50dfbd224083833ceb61411703941f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1861816_6ee0ba9e",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-01T00:25:16Z",
       "side": 1,
       "message": "nit: the original file is from 2015\n\nFrom https://opensource.google/documentation/reference/copyright#the_year\n\n\u003e There is no need to update the year if the file is just being moved from one place to another.\n\u003e \n\u003e When making changes to code with an existing copyright notice:\n\u003e - Retain earliest copyright year.",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "9344b05a4f50dfbd224083833ceb61411703941f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b463481_078b024d",
+        "filename": "host/libs/location/KmlParser.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-06-01T22:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1861816_6ee0ba9e",
       "range": {
         "startLine": 2,
         "startChar": 17,
