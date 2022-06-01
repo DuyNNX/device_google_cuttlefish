@@ -143,6 +143,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c28c9cb_2ee5d5f8",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-06-01T22:42:30Z",
+      "side": 1,
+      "message": "This issue is fixed for the both arrays",
+      "parentUuid": "7430db06_3a58b0f3",
+      "range": {
+        "startLine": 806,
+        "startChar": 69,
+        "endLine": 806,
+        "endChar": 78
+      },
+      "revId": "593a94c824873d72aec495a51ff6c3dde25f313c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c1b29b5_18e45f85",
