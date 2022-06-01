@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7430db06_3a58b0f3",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-06-01T20:34:19Z",
+      "side": 1,
+      "message": "Yeah I was incorrect saying it was unsafe, but this will still behave a bit strangely with `--base_instance_num\u003d5`, as written here a user would have to enter 4 placeholder values in the list and then this implementation will use the 5th.",
+      "parentUuid": "1be3b340_1d8d7e71",
+      "range": {
+        "startLine": 806,
+        "startChar": 69,
+        "endLine": 806,
+        "endChar": 78
+      },
+      "revId": "593a94c824873d72aec495a51ff6c3dde25f313c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c1b29b5_18e45f85",
         "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
         "patchSetId": 5
@@ -203,6 +227,30 @@
       "side": 1,
       "message": "The dependencies on this name change is update for the whole code , the original name NMEA is not correct name for the provided data format",
       "parentUuid": "5fff8986_5e93ba09",
+      "range": {
+        "startLine": 11,
+        "startChar": 6,
+        "endLine": 11,
+        "endChar": 13
+      },
+      "revId": "593a94c824873d72aec495a51ff6c3dde25f313c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8947031_54607840",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-06-01T20:34:19Z",
+      "side": 1,
+      "message": "As long as you\u0027re sure there are no other clients besides the one here.",
+      "parentUuid": "e778d38d_8a9faa4a",
       "range": {
         "startLine": 11,
         "startChar": 6,
