@@ -47,6 +47,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec7d14cd_9fc24ec3",
+        "filename": "host/libs/wmediumd_controller/wmediumd_api_protocol.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-06-01T13:08:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f929689d_7eb77665",
+      "range": {
+        "startLine": 53,
+        "startChar": 5,
+        "endLine": 53,
+        "endChar": 20
+      },
+      "revId": "36b8afbfb8aa9a05016807f7b7fcd0d622a8acb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95dda736_bde89eb7",
+        "filename": "host/libs/wmediumd_controller/wmediumd_api_protocol.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-06-01T13:08:39Z",
+      "side": 1,
+      "message": "SG. I changed ParseMacAddress function, and replaced raw array with std::array\u003cuint8_t, 6\u003e where use this function.",
+      "parentUuid": "4b08bad9_44724149",
+      "range": {
+        "startLine": 53,
+        "startChar": 46,
+        "endLine": 53,
+        "endChar": 58
+      },
+      "revId": "36b8afbfb8aa9a05016807f7b7fcd0d622a8acb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d195b57f_cb0e8c33",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-05-31T23:57:59Z",
       "side": 1,
       "message": "Just noticed that one possibly unintended feature is that this accepts hex prefixes (`0x`, `0X`) and negative numbers.\n\nFrom the [`strtol` documentation](https://en.cppreference.com/w/cpp/string/byte/strtol)\n\n\u003e The valid integer value consists of the following parts:\n\u003e ...\n\u003e - (optional) prefix (0x or 0X) indicating hexadecimal base (applies only when the base is 16 or ​0​)\n\u003e - a sequence of digits\n\nand\n\n\u003e If the minus sign was part of the input sequence, the numeric value calculated from the sequence of digits is negated as if by unary minus in the result type.\n\nNot sure if it matters. The `uint8_t` cast should [force it into a reasonable range anyway](https://stackoverflow.com/a/21769421).",
+      "range": {
+        "startLine": 62,
+        "startChar": 22,
+        "endLine": 62,
+        "endChar": 28
+      },
+      "revId": "36b8afbfb8aa9a05016807f7b7fcd0d622a8acb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9dd871a_0fe01faf",
+        "filename": "host/libs/wmediumd_controller/wmediumd_api_protocol.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-06-01T13:08:39Z",
+      "side": 1,
+      "message": "Thanks for your kindness review :)\n\nOh, I didn\u0027t think about unintended feature since I just refactored previous code.\n\nHowever, I don\u0027t think it matters because there\u0027s another function ValidMacAddr that checking whether the mac address is valid or not. The logic should pass through this function before here.\nhttps://source.corp.google.com/android/device/google/cuttlefish/host/commands/wmediumd_control/main.cpp;l\u003d54\n\nIf you have any concerns about this issue, there\u0027s another way that removing ValidMadAddr and combining together inside ParseMacAddress function.\nI don\u0027t have any strong opinion, so I\u0027ll follow your opinion if you want.",
+      "parentUuid": "d195b57f_cb0e8c33",
       "range": {
         "startLine": 62,
         "startChar": 22,
