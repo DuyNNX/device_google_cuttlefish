@@ -241,76 +241,59 @@ class GnssGrpcProxyServiceImpl final : public GnssGrpcProxy::Service {
     }
 
   private:
+   void SendCommand(std::string command, cuttlefish::SharedFD out_,
+                    int out_fd) {
+     std::vector<char> buffer(GNSS_SERIAL_BUFFER_SIZE);
+     std::string source_out;
+     auto bytes_read = out_->Read(buffer.data(), buffer.size());
+     int total_read = 0;
+
+     if (bytes_read > 0) {
+       std::string s(buffer.data(), bytes_read);
+       source_out += s;
+       // In case random string sent though /dev/gnss1, source_out will
+       // auto resize, to get rid of first page.
+       if (source_out.size() > GNSS_SERIAL_BUFFER_SIZE * 2) {
+         source_out =
+             source_out.substr(source_out.size() - GNSS_SERIAL_BUFFER_SIZE);
+       }
+       total_read += bytes_read;
+       if (source_out.find(command) != std::string::npos) {
+         if (command == CMD_GET_RAWMEASUREMENT) {
+           sendGnssRawToSerial();
+         } else if (command == CMD_GET_LOCATION) {
+           sendToSerial();
+         }
+         source_out = "";
+         total_read = 0;
+       }
+     } else {
+       if (out_->GetErrno() == EAGAIN || out_->GetErrno() == EWOULDBLOCK) {
+         std::this_thread::sleep_for(std::chrono::milliseconds(100));
+       } else {
+         LOG(ERROR) << "Error reading fd " << out_fd << ": "
+                    << " Error code: " << out_->GetErrno()
+                    << " Error sg:" << out_->StrError();
+       }
+     }
+   }
+
     [[noreturn]] void ReadLoop() {
       cuttlefish::SharedFDSet read_set;
       read_set.Set(gnss_out_);
-      std::vector<char> buffer(GNSS_SERIAL_BUFFER_SIZE);
-      std::string gnss_cmd_str;
       int flags = gnss_out_->Fcntl(F_GETFL, 0);
       gnss_out_->Fcntl(F_SETFL, flags | O_NONBLOCK);
 
       cuttlefish::SharedFDSet read_set2;
       read_set2.Set(fixed_location_out_);
-      std::vector<char> buffer2(GNSS_SERIAL_BUFFER_SIZE);
-      int total_read2 = 0;
-      std::string fixed_location_cmd_str;
       int flags2 = fixed_location_out_->Fcntl(F_GETFL, 0);
       fixed_location_out_->Fcntl(F_SETFL, flags2 | O_NONBLOCK);
 
       while (true) {
-        auto bytes_read = gnss_out_->Read(buffer.data(), buffer.size());
-        if (bytes_read > 0) {
-          std::string s(buffer.data(), bytes_read);
-          gnss_cmd_str += s;
-          // In case random string sent though /dev/gnss0, gnss_cmd_str will auto resize,
-          // to get rid of first page.
-          if (gnss_cmd_str.size() > GNSS_SERIAL_BUFFER_SIZE * 2) {
-            gnss_cmd_str = gnss_cmd_str.substr(gnss_cmd_str.size() - GNSS_SERIAL_BUFFER_SIZE);
-          }
+        SendCommand(CMD_GET_RAWMEASUREMENT, gnss_out_, FLAGS_gnss_out_fd);
 
-          if (gnss_cmd_str.find(CMD_GET_RAWMEASUREMENT) != std::string::npos) {
-            sendGnssRawToSerial();
-            gnss_cmd_str = "";
-          }
-        } else {
-          if (gnss_out_->GetErrno() == EAGAIN|| gnss_out_->GetErrno() == EWOULDBLOCK) {
-            std::this_thread::sleep_for(std::chrono::milliseconds(100));
-          } else {
-            LOG(ERROR) << "Error reading fd " << FLAGS_gnss_out_fd << ": "
-              << " Error code: " << gnss_out_->GetErrno()
-              << " Error sg:" << gnss_out_->StrError();
-          }
-        }
-
-        auto bytes_read2 =
-            fixed_location_out_->Read(buffer2.data(), buffer2.size());
-        if (bytes_read2 > 0) {
-          std::string s(buffer2.data(), bytes_read2);
-          fixed_location_cmd_str += s;
-          // In case random string sent though /dev/gnss1, gnss_cmd_str will
-          // auto resize, to get rid of first page.
-          if (fixed_location_cmd_str.size() > GNSS_SERIAL_BUFFER_SIZE * 2) {
-            fixed_location_cmd_str = fixed_location_cmd_str.substr(
-                fixed_location_cmd_str.size() - GNSS_SERIAL_BUFFER_SIZE);
-          }
-          total_read2 += bytes_read2;
-          if (fixed_location_cmd_str.find(CMD_GET_LOCATION) !=
-              std::string::npos) {
-            sendToSerial();
-            fixed_location_cmd_str = "";
-            total_read2 = 0;
-          }
-        } else {
-          if (fixed_location_out_->GetErrno() == EAGAIN ||
-              fixed_location_out_->GetErrno() == EWOULDBLOCK) {
-            std::this_thread::sleep_for(std::chrono::milliseconds(100));
-          } else {
-            LOG(ERROR) << "Error reading fd " << FLAGS_fixed_location_out_fd
-                       << ": "
-                       << " Error code: " << fixed_location_out_->GetErrno()
-                       << " Error sg:" << fixed_location_out_->StrError();
-          }
-        }
+        SendCommand(CMD_GET_LOCATION, fixed_location_out_,
+                    FLAGS_fixed_location_out_fd);
       }
     }
 
