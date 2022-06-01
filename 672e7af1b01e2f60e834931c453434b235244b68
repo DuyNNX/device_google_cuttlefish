@@ -16,6 +16,24 @@
       "message": "What is causing these changes to be necessary?",
       "revId": "672e7af1b01e2f60e834931c453434b235244b68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "145734a1_0ba08235",
+        "filename": "shared/sepolicy/vendor/genfs_contexts",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-06-01T18:46:45Z",
+      "side": 0,
+      "message": "That\u0027s right , this part is old ,..new changes to enfs_contexts is not currently required ( Tested and verified on internal branch)",
+      "parentUuid": "524e832c_8ac7e481",
+      "revId": "672e7af1b01e2f60e834931c453434b235244b68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3811097e_a9c4edee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-06-01T18:46:45Z",
+      "side": 1,
+      "message": "TBD in 1.1 release , since we are the only clients owners for now\nhttps://b.corp.google.com/issues/231479678",
+      "parentUuid": "c363078f_7cbe7b2e",
+      "range": {
+        "startLine": 7,
+        "startChar": 31,
+        "endLine": 7,
+        "endChar": 37
+      },
+      "revId": "593a94c824873d72aec495a51ff6c3dde25f313c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d0f4ee8_ff961373",
@@ -61,6 +85,30 @@
       "writtenOn": "2022-04-29T21:23:35Z",
       "side": 1,
       "message": "This is unsafe when the user gives `--base_instance_num\u003d#` for numbers higher than 1. e.g. with the flags `--base_instance_num\u003d4 --num_instances\u003d3` the instance numbers will range from 4 to 6.",
+      "range": {
+        "startLine": 806,
+        "startChar": 69,
+        "endLine": 806,
+        "endChar": 78
+      },
+      "revId": "593a94c824873d72aec495a51ff6c3dde25f313c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1be3b340_1d8d7e71",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 806,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-06-01T18:46:45Z",
+      "side": 1,
+      "message": "Bounded by the if condition , no issue is expected",
+      "parentUuid": "1d0f4ee8_ff961373",
       "range": {
         "startLine": 806,
         "startChar": 69,
@@ -94,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e42be36_833ae2f2",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-06-01T18:46:45Z",
+      "side": 1,
+      "message": "Resolved in https://android-review.googlesource.com/c/device/google/cuttlefish/+/2113644",
+      "parentUuid": "9c1b29b5_18e45f85",
+      "range": {
+        "startLine": 281,
+        "startChar": 8,
+        "endLine": 281,
+        "endChar": 26
+      },
+      "revId": "593a94c824873d72aec495a51ff6c3dde25f313c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fff8986_5e93ba09",
@@ -107,6 +179,30 @@
       "writtenOn": "2022-04-29T21:23:35Z",
       "side": 1,
       "message": "I believe this will break any existing clients built against the old definition. Is the new implementation intended to have different behavior?",
+      "range": {
+        "startLine": 11,
+        "startChar": 6,
+        "endLine": 11,
+        "endChar": 13
+      },
+      "revId": "593a94c824873d72aec495a51ff6c3dde25f313c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e778d38d_8a9faa4a",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-06-01T18:46:45Z",
+      "side": 1,
+      "message": "The dependencies on this name change is update for the whole code , the original name NMEA is not correct name for the provided data format",
+      "parentUuid": "5fff8986_5e93ba09",
       "range": {
         "startLine": 11,
         "startChar": 6,
