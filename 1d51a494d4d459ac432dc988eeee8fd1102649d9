@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74818611_854f7675",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-06-01T00:24:56Z",
+      "side": 1,
+      "message": "`StringParse.cpp` is from `android-emu-base/android/base`\n\nhttps://android.googlesource.com/platform/external/qemu/+/refs/heads/emu-master-dev/android/android-emu-base/android/base/StringParse.cpp",
+      "range": {
+        "startLine": 9,
+        "startChar": 32,
+        "endLine": 9,
+        "endChar": 147
+      },
+      "revId": "1d51a494d4d459ac432dc988eeee8fd1102649d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16db4885_773fa2c8",
+        "filename": "host/libs/location/Android.bp",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-06-01T00:24:56Z",
+      "side": 1,
+      "message": "nit: two copyright notices. Maybe just one with the year 2022?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 33
+      },
+      "revId": "1d51a494d4d459ac432dc988eeee8fd1102649d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f9c77bd_66e74e06",
+        "filename": "host/libs/location/GpsFix.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-06-01T00:24:56Z",
+      "side": 1,
+      "message": "nit: the original file is from 2015\n\nFrom https://opensource.google/documentation/reference/copyright#the_year\n\n\u003e There is no need to update the year if the file is just being moved from one place to another.\n\u003e \n\u003e When making changes to code with an existing copyright notice:\n\u003e - Retain earliest copyright year.",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "1d51a494d4d459ac432dc988eeee8fd1102649d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb778397_4b50c007",
+        "filename": "host/libs/location/GpxParser.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-06-01T00:24:56Z",
+      "side": 1,
+      "message": "nit: the original file is from 2015\n\nFrom https://opensource.google/documentation/reference/copyright#the_year\n\n\u003e There is no need to update the year if the file is just being moved from one place to another.\n\u003e \n\u003e When making changes to code with an existing copyright notice:\n\u003e - Retain earliest copyright year.",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "1d51a494d4d459ac432dc988eeee8fd1102649d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a03adc4a_cf5cf292",
+        "filename": "host/libs/location/GpxParser.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-06-01T00:24:56Z",
+      "side": 1,
+      "message": "nit: the original file is from 2015\n\nFrom https://opensource.google/documentation/reference/copyright#the_year\n\n\u003e There is no need to update the year if the file is just being moved from one place to another.\n\u003e \n\u003e When making changes to code with an existing copyright notice:\n\u003e - Retain earliest copyright year.",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "1d51a494d4d459ac432dc988eeee8fd1102649d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d911cbb9_dbc302c0",
+        "filename": "host/libs/location/StringParse.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-06-01T00:24:56Z",
+      "side": 1,
+      "message": "nit: the original file is from 2016\n\nFrom https://opensource.google/documentation/reference/copyright#the_year\n\n\u003e There is no need to update the year if the file is just being moved from one place to another.\n\u003e \n\u003e When making changes to code with an existing copyright notice:\n\u003e - Retain earliest copyright year.",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "1d51a494d4d459ac432dc988eeee8fd1102649d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "507eac48_ba5eae24",
+        "filename": "host/libs/location/StringParse.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-06-01T00:24:56Z",
+      "side": 1,
+      "message": "nit: the original file is from 2016\n\nFrom https://opensource.google/documentation/reference/copyright#the_year\n\n\u003e There is no need to update the year if the file is just being moved from one place to another.\n\u003e \n\u003e When making changes to code with an existing copyright notice:\n\u003e - Retain earliest copyright year.",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "1d51a494d4d459ac432dc988eeee8fd1102649d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
