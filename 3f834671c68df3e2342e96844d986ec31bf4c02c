@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3853e84_dc5f6f72",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-06-02T06:05:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d270f69_8edebe06",
+      "range": {
+        "startLine": 244,
+        "startChar": 62,
+        "endLine": 244,
+        "endChar": 66
+      },
+      "revId": "3f834671c68df3e2342e96844d986ec31bf4c02c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e7d9eda_7f96bd83",
@@ -60,6 +84,54 @@
       "writtenOn": "2022-06-01T20:46:22Z",
       "side": 1,
       "message": "This can also be a local variable, the callers always pass in empty strings.",
+      "range": {
+        "startLine": 245,
+        "startChar": 46,
+        "endLine": 245,
+        "endChar": 65
+      },
+      "revId": "3f834671c68df3e2342e96844d986ec31bf4c02c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50a62544_e61513c3",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-06-02T06:05:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e7d9eda_7f96bd83",
+      "range": {
+        "startLine": 245,
+        "startChar": 20,
+        "endLine": 245,
+        "endChar": 37
+      },
+      "revId": "3f834671c68df3e2342e96844d986ec31bf4c02c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02042cd0_808e18d4",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-06-02T06:05:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c916642c_a89c5a3f",
       "range": {
         "startLine": 245,
         "startChar": 46,
