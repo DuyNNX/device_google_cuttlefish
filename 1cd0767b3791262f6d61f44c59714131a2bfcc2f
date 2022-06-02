@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1348c9e2_2fda8e68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-06-02T20:10:25Z",
+      "side": 1,
+      "message": "I have 1st version of code. Please help to review if it works for you.\n\nMeanwhile, I am working and testing the GCE instance codes with these new images. And I will try our 2nd solution which creates two partitions earlier and remove the following sgdisk codes.\n\nI will have a new CL for GCE instance code change and new partition things.",
+      "revId": "1cd0767b3791262f6d61f44c59714131a2bfcc2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -65,6 +65,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba670029_c45bb2a2",
+        "filename": "tools/create_base_image_combined.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-06-02T20:10:25Z",
+      "side": 1,
+      "message": "X86_64 doesn\u0027t need uboot. We could remove this part of code.",
+      "parentUuid": "0632ff98_16fe8847",
+      "revId": "9f3f1cff10bf713b3bd5db6c7aee2db27e83646e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90a950ed_0a8c93c4",
@@ -135,6 +153,42 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de11e8a0_7f49e873",
+        "filename": "tools/create_base_image_combined.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-06-02T20:10:25Z",
+      "side": 1,
+      "message": "Created a new config file common/build.config.gce.x86_64 which could generate x86_64 images.\nBUILD_CONFIG\u003dcommon/build.config.gce.x86_64 build/build.sh -j`nproc`",
+      "parentUuid": "4dc309b5_f6fb7504",
+      "revId": "9f3f1cff10bf713b3bd5db6c7aee2db27e83646e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ccf0c93_fb00637e",
+        "filename": "tools/create_base_image_combined.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-06-02T20:10:25Z",
+      "side": 1,
+      "message": "We created a new config file common/build.config.gce.x86_64 which could generate x86_64 image now.",
+      "parentUuid": "56736a23_7fa7b45c",
+      "revId": "9f3f1cff10bf713b3bd5db6c7aee2db27e83646e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8457d180_c99cbb98",
@@ -148,6 +202,24 @@
       "writtenOn": "2022-05-18T22:27:12Z",
       "side": 1,
       "message": "Let\u0027s change the name from loader1 to \"idbloader\"",
+      "revId": "9f3f1cff10bf713b3bd5db6c7aee2db27e83646e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97a6e458_cb7368d9",
+        "filename": "tools/create_base_image_combined.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-06-02T20:10:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8457d180_c99cbb98",
       "revId": "9f3f1cff10bf713b3bd5db6c7aee2db27e83646e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -169,6 +241,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbe097b1_27eaa949",
+        "filename": "tools/create_base_image_combined.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-06-02T20:10:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74214953_2d9a27fa",
+      "revId": "9f3f1cff10bf713b3bd5db6c7aee2db27e83646e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "250a4f8a_c8803dfc",
@@ -182,6 +272,24 @@
       "writtenOn": "2022-05-18T22:27:12Z",
       "side": 1,
       "message": "Let\u0027s change the name from \"loader2\" to \"uboot\". When booting on cloud, for now, we will use the magically injected bootloader, and later we might utilize this partition for local execution.",
+      "revId": "9f3f1cff10bf713b3bd5db6c7aee2db27e83646e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "977f7946_abd0a274",
+        "filename": "tools/create_base_image_combined.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-06-02T20:10:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "250a4f8a_c8803dfc",
       "revId": "9f3f1cff10bf713b3bd5db6c7aee2db27e83646e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -216,6 +324,30 @@
       "writtenOn": "2022-05-18T22:27:12Z",
       "side": 1,
       "message": "idbloader.img/u-boot.itb are rockpi specific. Burn these only on ARM64. On x86, you could just burn u-boot.rom to the loader2 partition (even if we don\u0027t use it right now, I think it\u0027s handy to have)",
+      "range": {
+        "startLine": 187,
+        "startChar": 77,
+        "endLine": 187,
+        "endChar": 90
+      },
+      "revId": "9f3f1cff10bf713b3bd5db6c7aee2db27e83646e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23823cd6_02b8aa4b",
+        "filename": "tools/create_base_image_combined.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-06-02T20:10:25Z",
+      "side": 1,
+      "message": "I have 1st version of code. Please help to review if it works for you.\n\nMeanwhile, I am working and testing the GCE instance codes with these new images. And I will try our 2nd solution which creates two partitions earlier and remove the following sgdisk codes.\n\nI will have a new CL for GCE instance code change and new partition things.",
+      "parentUuid": "2220ed1f_fd0c2dd8",
       "range": {
         "startLine": 187,
         "startChar": 77,
