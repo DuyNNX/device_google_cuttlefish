@@ -164,6 +164,30 @@
       },
       "revId": "36b8afbfb8aa9a05016807f7b7fcd0d622a8acb2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af978483_c4545721",
+        "filename": "host/libs/wmediumd_controller/wmediumd_api_protocol.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-06-02T01:44:32Z",
+      "side": 1,
+      "message": "Then, I\u0027ll think about doing it after submitting this change. Thanks :)",
+      "parentUuid": "21b79465_25880612",
+      "range": {
+        "startLine": 62,
+        "startChar": 22,
+        "endLine": 62,
+        "endChar": 28
+      },
+      "revId": "36b8afbfb8aa9a05016807f7b7fcd0d622a8acb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
