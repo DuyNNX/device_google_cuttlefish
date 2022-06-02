@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "409c219b_ff61cd70",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-06-02T06:04:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb9c8709_c28fd0b4",
+      "range": {
+        "startLine": 285,
+        "startChar": 0,
+        "endLine": 286,
+        "endChar": 29
+      },
+      "revId": "de131f09901eea1a2c59b4864e224f735d85a62b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f982feb2_3ed9f582",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-01T20:48:50Z",
       "side": 1,
       "message": "This looks unused, can it be deleted?",
+      "range": {
+        "startLine": 299,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 40
+      },
+      "revId": "de131f09901eea1a2c59b4864e224f735d85a62b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8458a2bc_6b2127ee",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-06-02T06:04:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f982feb2_3ed9f582",
       "range": {
         "startLine": 299,
         "startChar": 0,
