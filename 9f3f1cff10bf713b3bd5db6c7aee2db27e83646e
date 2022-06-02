@@ -119,6 +119,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad0ba940_0cf7d59a",
+        "filename": "tools/create_base_image_combined.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-06-02T15:16:36Z",
+      "side": 1,
+      "message": "I thought you were planning to use common/build.config.gce.x86_64 per your work in https://r.android.com/2097218 ?",
+      "parentUuid": "4dc309b5_f6fb7504",
+      "revId": "9f3f1cff10bf713b3bd5db6c7aee2db27e83646e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8457d180_c99cbb98",
         "filename": "tools/create_base_image_combined.sh",
         "patchSetId": 1
