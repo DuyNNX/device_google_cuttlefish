@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cbf64cd_95090f19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1125918
+      },
+      "writtenOn": "2022-06-02T16:39:21Z",
+      "side": 1,
+      "message": "See https://android-build.googleplex.com/builds/branches/aosp-emu-master-dev/grid?\n\n@bohu let me know if it is faster to fix the break on qemu side.",
+      "revId": "bc6853cf37540252c457a179ccc3c337196b087a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
