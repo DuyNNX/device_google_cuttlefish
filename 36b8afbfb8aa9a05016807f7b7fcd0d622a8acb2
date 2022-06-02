@@ -140,6 +140,30 @@
       },
       "revId": "36b8afbfb8aa9a05016807f7b7fcd0d622a8acb2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21b79465_25880612",
+        "filename": "host/libs/wmediumd_controller/wmediumd_api_protocol.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-06-02T01:23:23Z",
+      "side": 1,
+      "message": "Ah that\u0027s a good point, I missed that validation. I like your suggestion of combining the two, that makes it clear / easy to prove that validation always happens before parsing.\n\nIf the functions like `SetPosition` and `SetSnr` were to take the mac address as an array rather than a string, then the `WmediumdController` also class wouldn\u0027t have to worry about parsing at all.\n\nAnyway it\u0027s fine to do that in a separate change (or skip it if you don\u0027t think it\u0027s important) since you\u0027ve shown this is correct as written.",
+      "parentUuid": "e9dd871a_0fe01faf",
+      "range": {
+        "startLine": 62,
+        "startChar": 22,
+        "endLine": 62,
+        "endChar": 28
+      },
+      "revId": "36b8afbfb8aa9a05016807f7b7fcd0d622a8acb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
