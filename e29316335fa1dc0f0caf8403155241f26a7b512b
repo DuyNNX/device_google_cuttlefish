@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be55e3d3_74ee4b4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1168553
+      },
+      "writtenOn": "2022-06-02T19:30:07Z",
+      "side": 1,
+      "message": "I don\u0027t think revert https://android-review.googlesource.com/q/topic:revert-2113644-HSJPIJYICX is necessary. \n\nThe root cause for the build failure is some proto was removed, and emulator side host program is still using these proto. \n\nCould some emu forks pick this change, and check if this can fix the build. ",
+      "revId": "e29316335fa1dc0f0caf8403155241f26a7b512b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
