@@ -39,6 +39,30 @@
       },
       "revId": "71454c129bb07b32a0f31ef70305ba324693694b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6eb86ef_1fafbf06",
+        "filename": "host/libs/wmediumd_controller/test/wmediumd_controller_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-06-03T07:41:24Z",
+      "side": 1,
+      "message": "I think you can run wmediumd process before this, and then pass the wmediumd instnace\u0027s api server path instead of relying on CuttlefishConfig.\n\nCuttlefishConfig-\u003ewmediumd_api_server_socket is available only if there is an active cf instance.\n\n\nBTW, I meant broader test, launch cf instance, run wmediumd_control to manipulate location, and then check signal strength in cf instance. It would be a host-side test. (Sample code: https://cs.android.com/android/platform/superproject/+/master:cts/hostsidetests/sample/Android.bp)\n(I think this test is also useful for wmediumd_contorl itself)",
+      "parentUuid": "0441b92c_e2a61075",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 80
+      },
+      "revId": "71454c129bb07b32a0f31ef70305ba324693694b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
