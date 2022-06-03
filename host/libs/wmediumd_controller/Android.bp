@@ -38,3 +38,24 @@ cc_library_static {
     ],
     defaults: ["cuttlefish_host"],
 }
+
+cc_test_host {
+    name: "wmediumd_controller_test",
+    srcs: [
+        "test/wmediumd_controller_test.cpp",
+    ],
+    header_libs: [
+        "wmediumd_headers",
+    ],
+    shared_libs: [
+        "libbase",
+        "libcuttlefish_fs",
+        "libcuttlefish_utils",
+        "libjsoncpp",
+    ],
+    static_libs: [
+        "libcuttlefish_host_config",
+        "libcuttlefish_wmediumd_controller",
+    ],
+    defaults: ["cuttlefish_host"],
+}

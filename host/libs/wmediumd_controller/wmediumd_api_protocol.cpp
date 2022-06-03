@@ -20,11 +20,15 @@
 #include <android-base/strings.h>
 
 #include <cstdlib>
+#include <iomanip>
 #include <iostream>
 #include <string>
 #include <vector>
 
 #include "common/libs/fs/shared_buf.h"
+
+#define MAC_ADDR_LEN 6
+#define STR_MAC_ADDR_LEN 17
 
 template <class T>
 static void AppendBinaryRepresentation(std::string& buf, const T& data) {
@@ -33,26 +37,61 @@ static void AppendBinaryRepresentation(std::string& buf, const T& data) {
             std::back_inserter(buf));
 }
 
-static std::array<uint8_t, 6> ParseMacAddress(const std::string& node) {
-  auto split_mac = android::base::Split(node, ":");
-
-  if (split_mac.size() != 6) {
-    LOG(FATAL) << "invalid mac address length " << node;
+static std::array<uint8_t, 6> ParseMacAddress(const std::string& macAddr) {
+  if (!cuttlefish::ValidMacAddr(macAddr)) {
+    LOG(FATAL) << "invalid mac address " << macAddr;
   }
 
+  auto split_mac = android::base::Split(macAddr, ":");
   std::array<uint8_t, 6> mac;
   for (int i = 0; i < 6; i++) {
     char* end_ptr;
     mac[i] = (uint8_t)strtol(split_mac[i].c_str(), &end_ptr, 16);
-    if (end_ptr != split_mac[i].c_str() + split_mac[i].size()) {
-      LOG(FATAL) << "cannot parse " << split_mac[i] << " of " << node;
-    }
   }
 
   return mac;
 }
 
 namespace cuttlefish {
+
+bool ValidMacAddr(const std::string& macAddr) {
+  if (macAddr.size() != STR_MAC_ADDR_LEN) {
+    return false;
+  }
+
+  if (macAddr[2] != ':' || macAddr[5] != ':' || macAddr[8] != ':' ||
+      macAddr[11] != ':' || macAddr[14] != ':') {
+    return false;
+  }
+
+  for (int i = 0; i < STR_MAC_ADDR_LEN; ++i) {
+    if ((i - 2) % 3 == 0) continue;
+    char c = macAddr[i];
+
+    if (isupper(c)) {
+      c = tolower(c);
+    }
+
+    if ((c < '0' || c > '9') && (c < 'a' || c > 'f')) return false;
+  }
+
+  return true;
+}
+
+std::string MacToString(const char* macAddr) {
+  std::stringstream result;
+
+  for (int i = 0; i < MAC_ADDR_LEN; i++) {
+    result << std::setfill('0') << std::setw(2) << std::right << std::hex
+           << static_cast<int>(static_cast<uint8_t>(macAddr[i]));
+
+    if (i != 5) {
+      result << ":";
+    }
+  }
+
+  return result.str();
+}
 
 std::string WmediumdMessage::Serialize(void) const {
   std::string result;

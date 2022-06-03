@@ -46,6 +46,9 @@ enum class WmediumdMessageType : uint32_t {
   kSetPosition = 14,
 };
 
+bool ValidMacAddr(const std::string& macAddr);
+std::string MacToString(const char* macAddr);
+
 class WmediumdMessage {
  public:
   virtual ~WmediumdMessage() {}
