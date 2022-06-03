@@ -16,6 +16,24 @@
       "message": "Unintentional add of the new `tags` file?",
       "revId": "bbf971468c4075e3478979734c4d54084972ad4e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4515ca97_ece97f4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-06-03T17:29:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8374444d_04bb46ea",
+      "revId": "bbf971468c4075e3478979734c4d54084972ad4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
