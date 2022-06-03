@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d6d669f_81fd963c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-06-03T05:31:41Z",
+      "side": 1,
+      "message": "This change is not written completely yet.\nI\u0027ll mark it as resolved when finished writing code.\n\nI just wanted to share a comment below.",
+      "revId": "71454c129bb07b32a0f31ef70305ba324693694b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0441b92c_e2a61075",
+        "filename": "host/libs/wmediumd_controller/test/wmediumd_controller_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-06-03T05:31:41Z",
+      "side": 1,
+      "message": "Right now, I\u0027m struggling with how to deal with wmediumdApiServerPath.\n\nI wrote code by referring host/commands/wmediumd_control/main.cpp, and I expected cuttlefish::CuttlefishConfig::Get() worked successfully, but got nullptr only.\nI guess function cuttlefish::CuttlefishConfig::Get() refers different path when using atest.\n\nExcept this part, test logic works fine.",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 80
+      },
+      "revId": "71454c129bb07b32a0f31ef70305ba324693694b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
