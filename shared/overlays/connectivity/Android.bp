@@ -5,6 +5,5 @@ package {
 runtime_resource_overlay {
     name: "cuttlefish_overlay_connectivity",
     resource_dirs: ["res"],
-    vendor: true,
     sdk_version: "current",
 }
