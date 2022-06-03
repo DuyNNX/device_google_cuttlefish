@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ccf35ef_3a9ad9df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-06-03T00:29:51Z",
+      "side": 1,
+      "message": "When not pressed looks like this: https://screenshot.googleplex.com/9x2Ge9CE9NfiqyH\nWhen pressed looks like this: https://screenshot.googleplex.com/C6syrqYADXpYXLd",
+      "revId": "1ac24313c35a39704ab9b77fb6db9e0812020b4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
