@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13d26d4a_bf4bdf5f",
+        "filename": "host/commands/run_cvd/launch/launch.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-06-05T23:03:04Z",
+      "side": 0,
+      "message": "Please remove launchComponent from the launch.h file , since it is no longer referenced",
+      "range": {
+        "startLine": 44,
+        "startChar": 52,
+        "endLine": 44,
+        "endChar": 67
+      },
+      "revId": "e733f57373816ba960726dfd9834f8c44df33ee7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
