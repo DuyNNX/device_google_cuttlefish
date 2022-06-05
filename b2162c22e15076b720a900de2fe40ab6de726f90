@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "086b9483_fd05a390",
+        "filename": "host/commands/run_cvd/launch/launch.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-06-05T23:15:10Z",
+      "side": 0,
+      "message": "This was the only usage case of Multibindings struct in the inject.h, I\u0027m not sure if we need to clean it or keep it for possible future usage.",
+      "range": {
+        "startLine": 73,
+        "startChar": 16,
+        "endLine": 73,
+        "endChar": 29
+      },
+      "revId": "b2162c22e15076b720a900de2fe40ab6de726f90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
