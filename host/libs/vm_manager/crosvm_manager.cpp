@@ -314,6 +314,10 @@ std::vector<Command> CrosvmManager::StartCommands(
       instance.PerInstanceInternalPath("gatekeeper_fifo_vm.out"),
       instance.PerInstanceInternalPath("gatekeeper_fifo_vm.in"));
 
+  crosvm_cmd.AddHvcReadWrite(
+      instance.PerInstanceInternalPath("confui_fifo_vm.out"),
+      instance.PerInstanceInternalPath("confui_fifo_vm.in"));
+
   if (config.enable_host_bluetooth()) {
     crosvm_cmd.AddHvcReadWrite(
         instance.PerInstanceInternalPath("bt_fifo_vm.out"),

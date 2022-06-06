@@ -437,6 +437,9 @@ std::vector<Command> QemuManager::StartCommands(
 
   add_hvc(instance.PerInstanceInternalPath("keymaster_fifo_vm"));
   add_hvc(instance.PerInstanceInternalPath("gatekeeper_fifo_vm"));
+
+  add_hvc(instance.PerInstanceInternalPath("confui_fifo_vm"));
+
   if (config.enable_host_bluetooth()) {
     add_hvc(instance.PerInstanceInternalPath("bt_fifo_vm"));
   } else {
