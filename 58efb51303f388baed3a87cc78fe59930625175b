@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dcbc7d8_9072aa91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947461
+      },
+      "writtenOn": "2022-06-07T07:34:21Z",
+      "side": 1,
+      "message": "cherry-pick of https://googleplex-android-review.git.corp.google.com/c/device/google/cuttlefish/+/17853564",
+      "revId": "58efb51303f388baed3a87cc78fe59930625175b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
