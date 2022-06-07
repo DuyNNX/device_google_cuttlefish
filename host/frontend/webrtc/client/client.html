@@ -60,6 +60,7 @@
             <button id='volume_up_btn' title='Volume up' disabled='true' class='material-icons'>volume_up</button>
             <button id='volume_down_btn' title='Volume down' disabled='true' class='material-icons'>volume_down</button>
             <button id='mic_btn' title='Microphone' disabled='true' class='material-icons'>mic</button>
+            <button id='location-modal-button' title='location console' class='material-icons'>location_on </button>
           </div>
           <div id='control-panel-custom-buttons' class='control-panel-column'></div>
           <div id='device-displays'>
@@ -156,6 +157,87 @@
           </div>
         </div>
       </div>
+
+      <div id='location-modal' class='modal-wrapper'>
+        <div id='location-prompt' class='modal'>
+          <div id='location-prompt-header' class='modal-header'>
+            <h2>Location</h2>
+            <button id='location-prompt-close' title='Close' class='material-icons modal-close'>close</button>
+          </div>
+          <div>
+            <div id='location-prompt-text' class='location-text'>
+              Lorem ipsum<br>Lorem ipsum.<br>
+            <div class='location-button'>
+              <button id='location-prompt-wizard' title='Start Wizard' class='modal-button-highlight'>Start Wizard</button>
+              <button id='location-prompt-list' title='Device List' class='modal-button'>Device List</button>
+              <button id='location-prompt-console' title='BT Console' class='modal-button'>BT Console</button>
+            </div>
+          </div>
+        </div>
+        <div id='location-wizard' class='modal'>
+          <div id='location-wizard-modal-header' class='modal-header'>
+            <h2>Location Wizard</h2>
+            <button id='location-wizard-close' title='Close' class='material-icons modal-close'>close</button>
+          </div>
+          <div>
+            <div class='location-text-field'><input type="text" id='location-wizard-name' placeholder="Device Name"></input></div>
+            <div class='location-drop-down'>
+              <select id='location-wizard-type' validate-mac2="true" required>
+                <option value="beacon">Beacon</option>
+                <option value="beacon_swarm">Beacon Swarm</option>
+                <!-- Disabled because they were "started but never finished" (according to mylesgw@)
+                <option value="car_kit">Car Kit</option>
+                <option value="classic">Classic</option> -->
+                <option value="keyboard">Keyboard</option>
+                <option value="remote_loopback">Remote Loopback</option>
+                <option value="scripted_beacon">Scripted Beacon</option>
+                <!-- Disabled because it will never show up in the UI
+                <option value="sniffer">Sniffer</option> -->
+              </select>
+            </div>
+            <div class='location-text-field'><input type="text" id='location-wizard-mac' placeholder="Device MAC" validate-mac2="true" required></input><span></span></div>
+            <div class='location-button'>
+              <button id='location-wizard-device' title='Add Device' class='modal-button-highlight' disabled>Add Device</button>
+              <button id='location-wizard-cancel' title='Cancel' class='modal-button'>Cancel</button>
+            </div>
+          </div>
+        </div>
+        <div id='location-wizard-confirm' class='modal'>
+          <div id='location-wizard-confirm-header' class='modal-header'>
+            <h2>Location Wizard 2</h2>
+            <button id='location-wizard-confirm-close' title='Close' class='material-icons modal-close'>close</button>
+          </div>
+          <div id='location-wizard-text' class='location-text'>Device added. See device details below.</div><br>
+          <div class='location-text'>
+            <p>Name: <b>GKeyboard</b></p>
+            <p>Type: <b>Keyboard</b></p>
+            <p>MAC Addr: <b>be:ac:01:55:00:03</b></p>
+          </div>
+          <div class='location-button'><button id='location-wizard-another' title='Add Another' class='modal-button-highlight'>Add Another</button></div>
+        </div>
+        <div id='location-list' class='modal'>
+          <div id='location-list-header' class='modal-header'>
+            <h2>Location Device List</h2>
+            <button id='location-list-close' title='Close' class='material-icons modal-close'>close</button>
+          </div>
+          <div class='location-text'>
+            <div><button title="Delete" data-device-id="delete" class="location-list-trash material-icons">delete</button>GKeyboard | Keyboard | be:ac:01:55:00:03</div>
+            <div><button title="Delete" data-device-id="delete" class="location-list-trash material-icons">delete</button>GHeadphones | Audio | dc:fa:32:00:55:02</div>
+          </div>
+        </div>
+        <div id='location-console' class='modal'>
+          <div id='location-console-modal-header' class='modal-header'>
+            <h2>Location Console</h2>
+            <button id='location-console-close' title='Close' class='material-icons modal-close'>close</button>
+          </div>
+          <div>
+            <div colspan='2'><textarea id='location-console-view' readonly rows='10' cols='60'></textarea></div>
+            <div width='1'><p id='location-console-cmd-label'>Command:</p></div>
+            <div width='100'><input id='location-console-input' type='text'></input></div>
+          </div>
+        </div>
+      </div>
+      
        <script src="js/adb.js"></script>
        <script src="js/rootcanal.js"></script>
        <script src="js/cf_webrtc.js" type="module"></script>

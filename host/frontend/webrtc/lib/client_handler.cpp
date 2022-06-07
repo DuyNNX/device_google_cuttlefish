@@ -39,6 +39,7 @@ namespace {
 static constexpr auto kInputChannelLabel = "input-channel";
 static constexpr auto kAdbChannelLabel = "adb-channel";
 static constexpr auto kBluetoothChannelLabel = "bluetooth-channel";
+static constexpr auto kLocationChannelLabel = "location-channel";
 static constexpr auto kCameraDataChannelLabel = "camera-data-channel";
 static constexpr auto kCameraDataEof = "EOF";
 

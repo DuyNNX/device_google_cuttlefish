@@ -111,9 +111,38 @@ function validateMacWrapper() {
     macField.setCustomValidity('MAC address invalid');
   }
 }
+function validateMacWrapper2() {
+  let type = document.getElementById('location-wizard-type').value;
+  let button = document.getElementById("location-wizard-device");
+  let macField = document.getElementById('location-wizard-mac');
+  if (this.id == 'location-wizard-type') {
+    if (type == "remote_loopback") {
+      button.disabled = false;
+      macField.setCustomValidity('');
+      macField.disabled = true;
+      macField.required = false;
+      macField.placeholder = 'N/A';
+      macField.value = '';
+      return;
+    }
+  }
+  macField.disabled = false;
+  macField.required = true;
+  macField.placeholder = 'Device MAC';
+  if (validateMacAddress($(macField).val())) {
+    button.disabled = false;
+    macField.setCustomValidity('');
+  } else {
+    button.disabled = true;
+    macField.setCustomValidity('MAC address invalid');
+  }
+}
 
 $('[validate-mac]').bind('input', validateMacWrapper);
 $('[validate-mac]').bind('select', validateMacWrapper);
+
+$('[validate-mac2]').bind('input', validateMacWrapper2);
+$('[validate-mac2]').bind('select', validateMacWrapper2);
 
 function parseDevice(device) {
   let id, name, mac;
@@ -135,6 +164,20 @@ function btUpdateAdded(devices) {
   let [id, name, mac] = parseDevice(deviceArr[0]);
   if (name) {
     let div = document.getElementById('bluetooth-wizard-confirm').getElementsByClassName('bluetooth-text')[1];
+    div.innerHTML = "";
+    div.innerHTML += "<p>Name: <b>" + id + "</b></p>";
+    div.innerHTML += "<p>Type: <b>" + name + "</b></p>";
+    div.innerHTML += "<p>MAC Addr: <b>" + mac + "</b></p>";
+    return true;
+  }
+  return false;
+}
+
+function btUpdateAdded2(devices) {
+  let deviceArr = devices.split('\r\n');
+  let [id, name, mac] = parseDevice(deviceArr[0]);
+  if (name) {
+    let div = document.getElementById('location-wizard-confirm').getElementsByClassName('location-text')[1];
     div.innerHTML = "";
     div.innerHTML += "<p>Name: <b>" + id + "</b></p>";
     div.innerHTML += "<p>Type: <b>" + name + "</b></p>";
@@ -188,6 +231,37 @@ function btUpdateDeviceList(devices) {
       let innerDiv = '<div><button title="Delete" data-device-id="'
       innerDiv += id;
       innerDiv += '" class="bluetooth-list-trash material-icons">delete</button>';
+      innerDiv += name;
+      if (mac) {
+        innerDiv += " | "
+        innerDiv += mac;
+      }
+      innerDiv += '</div>';
+      div.innerHTML += innerDiv;
+    }
+    return count;
+  }
+  return -1;
+}
+
+function btUpdateDeviceList2(devices) {
+  let deviceArr = devices.split('\r\n');
+  if (deviceArr[0].indexOf("Devices:") >= 0) {
+    let div = document.getElementById('location-list').getElementsByClassName('location-text')[0];
+    div.innerHTML = "";
+    let count = 0;
+    for (var device of deviceArr.slice(1)) {
+      if (device.indexOf("Phys:") >= 0) {
+        break;
+      }
+      count++;
+      if (device.indexOf("deleted") >= 0) {
+        continue;
+      }
+      let [id, name, mac] = parseDevice(device);
+      let innerDiv = '<div><button title="Delete" data-device-id="'
+      innerDiv += id;
+      innerDiv += '" class="location-list-trash material-icons">delete</button>';
       innerDiv += name;
       if (mac) {
         innerDiv += " | "

@@ -183,6 +183,22 @@ body {
   content: 'OK';
   color: green;
 }
+#location-wizard-mac:valid {
+  border: 2px solid black;
+}
+#location-wizard-mac:invalid {
+  border: 2px solid red;
+}
+#location-wizard-mac:invalid + span::before {
+  font-weight: bold;
+  content: 'X';
+  color: red;
+}
+#location-wizard-mac:valid + span::before {
+  font-weight: bold;
+  content: 'OK';
+  color: green;
+}
 .modal-button {
   background:    #e8eaed; /* Google grey 200 */
 }
@@ -226,6 +242,45 @@ body {
   columns: 60;
 }
 .bluetooth-list-trash {
+  background:    #00000000;
+  border:        0px;
+  color:         #ffffff;
+}
+
+#location-console-input {
+  width: 100%;
+}
+#location-console-cmd-label {
+  color: white;
+}
+.location-text, .location-text-bold, .location-text-field input {
+  font: normal 18px/1 "Open Sans", sans-serif;
+}
+.location-text, .location-text-bold {
+  color: white;
+}
+.location-text-bold {
+  font: bold;
+}
+.location-button {
+  text-align: center;
+}
+.location-drop-down select {
+  font: normal 18px/1 "Open Sans", sans-serif;
+  color: black;
+  width: 500px;
+  margin: 5px;
+  rows: 10;
+  columns: 60;
+}
+.location-text-field input {
+  color: black;
+  width: 500px;
+  margin: 5px;
+  rows: 10;
+  columns: 60;
+}
+.location-list-trash {
   background:    #00000000;
   border:        0px;
   color:         #ffffff;

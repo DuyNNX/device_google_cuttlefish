@@ -142,6 +142,16 @@ class DeviceConnection {
             console.error('Received unexpected Bluetooth message');
           }
         });
+        /*
+    this.#locationChannel =
+        createDataChannel(pc, 'location-channel', (msg) => {
+          if (this.#onLocationMessage) {
+            this.#onLocationMessage(msg.data);
+          } else {
+            console.error('Received unexpected Location message');
+          }
+        });
+        */
     this.#streams = {};
     this.#streamPromiseResolvers = {};
 

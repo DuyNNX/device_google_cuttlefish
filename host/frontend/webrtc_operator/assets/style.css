@@ -134,6 +134,13 @@ body {
   color: white;
 }
 
+#location-console-input {
+  width: 100%;
+}
+#location-console-cmd-label {
+  color: white;
+}
+
 .control-panel-column {
   width: 50px;
   /* Items inside this use a column Flexbox.*/

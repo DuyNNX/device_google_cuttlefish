@@ -180,6 +180,31 @@ class DeviceControlApp {
         'bluetooth-wizard-cancel', 'bluetooth-prompt', 'bluetooth-wizard-close',
         'bluetooth-wizard');
 
+          
+    createModalButton(
+        'location-modal-button', 'location-prompt', 'location-prompt-close');
+        
+    createModalButton(
+        'location-prompt-wizard', 'location-wizard', 'location-wizard-close',
+        'location-prompt');
+    createModalButton(
+        'location-wizard-device', 'location-wizard-confirm',
+        'location-wizard-confirm-close', 'location-wizard');
+        
+    createModalButton(
+        'location-wizard-another', 'location-wizard',
+        'location-wizard-close', 'location-wizard-confirm');
+    createModalButton(
+        'location-prompt-list', 'location-list', 'location-list-close',
+        'location-prompt');
+    createModalButton(
+        'location-prompt-console', 'location-console',
+        'location-console-close', 'location-prompt');
+    createModalButton(
+        'location-wizard-cancel', 'location-prompt', 'location-wizard-close',
+        'location-wizard');
+    /*    */
+
     positionModal('device-details-button', 'bluetooth-modal');
     positionModal('device-details-button', 'bluetooth-prompt');
     positionModal('device-details-button', 'bluetooth-wizard');
@@ -187,6 +212,13 @@ class DeviceControlApp {
     positionModal('device-details-button', 'bluetooth-list');
     positionModal('device-details-button', 'bluetooth-console');
 
+    positionModal('device-details-button', 'location-modal');
+    positionModal('device-details-button', 'location-prompt');
+    positionModal('device-details-button', 'location-wizard');
+    positionModal('device-details-button', 'location-wizard-confirm');
+    positionModal('device-details-button', 'location-list');
+    positionModal('device-details-button', 'location-console');
+    
     createButtonListener('bluetooth-prompt-list', null, this.#deviceConnection,
       evt => this.#onRootCanalCommand(this.#deviceConnection, "list", evt));
     createButtonListener('bluetooth-wizard-device', null, this.#deviceConnection,
@@ -197,6 +229,19 @@ class DeviceControlApp {
       evt => this.#onRootCanalCommand(this.#deviceConnection, "list", evt));
     createButtonListener('bluetooth-wizard-another', null, this.#deviceConnection,
       evt => this.#onRootCanalCommand(this.#deviceConnection, "list", evt));
+    
+      
+    createButtonListener('location-prompt-list', null, this.#deviceConnection,
+      evt => this.#onRootCanalCommand(this.#deviceConnection, "list", evt));
+    createButtonListener('location-wizard-device', null, this.#deviceConnection,
+      evt => this.#onRootCanalCommand(this.#deviceConnection, "add", evt));
+    createButtonListener('location-list-trash', null, this.#deviceConnection,
+      evt => this.#onRootCanalCommand(this.#deviceConnection, "del", evt));
+    createButtonListener('location-prompt-wizard', null, this.#deviceConnection,
+      evt => this.#onRootCanalCommand(this.#deviceConnection, "list", evt));
+    createButtonListener('location-wizard-another', null, this.#deviceConnection,
+      evt => this.#onRootCanalCommand(this.#deviceConnection, "list", evt));
+      /**/
 
     if (this.#deviceConnection.description.custom_control_panel_buttons.length >
         0) {
@@ -294,6 +339,36 @@ class DeviceControlApp {
       }
       bluetoothConsole.addLine(decoded);
     });
+
+    let locationConsole =
+    cmdConsole('location-console-view', 'location-console-input');
+    locationConsole.addCommandListener(cmd => {
+    let inputArr = cmd.split(' ');
+    let command = inputArr[0];
+    inputArr.shift();
+    let args = inputArr;
+    this.#deviceConnection.sendLocationMessage(
+      createRootcanalMessage(command, args));
+    });
+
+/*
+    this.#deviceConnection.onLocationMessage(msg => {
+    let decoded = decodeRootcanalMessage(msg);
+    let deviceCount = btUpdateDeviceList(decoded);
+    if (deviceCount > 0) {
+    this.#deviceCount = deviceCount;
+    createButtonListener('location-list-trash', null, this.#deviceConnection,
+      evt => this.#onRootCanalCommand(this.#deviceConnection, "del", evt));
+    }
+    btUpdateAdded(decoded);
+    let phyList = btParsePhys(decoded);
+    if (phyList) {
+    this.#phys = phyList;
+    }
+    locationConsole.addLine(decoded);
+    });
+ */
+
   }
 
   #onRootCanalCommand(deviceConnection, cmd, evt) {
