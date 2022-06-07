@@ -28,6 +28,7 @@
 #include <vector>
 
 #include "host/libs/config/cuttlefish_config.h"
+#include "host/libs/wmediumd_controller/wmediumd_api_protocol.h"
 #include "host/libs/wmediumd_controller/wmediumd_controller.h"
 
 const std::string usageMessage =
@@ -55,47 +56,6 @@ const std::string usageMessage =
 DEFINE_string(wmediumd_api_server, "",
               "Unix socket path of wmediumd api server");
 
-const int kMacAddrStringSize = 17;
-
-bool ValidMacAddr(const std::string& macAddr) {
-  if (macAddr.size() != kMacAddrStringSize) {
-    return false;
-  }
-
-  if (macAddr[2] != ':' || macAddr[5] != ':' || macAddr[8] != ':' ||
-      macAddr[11] != ':' || macAddr[14] != ':') {
-    return false;
-  }
-
-  for (int i = 0; i < kMacAddrStringSize; ++i) {
-    if ((i - 2) % 3 == 0) continue;
-    char c = macAddr[i];
-
-    if (isupper(c)) {
-      c = tolower(c);
-    }
-
-    if ((c < '0' || c > '9') && (c < 'a' || c > 'f')) return false;
-  }
-
-  return true;
-}
-
-std::string MacToString(const char* macAddr) {
-  std::stringstream result;
-
-  for (int i = 0; i < ETH_ALEN; i++) {
-    result << std::setfill('0') << std::setw(2) << std::right << std::hex
-           << static_cast<int>(static_cast<uint8_t>(macAddr[i]));
-
-    if (i != 5) {
-      result << ":";
-    }
-  }
-
-  return result.str();
-}
-
 bool HandleSetSnrCommand(cuttlefish::WmediumdController& client,
                          const std::vector<std::string>& args) {
   if (args.size() != 4) {
@@ -103,12 +63,12 @@ bool HandleSetSnrCommand(cuttlefish::WmediumdController& client,
     return false;
   }
 
-  if (!ValidMacAddr(args[1])) {
+  if (!cuttlefish::ValidMacAddr(args[1])) {
     LOG(ERROR) << "error: invalid mac address " << args[1];
     return false;
   }
 
-  if (!ValidMacAddr(args[2])) {
+  if (!cuttlefish::ValidMacAddr(args[2])) {
     LOG(ERROR) << "error: invalid mac address " << args[2];
     return false;
   }
@@ -196,10 +156,10 @@ bool HandleListStationsCommand(cuttlefish::WmediumdController& client,
             << "TX Power" << std::endl;
 
   for (auto& station : stationList) {
-    std::cout << MacToString(station.addr) << "\t" << std::setprecision(1)
-              << std::fixed << station.x << "\t" << std::setprecision(1)
-              << std::fixed << station.y << "\t" << station.tx_power
-              << std::endl;
+    std::cout << cuttlefish::MacToString(station.addr) << "\t"
+              << std::setprecision(1) << std::fixed << station.x << "\t"
+              << std::setprecision(1) << std::fixed << station.y << "\t"
+              << station.tx_power << std::endl;
   }
 
   std::cout << std::endl;
@@ -214,7 +174,7 @@ bool HandleSetPositionCommand(cuttlefish::WmediumdController& client,
     return false;
   }
 
-  if (!ValidMacAddr(args[1])) {
+  if (!cuttlefish::ValidMacAddr(args[1])) {
     LOG(ERROR) << "error: invalid mac address " << args[1];
     return false;
   }
