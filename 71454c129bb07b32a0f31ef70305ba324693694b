@@ -63,6 +63,30 @@
       },
       "revId": "71454c129bb07b32a0f31ef70305ba324693694b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "702ed84d_e6d27364",
+        "filename": "host/libs/wmediumd_controller/test/wmediumd_controller_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-06-07T02:47:44Z",
+      "side": 1,
+      "message": "Oh, I misunderstood your request.\n\nAfter I saw your comment, I thought a lot about remaining this CL. I almost decided not to remain and submit it since we need similar efforts for testing and suggested an alternative way for testing via previous comment.\n\nWithout this test, we need three steps.\n- launch_cvd\n- wmediumd_control list_stations\n- wmediumd_control set_stations\n\nWith this test, we need three steps.\n- launch_cvd\n- wmediumd\n- atest wmediumd_controller_test",
+      "parentUuid": "d6eb86ef_1fafbf06",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 80
+      },
+      "revId": "71454c129bb07b32a0f31ef70305ba324693694b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
