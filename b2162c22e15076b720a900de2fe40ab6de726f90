@@ -22,6 +22,30 @@
       },
       "revId": "b2162c22e15076b720a900de2fe40ab6de726f90",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "babbe3bc_4dbfb458",
+        "filename": "host/commands/run_cvd/launch/launch.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-06-08T00:59:54Z",
+      "side": 0,
+      "message": "Done in aosp/2118478",
+      "parentUuid": "086b9483_fd05a390",
+      "range": {
+        "startLine": 73,
+        "startChar": 16,
+        "endLine": 73,
+        "endChar": 29
+      },
+      "revId": "b2162c22e15076b720a900de2fe40ab6de726f90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
