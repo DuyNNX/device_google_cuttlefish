@@ -305,6 +305,7 @@ Result<void> FetchCvdMain(int argc, char** argv) {
       credential_source = FixedCredentialSource::make(FLAGS_credential_source);
     }
     BuildApi build_api(*retrying_curl, credential_source.get(), FLAGS_api_key);
+    bool should_download_ota_tools = FLAGS_otatools_build != "";
 
     auto default_build = CF_EXPECT(ArgumentToBuild(
         build_api, FLAGS_default_build, DEFAULT_BUILD_TARGET, retry_period));
@@ -316,23 +317,6 @@ Result<void> FetchCvdMain(int argc, char** argv) {
     CF_EXPECT(AddFilesToConfig(FileSource::DEFAULT_BUILD, default_build,
                                host_package_files, &config, target_dir));
 
-    if (FLAGS_system_build != "" || FLAGS_kernel_build != "" || FLAGS_otatools_build != "") {
-      auto ota_build = default_build;
-      if (FLAGS_otatools_build != "") {
-        ota_build =
-            CF_EXPECT(ArgumentToBuild(build_api, FLAGS_otatools_build,
-                                      DEFAULT_BUILD_TARGET, retry_period));
-      } else if (FLAGS_system_build != "") {
-        ota_build = CF_EXPECT(ArgumentToBuild(
-            build_api, FLAGS_system_build, DEFAULT_BUILD_TARGET, retry_period));
-      }
-      std::vector<std::string> ota_tools_files =
-          CF_EXPECT(DownloadOtaTools(build_api, ota_build, target_dir));
-      CF_EXPECT(!ota_tools_files.empty(),
-                "Could not download ota tools for " << ota_build);
-      CF_EXPECT(AddFilesToConfig(FileSource::DEFAULT_BUILD, default_build,
-                                 ota_tools_files, &config, target_dir));
-    }
     if (FLAGS_download_img_zip) {
       std::vector<std::string> image_files =
           CF_EXPECT(DownloadImages(build_api, default_build, target_dir));
@@ -360,8 +344,10 @@ Result<void> FetchCvdMain(int argc, char** argv) {
     }
 
     if (FLAGS_system_build != "") {
+      should_download_ota_tools = true;
       auto system_build = CF_EXPECT(ArgumentToBuild(
           build_api, FLAGS_system_build, DEFAULT_BUILD_TARGET, retry_period));
+
       bool system_in_img_zip = true;
       if (FLAGS_download_img_zip) {
         std::vector<std::string> image_files =
@@ -438,6 +424,7 @@ Result<void> FetchCvdMain(int argc, char** argv) {
     }
 
     if (FLAGS_kernel_build != "") {
+      should_download_ota_tools = true;
       auto kernel_build = CF_EXPECT(ArgumentToBuild(
           build_api, FLAGS_kernel_build, "kernel", retry_period));
 
@@ -483,6 +470,24 @@ Result<void> FetchCvdMain(int argc, char** argv) {
       }
       CF_EXPECT(AddFilesToConfig(FileSource::BOOTLOADER_BUILD, bootloader_build,
                                  {local_path}, &config, target_dir, true));
+    }
+
+    if (should_download_ota_tools) {
+      auto ota_build = default_build;
+      if (FLAGS_otatools_build != "") {
+        ota_build =
+            CF_EXPECT(ArgumentToBuild(build_api, FLAGS_otatools_build,
+                                      DEFAULT_BUILD_TARGET, retry_period));
+      } else if (FLAGS_system_build != "") {
+        ota_build = CF_EXPECT(ArgumentToBuild(
+            build_api, FLAGS_system_build, DEFAULT_BUILD_TARGET, retry_period));
+      }
+      std::vector<std::string> ota_tools_files =
+          CF_EXPECT(DownloadOtaTools(build_api, ota_build, target_dir));
+      CF_EXPECT(!ota_tools_files.empty(),
+                "Could not download ota tools for " << ota_build);
+      CF_EXPECT(AddFilesToConfig(FileSource::DEFAULT_BUILD, default_build,
+                                 ota_tools_files, &config, target_dir));
     }
   }
   curl_global_cleanup();
