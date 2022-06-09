@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3653349e_b1ba675e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1125923
+      },
+      "writtenOn": "2022-06-09T18:23:32Z",
+      "side": 1,
+      "message": "Hi Tristan and Chad, would you be able to grant owner approval to this CL? Thanks!",
+      "revId": "d9f37c85cc98fcb4dc75db33ad51fae0ad68b425",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
