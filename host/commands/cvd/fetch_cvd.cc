@@ -165,6 +165,34 @@ Result<std::vector<std::string>> DownloadHostPackage(
   return files;
 }
 
+Result<std::vector<std::string>> DownloadKernel(
+    BuildApi& build_api, const Build& build,
+    const std::vector<Artifact>& artifacts,
+    const std::string& target_directory) {
+  std::string local_kernel = target_directory + "/kernel";
+  if (ArtifactsContains(artifacts, "bzImage")) {
+    CF_EXPECT(build_api.ArtifactToFile(build, "bzImage", local_kernel),
+              "Could not download " << build << ":bzImage to " << local_kernel);
+  } else if (ArtifactsContains(artifacts, "Image")) {
+    // If the kernel is from an arm/aarch64 build, the artifact is Image.
+    CF_EXPECT(build_api.ArtifactToFile(build, "Image", local_kernel),
+              "Could not download " << build << ":Image to " << local_kernel);
+  } else {
+    LOG(INFO) << "Could not find bzImage or Image for kernel build";
+    return {{}};
+  }
+  std::vector<std::string> files{local_kernel};
+
+  if (ArtifactsContains(artifacts, "initramfs.img")) {
+    std::string local_initramfs = target_directory + "/initramfs.img";
+    CF_EXPECT(build_api.ArtifactToFile(build, "initramfs.img", local_initramfs),
+              "Could not download " << build << ":initramfs.img to "
+                                    << local_initramfs);
+    files.push_back(local_initramfs);
+  }
+  return files;
+}
+
 Result<std::vector<std::string>> DownloadOtaTools(
     BuildApi& build_api, const Build& build,
     const std::string& target_directory) {
@@ -427,30 +455,13 @@ Result<void> FetchCvdMain(int argc, char** argv) {
       should_download_ota_tools = true;
       auto kernel_build = CF_EXPECT(ArgumentToBuild(
           build_api, FLAGS_kernel_build, "kernel", retry_period));
-
-      std::string local_path = target_dir + "/kernel";
-      if (!build_api.ArtifactToFile(kernel_build, "bzImage", local_path).ok()) {
-        // If the kernel is from an arm/aarch64 build, the artifact will be
-        // called Image.
-        CF_EXPECT(build_api.ArtifactToFile(kernel_build, "Image", local_path),
-                  "Could not download " << kernel_build << ":bzImage to "
-                                        << local_path);
-      }
-      CF_EXPECT(AddFilesToConfig(FileSource::KERNEL_BUILD, kernel_build,
-                                 {local_path}, &config, target_dir));
       auto kernel_artifacts = CF_EXPECT(build_api.Artifacts(kernel_build));
-      for (const auto& artifact : kernel_artifacts) {
-        if (artifact.Name() != "initramfs.img") {
-          continue;
-        }
-        CF_EXPECT(build_api.ArtifactToFile(kernel_build, "initramfs.img",
-                                           target_dir + "/initramfs.img"),
-                  "Could not download " << kernel_build << ":initramfs.img to "
-                                        << target_dir + "/initramfs.img");
-        CF_EXPECT(AddFilesToConfig(FileSource::KERNEL_BUILD, kernel_build,
-                                   {target_dir + "/initramfs.img"}, &config,
-                                   target_dir));
-      }
+      std::vector<std::string> kernel_files = CF_EXPECT(DownloadKernel(
+          build_api, kernel_build, kernel_artifacts, target_dir));
+      CF_EXPECT(!kernel_files.empty(),
+                "Could not find kernel image for " << kernel_build);
+      CF_EXPECT(AddFilesToConfig(FileSource::KERNEL_BUILD, kernel_build,
+                                 kernel_files, &config, target_dir));
     }
 
     if (FLAGS_bootloader_build != "") {
