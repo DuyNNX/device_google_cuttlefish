@@ -16,6 +16,23 @@
       "message": "Nit: this is not a strict revert because it has changes that weren\u0027t present in the original change.\n\nAlso regarding \"updates the test\". I don\u0027t see how this updates the test? It removes an XML config, and that helps the test pass.\n\nThese are nits but I think it\u0027s better to frame this as a standalone change (not a revert), and remove the misleading \"updates the test\" statement.",
       "revId": "a99c092e340177f23a9ed5f4926cf1c7a9a2bdc5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "665d1221_74a2a808",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344895
+      },
+      "writtenOn": "2022-06-09T22:48:28Z",
+      "side": 1,
+      "message": "Jeff and Josh FYI. HIDL is going away from cuttlefish, in case you\u0027re aware of anything that still needs HIDL.",
+      "revId": "a99c092e340177f23a9ed5f4926cf1c7a9a2bdc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
