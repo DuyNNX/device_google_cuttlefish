@@ -33,6 +33,24 @@
       "message": "Jeff and Josh FYI. HIDL is going away from cuttlefish, in case you\u0027re aware of anything that still needs HIDL.",
       "revId": "a99c092e340177f23a9ed5f4926cf1c7a9a2bdc5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec26eeda_2ad1ba34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2022-06-09T23:50:05Z",
+      "side": 1,
+      "message": "Oops! Nice catch with the \"updates the test\" part. This cl has been around for a while...\n\nCalling it a standalone change sounds good. Done.",
+      "parentUuid": "643df05f_6a45c7bb",
+      "revId": "a99c092e340177f23a9ed5f4926cf1c7a9a2bdc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
