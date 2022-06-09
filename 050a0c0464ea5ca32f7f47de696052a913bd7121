@@ -16,6 +16,23 @@
       "message": "Greg, could I have an OWNER vote on this one?",
       "revId": "050a0c0464ea5ca32f7f47de696052a913bd7121",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66dbd4f2_fbffdcc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1045544
+      },
+      "writtenOn": "2022-06-09T11:59:55Z",
+      "side": 1,
+      "message": "Alistair is OOO. Can someone else approve?",
+      "revId": "050a0c0464ea5ca32f7f47de696052a913bd7121",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
