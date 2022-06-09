@@ -53,6 +53,7 @@ DEFINE_string(default_build, DEFAULT_BRANCH + "/" + DEFAULT_BUILD_TARGET,
               "source for the cuttlefish build to use (vendor.img + host)");
 DEFINE_string(system_build, "", "source for system.img and product.img");
 DEFINE_string(kernel_build, "", "source for the kernel or gki target");
+DEFINE_string(boot_image_name, "", "name of the boot image in kernel_build");
 DEFINE_string(bootloader_build, "", "source for the bootloader target");
 DEFINE_string(otatools_build, "", "source for the host ota tools");
 
@@ -99,17 +100,25 @@ Result<std::string> TargetBuildZipFromArtifacts(
   return match;
 }
 
-Result<std::vector<std::string>> DownloadImages(
-    BuildApi& build_api, const Build& build,
-    const std::string& target_directory,
-    const std::vector<std::string>& images) {
-  auto artifacts = CF_EXPECT(build_api.Artifacts(build));
+Result<std::string> DownloadImageZip(BuildApi& build_api, const Build& build,
+                                     const std::vector<Artifact>& artifacts,
+                                     const std::string& target_directory) {
   std::string img_zip_name =
       CF_EXPECT(TargetBuildZipFromArtifacts(build, "img", artifacts));
   std::string local_path = target_directory + "/" + img_zip_name;
   CF_EXPECT(build_api.ArtifactToFile(build, img_zip_name, local_path),
             "Unable to download " << build << ":" << img_zip_name << " to "
                                   << local_path);
+  return local_path;
+}
+
+Result<std::vector<std::string>> DownloadImages(
+    BuildApi& build_api, const Build& build,
+    const std::string& target_directory,
+    const std::vector<std::string>& images) {
+  auto artifacts = CF_EXPECT(build_api.Artifacts(build));
+  std::string local_path = CF_EXPECT(
+      DownloadImageZip(build_api, build, artifacts, target_directory));
 
   std::vector<std::string> files = ExtractImages(local_path, target_directory, images);
   CF_EXPECT(!files.empty(), "Could not extract " << local_path);
@@ -119,6 +128,7 @@ Result<std::vector<std::string>> DownloadImages(
   }
   return files;
 }
+
 Result<std::vector<std::string>> DownloadImages(
     BuildApi& build_api, const Build& build,
     const std::string& target_directory) {
@@ -189,6 +199,49 @@ Result<std::vector<std::string>> DownloadKernel(
               "Could not download " << build << ":initramfs.img to "
                                     << local_initramfs);
     files.push_back(local_initramfs);
+  }
+  return files;
+}
+
+Result<std::vector<std::string>> DownloadBoot(
+    BuildApi& build_api, Build& build, const std::vector<Artifact>& artifacts,
+    const std::string& specified_artifact, const std::string& target_dir) {
+  std::string target_boot = target_dir + "/boot.img";
+  const std::string& boot_artifact =
+      specified_artifact != "" ? specified_artifact : "boot.img";
+  if (specified_artifact != "") {
+    if (ArtifactsContains(artifacts, boot_artifact)) {
+      CF_EXPECT(build_api.ArtifactToFile(build, boot_artifact, target_boot),
+                "Could not download " << build << ":" << boot_artifact << " to "
+                                      << target_boot);
+      return {{target_boot}};
+    }
+    LOG(INFO) << "Find " << boot_artifact << " in the img zip";
+  }
+
+  std::vector<std::string> files{target_boot};
+  std::string img_zip =
+      CF_EXPECT(DownloadImageZip(build_api, build, artifacts, target_dir));
+  std::vector<std::string> extracted_boot =
+      ExtractImages(img_zip, target_dir, {boot_artifact});
+  CF_EXPECT(!extracted_boot.empty(),
+            "No " << boot_artifact << " in the img zip.");
+  if (extracted_boot[0] != target_boot) {
+    CF_EXPECT(rename(extracted_boot[0].c_str(), target_boot.c_str()) == 0,
+              "rename(\"" << extracted_boot[0] << "\", \"" << target_boot
+                          << "\") failed: " << strerror(errno));
+  }
+
+  std::vector<std::string> extracted_vendor_boot =
+      ExtractImages(img_zip, target_dir, {"vendor_boot.img"});
+  if (!extracted_vendor_boot.empty()) {
+    files.push_back(extracted_vendor_boot[0]);
+  } else {
+    LOG(INFO) << "No vendor_boot.img in the img zip.";
+  }
+
+  if (unlink(img_zip.c_str()) != 0) {
+    LOG(ERROR) << "Could not delete " << img_zip;
   }
   return files;
 }
@@ -452,16 +505,29 @@ Result<void> FetchCvdMain(int argc, char** argv) {
     }
 
     if (FLAGS_kernel_build != "") {
-      should_download_ota_tools = true;
       auto kernel_build = CF_EXPECT(ArgumentToBuild(
           build_api, FLAGS_kernel_build, "kernel", retry_period));
       auto kernel_artifacts = CF_EXPECT(build_api.Artifacts(kernel_build));
-      std::vector<std::string> kernel_files = CF_EXPECT(DownloadKernel(
-          build_api, kernel_build, kernel_artifacts, target_dir));
-      CF_EXPECT(!kernel_files.empty(),
-                "Could not find kernel image for " << kernel_build);
-      CF_EXPECT(AddFilesToConfig(FileSource::KERNEL_BUILD, kernel_build,
-                                 kernel_files, &config, target_dir));
+      bool should_download_boot = true;
+
+      if (FLAGS_boot_image_name == "") {
+        std::vector<std::string> kernel_files = CF_EXPECT(DownloadKernel(
+            build_api, kernel_build, kernel_artifacts, target_dir));
+        if (!kernel_files.empty()) {
+          CF_EXPECT(AddFilesToConfig(FileSource::KERNEL_BUILD, kernel_build,
+                                     kernel_files, &config, target_dir));
+          should_download_boot = false;
+          should_download_ota_tools = true;
+        }
+      }
+
+      if (should_download_boot) {
+        std::vector<std::string> boot_files =
+            CF_EXPECT(DownloadBoot(build_api, kernel_build, kernel_artifacts,
+                                   FLAGS_boot_image_name, target_dir));
+        CF_EXPECT(AddFilesToConfig(FileSource::KERNEL_BUILD, kernel_build,
+                                   boot_files, &config, target_dir, true));
+      }
     }
 
     if (FLAGS_bootloader_build != "") {
