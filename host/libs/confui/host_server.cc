@@ -23,21 +23,11 @@
 
 #include "common/libs/confui/confui.h"
 #include "common/libs/fs/shared_buf.h"
-#include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/confui/host_utils.h"
 #include "host/libs/confui/secure_input.h"
 
 namespace cuttlefish {
 namespace confui {
-static auto CuttlefishConfigDefaultInstance() {
-  auto config = cuttlefish::CuttlefishConfig::Get();
-  CHECK(config) << "Config must not be null";
-  return config->ForDefaultInstance();
-}
-
-static int HalHostVsockPort() {
-  return CuttlefishConfigDefaultInstance().confui_host_vsock_port();
-}
 
 /**
  * null if not user/touch, or wrap it and ConfUiSecure{Selection,Touch}Message
@@ -78,11 +68,8 @@ HostServer::HostServer(
     : display_num_(0),
       host_mode_ctrl_(host_mode_ctrl),
       screen_connector_{screen_connector},
-      hal_vsock_port_(HalHostVsockPort()),
       from_guest_fifo_fd_(from_guest_fd),
       to_guest_fifo_fd_(to_guest_fd) {
-  ConfUiLog(DEBUG) << "Confirmation UI Host session is listening on: "
-                   << hal_vsock_port_;
   const size_t max_elements = 20;
   auto ignore_new =
       [](ThreadSafeQueue<std::unique_ptr<ConfUiMessage>>::QueueImpl*) {
@@ -96,36 +83,23 @@ HostServer::HostServer(
 }
 
 void HostServer::Start() {
-  guest_hal_socket_ =
-      cuttlefish::SharedFD::VsockServer(hal_vsock_port_, SOCK_STREAM);
-  if (!guest_hal_socket_->IsOpen()) {
-    ConfUiLog(FATAL) << "Confirmation UI host service mandates a server socket"
-                     << "to which the guest HAL to connect.";
-    return;
-  }
   auto hal_cmd_fetching = [this]() { this->HalCmdFetcherLoop(); };
   auto main = [this]() { this->MainLoop(); };
   hal_input_fetcher_thread_ =
       thread::RunThread("HalInputLoop", hal_cmd_fetching);
-  main_loop_thread_ = thread::RunThread("MainLoop", main);
   ConfUiLog(DEBUG) << "configured internal vsock based input.";
+  main_loop_thread_ = thread::RunThread("MainLoop", main);
+  ConfUiLog(DEBUG) << "Host confirmation UI service started.";
   return;
 }
 
 void HostServer::HalCmdFetcherLoop() {
   while (true) {
-    if (!hal_cli_socket_->IsOpen()) {
-      ConfUiLog(DEBUG) << "client is disconnected";
-      std::unique_lock<std::mutex> lk(socket_flag_mtx_);
-      hal_cli_socket_ = EstablishHalConnection();
-      is_socket_ok_ = true;
-      continue;
-    }
-    auto msg = RecvConfUiMsg(hal_cli_socket_);
+    CHECK(from_guest_fifo_fd_->IsOpen())
+        << "confirmation UI outgoing fifo must be open but is closed.";
+    auto msg = RecvConfUiMsg(from_guest_fifo_fd_);
     if (!msg) {
       ConfUiLog(ERROR) << "Error in RecvConfUiMsg from HAL";
-      hal_cli_socket_->Close();
-      is_socket_ok_ = false;
       continue;
     }
     /*
@@ -137,7 +111,9 @@ void HostServer::HalCmdFetcherLoop() {
     constexpr bool is_secure = false;
     auto to_override_if_user_input = WrapWithSecureFlag(*msg, is_secure);
     if (to_override_if_user_input) {
-      msg = std::move(to_override_if_user_input);
+      input_multiplexer_.Push(hal_cmd_q_id_,
+                              std::move(to_override_if_user_input));
+      continue;
     }
     input_multiplexer_.Push(hal_cmd_q_id_, std::move(msg));
   }
@@ -183,19 +159,6 @@ bool HostServer::IsConfUiActive() {
     return false;
   }
   return curr_session_->IsConfUiActive();
-}
-
-SharedFD HostServer::EstablishHalConnection() {
-  using namespace std::chrono_literals;
-  while (true) {
-    ConfUiLog(VERBOSE) << "Waiting hal accepting";
-    auto new_cli = SharedFD::Accept(*guest_hal_socket_);
-    ConfUiLog(VERBOSE) << "hal client accepted";
-    if (new_cli->IsOpen()) {
-      return new_cli;
-    }
-    std::this_thread::sleep_for(500ms);
-  }
 }
 
 // read the comments in the header file
@@ -275,7 +238,7 @@ void HostServer::Transition(std::unique_ptr<ConfUiMessage>& input_ptr) {
   FsmInput fsm_input = ToFsmInput(input);
   ConfUiLog(VERBOSE) << "Handling " << ToString(cmd);
   if (IsUserAbort(input)) {
-    curr_session_->UserAbort(hal_cli_socket_);
+    curr_session_->UserAbort(to_guest_fifo_fd_);
     return;
   }
 
@@ -283,7 +246,7 @@ void HostServer::Transition(std::unique_ptr<ConfUiMessage>& input_ptr) {
     curr_session_->Abort();
     return;
   }
-  curr_session_->Transition(hal_cli_socket_, fsm_input, input);
+  curr_session_->Transition(to_guest_fifo_fd_, fsm_input, input);
 }
 
 }  // end of namespace confui

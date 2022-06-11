@@ -99,17 +99,18 @@ bool Session::RenderDialog() {
       display_num_, frame_width, frame_height, frame_stride_bytes, frame_bytes);
 }
 
-MainLoopState Session::Transition(SharedFD& hal_cli, const FsmInput fsm_input,
+MainLoopState Session::Transition(SharedFD& to_guest_fd,
+                                  const FsmInput fsm_input,
                                   const ConfUiMessage& conf_ui_message) {
   bool should_keep_running = false;
   bool already_terminated = false;
   switch (state_) {
     case MainLoopState::kInit: {
-      should_keep_running = HandleInit(hal_cli, fsm_input, conf_ui_message);
+      should_keep_running = HandleInit(to_guest_fd, fsm_input, conf_ui_message);
     } break;
     case MainLoopState::kInSession: {
       should_keep_running =
-          HandleInSession(hal_cli, fsm_input, conf_ui_message);
+          HandleInSession(to_guest_fd, fsm_input, conf_ui_message);
     } break;
     case MainLoopState::kWaitStop: {
       if (IsUserInput(fsm_input)) {
@@ -117,7 +118,7 @@ MainLoopState Session::Transition(SharedFD& hal_cli, const FsmInput fsm_input,
                            << " : " << ToString(conf_ui_message)
                            << " at the state " << ToString(state_);
       }
-      should_keep_running = HandleWaitStop(hal_cli, fsm_input);
+      should_keep_running = HandleWaitStop(to_guest_fd, fsm_input);
     } break;
     case MainLoopState::kTerminated: {
       already_terminated = true;
@@ -146,9 +147,9 @@ void Session::ScheduleToTerminate() {
   saved_state_ = MainLoopState::kInvalid;
 }
 
-bool Session::ReportErrorToHal(SharedFD hal_cli, const std::string& msg) {
+bool Session::ReportErrorToHal(SharedFD to_guest_fd, const std::string& msg) {
   ScheduleToTerminate();
-  if (!SendAck(hal_cli, session_id_, false, msg)) {
+  if (!SendAck(to_guest_fd, session_id_, false, msg)) {
     ConfUiLog(ERROR) << "I/O error in sending ack to report rendering failure";
     return false;
   }
@@ -161,14 +162,14 @@ void Session::Abort() {
   return;
 }
 
-void Session::UserAbort(SharedFD hal_cli) {
+void Session::UserAbort(SharedFD to_guest_fifo) {
   ConfUiLog(VERBOSE) << "it is a user abort input.";
-  SendAbortCmd(hal_cli, GetId());
+  SendAbortCmd(to_guest_fifo, GetId());
   Abort();
   ScheduleToTerminate();
 }
 
-bool Session::HandleInit(SharedFD hal_cli, const FsmInput fsm_input,
+bool Session::HandleInit(SharedFD to_guest_fd, const FsmInput fsm_input,
                          const ConfUiMessage& conf_ui_message) {
   if (IsUserInput(fsm_input)) {
     // ignore user input
@@ -181,7 +182,7 @@ bool Session::HandleInit(SharedFD hal_cli, const FsmInput fsm_input,
     ConfUiLog(ERROR) << "invalid cmd for Init State:" << ToString(fsm_input);
     // ReportErrorToHal returns true if error report was successful
     // However, anyway we abort this session on the host
-    ReportErrorToHal(hal_cli, HostError::kSystemError);
+    ReportErrorToHal(to_guest_fd, HostError::kSystemError);
     return false;
   }
 
@@ -202,17 +203,17 @@ bool Session::HandleInit(SharedFD hal_cli, const FsmInput fsm_input,
   if (cbor_->IsMessageTooLong()) {
     ConfUiLog(ERROR) << "The prompt text and extra_data are too long to be "
                      << "properly encoded.";
-    ReportErrorToHal(hal_cli, HostError::kMessageTooLongError);
+    ReportErrorToHal(to_guest_fd, HostError::kMessageTooLongError);
     return false;
   }
   if (cbor_->IsMalformedUtf8()) {
     ConfUiLog(ERROR) << "The prompt text appears to have incorrect UTF8 format";
-    ReportErrorToHal(hal_cli, HostError::kIncorrectUTF8);
+    ReportErrorToHal(to_guest_fd, HostError::kIncorrectUTF8);
     return false;
   }
   if (!cbor_->IsOk()) {
     ConfUiLog(ERROR) << "Unknown Error in cbor implementation";
-    ReportErrorToHal(hal_cli, HostError::kSystemError);
+    ReportErrorToHal(to_guest_fd, HostError::kSystemError);
     return false;
   }
 
@@ -221,11 +222,11 @@ bool Session::HandleInit(SharedFD hal_cli, const FsmInput fsm_input,
     // automatically so that means webRTC should have been set up
     ConfUiLog(ERROR) << "Dialog is not rendered. However, it should."
                      << "No webRTC can't initiate any confirmation UI.";
-    ReportErrorToHal(hal_cli, HostError::kUIError);
+    ReportErrorToHal(to_guest_fd, HostError::kUIError);
     return false;
   }
   start_time_ = std::make_unique<TimePoint>(std::move(Clock::now()));
-  if (!SendAck(hal_cli, session_id_, true, "started")) {
+  if (!SendAck(to_guest_fd, session_id_, true, "started")) {
     ConfUiLog(ERROR) << "Ack to kStart failed in I/O";
     return false;
   }
@@ -233,10 +234,10 @@ bool Session::HandleInit(SharedFD hal_cli, const FsmInput fsm_input,
   return true;
 }
 
-bool Session::HandleInSession(SharedFD hal_cli, const FsmInput fsm_input,
+bool Session::HandleInSession(SharedFD to_guest_fd, const FsmInput fsm_input,
                               const ConfUiMessage& conf_ui_msg) {
   auto invalid_input_handler = [&, this]() {
-    ReportErrorToHal(hal_cli, HostError::kSystemError);
+    ReportErrorToHal(to_guest_fd, HostError::kSystemError);
     ConfUiLog(ERROR) << "cmd " << ToString(fsm_input)
                      << " should not be handled in HandleInSession";
   };
@@ -263,17 +264,17 @@ bool Session::HandleInSession(SharedFD hal_cli, const FsmInput fsm_input,
   if (response == UserResponse::kCancel) {
     // no need to sign
     is_success =
-        SendResponse(hal_cli, session_id_, UserResponse::kCancel,
+        SendResponse(to_guest_fd, session_id_, UserResponse::kCancel,
                      std::vector<std::uint8_t>{}, std::vector<std::uint8_t>{});
   } else {
     message_ = std::move(cbor_->GetMessage());
     auto message_opt = (is_secure_input ? Sign(message_) : TestSign(message_));
     if (!message_opt) {
-      ReportErrorToHal(hal_cli, HostError::kSystemError);
+      ReportErrorToHal(to_guest_fd, HostError::kSystemError);
       return false;
     }
     signed_confirmation_ = message_opt.value();
-    is_success = SendResponse(hal_cli, session_id_, UserResponse::kConfirm,
+    is_success = SendResponse(to_guest_fd, session_id_, UserResponse::kConfirm,
                               signed_confirmation_, message_);
   }
 
@@ -285,7 +286,7 @@ bool Session::HandleInSession(SharedFD hal_cli, const FsmInput fsm_input,
   return true;
 }
 
-bool Session::HandleWaitStop(SharedFD hal_cli, const FsmInput fsm_input) {
+bool Session::HandleWaitStop(SharedFD to_guest_fd, const FsmInput fsm_input) {
   if (IsUserInput(fsm_input)) {
     // ignore user input
     state_ = MainLoopState::kWaitStop;
@@ -296,7 +297,7 @@ bool Session::HandleWaitStop(SharedFD hal_cli, const FsmInput fsm_input) {
     ScheduleToTerminate();
     return true;
   }
-  ReportErrorToHal(hal_cli, HostError::kSystemError);
+  ReportErrorToHal(to_guest_fd, HostError::kSystemError);
   ConfUiLog(FATAL) << "In WaitStop, received wrong HAL command "
                    << ToString(fsm_input);
   return false;

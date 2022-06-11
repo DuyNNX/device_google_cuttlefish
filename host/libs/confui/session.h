@@ -54,7 +54,7 @@ class Session {
 
   MainLoopState GetState() { return state_; }
 
-  MainLoopState Transition(SharedFD& hal_cli, const FsmInput fsm_input,
+  MainLoopState Transition(SharedFD& to_guest_fd, const FsmInput fsm_input,
                            const ConfUiMessage& conf_ui_message);
 
   /**
@@ -72,7 +72,7 @@ class Session {
 
   // client on the host wants to abort
   // should let the guest know it
-  void UserAbort(SharedFD hal_cli);
+  void UserAbort(SharedFD to_guest_fifo);
 
   bool IsSuspended() const;
   void CleanUp();
@@ -104,16 +104,16 @@ class Session {
   //
   // when false is returned, the FSM must terminate
   // and, no need to let the guest know
-  bool HandleInit(SharedFD hal_cli, const FsmInput fsm_input,
+  bool HandleInit(SharedFD to_guest_fd, const FsmInput fsm_input,
                   const ConfUiMessage& conf_ui_msg);
 
-  bool HandleWaitStop(SharedFD hal_cli, const FsmInput fsm_input);
+  bool HandleWaitStop(SharedFD to_guest_fd, const FsmInput fsm_input);
 
-  bool HandleInSession(SharedFD hal_cli, const FsmInput fsm_input,
+  bool HandleInSession(SharedFD to_guest_fd, const FsmInput fsm_input,
                        const ConfUiMessage& conf_ui_msg);
 
   // report with an error ack to HAL, and reset the FSM
-  bool ReportErrorToHal(SharedFD hal_cli, const std::string& msg);
+  bool ReportErrorToHal(SharedFD to_guest_fd, const std::string& msg);
 
   void ScheduleToTerminate();
 
