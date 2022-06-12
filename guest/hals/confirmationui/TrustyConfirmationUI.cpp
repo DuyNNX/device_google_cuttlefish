@@ -17,8 +17,6 @@
 
 #include "TrustyConfirmationUI.h"
 
-#include <cutils/properties.h>
-
 namespace android {
 namespace hardware {
 namespace confirmationui {
@@ -31,6 +29,7 @@ using ::android::hardware::keymaster::V4_0::HardwareAuthToken;
 using TeeuiRc = ::teeui::ResponseCode;
 
 namespace {
+char confui_device_name[] = "/dev/hvc8";
 teeui::UIOption convertUIOption(UIOption uio) {
     static_assert(uint32_t(UIOption::AccessibilityInverted) ==
                           uint32_t(teeui::UIOption::AccessibilityInverted) &&
@@ -60,9 +59,13 @@ inline MsgVector<teeui::UIOption> hidl2MsgVector(const hidl_vec<UIOption>& v) {
 cuttlefish::SharedFD TrustyConfirmationUI::ConnectToHost() {
     using namespace std::chrono_literals;
     while (true) {
-        auto host_fd = cuttlefish::SharedFD::VsockClient(2, host_vsock_port_, SOCK_STREAM);
+        auto host_fd = cuttlefish::SharedFD::Open(confui_device_name, O_RDWR);
         if (host_fd->IsOpen()) {
             ConfUiLog(INFO) << "Client connection is established";
+            if (host_fd->SetTerminalRaw() < 0) {
+                LOG(FATAL) << "Could not make " << confui_device_name
+                           << " a raw terminal: " << host_fd->StrError();
+            }
             return host_fd;
         }
         ConfUiLog(INFO) << "host service is not on. Sleep for 500 ms";
@@ -72,10 +75,8 @@ cuttlefish::SharedFD TrustyConfirmationUI::ConnectToHost() {
 
 TrustyConfirmationUI::TrustyConfirmationUI()
     : listener_state_(ListenerState::None),
-      prompt_result_(ResponseCode::Ignored), host_vsock_port_{static_cast<int>(property_get_int64(
-                                                 "ro.boot.vsock_confirmationui_port", 7700))},
-      current_session_id_{10} {
-    ConfUiLog(INFO) << "Connecting to Confirmation UI host listening on port " << host_vsock_port_;
+      prompt_result_(ResponseCode::Ignored), current_session_id_{10} {
+    ConfUiLog(INFO) << "Connecting to Confirmation UI host using " << confui_device_name;
     host_fd_ = ConnectToHost();
     auto fetching_cmd = [this]() { HostMessageFetcherLoop(); };
     if (host_fd_->IsOpen()) {

@@ -105,7 +105,6 @@ class TrustyConfirmationUI : public IConfirmationUI {
     ResponseCode prompt_result_;
 
     // client socket to the host
-    int host_vsock_port_;
     cuttlefish::SharedFD host_fd_;
 
     // ack, response, command from the host, and the abort command from the guest
