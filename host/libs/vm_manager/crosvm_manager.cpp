@@ -152,6 +152,8 @@ Result<std::vector<Command>> CrosvmManager::StartCommands(
         "egl=true,surfaceless=true,glx=false,gles=true,udmabuf=", udmabuf_string,
         angle_string);
   }
+  // 256MB so it is small enough for a 32-bit kernel.
+  crosvm_cmd.Cmd().AddParameter("--gpu=pci-bar-size=268435456,");
 
   for (const auto& display_config : config.display_configs()) {
     crosvm_cmd.Cmd().AddParameter(
