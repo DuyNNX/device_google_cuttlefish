@@ -22,6 +22,30 @@
       },
       "revId": "690e1adbf5848965cdc44773550cc27640999bff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b19fdba6_3464fa7d",
+        "filename": "host/libs/vm_manager/vm_manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-06-13T22:00:43Z",
+      "side": 1,
+      "message": "The test failures on this CL show `ueventd` is having trouble accessing this file, so maybe adding a line to [ueventd.te](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/shared/sepolicy/vendor/ueventd.te;drc\u003d95166270fed52532e08fde35fcb08574b5dee708) would also help, though that would also need part of the [`hal_confirmationui_cuttlefish.te`](https://android-review.googlesource.com/c/device/google/cuttlefish/+/2116679/3/shared/sepolicy/vendor/hal_confirmationui_cuttlefish.te) changes which give a name to the device.",
+      "parentUuid": "a768c83c_a78f76a9",
+      "range": {
+        "startLine": 40,
+        "startChar": 37,
+        "endLine": 40,
+        "endChar": 39
+      },
+      "revId": "690e1adbf5848965cdc44773550cc27640999bff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
