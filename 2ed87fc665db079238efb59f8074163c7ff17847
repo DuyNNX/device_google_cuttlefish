@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dab4bb5a_9f2ea895",
+        "filename": "host/commands/cvd/fetch_cvd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-06-13T21:48:57Z",
+      "side": 1,
+      "message": "Sorry I didn\u0027t get to responding to b/227674703#comment11 earlier, but is this assuming that there will never be a case in the future where a test will need to download both a different boot image and a new kernel for that boot image?\n\nAlso doesn\u0027t seem ideal that `-kernel_build` in some cases describes something that isn\u0027t exactly a kernel but instead is something that holds a kernel.\n\nThe use case of \"we don\u0027t need to add so many parameters to acloud and oxygen.\" doesn\u0027t seem worth these other concerns.",
+      "range": {
+        "startLine": 56,
+        "startChar": 14,
+        "endLine": 56,
+        "endChar": 29
+      },
+      "revId": "2ed87fc665db079238efb59f8074163c7ff17847",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac3e6b09_9bd2fd44",
+        "filename": "host/commands/cvd/fetch_cvd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-06-13T21:48:57Z",
+      "side": 1,
+      "message": "nit: At this point, `specified_artifact` will never be the empty string based on the current caller. Could replace both of these conditionals with a `CF_EXPECT(specified_artifact !\u003d \"\");` line to enforce that.",
+      "range": {
+        "startLine": 211,
+        "startChar": 6,
+        "endLine": 212,
+        "endChar": 33
+      },
+      "revId": "2ed87fc665db079238efb59f8074163c7ff17847",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
