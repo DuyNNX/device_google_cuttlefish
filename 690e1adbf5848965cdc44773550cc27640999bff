@@ -46,6 +46,30 @@
       },
       "revId": "690e1adbf5848965cdc44773550cc27640999bff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fca0a3ca_9520854c",
+        "filename": "host/libs/vm_manager/vm_manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-06-13T22:06:37Z",
+      "side": 1,
+      "message": "This is done. However, as the sepolicy issue, this won\u0027t pass presubmit test yet.",
+      "parentUuid": "a768c83c_a78f76a9",
+      "range": {
+        "startLine": 40,
+        "startChar": 37,
+        "endLine": 40,
+        "endChar": 39
+      },
+      "revId": "690e1adbf5848965cdc44773550cc27640999bff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
