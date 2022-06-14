@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48418366_46e933a8",
+        "filename": "host/libs/image_aggregator/image_aggregator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-06-14T17:56:03Z",
+      "side": 1,
+      "message": "Should we have Command::to_string? Or any effort to consolidate all the CF helpers into libbase \u0026 friends? They seem useful.",
+      "range": {
+        "startLine": 572,
+        "startChar": 2,
+        "endLine": 572,
+        "endChar": 9
+      },
+      "revId": "37cdff23734e6cd6b8b73cceaf7c32383fa23da9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
