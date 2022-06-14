@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "61ba7a36_b158eaf6",
+        "filename": "host/commands/cvd/fetch_cvd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2022-06-14T06:00:21Z",
+      "side": 1,
+      "message": "Yes. This assumes that a test will not need both a boot image and a kernel. The ramdisk has been moved from boot to init_boot and vendor_boot since T version. A generic boot image just consists of a kernel, a header, and a signature.\n\nIf we add boot_build, we have to modify all of these files\nhttps://cs.android.com/search?q\u003dkernel.build.id%20-f:goldfish%20f:acloud%7Coxygen\u0026ss\u003dandroid%2Fplatform%2Fsuperproject\u0026start\u003d1",
+      "parentUuid": "dab4bb5a_9f2ea895",
+      "range": {
+        "startLine": 56,
+        "startChar": 14,
+        "endLine": 56,
+        "endChar": 29
+      },
+      "revId": "2ed87fc665db079238efb59f8074163c7ff17847",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac3e6b09_9bd2fd44",
         "filename": "host/commands/cvd/fetch_cvd.cc",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-13T21:48:57Z",
       "side": 1,
       "message": "nit: At this point, `specified_artifact` will never be the empty string based on the current caller. Could replace both of these conditionals with a `CF_EXPECT(specified_artifact !\u003d \"\");` line to enforce that.",
+      "range": {
+        "startLine": 211,
+        "startChar": 6,
+        "endLine": 212,
+        "endChar": 33
+      },
+      "revId": "2ed87fc665db079238efb59f8074163c7ff17847",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1caddc84_8bb5be0e",
+        "filename": "host/commands/cvd/fetch_cvd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1130827
+      },
+      "writtenOn": "2022-06-14T06:00:21Z",
+      "side": 1,
+      "message": "If kernel_files at line 514 is empty, specified_artifact is empty. The third test in the commit message covers this case.",
+      "parentUuid": "ac3e6b09_9bd2fd44",
       "range": {
         "startLine": 211,
         "startChar": 6,
