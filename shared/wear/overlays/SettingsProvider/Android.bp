@@ -6,3 +6,10 @@ runtime_resource_overlay {
     name: "cuttlefish_wear_overlay_settings_provider",
     soc_specific: true,
 }
+
+override_runtime_resource_overlay {
+    name: "cuttlefish_wear_overlay_settings_provider_google",
+    base: "cuttlefish_wear_overlay_settings_provider",
+    package_name: "com.android.providers.settings.cuttlefish.wear.overlay",
+    target_package_name: "com.android.providers.settings",
+}
