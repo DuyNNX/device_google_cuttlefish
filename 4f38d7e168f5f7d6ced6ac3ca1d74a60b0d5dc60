@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8487f8cc_fb274332",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-06-15T22:56:26Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "4f38d7e168f5f7d6ced6ac3ca1d74a60b0d5dc60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07165bca_0a208b72",
@@ -14,6 +31,30 @@
       "writtenOn": "2022-06-15T19:25:12Z",
       "side": 1,
       "message": "unrelated to this cl but, why is this not a static library?\nthe one difference I see is that as a \"defaults\" each file needs to be compiled again for every module.",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 28
+      },
+      "revId": "4f38d7e168f5f7d6ced6ac3ca1d74a60b0d5dc60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "775732c1_d09d19ba",
+        "filename": "host/commands/cvd/Android.bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-06-15T22:56:26Z",
+      "side": 1,
+      "message": "I believe the Android build system still does not handle transitive dependencies for you, so what you\u0027re describing should be technically possible to write but would be more complicated with more repetition in the configuration.\n\nThis solution puts some redundant work on the build server, but in exchange is easier to follow.",
+      "parentUuid": "07165bca_0a208b72",
       "range": {
         "startLine": 20,
         "startChar": 1,
