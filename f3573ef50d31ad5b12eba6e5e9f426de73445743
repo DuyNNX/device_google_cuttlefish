@@ -16,6 +16,24 @@
       "message": "Could you check the concept of this change only?\nI\u0027m not sure whether I\u0027m going correct or not.",
       "revId": "f3573ef50d31ad5b12eba6e5e9f426de73445743",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d451078_8e3a4d4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-06-15T05:55:56Z",
+      "side": 1,
+      "message": "I just referred AndroidManifest.xml in the same dir for declaring override_runtime_resource_overlay.",
+      "parentUuid": "2b8990a9_833b749c",
+      "revId": "f3573ef50d31ad5b12eba6e5e9f426de73445743",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
