@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b8990a9_833b749c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-06-15T05:54:48Z",
+      "side": 1,
+      "message": "Could you check the concept of this change only?\nI\u0027m not sure whether I\u0027m going correct or not.",
+      "revId": "f3573ef50d31ad5b12eba6e5e9f426de73445743",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
