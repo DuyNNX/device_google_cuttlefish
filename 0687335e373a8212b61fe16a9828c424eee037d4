@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39c06907_09c5a8db",
+        "filename": "host/commands/cvd_import_locations/unittest/kml_parser_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-06-16T08:07:38Z",
+      "side": 1,
+      "message": "Similar to other imported files, please leave the original year or use a year range.\n\nhttps://opensource.google/documentation/reference/copyright#the_year\n\n\u003e When making changes to code with an existing copyright notice:\n\u003e - Retain earliest copyright year.\n\u003e - Update Google Inc. to Google LLC\n\u003e - Optionally, add current copyright year.\n\u003e ...\n\u003e NOTE: When a file is re-published with modifications, the copyright notice for that file can (though does not need to be) updated to include the range of years of publication of different versions of that file.\n\nThe examples use a range of years for modified files.",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "0687335e373a8212b61fe16a9828c424eee037d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "329ea8f7_1563fc20",
+        "filename": "host/commands/cvd_import_locations/unittest/kml_parser_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-06-16T08:07:38Z",
+      "side": 1,
+      "message": "Please mention the location the original came from:\n\nhttps://android.googlesource.com/platform/external/qemu/+/9846bd7/android/android-emu/android/gps/KmlParser_unittest.cpp",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 3
+      },
+      "revId": "0687335e373a8212b61fe16a9828c424eee037d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
