@@ -21,7 +21,7 @@
 
 namespace cuttlefish {
 namespace {
-bool ParseKmlData(GpsFixArray* locations, char* text, std::string* error) {
+bool ParseKmlFile(GpsFixArray* locations, char* text, std::string* error) {
   bool result;
   TemporaryDir myDir;
   std::string path = std::string(myDir.path) + "/" + "test.kml";
@@ -31,6 +31,12 @@ bool ParseKmlData(GpsFixArray* locations, char* text, std::string* error) {
   myfile << text;
   myfile.close();
   result = KmlParser::parseFile(path.c_str(), locations, error);
+  return result;
+}
+
+bool ParseKmlString(GpsFixArray* locations, char* text, std::string* error) {
+  bool result;
+  result = KmlParser::parseString(text, strlen(text), locations, error);
   return result;
 }
 }  // namespace
@@ -44,103 +50,145 @@ TEST(KmlParser, ParseNonexistentFile) {
 }
 
 TEST(KmlParser, ParseEmptyFile) {
+  char text[] =
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
+      "<kml xmlns=\"http://earth.google.com/kml/2.x\">"
+      "</kml>";
   {
-    char text[] =
-        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
-        "<kml xmlns=\"http://earth.google.com/kml/2.x\">"
-        "</kml>";
-
     GpsFixArray locations;
     std::string error;
-    ASSERT_TRUE(ParseKmlData(&locations, text, &error));
+    ASSERT_TRUE(ParseKmlFile(&locations, text, &error));
     EXPECT_EQ(0U, locations.size());
     EXPECT_EQ("", error);
   }  // destructor removes temp directory and all files under it.
+
+  {
+    GpsFixArray locations;
+    std::string error;
+    ASSERT_TRUE(ParseKmlString(&locations, text, &error));
+    EXPECT_EQ(0U, locations.size());
+    EXPECT_EQ("", error);
+  }
 }
 
 TEST(KmlParser, ParseValidFile) {
+  char text[] =
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
+      "<kml xmlns=\"http://earth.google.com/kml/2.x\">"
+      "<Placemark>"
+      "<name>Simple placemark</name>"
+      "<description>Attached to the ground.</description>"
+      "<Point>"
+      "<coordinates>-122.0822035425683,37.42228990140251,0</coordinates>"
+      "</Point>"
+      "</Placemark>"
+      "</kml>";
+  // Test KML file parser
   {
-    char text[] =
-        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
-        "<kml xmlns=\"http://earth.google.com/kml/2.x\">"
-        "<Placemark>"
-        "<name>Simple placemark</name>"
-        "<description>Attached to the ground.</description>"
-        "<Point>"
-        "<coordinates>-122.0822035425683,37.42228990140251,0</coordinates>"
-        "</Point>"
-        "</Placemark>"
-        "</kml>";
-
     GpsFixArray locations;
     std::string error;
 
-    ASSERT_TRUE(ParseKmlData(&locations, text, &error));
+    ASSERT_TRUE(ParseKmlFile(&locations, text, &error));
+    EXPECT_EQ(1U, locations.size());
+    EXPECT_EQ("", error);
+  }  // destructor removes temp directory and all files under it.
+
+  // Test KML String parser
+  {
+    GpsFixArray locations;
+    std::string error;
+
+    ASSERT_TRUE(ParseKmlString(&locations, text, &error));
     EXPECT_EQ(1U, locations.size());
     EXPECT_EQ("", error);
   }  // destructor removes temp directory and all files under it.
 }
 
 TEST(KmlParser, ParseValidComplexFile) {
+  char text[] =
+      "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
+      "<kml xmlns=\"http://earth.google.com/kml/2.x\">"
+      "<Document>"
+      "<name>KML Samples</name>"
+      "<Style id=\"globeIcon\">"
+      "<IconStyle></IconStyle><LineStyle><width>2</width></LineStyle>"
+      "</Style>"
+      "<Folder>"
+      "<name>Placemarks</name>"
+      "<description>These are just some</description>"
+      "<LookAt>"
+      "<tilt>40.5575073395506</tilt><range>500.6566641072245</range>"
+      "</LookAt>"
+      "<Placemark>"
+      "<name>Tessellated</name>"
+      "<visibility>0</visibility>"
+      "<description>Black line (10 pixels wide), height tracks "
+      "terrain</description>"
+      "<LookAt><longitude>-122.0839597145766</longitude></LookAt>"
+      "<styleUrl>#downArrowIcon</styleUrl>"
+      "<Point>"
+      "<altitudeMode>relativeToGround</altitudeMode>"
+      "<coordinates>-122.084075,37.4220033612141,50</coordinates>"
+      "</Point>"
+      "</Placemark>"
+      "<Placemark>"
+      "<name>Transparent</name>"
+      "<visibility>0</visibility>"
+      "<styleUrl>#transRedPoly</styleUrl>"
+      "<Polygon>"
+      "<extrude>1</extrude>"
+      "<altitudeMode>relativeToGround</altitudeMode>"
+      "<outerBoundaryIs>"
+      "<LinearRing>"
+      "<coordinates> -122.084075,37.4220033612141,50</coordinates>"
+      "</LinearRing>"
+      "</outerBoundaryIs>"
+      "</Polygon>"
+      "</Placemark>"
+      "</Folder>"
+      "<Placemark>"
+      "<name>Fruity</name>"
+      "<visibility>0</visibility>"
+      "<description><![CDATA[If the <tessellate> tag has a value of "
+      "n]]></description>"
+      "<LookAt><longitude>-112.0822680013139</longitude></LookAt>"
+      "<LineString>"
+      "<tessellate>1</tessellate>"
+      "<coordinates> -122.084075,37.4220033612141,50 </coordinates>"
+      "</LineString>"
+      "</Placemark>"
+      "</Document>"
+      "</kml>";
+  // Test KML file parser
   {
-    char text[] =
-        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
-        "<kml xmlns=\"http://earth.google.com/kml/2.x\">"
-        "<Document>"
-        "<name>KML Samples</name>"
-        "<Style id=\"globeIcon\">"
-        "<IconStyle></IconStyle><LineStyle><width>2</width></LineStyle>"
-        "</Style>"
-        "<Folder>"
-        "<name>Placemarks</name>"
-        "<description>These are just some</description>"
-        "<LookAt>"
-        "<tilt>40.5575073395506</tilt><range>500.6566641072245</range>"
-        "</LookAt>"
-        "<Placemark>"
-        "<name>Tessellated</name>"
-        "<visibility>0</visibility>"
-        "<description>Black line (10 pixels wide), height tracks "
-        "terrain</description>"
-        "<LookAt><longitude>-122.0839597145766</longitude></LookAt>"
-        "<styleUrl>#downArrowIcon</styleUrl>"
-        "<Point>"
-        "<altitudeMode>relativeToGround</altitudeMode>"
-        "<coordinates>-122.084075,37.4220033612141,50</coordinates>"
-        "</Point>"
-        "</Placemark>"
-        "<Placemark>"
-        "<name>Transparent</name>"
-        "<visibility>0</visibility>"
-        "<styleUrl>#transRedPoly</styleUrl>"
-        "<Polygon>"
-        "<extrude>1</extrude>"
-        "<altitudeMode>relativeToGround</altitudeMode>"
-        "<outerBoundaryIs>"
-        "<LinearRing>"
-        "<coordinates> -122.084075,37.4220033612141,50</coordinates>"
-        "</LinearRing>"
-        "</outerBoundaryIs>"
-        "</Polygon>"
-        "</Placemark>"
-        "</Folder>"
-        "<Placemark>"
-        "<name>Fruity</name>"
-        "<visibility>0</visibility>"
-        "<description><![CDATA[If the <tessellate> tag has a value of "
-        "n]]></description>"
-        "<LookAt><longitude>-112.0822680013139</longitude></LookAt>"
-        "<LineString>"
-        "<tessellate>1</tessellate>"
-        "<coordinates> -122.084075,37.4220033612141,50 </coordinates>"
-        "</LineString>"
-        "</Placemark>"
-        "</Document>"
-        "</kml>";
-
     GpsFixArray locations;
     std::string error;
-    ASSERT_TRUE(ParseKmlData(&locations, text, &error));
+    ASSERT_TRUE(ParseKmlFile(&locations, text, &error));
+
+    EXPECT_EQ("", error);
+    EXPECT_EQ(3U, locations.size());
+
+    EXPECT_EQ("Tessellated", locations[0].name);
+    EXPECT_EQ("Black line (10 pixels wide), height tracks terrain",
+              locations[0].description);
+    EXPECT_EQ("Transparent", locations[1].name);
+    EXPECT_EQ("", locations[1].description);
+    EXPECT_EQ("Fruity", locations[2].name);
+    EXPECT_EQ("If the <tessellate> tag has a value of n",
+              locations[2].description);
+
+    for (unsigned i = 0; i < locations.size(); ++i) {
+      EXPECT_FLOAT_EQ(-122.084075, locations[i].longitude);
+      EXPECT_FLOAT_EQ(37.4220033612141, locations[i].latitude);
+      EXPECT_FLOAT_EQ(50, locations[i].elevation);
+    }
+  }  // destructor removes temp directory and all files under it.
+
+  // Test KML String parser
+  {
+    GpsFixArray locations;
+    std::string error;
+    ASSERT_TRUE(ParseKmlString(&locations, text, &error));
 
     EXPECT_EQ("", error);
     EXPECT_EQ(3U, locations.size());
@@ -173,15 +221,31 @@ TEST(KmlParser, ParseOneCoordinate) {
       "</Placemark>"
       "</kml>";
 
-  GpsFixArray locations;
-  std::string error;
-  ASSERT_TRUE(ParseKmlData(&locations, text, &error));
+  // Test KML file parser
+  {
+    GpsFixArray locations;
+    std::string error;
+    ASSERT_TRUE(ParseKmlFile(&locations, text, &error));
 
-  EXPECT_EQ("", error);
-  EXPECT_EQ(1U, locations.size());
-  EXPECT_FLOAT_EQ(-122.0822035425683, locations[0].longitude);
-  EXPECT_FLOAT_EQ(37.42228990140251, locations[0].latitude);
-  EXPECT_FLOAT_EQ(0.0, locations[0].elevation);
+    EXPECT_EQ("", error);
+    EXPECT_EQ(1U, locations.size());
+    EXPECT_FLOAT_EQ(-122.0822035425683, locations[0].longitude);
+    EXPECT_FLOAT_EQ(37.42228990140251, locations[0].latitude);
+    EXPECT_FLOAT_EQ(0.0, locations[0].elevation);
+  }
+
+  // Test KML String parser
+  {
+    GpsFixArray locations;
+    std::string error;
+    ASSERT_TRUE(ParseKmlString(&locations, text, &error));
+
+    EXPECT_EQ("", error);
+    EXPECT_EQ(1U, locations.size());
+    EXPECT_FLOAT_EQ(-122.0822035425683, locations[0].longitude);
+    EXPECT_FLOAT_EQ(37.42228990140251, locations[0].latitude);
+    EXPECT_FLOAT_EQ(0.0, locations[0].elevation);
+  }
 }
 
 TEST(KmlParser, ParseMultipleCoordinates) {
@@ -198,22 +262,45 @@ TEST(KmlParser, ParseMultipleCoordinates) {
       "</kml>";
   ;
 
-  GpsFixArray locations;
-  std::string error;
-  ASSERT_TRUE(ParseKmlData(&locations, text, &error));
+  // Test KML file parser
+  {
+    GpsFixArray locations;
+    std::string error;
+    ASSERT_TRUE(ParseKmlFile(&locations, text, &error));
 
-  EXPECT_EQ("", error);
-  ASSERT_EQ(3U, locations.size());
+    EXPECT_EQ("", error);
+    ASSERT_EQ(3U, locations.size());
 
-  EXPECT_FLOAT_EQ(-122.0822035425683, locations[0].longitude);
-  EXPECT_FLOAT_EQ(37.42228990140251, locations[0].latitude);
-  EXPECT_FLOAT_EQ(0, locations[0].elevation);
-  EXPECT_FLOAT_EQ(10.4, locations[1].longitude);
-  EXPECT_FLOAT_EQ(39., locations[1].latitude);
-  EXPECT_FLOAT_EQ(20, locations[1].elevation);
-  EXPECT_FLOAT_EQ(0, locations[2].longitude);
-  EXPECT_FLOAT_EQ(21.4, locations[2].latitude);
-  EXPECT_FLOAT_EQ(1, locations[2].elevation);
+    EXPECT_FLOAT_EQ(-122.0822035425683, locations[0].longitude);
+    EXPECT_FLOAT_EQ(37.42228990140251, locations[0].latitude);
+    EXPECT_FLOAT_EQ(0, locations[0].elevation);
+    EXPECT_FLOAT_EQ(10.4, locations[1].longitude);
+    EXPECT_FLOAT_EQ(39., locations[1].latitude);
+    EXPECT_FLOAT_EQ(20, locations[1].elevation);
+    EXPECT_FLOAT_EQ(0, locations[2].longitude);
+    EXPECT_FLOAT_EQ(21.4, locations[2].latitude);
+    EXPECT_FLOAT_EQ(1, locations[2].elevation);
+  }
+
+  // Test KML String parser
+  {
+    GpsFixArray locations;
+    std::string error;
+    ASSERT_TRUE(ParseKmlString(&locations, text, &error));
+
+    EXPECT_EQ("", error);
+    ASSERT_EQ(3U, locations.size());
+
+    EXPECT_FLOAT_EQ(-122.0822035425683, locations[0].longitude);
+    EXPECT_FLOAT_EQ(37.42228990140251, locations[0].latitude);
+    EXPECT_FLOAT_EQ(0, locations[0].elevation);
+    EXPECT_FLOAT_EQ(10.4, locations[1].longitude);
+    EXPECT_FLOAT_EQ(39., locations[1].latitude);
+    EXPECT_FLOAT_EQ(20, locations[1].elevation);
+    EXPECT_FLOAT_EQ(0, locations[2].longitude);
+    EXPECT_FLOAT_EQ(21.4, locations[2].latitude);
+    EXPECT_FLOAT_EQ(1, locations[2].elevation);
+  }
 }
 
 TEST(KmlParser, ParseBadCoordinates) {
@@ -229,9 +316,19 @@ TEST(KmlParser, ParseBadCoordinates) {
       "</Placemark>"
       "</kml>";
 
-  GpsFixArray locations;
-  std::string error;
-  ASSERT_FALSE(ParseKmlData(&locations, text, &error));
+  // Test KML file parser
+  {
+    GpsFixArray locations;
+    std::string error;
+    ASSERT_FALSE(ParseKmlFile(&locations, text, &error));
+  }
+
+  // Test KML string parser
+  {
+    GpsFixArray locations;
+    std::string error;
+    ASSERT_FALSE(ParseKmlString(&locations, text, &error));
+  }
 }
 
 TEST(KmlParser, ParseLocationNormal) {
@@ -247,17 +344,36 @@ TEST(KmlParser, ParseLocationNormal) {
       "</Placemark>"
       "</kml>";
 
-  GpsFixArray locations;
-  std::string error;
+  // Test KML file parser
+  {
+    GpsFixArray locations;
+    std::string error;
 
-  ASSERT_TRUE(ParseKmlData(&locations, text, &error));
+    ASSERT_TRUE(ParseKmlFile(&locations, text, &error));
 
-  for (unsigned i = 0; i < locations.size(); ++i) {
-    EXPECT_EQ("Simple placemark", locations[i].name);
-    EXPECT_EQ("Attached to the ground.", locations[i].description);
-    EXPECT_FLOAT_EQ(-122.0822035425683, locations[i].longitude);
-    EXPECT_FLOAT_EQ(37.42228990140251, locations[i].latitude);
-    EXPECT_FLOAT_EQ(0, locations[i].elevation);
+    for (unsigned i = 0; i < locations.size(); ++i) {
+      EXPECT_EQ("Simple placemark", locations[i].name);
+      EXPECT_EQ("Attached to the ground.", locations[i].description);
+      EXPECT_FLOAT_EQ(-122.0822035425683, locations[i].longitude);
+      EXPECT_FLOAT_EQ(37.42228990140251, locations[i].latitude);
+      EXPECT_FLOAT_EQ(0, locations[i].elevation);
+    }
+  }
+
+  // Test KML string parser
+  {
+    GpsFixArray locations;
+    std::string error;
+
+    ASSERT_TRUE(ParseKmlString(&locations, text, &error));
+
+    for (unsigned i = 0; i < locations.size(); ++i) {
+      EXPECT_EQ("Simple placemark", locations[i].name);
+      EXPECT_EQ("Attached to the ground.", locations[i].description);
+      EXPECT_FLOAT_EQ(-122.0822035425683, locations[i].longitude);
+      EXPECT_FLOAT_EQ(37.42228990140251, locations[i].latitude);
+      EXPECT_FLOAT_EQ(0, locations[i].elevation);
+    }
   }
 }
 
@@ -272,19 +388,38 @@ TEST(KmlParser, ParseLocationNormalMissingOptionalFields) {
       "</Placemark>"
       "</kml>";
 
-  GpsFixArray locations;
-  std::string error;
+  // Test KML file parser
+  {
+    GpsFixArray locations;
+    std::string error;
 
-  ASSERT_TRUE(ParseKmlData(&locations, text, &error));
-  EXPECT_EQ("", error);
-  ASSERT_EQ(1U, locations.size());
+    ASSERT_TRUE(ParseKmlFile(&locations, text, &error));
+    EXPECT_EQ("", error);
+    ASSERT_EQ(1U, locations.size());
+    for (unsigned i = 0; i < locations.size(); ++i) {
+      EXPECT_EQ("", locations[i].name);
+      EXPECT_EQ("", locations[i].description);
+      EXPECT_FLOAT_EQ(-122.0822035425683, locations[i].longitude);
+      EXPECT_FLOAT_EQ(37.42228990140251, locations[i].latitude);
+      EXPECT_FLOAT_EQ(0, locations[i].elevation);
+    }
+  }
 
-  for (unsigned i = 0; i < locations.size(); ++i) {
-    EXPECT_EQ("", locations[i].name);
-    EXPECT_EQ("", locations[i].description);
-    EXPECT_FLOAT_EQ(-122.0822035425683, locations[i].longitude);
-    EXPECT_FLOAT_EQ(37.42228990140251, locations[i].latitude);
-    EXPECT_FLOAT_EQ(0, locations[i].elevation);
+  // Test KML string parser
+  {
+    GpsFixArray locations;
+    std::string error;
+
+    ASSERT_TRUE(ParseKmlString(&locations, text, &error));
+    EXPECT_EQ("", error);
+    ASSERT_EQ(1U, locations.size());
+    for (unsigned i = 0; i < locations.size(); ++i) {
+      EXPECT_EQ("", locations[i].name);
+      EXPECT_EQ("", locations[i].description);
+      EXPECT_FLOAT_EQ(-122.0822035425683, locations[i].longitude);
+      EXPECT_FLOAT_EQ(37.42228990140251, locations[i].latitude);
+      EXPECT_FLOAT_EQ(0, locations[i].elevation);
+    }
   }
 }
 
@@ -298,11 +433,21 @@ TEST(KmlParser, ParseLocationMissingRequiredFields) {
       "</Placemark>"
       "</kml>";
 
-  GpsFixArray locations;
-  std::string error;
+  {
+    GpsFixArray locations;
+    std::string error;
 
-  ASSERT_FALSE(ParseKmlData(&locations, text, &error));
-  EXPECT_EQ("Location found with missing or malformed coordinates", error);
+    ASSERT_FALSE(ParseKmlFile(&locations, text, &error));
+    EXPECT_EQ("Location found with missing or malformed coordinates", error);
+  }
+
+  {
+    GpsFixArray locations;
+    std::string error;
+
+    ASSERT_FALSE(ParseKmlString(&locations, text, &error));
+    EXPECT_EQ("Location found with missing or malformed coordinates", error);
+  }
 }
 
 TEST(KmlParser, ParseLocationNameOnlyFirst) {
@@ -319,21 +464,44 @@ TEST(KmlParser, ParseLocationNameOnlyFirst) {
       "</Placemark>"
       "</kml>";
 
-  GpsFixArray locations;
-  std::string error;
-  EXPECT_TRUE(ParseKmlData(&locations, text, &error));
-  EXPECT_EQ("", error);
-  ASSERT_EQ(2U, locations.size());
+  // Test KML file parser
+  {
+    GpsFixArray locations;
+    std::string error;
+    EXPECT_TRUE(ParseKmlFile(&locations, text, &error));
+    EXPECT_EQ("", error);
+    ASSERT_EQ(2U, locations.size());
 
-  EXPECT_EQ("Simple placemark", locations[0].name);
-  EXPECT_EQ("Attached to the ground.", locations[0].description);
-  EXPECT_EQ("", locations[1].name);
-  EXPECT_EQ("", locations[1].description);
+    EXPECT_EQ("Simple placemark", locations[0].name);
+    EXPECT_EQ("Attached to the ground.", locations[0].description);
+    EXPECT_EQ("", locations[1].name);
+    EXPECT_EQ("", locations[1].description);
 
-  for (unsigned i = 0; i < locations.size(); ++i) {
-    EXPECT_FLOAT_EQ(-122.0822035425683, locations[i].longitude);
-    EXPECT_FLOAT_EQ(37.42228990140251, locations[i].latitude);
-    EXPECT_FLOAT_EQ(0, locations[i].elevation);
+    for (unsigned i = 0; i < locations.size(); ++i) {
+      EXPECT_FLOAT_EQ(-122.0822035425683, locations[i].longitude);
+      EXPECT_FLOAT_EQ(37.42228990140251, locations[i].latitude);
+      EXPECT_FLOAT_EQ(0, locations[i].elevation);
+    }
+  }
+
+  // Test KML string parser
+  {
+    GpsFixArray locations;
+    std::string error;
+    EXPECT_TRUE(ParseKmlString(&locations, text, &error));
+    EXPECT_EQ("", error);
+    ASSERT_EQ(2U, locations.size());
+
+    EXPECT_EQ("Simple placemark", locations[0].name);
+    EXPECT_EQ("Attached to the ground.", locations[0].description);
+    EXPECT_EQ("", locations[1].name);
+    EXPECT_EQ("", locations[1].description);
+
+    for (unsigned i = 0; i < locations.size(); ++i) {
+      EXPECT_FLOAT_EQ(-122.0822035425683, locations[i].longitude);
+      EXPECT_FLOAT_EQ(37.42228990140251, locations[i].latitude);
+      EXPECT_FLOAT_EQ(0, locations[i].elevation);
+    }
   }
 }
 
@@ -365,23 +533,48 @@ TEST(KmlParser, ParseMultipleLocations) {
       "</Placemark>"
       "</kml>";
 
-  GpsFixArray locations;
-  std::string error;
-  EXPECT_TRUE(ParseKmlData(&locations, text, &error));
-  EXPECT_EQ("", error);
-  ASSERT_EQ(4U, locations.size());
+  // Test KML file parser
+  {
+    GpsFixArray locations;
+    std::string error;
+    EXPECT_TRUE(ParseKmlFile(&locations, text, &error));
+    EXPECT_EQ("", error);
+    ASSERT_EQ(4U, locations.size());
 
-  for (unsigned i = 0; i < locations.size(); ++i) {
-    if (i != 2) {
-      EXPECT_EQ("Simple placemark", locations[i].name);
-      EXPECT_EQ("Attached to the ground.", locations[i].description);
-    } else {
-      EXPECT_EQ("", locations[i].name);
-      EXPECT_EQ("", locations[i].description);
+    for (unsigned i = 0; i < locations.size(); ++i) {
+      if (i != 2) {
+        EXPECT_EQ("Simple placemark", locations[i].name);
+        EXPECT_EQ("Attached to the ground.", locations[i].description);
+      } else {
+        EXPECT_EQ("", locations[i].name);
+        EXPECT_EQ("", locations[i].description);
+      }
+      EXPECT_FLOAT_EQ(-122.0822035425683, locations[i].longitude);
+      EXPECT_FLOAT_EQ(37.42228990140251, locations[i].latitude);
+      EXPECT_FLOAT_EQ(0, locations[i].elevation);
     }
-    EXPECT_FLOAT_EQ(-122.0822035425683, locations[i].longitude);
-    EXPECT_FLOAT_EQ(37.42228990140251, locations[i].latitude);
-    EXPECT_FLOAT_EQ(0, locations[i].elevation);
+  }
+
+  // Test KML file parser
+  {
+    GpsFixArray locations;
+    std::string error;
+    EXPECT_TRUE(ParseKmlString(&locations, text, &error));
+    EXPECT_EQ("", error);
+    ASSERT_EQ(4U, locations.size());
+
+    for (unsigned i = 0; i < locations.size(); ++i) {
+      if (i != 2) {
+        EXPECT_EQ("Simple placemark", locations[i].name);
+        EXPECT_EQ("Attached to the ground.", locations[i].description);
+      } else {
+        EXPECT_EQ("", locations[i].name);
+        EXPECT_EQ("", locations[i].description);
+      }
+      EXPECT_FLOAT_EQ(-122.0822035425683, locations[i].longitude);
+      EXPECT_FLOAT_EQ(37.42228990140251, locations[i].latitude);
+      EXPECT_FLOAT_EQ(0, locations[i].elevation);
+    }
   }
 }
 
@@ -390,11 +583,23 @@ TEST(KmlParser, TraverseEmptyDoc) {
       "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
       "<kml xmlns=\"http://earth.google.com/kml/2.x\"></kml>";
 
-  GpsFixArray locations;
-  std::string error;
-  EXPECT_TRUE(ParseKmlData(&locations, text, &error));
-  EXPECT_EQ("", error);
-  EXPECT_EQ(0U, locations.size());
+  // Test KML file parser
+  {
+    GpsFixArray locations;
+    std::string error;
+    EXPECT_TRUE(ParseKmlFile(&locations, text, &error));
+    EXPECT_EQ("", error);
+    EXPECT_EQ(0U, locations.size());
+  }
+
+  // Test KML string parser
+  {
+    GpsFixArray locations;
+    std::string error;
+    EXPECT_TRUE(ParseKmlString(&locations, text, &error));
+    EXPECT_EQ("", error);
+    EXPECT_EQ(0U, locations.size());
+  }
 }
 
 TEST(KmlParser, TraverseDocNoPlacemarks) {
@@ -405,11 +610,23 @@ TEST(KmlParser, TraverseDocNoPlacemarks) {
       "<name></name>"
       "</kml>";
 
-  GpsFixArray locations;
-  std::string error;
-  EXPECT_TRUE(ParseKmlData(&locations, text, &error));
-  EXPECT_EQ("", error);
-  EXPECT_EQ(0U, locations.size());
+  // Test KML file parser
+  {
+    GpsFixArray locations;
+    std::string error;
+    EXPECT_TRUE(ParseKmlFile(&locations, text, &error));
+    EXPECT_EQ("", error);
+    EXPECT_EQ(0U, locations.size());
+  }
+
+  // Test KML string parser
+  {
+    GpsFixArray locations;
+    std::string error;
+    EXPECT_TRUE(ParseKmlString(&locations, text, &error));
+    EXPECT_EQ("", error);
+    EXPECT_EQ(0U, locations.size());
+  }
 }
 
 TEST(KmlParser, TraverseNestedDoc) {
@@ -441,17 +658,35 @@ TEST(KmlParser, TraverseNestedDoc) {
       "</Document>"
       "</kml>";
 
-  GpsFixArray locations;
-  std::string error;
-  EXPECT_TRUE(ParseKmlData(&locations, text, &error));
-  EXPECT_EQ("", error);
-  ASSERT_EQ(1U, locations.size());
+  // Test KML file parser
+  {
+    GpsFixArray locations;
+    std::string error;
+    EXPECT_TRUE(ParseKmlFile(&locations, text, &error));
+    EXPECT_EQ("", error);
+    ASSERT_EQ(1U, locations.size());
 
-  EXPECT_EQ("Simple placemark", locations[0].name);
-  EXPECT_EQ("Attached to the ground.", locations[0].description);
-  EXPECT_FLOAT_EQ(-122.0822035425683, locations[0].longitude);
-  EXPECT_FLOAT_EQ(37.42228990140251, locations[0].latitude);
-  EXPECT_FLOAT_EQ(0, locations[0].elevation);
+    EXPECT_EQ("Simple placemark", locations[0].name);
+    EXPECT_EQ("Attached to the ground.", locations[0].description);
+    EXPECT_FLOAT_EQ(-122.0822035425683, locations[0].longitude);
+    EXPECT_FLOAT_EQ(37.42228990140251, locations[0].latitude);
+    EXPECT_FLOAT_EQ(0, locations[0].elevation);
+  }
+
+  // Test KML string parser
+  {
+    GpsFixArray locations;
+    std::string error;
+    EXPECT_TRUE(ParseKmlString(&locations, text, &error));
+    EXPECT_EQ("", error);
+    ASSERT_EQ(1U, locations.size());
+
+    EXPECT_EQ("Simple placemark", locations[0].name);
+    EXPECT_EQ("Attached to the ground.", locations[0].description);
+    EXPECT_FLOAT_EQ(-122.0822035425683, locations[0].longitude);
+    EXPECT_FLOAT_EQ(37.42228990140251, locations[0].latitude);
+    EXPECT_FLOAT_EQ(0, locations[0].elevation);
+  }
 }
 
 TEST(KmlParser, ParsePlacemarkNullNameNoCrash) {
@@ -467,12 +702,25 @@ TEST(KmlParser, ParsePlacemarkNullNameNoCrash) {
       "</Placemark>"
       "</kml>";
 
-  GpsFixArray locations;
-  std::string error;
-  EXPECT_TRUE(ParseKmlData(&locations, text, &error));
-  ASSERT_EQ(1U, locations.size());
-  EXPECT_STREQ("", locations.front().name.c_str());
-  EXPECT_STREQ("", locations.front().description.c_str());
+  // Test KML file parser
+  {
+    GpsFixArray locations;
+    std::string error;
+    EXPECT_TRUE(ParseKmlFile(&locations, text, &error));
+    ASSERT_EQ(1U, locations.size());
+    EXPECT_STREQ("", locations.front().name.c_str());
+    EXPECT_STREQ("", locations.front().description.c_str());
+  }
+
+  // Test KML string parser
+  {
+    GpsFixArray locations;
+    std::string error;
+    EXPECT_TRUE(ParseKmlString(&locations, text, &error));
+    ASSERT_EQ(1U, locations.size());
+    EXPECT_STREQ("", locations.front().name.c_str());
+    EXPECT_STREQ("", locations.front().description.c_str());
+  }
 }
 
 // Flaky test; uses locale.
@@ -490,17 +738,36 @@ TEST(KmlParser, DISABLED_ParseLocationNormalCommaLocale) {
       "</Placemark>"
       "</kml>";
 
-  GpsFixArray locations;
-  std::string error;
+  // Test KML file parser
+  {
+    GpsFixArray locations;
+    std::string error;
 
-  ASSERT_TRUE(ParseKmlData(&locations, text, &error));
+    ASSERT_TRUE(ParseKmlFile(&locations, text, &error));
 
-  for (unsigned i = 0; i < locations.size(); ++i) {
-    EXPECT_EQ("Simple placemark", locations[i].name);
-    EXPECT_EQ("Attached to the ground.", locations[i].description);
-    EXPECT_FLOAT_EQ(-122.0822035425683, locations[i].longitude);
-    EXPECT_FLOAT_EQ(37.42228990140251, locations[i].latitude);
-    EXPECT_FLOAT_EQ(0, locations[i].elevation);
+    for (unsigned i = 0; i < locations.size(); ++i) {
+      EXPECT_EQ("Simple placemark", locations[i].name);
+      EXPECT_EQ("Attached to the ground.", locations[i].description);
+      EXPECT_FLOAT_EQ(-122.0822035425683, locations[i].longitude);
+      EXPECT_FLOAT_EQ(37.42228990140251, locations[i].latitude);
+      EXPECT_FLOAT_EQ(0, locations[i].elevation);
+    }
+  }
+
+  // Test KML string parser
+  {
+    GpsFixArray locations;
+    std::string error;
+
+    ASSERT_TRUE(ParseKmlString(&locations, text, &error));
+
+    for (unsigned i = 0; i < locations.size(); ++i) {
+      EXPECT_EQ("Simple placemark", locations[i].name);
+      EXPECT_EQ("Attached to the ground.", locations[i].description);
+      EXPECT_FLOAT_EQ(-122.0822035425683, locations[i].longitude);
+      EXPECT_FLOAT_EQ(37.42228990140251, locations[i].latitude);
+      EXPECT_FLOAT_EQ(0, locations[i].elevation);
+    }
   }
 }
 
