@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bddb3830_731e133e",
+        "filename": "host/commands/cvd_import_locations/unittest/gpx_parser_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-06-16T08:09:37Z",
+      "side": 1,
+      "message": "Similar to other imported files, please leave the original year or use a year range.\n\nhttps://opensource.google/documentation/reference/copyright#the_year\n\n\u003e When making changes to code with an existing copyright notice:\n\u003e - Retain earliest copyright year.\n\u003e - Update Google Inc. to Google LLC\n\u003e - Optionally, add current copyright year.\n\u003e ...\n\u003e NOTE: When a file is re-published with modifications, the copyright notice for that file can (though does not need to be) updated to include the range of years of publication of different versions of that file.\n\nThe examples use a range of years for modified files.",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "522a42b3ee8c17de0151dd3d6e5ca73fdb31dace",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75fd8a36_9c0da4b3",
+        "filename": "host/commands/cvd_import_locations/unittest/gpx_parser_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-06-16T08:09:37Z",
+      "side": 1,
+      "message": "Please add a reference to the original location of the file:\n\nhttps://android.googlesource.com/platform/external/qemu/+/9846bd7/android/android-emu/android/gps/GpxParser_unittest.cpp",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 3
+      },
+      "revId": "522a42b3ee8c17de0151dd3d6e5ca73fdb31dace",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
