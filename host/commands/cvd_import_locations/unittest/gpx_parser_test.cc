@@ -34,6 +34,13 @@ bool ParseGpxData(GpsFixArray* locations, char* text, std::string* error) {
   result = GpxParser::parseFile(path.c_str(), locations, error);
   return result;
 }
+
+bool ParseGpxString(GpsFixArray* locations, char* text, std::string* error) {
+  bool result;
+  result = GpxParser::parseString(text, strlen(text), locations, error);
+  return result;
+}
+
 }  // namespace
 
 TEST(GpxParser, ParseFileNotFound) {
@@ -49,12 +56,18 @@ TEST(GpxParser, ParseFileEmpty) {
       "<gpx>"
       "</gpx>";
 
-  GpsFixArray locations;
   std::string error;
-  bool isOk = ParseGpxData(&locations, text, &error);
+  bool isOk;
 
+  GpsFixArray locations;
+  isOk = ParseGpxData(&locations, text, &error);
   EXPECT_TRUE(isOk);
   EXPECT_EQ(0U, locations.size());
+
+  GpsFixArray locations2;
+  isOk = ParseGpxString(&locations2, text, &error);
+  EXPECT_TRUE(isOk);
+  EXPECT_EQ(0U, locations2.size());
 }
 
 TEST(GpxParser, ParseFileEmptyRteTrk) {
@@ -69,11 +82,18 @@ TEST(GpxParser, ParseFileEmptyRteTrk) {
       "</trk>"
       "</gpx>";
 
-  GpsFixArray locations;
   std::string error;
-  bool isOk = ParseGpxData(&locations, text, &error);
+  bool isOk;
+
+  GpsFixArray locations;
+  isOk = ParseGpxData(&locations, text, &error);
   EXPECT_TRUE(isOk);
   EXPECT_EQ(0U, locations.size());
+
+  GpsFixArray locations2;
+  isOk = ParseGpxString(&locations2, text, &error);
+  EXPECT_TRUE(isOk);
+  EXPECT_EQ(0U, locations2.size());
 }
 
 TEST(GpxParser, ParseFileValid) {
@@ -114,12 +134,13 @@ TEST(GpxParser, ParseFileValid) {
       "</trk>"
       "</gpx>";
 
-  GpsFixArray locations;
   std::string error;
-  bool isOk = ParseGpxData(&locations, text, &error);
+  bool isOk;
+
+  GpsFixArray locations;
+  isOk = ParseGpxData(&locations, text, &error);
   EXPECT_TRUE(isOk);
   ASSERT_EQ(8U, locations.size());
-
   EXPECT_EQ("Wpt 1", locations[0].name);
   EXPECT_EQ("Wpt 2", locations[1].name);
   EXPECT_EQ("Rtept 1", locations[2].name);
@@ -128,6 +149,19 @@ TEST(GpxParser, ParseFileValid) {
   EXPECT_EQ("Trkpt 1-2", locations[5].name);
   EXPECT_EQ("Trkpt 2-1", locations[6].name);
   EXPECT_EQ("Trkpt 2-2", locations[7].name);
+
+  GpsFixArray locations2;
+  isOk = ParseGpxString(&locations2, text, &error);
+  EXPECT_TRUE(isOk);
+  ASSERT_EQ(8U, locations2.size());
+  EXPECT_EQ("Wpt 1", locations2[0].name);
+  EXPECT_EQ("Wpt 2", locations2[1].name);
+  EXPECT_EQ("Rtept 1", locations2[2].name);
+  EXPECT_EQ("Rtept 2", locations2[3].name);
+  EXPECT_EQ("Trkpt 1-1", locations2[4].name);
+  EXPECT_EQ("Trkpt 1-2", locations2[5].name);
+  EXPECT_EQ("Trkpt 2-1", locations2[6].name);
+  EXPECT_EQ("Trkpt 2-2", locations2[7].name);
 }
 
 TEST(GpxParser, ParseFileNullAttribute) {
@@ -139,15 +173,25 @@ TEST(GpxParser, ParseFileNullAttribute) {
       "</wpt>"
       "</gpx>";
 
-  GpsFixArray locations;
   std::string error;
-  bool isOk = ParseGpxData(&locations, text, &error);
+  bool isOk;
 
+  GpsFixArray locations;
+  isOk = ParseGpxData(&locations, text, &error);
   // This test only checks if GpxParser doesn't crash on null attributes
   // So if we're here it's already Ok - these tests aren't that relevant.
   EXPECT_TRUE(isOk);
   EXPECT_EQ(1U, locations.size());
   EXPECT_STREQ("", locations[0].name.c_str());
+  EXPECT_TRUE(error.empty());
+
+  GpsFixArray locations2;
+  isOk = ParseGpxString(&locations2, text, &error);
+  // This test only checks if GpxParser doesn't crash on null attributes
+  // So if we're here it's already Ok - these tests aren't that relevant.
+  EXPECT_TRUE(isOk);
+  EXPECT_EQ(1U, locations2.size());
+  EXPECT_STREQ("", locations2[0].name.c_str());
   EXPECT_TRUE(error.empty());
 }
 
@@ -162,9 +206,15 @@ TEST(GpxParser, ParseLocationMissingLatitude) {
       "</wpt>"
       "</gpx>";
 
-  GpsFixArray locations;
   std::string error;
-  bool isOk = ParseGpxData(&locations, text, &error);
+  bool isOk;
+
+  GpsFixArray locations;
+  isOk = ParseGpxData(&locations, text, &error);
+  EXPECT_FALSE(isOk);
+
+  GpsFixArray locations2;
+  isOk = ParseGpxString(&locations2, text, &error);
   EXPECT_FALSE(isOk);
 }
 
@@ -179,9 +229,15 @@ TEST(GpxParser, ParseLocationMissingLongitude) {
       "</wpt>"
       "</gpx>";
 
-  GpsFixArray locations;
   std::string error;
-  bool isOk = ParseGpxData(&locations, text, &error);
+  bool isOk;
+
+  GpsFixArray locations;
+  isOk = ParseGpxData(&locations, text, &error);
+  EXPECT_FALSE(isOk);
+
+  GpsFixArray locations2;
+  isOk = ParseGpxString(&locations2, text, &error);
   EXPECT_FALSE(isOk);
 }
 
@@ -196,18 +252,30 @@ TEST(GpxParser, ParseValidLocation) {
       "</wpt>"
       "</gpx>";
 
-  GpsFixArray locations;
   std::string error;
-  bool isOk = ParseGpxData(&locations, text, &error);
+  bool isOk;
+
+  GpsFixArray locations;
+  isOk = ParseGpxData(&locations, text, &error);
   EXPECT_TRUE(isOk);
   EXPECT_EQ(1U, locations.size());
   const GpsFix& wpt = locations[0];
-
   EXPECT_EQ("Desc", wpt.description);
   EXPECT_FLOAT_EQ(6.02, wpt.elevation);
   EXPECT_FLOAT_EQ(3.1415, wpt.latitude);
   EXPECT_FLOAT_EQ(9.81, wpt.longitude);
   EXPECT_EQ("Name", wpt.name);
+
+  GpsFixArray locations2;
+  isOk = ParseGpxString(&locations2, text, &error);
+  EXPECT_TRUE(isOk);
+  EXPECT_EQ(1U, locations2.size());
+  const GpsFix& wpt2 = locations2[0];
+  EXPECT_EQ("Desc", wpt2.description);
+  EXPECT_FLOAT_EQ(6.02, wpt2.elevation);
+  EXPECT_FLOAT_EQ(3.1415, wpt2.latitude);
+  EXPECT_FLOAT_EQ(9.81, wpt2.longitude);
+  EXPECT_EQ("Name", wpt2.name);
 }
 
 // Flaky test; uses locale.
@@ -223,18 +291,30 @@ TEST(GpxParser, DISABLED_ParseValidLocationCommaLocale) {
       "</wpt>"
       "</gpx>";
 
-  GpsFixArray locations;
   std::string error;
-  bool isOk = ParseGpxData(&locations, text, &error);
+  bool isOk;
+
+  GpsFixArray locations;
+  isOk = ParseGpxData(&locations, text, &error);
   EXPECT_TRUE(isOk);
   EXPECT_EQ(1U, locations.size());
   const GpsFix& wpt = locations[0];
-
   EXPECT_EQ("Desc", wpt.description);
   EXPECT_FLOAT_EQ(6.02, wpt.elevation);
   EXPECT_FLOAT_EQ(3.1415, wpt.latitude);
   EXPECT_FLOAT_EQ(9.81, wpt.longitude);
   EXPECT_EQ("Name", wpt.name);
+
+  GpsFixArray locations2;
+  isOk = ParseGpxString(&locations2, text, &error);
+  EXPECT_TRUE(isOk);
+  EXPECT_EQ(1U, locations2.size());
+  const GpsFix& wpt2 = locations2[0];
+  EXPECT_EQ("Desc", wpt2.description);
+  EXPECT_FLOAT_EQ(6.02, wpt2.elevation);
+  EXPECT_FLOAT_EQ(3.1415, wpt2.latitude);
+  EXPECT_FLOAT_EQ(9.81, wpt2.longitude);
+  EXPECT_EQ("Name", wpt2.name);
 }
 
 TEST(GpxParser, ParseValidDocument) {
@@ -274,12 +354,14 @@ TEST(GpxParser, ParseValidDocument) {
       "</trkseg>"
       "</trk>"
       "</gpx>";
-  GpsFixArray locations;
+
   std::string error;
-  bool isOk = ParseGpxData(&locations, text, &error);
+  bool isOk;
+
+  GpsFixArray locations;
+  isOk = ParseGpxData(&locations, text, &error);
   EXPECT_TRUE(isOk);
   EXPECT_EQ(8U, locations.size());
-
   EXPECT_EQ("Wpt 1", locations[0].name);
   EXPECT_EQ("Wpt 2", locations[1].name);
   EXPECT_EQ("Rtept 1", locations[2].name);
@@ -288,6 +370,19 @@ TEST(GpxParser, ParseValidDocument) {
   EXPECT_EQ("Trkpt 1-2", locations[5].name);
   EXPECT_EQ("Trkpt 2-1", locations[6].name);
   EXPECT_EQ("Trkpt 2-2", locations[7].name);
+
+  GpsFixArray locations2;
+  isOk = ParseGpxString(&locations2, text, &error);
+  EXPECT_TRUE(isOk);
+  EXPECT_EQ(8U, locations2.size());
+  EXPECT_EQ("Wpt 1", locations2[0].name);
+  EXPECT_EQ("Wpt 2", locations2[1].name);
+  EXPECT_EQ("Rtept 1", locations2[2].name);
+  EXPECT_EQ("Rtept 2", locations2[3].name);
+  EXPECT_EQ("Trkpt 1-1", locations2[4].name);
+  EXPECT_EQ("Trkpt 1-2", locations2[5].name);
+  EXPECT_EQ("Trkpt 2-1", locations2[6].name);
+  EXPECT_EQ("Trkpt 2-2", locations2[7].name);
 }
 
 }  // namespace cuttlefish
