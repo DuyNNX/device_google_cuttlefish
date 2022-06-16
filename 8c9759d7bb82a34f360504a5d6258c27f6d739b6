@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d116fa02_4e62c9b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1061229
+      },
+      "writtenOn": "2022-06-16T21:52:33Z",
+      "side": 1,
+      "message": "Disabled only for affected cuttlefish target instead: http://ag/q/topic:disable_supports_background_blur",
+      "revId": "8c9759d7bb82a34f360504a5d6258c27f6d739b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
