@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98f59e89_58b295be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-06-16T18:57:39Z",
+      "side": 1,
+      "message": "Note b/236056721 - there still isn\u0027t device availability for this, but I don\u0027t have a way to run testPowerwash locally (b/236197039) so running presubmit again to ensure this fixes it.",
+      "revId": "8f918619da033b5ad8f2078f7e7abb4b7abf0074",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
