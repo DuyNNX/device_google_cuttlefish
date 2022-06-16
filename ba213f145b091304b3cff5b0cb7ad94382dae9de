@@ -46,6 +46,30 @@
       },
       "revId": "ba213f145b091304b3cff5b0cb7ad94382dae9de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32face90_bfc5c47a",
+        "filename": "host/libs/location/KmlParser.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-06-16T20:35:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c456b4f6_c263a015",
+      "range": {
+        "startLine": 210,
+        "startChar": 2,
+        "endLine": 210,
+        "endChar": 21
+      },
+      "revId": "ba213f145b091304b3cff5b0cb7ad94382dae9de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
