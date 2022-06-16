@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b40b58e_b619ea2e",
+        "filename": "host/commands/cvd/fetch_cvd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-06-16T07:56:54Z",
+      "side": 1,
+      "message": "But `kernel_build` wouldn\u0027t be an accurate variable name for those files any more either, if it\u0027s a `boot.img` build. It\u0027s also an implementation detail, while this is a public API.",
+      "parentUuid": "61ba7a36_b158eaf6",
+      "range": {
+        "startLine": 56,
+        "startChar": 14,
+        "endLine": 56,
+        "endChar": 29
+      },
+      "revId": "2ed87fc665db079238efb59f8074163c7ff17847",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac3e6b09_9bd2fd44",
         "filename": "host/commands/cvd/fetch_cvd.cc",
         "patchSetId": 3
