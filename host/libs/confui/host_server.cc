@@ -113,12 +113,29 @@ void HostServer::Start() {
 }
 
 void HostServer::HalCmdFetcherLoop() {
+  auto test_virtio = [this]() {
+    char buf[6] = {0};
+    ConfUiLog(DEBUG) << "from_guest_fifo_fd_ = "
+                     << from_guest_fifo_fd_->GetFd();
+    ConfUiLog(DEBUG) << "to_guest_fifo_fd_ = " << to_guest_fifo_fd_->GetFd();
+    ConfUiLog(DEBUG) << "host reading 5 bytes from the guest...";
+    const auto ret2 = ReadExact(from_guest_fifo_fd_, buf, 5);
+    ConfUiLog(DEBUG) << " ret2 = " << ret2 << " and received " << buf;
+    ConfUiLog(DEBUG) << "host writing buf to the guest ";
+    buf[0] = buf[2] = 'h';
+    auto ret = cuttlefish::WriteAll(to_guest_fifo_fd_, buf, 5);
+    ConfUiLog(DEBUG) << " ret = " << ret << " and wrote " << buf;
+  };
+
   while (true) {
     if (!hal_cli_socket_->IsOpen()) {
       ConfUiLog(DEBUG) << "client is disconnected";
       std::unique_lock<std::mutex> lk(socket_flag_mtx_);
       hal_cli_socket_ = EstablishHalConnection();
+      ConfUiLog(DEBUG) << "A client is connected";
       is_socket_ok_ = true;
+
+      test_virtio();
       continue;
     }
     auto msg = RecvConfUiMsg(hal_cli_socket_);

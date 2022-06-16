@@ -330,6 +330,8 @@ class FileInstance {
   int EventfdWrite(eventfd_t value);
   bool IsATTY();
 
+  int GetFd() const { return fd_; }
+
  private:
   FileInstance(int fd, int in_errno);
   FileInstance* Accept(struct sockaddr* addr, socklen_t* addrlen) const;

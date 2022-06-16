@@ -107,7 +107,7 @@ class TrustyConfirmationUI : public IConfirmationUI {
     // client socket to the host
     int host_vsock_port_;
     cuttlefish::SharedFD host_fd_;
-
+    cuttlefish::SharedFD host_virtio_console_fd_;
     // ack, response, command from the host, and the abort command from the guest
     std::atomic<std::uint32_t> current_session_id_;
     std::mutex current_session_lock_;
