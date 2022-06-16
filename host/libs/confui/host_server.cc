@@ -113,12 +113,31 @@ void HostServer::Start() {
 }
 
 void HostServer::HalCmdFetcherLoop() {
+  auto test_virtio = [this]() {
+    int test_number = 1234;
+    int received = 0;
+    const auto ret2 = ReadExactBinary(from_guest_fifo_fd_, &received);
+    ConfUiLog(DEBUG) << " ret2 = " << ret2 << " and received integer is "
+                     << received;
+
+    auto ret = WriteAllBinary(to_guest_fifo_fd_, &test_number);
+    ConfUiLog(DEBUG) << " ret = " << ret << " and wrote " << test_number
+                     << " to guest";
+
+    ret = ReadExactBinary(from_guest_fifo_fd_, &received);
+    ConfUiLog(DEBUG) << " ret = " << ret << " and received integer is "
+                     << received;
+  };
+
   while (true) {
     if (!hal_cli_socket_->IsOpen()) {
       ConfUiLog(DEBUG) << "client is disconnected";
       std::unique_lock<std::mutex> lk(socket_flag_mtx_);
       hal_cli_socket_ = EstablishHalConnection();
+      ConfUiLog(DEBUG) << "A client is connected";
       is_socket_ok_ = true;
+
+      test_virtio();
       continue;
     }
     auto msg = RecvConfUiMsg(hal_cli_socket_);
