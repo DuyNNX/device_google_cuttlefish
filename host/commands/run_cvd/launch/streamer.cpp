@@ -149,23 +149,22 @@ class StreamerSockets : public virtual SetupFeature {
     return {};
   }
 
+  Result<void> AddConfUiFifoImpl(const std::string& path, SharedFD& target) {
+    unlink(path.c_str());
+    CF_EXPECT(mkfifo(path.c_str(), 0660) == 0, "Could not create " << path);
+    auto fd = SharedFD::Open(path, O_RDWR);
+    CF_EXPECT(fd->IsOpen(),
+              "Could not open " << path << ": " << fd->StrError());
+    target = fd;
+    return {};
+  }
+
   Result<void> AddConfUiFifo() {
     std::vector<std::string> fifo_files = {
         instance_.PerInstanceInternalPath("confui_fifo_vm.in"),
         instance_.PerInstanceInternalPath("confui_fifo_vm.out")};
-    for (const auto& path : fifo_files) {
-      unlink(path.c_str());
-    }
-    std::vector<SharedFD> fds;
-    for (const auto& path : fifo_files) {
-      CF_EXPECT(mkfifo(path.c_str(), 0660) == 0, "Could not create " << path);
-      auto fd = SharedFD::Open(path, O_RDWR);
-      CF_EXPECT(fd->IsOpen(),
-                "Could not open " << path << ": " << fd->StrError());
-      fds.emplace_back(fd);
-    }
-    confui_in_fd_ = fds[0];
-    confui_out_fd_ = fds[1];
+    AddConfUiFifoImpl(fifo_files[0], confui_in_fd_);
+    AddConfUiFifoImpl(fifo_files[1], confui_out_fd_);
     return {};
   }
 

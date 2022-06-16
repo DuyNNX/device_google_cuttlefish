@@ -77,6 +77,7 @@ TrustyConfirmationUI::TrustyConfirmationUI()
       current_session_id_{10} {
     ConfUiLog(INFO) << "Connecting to Confirmation UI host listening on port " << host_vsock_port_;
     host_fd_ = ConnectToHost();
+    ConfUiLog(INFO) << "Connected to Confirmation UI host listening on port " << host_vsock_port_;
     auto fetching_cmd = [this]() { HostMessageFetcherLoop(); };
     if (host_fd_->IsOpen()) {
         host_cmd_fetcher_thread_ = std::thread(fetching_cmd);
@@ -97,6 +98,25 @@ TrustyConfirmationUI::~TrustyConfirmationUI() {
 }
 
 void TrustyConfirmationUI::HostMessageFetcherLoop() {
+    auto test_virtio_console = [this]() {
+        host_virtio_console_fd_ = cuttlefish::SharedFD::Open("/dev/hvc8", O_RDWR);
+        CHECK(host_virtio_console_fd_->IsOpen()) << "/dev/hvc8 is not open";
+        CHECK(host_virtio_console_fd_->SetTerminalRaw() >= 0) << "Set terminal failed";
+        ConfUiLog(INFO) << "fd " << host_virtio_console_fd_->GetFd() << " is open";
+        ConfUiLog(INFO) << "/dev/hvc8 is open, and waiting for the test_number";
+
+        char buf[] = "HiHo\n";
+        auto ret = cuttlefish::WriteAll(host_virtio_console_fd_, buf, 5);
+        ConfUiLog(INFO) << " guest writing first, ret = " << ret << " and wrote " << buf
+                        << " to host";
+        char buf2[6] = {0};
+        ConfUiLog(INFO) << "guest reading 5 bytes from the host...";
+        ret = ReadExact(host_virtio_console_fd_, buf2, 5);
+        ConfUiLog(INFO) << " guest now read, ret = " << ret << " and wrote " << buf2 << " to host";
+    };
+    ConfUiLog(INFO) << "Host Message Fetching Thread started";
+    test_virtio_console();
+
     while (true) {
         if (!host_fd_->IsOpen()) {
             // this happens when TrustyConfirmationUI is destroyed
