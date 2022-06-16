@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "beb47280_6c3af623",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1045544
+      },
+      "writtenOn": "2022-06-16T08:30:39Z",
+      "side": 1,
+      "message": "If this is to fix a perf regression, the perf change is intentional. The original CL enabled a feature that uses GPU and is already on Pixel.",
+      "revId": "051f164ba72a1e4f7918637660764acfbc2b4366",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
