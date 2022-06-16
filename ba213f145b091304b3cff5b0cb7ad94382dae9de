@@ -22,6 +22,30 @@
       },
       "revId": "ba213f145b091304b3cff5b0cb7ad94382dae9de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c456b4f6_c263a015",
+        "filename": "host/libs/location/KmlParser.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-06-16T19:06:56Z",
+      "side": 1,
+      "message": "I\u0027ll add TODO for this part for future implementation , Thanks Cody for the review",
+      "parentUuid": "8ece4a7c_ea1a0e06",
+      "range": {
+        "startLine": 210,
+        "startChar": 2,
+        "endLine": 210,
+        "endChar": 21
+      },
+      "revId": "ba213f145b091304b3cff5b0cb7ad94382dae9de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
