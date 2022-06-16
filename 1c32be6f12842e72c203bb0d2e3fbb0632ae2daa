@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a67b1a7_374eb0df",
+        "filename": "host/commands/cvd_import_locations/unittest/kml_parser_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-06-16T23:22:11Z",
+      "side": 1,
+      "message": "Can chunks like these be separate test functions throughout this file?\n\nThe more assertions are broken up into different tests, the more signal we get from seeing which tests failed and which did not.",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 3
+      },
+      "revId": "1c32be6f12842e72c203bb0d2e3fbb0632ae2daa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
