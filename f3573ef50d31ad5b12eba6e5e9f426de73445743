@@ -51,6 +51,75 @@
       "message": "can you upload this in the internal gerrit?(ag/)",
       "revId": "f3573ef50d31ad5b12eba6e5e9f426de73445743",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55185240_b8bbd46d",
+        "filename": "shared/overlays/SettingsProvider/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-06-16T06:50:36Z",
+      "side": 1,
+      "message": "setting provider isn\u0027t a target to override. you can check if it is a target by searching package name with google in cs.",
+      "range": {
+        "startLine": 14,
+        "startChar": 26,
+        "endLine": 14,
+        "endChar": 56
+      },
+      "revId": "f3573ef50d31ad5b12eba6e5e9f426de73445743",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc6592a7_6c577b6d",
+        "filename": "shared/overlays/connectivity/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-06-16T06:50:36Z",
+      "side": 1,
+      "message": ".google.",
+      "range": {
+        "startLine": 15,
+        "startChar": 22,
+        "endLine": 15,
+        "endChar": 23
+      },
+      "revId": "f3573ef50d31ad5b12eba6e5e9f426de73445743",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "386512fc_2a5fc361",
+        "filename": "shared/phone/overlays/CuttlefishWifiOverlay/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-06-16T06:50:36Z",
+      "side": 1,
+      "message": ".google. as well",
+      "range": {
+        "startLine": 16,
+        "startChar": 29,
+        "endLine": 16,
+        "endChar": 30
+      },
+      "revId": "f3573ef50d31ad5b12eba6e5e9f426de73445743",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
