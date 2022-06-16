@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a84d399_b0eea225",
+        "filename": "host/commands/cvd_import_locations/unittest/gpx_parser_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-06-16T23:21:58Z",
+      "side": 1,
+      "message": "Can chunks like these be separate test functions throughout this file?\n\nThe more assertions are broken up into different tests, the more signal we get from seeing which tests failed and which did not.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 3
+      },
+      "revId": "1dc9f8420af26c1acb66b802a911e6393934dc12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
