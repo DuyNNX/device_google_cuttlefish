@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ece4a7c_ea1a0e06",
+        "filename": "host/libs/location/KmlParser.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-06-16T18:54:39Z",
+      "side": 1,
+      "message": "Maybe something for the future after the code is fully imported, but these `xmlCleanupParser` calls are [not thread-safe](https://cs.android.com/android/platform/superproject/+/master:external/libxml2/parser.c;l\u003d14720;drc\u003d20bd4a1ea1eb5c78f84eecbd5b169a3d838ee026) so it would probably be best to remove them.",
+      "range": {
+        "startLine": 210,
+        "startChar": 2,
+        "endLine": 210,
+        "endChar": 21
+      },
+      "revId": "ba213f145b091304b3cff5b0cb7ad94382dae9de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
