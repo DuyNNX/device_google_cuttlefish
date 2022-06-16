@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acf806ac_69e1ca41",
+        "filename": "host/commands/cvd_import_locations/unittest/gpx_parser_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-06-16T10:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bddb3830_731e133e",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "522a42b3ee8c17de0151dd3d6e5ca73fdb31dace",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75fd8a36_9c0da4b3",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-06-16T08:09:37Z",
       "side": 1,
       "message": "Please add a reference to the original location of the file:\n\nhttps://android.googlesource.com/platform/external/qemu/+/9846bd7/android/android-emu/android/gps/GpxParser_unittest.cpp",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 3
+      },
+      "revId": "522a42b3ee8c17de0151dd3d6e5ca73fdb31dace",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6821216_baabd12f",
+        "filename": "host/commands/cvd_import_locations/unittest/gpx_parser_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-06-16T10:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75fd8a36_9c0da4b3",
       "range": {
         "startLine": 15,
         "startChar": 0,
