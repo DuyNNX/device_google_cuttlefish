@@ -800,8 +800,9 @@ PRODUCT_VENDOR_PROPERTIES += \
     ro.surface_flinger.running_without_sync_framework=true
 
 # Enable GPU-intensive background blur support on Cuttlefish when requested by apps
-PRODUCT_VENDOR_PROPERTIES += \
-    ro.surface_flinger.supports_background_blur=1
+# TODO(b/236136463): Re-enable after affected Launcher test is fixed.
+# PRODUCT_VENDOR_PROPERTIES += \
+#     ro.surface_flinger.supports_background_blur=1
 
 # Set support one-handed mode
 PRODUCT_PRODUCT_PROPERTIES += \
