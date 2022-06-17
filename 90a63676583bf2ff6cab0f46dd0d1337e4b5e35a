@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3362490f_524c4247",
+        "filename": "common/libs/fs/shared_fd.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-06-17T20:37:08Z",
+      "side": 1,
+      "message": "does this checks whether the interval [offset, offset+len] is within the interval [0, len_]?",
+      "range": {
+        "startLine": 217,
+        "startChar": 7,
+        "endLine": 217,
+        "endChar": 19
+      },
+      "revId": "90a63676583bf2ff6cab0f46dd0d1337e4b5e35a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
