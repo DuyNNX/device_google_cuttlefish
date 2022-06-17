@@ -34,6 +34,24 @@
       "parentUuid": "98f59e89_58b295be",
       "revId": "8f918619da033b5ad8f2078f7e7abb4b7abf0074",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbefca9a_5dfae53d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-06-17T01:12:31Z",
+      "side": 1,
+      "message": "It does pass locally now. I guess we\u0027ll see what happens on the next presubmit run.",
+      "parentUuid": "84ce5d5f_5bb6602c",
+      "revId": "8f918619da033b5ad8f2078f7e7abb4b7abf0074",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
