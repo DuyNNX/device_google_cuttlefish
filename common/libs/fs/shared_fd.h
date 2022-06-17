@@ -214,6 +214,11 @@ class ScopedMMap {
 
   operator bool() const { return ptr_ != MAP_FAILED; }
 
+  bool WithinBounds(size_t offset, size_t len) const {
+    // Don't add offset + len to avoid overflow
+    return offset < len_ && len_ - offset >= len;
+  }
+
  private:
   void* ptr_ = MAP_FAILED;
   size_t len_;
