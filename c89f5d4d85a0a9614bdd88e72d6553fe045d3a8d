@@ -22,6 +22,30 @@
       },
       "revId": "c89f5d4d85a0a9614bdd88e72d6553fe045d3a8d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e490e663_dac5f025",
+        "filename": "host/commands/cvd/server_command.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-06-17T22:35:25Z",
+      "side": 1,
+      "message": "Oh good catch, thanks! Fixed now.",
+      "parentUuid": "6ec77c12_28e3c8f6",
+      "range": {
+        "startLine": 288,
+        "startChar": 6,
+        "endLine": 288,
+        "endChar": 29
+      },
+      "revId": "c89f5d4d85a0a9614bdd88e72d6553fe045d3a8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
