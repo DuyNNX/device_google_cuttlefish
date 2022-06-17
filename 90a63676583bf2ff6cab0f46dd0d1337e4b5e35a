@@ -45,6 +45,54 @@
       },
       "revId": "90a63676583bf2ff6cab0f46dd0d1337e4b5e35a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1edf1c8_520331d3",
+        "filename": "common/libs/fs/shared_fd.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-06-17T22:18:46Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "3362490f_524c4247",
+      "range": {
+        "startLine": 217,
+        "startChar": 7,
+        "endLine": 217,
+        "endChar": 19
+      },
+      "revId": "90a63676583bf2ff6cab0f46dd0d1337e4b5e35a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7da7df8b_97e58d01",
+        "filename": "common/libs/fs/shared_fd.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-06-17T22:18:46Z",
+      "side": 1,
+      "message": "not just the `offset` needs to be within bounds, the interval of length `len` starting at `offset` needs to be withing the bounds of this mmap.\n\nWhen needed we could add the overload with (void*, size_t), or even \u003cT\u003e(T*, size_t).",
+      "parentUuid": "2501cca6_fb3f9945",
+      "range": {
+        "startLine": 217,
+        "startChar": 42,
+        "endLine": 217,
+        "endChar": 45
+      },
+      "revId": "90a63676583bf2ff6cab0f46dd0d1337e4b5e35a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
