@@ -93,6 +93,30 @@
       },
       "revId": "90a63676583bf2ff6cab0f46dd0d1337e4b5e35a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccb2a2e1_dcd6cdc3",
+        "filename": "common/libs/fs/shared_fd.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-06-17T22:25:06Z",
+      "side": 1,
+      "message": "let\u0027s add a short comment describing this as it is not trivial. my first impression was that it was checking that len_ was within [offset, offset + len] interval.",
+      "parentUuid": "c1edf1c8_520331d3",
+      "range": {
+        "startLine": 217,
+        "startChar": 7,
+        "endLine": 217,
+        "endChar": 19
+      },
+      "revId": "90a63676583bf2ff6cab0f46dd0d1337e4b5e35a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
