@@ -96,6 +96,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63d5da1f_25399ff5",
+        "filename": "host/commands/cvd/fetch_cvd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-06-17T02:40:47Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "4ec5024a_f3ee192d",
+      "range": {
+        "startLine": 56,
+        "startChar": 14,
+        "endLine": 56,
+        "endChar": 29
+      },
+      "revId": "2ed87fc665db079238efb59f8074163c7ff17847",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac3e6b09_9bd2fd44",
