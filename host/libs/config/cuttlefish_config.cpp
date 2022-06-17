@@ -105,26 +105,22 @@ std::string DefaultEnvironmentPath(const char* environment_key,
 ConfigFragment::~ConfigFragment() = default;
 
 static constexpr char kFragments[] = "fragments";
-bool CuttlefishConfig::LoadFragment(ConfigFragment& fragment) const {
-  if (!dictionary_->isMember(kFragments)) {
-    LOG(ERROR) << "Fragments member was missing";
-    return false;
-  }
+Result<void> CuttlefishConfig::LoadFragment(ConfigFragment& fragment) const {
+  CF_EXPECT(dictionary_->isMember(kFragments), "Fragments member was missing");
   const Json::Value& json_fragments = (*dictionary_)[kFragments];
-  if (!json_fragments.isMember(fragment.Name())) {
-    LOG(ERROR) << "Could not find a fragment called " << fragment.Name();
-    return false;
-  }
-  return fragment.Deserialize(json_fragments[fragment.Name()]);
+
+  CF_EXPECT(json_fragments.isMember(fragment.Name()),
+            "Could not find a fragment called " << fragment.Name());
+  CF_EXPECT(fragment.Deserialize(json_fragments[fragment.Name()]));
+  return {};
 }
-bool CuttlefishConfig::SaveFragment(const ConfigFragment& fragment) {
+Result<void> CuttlefishConfig::SaveFragment(const ConfigFragment& fragment) {
   Json::Value& json_fragments = (*dictionary_)[kFragments];
-  if (json_fragments.isMember(fragment.Name())) {
-    LOG(ERROR) << "Already have a fragment called " << fragment.Name();
-    return false;
-  }
-  json_fragments[fragment.Name()] = fragment.Serialize();
-  return true;
+
+  CF_EXPECT(!json_fragments.isMember(fragment.Name()),
+            "Already have a fragment called " << fragment.Name());
+  json_fragments[fragment.Name()] = CF_EXPECT(fragment.Serialize());
+  return {};
 }
 
 static constexpr char kRootDir[] = "root_dir";
