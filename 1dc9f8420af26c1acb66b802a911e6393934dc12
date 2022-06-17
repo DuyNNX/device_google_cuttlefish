@@ -22,6 +22,30 @@
       },
       "revId": "1dc9f8420af26c1acb66b802a911e6393934dc12",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac890482_22b54fcb",
+        "filename": "host/commands/cvd_import_locations/unittest/gpx_parser_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-06-17T20:58:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a84d399_b0eea225",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 3
+      },
+      "revId": "1dc9f8420af26c1acb66b802a911e6393934dc12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
