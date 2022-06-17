@@ -488,8 +488,9 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   CuttlefishConfig tmp_config_obj;
 
   for (const auto& fragment : injector.getMultibindings<ConfigFragment>()) {
-    CHECK(tmp_config_obj.SaveFragment(*fragment))
-        << "Failed to save fragment " << fragment->Name();
+    auto res = tmp_config_obj.SaveFragment(*fragment);
+    CHECK(res.ok()) << "Failed to save fragment " << fragment->Name() << ": "
+                    << res.error();
   }
 
   tmp_config_obj.set_root_dir(root_dir);

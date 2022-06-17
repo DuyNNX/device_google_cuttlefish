@@ -338,10 +338,9 @@ int main(int argc, char** argv) {
 
   fruit::Injector<cuttlefish::CustomActionConfigProvider> injector(
       WebRtcComponent);
-  for (auto& fragment :
-       injector.getMultibindings<cuttlefish::ConfigFragment>()) {
-    CHECK(cvd_config->LoadFragment(*fragment))
-        << "Failed to load config fragment";
+  for (auto& frag : injector.getMultibindings<cuttlefish::ConfigFragment>()) {
+    auto res = cvd_config->LoadFragment(*frag);
+    CHECK(res.ok()) << "Failed to load config fragment: " << res.error();
   }
 
   const auto& actions_provider =
