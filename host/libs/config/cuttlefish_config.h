@@ -26,6 +26,7 @@
 #include <vector>
 
 #include "common/libs/utils/environment.h"
+#include "common/libs/utils/result.h"
 #include "host/libs/config/config_fragment.h"
 
 namespace Json {
@@ -82,8 +83,8 @@ class CuttlefishConfig {
   // processes by passing the --config_file option.
   bool SaveToFile(const std::string& file) const;
 
-  bool SaveFragment(const ConfigFragment&);
-  bool LoadFragment(ConfigFragment&) const;
+  Result<void> SaveFragment(const ConfigFragment&);
+  Result<void> LoadFragment(ConfigFragment&) const;
 
   std::string root_dir() const;
   void set_root_dir(const std::string& root_dir);

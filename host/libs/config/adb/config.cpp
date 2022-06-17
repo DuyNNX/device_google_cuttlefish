@@ -15,10 +15,10 @@
  */
 #include "host/libs/config/adb/adb.h"
 
-#include <android-base/logging.h>
 #include <fruit/fruit.h>
 #include <json/json.h>
 
+#include "common/libs/utils/result.h"
 #include "host/libs/config/config_fragment.h"
 
 namespace cuttlefish {
@@ -30,7 +30,7 @@ class AdbConfigFragmentImpl : public AdbConfigFragment {
 
   std::string Name() const override { return "AdbConfigFragmentImpl"; }
 
-  Json::Value Serialize() const override {
+  Result<Json::Value> Serialize() const override {
     Json::Value json;
     json[kMode] = Json::Value(Json::arrayValue);
     for (const auto& mode : config_.Modes()) {
@@ -39,33 +39,22 @@ class AdbConfigFragmentImpl : public AdbConfigFragment {
     json[kConnectorEnabled] = config_.RunConnector();
     return json;
   }
-  bool Deserialize(const Json::Value& json) override {
-    if (!json.isMember(kMode) || json[kMode].type() != Json::arrayValue) {
-      LOG(ERROR) << "Invalid value for " << kMode;
-      return false;
-    }
+  Result<void> Deserialize(const Json::Value& json) override {
+    CF_EXPECT(json.isMember(kMode) && json[kMode].type() == Json::arrayValue,
+              "Invalid value for " << kMode);
     std::set<AdbMode> modes;
     for (auto& mode : json[kMode]) {
-      if (mode.type() != Json::stringValue) {
-        LOG(ERROR) << "Invalid mode type" << mode;
-        return false;
-      }
+      CF_EXPECT(mode.type() == Json::stringValue, "Invalid mode type " << mode);
       modes.insert(StringToAdbMode(mode.asString()));
     }
-    if (!config_.SetModes(std::move(modes))) {
-      LOG(ERROR) << "Failed to set adb modes";
-      return false;
-    }
+    CF_EXPECT(config_.SetModes(std::move(modes)), "Failed to set adb modes");
 
-    if (!json.isMember(kConnectorEnabled) ||
-        json[kConnectorEnabled].type() != Json::booleanValue) {
-      LOG(ERROR) << "Invalid value for " << kConnectorEnabled;
-      return false;
-    }
-    if (!config_.SetRunConnector(json[kConnectorEnabled].asBool())) {
-      LOG(ERROR) << "Failed to set whether to run the adb connector";
-    }
-    return true;
+    CF_EXPECT(json.isMember(kConnectorEnabled) &&
+                  json[kConnectorEnabled].type() == Json::booleanValue,
+              "Invalid value for " << kConnectorEnabled);
+    CF_EXPECT(config_.SetRunConnector(json[kConnectorEnabled].asBool()),
+              "Failed to set whether to run the adb connector");
+    return {};
   }
 
  private:

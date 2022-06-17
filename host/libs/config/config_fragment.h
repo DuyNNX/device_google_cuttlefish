@@ -15,9 +15,12 @@
  */
 #pragma once
 
-#include <json/json.h>
 #include <memory>
 #include <string>
+
+#include <json/json.h>
+
+#include "common/libs/utils/result.h"
 
 namespace cuttlefish {
 
@@ -26,8 +29,8 @@ class ConfigFragment {
   virtual ~ConfigFragment();
 
   virtual std::string Name() const = 0;
-  virtual Json::Value Serialize() const = 0;
-  virtual bool Deserialize(const Json::Value&) = 0;
+  virtual Result<Json::Value> Serialize() const = 0;
+  virtual Result<void> Deserialize(const Json::Value&) = 0;
 };
 
 }  // namespace cuttlefish

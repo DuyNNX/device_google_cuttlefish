@@ -26,6 +26,7 @@
 
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/flag_parser.h"
+#include "common/libs/utils/result.h"
 #include "host/libs/config/cuttlefish_config.h"
 
 namespace cuttlefish {
@@ -217,15 +218,16 @@ class CustomActionConfigImpl : public CustomActionConfigProvider {
   }
 
   // ConfigFragment
-  Json::Value Serialize() const override {
+  Result<Json::Value> Serialize() const override {
     Json::Value actions_array(Json::arrayValue);
     for (const auto& action : CustomActions()) {
       actions_array.append(ToJson(action));
     }
     return actions_array;
   }
-  bool Deserialize(const Json::Value& custom_actions_json) override {
-    return AddJsonCustomActionConfigs(custom_actions_json);
+  Result<void> Deserialize(const Json::Value& custom_actions_json) override {
+    CF_EXPECT(AddJsonCustomActionConfigs(custom_actions_json));
+    return {};
   }
 
   // FlagFeature
