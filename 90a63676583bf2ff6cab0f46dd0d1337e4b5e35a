@@ -22,6 +22,29 @@
       },
       "revId": "90a63676583bf2ff6cab0f46dd0d1337e4b5e35a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2501cca6_fb3f9945",
+        "filename": "common/libs/fs/shared_fd.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-06-17T21:18:30Z",
+      "side": 1,
+      "message": "nit: maybe `OffsetWithinBounds`, I could also see confusing this for a function like `WithinBounds(void* address, size_t len)`.\n\nIt\u0027s also a bit hard to follow the distinction between `len` and `len_`.",
+      "range": {
+        "startLine": 217,
+        "startChar": 42,
+        "endLine": 217,
+        "endChar": 45
+      },
+      "revId": "90a63676583bf2ff6cab0f46dd0d1337e4b5e35a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
