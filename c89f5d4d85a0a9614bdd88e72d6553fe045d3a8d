@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ec77c12_28e3c8f6",
+        "filename": "host/commands/cvd/server_command.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-06-17T21:34:54Z",
+      "side": 1,
+      "message": "I think this might be starting the command for a second time (already started on 284) where we just need to return a status that it successfully started? Should this just be \n\n```\nif (command_request.wait_behavior() \u003d\u003d cvd::WAIT_BEHAVIOR_START) {\n    cvd::Response response;\n    response.mutable_command_response();\n    response.mutable_status()-\u003eset_code(cvd::Status::OK);\n    return response;\n}\n```\n\n?",
+      "range": {
+        "startLine": 288,
+        "startChar": 6,
+        "endLine": 288,
+        "endChar": 29
+      },
+      "revId": "c89f5d4d85a0a9614bdd88e72d6553fe045d3a8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
