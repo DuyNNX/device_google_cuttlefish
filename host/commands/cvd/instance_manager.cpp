@@ -160,4 +160,69 @@ cvd::Status InstanceManager::CvdClear(const SharedFD& out,
   return status;
 }
 
+std::string InstanceManager::Name() const { return "InstanceManager"; }
+
+static constexpr char kInstanceGroups[] = "instance_groups";
+static constexpr char kHostBinariesDir[] = "host_binaries_dir";
+static constexpr char kInstanceNums[] = "instance_nums";
+
+Result<Json::Value> InstanceManager::Serialize() const {
+  std::lock_guard lock(instance_groups_mutex_);
+  Json::Value ret;
+  ret[kInstanceGroups] = Json::Value(Json::ValueType::objectValue);
+  for (const auto& [group_dir, group_info] : instance_groups_) {
+    Json::Value info_json(Json::ValueType::objectValue);
+    info_json[kHostBinariesDir] = group_info.host_binaries_dir;
+    Json::Value instance_nums_json(Json::ValueType::arrayValue);
+    for (const auto& instance_num : group_info.instances) {
+      instance_nums_json.append(instance_num);
+    }
+    info_json[kInstanceNums] = std::move(instance_nums_json);
+    ret[kInstanceGroups].append(std::move(info_json));
+  }
+  return ret;
+}
+
+Result<void> InstanceManager::Deserialize(const Json::Value& json) {
+  std::lock_guard lock(instance_groups_mutex_);
+
+  std::map<InstanceGroupDir, InstanceGroupInfo> new_state;
+
+  CF_EXPECT(json.type() == Json::ValueType::objectValue);
+  CF_EXPECT(json.isMember(kInstanceGroups));
+  CF_EXPECT(json[kInstanceGroups].type() == Json::ValueType::objectValue);
+  for (const auto& group_dir : json[kInstanceGroups].getMemberNames()) {
+    CF_EXPECT(json[kInstanceGroups].isMember(group_dir));
+    auto& group_info =
+        new_state.emplace(group_dir, InstanceGroupInfo()).first->second;
+
+    const auto& group_info_json = json[kInstanceGroups][group_dir];
+    CF_EXPECT(group_info_json.type() == Json::ValueType::objectValue);
+    CF_EXPECT(group_info_json.isMember(kHostBinariesDir));
+    CF_EXPECT(group_info_json[kHostBinariesDir].type() ==
+              Json::ValueType::stringValue);
+    group_info.host_binaries_dir = group_info_json[kHostBinariesDir].asString();
+
+    CF_EXPECT(group_info_json.isMember(kInstanceNums));
+    CF_EXPECT(group_info_json[kInstanceNums].type() ==
+              Json::ValueType::arrayValue);
+    for (const auto& instance_num : group_info_json[kInstanceNums]) {
+      CF_EXPECT(instance_num.type() == Json::ValueType::intValue ||
+                instance_num.type() == Json::ValueType::uintValue);
+      CF_EXPECT(group_info.instances.insert(instance_num.asInt()).second,
+                "Duplicate instance number in list: " << instance_num);
+    }
+  }
+
+  instance_groups_ = new_state;
+
+  return {};
+}
+
+fruit::Component<fruit::Required<InstanceLockFileManager>, InstanceManager>
+InstanceManagerComponent() {
+  return fruit::createComponent()
+      .addMultibinding<ConfigFragment, InstanceManager>();
+}
+
 }  // namespace cuttlefish

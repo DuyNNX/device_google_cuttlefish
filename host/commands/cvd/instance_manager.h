@@ -22,19 +22,21 @@
 #include <string>
 
 #include <fruit/fruit.h>
+#include <json/json.h>
 
 #include "cvd_server.pb.h"
 
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/result.h"
 #include "host/commands/cvd/instance_lock.h"
+#include "host/libs/config/config_fragment.h"
 
 namespace cuttlefish {
 
 constexpr char kStatusBin[] = "cvd_internal_status";
 constexpr char kStopBin[] = "cvd_internal_stop";
 
-class InstanceManager {
+class InstanceManager : public ConfigFragment {
  public:
   using InstanceGroupDir = std::string;
   struct InstanceGroupInfo {
@@ -52,12 +54,20 @@ class InstanceManager {
   cvd::Status CvdClear(const SharedFD& out, const SharedFD& err);
   cvd::Status CvdFleet(const SharedFD& out, const std::string& envconfig) const;
 
+  // ConfigFragment
+  std::string Name() const override;
+  Result<Json::Value> Serialize() const override;
+  Result<void> Deserialize(const Json::Value&) override;
+
  private:
   InstanceLockFileManager& lock_manager_;
 
   mutable std::mutex instance_groups_mutex_;
   std::map<InstanceGroupDir, InstanceGroupInfo> instance_groups_;
 };
+
+fruit::Component<fruit::Required<InstanceLockFileManager>, InstanceManager>
+InstanceManagerComponent();
 
 std::optional<std::string> GetCuttlefishConfigPath(
     const std::string& assembly_dir);

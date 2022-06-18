@@ -57,11 +57,8 @@ Result<SharedFD> LatestCvdAsFd(BuildApi& build_api) {
 
 class CvdRestartHandler : public CvdServerHandler {
  public:
-  INJECT(CvdRestartHandler(BuildApi& build_api, CvdServer& server,
-                           InstanceManager& instance_manager))
-      : build_api_(build_api),
-        server_(server),
-        instance_manager_(instance_manager) {}
+  INJECT(CvdRestartHandler(BuildApi& build_api, CvdServer& server))
+      : build_api_(build_api), server_(server) {}
 
   Result<bool> CanHandle(const RequestWithStdio& request) const override {
     auto invocation = ParseInvocation(request.Message());
@@ -72,14 +69,6 @@ class CvdRestartHandler : public CvdServerHandler {
     CF_EXPECT(CanHandle(request));
     cvd::Response response;
     response.mutable_shutdown_response();
-
-    if (instance_manager_.HasInstanceGroups()) {
-      response.mutable_status()->set_code(cvd::Status::FAILED_PRECONDITION);
-      response.mutable_status()->set_message(
-          "Cannot restart cvd_server while devices are being tracked. "
-          "Try `cvd kill-server`.");
-      return response;
-    }
 
     WriteAll(request.Out(), "Stopping the cvd_server.\n");
     server_.Stop();
@@ -108,13 +97,12 @@ class CvdRestartHandler : public CvdServerHandler {
  private:
   BuildApi& build_api_;
   CvdServer& server_;
-  InstanceManager& instance_manager_;
+  ;
 };
 
 }  // namespace
 
-fruit::Component<fruit::Required<BuildApi, CvdServer, InstanceManager>>
-CvdRestartComponent() {
+fruit::Component<fruit::Required<BuildApi, CvdServer>> CvdRestartComponent() {
   return fruit::createComponent()
       .addMultibinding<CvdServerHandler, CvdRestartHandler>();
 }
