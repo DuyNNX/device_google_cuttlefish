@@ -49,14 +49,17 @@ class CvdServerHandler {
   virtual Result<void> Interrupt() = 0;
 };
 
-class CvdServer {
+class CvdServer : public LateInjected {
  public:
   INJECT(CvdServer(BuildApi&, EpollPool&, InstanceManager&));
   ~CvdServer();
 
+  Result<void> LateInject(fruit::Injector<>& injector) override;
+
+  Result<void> AcceptCarryoverClient(SharedFD client);
+  Result<void> RestoreState(SharedFD state);
   Result<void> StartServer(SharedFD server);
   Result<void> Exec(SharedFD new_exe, SharedFD client);
-  Result<void> AcceptCarryoverClient(SharedFD client);
   void Stop();
   void Join();
 
@@ -74,7 +77,9 @@ class CvdServer {
   Result<void> HandleMessage(EpollEvent);
   Result<cvd::Response> HandleRequest(RequestWithStdio, SharedFD client);
   Result<void> BestEffortWakeup();
+  Result<SharedFD> SerializeState();
 
+  std::vector<ConfigFragment*> persistent_config_;
   SharedFD server_fd_;
   BuildApi& build_api_;
   EpollPool& epoll_pool_;
@@ -93,8 +98,7 @@ Result<CvdServerHandler*> RequestHandler(
     const std::vector<CvdServerHandler*>& handlers);
 
 fruit::Component<fruit::Required<InstanceManager>> cvdCommandComponent();
-fruit::Component<fruit::Required<BuildApi, CvdServer, InstanceManager>>
-CvdRestartComponent();
+fruit::Component<fruit::Required<BuildApi, CvdServer>> CvdRestartComponent();
 fruit::Component<fruit::Required<CvdServer, InstanceManager>>
 cvdShutdownComponent();
 fruit::Component<> cvdVersionComponent();
@@ -106,6 +110,7 @@ struct CommandInvocation {
 
 CommandInvocation ParseInvocation(const cvd::Request& request);
 
-Result<int> CvdServerMain(SharedFD server_fd, SharedFD carryover_client);
+Result<int> CvdServerMain(SharedFD server_fd, SharedFD carryover_client,
+                          SharedFD saved_state);
 
 }  // namespace cuttlefish

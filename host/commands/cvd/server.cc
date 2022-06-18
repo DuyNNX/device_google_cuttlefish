@@ -83,6 +83,11 @@ CvdServer::~CvdServer() {
   Join();
 }
 
+Result<void> CvdServer::LateInject(fruit::Injector<>& injector) {
+  persistent_config_ = injector.getMultibindings<ConfigFragment>();
+  return {};
+}
+
 fruit::Component<> CvdServer::RequestComponent(CvdServer* server) {
   return fruit::createComponent()
       .bindInstance(*server)
@@ -154,24 +159,78 @@ void CvdServer::Join() {
   }
 }
 
+Result<SharedFD> CvdServer::SerializeState() {
+  auto memfd = SharedFD::MemfdCreate("cvd_server_state");
+  CF_EXPECT(memfd->IsOpen(), "memfd_create failed: " << memfd->StrError());
+
+  Json::Value state(Json::ValueType::objectValue);
+  for (const auto& config : persistent_config_) {
+    CF_EXPECT(!state.isMember(config->Name()),
+              "Already have config with name " << config->Name());
+    state[config->Name()] = CF_EXPECT(config->Serialize());
+  }
+
+  Json::StreamWriterBuilder factory;
+  std::string state_str = Json::writeString(factory, state);
+
+  CF_EXPECT(WriteAll(memfd, state_str) == state_str.size(), memfd->StrError());
+
+  CF_EXPECT(memfd->LSeek(0, SEEK_SET) == 0, memfd->StrError());
+
+  return memfd;
+}
+
+Result<void> CvdServer::RestoreState(SharedFD state_fd) {
+  CF_EXPECT(state_fd->IsOpen());
+
+  std::string state_str;
+  CF_EXPECT(ReadAll(state_fd, &state_str) >= 0, state_fd->StrError());
+
+  Json::CharReaderBuilder builder;
+  std::unique_ptr<Json::CharReader> reader(builder.newCharReader());
+  Json::Value state_json;
+  std::string errorMessage;
+  CF_EXPECT(reader->parse(&*state_str.begin(), &*state_str.end(), &state_json,
+                          &errorMessage),
+            errorMessage);
+
+  Json::Value null_val(Json::ValueType::nullValue);
+  for (const auto& config : persistent_config_) {
+    const auto& name = config->Name();
+    const auto& value = state_json.isMember(name) ? state_json[name] : null_val;
+    CF_EXPECT(config->Deserialize(value));
+  }
+
+  return {};
+}
+
 Result<void> CvdServer::Exec(SharedFD new_exe, SharedFD client_fd) {
   CF_EXPECT(server_fd_->IsOpen(), "Server not running");
   Stop();
-  android::base::unique_fd server_dup{server_fd_->UNMANAGED_Dup()};
+
+  using android::base::unique_fd;
+
+  auto shared_serialized_fd = CF_EXPECT(SerializeState());
+  unique_fd serialized_config(shared_serialized_fd->UNMANAGED_Dup());
+  CF_EXPECT(serialized_config.get() >= 0,
+            "dup: \"" << shared_serialized_fd->StrError() << "\"");
+
+  unique_fd server_dup{server_fd_->UNMANAGED_Dup()};
   CF_EXPECT(server_dup.get() >= 0, "dup: \"" << server_fd_->StrError() << "\"");
-  android::base::unique_fd client_dup{client_fd->UNMANAGED_Dup()};
-  CF_EXPECT(client_dup.get() >= 0, "dup: \"" << server_fd_->StrError() << "\"");
+  unique_fd client_dup{client_fd->UNMANAGED_Dup()};
+  CF_EXPECT(client_dup.get() >= 0, "dup: \"" << client_fd->StrError() << "\"");
   std::vector<std::string> argv_str = {
       "cvd_server",
       "-INTERNAL_server_fd=" + std::to_string(server_dup.get()),
       "-INTERNAL_carryover_client_fd=" + std::to_string(client_dup.get()),
+      "-INTERNAL_state_fd=" + std::to_string(serialized_config.get()),
   };
   std::vector<char*> argv_cstr;
   for (const auto& argv : argv_str) {
     argv_cstr.emplace_back(strdup(argv.c_str()));
   }
   argv_cstr.emplace_back(nullptr);
-  android::base::unique_fd new_exe_dup{new_exe->UNMANAGED_Dup()};
+  unique_fd new_exe_dup{new_exe->UNMANAGED_Dup()};
   CF_EXPECT(new_exe_dup.get() >= 0, "dup: \"" << new_exe->StrError() << "\"");
   fexecve(new_exe_dup.get(), argv_cstr.data(), environ);
   for (const auto& argv : argv_cstr) {
@@ -330,14 +389,17 @@ Result<cvd::Response> CvdServer::HandleRequest(RequestWithStdio request,
 static fruit::Component<> ServerComponent() {
   return fruit::createComponent()
       .addMultibinding<CvdServer, CvdServer>()
+      .addMultibinding<LateInjected, CvdServer>()
       .install(BuildApiModule)
-      .install(EpollLoopComponent);
+      .install(EpollLoopComponent)
+      .install(InstanceManagerComponent);
 }
 
-Result<int> CvdServerMain(SharedFD server_fd, SharedFD carryover_client) {
+Result<int> CvdServerMain(SharedFD server_fd, SharedFD carryover_client,
+                          SharedFD saved_state) {
   LOG(INFO) << "Starting server";
 
-  CF_EXPECT(daemon(0, 0) != -1, strerror(errno));
+  // CF_EXPECT(daemon(0, 0) != -1, strerror(errno));
 
   signal(SIGPIPE, SIG_IGN);
 
@@ -353,6 +415,11 @@ Result<int> CvdServerMain(SharedFD server_fd, SharedFD carryover_client) {
   CF_EXPECT(server_bindings.size() == 1,
             "Expected 1 server binding, got " << server_bindings.size());
   auto& server = *(server_bindings[0]);
+
+  if (saved_state->IsOpen()) {
+    CF_EXPECT(server.RestoreState(saved_state));
+  }
+
   server.StartServer(server_fd);
 
   if (carryover_client->IsOpen()) {
