@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dc69190_dbc49a82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1507941
+      },
+      "writtenOn": "2022-06-18T00:34:05Z",
+      "side": 1,
+      "message": "https://android.googlesource.com/platform/build/soong",
+      "revId": "11d43859409a0930f65f14deabbe52bcb83c7640",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
