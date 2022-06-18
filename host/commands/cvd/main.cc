@@ -357,11 +357,13 @@ Result<void> CvdMain(int argc, char** argv, char** envp) {
   SharedFD carryover_client_fd;
   flags.emplace_back(
       SharedFDFlag("INTERNAL_carryover_client_fd", carryover_client_fd));
+  SharedFD state_fd;
+  flags.emplace_back(SharedFDFlag("INTERNAL_state_fd", state_fd));
 
   CF_EXPECT(ParseFlags(flags, args));
 
   if (internal_server_fd->IsOpen()) {
-    CF_EXPECT(CvdServerMain(internal_server_fd, carryover_client_fd));
+    CF_EXPECT(CvdServerMain(internal_server_fd, carryover_client_fd, state_fd));
     return {};
   } else if (argv[0] == std::string("/proc/self/exe")) {
     return CF_ERR(
