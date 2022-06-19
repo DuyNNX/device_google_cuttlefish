@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a11987ec_bd86ae49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-06-19T23:51:47Z",
+      "side": 1,
+      "message": "Hello Cody, could you review this change when you\u0027re not busy?\nThe previous change(aosp/2107804) was reverted because of CTS test failure, but another change(aosp/2107750) which had same topic was the culprit.\n\nThere\u0027s no change except one refactored logic you mentioned before.\n(https://android-review.googlesource.com/c/device/google/cuttlefish/+/2107804/comments/d195b57f_cb0e8c33)",
+      "revId": "a0823fadfbbadfb4ba9e75e93d9e71ecfdd6ee4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
