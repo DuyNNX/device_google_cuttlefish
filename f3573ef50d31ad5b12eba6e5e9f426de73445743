@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "390e4cf8_e25ce4df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-06-20T00:20:40Z",
+      "side": 1,
+      "message": "I changed a lot after your comment, but I\u0027m not sure I\u0027m doing right. If the current way looks good, and I\u0027ll find, add, and check rest of them.",
+      "parentUuid": "7d451078_8e3a4d4d",
+      "revId": "f3573ef50d31ad5b12eba6e5e9f426de73445743",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55185240_b8bbd46d",
         "filename": "shared/overlays/SettingsProvider/Android.bp",
         "patchSetId": 1
@@ -66,6 +84,30 @@
       "writtenOn": "2022-06-16T06:50:36Z",
       "side": 1,
       "message": "setting provider isn\u0027t a target to override. you can check if it is a target by searching package name with google in cs.",
+      "range": {
+        "startLine": 14,
+        "startChar": 26,
+        "endLine": 14,
+        "endChar": 56
+      },
+      "revId": "f3573ef50d31ad5b12eba6e5e9f426de73445743",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc6b10e2_b02172cc",
+        "filename": "shared/overlays/SettingsProvider/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-06-20T00:20:40Z",
+      "side": 1,
+      "message": "Oh, thanks for the comment! I\u0027m still little confused about this task, but I guess now I\u0027m going the right way.",
+      "parentUuid": "55185240_b8bbd46d",
       "range": {
         "startLine": 14,
         "startChar": 26,
@@ -99,6 +141,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c3ce62c_badae12a",
+        "filename": "shared/overlays/connectivity/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-06-20T00:20:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bc6592a7_6c577b6d",
+      "range": {
+        "startLine": 15,
+        "startChar": 22,
+        "endLine": 15,
+        "endChar": 23
+      },
+      "revId": "f3573ef50d31ad5b12eba6e5e9f426de73445743",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "386512fc_2a5fc361",
@@ -112,6 +178,30 @@
       "writtenOn": "2022-06-16T06:50:36Z",
       "side": 1,
       "message": ".google. as well",
+      "range": {
+        "startLine": 16,
+        "startChar": 29,
+        "endLine": 16,
+        "endChar": 30
+      },
+      "revId": "f3573ef50d31ad5b12eba6e5e9f426de73445743",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d451617a_fd7e6b4a",
+        "filename": "shared/phone/overlays/CuttlefishWifiOverlay/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-06-20T00:20:40Z",
+      "side": 1,
+      "message": "Did you mean adding .google. at the package_name?",
+      "parentUuid": "386512fc_2a5fc361",
       "range": {
         "startLine": 16,
         "startChar": 29,
