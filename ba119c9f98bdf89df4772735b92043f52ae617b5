@@ -16,6 +16,24 @@
       "message": "I added the comment in https://b.corp.google.com/issues/225088034",
       "revId": "ba119c9f98bdf89df4772735b92043f52ae617b5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5de075e7_19ff964c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-06-20T06:59:02Z",
+      "side": 1,
+      "message": "Thanks for the comment! :)",
+      "parentUuid": "232022da_a2ce7843",
+      "revId": "ba119c9f98bdf89df4772735b92043f52ae617b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
