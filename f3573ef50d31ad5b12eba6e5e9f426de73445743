@@ -210,6 +210,30 @@
       },
       "revId": "f3573ef50d31ad5b12eba6e5e9f426de73445743",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3792af24_31d2adc2",
+        "filename": "shared/phone/overlays/CuttlefishWifiOverlay/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-06-20T05:20:24Z",
+      "side": 1,
+      "message": "yes, because target_package_name is changed after override.",
+      "parentUuid": "d451617a_fd7e6b4a",
+      "range": {
+        "startLine": 16,
+        "startChar": 29,
+        "endLine": 16,
+        "endChar": 30
+      },
+      "revId": "f3573ef50d31ad5b12eba6e5e9f426de73445743",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

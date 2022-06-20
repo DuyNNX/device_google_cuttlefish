@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "232022da_a2ce7843",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-06-20T05:20:24Z",
+      "side": 1,
+      "message": "I added the comment in https://b.corp.google.com/issues/225088034",
+      "revId": "ba119c9f98bdf89df4772735b92043f52ae617b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
