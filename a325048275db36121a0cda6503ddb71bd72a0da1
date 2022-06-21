@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cf759ab_633f9d23",
+        "filename": "host/libs/vm_manager/gem5_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-06-21T22:29:40Z",
+      "side": 1,
+      "message": "For the `--checkpoint` flag to be significant, does it have to be passed here as well?",
+      "range": {
+        "startLine": 179,
+        "startChar": 2,
+        "endLine": 179,
+        "endChar": 3
+      },
+      "revId": "a325048275db36121a0cda6503ddb71bd72a0da1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
