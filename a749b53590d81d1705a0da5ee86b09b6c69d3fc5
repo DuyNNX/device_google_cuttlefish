@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d594abf_12d1ef69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-06-21T21:25:55Z",
+      "side": 1,
+      "message": "Presubmit errors are not related to the GNSS component and there is open bug for it",
+      "revId": "a749b53590d81d1705a0da5ee86b09b6c69d3fc5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
