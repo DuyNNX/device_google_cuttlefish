@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79cd475f_85abed10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-06-21T21:29:05Z",
+      "side": 1,
+      "message": "There is unrelated presubmit errors that\u0027s unrelated to the CL",
+      "revId": "873a2e45c889712c59a5dc9d090700d365043398",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
