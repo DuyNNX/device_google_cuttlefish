@@ -17,15 +17,19 @@
 #include <android-base/logging.h>
 #include <hidl/HidlTransportSupport.h>
 
+#include "TrustyConfirmationUI.h"
 #include <TrustyConfirmationuiHal.h>
 
 using android::sp;
 using android::hardware::confirmationui::V1_0::implementation::createTrustyConfirmationUI;
-
+using android::hardware::confirmationui::V1_0::implementation::TrustyConfirmationUI;
 int main() {
     ::android::hardware::configureRpcThreadpool(1, true /*willJoinThreadpool*/);
     auto service = createTrustyConfirmationUI();
     auto status = service->registerAsService();
+    auto raw_ptr = service.get();
+    CHECK(static_cast<TrustyConfirmationUI*>(raw_ptr)->TestVirtioConsole())
+        << "Console Testing works.";
     if (status != android::OK) {
         LOG(FATAL) << "Could not register service for ConfirmationUI 1.0 (" << status << ")";
         return -1;

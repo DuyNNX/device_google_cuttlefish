@@ -52,8 +52,8 @@ class TrustyConfirmationUI : public IConfirmationUI {
     using ConfUiMessage = cuttlefish::confui::ConfUiMessage;
     using ConfUiAckMessage = cuttlefish::confui::ConfUiAckMessage;
     using ListenerState = GuestSession::ListenerState;
-
     TrustyConfirmationUI();
+    TrustyConfirmationUI(cuttlefish::SharedFD virtio_console_fd);
     virtual ~TrustyConfirmationUI();
     // Methods from ::android::hardware::confirmationui::V1_0::IConfirmationUI
     // follow.
@@ -66,6 +66,8 @@ class TrustyConfirmationUI : public IConfirmationUI {
         const ::android::hardware::keymaster::V4_0::HardwareAuthToken& secureInputToken) override;
 
     Return<void> abort() override;
+
+    bool TestVirtioConsole();
 
   private:
     /*

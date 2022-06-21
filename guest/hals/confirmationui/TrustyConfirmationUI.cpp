@@ -84,6 +84,13 @@ TrustyConfirmationUI::TrustyConfirmationUI()
     }
 }
 
+TrustyConfirmationUI::TrustyConfirmationUI(cuttlefish::SharedFD virtio_console_fd)
+    : TrustyConfirmationUI() {
+    host_virtio_console_fd_ = virtio_console_fd;
+    ConfUiLog(INFO) << "host_virtio_console_fd_ is "
+                    << (host_virtio_console_fd_->IsOpen() ? "open" : "not open");
+}
+
 TrustyConfirmationUI::~TrustyConfirmationUI() {
     if (host_fd_->IsOpen()) {
         host_fd_->Close();
@@ -98,25 +105,7 @@ TrustyConfirmationUI::~TrustyConfirmationUI() {
 }
 
 void TrustyConfirmationUI::HostMessageFetcherLoop() {
-    auto test_virtio_console = [this]() {
-        host_virtio_console_fd_ = cuttlefish::SharedFD::Open("/dev/hvc8", O_RDWR);
-        CHECK(host_virtio_console_fd_->IsOpen()) << "/dev/hvc8 is not open";
-        CHECK(host_virtio_console_fd_->SetTerminalRaw() >= 0) << "Set terminal failed";
-        ConfUiLog(INFO) << "fd " << host_virtio_console_fd_->GetFd() << " is open";
-        ConfUiLog(INFO) << "/dev/hvc8 is open, and waiting for the test_number";
-
-        char buf[] = "HiHo\n";
-        auto ret = cuttlefish::WriteAll(host_virtio_console_fd_, buf, 5);
-        ConfUiLog(INFO) << " guest writing first, ret = " << ret << " and wrote " << buf
-                        << " to host";
-        char buf2[6] = {0};
-        ConfUiLog(INFO) << "guest reading 5 bytes from the host...";
-        ret = ReadExact(host_virtio_console_fd_, buf2, 5);
-        ConfUiLog(INFO) << " guest now read, ret = " << ret << " and wrote " << buf2 << " to host";
-    };
     ConfUiLog(INFO) << "Host Message Fetching Thread started";
-    test_virtio_console();
-
     while (true) {
         if (!host_fd_->IsOpen()) {
             // this happens when TrustyConfirmationUI is destroyed
@@ -257,8 +246,33 @@ Return<void> TrustyConfirmationUI::abort() {
     }
 }
 
+bool TrustyConfirmationUI::TestVirtioConsole() {
+    CHECK(host_virtio_console_fd_->IsOpen()) << "/dev/hvc8 is not open";
+    CHECK(host_virtio_console_fd_->SetTerminalRaw() >= 0) << "Set terminal failed";
+    ConfUiLog(INFO) << "fd " << host_virtio_console_fd_->GetFd() << " is open";
+    ConfUiLog(INFO) << "/dev/hvc8 is open, and waiting for the test_number";
+
+    char buf[] = "HiHo\n";
+    auto ret = cuttlefish::WriteAll(host_virtio_console_fd_, buf, 5);
+    ConfUiLog(INFO) << " guest writing first, ret = " << ret << " and wrote " << buf << " to host";
+    if (ret != 5) {
+        return false;
+    }
+    char buf2[6] = {0};
+    ConfUiLog(INFO) << "guest reading 5 bytes from the host...";
+    ret = ReadExact(host_virtio_console_fd_, buf2, 5);
+    ConfUiLog(INFO) << " guest now read, ret = " << ret << " and wrote " << buf2 << " to host";
+    return (ret == 5);
+}
+
+static cuttlefish::SharedFD OpenVirtioConsole(const std::string& device) {
+    auto virtio_console_fd = cuttlefish::SharedFD::Open(device.c_str(), O_RDWR);
+    return virtio_console_fd;
+}
+
 android::sp<IConfirmationUI> createTrustyConfirmationUI() {
-    return new TrustyConfirmationUI();
+    auto virtio_console_fd = OpenVirtioConsole("/dev/hvc8");
+    return new TrustyConfirmationUI(virtio_console_fd);
 }
 
 }  // namespace implementation
