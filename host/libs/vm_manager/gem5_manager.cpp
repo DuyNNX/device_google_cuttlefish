@@ -84,6 +84,7 @@ void GenerateGem5File(const CuttlefishConfig& config) {
   starter_fs_ofstream << "  parser.add_argument(\"--mem-channels\", type=int, default=" << mem_channels << ")\n";
   starter_fs_ofstream << "  parser.add_argument(\"--mem-ranks\", type=int, default=" << mem_ranks << ")\n";
   starter_fs_ofstream << "  parser.add_argument(\"--mem-size\", action=\"store\", type=str, default=\"" << config.memory_mb() << "MB\")\n";
+  starter_fs_ofstream << "  parser.add_argument(\"--checkpoint\", action=\"store_true\")\n";
   starter_fs_ofstream << "  args = parser.parse_args()\n";
 
   // instantiate system

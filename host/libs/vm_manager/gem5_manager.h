@@ -107,7 +107,19 @@ const std::string fs_kernel_cmd = R"CPP_STR_END(
   ]
   root.system.workload.command_line = " ".join(kernel_cmd)
   m5.instantiate()
-  sys.exit(m5.simulate().getCode())
+
+  while True:
+    event = m5.simulate()
+    msg = event.getCause()
+    cur_tick = m5.curTick()
+    if msg == "checkpoint":
+      print("Checkpoint @", cur_tick)
+      m5.checkpoint(os.path.join(m5.options.outdir, "cpt.%d" % cur_tick))
+      print("Checkpoint done.")
+    else:
+      print("Exit msg: " + msg + " @", cur_tick)
+      break
+  sys.exit(event.getCode())
 )CPP_STR_END";
 
 const std::string fs_exe_main = R"CPP_STR_END(
