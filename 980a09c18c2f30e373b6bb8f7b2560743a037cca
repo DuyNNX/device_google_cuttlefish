@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a031b8d_2ea24f4b",
+        "filename": "host/libs/location/GnssClient.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-06-22T19:14:52Z",
+      "side": 1,
+      "message": "Rather than returning a specific string value in case of failure, what do you think of returning a `Result\u003cstd::string\u003e`?\n\n[Example usage](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/unix_sockets.cpp;l\u003d191;drc\u003d96d04b92097313e30482392b75beb4b7578db3a1)",
+      "range": {
+        "startLine": 50,
+        "startChar": 11,
+        "endLine": 50,
+        "endChar": 24
+      },
+      "revId": "980a09c18c2f30e373b6bb8f7b2560743a037cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
