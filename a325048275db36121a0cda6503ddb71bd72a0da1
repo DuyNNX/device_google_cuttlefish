@@ -22,6 +22,30 @@
       },
       "revId": "a325048275db36121a0cda6503ddb71bd72a0da1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33451e70_9464a811",
+        "filename": "host/libs/vm_manager/gem5_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-06-23T16:42:10Z",
+      "side": 1,
+      "message": "Removed \"--checkpoint\" flag which is useless. Added \"--gem5_checkpoint_dir\" which points to the saved checkpoint directory and gem5 will restore/resume from that checkpoint.",
+      "parentUuid": "3cf759ab_633f9d23",
+      "range": {
+        "startLine": 179,
+        "startChar": 2,
+        "endLine": 179,
+        "endChar": 3
+      },
+      "revId": "a325048275db36121a0cda6503ddb71bd72a0da1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
