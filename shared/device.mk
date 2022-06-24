@@ -237,6 +237,13 @@ PRODUCT_PACKAGES += \
     aidl_lazy_test_server \
     hidl_lazy_test_server
 
+# Runtime Resource Overlays
+# Needed for the system in future Android versions.
+# The connectivity overlay will be migrated to the Connectivity module.
+# It is a conscious decision to break compatibility as only addition of a small RRO is needed.
+PRODUCT_PACKAGES += \
+    cuttlefish_overlay_connectivity
+
 DEVICE_PACKAGE_OVERLAYS := device/google/cuttlefish/shared/overlay
 # PRODUCT_AAPT_CONFIG and PRODUCT_AAPT_PREF_CONFIG are intentionally not set to
 # pick up every density resources.
