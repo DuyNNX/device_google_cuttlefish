@@ -171,6 +171,16 @@ Result<std::vector<Command>> Gem5Manager::StartCommands(
   GenerateGem5File(config);
 
   Command gem5_cmd(gem5_binary, stop);
+
+  // Add debug-flags and debug-file before the script (i.e. starter_fs.py).
+  // We check the flags are not empty first since they are optional
+  if(!config.gem5_debug_flags().empty()) {
+    gem5_cmd.AddParameter("--debug-flags=", config.gem5_debug_flags());
+    if(!config.gem5_debug_file().empty()) {
+      gem5_cmd.AddParameter("--debug-file=", config.gem5_debug_file());
+    }
+  }
+
   gem5_cmd.AddParameter(config.gem5_binary_dir(), "/configs/example/arm/starter_fs.py");
   gem5_cmd.AddParameter("--mem-size=", config.memory_mb() * 1024ULL * 1024ULL);
   for (const auto& disk : instance.virtual_disk_paths()) {
