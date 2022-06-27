@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fc313b4_54bd69c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-06-27T18:15:53Z",
+      "side": 1,
+      "message": "Hussein, Wei, would you be able to test this change on gem5 for the initrd issue being reported? Thanks for your help.",
+      "revId": "e26054dbfd0ab2f36d261b778b32af844bfa5460",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
