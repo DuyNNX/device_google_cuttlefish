@@ -34,6 +34,24 @@
       "parentUuid": "7fc313b4_54bd69c9",
       "revId": "e26054dbfd0ab2f36d261b778b32af844bfa5460",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8319e3f9_42876fdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1942897
+      },
+      "writtenOn": "2022-06-28T01:20:19Z",
+      "side": 1,
+      "message": "Thanks Ram. I am testing it right now. It is just taking some time to check out the kernel.",
+      "parentUuid": "1fd3e529_43afa6a7",
+      "revId": "e26054dbfd0ab2f36d261b778b32af844bfa5460",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
