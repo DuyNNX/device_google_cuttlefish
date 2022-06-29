@@ -22,6 +22,30 @@
       },
       "revId": "980a09c18c2f30e373b6bb8f7b2560743a037cca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "657a86e2_b43c2c56",
+        "filename": "host/libs/location/GnssClient.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-06-29T21:39:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a031b8d_2ea24f4b",
+      "range": {
+        "startLine": 50,
+        "startChar": 11,
+        "endLine": 50,
+        "endChar": 24
+      },
+      "revId": "980a09c18c2f30e373b6bb8f7b2560743a037cca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
