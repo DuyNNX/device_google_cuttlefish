@@ -22,6 +22,30 @@
       },
       "revId": "d435596e9a18b78591c338e6f4a7eff990c4b7b8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e92ad098_48ae04bc",
+        "filename": "guest/hals/confirmationui/TrustyConfirmationUI.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-06-29T21:27:27Z",
+      "side": 1,
+      "message": "Discussed offline. This should be okay as the device is \"reserved\" in `device/google/cuttlefish/shared/sepolicy/vendor/file_contexts`.",
+      "parentUuid": "67f65719_e8b39bd4",
+      "range": {
+        "startLine": 61,
+        "startChar": 32,
+        "endLine": 61,
+        "endChar": 42
+      },
+      "revId": "d435596e9a18b78591c338e6f4a7eff990c4b7b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
