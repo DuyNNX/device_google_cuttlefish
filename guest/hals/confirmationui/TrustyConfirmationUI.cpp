@@ -17,8 +17,6 @@
 
 #include "TrustyConfirmationUI.h"
 
-#include <cutils/properties.h>
-
 namespace android {
 namespace hardware {
 namespace confirmationui {
@@ -64,10 +62,17 @@ const char* TrustyConfirmationUI::GetVirtioConsoleDevicePath() {
 
 TrustyConfirmationUI::TrustyConfirmationUI()
     : listener_state_(ListenerState::None),
-      prompt_result_(ResponseCode::Ignored), host_vsock_port_{static_cast<int>(property_get_int64(
-                                                 "ro.boot.vsock_confirmationui_port", 7700))},
-      current_session_id_{10} {
+      prompt_result_(ResponseCode::Ignored), current_session_id_{10} {
     host_fd_ = cuttlefish::SharedFD::Open(GetVirtioConsoleDevicePath(), O_RDWR);
+    char hello[6] = {0};
+    char hi[] = "Hi";
+    ConfUiLog(INFO) << "Sending hi";
+    WriteAll(host_fd_, hi, 2);
+    ConfUiLog(INFO) << "Sent hi";
+
+    ConfUiLog(INFO) << "Reading Hello";
+    auto ret = cuttlefish::ReadExact(host_fd_, hello, 5);
+    ConfUiLog(INFO) << "Read Hello.. " << ret << " bytes: " << hello;
     if (host_fd_->IsOpen()) {
         auto fetching_cmd = [this]() { HostMessageFetcherLoop(); };
         host_cmd_fetcher_thread_ = std::thread(fetching_cmd);
@@ -94,9 +99,12 @@ void TrustyConfirmationUI::HostMessageFetcherLoop() {
             ConfUiLog(ERROR) << "host_fd_ is not open";
             return;
         }
+        ConfUiLog(INFO) << "Trying to fetch command";
         auto msg = cuttlefish::confui::RecvConfUiMsg(host_fd_);
+        ConfUiLog(INFO) << "RecvConfUiMsg() returned";
         if (!msg) {
-            // socket is broken for now
+            // virtio-console is broken for now
+            ConfUiLog(ERROR) << "received message was null";
             return;
         }
         {
@@ -111,6 +119,7 @@ void TrustyConfirmationUI::HostMessageFetcherLoop() {
                                  << " but currently running " << current_session_->GetSessionId();
                 continue;
             }
+            ConfUiLog(INFO) << "Pusing a command: " << msg->ToString();
             current_session_->Push(std::move(msg));
         }
         listener_state_condv_.notify_all();

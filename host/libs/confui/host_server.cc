@@ -16,7 +16,6 @@
 
 #include "host/libs/confui/host_server.h"
 
-#include <chrono>
 #include <functional>
 #include <optional>
 #include <tuple>
@@ -29,16 +28,6 @@
 
 namespace cuttlefish {
 namespace confui {
-static auto CuttlefishConfigDefaultInstance() {
-  auto config = cuttlefish::CuttlefishConfig::Get();
-  CHECK(config) << "Config must not be null";
-  return config->ForDefaultInstance();
-}
-
-static int HalHostVsockPort() {
-  return CuttlefishConfigDefaultInstance().confui_host_vsock_port();
-}
-
 /**
  * null if not user/touch, or wrap it and ConfUiSecure{Selection,Touch}Message
  *
@@ -78,17 +67,17 @@ HostServer::HostServer(
     : display_num_(0),
       host_mode_ctrl_(host_mode_ctrl),
       screen_connector_{screen_connector},
-      hal_vsock_port_(HalHostVsockPort()),
       from_guest_fifo_fd_(from_guest_fd),
       to_guest_fifo_fd_(to_guest_fd) {
-  ConfUiLog(DEBUG) << "Confirmation UI Host session is listening on: "
-                   << hal_vsock_port_;
   const size_t max_elements = 20;
   auto ignore_new =
       [](ThreadSafeQueue<std::unique_ptr<ConfUiMessage>>::QueueImpl*) {
         // no op, so the queue is still full, and the new item will be discarded
         return;
       };
+  if (from_guest_fifo_fd_ == to_guest_fifo_fd_) {
+    ConfUiLog(FATAL) << "Same descriptor";
+  }
   hal_cmd_q_id_ = input_multiplexer_.RegisterQueue(
       HostServer::Multiplexer::CreateQueue(max_elements, ignore_new));
   user_input_evt_q_id_ = input_multiplexer_.RegisterQueue(
@@ -106,11 +95,7 @@ bool HostServer::CheckVirtioConsole() {
 }
 
 void HostServer::Start() {
-  guest_hal_socket_ =
-      cuttlefish::SharedFD::VsockServer(hal_vsock_port_, SOCK_STREAM);
-  if (!guest_hal_socket_->IsOpen()) {
-    ConfUiLog(FATAL) << "Confirmation UI host service mandates a server socket"
-                     << "to which the guest HAL to connect.";
+  if (!CheckVirtioConsole()) {
     return;
   }
   auto hal_cmd_fetching = [this]() { this->HalCmdFetcherLoop(); };
@@ -118,21 +103,29 @@ void HostServer::Start() {
   hal_input_fetcher_thread_ =
       thread::RunThread("HalInputLoop", hal_cmd_fetching);
   main_loop_thread_ = thread::RunThread("MainLoop", main);
-  ConfUiLog(DEBUG) << "configured internal vsock based input.";
+  ConfUiLog(DEBUG) << "host service started.";
   return;
 }
 
 void HostServer::HalCmdFetcherLoop() {
+  char hello[] = "Hello";
+  char hi[3] = {0};
+  ConfUiLog(INFO) << "Reading Hi";
+  auto ret = cuttlefish::ReadExact(from_guest_fifo_fd_, hi, 2);
+  ConfUiLog(INFO) << "Read Hi.. " << ret << " bytes: " << hi;
+
+  ConfUiLog(DEBUG) << "Sending hello";
+  WriteAll(to_guest_fifo_fd_, hello, 5);
+  ConfUiLog(DEBUG) << "Sent hello";
   while (true) {
-    if (!hal_cli_socket_->IsOpen()) {
-      ConfUiLog(DEBUG) << "client is disconnected";
-      hal_cli_socket_ = EstablishHalConnection();
-      continue;
+    if (!CheckVirtioConsole()) {
+      return;
     }
-    auto msg = RecvConfUiMsg(hal_cli_socket_);
+    auto msg = RecvConfUiMsg(from_guest_fifo_fd_);
     if (!msg) {
       ConfUiLog(ERROR) << "Error in RecvConfUiMsg from HAL";
-      hal_cli_socket_->Close();
+      // TODO(kwstephenkim): error handling
+      // either file is not open, or ill-formatted message
       continue;
     }
     /*
@@ -190,19 +183,6 @@ bool HostServer::IsConfUiActive() {
     return false;
   }
   return curr_session_->IsConfUiActive();
-}
-
-SharedFD HostServer::EstablishHalConnection() {
-  using namespace std::chrono_literals;
-  while (true) {
-    ConfUiLog(VERBOSE) << "Waiting hal accepting";
-    auto new_cli = SharedFD::Accept(*guest_hal_socket_);
-    ConfUiLog(VERBOSE) << "hal client accepted";
-    if (new_cli->IsOpen()) {
-      return new_cli;
-    }
-    std::this_thread::sleep_for(500ms);
-  }
 }
 
 // read the comments in the header file
@@ -282,7 +262,7 @@ void HostServer::Transition(std::unique_ptr<ConfUiMessage>& input_ptr) {
   FsmInput fsm_input = ToFsmInput(input);
   ConfUiLog(VERBOSE) << "Handling " << ToString(cmd);
   if (IsUserAbort(input)) {
-    curr_session_->UserAbort(hal_cli_socket_);
+    curr_session_->UserAbort(to_guest_fifo_fd_);
     return;
   }
 
@@ -290,7 +270,7 @@ void HostServer::Transition(std::unique_ptr<ConfUiMessage>& input_ptr) {
     curr_session_->Abort();
     return;
   }
-  curr_session_->Transition(hal_cli_socket_, fsm_input, input);
+  curr_session_->Transition(to_guest_fifo_fd_, fsm_input, input);
 }
 
 }  // end of namespace confui

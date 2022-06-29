@@ -113,6 +113,7 @@ GuestSession::ResultTriple GuestSession::PromptUserConfirmation() {
 
     cuttlefish::confui::ConfUiAckMessage& start_ack_msg =
         static_cast<cuttlefish::confui::ConfUiAckMessage&>(*first_msg);
+    ConfUiLog(INFO) << "start ack msg was received";
     if (!start_ack_msg.IsSuccess()) {
         // handle errors: MALFORMED_UTF8 or Message too long
         const std::string error_msg = start_ack_msg.GetStatusMessage();
@@ -126,6 +127,7 @@ GuestSession::ResultTriple GuestSession::PromptUserConfirmation() {
         }
         return error;
     }
+    ConfUiLog(INFO) << "start ack msg was received, and successfully started";
 
     //  ############################## Start 2nd Phase #############################################
     listener_state_ = ListenerState::SetupDone;

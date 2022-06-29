@@ -119,6 +119,8 @@ bool WritePayload(SharedFD d, const std::string& cmd_str,
       impl::ToPayload(cmd_str, session_id, std::forward<Args>(args)...);
   const std::string data_in_str(data_to_send.cbegin(), data_to_send.cend());
 
+  ConfUiLog(INFO) << "Writing payload with " << cmd_str << ", " << session_id;
+  ConfUiLog(DEBUG) << "Writing payload with " << cmd_str << ", " << session_id;
   auto nwrite = WriteAll(d, reinterpret_cast<const char*>(&payload_header),
                          sizeof(payload_header));
   if (nwrite != sizeof(payload_header)) {
