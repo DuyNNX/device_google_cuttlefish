@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67f65719_e8b39bd4",
+        "filename": "guest/hals/confirmationui/TrustyConfirmationUI.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-06-29T21:04:58Z",
+      "side": 1,
+      "message": "I think hard coding here seems a little brittle. IIUC, previously confui would use the port from `host_vsock_port_` from `ro.boot.vsock_confirmationui_port` which is effectively \"reserved\" in `host/commands/assemble_cvd/flags.cc`. However, this new approach can break if someone adds a new hvc device to `crosvm_manager.cpp`/`qemu_manager.cpp` in the wrong spot and the person would never know that this file needed to be updated.\n\nPerhaps we should convert `ro.boot.vsock_confirmationui_port` into a string sysprop such as `ro.boot.confirmationui_device` and update `VmManager` to have like a `std::vector\u003cstd::string\u003e ConfigureConfui()` method (similar to `ConfigureGraphics()` that would set `androidboot.confirmationui_device\u003d/dev/hvc\u003cNUMBER\u003e` based on the ordering specified in `crosvm_manager.cpp`/`qemu_manager.cpp`.\n\nWDYT?",
+      "range": {
+        "startLine": 61,
+        "startChar": 32,
+        "endLine": 61,
+        "endChar": 42
+      },
+      "revId": "d435596e9a18b78591c338e6f4a7eff990c4b7b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
