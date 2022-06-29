@@ -453,7 +453,7 @@ class Controller {
       if (evt.candidate) this.#sendIceCandidate(evt.candidate);
     });
     this.#serverConnector.sendToDevice(
-        {type: 'request-offer', ice_servers: infraConfig.ice_servers});
+        {type: 'request-offer', ice_servers: infraConfig.iceServers});
   }
 
   async renegotiateConnection() {
@@ -466,7 +466,7 @@ class Controller {
 }
 
 function createPeerConnection(infra_config) {
-  let pc_config = {iceServers: infra_config.ice_servers};
+  let pc_config = {iceServers: infra_config.iceServers};
   let pc = new RTCPeerConnection(pc_config);
 
   pc.addEventListener('icecandidate', evt => {
