@@ -95,6 +95,10 @@ HostServer::HostServer(
       HostServer::Multiplexer::CreateQueue(max_elements, ignore_new));
 }
 
+bool HostServer::IsVirtioConsoleOpen() const {
+  return from_guest_fifo_fd_->IsOpen() && to_guest_fifo_fd_->IsOpen();
+}
+
 void HostServer::Start() {
   guest_hal_socket_ =
       cuttlefish::SharedFD::VsockServer(hal_vsock_port_, SOCK_STREAM);
