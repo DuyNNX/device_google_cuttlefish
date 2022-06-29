@@ -113,7 +113,7 @@ class HostServer : public HostVirtualInput {
   void HalCmdFetcherLoop();
 
   SharedFD EstablishHalConnection();
-
+  bool IsVirtioConsoleOpen() const;
   std::shared_ptr<Session> CreateSession(const std::string& session_name);
   void SendUserSelection(std::unique_ptr<ConfUiMessage>& input);
 
