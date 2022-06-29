@@ -141,16 +141,26 @@ Result<std::vector<Command>> CrosvmManager::StartCommands(
   }
 
   auto gpu_capture_enabled = !config.gpu_capture_binary().empty();
+
   auto gpu_mode = config.gpu_mode();
-  auto udmabuf_string = config.enable_gpu_udmabuf() ? "true" : "false";
-  auto angle_string = config.enable_gpu_angle() ? ",angle=true" : "";
   if (gpu_mode == kGpuModeGuestSwiftshader) {
-    crosvm_cmd.Cmd().AddParameter("--gpu=2D,udmabuf=", udmabuf_string);
+    crosvm_cmd.Cmd().AddParameter("--gpu=2D");
   } else if (gpu_mode == kGpuModeDrmVirgl || gpu_mode == kGpuModeGfxStream) {
-    crosvm_cmd.Cmd().AddParameter(
-        gpu_mode == kGpuModeGfxStream ? "--gpu=gfxstream," : "--gpu=",
-        "egl=true,surfaceless=true,glx=false,gles=true,udmabuf=", udmabuf_string,
-        angle_string);
+    if (gpu_mode == kGpuModeGfxStream) {
+      crosvm_cmd.Cmd().AddParameter("--gpu=gfxstream");
+      if (config.enable_gpu_angle()) {
+        crosvm_cmd.Cmd().AddParameter("--gpu=angle=true");
+      }
+    }
+
+    crosvm_cmd.Cmd().AddParameter("--gpu=egl=true");
+    crosvm_cmd.Cmd().AddParameter("--gpu=glx=false");
+    crosvm_cmd.Cmd().AddParameter("--gpu=gles=true");
+    crosvm_cmd.Cmd().AddParameter("--gpu=surfaceless=true");
+
+    if (config.enable_gpu_udmabuf()) {
+      crosvm_cmd.Cmd().AddParameter("--gpu=udmabuf=true");
+    }
   }
 
   for (const auto& display_config : config.display_configs()) {
