@@ -69,6 +69,24 @@
       "parentUuid": "4c3aefbc_f95380a9",
       "revId": "819b4cbac2040e60539278f959414dbd1e54c541",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de3358b0_3f1a30db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2022-06-30T23:11:09Z",
+      "side": 1,
+      "message": "Uploaded a fix. Only tested with 64bit crosvm so far.",
+      "parentUuid": "9fe46562_8a31fe3c",
+      "revId": "819b4cbac2040e60539278f959414dbd1e54c541",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
