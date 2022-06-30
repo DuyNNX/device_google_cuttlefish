@@ -159,6 +159,9 @@ static const std::set<VersionedAidlPackage> kKnownMissingAidl = {
 
     // types-only packages, which never expect a default implementation
     {"android.hardware.radio.", 1},
+
+    // No implementations on cuttlefish for wifi aidl hal
+    {"android.hardware.wifi.", 1},
 };
 
 static const std::set<VersionedAidlPackage> kComingSoonAidl = {
