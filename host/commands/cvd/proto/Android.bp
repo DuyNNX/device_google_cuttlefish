@@ -23,7 +23,8 @@ cc_library_static {
     host_supported: true,
     proto: {
         export_proto_headers: true,
-        type: "full",
+        type: "lite",
+        //include_dirs: ["external/protobuf/src"],
     },
     srcs: ["cvd_server.proto"],
 }
