@@ -141,6 +141,9 @@ static const std::set<VersionedAidlPackage> kKnownMissingAidl = {
     {"android.hardware.keymaster.", 2},
     {"android.hardware.keymaster.", 3},
 
+    // No implementations on cuttlefish for wifi aidl hal
+    {"android.hardware.wifi.", 1},
+
     {"android.media.audio.common.", 1},
 
     // These types are only used in Automotive.
