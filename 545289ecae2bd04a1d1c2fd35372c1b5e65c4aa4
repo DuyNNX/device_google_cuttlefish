@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a52f1d30_79ef14f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-07-01T23:50:43Z",
+      "side": 1,
+      "message": "Do we have a plan for this btw? I know cuttlefish has a HIDL one",
+      "revId": "545289ecae2bd04a1d1c2fd35372c1b5e65c4aa4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
