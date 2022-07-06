@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ff425cf_935cbaf7",
+        "filename": "host/libs/vm_manager/gem5_manager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-06T18:26:15Z",
+      "side": 1,
+      "message": "nit: Please use curly braces for conditionals.\n\nhttps://google.github.io/styleguide/cppguide.html#Conditionals\n\n\u003e Some projects require curly braces always.",
+      "range": {
+        "startLine": 181,
+        "startChar": 50,
+        "endLine": 181,
+        "endChar": 51
+      },
+      "revId": "f6636ecf4dd10c7d9b5ec50bff168b1c5f38049c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f33cb4f7_d66b8771",
+        "filename": "host/libs/vm_manager/gem5_manager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-06T18:26:15Z",
+      "side": 1,
+      "message": "nit: This can be\n\n  config.gem5_checkpoint_dir() !\u003d \"\"",
+      "range": {
+        "startLine": 181,
+        "startChar": 33,
+        "endLine": 181,
+        "endChar": 50
+      },
+      "revId": "f6636ecf4dd10c7d9b5ec50bff168b1c5f38049c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
