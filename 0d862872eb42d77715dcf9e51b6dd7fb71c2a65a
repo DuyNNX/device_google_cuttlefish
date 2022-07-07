@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db2ce11a_f9356c0f",
+        "filename": "tests/wmediumd_control/src/com/android/cuttlefish/wmediumdcontrol/tests/WmediumdControlE2eTest.java",
+        "patchSetId": 30
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-07-07T11:59:19Z",
+      "side": 1,
+      "message": "I think `WmediumdControl` is the better one. We can also test `wmediumd` indirectly with using command `wmediumd_control`, but it\u0027s impossible to make a test for all codes in `wmediumd` right now since we use a part of `wmediumd` code.\n\nHowever, I said above is just a weak opinion. The word you suggested might be better, depends on how `wmediumd` and `wmediumd_control` are developed.\n\nI\u0027ll follow your reply.",
+      "parentUuid": "431f15d7_5f090862",
+      "range": {
+        "startLine": 44,
+        "startChar": 13,
+        "endLine": 44,
+        "endChar": 28
+      },
+      "revId": "0d862872eb42d77715dcf9e51b6dd7fb71c2a65a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da1c7025_4df4b067",
         "filename": "tests/wmediumd_control/src/com/android/cuttlefish/wmediumdcontrol/tests/WmediumdControlE2eTest.java",
         "patchSetId": 30
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-07T08:48:00Z",
       "side": 1,
       "message": "nits: can we use regex(such as `^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$`)?",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 5
+      },
+      "revId": "0d862872eb42d77715dcf9e51b6dd7fb71c2a65a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8c2cfbf_395d1a75",
+        "filename": "tests/wmediumd_control/src/com/android/cuttlefish/wmediumdcontrol/tests/WmediumdControlE2eTest.java",
+        "patchSetId": 30
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-07-07T11:59:19Z",
+      "side": 1,
+      "message": "I think it seems like a tradeoff problem. Using regex can make the code simple, but it harms readability. I agree with your opinion that using regex is better than current code. \n\nHowever, I think using existing method which have same logic is the best solution since it gives both of simple code and good readability. WDYT?",
+      "parentUuid": "da1c7025_4df4b067",
       "range": {
         "startLine": 52,
         "startChar": 0,
@@ -106,6 +154,30 @@
       "writtenOn": "2022-07-07T08:48:00Z",
       "side": 1,
       "message": "can we extract this as a class for abstraction?\n\nsuch as..\n```\nclass WmediumdControl {\n  private Result run(String... args);\n  public List\u003cStationInfo\u003e listStations();\n  ...\n  class StationInfo{...}\n}\n```\nWDYT?",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 70
+      },
+      "revId": "0d862872eb42d77715dcf9e51b6dd7fb71c2a65a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa7fe0fc_ee0fee14",
+        "filename": "tests/wmediumd_control/src/com/android/cuttlefish/wmediumdcontrol/tests/WmediumdControlE2eTest.java",
+        "patchSetId": 30
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-07-07T11:59:19Z",
+      "side": 1,
+      "message": "Oh, I didn\u0027t think about it and it looks a great idea. Let me try it with other comments you gave.",
+      "parentUuid": "8e266ff7_8bbb42ee",
       "range": {
         "startLine": 85,
         "startChar": 0,
