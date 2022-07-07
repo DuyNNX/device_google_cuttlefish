@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bce4cf37_0de8d6d0",
+        "filename": "guest/hals/confirmationui/TrustyConfirmationUI.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-07T21:57:31Z",
+      "side": 1,
+      "message": "This will go into a restart loop as `init` tries to restart the process only for it to fail the check again.\n\nRather than doing any check inside the HAL itself, can the property be used in the init scripts instead?\n\nSomething like this:\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/shared/config/init.vendor.rc;l\u003d120;drc\u003d84574e7dfbcb64aa835027d61b7bd708295ed290\n\n  service vsoc_input_service /vendor/bin/vsoc_input_service -touch_port\u003d${ro.boot.vsock_touch_port} -keyboard_port\u003d${ro.boot.vsock_keyboard_port}\n      group root uhid\n      disabled\n\n  on early-boot \u0026\u0026 property:ro.boot.vsock_touch_port\u003d*\n     enable vsoc_input_service\n     start vsoc_input_service\n\n`vsoc_input_service` starts disabled, but at a specific moment in the boot process it checks a property, and uses that to decide whether to launch the service process.\n\nI\u0027m not sure if this is possible to do for a HAL process though. `early-boot` is may also be too early, something like `post-fs-data` would push it late enough that keymint is guaranteed to be running.",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 76
+      },
+      "revId": "63c39a33691d856cf1e28a20b86a22d80f4323e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3936b58d_8c2c192e",
+        "filename": "host/libs/config/bootconfig_args.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-07T21:57:31Z",
+      "side": 1,
+      "message": "Please compare against `QemuManager::name()`:\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/vm_manager/qemu_manager.h;l\u003d32;drc\u003d86c60aa717425afb5e68db355b70280500a8b720",
+      "range": {
+        "startLine": 103,
+        "startChar": 53,
+        "endLine": 103,
+        "endChar": 63
+      },
+      "revId": "63c39a33691d856cf1e28a20b86a22d80f4323e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
