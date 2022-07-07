@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "431f15d7_5f090862",
+        "filename": "tests/wmediumd_control/src/com/android/cuttlefish/wmediumdcontrol/tests/WmediumdControlE2eTest.java",
+        "patchSetId": 30
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-07-07T08:48:00Z",
+      "side": 1,
+      "message": "Wmediumd instead?",
+      "range": {
+        "startLine": 44,
+        "startChar": 13,
+        "endLine": 44,
+        "endChar": 28
+      },
+      "revId": "0d862872eb42d77715dcf9e51b6dd7fb71c2a65a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da1c7025_4df4b067",
+        "filename": "tests/wmediumd_control/src/com/android/cuttlefish/wmediumdcontrol/tests/WmediumdControlE2eTest.java",
+        "patchSetId": 30
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-07-07T08:48:00Z",
+      "side": 1,
+      "message": "nits: can we use regex(such as `^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$`)?",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 5
+      },
+      "revId": "0d862872eb42d77715dcf9e51b6dd7fb71c2a65a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10bc3c4a_31ef3234",
+        "filename": "tests/wmediumd_control/src/com/android/cuttlefish/wmediumdcontrol/tests/WmediumdControlE2eTest.java",
+        "patchSetId": 30
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-07-07T08:48:00Z",
+      "side": 1,
+      "message": "cuttlefish_runtime?",
+      "range": {
+        "startLine": 88,
+        "startChar": 111,
+        "endLine": 88,
+        "endChar": 137
+      },
+      "revId": "0d862872eb42d77715dcf9e51b6dd7fb71c2a65a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e1cf47c_0baae3a0",
+        "filename": "tests/wmediumd_control/src/com/android/cuttlefish/wmediumdcontrol/tests/WmediumdControlE2eTest.java",
+        "patchSetId": 30
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-07-07T08:48:00Z",
+      "side": 1,
+      "message": "this.getOptions().getInstanceUser() instead.",
+      "range": {
+        "startLine": 88,
+        "startChar": 44,
+        "endLine": 88,
+        "endChar": 53
+      },
+      "revId": "0d862872eb42d77715dcf9e51b6dd7fb71c2a65a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e266ff7_8bbb42ee",
+        "filename": "tests/wmediumd_control/src/com/android/cuttlefish/wmediumdcontrol/tests/WmediumdControlE2eTest.java",
+        "patchSetId": 30
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-07-07T08:48:00Z",
+      "side": 1,
+      "message": "can we extract this as a class for abstraction?\n\nsuch as..\n```\nclass WmediumdControl {\n  private Result run(String... args);\n  public List\u003cStationInfo\u003e listStations();\n  ...\n  class StationInfo{...}\n}\n```\nWDYT?",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 70
+      },
+      "revId": "0d862872eb42d77715dcf9e51b6dd7fb71c2a65a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
