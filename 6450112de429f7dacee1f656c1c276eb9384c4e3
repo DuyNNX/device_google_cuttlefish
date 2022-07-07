@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d646ca9e_341f5a8b",
+        "filename": "host/commands/cvd_import_locations/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-07T20:58:14Z",
+      "side": 1,
+      "message": "The log message below is still present.",
+      "parentUuid": "617d6914_e1c63a21",
+      "range": {
+        "startLine": 114,
+        "startChar": 4,
+        "endLine": 114,
+        "endChar": 55
+      },
+      "revId": "6450112de429f7dacee1f656c1c276eb9384c4e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bbc671ea_bb54d02c",
         "filename": "host/commands/cvd_update_location/main.cc",
         "patchSetId": 2
