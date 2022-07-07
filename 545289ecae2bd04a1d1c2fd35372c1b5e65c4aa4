@@ -16,6 +16,24 @@
       "message": "Do we have a plan for this btw? I know cuttlefish has a HIDL one",
       "revId": "545289ecae2bd04a1d1c2fd35372c1b5e65c4aa4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42b58d0f_35d5d442",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1882601
+      },
+      "writtenOn": "2022-07-07T16:40:20Z",
+      "side": 1,
+      "message": "I reached out to the Cuttlefish team, and it looks like the plan is similar to what we did for Supplicant (see b/210166896). IIUC the internal implementation will adopt the AIDL service, and the AOSP one will have the HIDL one for a while.",
+      "parentUuid": "a52f1d30_79ef14f1",
+      "revId": "545289ecae2bd04a1d1c2fd35372c1b5e65c4aa4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
