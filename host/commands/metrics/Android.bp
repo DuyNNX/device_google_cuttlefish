@@ -20,18 +20,36 @@ package {
 cc_binary {
     name: "metrics",
     srcs: [
+        "events.cc",
+        "guest_receiver.cc",
+        "host_receiver.cc",
         "metrics.cc",
+        "utils.cc",
     ],
     shared_libs: [
-        "libext2_blkid",
+        "cf_proto",
+        "libbase",
+        "libcurl",
         "libcuttlefish_fs",
         "libcuttlefish_utils",
-        "libbase",
+        "libext2_blkid",
+        "libfruit",
         "libjsoncpp",
+        "libprotobuf-cpp-lite",
     ],
     static_libs: [
         "libcuttlefish_host_config",
+        "libcuttlefish_metrics",
+        "libcuttlefish_msg_queue",
         "libgflags",
     ],
     defaults: ["cuttlefish_host"],
+    /* Couldn't find an easy way to import the PRODUCT_ definitions from
+     * shared/device.mk. soong_namespace seems to be causing this module to not
+     * be compiled, so, as a workaround, PRODUCT_SHIPPING_API_LEVEL is defined
+     * here.
+     */
+    cflags: ["-DPRODUCT_SHIPPING_API_LEVEL=33"],
 }
+
+subdirs = ["proto"]
