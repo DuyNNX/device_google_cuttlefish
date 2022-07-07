@@ -56,6 +56,8 @@ cc_binary {
     static_libs: [
         "libcuttlefish_host_config",
         "libcuttlefish_host_config_adb",
+        "libcuttlefish_metrics",
+        "libcuttlefish_msg_queue",
         "libcuttlefish_vm_manager",
         "libgflags",
     ],
