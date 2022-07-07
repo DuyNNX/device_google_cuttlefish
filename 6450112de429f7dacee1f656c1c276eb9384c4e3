@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c0ab429_36b0e1d9",
+        "filename": "host/commands/cvd_import_locations/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-07T00:29:37Z",
+      "side": 1,
+      "message": "Can this check if `reply` is ever a failed result? The \"successful\" log message below may be incorrect if there was an internal failure.",
+      "range": {
+        "startLine": 114,
+        "startChar": 4,
+        "endLine": 114,
+        "endChar": 55
+      },
+      "revId": "6450112de429f7dacee1f656c1c276eb9384c4e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbc671ea_bb54d02c",
+        "filename": "host/commands/cvd_update_location/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-07T00:29:37Z",
+      "side": 1,
+      "message": "Can this check if `reply` is a failed result? The \"successful\" log message below may be incorrect if there was an internal failure.",
+      "range": {
+        "startLine": 49,
+        "startChar": 7,
+        "endLine": 49,
+        "endChar": 12
+      },
+      "revId": "6450112de429f7dacee1f656c1c276eb9384c4e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
