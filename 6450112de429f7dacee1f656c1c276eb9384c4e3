@@ -117,6 +117,30 @@
       },
       "revId": "6450112de429f7dacee1f656c1c276eb9384c4e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e91b43c_4704f897",
+        "filename": "host/commands/cvd_update_location/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-07T20:59:52Z",
+      "side": 1,
+      "message": "`CF_EXPECT` doesn\u0027t print anything on its own, the returned `Result` carries a debugging message but the caller decides whether or not to print that message.",
+      "parentUuid": "61de94bb_26d81afd",
+      "range": {
+        "startLine": 49,
+        "startChar": 7,
+        "endLine": 49,
+        "endChar": 12
+      },
+      "revId": "6450112de429f7dacee1f656c1c276eb9384c4e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
