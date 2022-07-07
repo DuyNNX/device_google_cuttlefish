@@ -334,6 +334,14 @@ Result<std::vector<Command>> CrosvmManager::StartCommands(
     }
   }
 
+  if (config.enable_metrics()) {
+    crosvm_cmd.AddHvcReadWrite(
+        instance.PerInstanceInternalPath("metrics_fifo_vm.out"),
+        instance.PerInstanceInternalPath("metrics_fifo_vm.in"));
+  } else {
+    crosvm_cmd.AddHvcSink();
+  }
+
   crosvm_cmd.AddHvcReadWrite(
       instance.PerInstanceInternalPath("confui_fifo_vm.out"),
       instance.PerInstanceInternalPath("confui_fifo_vm.in"));
