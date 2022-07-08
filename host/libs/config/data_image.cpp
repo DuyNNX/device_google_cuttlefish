@@ -504,7 +504,7 @@ class InitializeEspImageImpl : public InitializeEspImage {
       return false;
     }
 
-    // Skip Gem5 case. Gem5 will never be able to use bootloaders like grub.
+    // Skip GRUB on Gem5
     if (config_->vm_manager() != vm_manager::Gem5Manager::name()){
       auto grub_cfg = DefaultHostArtifactsPath("etc/grub/grub.cfg");
       CHECK(FileExists(grub_cfg)) << "Missing file " << grub_cfg << "!";

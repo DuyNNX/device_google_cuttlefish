@@ -80,6 +80,8 @@ DEFINE_int32(dpi, 0, "Pixels per inch for the screen");
 DEFINE_int32(refresh_rate_hz, 60, "Screen refresh rate in Hertz");
 DEFINE_string(kernel_path, "",
               "Path to the kernel. Overrides the one from the boot image");
+DEFINE_string(gem5_vmlinux_path, "", "Path to a vmlinux file for symbols. "
+              "Must be from the same build as --kernel_path (gem5 only).");
 DEFINE_string(initramfs_path, "", "Path to the initramfs");
 DEFINE_string(extra_kernel_cmdline, "",
               "Additional flags to put on the kernel command line");
@@ -880,7 +882,6 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
 
     bool persistent_disk = true;
     persistent_disk &= !FLAGS_protected_vm;
-    persistent_disk &= FLAGS_vm_manager != Gem5Manager::name();
     if (persistent_disk) {
       auto path = const_instance.PerInstancePath("persistent_composite.img");
       virtual_disk_paths.push_back(path);
@@ -983,6 +984,8 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
 
   tmp_config_obj.set_enable_audio(FLAGS_enable_audio);
 
+  tmp_config_obj.set_gem5_vmlinux_path(FLAGS_gem5_vmlinux_path);
+
   return tmp_config_obj;
 }
 
@@ -1062,6 +1065,8 @@ Result<KernelConfig> GetKernelConfigAndSetDefaults() {
     if (kernel_config.target_arch != Arch::Arm64) {
       return CF_ERR("Gem5 only supports ARM64");
     }
+    CF_EXPECT(!FLAGS_gem5_vmlinux_path.empty(),
+              "--gem5_vmlinux_path must be specified.");
     SetDefaultFlagsForGem5();
   } else {
     return CF_ERR("Unknown Virtual Machine Manager: " << FLAGS_vm_manager);
