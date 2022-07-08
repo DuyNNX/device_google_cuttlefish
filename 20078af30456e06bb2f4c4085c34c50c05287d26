@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecd4c0f2_560584fd",
+        "filename": "tests/wmediumd_control/src/com/android/cuttlefish/tests/WmediumdControlE2eTest.java",
+        "patchSetId": 32
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-07-08T01:07:45Z",
+      "side": 1,
+      "message": "I changed the directory of the file.\n\nFrom : src/com/android/cuttlefish/wmediumdcontrol/tests/WmediumdControlE2eTest.java\nTo : src/com/android/cuttlefish/tests/WmediumdControlE2eTest.java",
+      "revId": "20078af30456e06bb2f4c4085c34c50c05287d26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
