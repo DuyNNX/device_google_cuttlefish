@@ -95,16 +95,6 @@ const std::string fs_kernel_cmd = R"CPP_STR_END(
     "lpj=19988480",
     "norandmaps",
     "mem=%s" % args.mem_size,
-    "console=hvc0",
-    "panic=-1",
-    "earlycon=pl011,mmio32,0x1c090000",
-    "audit=1",
-    "printk.devkmsg=on",
-    "firmware_class.path=/vendor/etc/",
-    "kfence.sample_interval=500",
-    "loop.max_part=7",
-    "bootconfig",
-    "androidboot.force_normal_boot=1",
   ]
   root.system.workload.command_line = " ".join(kernel_cmd)
   if args.restore is not None:

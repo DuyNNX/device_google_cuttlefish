@@ -856,6 +856,14 @@ void CuttlefishConfig::set_ap_image_dev_path(const std::string& dev_path) {
   (*dictionary_)[kApImageDevPath] = dev_path;
 }
 
+static constexpr char kGem5VmlinuxPath[] = "gem5_vmlinux_path";
+std::string CuttlefishConfig::gem5_vmlinux_path() const {
+  return (*dictionary_)[kGem5VmlinuxPath].asString();
+}
+void CuttlefishConfig::set_gem5_vmlinux_path(const std::string& gem5_vmlinux_path) {
+  (*dictionary_)[kGem5VmlinuxPath] = gem5_vmlinux_path;
+}
+
 /*static*/ CuttlefishConfig* CuttlefishConfig::BuildConfigImpl(
     const std::string& path) {
   auto ret = new CuttlefishConfig();

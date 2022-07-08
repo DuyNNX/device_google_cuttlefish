@@ -356,6 +356,9 @@ class CuttlefishConfig {
   std::string ap_image_dev_path() const;
   void set_ap_image_dev_path(const std::string& dev_path);
 
+  void set_gem5_vmlinux_path(const std::string& gem5_vmlinux_path);
+  std::string gem5_vmlinux_path() const;
+
   class InstanceSpecific;
   class MutableInstanceSpecific;
 
