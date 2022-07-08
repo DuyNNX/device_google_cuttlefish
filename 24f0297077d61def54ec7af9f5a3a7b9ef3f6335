@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16e34e76_bcf0a72a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-07-08T06:35:59Z",
+      "side": 1,
+      "message": "I\u0027m appreciate with your help :)",
+      "parentUuid": "54ed35f8_9ac69805",
+      "revId": "24f0297077d61def54ec7af9f5a3a7b9ef3f6335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcfb4dc6_05a92ce5",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-07-08T06:13:29Z",
       "side": 1,
       "message": "what is the result value expected to be?",
+      "range": {
+        "startLine": 53,
+        "startChar": 8,
+        "endLine": 53,
+        "endChar": 29
+      },
+      "revId": "24f0297077d61def54ec7af9f5a3a7b9ef3f6335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08cc5de2_47bbb9e2",
+        "filename": "tests/wmediumd_control/src/com/android/cuttlefish/tests/WmediumdControlE2eTest.java",
+        "patchSetId": 36
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-07-08T06:35:59Z",
+      "side": 1,
+      "message": "ArrayList of StationInfo containing mac address, x/y position, and tx power.\n\nBut there\u0027s nothing to do with the result value of it, since the function checks the result value while parsing.\n\nI\u0027ll use the result value when more test methods like set_snr are added.",
+      "parentUuid": "fcfb4dc6_05a92ce5",
       "range": {
         "startLine": 53,
         "startChar": 8,
