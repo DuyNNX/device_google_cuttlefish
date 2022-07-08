@@ -34,9 +34,10 @@
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/kernel_args.h"
 #include "host/libs/vm_manager/crosvm_manager.h"
+#include "host/libs/vm_manager/gem5_manager.h"
 #include "host/libs/vm_manager/vm_manager.h"
 
-using cuttlefish::vm_manager::CrosvmManager;
+using cuttlefish::vm_manager::Gem5Manager;
 
 DECLARE_bool(pause_in_bootloader);
 DECLARE_string(vm_manager);
@@ -52,6 +53,9 @@ size_t WriteEnvironment(const CuttlefishConfig& config,
                         const std::string& env_path) {
   std::ostringstream env;
 
+  if (config.vm_manager() == Gem5Manager::name()) {
+    env << "bootcmd_android=printenv; boot_android virtio 0#misc" << '\0';
+  }
   if (!kernel_args.empty()) {
     env << "uenvcmd=setenv bootargs \"$cbootargs " << kernel_args << "\" && ";
   } else {

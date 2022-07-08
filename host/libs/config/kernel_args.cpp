@@ -24,11 +24,13 @@
 #include "common/libs/utils/environment.h"
 #include "common/libs/utils/files.h"
 #include "host/libs/config/cuttlefish_config.h"
+#include "host/libs/vm_manager/gem5_manager.h"
 #include "host/libs/vm_manager/qemu_manager.h"
 #include "host/libs/vm_manager/vm_manager.h"
 
 namespace cuttlefish {
 
+using vm_manager::Gem5Manager;
 using vm_manager::QemuManager;
 
 namespace {
@@ -53,7 +55,7 @@ std::vector<std::string> VmManagerKernelCmdline(
         // To update the pl011 address:
         // $ qemu-system-aarch64 -machine virt -cpu cortex-a57 -machine dumpdtb=virt.dtb
         // $ dtc -O dts -o virt.dts -I dtb virt.dtb
-        // In the virt.dts file, look for a uart node
+        // In the virt.dts file, look for the first uart node
         vm_manager_cmdline.push_back("earlycon=pl011,mmio32,0x9000000");
       }
     } else {
@@ -79,6 +81,15 @@ std::vector<std::string> VmManagerKernelCmdline(
       vm_manager_cmdline.push_back("ramoops.console_size=0x80000");
       vm_manager_cmdline.push_back("ramoops.record_size=0x80000");
       vm_manager_cmdline.push_back("ramoops.dump_oops=1");
+    }
+  } else if (config.vm_manager() == Gem5Manager::name()) {
+    if (config.enable_kernel_log()) {
+      vm_manager_cmdline.push_back("console=hvc0");
+
+      // To update the pl011 address, run "gem5.opt" and dump the system.dtb:
+      // $ dtc -O dts -o virt.dts -I dtb m5out/system.dtb
+      // In the virt.dts file, look for the first uart node
+      vm_manager_cmdline.push_back("earlycon=pl011,mmio32,0x1c090000");
     }
   }
 

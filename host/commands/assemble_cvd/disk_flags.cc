@@ -38,7 +38,6 @@
 #include "host/libs/config/data_image.h"
 #include "host/libs/config/inject.h"
 #include "host/libs/vm_manager/crosvm_manager.h"
-#include "host/libs/vm_manager/gem5_manager.h"
 
 // Taken from external/avb/libavb/avb_slot_verify.c; this define is not in the headers
 #define VBMETA_MAX_SIZE 65536ul
@@ -96,8 +95,6 @@ DECLARE_bool(protected_vm);
 DECLARE_bool(use_overlay);
 
 namespace cuttlefish {
-
-using vm_manager::Gem5Manager;
 
 Result<void> ResolveInstanceFiles() {
   CF_EXPECT(!FLAGS_system_image_dir.empty(),
@@ -328,13 +325,7 @@ class BootImageRepacker : public SetupFeature {
       return false;
     }
 
-    // Repacking a boot.img doesn't work with Gem5 because the user must always
-    // specify a vmlinux instead of an arm64 Image, and that file can be too
-    // large to be repacked. Skip repack of boot.img on Gem5, as we need to be
-    // able to extract the ramdisk.img in a later stage and so this step must
-    // not fail (..and the repacked kernel wouldn't be used anyway).
-    if (FLAGS_kernel_path.size() &&
-        config_.vm_manager() != Gem5Manager::name()) {
+    if (FLAGS_kernel_path.size()) {
       const std::string new_boot_image_path =
           config_.AssemblyPath("boot_repacked.img");
       bool success =
@@ -385,96 +376,6 @@ class BootImageRepacker : public SetupFeature {
   const CuttlefishConfig& config_;
 };
 
-class Gem5ImageUnpacker : public SetupFeature {
- public:
-  INJECT(Gem5ImageUnpacker(
-      const CuttlefishConfig& config,
-      BootImageRepacker& bir))
-      : config_(config),
-        bir_(bir) {}
-
-  // SetupFeature
-  std::string Name() const override { return "Gem5ImageUnpacker"; }
-
-  std::unordered_set<SetupFeature*> Dependencies() const override {
-    return {
-        static_cast<SetupFeature*>(&bir_),
-    };
-  }
-
-  bool Enabled() const override {
-    // Everything has a bootloader except gem5, so only run this for gem5
-    return config_.vm_manager() == Gem5Manager::name();
-  }
-
- protected:
-  Result<void> ResultSetup() override {
-    /* Unpack the original or repacked boot and vendor boot ramdisks, so that
-     * we have access to the baked bootconfig and raw compressed ramdisks.
-     * This allows us to emulate what a bootloader would normally do, which
-     * Gem5 can't support itself. This code also copies the kernel again
-     * (because Gem5 only supports raw vmlinux) and handles the bootloader
-     * binaries specially. This code is just part of the solution; it only
-     * does the parts which are instance agnostic.
-     */
-
-    CF_EXPECT(FileHasContent(FLAGS_boot_image), FLAGS_boot_image);
-    // The init_boot partition is be optional for testing boot.img
-    // with the ramdisk inside.
-    if (!FileHasContent(FLAGS_init_boot_image)) {
-      LOG(WARNING) << "File not found: " << FLAGS_init_boot_image;
-    }
-
-    CF_EXPECT(FileHasContent(FLAGS_vendor_boot_image), FLAGS_vendor_boot_image);
-
-    const std::string unpack_dir = config_.assembly_dir();
-
-    CF_EXPECT(UnpackBootImage(FLAGS_init_boot_image, unpack_dir),
-              "Failed to extract the init boot image");
-
-    CF_EXPECT(
-        UnpackVendorBootImageIfNotUnpacked(FLAGS_vendor_boot_image, unpack_dir),
-        "Failed to extract the vendor boot image");
-
-    // Assume the user specified a kernel manually which is a vmlinux
-    std::ofstream kernel(unpack_dir + "/kernel", std::ios_base::binary |
-                                                 std::ios_base::trunc);
-    std::ifstream vmlinux(FLAGS_kernel_path, std::ios_base::binary);
-    kernel << vmlinux.rdbuf();
-    kernel.close();
-
-    // Gem5 needs the bootloader binary to be a specific directory structure
-    // to find it. Create a 'binaries' directory and copy it into there
-    const std::string binaries_dir = unpack_dir + "/binaries";
-    CF_EXPECT(mkdir(binaries_dir.c_str(),
-                    S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH) == 0 ||
-                  errno == EEXIST,
-              "\"" << binaries_dir << "\": " << strerror(errno));
-    std::ofstream bootloader(binaries_dir + "/" +
-                             cpp_basename(FLAGS_bootloader),
-                             std::ios_base::binary | std::ios_base::trunc);
-    std::ifstream src_bootloader(FLAGS_bootloader, std::ios_base::binary);
-    bootloader << src_bootloader.rdbuf();
-    bootloader.close();
-
-    // Gem5 also needs the ARM version of the bootloader, even though it
-    // doesn't use it. It'll even open it to check it's a valid ELF file.
-    // Work around this by copying such a named file from the same directory
-    std::ofstream boot_arm(binaries_dir + "/boot.arm",
-                           std::ios_base::binary | std::ios_base::trunc);
-    std::ifstream src_boot_arm(cpp_dirname(FLAGS_bootloader) + "/boot.arm",
-                               std::ios_base::binary);
-    boot_arm << src_boot_arm.rdbuf();
-    boot_arm.close();
-
-    return {};
-  }
-
- private:
-  const CuttlefishConfig& config_;
-  BootImageRepacker& bir_;
-};
-
 class GeneratePersistentBootconfig : public SetupFeature {
  public:
   INJECT(GeneratePersistentBootconfig(
@@ -517,7 +418,6 @@ class GeneratePersistentBootconfig : public SetupFeature {
                             "\n") +
         "\n";
     LOG(DEBUG) << "bootconfig size is " << bootconfig.size();
-    ssize_t bytesWritten = WriteAll(bootconfig_fd, bootconfig);
     CF_EXPECT(WriteAll(bootconfig_fd, bootconfig) == bootconfig.size(),
               "Failed to write bootconfig to \"" << bootconfig_path << "\"");
     LOG(DEBUG) << "Bootconfig parameters from vendor boot image and config are "
@@ -527,36 +427,29 @@ class GeneratePersistentBootconfig : public SetupFeature {
               "`truncate --size=" << bootconfig.size() << " bytes "
                                   << bootconfig_path
                                   << "` failed:" << bootconfig_fd->StrError());
+    bootconfig_fd->Close();
 
-    if (config_.vm_manager() == Gem5Manager::name()) {
-      const off_t bootconfig_size_bytes_gem5 =
-          AlignToPowerOf2(bytesWritten, PARTITION_SIZE_SHIFT);
-      CF_EXPECT(bootconfig_fd->Truncate(bootconfig_size_bytes_gem5) == 0);
-      bootconfig_fd->Close();
-    } else {
-      bootconfig_fd->Close();
-      const off_t bootconfig_size_bytes = AlignToPowerOf2(
-          MAX_AVB_METADATA_SIZE + bootconfig.size(), PARTITION_SIZE_SHIFT);
+    const off_t bootconfig_size_bytes = AlignToPowerOf2(
+        MAX_AVB_METADATA_SIZE + bootconfig.size(), PARTITION_SIZE_SHIFT);
 
-      auto avbtool_path = HostBinaryPath("avbtool");
-      Command bootconfig_hash_footer_cmd(avbtool_path);
-      bootconfig_hash_footer_cmd.AddParameter("add_hash_footer");
-      bootconfig_hash_footer_cmd.AddParameter("--image");
-      bootconfig_hash_footer_cmd.AddParameter(bootconfig_path);
-      bootconfig_hash_footer_cmd.AddParameter("--partition_size");
-      bootconfig_hash_footer_cmd.AddParameter(bootconfig_size_bytes);
-      bootconfig_hash_footer_cmd.AddParameter("--partition_name");
-      bootconfig_hash_footer_cmd.AddParameter("bootconfig");
-      bootconfig_hash_footer_cmd.AddParameter("--key");
-      bootconfig_hash_footer_cmd.AddParameter(
-          DefaultHostArtifactsPath("etc/cvd_avb_testkey.pem"));
-      bootconfig_hash_footer_cmd.AddParameter("--algorithm");
-      bootconfig_hash_footer_cmd.AddParameter("SHA256_RSA4096");
-      int success = bootconfig_hash_footer_cmd.Start().Wait();
-      CF_EXPECT(
-          success == 0,
-          "Unable to run append hash footer. Exited with status " << success);
-    }
+    auto avbtool_path = HostBinaryPath("avbtool");
+    Command bootconfig_hash_footer_cmd(avbtool_path);
+    bootconfig_hash_footer_cmd.AddParameter("add_hash_footer");
+    bootconfig_hash_footer_cmd.AddParameter("--image");
+    bootconfig_hash_footer_cmd.AddParameter(bootconfig_path);
+    bootconfig_hash_footer_cmd.AddParameter("--partition_size");
+    bootconfig_hash_footer_cmd.AddParameter(bootconfig_size_bytes);
+    bootconfig_hash_footer_cmd.AddParameter("--partition_name");
+    bootconfig_hash_footer_cmd.AddParameter("bootconfig");
+    bootconfig_hash_footer_cmd.AddParameter("--key");
+    bootconfig_hash_footer_cmd.AddParameter(
+        DefaultHostArtifactsPath("etc/cvd_avb_testkey.pem"));
+    bootconfig_hash_footer_cmd.AddParameter("--algorithm");
+    bootconfig_hash_footer_cmd.AddParameter("SHA256_RSA4096");
+    int success = bootconfig_hash_footer_cmd.Start().Wait();
+    CF_EXPECT(
+        success == 0,
+        "Unable to run append hash footer. Exited with status " << success);
     return {};
   }
 
@@ -904,7 +797,6 @@ static fruit::Component<> DiskChangesComponent(const FetcherConfig* fetcher,
       .addMultibinding<SetupFeature, BootImageRepacker>()
       .addMultibinding<SetupFeature, VbmetaEnforceMinimumSize>()
       .addMultibinding<SetupFeature, BootloaderPresentCheck>()
-      .addMultibinding<SetupFeature, Gem5ImageUnpacker>()
       .install(FixedMiscImagePathComponent, &FLAGS_misc_image)
       .install(InitializeMiscImageComponent)
       .install(FixedDataImagePathComponent, &FLAGS_data_image)
@@ -1019,15 +911,6 @@ Result<void> CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
       if (!file.empty()) {
         CF_EXPECT(FileHasContent(file), "File not found: \"" << file << "\"");
       }
-    }
-    // Gem5 Simulate per-instance what the bootloader would usually do
-    // Since on other devices this runs every time, just do it here every time
-    if (config.vm_manager() == Gem5Manager::name()) {
-      RepackGem5BootImage(
-          instance.PerInstancePath("initrd.img"),
-          instance.persistent_bootconfig_path(),
-          config.assembly_dir(),
-          FLAGS_initramfs_path);
     }
   }
 
