@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "240b81aa_59f45bcd",
+        "filename": "tests/wmediumd_control/src/com/android/cuttlefish/wmediumdcontrol/tests/WmediumdControlE2eTest.java",
+        "patchSetId": 30
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-07-08T06:13:29Z",
+      "side": 1,
+      "message": "I don\u0027t have strong opinion, too. Either is okay for me.",
+      "parentUuid": "db2ce11a_f9356c0f",
+      "range": {
+        "startLine": 44,
+        "startChar": 13,
+        "endLine": 44,
+        "endChar": 28
+      },
+      "revId": "0d862872eb42d77715dcf9e51b6dd7fb71c2a65a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da1c7025_4df4b067",

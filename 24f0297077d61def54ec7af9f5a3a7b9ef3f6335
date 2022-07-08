@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54ed35f8_9ac69805",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 36
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-07-08T06:13:29Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "24f0297077d61def54ec7af9f5a3a7b9ef3f6335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcfb4dc6_05a92ce5",
+        "filename": "tests/wmediumd_control/src/com/android/cuttlefish/tests/WmediumdControlE2eTest.java",
+        "patchSetId": 36
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-07-08T06:13:29Z",
+      "side": 1,
+      "message": "what is the result value expected to be?",
+      "range": {
+        "startLine": 53,
+        "startChar": 8,
+        "endLine": 53,
+        "endChar": 29
+      },
+      "revId": "24f0297077d61def54ec7af9f5a3a7b9ef3f6335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
