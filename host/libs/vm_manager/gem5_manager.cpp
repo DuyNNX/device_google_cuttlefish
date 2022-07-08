@@ -90,7 +90,7 @@ void GenerateGem5File(const CuttlefishConfig& config) {
   starter_fs_ofstream << "  root = Root(full_system=True)\n";
   starter_fs_ofstream << "  mem_mode = " << cpu_class << ".memory_mode()\n";
   starter_fs_ofstream << "  has_caches = True if mem_mode == \"timing\" else False\n";
-  starter_fs_ofstream << "  root.system = devices.SimpleSystem(has_caches, args.mem_size, mem_mode=mem_mode, workload=ArmFsLinux(object_file=SysPaths.binary(\"" << config.assembly_dir() << "/kernel\")))\n";
+  starter_fs_ofstream << "  root.system = devices.SimpleSystem(has_caches, args.mem_size, mem_mode=mem_mode, workload=ArmFsLinux(object_file=\"" << config.gem5_vmlinux_path() << "\"))\n";
 
   // mem config and pci instantiate
   starter_fs_ofstream << fs_mem_pci;
@@ -101,7 +101,6 @@ void GenerateGem5File(const CuttlefishConfig& config) {
   starter_fs_ofstream << "  root.system.realview.setupBootLoader(root.system, SysPaths.binary, \"" << config.bootloader() << "\")\n";
   starter_fs_ofstream << "  root.system.workload.dtb_filename = os.path.join(m5.options.outdir, 'system.dtb')\n";
   starter_fs_ofstream << "  root.system.generateDtb(root.system.workload.dtb_filename)\n";
-  starter_fs_ofstream << "  root.system.workload.initrd_filename = \"" << instance.PerInstancePath("initrd.img") << "\"\n";
 
   //kernel cmd
   starter_fs_ofstream << fs_kernel_cmd << "\n";
