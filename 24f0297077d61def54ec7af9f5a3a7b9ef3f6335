@@ -36,6 +36,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f612b94e_2ebef691",
+        "filename": "tests/wmediumd_control/src/com/android/cuttlefish/tests/WmediumdControlE2eTest.java",
+        "patchSetId": 36
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2022-07-11T01:29:49Z",
+      "side": 1,
+      "message": "Instead just return, how about make test fail when connecting to WiFi is failed, using like assertTrue? Or I think it is also OK to leave it as is because this test is about wmediumd_control and check WiFi connection for Cloud Android at another test.",
+      "revId": "24f0297077d61def54ec7af9f5a3a7b9ef3f6335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcfb4dc6_05a92ce5",
@@ -79,6 +96,23 @@
         "endLine": 53,
         "endChar": 29
       },
+      "revId": "24f0297077d61def54ec7af9f5a3a7b9ef3f6335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e54ccaa_beb078d6",
+        "filename": "tests/wmediumd_control/src/com/android/cuttlefish/tests/WmediumdControlRunner.java",
+        "patchSetId": 36
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1689978
+      },
+      "writtenOn": "2022-07-11T01:29:49Z",
+      "side": 1,
+      "message": "Expected value is the first parameter of assertEquals. So, please change the order of this argument.",
       "revId": "24f0297077d61def54ec7af9f5a3a7b9ef3f6335",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
