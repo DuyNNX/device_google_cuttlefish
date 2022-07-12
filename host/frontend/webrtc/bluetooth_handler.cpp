@@ -38,6 +38,7 @@ BluetoothHandler::BluetoothHandler(
 
 BluetoothHandler::~BluetoothHandler() {
   // Send a message to the looper to shut down.
+  LOG(INFO) << "ENTER BluetoothHandler destructor";
   uint64_t v = 1;
   shutdown_->Write(&v, sizeof(v));
   // Shut down the socket as well.  Not strictly necessary.
@@ -46,6 +47,7 @@ BluetoothHandler::~BluetoothHandler() {
 }
 
 void BluetoothHandler::ReadLoop() {
+  LOG(INFO) << "ENTER BluetoothHandler readloop";
   while (1) {
     uint8_t buffer[4096];
 
@@ -72,6 +74,7 @@ void BluetoothHandler::ReadLoop() {
 }
 
 void BluetoothHandler::handleMessage(const uint8_t *msg, size_t len) {
+  LOG(INFO) << "ENTER BluetoothHandler handleMessage";
   size_t sent = 0;
   while (sent < len) {
     auto this_sent = rootcanal_socket_->Write(&msg[sent], len - sent);
