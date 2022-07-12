@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "756ec705_44c310e0",
+        "filename": "host/frontend/webrtc/client/client.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1463276
+      },
+      "writtenOn": "2022-07-12T22:43:26Z",
+      "side": 1,
+      "message": "QQ... Is it ok to have a dependency on this artifact in AOSP?",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 106
+      },
+      "revId": "c0cff38c5ac947a7137951dfc2b88da5032a8a63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
