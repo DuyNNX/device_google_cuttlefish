@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c51c3fa_f62c9635",
+        "filename": "host/commands/cvd_import_locations/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-07-12T21:09:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3742fa23_d3c1068c",
+      "range": {
+        "startLine": 115,
+        "startChar": 22,
+        "endLine": 115,
+        "endChar": 31
+      },
+      "revId": "d9ef1f1d34f86882a0508d93db62a4b546dbd60f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85019552_d47ef949",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-12T19:56:36Z",
       "side": 1,
       "message": "nit: please use curly brackets",
+      "range": {
+        "startLine": 53,
+        "startChar": 20,
+        "endLine": 53,
+        "endChar": 29
+      },
+      "revId": "d9ef1f1d34f86882a0508d93db62a4b546dbd60f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38999950_e240ee25",
+        "filename": "host/commands/cvd_update_location/main.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-07-12T21:09:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85019552_d47ef949",
       "range": {
         "startLine": 53,
         "startChar": 20,
