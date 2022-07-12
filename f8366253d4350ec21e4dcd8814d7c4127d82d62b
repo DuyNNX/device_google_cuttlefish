@@ -39,6 +39,30 @@
       },
       "revId": "f8366253d4350ec21e4dcd8814d7c4127d82d62b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc6afced_f57341a8",
+        "filename": "shared/api_level.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2022-07-12T13:03:16Z",
+      "side": 1,
+      "message": "I tried to play with .mk and .bp files, but was unable to find a working solution.\nThe only thing I could do was to add a redundant -DPRODUCT_SHIPPING_API_LEVEL\u003d33 in host/commands/metrics/Android.bp and a note in shared/device.mk as a reminder to update the other value...",
+      "parentUuid": "d6b19850_581da579",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 37
+      },
+      "revId": "f8366253d4350ec21e4dcd8814d7c4127d82d62b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6302e0b7_708464d4",
+        "filename": "host/commands/metrics/utils.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2022-07-12T13:03:16Z",
+      "side": 1,
+      "message": "@tristan, while for the local clearcut instance it\u0027s working fine, for the real Clearcut this is failing with error 35 (CURLE_SSL_CONNECT_ERROR): error:100000f7:SSL routines:OPENSSL_internal:WRONG_VERSION_NUMBER.\nCan you help me with this?",
+      "revId": "ecefc4a3c6b7e4e77c7e5b30c1ed32f0325ba6db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

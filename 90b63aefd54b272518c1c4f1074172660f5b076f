@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f73be92f_2e4090b6",
+        "filename": "host/libs/metrics/metrics_receiver.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2022-07-12T13:03:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc3e23b4_0528cf30",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 1
+      },
+      "revId": "90b63aefd54b272518c1c4f1074172660f5b076f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19d104b5_902656d7",
@@ -37,6 +61,30 @@
       "writtenOn": "2021-08-24T22:05:35Z",
       "side": 1,
       "message": "When hvcs are bumped, the sepolicy for various devices like gpu needs to be bumped too, because more PCI devices are in use.",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 39
+      },
+      "revId": "90b63aefd54b272518c1c4f1074172660f5b076f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "594b66c4_b448ccfe",
+        "filename": "host/libs/vm_manager/vm_manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2022-07-12T13:03:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19d104b5_902656d7",
       "range": {
         "startLine": 43,
         "startChar": 2,
