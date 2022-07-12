@@ -16,6 +16,24 @@
       "message": "nit: extra line",
       "revId": "a8e2aeb0c60a7919a28c48cff41bae745652da05",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28b0c036_2b94dce7",
+        "filename": "host/commands/gnss_grpc_proxy/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-07-12T17:22:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3296224_e686f3c7",
+      "revId": "a8e2aeb0c60a7919a28c48cff41bae745652da05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
