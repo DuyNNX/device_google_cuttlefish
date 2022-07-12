@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b21d08e8_f3874ede",
+        "filename": "host/commands/cvd_import_locations/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-07-12T18:41:22Z",
+      "side": 1,
+      "message": "Removed and updated now",
+      "parentUuid": "d646ca9e_341f5a8b",
+      "range": {
+        "startLine": 114,
+        "startChar": 4,
+        "endLine": 114,
+        "endChar": 55
+      },
+      "revId": "6450112de429f7dacee1f656c1c276eb9384c4e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbc671ea_bb54d02c",
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "`CF_EXPECT` doesn\u0027t print anything on its own, the returned `Result` carries a debugging message but the caller decides whether or not to print that message.",
       "parentUuid": "61de94bb_26d81afd",
+      "range": {
+        "startLine": 49,
+        "startChar": 7,
+        "endLine": 49,
+        "endChar": 12
+      },
+      "revId": "6450112de429f7dacee1f656c1c276eb9384c4e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13f9902a_182f98dc",
+        "filename": "host/commands/cvd_update_location/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-07-12T18:41:22Z",
+      "side": 1,
+      "message": "I updated the header to return the status instead of the reply message that I don\u0027t use it usually , and I added validation in case of server errors to callers",
+      "parentUuid": "4e91b43c_4704f897",
       "range": {
         "startLine": 49,
         "startChar": 7,
