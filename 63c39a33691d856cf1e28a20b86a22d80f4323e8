@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eac45d75_d2066f66",
+        "filename": "guest/hals/confirmationui/TrustyConfirmationUI.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-07-12T23:48:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bce4cf37_0de8d6d0",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 76
+      },
+      "revId": "63c39a33691d856cf1e28a20b86a22d80f4323e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3936b58d_8c2c192e",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-07T21:57:31Z",
       "side": 1,
       "message": "Please compare against `QemuManager::name()`:\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/vm_manager/qemu_manager.h;l\u003d32;drc\u003d86c60aa717425afb5e68db355b70280500a8b720",
+      "range": {
+        "startLine": 103,
+        "startChar": 53,
+        "endLine": 103,
+        "endChar": 63
+      },
+      "revId": "63c39a33691d856cf1e28a20b86a22d80f4323e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9326989_9e4a9560",
+        "filename": "host/libs/config/bootconfig_args.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-07-12T23:48:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3936b58d_8c2c192e",
       "range": {
         "startLine": 103,
         "startChar": 53,
