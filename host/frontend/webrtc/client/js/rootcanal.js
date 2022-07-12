@@ -51,6 +51,7 @@ function rootCanalAddString(array, pos, val) {
 }
 
 function createRootcanalMessage(command, args) {
+  console.log("=========createRootcanalMessage========");
   let messageSize = rootCanalCalculateMessageSize(command, args);
   let arrayBuffer = new ArrayBuffer(messageSize);
   let array = new Uint8Array(arrayBuffer);
@@ -61,8 +62,10 @@ function createRootcanalMessage(command, args) {
 
   for (let i = 0; i < args.length; i++) {
     pos = rootCanalAddString(array, pos, args[i]);
+    console.log("args[ " +i + "] = " + args[i]);
   }
 
+  console.log("Array = " + array);
   return array;
 }
 
