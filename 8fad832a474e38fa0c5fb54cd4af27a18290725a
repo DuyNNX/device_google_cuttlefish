@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19ef0589_f71fc05d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-07-12T08:46:26Z",
+      "side": 1,
+      "message": "With patchset 1, I checked it works fine locally and at forrest-ui.\n\nIt works fine locally with patchset 3 as well, but I\u0027m checking whether it works well at forrest-ui.\nhttps://android-build.googleplex.com/builds/abtd/run/L24200000955443207",
+      "revId": "8fad832a474e38fa0c5fb54cd4af27a18290725a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
