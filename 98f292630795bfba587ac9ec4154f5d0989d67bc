@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84277660_a1fce023",
+        "filename": "host/frontend/webrtc/client/js/cf_webrtc.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-12T02:13:52Z",
+      "side": 1,
+      "message": "I tracked this down a few steps and `infra_config.iceServers` seems correct:\n\n - [caller of createPeerConnection](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/frontend/webrtc/client/js/cf_webrtc.js;l\u003d491;drc\u003d1ac24313c35a39704ab9b77fb6db9e0812020b4d)\n - [called by createPeerConnection to get an instance holding infra_config](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/frontend/webrtc_operator/assets/js/server_connector.js;l\u003d220;drc\u003d1eda65b6145d17141b1f74d33ce304f782e5870c)\n - [called to load the device config from an external API](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/frontend/webrtc_operator/assets/js/server_connector.js;l\u003d243;drc\u003d1eda65b6145d17141b1f74d33ce304f782e5870c)\n\nthen.. \n\n - [new HTTP API definition](https://github.com/google/android-cuttlefish/blob/a7edf7da03f493fbd2806dba6b83b64388ed4783/host/frontend/liboperator/operator/operator.go#L98)\n - [new HTTP API type](https://github.com/google/android-cuttlefish/blob/a7edf7da03f493fbd2806dba6b83b64388ed4783/host/frontend/liboperator/api/v1/messages.go#L57)\n \nor alternatively...\n\n - [legacy HTTP API handler](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/frontend/webrtc_operator/server.cpp;l\u003d93;drc\u003db9e77f7e8dc87f398e1a66961da3aa488af6a0d1)\n - [legacy HTTP API implementation](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/frontend/webrtc_operator/client_handler.cpp;l\u003d348;drc\u003db9e77f7e8dc87f398e1a66961da3aa488af6a0d1)\n - [legacy HTTP API type](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/frontend/webrtc_operator/server_config.cpp;l\u003d41;drc\u003d35efc612ce9feb7d6366687d33e5bdaefd4092ee)\n \nIs there some other source that\u0027s producing these `iceServers` instance members?",
+      "range": {
+        "startLine": 469,
+        "startChar": 44,
+        "endLine": 469,
+        "endChar": 54
+      },
+      "revId": "98f292630795bfba587ac9ec4154f5d0989d67bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
