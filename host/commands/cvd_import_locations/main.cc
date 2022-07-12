@@ -88,6 +88,7 @@ int ImportLocationsCvdMain(int argc, char** argv) {
 
   LOG(INFO) << "Server port: " << server_port << " socket: " << socket_name
             << std::endl;
+  // TODO: Lower and validate
   if (FLAGS_format == "gpx" || FLAGS_format == "GPX") {
     isOk =
         GpxParser::parseFile(FLAGS_file_path.c_str(), &gps_locations, &error);
@@ -111,8 +112,8 @@ int ImportLocationsCvdMain(int argc, char** argv) {
     std::string elevation = std::to_string(itr.elevation);
 
     std::string formatted_location =
-        gpsclient.FormatGps(latitude, longitude, elevation, timestamp, true);
-    auto status = gpsclient.SendGps(formatted_location);
+        gpsclient.FormatGps(latitude, longitude, elevation);
+    auto status = gpsclient.SendSingleGpsLoc(formatted_location);
     CHECK(status.ok()) << "Failed to send gps location data \n";
     if (!status.ok()) {
       return 1;
