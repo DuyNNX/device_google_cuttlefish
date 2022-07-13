@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18c6ff66_024526e1",
+        "filename": "tests/wmediumd_control/src/com/android/cuttlefish/tests/WmediumdControlRunner.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-07-13T04:03:49Z",
+      "side": 1,
+      "message": "how about negative value? do we need to add \u0027--\u0027?",
+      "range": {
+        "startLine": 62,
+        "startChar": 66,
+        "endLine": 62,
+        "endChar": 150
+      },
+      "revId": "c1bfdc3cc1283305fb1bbe83eb1d2889963c040d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
