@@ -92,9 +92,9 @@ fruit::Component<fruit::Required<const CuttlefishConfig>, VmManager>
 VmManagerComponent() {
   return fruit::createComponent()
       .registerProvider([](const CuttlefishConfig& config) {
-        auto vmm = GetVmManager(config.vm_manager(), config.target_arch());
+        auto vmm = GetVmManager(config.vm_manager(), config.ForDefaultInstance().target_arch());
         CHECK(vmm) << "Invalid VMM/Arch: \"" << config.vm_manager() << "\""
-                   << (int)config.target_arch() << "\"";
+                   << (int)config.ForDefaultInstance().target_arch() << "\"";
         return vmm.release();  // fruit takes ownership of raw pointers
       })
       .addMultibinding<CommandSource, VmmCommands>()

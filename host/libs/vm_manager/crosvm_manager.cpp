@@ -261,12 +261,12 @@ Result<std::vector<Command>> CrosvmManager::StartCommands(
   crosvm_cmd.AddHvcReadOnly(instance.kernel_log_pipe_name(),
                             config.enable_kernel_log());
 
-  if (config.console()) {
+  if (config.ForDefaultInstance().console()) {
     // stdin is the only currently supported way to write data to a serial port in
     // crosvm. A file (named pipe) is used here instead of stdout to ensure only
     // the serial port output is received by the console forwarder as crosvm may
     // print other messages to stdout.
-    if (config.kgdb() || config.use_bootloader()) {
+    if (instance.kgdb() || instance.use_bootloader()) {
       crosvm_cmd.AddSerialConsoleReadWrite(instance.console_out_pipe_name(),
                                            instance.console_in_pipe_name(),
                                            config.enable_kernel_log());
@@ -287,7 +287,7 @@ Result<std::vector<Command>> CrosvmManager::StartCommands(
     // In kgdb mode, earlycon is an interactive console, and so early
     // dmesg will go there instead of the kernel.log
     if (config.enable_kernel_log() &&
-        (config.kgdb() || config.use_bootloader())) {
+        (instance.kgdb() || instance.use_bootloader())) {
       crosvm_cmd.AddSerialConsoleReadOnly(instance.kernel_log_pipe_name());
     }
 
@@ -452,4 +452,3 @@ Result<std::vector<Command>> CrosvmManager::StartCommands(
 
 } // namespace vm_manager
 } // namespace cuttlefish
-
