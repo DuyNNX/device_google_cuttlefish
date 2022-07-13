@@ -12,3 +12,5 @@ droidcore: $(cvd_bin) $(fetcher_bin)
 # Build and store them on the build server.
 $(call dist-for-goals, dist_files, $(cvd_bin))
 $(call dist-for-goals, dist_files, $(fetcher_bin))
+
+# COMMIT TEST
