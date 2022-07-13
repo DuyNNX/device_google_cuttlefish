@@ -68,7 +68,8 @@ void GenerateGem5File(const CuttlefishConfig& config) {
   std::string mem_ranks = "None";
 
   // start generating starter_fs.py
-  std::string fs_path = config.gem5_binary_dir() + "/configs/example/arm/starter_fs.py";
+  std::string fs_path = config.ForDefaultInstance().gem5_binary_dir() +
+                        "/configs/example/arm/starter_fs.py";
   std::ofstream starter_fs_ofstream(fs_path.c_str());
   starter_fs_ofstream << fs_header << "\n";
 
@@ -160,7 +161,7 @@ Result<std::vector<Command>> Gem5Manager::StartCommands(
                ? StopperResult::kStopCrash
                : StopperResult::kStopFailure;
   };
-  std::string gem5_binary = config.gem5_binary_dir();
+  std::string gem5_binary = config.ForDefaultInstance().gem5_binary_dir();
   switch (arch_) {
     case Arch::Arm:
     case Arch::Arm64:
@@ -175,11 +176,13 @@ Result<std::vector<Command>> Gem5Manager::StartCommands(
   GenerateGem5File(config);
 
   Command gem5_cmd(gem5_binary, stop);
-  gem5_cmd.AddParameter(config.gem5_binary_dir(), "/configs/example/arm/starter_fs.py");
+  gem5_cmd.AddParameter(config.ForDefaultInstance().gem5_binary_dir(),
+                        "/configs/example/arm/starter_fs.py");
 
   // restore checkpoint case
-  if(config.gem5_checkpoint_dir() != "") {
-    gem5_cmd.AddParameter("--restore=", config.gem5_checkpoint_dir());
+  if (config.ForDefaultInstance().gem5_checkpoint_dir() != "") {
+    gem5_cmd.AddParameter("--restore=",
+                          config.ForDefaultInstance().gem5_checkpoint_dir());
   }
 
   gem5_cmd.AddParameter("--mem-size=", config.memory_mb() * 1024ULL * 1024ULL);
