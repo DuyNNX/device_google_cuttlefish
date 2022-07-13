@@ -48,7 +48,7 @@ class ConsoleForwarder : public CommandSource, public DiagnosticInformation {
 
   // SetupFeature
   std::string Name() const override { return "ConsoleForwarder"; }
-  bool Enabled() const override { return config_.console(); }
+  bool Enabled() const override { return instance_.console(); }
 
  private:
   std::unordered_set<SetupFeature*> Dependencies() const override { return {}; }
