@@ -286,7 +286,7 @@ std::string USAGE_MESSAGE =
     "\"build_id\" - build \"build_id\" for \"aosp_cf_x86_phone-userdebug\"\n";
 
 std::unique_ptr<CredentialSource> TryOpenServiceAccountFile(
-    CurlWrapper& curl, const std::string& path) {
+    HttpClient& http_client, const std::string& path) {
   LOG(VERBOSE) << "Attempting to open service account file \"" << path << "\"";
   Json::CharReaderBuilder builder;
   std::ifstream ifs(path);
@@ -299,8 +299,8 @@ std::unique_ptr<CredentialSource> TryOpenServiceAccountFile(
   }
   static constexpr char BUILD_SCOPE[] =
       "https://www.googleapis.com/auth/androidbuild.internal";
-  auto result =
-      ServiceAccountOauthCredentialSource::FromJson(curl, content, BUILD_SCOPE);
+  auto result = ServiceAccountOauthCredentialSource::FromJson(
+      http_client, content, BUILD_SCOPE);
   if (!result.ok()) {
     LOG(VERBOSE) << "Failed to load service account json file: \n"
                  << result.error();
@@ -330,8 +330,8 @@ Result<void> FetchCvdMain(int argc, char** argv) {
 
   curl_global_init(CURL_GLOBAL_DEFAULT);
   {
-    auto curl = CurlWrapper::Create();
-    auto retrying_curl = CurlWrapper::WithServerErrorRetry(
+    auto curl = HttpClient::CurlClient();
+    auto retrying_curl = HttpClient::CurlClientWithServerErrorRetry(
         *curl, 10, std::chrono::milliseconds(5000));
     std::unique_ptr<CredentialSource> credential_source;
     if (auto crds = TryOpenServiceAccountFile(*curl, FLAGS_credential_source)) {
