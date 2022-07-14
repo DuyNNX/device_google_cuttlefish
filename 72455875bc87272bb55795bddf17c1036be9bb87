@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce288f7d_9e5eb3a2",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-07-14T21:59:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbb8b6b2_7adbf269",
+      "range": {
+        "startLine": 502,
+        "startChar": 49,
+        "endLine": 502,
+        "endChar": 60
+      },
+      "revId": "72455875bc87272bb55795bddf17c1036be9bb87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b956ed9_5a7cf51c",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8e9c2be_80b0114d",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-07-14T21:59:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b956ed9_5a7cf51c",
+      "range": {
+        "startLine": 652,
+        "startChar": 2,
+        "endLine": 652,
+        "endChar": 57
+      },
+      "revId": "72455875bc87272bb55795bddf17c1036be9bb87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6128f8d0_b34eaa08",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-07-14T17:11:11Z",
       "side": 1,
       "message": "nit: remove commented code",
+      "range": {
+        "startLine": 660,
+        "startChar": 2,
+        "endLine": 661,
+        "endChar": 70
+      },
+      "revId": "72455875bc87272bb55795bddf17c1036be9bb87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99305f9e_e59ae5b0",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-07-14T21:59:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6128f8d0_b34eaa08",
       "range": {
         "startLine": 660,
         "startChar": 2,
