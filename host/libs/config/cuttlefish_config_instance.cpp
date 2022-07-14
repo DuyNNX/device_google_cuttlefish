@@ -34,6 +34,47 @@ std::string IdToName(const std::string& id) { return kCvdNamePrefix + id; }
 }  // namespace
 
 static constexpr char kInstanceDir[] = "instance_dir";
+static constexpr char kSerialNumber[] = "serial_number";
+static constexpr char kVirtualDiskPaths[] = "virtual_disk_paths";
+static constexpr char kGnssGrpcProxyServerPort[] =
+    "gnss_grpc_proxy_server_port";
+static constexpr char kGnssFilePath[] = "gnss_file_path";
+static constexpr char kFixedLocationFilePath[] = "fixed_location_file_path";
+static constexpr char kGem5BinaryDir[] = "gem5_binary_dir";
+static constexpr char kGem5CheckpointDir[] = "gem5_checkpoint_dir";
+static constexpr char kKgdb[] = "kgdb";
+static constexpr char kTargetArch[] = "target_arch";
+static constexpr char kConsole[] = "console";
+static constexpr char kModemSimulatorPorts[] = "modem_simulator_ports";
+static constexpr char kMobileBridgeName[] = "mobile_bridge_name";
+static constexpr char kMobileTapName[] = "mobile_tap_name";
+static constexpr char kWifiTapName[] = "wifi_tap_name";
+static constexpr char kEthernetTapName[] = "ethernet_tap_name";
+static constexpr char kUseAllocd[] = "use_allocd";
+static constexpr char kSessionId[] = "session_id";
+static constexpr char kVsockGuestCid[] = "vsock_guest_cid";
+static constexpr char kUuid[] = "uuid";
+static constexpr char kHostPort[] = "adb_host_port";
+static constexpr char kModemSimulatorId[] = "modem_simulator_host_id";
+static constexpr char kAdbIPAndPort[] = "adb_ip_and_port";
+static constexpr char kQemuVncServerPort[] = "qemu_vnc_server_port";
+static constexpr char kTouchServerPort[] = "touch_server_port";
+static constexpr char kKeyboardServerPort[] = "keyboard_server_port";
+static constexpr char kTombstoneReceiverPort[] = "tombstone_receiver_port";
+static constexpr char kVehicleHalServerPort[] = "vehicle_hal_server_port";
+static constexpr char kAudioControlServerPort[] = "audiocontrol_server_port";
+static constexpr char kConfigServerPort[] = "config_server_port";
+static constexpr char kCameraServerPort[] = "camera_server_port";
+static constexpr char kWebrtcDeviceId[] = "webrtc_device_id";
+static constexpr char kStartSigServer[] = "webrtc_start_sig_server";
+static constexpr char kStartSigServerProxy[] = "webrtc_start_sig_server_proxy";
+static constexpr char kStartWmediumd[] = "start_wmediumd";
+static constexpr char kStartRootcanal[] = "start_rootcanal";
+static constexpr char kStartAp[] = "start_ap";
+static constexpr char kWifiMacPrefix[] = "wifi_mac_prefix";
+
+/********MutableInstanceSpecific ********/
+
 CuttlefishConfig::MutableInstanceSpecific::MutableInstanceSpecific(
     CuttlefishConfig* config, const std::string& id)
     : config_(config), id_(id) {
@@ -45,6 +86,175 @@ Json::Value* CuttlefishConfig::MutableInstanceSpecific::Dictionary() {
   return &(*config_->dictionary_)[kInstances][id_];
 }
 
+void CuttlefishConfig::MutableInstanceSpecific::set_serial_number(
+    const std::string& serial_number) {
+  (*Dictionary())[kSerialNumber] = serial_number;
+}
+
+void CuttlefishConfig::MutableInstanceSpecific::set_gnss_grpc_proxy_server_port(
+    int gnss_grpc_proxy_server_port) {
+  (*Dictionary())[kGnssGrpcProxyServerPort] = gnss_grpc_proxy_server_port;
+}
+
+void CuttlefishConfig::MutableInstanceSpecific::set_virtual_disk_paths(
+    const std::vector<std::string>& virtual_disk_paths) {
+  Json::Value virtual_disks_json_obj(Json::arrayValue);
+  for (const auto& arg : virtual_disk_paths) {
+    virtual_disks_json_obj.append(arg);
+  }
+  (*Dictionary())[kVirtualDiskPaths] = virtual_disks_json_obj;
+}
+
+void CuttlefishConfig::MutableInstanceSpecific::set_gnss_file_path(
+  const std::string& gnss_file_path) {
+  (*Dictionary())[kGnssFilePath] = gnss_file_path;
+}
+
+void CuttlefishConfig::MutableInstanceSpecific::set_fixed_location_file_path(
+    const std::string& fixed_location_file_path) {
+  (*Dictionary())[kFixedLocationFilePath] = fixed_location_file_path;
+}
+
+void CuttlefishConfig::MutableInstanceSpecific::set_gem5_binary_dir(const std::string& gem5_binary_dir) {
+  (*Dictionary())[kGem5BinaryDir] = gem5_binary_dir;
+}
+
+void CuttlefishConfig::MutableInstanceSpecific::set_gem5_checkpoint_dir(const std::string& gem5_checkpoint_dir) {
+  (*Dictionary())[kGem5CheckpointDir] = gem5_checkpoint_dir;
+}
+
+void CuttlefishConfig::MutableInstanceSpecific::set_kgdb(bool kgdb) {
+  (*Dictionary())[kKgdb] = kgdb;
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_target_arch(Arch target_arch) {
+  (*Dictionary())[kTargetArch] = static_cast<int>(target_arch);
+}
+
+void CuttlefishConfig::MutableInstanceSpecific::set_console(bool console) {
+  (*Dictionary())[kConsole] = console;
+}
+
+void CuttlefishConfig::MutableInstanceSpecific::set_modem_simulator_ports(
+    const std::string& modem_simulator_ports) {
+  (*Dictionary())[kModemSimulatorPorts] = modem_simulator_ports;
+}
+
+void CuttlefishConfig::MutableInstanceSpecific::set_mobile_bridge_name(
+    const std::string& mobile_bridge_name) {
+  (*Dictionary())[kMobileBridgeName] = mobile_bridge_name;
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_mobile_tap_name(
+    const std::string& mobile_tap_name) {
+  (*Dictionary())[kMobileTapName] = mobile_tap_name;
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_wifi_tap_name(
+    const std::string& wifi_tap_name) {
+  (*Dictionary())[kWifiTapName] = wifi_tap_name;
+}
+
+void CuttlefishConfig::MutableInstanceSpecific::set_ethernet_tap_name(
+    const std::string& ethernet_tap_name) {
+  (*Dictionary())[kEthernetTapName] = ethernet_tap_name;
+}
+
+void CuttlefishConfig::MutableInstanceSpecific::set_use_allocd(
+    bool use_allocd) {
+  (*Dictionary())[kUseAllocd] = use_allocd;
+}
+
+void CuttlefishConfig::MutableInstanceSpecific::set_session_id(
+    uint32_t session_id) {
+  (*Dictionary())[kSessionId] = session_id;
+}
+
+void CuttlefishConfig::MutableInstanceSpecific::set_vsock_guest_cid(
+    int vsock_guest_cid) {
+  (*Dictionary())[kVsockGuestCid] = vsock_guest_cid;
+}
+
+void CuttlefishConfig::MutableInstanceSpecific::set_uuid(const std::string& uuid) {
+  (*Dictionary())[kUuid] = uuid;
+}
+
+void CuttlefishConfig::MutableInstanceSpecific::set_adb_host_port(int port) {
+  (*Dictionary())[kHostPort] = port;
+}
+
+void CuttlefishConfig::MutableInstanceSpecific::set_modem_simulator_host_id(
+    int id) {
+  (*Dictionary())[kModemSimulatorId] = id;
+}
+
+void CuttlefishConfig::MutableInstanceSpecific::set_adb_ip_and_port(
+    const std::string& ip_port) {
+  (*Dictionary())[kAdbIPAndPort] = ip_port;
+}
+
+void CuttlefishConfig::MutableInstanceSpecific::set_qemu_vnc_server_port(
+    int qemu_vnc_server_port) {
+  (*Dictionary())[kQemuVncServerPort] = qemu_vnc_server_port;
+}
+
+void CuttlefishConfig::MutableInstanceSpecific::set_touch_server_port(int touch_server_port) {
+  (*Dictionary())[kTouchServerPort] = touch_server_port;
+}
+
+void CuttlefishConfig::MutableInstanceSpecific::set_keyboard_server_port(int keyboard_server_port) {
+  (*Dictionary())[kKeyboardServerPort] = keyboard_server_port;
+}
+
+void CuttlefishConfig::MutableInstanceSpecific::set_tombstone_receiver_port(int tombstone_receiver_port) {
+  (*Dictionary())[kTombstoneReceiverPort] = tombstone_receiver_port;
+}
+
+void CuttlefishConfig::MutableInstanceSpecific::set_vehicle_hal_server_port(int vehicle_hal_server_port) {
+  (*Dictionary())[kVehicleHalServerPort] = vehicle_hal_server_port;
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_audiocontrol_server_port(int audiocontrol_server_port) {
+  (*Dictionary())[kAudioControlServerPort] = audiocontrol_server_port;
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_config_server_port(int config_server_port) {
+  (*Dictionary())[kConfigServerPort] = config_server_port;
+}
+
+void CuttlefishConfig::MutableInstanceSpecific::set_camera_server_port(
+    int camera_server_port) {
+  (*Dictionary())[kCameraServerPort] = camera_server_port;
+}
+
+void CuttlefishConfig::MutableInstanceSpecific::set_webrtc_device_id(
+    const std::string& id) {
+  (*Dictionary())[kWebrtcDeviceId] = id;
+}
+
+void CuttlefishConfig::MutableInstanceSpecific::set_start_webrtc_signaling_server(bool start) {
+  (*Dictionary())[kStartSigServer] = start;
+}
+
+void CuttlefishConfig::MutableInstanceSpecific::
+    set_start_webrtc_sig_server_proxy(bool start) {
+  (*Dictionary())[kStartSigServerProxy] = start;
+}
+
+void CuttlefishConfig::MutableInstanceSpecific::set_start_wmediumd(bool start) {
+  (*Dictionary())[kStartWmediumd] = start;
+}
+
+void CuttlefishConfig::MutableInstanceSpecific::set_start_rootcanal(
+    bool start) {
+  (*Dictionary())[kStartRootcanal] = start;
+}
+
+void CuttlefishConfig::MutableInstanceSpecific::set_start_ap(bool start) {
+  (*Dictionary())[kStartAp] = start;
+}
+
+void CuttlefishConfig::MutableInstanceSpecific::set_wifi_mac_prefix(
+    int wifi_mac_prefix) {
+  (*Dictionary())[kWifiMacPrefix] = wifi_mac_prefix;
+}
+
+/********InstanceSpecific ********/
 const Json::Value* CuttlefishConfig::InstanceSpecific::Dictionary() const {
   return &(*config_->dictionary_)[kInstances][id_];
 }
@@ -63,16 +273,10 @@ std::string CuttlefishConfig::InstanceSpecific::instance_internal_dir() const {
 // forces.
 bool CuttlefishConfig::InstanceSpecific::use_bootloader() const { return true; };
 
-static constexpr char kSerialNumber[] = "serial_number";
 std::string CuttlefishConfig::InstanceSpecific::serial_number() const {
   return (*Dictionary())[kSerialNumber].asString();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_serial_number(
-    const std::string& serial_number) {
-  (*Dictionary())[kSerialNumber] = serial_number;
-}
 
-static constexpr char kVirtualDiskPaths[] = "virtual_disk_paths";
 std::vector<std::string> CuttlefishConfig::InstanceSpecific::virtual_disk_paths() const {
   std::vector<std::string> virtual_disks;
   auto virtual_disks_json_obj = (*Dictionary())[kVirtualDiskPaths];
@@ -80,14 +284,6 @@ std::vector<std::string> CuttlefishConfig::InstanceSpecific::virtual_disk_paths(
     virtual_disks.push_back(disk.asString());
   }
   return virtual_disks;
-}
-void CuttlefishConfig::MutableInstanceSpecific::set_virtual_disk_paths(
-    const std::vector<std::string>& virtual_disk_paths) {
-  Json::Value virtual_disks_json_obj(Json::arrayValue);
-  for (const auto& arg : virtual_disk_paths) {
-    virtual_disks_json_obj.append(arg);
-  }
-  (*Dictionary())[kVirtualDiskPaths] = virtual_disks_json_obj;
 }
 
 std::string CuttlefishConfig::InstanceSpecific::kernel_log_pipe_name() const {
@@ -118,71 +314,35 @@ std::string CuttlefishConfig::InstanceSpecific::gnss_out_pipe_name() const {
   return gnss_pipe_prefix() + ".out";
 }
 
-static constexpr char kGnssGrpcProxyServerPort[] =
-    "gnss_grpc_proxy_server_port";
 int CuttlefishConfig::InstanceSpecific::gnss_grpc_proxy_server_port() const {
   return (*Dictionary())[kGnssGrpcProxyServerPort].asInt();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_gnss_grpc_proxy_server_port(
-    int gnss_grpc_proxy_server_port) {
-  (*Dictionary())[kGnssGrpcProxyServerPort] = gnss_grpc_proxy_server_port;
-}
 
-static constexpr char kGnssFilePath[] = "gnss_file_path";
 std::string CuttlefishConfig::InstanceSpecific::gnss_file_path() const {
   return (*Dictionary())[kGnssFilePath].asString();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_gnss_file_path(
-  const std::string& gnss_file_path) {
-  (*Dictionary())[kGnssFilePath] = gnss_file_path;
-}
 
-static constexpr char kFixedLocationFilePath[] = "fixed_location_file_path";
 std::string CuttlefishConfig::InstanceSpecific::fixed_location_file_path()
     const {
   return (*Dictionary())[kFixedLocationFilePath].asString();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_fixed_location_file_path(
-    const std::string& fixed_location_file_path) {
-  (*Dictionary())[kFixedLocationFilePath] = fixed_location_file_path;
-}
 
-static constexpr char kGem5BinaryDir[] = "gem5_binary_dir";
 std::string CuttlefishConfig::InstanceSpecific::gem5_binary_dir() const {
   return (*Dictionary())[kGem5BinaryDir].asString();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_gem5_binary_dir(const std::string& gem5_binary_dir) {
-  (*Dictionary())[kGem5BinaryDir] = gem5_binary_dir;
-}
 
-static constexpr char kGem5CheckpointDir[] = "gem5_checkpoint_dir";
 std::string CuttlefishConfig::InstanceSpecific::gem5_checkpoint_dir() const {
   return (*Dictionary())[kGem5CheckpointDir].asString();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_gem5_checkpoint_dir(const std::string& gem5_checkpoint_dir) {
-  (*Dictionary())[kGem5CheckpointDir] = gem5_checkpoint_dir;
-}
 
-static constexpr char kKgdb[] = "kgdb";
-void CuttlefishConfig::MutableInstanceSpecific::set_kgdb(bool kgdb) {
-  (*Dictionary())[kKgdb] = kgdb;
-}
 bool CuttlefishConfig::InstanceSpecific::kgdb() const {
   return (*Dictionary())[kKgdb].asBool();
 }
 
-static constexpr char kTargetArch[] = "target_arch";
-void CuttlefishConfig::MutableInstanceSpecific::set_target_arch(Arch target_arch) {
-  (*Dictionary())[kTargetArch] = static_cast<int>(target_arch);
-}
 Arch CuttlefishConfig::InstanceSpecific::target_arch() const {
   return static_cast<Arch>((*Dictionary())[kTargetArch].asInt());
 }
 
-static constexpr char kConsole[] = "console";
-void CuttlefishConfig::MutableInstanceSpecific::set_console(bool console) {
-  (*Dictionary())[kConsole] = console;
-}
 bool CuttlefishConfig::InstanceSpecific::console() const {
   return (*Dictionary())[kConsole].asBool();
 }
@@ -232,18 +392,12 @@ std::string CuttlefishConfig::InstanceSpecific::logcat_path() const {
   return AbsolutePath(PerInstanceLogPath("logcat"));
 }
 
-std::string CuttlefishConfig::InstanceSpecific::launcher_monitor_socket_path()
-    const {
+std::string CuttlefishConfig::InstanceSpecific::launcher_monitor_socket_path() const {
   return AbsolutePath(PerInstancePath("launcher_monitor.sock"));
 }
 
-static constexpr char kModemSimulatorPorts[] = "modem_simulator_ports";
 std::string CuttlefishConfig::InstanceSpecific::modem_simulator_ports() const {
   return (*Dictionary())[kModemSimulatorPorts].asString();
-}
-void CuttlefishConfig::MutableInstanceSpecific::set_modem_simulator_ports(
-    const std::string& modem_simulator_ports) {
-  (*Dictionary())[kModemSimulatorPorts] = modem_simulator_ports;
 }
 
 std::string CuttlefishConfig::InstanceSpecific::launcher_log_path() const {
@@ -254,8 +408,7 @@ std::string CuttlefishConfig::InstanceSpecific::sdcard_path() const {
   return AbsolutePath(PerInstancePath("sdcard.img"));
 }
 
-std::string CuttlefishConfig::InstanceSpecific::persistent_composite_disk_path()
-    const {
+std::string CuttlefishConfig::InstanceSpecific::persistent_composite_disk_path() const {
   return AbsolutePath(PerInstancePath("persistent_composite.img"));
 }
 
@@ -267,7 +420,6 @@ std::string CuttlefishConfig::InstanceSpecific::uboot_env_image_path() const {
   return AbsolutePath(PerInstancePath("uboot_env.img"));
 }
 
-static constexpr char kMobileBridgeName[] = "mobile_bridge_name";
 
 std::string CuttlefishConfig::InstanceSpecific::audio_server_path() const {
   return AbsolutePath(PerInstanceInternalPath("audio_server.sock"));
@@ -276,97 +428,45 @@ std::string CuttlefishConfig::InstanceSpecific::audio_server_path() const {
 std::string CuttlefishConfig::InstanceSpecific::mobile_bridge_name() const {
   return (*Dictionary())[kMobileBridgeName].asString();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_mobile_bridge_name(
-    const std::string& mobile_bridge_name) {
-  (*Dictionary())[kMobileBridgeName] = mobile_bridge_name;
-}
 
-static constexpr char kMobileTapName[] = "mobile_tap_name";
 std::string CuttlefishConfig::InstanceSpecific::mobile_tap_name() const {
   return (*Dictionary())[kMobileTapName].asString();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_mobile_tap_name(
-    const std::string& mobile_tap_name) {
-  (*Dictionary())[kMobileTapName] = mobile_tap_name;
-}
 
-static constexpr char kWifiTapName[] = "wifi_tap_name";
 std::string CuttlefishConfig::InstanceSpecific::wifi_tap_name() const {
   return (*Dictionary())[kWifiTapName].asString();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_wifi_tap_name(
-    const std::string& wifi_tap_name) {
-  (*Dictionary())[kWifiTapName] = wifi_tap_name;
-}
 
-static constexpr char kEthernetTapName[] = "ethernet_tap_name";
 std::string CuttlefishConfig::InstanceSpecific::ethernet_tap_name() const {
   return (*Dictionary())[kEthernetTapName].asString();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_ethernet_tap_name(
-    const std::string& ethernet_tap_name) {
-  (*Dictionary())[kEthernetTapName] = ethernet_tap_name;
-}
 
-static constexpr char kUseAllocd[] = "use_allocd";
 bool CuttlefishConfig::InstanceSpecific::use_allocd() const {
   return (*Dictionary())[kUseAllocd].asBool();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_use_allocd(
-    bool use_allocd) {
-  (*Dictionary())[kUseAllocd] = use_allocd;
-}
 
-static constexpr char kSessionId[] = "session_id";
 uint32_t CuttlefishConfig::InstanceSpecific::session_id() const {
   return (*Dictionary())[kSessionId].asUInt();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_session_id(
-    uint32_t session_id) {
-  (*Dictionary())[kSessionId] = session_id;
-}
 
-static constexpr char kVsockGuestCid[] = "vsock_guest_cid";
 int CuttlefishConfig::InstanceSpecific::vsock_guest_cid() const {
   return (*Dictionary())[kVsockGuestCid].asInt();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_vsock_guest_cid(
-    int vsock_guest_cid) {
-  (*Dictionary())[kVsockGuestCid] = vsock_guest_cid;
-}
 
-static constexpr char kUuid[] = "uuid";
 std::string CuttlefishConfig::InstanceSpecific::uuid() const {
   return (*Dictionary())[kUuid].asString();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_uuid(const std::string& uuid) {
-  (*Dictionary())[kUuid] = uuid;
-}
 
-static constexpr char kHostPort[] = "adb_host_port";
 int CuttlefishConfig::InstanceSpecific::adb_host_port() const {
   return (*Dictionary())[kHostPort].asInt();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_adb_host_port(int port) {
-  (*Dictionary())[kHostPort] = port;
-}
 
-static constexpr char kModemSimulatorId[] = "modem_simulator_host_id";
 int CuttlefishConfig::InstanceSpecific::modem_simulator_host_id() const {
   return (*Dictionary())[kModemSimulatorId].asInt();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_modem_simulator_host_id(
-    int id) {
-  (*Dictionary())[kModemSimulatorId] = id;
-}
 
-static constexpr char kAdbIPAndPort[] = "adb_ip_and_port";
 std::string CuttlefishConfig::InstanceSpecific::adb_ip_and_port() const {
   return (*Dictionary())[kAdbIPAndPort].asString();
-}
-void CuttlefishConfig::MutableInstanceSpecific::set_adb_ip_and_port(
-    const std::string& ip_port) {
-  (*Dictionary())[kAdbIPAndPort] = ip_port;
 }
 
 std::string CuttlefishConfig::InstanceSpecific::adb_device_name() const {
@@ -377,120 +477,58 @@ std::string CuttlefishConfig::InstanceSpecific::adb_device_name() const {
   return "NO_ADB_MODE_SET_NO_VALID_DEVICE_NAME";
 }
 
-static constexpr char kQemuVncServerPort[] = "qemu_vnc_server_port";
 int CuttlefishConfig::InstanceSpecific::qemu_vnc_server_port() const {
   return (*Dictionary())[kQemuVncServerPort].asInt();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_qemu_vnc_server_port(
-    int qemu_vnc_server_port) {
-  (*Dictionary())[kQemuVncServerPort] = qemu_vnc_server_port;
-}
 
-static constexpr char kTouchServerPort[] = "touch_server_port";
 int CuttlefishConfig::InstanceSpecific::touch_server_port() const {
   return (*Dictionary())[kTouchServerPort].asInt();
 }
 
-void CuttlefishConfig::MutableInstanceSpecific::set_touch_server_port(int touch_server_port) {
-  (*Dictionary())[kTouchServerPort] = touch_server_port;
-}
-
-static constexpr char kKeyboardServerPort[] = "keyboard_server_port";
 int CuttlefishConfig::InstanceSpecific::keyboard_server_port() const {
   return (*Dictionary())[kKeyboardServerPort].asInt();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_keyboard_server_port(int keyboard_server_port) {
-  (*Dictionary())[kKeyboardServerPort] = keyboard_server_port;
-}
 
-static constexpr char kTombstoneReceiverPort[] = "tombstone_receiver_port";
 int CuttlefishConfig::InstanceSpecific::tombstone_receiver_port() const {
   return (*Dictionary())[kTombstoneReceiverPort].asInt();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_tombstone_receiver_port(int tombstone_receiver_port) {
-  (*Dictionary())[kTombstoneReceiverPort] = tombstone_receiver_port;
-}
 
-static constexpr char kVehicleHalServerPort[] = "vehicle_hal_server_port";
 int CuttlefishConfig::InstanceSpecific::vehicle_hal_server_port() const {
   return (*Dictionary())[kVehicleHalServerPort].asInt();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_vehicle_hal_server_port(int vehicle_hal_server_port) {
-  (*Dictionary())[kVehicleHalServerPort] = vehicle_hal_server_port;
-}
 
-static constexpr char kAudioControlServerPort[] = "audiocontrol_server_port";
 int CuttlefishConfig::InstanceSpecific::audiocontrol_server_port() const {
   return (*Dictionary())[kAudioControlServerPort].asInt();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_audiocontrol_server_port(int audiocontrol_server_port) {
-  (*Dictionary())[kAudioControlServerPort] = audiocontrol_server_port;
-}
 
-static constexpr char kConfigServerPort[] = "config_server_port";
 int CuttlefishConfig::InstanceSpecific::config_server_port() const {
   return (*Dictionary())[kConfigServerPort].asInt();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_config_server_port(int config_server_port) {
-  (*Dictionary())[kConfigServerPort] = config_server_port;
-}
 
-static constexpr char kCameraServerPort[] = "camera_server_port";
 int CuttlefishConfig::InstanceSpecific::camera_server_port() const {
   return (*Dictionary())[kCameraServerPort].asInt();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_camera_server_port(
-    int camera_server_port) {
-  (*Dictionary())[kCameraServerPort] = camera_server_port;
-}
 
-static constexpr char kWebrtcDeviceId[] = "webrtc_device_id";
-void CuttlefishConfig::MutableInstanceSpecific::set_webrtc_device_id(
-    const std::string& id) {
-  (*Dictionary())[kWebrtcDeviceId] = id;
-}
 std::string CuttlefishConfig::InstanceSpecific::webrtc_device_id() const {
   return (*Dictionary())[kWebrtcDeviceId].asString();
 }
 
-static constexpr char kStartSigServer[] = "webrtc_start_sig_server";
-void CuttlefishConfig::MutableInstanceSpecific::set_start_webrtc_signaling_server(bool start) {
-  (*Dictionary())[kStartSigServer] = start;
-}
 bool CuttlefishConfig::InstanceSpecific::start_webrtc_sig_server() const {
   return (*Dictionary())[kStartSigServer].asBool();
 }
 
-static constexpr char kStartSigServerProxy[] = "webrtc_start_sig_server_proxy";
-void CuttlefishConfig::MutableInstanceSpecific::
-    set_start_webrtc_sig_server_proxy(bool start) {
-  (*Dictionary())[kStartSigServerProxy] = start;
-}
 bool CuttlefishConfig::InstanceSpecific::start_webrtc_sig_server_proxy() const {
   return (*Dictionary())[kStartSigServerProxy].asBool();
 }
 
-static constexpr char kStartWmediumd[] = "start_wmediumd";
-void CuttlefishConfig::MutableInstanceSpecific::set_start_wmediumd(bool start) {
-  (*Dictionary())[kStartWmediumd] = start;
-}
 bool CuttlefishConfig::InstanceSpecific::start_wmediumd() const {
   return (*Dictionary())[kStartWmediumd].asBool();
 }
 
-static constexpr char kStartRootcanal[] = "start_rootcanal";
-void CuttlefishConfig::MutableInstanceSpecific::set_start_rootcanal(
-    bool start) {
-  (*Dictionary())[kStartRootcanal] = start;
-}
 bool CuttlefishConfig::InstanceSpecific::start_rootcanal() const {
   return (*Dictionary())[kStartRootcanal].asBool();
 }
 
-static constexpr char kStartAp[] = "start_ap";
-void CuttlefishConfig::MutableInstanceSpecific::set_start_ap(bool start) {
-  (*Dictionary())[kStartAp] = start;
-}
 bool CuttlefishConfig::InstanceSpecific::start_ap() const {
   return (*Dictionary())[kStartAp].asBool();
 }
@@ -513,13 +551,8 @@ std::string CuttlefishConfig::InstanceSpecific::frames_socket_path() const {
   return PerInstanceInternalPath("frames.sock");
 }
 
-static constexpr char kWifiMacPrefix[] = "wifi_mac_prefix";
 int CuttlefishConfig::InstanceSpecific::wifi_mac_prefix() const {
   return (*Dictionary())[kWifiMacPrefix].asInt();
-}
-void CuttlefishConfig::MutableInstanceSpecific::set_wifi_mac_prefix(
-    int wifi_mac_prefix) {
-  (*Dictionary())[kWifiMacPrefix] = wifi_mac_prefix;
 }
 
 std::string CuttlefishConfig::InstanceSpecific::factory_reset_protected_path() const {
