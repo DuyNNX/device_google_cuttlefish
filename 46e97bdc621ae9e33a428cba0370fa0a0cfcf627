@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48ad8704_f472249e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-07-14T23:25:33Z",
+      "side": 1,
+      "message": "You are right, but I copy the code from line 826. It seems line 826 may have same boundary issue?\nif (num \u003c\u003d gnss_file_paths.size()) {\n      instance.set_gnss_file_path(gnss_file_paths[instance_index]);\n    }\n    if (num \u003c\u003d fixed_location_file_paths.size()) {\n      instance.set_fixed_location_file_path(\n          fixed_location_file_paths[instance_index]);\n    }\n    ",
+      "revId": "46e97bdc621ae9e33a428cba0370fa0a0cfcf627",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95ffef7e_2bc9f11e",
@@ -26,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cfaa0cfa_a7ac57ab",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-07-14T23:25:33Z",
+      "side": 1,
+      "message": "You are right, but I copy the code from line 826. It seems line 826 may have same boundary issue?\nif (num \u003c\u003d gnss_file_paths.size()) {\n      instance.set_gnss_file_path(gnss_file_paths[instance_index]);\n    }\n    if (num \u003c\u003d fixed_location_file_paths.size()) {\n      instance.set_fixed_location_file_path(\n          fixed_location_file_paths[instance_index]);\n    }",
+      "parentUuid": "95ffef7e_2bc9f11e",
+      "range": {
+        "startLine": 788,
+        "startChar": 12,
+        "endLine": 788,
+        "endChar": 14
+      },
+      "revId": "46e97bdc621ae9e33a428cba0370fa0a0cfcf627",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "376f68ab_d9dfee08",
         "filename": "host/commands/assemble_cvd/flags.cc",
         "patchSetId": 2
@@ -37,6 +78,30 @@
       "writtenOn": "2022-07-14T22:34:23Z",
       "side": 1,
       "message": "Same issue here.",
+      "range": {
+        "startLine": 791,
+        "startChar": 12,
+        "endLine": 791,
+        "endChar": 14
+      },
+      "revId": "46e97bdc621ae9e33a428cba0370fa0a0cfcf627",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "318a49ac_7cfe4dd0",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-07-14T23:25:33Z",
+      "side": 1,
+      "message": "You are right, but I copy the code from line 826. It seems line 826 may have same boundary issue?\nif (num \u003c\u003d gnss_file_paths.size()) {\n      instance.set_gnss_file_path(gnss_file_paths[instance_index]);\n    }\n    if (num \u003c\u003d fixed_location_file_paths.size()) {\n      instance.set_fixed_location_file_path(\n          fixed_location_file_paths[instance_index]);\n    }",
+      "parentUuid": "376f68ab_d9dfee08",
       "range": {
         "startLine": 791,
         "startChar": 12,
