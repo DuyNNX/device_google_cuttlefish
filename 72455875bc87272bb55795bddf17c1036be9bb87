@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbb8b6b2_7adbf269",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-07-14T17:11:11Z",
+      "side": 1,
+      "message": "nit: remove commented code",
+      "range": {
+        "startLine": 502,
+        "startChar": 49,
+        "endLine": 502,
+        "endChar": 60
+      },
+      "revId": "72455875bc87272bb55795bddf17c1036be9bb87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b956ed9_5a7cf51c",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-07-14T17:11:11Z",
+      "side": 1,
+      "message": "nit: remove commented code",
+      "range": {
+        "startLine": 652,
+        "startChar": 2,
+        "endLine": 652,
+        "endChar": 57
+      },
+      "revId": "72455875bc87272bb55795bddf17c1036be9bb87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6128f8d0_b34eaa08",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 661,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-07-14T17:11:11Z",
+      "side": 1,
+      "message": "nit: remove commented code",
+      "range": {
+        "startLine": 660,
+        "startChar": 2,
+        "endLine": 661,
+        "endChar": 70
+      },
+      "revId": "72455875bc87272bb55795bddf17c1036be9bb87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
