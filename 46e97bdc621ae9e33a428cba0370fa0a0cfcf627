@@ -95,6 +95,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c58bef2_874f1787",
+        "filename": "host/libs/config/bootconfig_args.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-14T22:58:37Z",
+      "side": 1,
+      "message": "Tracing this back:\n\n - [VmManagerBootConfig](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/config/bootconfig_args.cpp;l\u003d53;drc\u003d402da0fb8695a004fbcebf87da68891f3a1f8ae9)\n - [BootconfigArgsFromConfig](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/config/bootconfig_args.cpp;l\u003d77;drc\u003d402da0fb8695a004fbcebf87da68891f3a1f8ae9)\n - [InitBootloaderEnvPartitionImpl::Setup](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/assemble_cvd/boot_config.cc;l\u003d108;drc\u003d19294005eee57bdf12437351ef50206dc093e2f0)\n - [DiskChangesPerInstanceComponent](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/assemble_cvd/disk_flags.cc;l\u003d932;drc\u003d19294005eee57bdf12437351ef50206dc093e2f0)\n - [CreateDynamicDiskFiles](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/assemble_cvd/disk_flags.cc;l\u003d949;drc\u003d19294005eee57bdf12437351ef50206dc093e2f0)\n\nI see now I initially overreacted, though this still has to be changed. This file is already generated separately per instance, but the appropriate `CuttlefishConfig::InstanceSpecific` still has to be passed down to this function. `CuttlefishConfig::ForDefaultInstance` effectively \"picks one\" of the instances in a group, but in this scenario it always picks the same one, even in a multi-device instance group.",
+      "parentUuid": "3f14d8c6_f01199b4",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 101
+      },
+      "revId": "46e97bdc621ae9e33a428cba0370fa0a0cfcf627",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eb2e30b9_98b1da17",
         "filename": "host/libs/config/cuttlefish_config_instance.cpp",
         "patchSetId": 2
