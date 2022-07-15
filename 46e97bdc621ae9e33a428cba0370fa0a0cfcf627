@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5bf7cea8_75ef072b",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-15T00:35:57Z",
+      "side": 1,
+      "message": "Ah sorry I mixed up `num` and `instance_index` again, I made the same mistake in reviewing that CL.\n\nI think this loop would be easier to follow if both the conditional and the `std::vector` `[]` access used `instance_index`.",
+      "parentUuid": "cfaa0cfa_a7ac57ab",
+      "range": {
+        "startLine": 788,
+        "startChar": 12,
+        "endLine": 788,
+        "endChar": 14
+      },
+      "revId": "46e97bdc621ae9e33a428cba0370fa0a0cfcf627",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "376f68ab_d9dfee08",
         "filename": "host/commands/assemble_cvd/flags.cc",
         "patchSetId": 2
