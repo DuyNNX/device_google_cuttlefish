@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2627c93d_586b3fd1",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-07-15T19:51:06Z",
+      "side": 1,
+      "message": "I think we want to remove this so that it uses the \"GuestComposer\" which uses libyuv instead of using swiftshader to compose.",
+      "range": {
+        "startLine": 82,
+        "startChar": 8,
+        "endLine": 82,
+        "endChar": 53
+      },
+      "revId": "cdb8d7bed7412aabe9580e9a1a63f7dab0eaafe5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
