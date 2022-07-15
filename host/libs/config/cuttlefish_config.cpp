@@ -297,6 +297,14 @@ void CuttlefishConfig::set_setupwizard_mode(const std::string& mode) {
   (*dictionary_)[kSetupWizardMode] = mode;
 }
 
+static constexpr char kDisableBootAnimation[] = "disable_bootanimation";
+bool CuttlefishConfig::disable_bootanimation() const {
+  return (*dictionary_)[kDisableBootAnimation].asBool();
+}
+void CuttlefishConfig::set_disable_bootanimation(bool disable_bootanimation) {
+  (*dictionary_)[kDisableBootAnimation] = disable_bootanimation;
+}
+
 static constexpr char kQemuBinaryDir[] = "qemu_binary_dir";
 std::string CuttlefishConfig::qemu_binary_dir() const {
   return (*dictionary_)[kQemuBinaryDir].asString();

@@ -91,6 +91,9 @@ std::vector<std::string> BootconfigArgsFromConfig(
 
   bootconfig_args.push_back(
       concat("androidboot.setupwizard_mode=", config.setupwizard_mode()));
+  bootconfig_args.push_back(concat("androidboot.disable_bootanimation=",
+                                   config.disable_bootanimation()));
+
   if (!config.guest_enforce_security()) {
     bootconfig_args.push_back("androidboot.selinux=permissive");
   }
