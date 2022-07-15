@@ -46,6 +46,30 @@
       },
       "revId": "eedbd460943d13757e68e787efd157aa67e5a2bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca2e8df1_9b816101",
+        "filename": "host/libs/config/cuttlefish_config_instance.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-15T20:39:32Z",
+      "side": 1,
+      "message": "Still hold the position that a pair of a setter and a getter are more related to each other than anything else, even if they\u0027re defined in separate classes.",
+      "parentUuid": "44a6d32e_acb0d447",
+      "range": {
+        "startLine": 37,
+        "startChar": 22,
+        "endLine": 37,
+        "endChar": 35
+      },
+      "revId": "eedbd460943d13757e68e787efd157aa67e5a2bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
