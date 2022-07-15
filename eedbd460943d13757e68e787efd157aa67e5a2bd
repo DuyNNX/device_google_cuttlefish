@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6f38313_bde3022f",
+        "filename": "host/libs/config/cuttlefish_config_instance.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-15T01:27:34Z",
+      "side": 1,
+      "message": "This grouping is the reverse of the changes at aosp/1602502 and aosp/1602503. Can you please respond to the justification given there, copied here for reference:\n\n\u003e These constants are only used in two functions each, and in the spirit of https://google.github.io/styleguide/cppguide.html#Local_Variables this change puts them next to the relevant functions rather than grouped at the top.\n\nThe linked section writes\n\n\u003e Place a function\u0027s variables in the narrowest scope possible, and initialize variables in the declaration.\n\u003e C++ allows you to declare variables anywhere in a function. We encourage you to declare them in as local a scope as possible, and as close to the first use as possible. This makes it easier for the reader to find the declaration and see what type the variable is and what it was initialized to.\n\nSpreading these constants throughout the file makes easier to achieve \"as close to the first use as possible\", though that section covers functions rather than constants.\n\nFor example, the two functions `CuttlefishConfig::MutableInstanceSpecific::set_vsock_guest_cid(int)` and `CuttlefishConfig::InstanceSpecific::vsock_guest_cid()` are probably more related to each other than anything else in these two classes, which is why they were originally close together.",
+      "range": {
+        "startLine": 37,
+        "startChar": 22,
+        "endLine": 37,
+        "endChar": 35
+      },
+      "revId": "eedbd460943d13757e68e787efd157aa67e5a2bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
