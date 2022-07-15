@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a705431_e07f56d3",
+        "filename": "shared/config/init.product.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-07-15T21:02:30Z",
+      "side": 1,
+      "message": "Is this the right file for this line?  I am not entirely clear on the distinction between init.product.rc and init.vendor.rc and the `setprop` lines that end up in each.",
+      "revId": "110371ee083499b8facb129bbf455cbf9b0103fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
