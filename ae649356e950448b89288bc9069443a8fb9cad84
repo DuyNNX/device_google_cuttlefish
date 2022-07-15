@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "603fc908_ad377095",
+        "filename": "host/libs/config/cuttlefish_config_mutable_instance.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-15T20:32:34Z",
+      "side": 1,
+      "message": "Duplicating the constants across files makes it possible for them to diverge, which is also not ideal.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 65
+      },
+      "revId": "ae649356e950448b89288bc9069443a8fb9cad84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
