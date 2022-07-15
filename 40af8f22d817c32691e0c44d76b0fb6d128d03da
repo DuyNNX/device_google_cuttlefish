@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2415b35a_f93099bb",
+        "filename": "host/libs/web/http_client.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-15T01:03:47Z",
+      "side": 1,
+      "message": "`HttpServerErrorRetryingWrapper` instead now that it wraps a `HttpClient` internally?",
+      "range": {
+        "startLine": 302,
+        "startChar": 6,
+        "endLine": 302,
+        "endChar": 36
+      },
+      "revId": "40af8f22d817c32691e0c44d76b0fb6d128d03da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "345f0883_ec2bd909",
+        "filename": "host/libs/web/http_client.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-15T01:03:47Z",
+      "side": 1,
+      "message": "nit: `inner_http_`",
+      "range": {
+        "startLine": 384,
+        "startChar": 14,
+        "endLine": 384,
+        "endChar": 25
+      },
+      "revId": "40af8f22d817c32691e0c44d76b0fb6d128d03da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c83cd187_6f8afdb4",
+        "filename": "host/libs/web/http_client.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-15T01:03:47Z",
+      "side": 1,
+      "message": "The retry logic isn\u0027t `curl` specific so this could be `HttpClientWithServerErrorRetry` since it already accepts a `HttpClient` that it wraps.",
+      "range": {
+        "startLine": 43,
+        "startChar": 37,
+        "endLine": 43,
+        "endChar": 47
+      },
+      "revId": "40af8f22d817c32691e0c44d76b0fb6d128d03da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27ae9d74_6b0d0776",
+        "filename": "host/libs/web/http_client.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-15T01:03:47Z",
+      "side": 1,
+      "message": "Since all of the `Download` methods reduce to this, a possible future refactoring would be to define a smaller interface only around `DownloadToCallback` and implement that for curl and other http clients, then other functions like `DownloadToString` can use the generic smaller interface. There should also be a way to condense the functionality around the `Post` calls as well.\n\nSomething for another CL though if you\u0027re interested in doing that.",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 56
+      },
+      "revId": "40af8f22d817c32691e0c44d76b0fb6d128d03da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
