@@ -45,7 +45,7 @@ std::vector<std::string> VmManagerKernelCmdline(const CuttlefishConfig& config) 
   if (config.vm_manager() == QemuManager::name() || config.use_bootloader()) {
     // crosvm sets up the console= earlycon= panic= flags for us if booting straight to
     // the kernel, but QEMU and the bootloader via crosvm does not.
-    AppendVector(&vm_manager_cmdline, {"console=hvc0", "panic=-1"});
+    AppendVector(&vm_manager_cmdline, {"console=ttyS0", "panic=-1"});
     Arch target_arch = config.target_arch();
     if (target_arch == Arch::Arm64 || target_arch == Arch::Arm) {
       if (config.vm_manager() == QemuManager::name()) {
@@ -80,7 +80,7 @@ std::vector<std::string> VmManagerKernelCmdline(const CuttlefishConfig& config) 
         vm_manager_cmdline.push_back("ramoops.dump_oops=1");
       } else {
         // crosvm requires these additional parameters on x86_64 in bootloader mode
-        AppendVector(&vm_manager_cmdline, {"pci=noacpi", "reboot=k"});
+        AppendVector(&vm_manager_cmdline, {"reboot=k"});
       }
     }
   }
