@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31d66028_fe76937a",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-07-18T21:22:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f8f68ff_6e5edb96",
+      "range": {
+        "startLine": 248,
+        "startChar": 12,
+        "endLine": 248,
+        "endChar": 33
+      },
+      "revId": "110371ee083499b8facb129bbf455cbf9b0103fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1645442_461710dc",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-15T21:18:23Z",
       "side": 1,
       "message": "nit: Please name this after a positive boolean as well.",
+      "range": {
+        "startLine": 149,
+        "startChar": 7,
+        "endLine": 149,
+        "endChar": 14
+      },
+      "revId": "110371ee083499b8facb129bbf455cbf9b0103fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f5b4e0c_42afe654",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-07-18T21:22:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1645442_461710dc",
       "range": {
         "startLine": 149,
         "startChar": 7,
@@ -101,6 +149,30 @@
       "side": 1,
       "message": "I\u0027m not fully confident either, but it looks correct based on similarities to `setupwizard.mode`.\n\nMy best guess is it has something to do with selinux on properties. I can\u0027t find any [selinux context](https://cs.android.com/search?q\u003dfile:property_contexts%20nobootanimation\u0026sq\u003d) for the property. `setupwizard.mode` [doesn\u0027t have one either](https://cs.android.com/search?q\u003dfile:property_contexts%20setupwizard.mode\u0026sq\u003d) (cuttlefish [property_contexts](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/shared/sepolicy/vendor/property_contexts;drc\u003d402da0fb8695a004fbcebf87da68891f3a1f8ae9) for reference).\n\nWhen I look at `setupwizard_mode` on ADB I get this:\n\n```\nvsoc_x86_64:/ # su\nvsoc_x86_64:/ # getprop -Z | grep setupwizard\n[ro.boot.setupwizard_mode]: [u:object_r:bootloader_prop:s0]\n[ro.setupwizard.mode]: [u:object_r:default_prop:s0]\n```\n\nso the security context is defaulting to `default_prop` when not set which looks more restricted (http://b/170590987). `init.product.rc` is probably behaving at a higher privilege level than `init.vendor.rc`.",
       "parentUuid": "3a705431_e07f56d3",
+      "revId": "110371ee083499b8facb129bbf455cbf9b0103fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c28f6ceb_4174de6d",
+        "filename": "shared/config/init.product.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-07-18T21:22:29Z",
+      "side": 1,
+      "message": "This does make it a little more complicated to read, but if we are going against the internal property name (which I agree is a good idea!) then there has to be some friction somewhere.  Do you think this is clear enough as is, or would it be worth a comment explaining?  \n\nI also considered if we could set the internal property to the negation of the new \"enable\" flag, but I did not see anything in the init language spec you linked about an operator to accomplish that.  This more verbose version is probably clearer anyways, but the thought crossed my mind and I figured I would run it by you to see if it was even possible.",
+      "parentUuid": "0530551b_4bbede3a",
+      "range": {
+        "startLine": 3,
+        "startChar": 12,
+        "endLine": 3,
+        "endChar": 36
+      },
       "revId": "110371ee083499b8facb129bbf455cbf9b0103fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
