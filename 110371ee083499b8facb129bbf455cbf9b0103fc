@@ -175,6 +175,30 @@
       },
       "revId": "110371ee083499b8facb129bbf455cbf9b0103fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80f255a7_78e002e4",
+        "filename": "shared/config/init.product.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-18T22:06:57Z",
+      "side": 1,
+      "message": "\u003e I also considered if we could set the internal property to the negation of the new \"enable\" flag, but I did not see anything in the init language spec you linked about an operator to accomplish that.\n\nYeah, the main reason I recommended this solution that I didn\u0027t see anything like this in the language either.",
+      "parentUuid": "c28f6ceb_4174de6d",
+      "range": {
+        "startLine": 3,
+        "startChar": 12,
+        "endLine": 3,
+        "endChar": 36
+      },
+      "revId": "110371ee083499b8facb129bbf455cbf9b0103fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
