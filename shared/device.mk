@@ -397,7 +397,6 @@ PRODUCT_PACKAGES += \
 # Hardware Composer HAL
 #
 PRODUCT_PACKAGES += \
-    hwcomposer.drm \
     android.hardware.graphics.composer@2.4-service
 
 #
