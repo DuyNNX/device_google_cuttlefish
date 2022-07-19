@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fdaa594_df631095",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-07-19T19:38:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bf7cea8_75ef072b",
+      "range": {
+        "startLine": 788,
+        "startChar": 12,
+        "endLine": 788,
+        "endChar": 14
+      },
+      "revId": "46e97bdc621ae9e33a428cba0370fa0a0cfcf627",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "376f68ab_d9dfee08",
@@ -136,6 +160,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "daaead6d_60dd5927",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-07-19T19:38:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "318a49ac_7cfe4dd0",
+      "range": {
+        "startLine": 791,
+        "startChar": 12,
+        "endLine": 791,
+        "endChar": 14
+      },
+      "revId": "46e97bdc621ae9e33a428cba0370fa0a0cfcf627",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30cfca3c_666de2c6",
@@ -149,6 +197,30 @@
       "writtenOn": "2022-07-14T22:34:23Z",
       "side": 1,
       "message": "This is already injected at `instance_`.",
+      "range": {
+        "startLine": 51,
+        "startChar": 41,
+        "endLine": 51,
+        "endChar": 69
+      },
+      "revId": "46e97bdc621ae9e33a428cba0370fa0a0cfcf627",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4155662c_d4c8d954",
+        "filename": "host/commands/run_cvd/launch/console_forwarder.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-07-19T19:38:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30cfca3c_666de2c6",
       "range": {
         "startLine": 51,
         "startChar": 41,
@@ -206,6 +278,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2caa595c_32bac88f",
+        "filename": "host/libs/config/bootconfig_args.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-07-19T19:38:22Z",
+      "side": 1,
+      "message": "Added instance into function input parameter. In this cpp file, all the \"ForDefaultInstance()\" looks risky. Since we have instance input, I changed all ForDefaultInstance() into instance.",
+      "parentUuid": "6c58bef2_874f1787",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 101
+      },
+      "revId": "46e97bdc621ae9e33a428cba0370fa0a0cfcf627",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb2e30b9_98b1da17",
@@ -219,6 +315,30 @@
       "writtenOn": "2022-07-14T22:34:23Z",
       "side": 1,
       "message": "Please format the changes with `git-clang-format` so the newly edited lines are fixed by the autoformatter.",
+      "range": {
+        "startLine": 154,
+        "startChar": 67,
+        "endLine": 154,
+        "endChar": 105
+      },
+      "revId": "46e97bdc621ae9e33a428cba0370fa0a0cfcf627",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d46b1335_8dcb290a",
+        "filename": "host/libs/config/cuttlefish_config_instance.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-07-19T19:38:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb2e30b9_98b1da17",
       "range": {
         "startLine": 154,
         "startChar": 67,
@@ -252,6 +372,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f2afb18_e974e64a",
+        "filename": "host/libs/config/kernel_args.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-07-19T19:38:22Z",
+      "side": 1,
+      "message": "Added one more input parameter instance into VmManagerKernelCmdline function and changed related codes.",
+      "parentUuid": "db42fa35_5bcc3142",
+      "range": {
+        "startLine": 46,
+        "startChar": 23,
+        "endLine": 46,
+        "endChar": 50
+      },
+      "revId": "46e97bdc621ae9e33a428cba0370fa0a0cfcf627",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce3cf13c_d7e8ca54",
@@ -275,6 +419,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2cc17db_d14b3226",
+        "filename": "host/libs/vm_manager/qemu_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-07-19T19:38:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce3cf13c_d7e8ca54",
+      "range": {
+        "startLine": 386,
+        "startChar": 7,
+        "endLine": 386,
+        "endChar": 34
+      },
+      "revId": "46e97bdc621ae9e33a428cba0370fa0a0cfcf627",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0af694c0_4fe06b32",
@@ -288,6 +456,30 @@
       "writtenOn": "2022-07-14T22:34:23Z",
       "side": 1,
       "message": "This should accept `const CuttlefishConfig::InstanceSpecific\u0026` as an argument instead to get it from the injector.",
+      "range": {
+        "startLine": 95,
+        "startChar": 53,
+        "endLine": 95,
+        "endChar": 80
+      },
+      "revId": "46e97bdc621ae9e33a428cba0370fa0a0cfcf627",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69a9b383_e8a59331",
+        "filename": "host/libs/vm_manager/vm_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-07-19T19:38:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0af694c0_4fe06b32",
       "range": {
         "startLine": 95,
         "startChar": 53,
