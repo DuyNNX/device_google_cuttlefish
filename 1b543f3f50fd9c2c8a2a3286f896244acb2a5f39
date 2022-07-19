@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71b09eaa_a0721342",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-19T22:56:48Z",
+      "side": 1,
+      "message": "This is technically a behavioral change. Previously a user only had to give one value for these flags, so it breaks anyone who was using these flags before.\n\ni.e. if a user before ran\n\n  launch_cvd --num_instances\u003d2 --gem5_binary_dir\u003d$X\n\nthen now they would have to run\n\n  launch_cvd --num_instances\u003d2 --gem5_binary_dir\u003d$X,$X\n\nto get the same behavior. The original invocation would be broken because they didn\u0027t specify a second value, so the second instance doesn\u0027t get a `gem5_binary_dir`.\n\nIs there a way we can keep the original invocations working while introducing the new behavior?",
+      "range": {
+        "startLine": 793,
+        "startChar": 4,
+        "endLine": 798,
+        "endChar": 5
+      },
+      "revId": "1b543f3f50fd9c2c8a2a3286f896244acb2a5f39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0af95e5_448cc726",
+        "filename": "host/commands/run_cvd/launch/console_forwarder.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-19T22:56:48Z",
+      "side": 1,
+      "message": "nit: this can be removed from the `fruit::Required` section.",
+      "range": {
+        "startLine": 88,
+        "startChar": 33,
+        "endLine": 88,
+        "endChar": 55
+      },
+      "revId": "1b543f3f50fd9c2c8a2a3286f896244acb2a5f39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a693774_5eba95b7",
+        "filename": "host/libs/vm_manager/gem5_manager.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-19T22:56:48Z",
+      "side": 1,
+      "message": "nit: please pass `instance` through here instead of using `ForDefaultInstance()` in `GenerateGem5File`.",
+      "range": {
+        "startLine": 176,
+        "startChar": 19,
+        "endLine": 176,
+        "endChar": 27
+      },
+      "revId": "1b543f3f50fd9c2c8a2a3286f896244acb2a5f39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
