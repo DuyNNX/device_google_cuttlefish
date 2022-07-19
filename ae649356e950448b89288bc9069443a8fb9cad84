@@ -24,6 +24,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bd75a47_86a1e1ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-07-19T22:53:55Z",
+      "side": 1,
+      "message": "Could we do this code refactory later when we finish implementing/adding our config flag features? Because doing this refactory in the middle of development is a huge code layout change and we may lose tracking or miss something when we implement new features.",
+      "revId": "ae649356e950448b89288bc9069443a8fb9cad84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "603fc908_ad377095",
