@@ -28,7 +28,8 @@ class SysVMessageQueue {
   ssize_t Receive(void* data, size_t size, long msgtyp, bool block);
 
  private:
-  SysVMessageQueue(int msgid);
-  int msgid;
+  SysVMessageQueue(int msgid, bool auto_close = true);
+  int msgid_;
+  bool auto_close_;
 };
 }  // namespace cuttlefish
