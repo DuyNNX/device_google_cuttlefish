@@ -21,6 +21,8 @@
 
 #include <json/json.h>
 
+#include "common/libs/utils/result.h"
+
 namespace cuttlefish {
 
 template <typename T>
@@ -42,8 +44,11 @@ class HttpClient {
   static std::unique_ptr<HttpClient> CurlClient();
   static std::unique_ptr<HttpClient> ServerErrorRetryClient(
       HttpClient&, int retry_attempts, std::chrono::milliseconds retry_delay);
+
   virtual ~HttpClient();
 
+  virtual Result<HttpResponse<std::string>> GetToString(
+      const std::string& url, const std::vector<std::string>& headers = {}) = 0;
   virtual HttpResponse<std::string> PostToString(
       const std::string& url, const std::string& data,
       const std::vector<std::string>& headers = {}) = 0;
