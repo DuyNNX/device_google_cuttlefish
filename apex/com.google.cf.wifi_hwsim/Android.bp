@@ -62,8 +62,8 @@ apex {
     binaries: [
         "mac80211_create_radios",
         "rename_netiface",
-        "wpa_supplicant_cf",
-        "hostapd_cf",
+        "wpa_supplicant",
+        "hostapd",
         "android.hardware.wifi@1.0-service_cf",
     ],
     sh_binaries: ["init.wifi.sh_apex"],

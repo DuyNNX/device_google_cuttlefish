@@ -9,7 +9,7 @@ service init_wifi_sh /apex/com.android.wifi.hal/bin/init.wifi.sh
     oneshot
     disabled    # Started on post-fs-data
 
-service wpa_supplicant /apex/com.android.wifi.hal/bin/hw/wpa_supplicant_cf \
+service wpa_supplicant /apex/com.android.wifi.hal/bin/hw/wpa_supplicant \
         -O/data/vendor/wifi/wpa/sockets -puse_p2p_group_interface=1p2p_device=1 \
         -m/apex/com.android.wifi.hal/etc/wifi/p2p_supplicant.conf \
         -g@android:wpa_wlan0 -dd
@@ -23,7 +23,7 @@ service wpa_supplicant /apex/com.android.wifi.hal/bin/hw/wpa_supplicant_cf \
     disabled
     oneshot
 
-service hostapd /apex/com.android.wifi.hal/bin/hw/hostapd_cf
+service hostapd /apex/com.android.wifi.hal/bin/hw/hostapd
     interface android.hardware.wifi.hostapd@1.0::IHostapd default
     interface android.hardware.wifi.hostapd@1.1::IHostapd default
     interface android.hardware.wifi.hostapd@1.2::IHostapd default

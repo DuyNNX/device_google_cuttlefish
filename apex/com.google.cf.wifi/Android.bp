@@ -45,7 +45,7 @@ apex_defaults {
     binaries: [
         "rename_netiface",
         "setup_wifi",
-        "wpa_supplicant_cf",
+        "wpa_supplicant",
     ],
     prebuilts: [
         "android.hardware.wifi.prebuilt.xml",
