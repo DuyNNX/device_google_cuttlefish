@@ -21,17 +21,28 @@ cc_binary {
     name: "metrics",
     srcs: [
         "metrics.cc",
+        "host_receiver.cc",
     ],
     shared_libs: [
+        "cf_proto",
         "libext2_blkid",
         "libcuttlefish_fs",
         "libcuttlefish_utils",
         "libbase",
+        "libfruit",
         "libjsoncpp",
+        "libz",
+        "libcurl",
+        "liblog",
+        "libprotobuf-cpp-lite",
     ],
     static_libs: [
-        "libcuttlefish_host_config",
+        "libbase",
         "libgflags",
+        "libcuttlefish_host_config",
+        "libcuttlefish_msg_queue",
     ],
     defaults: ["cuttlefish_host"],
 }
+
+subdirs = ["proto"]
