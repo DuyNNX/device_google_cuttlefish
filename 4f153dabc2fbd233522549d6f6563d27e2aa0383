@@ -16,6 +16,24 @@
       "message": "hi, why do you revert this change? The filesystem of metadata is not a MUST requirement(f2fs) on Android T?",
       "revId": "4f153dabc2fbd233522549d6f6563d27e2aa0383",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df64d5fe_833a471b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-07-20T19:31:09Z",
+      "side": 1,
+      "message": "make_f2fs crashes on x86 when it tries to format the metadata partition. It\u0027s under debug.",
+      "parentUuid": "8d2eb77f_5012ae54",
+      "revId": "4f153dabc2fbd233522549d6f6563d27e2aa0383",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
