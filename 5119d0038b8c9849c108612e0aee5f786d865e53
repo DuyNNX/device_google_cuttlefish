@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8dd6e859_b2b86017",
+        "filename": "host/libs/web/http_client.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-07-21T23:07:50Z",
+      "side": 1,
+      "message": "this doesn\u0027t seem to be used, at least on this cl",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 49
+      },
+      "revId": "5119d0038b8c9849c108612e0aee5f786d865e53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ed1980a2_49b80f84",
         "filename": "host/libs/web/http_client.h",
         "patchSetId": 2
