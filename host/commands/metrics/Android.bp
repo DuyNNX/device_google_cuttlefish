@@ -22,6 +22,7 @@ cc_binary {
     srcs: [
         "metrics.cc",
         "events.cc",
+        "utils.cc",
         "host_receiver.cc",
     ],
     shared_libs: [
