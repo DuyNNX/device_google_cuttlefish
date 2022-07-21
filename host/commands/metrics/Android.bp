@@ -21,6 +21,7 @@ cc_binary {
     name: "metrics",
     srcs: [
         "events.cc",
+        "utils.cc",
         "host_receiver.cc",
         "metrics.cc",
     ],
