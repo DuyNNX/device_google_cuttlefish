@@ -214,6 +214,7 @@ PRODUCT_VENDOR_PROPERTIES += \
 
 # GL implementation for virgl
 PRODUCT_PACKAGES += \
+    hwcomposer.drm \
     libGLES_mesa \
 
 #
