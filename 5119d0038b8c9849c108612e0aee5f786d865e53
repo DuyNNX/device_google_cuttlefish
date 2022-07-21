@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ee44155_2e61ca03",
+        "filename": "host/commands/remote/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-21T04:26:48Z",
+      "side": 1,
+      "message": "nit: can this directory be in a separate commit?",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "5119d0038b8c9849c108612e0aee5f786d865e53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed1980a2_49b80f84",
+        "filename": "host/libs/web/http_client.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-21T04:26:48Z",
+      "side": 1,
+      "message": "This looks very similar to `DownloadToString`, can they be combined?",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 80
+      },
+      "revId": "5119d0038b8c9849c108612e0aee5f786d865e53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e91c4cb_f4e6dcd8",
+        "filename": "host/libs/web/http_client/sso_client.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-21T04:26:48Z",
+      "side": 1,
+      "message": "Rather than implementing the `fork`-and-`exec` pattern here, can this use the `Command` and `Subprocess` classes defined [here](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/subprocess.h;drc\u003d6a0331c8e481cb5dd2e52f446df779a316539e93)?\n\n`RunWithManagedStdio` looks like it would help here as it captures all the program output.",
+      "range": {
+        "startLine": 128,
+        "startChar": 14,
+        "endLine": 128,
+        "endChar": 21
+      },
+      "revId": "5119d0038b8c9849c108612e0aee5f786d865e53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
