@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8fb106c_8a6e2527",
+        "filename": "host/libs/config/kernel_args.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-07-22T20:53:31Z",
+      "side": 1,
+      "message": "change this back",
+      "range": {
+        "startLine": 48,
+        "startChar": 39,
+        "endLine": 48,
+        "endChar": 54
+      },
+      "revId": "9027d2b24a4798e0a5d8eef628db9efb6b74a796",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
