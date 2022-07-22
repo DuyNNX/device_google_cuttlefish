@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "943a16fb_f7de37ce",
+        "filename": "shared/sepolicy/vendor/metrics_helper.te",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2022-07-22T09:40:03Z",
+      "side": 1,
+      "message": "Why this one?\nIf this is a hack, should we drop a TODO message?",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "d328d76f2743bf414af6acdd03b0928d863f7040",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
