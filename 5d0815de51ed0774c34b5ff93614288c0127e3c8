@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "073fad02_0095e499",
+        "filename": "host/libs/metrics/metrics_receiver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2022-07-22T10:42:24Z",
+      "side": 1,
+      "message": "We do repeat this definition multiple times in different source files later in the CL chain.\nWhy don\u0027t we put this in a shared header?\nAlso, what is mesg_type? Is it a counter or an actual message type (in that case shall we use an enum?)?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 27
+      },
+      "revId": "5d0815de51ed0774c34b5ff93614288c0127e3c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33df1cf4_d553a139",
+        "filename": "host/libs/metrics/metrics_receiver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2022-07-22T10:42:24Z",
+      "side": 1,
+      "message": "Nit: `const std::string \u0026`",
+      "range": {
+        "startLine": 52,
+        "startChar": 33,
+        "endLine": 52,
+        "endChar": 44
+      },
+      "revId": "5d0815de51ed0774c34b5ff93614288c0127e3c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
