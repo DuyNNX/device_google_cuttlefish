@@ -131,7 +131,7 @@ std::vector<std::string> CrosvmManager::ConfigureGpuMode(
             "androidboot.hardware.hwcomposer=ranchu",
             "androidboot.hardware.egl=emulation",
             "androidboot.hardware.vulkan=ranchu",
-            "androidboot.hardware.gltransport=virtio-gpu-asg",
+            "androidboot.hardware.gltransport=virtio-gpu-pipe",
             "androidboot.opengles.version=196608"};  // OpenGL ES 3.0
   }
   return {};
