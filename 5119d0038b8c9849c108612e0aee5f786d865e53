@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a397369_5a0e1067",
+        "filename": "host/commands/remote/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-07-22T20:26:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ee44155_2e61ca03",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "5119d0038b8c9849c108612e0aee5f786d865e53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8dd6e859_b2b86017",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-21T23:07:50Z",
       "side": 1,
       "message": "this doesn\u0027t seem to be used, at least on this cl",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 49
+      },
+      "revId": "5119d0038b8c9849c108612e0aee5f786d865e53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48a7060b_753a6f1c",
+        "filename": "host/libs/web/http_client.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-07-22T20:26:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dd6e859_b2b86017",
       "range": {
         "startLine": 30,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "917b381d_13c039e6",
+        "filename": "host/libs/web/http_client.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-07-22T20:26:47Z",
+      "side": 1,
+      "message": "yes, both aim for the same, the key difference now is that new `GetToString` uses Result\u003cT\u003e as return type whereas `DownloadToString` uses a fixed value. Migrating `DownloadToString` to use Result\u003cT\u003e will add non relevant code to the cl. hence created b/239963496 to adopt Result\u003cT\u003e in general for this API, added some comments referring to the bug in the code.",
+      "parentUuid": "ed1980a2_49b80f84",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 80
+      },
+      "revId": "5119d0038b8c9849c108612e0aee5f786d865e53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e91c4cb_f4e6dcd8",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-07-21T04:26:48Z",
       "side": 1,
       "message": "Rather than implementing the `fork`-and-`exec` pattern here, can this use the `Command` and `Subprocess` classes defined [here](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/subprocess.h;drc\u003d6a0331c8e481cb5dd2e52f446df779a316539e93)?\n\n`RunWithManagedStdio` looks like it would help here as it captures all the program output.",
+      "range": {
+        "startLine": 128,
+        "startChar": 14,
+        "endLine": 128,
+        "endChar": 21
+      },
+      "revId": "5119d0038b8c9849c108612e0aee5f786d865e53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caf8f5bc_3d977a1e",
+        "filename": "host/libs/web/http_client/sso_client.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-07-22T20:26:47Z",
+      "side": 1,
+      "message": "Done. Good call, using RunWithManagedStdio now!",
+      "parentUuid": "5e91c4cb_f4e6dcd8",
       "range": {
         "startLine": 128,
         "startChar": 14,
