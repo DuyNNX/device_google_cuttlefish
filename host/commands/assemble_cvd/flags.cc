@@ -131,6 +131,10 @@ DEFINE_bool(
     rootcanal_attach_mode, false,
     "Instead of running rootcanal, attach an existing rootcanal instance.");
 
+DEFINE_bool(netsim, false, "Connect netsim to all radios");
+
+DEFINE_bool(netsim_bt, false, "Connect netsim to Bluetooth radio");
+
 DEFINE_string(bluetooth_controller_properties_file,
               "etc/rootcanal/data/controller_properties.json",
               "The configuartion file path for root-canal which is a Bluetooth "
@@ -735,6 +739,19 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
 
   tmp_config_obj.set_enable_host_bluetooth(FLAGS_enable_host_bluetooth);
 
+  // netsim flags allow all radios or selecting a specific radio
+  bool is_any_netsim = FLAGS_netsim || FLAGS_netsim_bt;
+  bool is_bt_netsim = FLAGS_netsim || FLAGS_netsim_bt;
+
+  tmp_config_obj.set_enable_netsim(is_any_netsim);
+
+  if (FLAGS_netsim) {
+    // All chips added with the bare "--netsim" flag
+    tmp_config_obj.netsim_chip_enable(CuttlefishConfig::kNetsimBluetoothChip);
+  } else if (FLAGS_netsim_bt) {
+    tmp_config_obj.netsim_chip_enable(CuttlefishConfig::kNetsimBluetoothChip);
+  }
+
   tmp_config_obj.set_protected_vm(FLAGS_protected_vm);
 
   tmp_config_obj.set_userdata_format(FLAGS_userdata_format);
@@ -914,7 +931,9 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
       instance.set_start_wmediumd(false);
     }
 
-    instance.set_start_rootcanal(is_first_instance &&
+    instance.set_start_netsim(is_first_instance && is_any_netsim);
+
+    instance.set_start_rootcanal(is_first_instance && !is_bt_netsim &&
                                  !FLAGS_rootcanal_attach_mode);
 
     instance.set_start_ap(!FLAGS_ap_rootfs_image.empty() &&
