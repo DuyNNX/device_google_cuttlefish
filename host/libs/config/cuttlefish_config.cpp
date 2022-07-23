@@ -581,6 +581,22 @@ bool CuttlefishConfig::enable_host_bluetooth() const {
   return (*dictionary_)[kenableHostBluetooth].asBool();
 }
 
+static constexpr char kNetsimChips[] = "netsim_chips";
+
+void CuttlefishConfig::netsim_chip_enable(char chip) {
+  if (dictionary_->isMember(kNetsimChips)) {
+    // append chip to current chips
+    (*dictionary_)[kNetsimChips].append(chip);
+  } else {
+    (*dictionary_)[kNetsimChips] = std::string(1, chip);
+  }
+}
+
+bool CuttlefishConfig::netsim_chip_enabled(char chip) const {
+  return (*dictionary_)[kNetsimChips].asString().find(chip) !=
+         std::string::npos;
+}
+
 static constexpr char kEnableMetrics[] = "enable_metrics";
 void CuttlefishConfig::set_enable_metrics(std::string enable_metrics) {
   (*dictionary_)[kEnableMetrics] = kUnknown;
