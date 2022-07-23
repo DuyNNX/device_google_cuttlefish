@@ -199,6 +199,18 @@ class CuttlefishConfig {
   void set_enable_host_bluetooth(bool enable_host_bluetooth);
   bool enable_host_bluetooth() const;
 
+  // Bluetooth is enabled by bt_connector and rootcanal
+  void set_enable_host_bluetooth_connector(bool enable_host_bluetooth);
+  bool enable_host_bluetooth_connector() const;
+
+  // Bluetooth and other radios are enabled by netsim
+  static constexpr char kNetsimBluetoothChip = 'B';
+  static constexpr char kNetsimWiFiChip = 'W';
+  static constexpr char kNetsimUwbChip = 'U';
+
+  void netsim_chip_enable(char chip);
+  bool netsim_chip_enabled(char chip) const;
+
   enum Answer {
     kUnknown = 0,
     kYes,
@@ -478,6 +490,9 @@ class CuttlefishConfig {
     // Whether this instance should start a rootcanal instance
     bool start_rootcanal() const;
 
+    // Whether this instance should start a netsim instance
+    bool start_netsim() const;
+
     // Whether this instance should start an ap instance
     bool start_ap() const;
 
@@ -553,6 +568,7 @@ class CuttlefishConfig {
     void set_start_webrtc_sig_server_proxy(bool start);
     void set_start_wmediumd(bool start);
     void set_start_rootcanal(bool start);
+    void set_start_netsim(bool start);
     void set_start_ap(bool start);
     // Wifi MAC address inside the guest
     void set_wifi_mac_prefix(const int wifi_mac_prefix);
