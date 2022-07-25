@@ -16,6 +16,23 @@
       "message": "+Gurchetan for auto ",
       "revId": "674426599b0419d06080bf8ed686d6cd3497b08e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a38aa299_6ed270e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101621
+      },
+      "writtenOn": "2022-07-25T22:51:56Z",
+      "side": 1,
+      "message": "It\u0027s possible to use ranchu with drm_virgl? I assume only host side composition isn\u0027t available?\n\nIf so, it looks good to me.  It would be great to centralize on one HWC such as ranchu.",
+      "revId": "674426599b0419d06080bf8ed686d6cd3497b08e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
