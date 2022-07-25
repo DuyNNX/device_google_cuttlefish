@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dce91958_d12abbdd",
+        "filename": "host/commands/metrics/proto/cf_metrics_proto.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-07-25T17:07:32Z",
+      "side": 1,
+      "message": "nit: shouldn\u0027t we correct this description to match the file.",
+      "range": {
+        "startLine": 2,
+        "startChar": 46,
+        "endLine": 2,
+        "endChar": 82
+      },
+      "revId": "b6e84d048a7beea1c07a9449dc396c62ee01e77f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
