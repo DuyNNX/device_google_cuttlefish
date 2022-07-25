@@ -127,7 +127,7 @@ Result<std::unique_ptr<ScopedGceInstance>> ScopedGceInstance::CreateDefault(
       GceInstanceInfo()
           .Name(instance_name)
           .Zone(zone)
-          .MachineType("zones/us-west1-a/machineTypes/n1-standard-4")
+          .MachineType("n1-standard-4")
           .AddMetadata("ssh-keys", "vsoc-01:" + *ssh_pubkey)
           .AddNetworkInterface(GceNetworkInterface::Default())
           .AddDisk(
