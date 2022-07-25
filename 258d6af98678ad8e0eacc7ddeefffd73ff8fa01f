@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b6b752b_3349e0d0",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-07-25T19:49:40Z",
+      "side": 1,
+      "message": "Maybe leave a comment so we know when we can switch back to ASG in the future:\n\n```\n// A hack was needed to allow for updating Crosvm without updating virglrenderer\n// in aosp/2116077. This then required disabling virtio gpu BLOB support in \n// aosp/2163227. However, this disables virtio BLOB support for both virglrenderer\n// and gfxstream so gfxstream needs to use PIPE instead of ASG.\n// TODO: remove these hacks and switch back to ASG when possible.\n```",
+      "range": {
+        "startLine": 134,
+        "startChar": 12,
+        "endLine": 134,
+        "endChar": 62
+      },
+      "revId": "258d6af98678ad8e0eacc7ddeefffd73ff8fa01f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
