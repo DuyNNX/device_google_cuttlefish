@@ -380,6 +380,7 @@ static std::string SanitizeZone(const std::string& zone) {
   if (last_slash == std::string::npos) {
     return zone;
   }
+  LOG(DEBUG) << "SanitizeZone " << zone.substr(last_slash + 1);
   return zone.substr(last_slash + 1);
 }
 
