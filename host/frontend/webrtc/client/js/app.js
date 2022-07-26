@@ -198,12 +198,29 @@ class DeviceControlApp {
         'bluetooth-wizard-cancel', 'bluetooth-prompt', 'bluetooth-wizard-close',
         'bluetooth-wizard');
 
+    createModalButton('location-modal-button', 'location-prompt-modal', 'location-prompt-modal-close');
+    createModalButton(
+        'location-set-wizard', 'location-set-modal', 'location-set-modal-close',
+        'location-prompt-modal');
+
+    createModalButton(
+        'locations-import-wizard', 'locations-import-modal', 'locations-import-modal-close',
+        'location-prompt-modal');
+    createModalButton(
+        'location-set-cancel', 'location-prompt-modal', 'location-set-modal-close',
+        'location-set-modal');
+
     positionModal('device-details-button', 'bluetooth-modal');
     positionModal('device-details-button', 'bluetooth-prompt');
     positionModal('device-details-button', 'bluetooth-wizard');
     positionModal('device-details-button', 'bluetooth-wizard-confirm');
     positionModal('device-details-button', 'bluetooth-list');
     positionModal('device-details-button', 'bluetooth-console');
+
+    positionModal('device-details-button', 'location-modal');
+    positionModal('device-details-button', 'location-prompt-modal');
+    positionModal('device-details-button', 'location-set-modal');
+    positionModal('device-details-button', 'locations-import-modal');
 
     createButtonListener('bluetooth-prompt-list', null, this.#deviceConnection,
       evt => this.#onRootCanalCommand(this.#deviceConnection, "list", evt));
@@ -215,6 +232,12 @@ class DeviceControlApp {
       evt => this.#onRootCanalCommand(this.#deviceConnection, "list", evt));
     createButtonListener('bluetooth-wizard-another', null, this.#deviceConnection,
       evt => this.#onRootCanalCommand(this.#deviceConnection, "list", evt));
+
+    createButtonListener('locations-send-btn', null, this.#deviceConnection,
+      evt => this.#onLocationCommand(this.#deviceConnection, "importLocs", evt));
+
+    createButtonListener('location-set-confirm', null, this.#deviceConnection,
+      evt => this.#onLocationCommand(this.#deviceConnection, "setLoc", evt));
 
     if (this.#deviceConnection.description.custom_control_panel_buttons.length >
         0) {
@@ -294,9 +317,12 @@ class DeviceControlApp {
       this.#deviceConnection.sendBluetoothMessage(
           createRootcanalMessage(command, args));
     });
+    //TODO: understand what happens when receive a rootcanal callback message from the server
     this.#deviceConnection.onBluetoothMessage(msg => {
       let decoded = decodeRootcanalMessage(msg);
       let deviceCount = btUpdateDeviceList(decoded);
+      console.log("deviceCount= " +deviceCount);
+      console.log("decoded= " +decoded);
       if (deviceCount > 0) {
         this.#deviceCount = deviceCount;
         createButtonListener('bluetooth-list-trash', null, this.#deviceConnection,
@@ -309,9 +335,18 @@ class DeviceControlApp {
       }
       bluetoothConsole.addLine(decoded);
     });
+
+    //TODO: Add the Location call bacl messages here
+    this.#deviceConnection.onLocationMessage(msg => {
+      console.log("onLocationMessage = " +msg);
+    });
   }
 
   #onRootCanalCommand(deviceConnection, cmd, evt) {
+    console.log("onRootCanalCommand");
+    console.log("cmd = " + cmd);
+    console.log("evt = " + evt);
+
     if (cmd == "list") {
       deviceConnection.sendBluetoothMessage(createRootcanalMessage("list", []));
     }
@@ -339,6 +374,41 @@ class DeviceControlApp {
     }
   }
 
+  #onLocationCommand(deviceConnection, cmd, evt) {
+    console.log("onLocationCommand");
+    console.log("=======cmd = " + cmd);
+    console.log("evt = " + evt);
+
+    function onLoad_send_kml_data(xml) {
+      deviceConnection.sendKmlLocationsMessage(xml);
+    }
+
+    function onLoad_send_gpx_data(xml) {
+      deviceConnection.sendGpxLocationsMessage(xml);
+    }
+
+    if (cmd == "setLoc") {
+      let longitude = document.getElementById('location-set-longitude').value;
+      let latitude = document.getElementById('location-set-latitude').value;
+      let altitude = document.getElementById('location-set-altitude').value;
+
+      console.log("longitude = " + longitude + " latitude = " + latitude  + " altitude = " + altitude );
+      //TODO: verifiy the data before sending them to backEnd
+      let location_msg= longitude + "," +latitude + "," + altitude;
+      deviceConnection.sendLocationMessage(location_msg);
+    }else if (cmd == "importLocs") {
+
+      var filename= $("#locations_select_file")[0].files[0];
+      if (filename.type.match('\gpx')) {
+        console.log("import Gpx locations handling");
+        loadFile($("#locations_select_file")[0], onLoad_send_gpx_data);
+      } else if(filename.type.match('\kml')){
+        console.log("import Kml locations handling");
+        loadFile($("#locations_select_file")[0], onLoad_send_kml_data);
+      }
+    }
+
+  }
   #showWebrtcError() {
     showError(
         'No connection to the guest device.  Please ensure the WebRTC' +
@@ -895,7 +965,7 @@ window.addEventListener("load", async evt => {
     deviceControlApp.start();
     document.getElementById('device-connection').style.display = 'block';
   } catch(err) {
-    console.error('Unable to connect: ', err);
+    console.error('Unable to connect: ', err); //TODO: fix this error for import locations
     showError(
       'No connection to the guest device. ' +
       'Please ensure the WebRTC process on the host machine is active.');
