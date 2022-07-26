@@ -29,7 +29,11 @@ class GnssClient {
 
   // Aseembles the client's payload, sends it and presents the response back
   // from the server.
-  Result<grpc::Status> SendSingleGpsLoc(const std::string& user);
+  Result<grpc::Status> SendSingleGpsLoc(const std::string& loc);
+
+  Result<grpc::Status> SendMultipleGpsLoc(
+      const std::vector<std::string>& locations);
+
   std::string FormatGps(const std::string& latitude,
                         const std::string& longitude,
                         const std::string& elevation);

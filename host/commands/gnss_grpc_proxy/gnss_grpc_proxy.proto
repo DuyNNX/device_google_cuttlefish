@@ -12,6 +12,9 @@ service GnssGrpcProxy {
 
   // Sends GpsRequest
   rpc SendGps (SendGpsRequest) returns (SendGpsReply) {}
+
+  //// Sends GPS vector of data
+  rpc SendGpsVector (SendGpsVectorRequest) returns (SendGpsVectorReply) {}
 }
 
 
@@ -20,13 +23,13 @@ message SendNmeaRequest {
   string nmea = 1;
 }
 
-// The response message containing the return information
+// The response message containing the return nmea reply message
 message SendNmeaReply {
   string reply = 1;
 }
 
 
-// The request message containing gps
+// The request message containing gps location information
 message SendGpsRequest {
   string gps = 1;
 }
@@ -34,4 +37,14 @@ message SendGpsRequest {
 // The response message containing the return information
 message SendGpsReply {
   string reply = 1;
+}
+
+// The request message containing array of gps locations , each location is comma seperated of (longitude , latitude, altitude)
+message SendGpsVectorRequest {
+  repeated string gps_vector = 1;
+}
+
+// The response message containing the return information
+message SendGpsVectorReply {
+  string reply_vector = 1;
 }
