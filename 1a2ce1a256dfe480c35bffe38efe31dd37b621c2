@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30e4bcd2_41115555",
+        "filename": "host/libs/web/http_client/sso_client.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-26T01:28:28Z",
+      "side": 1,
+      "message": "Is the plan here to also put `http_client.{cc,h}` in this namespace and directory?",
+      "range": {
+        "startLine": 22,
+        "startChar": 10,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "1a2ce1a256dfe480c35bffe38efe31dd37b621c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2514a6ca_018370cc",
+        "filename": "host/libs/web/http_client/sso_client.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-26T01:28:28Z",
+      "side": 1,
+      "message": "nit: Please add a constructor that defaults this to `RunWithManagedStdio` to expose less implementation details for non-test users.",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 25
+      },
+      "revId": "1a2ce1a256dfe480c35bffe38efe31dd37b621c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "657c4aee_18199427",
+        "filename": "host/libs/web/http_client/unittest/sso_client_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-26T01:28:28Z",
+      "side": 1,
+      "message": "+1 on adding unit tests here",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 42
+      },
+      "revId": "1a2ce1a256dfe480c35bffe38efe31dd37b621c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ec6f091_eca7ce81",
+        "filename": "host/libs/web/http_client/unittest/sso_client_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-26T01:28:28Z",
+      "side": 1,
+      "message": "nit: maybe pick a more generic error message here",
+      "range": {
+        "startLine": 88,
+        "startChar": 55,
+        "endLine": 88,
+        "endChar": 78
+      },
+      "revId": "1a2ce1a256dfe480c35bffe38efe31dd37b621c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -142,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0822186d_949ddb70",
+        "filename": "host/libs/web/http_client.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-26T01:28:28Z",
+      "side": 1,
+      "message": "Hope you\u0027re able to get to that bug soon.",
+      "parentUuid": "917b381d_13c039e6",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 80
+      },
+      "revId": "5119d0038b8c9849c108612e0aee5f786d865e53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e91c4cb_f4e6dcd8",
