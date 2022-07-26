@@ -35,7 +35,10 @@
 #include "common/libs/fs/shared_buf.h"
 #include "host/frontend/webrtc/adb_handler.h"
 #include "host/frontend/webrtc/bluetooth_handler.h"
+#include "host/frontend/webrtc/gpx_locations_handler.h"
+#include "host/frontend/webrtc/kml_locations_handler.h"
 #include "host/frontend/webrtc/lib/camera_controller.h"
+#include "host/frontend/webrtc/lib/utils.h"
 #include "host/libs/config/cuttlefish_config.h"
 
 DECLARE_bool(write_virtio_input);
@@ -351,6 +354,12 @@ class ConnectionObserverImpl
   std::shared_ptr<cuttlefish::webrtc_streaming::AdbHandler> adb_handler_;
   std::shared_ptr<cuttlefish::webrtc_streaming::BluetoothHandler>
       bluetooth_handler_;
+  std::shared_ptr<cuttlefish::webrtc_streaming::LocationHandler>
+      location_handler_;
+  std::shared_ptr<cuttlefish::webrtc_streaming::KmlLocationsHandler>
+      kml_locations_handler_;
+  std::shared_ptr<cuttlefish::webrtc_streaming::GpxLocationsHandler>
+      gpx_locations_handler_;
   std::map<std::string, cuttlefish::SharedFD> commands_to_custom_action_servers_;
   std::weak_ptr<DisplayHandler> weak_display_handler_;
   std::set<int32_t> active_touch_slots_;
