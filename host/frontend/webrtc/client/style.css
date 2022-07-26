@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-body {
+ body {
   background-color:black;
   margin: 0;
   touch-action: none;
@@ -234,6 +234,24 @@ body {
   background:    #00000000;
   border:        0px;
   color:         #ffffff;
+}
+
+.location-text, .location-text-bold, .location-text-field input {
+  font: normal 18px/1 "Open Sans", sans-serif;
+}
+.location-text, .location-text-bold {
+  color: white;
+}
+.location-text-bold {
+  font: bold;
+}
+.location-button {
+  text-align: center;
+}
+
+#map_canvas {
+  width: 400px;
+  height: 400px;
 }
 
 .control-panel-column {
