@@ -13,37 +13,26 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-function loadFile(input, onload_func) {
-    var input, file, fr;
 
-    if (typeof window.FileReader !== 'function') {
-        alert("The file API isn't supported on this browser yet.");
+'use strict';
+
+function loadFile(onload_func) {
+    let file, fr;
+    let input = document.getElementById("locations_select_file");
+
+    if (!input.files[0]) {
+        alert("Please select a file ");
         return;
     }
 
-    if (!input) {
-        alert("Couldn't find input element.");
-    }
-    else if (!input.files) {
-        alert("Input `files` property of file input is not supported by the browser");
-    }
-    else if (!input.files[0]) {
-        alert("Please select a file ");
-    }
-    else {
-        file = input.files[0];
-        fr = new FileReader();
-        fr.onload = receiveText;
-        fr.readAsText(file);
-    }
-
-    function receiveText() {
-        onload_func(fr.result);
-    }
+    file = input.files[0];
+    fr = new FileReader();
+    fr.onload = () => onload_func(fr.result);
+    fr.readAsText(file);
 }
 
 function parseXml(xmlstr) {
-    var doc = new DOMParser().parseFromString(xmlstr, "text/xml");
+    let doc = new DOMParser().parseFromString(xmlstr, "text/xml");
     return getGpxData(doc.documentElement);
 }
 
@@ -53,19 +42,17 @@ function getGpxData(node, result) {
 
     switch (node.nodeName) {
         case "name":
-            var p = $("<p />");
-            p.text(node.nodeName + " = " + node.textContent);
             result.name = node.textContent;
             break;
 
         case "trkseg":
             var segment = [];
             result.segments.push(segment)
-            for (var i = 0; i < node.childNodes.length; i++) {
+            for (let i = 0; i < node.childNodes.length; i++) {
                 var snode = node.childNodes[i];
                 if (snode.nodeName == "trkpt") {
                     var trkpt = { loc: [parseFloat(snode.attributes["lat"].value), parseFloat(snode.attributes["lon"].value)] };
-                    for (var j = 0; j < snode.childNodes.length; j++) {
+                    for (let j = 0; j < snode.childNodes.length; j++) {
                         var ssnode = snode.childNodes[j];
                         switch (ssnode.nodeName) {
                             case "time":
@@ -82,25 +69,25 @@ function getGpxData(node, result) {
             break;
     }
 
-    for (var i = 0; i < node.childNodes.length; i++) {
-        getGpxData(node.childNodes[i], result);
+    for (const child of node.childNodes) {
+        getGpxData(child, result);
     }
     return result;
 }
 
 function getLatLng(segment) {
-    var result = [];
-    for (var i = 0; i < segment.length; i++) {
+    let result = [];
+    for (let i = 0; i < segment.length; i++) {
         result.push(new google.maps.LatLng(segment[i].loc[0], segment[i].loc[1]));
     }
     return result;
 }
 
 function getBounds(gpx_data) {
-    var result = { s: 90.0, n: -90, e: -180.0, w: 180.0 };
-    for (var i = 0; i < gpx_data.segments.length; i++) {
-        for (var j = 0; j < gpx_data.segments[i].length; j++) {
-            var point = gpx_data.segments[i][j];
+    let result = { s: 90.0, n: -90, e: -180.0, w: 180.0 };
+    for (let i = 0; i < gpx_data.segments.length; i++) {
+        for (let j = 0; j < gpx_data.segments[i].length; j++) {
+            let point = gpx_data.segments[i][j];
             if (result.s > point.loc[0]) result.s = point.loc[0];
             if (result.n < point.loc[0]) result.n = point.loc[0];
             if (result.e < point.loc[1]) result.e = point.loc[1];
@@ -112,29 +99,29 @@ function getBounds(gpx_data) {
 
 function visualizeLocationsData(xml) {
 
-    var myLatlng = new google.maps.LatLng(-34.397, 150.644);
-    var myOptions = {
+    let myLatlng = new google.maps.LatLng(-34.397, 150.644);
+    let myOptions = {
         zoom: 8,
         center: myLatlng,
         mapTypeId: google.maps.MapTypeId.ROADMAP
     }
 
-    var map = new google.maps.Map(document.getElementById("map_canvas"), myOptions);
+    let map = new google.maps.Map(document.getElementById("map_canvas"), myOptions);
 
-    var filename= $("#locations_select_file")[0].files[0];
+    let filename= document.getElementById("locations_select_file").files[0];
 
     if (filename.type.match('\gpx')) {
         //Load GPX file
-        result = parseXml(xml);
-        var bounds = getBounds(result);
-        var points = getLatLng(result.segments[0]);
+        let result = parseXml(xml);
+        let bounds = getBounds(result);
+        let points = getLatLng(result.segments[0]);
 
-        var southWest = new google.maps.LatLng(bounds.s, bounds.w);
-        var northEast = new google.maps.LatLng(bounds.n, bounds.e);
-        var bounds = new google.maps.LatLngBounds(southWest, northEast);
+        let southWest = new google.maps.LatLng(bounds.s, bounds.w);
+        let northEast = new google.maps.LatLng(bounds.n, bounds.e);
+        bounds = new google.maps.LatLngBounds(southWest, northEast);
         map.fitBounds(bounds);
 
-        var tripPath = new google.maps.Polyline({
+        let tripPath = new google.maps.Polyline({
         path: points,
         strokeColor: "#FF0000",
         strokeOpacity: 1.0,
@@ -142,84 +129,18 @@ function visualizeLocationsData(xml) {
         });
 
         tripPath.setMap(map);
+        return;
 
-        var table = new Tabulator("#location-table", {
-        data: result.segments[0],           //load row data from array
-        layout: "fitColumns",      //fit columns to width of table
-        responsiveLayout: "hide",  //hide columns that don't fit on the table
-        tooltips: true,            //show tool tips on cells
-        addRowPos: "top",          //when adding a new row, add it to the top of the table
-        history: true,             //allow undo and redo actions on the table
-        pagination: "local",       //paginate the data
-        paginationSize: 10,         //allow 10 rows per page of data
-        movableColumns: true,      //allow column order to be changed
-        resizableRows: true,       //allow row order to be changed
-        initialSort: [             //set the initial sort order of the data
-            { column: "name", dir: "asc" },
-        ],
-        columns: [
-            { title: "Location", field: "loc", editor: "input" },               //define the table columns
-            { title: "Elevation", field: "ele", width: 95, editor: "select" },
-        ],
-        });
-
-    } else if(filename.type.match('\kml')){
-        //Load KML file
-        var geoXml = new geoXML3.parser({ map: map });
-        geoXml.parseKmlString(xml);
-
-        var result = [];
-        var len = geoXml.docs[0].placemarks.length;
-        for (var i = 0; i < len-1; i++) {
-        if( geoXml.docs[0].placemarks[i].Point){
-            result.push({
-            latitude:  geoXml.docs[0].placemarks[i].Point.coordinates[0].lat,
-            longitude: geoXml.docs[0].placemarks[i].Point.coordinates[0].lng,
-            altitude:  geoXml.docs[0].placemarks[i].Point.coordinates[0].alt,
-            name:  geoXml.docs[0].placemarks[i].name,
-            description:  geoXml.docs[0].placemarks[i].description,
-            });
-        }
-
-        }
-
-        var table = new Tabulator("#location-table", {
-            data:result,           //load row data from array
-            layout: "fitColumns",      //fit columns to width of table
-            responsiveLayout: "hide",  //hide columns that don't fit on the table
-            tooltips: true,            //show tool tips on cells
-            addRowPos: "top",          //when adding a new row, add it to the top of the table
-            history: true,             //allow undo and redo actions on the table
-            pagination: "local",       //paginate the data
-            paginationSize: 10,         //allow 10 rows per page of data
-            movableColumns: true,      //allow column order to be changed
-            resizableRows: true,       //allow row order to be changed
-            initialSort: [             //set the initial sort order of the data
-                { column: "name", dir: "asc" },
-        ],
-        columns: [
-            { title: "name", field: "name", editor: "input" },
-            { title: "latitude", field: "latitude", editor: "input" },
-            { title: "longitude", field: "longitude", editor: "input" },
-            { title: "altitude", field: "altitude", editor: "input" },
-            { title: "description", field: "description", editor: "input" },
-        ],
-        });
     }
-
-
-    //trigger download of data.csv file
-    document.getElementById("locations-download-csv-btn").addEventListener("click", function () {
-        table.download("csv", "data.csv");
-    });
-
-    //trigger download of data.json file
-    document.getElementById("locations-download-json-btn").addEventListener("click", function () {
-        table.download("json", "data.json");
-    });
+    if(filename.type.match('\kml')){
+        //Load KML file
+        let geoXml = new geoXML3.parser({ map: map });
+        geoXml.parseKmlString(xml);
+        return;
+    }
 
 }
 
 document.getElementById("locations_select_file").addEventListener("change", function () {
-    loadFile($("#locations_select_file")[0], visualizeLocationsData);
+    loadFile(visualizeLocationsData);
 });
