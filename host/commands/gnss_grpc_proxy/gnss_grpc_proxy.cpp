@@ -47,14 +47,19 @@
 #include <common/libs/fs/shared_select.h>
 #include <host/libs/config/cuttlefish_config.h>
 #include <host/libs/config/logging.h>
+#include <queue>
 
 using gnss_grpc_proxy::GnssGrpcProxy;
 using gnss_grpc_proxy::SendGpsReply;
 using gnss_grpc_proxy::SendGpsRequest;
+using gnss_grpc_proxy::SendGpsVectorReply;
+using gnss_grpc_proxy::SendGpsVectorRequest;
 using grpc::Server;
 using grpc::ServerBuilder;
 using grpc::ServerContext;
 using grpc::Status;
+
+std::queue<std::string> fixed_locations_queue;
 
 DEFINE_int32(gnss_in_fd,
              -1,
@@ -82,6 +87,19 @@ constexpr char CMD_GET_RAWMEASUREMENT[] = "CMD_GET_RAWMEASUREMENT";
 constexpr char END_OF_MSG_MARK[] = "\n\n\n\n";
 
 constexpr uint32_t GNSS_SERIAL_BUFFER_SIZE = 4096;
+
+std::string generateGpsLine(const std::string& dataPoint) {
+  std::string unix_time_millis =
+      std::to_string(std::chrono::duration_cast<std::chrono::milliseconds>(
+                         std::chrono::system_clock::now().time_since_epoch())
+                         .count());
+  std::string formatted_location =
+      std::string("Fix,GPS,") + dataPoint +
+      "," + std::string("0.000000,3.790092,0.000000,") + unix_time_millis +
+      "," + std::string("0.086023256,0.0,11529389988248");
+
+  return formatted_location;
+}
 // Logic and data behind the server's behavior.
 class GnssGrpcProxyServiceImpl final : public GnssGrpcProxy::Service {
   public:
@@ -93,12 +111,30 @@ class GnssGrpcProxyServiceImpl final : public GnssGrpcProxy::Service {
          gnss_out_(gnss_out),
          fixed_location_in_(fixed_location_in),
          fixed_location_out_(fixed_location_out) {}
+
+
    Status SendGps(ServerContext* context, const SendGpsRequest* request,
                   SendGpsReply* reply) override {
      reply->set_reply("Received gps record.");
-     auto buffer = request->gps();
+     //auto buffer = request->gps();
      std::lock_guard<std::mutex> lock(cached_fixed_location_mutex);
      cached_fixed_location = request->gps();
+     return Status::OK;
+   }
+
+
+  Status SendGpsVector(ServerContext* context, const SendGpsVectorRequest* request,
+                  SendGpsVectorReply* reply) override {
+     reply->set_reply_vector("Received gps locations vector");
+     //auto buffer = request->gps_vector();
+     {
+      //Reset local buffers
+      fixed_locations_queue = {};
+      //Make a local copy of the input buffers
+      for(std::string loc : request->gps_vector()){
+        fixed_locations_queue.push(loc);
+      } 
+     }
      return Status::OK;
    }
 
@@ -135,6 +171,8 @@ class GnssGrpcProxyServiceImpl final : public GnssGrpcProxy::Service {
     void StartServer() {
       // Create a new thread to handle writes to the gnss and to the any client
       // connected to the socket.
+      fixed_location_write_thread_ =
+          std::thread([this]() { WriteFixedLocationFromQueue(); });
       measurement_read_thread_ =
           std::thread([this]() { ReadMeasurementLoop(); });
       fixed_location_read_thread_ =
@@ -235,6 +273,9 @@ class GnssGrpcProxyServiceImpl final : public GnssGrpcProxy::Service {
       if (fixed_location_file_read_thread_.joinable()) {
         fixed_location_file_read_thread_.join();
       }
+      if (fixed_location_write_thread_.joinable()) {
+        fixed_location_write_thread_.join();
+      }
       if (measurement_file_read_thread_.joinable()) {
         measurement_file_read_thread_.join();
       }
@@ -297,6 +338,20 @@ class GnssGrpcProxyServiceImpl final : public GnssGrpcProxy::Service {
                    FLAGS_fixed_location_out_fd);
      }
    }
+
+    [[noreturn]] void WriteFixedLocationFromQueue() {
+        while(true){
+            if(!fixed_locations_queue.empty()){
+              std::string dataPoint= fixed_locations_queue.front();
+              std::string line = generateGpsLine(dataPoint);
+              std::lock_guard<std::mutex> lock(cached_fixed_location_mutex);
+              cached_fixed_location = line;
+              fixed_locations_queue.pop();
+            }
+            std::this_thread::sleep_for(std::chrono::milliseconds(1000));
+        }
+    }
+
     std::string getTimeNanosFromLine(const std::string& line) {
       // TimeNanos is in column #3.
       std::vector<std::string> vals = android::base::Split(line, ",");
@@ -316,6 +371,7 @@ class GnssGrpcProxyServiceImpl final : public GnssGrpcProxy::Service {
     std::thread measurement_read_thread_;
     std::thread fixed_location_read_thread_;
     std::thread fixed_location_file_read_thread_;
+    std::thread fixed_location_write_thread_;
     std::thread measurement_file_read_thread_;
 
     std::string cached_fixed_location;

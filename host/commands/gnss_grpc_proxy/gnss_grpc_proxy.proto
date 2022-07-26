@@ -12,6 +12,9 @@ service GnssGrpcProxy {
 
   // Sends GpsRequest
   rpc SendGps (SendGpsRequest) returns (SendGpsReply) {}
+
+  //// Sends GPS vector of data
+  rpc SendGpsVector (SendGpsVectorRequest) returns (SendGpsVectorReply) {}
 }
 
 
@@ -34,4 +37,14 @@ message SendGpsRequest {
 // The response message containing the return information
 message SendGpsReply {
   string reply = 1;
+}
+
+// The request message containing gps
+message SendGpsVectorRequest {
+  repeated string gps_vector = 1;
+}
+
+// The response message containing the return information
+message SendGpsVectorReply {
+  string reply_vector = 1;
 }

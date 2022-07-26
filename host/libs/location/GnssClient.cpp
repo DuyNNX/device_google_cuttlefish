@@ -23,6 +23,8 @@
 using gnss_grpc_proxy::GnssGrpcProxy;
 using gnss_grpc_proxy::SendGpsReply;
 using gnss_grpc_proxy::SendGpsRequest;
+using gnss_grpc_proxy::SendGpsVectorReply;
+using gnss_grpc_proxy::SendGpsVectorRequest;
 using grpc::ClientContext;
 
 namespace cuttlefish {
@@ -32,10 +34,10 @@ GnssClient::GnssClient(std::shared_ptr<grpc::Channel> channel)
 
 // Aseembles the client's payload, sends it and presents the response back
 // from the server.
-Result<grpc::Status> GnssClient::SendSingleGpsLoc(const std::string& user) {
+Result<grpc::Status> GnssClient::SendSingleGpsLoc(const std::string& loc) {
   // Data we are sending to the server.
   SendGpsRequest request;
-  request.set_gps(user);
+  request.set_gps(loc);
   // Container for the data we expect from the server.
   SendGpsReply reply;
   // Context for the client. It could be used to convey extra information to
@@ -49,6 +51,30 @@ Result<grpc::Status> GnssClient::SendSingleGpsLoc(const std::string& user) {
                                                    << status.error_message());
 
   LOG(INFO) << reply.reply();
+
+  return status;
+}
+
+
+Result<grpc::Status> GnssClient::SendMultipleGpsLoc(std::vector<std::string>& locations) {
+  // Data we are sending to the server.
+  SendGpsVectorRequest request;
+  for(std::string loc: locations){
+    request.add_gps_vector(loc);
+  }
+  // Container for the data we expect from the server.
+  SendGpsVectorReply reply;
+  // Context for the client. It could be used to convey extra information to
+  // the server and/or tweak certain RPC behaviors.
+  ClientContext context;
+  // The actual RPC.
+  grpc::Status status = stub_->SendGpsVector(&context, request, &reply);
+  // Act upon its status.
+  CF_EXPECT(status.ok(), "GPS data sending failed" << status.error_code()
+                                                   << ": "
+                                                   << status.error_message());
+
+  LOG(INFO) << reply.reply_vector();
 
   return status;
 }
@@ -70,7 +96,7 @@ std::string GnssClient::FormatGps(const std::string& latitude,
       std::string("Fix,GPS,") + latitude + "," + longitude + "," + elevation +
       "," + std::string("0.000000,3.790092,0.000000,") + unix_time_millis +
       "," + std::string("0.086023256,0.0,11529389988248");
-  LOG(INFO) << "Location: " << formatted_location << std::endl;
+  //LOG(INFO) << "Location: " << formatted_location << std::endl;
 
   return formatted_location;
 }
