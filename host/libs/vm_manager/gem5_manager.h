@@ -85,8 +85,8 @@ const std::string fs_mem_pci = R"CPP_STR_END(
   for pci_device in root.system.pci_devices:
     root.system.attach_pci(pci_device)
 
-  root.tap = EtherTap(tun_clone_device='/dev/net/tun', tap_device_name='cvd-mtap-01')
-  root.tap.tap = nic.interface
+  #root.tap = EtherTap(tun_clone_device='/dev/net/tun', tap_device_name='cvd-mtap-01')
+  #root.tap.tap = nic.interface
   root.system.connect()
 )CPP_STR_END";
 

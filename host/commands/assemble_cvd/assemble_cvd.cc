@@ -166,41 +166,43 @@ Result<const CuttlefishConfig*> InitFilesystemAndCreateConfig(
                                                     FLAGS_modem_simulator_count,
                                                     kernel_config, injector);
     std::set<std::string> preserving;
-    auto os_builder = OsCompositeDiskBuilder(config);
-    bool creating_os_disk = CF_EXPECT(os_builder.WillRebuildCompositeDisk());
-    if (FLAGS_resume && creating_os_disk) {
-      LOG(INFO) << "Requested resuming a previous session (the default behavior) "
-                << "but the base images have changed under the overlay, making the "
-                << "overlay incompatible. Wiping the overlay files.";
-    } else if (FLAGS_resume && !creating_os_disk) {
-      preserving.insert("overlay.img");
-      preserving.insert("ap_overlay.img");
-      preserving.insert("os_composite_disk_config.txt");
-      preserving.insert("os_composite_gpt_header.img");
-      preserving.insert("os_composite_gpt_footer.img");
-      preserving.insert("os_composite.img");
-      preserving.insert("sdcard.img");
-      preserving.insert("boot_repacked.img");
-      preserving.insert("vendor_boot_repacked.img");
-      preserving.insert("access-kregistry");
-      preserving.insert("hwcomposer-pmem");
-      preserving.insert("NVChip");
-      preserving.insert("gatekeeper_secure");
-      preserving.insert("gatekeeper_insecure");
-      preserving.insert("modem_nvram.json");
-      preserving.insert("recording");
-      preserving.insert("persistent_composite_disk_config.txt");
-      preserving.insert("persistent_composite_gpt_header.img");
-      preserving.insert("persistent_composite_gpt_footer.img");
-      preserving.insert("persistent_composite.img");
-      preserving.insert("uboot_env.img");
-      preserving.insert("factory_reset_protected.img");
-      std::stringstream ss;
-      for (int i = 0; i < FLAGS_modem_simulator_count; i++) {
-        ss.clear();
-        ss << "iccprofile_for_sim" << i << ".xml";
-        preserving.insert(ss.str());
-        ss.str("");
+    for (const auto& instance : config.Instances()) {
+      auto os_builder = OsCompositeDiskBuilder(config, instance);
+      bool creating_os_disk = CF_EXPECT(os_builder.WillRebuildCompositeDisk());
+      if (FLAGS_resume && creating_os_disk) {
+        LOG(INFO) << "Requested resuming a previous session (the default behavior) "
+                  << "but the base images have changed under the overlay, making the "
+                  << "overlay incompatible. Wiping the overlay files.";
+      } else if (FLAGS_resume && !creating_os_disk) {
+        preserving.insert("overlay.img");
+        preserving.insert("ap_overlay.img");
+        preserving.insert("os_composite_disk_config.txt");
+        preserving.insert("os_composite_gpt_header.img");
+        preserving.insert("os_composite_gpt_footer.img");
+        preserving.insert("os_composite.img");
+        preserving.insert("sdcard.img");
+        preserving.insert("boot_repacked.img");
+        preserving.insert("vendor_boot_repacked.img");
+        preserving.insert("access-kregistry");
+        preserving.insert("hwcomposer-pmem");
+        preserving.insert("NVChip");
+        preserving.insert("gatekeeper_secure");
+        preserving.insert("gatekeeper_insecure");
+        preserving.insert("modem_nvram.json");
+        preserving.insert("recording");
+        preserving.insert("persistent_composite_disk_config.txt");
+        preserving.insert("persistent_composite_gpt_header.img");
+        preserving.insert("persistent_composite_gpt_footer.img");
+        preserving.insert("persistent_composite.img");
+        preserving.insert("uboot_env.img");
+        preserving.insert("factory_reset_protected.img");
+        std::stringstream ss;
+        for (int i = 0; i < FLAGS_modem_simulator_count; i++) {
+          ss.clear();
+          ss << "iccprofile_for_sim" << i << ".xml";
+          preserving.insert(ss.str());
+          ss.str("");
+        }
       }
     }
     CF_EXPECT(CleanPriorFiles(preserving, config.assembly_dir(),
