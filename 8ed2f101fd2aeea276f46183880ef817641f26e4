@@ -16,6 +16,29 @@
       "message": "Tested on:\nlow perf ARM server average execution time for 5x runs reduce from 212.192000 sec to 182.822000 sec. (https://paste.googleplex.com/5156572763258880)\nhigh perf ARM server average execution time for 5x runs reduce from 98.384000 sec to 82.780000 sec. (https://paste.googleplex.com/5346212749246464)",
       "revId": "8ed2f101fd2aeea276f46183880ef817641f26e4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c31c6af0_88987698",
+        "filename": "host/commands/cvd/fetch_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-27T02:06:37Z",
+      "side": 1,
+      "message": "This will ignore the returned value from `ProcessHostPackage` and won\u0027t propagate the success or failure of the function.\n\nWhat do you think of using [std::async](https://en.cppreference.com/w/cpp/thread/async) instead? This will still run on a separate thread, but `std::async` returns a `std::future`. Instead of `join`ing the thread, this code can wait on the future and then handle the return value.",
+      "range": {
+        "startLine": 381,
+        "startChar": 4,
+        "endLine": 381,
+        "endChar": 15
+      },
+      "revId": "8ed2f101fd2aeea276f46183880ef817641f26e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
