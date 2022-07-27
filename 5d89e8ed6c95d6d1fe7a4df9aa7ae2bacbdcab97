@@ -16,6 +16,24 @@
       "message": "Running the test that previously failed here: https://android-build.googleplex.com/builds/abtd/run/L51400000955659932",
       "revId": "5d89e8ed6c95d6d1fe7a4df9aa7ae2bacbdcab97",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a26f5ebe_fcffeb92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2022-07-27T22:28:48Z",
+      "side": 1,
+      "message": "it passed",
+      "parentUuid": "4b8a7453_c8ab098f",
+      "revId": "5d89e8ed6c95d6d1fe7a4df9aa7ae2bacbdcab97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
