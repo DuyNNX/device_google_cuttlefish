@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b90dec18_25e89a2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1054468
+      },
+      "writtenOn": "2022-07-27T23:19:37Z",
+      "side": 1,
+      "message": "Bypassing presubmit after test owners confirm that this topic could not have caused test failures.",
+      "revId": "3ae51364e3a0545f300fee4b21e073fe354ea5ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
