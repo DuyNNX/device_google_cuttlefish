@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8c9fa6e_f293e806",
+        "filename": "host/commands/run_cvd/launch/netsim_server.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1892435
+      },
+      "writtenOn": "2022-07-27T16:30:43Z",
+      "side": 1,
+      "message": "Discussed offline. Changed flag descriptions to include [Experimental].",
+      "parentUuid": "4972027d_60bca801",
+      "range": {
+        "startLine": 79,
+        "startChar": 32,
+        "endLine": 79,
+        "endChar": 38
+      },
+      "revId": "c408f750307709b1aa32d5c2c04e7eef38b2eea6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86fbee2e_02cbddca",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-27T01:06:43Z",
       "side": 1,
       "message": "Would it be possible to construct this json object as a `Json::Value` and then convert it into a string in one place? Then multiple functions don\u0027t have to coordinate to preserve the json formatting.",
+      "range": {
+        "startLine": 89,
+        "startChar": 19,
+        "endLine": 89,
+        "endChar": 31
+      },
+      "revId": "c408f750307709b1aa32d5c2c04e7eef38b2eea6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c9ed43c_c617ea39",
+        "filename": "host/commands/run_cvd/launch/netsim_server.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1892435
+      },
+      "writtenOn": "2022-07-27T16:30:43Z",
+      "side": 1,
+      "message": "The SharedFDs need to given to Command directly so they can\u0027t be converted into a string or Json:Value during ResultSetup().\n\nWe could create the Command inside ResultSetup, store it in a member and move it in Commands(). This removes the wrapper classes.\n\nWDYT",
+      "parentUuid": "86fbee2e_02cbddca",
       "range": {
         "startLine": 89,
         "startChar": 19,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc737861_ba61f8a9",
+        "filename": "host/commands/run_cvd/launch/netsim_server.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1892435
+      },
+      "writtenOn": "2022-07-27T16:30:43Z",
+      "side": 1,
+      "message": "I think ResultSetup is called once per feature by config/SetupFeature unlike Commands() that is called once per instance by run_cvd/ServerLoop::Run. \n\nI verified the single call with launch_cvd --num_instances\u003d2\n\nWDYT",
+      "parentUuid": "cbf557c7_8cc55c01",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 54
+      },
+      "revId": "c408f750307709b1aa32d5c2c04e7eef38b2eea6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f71dbbeb_08b6ec21",
         "filename": "host/libs/config/cuttlefish_config.h",
         "patchSetId": 21
@@ -83,6 +155,30 @@
       "writtenOn": "2022-07-27T01:06:43Z",
       "side": 1,
       "message": "nit: can this be an `enum`? A [scoped enumeration](https://en.cppreference.com/w/cpp/language/enum#Scoped_enumerations) would let it still use `char` values.",
+      "range": {
+        "startLine": 207,
+        "startChar": 2,
+        "endLine": 209,
+        "endChar": 45
+      },
+      "revId": "c408f750307709b1aa32d5c2c04e7eef38b2eea6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9c8a164_30cb6352",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1892435
+      },
+      "writtenOn": "2022-07-27T16:30:43Z",
+      "side": 1,
+      "message": "Yeah, the use of a string and these constants is weird.\n\nI changed it to a Flags style enum and binary operator.",
+      "parentUuid": "f71dbbeb_08b6ec21",
       "range": {
         "startLine": 207,
         "startChar": 2,
