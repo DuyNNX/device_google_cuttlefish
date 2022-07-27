@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c5fe985_c4a69725",
+        "filename": "host/libs/web/http_client/sso_client.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-07-27T20:31:25Z",
+      "side": 1,
+      "message": "let\u0027s do it in a follow up cl.",
+      "parentUuid": "30e4bcd2_41115555",
+      "range": {
+        "startLine": 22,
+        "startChar": 10,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "1a2ce1a256dfe480c35bffe38efe31dd37b621c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2514a6ca_018370cc",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-26T01:28:28Z",
       "side": 1,
       "message": "nit: Please add a constructor that defaults this to `RunWithManagedStdio` to expose less implementation details for non-test users.",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 25
+      },
+      "revId": "1a2ce1a256dfe480c35bffe38efe31dd37b621c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88bebdb5_0a3e2102",
+        "filename": "host/libs/web/http_client/sso_client.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-07-27T20:31:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2514a6ca_018370cc",
       "range": {
         "startLine": 30,
         "startChar": 2,
@@ -83,6 +131,30 @@
       "writtenOn": "2022-07-26T01:28:28Z",
       "side": 1,
       "message": "nit: maybe pick a more generic error message here",
+      "range": {
+        "startLine": 88,
+        "startChar": 55,
+        "endLine": 88,
+        "endChar": 78
+      },
+      "revId": "1a2ce1a256dfe480c35bffe38efe31dd37b621c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebb01eb0_2f9db5e8",
+        "filename": "host/libs/web/http_client/unittest/sso_client_test.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-07-27T20:31:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ec6f091_eca7ce81",
       "range": {
         "startLine": 88,
         "startChar": 55,
