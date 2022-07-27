@@ -39,6 +39,30 @@
       },
       "revId": "8ed2f101fd2aeea276f46183880ef817641f26e4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8764d720_23f7d97b",
+        "filename": "host/commands/cvd/fetch_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1168553
+      },
+      "writtenOn": "2022-07-27T17:06:58Z",
+      "side": 1,
+      "message": "good point. moved to async.",
+      "parentUuid": "c31c6af0_88987698",
+      "range": {
+        "startLine": 381,
+        "startChar": 4,
+        "endLine": 381,
+        "endChar": 15
+      },
+      "revId": "8ed2f101fd2aeea276f46183880ef817641f26e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
