@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4972027d_60bca801",
+        "filename": "host/commands/run_cvd/launch/netsim_server.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-27T01:06:43Z",
+      "side": 1,
+      "message": "Sorry where is this executable defined?\n\nI don\u0027t see any [Android.bp](https://cs.android.com/search?q\u003dnetsim%20file:Android.bp) file or [Android.mk](https://cs.android.com/search?q\u003dnetsim%20file:Android.mk) that describes how to build this executable.",
+      "range": {
+        "startLine": 79,
+        "startChar": 32,
+        "endLine": 79,
+        "endChar": 38
+      },
+      "revId": "c408f750307709b1aa32d5c2c04e7eef38b2eea6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86fbee2e_02cbddca",
+        "filename": "host/commands/run_cvd/launch/netsim_server.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-27T01:06:43Z",
+      "side": 1,
+      "message": "Would it be possible to construct this json object as a `Json::Value` and then convert it into a string in one place? Then multiple functions don\u0027t have to coordinate to preserve the json formatting.",
+      "range": {
+        "startLine": 89,
+        "startChar": 19,
+        "endLine": 89,
+        "endChar": 31
+      },
+      "revId": "c408f750307709b1aa32d5c2c04e7eef38b2eea6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbf557c7_8cc55c01",
+        "filename": "host/commands/run_cvd/launch/netsim_server.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-27T01:06:43Z",
+      "side": 1,
+      "message": "`run_cvd` already executes once per member of `config_.Instances()`, so this will cause multiple `run_cvd` processes to fight with each other over defining these files.\n\n`launch_cvd --num_instances\u003d2` will exercise this behavior.\n\nIn this case the class should already use the injected `CuttlefishConfig::InstanceSpecific`.",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 54
+      },
+      "revId": "c408f750307709b1aa32d5c2c04e7eef38b2eea6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f71dbbeb_08b6ec21",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-27T01:06:43Z",
+      "side": 1,
+      "message": "nit: can this be an `enum`? A [scoped enumeration](https://en.cppreference.com/w/cpp/language/enum#Scoped_enumerations) would let it still use `char` values.",
+      "range": {
+        "startLine": 207,
+        "startChar": 2,
+        "endLine": 209,
+        "endChar": 45
+      },
+      "revId": "c408f750307709b1aa32d5c2c04e7eef38b2eea6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
