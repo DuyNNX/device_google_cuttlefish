@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ac4ac0b_f268256f",
+        "filename": "host/commands/cvd/fetch_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-27T02:08:33Z",
+      "side": 1,
+      "message": "nit: if this covers both zip and tar files, `keep_downloaded_archives` would be more descriptive.",
+      "range": {
+        "startLine": 71,
+        "startChar": 26,
+        "endLine": 71,
+        "endChar": 29
+      },
+      "revId": "96e63f4152a65e1d385d37a0c22cc4692fd0830b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
