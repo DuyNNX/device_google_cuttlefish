@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41a455c4_1e9ab9a2",
+        "filename": "host/commands/run_cvd/launch/netsim_server.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-28T00:30:55Z",
+      "side": 1,
+      "message": "Ah got it, I missed that there were `SharedFD`s internal to the JSON output. Please add a comment justifying this.",
+      "parentUuid": "0c9ed43c_c617ea39",
+      "range": {
+        "startLine": 89,
+        "startChar": 19,
+        "endLine": 89,
+        "endChar": 31
+      },
+      "revId": "c408f750307709b1aa32d5c2c04e7eef38b2eea6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cbf557c7_8cc55c01",
         "filename": "host/commands/run_cvd/launch/netsim_server.cpp",
         "patchSetId": 21
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "I think ResultSetup is called once per feature by config/SetupFeature unlike Commands() that is called once per instance by run_cvd/ServerLoop::Run. \n\nI verified the single call with launch_cvd --num_instances\u003d2\n\nWDYT",
       "parentUuid": "cbf557c7_8cc55c01",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 54
+      },
+      "revId": "c408f750307709b1aa32d5c2c04e7eef38b2eea6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8567b78_33a48da7",
+        "filename": "host/commands/run_cvd/launch/netsim_server.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-28T00:30:55Z",
+      "side": 1,
+      "message": "For `launch_cvd --num_instances\u003d2` there are actually two entire `run_cvd` processes, one per instance. Those are created in [this loop](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/start/main.cc;l\u003d247;drc\u003d54b9238c6b0d1c308ddaf801d90249719a866f1d). So any logic in `run_cvd` should be instance-specific.",
+      "parentUuid": "fc737861_ba61f8a9",
       "range": {
         "startLine": 110,
         "startChar": 4,
