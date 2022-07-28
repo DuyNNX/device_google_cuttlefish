@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd0e54e3_e0cd8be5",
+        "filename": "host/frontend/webrtc/gpx_locations_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-28T01:58:43Z",
+      "side": 1,
+      "message": "nit: please remove or reduce verbosity",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 11
+      },
+      "revId": "ecf489b18adeb798bd5f9faada3e04592e8971fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
