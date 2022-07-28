@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f25cf50_aad1259d",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-28T01:58:05Z",
+      "side": 1,
+      "message": "Rather than executing here, this should schedule some kind of background operation. \n\nFrom https://webrtc.github.io/webrtc-org/native-code/native-apis/\n\n\u003e WebRTC Native APIs use two globally available threads: the signaling thread and the worker thread. Depending on how the PeerConnection factory is created, the application can either provide those two threads or just let them be created internally.\n\u003e \n\u003e Calls to the Stream APIs and the PeerConnection APIs will be proxied to the signaling thread, which means that an application can call those APIs from whatever thread.\n\u003e \n\u003e All callbacks will be made on the signaling thread. The application should return the callback as quickly as possible to avoid blocking the signaling thread. Resource-intensive processes should be posted to a different thread.\n\n`OnMessage` is a callback handler. If this implementation calls into `OnKmlLocationsMessage` which uses `std::this_thread::sleep_for` heavily, the result is the signaling thread won\u0027t be available to handle any other callbacks.",
+      "range": {
+        "startLine": 552,
+        "startChar": 2,
+        "endLine": 552,
+        "endChar": 65
+      },
+      "revId": "0a53b45ced9d0202011faf97bf036f1d1893e033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dea08b9_520cf19e",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-28T01:58:05Z",
+      "side": 1,
+      "message": "Same issue as above in `KmlLocationsChannelHandler::OnMessage`.",
+      "range": {
+        "startLine": 590,
+        "startChar": 13,
+        "endLine": 590,
+        "endChar": 34
+      },
+      "revId": "0a53b45ced9d0202011faf97bf036f1d1893e033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
