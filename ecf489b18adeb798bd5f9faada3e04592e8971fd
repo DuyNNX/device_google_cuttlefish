@@ -39,6 +39,29 @@
       },
       "revId": "ecf489b18adeb798bd5f9faada3e04592e8971fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68f6d9ee_d9a9587c",
+        "filename": "host/frontend/webrtc/gpx_locations_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-07-28T22:47:31Z",
+      "side": 1,
+      "message": "This parsing may need to be done in the library instead of here depending on where the encoding of this string is made:\n\nThe library is meant to mirror the client. So if there is anything encoded in the client, then it\u0027s the library\u0027s responsibility to decode. There are exceptions, such as ADB messages, where the client encodes something for the consumption of some Android/Cuttlefish component and not just for transmission over WebRTC.",
+      "range": {
+        "startLine": 71,
+        "startChar": 9,
+        "endLine": 73,
+        "endChar": 0
+      },
+      "revId": "ecf489b18adeb798bd5f9faada3e04592e8971fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
