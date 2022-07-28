@@ -216,6 +216,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "80192525_725d7a88",
+        "filename": "host/commands/run_cvd/launch/netsim_server.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-28T01:31:37Z",
+      "side": 1,
+      "message": "Rather than looping through `config_.Instances()`, please use the single `instance_` member variable that is already set up in this class.\n\n[SecureEnvironment](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/run_cvd/launch/secure_env.cpp;l\u003d60;drc\u003d0be7e2f59f72ea5adb7a5cf429550588dd83172a) does something similar with creating fifos.",
+      "parentUuid": "b81e6ca9_c61dd0d0",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 54
+      },
+      "revId": "c408f750307709b1aa32d5c2c04e7eef38b2eea6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f71dbbeb_08b6ec21",
         "filename": "host/libs/config/cuttlefish_config.h",
         "patchSetId": 21
