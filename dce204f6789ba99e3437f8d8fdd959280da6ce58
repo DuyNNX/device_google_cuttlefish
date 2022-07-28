@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb8dab62_cd64b6d0",
+        "filename": "host/frontend/webrtc/kml_locations_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-28T01:59:01Z",
+      "side": 1,
+      "message": "nit: please remove or reduce verbosity",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 11
+      },
+      "revId": "dce204f6789ba99e3437f8d8fdd959280da6ce58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
