@@ -22,6 +22,30 @@
       },
       "revId": "e290aba874021b98c7e4d4f7658bec0ca8b35ae0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3493d2d8_11e9ebdb",
+        "filename": "guest/hals/gatekeeper/remote/service.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2022-07-28T19:42:52Z",
+      "side": 1,
+      "message": "Executed clang-format.",
+      "parentUuid": "d457dd34_a4f1162c",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 2
+      },
+      "revId": "e290aba874021b98c7e4d4f7658bec0ca8b35ae0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
