@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91d52d50_05b44d6b",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-07-28T21:28:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eabb76f8_59027986",
+      "range": {
+        "startLine": 172,
+        "startChar": 6,
+        "endLine": 176,
+        "endChar": 53
+      },
+      "revId": "72c9a7b732f70904a8f6a4c42eb6fba1050e0bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a79b98f7_943ed639",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-28T01:28:12Z",
       "side": 1,
       "message": "Looks unrelated to the rest of this change.",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 3
+      },
+      "revId": "72c9a7b732f70904a8f6a4c42eb6fba1050e0bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeabc5f9_67102502",
+        "filename": "host/libs/vm_manager/gem5_manager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-07-28T21:28:39Z",
+      "side": 1,
+      "message": "This is my locally testing. Not sure why it goes into the CL change.",
+      "parentUuid": "a79b98f7_943ed639",
       "range": {
         "startLine": 88,
         "startChar": 2,
