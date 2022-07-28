@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd08b0e8_8c94f648",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-07-28T18:06:00Z",
+      "side": 1,
+      "message": "why?\nThere is a camera data channel that carries camera metadata, if the bluetooth_channel is being used to send camera data then it should use the camera channel not be renamed.",
+      "range": {
+        "startLine": 257,
+        "startChar": 25,
+        "endLine": 257,
+        "endChar": 77
+      },
+      "revId": "0a53b45ced9d0202011faf97bf036f1d1893e033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f25cf50_aad1259d",
         "filename": "host/frontend/webrtc/lib/client_handler.cpp",
         "patchSetId": 1
@@ -14,6 +37,30 @@
       "writtenOn": "2022-07-28T01:58:05Z",
       "side": 1,
       "message": "Rather than executing here, this should schedule some kind of background operation. \n\nFrom https://webrtc.github.io/webrtc-org/native-code/native-apis/\n\n\u003e WebRTC Native APIs use two globally available threads: the signaling thread and the worker thread. Depending on how the PeerConnection factory is created, the application can either provide those two threads or just let them be created internally.\n\u003e \n\u003e Calls to the Stream APIs and the PeerConnection APIs will be proxied to the signaling thread, which means that an application can call those APIs from whatever thread.\n\u003e \n\u003e All callbacks will be made on the signaling thread. The application should return the callback as quickly as possible to avoid blocking the signaling thread. Resource-intensive processes should be posted to a different thread.\n\n`OnMessage` is a callback handler. If this implementation calls into `OnKmlLocationsMessage` which uses `std::this_thread::sleep_for` heavily, the result is the signaling thread won\u0027t be available to handle any other callbacks.",
+      "range": {
+        "startLine": 552,
+        "startChar": 2,
+        "endLine": 552,
+        "endChar": 65
+      },
+      "revId": "0a53b45ced9d0202011faf97bf036f1d1893e033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7380334_ffd2e3b9",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-07-28T18:06:00Z",
+      "side": 1,
+      "message": "Indeed, webrtc uses a limited number of threads and each has a specific purpose. If your data channel message callback blocks for too long then no other messages will be handled in any other data channel and no state changes on the connection will be reacted to.\n\nI think it\u0027s OK to call the handler from here, but you need to make sure that handler returns immediately. If you need to do some long running operation then the handler needs to schedule it in another (handler specific) thread.",
+      "parentUuid": "4f25cf50_aad1259d",
       "range": {
         "startLine": 552,
         "startChar": 2,
