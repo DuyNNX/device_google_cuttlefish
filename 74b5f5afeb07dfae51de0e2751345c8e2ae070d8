@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fe3e470_99cc1e0a",
+        "filename": "host/frontend/webrtc/location_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-07-28T18:07:31Z",
+      "side": 0,
+      "message": "you need to add this file to Android.bp for it to be built. That should be done on the same CL where the file is added.",
+      "revId": "74b5f5afeb07dfae51de0e2751345c8e2ae070d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
