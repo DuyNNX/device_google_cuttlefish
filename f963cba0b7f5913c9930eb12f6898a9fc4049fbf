@@ -72,6 +72,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b01ea0ad_a251b48d",
+        "filename": "host/frontend/webrtc/location_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-07-28T22:53:13Z",
+      "side": 1,
+      "message": "Is this comma separated list of 3 numbers, encoded like that in cf_webrtc.js? If that\u0027s the case the decoding should be done inside `lib/` and this function should receive the 3 numbers as parameters.",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 39
+      },
+      "revId": "f963cba0b7f5913c9930eb12f6898a9fc4049fbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "025c92a8_06b668a4",
         "filename": "host/frontend/webrtc/location_handler.cpp",
         "patchSetId": 1
