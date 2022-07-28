@@ -119,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70220d07_816aa553",
+        "filename": "host/commands/run_cvd/launch/netsim_server.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1892435
+      },
+      "writtenOn": "2022-07-28T15:57:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41a455c4_1e9ab9a2",
+      "range": {
+        "startLine": 89,
+        "startChar": 19,
+        "endLine": 89,
+        "endChar": 31
+      },
+      "revId": "c408f750307709b1aa32d5c2c04e7eef38b2eea6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbf557c7_8cc55c01",
@@ -228,6 +252,30 @@
       "side": 1,
       "message": "Rather than looping through `config_.Instances()`, please use the single `instance_` member variable that is already set up in this class.\n\n[SecureEnvironment](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/run_cvd/launch/secure_env.cpp;l\u003d60;drc\u003d0be7e2f59f72ea5adb7a5cf429550588dd83172a) does something similar with creating fifos.",
       "parentUuid": "b81e6ca9_c61dd0d0",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 54
+      },
+      "revId": "c408f750307709b1aa32d5c2c04e7eef38b2eea6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68bbe024_6ef2ee0c",
+        "filename": "host/commands/run_cvd/launch/netsim_server.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1892435
+      },
+      "writtenOn": "2022-07-28T15:57:42Z",
+      "side": 1,
+      "message": "Ok. I see now. I was using enabled \u003d\u003d instance_.start_netsim()\nso ResultSetup was only called for the first instance.\n\nI changed enabled \u003d\u003d true so ResultSetup gets called once per instance and\nmodified Commands() so it only returns a command on the first instance.",
+      "parentUuid": "80192525_725d7a88",
       "range": {
         "startLine": 110,
         "startChar": 4,
