@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eabb76f8_59027986",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-28T01:28:12Z",
+      "side": 1,
+      "message": "Rather than doing all of this for every instance, can the loop instead check if `WillRebuildCompositeDisk` is true for any instance and then evaluate this logic?\n\nI think right now this does the wrong thing if there are two instances, where one has `WillRebuildCompositeDisk() \u003d\u003d true` and the other has `WillRebuildCompositeDisk() \u003d\u003d false`. The `std::set\u003cstd::string\u003e` is additive: if one loop execution decides \"I don\u0027t have to rebuild the composite disk for this device, so I will preserve these existing files\" then the files for every device will be preserved. What we want though is different. A safe approach for now would be \"if any device needs to rebuild its composite disk, then don\u0027t preserve any files and delete everything.\"",
+      "range": {
+        "startLine": 172,
+        "startChar": 6,
+        "endLine": 176,
+        "endChar": 53
+      },
+      "revId": "72c9a7b732f70904a8f6a4c42eb6fba1050e0bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a79b98f7_943ed639",
+        "filename": "host/libs/vm_manager/gem5_manager.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-28T01:28:12Z",
+      "side": 1,
+      "message": "Looks unrelated to the rest of this change.",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 3
+      },
+      "revId": "72c9a7b732f70904a8f6a4c42eb6fba1050e0bee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
