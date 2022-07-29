@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c74af2f2_7b417858",
+        "filename": "host/commands/remote/cvdremote_list_hosts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-07-29T22:23:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae405c1a_b270a15f",
+      "revId": "775871387bf8bdc684343812f9740e4af04f0a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "008ed7ae_37e977d8",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-07-29T17:38:06Z",
       "side": 1,
       "message": "nit: while it makes no difference with the android build system, it\u0027s still good practice to use angular brackets for \"system\" libraries and quotes for project libraries. The rule we usually follow is everything under `device/google/cuttlefish` is included with quotes, everything else with angular brackets.",
+      "range": {
+        "startLine": 1,
+        "startChar": 9,
+        "endLine": 1,
+        "endChar": 19
+      },
+      "revId": "775871387bf8bdc684343812f9740e4af04f0a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01e6c421_7748edc8",
+        "filename": "host/commands/remote/cvdremote_list_hosts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-07-29T22:23:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "008ed7ae_37e977d8",
       "range": {
         "startLine": 1,
         "startChar": 9,
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2513371b_9c4dcc89",
+        "filename": "host/commands/remote/cvdremote_list_hosts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-07-29T22:23:58Z",
+      "side": 1,
+      "message": "we have the Uplink long term solution for which sso_client could be disregarded and start using the curl client.",
+      "parentUuid": "b105a422_8da25211",
+      "range": {
+        "startLine": 21,
+        "startChar": 48,
+        "endLine": 21,
+        "endChar": 76
+      },
+      "revId": "775871387bf8bdc684343812f9740e4af04f0a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c2c175e4_d9fc83c3",
         "filename": "host/commands/remote/cvdremote_list_hosts.cc",
         "patchSetId": 1
@@ -77,6 +143,30 @@
       "writtenOn": "2022-07-29T17:38:06Z",
       "side": 1,
       "message": "If this is a CLI for humans to execute and consume the results JSON is not the best output format. It\u0027s ok to have an option to output JSON for use in scripts, but it shouldn\u0027t be the default.",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 55
+      },
+      "revId": "775871387bf8bdc684343812f9740e4af04f0a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c39477bd_2317fb38",
+        "filename": "host/commands/remote/cvdremote_list_hosts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-07-29T22:23:58Z",
+      "side": 1,
+      "message": "acknowledged, printing only the host names as a default.",
+      "parentUuid": "c2c175e4_d9fc83c3",
       "range": {
         "startLine": 27,
         "startChar": 3,
@@ -100,6 +190,30 @@
       "writtenOn": "2022-07-29T01:22:32Z",
       "side": 1,
       "message": "This can be\n```\nauto resp \u003d CF_EXPECT(http_client_.GetToString(url), \"http_client failed\");\n```\nas `GetToString()` returns a `Result`, and `CF_EXPECT` unpacks `Result`s, adding some information to the inner error.",
+      "range": {
+        "startLine": 29,
+        "startChar": 14,
+        "endLine": 30,
+        "endChar": 73
+      },
+      "revId": "775871387bf8bdc684343812f9740e4af04f0a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a15ecd1_27aabc59",
+        "filename": "host/commands/remote/remote.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-07-29T22:23:58Z",
+      "side": 1,
+      "message": "good to know, when used I noticed that the \"http_client failed part\" appears at the end of the message and I was aiming for presenting the user an when an errors chain  type of message like:\n```\nhttp_client failed: sso_client execution failed ...\n\n[FULL BEFORE]\ncvdremote_list_hosts E 07-29 13:45:46 885748 885748 cvdremote_list_hosts.cc:25] Received `false`\nhttp_client failed: Received `false`\n`sso_client` execution failed with combined stdout and stderr: E0729 13:45:46.036903  885751 sso_fetcher_helper.cc:212] Failed to fetch the request URL [https://sorama-dot-cloud-android-jemoreira.googleplex/v1/zones/us-central1-b/hosts] error: Could not resolve host: sorama-dot-cloud-android-jemoreira.googleplex\nFailed to fetch data Could not resolve host: sorama-dot-cloud-android-jemoreira.googleplex\n\n  at device/google/cuttlefish/host/libs/web/http_client/sso_client.cc:55\n  in virtual Result\u003cHttpResponse\u003cstd::string\u003e\u003e cuttlefish::http_client::SsoClient::GetToString(const std::string \u0026, const std::vector\u003cstd::string\u003e \u0026)\n  for CF_EXPECT(ret \u003d\u003d 0)\n  at device/google/cuttlefish/host/commands/remote/remote.cc:31\n  in Result\u003cJson::Value\u003e cuttlefish::CloudOrchestratorApi::ListHosts()\n  for CF_EXPECT(resp.ok())\n\n```\n\n\nThis is what the error message looks like when using CF_EXPECT directly as suggested:\n```\ncvdremote_list_hosts E 07-29 13:38:31 877627 877627 cvdremote_list_hosts.cc:25] Received `false`\n`sso_client` execution failed with combined stdout and stderr: E0729 13:38:31.625265  877630 sso_fetcher_helper.cc:212] Failed to fetch the request URL [https://sorama-dot-cloud-android-jemoreira.googleplex/v1/zones/us-central1-b/hosts] error: Could not resolve host: sorama-dot-cloud-android-jemoreira.googleplex\nFailed to fetch data Could not resolve host: sorama-dot-cloud-android-jemoreira.googleplex\n\n  at device/google/cuttlefish/host/libs/web/http_client/sso_client.cc:55\n  in virtual Result\u003cHttpResponse\u003cstd::string\u003e\u003e cuttlefish::http_client::SsoClient::GetToString(const std::string \u0026, const std::vector\u003cstd::string\u003e \u0026)\n  for CF_EXPECT(ret \u003d\u003d 0)\nhttp_client failed\n  at device/google/cuttlefish/host/commands/remote/remote.cc:29\n  in Result\u003cJson::Value\u003e cuttlefish::CloudOrchestratorApi::ListHosts()\n  for CF_EXPECT(http_client_.GetToString(url))\n ```",
+      "parentUuid": "ebaf3aed_d57b007f",
       "range": {
         "startLine": 29,
         "startChar": 14,
@@ -181,6 +295,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2103e7da_3b299de6",
+        "filename": "host/commands/remote/remote.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-07-29T22:23:58Z",
+      "side": 1,
+      "message": "being aware of `HttpClient::DownloadToJson` I decided to \"duplicate\" `GetToString` following the idea that the parsing should go into the API layer instead of the http layer. When using the `Result` type I found it inconsistent that if you receive a 200 OK response with an invalid JSON-formatted body you need to return a failed Result instance from the http layer, hiding the http response to the upper layer.\n\nI\u0027m basically arguing about being explicit of the Json parsing at the API layer\n`host :\u003d parseJson(http.get())` vs `hosts :\u003d http.getJson()`, wdyt?",
+      "parentUuid": "4bac5c34_93e2249e",
+      "range": {
+        "startLine": 42,
+        "startChar": 42,
+        "endLine": 42,
+        "endChar": 51
+      },
+      "revId": "775871387bf8bdc684343812f9740e4af04f0a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b5371d8_7551708e",
+        "filename": "host/commands/remote/remote.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-07-29T22:23:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "add3736b_2620c70f",
+      "range": {
+        "startLine": 42,
+        "startChar": 20,
+        "endLine": 42,
+        "endChar": 40
+      },
+      "revId": "775871387bf8bdc684343812f9740e4af04f0a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a5d979f1_8e8f3256",
         "filename": "host/commands/remote/remote.h",
         "patchSetId": 1
@@ -192,6 +354,30 @@
       "writtenOn": "2022-07-29T17:38:06Z",
       "side": 1,
       "message": "Should this return JSON?\nIt seems to me that JSON is an internal detail of how the communication between client and service is encoded. I think this class should return a statically typed list of hosts.",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 21
+      },
+      "revId": "775871387bf8bdc684343812f9740e4af04f0a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a5ecd4a_f5b362ab",
+        "filename": "host/commands/remote/remote.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-07-29T22:23:58Z",
+      "side": 1,
+      "message": "returning a the host names for now, but looking forward to introduce specific types in the future.",
+      "parentUuid": "a5d979f1_8e8f3256",
       "range": {
         "startLine": 33,
         "startChar": 2,
