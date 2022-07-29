@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c5e2b55_50b37208",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1892435
+      },
+      "writtenOn": "2022-07-29T04:02:18Z",
+      "side": 1,
+      "message": "Reverted to the old style of looping.",
+      "revId": "405d88cd3be2d7ef8661e69f94829fe38a32d778",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
