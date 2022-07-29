@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d1e9260_814dc824",
+        "filename": "host/frontend/webrtc/lib/connection_observer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-07-29T23:27:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d7457b8_6ff5f5fb",
+      "range": {
+        "startLine": 29,
+        "startChar": 3,
+        "endLine": 29,
+        "endChar": 14
+      },
+      "revId": "8b08c7f5ee9cdce35217a7ece8960a210eab4f85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e43cb1fd_2702e1de",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b77f0bc_a5b05d7a",
+        "filename": "host/frontend/webrtc/lib/connection_observer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-07-29T23:27:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e43cb1fd_2702e1de",
+      "range": {
+        "startLine": 32,
+        "startChar": 3,
+        "endLine": 32,
+        "endChar": 9
+      },
+      "revId": "8b08c7f5ee9cdce35217a7ece8960a210eab4f85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1aa257c_402a1ea2",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-07-29T23:21:14Z",
       "side": 1,
       "message": "Should this be split up? The comment above says\n\n\u003e Parsing JSON messages to obtain input events is common to all android device and should stay in the library.",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 62
+      },
+      "revId": "8b08c7f5ee9cdce35217a7ece8960a210eab4f85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8a4fafd_9b3fc9ea",
+        "filename": "host/frontend/webrtc/lib/connection_observer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-07-29T23:27:51Z",
+      "side": 1,
+      "message": "Yes, but I don\u0027t yet understand camera well enough to tackle this. I\u0027m planning to that in another CL where I\u0027ll probably also move the camera messages to their own data channel.",
+      "parentUuid": "f1aa257c_402a1ea2",
       "range": {
         "startLine": 70,
         "startChar": 2,
