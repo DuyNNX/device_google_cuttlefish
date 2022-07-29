@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ae405c1a_b270a15f",
+        "filename": "host/commands/remote/cvdremote_list_hosts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-07-29T17:38:06Z",
+      "side": 1,
+      "message": "copyright notice missing.",
+      "revId": "775871387bf8bdc684343812f9740e4af04f0a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "008ed7ae_37e977d8",
+        "filename": "host/commands/remote/cvdremote_list_hosts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-07-29T17:38:06Z",
+      "side": 1,
+      "message": "nit: while it makes no difference with the android build system, it\u0027s still good practice to use angular brackets for \"system\" libraries and quotes for project libraries. The rule we usually follow is everything under `device/google/cuttlefish` is included with quotes, everything else with angular brackets.",
+      "range": {
+        "startLine": 1,
+        "startChar": 9,
+        "endLine": 1,
+        "endChar": 19
+      },
+      "revId": "775871387bf8bdc684343812f9740e4af04f0a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b105a422_8da25211",
         "filename": "host/commands/remote/cvdremote_list_hosts.cc",
         "patchSetId": 1
@@ -19,6 +59,29 @@
         "startChar": 48,
         "endLine": 21,
         "endChar": 76
+      },
+      "revId": "775871387bf8bdc684343812f9740e4af04f0a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2c175e4_d9fc83c3",
+        "filename": "host/commands/remote/cvdremote_list_hosts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-07-29T17:38:06Z",
+      "side": 1,
+      "message": "If this is a CLI for humans to execute and consume the results JSON is not the best output format. It\u0027s ok to have an option to output JSON for use in scripts, but it shouldn\u0027t be the default.",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 55
       },
       "revId": "775871387bf8bdc684343812f9740e4af04f0a70",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -88,6 +151,52 @@
         "startChar": 42,
         "endLine": 42,
         "endChar": 51
+      },
+      "revId": "775871387bf8bdc684343812f9740e4af04f0a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "add3736b_2620c70f",
+        "filename": "host/commands/remote/remote.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-07-29T17:38:06Z",
+      "side": 1,
+      "message": "nit: This doesn\u0027t have to be a class member, it could just be a standalone function in this file, either static or in an anonymous namespace. That way your header file is cleaner.",
+      "range": {
+        "startLine": 42,
+        "startChar": 20,
+        "endLine": 42,
+        "endChar": 40
+      },
+      "revId": "775871387bf8bdc684343812f9740e4af04f0a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5d979f1_8e8f3256",
+        "filename": "host/commands/remote/remote.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-07-29T17:38:06Z",
+      "side": 1,
+      "message": "Should this return JSON?\nIt seems to me that JSON is an internal detail of how the communication between client and service is encoded. I think this class should return a statically typed list of hosts.",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 21
       },
       "revId": "775871387bf8bdc684343812f9740e4af04f0a70",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
