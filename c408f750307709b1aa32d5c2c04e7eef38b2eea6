@@ -288,6 +288,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45bdac6e_05a6899e",
+        "filename": "host/commands/run_cvd/launch/netsim_server.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-29T00:40:02Z",
+      "side": 1,
+      "message": "Oh my mistake, I missed that this is launched once and shared between multiple instances.\n\nDepending on what is connecting to the other end of these fifos I think there is some tricky ordering we might have to deal with for a multi-device environment. If the dependency chart looks like\n\nall fifo files \u003c betosim launch\ndevice fifo \u003c device VM\n\nThere currently isn\u0027t any synchronization between the multiple `run_cvd` processes. So if one `run_cvd` creates all the fifos, there\u0027s no guarantee they\u0027re ready in time for the other device VMs. On the other hand, if each `run_cvd` creates its own fifos, there\u0027s no guarantee they\u0027re all ready in time for `netsim`.\n\nThe immediate alternative I can think of is to create the fifos ahead of time in `assemble_cvd`, which finishes before any `run_cvd` process starts. I\u0027m fine with pushing that to a later CL though while we figure this out.\n\nSorry about holding up the CL on this.",
+      "parentUuid": "68bbe024_6ef2ee0c",
+      "range": {
+        "startLine": 110,
+        "startChar": 4,
+        "endLine": 110,
+        "endChar": 54
+      },
+      "revId": "c408f750307709b1aa32d5c2c04e7eef38b2eea6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f71dbbeb_08b6ec21",
         "filename": "host/libs/config/cuttlefish_config.h",
         "patchSetId": 21
