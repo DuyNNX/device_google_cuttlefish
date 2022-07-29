@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b105a422_8da25211",
+        "filename": "host/commands/remote/cvdremote_list_hosts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-29T01:22:32Z",
+      "side": 1,
+      "message": "Should there be an option to use an alternative `HttpClient`? This is AOSP.",
+      "range": {
+        "startLine": 21,
+        "startChar": 48,
+        "endLine": 21,
+        "endChar": 76
+      },
+      "revId": "775871387bf8bdc684343812f9740e4af04f0a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebaf3aed_d57b007f",
+        "filename": "host/commands/remote/remote.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-29T01:22:32Z",
+      "side": 1,
+      "message": "This can be\n```\nauto resp \u003d CF_EXPECT(http_client_.GetToString(url), \"http_client failed\");\n```\nas `GetToString()` returns a `Result`, and `CF_EXPECT` unpacks `Result`s, adding some information to the inner error.",
+      "range": {
+        "startLine": 29,
+        "startChar": 14,
+        "endLine": 30,
+        "endChar": 73
+      },
+      "revId": "775871387bf8bdc684343812f9740e4af04f0a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc6fdbb7_878a106d",
+        "filename": "host/commands/remote/remote.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-29T01:22:32Z",
+      "side": 1,
+      "message": "This can be\n```\nauto json \u003d CF_EXPECT(ParseJson(resp-\u003edata), \"Failed parsing response body\");\n```",
+      "range": {
+        "startLine": 36,
+        "startChar": 14,
+        "endLine": 37,
+        "endChar": 22
+      },
+      "revId": "775871387bf8bdc684343812f9740e4af04f0a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bac5c34_93e2249e",
+        "filename": "host/commands/remote/remote.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-29T01:22:32Z",
+      "side": 1,
+      "message": "Might be worth addressing b/239963496 sooner rather than later. This `ParseJson` function is really reimplementing `HttpClient::DownloadToJson` but in a way that can\u0027t be reused anywhere else.",
+      "range": {
+        "startLine": 42,
+        "startChar": 42,
+        "endLine": 42,
+        "endChar": 51
+      },
+      "revId": "775871387bf8bdc684343812f9740e4af04f0a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
