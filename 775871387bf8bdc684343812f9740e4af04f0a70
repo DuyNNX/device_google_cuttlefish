@@ -226,6 +226,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "43384837_15c919a8",
+        "filename": "host/commands/remote/remote.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-30T00:21:14Z",
+      "side": 1,
+      "message": "Using `CF_EXPECT(result.ok())` is where the second \"Received `false`\" comes from though, which you\u0027ve also mentioned as a downside. Since `.ok()` returns a boolean, it can\u0027t distinguish the difference between using something like `CF_EXPECT(variable \u003d\u003d value)` and `CF_EXPECT(result.ok())`. When `CF_EXPECT` is given a `Result`, the error message is more aware of that fact.\n\nI\u0027ve filed b/240746603 to address the underlying concern.",
+      "parentUuid": "6a15ecd1_27aabc59",
+      "range": {
+        "startLine": 29,
+        "startChar": 14,
+        "endLine": 30,
+        "endChar": 73
+      },
+      "revId": "775871387bf8bdc684343812f9740e4af04f0a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc6fdbb7_878a106d",
         "filename": "host/commands/remote/remote.cc",
         "patchSetId": 1
@@ -336,6 +360,30 @@
         "startChar": 20,
         "endLine": 42,
         "endChar": 40
+      },
+      "revId": "775871387bf8bdc684343812f9740e4af04f0a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0db5ec9_94c0f709",
+        "filename": "host/commands/remote/remote.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-07-30T00:21:14Z",
+      "side": 1,
+      "message": "I personally don\u0027t think the distinction between \"failed to parse json\" and \"http error code\" is that interesting, but what I\u0027m more concerned about here is the duplication of `Result\u003cJson::Value\u003e ParseJson(const std::string\u0026)` methods in multiple places as this is a pretty generic concept.",
+      "parentUuid": "2103e7da_3b299de6",
+      "range": {
+        "startLine": 42,
+        "startChar": 42,
+        "endLine": 42,
+        "endChar": 51
       },
       "revId": "775871387bf8bdc684343812f9740e4af04f0a70",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
