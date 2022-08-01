@@ -46,6 +46,30 @@
       },
       "revId": "a8e2305c03e9a112e7635c5a69cfbf6831c4616d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a5123be_30534af2",
+        "filename": "host/libs/config/custom_actions.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-08-01T22:40:51Z",
+      "side": 1,
+      "message": "was under this impression this method was new, however it comes from splitting the former Json::Value ToJson(const CustomActionConfig\u0026 custom_action), so I agree with locking the scope of the cl to moving \u0026 splitting.\n\nfor the testing part, I think having some regression test validating against he current output could prevent a bug in an early stage in the future, but probably",
+      "parentUuid": "1c1511db_8b01d746",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 72
+      },
+      "revId": "a8e2305c03e9a112e7635c5a69cfbf6831c4616d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
