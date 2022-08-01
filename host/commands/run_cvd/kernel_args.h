@@ -23,3 +23,4 @@
 #include "host/libs/config/cuttlefish_config.h"
 
 std::vector<std::string> KernelCommandLineFromConfig(const cuttlefish::CuttlefishConfig& config);
+std::vector<std::string> KernelCommandLineFromStreamer(const StreamerLaunchResult& vnc_config);
