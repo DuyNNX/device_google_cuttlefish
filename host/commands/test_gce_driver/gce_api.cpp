@@ -380,6 +380,7 @@ static std::string SanitizeZone(const std::string& zone) {
   if (last_slash == std::string::npos) {
     return zone;
   }
+  LOG(DEBUG) << "Get the SanitizeZone :" << zone.substr(last_slash + 1);
   return zone.substr(last_slash + 1);
 }
 
@@ -432,6 +433,7 @@ GceApi::Operation GceApi::Insert(const Json::Value& request) {
   auto zone = request["zone"].asString();
   Json::Value requestNoZone = request;
   requestNoZone.removeMember("zone");
+  LOG(DEBUG) << "Get the zone name :" << zone;
   std::stringstream url;
   url << "https://compute.googleapis.com/compute/v1";
   url << "/projects/" << http_client_.UrlEscape(project_);

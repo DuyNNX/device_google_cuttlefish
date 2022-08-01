@@ -140,6 +140,7 @@ Result<std::unique_ptr<ScopedGceInstance>> ScopedGceInstance::CreateDefault(
           .AddScope("https://www.googleapis.com/auth/devstorage.read_only")
           .AddScope("https://www.googleapis.com/auth/logging.write");
 
+  LOG(DEBUG) << "The instance info:" << default_instance_info.AsJson().toStyledString();
   auto creation = gce.Insert(default_instance_info).Future().get();
   if (!creation.ok()) {
     return Error() << "Failed to create instance: " << creation.error();
