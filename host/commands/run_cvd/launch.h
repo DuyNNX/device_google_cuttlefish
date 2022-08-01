@@ -58,5 +58,6 @@ struct SecureEnvironmentPorts {
   unsigned int server_gatekeeper_port;
 };
 
-void LaunchSecureEnvironment(cuttlefish::ProcessMonitor* process_monitor,
-                             const cuttlefish::CuttlefishConfig& config);
+SecureEnvironmentPorts LaunchSecureEnvironment(
+    cuttlefish::ProcessMonitor* process_monitor,
+    const cuttlefish::CuttlefishConfig& config);
