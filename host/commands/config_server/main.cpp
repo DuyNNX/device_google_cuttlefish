@@ -19,15 +19,14 @@
 #include <glog/logging.h>
 
 #include "common/libs/fs/shared_fd.h"
-#include "common/libs/utils/tee_logging.h"
-#include "host/libs/config/logging.h"
+#include "host/libs/config/cuttlefish_config.h"
 
 DEFINE_int32(
     server_fd, -1,
     "File descriptor to an already created vsock server. Must be specified.");
 
 int main(int argc, char** argv) {
-  cuttlefish::DefaultSubprocessLogging(argv);
+  ::android::base::InitLogging(argv, android::base::StderrLogger);
   google::ParseCommandLineFlags(&argc, &argv, true);
 
   auto device_config_helper = cuttlefish::DeviceConfigHelper::Get();

@@ -21,10 +21,6 @@
 
 #include "common/libs/fs/shared_fd.h"
 
-#ifdef CUTTLEFISH_HOST
-#include "host/libs/config/logging.h"
-#endif // CUTTLEFISH_HOST
-
 constexpr std::size_t kMaxPacketSize = 8192;
 
 DEFINE_string(server, "",
@@ -220,12 +216,7 @@ bool socketErrorIsRecoverable(int error) {
 }  // namespace
 
 int main(int argc, char* argv[]) {
-#ifdef CUTTLEFISH_HOST
-  cuttlefish::DefaultSubprocessLogging(argv);
-#else
-  ::android::base::InitLogging(argv, android::base::LogdLogger());
-#endif
-  google::ParseCommandLineFlags(&argc, &argv, true);
+  gflags::ParseCommandLineFlags(&argc, &argv, true);
 
   CHECK(FLAGS_tcp_port != 0) << "Must specify -tcp_port flag";
   CHECK(FLAGS_vsock_port != 0) << "Must specify -vsock_port flag";
