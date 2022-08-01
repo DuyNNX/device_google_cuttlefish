@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "957a8d7b_8127bd8b",
+        "filename": "host/libs/location/GnssClient.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-08-01T15:40:16Z",
+      "side": 1,
+      "message": "nit:  Assables -\u003e Aseembles",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 14
+      },
+      "revId": "423afcd37d4f257826e192748597d42dd9eb5418",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
