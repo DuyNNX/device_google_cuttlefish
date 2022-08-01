@@ -26,6 +26,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2116760f_67e7e0d1",
+        "filename": "host/frontend/webrtc/kml_locations_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-08-01T16:02:05Z",
+      "side": 1,
+      "message": "What is \"Ok\" signaling here?  I assume that the message was successfully parsed into gpsLocations?  \n\nIf that interpretation is correct, nit:  Can we rename the variable to something more specific to the meaning?  (eg \"locationsParsed\", \"parsed\", etc)\n\nAlso, can we initialize it on line 68 instead of the separate line?  Or are they separate lines for readability or some other reason?",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 6
+      },
+      "revId": "dce204f6789ba99e3437f8d8fdd959280da6ce58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ceb5f63_29b7b0a9",
+        "filename": "host/frontend/webrtc/kml_locations_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-08-01T16:02:05Z",
+      "side": 1,
+      "message": "nit:  We do not need the timestamp variable anymore after the injection logic was removed.",
+      "revId": "dce204f6789ba99e3437f8d8fdd959280da6ce58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c22a612c_84c5adf1",
         "filename": "host/frontend/webrtc/kml_locations_handler.cpp",
         "patchSetId": 1
