@@ -22,6 +22,30 @@
       },
       "revId": "a8e2305c03e9a112e7635c5a69cfbf6831c4616d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c1511db_8b01d746",
+        "filename": "host/libs/config/custom_actions.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-08-01T21:30:38Z",
+      "side": 1,
+      "message": "This is just moving code from one place to another, not adding or modifying code. If this code requires unit tests it would make more sense to add in a different CL.\n\nI don\u0027t think this code merits having unit tests. Such tests would be a mirror of the code, for example:\nif the code contains `json[attribute] \u003d value`, the unit test would have `assert(json.hasAttr(attribute) \u0026\u0026 json[attribute] \u003d\u003d value)`\nThose types of tests are, in my opinion, more of a burden than a help, since any modifications to the code would require a modification of the test, and even if the modification of that code would break something else, the author of that modification won\u0027t know what\u0027s being broken just from the test failure so they will likely just \"fix\" the test and miss the breakage.",
+      "parentUuid": "e9bdb263_5e265815",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 72
+      },
+      "revId": "a8e2305c03e9a112e7635c5a69cfbf6831c4616d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
