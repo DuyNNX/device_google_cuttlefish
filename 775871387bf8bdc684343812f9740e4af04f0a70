@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b0b2db8_96d0dd62",
+        "filename": "host/commands/remote/cvdremote_list_hosts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-08-01T18:21:41Z",
+      "side": 1,
+      "message": "you missed `iostream`",
+      "parentUuid": "01e6c421_7748edc8",
+      "range": {
+        "startLine": 1,
+        "startChar": 9,
+        "endLine": 1,
+        "endChar": 19
+      },
+      "revId": "775871387bf8bdc684343812f9740e4af04f0a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b105a422_8da25211",
         "filename": "host/commands/remote/cvdremote_list_hosts.cc",
         "patchSetId": 1
@@ -120,6 +144,30 @@
       "side": 1,
       "message": "we have the Uplink long term solution for which sso_client could be disregarded and start using the curl client.",
       "parentUuid": "b105a422_8da25211",
+      "range": {
+        "startLine": 21,
+        "startChar": 48,
+        "endLine": 21,
+        "endChar": 76
+      },
+      "revId": "775871387bf8bdc684343812f9740e4af04f0a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6260990_978e4bce",
+        "filename": "host/commands/remote/cvdremote_list_hosts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-08-01T18:21:41Z",
+      "side": 1,
+      "message": "I think what Cody meant to say was that to make this useful outside of Google we should make a regular curl-like http client also available and select between this and the SSO-based one via a command line arg.",
+      "parentUuid": "2513371b_9c4dcc89",
       "range": {
         "startLine": 21,
         "startChar": 48,
