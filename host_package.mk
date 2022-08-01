@@ -65,7 +65,6 @@ cvd_host_executables := \
     modem_simulator \
     secure_env \
     mkenvimage \
-    log_tee \
 
 ifneq ($(wildcard device/google/trout),)
     cvd_host_executables += android.hardware.automotive.vehicle@2.0-virtualization-grpc-server
