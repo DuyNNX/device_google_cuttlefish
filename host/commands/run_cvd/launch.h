@@ -32,7 +32,10 @@ StreamerLaunchResult LaunchVNCServer(
     cuttlefish::ProcessMonitor* process_monitor,
     std::function<bool(cuttlefish::MonitorEntry*)> callback);
 
-void LaunchTombstoneReceiverIfEnabled(
+struct TombstoneReceiverPorts {
+  std::optional<unsigned int> server_vsock_port;
+};
+TombstoneReceiverPorts LaunchTombstoneReceiverIfEnabled(
     const cuttlefish::CuttlefishConfig& config, cuttlefish::ProcessMonitor* process_monitor);
 
 struct ConfigServerPorts {
