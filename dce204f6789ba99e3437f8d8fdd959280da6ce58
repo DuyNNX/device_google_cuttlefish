@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46baea61_52adcc98",
+        "filename": "host/frontend/webrtc/kml_locations_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-08-01T16:06:53Z",
+      "side": 1,
+      "message": "the same comment applies to the gpx handler CL",
+      "parentUuid": "2116760f_67e7e0d1",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 6
+      },
+      "revId": "dce204f6789ba99e3437f8d8fdd959280da6ce58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8ceb5f63_29b7b0a9",
         "filename": "host/frontend/webrtc/kml_locations_handler.cpp",
         "patchSetId": 1
