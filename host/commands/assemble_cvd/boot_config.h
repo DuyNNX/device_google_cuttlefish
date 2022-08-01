@@ -19,4 +19,4 @@
 #include <host/libs/config/cuttlefish_config.h>
 
 bool InitBootloaderEnvPartition(const cuttlefish::CuttlefishConfig& config,
-                                const cuttlefish::CuttlefishConfig::InstanceSpecific& instance);
+                                const std::string& boot_env_image_path);

@@ -420,8 +420,6 @@ class CuttlefishConfig {
 
     std::string composite_disk_path() const;
 
-    std::string uboot_env_image_path() const;
-
     // modem simulator related
     std::string modem_simulator_ports() const;
 
