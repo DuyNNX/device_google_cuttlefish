@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9bdb263_5e265815",
+        "filename": "host/libs/config/custom_actions.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-08-01T21:16:36Z",
+      "side": 1,
+      "message": "nit: unit tests?",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 72
+      },
+      "revId": "a8e2305c03e9a112e7635c5a69cfbf6831c4616d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
