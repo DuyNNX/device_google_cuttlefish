@@ -197,11 +197,9 @@ void LaunchLogcatReceiver(const cuttlefish::CuttlefishConfig& config,
   return;
 }
 
-void LaunchConfigServer(const cuttlefish::CuttlefishConfig& config,
-                        cuttlefish::ProcessMonitor* process_monitor) {
-  auto instance = config.ForDefaultInstance();
-  auto port = instance.config_server_port();
-  auto socket = cuttlefish::SharedFD::VsockServer(port, SOCK_STREAM);
+ConfigServerPorts LaunchConfigServer(const cuttlefish::CuttlefishConfig& config,
+                                     cuttlefish::ProcessMonitor* process_monitor) {
+  auto socket = cuttlefish::SharedFD::VsockServer(SOCK_STREAM);
   if (!socket->IsOpen()) {
     LOG(ERROR) << "Unable to create configuration server socket: "
                << socket->StrError();
@@ -211,7 +209,7 @@ void LaunchConfigServer(const cuttlefish::CuttlefishConfig& config,
   cmd.AddParameter("-server_fd=", socket);
   process_monitor->StartSubprocess(std::move(cmd),
                                    GetOnSubprocessExitCallback(config));
-  return;
+  return { socket->VsockServerPort() };
 }
 
 void LaunchTombstoneReceiverIfEnabled(const cuttlefish::CuttlefishConfig& config,
