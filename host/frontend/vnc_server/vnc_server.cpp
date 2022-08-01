@@ -35,9 +35,9 @@ VncServer::VncServer(int port, bool aggressive)
 
 void VncServer::MainLoop() {
   while (true) {
-    LOG(DEBUG) << "Awaiting connections";
+    LOG(INFO) << "Awaiting connections";
     auto connection = server_.Accept();
-    LOG(DEBUG) << "Accepted a client connection";
+    LOG(INFO) << "Accepted a client connection";
     StartClient(std::move(connection));
   }
 }
