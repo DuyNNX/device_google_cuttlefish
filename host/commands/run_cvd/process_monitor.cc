@@ -198,7 +198,8 @@ Result<void> ProcessMonitor::MonitorRoutine() {
       LogSubprocessExit("(unknown)", pid, wstatus);
     } else {
       LogSubprocessExit(it->cmd->GetShortName(), it->proc->pid(), wstatus);
-      if (properties_.restart_subprocesses_) {
+      if (properties_.restart_subprocesses_ ||
+          it->cmd->ShouldOverrideRestartFlag(wstatus)) {
         auto options = SubprocessOptions().InGroup(true);
         it->proc.reset(new Subprocess(it->cmd->Start(options)));
       } else {

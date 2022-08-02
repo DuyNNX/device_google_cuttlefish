@@ -40,6 +40,10 @@ class CrosvmManager : public VmManager {
 
   Result<std::vector<cuttlefish::Command>> StartCommands(
       const CuttlefishConfig& config) override;
+
+ private:
+  // TODO CJR:  Is there some way to reference this value from the rust code?
+  const int kCrosvmRestartExitCode = 32;
 };
 
 } // namespace vm_manager
