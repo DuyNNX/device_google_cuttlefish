@@ -268,6 +268,9 @@ class Command {
   Command SetWorkingDirectory(const std::string& path) &&;
   Command& SetWorkingDirectory(SharedFD dirfd) &;
   Command SetWorkingDirectory(SharedFD dirfd) &&;
+  Command& SetOverrideRestartFlagExitCode(const int restart_exit_code) &;
+  Command SetOverrideRestartFlagExitCode(const int restart_exit_code) &&;
+  bool ShouldOverrideRestartFlag(const int process_exit_code) const;
 
   // Starts execution of the command. This method can be called multiple times,
   // effectively staring multiple (possibly concurrent) instances.
@@ -293,6 +296,7 @@ class Command {
   std::vector<std::string> env_{};
   SubprocessStopper subprocess_stopper_;
   SharedFD working_directory_;
+  std::optional<int> override_restart_flag_exit_code_;
 };
 
 /*

@@ -284,6 +284,22 @@ Command Command::SetWorkingDirectory(SharedFD dirfd) && {
   return std::move(SetWorkingDirectory(std::move(dirfd)));
 }
 
+Command& Command::SetOverrideRestartFlagExitCode(
+    const int restart_exit_code) & {
+  override_restart_flag_exit_code_ = restart_exit_code;
+  return *this;
+}
+
+Command Command::SetOverrideRestartFlagExitCode(
+    const int restart_exit_code) && {
+  return std::move(SetOverrideRestartFlagExitCode(restart_exit_code));
+}
+
+bool Command::ShouldOverrideRestartFlag(const int process_exit_code) const {
+  return override_restart_flag_exit_code_.has_value() &&
+         override_restart_flag_exit_code_.value() == process_exit_code;
+}
+
 Subprocess Command::Start(SubprocessOptions options) const {
   auto cmd = ToCharPointers(command_);
 
