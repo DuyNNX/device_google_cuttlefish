@@ -113,6 +113,26 @@ class SubprocessOptions {
   bool in_group_;
 };
 
+class CommandRestartInfo {
+ public:
+  CommandRestartInfo() {}  // TODO CJR:  are default constructors optional?
+
+  CommandRestartInfo(const int restart_exit_code) {
+    restart_exit_code_ = std::optional(restart_exit_code);
+  }
+
+  // TODO CJR:  because the members are not all trivial, I think?
+  ~CommandRestartInfo() = default;
+
+  bool ShouldOverrideRestartFlag(const int process_exit_code) const {
+    return restart_exit_code_.has_value() &&
+           restart_exit_code_.value() == process_exit_code;
+  }
+
+ private:
+  std::optional<int> restart_exit_code_;
+};
+
 // An executable command. Multiple subprocesses can be started from the same
 // command object. This class owns any file descriptors that the subprocess
 // should inherit.
@@ -285,6 +305,20 @@ class Command {
   // is run.
   std::string AsBashScript(const std::string& redirected_stdio_path = "") const;
 
+  // TODO CJR:  this seems to be the pattern used for all of the setters
+  Command& SetRestartOverrideFlagExitCode(const int restart_exit_code) & {
+    restart_info_ = CommandRestartInfo(restart_exit_code);
+    return *this;
+  }
+
+  Command SetRestartOverrideFlagExitCode(const int restart_exit_code) && {
+    return std::move(SetRestartOverrideFlagExitCode(restart_exit_code));
+  }
+
+  bool ShouldOverrideRestartFlag(const int process_exit_code) const {
+    return restart_info_.ShouldOverrideRestartFlag(process_exit_code);
+  }
+
  private:
   std::optional<std::string> executable_;  // When unset, use command_[0]
   std::vector<std::string> command_;
@@ -293,6 +327,7 @@ class Command {
   std::vector<std::string> env_{};
   SubprocessStopper subprocess_stopper_;
   SharedFD working_directory_;
+  CommandRestartInfo restart_info_;
 };
 
 /*

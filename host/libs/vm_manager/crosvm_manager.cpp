@@ -394,6 +394,11 @@ Result<std::vector<Command>> CrosvmManager::StartCommands(
                  << "network may not work.";
     }
   }
+  // TODO CJR:  is the config check useful?  Is there ever likely to be
+  // some distinction between restart paths?
+  if (!config.restart_subprocesses()) {
+    crosvm_cmd.Cmd().SetRestartOverrideFlagExitCode(kCrosvmRestartExitCode);
+  }
 
   std::vector<Command> ret;
 
