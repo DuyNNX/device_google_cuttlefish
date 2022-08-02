@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a26004b3_39ac370f",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-02T00:38:19Z",
+      "side": 1,
+      "message": "This may not be true if the server has already been started previously by a different client, or the server has updated in place.\n\nThe directory is used either to find python `acloud` by the client, or to [tell the server](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/server_command.cpp;l\u003d199;drc\u003dc4edf80630db312aad69345f35b7241b6d6b9d15) where to find other binaries built together with the client.",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 19
+      },
+      "revId": "27d8496b953a07f84a2bc5543a86ac0e59193d6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
