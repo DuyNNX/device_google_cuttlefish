@@ -285,6 +285,20 @@ class Command {
   // is run.
   std::string AsBashScript(const std::string& redirected_stdio_path = "") const;
 
+  Command& SetOverrideRestartFlagExitCode(const int restart_exit_code) & {
+    override_restart_flag_exit_code_ = restart_exit_code;
+    return *this;
+  }
+
+  Command SetOverrideRestartFlagExitCode(const int restart_exit_code) && {
+    return std::move(SetOverrideRestartFlagExitCode(restart_exit_code));
+  }
+
+  bool ShouldOverrideRestartFlag(const int process_exit_code) const {
+    return override_restart_flag_exit_code_.has_value() &&
+           override_restart_flag_exit_code_.value() == process_exit_code;
+  }
+
  private:
   std::optional<std::string> executable_;  // When unset, use command_[0]
   std::vector<std::string> command_;
@@ -293,6 +307,7 @@ class Command {
   std::vector<std::string> env_{};
   SubprocessStopper subprocess_stopper_;
   SharedFD working_directory_;
+  std::optional<int> override_restart_flag_exit_code_;
 };
 
 /*
