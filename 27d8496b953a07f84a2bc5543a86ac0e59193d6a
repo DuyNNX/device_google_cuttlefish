@@ -22,6 +22,30 @@
       },
       "revId": "27d8496b953a07f84a2bc5543a86ac0e59193d6a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a5c244f_3b6ffeb6",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-08-02T04:15:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a26004b3_39ac370f",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 19
+      },
+      "revId": "27d8496b953a07f84a2bc5543a86ac0e59193d6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
