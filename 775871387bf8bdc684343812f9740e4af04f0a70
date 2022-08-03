@@ -107,6 +107,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75edfc34_95c2eddc",
+        "filename": "host/commands/remote/cvdremote_list_hosts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-08-03T18:23:53Z",
+      "side": 1,
+      "message": "indeed, done now.",
+      "parentUuid": "8b0b2db8_96d0dd62",
+      "range": {
+        "startLine": 1,
+        "startChar": 9,
+        "endLine": 1,
+        "endChar": 19
+      },
+      "revId": "775871387bf8bdc684343812f9740e4af04f0a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b105a422_8da25211",
@@ -168,6 +192,30 @@
       "side": 1,
       "message": "I think what Cody meant to say was that to make this useful outside of Google we should make a regular curl-like http client also available and select between this and the SSO-based one via a command line arg.",
       "parentUuid": "2513371b_9c4dcc89",
+      "range": {
+        "startLine": 21,
+        "startChar": 48,
+        "endLine": 21,
+        "endChar": 76
+      },
+      "revId": "775871387bf8bdc684343812f9740e4af04f0a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5e42654_a46fb919",
+        "filename": "host/commands/remote/cvdremote_list_hosts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-08-03T18:23:53Z",
+      "side": 1,
+      "message": "I see, thanks for the clarification.\n\nIt\u0027s a good point, created an `use_sso_client` false which is set false by default looking forward for the users to acknowledge sso_client is used behind scenes.",
+      "parentUuid": "a6260990_978e4bce",
       "range": {
         "startLine": 21,
         "startChar": 48,
@@ -296,6 +344,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fa41f5d_d8de5e36",
+        "filename": "host/commands/remote/remote.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-08-03T18:23:53Z",
+      "side": 1,
+      "message": "Done as suggested, I was trying to follow the Golang wrapping error models where outer errors wraps inner so you get an error message like this:\n\n`TOP: INNER: INNER: LEAF`\n\nCF_EXPECT builds errors in a way, that when printed you get an stacktrace formatted message:\n\n```\nLEAF\n at\nINNER\n at\nINNER\n at\nTOP\n at\n```\n\nso, used CF_EXPECT as suggested and expected.",
+      "parentUuid": "43384837_15c919a8",
+      "range": {
+        "startLine": 29,
+        "startChar": 14,
+        "endLine": 30,
+        "endChar": 73
+      },
+      "revId": "775871387bf8bdc684343812f9740e4af04f0a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc6fdbb7_878a106d",
@@ -309,6 +381,30 @@
       "writtenOn": "2022-07-29T01:22:32Z",
       "side": 1,
       "message": "This can be\n```\nauto json \u003d CF_EXPECT(ParseJson(resp-\u003edata), \"Failed parsing response body\");\n```",
+      "range": {
+        "startLine": 36,
+        "startChar": 14,
+        "endLine": 37,
+        "endChar": 22
+      },
+      "revId": "775871387bf8bdc684343812f9740e4af04f0a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c4ea737_85d1d9e3",
+        "filename": "host/commands/remote/remote.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-08-03T18:23:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc6fdbb7_878a106d",
       "range": {
         "startLine": 36,
         "startChar": 14,
@@ -427,6 +523,30 @@
       "side": 1,
       "message": "I personally don\u0027t think the distinction between \"failed to parse json\" and \"http error code\" is that interesting, but what I\u0027m more concerned about here is the duplication of `Result\u003cJson::Value\u003e ParseJson(const std::string\u0026)` methods in multiple places as this is a pretty generic concept.",
       "parentUuid": "2103e7da_3b299de6",
+      "range": {
+        "startLine": 42,
+        "startChar": 42,
+        "endLine": 42,
+        "endChar": 51
+      },
+      "revId": "775871387bf8bdc684343812f9740e4af04f0a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39eee8f0_26faae6f",
+        "filename": "host/commands/remote/remote.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-08-03T18:23:53Z",
+      "side": 1,
+      "message": "I see, yes, the library requires some lines of codes to do the parsing, something that could be reused rather than duplicated every time. I created a new entry in the utils library for json where added the ParseJson function, PTAL.",
+      "parentUuid": "e0db5ec9_94c0f709",
       "range": {
         "startLine": 42,
         "startChar": 42,
