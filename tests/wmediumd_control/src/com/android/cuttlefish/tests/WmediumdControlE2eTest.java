@@ -77,16 +77,17 @@ public class WmediumdControlE2eTest extends BaseHostJUnit4Test {
         if (!testDevice.connectToWifiNetwork("VirtWifi", "")) return;
 
         List<StationInfo> stationInfoList = runner.listStations();
-        Assert.assertTrue(stationInfoList.size() >= 2);
+        int size = stationInfoList.size();
+        Assert.assertTrue(size >= 2);
         int rssiDefault = getRSSI();
         int rssiSnr11, rssiSnr88;
 
-        runner.setSnr(stationInfoList.get(0).macAddress, stationInfoList.get(1).macAddress, 11);
+        runner.setSnr(stationInfoList.get(0).macAddress, stationInfoList.get(size - 1).macAddress, 11);
         while ((rssiSnr11 = getRSSI()) == rssiDefault) {
             Thread.sleep(1000);
         }
 
-        runner.setSnr(stationInfoList.get(0).macAddress, stationInfoList.get(1).macAddress, 88);
+        runner.setSnr(stationInfoList.get(0).macAddress, stationInfoList.get(size - 1).macAddress, 88);
         while ((rssiSnr88 = getRSSI()) == rssiSnr11) {
             Thread.sleep(1000);
         }
@@ -99,22 +100,23 @@ public class WmediumdControlE2eTest extends BaseHostJUnit4Test {
         if (!testDevice.connectToWifiNetwork("VirtWifi", "")) return;
 
         List<StationInfo> stationInfoList = runner.listStations();
-        Assert.assertTrue(stationInfoList.size() >= 2);
+        int size = stationInfoList.size();
+        Assert.assertTrue(size >= 2);
         int rssiDefault = getRSSI();
         int rssiDistance1000, rssiDistance100, rssiDistance10;
 
         runner.setPosition(stationInfoList.get(0).macAddress, 0.0, 0.0);
-        runner.setPosition(stationInfoList.get(1).macAddress, 0.0, -1000.0);
+        runner.setPosition(stationInfoList.get(size - 1).macAddress, 0.0, -1000.0);
         while ((rssiDistance1000 = getRSSI()) == rssiDefault) {
             Thread.sleep(1000);
         }
 
-        runner.setPosition(stationInfoList.get(1).macAddress, 0.0, 100.0);
+        runner.setPosition(stationInfoList.get(size - 1).macAddress, 0.0, 100.0);
         while ((rssiDistance100 = getRSSI()) == rssiDistance1000) {
             Thread.sleep(1000);
         }
 
-        runner.setPosition(stationInfoList.get(1).macAddress, -10.0, 0.0);
+        runner.setPosition(stationInfoList.get(size - 1).macAddress, -10.0, 0.0);
         while ((rssiDistance10 = getRSSI()) == rssiDistance100) {
             Thread.sleep(1000);
         }
