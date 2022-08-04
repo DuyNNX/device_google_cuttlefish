@@ -557,6 +557,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a7de634_56e7a843",
+        "filename": "host/commands/remote/remote.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-08-04T16:56:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39eee8f0_26faae6f",
+      "range": {
+        "startLine": 42,
+        "startChar": 42,
+        "endLine": 42,
+        "endChar": 51
+      },
+      "revId": "775871387bf8bdc684343812f9740e4af04f0a70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5d979f1_8e8f3256",
