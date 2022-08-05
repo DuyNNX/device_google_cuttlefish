@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f10998e7_66a41a76",
+        "filename": "host/libs/msg_queue/msg_queue.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2022-08-05T14:29:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba898098_62e04fc0",
+      "range": {
+        "startLine": 38,
+        "startChar": 42,
+        "endLine": 38,
+        "endChar": 44
+      },
+      "revId": "1bb71ea55be503eaefe9d532b2758d120ed35a5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0608e06e_3657e26e",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-07-22T10:14:24Z",
       "side": 1,
       "message": "Can we assume that the creator of the channel should also close it?\nIn our case, is it guaranteed that metrics_receiver runs before the VM?\nIn that case, Does it make sense to add an \"else\" branch here? \n\n```\nif (queue_id !\u003d -1) {\n  // The first thread that creates the channel becomes its owner and\n  // is responsible to close it.\n  close_on_delete_ \u003d true;\n}\n```\n\nand in the destructor, rm the channel only `if (close_on_delete_)`.\n\nOtherwise we can extend the class interface to set close_on_delete_ may be set in the constructor?",
+      "revId": "1bb71ea55be503eaefe9d532b2758d120ed35a5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a2d604b_aa9ed4dc",
+        "filename": "host/libs/msg_queue/msg_queue.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2022-08-05T14:29:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0608e06e_3657e26e",
       "revId": "1bb71ea55be503eaefe9d532b2758d120ed35a5f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
