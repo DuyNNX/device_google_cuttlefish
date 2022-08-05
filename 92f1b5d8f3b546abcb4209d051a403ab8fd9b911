@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a0cefc6_06949193",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2022-08-05T13:10:17Z",
+      "side": 1,
+      "message": "g ",
+      "revId": "92f1b5d8f3b546abcb4209d051a403ab8fd9b911",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69954ac6_e03408fd",
+        "filename": "host/commands/metrics/proto/clientanalytics.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2022-08-05T13:10:17Z",
+      "side": 1,
+      "message": "5?",
+      "range": {
+        "startLine": 8,
+        "startChar": 36,
+        "endLine": 8,
+        "endChar": 37
+      },
+      "revId": "92f1b5d8f3b546abcb4209d051a403ab8fd9b911",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
