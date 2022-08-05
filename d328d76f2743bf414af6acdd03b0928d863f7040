@@ -22,6 +22,30 @@
       },
       "revId": "d328d76f2743bf414af6acdd03b0928d863f7040",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b40f252c_9d16a4bc",
+        "filename": "shared/sepolicy/vendor/metrics_helper.te",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2022-08-05T14:10:20Z",
+      "side": 1,
+      "message": "Added a TODO in comment as a reminder.",
+      "parentUuid": "943a16fb_f7de37ce",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "d328d76f2743bf414af6acdd03b0928d863f7040",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
