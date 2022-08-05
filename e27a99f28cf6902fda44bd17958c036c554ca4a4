@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b774d9f_e402d475",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-08-05T23:18:06Z",
+      "side": 1,
+      "message": "For a before and after comparison look at\nhttps://screenshot.googleplex.com/9WvNmQXvCJUjAME\nand\nhttps://screenshot.googleplex.com/4P2syQFHpdJe4ai",
+      "revId": "e27a99f28cf6902fda44bd17958c036c554ca4a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
