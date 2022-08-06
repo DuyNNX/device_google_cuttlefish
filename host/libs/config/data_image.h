@@ -19,7 +19,8 @@ class InitializeDataImage : public SetupFeature {};
 
 fruit::Component<DataImagePath> FixedDataImagePathComponent(
     const std::string* path);
-fruit::Component<fruit::Required<const CuttlefishConfig, DataImagePath>,
+fruit::Component<fruit::Required<const CuttlefishConfig, DataImagePath,
+                     const CuttlefishConfig::InstanceSpecific>,
                  InitializeDataImage>
 InitializeDataImageComponent();
 
