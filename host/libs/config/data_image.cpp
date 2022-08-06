@@ -241,8 +241,9 @@ fruit::Component<DataImagePath> FixedDataImagePathComponent(
 class InitializeDataImageImpl : public InitializeDataImage {
  public:
   INJECT(InitializeDataImageImpl(const CuttlefishConfig& config,
-                                 DataImagePath& data_path))
-      : config_(config), data_path_(data_path) {}
+                                 DataImagePath& data_path,
+                                 const CuttlefishConfig::InstanceSpecific& instance))
+      : config_(config), data_path_(data_path), instance_(instance) {}
 
   // SetupFeature
   std::string Name() const override { return "InitializeDataImageImpl"; }
@@ -306,26 +307,26 @@ class InitializeDataImageImpl : public InitializeDataImage {
         return {};
       case DataImageAction::kCreateImage: {
         RemoveFile(data_path_.Path());
-        CF_EXPECT(config_.blank_data_image_mb() != 0,
+        CF_EXPECT(instance_.blank_data_image_mb() != 0,
                   "Expected `-blank_data_image_mb` to be set for "
                   "image creation.");
         CF_EXPECT(
-            CreateBlankImage(data_path_.Path(), config_.blank_data_image_mb(),
+            CreateBlankImage(data_path_.Path(), instance_.blank_data_image_mb(),
                              config_.userdata_format()),
             "Failed to create a blank image at \""
                 << data_path_.Path() << "\" with size "
-                << config_.blank_data_image_mb() << " and format \""
+                << instance_.blank_data_image_mb() << " and format \""
                 << config_.userdata_format() << "\"");
         return {};
       }
       case DataImageAction::kResizeImage: {
-        CF_EXPECT(config_.blank_data_image_mb() != 0,
+        CF_EXPECT(instance_.blank_data_image_mb() != 0,
                   "Expected `-blank_data_image_mb` to be set for "
                   "image resizing.");
         CF_EXPECT(ResizeImage(config_, data_path_.Path(),
-                              config_.blank_data_image_mb()),
+                              instance_.blank_data_image_mb()),
                   "Failed to resize \"" << data_path_.Path() << "\" to "
-                                        << config_.blank_data_image_mb()
+                                        << instance_.blank_data_image_mb()
                                         << " MB");
         return {};
       }
@@ -334,9 +335,11 @@ class InitializeDataImageImpl : public InitializeDataImage {
 
   const CuttlefishConfig& config_;
   DataImagePath& data_path_;
+  const CuttlefishConfig::InstanceSpecific& instance_;
 };
 
-fruit::Component<fruit::Required<const CuttlefishConfig, DataImagePath>,
+fruit::Component<fruit::Required<const CuttlefishConfig, DataImagePath,
+                     const CuttlefishConfig::InstanceSpecific>,
                  InitializeDataImage>
 InitializeDataImageComponent() {
   return fruit::createComponent()
