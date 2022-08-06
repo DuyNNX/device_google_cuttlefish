@@ -336,7 +336,8 @@ class InitializeDataImageImpl : public InitializeDataImage {
   DataImagePath& data_path_;
 };
 
-fruit::Component<fruit::Required<const CuttlefishConfig, DataImagePath>,
+fruit::Component<fruit::Required<const CuttlefishConfig, DataImagePath,
+                     const CuttlefishConfig::InstanceSpecific>,
                  InitializeDataImage>
 InitializeDataImageComponent() {
   return fruit::createComponent()
