@@ -906,8 +906,6 @@ static fruit::Component<> DiskChangesComponent(const FetcherConfig* fetcher,
       .addMultibinding<SetupFeature, Gem5ImageUnpacker>()
       .install(FixedMiscImagePathComponent, &FLAGS_misc_image)
       .install(InitializeMiscImageComponent)
-      .install(FixedDataImagePathComponent, &FLAGS_data_image)
-      .install(InitializeDataImageComponent)
       // Create esp if necessary
       .install(InitializeEspImageComponent, &FLAGS_otheros_esp_image,
                &FLAGS_otheros_kernel_path, &FLAGS_otheros_initramfs_path,
@@ -930,6 +928,8 @@ static fruit::Component<> DiskChangesPerInstanceComponent(
       .addMultibinding<SetupFeature, GeneratePersistentBootconfig>()
       .addMultibinding<SetupFeature, GeneratePersistentVbmeta>()
       .addMultibinding<SetupFeature, InitializeInstanceCompositeDisk>()
+      .install(FixedDataImagePathComponent, &FLAGS_data_image)
+      .install(InitializeDataImageComponent)
       .install(InitBootloaderEnvPartitionComponent);
 }
 
@@ -949,6 +949,7 @@ Result<void> CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
   for (const auto& instance : config.Instances()) {
     fruit::Injector<> instance_injector(DiskChangesPerInstanceComponent,
                                         &fetcher_config, &config, &instance);
+
     for (auto& late_injected :
          instance_injector.getMultibindings<LateInjected>()) {
       CF_EXPECT(late_injected->LateInject(instance_injector));
