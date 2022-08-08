@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca493dad_8a3fb7bf",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-08T22:28:37Z",
+      "side": 1,
+      "message": "Can these be removed? There\u0027s no argument given for `const CuttlefishConfig::InstanceSpecific*` where this is used below, on line 942\n\n```\nfruit::Injector\u003c\u003e injector(DiskChangesComponent, \u0026fetcher_config, \u0026config);\n```",
+      "range": {
+        "startLine": 899,
+        "startChar": 47,
+        "endLine": 903,
+        "endChar": 30
+      },
+      "revId": "91a8955b60b9f5841472b633d5ce377e03bf6fce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c329126b_0ed17ec6",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-08T22:28:37Z",
+      "side": 1,
+      "message": "`std::stoi` [throws](https://en.cppreference.com/w/cpp/string/basic_string/stol) `std::invalid_argument` if the conversion fails, and exceptions are [not used](https://google.github.io/styleguide/cppguide.html#Exceptions). Please use one of the conversion functions in [android-base/parseint.h](https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/parseint.h;drc\u003d06518bc631b105fb8eede6c760218f6e889313b6) instead.",
+      "range": {
+        "startLine": 798,
+        "startChar": 17,
+        "endLine": 798,
+        "endChar": 21
+      },
+      "revId": "91a8955b60b9f5841472b633d5ce377e03bf6fce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83b5c223_2a0e1959",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-08T22:28:37Z",
+      "side": 1,
+      "message": "This could do the wrong thing if different instances have different `data_policy` values. One could decide to keep the file and another could decide to replace it. This means one will trample over the other because the two share the same `data_path_` and both interact with the file at the same path.\n\nb/241489558 also has some information, but the point is that each instance will need its own copy of this file.",
+      "range": {
+        "startLine": 304,
+        "startChar": 8,
+        "endLine": 304,
+        "endChar": 38
+      },
+      "revId": "91a8955b60b9f5841472b633d5ce377e03bf6fce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
