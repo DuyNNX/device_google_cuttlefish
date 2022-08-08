@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6eccbd1_050c2a01",
+        "filename": "host/libs/metrics/metrics_receiver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2022-08-08T10:02:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "073fad02_0095e499",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 27
+      },
+      "revId": "5d0815de51ed0774c34b5ff93614288c0127e3c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33df1cf4_d553a139",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-22T10:42:24Z",
       "side": 1,
       "message": "Nit: `const std::string \u0026`",
+      "range": {
+        "startLine": 52,
+        "startChar": 33,
+        "endLine": 52,
+        "endChar": 44
+      },
+      "revId": "5d0815de51ed0774c34b5ff93614288c0127e3c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94c97a7a_8bd42c28",
+        "filename": "host/libs/metrics/metrics_receiver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2022-08-08T10:02:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33df1cf4_d553a139",
       "range": {
         "startLine": 52,
         "startChar": 33,
