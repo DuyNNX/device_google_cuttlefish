@@ -22,6 +22,30 @@
       },
       "revId": "1c60a02d9771a32a60e8b6726b37170b32405c09",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c97d46fb_9172454e",
+        "filename": "host/commands/metrics/host_receiver.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2022-08-08T10:11:40Z",
+      "side": 1,
+      "message": "I think this infrastructure can be simplified as the host_receiver simply forwards the guest messages to Clearcut.\nIt is probably possible to get rid of all these string comparisons, but let\u0027s leave this for later.",
+      "parentUuid": "5c5205ea_d20ac7fa",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 5
+      },
+      "revId": "1c60a02d9771a32a60e8b6726b37170b32405c09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
