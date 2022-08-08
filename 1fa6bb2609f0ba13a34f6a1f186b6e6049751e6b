@@ -22,6 +22,30 @@
       },
       "revId": "1fa6bb2609f0ba13a34f6a1f186b6e6049751e6b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1fc47a9_5ee55fbe",
+        "filename": "host/commands/metrics/metrics.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1409599
+      },
+      "writtenOn": "2022-08-08T09:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff74a353_b1a1e128",
+      "range": {
+        "startLine": 68,
+        "startChar": 23,
+        "endLine": 68,
+        "endChar": 26
+      },
+      "revId": "1fa6bb2609f0ba13a34f6a1f186b6e6049751e6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
