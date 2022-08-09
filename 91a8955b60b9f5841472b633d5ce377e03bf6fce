@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63335c0c_46189c69",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-08-09T04:03:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca493dad_8a3fb7bf",
+      "range": {
+        "startLine": 899,
+        "startChar": 47,
+        "endLine": 903,
+        "endChar": 30
+      },
+      "revId": "91a8955b60b9f5841472b633d5ce377e03bf6fce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c329126b_0ed17ec6",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80b31313_ea6abfd4",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 798,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-08-09T04:03:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c329126b_0ed17ec6",
+      "range": {
+        "startLine": 798,
+        "startChar": 17,
+        "endLine": 798,
+        "endChar": 21
+      },
+      "revId": "91a8955b60b9f5841472b633d5ce377e03bf6fce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83b5c223_2a0e1959",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-08-08T22:28:37Z",
       "side": 1,
       "message": "This could do the wrong thing if different instances have different `data_policy` values. One could decide to keep the file and another could decide to replace it. This means one will trample over the other because the two share the same `data_path_` and both interact with the file at the same path.\n\nb/241489558 also has some information, but the point is that each instance will need its own copy of this file.",
+      "range": {
+        "startLine": 304,
+        "startChar": 8,
+        "endLine": 304,
+        "endChar": 38
+      },
+      "revId": "91a8955b60b9f5841472b633d5ce377e03bf6fce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e59ee9f6_e9d096d9",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-08-09T04:03:52Z",
+      "side": 1,
+      "message": "Need more discussion on this. Since I moved .install(FixedDataImagePathComponent, \u0026FLAGS_data_image) and .install(InitializeDataImageComponent) into fruit::Component\u003c\u003e DiskChangesPerInstanceComponent in disk_flags.cc, each instance should have its own data_path_.",
+      "parentUuid": "83b5c223_2a0e1959",
       "range": {
         "startLine": 304,
         "startChar": 8,
