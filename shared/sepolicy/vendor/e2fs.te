@@ -1,0 +1,2 @@
+# make_f2fs wants to search /sys/devices/*/block/*
+allow e2fs sysfs_devices_block:dir search;
