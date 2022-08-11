@@ -24,13 +24,7 @@
 
 namespace cuttlefish {
 
-CrosvmBuilder::CrosvmBuilder() : command_("crosvm") {
-  command_.AddParameter("run");
-}
-
-void CrosvmBuilder::SetBinary(const std::string& binary) {
-  command_.SetExecutableAndName(binary);
-}
+CrosvmBuilder::CrosvmBuilder() : command_("crosvm") {}
 
 void CrosvmBuilder::AddControlSocket(const std::string& control_socket) {
   // Store this value so it persists after std::move(this->Cmd())
