@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d9af7b2_b42ddbfc",
+        "filename": "tests/wmediumd_control/src/com/android/cuttlefish/tests/WmediumdControlE2eTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-08-11T08:53:12Z",
+      "side": 1,
+      "message": "is there any way to retrieve a current device\u0027s mac address?",
+      "range": {
+        "startLine": 85,
+        "startChar": 22,
+        "endLine": 85,
+        "endChar": 55
+      },
+      "revId": "258a94b939d442ee5016b56473ffc6896c0d1e5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4233878_d3b31e1f",
+        "filename": "tests/wmediumd_control/src/com/android/cuttlefish/tests/WmediumdControlE2eTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-08-11T08:53:12Z",
+      "side": 1,
+      "message": "and mac address of AP which the device connects with.",
+      "range": {
+        "startLine": 85,
+        "startChar": 57,
+        "endLine": 85,
+        "endChar": 86
+      },
+      "revId": "258a94b939d442ee5016b56473ffc6896c0d1e5c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
