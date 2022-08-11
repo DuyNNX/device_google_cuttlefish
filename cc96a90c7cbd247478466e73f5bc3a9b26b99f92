@@ -22,6 +22,53 @@
       },
       "revId": "cc96a90c7cbd247478466e73f5bc3a9b26b99f92",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fb754c1_16b6c738",
+        "filename": "shared/config/fstab.ext4",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2022-08-11T00:21:17Z",
+      "side": 1,
+      "message": "ah, this needs to be ext4?",
+      "parentUuid": "838014f8_87df8c1a",
+      "range": {
+        "startLine": 9,
+        "startChar": 104,
+        "endLine": 9,
+        "endChar": 113
+      },
+      "revId": "cc96a90c7cbd247478466e73f5bc3a9b26b99f92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3076907f_6302c1ed",
+        "filename": "shared/config/fstab.f2fs",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2022-08-11T00:21:17Z",
+      "side": 1,
+      "message": "I think we don\u0027t need to enable compress.",
+      "range": {
+        "startLine": 9,
+        "startChar": 104,
+        "endLine": 9,
+        "endChar": 113
+      },
+      "revId": "cc96a90c7cbd247478466e73f5bc3a9b26b99f92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
