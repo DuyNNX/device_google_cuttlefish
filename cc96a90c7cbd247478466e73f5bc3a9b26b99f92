@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "838014f8_87df8c1a",
+        "filename": "shared/config/fstab.ext4",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2022-08-11T00:19:49Z",
+      "side": 1,
+      "message": "we don\u0027t need this?",
+      "range": {
+        "startLine": 9,
+        "startChar": 104,
+        "endLine": 9,
+        "endChar": 113
+      },
+      "revId": "cc96a90c7cbd247478466e73f5bc3a9b26b99f92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
