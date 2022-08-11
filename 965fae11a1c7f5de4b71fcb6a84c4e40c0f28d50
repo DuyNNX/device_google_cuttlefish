@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5093f92_a346fd97",
+        "filename": "host/commands/cvd/demo_multi_vd.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-08-11T23:44:19Z",
+      "side": 1,
+      "message": "I think you could omit these args when vhost_user_mac80211_hwsim is set (after aosp/2147669)",
+      "range": {
+        "startLine": 177,
+        "startChar": 4,
+        "endLine": 178,
+        "endChar": 49
+      },
+      "revId": "965fae11a1c7f5de4b71fcb6a84c4e40c0f28d50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
