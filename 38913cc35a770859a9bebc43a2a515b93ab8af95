@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ed27cb1_e7563205",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2022-08-11T00:46:06Z",
+      "side": 1,
+      "message": "how about checking the MAGIC to detect the filesystem type change as well?",
+      "range": {
+        "startLine": 660,
+        "startChar": 71,
+        "endLine": 660,
+        "endChar": 72
+      },
+      "revId": "38913cc35a770859a9bebc43a2a515b93ab8af95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
