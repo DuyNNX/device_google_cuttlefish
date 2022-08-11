@@ -24,12 +24,16 @@
 
 namespace cuttlefish {
 
-CrosvmBuilder::CrosvmBuilder() : command_("crosvm") {
-  command_.AddParameter("run");
-}
+CrosvmBuilder::CrosvmBuilder() : command_("crosvm") {}
 
 void CrosvmBuilder::SetBinary(const std::string& binary) {
   command_.SetExecutableAndName(binary);
+}
+
+void CrosvmBuilder::SetRun() {
+  // Flag allows exit codes other than 0 or 1, must be before command argument
+  command_.AddParameter("--extended-status");
+  command_.AddParameter("run");
 }
 
 void CrosvmBuilder::AddControlSocket(const std::string& control_socket) {
