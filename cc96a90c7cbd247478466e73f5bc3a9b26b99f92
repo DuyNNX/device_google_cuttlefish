@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5561a8f1_94e9e710",
+        "filename": "shared/config/fstab.ext4",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2022-08-11T00:25:05Z",
+      "side": 1,
+      "message": "Done by dropping the change to this file.  Alistair, I assume there wasn\u0027t a reason why you wanted to change this even for fstab.ext4?",
+      "parentUuid": "0fb754c1_16b6c738",
+      "range": {
+        "startLine": 9,
+        "startChar": 104,
+        "endLine": 9,
+        "endChar": 113
+      },
+      "revId": "cc96a90c7cbd247478466e73f5bc3a9b26b99f92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3076907f_6302c1ed",
@@ -61,6 +85,30 @@
       "writtenOn": "2022-08-11T00:21:17Z",
       "side": 1,
       "message": "I think we don\u0027t need to enable compress.",
+      "range": {
+        "startLine": 9,
+        "startChar": 104,
+        "endLine": 9,
+        "endChar": 113
+      },
+      "revId": "cc96a90c7cbd247478466e73f5bc3a9b26b99f92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ec7bfe5_b4766b83",
+        "filename": "shared/config/fstab.f2fs",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2022-08-11T00:25:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3076907f_6302c1ed",
       "range": {
         "startLine": 9,
         "startChar": 104,
