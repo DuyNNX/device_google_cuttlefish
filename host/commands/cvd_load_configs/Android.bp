@@ -1,0 +1,73 @@
+//
+// Copyright (C) 2022 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+cc_defaults {
+    name: "cvd_load_configs_defaults",
+    shared_libs: [
+        "libext2_blkid",
+        "libbase",
+        "libcuttlefish_fs",
+        "liblog",
+        "libicuuc",
+    ],
+    defaults: ["cuttlefish_buildhost_only"],
+}
+
+cc_binary {
+    name: "cvd_load_configs",
+    shared_libs: [
+        "libext2_blkid",
+        "libbase",
+        "libcuttlefish_fs",
+        "libcuttlefish_utils",
+        "libjsoncpp",
+    ],
+    static_libs: [
+        "libcuttlefish_host_config",
+        "libgflags",
+        "libcvd_gnss_grpc_proxy",
+        "liblocation",
+    ],
+    srcs: [
+        "cf_configs_common.cc",
+        "cf_adb_configs.cc",
+        "cf_audio_configs.cc",
+        "cf_binaries_configs.cc",
+        "cf_boot_configs.cc",
+        "cf_camera_configs.cc",
+        "cf_configs.cc",
+        "cf_connectivity_configs.cc",
+        "cf_disk_configs.cc",
+        "cf_graphics_configs.cc",
+        "cf_location_configs.cc",
+        "cf_metrics_configs.cc",
+        "cf_reporting_configs.cc",
+        "cf_streaming_configs.cc",
+        "cf_vehicle_configs.cc",
+        "cf_vm_configs.cc",
+        "cf_configs_deserializer.cc",
+        "cf_configs_instances.cc",
+        "main.cc"
+    ],
+    cflags: [
+        "-Wno-unused-parameter",
+        "-D_XOPEN_SOURCE",
+    ],
+    defaults: ["cvd_load_configs_defaults"],
+}
