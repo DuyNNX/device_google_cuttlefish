@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05b79b3e_4b423ea2",
+        "filename": "host/libs/web/http_client/http_client.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-11T22:59:42Z",
+      "side": 1,
+      "message": "This could use [ParseJson](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/json.h;l\u003d26;drc\u003d6d1847f9bfd3069b8e49b280c3f3a499c9b01840) now instead.",
+      "range": {
+        "startLine": 128,
+        "startChar": 4,
+        "endLine": 138,
+        "endChar": 5
+      },
+      "revId": "be164a3e63c2c43795077b5cd4f2db804b4a953b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7676784_69a42ea9",
+        "filename": "host/libs/web/http_client/http_client.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-11T22:59:42Z",
+      "side": 1,
+      "message": "nit: these functions should do `return CF_EXPECT(RetryImpl...)` internally. `CF_EXPECT` has to process the `Result` at each layer to be able to put the function name into the stack trace output.",
+      "range": {
+        "startLine": 283,
+        "startChar": 4,
+        "endLine": 283,
+        "endChar": 34
+      },
+      "revId": "be164a3e63c2c43795077b5cd4f2db804b4a953b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
