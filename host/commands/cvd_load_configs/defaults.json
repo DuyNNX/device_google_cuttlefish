@@ -1,0 +1,196 @@
+{
+    "name": "profileName",
+    "format": "structured",
+    "num_instances": 3,
+    "instance_nums": "2,3,5",
+    "base_instance_num": 1,
+    "assembly_dir": "/usr/local/google/home/moelsherif/cuttlefish_assembly",
+    "instance_dir": "/usr/local/google/home/moelsherif/cuttlefish",
+    "binaries": {
+            "system_image_dir": ""
+        },
+    "instances" :
+    [
+        {
+            "vm": {
+                "cpus": 2,
+                "resume": true,
+                "daemon": false,
+                "vm_manager": "",
+                "vsock_guest_cid": 3,
+                "enable_minimal_mode": false,
+                "restart_subprocesses": true,
+                "setupwizard_mode": "DISABLED",
+                "smt": false,
+                "use_allocd": false,
+                "use_sdcard": true,
+                "uuid": "699acfc4-c8c4-11e7-882b-5065f31dc101",
+                "file_verbosity": "DEBUG",
+                "verbosity": "INFO",
+                "run_file_discovery": true,
+                "flagfile": "",
+                "fromenv": "",
+                "tryfromenv": "",
+                "undefok": "",
+                "tab_completion_columns": 80,
+                "tab_completion_word": "",
+                "config": "phone",
+                "memory_mb": 2048,
+                "custom_action_config": "",
+                "custom_actions": "",
+                "vm-manager-crosvm": {
+                    "crosvm_binary": "/usr/local/google/home/moelsherif/Desktop/cuttlefish/out/host/linux-x86/bin/crosvm",
+                    "seccomp_policy_dir": "/usr/local/google/home/moelsherif/Desktop/cuttlefish/out/host/linux-x86/usr/share/crosvm/x86_64-linux-gnu/seccomp",
+                    "enable_sandbox": false
+                },
+                "vm-manager-qemu": {
+                    "qemu_binary_dir": "/usr/bin"
+                },
+                "vm-manager-gem5": {
+                    "gem5_binary_dir": "/usr/local/google/home/moelsherif/Desktop/cuttlefish/out/host/linux-x86/bin/gem5",
+                    "gem5_checkpoint_dir": "",
+                    "gem5_debug_file": "",
+                    "gem5_debug_flags": ""
+                }
+            },
+            "reporting": {
+                "help": false,
+                "helpfull": false,
+                "helpmatch": "",
+                "helpon": "",
+                "helppackage": false,
+                "helpshort": false,
+                "helpxml": false,
+                "version": false
+            },
+            "boot": {
+                "boot_slot": "",
+                "bootloader": "",
+                "deprecated_boot_completed": false,
+                "enable_bootanimation": true,
+                "extra_bootconfig_args": "",
+                "pause_in_bootloader": false,
+                "reboot_notification_fd": -1,
+                "security": {
+                    "guest_enforce_security": true,
+                    "use_random_serial": false,
+                    "serial_number": "CUTTLEFISHCVD01",
+                    "secure_hals": "keymint,gatekeeper",
+                    "protected_vm": false
+                },
+                "kernel": {
+                    "enable_kernel_log": true,
+                    "kgdb": false,
+                    "gdb_port": 0,
+                    "console": false,
+                    "extra_kernel_cmdline": "",
+                    "initramfs_path": "",
+                    "kernel_path": ""
+                }
+            },
+            "disk": {
+                "blank_metadata_image_mb": 16,
+                "blank_sdcard_image_mb": 2048,
+                "boot_image": "",
+                "data_image": "",
+                "init_boot_image": "",
+                "metadata_image": "",
+                "misc_image": "",
+                "otheros_esp_image": "",
+                "otheros_initramfs_path": "",
+                "otheros_kernel_path": "",
+                "otheros_root_image": "",
+                "super_image": "",
+                "vbmeta_image": "",
+                "vbmeta_system_image": "",
+                "vendor_boot_image": "",
+                "data_image_params": {
+                    "data_policy": "use_existing",
+                    "userdata_format": "f2fs",
+                    "blank_data_image_mb": 0
+                }
+            },
+            "graphics": {
+                "hwcomposer" : "auto",
+                "gpu_mode" : "auto",
+                "record_screen" : false,
+                "gpu_capture_binary" : "",
+                "enable_gpu_udmabuf" : false,
+                "enable_gpu_angle" : false,
+                "display0": "",
+                "display1": "",
+                "display2": "",
+                "display3": "",
+                "display_params" :
+                {
+                    "dpi" : 320,
+                    "refresh_rate_hz" : 60,
+                    "x_res" : 720,
+                    "y_res" : 1280
+                }
+            },
+            "camera": {
+                "camera_server_port" : 0
+            },
+            "connectivity": {
+                "ril_dns": "8.8.8.8",
+                "netsim": false,
+                "netsim_bt": false,
+                "wifi": {
+                    "ap_kernel_image": "/usr/local/google/home/moelsherif/Desktop/cuttlefish/out/host/linux-x86/etc/openwrt/images/kernel_for_openwrt",
+                    "ap_rootfs_image": "/usr/local/google/home/moelsherif/Desktop/cuttlefish/out/host/linux-x86/etc/openwrt/images/openwrt_rootfs",
+                    "vhost_net" : false,
+                    "vhost_user_mac80211_hwsim": "",
+                    "wmediumd_config" : ""
+                },
+                "bluetooth": {
+                    "bluetooth_controller_properties_file": "etc/rootcanal/data/controller_properties.json",
+                    "bluetooth_default_commands_file": "etc/rootcanal/data/default_commands",
+                    "rootcanal_attach_mode": false,
+                    "enable_host_bluetooth" : true
+                },
+                "modem_simulator": {
+                    "enable_modem_simulator" : true,
+                    "modem_simulator_sim_type" : 1,
+                    "modem_simulator_count": 1
+                }
+            },
+            "audio": {
+                "enable_audio" : true
+            },
+            "streaming": {
+                "start_webrtc": false,
+                "start_webrtc_sig_server": true,
+                "webrtc_device_id": "cvd-{num}",
+                "webrtc_public_ip": "0.0.0.0",
+                "webrtc_enable_adb_websocket" : false,
+                "sig_server_headers_file": "",
+                "verify_sig_server_certificate": false,
+                "webrtc_assets_dir" : "/usr/local/google/home/moelsherif/Desktop/cuttlefish/out/host/linux-x86/usr/share/webrtc/assets",
+                "webrtc_certs_dir" : "/usr/local/google/home/moelsherif/Desktop/cuttlefish/out/host/linux-x86/usr/share/webrtc/certs",
+                "webrtc_sig_server_addr" : "",
+                "webrtc_sig_server_path" : "/register_device",
+                "webrtc_sig_server_port" : 443,
+                "webrtc_sig_server_secure" : true,
+                "tcp_port_range" : "15550:15558",
+                "udp_port_range" : "15550:15558"
+            },
+            "adb": {
+                "run_adb_connector": true,
+                "adb_mode": "vsock_half_tunnel"
+            },
+            "vehicle": {
+                "enable_vehicle_hal_grpc_server": true
+            },
+            "location": {
+                "start_gnss_proxy": true,
+                "fixed_location_file_path": "",
+                "gnss_file_path": ""
+            },
+            "metrics": {
+                "report_anonymous_usage_stats": ""
+            }
+
+        }
+    ]
+}
