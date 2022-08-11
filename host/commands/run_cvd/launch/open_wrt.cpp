@@ -37,6 +37,7 @@ class OpenWrt : public CommandSource {
 
     CrosvmBuilder ap_cmd;
     ap_cmd.SetBinary(config_.crosvm_binary());
+    ap_cmd.SetRun();
     ap_cmd.AddControlSocket(
         instance_.PerInstanceInternalPath(crosvm_for_ap_socket));
 

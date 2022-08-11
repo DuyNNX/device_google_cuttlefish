@@ -109,12 +109,16 @@ std::string CrosvmManager::ConfigureBootDevices(int num_disks) {
 }
 
 constexpr auto crosvm_socket = "crosvm_control.sock";
+constexpr auto crosvm_monitor = "crosvm_monitor";
 
 Result<std::vector<Command>> CrosvmManager::StartCommands(
     const CuttlefishConfig& config) {
   auto instance = config.ForDefaultInstance();
+
   CrosvmBuilder crosvm_cmd;
-  crosvm_cmd.SetBinary(config.crosvm_binary());
+  crosvm_cmd.SetBinary(HostBinaryPath(crosvm_monitor));
+  crosvm_cmd.Cmd().AddParameter(config.crosvm_binary());
+  crosvm_cmd.SetRun();
   crosvm_cmd.AddControlSocket(GetControlSocketPath(instance, crosvm_socket));
 
   if (!config.smt()) {

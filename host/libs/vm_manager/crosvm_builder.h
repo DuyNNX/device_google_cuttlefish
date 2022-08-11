@@ -28,6 +28,7 @@ class CrosvmBuilder {
   CrosvmBuilder();
 
   void SetBinary(const std::string&);
+  void SetRun();
   void AddControlSocket(const std::string&);
 
   void AddHvcSink();

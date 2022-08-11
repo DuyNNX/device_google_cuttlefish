@@ -43,6 +43,7 @@ cvd_host_tools = [
     "config_server",
     "console_forwarder",
     "crosvm",
+    "crosvm_monitor",
     "cvd",
     "cvd_internal_host_bugreport",
     "cvd_internal_start",
