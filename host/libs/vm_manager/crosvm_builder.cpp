@@ -25,6 +25,8 @@
 namespace cuttlefish {
 
 CrosvmBuilder::CrosvmBuilder() : command_("crosvm") {
+  // Flag allows more exit codes, must come before the command argument
+  command_.AddParameter("--extended-status");
   command_.AddParameter("run");
 }
 

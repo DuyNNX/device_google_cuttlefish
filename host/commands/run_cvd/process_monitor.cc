@@ -123,7 +123,9 @@ Result<void> MonitorLoop(const std::atomic_bool& running,
       LogSubprocessExit("(unknown)", pid, wstatus);
     } else {
       LogSubprocessExit(it->cmd->GetShortName(), it->proc->pid(), wstatus);
-      if (restart_subprocesses) {
+      if (restart_subprocesses ||
+          (WIFEXITED(wstatus) &&
+           it->cmd->ShouldOverrideRestartFlag(WEXITSTATUS(wstatus)))) {
         auto options = SubprocessOptions().InGroup(true);
         it->proc.reset(new Subprocess(it->cmd->Start(options)));
       } else {

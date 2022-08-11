@@ -395,6 +395,10 @@ Result<std::vector<Command>> CrosvmManager::StartCommands(
     }
   }
 
+  if (!config.restart_subprocesses()) {
+    crosvm_cmd.Cmd().SetOverrideRestartFlagExitCode(kCrosvmVmResetExitCode);
+  }
+
   std::vector<Command> ret;
 
   if (gpu_capture_enabled) {
