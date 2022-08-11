@@ -1,0 +1,45 @@
+/*
+ * Copyright (C) 2022 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+#include "cf_streaming_configs.h"
+#include "cf_configs_common.h"
+
+namespace cuttlefish {
+bool ValidateJsonStreamingConfigs(const Json::Value& root) { return true; }
+bool ParseStreamingConfigs(const Json::Value& root,
+                           StreamingConfigs<std::string, int, bool>& configs) {
+  JSON_PARSE_BOOL(configs, root, start_webrtc);
+  JSON_PARSE_BOOL(configs, root, start_webrtc_sig_server);
+  JSON_PARSE_STRING(configs, root, webrtc_device_id);
+  JSON_PARSE_STRING(configs, root, webrtc_public_ip);
+  JSON_PARSE_BOOL(configs, root, webrtc_enable_adb_websocket);
+  JSON_PARSE_STRING(configs, root, sig_server_headers_file);
+  JSON_PARSE_BOOL(configs, root, verify_sig_server_certificate);
+  JSON_PARSE_STRING(configs, root, webrtc_assets_dir);
+  JSON_PARSE_STRING(configs, root, webrtc_certs_dir);
+  JSON_PARSE_STRING(configs, root, webrtc_sig_server_addr);
+  JSON_PARSE_STRING(configs, root, webrtc_sig_server_path);
+  JSON_PARSE_INT(configs, root, webrtc_sig_server_port);
+  JSON_PARSE_BOOL(configs, root, webrtc_sig_server_secure);
+  JSON_PARSE_STRING(configs, root, tcp_port_range);
+  JSON_PARSE_STRING(configs, root, udp_port_range);
+  return true;
+}
+bool ValidateStreamingConfigs(
+    const StreamingConfigs<std::string, int, bool>& configs) {
+  return true;
+}
+
+}  // namespace cuttlefish
