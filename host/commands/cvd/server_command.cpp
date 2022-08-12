@@ -226,6 +226,7 @@ class CvdCommandHandler : public CvdServerHandler {
       if (instance_env != request.Message().command_request().env().end()) {
         calculator.BaseInstanceNum(std::stoi(instance_env->second));
       }
+      calculator.FromFlags(invocation.arguments);
 
       // Track this assembly_dir in the fleet.
       InstanceManager::InstanceGroupInfo info;

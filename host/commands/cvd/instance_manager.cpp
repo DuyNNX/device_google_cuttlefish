@@ -144,9 +144,23 @@ cvd::Status InstanceManager::CvdClear(const SharedFD& out,
                 "\".\nThis can happen if instances are already stopped.\n");
       }
       for (const auto& instance : group_info.instances) {
+        std::string msg =
+            "want to free instance number " + std::to_string(instance) + "\n";
+        WriteAll(err, msg);
         auto lock = lock_manager_.TryAcquireLock(instance);
-        if (lock.ok() && (*lock)) {
-          (*lock)->Status(InUseState::kNotInUse);
+        if (!lock.ok()) {
+          WriteAll(err, lock.error().message());
+        } else if (!*lock) {
+          static constexpr char kMsg[] = "lock file missing\n";
+          WriteAll(err, kMsg, sizeof(kMsg));
+        } else {
+          auto res = (*lock)->Status(InUseState::kNotInUse);
+          if (!res.ok()) {
+            WriteAll(err, res.error().message());
+          }
+          std::string msg = "freed instance number " +
+                            std::to_string((*lock)->Instance()) + "\n";
+          WriteAll(err, msg);
         }
       }
     }

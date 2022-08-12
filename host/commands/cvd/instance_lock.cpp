@@ -39,6 +39,11 @@ InstanceLockFile::InstanceLockFile(SharedFD fd, int instance_num)
 int InstanceLockFile::Instance() const { return instance_num_; }
 
 Result<InUseState> InstanceLockFile::Status() const {
+  auto end = fd_->LSeek(0, SEEK_END);
+  CF_EXPECT(end >= 0, fd_->StrError());
+  if (end == 0) {  // empty file
+    return InUseState::kNotInUse;
+  }
   CF_EXPECT(fd_->LSeek(0, SEEK_SET) == 0, fd_->StrError());
   char state_char = static_cast<char>(InUseState::kNotInUse);
   CF_EXPECT(fd_->Read(&state_char, 1) >= 0, fd_->StrError());
