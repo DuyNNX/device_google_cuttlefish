@@ -17,8 +17,20 @@
 
 #include <string>
 
+#include "result.h"
+
 namespace cuttlefish {
 
 bool InGroup(const std::string& group);
+
+/**
+ * return the user's home defined by the system, not by HOME but by getpwuid()
+ */
+Result<std::string> SystemWideUserHome(const uid_t uid);
+
+/**
+ * return SystemWideUserHome(getuid())
+ */
+Result<std::string> SystemWideUserHome();
 
 }  // namespace cuttlefish
