@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b129c84_c7902b15",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2022-08-13T00:46:04Z",
+      "side": 1,
+      "message": "This might be of interest for the AAOS folks, but it\u0027s not clear in this commit description. Could you add the motivation of this change?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 50
+      },
+      "revId": "e223f000b528cc906b2ccb6f87f434376f14eec0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cee8d875_e2b6c229",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2022-08-13T00:46:04Z",
+      "side": 1,
+      "message": "Yeah, microdroid is not designed to be standalone. It depends on the host-side entities, most notably virtualizationservice, to function correctly.",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 67
+      },
+      "revId": "e223f000b528cc906b2ccb6f87f434376f14eec0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "602d6fdc_12cb954f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2022-08-13T00:46:04Z",
+      "side": 1,
+      "message": "It would be great if potential use cases of this target is shared.",
+      "revId": "e223f000b528cc906b2ccb6f87f434376f14eec0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75b02ff6_1b69916c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2022-08-13T00:46:04Z",
+      "side": 1,
+      "message": "Some questions about the motivation of this change. But the change itself LGTM.",
+      "revId": "e223f000b528cc906b2ccb6f87f434376f14eec0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87f98a08_de2d955e",
+        "filename": "vsoc_arm64_minidroid/aosp_cf.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2022-08-13T00:46:04Z",
+      "side": 1,
+      "message": "So, this is using the vanila GKI, which is different from (and bigger than) the custom-config kernel that microdroid uses. I am not particularily against or for this, but this made me wonder what do we expect from this target. I originally thought this might be helpful to develop microdroid in a standalone fashion, but it seems not. What am I missing?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 70
+      },
+      "revId": "e223f000b528cc906b2ccb6f87f434376f14eec0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e2afd1a_5b475eb3",
+        "filename": "vsoc_arm64_minidroid/aosp_cf.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2022-08-13T00:46:04Z",
+      "side": 1,
+      "message": "Note that we are working on eliminating bootloader for Microdroid. go/ubootless-microdroid",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 74
+      },
+      "revId": "e223f000b528cc906b2ccb6f87f434376f14eec0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
