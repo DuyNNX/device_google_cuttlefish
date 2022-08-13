@@ -17,15 +17,20 @@
 #include "common/libs/utils/users.h"
 
 #include <grp.h>
+#include <pwd.h>
+#include <sys/types.h>
 #include <unistd.h>
 
 #include <algorithm>
 #include <cerrno>
+#include <cstdlib>
 #include <cstring>
+#include <mutex>
 #include <ostream>
 #include <string>
 #include <vector>
 
+#include <android-base/file.h>
 #include <android-base/logging.h>
 
 namespace cuttlefish {
@@ -91,6 +96,33 @@ bool InGroup(const std::string& group) {
     return true;
   }
   return false;
+}
+
+Result<std::string> SystemWideUserHome(const uid_t uid) {
+  // getpwuid() is not thread-safe, so we need a lock across all calls
+  static std::mutex getpwuid_mutex;
+  std::string home_dir;
+  {
+    std::lock_guard<std::mutex> lock(getpwuid_mutex);
+    struct passwd* entry = getpwuid(uid);
+    bool is_ok = false;
+
+    if (entry) {
+      home_dir = entry->pw_dir;
+      is_ok = !home_dir.empty();
+    }
+    endpwent();
+    if (!is_ok) {
+      return CF_ERRNO("Failed to find the home directory using " << uid);
+    }
+  }
+  std::string home_realpath;
+  android::base::Realpath(home_dir, &home_realpath);
+  return home_realpath;
+}
+
+Result<std::string> SystemWideUserHome() {
+  return SystemWideUserHome(getuid());
 }
 
 } // namespace cuttlefish
