@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "92d80ec5_82191b80",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2022-08-13T02:33:07Z",
+      "side": 1,
+      "message": "DICE actually doesn\u0027t depend on the host-side. What it does is (destructively) reading a secret that is provisioned to the kernel when the VM is started.",
+      "parentUuid": "ed4d4fd7_9de6f8d6",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 67
+      },
+      "revId": "e223f000b528cc906b2ccb6f87f434376f14eec0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "602d6fdc_12cb954f",
         "filename": "/COMMIT_MSG",
         "patchSetId": 7
@@ -152,6 +176,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8590768b_654f5d5c",
+        "filename": "vsoc_arm64_minidroid/aosp_cf.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2022-08-13T02:33:07Z",
+      "side": 1,
+      "message": "I see. Different hypervisor might require new custom kernel modules specific to the hypervisor. Makes sense.",
+      "parentUuid": "1f109b6a_f61c321b",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 70
+      },
+      "revId": "e223f000b528cc906b2ccb6f87f434376f14eec0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e2afd1a_5b475eb3",
@@ -189,6 +237,30 @@
       "side": 1,
       "message": "Sure. If there is a host firmware that can perform those functions, it makes sense. But I don\u0027t think that will be the case in this use case, so we\u0027ll need to keep it. We have no plans to deprecate U-Boot for cuttlefish.",
       "parentUuid": "7e2afd1a_5b475eb3",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 74
+      },
+      "revId": "e223f000b528cc906b2ccb6f87f434376f14eec0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76a6a959_e3083fd1",
+        "filename": "vsoc_arm64_minidroid/aosp_cf.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2022-08-13T02:33:07Z",
+      "side": 1,
+      "message": "Sure. The deprecation of u-boot makes sense only for Microdroid where boot-up time is critical; our measurement shows that u-boot takes about 1 sec. For Cuttlefish, I understand that u-boot implementing the Android boot process is a must-have.",
+      "parentUuid": "5fca60fd_d6a502b0",
       "range": {
         "startLine": 20,
         "startChar": 0,
