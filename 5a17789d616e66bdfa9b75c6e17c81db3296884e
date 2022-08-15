@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "916b508d_64b7b9f1",
+        "filename": "common/libs/utils/subprocess.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-08-15T21:28:19Z",
+      "side": 1,
+      "message": "IIUC the Command class is not aware of restarting behaviors. The ProcessMonitor is the one that decides whether to restart a subprocess. Which means this overrides should happen in the ProcessMonitor when the command is added there.",
+      "range": {
+        "startLine": 271,
+        "startChar": 1,
+        "endLine": 273,
+        "endChar": 68
+      },
+      "revId": "5a17789d616e66bdfa9b75c6e17c81db3296884e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5425f81a_9db4ed2e",
         "filename": "host/libs/vm_manager/crosvm_builder.cpp",
         "patchSetId": 1
