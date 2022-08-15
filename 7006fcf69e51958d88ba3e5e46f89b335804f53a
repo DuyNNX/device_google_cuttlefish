@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99980e82_0be6a820",
+        "filename": "guest/commands/sensor_injection/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-08-15T19:30:55Z",
+      "side": 1,
+      "message": "nit: suggest to specify the magnitude (degrees) in the parameter name or add a comment about it.",
+      "range": {
+        "startLine": 87,
+        "startChar": 27,
+        "endLine": 87,
+        "endChar": 35
+      },
+      "revId": "7006fcf69e51958d88ba3e5e46f89b335804f53a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d58caeb_368c5375",
+        "filename": "guest/commands/sensor_injection/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-08-15T19:30:55Z",
+      "side": 1,
+      "message": "update error message.",
+      "range": {
+        "startLine": 143,
+        "startChar": 54,
+        "endLine": 143,
+        "endChar": 75
+      },
+      "revId": "7006fcf69e51958d88ba3e5e46f89b335804f53a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
