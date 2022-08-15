@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cabafcd_60ebf2d0",
+        "filename": "host/frontend/webrtc/location_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-08-15T07:39:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b985285f_fa5dafbe",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 11
+      },
+      "revId": "f963cba0b7f5913c9930eb12f6898a9fc4049fbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb491562_1ce01e87",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-07-27T19:52:43Z",
       "side": 1,
       "message": "Can this use [android::base::Split](https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/strings.h;l\u003d32;drc\u003d4bea6551ddb07f1d645d792779a49af325a97211)?",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 35
+      },
+      "revId": "f963cba0b7f5913c9930eb12f6898a9fc4049fbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a012374f_9451612c",
+        "filename": "host/frontend/webrtc/location_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-08-15T07:39:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb491562_1ce01e87",
       "range": {
         "startLine": 48,
         "startChar": 4,
@@ -93,6 +141,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b646d0c7_5a13ee47",
+        "filename": "host/frontend/webrtc/location_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-08-15T07:39:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b01ea0ad_a251b48d",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 39
+      },
+      "revId": "f963cba0b7f5913c9930eb12f6898a9fc4049fbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4977508_aa1bb49c",
+        "filename": "host/frontend/webrtc/location_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-08-15T07:39:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c35cd2e_4de08045",
+      "range": {
+        "startLine": 56,
+        "startChar": 33,
+        "endLine": 56,
+        "endChar": 35
+      },
+      "revId": "f963cba0b7f5913c9930eb12f6898a9fc4049fbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "025c92a8_06b668a4",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-07-27T19:52:43Z",
       "side": 1,
       "message": "nit: unused variable",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 30
+      },
+      "revId": "f963cba0b7f5913c9930eb12f6898a9fc4049fbf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ccd38f4_edd6351d",
+        "filename": "host/frontend/webrtc/location_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-08-15T07:39:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "025c92a8_06b668a4",
       "range": {
         "startLine": 70,
         "startChar": 2,
