@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "83c585af_3f3149e7",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-08-15T10:16:52Z",
+      "side": 1,
+      "message": "Thanks for the clarification , the TODO is removed",
+      "parentUuid": "dd08b0e8_8c94f648",
+      "range": {
+        "startLine": 257,
+        "startChar": 25,
+        "endLine": 257,
+        "endChar": 77
+      },
+      "revId": "0a53b45ced9d0202011faf97bf036f1d1893e033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f25cf50_aad1259d",
         "filename": "host/frontend/webrtc/lib/client_handler.cpp",
         "patchSetId": 1
