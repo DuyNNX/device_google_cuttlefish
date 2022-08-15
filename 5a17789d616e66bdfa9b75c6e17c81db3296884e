@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9cd4ae3_f8e55ab4",
+        "filename": "common/libs/utils/subprocess.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-15T21:53:38Z",
+      "side": 1,
+      "message": "This seems conceptually similar to the `Stopper` logic to me. The `Command` class is being informed of process-specific exit code meanings, similar to how it is informed of process-specific ways to exit a process. `ProcessMonitor` can then make use of this information.\n\nWould it work if the naming / information stored here was made more general?",
+      "parentUuid": "916b508d_64b7b9f1",
+      "range": {
+        "startLine": 271,
+        "startChar": 1,
+        "endLine": 273,
+        "endChar": 68
+      },
+      "revId": "5a17789d616e66bdfa9b75c6e17c81db3296884e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5425f81a_9db4ed2e",
         "filename": "host/libs/vm_manager/crosvm_builder.cpp",
         "patchSetId": 1
