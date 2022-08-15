@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e95b733a_c8d6d7c8",
+        "filename": "host/frontend/webrtc/kml_locations_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-08-15T07:40:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb8dab62_cd64b6d0",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 11
+      },
+      "revId": "dce204f6789ba99e3437f8d8fdd959280da6ce58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2116760f_67e7e0d1",
@@ -71,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4fd097e_92028fa9",
+        "filename": "host/frontend/webrtc/kml_locations_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-08-15T07:40:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46baea61_52adcc98",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 6
+      },
+      "revId": "dce204f6789ba99e3437f8d8fdd959280da6ce58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ceb5f63_29b7b0a9",
@@ -84,6 +132,24 @@
       "writtenOn": "2022-08-01T16:02:05Z",
       "side": 1,
       "message": "nit:  We do not need the timestamp variable anymore after the injection logic was removed.",
+      "revId": "dce204f6789ba99e3437f8d8fdd959280da6ce58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ba076d7_78b69a47",
+        "filename": "host/frontend/webrtc/kml_locations_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-08-15T07:40:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ceb5f63_29b7b0a9",
       "revId": "dce204f6789ba99e3437f8d8fdd959280da6ce58",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
