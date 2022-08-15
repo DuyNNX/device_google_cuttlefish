@@ -16,6 +16,24 @@
       "message": "I believe a missing \u0027#\u0027 character on the `currentRotation` variable reference here is causing the \"undefined\" in the message.",
       "revId": "ba074d270728382b123b671a5a2df6311390e029",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df19f3ed_96ef3eca",
+        "filename": "host/frontend/webrtc/client/js/app.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 423,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-08-15T22:01:59Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "3c4731f8_2c9395ea",
+      "revId": "ba074d270728382b123b671a5a2df6311390e029",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
