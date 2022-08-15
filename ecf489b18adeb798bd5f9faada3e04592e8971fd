@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a7d3722_919beb3e",
+        "filename": "host/frontend/webrtc/gpx_locations_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-08-15T20:37:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd0e54e3_e0cd8be5",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 11
+      },
+      "revId": "ecf489b18adeb798bd5f9faada3e04592e8971fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68f6d9ee_d9a9587c",
