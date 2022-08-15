@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5425f81a_9db4ed2e",
+        "filename": "host/libs/vm_manager/crosvm_builder.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-08-15T14:44:25Z",
+      "side": 1,
+      "message": "Alternative wording since \"more\" does not have much meaning:\n\"Flag allows exit codes other than 0 or 1...\"",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 33
+      },
+      "revId": "5a17789d616e66bdfa9b75c6e17c81db3296884e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
