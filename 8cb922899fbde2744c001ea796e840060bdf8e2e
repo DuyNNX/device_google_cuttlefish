@@ -159,6 +159,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c00ecd03_93faf019",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1384660
+      },
+      "writtenOn": "2022-08-15T23:31:51Z",
+      "side": 1,
+      "message": "Restored.",
+      "parentUuid": "6e3e2b65_f1bdc337",
+      "range": {
+        "startLine": 316,
+        "startChar": 106,
+        "endLine": 316,
+        "endChar": 110
+      },
+      "revId": "8cb922899fbde2744c001ea796e840060bdf8e2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62b79389_05b4da89",
@@ -196,6 +220,30 @@
       "side": 1,
       "message": "Sorry, this line is included inadvertently.  We currently do not plan to enable the Android Camera service on any auto targets by default.",
       "parentUuid": "62b79389_05b4da89",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 80
+      },
+      "revId": "8cb922899fbde2744c001ea796e840060bdf8e2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a00bb534_53724c7e",
+        "filename": "vsoc_x86_64/auto/aosp_cf.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1384660
+      },
+      "writtenOn": "2022-08-15T23:31:51Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "3dc60841_211039e5",
       "range": {
         "startLine": 44,
         "startChar": 0,
