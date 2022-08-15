@@ -50,6 +50,7 @@ PRODUCT_ARTIFACT_PATH_REQUIREMENT_ALLOWED_LIST += \
 # All components inherited here go to vendor image
 #
 $(call inherit-product, device/google/cuttlefish/shared/phone/device_vendor.mk)
+$(call inherit-product, device/google/cuttlefish/shared/camera/device_vendor.mk)
 
 # TODO(b/205788876) remove this when openwrt has an image for arm.
 PRODUCT_ENFORCE_MAC80211_HWSIM := false

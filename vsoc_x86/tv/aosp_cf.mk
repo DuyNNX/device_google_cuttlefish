@@ -35,6 +35,7 @@ $(call inherit-product, device/google/atv/products/atv_product.mk)
 # All components inherited here go to vendor image
 #
 $(call inherit-product, device/google/cuttlefish/shared/tv/device_vendor.mk)
+$(call inherit-product, device/google/cuttlefish/shared/camera/device_vendor.mk)
 
 #
 # Special settings for the target
