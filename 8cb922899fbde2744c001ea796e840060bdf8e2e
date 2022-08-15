@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9d71499_fc217ef6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2022-08-15T23:10:42Z",
+      "side": 1,
+      "message": "The first sentence of a commit message should be a direct \"action\" statement, so maybe \"Relocate\" instead of relocates",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 9
+      },
+      "revId": "8cb922899fbde2744c001ea796e840060bdf8e2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84df5bc0_cbb45e8b",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2022-08-15T23:10:42Z",
+      "side": 1,
+      "message": "leave a \\ at the end of line",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 30
+      },
+      "revId": "8cb922899fbde2744c001ea796e840060bdf8e2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aab342da_2ee5b2d6",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2022-08-15T23:10:42Z",
+      "side": 1,
+      "message": "why delete the \\ ?",
+      "range": {
+        "startLine": 316,
+        "startChar": 106,
+        "endLine": 316,
+        "endChar": 110
+      },
+      "revId": "8cb922899fbde2744c001ea796e840060bdf8e2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62b79389_05b4da89",
+        "filename": "vsoc_x86_64/auto/aosp_cf.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2022-08-15T23:10:42Z",
+      "side": 1,
+      "message": "So, trout does not support camera HAL at the moment. If we turn this on, will it cause the device to fail to boot or function correctly?\n\nShould we have a flag, TARGET_ENABLE_CAMERA_HAL? It can even default to true if you\u0027d like\n\nwdyt?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 80
+      },
+      "revId": "8cb922899fbde2744c001ea796e840060bdf8e2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
