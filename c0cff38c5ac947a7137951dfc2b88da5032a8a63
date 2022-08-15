@@ -22,6 +22,30 @@
       },
       "revId": "c0cff38c5ac947a7137951dfc2b88da5032a8a63",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d6dfc92_a4eb6f5b",
+        "filename": "host/frontend/webrtc/client/client.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-08-15T20:38:09Z",
+      "side": 1,
+      "message": "This will be resolved and a local copy of css files will be moved locally in the css fodler",
+      "parentUuid": "756ec705_44c310e0",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 106
+      },
+      "revId": "c0cff38c5ac947a7137951dfc2b88da5032a8a63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
