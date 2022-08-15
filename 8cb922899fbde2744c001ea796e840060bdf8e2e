@@ -48,6 +48,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3fda8ca_7409b97f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-08-15T23:30:07Z",
+      "side": 1,
+      "message": "Thanks for revising the original change. This looks good to me.\n\nWe plan to start doing this for other components such as bluetooth, wifi, cellular modem, etc. so hopefully we can make Trout and other downstream projects a bit cleaner.",
+      "revId": "8cb922899fbde2744c001ea796e840060bdf8e2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84df5bc0_cbb45e8b",
