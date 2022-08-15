@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "192cfb74_60919479",
+        "filename": "guest/commands/sensor_injection/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-08-15T21:41:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99980e82_0be6a820",
+      "range": {
+        "startLine": 87,
+        "startChar": 27,
+        "endLine": 87,
+        "endChar": 35
+      },
+      "revId": "7006fcf69e51958d88ba3e5e46f89b335804f53a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d58caeb_368c5375",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-15T19:30:55Z",
       "side": 1,
       "message": "update error message.",
+      "range": {
+        "startLine": 143,
+        "startChar": 54,
+        "endLine": 143,
+        "endChar": 75
+      },
+      "revId": "7006fcf69e51958d88ba3e5e46f89b335804f53a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e196f297_0bbf96ab",
+        "filename": "guest/commands/sensor_injection/main.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-08-15T21:41:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d58caeb_368c5375",
       "range": {
         "startLine": 143,
         "startChar": 54,
