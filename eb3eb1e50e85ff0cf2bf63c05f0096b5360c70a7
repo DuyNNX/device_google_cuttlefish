@@ -22,6 +22,30 @@
       },
       "revId": "eb3eb1e50e85ff0cf2bf63c05f0096b5360c70a7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90245ec3_da0e2e78",
+        "filename": "host/frontend/webrtc/location_handler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-08-15T20:36:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93dbc840_f35a6616",
+      "range": {
+        "startLine": 30,
+        "startChar": 26,
+        "endLine": 30,
+        "endChar": 116
+      },
+      "revId": "eb3eb1e50e85ff0cf2bf63c05f0096b5360c70a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
