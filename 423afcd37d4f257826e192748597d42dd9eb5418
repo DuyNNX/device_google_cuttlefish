@@ -22,6 +22,30 @@
       },
       "revId": "423afcd37d4f257826e192748597d42dd9eb5418",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe8022c2_3f0b64ff",
+        "filename": "host/libs/location/GnssClient.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-08-15T07:39:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "957a8d7b_8127bd8b",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 14
+      },
+      "revId": "423afcd37d4f257826e192748597d42dd9eb5418",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
