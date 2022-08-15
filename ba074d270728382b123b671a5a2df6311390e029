@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58072c32_e52ad534",
+        "filename": "host/frontend/webrtc/client/js/app.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-08-15T21:27:48Z",
+      "side": 1,
+      "message": "nit: same as updateDeviceDisplaysInfo, suggest to put this logic into its own method using a name describing its side effect about updating the currentScreenStyles dictionary, i.e `updateScreenStyles`.",
+      "range": {
+        "startLine": 393,
+        "startChar": 0,
+        "endLine": 408,
+        "endChar": 7
+      },
+      "revId": "ba074d270728382b123b671a5a2df6311390e029",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
