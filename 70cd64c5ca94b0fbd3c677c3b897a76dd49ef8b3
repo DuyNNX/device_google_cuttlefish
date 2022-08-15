@@ -16,6 +16,24 @@
       "message": "NIT: These changes have changed how the \"Rotated\" message in the display line appears when interacting with the device through the web interface. \n\n- Pre-changes, \"(Rotated)\" text appears at the end of the display line - https://screenshot.googleplex.com/BwTKHYiu7LEwiuJ.png\n- Post-changes, \"(Rotated undefinedeg)\" text appears at the end of the display line - https://screenshot.googleplex.com/3u8zVL8p8BcxvSz.png",
       "revId": "70cd64c5ca94b0fbd3c677c3b897a76dd49ef8b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9802e1e5_a624d051",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-08-15T19:38:31Z",
+      "side": 1,
+      "message": "Oops, I see the change to the message format in the relation chain now.  Leaving another comment on the suspected line.",
+      "parentUuid": "77f48d7b_ec7b3286",
+      "revId": "70cd64c5ca94b0fbd3c677c3b897a76dd49ef8b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
