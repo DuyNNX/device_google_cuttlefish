@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fa09712_6f4fe4c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-08-16T00:08:14Z",
+      "side": 1,
+      "message": "The cvd selector may need this to figure out the default cuttlefish runtime directory regardless of the value of the HOME environment variable.",
+      "revId": "b9081238a0d47be148a1ed145401ba5bf48bc28f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
