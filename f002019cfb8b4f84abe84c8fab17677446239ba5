@@ -69,6 +69,24 @@
       "parentUuid": "6cbf393a_326f97ae",
       "revId": "f002019cfb8b4f84abe84c8fab17677446239ba5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ff8879a_4b5c019e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-08-16T17:20:53Z",
+      "side": 1,
+      "message": "Ah, good catch. Yes, to work around this problem we could make that change for now. \n\nPlease also remove the duplicate include from these files:\n\nvsoc_arm_only/phone/aosp_cf.mk \nvsoc_arm64_only/phone/aosp_cf.mk \nvsoc_arm64/phone/aosp_cf.mk \nvsoc_x86_64_only/phone/aosp_cf.mk \nvsoc_x86_64/phone/aosp_cf.mk \nvsoc_x86_only/phone/aosp_cf.mk \nvsoc_x86/pasan/aosp_cf.mk \nvsoc_x86/phone/aosp_cf.mk \n\nThanks!",
+      "parentUuid": "f9458600_525a797e",
+      "revId": "f002019cfb8b4f84abe84c8fab17677446239ba5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
