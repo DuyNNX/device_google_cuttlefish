@@ -16,6 +16,92 @@
       "message": "The cvd selector may need this to figure out the default cuttlefish runtime directory regardless of the value of the HOME environment variable.",
       "revId": "b9081238a0d47be148a1ed145401ba5bf48bc28f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65cb9094_5770aa01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-16T00:43:44Z",
+      "side": 1,
+      "message": "Good idea, I didn\u0027t know this functionality was available.",
+      "revId": "b9081238a0d47be148a1ed145401ba5bf48bc28f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "938dc5b1_8e759015",
+        "filename": "common/libs/utils/users.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-16T00:43:44Z",
+      "side": 1,
+      "message": "nit: rather than the `is_ok` boolean, what do you think of using a `std::unique_ptr` here to make sure `endpwent()` is called?\n\nSomething like\n\n```\nstd::unique_ptr\u003cstruct passwd, void(*)(struct passwd*)\u003e entry(getpwuid(uid), [](struct passwd*) { endpwent(); });\n```",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 41
+      },
+      "revId": "b9081238a0d47be148a1ed145401ba5bf48bc28f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb25b337_cc808009",
+        "filename": "common/libs/utils/users.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-16T00:43:44Z",
+      "side": 1,
+      "message": "This [returns a bool](https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/file.h;l\u003d112;drc\u003de440199a4ce1454bb36ed55c893b482830b0f180) so there should probably be a check on this, e.g.\n\n```\nCF_EXPECT(android::base::Realpath(home_dir, \u0026home_realpath));\n```",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 25
+      },
+      "revId": "b9081238a0d47be148a1ed145401ba5bf48bc28f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c059e664_9dee1c25",
+        "filename": "common/libs/utils/users.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-16T00:43:44Z",
+      "side": 1,
+      "message": "nit: please use the path relative to `device/google/cuttlefish`, i.e. `common/libs/utils/result.h\"",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "revId": "b9081238a0d47be148a1ed145401ba5bf48bc28f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
