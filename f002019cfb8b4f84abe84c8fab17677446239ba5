@@ -16,6 +16,23 @@
       "message": "A reported test failure is not related with this CL.",
       "revId": "f002019cfb8b4f84abe84c8fab17677446239ba5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f49ad26_2dd8b3af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-08-16T16:50:15Z",
+      "side": 1,
+      "message": "Pinged smoreland about the test breakage and filed b/242724554. Presubmit won\u0027t pass until this is resolved.",
+      "revId": "f002019cfb8b4f84abe84c8fab17677446239ba5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
