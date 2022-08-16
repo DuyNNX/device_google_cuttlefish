@@ -51,6 +51,24 @@
       "parentUuid": "9f49ad26_2dd8b3af",
       "revId": "f002019cfb8b4f84abe84c8fab17677446239ba5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9458600_525a797e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384660
+      },
+      "writtenOn": "2022-08-16T17:16:32Z",
+      "side": 1,
+      "message": "I am asking because I should add below line to `shared/phone/device_vendor.mk` to enable the camera service properly and therefore be able to launch the camera app on cf_x86_64_phone target.\n\n```\n$(call inherit-product, device/google/cuttlefish/shared/camera/device_vendor.mk)\n```",
+      "parentUuid": "6cbf393a_326f97ae",
+      "revId": "f002019cfb8b4f84abe84c8fab17677446239ba5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
