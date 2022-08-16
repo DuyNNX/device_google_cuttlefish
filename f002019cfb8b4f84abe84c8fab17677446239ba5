@@ -105,6 +105,24 @@
       "parentUuid": "0ff8879a_4b5c019e",
       "revId": "f002019cfb8b4f84abe84c8fab17677446239ba5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7d2f65c_adba9d85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-08-16T17:29:46Z",
+      "side": 1,
+      "message": "aosp_cf.mk are the leaf mk files for the AOSP targets. We have other targets for internal builds under vendor/google/products, but since you modified shared/phone/device_vendor.mk you shouldn\u0027t have to change those.",
+      "parentUuid": "3c7c2da1_b1a1d303",
+      "revId": "f002019cfb8b4f84abe84c8fab17677446239ba5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
