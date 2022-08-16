@@ -33,6 +33,24 @@
       "message": "Pinged smoreland about the test breakage and filed b/242724554. Presubmit won\u0027t pass until this is resolved.",
       "revId": "f002019cfb8b4f84abe84c8fab17677446239ba5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cbf393a_326f97ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384660
+      },
+      "writtenOn": "2022-08-16T17:11:49Z",
+      "side": 1,
+      "message": "Thank you for taking care of it, Alistair.  I have a quick question - is cf_x86_64_phone-* target supposed to inherit (or include) vsoc_x86_64/phone/aosp_cf.mk?",
+      "parentUuid": "9f49ad26_2dd8b3af",
+      "revId": "f002019cfb8b4f84abe84c8fab17677446239ba5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
