@@ -19,6 +19,7 @@
 
 #include <android-base/chrono_utils.h>
 #include <android-base/logging.h>
+#include <android-base/parseint.h>
 #include <binder/IServiceManager.h>
 #include <utils/StrongPointer.h>
 #include <utils/SystemClock.h>
@@ -36,17 +37,14 @@ using android::hardware::sensors::V2_1::SensorType;
 
 sp<ISensors> startSensorInjection() {
   const sp<ISensors> sensors = ISensors::getService();
-  if (sensors == nullptr) {
-    LOG(FATAL) << "Unable to get ISensors.";
-  }
+  CHECK(sensors != nullptr) << "Unable to get ISensors.";
 
   // Place the ISensors HAL into DATA_INJECTION mode so that we can
   // inject events.
   Result result = sensors->setOperationMode(OperationMode::DATA_INJECTION);
-  if (result != Result::OK) {
-    LOG(FATAL) << "Unable to set ISensors operation mode to DATA_INJECTION: "
-               << toString(result);
-  }
+  CHECK(result == Result::OK)
+      << "Unable to set ISensors operation mode to DATA_INJECTION: "
+      << toString(result);
 
   return sensors;
 }
@@ -63,23 +61,17 @@ int getSensorHandle(SensorType type, const sp<ISensors> sensors) {
           }
         }
       });
-  if (!getSensorsList_result.isOk()) {
-    LOG(FATAL) << "Unable to get ISensors sensors list: "
-               << getSensorsList_result.description();
-  }
-  if (handle == -1) {
-    LOG(FATAL) << "Unable to find sensor.";
-  }
+  CHECK(getSensorsList_result.isOk()) << "Unable to get ISensors sensors list: "
+                                      << getSensorsList_result.description();
+  CHECK(handle != -1) << "Unable to find sensor.";
   return handle;
 }
 
 void endSensorInjection(const sp<ISensors> sensors) {
   // Return the ISensors HAL back to NORMAL mode.
   Result result = sensors->setOperationMode(OperationMode::NORMAL);
-  if (result != Result::OK) {
-    LOG(FATAL) << "Unable to set sensors operation mode to NORMAL: "
-               << toString(result);
-  }
+  CHECK(result == Result::OK)
+      << "Unable to set sensors operation mode to NORMAL: " << toString(result);
 }
 
 // Inject ACCELEROMETER events to corresponding to a given physical
@@ -108,10 +100,9 @@ void InjectOrientation(int rotationDeg) {
   while (timer.duration() < 1s) {
     event.timestamp = android::elapsedRealtimeNano();
     result = sensors->injectSensorData_2_1(event);
-    if (result != Result::OK) {
-      LOG(FATAL) << "Unable to inject ISensors accelerometer event: "
-                 << toString(result);
-    }
+    CHECK(result == Result::OK)
+        << "Unable to inject ISensors accelerometer event: "
+        << toString(result);
     std::this_thread::sleep_for(10ms);
   }
 
@@ -131,27 +122,26 @@ void InjectHingeAngle(int angle) {
   event.u.vec3.status = SensorStatus::ACCURACY_HIGH;
   event.timestamp = android::elapsedRealtimeNano();
   Result result = sensors->injectSensorData_2_1(event);
-  if (result != Result::OK) {
-    LOG(FATAL) << "Unable to inject HINGE_ANGLE data: " << toString(result);
-  }
+  CHECK(result == Result::OK)
+      << "Unable to inject HINGE_ANGLE data: " << toString(result);
 
   endSensorInjection(sensors);
 }
 
 int main(int argc, char** argv) {
-  if (argc != 3) {
-    LOG(FATAL) << "Expected command line args 'rotate <angle>' or 'hinge_angle "
-                  "<value>'";
-  }
+  CHECK(argc == 3)
+      << "Expected command line args 'rotate <angle>' or 'hinge_angle <value>'";
 
   if (!strcmp(argv[1], "rotate")) {
-    int rotationDeg = std::stoi(argv[2]);
+    int rotationDeg;
+    CHECK(android::base::ParseInt(argv[2], &rotationDeg))
+        << "Rotation angle must be an integer";
     InjectOrientation(rotationDeg);
   } else if (!strcmp(argv[1], "hinge_angle")) {
-    int angle = std::stoi(argv[2]);
-    if (angle < 0 || angle > 360) {
-      LOG(FATAL) << "Bad hinge_angle value: " << argv[2];
-    }
+    int angle;
+    CHECK(android::base::ParseInt(argv[2], &angle))
+        << "Hinge angle must be an integer";
+    CHECK(angle >= 0 && angle <= 360) << "Bad hinge_angle value: " << argv[2];
     InjectHingeAngle(angle);
   } else {
     LOG(FATAL) << "Unknown arg: " << argv[1];
