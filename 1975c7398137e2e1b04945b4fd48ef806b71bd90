@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d81afab5_fd7ff34a",
+        "filename": "host/commands/run_cvd/process_monitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-16T01:47:13Z",
+      "side": 1,
+      "message": "nit: `namespace { ... }` or declaring individual functions as `static` are equivalent, so you only need to use one of them here.\n\nhttps://google.github.io/styleguide/cppguide.html#Internal_Linkage",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 6
+      },
+      "revId": "1975c7398137e2e1b04945b4fd48ef806b71bd90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c2288c5_5a9e0548",
+        "filename": "host/commands/run_cvd/process_monitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-16T01:47:13Z",
+      "side": 1,
+      "message": "Probably something for another CL since it is a pre-existing issue, but this should be a `std::atomic_bool` since it\u0027s being used with multiple threads. Can you please write a `TODO` here?",
+      "range": {
+        "startLine": 103,
+        "startChar": 32,
+        "endLine": 103,
+        "endChar": 43
+      },
+      "revId": "1975c7398137e2e1b04945b4fd48ef806b71bd90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
