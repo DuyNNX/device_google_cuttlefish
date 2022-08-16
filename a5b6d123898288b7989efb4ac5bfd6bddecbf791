@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04980ca1_6a5de33b",
+        "filename": "guest/commands/sensor_injection/main.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-16T00:53:26Z",
+      "side": 1,
+      "message": "`std::stoi` [throws an exception](https://en.cppreference.com/w/cpp/string/basic_string/stol) if the argument isn\u0027t an integer.\n\nCan this use [`android::base::ParseInt`](https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/parseint.h;l\u003d101;drc\u003db7c6e5a1840a0f5875e0bbe839545ef1849ce564)?",
+      "range": {
+        "startLine": 148,
+        "startChar": 22,
+        "endLine": 148,
+        "endChar": 41
+      },
+      "revId": "a5b6d123898288b7989efb4ac5bfd6bddecbf791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f71c224_47329f87",
+        "filename": "guest/monitoring/cuttlefish_service/java/com/android/google/gce/gceservice/GceService.java",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-16T00:53:26Z",
+      "side": 1,
+      "message": "Can this throw an `AssertionError` or at least log? Right now if the assumptions supporting the `switch` change then this will silently fail.",
+      "range": {
+        "startLine": 144,
+        "startChar": 6,
+        "endLine": 145,
+        "endChar": 15
+      },
+      "revId": "a5b6d123898288b7989efb4ac5bfd6bddecbf791",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
