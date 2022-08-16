@@ -87,6 +87,24 @@
       "parentUuid": "f9458600_525a797e",
       "revId": "f002019cfb8b4f84abe84c8fab17677446239ba5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c7c2da1_b1a1d303",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384660
+      },
+      "writtenOn": "2022-08-16T17:24:11Z",
+      "side": 1,
+      "message": "We probably need to the same for other targets, wear and tv, though your team will remove them after tests. :)\n\nBTW, may I ask the purpose of these aosp_cf.mk files?  When will they be used/referred?",
+      "parentUuid": "0ff8879a_4b5c019e",
+      "revId": "f002019cfb8b4f84abe84c8fab17677446239ba5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
