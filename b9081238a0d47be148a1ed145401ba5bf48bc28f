@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdada7d4_ec9c5acb",
+        "filename": "common/libs/utils/users.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-08-16T04:16:48Z",
+      "side": 1,
+      "message": "I could remove the boolean variable. `!is_ok` would be equivalent to: `homd_dir.empty()`.\n\nHowever, I guess that it might not be intuitive to use a `shared/unique_ptr` for what is actually a pointer to a static buffer. Besides, the `endpwent()` routine won\u0027t be called when `entry \u003d\u003d nullptr` while it should. Also, `endpwent` should be in the critical section. As `lock` is destructed after `entry` in the suggested code, it might be okay. However, when another engineer comes years later and reads the code, it might not be clear/intuitive enough that the order of the two lines shouldn\u0027t change.",
+      "parentUuid": "938dc5b1_8e759015",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 41
+      },
+      "revId": "b9081238a0d47be148a1ed145401ba5bf48bc28f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb25b337_cc808009",
@@ -81,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af935b81_248ae91b",
+        "filename": "common/libs/utils/users.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-08-16T04:16:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb25b337_cc808009",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 25
+      },
+      "revId": "b9081238a0d47be148a1ed145401ba5bf48bc28f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c059e664_9dee1c25",
@@ -94,6 +142,30 @@
       "writtenOn": "2022-08-16T00:43:44Z",
       "side": 1,
       "message": "nit: please use the path relative to `device/google/cuttlefish`, i.e. `common/libs/utils/result.h\"",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "revId": "b9081238a0d47be148a1ed145401ba5bf48bc28f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b13d5b78_2733e679",
+        "filename": "common/libs/utils/users.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-08-16T04:16:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c059e664_9dee1c25",
       "range": {
         "startLine": 20,
         "startChar": 0,
