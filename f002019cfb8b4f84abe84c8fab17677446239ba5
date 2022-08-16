@@ -123,6 +123,24 @@
       "parentUuid": "3c7c2da1_b1a1d303",
       "revId": "f002019cfb8b4f84abe84c8fab17677446239ba5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d52b88f_1553f06d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1384660
+      },
+      "writtenOn": "2022-08-16T17:48:54Z",
+      "side": 1,
+      "message": "Followings are changed in a new patch set:\n\n* `shared/camera/device_vendor.mk` is removed from `vsoc_*/[phone|wear|tv]/aosp_cf.mk` files.\n* `shared/[phone|tv|wear]/device_vendor.mk` inherits `shared/camera/device_vendor.mk`.\n\nPlease let me know if you want to apply the same change to pc, go, and/or slim targets.",
+      "parentUuid": "c7d2f65c_adba9d85",
+      "revId": "f002019cfb8b4f84abe84c8fab17677446239ba5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
