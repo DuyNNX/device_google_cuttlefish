@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f8630a1_048afdc5",
+        "filename": "guest/monitoring/cuttlefish_service/java/com/android/google/gce/gceservice/GceService.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-16T17:52:14Z",
+      "side": 1,
+      "message": "This should do `throw IllegalStateException` because the `assert` keyword is unreliable. From the [Java Language Specification](https://docs.oracle.com/javase/specs/jls/se8/html/jls-14.html#jls-14.10):\n\n\u003e Typically, assertion checking is enabled during program development and testing, and disabled for deployment, to improve performance.\n\u003e \n\u003e Because assertions may be disabled, programs must not assume that the expressions contained in assertions will be evaluated...\n\u003e \n\u003e In light of this, assertions should not be used for argument checking in public methods. Argument checking is typically part of the contract of a method, and this contract must be upheld whether assertions are enabled or disabled.",
+      "range": {
+        "startLine": 144,
+        "startChar": 6,
+        "endLine": 144,
+        "endChar": 62
+      },
+      "revId": "55eee617e4c0c38840581606a3dd8388ef33e2ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
