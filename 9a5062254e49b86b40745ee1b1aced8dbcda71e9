@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8858d2d4_ebf7862e",
+        "filename": "host/frontend/webrtc/client/js/app.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 914,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-16T02:14:56Z",
+      "side": 1,
+      "message": "nit: can this use parentheses rather than relying on operator precedence?",
+      "range": {
+        "startLine": 914,
+        "startChar": 34,
+        "endLine": 914,
+        "endChar": 35
+      },
+      "revId": "9a5062254e49b86b40745ee1b1aced8dbcda71e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7217966_889b8d2d",
+        "filename": "host/frontend/webrtc/client/js/app.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-16T02:14:56Z",
+      "side": 1,
+      "message": "Is this `translate` call relative to where the browser layout places this element, or is it applied cumulatively? I would be afraid of drift it was cumulative.",
+      "range": {
+        "startLine": 945,
+        "startChar": 19,
+        "endLine": 945,
+        "endChar": 28
+      },
+      "revId": "9a5062254e49b86b40745ee1b1aced8dbcda71e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
