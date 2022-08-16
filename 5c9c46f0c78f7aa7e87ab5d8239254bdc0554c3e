@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be11c61e_f56c2ef3",
+        "filename": "host/frontend/webrtc/client/style.css",
+        "patchSetId": 6
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1463276
+      },
+      "writtenOn": "2022-08-16T20:34:28Z",
+      "side": 1,
+      "message": "Any reason for 10px versus something slimmer, like 5px? 10px would look very different on a smaller display.",
+      "range": {
+        "startLine": 298,
+        "startChar": 10,
+        "endLine": 298,
+        "endChar": 14
+      },
+      "revId": "5c9c46f0c78f7aa7e87ab5d8239254bdc0554c3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "962970ab_e3f467a5",
+        "filename": "host/frontend/webrtc/client/style.css",
+        "patchSetId": 6
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1463276
+      },
+      "writtenOn": "2022-08-16T20:34:28Z",
+      "side": 1,
+      "message": "Do we have to think about leaving some room underneath the video element to account for swipe gestures?",
+      "range": {
+        "startLine": 325,
+        "startChar": 14,
+        "endLine": 325,
+        "endChar": 18
+      },
+      "revId": "5c9c46f0c78f7aa7e87ab5d8239254bdc0554c3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
