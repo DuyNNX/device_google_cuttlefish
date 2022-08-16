@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "958b274f_0b92e7b7",
+        "filename": "host/frontend/webrtc/client/js/app.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 914,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-08-16T02:52:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8858d2d4_ebf7862e",
+      "range": {
+        "startLine": 914,
+        "startChar": 34,
+        "endLine": 914,
+        "endChar": 35
+      },
+      "revId": "9a5062254e49b86b40745ee1b1aced8dbcda71e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7217966_889b8d2d",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-16T02:14:56Z",
       "side": 1,
       "message": "Is this `translate` call relative to where the browser layout places this element, or is it applied cumulatively? I would be afraid of drift it was cumulative.",
+      "range": {
+        "startLine": 945,
+        "startChar": 19,
+        "endLine": 945,
+        "endChar": 28
+      },
+      "revId": "9a5062254e49b86b40745ee1b1aced8dbcda71e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7136c9d6_03da7a7e",
+        "filename": "host/frontend/webrtc/client/js/app.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-08-16T02:52:36Z",
+      "side": 1,
+      "message": "Relative to where it would be without any transformation. When you provide a different value for `transform` you are overriding the previous one, not applying the new one on top.",
+      "parentUuid": "c7217966_889b8d2d",
       "range": {
         "startLine": 945,
         "startChar": 19,
