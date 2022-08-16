@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c71600c9_d0d99169",
+        "filename": "host/frontend/webrtc/client/js/app.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-16T00:56:48Z",
+      "side": 1,
+      "message": "Can this be part of the template?",
+      "range": {
+        "startLine": 576,
+        "startChar": 6,
+        "endLine": 577,
+        "endChar": 19
+      },
+      "revId": "382164af3cf2cdfd86fed399a66d7cfef5be1fd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
