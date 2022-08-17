@@ -99,6 +99,11 @@ void KernelLogEventsHandler::ReadLoop() {
 int KernelLogEventsHandler::AddSubscriber(
     std::function<void(const Json::Value&)> subscriber) {
   std::lock_guard<std::mutex> lock(subscribers_mtx_);
+  for (const auto& event : last_events_) {
+    // Deliver the last events of each type to the new subscriber so that it can
+    // show the correct state.
+    subscriber(event.second);
+  }
   subscribers_[++last_subscriber_id_] = subscriber;
   return last_subscriber_id_;
 }
@@ -110,6 +115,7 @@ void KernelLogEventsHandler::Unsubscribe(int subscriber_id) {
 
 void KernelLogEventsHandler::DeliverEvent(const Json::Value& event) {
   std::lock_guard<std::mutex> lock(subscribers_mtx_);
+  last_events_.emplace(event["event"].asString(), event);
   for (const auto& entry : subscribers_) {
     entry.second(event);
   }
