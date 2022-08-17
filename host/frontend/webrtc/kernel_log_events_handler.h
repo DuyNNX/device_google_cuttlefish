@@ -47,6 +47,7 @@ struct KernelLogEventsHandler {
   std::map<int, std::function<void(const Json::Value&)>> subscribers_;
   int last_subscriber_id_ = 0;
   std::mutex subscribers_mtx_;
+  std::map<std::string, Json::Value> last_events_;
 };
 
 }  // namespace cuttlefish
