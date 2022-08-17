@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d166179_ababacf9",
+        "filename": "host/frontend/webrtc/client/style.css",
+        "patchSetId": 6
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-08-17T00:04:46Z",
+      "side": 1,
+      "message": "This is the value it had before, it was just set through a different approach (`resizeDisplays` function in app.js).\nI\u0027m open to change it, but we should do it in a different CL.",
+      "parentUuid": "be11c61e_f56c2ef3",
+      "range": {
+        "startLine": 298,
+        "startChar": 10,
+        "endLine": 298,
+        "endChar": 14
+      },
+      "revId": "5c9c46f0c78f7aa7e87ab5d8239254bdc0554c3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "962970ab_e3f467a5",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-16T20:34:28Z",
       "side": 1,
       "message": "Do we have to think about leaving some room underneath the video element to account for swipe gestures?",
+      "range": {
+        "startLine": 325,
+        "startChar": 14,
+        "endLine": 325,
+        "endChar": 18
+      },
+      "revId": "5c9c46f0c78f7aa7e87ab5d8239254bdc0554c3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c0a2c10_787c7998",
+        "filename": "host/frontend/webrtc/client/style.css",
+        "patchSetId": 6
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-08-17T00:04:46Z",
+      "side": 1,
+      "message": "This is what it had before, it was being set in JS too. We should probably add a small `margin-bottom` to `.device-video-container` in a different CL.",
+      "parentUuid": "962970ab_e3f467a5",
       "range": {
         "startLine": 325,
         "startChar": 14,
