@@ -46,6 +46,30 @@
       },
       "revId": "a0078f82647cdf61d129f6cca5f7ccf48825eb39",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a1d2643_3f2a17f2",
+        "filename": "host/frontend/webrtc/kernel_log_events_handler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-08-18T01:23:02Z",
+      "side": 1,
+      "message": "I see, yes that\u0027s what caught my attention, my first impression was that `obj.event` was some sort of unique name, hence ending up with many events in the map. Can you add such observation \"obj.event  is, confusingly, the type of event.\" above line 118?",
+      "parentUuid": "15dfab8b_b66308b4",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 50
+      },
+      "revId": "a0078f82647cdf61d129f6cca5f7ccf48825eb39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
