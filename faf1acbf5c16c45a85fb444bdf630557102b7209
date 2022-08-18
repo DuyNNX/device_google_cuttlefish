@@ -22,6 +22,30 @@
       },
       "revId": "faf1acbf5c16c45a85fb444bdf630557102b7209",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aecdd8e_7ca4f3e6",
+        "filename": "host/frontend/webrtc/kernel_log_events_handler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-08-18T19:37:43Z",
+      "side": 1,
+      "message": "Good question.\n\nAs far as I can tell there are none. BOOT_STARTED usually arrives first and only once, all the others are random. The client uses BOOT_STARTED to initialize ADB, which is not needed for anything else and it has been working fine so far when it doesn\u0027t receive it all. So the change should be safe... for now.\n\nI\u0027ll just a linked list instead of set to ensure the order of events is maintained.",
+      "parentUuid": "c99e8b45_75a9172b",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 3
+      },
+      "revId": "faf1acbf5c16c45a85fb444bdf630557102b7209",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
