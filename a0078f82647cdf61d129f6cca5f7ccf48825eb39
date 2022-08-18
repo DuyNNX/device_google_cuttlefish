@@ -22,6 +22,30 @@
       },
       "revId": "a0078f82647cdf61d129f6cca5f7ccf48825eb39",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15dfab8b_b66308b4",
+        "filename": "host/frontend/webrtc/kernel_log_events_handler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-08-18T00:57:04Z",
+      "side": 1,
+      "message": "New events overwrite the previous event of the same type (the type is used as the key in the map), so it will at most have 4 elements.\n`obj.event` is, confusingly, the type of event.",
+      "parentUuid": "9444282a_55989f1f",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 50
+      },
+      "revId": "a0078f82647cdf61d129f6cca5f7ccf48825eb39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
