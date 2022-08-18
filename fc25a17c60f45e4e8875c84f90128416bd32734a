@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d85a24e_71f9c536",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-18T22:31:33Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "fc25a17c60f45e4e8875c84f90128416bd32734a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0608f07_35df2144",
@@ -31,6 +48,30 @@
       "writtenOn": "2022-08-15T10:09:54Z",
       "side": 1,
       "message": "Should this parameter be fetch_phone or fetch_tablet ?",
+      "range": {
+        "startLine": 168,
+        "startChar": 5,
+        "endLine": 168,
+        "endChar": 16
+      },
+      "revId": "fc25a17c60f45e4e8875c84f90128416bd32734a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1faf43e_29b8caba",
+        "filename": "host/commands/cvd/demo_multi_vd.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-18T22:31:33Z",
+      "side": 1,
+      "message": "Good catch, it should be `launch_tablet`.",
+      "parentUuid": "d0608f07_35df2144",
       "range": {
         "startLine": 168,
         "startChar": 5,
@@ -87,6 +128,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f024b01_ad92c00e",
+        "filename": "host/commands/cvd/demo_multi_vd.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-18T22:31:33Z",
+      "side": 1,
+      "message": "This is intended to be `phone_home` because it\u0027s reusing some of the `phone` internal files.",
+      "parentUuid": "36519ece_44a5aa4a",
+      "range": {
+        "startLine": 177,
+        "startChar": 22,
+        "endLine": 177,
+        "endChar": 32
+      },
+      "revId": "fc25a17c60f45e4e8875c84f90128416bd32734a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56c156fc_6c8ce796",
+        "filename": "host/commands/cvd/demo_multi_vd.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-18T22:31:33Z",
+      "side": 1,
+      "message": "This is intended to be `phone_instance` because it\u0027s reusing some of the `phone` internal files.",
+      "parentUuid": "394567fb_7f973572",
+      "range": {
+        "startLine": 177,
+        "startChar": 59,
+        "endLine": 177,
+        "endChar": 73
+      },
+      "revId": "fc25a17c60f45e4e8875c84f90128416bd32734a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db1dc3f5_457e9790",
@@ -100,6 +189,30 @@
       "writtenOn": "2022-08-15T10:09:54Z",
       "side": 1,
       "message": "Is this section exclusive only in the launch tablet mode?",
+      "range": {
+        "startLine": 179,
+        "startChar": 4,
+        "endLine": 180,
+        "endChar": 54
+      },
+      "revId": "fc25a17c60f45e4e8875c84f90128416bd32734a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4dae1c6_ea58549e",
+        "filename": "host/commands/cvd/demo_multi_vd.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-18T22:31:33Z",
+      "side": 1,
+      "message": "Yes, to tell it not to launch its own wifi network but instead to reuse the phone wifi network.",
+      "parentUuid": "db1dc3f5_457e9790",
       "range": {
         "startLine": 179,
         "startChar": 4,
