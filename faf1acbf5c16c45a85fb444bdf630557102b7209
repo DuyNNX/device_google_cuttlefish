@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c99e8b45_75a9172b",
+        "filename": "host/frontend/webrtc/kernel_log_events_handler.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-18T02:13:05Z",
+      "side": 1,
+      "message": "Are there any assumptions on event ordering in the client? i.e. \"event X always comes before event Y\"? Since this looks like it will send them in alphabetical order by event type.",
+      "range": {
+        "startLine": 102,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 3
+      },
+      "revId": "faf1acbf5c16c45a85fb444bdf630557102b7209",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
