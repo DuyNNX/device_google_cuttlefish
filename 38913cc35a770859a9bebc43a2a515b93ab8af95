@@ -39,6 +39,30 @@
       },
       "revId": "38913cc35a770859a9bebc43a2a515b93ab8af95",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aea9f36b_799c22e9",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-08-19T19:54:17Z",
+      "side": 1,
+      "message": "Cuttlefish has a helper function you can use, cuttlefish::GetFsType(), which uses libext2_blkid. PTAL.",
+      "parentUuid": "6ed27cb1_e7563205",
+      "range": {
+        "startLine": 660,
+        "startChar": 71,
+        "endLine": 660,
+        "endChar": 72
+      },
+      "revId": "38913cc35a770859a9bebc43a2a515b93ab8af95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
