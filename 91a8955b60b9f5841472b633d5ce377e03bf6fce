@@ -140,6 +140,30 @@
       },
       "revId": "91a8955b60b9f5841472b633d5ce377e03bf6fce",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8c3c66e_a03ed3a0",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-08-19T02:25:23Z",
+      "side": 1,
+      "message": "Rollback data policy into global/common area. Next CL will handle data policy and system image files.",
+      "parentUuid": "e59ee9f6_e9d096d9",
+      "range": {
+        "startLine": 304,
+        "startChar": 8,
+        "endLine": 304,
+        "endChar": 38
+      },
+      "revId": "91a8955b60b9f5841472b633d5ce377e03bf6fce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
