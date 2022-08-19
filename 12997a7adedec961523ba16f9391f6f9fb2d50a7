@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "456faf95_b0051d32",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 933,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-19T20:46:19Z",
+      "side": 1,
+      "message": "These should stay in `DiskChangesComponent` still.",
+      "range": {
+        "startLine": 932,
+        "startChar": 6,
+        "endLine": 933,
+        "endChar": 44
+      },
+      "revId": "12997a7adedec961523ba16f9391f6f9fb2d50a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f9814f5_7d2a95c6",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-19T20:46:19Z",
+      "side": 1,
+      "message": "This shouldn\u0027t run per instance until the `userdata` file is separated per instance.",
+      "range": {
+        "startLine": 245,
+        "startChar": 33,
+        "endLine": 245,
+        "endChar": 83
+      },
+      "revId": "12997a7adedec961523ba16f9391f6f9fb2d50a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
