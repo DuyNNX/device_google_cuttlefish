@@ -133,6 +133,10 @@ static const std::set<VersionedAidlPackage> kKnownMissingAidl = {
     // updated soon.
     {"android.hardware.identity.", 4},
 
+    // The reference implementation has not yet been updated. Once it is,
+    // this should be removed.
+    {"android.hardware.security.keymint.", 3},
+
     // types-only packages, which never expect a default implementation
     {"android.hardware.audio.common.", 1},
     {"android.hardware.biometrics.common.", 1},
