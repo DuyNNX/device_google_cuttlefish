@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d8c3170_d8f06de2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-08-19T23:44:51Z",
+      "side": 1,
+      "message": "The intention here is to add a preliminary light theme, the actual color palette should be tuned in a follow up CL by someone who has better taste than me.",
+      "revId": "0df5ac484f6239fcdb784a88c941e06256f71449",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
