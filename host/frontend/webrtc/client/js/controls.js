@@ -202,12 +202,21 @@ function btUpdateDeviceList(devices) {
 }
 
 function addMouseListeners(button, listener) {
+  // Show a visual feedback to clicking the button
+  wrapped = e => {
+    if (e.type == 'mousedown') {
+      e.target.classList.add('pressed-down');
+    } else {
+      e.target.classList.remove('pressed-down');
+    }
+    listener(e);
+  };
   // Capture mousedown/up/out commands instead of click to enable
   // hold detection. mouseout is used to catch if the user moves the
   // mouse outside the button while holding down.
-  button.addEventListener('mousedown', listener);
-  button.addEventListener('mouseup', listener);
-  button.addEventListener('mouseout', listener);
+  button.addEventListener('mousedown', wrapped);
+  button.addEventListener('mouseup', wrapped);
+  button.addEventListener('mouseout', wrapped);
 }
 
 function createControlPanelButton(
