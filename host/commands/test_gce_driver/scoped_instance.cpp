@@ -113,22 +113,13 @@ Command SshCommand::Build() const {
 Result<std::unique_ptr<ScopedGceInstance>> ScopedGceInstance::CreateDefault(
     GceApi& gce, const std::string& zone, const std::string& instance_name,
     bool internal) {
-  auto ssh_key = KeyPair::CreateRsa(4096);
-  if (!ssh_key.ok()) {
-    return Error() << "Could not create ssh key pair: " << ssh_key.error();
-  }
-
-  auto ssh_pubkey = (*ssh_key)->OpenSshPublicKey();
-  if (!ssh_pubkey.ok()) {
-    return Error() << "Could get openssh format key: " << ssh_pubkey.error();
-  }
-
+  LOG(DEBUG) << "Create instance without ssh key settings";
   auto default_instance_info =
       GceInstanceInfo()
           .Name(instance_name)
           .Zone(zone)
           .MachineType("zones/us-west1-a/machineTypes/n1-standard-4")
-          .AddMetadata("ssh-keys", "vsoc-01:" + *ssh_pubkey)
+          //.AddMetadata("ssh-keys", "vsoc-01:" + *ssh_pubkey)
           .AddNetworkInterface(GceNetworkInterface::Default())
           .AddDisk(
               GceInstanceDisk::EphemeralBootDisk()
@@ -143,6 +134,16 @@ Result<std::unique_ptr<ScopedGceInstance>> ScopedGceInstance::CreateDefault(
   auto creation = gce.Insert(default_instance_info).Future().get();
   if (!creation.ok()) {
     return Error() << "Failed to create instance: " << creation.error();
+  }
+
+  auto ssh_key = KeyPair::CreateRsa(4096);
+  if (!ssh_key.ok()) {
+    return Error() << "Could not create ssh key pair: " << ssh_key.error();
+  }
+
+  auto ssh_pubkey = (*ssh_key)->OpenSshPublicKey();
+  if (!ssh_pubkey.ok()) {
+    return Error() << "Could get openssh format key: " << ssh_pubkey.error();
   }
 
   auto privkey = CF_EXPECT((*ssh_key)->PemPrivateKey());
