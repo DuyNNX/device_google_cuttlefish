@@ -132,10 +132,12 @@ GceNetworkInterface::GceNetworkInterface(const Json::Value& data)
 constexpr char kGceNetworkAccessConfigs[] = "accessConfigs";
 GceNetworkInterface GceNetworkInterface::Default() {
   Json::Value json{Json::ValueType::objectValue};
-  json["network"] = "global/networks/default";
+  //json["network"] = "global/networks/default";
+  json["network"] = "https://www.googleapis.com/compute/v1/projects/android-treehugger/global/networks/cloud-tf-vpc";
+  json["subnetwork"] = "https://www.googleapis.com/compute/v1/projects/android-treehugger/regions/us-west1/subnetworks/cloud-tf-vpc";
   Json::Value accessConfig{Json::ValueType::objectValue};
-  accessConfig["type"] = "ONE_TO_ONE_NAT";
-  accessConfig["name"] = "External NAT";
+  //accessConfig["type"] = "ONE_TO_ONE_NAT";
+  //accessConfig["name"] = "External NAT";
   EnsureArrayMember(json, kGceNetworkAccessConfigs).append(accessConfig);
   return GceNetworkInterface(json);
 }
