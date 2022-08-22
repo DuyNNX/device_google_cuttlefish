@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b63626bd_56bcbbc2",
+        "filename": "host/frontend/webrtc/client/js/app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-22T23:54:13Z",
+      "side": 1,
+      "message": "nit: leftover debugging message?",
+      "range": {
+        "startLine": 604,
+        "startChar": 4,
+        "endLine": 604,
+        "endChar": 24
+      },
+      "revId": "6c61990e1dd08169ed7d8687e69c62fb7683fa99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
