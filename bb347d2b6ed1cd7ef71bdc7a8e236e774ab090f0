@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eebb813_5e53b8d7",
+        "filename": "host/frontend/webrtc/client/js/controls.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-22T23:51:30Z",
+      "side": 1,
+      "message": "Can this be done entirely in CSS without javascript using the `:active` psuedo-class?\n\n - https://stackoverflow.com/a/11461543\n - https://developer.mozilla.org/en-US/docs/Web/CSS/:active",
+      "range": {
+        "startLine": 207,
+        "startChar": 4,
+        "endLine": 212,
+        "endChar": 16
+      },
+      "revId": "bb347d2b6ed1cd7ef71bdc7a8e236e774ab090f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
