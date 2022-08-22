@@ -113,6 +113,7 @@ Command SshCommand::Build() const {
 Result<std::unique_ptr<ScopedGceInstance>> ScopedGceInstance::CreateDefault(
     GceApi& gce, const std::string& zone, const std::string& instance_name,
     bool internal) {
+
   auto ssh_key = KeyPair::CreateRsa(4096);
   if (!ssh_key.ok()) {
     return Error() << "Could not create ssh key pair: " << ssh_key.error();
@@ -122,7 +123,7 @@ Result<std::unique_ptr<ScopedGceInstance>> ScopedGceInstance::CreateDefault(
   if (!ssh_pubkey.ok()) {
     return Error() << "Could get openssh format key: " << ssh_pubkey.error();
   }
-
+  LOG(DEBUG) << "Create instance without ssh key settings";
   auto default_instance_info =
       GceInstanceInfo()
           .Name(instance_name)
