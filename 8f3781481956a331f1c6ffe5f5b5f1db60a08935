@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fb7103b_24e82f0c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-08-22T19:23:46Z",
+      "side": 1,
+      "message": "does input still work with other gpu modes? particularly `guest_swiftshader`?",
+      "range": {
+        "startLine": 17,
+        "startChar": 17,
+        "endLine": 17,
+        "endChar": 36
+      },
+      "revId": "8f3781481956a331f1c6ffe5f5b5f1db60a08935",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
