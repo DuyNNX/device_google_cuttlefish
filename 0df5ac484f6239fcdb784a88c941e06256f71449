@@ -63,6 +63,30 @@
       },
       "revId": "0df5ac484f6239fcdb784a88c941e06256f71449",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31e48e49_61c303e1",
+        "filename": "host/frontend/webrtc/client/client.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-08-22T21:51:05Z",
+      "side": 1,
+      "message": "+1 to this being a feature request, but if I were to do that here the current signaling server (multi device UI) deployed everywhere will show light-themed devices in a dark-themed container page for some users. This CL is trying to enable a light theme for when the device is shown in a product that requires it. Choosing the theme based on the user\u0027s preferences requires more work both in AOSP and cuttlefish-common.",
+      "parentUuid": "f43d1681_0ef36b79",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 9
+      },
+      "revId": "0df5ac484f6239fcdb784a88c941e06256f71449",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
