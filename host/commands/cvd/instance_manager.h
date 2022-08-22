@@ -27,6 +27,7 @@
 
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/result.h"
+#include "host/commands/cvd/instance_db.h"
 #include "host/commands/cvd/instance_lock.h"
 
 namespace cuttlefish {
@@ -52,14 +53,15 @@ class InstanceManager {
   cvd::Status CvdClear(const SharedFD& out, const SharedFD& err);
   cvd::Status CvdFleet(const SharedFD& out, const std::string& envconfig) const;
 
+  std::optional<std::string> GetCuttlefishConfigPath(
+      const std::string& home) const;
+
  private:
   InstanceLockFileManager& lock_manager_;
 
   mutable std::mutex instance_groups_mutex_;
-  std::map<InstanceGroupDir, InstanceGroupInfo> instance_groups_;
+  //  std::map<InstanceGroupDir, InstanceGroupInfo> instance_groups_;
+  instance_db::InstanceDatabase instance_db_;
 };
-
-std::optional<std::string> GetCuttlefishConfigPath(
-    const std::string& assembly_dir);
 
 }  // namespace cuttlefish

@@ -57,7 +57,7 @@ InstanceManager::InstanceManager(InstanceLockFileManager& lock_manager)
 
 bool InstanceManager::HasInstanceGroups() const {
   std::lock_guard lock(instance_groups_mutex_);
-  return !instance_groups_.empty();
+  return instance_db_.HasInstanceGroups();
 }
 
 void InstanceManager::SetInstanceGroup(
