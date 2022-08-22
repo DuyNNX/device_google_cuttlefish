@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcea194c_f3fd04f4",
+        "filename": "host/commands/run_cvd/process_monitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-08-22T19:35:30Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "d81afab5_fd7ff34a",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 6
+      },
+      "revId": "1975c7398137e2e1b04945b4fd48ef806b71bd90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c2288c5_5a9e0548",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-16T01:47:13Z",
       "side": 1,
       "message": "Probably something for another CL since it is a pre-existing issue, but this should be a `std::atomic_bool` since it\u0027s being used with multiple threads. Can you please write a `TODO` here?",
+      "range": {
+        "startLine": 103,
+        "startChar": 32,
+        "endLine": 103,
+        "endChar": 43
+      },
+      "revId": "1975c7398137e2e1b04945b4fd48ef806b71bd90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36190c24_c5db4e0e",
+        "filename": "host/commands/run_cvd/process_monitor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-08-22T19:35:30Z",
+      "side": 1,
+      "message": "TODO added where `running` is defined.",
+      "parentUuid": "4c2288c5_5a9e0548",
       "range": {
         "startLine": 103,
         "startChar": 32,
