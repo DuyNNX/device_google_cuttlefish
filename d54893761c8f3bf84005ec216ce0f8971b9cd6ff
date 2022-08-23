@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb4cd5b1_1f1ce2af",
+        "filename": "host/frontend/webrtc/client/client.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-23T22:57:08Z",
+      "side": 1,
+      "message": "Is this planning to use our host screen recording feature? i.e. b/242122912",
+      "range": {
+        "startLine": 69,
+        "startChar": 12,
+        "endLine": 69,
+        "endChar": 110
+      },
+      "revId": "d54893761c8f3bf84005ec216ce0f8971b9cd6ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25cbdcec_2bf171a2",
+        "filename": "host/frontend/webrtc/client/js/controls.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-23T22:57:08Z",
+      "side": 1,
+      "message": "Will aosp/2188123 also ensure that the state of these toggle buttons is set correctly if a user joins a session with some state? Or are all of the toggle buttons client-side state?",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 53
+      },
+      "revId": "d54893761c8f3bf84005ec216ce0f8971b9cd6ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
