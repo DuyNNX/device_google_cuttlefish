@@ -23,6 +23,14 @@ bool InstanceDatabase::HasInstanceGroups() const {
   return !local_instance_groups_.empty();
 }
 
+void InstanceDatabase::RemoveInstanceGroup(LocalInstanceGroupPtr group) {
+  if (local_instance_groups_.find(group) == local_instance_groups_.end()) {
+    return false;
+  }
+  local_instance_groups_.erase(group);
+  return true;
+}
+
 Result<InstanceDatabase::Set<LocalInstanceGroupPtr>>
 InstanceDatabase::FindGroups(const InstanceDatabase::Query& query) {
   const auto& [key, value] = query;
@@ -67,13 +75,10 @@ InstanceDatabase::FindGroupsByHome(const std::string& home_dir) {
   Set<LocalInstanceGroupPtr> result;
   for (const auto& group : local_instance_groups_) {
     if (group->HomeDir() == home_dir) {
+      CHECK(result.empty()) << "There must be up to one group that has "
+                            << home_dir << " as its home directory.";
       result.insert(group);
-      CHECK(result.size() < 2) << "There must be up to one group that has "
-                               << home_dir << " as its home directory.";
     }
-  }
-  if (result.empty()) {
-    return CF_ERR("No groups are found");
   }
   return {result};
 }

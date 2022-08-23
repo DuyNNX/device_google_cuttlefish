@@ -57,31 +57,52 @@ InstanceManager::InstanceManager(InstanceLockFileManager& lock_manager)
 
 bool InstanceManager::HasInstanceGroups() const {
   std::lock_guard lock(instance_groups_mutex_);
-  return !instance_groups_.empty();
+  return instance_database_.HasInstanceGroups();
 }
 
-void InstanceManager::SetInstanceGroup(
+Result<void> InstanceManager::SetInstanceGroup(
     const InstanceManager::InstanceGroupDir& dir,
     const InstanceManager::InstanceGroupInfo& info) {
   std::lock_guard assemblies_lock(instance_groups_mutex_);
-  instance_groups_[dir] = info;
+  auto groups = CF_EXPECT(instance_database_.FindGroups(Query("home", dir)));
+  if (groups.empty()) {
+    return CF_ERR("SetInstanceGroup failed as the home directory is taken");
+  }
+  auto new_group =
+      instance_db::LocalInstanceGroup::Create(dir, info.host_binaries_dir);
+  CHECK(new_group) << "Memory allocation failed for LocalInstanceGroup::Create";
+  // adding children
+  for (const auto id : info.instances) {
+    new_group->AddInstance(id);
+  }
+  return {};
 }
 
-void InstanceManager::RemoveInstanceGroup(
-    const InstanceManager::InstanceGroupDir& dir) {
+Result<void> InstanceManager::RemoveInstanceGroup(
+    const InstanceManager::InstanceGroupDir&) {
   std::lock_guard assemblies_lock(instance_groups_mutex_);
-  instance_groups_.erase(dir);
+  auto groups = CF_EXPECT(instance_database_.FindGroups(Query("home", dir)));
+  if (groups.empty()) {
+    return {};
+  }
+  auto group_to_delete = *(groups.begin());
+  instance_database_.RemoveInstanceGroup(group_to_delete);
+  return {};
 }
 
 Result<InstanceManager::InstanceGroupInfo> InstanceManager::GetInstanceGroup(
-    const InstanceManager::InstanceGroupDir& dir) const {
+    const InstanceManager::InstanceGroupDir& dir) {
   std::lock_guard assemblies_lock(instance_groups_mutex_);
-  auto info_it = instance_groups_.find(dir);
-  if (info_it == instance_groups_.end()) {
-    return CF_ERR("No group dir \"" << dir << "\"");
-  } else {
-    return info_it->second;
+  LocalInstanceGroupPtr group =
+      CF_EXPECT(instance_database_.TrySearchingOnlyGroup(Query{"home", dir}));
+
+  InstanceGroupInfo info;
+  info.host_binaries_dir = group->HostBinariesDir();
+  const auto instances = group->Instances();
+  for (const auto& instance : instances) {
+    info.instances.insert(instance->InstanceId());
   }
+  return {info};
 }
 
 cvd::Status InstanceManager::CvdFleet(const SharedFD& out,

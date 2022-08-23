@@ -21,7 +21,6 @@
 #include <unordered_map>
 #include <unordered_set>
 #include <utility>
-#include <vector>
 
 #include "common/libs/utils/result.h"
 #include "host/commands/cvd/instance_group_record.h"
@@ -42,7 +41,14 @@ class InstanceDatabase {
   using Map = std::unordered_map<K, V>;
 
   InstanceDatabase() {}
+
   bool HasInstanceGroups() const;
+  void UnsafeAddInstanceGroup(LocalInstanceGroupPtr new_group) {
+    local_instance_groups_.insert(new_group);
+  }
+
+  // if found, return true and delete it, or return false & No-op
+  bool RemoveInstanceGroup(LocalInstanceGroupPtr group);
 
   using GroupQueryHandler = Result<Set<LocalInstanceGroupPtr>> (
       InstanceDatabase::*)(const std::string&);
@@ -57,7 +63,7 @@ class InstanceDatabase {
 
  private:
   Result<Set<LocalInstanceGroupPtr>> FindGroupsByHome(const std::string& home);
-  std::vector<LocalInstanceGroupPtr> local_instance_groups_;
+  std::unordered_set<LocalInstanceGroupPtr> local_instance_groups_;
 
   inline static Map<std::string, GroupQueryHandler>
       supported_group_search_keys_ = {
