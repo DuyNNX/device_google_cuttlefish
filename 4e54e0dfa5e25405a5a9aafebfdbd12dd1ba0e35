@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73be89ea_3a4980b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-08-23T02:15:31Z",
+      "side": 1,
+      "message": "This is what it looks like now: https://screenshot.googleplex.com/5Z95XgFqTBFuPkS\nand in dark theme: https://screenshot.googleplex.com/4fwyoP8CqcDTvwb",
+      "revId": "4e54e0dfa5e25405a5a9aafebfdbd12dd1ba0e35",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
