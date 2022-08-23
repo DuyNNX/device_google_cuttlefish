@@ -20,6 +20,18 @@ const (
 	ExitOnFail
 )
 
+type arrayFlags []string
+
+func (s *arrayFlags) String() string {
+	str := fmt.Sprintf("%v", *s)
+	return str[1 : len(str)-1]
+}
+
+func (s *arrayFlags) Set(value string) error {
+	*s = append(*s, value)
+	return nil
+}
+
 var build_instance string
 var build_project string
 var build_zone string
@@ -37,6 +49,8 @@ var SSH_FLAGS string
 var INTERNAL_extra_source string
 var verbose bool
 var username string
+var ssh_args string
+var scp_flags arrayFlags
 
 func init() {
 	user, err := user.Current()
@@ -96,6 +110,8 @@ func init() {
 	flag.StringVar(&INTERNAL_extra_source, "INTERNAL_extra_source", "",
 		"INTERNAL_extra_source may be set to a directory containing the source for extra packages to build.")
 	flag.BoolVar(&verbose, "verbose", true, "print commands and output (default: true)")
+	flag.StringVar(&ssh_args, "ssh_args", "", "gcloud compute ssh - SSH_ARGS")
+	flag.Var(&scp_flags, "scp_flag", "gcloud compute scp - scp-flag. This flag may be repeated")
 	flag.Parse()
 }
 
@@ -153,7 +169,7 @@ func waitForInstance(PZ string) {
 	for {
 		time.Sleep(5 * time.Second)
 		_, err := gce(WarnOnFail, `compute ssh `+SSH_FLAGS+` `+PZ+` `+
-			build_instance+` -- uptime`)
+			build_instance+` -- `+ssh_args+` uptime `)
 		if err == nil {
 			break
 		}
@@ -178,6 +194,14 @@ func createInstance(instance string, arg string) {
 	if err != nil {
 		gce(ExitOnFail, `compute instances create `+arg+` "`+instance+`"`)
 	}
+}
+
+func arrayFlagsAsFlags(name string, array arrayFlags) string {
+	var result []string
+	for _, value := range array {
+		result = append(result, fmt.Sprintf(`--%s="%s"`, name, value))
+	}
+	return strings.Join(result, " ")
 }
 
 func main() {
@@ -306,22 +330,22 @@ func main() {
 
 	// beta for the --internal-ip flag that may be passed via SSH_FLAGS
 	gce(ExitOnFail, `beta compute scp `+SSH_FLAGS+` `+PZ+` `+source_files+
-		` "`+build_instance+`:"`)
+		` "`+build_instance+`:" `+arrayFlagsAsFlags("scp-flag", scp_flags))
 
 	// Update the host kernel before installing any kernel modules
 	// Needed to guarantee that the modules in the chroot aren't built for the
 	// wrong kernel
 	gce(WarnOnFail, `compute ssh `+SSH_FLAGS+` `+PZ+` "`+build_instance+
-		`" -- ./update_gce_kernel.sh`)
+		`"`+` -- `+ssh_args+` ./update_gce_kernel.sh`)
 	// TODO rammuthiah if the instance is clobbered with ssh commands within
 	// 5 seconds of reboot, it becomes inaccessible. Workaround that by sleeping
 	// 50 seconds.
 	time.Sleep(50 * time.Second)
 	gce(ExitOnFail, `compute ssh `+SSH_FLAGS+` `+PZ+` "`+build_instance+
-		`" -- ./remove_old_gce_kernel.sh`)
+		`"`+` -- `+ssh_args+` ./remove_old_gce_kernel.sh`)
 
 	gce(ExitOnFail, `compute ssh `+SSH_FLAGS+` `+PZ+` "`+build_instance+
-		`" -- ./create_base_image_gce.sh`)
+		`"`+` -- `+ssh_args+` ./create_base_image_gce.sh`)
 	gce(ExitOnFail, `compute instances delete -q `+PZ+` "`+build_instance+`"`)
 	gce(ExitOnFail, `compute images create --project="`+build_project+
 		`" --source-disk="`+dest_image+`" --source-disk-zone="`+build_zone+
