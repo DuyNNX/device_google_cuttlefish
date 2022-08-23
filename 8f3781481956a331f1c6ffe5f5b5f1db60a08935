@@ -22,6 +22,30 @@
       },
       "revId": "8f3781481956a331f1c6ffe5f5b5f1db60a08935",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46d4a370_7af46570",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-08-23T18:47:35Z",
+      "side": 1,
+      "message": "Updated commit message. Verified with attached crosvm merge topic.",
+      "parentUuid": "4fb7103b_24e82f0c",
+      "range": {
+        "startLine": 17,
+        "startChar": 17,
+        "endLine": 17,
+        "endChar": 36
+      },
+      "revId": "8f3781481956a331f1c6ffe5f5b5f1db60a08935",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
