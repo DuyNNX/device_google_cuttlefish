@@ -22,6 +22,30 @@
       },
       "revId": "bb347d2b6ed1cd7ef71bdc7a8e236e774ab090f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0d2f1e2_efc98fd4",
+        "filename": "host/frontend/webrtc/client/js/controls.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-08-23T21:10:28Z",
+      "side": 1,
+      "message": "Done\nI also changed the cursor type on hover of disabled buttons.",
+      "parentUuid": "5eebb813_5e53b8d7",
+      "range": {
+        "startLine": 207,
+        "startChar": 4,
+        "endLine": 212,
+        "endChar": 16
+      },
+      "revId": "bb347d2b6ed1cd7ef71bdc7a8e236e774ab090f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
