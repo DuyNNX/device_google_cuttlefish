@@ -14,17 +14,17 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-set -e
-set -u
-
-script_dir="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
-
 if [ -z $ANDROID_BUILD_TOP ]; then
 	echo "error: run script after 'lunch'"
 	exit 1
 fi
 
 source "${ANDROID_BUILD_TOP}/external/shflags/shflags"
+
+set -e
+set -u
+
+script_dir="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
 
 UBOOT_REPO=
 KERNEL_REPO=
