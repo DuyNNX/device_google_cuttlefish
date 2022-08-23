@@ -18,6 +18,7 @@
 
 #include <android-base/logging.h>
 
+#include "host/commands/cvd/instance_database_utils.h"
 #include "host/commands/cvd/instance_group_record.h"
 
 namespace cuttlefish {
@@ -30,9 +31,7 @@ LocalInstance::LocalInstance(const int instance_id, LocalInstanceGroup* parent)
 }
 
 int LocalInstance::InstanceId() const {
-  const auto itr = fields_.find("instance_id");
-  CHECK(itr != fields_.end()) << "instance-id must exist";
-  return std::stoi(itr->second);
+  return std::stoi((CheckAndFind(fields_, "instance_id"))->second);
 }
 
 std::string LocalInstance::InternalDeviceName() const {
