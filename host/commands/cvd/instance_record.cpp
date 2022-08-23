@@ -19,6 +19,7 @@
 #include <android-base/logging.h>
 #include <android-base/parseint.h>
 
+#include "host/commands/cvd/instance_database_utils.h"
 #include "host/commands/cvd/instance_group_record.h"
 
 namespace cuttlefish {
