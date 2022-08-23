@@ -43,6 +43,7 @@ class LocalInstanceGroup {
 
   std::string InternalGroupName() const { return internal_group_name_; }
   std::string HomeDir() const { return home_dir_; }
+  std::string HostBinariesDir() const { return host_binaries_dir_; }
   const std::vector<LocalInstancePtr> Instances() const { return instances_; }
 
   /**

@@ -44,16 +44,19 @@ class InstanceDatabase {
   InstanceDatabase() {}
   bool HasInstanceGroups() const;
 
-  using GroupQueryHandler =
-      Set<LocalInstanceGroupPtr> (InstanceDatabase::*)(const std::string&);
+  using GroupQueryHandler = Result<Set<LocalInstanceGroupPtr>> (
+      InstanceDatabase::*)(const std::string&);
   using InstanceQueryHandler =
-      Set<LocalInstancePtr> (InstanceDatabase::*)(const std::string&);
+      Result<Set<LocalInstancePtr>> (InstanceDatabase::*)(const std::string&);
 
   Result<Set<LocalInstanceGroupPtr>> FindGroups(const Query& query);
   Result<Set<LocalInstancePtr>> FindInstances(const Query& query);
 
+  Result<LocalInstanceGroupPtr> TrySearchingOnlyGroup(const Query& query);
+  //  LocalInstancePtr TrySearchingOnlyInstance(const Query&);
+
  private:
-  Set<LocalInstanceGroupPtr> FindGroupsByHome(const std::string& home);
+  Result<Set<LocalInstanceGroupPtr>> FindGroupsByHome(const std::string& home);
   std::vector<LocalInstanceGroupPtr> local_instance_groups_;
 
   inline static Map<std::string, GroupQueryHandler>

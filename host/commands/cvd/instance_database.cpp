@@ -48,15 +48,34 @@ Result<InstanceDatabase::Set<LocalInstancePtr>> InstanceDatabase::FindInstances(
   return {(this->*mem_func_ptr)(value)};
 }
 
-InstanceDatabase::Set<LocalInstanceGroupPtr> InstanceDatabase::FindGroupsByHome(
-    const std::string& home_dir) {
+Result<LocalInstanceGroupPtr> InstanceDatabase::TrySearchingOnlyGroup(
+    const Query& query) {
+  auto result = FindGroups(query);
+  auto instance_groups = *result;
+  if (instance_groups.size() != 1) {
+    return CF_ERR("search by " << query.first << " is expected to return 1 "
+                               << " instance group but returned "
+                               << instance_groups.size() << " instance groups");
+  }
+  return {*(instance_groups.begin())};
+}
+
+// handler implementations below
+
+Result<InstanceDatabase::Set<LocalInstanceGroupPtr>>
+InstanceDatabase::FindGroupsByHome(const std::string& home_dir) {
   Set<LocalInstanceGroupPtr> result;
   for (const auto& group : local_instance_groups_) {
     if (group->HomeDir() == home_dir) {
       result.insert(group);
+      CHECK(result.size() < 2) << "There must be up to one group that has "
+                               << home_dir << " as its home directory.";
     }
   }
-  return result;
+  if (result.empty()) {
+    return CF_ERR("No groups are found");
+  }
+  return {result};
 }
 
 }  // namespace instance_db

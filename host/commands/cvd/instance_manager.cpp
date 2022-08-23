@@ -57,31 +57,35 @@ InstanceManager::InstanceManager(InstanceLockFileManager& lock_manager)
 
 bool InstanceManager::HasInstanceGroups() const {
   std::lock_guard lock(instance_groups_mutex_);
-  return !instance_groups_.empty();
+  return instance_database_.HasInstanceGroups();
 }
 
 void InstanceManager::SetInstanceGroup(
-    const InstanceManager::InstanceGroupDir& dir,
-    const InstanceManager::InstanceGroupInfo& info) {
+    const InstanceManager::InstanceGroupDir&,
+    const InstanceManager::InstanceGroupInfo&) {
   std::lock_guard assemblies_lock(instance_groups_mutex_);
-  instance_groups_[dir] = info;
 }
 
 void InstanceManager::RemoveInstanceGroup(
-    const InstanceManager::InstanceGroupDir& dir) {
+    const InstanceManager::InstanceGroupDir&) {
   std::lock_guard assemblies_lock(instance_groups_mutex_);
-  instance_groups_.erase(dir);
 }
 
 Result<InstanceManager::InstanceGroupInfo> InstanceManager::GetInstanceGroup(
-    const InstanceManager::InstanceGroupDir& dir) const {
+    const InstanceManager::InstanceGroupDir& dir) {
+  using LocalInstanceGroupPtr = instance_db::LocalInstanceGroupPtr;
+  using Query = instance_db::InstanceDatabase::Query;
   std::lock_guard assemblies_lock(instance_groups_mutex_);
-  auto info_it = instance_groups_.find(dir);
-  if (info_it == instance_groups_.end()) {
-    return CF_ERR("No group dir \"" << dir << "\"");
-  } else {
-    return info_it->second;
+  LocalInstanceGroupPtr group_ptr =
+      instance_database_.TrySearchingOnlyGroup(Query{"home", dir});
+
+  InstanceGroupInfo info;
+  info.host_binaries_dir = group_ptr->HostBinariesDir();
+  const auto instances = group_ptr->Instances();
+  for (const auto& instance_ptr : instances) {
+    info.instances.insert(instance_ptr->InstanceId());
   }
+  return {info};
 }
 
 cvd::Status InstanceManager::CvdFleet(const SharedFD& out,
