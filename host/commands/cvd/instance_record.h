@@ -1,0 +1,90 @@
+/*
+ * Copyright (C) 2022 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#pragma once
+
+#include <memory>
+#include <string>
+#include <unordered_map>
+#include <unordered_set>
+#include <vector>
+
+namespace cuttlefish {
+namespace instance_db {
+
+class LocalInstanceGroup {
+  /* will be implemented */
+};
+
+/**
+ * TODO(kwstephenkim): add more methods, fields, and abstract out Instance
+ *
+ * Needs design changes to support both Remote and Local Instances
+ */
+class LocalInstance {
+  friend class LocalInstanceGroup;
+
+ public:
+  using LocalInstancePtr = std::shared_ptr<LocalInstance>;
+
+  template <typename... Args>
+  static LocalInstancePtr Create(Args&&... args) {
+    auto new_instance = new LocalInstance(std::forward<Args>(args)...);
+    return std::shared_ptr<LocalInstance>(new_instance);
+  }
+
+  /* names:
+   *
+   *  As of 08/21/2022, the name of a cuttlefish instance is cvd-N. For now,
+   * instance groups share the "cvd-" prefix. So, "cvd" is the group name, and
+   * "N" is the instance specific name. "cvd-N" is the device name.
+   *
+   * There will be another name the user specify for each instance. However,
+   * many components in Cuttlefish traditionally expect the name to be "cvd-N,"
+   * and rely on "N" to avoid conflicts in the global resource uses.
+   *
+   * Thus, we will eventually maintain the internal device name for those
+   * existing cuttlefish implementation, and the user-given name.
+   *
+   */
+  std::string InternalName() const;
+
+  int InstanceId() const;
+  const LocalInstanceGroup* Parent() const;
+
+ private:
+  LocalInstance(const int instance_id, LocalInstanceGroup* parent);
+
+  /**
+   * the list of fields that is searcheable by the user
+   *
+   * internal name and internal device name are not searcheable.
+   * "Searcheable" fields mean that the end user could have access to them,
+   * and potential cvd selector substring search will be applied
+   * to the fields.
+   */
+  inline static const std::unordered_set<std::string> valid_field_list_ = {
+      "instance-id"};
+  std::unordered_map<std::string, std::string> fields_;
+
+  const std::string internal_name_;  ///< for now, it is to_string(instance_id_)
+  LocalInstanceGroup* parent_;
+};
+
+using LocalInstancePtr = LocalInstance::LocalInstancePtr;
+
+}  // namespace instance_db
+}  // namespace cuttlefish
