@@ -19,6 +19,8 @@
 #include <android-base/logging.h>
 #include <android-base/parseint.h>
 
+#include "host/commands/cvd/instance_group_record.h"
+
 namespace cuttlefish {
 namespace instance_db {
 
@@ -33,6 +35,10 @@ Result<int> LocalInstance::InstanceId() const {
   int parsed_int = 0;
   CF_EXPECT(android::base::ParseInt(itr->second, &parsed_int));
   return {parsed_int};
+}
+
+std::string LocalInstance::InternalDeviceName() const {
+  return parent_.InternalGroupName() + "-" + internal_name_;
 }
 
 const std::string& LocalInstance::InternalName() const {
