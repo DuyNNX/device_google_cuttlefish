@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f6cec5a_cc48cd17",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-08-24T18:31:39Z",
+      "side": 1,
+      "message": "maybe leave auto/tv out for now? b/242724554",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 33
+      },
+      "revId": "8b53c9aba35863bea98e6bef2ae0f0fe3a4f728a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
