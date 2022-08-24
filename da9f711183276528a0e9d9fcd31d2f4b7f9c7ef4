@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0de3d545_74be4c3b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-08-24T17:39:56Z",
+      "side": 1,
+      "message": "could you make this configurable by a flag?\n\nthere is an argument that orchestration shouldn\u0027t even be the default since it has open ports where you can modify the state of the host without authentication.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "da9f711183276528a0e9d9fcd31d2f4b7f9c7ef4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
