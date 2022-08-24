@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0f2ae77_6bb438ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-08-24T02:20:26Z",
+      "side": 1,
+      "message": "could the command take a single parameter and later format it twice? once for ssh and another one for scp.",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 66
+      },
+      "revId": "469be4af31575829a963232a08b6b7acaa44f567",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a307e1d_458f8c97",
+        "filename": "tools/create_base_image.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-08-24T02:20:26Z",
+      "side": 1,
+      "message": "Is `arrayFlags` guaranteed to be non-empty? you may have out of bounds errors.\nit\u0027s probably better to use `strings.Join(*s, \" \")`",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "469be4af31575829a963232a08b6b7acaa44f567",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7527ce96_584cb265",
+        "filename": "tools/create_base_image.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-08-24T02:20:26Z",
+      "side": 1,
+      "message": "nit: would `Append` be a better name?",
+      "range": {
+        "startLine": 30,
+        "startChar": 21,
+        "endLine": 30,
+        "endChar": 25
+      },
+      "revId": "469be4af31575829a963232a08b6b7acaa44f567",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
