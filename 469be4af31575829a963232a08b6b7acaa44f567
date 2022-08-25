@@ -71,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bc830bc_4c843057",
+        "filename": "tools/create_base_image.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-08-25T16:59:09Z",
+      "side": 1,
+      "message": "Good catch! Done",
+      "parentUuid": "c0e9b7b8_2671ea84",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 29
+      },
+      "revId": "469be4af31575829a963232a08b6b7acaa44f567",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a307e1d_458f8c97",
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "In that case please add a comment explaining that String and Set are implementing that interface.",
       "parentUuid": "d5e07bea_0ad6f3e0",
+      "range": {
+        "startLine": 30,
+        "startChar": 21,
+        "endLine": 30,
+        "endChar": 25
+      },
+      "revId": "469be4af31575829a963232a08b6b7acaa44f567",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f72e39e7_17832ae2",
+        "filename": "tools/create_base_image.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-08-25T16:59:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b07ee3a0_71e99698",
       "range": {
         "startLine": 30,
         "startChar": 21,
