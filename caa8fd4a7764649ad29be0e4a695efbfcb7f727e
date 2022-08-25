@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b6e45c1_cb3a56c2",
+        "filename": "host/commands/cvd/Android.bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-25T19:23:02Z",
+      "side": 1,
+      "message": "nit: will there be another executable other than the server that includes this library?",
+      "range": {
+        "startLine": 86,
+        "startChar": 11,
+        "endLine": 86,
+        "endChar": 29
+      },
+      "revId": "caa8fd4a7764649ad29be0e4a695efbfcb7f727e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d271319f_d335017c",
+        "filename": "host/commands/cvd/instance_record.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-25T19:23:02Z",
+      "side": 1,
+      "message": "If this can never be null, could the class hold a `LocalInstanceGroup\u0026` reference instead?",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 16
+      },
+      "revId": "caa8fd4a7764649ad29be0e4a695efbfcb7f727e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62819859_83f50c0d",
+        "filename": "host/commands/cvd/instance_record.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-25T19:23:02Z",
+      "side": 1,
+      "message": "Under the current implementation, `CHECK` will write a message to `stderr` and then call `abort`. However, the `cvd` server right now drops `stderr` [when it calls](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/server.cc;l\u003d340;drc\u003d52cb178e94d0e240ee8215902d89fd8fab752525) `daemon`.\n\nThe observable behavior of `CHECK` then is that the server silently exits in the background.\n\nWhat do you think of returning a `Result` instead? The server command handlers are already set up to send `Result` error messages back to the user.",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 7
+      },
+      "revId": "caa8fd4a7764649ad29be0e4a695efbfcb7f727e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1f020b8_d7db190c",
+        "filename": "host/commands/cvd/instance_record.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-25T19:23:02Z",
+      "side": 1,
+      "message": "`std::stoi` can [throw an exception](https://en.cppreference.com/w/cpp/string/basic_string/stol) on failure.\n\nCan this instead use `android::base::ParseInt` which [returns a boolean for success/failure](https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/parseint.h;l\u003d101;drc\u003db7c6e5a1840a0f5875e0bbe839545ef1849ce564)?",
+      "range": {
+        "startLine": 33,
+        "startChar": 9,
+        "endLine": 33,
+        "endChar": 18
+      },
+      "revId": "caa8fd4a7764649ad29be0e4a695efbfcb7f727e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a428f18e_bef00919",
+        "filename": "host/commands/cvd/instance_record.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-25T19:23:02Z",
+      "side": 1,
+      "message": "go/cpp-primer#shared_ptr says to use `std::shared_ptr` \"only in rare circumstances\".\n\nCan this use `std::unique_ptr` until the ownership model becomes too complicated for it?",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 58
+      },
+      "revId": "caa8fd4a7764649ad29be0e4a695efbfcb7f727e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da7fa5a1_4061ae76",
+        "filename": "host/commands/cvd/instance_record.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-25T19:23:02Z",
+      "side": 1,
+      "message": "nit: `const std::string\u0026`",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 13
+      },
+      "revId": "caa8fd4a7764649ad29be0e4a695efbfcb7f727e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0e93504_8ecfcd88",
+        "filename": "host/commands/cvd/instance_record.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-25T19:23:02Z",
+      "side": 1,
+      "message": "nit: looks like nothing refers to this yet, is it needed?",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 21
+      },
+      "revId": "caa8fd4a7764649ad29be0e4a695efbfcb7f727e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
