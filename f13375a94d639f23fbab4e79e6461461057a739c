@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0154918_a3462099",
+        "filename": "host/commands/cvd/demo_multi_vd.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-08-25T20:04:16Z",
+      "side": 1,
+      "message": "I am not 100% sure if this is intended to be `!is_first` or `is_first`. In any case, what would you think of this style, instead?\n\n```\n// if the block should be executed at the 1st iteration\nif (!is_first) continue;\nis_first \u003d false;\n// the block\n```\n\n```\n// if the block should be executed on 2nd iteration and afterwards\nif (is_first) {\n is_first \u003d false;\n continue;\n}\n// the block\n```",
+      "range": {
+        "startLine": 184,
+        "startChar": 6,
+        "endLine": 184,
+        "endChar": 22
+      },
+      "revId": "f13375a94d639f23fbab4e79e6461461057a739c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
