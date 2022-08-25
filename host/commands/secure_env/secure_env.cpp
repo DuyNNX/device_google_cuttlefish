@@ -205,13 +205,15 @@ int SecureEnvMain(int argc, char** argv) {
       injector.get<keymaster::KeymasterEnforcement*>();
 
   std::unique_ptr<keymaster::KeymasterContext> keymaster_context;
+  TpmKeymasterContext* tpm_keymaster_context = nullptr;
   if (FLAGS_keymint_impl == "software") {
     // TODO: See if this is the right KM version.
     keymaster_context.reset(new keymaster::PureSoftKeymasterContext(
         keymaster::KmVersion::KEYMINT_2, KM_SECURITY_LEVEL_SOFTWARE));
   } else if (FLAGS_keymint_impl == "tpm") {
-    keymaster_context.reset(
-        new TpmKeymasterContext(*resource_manager, *keymaster_enforcement));
+    tpm_keymaster_context =
+        new TpmKeymasterContext(*resource_manager, *keymaster_enforcement);
+    keymaster_context.reset(tpm_keymaster_context);
   } else {
     LOG(FATAL) << "Unknown keymaster implementation " << FLAGS_keymint_impl;
     return -1;
@@ -232,16 +234,20 @@ int SecureEnvMain(int argc, char** argv) {
 
   std::vector<std::thread> threads;
 
-  threads.emplace_back([keymaster_in, keymaster_out, &keymaster]() {
-    while (true) {
-      KeymasterChannel keymaster_channel(keymaster_in, keymaster_out);
+  threads.emplace_back(
+      [keymaster_in, keymaster_out, &keymaster, tpm_keymaster_context]() {
+        while (true) {
+          KeymasterChannel keymaster_channel(keymaster_in, keymaster_out);
 
-      KeymasterResponder keymaster_responder(keymaster_channel, keymaster);
+          KeymasterResponder keymaster_responder(keymaster_channel, keymaster);
+          if (tpm_keymaster_context) {
+            keymaster_responder.SetKeymasterContext(tpm_keymaster_context);
+          }
 
-      while (keymaster_responder.ProcessMessage()) {
-      }
-    }
-  });
+          while (keymaster_responder.ProcessMessage()) {
+          }
+        }
+      });
 
   threads.emplace_back([gatekeeper_in, gatekeeper_out, &gatekeeper]() {
     while (true) {

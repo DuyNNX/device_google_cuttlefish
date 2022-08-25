@@ -691,4 +691,8 @@ std::optional<uint32_t> TpmKeymasterContext::GetBootPatchlevel() const {
   return boot_patchlevel_;
 }
 
+void TpmKeymasterContext::ConfigureAttestationIds(
+    keymaster::SetAttestationIdsRequest* req) {
+  attestation_context_->ConfigureAttestationIds(req);
+}
 }  // namespace cuttlefish

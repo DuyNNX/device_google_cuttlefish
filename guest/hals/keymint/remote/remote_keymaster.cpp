@@ -61,8 +61,29 @@ bool RemoteKeymaster::Initialize() {
   req.os_version = GetOsVersion();
   req.os_patchlevel = GetOsPatchlevel();
 
+  // Read Device IDs from system properties and construct cuttlefish specific
+  // ConfigureRequest
+  SetAttestationIdsRequest attest_req(message_version());
+  auto brand = android::base::GetProperty("ro.product.brand", "");
+  attest_req.brand.Reinitialize(brand.data(), brand.size());
+  auto device = android::base::GetProperty("ro.product.device", "");
+  attest_req.device.Reinitialize(device.data(), device.size());
+  auto product = android::base::GetProperty("ro.product.name", "");
+  attest_req.product.Reinitialize(product.data(), product.size());
+  auto serial = android::base::GetProperty("ro.serialno", "");
+  attest_req.serial.Reinitialize(serial.data(), serial.size());
+  auto manufacturer = android::base::GetProperty("ro.product.manufacturer", "");
+  attest_req.manufacturer.Reinitialize(manufacturer.data(),
+                                       manufacturer.size());
+  auto model = android::base::GetProperty("ro.product.model", "");
+  attest_req.model.Reinitialize(model.data(), model.size());
+
+  cuttlefish::ConfigureRequest conf_req(message_version());
+  conf_req.configure_req = &req;
+  conf_req.configure_attest_req = &attest_req;
+
   ConfigureResponse rsp(message_version());
-  Configure(req, &rsp);
+  Configure(conf_req, &rsp);
 
   if (rsp.error != KM_ERROR_OK) {
     LOG(ERROR) << "Failed to configure keymaster: " << rsp.error;
@@ -159,7 +180,7 @@ void RemoteKeymaster::AddRngEntropy(const AddEntropyRequest& request,
   ForwardCommand(ADD_RNG_ENTROPY, request, response);
 }
 
-void RemoteKeymaster::Configure(const ConfigureRequest& request,
+void RemoteKeymaster::Configure(const cuttlefish::ConfigureRequest& request,
                                 ConfigureResponse* response) {
   ForwardCommand(CONFIGURE, request, response);
 }

@@ -17,7 +17,9 @@
 
 #include <keymaster/android_keymaster.h>
 
+#include "common/libs/security/cuttlefish_configure.h"
 #include "common/libs/security/keymaster_channel.h"
+#include "tpm_keymaster_context.h"
 
 namespace cuttlefish {
 
@@ -25,11 +27,14 @@ class KeymasterResponder {
 private:
   cuttlefish::KeymasterChannel& channel_;
   keymaster::AndroidKeymaster& keymaster_;
-public:
+  cuttlefish::TpmKeymasterContext* context_;
+
+ public:
   KeymasterResponder(cuttlefish::KeymasterChannel& channel,
                      keymaster::AndroidKeymaster& keymaster);
 
   bool ProcessMessage();
+  void SetKeymasterContext(cuttlefish::TpmKeymasterContext* context);
 };
 
 }  // namespace cuttlefish
