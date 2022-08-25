@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c4fc61b_2f2273f5",
+        "filename": "host/commands/cvd/instance_group_record.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-25T20:32:22Z",
+      "side": 1,
+      "message": "nit: `namespace { ... }` or declaring standalone functions as `static` are redundant, please just use one.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 6
+      },
+      "revId": "255ad0208fc050cedb27f11ccc3ecfa8db231f23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8925e9ab_ab746372",
+        "filename": "host/commands/cvd/instance_group_record.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-25T20:32:22Z",
+      "side": 1,
+      "message": "Same comment as aosp/2192069\n\n\u003e go/cpp-primer#shared_ptr says to use `std::shared_ptr` \"only in rare circumstances\".\n\u003e \n\u003e Can this use `std::unique_ptr` until the ownership model becomes too complicated for it?",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 68
+      },
+      "revId": "255ad0208fc050cedb27f11ccc3ecfa8db231f23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eee3a447_0afe2d1c",
+        "filename": "host/commands/cvd/instance_group_record.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-25T20:32:22Z",
+      "side": 1,
+      "message": "nit: `const std::string\u0026`",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 13
+      },
+      "revId": "255ad0208fc050cedb27f11ccc3ecfa8db231f23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c1399e6_54877741",
+        "filename": "host/commands/cvd/instance_group_record.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-25T20:32:22Z",
+      "side": 1,
+      "message": "This doesn\u0027t look like it\u0027s used yet, is this necessary?",
+      "range": {
+        "startLine": 46,
+        "startChar": 54,
+        "endLine": 46,
+        "endChar": 71
+      },
+      "revId": "255ad0208fc050cedb27f11ccc3ecfa8db231f23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ec62321_3bd3c407",
+        "filename": "host/commands/cvd/instance_group_record.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-25T20:32:22Z",
+      "side": 1,
+      "message": "Rather than keeping a `std::unordered_map\u003cstd::string, std::string\u003e` of fields, what do you think of having regular fields and creating the `std::unordered_map` on demand?\n\nThat means this code doesn\u0027t have to worry about keeping the `std::unordered_map` in a good state.",
+      "range": {
+        "startLine": 48,
+        "startChar": 5,
+        "endLine": 48,
+        "endChar": 47
+      },
+      "revId": "255ad0208fc050cedb27f11ccc3ecfa8db231f23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
