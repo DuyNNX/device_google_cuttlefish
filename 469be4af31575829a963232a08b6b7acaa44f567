@@ -50,6 +50,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c0e9b7b8_2671ea84",
+        "filename": "tools/create_base_image.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-08-25T02:21:02Z",
+      "side": 1,
+      "message": "https://pkg.go.dev/flag#Value says that String can be called with a nil receiver, this would cause a segmentation fault in that case.",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 29
+      },
+      "revId": "469be4af31575829a963232a08b6b7acaa44f567",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6a307e1d_458f8c97",
         "filename": "tools/create_base_image.go",
         "patchSetId": 2
@@ -132,6 +155,30 @@
       "side": 1,
       "message": "the name `Set` is inherited as arrayFlags it\u0027s implementing the https://pkg.go.dev/flag#Value interface.",
       "parentUuid": "7527ce96_584cb265",
+      "range": {
+        "startLine": 30,
+        "startChar": 21,
+        "endLine": 30,
+        "endChar": 25
+      },
+      "revId": "469be4af31575829a963232a08b6b7acaa44f567",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b07ee3a0_71e99698",
+        "filename": "tools/create_base_image.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-08-25T02:21:02Z",
+      "side": 1,
+      "message": "In that case please add a comment explaining that String and Set are implementing that interface.",
+      "parentUuid": "d5e07bea_0ad6f3e0",
       "range": {
         "startLine": 30,
         "startChar": 21,
