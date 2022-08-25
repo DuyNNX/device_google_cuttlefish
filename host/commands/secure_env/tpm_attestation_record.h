@@ -22,6 +22,7 @@
 #include <string_view>
 #include <vector>
 
+#include <keymaster/android_keymaster_messages.h>
 #include <keymaster/attestation_context.h>
 
 namespace cuttlefish {
@@ -46,11 +47,21 @@ public:
  void SetVerifiedBootInfo(std::string_view verified_boot_state,
                           std::string_view bootloader_state,
                           const std::vector<uint8_t>& vbmeta_digest);
+ void ConfigureAttestationIds(keymaster::SetAttestationIdsRequest* req);
 
 private:
  std::vector<uint8_t> vbmeta_digest_;
  VerifiedBootParams vb_params_;
  std::vector<uint8_t> unique_id_hbk_;
+ // Device IDs required for Key attestation
+ std::vector<uint8_t> brand_;
+ std::vector<uint8_t> device_;
+ std::vector<uint8_t> product_;
+ std::vector<uint8_t> serial_;
+ std::vector<uint8_t> imei_;
+ std::vector<uint8_t> meid_;
+ std::vector<uint8_t> manufacturer_;
+ std::vector<uint8_t> model_;
 };
 
 }  // namespace cuttlefish

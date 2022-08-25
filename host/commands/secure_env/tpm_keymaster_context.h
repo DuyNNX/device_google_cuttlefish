@@ -132,6 +132,8 @@ class TpmKeymasterContext : public keymaster::KeymasterContext {
   keymaster_error_t SetBootPatchlevel(uint32_t boot_patchlevel) override;
   std::optional<uint32_t> GetVendorPatchlevel() const override;
   std::optional<uint32_t> GetBootPatchlevel() const override;
+
+  void ConfigureAttestationIds(keymaster::SetAttestationIdsRequest* req);
 };
 
 }  // namespace cuttlefish
