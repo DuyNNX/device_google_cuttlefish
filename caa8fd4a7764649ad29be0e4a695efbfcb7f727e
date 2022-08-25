@@ -49,6 +49,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6baee6d4_0e19e533",
+        "filename": "host/commands/cvd/instance_record.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-25T20:22:36Z",
+      "side": 1,
+      "message": "Rather than keeping a `std::unordered_map\u003cstd::string, std::string\u003e` of fields, what do you think of having regular fields and creating the `std::unordered_map` on demand?\n\nThat means this code doesn\u0027t have to worry about keeping the `std::unordered_map` in a good state, and can instead do integer -\u003e string conversions on demand which are guaranteed to succeed.",
+      "range": {
+        "startLine": 31,
+        "startChar": 19,
+        "endLine": 31,
+        "endChar": 47
+      },
+      "revId": "caa8fd4a7764649ad29be0e4a695efbfcb7f727e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "62819859_83f50c0d",
         "filename": "host/commands/cvd/instance_record.cpp",
         "patchSetId": 4
