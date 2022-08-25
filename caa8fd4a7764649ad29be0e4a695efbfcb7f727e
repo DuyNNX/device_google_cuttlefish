@@ -95,6 +95,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5cafe4ba_97f1e209",
+        "filename": "host/commands/cvd/instance_record.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-25T20:34:06Z",
+      "side": 1,
+      "message": "The other issue with `CHECK` is that the server is intended to be a persistent background service, and `abort`ing the process takes down all the state that this process is holding which could be a problem for other running instances.",
+      "parentUuid": "62819859_83f50c0d",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 7
+      },
+      "revId": "caa8fd4a7764649ad29be0e4a695efbfcb7f727e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1f020b8_d7db190c",
         "filename": "host/commands/cvd/instance_record.cpp",
         "patchSetId": 4
