@@ -22,6 +22,30 @@
       },
       "revId": "f13375a94d639f23fbab4e79e6461461057a739c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "801a6e1b_89e0d357",
+        "filename": "host/commands/cvd/demo_multi_vd.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-25T20:31:22Z",
+      "side": 1,
+      "message": "It is intended to be `!is_first`, but I like the second suggested style so changed it to match that.",
+      "parentUuid": "d0154918_a3462099",
+      "range": {
+        "startLine": 184,
+        "startChar": 6,
+        "endLine": 184,
+        "endChar": 22
+      },
+      "revId": "f13375a94d639f23fbab4e79e6461461057a739c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
