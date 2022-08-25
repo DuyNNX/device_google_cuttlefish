@@ -14,6 +14,7 @@
 // limitations under the License.
 
 #include "host/commands/secure_env/tpm_attestation_record.h"
+#include <hardware/keymaster_defs.h>
 
 #include <keymaster/contexts/soft_attestation_cert.h>
 #include <keymaster/km_openssl/attestation_record.h>
@@ -55,10 +56,31 @@ keymaster_security_level_t TpmAttestationRecordContext::GetSecurityLevel() const
 }
 
 keymaster_error_t TpmAttestationRecordContext::VerifyAndCopyDeviceIds(
-    const AuthorizationSet& /*attestation_params*/,
-    AuthorizationSet* /*attestation*/) const {
-  LOG(DEBUG) << "TODO(schuffelen): Implement VerifyAndCopyDeviceIds";
-  return KM_ERROR_UNIMPLEMENTED;
+    const AuthorizationSet& attestation_params,
+    AuthorizationSet* attestation) const {
+  using namespace keymaster;
+#define VERIFY_ATTESTATION_ID(TAG, VERIABLE_NAME)                           \
+  if (attestation_params.Contains(KM_##TAG)) {                              \
+    keymaster_blob_t entry;                                                 \
+    if (!attestation_params.GetTagValue(TAG, &entry) ||                     \
+        VERIABLE_NAME.size() != entry.data_length ||                        \
+        std::memcmp(VERIABLE_NAME.data(), entry.data, entry.data_length) != \
+            0) {                                                            \
+      return KM_ERROR_CANNOT_ATTEST_IDS;                                    \
+    }                                                                       \
+    attestation->push_back(                                                 \
+        attestation_params[attestation_params.find(KM_##TAG)]);             \
+  }
+  VERIFY_ATTESTATION_ID(TAG_ATTESTATION_ID_DEVICE, device_)
+  VERIFY_ATTESTATION_ID(TAG_ATTESTATION_ID_BRAND, brand_)
+  VERIFY_ATTESTATION_ID(TAG_ATTESTATION_ID_PRODUCT, product_)
+  VERIFY_ATTESTATION_ID(TAG_ATTESTATION_ID_MANUFACTURER, manufacturer_)
+  VERIFY_ATTESTATION_ID(TAG_ATTESTATION_ID_MODEL, model_)
+  VERIFY_ATTESTATION_ID(TAG_ATTESTATION_ID_SERIAL, serial_)
+  VERIFY_ATTESTATION_ID(TAG_ATTESTATION_ID_IMEI, imei_)
+  VERIFY_ATTESTATION_ID(TAG_ATTESTATION_ID_MEID, meid_)
+#undef VERIFY_ATTESTATION_ID
+  return KM_ERROR_OK;
 }
 
 keymaster::Buffer TpmAttestationRecordContext::GenerateUniqueId(
@@ -107,4 +129,16 @@ void TpmAttestationRecordContext::SetVerifiedBootInfo(
   vb_params_.device_locked = bootloader_state == "locked";
 }
 
+void TpmAttestationRecordContext::ConfigureAttestationIds(
+    keymaster::SetAttestationIdsRequest* req) {
+  brand_.insert(brand_.begin(), req->brand.begin(), req->brand.end());
+  device_.insert(device_.begin(), req->device.begin(), req->device.end());
+  product_.insert(product_.begin(), req->product.begin(), req->product.end());
+  serial_.insert(serial_.begin(), req->serial.begin(), req->serial.end());
+  imei_.insert(imei_.begin(), req->imei.begin(), req->imei.end());
+  meid_.insert(meid_.begin(), req->meid.begin(), req->meid.end());
+  manufacturer_.insert(manufacturer_.begin(), req->manufacturer.begin(),
+                       req->manufacturer.end());
+  model_.insert(model_.begin(), req->model.begin(), req->model.end());
+}
 }  // namespace cuttlefish

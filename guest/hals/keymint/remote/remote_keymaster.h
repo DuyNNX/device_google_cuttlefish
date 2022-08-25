@@ -19,6 +19,7 @@
 
 #include <keymaster/android_keymaster_messages.h>
 
+#include "common/libs/security/cuttlefish_configure.h"
 #include "common/libs/security/keymaster_channel.h"
 
 namespace keymaster {
@@ -52,7 +53,8 @@ class RemoteKeymaster {
                               SupportedExportFormatsResponse* response);
   void AddRngEntropy(const AddEntropyRequest& request,
                      AddEntropyResponse* response);
-  void Configure(const ConfigureRequest& request, ConfigureResponse* response);
+  void Configure(const cuttlefish::ConfigureRequest& request,
+                 ConfigureResponse* response);
   void GenerateKey(const GenerateKeyRequest& request,
                    GenerateKeyResponse* response);
   void GenerateRkpKey(const GenerateRkpKeyRequest& request,

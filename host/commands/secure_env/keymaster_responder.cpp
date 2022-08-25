@@ -34,16 +34,16 @@ bool KeymasterResponder::ProcessMessage() {
   const uint8_t* end = request->payload + request->payload_size;
   switch (request->cmd) {
     using namespace keymaster;
-#define HANDLE_MESSAGE(ENUM_NAME, METHOD_NAME)                       \
-  case ENUM_NAME: {                                                  \
-    METHOD_NAME##Request request(keymaster_.message_version());      \
-    if (!request.Deserialize(&buffer, end)) {                        \
-      LOG(ERROR) << "Failed to deserialize " #METHOD_NAME "Request"; \
-      return false;                                                  \
-    }                                                                \
-    METHOD_NAME##Response response(keymaster_.message_version());    \
-    keymaster_.METHOD_NAME(request, &response);                      \
-    return channel_.SendResponse(ENUM_NAME, response);               \
+#define HANDLE_MESSAGE(ENUM_NAME, METHOD_NAME)                             \
+  case ENUM_NAME: {                                                        \
+    keymaster::METHOD_NAME##Request request(keymaster_.message_version()); \
+    if (!request.Deserialize(&buffer, end)) {                              \
+      LOG(ERROR) << "Failed to deserialize " #METHOD_NAME "Request";       \
+      return false;                                                        \
+    }                                                                      \
+    METHOD_NAME##Response response(keymaster_.message_version());          \
+    keymaster_.METHOD_NAME(request, &response);                            \
+    return channel_.SendResponse(ENUM_NAME, response);                     \
   }
     HANDLE_MESSAGE(GENERATE_KEY, GenerateKey)
     HANDLE_MESSAGE(BEGIN_OPERATION, BeginOperation)
@@ -62,7 +62,6 @@ bool KeymasterResponder::ProcessMessage() {
     HANDLE_MESSAGE(GET_KEY_CHARACTERISTICS, GetKeyCharacteristics)
     HANDLE_MESSAGE(ATTEST_KEY, AttestKey)
     HANDLE_MESSAGE(UPGRADE_KEY, UpgradeKey)
-    HANDLE_MESSAGE(CONFIGURE, Configure)
     HANDLE_MESSAGE(DELETE_KEY, DeleteKey)
     HANDLE_MESSAGE(DELETE_ALL_KEYS, DeleteAllKeys)
     HANDLE_MESSAGE(IMPORT_WRAPPED_KEY, ImportWrappedKey)
@@ -111,6 +110,19 @@ bool KeymasterResponder::ProcessMessage() {
       keymaster_.AddRngEntropy(request, &response);
       return channel_.SendResponse(ADD_RNG_ENTROPY, response);
     }
+    case CONFIGURE: {
+      cuttlefish::ConfigureRequest request(keymaster_.message_version());
+      if (!request.Deserialize(&buffer, end)) {
+        LOG(ERROR) << "Failed to deserialize cuttlefish::ConfigureRequest";
+        return false;
+      }
+      if (context_) {
+        context_->ConfigureAttestationIds(request.configure_attest_req);
+      }
+      ConfigureResponse response(keymaster_.message_version());
+      keymaster_.Configure(*request.configure_req, &response);
+      return channel_.SendResponse(CONFIGURE, response);
+    }
     case DESTROY_ATTESTATION_IDS:
       // Cuttlefish doesn't support ID attestation.
     default:
@@ -119,4 +131,8 @@ bool KeymasterResponder::ProcessMessage() {
   }
 }
 
+void KeymasterResponder::SetKeymasterContext(
+    cuttlefish::TpmKeymasterContext* context) {
+  this->context_ = context;
+}
 }  // namespace cuttlefish
