@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60e9b92e_b2f738cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-08-25T01:36:50Z",
+      "side": 1,
+      "message": "done, used `ssh_flag`.",
+      "parentUuid": "d0f2ae77_6bb438ef",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 66
+      },
+      "revId": "469be4af31575829a963232a08b6b7acaa44f567",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a307e1d_458f8c97",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4a07600_092d91c7",
+        "filename": "tools/create_base_image.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-08-25T01:36:50Z",
+      "side": 1,
+      "message": "changed to just returning fmt.Sprintf(\"%v\", *s)  to be consistent with the fact this is actually a slice of strings ([]string). The method String() is not used in any of the logic down below it\u0027s just required as part of the https://pkg.go.dev/flag#Value interface.",
+      "parentUuid": "6a307e1d_458f8c97",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "469be4af31575829a963232a08b6b7acaa44f567",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7527ce96_584cb265",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-08-24T02:20:26Z",
       "side": 1,
       "message": "nit: would `Append` be a better name?",
+      "range": {
+        "startLine": 30,
+        "startChar": 21,
+        "endLine": 30,
+        "endChar": 25
+      },
+      "revId": "469be4af31575829a963232a08b6b7acaa44f567",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5e07bea_0ad6f3e0",
+        "filename": "tools/create_base_image.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-08-25T01:36:50Z",
+      "side": 1,
+      "message": "the name `Set` is inherited as arrayFlags it\u0027s implementing the https://pkg.go.dev/flag#Value interface.",
+      "parentUuid": "7527ce96_584cb265",
       "range": {
         "startLine": 30,
         "startChar": 21,
