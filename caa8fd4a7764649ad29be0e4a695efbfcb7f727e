@@ -71,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d761fe44_88a86b06",
+        "filename": "host/commands/cvd/instance_record.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-08-26T22:06:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d271319f_d335017c",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 16
+      },
+      "revId": "caa8fd4a7764649ad29be0e4a695efbfcb7f727e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6baee6d4_0e19e533",
@@ -84,6 +108,30 @@
       "writtenOn": "2022-08-25T20:22:36Z",
       "side": 1,
       "message": "Rather than keeping a `std::unordered_map\u003cstd::string, std::string\u003e` of fields, what do you think of having regular fields and creating the `std::unordered_map` on demand?\n\nThat means this code doesn\u0027t have to worry about keeping the `std::unordered_map` in a good state, and can instead do integer -\u003e string conversions on demand which are guaranteed to succeed.",
+      "range": {
+        "startLine": 31,
+        "startChar": 19,
+        "endLine": 31,
+        "endChar": 47
+      },
+      "revId": "caa8fd4a7764649ad29be0e4a695efbfcb7f727e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83b9472e_1f25c606",
+        "filename": "host/commands/cvd/instance_record.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-08-26T22:06:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6baee6d4_0e19e533",
       "range": {
         "startLine": 31,
         "startChar": 19,
@@ -235,6 +283,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd4db6e0_8ba30a57",
+        "filename": "host/commands/cvd/instance_record.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-08-26T22:06:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a428f18e_bef00919",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 58
+      },
+      "revId": "caa8fd4a7764649ad29be0e4a695efbfcb7f727e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da7fa5a1_4061ae76",
@@ -343,6 +415,30 @@
       "side": 1,
       "message": "That use seems redundant with the information already in the `std::unordered_map`. It would also be possible to iterate through the key-value pairs in the map itself:\n```\nfor (const auto\u0026 [field_name, field_value] : fields_) {\n  if (Match(substring, field_value)) {\n    return Math::kSuccess;\n  }\n}\nreturn Match::kFailure;\n```\n(using a C++17 [structured binding](https://en.cppreference.com/w/cpp/language/structured_binding))\n\nFor completeness, without the structured binding it would look like\n```\nfor (const auto\u0026 key_value_pair : fields_) {\n  const auto\u0026 field_name \u003d key_value_pair.first;\n  const auto\u0026 field_value \u003d key_value_pair.second;\n  if (Match(substring, field_value)) {\n    return Math::kSuccess;\n  }\n}\n```\nBut Android is on C++17 already.",
       "parentUuid": "fa03f9cf_7e614f5e",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 21
+      },
+      "revId": "caa8fd4a7764649ad29be0e4a695efbfcb7f727e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78a15503_df952160",
+        "filename": "host/commands/cvd/instance_record.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-08-26T22:06:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5c4da10_3f90166a",
       "range": {
         "startLine": 79,
         "startChar": 2,
