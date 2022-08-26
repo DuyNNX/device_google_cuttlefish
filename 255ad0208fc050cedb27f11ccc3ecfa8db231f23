@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd3fd3b4_b888e243",
+        "filename": "host/commands/cvd/instance_group_record.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-08-26T18:55:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c4fc61b_2f2273f5",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 6
+      },
+      "revId": "255ad0208fc050cedb27f11ccc3ecfa8db231f23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8925e9ab_ab746372",
@@ -60,6 +84,30 @@
       "writtenOn": "2022-08-25T20:32:22Z",
       "side": 1,
       "message": "nit: `const std::string\u0026`",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 13
+      },
+      "revId": "255ad0208fc050cedb27f11ccc3ecfa8db231f23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6878689_fceccdd6",
+        "filename": "host/commands/cvd/instance_group_record.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-08-26T18:55:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eee3a447_0afe2d1c",
       "range": {
         "startLine": 40,
         "startChar": 2,
