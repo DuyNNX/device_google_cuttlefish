@@ -327,6 +327,30 @@
       },
       "revId": "caa8fd4a7764649ad29be0e4a695efbfcb7f727e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5c4da10_3f90166a",
+        "filename": "host/commands/cvd/instance_record.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-26T20:13:36Z",
+      "side": 1,
+      "message": "That use seems redundant with the information already in the `std::unordered_map`. It would also be possible to iterate through the key-value pairs in the map itself:\n```\nfor (const auto\u0026 [field_name, field_value] : fields_) {\n  if (Match(substring, field_value)) {\n    return Math::kSuccess;\n  }\n}\nreturn Match::kFailure;\n```\n(using a C++17 [structured binding](https://en.cppreference.com/w/cpp/language/structured_binding))\n\nFor completeness, without the structured binding it would look like\n```\nfor (const auto\u0026 key_value_pair : fields_) {\n  const auto\u0026 field_name \u003d key_value_pair.first;\n  const auto\u0026 field_value \u003d key_value_pair.second;\n  if (Match(substring, field_value)) {\n    return Math::kSuccess;\n  }\n}\n```\nBut Android is on C++17 already.",
+      "parentUuid": "fa03f9cf_7e614f5e",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 21
+      },
+      "revId": "caa8fd4a7764649ad29be0e4a695efbfcb7f727e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
