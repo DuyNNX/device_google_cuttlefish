@@ -71,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0932d11d_0d607969",
+        "filename": "host/commands/cvd/instance_group_record.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-08-26T22:18:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8925e9ab_ab746372",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 68
+      },
+      "revId": "255ad0208fc050cedb27f11ccc3ecfa8db231f23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eee3a447_0afe2d1c",
@@ -141,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "510ae291_3c7b6a34",
+        "filename": "host/commands/cvd/instance_group_record.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-08-26T22:18:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c1399e6_54877741",
+      "range": {
+        "startLine": 46,
+        "startChar": 54,
+        "endLine": 46,
+        "endChar": 71
+      },
+      "revId": "255ad0208fc050cedb27f11ccc3ecfa8db231f23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ec62321_3bd3c407",
@@ -154,6 +202,30 @@
       "writtenOn": "2022-08-25T20:32:22Z",
       "side": 1,
       "message": "Rather than keeping a `std::unordered_map\u003cstd::string, std::string\u003e` of fields, what do you think of having regular fields and creating the `std::unordered_map` on demand?\n\nThat means this code doesn\u0027t have to worry about keeping the `std::unordered_map` in a good state.",
+      "range": {
+        "startLine": 48,
+        "startChar": 5,
+        "endLine": 48,
+        "endChar": 47
+      },
+      "revId": "255ad0208fc050cedb27f11ccc3ecfa8db231f23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1f4bb89_3254c02d",
+        "filename": "host/commands/cvd/instance_group_record.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-08-26T22:18:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ec62321_3bd3c407",
       "range": {
         "startLine": 48,
         "startChar": 5,
