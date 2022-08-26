@@ -40,38 +40,35 @@ class InstanceDatabase {
   template <typename K, typename V>
   using Map = std::unordered_map<K, V>;
 
+  // note: the pointer types are std::unique_ptr
+  using ConstGroupQueryHandler = Result<const Set<LocalInstanceGroupPtr>&> (
+      InstanceDatabase::*)(const std::string&) const;
+  using GroupQueryHandler = Result<Set<LocalInstanceGroupPtr>&> (
+      InstanceDatabase::*)(const std::string&);
+  using ConstInstanceQueryHandler = Result<const Set<LocalInstancePtr>&> (
+      InstanceDatabase::*)(const std::string&) const;
+  using InstanceQueryHandler =
+      Result<Set<LocalInstancePtr>&> (InstanceDatabase::*)(const std::string&);
+
   InstanceDatabase() {}
 
   bool HasInstanceGroups() const;
-  std::unordered_set<LocalInstanceGroupPtr> LocalInstanceGroups() const {
+  std::unordered_set<LocalInstanceGroupPtr>& LocalInstanceGroups() const {
     return local_instance_groups_;
   }
-  void UnsafeAddInstanceGroup(LocalInstanceGroupPtr new_group) {
-    local_instance_groups_.insert(new_group);
-  }
+
+  Result<void> AddGroup(const std::string& home_dir,
+                        const std::string& host_binaries_dir);
 
   // if found, return true and delete it, or return false & No-op
   bool RemoveInstanceGroup(LocalInstanceGroupPtr group);
   void ClearInstanceGroup();
-
-  using ConstGroupQueryHandler = Result<const Set<LocalInstanceGroupPtr>> (
-      InstanceDatabase::*)(const std::string&) const;
-  using GroupQueryHandler = Result<Set<LocalInstanceGroupPtr>> (
-      InstanceDatabase::*)(const std::string&);
-
-  using ConstInstanceQueryHandler = Result<const Set<LocalInstancePtr>> (
-      InstanceDatabase::*)(const std::string&) const;
-  using InstanceQueryHandler =
-      Result<Set<LocalInstancePtr>> (InstanceDatabase::*)(const std::string&);
 
   Result<Set<LocalInstanceGroupPtr>> FindGroups(const Query& query);
   Result<const Set<LocalInstanceGroupPtr>> FindGroups(const Query& query) const;
 
   Result<Set<LocalInstancePtr>> FindInstances(const Query& query);
   Result<const Set<LocalInstancePtr>> FindInstances(const Query& query) const;
-
-  Result<LocalInstanceGroupPtr> TrySearchingOnlyGroup(const Query& query);
-  Result<LocalInstanceGroupPtr> TrySearchingOnlyGroup(const Query& query) const;
 
  private:
   Result<Set<LocalInstanceGroupPtr>> FindGroupsByHome(const std::string& home);

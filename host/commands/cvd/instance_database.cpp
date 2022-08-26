@@ -23,6 +23,14 @@ bool InstanceDatabase::HasInstanceGroups() const {
   return !local_instance_groups_.empty();
 }
 
+Result<void> InstanceDatabase::AddGroup(const std::string& home_dir,
+                                        const std::string& host_binaries_dir) {
+  auto new_group = LocalInstanceGroup::Create(home_dir, host_binaries_dir);
+  CF_EXPECT(new_group, "Memory allocation for a InstanceGroup failed.");
+  local_instance_groups_.emplace_back(std::move(new_group));
+  return {};
+}
+
 bool InstanceDatabase::RemoveInstanceGroup(LocalInstanceGroupPtr group) {
   if (local_instance_groups_.find(group) == local_instance_groups_.end()) {
     return false;
@@ -83,30 +91,7 @@ InstanceDatabase::FindInstances(const InstanceDatabase::Query& query) const {
   return {(this->*mem_func_ptr)(value)};
 }
 
-Result<LocalInstanceGroupPtr> InstanceDatabase::TrySearchingOnlyGroup(
-    const Query& query) {
-  auto instance_groups = CF_EXPECT(FindGroups(query));
-  if (instance_groups.size() != 1) {
-    return CF_ERR("search by " << query.first << " is expected to return 1 "
-                               << " instance group but returned "
-                               << instance_groups.size() << " instance groups");
-  }
-  return {*(instance_groups.begin())};
-}
-
-Result<LocalInstanceGroupPtr> InstanceDatabase::TrySearchingOnlyGroup(
-    const Query& query) const {
-  auto instance_groups = CF_EXPECT(FindGroups(query));
-  if (instance_groups.size() != 1) {
-    return CF_ERR("search by " << query.first << " is expected to return 1 "
-                               << " instance group but returned "
-                               << instance_groups.size() << " instance groups");
-  }
-  return {*(instance_groups.cbegin())};
-}
-
 // handler implementations below
-
 Result<InstanceDatabase::Set<LocalInstanceGroupPtr>>
 InstanceDatabase::FindGroupsByHome(const std::string& home_dir) {
   Set<LocalInstanceGroupPtr> result;
