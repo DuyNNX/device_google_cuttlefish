@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "593e691c_3499ee10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2022-08-29T15:28:35Z",
+      "side": 1,
+      "message": "I am fine with this change, but up to Cuttlefish maintainers to make the call",
+      "revId": "a376692d779395f63ba84d3733ed12f959669e6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
