@@ -132,7 +132,7 @@ Result<std::vector<Command>> CrosvmManager::StartCommands(
   }
 #endif
 
-  if (config.protected_vm()) {
+  if (instance.protected_vm()) {
     crosvm_cmd.Cmd().AddParameter("--protected-vm");
   }
 
@@ -183,7 +183,7 @@ Result<std::vector<Command>> CrosvmManager::StartCommands(
             "Provided too many disks (" << disk_num << "), maximum "
                                         << VmManager::kMaxDisks << "supported");
   for (const auto& disk : instance.virtual_disk_paths()) {
-    if (config.protected_vm()) {
+    if (instance.protected_vm()) {
       crosvm_cmd.AddReadOnlyDisk(disk);
     } else {
       crosvm_cmd.AddReadWriteDisk(disk);
