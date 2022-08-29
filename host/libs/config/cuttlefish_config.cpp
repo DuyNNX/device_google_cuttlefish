@@ -366,22 +366,6 @@ void CuttlefishConfig::set_run_as_daemon(bool run_as_daemon) {
   (*dictionary_)[kRunAsDaemon] = run_as_daemon;
 }
 
-static constexpr char kDataPolicy[] = "data_policy";
-std::string CuttlefishConfig::data_policy() const {
-  return (*dictionary_)[kDataPolicy].asString();
-}
-void CuttlefishConfig::set_data_policy(const std::string& data_policy) {
-  (*dictionary_)[kDataPolicy] = data_policy;
-}
-
-static constexpr char kBlankDataImageMb[] = "blank_data_image_mb";
-int CuttlefishConfig::blank_data_image_mb() const {
-  return (*dictionary_)[kBlankDataImageMb].asInt();
-}
-void CuttlefishConfig::set_blank_data_image_mb(int blank_data_image_mb) {
-  (*dictionary_)[kBlankDataImageMb] = blank_data_image_mb;
-}
-
 static constexpr char kBootloader[] = "bootloader";
 std::string CuttlefishConfig::bootloader() const {
   return (*dictionary_)[kBootloader].asString();
@@ -682,14 +666,6 @@ std::string CuttlefishConfig::wmediumd_api_server_socket() const {
   return (*dictionary_)[kWmediumdApiServerSocket].asString();
 }
 
-static constexpr char kApRootfsImage[] = "ap_rootfs_image";
-std::string CuttlefishConfig::ap_rootfs_image() const {
-  return (*dictionary_)[kApRootfsImage].asString();
-}
-void CuttlefishConfig::set_ap_rootfs_image(const std::string& ap_rootfs_image) {
-  (*dictionary_)[kApRootfsImage] = ap_rootfs_image;
-}
-
 static constexpr char kApKernelImage[] = "ap_kernel_image";
 std::string CuttlefishConfig::ap_kernel_image() const {
   return (*dictionary_)[kApKernelImage].asString();
@@ -773,14 +749,6 @@ void CuttlefishConfig::set_enable_audio(bool enable) {
 }
 bool CuttlefishConfig::enable_audio() const {
   return (*dictionary_)[kEnableAudio].asBool();
-}
-
-static constexpr char kProtectedVm[] = "protected_vm";
-void CuttlefishConfig::set_protected_vm(bool protected_vm) {
-  (*dictionary_)[kProtectedVm] = protected_vm;
-}
-bool CuttlefishConfig::protected_vm() const {
-  return (*dictionary_)[kProtectedVm].asBool();
 }
 
 static constexpr char kBootconfigSupported[] = "bootconfig_supported";
