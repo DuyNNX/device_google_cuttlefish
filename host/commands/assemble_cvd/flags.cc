@@ -1,6 +1,7 @@
 #include "host/commands/assemble_cvd/flags.h"
 
 #include <android-base/logging.h>
+#include <android-base/parsebool.h>
 #include <android-base/parseint.h>
 #include <android-base/strings.h>
 #include <gflags/gflags.h>
@@ -337,9 +338,9 @@ DEFINE_string(secure_hals, "keymint,gatekeeper",
               "Which HALs to use enable host security features for. Supports "
               "keymint and gatekeeper at the moment.");
 
-DEFINE_bool(use_sdcard, true, "Create blank SD-Card image and expose to guest");
+DEFINE_string(use_sdcard, "true", "Create blank SD-Card image and expose to guest");
 
-DEFINE_bool(protected_vm, false, "Boot in Protected VM mode");
+DEFINE_string(protected_vm, "false", "Boot in Protected VM mode");
 
 DEFINE_bool(enable_audio, true, "Whether to play or capture audio");
 
@@ -666,9 +667,6 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
 
   tmp_config_obj.set_run_as_daemon(FLAGS_daemon);
 
-  tmp_config_obj.set_data_policy(FLAGS_data_policy);
-  tmp_config_obj.set_blank_data_image_mb(FLAGS_blank_data_image_mb);
-
   tmp_config_obj.set_enable_gnss_grpc_proxy(FLAGS_start_gnss_proxy);
 
   tmp_config_obj.set_enable_vehicle_hal_grpc_server(
@@ -697,7 +695,6 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
                   "set or neither should be set.";
   }
 
-  tmp_config_obj.set_ap_rootfs_image(FLAGS_ap_rootfs_image);
   tmp_config_obj.set_ap_kernel_image(FLAGS_ap_kernel_image);
 
   tmp_config_obj.set_wmediumd_config(FLAGS_wmediumd_config);
@@ -727,8 +724,6 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
     tmp_config_obj.netsim_radio_enable(CuttlefishConfig::NetsimRadio::Bluetooth);
   }
 
-  tmp_config_obj.set_protected_vm(FLAGS_protected_vm);
-
   tmp_config_obj.set_userdata_format(FLAGS_userdata_format);
 
   // old flags but vectorized for multi-device instances
@@ -740,21 +735,29 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   std::vector<std::string> dpi_vec = android::base::Split(FLAGS_dpi, ",");
   std::vector<std::string> refresh_rate_hz_vec =
       android::base::Split(FLAGS_refresh_rate_hz, ",");
+  std::vector<std::string> use_sdcard =
+      android::base::Split(FLAGS_use_sdcard, ",");
+  std::vector<std::string> protected_vm =
+      android::base::Split(FLAGS_protected_vm, ",");
+  std::vector<std::string> ap_rootfs_image =
+      android::base::Split(FLAGS_ap_rootfs_image, ",");
+  std::string cur_ap_rootfs_image;
 
   // new instance specific flags (moved from common flags)
   std::vector<std::string> gem5_binary_dirs =
       android::base::Split(FLAGS_gem5_binary_dir, ",");
   std::vector<std::string> gem5_checkpoint_dirs =
       android::base::Split(FLAGS_gem5_checkpoint_dir, ",");
+  std::vector<std::string> data_policies =
+      android::base::Split(FLAGS_data_policy, ",");
 
+  int instance_index = 0;
   auto instance_nums = InstanceNumsCalculator().FromGlobalGflags().Calculate();
-  CHECK(instance_nums.ok()) << instance_nums.error();
 
   CHECK(FLAGS_use_overlay || instance_nums->size() == 1)
       << "`--use_overlay=false` is incompatible with multiple instances";
 
   bool is_first_instance = true;
-  int instance_index = 0;
   for (const auto& num : *instance_nums) {
     IfaceConfig iface_config;
     if (FLAGS_use_allocd) {
@@ -791,6 +794,7 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
     instance.set_console(FLAGS_console);
     instance.set_kgdb(FLAGS_console && FLAGS_kgdb);
     instance.set_cpus(FLAGS_cpus);
+    instance.set_blank_data_image_mb(FLAGS_blank_data_image_mb);
     instance.set_gdb_port(FLAGS_gdb_port);
 
     std::vector<CuttlefishConfig::DisplayConfig> display_configs;
@@ -885,6 +889,18 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
       // support legacy flag input in multi-device which set one and same flag to all instances
       instance.set_gem5_checkpoint_dir(gem5_checkpoint_dirs[0]);
     }
+    if (instance_index < data_policies.size()) {
+      instance.set_data_policy(data_policies[instance_index]);
+    } else if (data_policies.size() == 1) {
+      // support legacy flag input in multi-device which set one and same flag to all instances
+      instance.set_data_policy(data_policies[0]);
+    }
+    if (instance_index < ap_rootfs_image.size()) {
+      cur_ap_rootfs_image = ap_rootfs_image[instance_index];
+    } else if (ap_rootfs_image.size() == 1) {
+      cur_ap_rootfs_image = ap_rootfs_image[0];
+    }
+    instance.set_ap_rootfs_image(cur_ap_rootfs_image);
 
     instance.set_mobile_bridge_name(StrForInstance("cvd-mbr-", num));
     instance.set_mobile_tap_name(iface_config.mobile_tap.name);
@@ -913,21 +929,36 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
 
     instance.set_gnss_grpc_proxy_server_port(7200 + num -1);
 
-    if (num <= gnss_file_paths.size()) {
+    if (instance_index < gnss_file_paths.size()) {
       instance.set_gnss_file_path(gnss_file_paths[instance_index]);
     }
-    if (num <= fixed_location_file_paths.size()) {
+    if (instance_index < fixed_location_file_paths.size()) {
       instance.set_fixed_location_file_path(
           fixed_location_file_paths[instance_index]);
     }
-    instance_index++;
 
     instance.set_camera_server_port(FLAGS_camera_server_port);
 
     std::vector<std::string> virtual_disk_paths;
 
+    bool protected_vm_b = false;
+    if (instance_index < protected_vm.size()) {
+      switch (android::base::ParseBool(protected_vm[instance_index])) {
+        case android::base::ParseBoolResult::kError:
+          LOG(ERROR) << "Failed to parse value \"" << protected_vm[instance_index]
+                   << "\" for protected_vm";
+          protected_vm_b = false;
+          break;
+        case android::base::ParseBoolResult::kTrue:
+          protected_vm_b = true;
+          break;
+        case android::base::ParseBoolResult::kFalse:
+          protected_vm_b = false;
+          break;
+      }
+    }
     bool os_overlay = true;
-    os_overlay &= !FLAGS_protected_vm;
+    os_overlay &= !protected_vm_b;
     // Gem5 already uses CoW wrappers around disk images
     os_overlay &= FLAGS_vm_manager != Gem5Manager::name();
     os_overlay &= FLAGS_use_overlay;
@@ -939,7 +970,7 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
     }
 
     bool persistent_disk = true;
-    persistent_disk &= !FLAGS_protected_vm;
+    persistent_disk &= !protected_vm_b;
     persistent_disk &= FLAGS_vm_manager != Gem5Manager::name();
     if (persistent_disk) {
       auto path = const_instance.PerInstancePath("persistent_composite.img");
@@ -947,8 +978,22 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
     }
 
     bool sdcard = true;
-    sdcard &= FLAGS_use_sdcard;
-    sdcard &= !FLAGS_protected_vm;
+    if (instance_index < use_sdcard.size()) {
+      switch (android::base::ParseBool(use_sdcard[instance_index])) {
+        case android::base::ParseBoolResult::kError:
+          LOG(ERROR) << "Failed to parse value \"" << use_sdcard[instance_index]
+                   << "\" for use_sdcard";
+          sdcard &= true;
+          break;
+        case android::base::ParseBoolResult::kTrue:
+          sdcard &= true;
+          break;
+        case android::base::ParseBoolResult::kFalse:
+          sdcard &= false;
+          break;
+      }
+    }
+    sdcard &= !protected_vm_b;
     if (sdcard) {
       virtual_disk_paths.push_back(const_instance.sdcard_path());
     }
@@ -1012,7 +1057,7 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
     instance.set_start_rootcanal(is_first_instance && !is_bt_netsim &&
                                  !FLAGS_rootcanal_attach_mode);
 
-    instance.set_start_ap(!FLAGS_ap_rootfs_image.empty() &&
+    instance.set_start_ap(!cur_ap_rootfs_image.empty() &&
                           !FLAGS_ap_kernel_image.empty() && start_wmediumd);
 
     is_first_instance = false;
@@ -1031,6 +1076,7 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
     } else {
       instance.set_modem_simulator_ports("");
     }
+    instance_index++;
   }  // end of num_instances loop
 
   std::vector<std::string> names;
