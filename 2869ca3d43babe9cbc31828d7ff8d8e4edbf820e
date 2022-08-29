@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9f5ccb4_df5c00e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-08-29T08:19:30Z",
+      "side": 1,
+      "message": "Please let me know if there is the purpose for padding.",
+      "revId": "2869ca3d43babe9cbc31828d7ff8d8e4edbf820e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
