@@ -17,6 +17,8 @@
 
 #include <android-base/strings.h>
 #include <android-base/logging.h>
+#include <android-base/parsebool.h>
+#include <android-base/parseint.h>
 #include <gflags/gflags.h>
 
 #include "common/libs/fs/shared_buf.h"
@@ -42,7 +44,7 @@ DEFINE_string(assembly_dir, StringFromEnv("HOME", ".") + "/cuttlefish_assembly",
 DEFINE_string(instance_dir, StringFromEnv("HOME", ".") + "/cuttlefish",
               "This is a directory that will hold the cuttlefish generated"
               "files, including both instance-specific and common files");
-DEFINE_bool(resume, true, "Resume using the disk from the last session, if "
+DEFINE_bool(resume, "true", "Resume using the disk from the last session, if "
                           "possible. i.e., if --noresume is passed, the disk "
                           "will be reset to the state it was initially launched "
                           "in. This flag is ignored if the underlying partition "
@@ -229,7 +231,8 @@ Result<const CuttlefishConfig*> InitFilesystemAndCreateConfig(
                   << ": " << log->StrError();
     }
 
-    auto disk_config = GetOsCompositeDiskConfig();
+     // use 1st instance to setup ap image dev
+    auto disk_config = GetOsCompositeDiskConfig(config.Instances()[0]);
     if (auto it = std::find_if(disk_config.begin(), disk_config.end(),
                                [](const auto& partition) {
                                  return partition.label == "ap_rootfs";
@@ -254,38 +257,38 @@ Result<const CuttlefishConfig*> InitFilesystemAndCreateConfig(
       CF_EXPECT(CreateLegacySymlinks(instance));
     }
     CF_EXPECT(SaveConfig(config), "Failed to initialize configuration");
+
+    // Do this early so that the config object is ready for anything that needs it
+    auto config_const = CuttlefishConfig::Get();
+    CF_EXPECT(config_const != nullptr, "Failed to obtain config singleton");
+
+    if (DirectoryExists(FLAGS_assembly_dir, /* follow_symlinks */ false)) {
+      CF_EXPECT(RecursivelyRemoveDirectory(FLAGS_assembly_dir),
+                "Failed to remove directory " << FLAGS_assembly_dir);
+    } else if (FileExists(FLAGS_assembly_dir, /* follow_symlinks */ false)) {
+      CF_EXPECT(RemoveFile(FLAGS_assembly_dir),
+                "Failed to remove file" << FLAGS_assembly_dir);
+    }
+    if (symlink(config_const->assembly_dir().c_str(), FLAGS_assembly_dir.c_str())) {
+      return CF_ERRNO("symlink(\"" << config_const->assembly_dir() << "\", \""
+                                   << FLAGS_assembly_dir << "\") failed");
+    }
+
+    std::string first_instance = config_const->Instances()[0].instance_dir();
+    std::string double_legacy_instance_dir = FLAGS_instance_dir + "_runtime";
+    if (FileExists(double_legacy_instance_dir, /* follow_symlinks */ false)) {
+      CF_EXPECT(RemoveFile(double_legacy_instance_dir),
+                "Failed to remove symlink " << double_legacy_instance_dir);
+    }
+    if (symlink(first_instance.c_str(), double_legacy_instance_dir.c_str())) {
+      return CF_ERRNO("symlink(\"" << first_instance << "\", \""
+                                   << double_legacy_instance_dir << "\") failed");
+    }
+
+    CF_EXPECT(CreateDynamicDiskFiles(fetcher_config, config));
   }
 
-  // Do this early so that the config object is ready for anything that needs it
-  auto config = CuttlefishConfig::Get();
-  CF_EXPECT(config != nullptr, "Failed to obtain config singleton");
-
-  if (DirectoryExists(FLAGS_assembly_dir, /* follow_symlinks */ false)) {
-    CF_EXPECT(RecursivelyRemoveDirectory(FLAGS_assembly_dir),
-              "Failed to remove directory " << FLAGS_assembly_dir);
-  } else if (FileExists(FLAGS_assembly_dir, /* follow_symlinks */ false)) {
-    CF_EXPECT(RemoveFile(FLAGS_assembly_dir),
-              "Failed to remove file" << FLAGS_assembly_dir);
-  }
-  if (symlink(config->assembly_dir().c_str(), FLAGS_assembly_dir.c_str())) {
-    return CF_ERRNO("symlink(\"" << config->assembly_dir() << "\", \""
-                                 << FLAGS_assembly_dir << "\") failed");
-  }
-
-  std::string first_instance = config->Instances()[0].instance_dir();
-  std::string double_legacy_instance_dir = FLAGS_instance_dir + "_runtime";
-  if (FileExists(double_legacy_instance_dir, /* follow_symlinks */ false)) {
-    CF_EXPECT(RemoveFile(double_legacy_instance_dir),
-              "Failed to remove symlink " << double_legacy_instance_dir);
-  }
-  if (symlink(first_instance.c_str(), double_legacy_instance_dir.c_str())) {
-    return CF_ERRNO("symlink(\"" << first_instance << "\", \""
-                                 << double_legacy_instance_dir << "\") failed");
-  }
-
-  CF_EXPECT(CreateDynamicDiskFiles(fetcher_config, *config));
-
-  return config;
+  return CuttlefishConfig::Get();
 }
 
 const std::string kKernelDefaultPath = "kernel";
