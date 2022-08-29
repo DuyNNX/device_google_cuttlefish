@@ -23,8 +23,9 @@ namespace cuttlefish {
 
 class SuperImageRebuilder : public SetupFeature {};
 
-fruit::Component<fruit::Required<const FetcherConfig, const CuttlefishConfig>,
-                 SuperImageRebuilder>
-SuperImageRebuilderComponent(const std::string* output_path);
+fruit::Component<fruit::Required<const FetcherConfig, const CuttlefishConfig,
+                     const CuttlefishConfig::InstanceSpecific>,
+    SuperImageRebuilder>
+SuperImageRebuilderComponent();
 
 } // namespace cuttlefish
