@@ -17,6 +17,7 @@
 
 #include <android-base/strings.h>
 #include <android-base/logging.h>
+#include <android-base/parsebool.h>
 #include <gflags/gflags.h>
 
 #include "common/libs/fs/shared_buf.h"
@@ -42,7 +43,7 @@ DEFINE_string(assembly_dir, StringFromEnv("HOME", ".") + "/cuttlefish_assembly",
 DEFINE_string(instance_dir, StringFromEnv("HOME", ".") + "/cuttlefish",
               "This is a directory that will hold the cuttlefish generated"
               "files, including both instance-specific and common files");
-DEFINE_bool(resume, true, "Resume using the disk from the last session, if "
+DEFINE_string(resume, "true", "Resume using the disk from the last session, if "
                           "possible. i.e., if --noresume is passed, the disk "
                           "will be reset to the state it was initially launched "
                           "in. This flag is ignored if the underlying partition "
@@ -169,11 +170,35 @@ Result<const CuttlefishConfig*> InitFilesystemAndCreateConfig(
                                                     kernel_config, injector);
     std::set<std::string> preserving;
     bool creating_os_disk = false;
+    std::vector<std::string> resume = android::base::Split(FLAGS_resume, ",");
+    bool resume_b = false;
     // if any device needs to rebuild its composite disk,
     // then don't preserve any files and delete everything."
     for (const auto& instance : config.Instances()) {
       auto os_builder = OsCompositeDiskBuilder(config, instance);
       creating_os_disk |= CF_EXPECT(os_builder.WillRebuildCompositeDisk());
+
+      // if any device needs to resume (default is true)
+      // then resume is true to all devices
+      auto id_ = std::stoi(instance.id());
+      if (id_ >= resume.size()) {
+        // default is true
+        resume_b |= true;
+      } else {
+        switch (android::base::ParseBool(resume[id_])) {
+          case android::base::ParseBoolResult::kError:
+            LOG(ERROR) << "Failed to parse value \"" << resume[id_]
+                       << "\" for resume";
+            resume_b |= true;
+            break;
+          case android::base::ParseBoolResult::kTrue:
+            resume_b |= true;
+            break;
+          case android::base::ParseBoolResult::kFalse:
+            resume_b |= false;
+            break;
+        }
+      }
     }
     // TODO(schuffelen): Add smarter decision for when to delete runtime files.
     // Files like NVChip are tightly bound to Android keymint and should be
@@ -181,11 +206,11 @@ Result<const CuttlefishConfig*> InitFilesystemAndCreateConfig(
     // the overlay, then we want to keep this until userdata.img was externally
     // replaced.
     creating_os_disk &= FLAGS_use_overlay;
-    if (FLAGS_resume && creating_os_disk) {
+    if (resume_b && creating_os_disk) {
       LOG(INFO) << "Requested resuming a previous session (the default behavior) "
                 << "but the base images have changed under the overlay, making the "
                 << "overlay incompatible. Wiping the overlay files.";
-    } else if (FLAGS_resume && !creating_os_disk) {
+    } else if (resume_b && !creating_os_disk) {
       preserving.insert("overlay.img");
       preserving.insert("ap_overlay.img");
       preserving.insert("os_composite_disk_config.txt");
@@ -229,7 +254,8 @@ Result<const CuttlefishConfig*> InitFilesystemAndCreateConfig(
                   << ": " << log->StrError();
     }
 
-    auto disk_config = GetOsCompositeDiskConfig();
+     // use 1st instance to setup ap image dev
+    auto disk_config = GetOsCompositeDiskConfig(config.Instances()[0]);
     if (auto it = std::find_if(disk_config.begin(), disk_config.end(),
                                [](const auto& partition) {
                                  return partition.label == "ap_rootfs";
@@ -254,6 +280,10 @@ Result<const CuttlefishConfig*> InitFilesystemAndCreateConfig(
       CF_EXPECT(CreateLegacySymlinks(instance));
     }
     CF_EXPECT(SaveConfig(config), "Failed to initialize configuration");
+
+    // Move CreateDynamicDiskFiles earlier because it will update
+    // system image files for each instance
+    CF_EXPECT(CreateDynamicDiskFiles(fetcher_config, config));
   }
 
   // Do this early so that the config object is ready for anything that needs it
@@ -282,8 +312,6 @@ Result<const CuttlefishConfig*> InitFilesystemAndCreateConfig(
     return CF_ERRNO("symlink(\"" << first_instance << "\", \""
                                  << double_legacy_instance_dir << "\") failed");
   }
-
-  CF_EXPECT(CreateDynamicDiskFiles(fetcher_config, *config));
 
   return config;
 }
