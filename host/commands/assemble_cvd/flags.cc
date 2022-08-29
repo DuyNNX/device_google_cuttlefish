@@ -1,6 +1,7 @@
 #include "host/commands/assemble_cvd/flags.h"
 
 #include <android-base/logging.h>
+#include <android-base/parsebool.h>
 #include <android-base/parseint.h>
 #include <android-base/strings.h>
 #include <gflags/gflags.h>
@@ -440,6 +441,7 @@ std::optional<CuttlefishConfig::DisplayConfig> ParseDisplayConfig(
 
 #ifdef __ANDROID__
 Result<KernelConfig> ReadKernelConfig() {
+  LOG(INFO) << "test567, flags.cc, ReadKernelConfig case0";
   // QEMU isn't on Android, so always follow host arch
   KernelConfig ret{};
   ret.target_arch = HostArch();
@@ -454,6 +456,9 @@ Result<KernelConfig> ReadKernelConfig() {
   // ikconfig header outside the kernel.
   const std::string kernel_image_path =
       FLAGS_kernel_path.size() ? FLAGS_kernel_path : FLAGS_boot_image;
+
+  LOG(INFO) << "test567, flags.cc, ReadKernelConfig case1, FLAGS_kernel_path: " << FLAGS_kernel_path << ", FLAGS_boot_image: " << FLAGS_boot_image;
+  LOG(INFO) << "test567, flags.cc, ReadKernelConfig case1, kernel_image_path: " << kernel_image_path;
 
   Command ikconfig_cmd(HostBinaryPath("extract-ikconfig"));
   ikconfig_cmd.AddParameter(kernel_image_path);
@@ -660,9 +665,6 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
 
   tmp_config_obj.set_run_as_daemon(FLAGS_daemon);
 
-  tmp_config_obj.set_data_policy(FLAGS_data_policy);
-  tmp_config_obj.set_blank_data_image_mb(FLAGS_blank_data_image_mb);
-
   tmp_config_obj.set_enable_gnss_grpc_proxy(FLAGS_start_gnss_proxy);
 
   tmp_config_obj.set_enable_vehicle_hal_grpc_server(
@@ -689,6 +691,12 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   if ((FLAGS_ap_rootfs_image.empty()) != (FLAGS_ap_kernel_image.empty())) {
     LOG(FATAL) << "Either both ap_rootfs_image and ap_kernel_image should be "
                   "set or neither should be set.";
+  }
+  // If user input multiple values, we only take the 1st value and shared with
+  // all instances
+  std::string ap_rootfs_image = "";
+  if (!FLAGS_ap_rootfs_image.empty()) {
+    ap_rootfs_image = android::base::Split(FLAGS_ap_rootfs_image, ",")[0];
   }
 
   tmp_config_obj.set_ap_rootfs_image(FLAGS_ap_rootfs_image);
@@ -737,6 +745,8 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
       android::base::Split(FLAGS_gem5_binary_dir, ",");
   std::vector<std::string> gem5_checkpoint_dirs =
       android::base::Split(FLAGS_gem5_checkpoint_dir, ",");
+  std::vector<std::string> data_policies =
+      android::base::Split(FLAGS_data_policy, ",");
 
   auto instance_nums = InstanceNumsCalculator().FromGlobalGflags().Calculate();
   CHECK(instance_nums.ok()) << instance_nums.error();
@@ -791,6 +801,7 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
     instance.set_console(FLAGS_console);
     instance.set_kgdb(FLAGS_console && FLAGS_kgdb);
     instance.set_cpus(FLAGS_cpus);
+    instance.set_blank_data_image_mb(FLAGS_blank_data_image_mb);
     instance.set_gdb_port(FLAGS_gdb_port);
 
     std::vector<CuttlefishConfig::DisplayConfig> display_configs;
@@ -885,6 +896,13 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
       // support legacy flag input in multi-device which set one and same flag to all instances
       instance.set_gem5_checkpoint_dir(gem5_checkpoint_dirs[0]);
     }
+    if (instance_index < data_policies.size()) {
+      instance.set_data_policy(data_policies[instance_index]);
+    } else if (data_policies.size() == 1) {
+      // support legacy flag input in multi-device which set one and same flag
+      // to all instances
+      instance.set_data_policy(data_policies[0]);
+    }
 
     instance.set_mobile_bridge_name(StrForInstance("cvd-mbr-", num));
     instance.set_mobile_tap_name(iface_config.mobile_tap.name);
@@ -913,14 +931,13 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
 
     instance.set_gnss_grpc_proxy_server_port(7200 + num -1);
 
-    if (num <= gnss_file_paths.size()) {
+    if (instance_index < gnss_file_paths.size()) {
       instance.set_gnss_file_path(gnss_file_paths[instance_index]);
     }
-    if (num <= fixed_location_file_paths.size()) {
+    if (instance_index < fixed_location_file_paths.size()) {
       instance.set_fixed_location_file_path(
           fixed_location_file_paths[instance_index]);
     }
-    instance_index++;
 
     instance.set_camera_server_port(FLAGS_camera_server_port);
 
@@ -1031,6 +1048,7 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
     } else {
       instance.set_modem_simulator_ports("");
     }
+    instance_index++;
   }  // end of num_instances loop
 
   std::vector<std::string> names;
