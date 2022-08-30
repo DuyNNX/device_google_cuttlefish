@@ -21,7 +21,6 @@
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
-#include <vector>
 
 #include "common/libs/utils/result.h"
 #include "host/commands/cvd/instance_record.h"
@@ -93,7 +92,9 @@ class LocalInstanceGroup {
     return impl_.GetCuttlefishConfigPath();
   }
 
-  const std::vector<LocalInstance> Instances() const { return instances_; }
+  const std::unordered_set<LocalInstance> Instances() const {
+    return instances_;
+  }
   /**
    * return error if instance id of instance is taken AND that taken id
    * belongs to this group
@@ -111,7 +112,7 @@ class LocalInstanceGroup {
    */
   void SetParent();
   LocalInstanceGroupImpl impl_;
-  std::vector<LocalInstance> instances_;
+  std::unordered_set<LocalInstance> instances_;
 };
 
 }  // namespace instance_db
