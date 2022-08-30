@@ -16,6 +16,7 @@
 
 #pragma once
 
+#include <functional>
 #include <memory>
 #include <string>
 #include <unordered_map>
@@ -28,6 +29,43 @@
 namespace cuttlefish {
 namespace instance_db {
 
+class LocalInstanceGroup;
+class LocalInstanceGroupImpl {
+  friend class LocalInstanceGroup;
+
+ public:
+  LocalInstanceGroupImpl() = default;
+  LocalInstanceGroupImpl(const std::string& home_dir,
+                         const std::string& host_binaries_dir);
+  LocalInstanceGroupImpl(LocalInstanceGroupImpl&&) = default;
+  LocalInstanceGroupImpl(const LocalInstanceGroupImpl&) = default;
+  LocalInstanceGroupImpl& operator=(LocalInstanceGroupImpl&&) = default;
+  LocalInstanceGroupImpl& operator=(const LocalInstanceGroupImpl&) = default;
+  // TODO(stephenkim): Replace with default operator== in C++20
+  bool operator==(const LocalInstanceGroupImpl& target) const {
+    return Compare(target);
+  }
+
+  const std::string& InternalGroupName() const { return internal_group_name_; }
+  const std::string& HomeDir() const { return home_dir_; }
+  const std::string& HostBinariesDir() const { return host_binaries_dir_; }
+  Result<std::string> GetCuttlefishConfigPath() const;
+
+ private:
+  bool Compare(const LocalInstanceGroupImpl& target) const {
+    // list all fields
+    return (home_dir_ == target.home_dir_) &&
+           (host_binaries_dir_ == target.host_binaries_dir_) &&
+           (internal_group_name_ == target.internal_group_name_);
+  }
+  std::size_t HashCode() const noexcept;
+  std::string home_dir_;
+  std::string host_binaries_dir_;
+
+  // for now, "cvd", which is "cvd-".remove_suffix(1)
+  std::string internal_group_name_;
+};
+
 /**
  * TODO(kwstephenkim): add more methods, fields, and abstract out Instance
  *
@@ -35,41 +73,54 @@ namespace instance_db {
  */
 class LocalInstanceGroup {
  public:
-  using LocalInstanceGroupPtr = std::unique_ptr<LocalInstanceGroup>;
+  LocalInstanceGroup(const std::string& home_dir,
+                     const std::string& host_binaries_dir);
+  /*
+   * default copy or move does not update the parent_ of LocalInstance
+   * That should be done manually.
+   */
+  LocalInstanceGroup(LocalInstanceGroup&&);
+  LocalInstanceGroup(const LocalInstanceGroup&);
+  LocalInstanceGroup& operator=(LocalInstanceGroup&&);
+  LocalInstanceGroup& operator=(const LocalInstanceGroup&);
 
-  template <typename... Args>
-  static LocalInstanceGroupPtr Create(Args&&... args) {
-    auto new_group = new LocalInstanceGroup(std::forward<Args>(args)...);
-    return std::unique_ptr<LocalInstanceGroup>(new_group);
+  const std::string& InternalGroupName() const {
+    return impl_.InternalGroupName();
+  }
+  const std::string& HomeDir() const { return impl_.HomeDir(); }
+  const std::string& HostBinariesDir() const { return impl_.HostBinariesDir(); }
+  Result<std::string> GetCuttlefishConfigPath() const {
+    return impl_.GetCuttlefishConfigPath();
   }
 
-  const std::string& InternalGroupName() const { return internal_group_name_; }
-  const std::string& HomeDir() const { return home_dir_; }
-  const std::string& HostBinariesDir() const { return host_binaries_dir_; }
-  const std::vector<LocalInstancePtr>& Instances() const { return instances_; }
-
+  const std::vector<LocalInstance> Instances() const { return instances_; }
   /**
    * return error if instance id of instance is taken AND that taken id
    * belongs to this group
    */
   Result<void> AddInstance(const int instance_id);
-  Result<void> AddInstance(LocalInstancePtr instance);
+  Result<void> AddInstance(const LocalInstance& instance);
   bool HasInstance(const int instance_id) const;
-  Result<std::string> GetCuttlefishConfigPath() const;
+  std::size_t HashCode() const noexcept;
 
  private:
-  LocalInstanceGroup(const std::string& home_dir,
-                     const std::string& host_binaries_dir);
-
-  const std::string home_dir_;
-  const std::string host_binaries_dir_;
-
-  // for now, "cvd", which is "cvd-".remove_suffix(1)
-  const std::string internal_group_name_;
-  std::vector<LocalInstancePtr> instances_;
+  /**
+   * Set *this as the parent of all instances in this->instances_
+   *
+   * used only after copy/move from other LocalInstanceGroup
+   */
+  void SetParent();
+  LocalInstanceGroupImpl impl_;
+  std::vector<LocalInstance> instances_;
 };
-
-using LocalInstanceGroupPtr = LocalInstanceGroup::LocalInstanceGroupPtr;
 
 }  // namespace instance_db
 }  // namespace cuttlefish
+
+template <>
+struct std::hash<cuttlefish::instance_db::LocalInstanceGroup> {
+  using LocalInstanceGroup = cuttlefish::instance_db::LocalInstanceGroup;
+  std::size_t operator()(const LocalInstanceGroup& group) const noexcept {
+    return group.HashCode();
+  }
+};

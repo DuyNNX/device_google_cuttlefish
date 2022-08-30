@@ -31,43 +31,13 @@ static std::string GenInternalGroupName() {
   return std::string(internal_name);
 }
 
-LocalInstanceGroup::LocalInstanceGroup(const std::string& home_dir,
-                                       const std::string& host_binaries_dir)
+LocalInstanceGroupImpl::LocalInstanceGroupImpl(
+    const std::string& home_dir, const std::string& host_binaries_dir)
     : home_dir_{home_dir},
       host_binaries_dir_{host_binaries_dir},
       internal_group_name_(GenInternalGroupName()) {}
 
-Result<void> LocalInstanceGroup::AddInstance(const int instance_id) {
-  if (HasInstance(instance_id)) {
-    return CF_ERR("Instance Id " << instance_id << " is taken");
-  }
-  auto new_instance = LocalInstance::Create(instance_id, *this);
-  instances_.emplace_back(std::move(new_instance));
-  return {};
-}
-
-Result<void> LocalInstanceGroup::AddInstance(LocalInstancePtr instance) {
-  if (!instance) {
-    CF_ERR("instance to add is nullptr");
-  }
-  const auto instance_id = instance->InstanceId();
-  if (HasInstance(instance_id)) {
-    return CF_ERR("Instance Id " << instance_id << " is taken");
-  }
-  instances_.emplace_back(std::move(instance));
-  return {};
-}
-
-bool LocalInstanceGroup::HasInstance(const int instance_id) const {
-  for (const auto& instance : instances_) {
-    if (instance_id == instance->InstanceId()) {
-      return true;
-    }
-  }
-  return false;
-}
-
-Result<std::string> LocalInstanceGroup::GetCuttlefishConfigPath() const {
+Result<std::string> LocalInstanceGroupImpl::GetCuttlefishConfigPath() const {
   std::string home_realpath;
   if (DirectoryExists(HomeDir())) {
     CF_EXPECT(android::base::Realpath(HomeDir(), &home_realpath));
@@ -78,6 +48,73 @@ Result<std::string> LocalInstanceGroup::GetCuttlefishConfigPath() const {
     }
   }
   return {};
+}
+
+std::size_t LocalInstanceGroupImpl::HashCode() const noexcept {
+  auto hash_function = std::hash<decltype(home_dir_)>();
+  return hash_function(home_dir_);
+}
+
+LocalInstanceGroup::LocalInstanceGroup(const std::string& home_dir,
+                                       const std::string& host_binaries_dir)
+    : impl_(home_dir, host_binaries_dir) {}
+
+void LocalInstanceGroup::SetParent() {
+  for (auto& new_instance : instances_) {
+    new_instance.parent_ = *this;
+  }
+}
+
+LocalInstanceGroup::LocalInstanceGroup(LocalInstanceGroup&& src)
+    : impl_{std::move(src.impl_)}, instances_{std::move(src.instances_)} {
+  SetParent();
+}
+
+LocalInstanceGroup::LocalInstanceGroup(const LocalInstanceGroup& src)
+    : impl_(src.impl_), instances_(src.instances_) {
+  SetParent();
+}
+
+LocalInstanceGroup& LocalInstanceGroup::operator=(LocalInstanceGroup&& src) {
+  impl_ = std::move(src.impl_);
+  instances_ = std::move(src.instances_);
+  SetParent();
+  return *this;
+}
+
+LocalInstanceGroup& LocalInstanceGroup::operator=(
+    const LocalInstanceGroup& src) {
+  impl_ = src.impl_;
+  for (const auto& instance : src.instances_) {
+    instances_.emplace_back(instance);
+  }
+  SetParent();
+  return *this;
+}
+
+Result<void> LocalInstanceGroup::AddInstance(const int instance_id) {
+  if (HasInstance(instance_id)) {
+    return CF_ERR("Instance Id " << instance_id << " is taken");
+  }
+  instances_.emplace_back(instance_id, *this);
+  return {};
+}
+
+Result<void> LocalInstanceGroup::AddInstance(const LocalInstance& instance) {
+  return AddInstance(instance.InstanceId());
+}
+
+bool LocalInstanceGroup::HasInstance(const int instance_id) const {
+  for (const auto& instance : instances_) {
+    if (instance_id == instance.InstanceId()) {
+      return true;
+    }
+  }
+  return false;
+}
+
+std::size_t LocalInstanceGroup::HashCode() const noexcept {
+  return impl_.HashCode();
 }
 
 }  // namespace instance_db
