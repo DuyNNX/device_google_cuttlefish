@@ -1,0 +1,349 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "576a97f3_96dd647c",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-30T00:39:01Z",
+      "side": 1,
+      "message": "Changing this from `DEFINE_bool` to `DEFINE_string` breaks users who were passing `--noresume` or `-noresume`. `gflags` adds these special cases for boolean flags.\n\nTwo alternatives here are to use the [flag parser](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/flag_parser.h;drc\u003d0cfd0f5bffeaadf6a0029b5b9c0e4a54d659ea7c) which is more flexible, or to define an extra `noresume` flag that is still boolean.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 13
+      },
+      "revId": "a9a2d798081270856faa7bb347031ff60ab8a02b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3419103_c1ba90c6",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-30T00:39:01Z",
+      "side": 1,
+      "message": "Is this future-proofing for a time when it will be possible to resume only one device and not others internally? Otherwise I\u0027m not seeing the advantage of accepting multiple booleans and `and`-ing them together, rather than accepting a single boolean.",
+      "range": {
+        "startLine": 181,
+        "startChar": 6,
+        "endLine": 182,
+        "endChar": 43
+      },
+      "revId": "a9a2d798081270856faa7bb347031ff60ab8a02b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d642af08_cf47c213",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-30T00:39:01Z",
+      "side": 1,
+      "message": "nit: Please use `android::base::ParseInt` ([docs](https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/parseint.h;l\u003d101;drc\u003db7c6e5a1840a0f5875e0bbe839545ef1849ce564)) rather than `std::stoi`, which can [throw exceptions](https://en.cppreference.com/w/cpp/string/basic_string/stol).",
+      "range": {
+        "startLine": 183,
+        "startChar": 17,
+        "endLine": 183,
+        "endChar": 26
+      },
+      "revId": "a9a2d798081270856faa7bb347031ff60ab8a02b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3b1231c_5b446e23",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-30T00:39:01Z",
+      "side": 1,
+      "message": "Should this be a failing error? i.e. using `CF_EXPECT` would let this fail the function.",
+      "range": {
+        "startLine": 190,
+        "startChar": 12,
+        "endLine": 191,
+        "endChar": 42
+      },
+      "revId": "a9a2d798081270856faa7bb347031ff60ab8a02b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52c86bf9_b88b002e",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-30T00:39:01Z",
+      "side": 1,
+      "message": "If the `resume` flag is instance-specific now, this should also be instance-specific so the instance state is either preserved or deleted per-instance.",
+      "range": {
+        "startLine": 244,
+        "startChar": 4,
+        "endLine": 245,
+        "endChar": 54
+      },
+      "revId": "a9a2d798081270856faa7bb347031ff60ab8a02b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d804379_d275814d",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-30T00:39:01Z",
+      "side": 1,
+      "message": "nit: please write this comment in terms of the current behavior, rather than past behavior. \"earlier\" is a comparison to how the code used to be, but what is most important is how this is relevant to current behavior.\n\nTo be more specific, please say \"this must happen before X, Y, and Z\" to clarify the relationship with the other calls currently in the code.",
+      "range": {
+        "startLine": 284,
+        "startChar": 35,
+        "endLine": 284,
+        "endChar": 42
+      },
+      "revId": "a9a2d798081270856faa7bb347031ff60ab8a02b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fef25e9d_927c4c2e",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-30T00:39:01Z",
+      "side": 1,
+      "message": "Putting this before `CF_EXPECT(RecursivelyRemoveDirectory(FLAGS_assembly_dir))` will cause problems if `CreateDynamicDiskFiles` creates any files into this directory.",
+      "range": {
+        "startLine": 286,
+        "startChar": 4,
+        "endLine": 286,
+        "endChar": 62
+      },
+      "revId": "a9a2d798081270856faa7bb347031ff60ab8a02b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "780f1b23_a8273474",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-30T00:39:01Z",
+      "side": 1,
+      "message": "nit: Please run `git-clang-format`",
+      "range": {
+        "startLine": 658,
+        "startChar": 2,
+        "endLine": 658,
+        "endChar": 110
+      },
+      "revId": "a9a2d798081270856faa7bb347031ff60ab8a02b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91775909_6797d8af",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-30T00:39:01Z",
+      "side": 1,
+      "message": "nit: please use `CF_EXPECT` rather than `CHECK`.\n\ni.e.\n\n```\nauto instance_nums \u003d CF_EXPECT(InstanceNumsCalculator().FromGlobalGflags().Calculate());",
+      "range": {
+        "startLine": 975,
+        "startChar": 2,
+        "endLine": 975,
+        "endChar": 7
+      },
+      "revId": "a9a2d798081270856faa7bb347031ff60ab8a02b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "762510a6_f33eb12c",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-30T00:39:01Z",
+      "side": 1,
+      "message": "Same issue as `flags.cc` about `num` vs `instance_index`.\n\nThe motivation of using `instance_index` versus `num` is that `num` doesn\u0027t always run from 1 to N.\n\nIf someone runs `launch_cvd --base_instance_num\u003d5 --num_instances\u003d2` then for the two iterations of this loop, `num` will be `5` and `6`. That means to use this flag correctly, the user would have to pass e.g. `--x_res\u003d0,0,0,0,1920,1280` to pad the parsed vectors so the values show up at the \"correct\" offsets.",
+      "range": {
+        "startLine": 977,
+        "startChar": 19,
+        "endLine": 977,
+        "endChar": 22
+      },
+      "revId": "a9a2d798081270856faa7bb347031ff60ab8a02b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d547457_dbe40598",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-30T00:39:01Z",
+      "side": 1,
+      "message": "Please use `CF_EXPECT` rather than `CHECK`, here and below.\n\nThe syntax is\n\n`CF_EXPECT(boolean, error \u003c\u003c message \u003c\u003c with \u003c\u003c operators);`",
+      "range": {
+        "startLine": 1069,
+        "startChar": 6,
+        "endLine": 1069,
+        "endChar": 11
+      },
+      "revId": "a9a2d798081270856faa7bb347031ff60ab8a02b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e38fbeae_2e19f305",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1158,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-30T00:39:01Z",
+      "side": 1,
+      "message": "Can `DiskChangesComponent` and `DiskChangesPerInstanceComponent` be merged?\n\nMaybe in another CL in case there\u0027s any strangeness here...",
+      "range": {
+        "startLine": 1151,
+        "startChar": 31,
+        "endLine": 1158,
+        "endChar": 71
+      },
+      "revId": "a9a2d798081270856faa7bb347031ff60ab8a02b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "263dc9c0_efb75db9",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-30T00:39:01Z",
+      "side": 1,
+      "message": "Same issue as with `--resume`:\n\nChanging this from `DEFINE_bool` to `DEFINE_string` breaks users who were passing `--nouse_scard` or `-noprotected_vm`. `gflags` adds these special cases for boolean flags.\n\nTwo alternatives here are to use the [flag parser](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/flag_parser.h;drc\u003d0cfd0f5bffeaadf6a0029b5b9c0e4a54d659ea7c) which is more flexible, or to define an extra `noX` flag that is still boolean.",
+      "range": {
+        "startLine": 341,
+        "startChar": 0,
+        "endLine": 343,
+        "endChar": 66
+      },
+      "revId": "a9a2d798081270856faa7bb347031ff60ab8a02b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "351e241b_1a104edc",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-30T00:39:01Z",
+      "side": 1,
+      "message": "The motivation of using `instance_index` versus `num` is that `num` doesn\u0027t always run from 1 to N.\n\nIf someone runs `launch_cvd --base_instance_num\u003d5 --num_instances\u003d2` then for the two iterations of this loop, `num` will be `5` and `6`. That means to use this flag correctly, the user would have to pass e.g. `--x_res\u003d0,0,0,0,1920,1280` to pad the parsed vectors so the values show up at the \"correct\" offsets.",
+      "range": {
+        "startLine": 817,
+        "startChar": 4,
+        "endLine": 817,
+        "endChar": 34
+      },
+      "revId": "a9a2d798081270856faa7bb347031ff60ab8a02b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cda9b35_a275edc9",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-30T00:39:01Z",
+      "side": 1,
+      "message": "This should be shared between devices as there should only be one AP VM running that interacts with all the devices.\n\nIf it needs to use any device-specific resources like image files, it can reuse the ones from the first device.",
+      "range": {
+        "startLine": 545,
+        "startChar": 4,
+        "endLine": 545,
+        "endChar": 40
+      },
+      "revId": "a9a2d798081270856faa7bb347031ff60ab8a02b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
