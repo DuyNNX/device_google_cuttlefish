@@ -39,6 +39,8 @@ PRODUCT_COPY_FILES += \
 
 # HDMI CEC HAL
 PRODUCT_PACKAGES += android.hardware.tv.cec@1.1-service
+PRODUCT_PACKAGES += android.hardware.tv.cec-service
+PRODUCT_PACKAGES += android.hardware.tv.hdmi-service
 
 # Setup HDMI CEC as Playback Device
 PRODUCT_PROPERTY_OVERRIDES += ro.hdmi.device_type=4

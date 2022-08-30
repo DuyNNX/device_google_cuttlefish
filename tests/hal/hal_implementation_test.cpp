@@ -190,6 +190,8 @@ static const std::set<VersionedAidlPackage> kKnownMissingAidl = {
 
     // These types are only used in TV.
     {"android.hardware.tv.tuner.", 1},
+    {"android.hardware.tv.cec.", 1},
+    {"android.hardware.tv.hdmi.", 1},
 
     // types-only packages, which never expect a default implementation
     {"android.hardware.radio.", 1},
