@@ -1,0 +1,14 @@
+# hal_tv_hdmi_mock service
+type hal_tv_hdmi_mock, domain;
+type hal_tv_hdmi_mock_exec, exec_type, file_type, vendor_file_type;#, service_manager_type;
+
+#hal_server_domain(hal_tv_hdmi_mock, hal_tv_hdmi);
+hal_server_domain(hal_tv_hdmi_mock, hal_tv_cec);
+
+# Allow TV HDMI HAL's mock implementation to use vendor-binder service
+hwbinder_use(hal_tv_hdmi_mock);
+
+allow hal_tv_hdmi_mock hal_allocator:fd use;
+allow hal_tv_hdmi_mock servicemanager:binder {call transfer};
+
+init_daemon_domain(hal_tv_hdmi_mock)

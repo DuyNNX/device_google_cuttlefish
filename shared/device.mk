@@ -796,3 +796,11 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_COPY_FILES += \
     device/google/cuttlefish/shared/config/pci.ids:$(TARGET_COPY_OUT_VENDOR)/pci.ids
+
+# HDMI AIDL HAL
+PRODUCT_PACKAGES += \
+     android.hardware.tv.hdmi-service
+
+# CEC AIDL HAL
+PRODUCT_PACKAGES += \
+     android.hardware.tv.cec-service
