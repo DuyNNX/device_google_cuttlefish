@@ -22,6 +22,52 @@
       },
       "revId": "c5a8c48ab4bda824cef929728700c3bf312b2ab3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5164ef6a_5ad7714e",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2022-08-30T15:13:12Z",
+      "side": 1,
+      "message": "This adds these services to all Cuttlefish devices and allows the hal_implementation_test to pass on them. `shared/tv/device_vendor.mk` is only for TV devices and inherits from this `shared/device.mk` file.\nIf these are going to be added here, then the changes in `hal_implementation_test.cpp` and `tv/device_vendor.mk` can be removed.\nI\u0027m fine with this, as this is what most HALs do. I don\u0027t know the history of why the other TV services were only added to the TV devices.",
+      "range": {
+        "startLine": 802,
+        "startChar": 0,
+        "endLine": 808,
+        "endChar": 35
+      },
+      "revId": "c5a8c48ab4bda824cef929728700c3bf312b2ab3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40e73d86_7373ed38",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2022-08-30T15:13:12Z",
+      "side": 1,
+      "message": "If we keep these here (see other comment), then we can wait for aosp/2194100 to be submitted (waiting on flaky presubmits) and rebase this to avoid the merge conflict in internal.",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 37
+      },
+      "revId": "c5a8c48ab4bda824cef929728700c3bf312b2ab3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
