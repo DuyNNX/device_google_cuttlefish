@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39ef7fa7_27b1d9af",
+        "filename": "host/commands/cvd/instance_group_record.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-30T22:55:39Z",
+      "side": 1,
+      "message": "The way references work is that this actually reassigns the contents of what `parent_` points to, rather than modifying where the reference `parent_` points to.\n\nSee this [demo](https://godbolt.org/z/aY936nv8v). The `operator\u003d` method is called on the first instance rather than pointer reassignment happening.\n\nAre local instances expected to be able to migrate between groups?",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 3
+      },
+      "revId": "09a689f47502711aff2676b73fa77b81e4df158f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a57dfcfe_b3bf87c7",
+        "filename": "host/commands/cvd/instance_group_record.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-30T22:55:39Z",
+      "side": 1,
+      "message": "Can this be merged with the `operator\u003d\u003d` function?",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 60
+      },
+      "revId": "09a689f47502711aff2676b73fa77b81e4df158f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9e8ce88_02f10224",
+        "filename": "host/commands/cvd/instance_record.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-30T22:55:39Z",
+      "side": 1,
+      "message": "The way references work is that this actually reassigns the contents of what `parent_` points to, rather than modifying where the reference `parent_` points to.\n\nSee this [demo](https://godbolt.org/z/aY936nv8v). The `operator\u003d` method is called on the first instance rather than pointer reassignment happening.\n\nAre local instances expected to be able to migrate between groups?",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 23
+      },
+      "revId": "09a689f47502711aff2676b73fa77b81e4df158f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5a3d3cc_9a896921",
+        "filename": "host/commands/cvd/instance_record.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-30T22:55:39Z",
+      "side": 1,
+      "message": "Can you please clarify here why the copy assignment operator is not allowed, but the copy move operator is allowed?",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 58
+      },
+      "revId": "09a689f47502711aff2676b73fa77b81e4df158f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a25ff3f_c1ceb18d",
+        "filename": "host/commands/cvd/instance_record.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-08-30T22:55:39Z",
+      "side": 1,
+      "message": "Can this be merged into the `operator\u003d\u003d` method?",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 51
+      },
+      "revId": "09a689f47502711aff2676b73fa77b81e4df158f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
