@@ -38,5 +38,9 @@ const std::string& LocalInstance::InternalName() const {
 
 const LocalInstanceGroup& LocalInstance::Parent() const { return parent_; }
 
+void LocalInstance::SetParent(LocalInstanceGroup& new_parent) {
+  parent_ = new_parent;
+}
+
 }  // namespace instance_db
 }  // namespace cuttlefish
