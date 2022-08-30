@@ -1,0 +1,12 @@
+# hal_tv_hdmicec_mock service
+type hal_tv_hdmicec_mock, domain;
+type hal_tv_hdmicec_mock_exec, exec_type, file_type, vendor_file_type;
+
+hal_server_domain(hal_tv_hdmicec_mock, hal_tv_hdmicec);
+
+# Allow TV CEC HAL's mock implementation to use vendor-binder service
+binder_use(hal_tv_hdmicec_mock);
+
+allow hal_tv_hdmicec_mock hal_allocator:fd use;
+
+init_daemon_domain(hal_tv_hdmicec_mock)
