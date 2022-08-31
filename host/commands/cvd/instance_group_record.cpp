@@ -17,10 +17,10 @@
 #include "host/commands/cvd/instance_group_record.h"
 
 #include <android-base/file.h>
-#include <android-base/logging.h>
 
 #include "common/libs/utils/files.h"
 #include "host/commands/cvd/instance_database_utils.h"
+#include "host/commands/cvd/selector_constants.h"
 
 namespace cuttlefish {
 namespace instance_db {
@@ -59,6 +59,15 @@ Result<void> LocalInstanceGroup::AddInstance(const int instance_id) {
 
 Result<void> LocalInstanceGroup::AddInstance(const LocalInstance& instance) {
   return AddInstance(instance.InstanceId());
+}
+
+Result<Set<LocalInstance>> LocalInstanceGroup::FindById(const int id) const {
+  return Collect<LocalInstance>(
+      [id](const LocalInstance& instance) -> bool {
+        return instance.InstanceId() == id;
+      },
+      cuttlefish::selector::kInstanceIdField,
+      /* is_up_to_one_expected */ true, instances_);
 }
 
 bool LocalInstanceGroup::HasInstance(const int instance_id) const {
