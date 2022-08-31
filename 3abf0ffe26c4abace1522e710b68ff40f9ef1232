@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40e995f9_0daee3ef",
+        "filename": "tests/wmediumd_control/src/com/android/cuttlefish/tests/WmediumdControlRemoteRunner.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-08-31T11:26:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9dcc13a_6bdd0127",
+      "range": {
+        "startLine": 44,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 44
+      },
+      "revId": "3abf0ffe26c4abace1522e710b68ff40f9ef1232",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "872379ca_3d9ecb8a",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-31T07:28:07Z",
       "side": 1,
       "message": "please extract this time out as a constant.",
+      "range": {
+        "startLine": 60,
+        "startChar": 76,
+        "endLine": 60,
+        "endChar": 81
+      },
+      "revId": "3abf0ffe26c4abace1522e710b68ff40f9ef1232",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95c76075_2b148c44",
+        "filename": "tests/wmediumd_control/src/com/android/cuttlefish/tests/WmediumdControlRemoteRunner.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-08-31T11:26:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "872379ca_3d9ecb8a",
       "range": {
         "startLine": 60,
         "startChar": 76,
