@@ -60,6 +60,8 @@ class LocalInstanceGroup {
   Result<void> AddInstance(const int instance_id);
   Result<void> AddInstance(const LocalInstance& instance);
   bool HasInstance(const int instance_id) const;
+
+  Result<std::unordered_set<LocalInstance>> FindById(const int id) const;
   std::size_t HashCode() const noexcept;
 
  private:
