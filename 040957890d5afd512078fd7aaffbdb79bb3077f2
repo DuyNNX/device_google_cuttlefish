@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d5120f5_e92346db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-08-31T17:03:18Z",
+      "side": 1,
+      "message": "please file follow-up bug - we should get to the bottom of this (and there are probably other wake-up devices that could be removed now)",
+      "revId": "040957890d5afd512078fd7aaffbdb79bb3077f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
