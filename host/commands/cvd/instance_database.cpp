@@ -16,8 +16,32 @@
 
 #include "host/commands/cvd/instance_database.h"
 
+#include "host/commands/cvd/selector_constants.h"
+
 namespace cuttlefish {
 namespace instance_db {
+
+template <typename T>
+void InstanceDatabase::Register(const FieldName& field,
+                                ConstHandler<T>&& member_functor,
+                                Map<FieldName, ConstHandler<T>>& handler_map) {
+  handler_map[field] = std::move(member_functor);
+}
+
+InstanceDatabase::InstanceDatabase() {
+  Register<LocalInstanceGroup>(
+      selector::kHomeField,
+      [this](const Value& field_value) -> Result<Set<LocalInstanceGroup>> {
+        return FindGroupsByHome(field_value);
+      },
+      group_handlers_);
+  Register<LocalInstance>(
+      selector::kInstanceIdField,
+      [this](const Value& field_value) -> Result<Set<LocalInstance>> {
+        return FindInstancesById(field_value);
+      },
+      instance_handlers_);
+}
 
 bool InstanceDatabase::IsEmpty() const {
   return local_instance_groups_.empty();
