@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9dcc13a_6bdd0127",
+        "filename": "tests/wmediumd_control/src/com/android/cuttlefish/tests/WmediumdControlRemoteRunner.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-08-31T07:28:07Z",
+      "side": 1,
+      "message": "how about declaring basePathCandidates as List\u003cString\u003e, and then checking if there is a valid path in the loop?",
+      "range": {
+        "startLine": 44,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 44
+      },
+      "revId": "3abf0ffe26c4abace1522e710b68ff40f9ef1232",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "872379ca_3d9ecb8a",
+        "filename": "tests/wmediumd_control/src/com/android/cuttlefish/tests/WmediumdControlRemoteRunner.java",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-08-31T07:28:07Z",
+      "side": 1,
+      "message": "please extract this time out as a constant.",
+      "range": {
+        "startLine": 60,
+        "startChar": 76,
+        "endLine": 60,
+        "endChar": 81
+      },
+      "revId": "3abf0ffe26c4abace1522e710b68ff40f9ef1232",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
