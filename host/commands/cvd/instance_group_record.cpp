@@ -17,7 +17,6 @@
 #include "host/commands/cvd/instance_group_record.h"
 
 #include <android-base/file.h>
-#include <android-base/logging.h>
 
 #include "common/libs/utils/files.h"
 #include "host/commands/cvd/instance_database_utils.h"
@@ -59,6 +58,19 @@ Result<void> LocalInstanceGroup::AddInstance(const int instance_id) {
 
 Result<void> LocalInstanceGroup::AddInstance(const LocalInstance& instance) {
   return AddInstance(instance.InstanceId());
+}
+
+Result<Set<LocalInstance>> LocalInstanceGroup::FindById(const int id) const {
+  Set<LocalInstance> result;
+  for (const auto& instance : instances_) {
+    if (instance.InstanceId() == id) {
+      result.insert(instance);
+    }
+  }
+  if (result.size() > 1) {
+    return CF_ERR("Up to 1 instance could have " << id << " as instance id");
+  }
+  return {result};
 }
 
 bool LocalInstanceGroup::HasInstance(const int instance_id) const {
