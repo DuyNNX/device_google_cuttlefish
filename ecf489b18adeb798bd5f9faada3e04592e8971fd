@@ -86,6 +86,30 @@
       },
       "revId": "ecf489b18adeb798bd5f9faada3e04592e8971fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1950f6c0_aa76b868",
+        "filename": "host/frontend/webrtc/gpx_locations_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-08-31T20:24:59Z",
+      "side": 1,
+      "message": "there is no wait now in the library , it is all moved and handled inside the GNSS proxy , the performance is tested and it made a big enhancement and avoided any throttling",
+      "parentUuid": "68f6d9ee_d9a9587c",
+      "range": {
+        "startLine": 71,
+        "startChar": 9,
+        "endLine": 73,
+        "endChar": 0
+      },
+      "revId": "ecf489b18adeb798bd5f9faada3e04592e8971fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
