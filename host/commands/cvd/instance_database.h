@@ -22,6 +22,7 @@
 #include <type_traits>
 #include <unordered_map>
 #include <unordered_set>
+#include <utility>
 
 #include "common/libs/utils/result.h"
 #include "host/commands/cvd/instance_group_record.h"
@@ -57,7 +58,7 @@ struct TypeDefinition {
 // TODO(kwstephenkim): make this per-user instance database
 class InstanceDatabase : public TypeDefinition<InstanceDatabase> {
  public:
-  InstanceDatabase() = default;
+  InstanceDatabase();
   bool IsEmpty() const;
   Result<Set<LocalInstanceGroup>> FindGroups(const Query& query);
   Result<Set<LocalInstanceGroup>> FindGroups(const Query& query) const;
@@ -76,11 +77,31 @@ class InstanceDatabase : public TypeDefinition<InstanceDatabase> {
   template <typename T>
   Result<Set<T>> Find(const Query& query) const;
 
+  template <typename T, typename F>
+  void Register(const std::string& key, F&& member_function);
+
+  template <typename T, typename F, typename... Args>
+  void Register(const std::string& key, F&& member_function, Args&&... args);
+
+  template <typename T, typename F>
+  void RegisterConst(const std::string& key, F&& member_function);
+
+  template <typename T, typename F, typename... Args>
+  void RegisterConst(const std::string& key, F&& member_function,
+                     Args&&... args);
+
   template <typename T>
   auto& GetHandlerMap();
 
   template <typename T>
   const auto& GetHandlerMap() const;
+
+  // actual Find implementations
+  Result<Set<LocalInstanceGroup>> FindGroupsByHome(const Value& home);
+  Result<Set<LocalInstanceGroup>> FindGroupsByHomeConst(
+      const Value& home) const;
+  Result<Set<LocalInstance>> FindInstancesById(const Value& id);
+  Result<Set<LocalInstance>> FindInstancesByIdConst(const Value& id) const;
 
   std::unordered_set<LocalInstanceGroup> local_instance_groups_;
   Handlers handlers_;
