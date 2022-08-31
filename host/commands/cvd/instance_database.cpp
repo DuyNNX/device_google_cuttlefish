@@ -19,6 +19,34 @@
 namespace cuttlefish {
 namespace instance_db {
 
+template <typename T, typename F>
+InstanceDatabase& InstanceDatabase::Register(const std::string& key,
+                                             F&& member_function) {
+  auto functor = std::bind(member_function, this, std::placeholders::_1);
+  auto& handler_map = std::get<Map<std::string, Handler<T>>>(handlers_);
+  handler_map[key] = functor;
+  return *this;
+}
+
+template <typename T, typename F>
+InstanceDatabase& InstanceDatabase::RegisterConst(const std::string& key,
+                                                  F&& member_function) {
+  auto functor =
+      std::bind(member_function, std::placeholders::_1, std::placeholders::_2);
+  auto& handler_map = std::get<Map<std::string, ConstHandler<T>>>(handlers_);
+  handler_map[key] = functor;
+  return *this;
+}
+
+InstanceDatabase::InstanceDatabase() {
+  Register<LocalInstanceGroup>("home", &InstanceDatabase::FindGroupsByHome);
+  RegisterConst<LocalInstanceGroup>("home",
+                                    &InstanceDatabase::FindGroupsByHomeConst);
+  Register<LocalInstance>("instance-id", &InstanceDatabase::FindInstancesById);
+  RegisterConst<LocalInstance>("instance-id",
+                               &InstanceDatabase::FindInstancesByIdConst);
+}
+
 bool InstanceDatabase::IsEmpty() const {
   return local_instance_groups_.empty();
 }

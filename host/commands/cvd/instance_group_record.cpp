@@ -61,6 +61,20 @@ Result<void> LocalInstanceGroup::AddInstance(const LocalInstance& instance) {
   return AddInstance(instance.InstanceId());
 }
 
+Result<std::unordered_set<LocalInstance>> LocalInstanceGroup::FindById(
+    const int id) const {
+  std::unordered_set<LocalInstance> result;
+  for (const auto& instance : instances_) {
+    if (instance.InstanceId() == id) {
+      result.insert(instance);
+    }
+  }
+  if (result.size() > 1) {
+    return CF_ERR("Up to 1 instance could have " << id << " as instance id");
+  }
+  return {result};
+}
+
 bool LocalInstanceGroup::HasInstance(const int instance_id) const {
   for (const auto& instance : instances_) {
     if (instance_id == instance.InstanceId()) {
