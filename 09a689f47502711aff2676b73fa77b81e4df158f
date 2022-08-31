@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "629b713b_0344d703",
+        "filename": "host/commands/cvd/instance_group_record.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-08-31T19:28:44Z",
+      "side": 1,
+      "message": "Thank you! For long years, I thought incorrectly.",
+      "parentUuid": "39ef7fa7_27b1d9af",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 3
+      },
+      "revId": "09a689f47502711aff2676b73fa77b81e4df158f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a57dfcfe_b3bf87c7",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-30T22:55:39Z",
       "side": 1,
       "message": "Can this be merged with the `operator\u003d\u003d` function?",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 60
+      },
+      "revId": "09a689f47502711aff2676b73fa77b81e4df158f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ede388d_3430d592",
+        "filename": "host/commands/cvd/instance_group_record.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-08-31T19:28:44Z",
+      "side": 1,
+      "message": "The reason why I separated them was to remind future maintainers that if they add a field, they have to update the `operator\u003d\u003d` or `Compare`. I tried to put the comparison method as close as the private members. As there were another set of operator overloadings (e.g. \u003d), I felt unsure to leave `operator\u003d\u003d` just above `private:` line.",
+      "parentUuid": "a57dfcfe_b3bf87c7",
       "range": {
         "startLine": 55,
         "startChar": 2,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "828c17e0_e32a6f7d",
+        "filename": "host/commands/cvd/instance_record.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-08-31T19:28:44Z",
+      "side": 1,
+      "message": "I removed the `parent_` field. The local instance is not intended so. However, the group object is supposed to be copied. Thus, when the graph is copied, the `parent_` field of each child node should be updated to point to the new copied parent object.",
+      "parentUuid": "f9e8ce88_02f10224",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 23
+      },
+      "revId": "09a689f47502711aff2676b73fa77b81e4df158f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5a3d3cc_9a896921",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96ef5456_eb7b5447",
+        "filename": "host/commands/cvd/instance_record.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-08-31T19:28:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5a3d3cc_9a896921",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 58
+      },
+      "revId": "09a689f47502711aff2676b73fa77b81e4df158f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a25ff3f_c1ceb18d",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-08-30T22:55:39Z",
       "side": 1,
       "message": "Can this be merged into the `operator\u003d\u003d` method?",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 51
+      },
+      "revId": "09a689f47502711aff2676b73fa77b81e4df158f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d6ad1cb_ed726eac",
+        "filename": "host/commands/cvd/instance_record.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-08-31T19:28:44Z",
+      "side": 1,
+      "message": "As described above, I wanted put them near the private fields so maintainers will be reminded that they should also update `Compare` when they add a field.",
+      "parentUuid": "5a25ff3f_c1ceb18d",
       "range": {
         "startLine": 67,
         "startChar": 2,
