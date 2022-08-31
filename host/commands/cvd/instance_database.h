@@ -22,6 +22,7 @@
 #include <type_traits>
 #include <unordered_map>
 #include <unordered_set>
+#include <utility>
 
 #include "common/libs/utils/result.h"
 #include "host/commands/cvd/instance_group_record.h"
@@ -57,7 +58,7 @@ struct TypeDefinition {
 // TODO(kwstephenkim): make this per-user instance database
 class InstanceDatabase : public TypeDefinition<InstanceDatabase> {
  public:
-  InstanceDatabase() = default;
+  InstanceDatabase();
   bool IsEmpty() const;
   Result<Set<LocalInstanceGroup>> FindGroups(const Query& query);
   Result<Set<LocalInstanceGroup>> FindGroups(const Query& query) const;
@@ -69,6 +70,10 @@ class InstanceDatabase : public TypeDefinition<InstanceDatabase> {
                               Map<std::string, InstanceHandler>,
                               Map<std::string, ConstGroupHandler>,
                               Map<std::string, ConstInstanceHandler>>;
+  Result<Set<LocalInstanceGroup>> FindGroupsByHome(const Value& home);
+  //  Result<Set<LocalInstanceGroup>> FindGroupsByHome(const Value& home) const;
+  Result<Set<LocalInstance>> FindInstancesById(const Value& id);
+  Result<Set<LocalInstance>> FindInstancesById(const Value& id) const;
 
   template <typename T>
   Result<Set<T>> Find(const Query& query);
@@ -81,6 +86,17 @@ class InstanceDatabase : public TypeDefinition<InstanceDatabase> {
 
   template <typename T>
   const auto& GetHandlerMap() const;
+
+  using raw_group_handler_t =
+      Result<Set<LocalInstanceGroup>> InstanceHandler::*(const Value&);
+
+  Handler<LocalInstanceGroup> GetHandler(raw_group_handler_t& func) {
+    Handler<LocalInstanceGroup> handler =
+        [this, &func](const Value& v) -> Result<Set<LocalInstanceGroup>> {
+      return (this->*func)(v);
+    };
+    return handler;
+  }
 
   std::unordered_set<LocalInstanceGroup> local_instance_groups_;
   Handlers handlers_;

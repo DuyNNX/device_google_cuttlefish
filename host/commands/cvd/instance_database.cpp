@@ -16,8 +16,18 @@
 
 #include "host/commands/cvd/instance_database.h"
 
+#include <android-base/parseint.h>
+
 namespace cuttlefish {
 namespace instance_db {
+
+InstanceDatabase::InstanceDatabase() {
+  // std::function  := member function
+  Handler<LocalInstanceGroup> handler =
+      [this](const Value& v) -> Result<Set<LocalInstanceGroup>> {
+    return FindGroupsByHome(v);
+  };
+}
 
 bool InstanceDatabase::IsEmpty() const {
   return local_instance_groups_.empty();
@@ -78,6 +88,40 @@ Result<InstanceDatabase::Set<LocalInstance>> InstanceDatabase::FindInstances(
 Result<InstanceDatabase::Set<LocalInstance>> InstanceDatabase::FindInstances(
     const Query& query) const {
   return Find<LocalInstance>(query);
+}
+
+Result<InstanceDatabase::Set<LocalInstanceGroup>>
+InstanceDatabase::FindGroupsByHome(const std::string& home) {
+  InstanceDatabase::Set<LocalInstanceGroup> result;
+  for (const auto& group : local_instance_groups_) {
+    if (group.HomeDir() == home) {
+      result.insert(group);
+    }
+  }
+  if (result.size() > 1) {
+    return CF_ERR("There must be up to one InstanceGroup per one HOME, "
+                  << home);
+  }
+  return {result};
+}
+
+Result<InstanceDatabase::Set<LocalInstance>>
+InstanceDatabase::FindInstancesById(const std::string& id) {
+  InstanceDatabase::Set<LocalInstance> result;
+  int parsed_int = 0;
+  if (!android::base::ParseInt(id, &parsed_int)) {
+    return CF_ERR(id << " cannot be converted to an integer");
+  }
+  for (const auto& group : local_instance_groups_) {
+    auto instances = CF_EXPECT(group.FindById(parsed_int));
+    for (const auto& i : instances) {
+      result.insert(i);
+    }
+  }
+  if (result.size() > 1) {
+    return CF_ERR("There must be up to one Instance per one ID " << parsed_int);
+  }
+  return {result};
 }
 
 }  // namespace instance_db
