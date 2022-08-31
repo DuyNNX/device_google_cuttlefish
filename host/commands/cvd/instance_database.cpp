@@ -19,6 +19,45 @@
 namespace cuttlefish {
 namespace instance_db {
 
+template <typename T, typename F>
+void InstanceDatabase::Register(const std::string& key, F&& member_function) {
+  auto functor = std::bind(member_function, this, std::placeholders::_1);
+  auto& handler_map = std::get<Map<std::string, Handler<T>>>(handlers_);
+  handler_map[key] = functor;
+}
+
+template <typename T, typename F, typename... Args>
+void InstanceDatabase::Register(const std::string& key, F&& member_function,
+                                Args&&... args) {
+  Register(key, std::forward<F>(member_function));
+  Register(std::forward<Args>(args)...);
+}
+
+template <typename T, typename F>
+void InstanceDatabase::RegisterConst(const std::string& key,
+                                     F&& member_function) {
+  auto functor =
+      std::bind(member_function, std::placeholders::_1, std::placeholders::_2);
+  auto& handler_map = std::get<Map<std::string, ConstHandler<T>>>(handlers_);
+  handler_map[key] = functor;
+}
+
+template <typename T, typename F, typename... Args>
+void InstanceDatabase::RegisterConst(const std::string& key,
+                                     F&& member_function, Args&&... args) {
+  RegisterConst(key, std::forward<F>(member_function));
+  RegisterConst(std::forward<Args>(args)...);
+}
+
+InstanceDatabase::InstanceDatabase() {
+  Register<LocalInstanceGroup>("home", &InstanceDatabase::FindGroupsByHome);
+  RegisterConst<LocalInstanceGroup>("home",
+                                    &InstanceDatabase::FindGroupsByHomeConst);
+  Register<LocalInstance>("instance-id", &InstanceDatabase::FindInstancesById);
+  RegisterConst<LocalInstance>("instance-id",
+                               &InstanceDatabase::FindInstancesByIdConst);
+}
+
 bool InstanceDatabase::IsEmpty() const {
   return local_instance_groups_.empty();
 }
