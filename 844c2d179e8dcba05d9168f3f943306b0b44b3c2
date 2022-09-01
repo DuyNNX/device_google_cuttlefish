@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6319533_61fa1cde",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-01T18:44:21Z",
+      "side": 1,
+      "message": "Cuttlefish chooses the amount of memory at runtime, not compile time. The right place to put this seems to be [here](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/config/bootconfig_args.cpp) or [here](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/assemble_cvd/boot_config.cc).",
+      "range": {
+        "startLine": 260,
+        "startChar": 0,
+        "endLine": 260,
+        "endChar": 47
+      },
+      "revId": "844c2d179e8dcba05d9168f3f943306b0b44b3c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
