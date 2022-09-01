@@ -46,6 +46,30 @@
       },
       "revId": "844c2d179e8dcba05d9168f3f943306b0b44b3c2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e44b28d_bc0b695a",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-01T19:36:23Z",
+      "side": 1,
+      "message": "2048 is almost the minimum memory cuttlefish supports, if the requirement is that it\u0027s greater than the actual value then you have to pick something else.\nI still think you need to do it dynamically if you want to make this value useful at all. Cuttlefish doesn\u0027t have a real board, and some values that are usually static in other devices are set dynamically in Cuttlefish.",
+      "parentUuid": "5fdd9220_679f9f8e",
+      "range": {
+        "startLine": 260,
+        "startChar": 0,
+        "endLine": 260,
+        "endChar": 47
+      },
+      "revId": "844c2d179e8dcba05d9168f3f943306b0b44b3c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
