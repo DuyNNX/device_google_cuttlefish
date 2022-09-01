@@ -18,7 +18,7 @@ package {
 
 genrule {
     name: "init.wifi.sh_apex_srcs",
-    srcs: ["init.wifi.sh"],
+    srcs: ["init.wifi_src.sh"],
     out: ["init.wifi.sh_apex"],
     cmd: "sed -E 's/\\/vendor\\/bin\\/mac802/\\/apex\\/com.android.wifi.hal\\/bin\\/mac802/' $(in) > $(out)",
 }
@@ -36,7 +36,7 @@ sh_binary {
 
 sh_binary {
     name: "init.wifi.sh",
-    src: "init.wifi.sh",
+    src: "init.wifi_src.sh",
     vendor: true,
     init_rc: [
         "init.wifi.sh.rc",
