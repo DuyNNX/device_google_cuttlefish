@@ -22,6 +22,30 @@
       },
       "revId": "844c2d179e8dcba05d9168f3f943306b0b44b3c2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fdd9220_679f9f8e",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1889140
+      },
+      "writtenOn": "2022-09-01T19:09:09Z",
+      "side": 1,
+      "message": "The value in androidboot.ddr_size\u003d2048MB refers to a BOARD value and it might be different that the memory reported by /proc/meminfo (Memtotal). The only thing that is required is that it is greater than /proc/meminfo (Memtotal). \n\nandroidboot.ddr_size is a static value rather than a dynamic value. The main purpose of this value is to report the DDR size.",
+      "parentUuid": "d6319533_61fa1cde",
+      "range": {
+        "startLine": 260,
+        "startChar": 0,
+        "endLine": 260,
+        "endChar": 47
+      },
+      "revId": "844c2d179e8dcba05d9168f3f943306b0b44b3c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
