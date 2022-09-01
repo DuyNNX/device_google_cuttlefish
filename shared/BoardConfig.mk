@@ -257,6 +257,8 @@ endif
 
 BOARD_BOOTCONFIG += androidboot.hardware=cutf_cvm
 
+BOARD_BOOTCONFIG += androidboot.ddr_size=2048MB
+
 # TODO(b/182417593): Move all of these module options to modules.options
 # TODO(b/176860479): Remove once goldfish and cuttlefish share a wifi implementation
 BOARD_BOOTCONFIG += kernel.mac80211_hwsim.radios=0
