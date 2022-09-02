@@ -35,6 +35,7 @@ template <typename InstanceDatabase>
 struct TypeDefinition {
   using Value = std::string;
   using Query = std::pair<std::string, Value>;
+  using Queries = std::vector<Query>;
 
   template <typename T>
   using Set = std::unordered_set<T>;
@@ -81,6 +82,11 @@ class InstanceDatabase : public TypeDefinition<InstanceDatabase> {
    */
   bool RemoveInstanceGroup(const LocalInstanceGroup& group);
 
+  Result<Set<LocalInstanceGroup>> FindGroups(const Queries& queries);
+  Result<Set<LocalInstanceGroup>> FindGroups(const Queries& queries) const;
+  Result<Set<LocalInstance>> FindInstances(const Queries& queries);
+  Result<Set<LocalInstance>> FindInstances(const Queries& queries) const;
+
   Result<Set<LocalInstanceGroup>> FindGroups(const Query& query);
   Result<Set<LocalInstanceGroup>> FindGroups(const Query& query) const;
   Result<Set<LocalInstance>> FindInstances(const Query& query);
@@ -90,6 +96,11 @@ class InstanceDatabase : public TypeDefinition<InstanceDatabase> {
    * FindGroup/Instance method must be used when exactly one instance/group
    * is expected to match the query
    */
+  Result<LocalInstanceGroup> FindGroup(const Queries& queries);
+  Result<LocalInstanceGroup> FindGroup(const Queries& queries) const;
+  Result<LocalInstance> FindInstance(const Queries& queries);
+  Result<LocalInstance> FindInstance(const Queries& queries) const;
+
   Result<LocalInstanceGroup> FindGroup(const Query& query);
   Result<LocalInstanceGroup> FindGroup(const Query& query) const;
   Result<LocalInstance> FindInstance(const Query& query);
@@ -108,10 +119,22 @@ class InstanceDatabase : public TypeDefinition<InstanceDatabase> {
   Result<Set<T>> Find(const Query& query) const;
 
   template <typename T>
+  Result<Set<T>> Find(const Queries& queries);
+
+  template <typename T>
+  Result<Set<T>> Find(const Queries& queries) const;
+
+  template <typename T>
   Result<T> FindOne(const Query& query);
 
   template <typename T>
   Result<T> FindOne(const Query& query) const;
+
+  template <typename T>
+  Result<T> FindOne(const Queries& queries);
+
+  template <typename T>
+  Result<T> FindOne(const Queries& queries) const;
 
   template <typename T, typename F>
   void Register(const std::string& key, F&& member_function);
