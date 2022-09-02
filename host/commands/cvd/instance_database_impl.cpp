@@ -20,6 +20,33 @@
 
 namespace cuttlefish {
 namespace instance_db {
+Result<void> InstanceDatabase::AddInstanceGroup(
+    const std::string& home_dir, const std::string& host_binaries_dir) {
+  auto instance_groups =
+      CF_EXPECT(Find<LocalInstanceGroup>(Query("home", home_dir)));
+  if (!instance_groups.empty()) {
+    return CF_ERR(home_dir << " is already taken");
+  }
+  local_instance_groups_.emplace(home_dir, host_binaries_dir);
+}
+
+Result<void> InstanceDatabase::AddInstance(const LocalInstanceGroup& group,
+                                           const int id) {
+  auto itr = local_instance_groups_.find(group);
+  if (itr == local_instance_groups_.end()) {
+    return CF_ERR("Group at " << group.HomeDir() << " does not exist "
+                              << "inside the Instance Database");
+  }
+  return itr->AddInstance(id);
+}
+
+bool InstanceDatabase::RemoveInstanceGroup(const LocalInstanceGroup& group) {
+  if (local_instance_groups_.find(group) == local_instance_groups_.end()) {
+    return false;
+  }
+  local_instance_groups_.erase(group);
+  return true;
+}
 
 Result<InstanceDatabase::Set<LocalInstanceGroup>>
 InstanceDatabase::FindGroupsByHome(const std::string& home) {
