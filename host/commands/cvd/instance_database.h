@@ -82,10 +82,21 @@ class InstanceDatabase : public TypeDefinition<InstanceDatabase> {
   Result<Set<LocalInstanceGroup>> FindGroups(const Query& query) const;
   Result<Set<LocalInstance>> FindInstances(const Query& query) const;
 
+  /*
+   * FindGroup/Instance method must be used when exactly one instance/group
+   * is expected to match the query
+   */
+  Result<LocalInstanceGroup> FindGroup(const Query& query) const;
+  Result<LocalInstance> FindInstance(const Query& query) const;
+
  private:
   template <typename T>
   Result<Set<T>> Find(const Query& query,
                       const Map<FieldName, ConstHandler<T>>& handler_map) const;
+
+  template <typename T>
+  Result<T> FindOne(const Query& query,
+                    const Map<FieldName, ConstHandler<T>>& handler_map) const;
 
   template <typename T>
   void Register(const FieldName& field, ConstHandler<T>&& f,
