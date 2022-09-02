@@ -70,6 +70,30 @@
       },
       "revId": "844c2d179e8dcba05d9168f3f943306b0b44b3c2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fddfc14_c86dcc4b",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1889140
+      },
+      "writtenOn": "2022-09-02T02:25:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e44b28d_bc0b695a",
+      "range": {
+        "startLine": 260,
+        "startChar": 0,
+        "endLine": 260,
+        "endChar": 47
+      },
+      "revId": "844c2d179e8dcba05d9168f3f943306b0b44b3c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
