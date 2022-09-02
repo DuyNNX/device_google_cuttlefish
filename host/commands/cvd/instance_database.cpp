@@ -16,6 +16,8 @@
 
 #include "host/commands/cvd/instance_database.h"
 
+#include "host/commands/cvd/instance_database_utils.h"
+
 namespace cuttlefish {
 namespace instance_db {
 
@@ -100,6 +102,34 @@ Result<InstanceDatabase::Set<T>> InstanceDatabase::Find(
 }
 
 template <typename T>
+Result<InstanceDatabase::Set<T>> InstanceDatabase::Find(
+    const Queries& queries) {
+  if (queries.empty()) {
+    return CF_ERR("Queries must not be empty");
+  }
+  auto first_set = CF_EXPECT(Find<T>(queries[0]));
+  for (int i = 1; i < queries.size(); i++) {
+    auto subset = CF_EXPECT(Find<T>(queries[i]));
+    first_set = Intersection(first_set, subset);
+  }
+  return {first_set};
+}
+
+template <typename T>
+Result<InstanceDatabase::Set<T>> InstanceDatabase::Find(
+    const Queries& queries) const {
+  if (queries.empty()) {
+    return CF_ERR("Queries must not be empty");
+  }
+  auto first_set = CF_EXPECT(Find<T>(queries[0]));
+  for (int i = 1; i < queries.size(); i++) {
+    auto subset = CF_EXPECT(Find<T>(queries[i]));
+    first_set = Intersection(first_set, subset);
+  }
+  return {first_set};
+}
+
+template <typename T>
 Result<T> InstanceDatabase::FindOne(const Query& query) {
   auto set = CF_EXPECT(Find<T>(query));
   if (set.size() != 1) {
@@ -119,41 +149,99 @@ Result<T> InstanceDatabase::FindOne(const Query& query) const {
   return {*set.cbegin()};
 }
 
+template <typename T>
+Result<T> InstanceDatabase::FindOne(const Queries& queries) {
+  auto set = CF_EXPECT(Find<T>(queries));
+  if (set.size() != 1) {
+    return CF_ERR("Only one Instance (Group) is expected but "
+                  << set.size() << " was found.");
+  }
+  return {*set.begin()};
+}
+
+template <typename T>
+Result<T> InstanceDatabase::FindOne(const Queries& queries) const {
+  auto set = CF_EXPECT(Find<T>(queries));
+  if (set.size() != 1) {
+    return CF_ERR("Only one Instance (Group) is expected but "
+                  << set.size() << " was found.");
+  }
+  return {*set.cbegin()};
+}
+
+Result<InstanceDatabase::Set<LocalInstanceGroup>> InstanceDatabase::FindGroups(
+    const Queries& queries) {
+  return Find<LocalInstanceGroup>(queries);
+}
+
+Result<InstanceDatabase::Set<LocalInstanceGroup>> InstanceDatabase::FindGroups(
+    const Queries& queries) const {
+  return Find<LocalInstanceGroup>(queries);
+}
+
+Result<InstanceDatabase::Set<LocalInstance>> InstanceDatabase::FindInstances(
+    const Queries& queries) {
+  return Find<LocalInstance>(queries);
+}
+
+Result<InstanceDatabase::Set<LocalInstance>> InstanceDatabase::FindInstances(
+    const Queries& queries) const {
+  return Find<LocalInstance>(queries);
+}
+
+Result<LocalInstanceGroup> InstanceDatabase::FindGroup(const Queries& queries) {
+  return FindOne<LocalInstanceGroup>(queries);
+}
+
+Result<LocalInstanceGroup> InstanceDatabase::FindGroup(
+    const Queries& queries) const {
+  return FindOne<LocalInstanceGroup>(queries);
+}
+
+Result<LocalInstance> InstanceDatabase::FindInstance(const Queries& queries) {
+  return FindOne<LocalInstance>(queries);
+}
+
+Result<LocalInstance> InstanceDatabase::FindInstance(
+    const Queries& queries) const {
+  return FindOne<LocalInstance>(queries);
+}
+
 Result<InstanceDatabase::Set<LocalInstanceGroup>> InstanceDatabase::FindGroups(
     const Query& query) {
-  return Find<LocalInstanceGroup>(query);
+  return FindGroups(std::vector<Query>{query});
 }
 
 Result<InstanceDatabase::Set<LocalInstanceGroup>> InstanceDatabase::FindGroups(
     const Query& query) const {
-  return Find<LocalInstanceGroup>(query);
+  return FindGroups(std::vector<Query>{query});
 }
 
 Result<InstanceDatabase::Set<LocalInstance>> InstanceDatabase::FindInstances(
     const Query& query) {
-  return Find<LocalInstance>(query);
+  return FindInstances(std::vector<Query>{query});
 }
 
 Result<InstanceDatabase::Set<LocalInstance>> InstanceDatabase::FindInstances(
     const Query& query) const {
-  return Find<LocalInstance>(query);
+  return FindInstances(std::vector<Query>{query});
 }
 
 Result<LocalInstanceGroup> InstanceDatabase::FindGroup(const Query& query) {
-  return FindOne<LocalInstanceGroup>(query);
+  return FindGroup(std::vector<Query>{query});
 }
 
 Result<LocalInstanceGroup> InstanceDatabase::FindGroup(
     const Query& query) const {
-  return FindOne<LocalInstanceGroup>(query);
+  return FindGroup(std::vector<Query>{query});
 }
 
 Result<LocalInstance> InstanceDatabase::FindInstance(const Query& query) {
-  return FindOne<LocalInstance>(query);
+  return FindInstance(std::vector<Query>{query});
 }
 
 Result<LocalInstance> InstanceDatabase::FindInstance(const Query& query) const {
-  return FindOne<LocalInstance>(query);
+  return FindInstance(std::vector<Query>{query});
 }
 
 }  // namespace instance_db
