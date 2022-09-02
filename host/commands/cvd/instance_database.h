@@ -86,6 +86,15 @@ class InstanceDatabase : public TypeDefinition<InstanceDatabase> {
   Result<Set<LocalInstance>> FindInstances(const Query& query);
   Result<Set<LocalInstance>> FindInstances(const Query& query) const;
 
+  /*
+   * FindGroup/Instance method must be used when exactly one instance/group
+   * is expected to match the query
+   */
+  Result<LocalInstanceGroup> FindGroup(const Query& query);
+  Result<LocalInstanceGroup> FindGroup(const Query& query) const;
+  Result<LocalInstance> FindInstance(const Query& query);
+  Result<LocalInstance> FindInstance(const Query& query) const;
+
  private:
   using Handlers = std::tuple<Map<std::string, GroupHandler>,
                               Map<std::string, InstanceHandler>,
@@ -97,6 +106,12 @@ class InstanceDatabase : public TypeDefinition<InstanceDatabase> {
 
   template <typename T>
   Result<Set<T>> Find(const Query& query) const;
+
+  template <typename T>
+  Result<T> FindOne(const Query& query);
+
+  template <typename T>
+  Result<T> FindOne(const Query& query) const;
 
   template <typename T, typename F>
   void Register(const std::string& key, F&& member_function);
