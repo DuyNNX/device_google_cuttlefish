@@ -99,6 +99,26 @@ Result<InstanceDatabase::Set<T>> InstanceDatabase::Find(
   return (itr->second)(this, value);
 }
 
+template <typename T>
+Result<T> InstanceDatabase::FindOne(const Query& query) {
+  auto set = CF_EXPECT(Find<T>(query));
+  if (set.size() != 1) {
+    return CF_ERR("Only one Instance (Group) is expected but "
+                  << set.size() << " was found.");
+  }
+  return {*set.begin()};
+}
+
+template <typename T>
+Result<T> InstanceDatabase::FindOne(const Query& query) const {
+  auto set = CF_EXPECT(Find<T>(query));
+  if (set.size() != 1) {
+    return CF_ERR("Only one Instance (Group) is expected but "
+                  << set.size() << " was found.");
+  }
+  return {*set.cbegin()};
+}
+
 Result<InstanceDatabase::Set<LocalInstanceGroup>> InstanceDatabase::FindGroups(
     const Query& query) {
   return Find<LocalInstanceGroup>(query);
@@ -117,6 +137,23 @@ Result<InstanceDatabase::Set<LocalInstance>> InstanceDatabase::FindInstances(
 Result<InstanceDatabase::Set<LocalInstance>> InstanceDatabase::FindInstances(
     const Query& query) const {
   return Find<LocalInstance>(query);
+}
+
+Result<LocalInstanceGroup> InstanceDatabase::FindGroup(const Query& query) {
+  return FindOne<LocalInstanceGroup>(query);
+}
+
+Result<LocalInstanceGroup> InstanceDatabase::FindGroup(
+    const Query& query) const {
+  return FindOne<LocalInstanceGroup>(query);
+}
+
+Result<LocalInstance> InstanceDatabase::FindInstance(const Query& query) {
+  return FindOne<LocalInstance>(query);
+}
+
+Result<LocalInstance> InstanceDatabase::FindInstance(const Query& query) const {
+  return FindOne<LocalInstance>(query);
 }
 
 }  // namespace instance_db
