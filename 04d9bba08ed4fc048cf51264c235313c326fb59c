@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a818ce5_987b912c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-02T19:49:06Z",
+      "side": 1,
+      "message": "Removed `CHECK`. Was told to replace `CHECK` with `Result`. Naturally, replaced `std::optional` with `Result`. ",
+      "revId": "04d9bba08ed4fc048cf51264c235313c326fb59c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
