@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "681c3669_d103711f",
+        "filename": "tools/create_base_image.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-02T22:35:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c415cdf8_7b189d79",
+      "range": {
+        "startLine": 207,
+        "startChar": 46,
+        "endLine": 207,
+        "endChar": 60
+      },
+      "revId": "dd96e894a652996b0151a6cf778be71948ff10ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d4429ee_eee6d678",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-02T01:17:02Z",
       "side": 1,
       "message": "if packages built in this second call have common names with packages built in the first call could these be overridden, it\u0027s not clear to me if packages are built into different directories.",
+      "range": {
+        "startLine": 313,
+        "startChar": 1,
+        "endLine": 313,
+        "endChar": 93
+      },
+      "revId": "dd96e894a652996b0151a6cf778be71948ff10ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72ae105c_d27ad16b",
+        "filename": "tools/create_base_image.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-02T22:35:05Z",
+      "side": 1,
+      "message": "All packages are built in the same directory, this code assumes no packages with the same name exist. This is a safe assumption to make since you can\u0027t install two different packages with the same name and this code wouldn\u0027t know which one to choose.",
+      "parentUuid": "4d4429ee_eee6d678",
       "range": {
         "startLine": 313,
         "startChar": 1,
