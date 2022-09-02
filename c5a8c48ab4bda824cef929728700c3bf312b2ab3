@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bafb640_9149d408",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1068291
+      },
+      "writtenOn": "2022-09-02T10:39:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1342ea1_637990bd",
+      "range": {
+        "startLine": 269,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 5
+      },
+      "revId": "c5a8c48ab4bda824cef929728700c3bf312b2ab3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5164ef6a_5ad7714e",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93d67e74_248e958d",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1068291
+      },
+      "writtenOn": "2022-09-02T10:39:07Z",
+      "side": 1,
+      "message": "Ok, thank you. I have retained this change and removed the TV device specific changes. I ran the test on a local cuttlefish phone device, all the tests pass.",
+      "parentUuid": "5164ef6a_5ad7714e",
+      "range": {
+        "startLine": 802,
+        "startChar": 0,
+        "endLine": 808,
+        "endChar": 35
+      },
+      "revId": "c5a8c48ab4bda824cef929728700c3bf312b2ab3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40e73d86_7373ed38",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-08-30T15:13:12Z",
       "side": 1,
       "message": "If we keep these here (see other comment), then we can wait for aosp/2194100 to be submitted (waiting on flaky presubmits) and rebase this to avoid the merge conflict in internal.",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 194,
+        "endChar": 37
+      },
+      "revId": "c5a8c48ab4bda824cef929728700c3bf312b2ab3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f8529e1_1709cb0b",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1068291
+      },
+      "writtenOn": "2022-09-02T10:39:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40e73d86_7373ed38",
       "range": {
         "startLine": 193,
         "startChar": 0,
