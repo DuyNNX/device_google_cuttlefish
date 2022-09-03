@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "491052f8_491c2183",
+        "filename": "host/commands/cvd/instance_group_record.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-03T00:55:25Z",
+      "side": 1,
+      "message": "Is this future-proofing for being able to add instances to instance groups dynamically? That is not supported now.\n\nThe alternative would be accepting a container of these in the constructor, but I could see that making the constructor more complicated.",
+      "range": {
+        "startLine": 52,
+        "startChar": 33,
+        "endLine": 52,
+        "endChar": 44
+      },
+      "revId": "c420d7c8eb41aae49d396754a455900b40fd9ce9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

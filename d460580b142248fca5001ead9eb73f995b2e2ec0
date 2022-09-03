@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21039f7e_fb83fa90",
+        "filename": "host/commands/cvd/instance_group_record.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-03T00:55:25Z",
+      "side": 1,
+      "message": "nit: outdated now that there is no `parent_`?",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 5
+      },
+      "revId": "d460580b142248fca5001ead9eb73f995b2e2ec0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
