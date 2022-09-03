@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f29fed9_771f5f70",
+        "filename": "host/frontend/webrtc/kml_locations_handler.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-03T01:32:05Z",
+      "side": 1,
+      "message": "nit: Can these be `DEBUG` to spam `stderr` a bit less?",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 10
+      },
+      "revId": "e953b66e56192175b6b6e47fe4cadaa828c95592",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
