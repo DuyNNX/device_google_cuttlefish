@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91e21d84_c0cf82f2",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-03T01:39:30Z",
+      "side": 1,
+      "message": "This will crash the server if a user sends an improperly formatted message, and won\u0027t even inform the user in the UI of the issue directly. Can this fail in a softer way?\n\nThe `CHECK`s on `CuttlefishConfig::Get()` seem more reasonable because it\u0027s unrelated to user input and more likely detecting an implementation mistake elsewhere if they fail, but this one is tied directly to user input.",
+      "range": {
+        "startLine": 345,
+        "startChar": 4,
+        "endLine": 345,
+        "endChar": 64
+      },
+      "revId": "5e716a0cbed160c82930920437a8b6d974bb399a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
