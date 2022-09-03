@@ -249,7 +249,7 @@ class CvdCommandHandler : public CvdServerHandler {
     // used by subcommands when locating the CuttlefishConfig.
     if (request.Message().command_request().env().count(
             kCuttlefishConfigEnvVarName) == 0) {
-      auto config_path = GetCuttlefishConfigPath(home);
+      auto config_path = instance_manager_.GetCuttlefishConfigPath(home);
       if (config_path.ok()) {
         command.AddEnvironmentVariable(kCuttlefishConfigEnvVarName,
                                        *config_path);
