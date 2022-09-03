@@ -80,6 +80,8 @@ class InstanceDatabase : public TypeDefinition<InstanceDatabase> {
    *  RemoveInstanceGroup(group)
    */
   bool RemoveInstanceGroup(const LocalInstanceGroup& group);
+  const auto& InstanceGroups() const { return local_instance_groups_; }
+  void Clear();
 
   Result<Set<LocalInstanceGroup>> FindGroups(const Query& query) const;
   Result<Set<LocalInstanceGroup>> FindGroups(const Queries& queries) const;
