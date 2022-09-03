@@ -16,8 +16,8 @@
 
 #pragma once
 
-#include <map>
 #include <mutex>
+#include <set>
 #include <string>
 
 #include <fruit/fruit.h>
@@ -26,6 +26,7 @@
 
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/result.h"
+#include "host/commands/cvd/instance_database.h"
 #include "host/commands/cvd/instance_lock.h"
 
 namespace cuttlefish {
@@ -44,20 +45,31 @@ class InstanceManager {
   INJECT(InstanceManager(InstanceLockFileManager&));
 
   bool HasInstanceGroups() const;
-  void SetInstanceGroup(const InstanceGroupDir&, const InstanceGroupInfo&);
+  Result<void> SetInstanceGroup(const InstanceGroupDir&,
+                                const InstanceGroupInfo&);
   void RemoveInstanceGroup(const InstanceGroupDir&);
   Result<InstanceGroupInfo> GetInstanceGroup(const InstanceGroupDir&) const;
 
   cvd::Status CvdClear(const SharedFD& out, const SharedFD& err);
   cvd::Status CvdFleet(const SharedFD& out, const std::string& envconfig) const;
 
+  Result<std::string> GetCuttlefishConfigPath(
+      const std::string& assembly_dir) const;
+
  private:
+  static void IssueStatusCommand(const SharedFD& out,
+                                 const std::string& config_file_path,
+                                 const instance_db::LocalInstanceGroup& group);
+  void IssueStopCommand(const SharedFD& out, const SharedFD& err,
+                        const std::string& config_file_path,
+                        const instance_db::LocalInstanceGroup& group);
+
   InstanceLockFileManager& lock_manager_;
 
   mutable std::mutex instance_groups_mutex_;
-  std::map<InstanceGroupDir, InstanceGroupInfo> instance_groups_;
-};
+  instance_db::InstanceDatabase instance_db_;
 
-Result<std::string> GetCuttlefishConfigPath(const std::string& assembly_dir);
+  using Query = instance_db::InstanceDatabase::Query;
+};
 
 }  // namespace cuttlefish
