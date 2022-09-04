@@ -210,6 +210,20 @@ class CvdCommandHandler : public CvdServerHandler {
           instance_manager_.CvdClear(request.Out(), request.Err());
       return response;
     } else if (bin == kFleetBin) {
+      bool is_help = false;
+      for (const auto& arg : args) {
+        if (arg == "--help" || arg == "-help") {
+          is_help = true;
+          break;
+        }
+      }
+      if (is_help) {
+        *response.mutable_status() = instance_manager_.CvdFleetHelp(
+            request.Out(), request.Err(),
+            host_artifacts_path->second + "/bin/");
+        return response;
+      }
+
       auto env_config = request.Message().command_request().env().find(
           kCuttlefishConfigEnvVarName);
       std::string config_path;

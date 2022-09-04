@@ -50,6 +50,8 @@ class InstanceManager {
 
   cvd::Status CvdClear(const SharedFD& out, const SharedFD& err);
   cvd::Status CvdFleet(const SharedFD& out, const std::string& envconfig) const;
+  cvd::Status CvdFleetHelp(const SharedFD& out, const SharedFD& err,
+                           const std::string& host_tool_dir) const;
 
  private:
   InstanceLockFileManager& lock_manager_;
