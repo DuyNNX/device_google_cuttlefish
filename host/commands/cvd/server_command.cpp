@@ -210,14 +210,26 @@ class CvdCommandHandler : public CvdServerHandler {
           instance_manager_.CvdClear(request.Out(), request.Err());
       return response;
     } else if (bin == kFleetBin) {
-      auto env_config = request.Message().command_request().env().find(
-          kCuttlefishConfigEnvVarName);
-      std::string config_path;
-      if (env_config != request.Message().command_request().env().end()) {
-        config_path = env_config->second;
+      bool is_help = false;
+      for (const auto& arg : args) {
+        if (arg == "--help" || arg == "-help") {
+          is_help = true;
+          break;
+        }
       }
-      *response.mutable_status() =
-          instance_manager_.CvdFleet(request.Out(), config_path);
+      if (!is_help) {
+        auto env_config = request.Message().command_request().env().find(
+            kCuttlefishConfigEnvVarName);
+        std::string config_path;
+        if (env_config != request.Message().command_request().env().end()) {
+          config_path = env_config->second;
+        }
+        *response.mutable_status() =
+            instance_manager_.CvdFleet(request.Out(), config_path);
+        return response;
+      }
+      *response.mutable_status() = instance_manager_.CvdFleetHelp(
+          request.Out(), request.Err(), host_artifacts_path->second + "/bin/");
       return response;
     } else if (bin == kStartBin) {
       InstanceNumsCalculator calculator;

@@ -124,6 +124,23 @@ cvd::Status InstanceManager::CvdFleet(const SharedFD& out,
   return status;
 }
 
+cvd::Status InstanceManager::CvdFleetHelp(
+    const SharedFD& out, const SharedFD& err,
+    const std::string& host_tool_dir) const {
+  Command command(host_tool_dir + kStatusBin);
+  // Delete the instance dirs.
+  command.AddParameter("--help");
+  command.RedirectStdIO(Subprocess::StdIOChannel::kStdOut, out);
+  command.RedirectStdIO(Subprocess::StdIOChannel::kStdErr, err);
+  if (int wait_result = command.Start().Wait(); wait_result != 0) {
+    WriteAll(out, "      (unknown instance status error)");
+  }
+  WriteAll(out, "\n");
+  cvd::Status status;
+  status.set_code(cvd::Status::OK);
+  return status;
+}
+
 cvd::Status InstanceManager::CvdClear(const SharedFD& out,
                                       const SharedFD& err) {
   std::lock_guard lock(instance_groups_mutex_);
