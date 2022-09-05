@@ -39,32 +39,6 @@
 #include "host/libs/config/instance_nums.h"
 
 namespace cuttlefish {
-namespace {
-
-constexpr char kHostBugreportBin[] = "cvd_internal_host_bugreport";
-constexpr char kStartBin[] = "cvd_internal_start";
-constexpr char kLnBin[] = "ln";
-constexpr char kMkdirBin[] = "mkdir";
-
-constexpr char kClearBin[] = "clear_placeholder";  // Unused, runs CvdClear()
-constexpr char kFleetBin[] = "fleet_placeholder";  // Unused, runs CvdFleet()
-
-const std::map<std::string, std::string> CommandToBinaryMap = {
-    {"host_bugreport", kHostBugreportBin},
-    {"cvd_host_bugreport", kHostBugreportBin},
-    {"start", kStartBin},
-    {"launch_cvd", kStartBin},
-    {"status", kStatusBin},
-    {"cvd_status", kStatusBin},
-    {"stop", kStopBin},
-    {"stop_cvd", kStopBin},
-    {"clear", kClearBin},
-    {"mkdir", kMkdirBin},
-    {"ln", kLnBin},
-    {"fleet", kFleetBin},
-};
-
-}  // namespace
 
 class SubprocessWaiter {
  public:
@@ -310,6 +284,34 @@ class CvdCommandHandler : public CvdServerHandler {
   SubprocessWaiter& subprocess_waiter_;
   std::mutex interruptible_;
   bool interrupted_ = false;
+
+  static constexpr char kHostBugreportBin[] = "cvd_internal_host_bugreport";
+  static constexpr char kStartBin[] = "cvd_internal_start";
+  static constexpr char kLnBin[] = "ln";
+  static constexpr char kMkdirBin[] = "mkdir";
+
+  static constexpr char kClearBin[] =
+      "clear_placeholder";  // Unused, runs CvdClear()
+  static constexpr char kFleetBin[] =
+      "fleet_placeholder";  // Unused, runs CvdFleet()
+
+  static const std::map<std::string, std::string> CommandToBinaryMap;
+};
+
+const std::map<std::string, std::string> CvdCommandHandler::CommandToBinaryMap =
+    {
+        {"host_bugreport", kHostBugreportBin},
+        {"cvd_host_bugreport", kHostBugreportBin},
+        {"start", kStartBin},
+        {"launch_cvd", kStartBin},
+        {"status", kStatusBin},
+        {"cvd_status", kStatusBin},
+        {"stop", kStopBin},
+        {"stop_cvd", kStopBin},
+        {"clear", kClearBin},
+        {"mkdir", kMkdirBin},
+        {"ln", kLnBin},
+        {"fleet", kFleetBin},
 };
 
 class CvdFetchHandler : public CvdServerHandler {
