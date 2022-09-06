@@ -62,6 +62,8 @@ class InstanceDatabase : public TypeDefinition<InstanceDatabase> {
   InstanceDatabase();
   bool IsEmpty() const;
 
+  Result<std::string> GetCuttlefishConfigPath(const std::string& home) const;
+
   // returns CF_ERR if the home_directory is already taken
   Result<void> AddInstanceGroup(const std::string& home_dir,
                                 const std::string& host_binaries_dir);
