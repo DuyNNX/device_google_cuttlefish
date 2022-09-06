@@ -18,7 +18,9 @@ PRODUCT_VENDOR_PROPERTIES += \
     ro.camerax.extensions.enabled=true
 
 # Enable CameraX extension sample
-PRODUCT_PACKAGES += androidx.camera.extensions.impl sample_camera_extensions.xml
+PRODUCT_PACKAGES += \
+    androidx.camera.extensions.impl.advanced advancedSample_camera_extensions.xml \
+    libencoderjpeg_jni
 
 PRODUCT_SOONG_NAMESPACES += hardware/google/camera
 PRODUCT_SOONG_NAMESPACES += hardware/google/camera/devices/EmulatedCamera
