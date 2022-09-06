@@ -16,6 +16,7 @@
 
 #pragma once
 
+#include <cstdint>
 #include <optional>
 #include <string>
 #include <vector>
@@ -38,8 +39,13 @@ class CvdClient {
   Result<void> HandleAcloud(std::vector<std::string>& args,
                             const std::vector<std::string>& env,
                             const std::string& host_tool_directory);
+  /**
+   * local_uid should be given/used only if the client is local to the
+   * cvd server, and is the uid of the client user's uid.
+   */
   Result<void> HandleCommand(std::vector<std::string> args,
-                             std::vector<std::string> env);
+                             std::vector<std::string> env,
+                             std::optional<std::uint64_t> local_uid);
   Result<std::string> HandleVersion(const std::string& host_tool_directory);
 
  private:
