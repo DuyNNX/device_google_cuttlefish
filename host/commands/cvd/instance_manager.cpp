@@ -40,7 +40,7 @@ namespace cuttlefish {
 Result<std::string> InstanceManager::GetCuttlefishConfigPath(
     const std::string& home) const {
   auto group = CF_EXPECT(instance_db_.FindGroup({"home", home}));
-  return group.GetCuttlefishConfigPath();
+  return {group.GetCuttlefishConfigPath()};
 }
 
 InstanceManager::InstanceManager(InstanceLockFileManager& lock_manager)
