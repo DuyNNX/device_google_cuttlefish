@@ -186,7 +186,8 @@ Result<void> CvdClient::StopCvdServer(bool clear) {
 }
 
 Result<void> CvdClient::HandleCommand(std::vector<std::string> args,
-                                      std::vector<std::string> env) {
+                                      std::vector<std::string> env,
+                                      std::optional<std::uint64_t> local_uid) {
   cvd::Request request;
   auto command_request = request.mutable_command_request();
   for (const std::string& arg : args) {
@@ -204,6 +205,9 @@ Result<void> CvdClient::HandleCommand(std::vector<std::string> args,
   std::unique_ptr<char, void (*)(void*)> cwd(getcwd(nullptr, 0), &free);
   command_request->set_working_directory(cwd.get());
   command_request->set_wait_behavior(cvd::WAIT_BEHAVIOR_COMPLETE);
+  if (local_uid) {
+    command_request->set_local_uid(*local_uid);
+  }
 
   std::optional<SharedFD> exe_fd;
   if (args.size() > 2 && android::base::Basename(args[0]) == "cvd" &&
@@ -310,14 +314,14 @@ Result<void> CvdClient::HandleAcloud(std::vector<std::string>& args,
   }
 
   args[0] = "try-acloud";
-  auto attempt = HandleCommand(args, env);
+  auto attempt = HandleCommand(args, env, std::nullopt);
   if (!attempt.ok()) {
     CallPythonAcloud(args);
     // no return
   }
 
   args[0] = "acloud";
-  CF_EXPECT(HandleCommand(args, env));
+  CF_EXPECT(HandleCommand(args, env, std::nullopt));
   return {};
 }
 
