@@ -23,6 +23,12 @@
 namespace cuttlefish {
 namespace instance_db {
 
+Result<std::string> InstanceDatabase::GetCuttlefishConfigPath(
+    const std::string& home) const {
+  auto group = CF_EXPECT(FindGroup(Query("home", home)));
+  return group.GetCuttlefishConfigPath();
+}
+
 void InstanceDatabase::Clear() { local_instance_groups_.clear(); }
 
 Result<void> InstanceDatabase::AddInstanceGroup(
