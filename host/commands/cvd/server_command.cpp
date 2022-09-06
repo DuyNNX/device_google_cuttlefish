@@ -16,6 +16,7 @@
 
 #include "host/commands/cvd/server.h"
 
+#include <optional>
 #include <set>
 #include <string>
 #include <vector>
@@ -68,6 +69,7 @@ class CvdCommandHandler : public CvdServerHandler {
     auto invocation = ParseInvocation(request.Message());
 
     auto subcommand_bin = command_to_binary_map_.find(invocation.command);
+
     CF_EXPECT(subcommand_bin != command_to_binary_map_.end());
     auto bin = subcommand_bin->second;
 
@@ -97,27 +99,11 @@ class CvdCommandHandler : public CvdServerHandler {
       *response.mutable_status() =
           instance_manager_.CvdClear(request.Out(), request.Err());
       return response;
-    } else if (bin == kFleetBin) {
-      bool is_help = false;
-      for (const auto& arg : args) {
-        if (arg == "--help" || arg == "-help") {
-          is_help = true;
-          break;
-        }
-      }
-      if (!is_help) {
-        auto env_config = request.Message().command_request().env().find(
-            kCuttlefishConfigEnvVarName);
-        std::string config_path;
-        if (env_config != request.Message().command_request().env().end()) {
-          config_path = env_config->second;
-        }
-        *response.mutable_status() =
-            instance_manager_.CvdFleet(request.Out(), config_path);
-        return response;
-      }
-      *response.mutable_status() = instance_manager_.CvdFleetHelp(
-          request.Out(), request.Err(), host_artifacts_path->second + "/bin/");
+    }
+
+    if (bin == kFleetBin) {
+      *response.mutable_status() =
+          HandleCvdFleet(request, args, host_artifacts_path->second);
       return response;
     }
 
@@ -193,6 +179,19 @@ class CvdCommandHandler : public CvdServerHandler {
   }
 
  private:
+  cvd::Status HandleCvdFleet(const RequestWithStdio& request,
+                             const std::vector<std::string>& args,
+                             const std::string& host_artifacts_path) {
+    auto env_config = request.Message().command_request().env().find(
+        kCuttlefishConfigEnvVarName);
+    std::optional<std::string> config_path = std::nullopt;
+    if (env_config != request.Message().command_request().env().end()) {
+      config_path = env_config->second;
+    }
+    return instance_manager_.CvdFleet(request.Out(), request.Err(), config_path,
+                                      host_artifacts_path, args);
+  }
+
   InstanceManager& instance_manager_;
   SubprocessWaiter& subprocess_waiter_;
   std::mutex interruptible_;
