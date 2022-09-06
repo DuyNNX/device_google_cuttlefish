@@ -81,5 +81,9 @@ message CommandRequest {
   map<string, string> env = 2;
   string working_directory = 3;
   WaitBehavior wait_behavior = 4;
+
+  uint64 local_uid = 5;
+  // TODO(kwstephenkim): add selector arguments in SelectorMessage
+  // e.g. Selector Message selector_options = 6
 }
 message CommandResponse {}
