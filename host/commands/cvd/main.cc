@@ -14,6 +14,9 @@
  * limitations under the License.
  */
 
+#include <unistd.h>
+
+#include <cstdint>
 #include <iostream>
 #include <optional>
 #include <string>
@@ -132,7 +135,8 @@ Result<void> CvdMain(int argc, char** argv, char** envp) {
   }
 
   // TODO(schuffelen): Deduplicate when calls to setenv are removed.
-  CF_EXPECT(client.HandleCommand(args, env));
+  std::optional<std::uint64_t> local_uid = static_cast<std::uint64_t>(getuid());
+  CF_EXPECT(client.HandleCommand(args, env, local_uid));
   return {};
 }
 
