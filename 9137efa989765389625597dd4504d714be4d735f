@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b01c22bd_af5713af",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-07T23:16:20Z",
+      "side": 1,
+      "message": "Be careful here about the first element in `exec_args`. The called process will treat `exec_args[0]` as its own filename, meaning that correctly using this process would look like `process_restarter \u003ccode\u003e \u003cpath\u003e \u003cname\u003e \u003cflag1\u003e \u003cflag2\u003e` to invoke the target process in a \"standard\" way.",
+      "range": {
+        "startLine": 43,
+        "startChar": 28,
+        "endLine": 43,
+        "endChar": 37
+      },
+      "revId": "9137efa989765389625597dd4504d714be4d735f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbb53f51_184b8742",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-07T23:16:20Z",
+      "side": 1,
+      "message": "Same concept as the build warning, but please use `android::base::ParseInt` instead [(link)](https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/parseint.h;l\u003d96;drc\u003db7c6e5a1840a0f5875e0bbe839545ef1849ce564).\n\nDoing the string parsing inside of `RunProcessRestarter` would also allow using `CF_EXPECT` for failures.",
+      "range": {
+        "startLine": 63,
+        "startChar": 38,
+        "endLine": 63,
+        "endChar": 42
+      },
+      "revId": "9137efa989765389625597dd4504d714be4d735f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c088362b_d3ed69dc",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-07T23:16:20Z",
+      "side": 1,
+      "message": "Please check `argc` before accessing `argv[1]` and `argv[2]` to make sure that `argv` is actually long enough, otherwise this could access invalid memory.\n\nAlternatively this could use [gflags](https://gflags.github.io/gflags/) or our own [command line parser](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/flag_parser.h;drc\u003d0cfd0f5bffeaadf6a0029b5b9c0e4a54d659ea7c).",
+      "range": {
+        "startLine": 63,
+        "startChar": 47,
+        "endLine": 63,
+        "endChar": 50
+      },
+      "revId": "9137efa989765389625597dd4504d714be4d735f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0419166a_854b7c8b",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-07T23:16:20Z",
+      "side": 1,
+      "message": "nit: there are two `run` arguments being given to `crosvm` now. Due to the comment mentioned about `execvp` in `process_restarter`, one of them is likely being treated as the \"process name\" of crosvm and not being interpreted as a flag.",
+      "range": {
+        "startLine": 124,
+        "startChar": 2,
+        "endLine": 124,
+        "endChar": 39
+      },
+      "revId": "9137efa989765389625597dd4504d714be4d735f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
