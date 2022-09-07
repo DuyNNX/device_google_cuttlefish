@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4413b3bf_6daf8862",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-07T15:59:32Z",
+      "side": 1,
+      "message": "`cvd help fleet` was effectively `cvd_internal_status --print --all_instances` just like any `cvd fleet` command. ",
+      "revId": "9aaea20a28477679ea19883f9c4a2e403b07e256",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
