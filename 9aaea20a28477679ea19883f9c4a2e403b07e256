@@ -16,6 +16,75 @@
       "message": "`cvd help fleet` was effectively `cvd_internal_status --print --all_instances` just like any `cvd fleet` command. ",
       "revId": "9aaea20a28477679ea19883f9c4a2e403b07e256",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5650fe6_e0db3bca",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-07T18:01:01Z",
+      "side": 1,
+      "message": "is this comment accurate? I don\u0027t see a deletion here",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 131,
+        "endChar": 30
+      },
+      "revId": "9aaea20a28477679ea19883f9c4a2e403b07e256",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49a188db_29599dc2",
+        "filename": "host/commands/cvd/server_command.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-07T18:01:01Z",
+      "side": 1,
+      "message": "did you consider passing the `args` to the subcommand and letting it figure out what to do with them?",
+      "range": {
+        "startLine": 214,
+        "startChar": 6,
+        "endLine": 219,
+        "endChar": 7
+      },
+      "revId": "9aaea20a28477679ea19883f9c4a2e403b07e256",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "047aed3a_10b1c14f",
+        "filename": "host/commands/cvd/server_command.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-07T18:01:01Z",
+      "side": 1,
+      "message": "nit: the code will be simpler if if the condition is inverted:\n\n```\nif (is_help) {\n    // do help\n    return response;\n}\n// do the non help stuff\n```",
+      "range": {
+        "startLine": 220,
+        "startChar": 5,
+        "endLine": 220,
+        "endChar": 21
+      },
+      "revId": "9aaea20a28477679ea19883f9c4a2e403b07e256",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
