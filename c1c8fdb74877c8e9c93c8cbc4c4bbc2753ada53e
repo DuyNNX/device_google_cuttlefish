@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47e2e5d5_7d727ddb",
+        "filename": "host/commands/cvd/instance_database.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-07T20:27:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f50b9d09_31a46252",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 22
+      },
+      "revId": "c1c8fdb74877c8e9c93c8cbc4c4bbc2753ada53e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20b44340_0db11225",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-09-07T19:23:19Z",
       "side": 1,
       "message": "why does the `ConstHandler` take a DB argument while the `Handler` does not?",
+      "range": {
+        "startLine": 50,
+        "startChar": 35,
+        "endLine": 50,
+        "endChar": 60
+      },
+      "revId": "c1c8fdb74877c8e9c93c8cbc4c4bbc2753ada53e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16f8e0c8_a5d4a872",
+        "filename": "host/commands/cvd/instance_database.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-07T20:27:22Z",
+      "side": 1,
+      "message": "I tried to wrap a member method inside `std::function`, and when it is a const member method, that was my best shot.",
+      "parentUuid": "20b44340_0db11225",
       "range": {
         "startLine": 50,
         "startChar": 35,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c315818c_c9feabed",
+        "filename": "host/commands/cvd/instance_database.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-07T20:27:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae8d48e6_e16c160a",
+      "range": {
+        "startLine": 63,
+        "startChar": 45,
+        "endLine": 63,
+        "endChar": 63
+      },
+      "revId": "c1c8fdb74877c8e9c93c8cbc4c4bbc2753ada53e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f68c800_72b66764",
@@ -110,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "022c9541_9cc16ceb",
+        "filename": "host/commands/cvd/instance_database.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-07T20:27:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f68c800_72b66764",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 69
+      },
+      "revId": "c1c8fdb74877c8e9c93c8cbc4c4bbc2753ada53e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd804865_ae2903c2",
@@ -123,6 +219,30 @@
       "writtenOn": "2022-09-07T19:23:19Z",
       "side": 1,
       "message": "You don\u0027t need a tuple: you can just make `Find` take a reference to the map where it needs to search.",
+      "range": {
+        "startLine": 69,
+        "startChar": 18,
+        "endLine": 69,
+        "endChar": 31
+      },
+      "revId": "c1c8fdb74877c8e9c93c8cbc4c4bbc2753ada53e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16af3c94_0fd9c55a",
+        "filename": "host/commands/cvd/instance_database.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-07T20:27:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd804865_ae2903c2",
       "range": {
         "startLine": 69,
         "startChar": 18,
