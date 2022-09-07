@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8325779_62b192b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-07T16:06:48Z",
+      "side": 1,
+      "message": "This is kind of skeleton/casting frame. The database may have a lot of search functions in the future. However, mostly, they are searched by `{string field_name, string field_value}`, and returns a subset of instance groups/instances. The idea in the CL is whenever we add a field and a method to search by the field, we register the handler/search key pair in the map, and use the universal `Find` function to get the subset that matches the search criteria. \n\nPlease also read the more recent CLs to see how this is expanded.  ",
+      "revId": "c1c8fdb74877c8e9c93c8cbc4c4bbc2753ada53e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
