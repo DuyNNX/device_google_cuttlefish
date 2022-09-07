@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff643766_d0afa000",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-07T18:32:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5650fe6_e0db3bca",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 131,
+        "endChar": 30
+      },
+      "revId": "9aaea20a28477679ea19883f9c4a2e403b07e256",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49a188db_29599dc2",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50aec34b_f2d26218",
+        "filename": "host/commands/cvd/server_command.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-07T18:32:41Z",
+      "side": 1,
+      "message": "This will be done in multiple CLs, step by step. firstly, this big chunk of code will be wrapped in a private method. Then, the logic to decide if it\u0027s help or not will moved to the subcommand (i.e. `CvdFleet` in `InstanceManager`)",
+      "parentUuid": "49a188db_29599dc2",
+      "range": {
+        "startLine": 214,
+        "startChar": 6,
+        "endLine": 219,
+        "endChar": 7
+      },
+      "revId": "9aaea20a28477679ea19883f9c4a2e403b07e256",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "047aed3a_10b1c14f",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-09-07T18:01:01Z",
       "side": 1,
       "message": "nit: the code will be simpler if if the condition is inverted:\n\n```\nif (is_help) {\n    // do help\n    return response;\n}\n// do the non help stuff\n```",
+      "range": {
+        "startLine": 220,
+        "startChar": 5,
+        "endLine": 220,
+        "endChar": 21
+      },
+      "revId": "9aaea20a28477679ea19883f9c4a2e403b07e256",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5527a2d_522a0ad7",
+        "filename": "host/commands/cvd/server_command.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-07T18:32:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "047aed3a_10b1c14f",
       "range": {
         "startLine": 220,
         "startChar": 5,
