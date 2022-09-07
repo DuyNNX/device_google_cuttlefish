@@ -108,8 +108,8 @@ void InstanceManager::IssueStatusCommand(
   }
 }
 
-cvd::Status InstanceManager::CvdFleet(const SharedFD& out,
-                                      const std::string& env_config) const {
+cvd::Status InstanceManager::CvdFleetImpl(
+    const SharedFD& out, const std::optional<std::string>& env_config) const {
   std::lock_guard assemblies_lock(instance_groups_mutex_);
   const char _GroupDeviceInfoStart[] = "[\n";
   const char _GroupDeviceInfoSeparate[] = ",\n";
@@ -118,8 +118,9 @@ cvd::Status InstanceManager::CvdFleet(const SharedFD& out,
   auto&& instance_groups = instance_db_.InstanceGroups();
 
   for (const auto& group : instance_groups) {
-    auto config_path =
-        FileExists(env_config) ? env_config : group.GetCuttlefishConfigPath();
+    auto config_path = (env_config && FileExists(*env_config))
+                           ? *env_config
+                           : group.GetCuttlefishConfigPath();
     if (config_path.ok()) {
       IssueStatusCommand(out, *config_path, group);
     }
@@ -146,6 +147,22 @@ cvd::Status InstanceManager::CvdFleetHelp(
   cvd::Status status;
   status.set_code(cvd::Status::OK);
   return status;
+}
+
+cvd::Status InstanceManager::CvdFleet(
+    const SharedFD& out, const SharedFD& err,
+    const std::optional<std::string>& env_config,
+    const std::string& host_tool_dir,
+    const std::vector<std::string>& args) const {
+  bool is_help = false;
+  for (const auto& arg : args) {
+    if (arg == "--help" || arg == "-help") {
+      is_help = true;
+      break;
+    }
+  }
+  return (is_help ? CvdFleetHelp(out, err, host_tool_dir + "/bin/")
+                  : CvdFleetImpl(out, env_config));
 }
 
 void InstanceManager::IssueStopCommand(
