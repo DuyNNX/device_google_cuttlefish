@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "128753a1_ed45095f",
+        "filename": "host/commands/cvd/instance_database.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-07T22:28:14Z",
+      "side": 1,
+      "message": "don\u0027t use `std::bind`: http://go/totw/108\n\nyou can use a lambda instead",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 79
+      },
+      "revId": "82041e4297fcbc543cbc4bf5f13e96bdbd9f8c26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
