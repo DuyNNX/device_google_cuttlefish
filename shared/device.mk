@@ -390,8 +390,12 @@ PRODUCT_PACKAGES += \
 #
 # Hardware Composer HAL
 #
+#PRODUCT_PACKAGES += \
+#    android.hardware.graphics.composer3-service.ranchu
+
 PRODUCT_PACKAGES += \
-    android.hardware.graphics.composer3-service.ranchu
+    android.hardware.graphics.composer@2.4-service \
+    hwcomposer.ranchu
 
 #
 # Gralloc HAL
