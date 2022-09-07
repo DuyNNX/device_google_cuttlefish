@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db99f6f5_f808b4a4",
+        "filename": "host/commands/cvd/instance_database.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-07T22:32:57Z",
+      "side": 1,
+      "message": "The best way to wrap a member method inside `std::function` is to use a lambda, for example:\n\n```\nstruct S {\npublic:\n  int MemberFunction(int a) {return a+1;}\n  std::function\u003cint(int)\u003e MemberAsStdFunction() {\n    return [this](int arg) { return MemberFunction(arg); };\n  }\n};\n```",
+      "parentUuid": "16f8e0c8_a5d4a872",
+      "range": {
+        "startLine": 50,
+        "startChar": 35,
+        "endLine": 50,
+        "endChar": 60
+      },
+      "revId": "c1c8fdb74877c8e9c93c8cbc4c4bbc2753ada53e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ae8d48e6_e16c160a",
         "filename": "host/commands/cvd/instance_database.h",
         "patchSetId": 12
