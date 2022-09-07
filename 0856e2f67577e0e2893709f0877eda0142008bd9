@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7226ecd7_0bc10bb5",
+        "filename": "host/commands/cvd/instance_database.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-09-07T18:48:34Z",
+      "side": 1,
+      "message": "I don\u0027t understand what queries is, but it seems line 110 and line 112 are the same. Then why do you need a for loop here to do the same thing (Find). Do you mean queries[i] here?",
+      "revId": "0856e2f67577e0e2893709f0877eda0142008bd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff8e3eed_74d37278",
+        "filename": "host/commands/cvd/instance_database.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-09-07T18:48:34Z",
+      "side": 1,
+      "message": "I don\u0027t understand what queries is, but it seems line 110 and line 112 are the same. Then why do you need a for loop here to do the same thing (Find). Do you mean queries[i] here?",
+      "revId": "0856e2f67577e0e2893709f0877eda0142008bd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
