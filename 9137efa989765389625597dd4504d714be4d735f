@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8912d32b_79080043",
+        "filename": "host/commands/process_restarter/Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-07T23:16:57Z",
+      "side": 1,
+      "message": "this is not necessary, just don\u0027t give the parameter a name in the function definition to avoid the warning:\n```\nint fn(int /* unused_parameter */, int used_parameter) {\n    return used_parameter+1;\n}\n```",
+      "range": {
+        "startLine": 22,
+        "startChar": 12,
+        "endLine": 22,
+        "endChar": 38
+      },
+      "revId": "9137efa989765389625597dd4504d714be4d735f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "022a9cea_dde9ae2f",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-07T23:16:57Z",
+      "side": 1,
+      "message": "nit: Restarter. Monitor can be confused with the ProcessMonitor",
+      "range": {
+        "startLine": 35,
+        "startChar": 17,
+        "endLine": 35,
+        "endChar": 24
+      },
+      "revId": "9137efa989765389625597dd4504d714be4d735f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b01c22bd_af5713af",
         "filename": "host/commands/process_restarter/main.cc",
         "patchSetId": 7
@@ -19,6 +65,75 @@
         "startChar": 28,
         "endLine": 43,
         "endChar": 37
+      },
+      "revId": "9137efa989765389625597dd4504d714be4d735f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9231a691_5f7803bb",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-07T23:16:57Z",
+      "side": 1,
+      "message": "techically this could return `EINTR` and the call should be repeated. The best way to do this is to wrap the call with the `TEMP_FAILURE_RETRY` macro:\n```\nauto return_val \u003d TEMP_FAILURE_RETRY(waitid(P_PID, pid, \u0026infop, WEXITED));\n```",
+      "range": {
+        "startLine": 47,
+        "startChar": 23,
+        "endLine": 47,
+        "endChar": 59
+      },
+      "revId": "9137efa989765389625597dd4504d714be4d735f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71bbdb33_dabb3870",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-07T23:16:57Z",
+      "side": 1,
+      "message": "please check for `infop.si_code \u003d\u003d CLD_EXITED` too",
+      "range": {
+        "startLine": 53,
+        "startChar": 11,
+        "endLine": 53,
+        "endChar": 47
+      },
+      "revId": "9137efa989765389625597dd4504d714be4d735f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b123af5f_24fec033",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-07T23:16:57Z",
+      "side": 1,
+      "message": "This can open a file and end up creating an extra file descriptor that crosvm will inherit. This is not a problem yet, but it could evolve to do something else, like close the stderr fd, which would change the behavior expected from crosvm. Another way this could go wrong is if the parent process dups stderr to the same file this function opens, then you\u0027ll see each crosvm log line duplicated in the file. It\u0027s better to just use the stderr logger everytime:\n```\n::android::base::InitLogging(argv, android::base::StderrLogger);\n```",
+      "range": {
+        "startLine": 61,
+        "startChar": 14,
+        "endLine": 61,
+        "endChar": 38
       },
       "revId": "9137efa989765389625597dd4504d714be4d735f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -65,6 +180,29 @@
         "startChar": 47,
         "endLine": 63,
         "endChar": 50
+      },
+      "revId": "9137efa989765389625597dd4504d714be4d735f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2d2aa5e_04316ee5",
+        "filename": "host/libs/vm_manager/crosvm_builder.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-07T23:16:57Z",
+      "side": 1,
+      "message": "if `SetCrosvmBinary` is called more than once the command will end up with several arguments equal to \"run\", something like `crosvm run run run`",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 31
       },
       "revId": "9137efa989765389625597dd4504d714be4d735f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
