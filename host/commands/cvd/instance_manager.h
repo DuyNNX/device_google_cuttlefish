@@ -17,8 +17,10 @@
 #pragma once
 
 #include <mutex>
+#include <optional>
 #include <set>
 #include <string>
+#include <vector>
 
 #include <fruit/fruit.h>
 
@@ -51,9 +53,10 @@ class InstanceManager {
   Result<InstanceGroupInfo> GetInstanceGroup(const InstanceGroupDir&) const;
 
   cvd::Status CvdClear(const SharedFD& out, const SharedFD& err);
-  cvd::Status CvdFleet(const SharedFD& out, const std::string& envconfig) const;
-  cvd::Status CvdFleetHelp(const SharedFD& out, const SharedFD& err,
-                           const std::string& host_tool_dir) const;
+  cvd::Status CvdFleet(const SharedFD& out, const SharedFD& err,
+                       const std::optional<std::string>& env_config,
+                       const std::string& host_tool_dir,
+                       const std::vector<std::string>& args) const;
 
   Result<std::string> GetCuttlefishConfigPath(
       const std::string& assembly_dir) const;
@@ -65,6 +68,10 @@ class InstanceManager {
   void IssueStopCommand(const SharedFD& out, const SharedFD& err,
                         const std::string& config_file_path,
                         const instance_db::LocalInstanceGroup& group);
+  cvd::Status CvdFleetHelp(const SharedFD& out, const SharedFD& err,
+                           const std::string& host_tool_dir) const;
+  cvd::Status CvdFleetImpl(const SharedFD& out,
+                           const std::optional<std::string>& env_config) const;
 
   InstanceLockFileManager& lock_manager_;
 
