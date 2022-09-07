@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f15b26cf_a3d8c96a",
+        "filename": "host/commands/cvd/instance_database.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-07T19:38:09Z",
+      "side": 1,
+      "message": "Thank you for the code reviews! Regarding the two `Find(Queries)` functions, one is `const` search and the other is non-const search. \n\n`Queries` is a list of `Query`. Each query is a pair of `field_name` and `field_value`. For example, we want to search instances whose `HOME` is `/usr/local/google/home/kwstephenkim`. Then, the `Find(Query)` returns all instances that meet the criteria. If we have multiple Queries, we should find the subset of instances that meet ALL criteria. \n\nWhat we are searching could be either instance or instance group. \n\nBasically, my intention was to call `Find(Query[i])` for each i in [0, N), and then get the intersection of all of the returned subsets.",
+      "parentUuid": "7226ecd7_0bc10bb5",
+      "revId": "0856e2f67577e0e2893709f0877eda0142008bd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff8e3eed_74d37278",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-09-07T18:48:34Z",
       "side": 1,
       "message": "I don\u0027t understand what queries is, but it seems line 110 and line 112 are the same. Then why do you need a for loop here to do the same thing (Find). Do you mean queries[i] here?",
+      "revId": "0856e2f67577e0e2893709f0877eda0142008bd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0319cbd6_a70a9a16",
+        "filename": "host/commands/cvd/instance_database.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-07T19:38:09Z",
+      "side": 1,
+      "message": "Thank you for the correction!",
+      "parentUuid": "ff8e3eed_74d37278",
       "revId": "0856e2f67577e0e2893709f0877eda0142008bd9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
