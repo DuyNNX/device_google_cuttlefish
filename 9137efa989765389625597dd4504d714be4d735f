@@ -49,6 +49,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea0bb3e2_801535a5",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-08T02:20:40Z",
+      "side": 1,
+      "message": "Would it work to use `cuttlefish::Command` which already includes this logic?",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 63
+      },
+      "revId": "9137efa989765389625597dd4504d714be4d735f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b01c22bd_af5713af",
         "filename": "host/commands/process_restarter/main.cc",
         "patchSetId": 7
@@ -129,6 +152,30 @@
       "writtenOn": "2022-09-07T23:16:57Z",
       "side": 1,
       "message": "This can open a file and end up creating an extra file descriptor that crosvm will inherit. This is not a problem yet, but it could evolve to do something else, like close the stderr fd, which would change the behavior expected from crosvm. Another way this could go wrong is if the parent process dups stderr to the same file this function opens, then you\u0027ll see each crosvm log line duplicated in the file. It\u0027s better to just use the stderr logger everytime:\n```\n::android::base::InitLogging(argv, android::base::StderrLogger);\n```",
+      "range": {
+        "startLine": 61,
+        "startChar": 14,
+        "endLine": 61,
+        "endChar": 38
+      },
+      "revId": "9137efa989765389625597dd4504d714be4d735f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "382a7580_6c716cd0",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-08T02:20:40Z",
+      "side": 1,
+      "message": "Using the stderr logger will mean that messages from this process don\u0027t end up in `launcher.log`, only the stderr of `launch_cvd` which isn\u0027t always saved.\n\nIt does open a file, but it\u0027s [with SharedFD](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/tee_logging.cpp;l\u003d218;drc\u003d678d93e0c0b435e1d321677b9c1a3cfcf14e3769) so it should be `CLOEXEC`.",
+      "parentUuid": "b123af5f_24fec033",
       "range": {
         "startLine": 61,
         "startChar": 14,
