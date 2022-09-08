@@ -136,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "862ee29b_199dc586",
+        "filename": "host/commands/cvd/server_command.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-08T17:15:19Z",
+      "side": 1,
+      "message": "Actually, this is what I did:\n https://android-review.googlesource.com/c/device/google/cuttlefish/+/2207237/4/host/commands/cvd/server_command.cpp\n\nIt does not use `Command` but pushing the logic to the subtool that actually implements `CvdFleet`. Essentially, I integrated that CL into this CL, and rebased other stuff. Please let me know your thoughts. Thank you!",
+      "parentUuid": "a6bbf146_393dfe18",
+      "range": {
+        "startLine": 214,
+        "startChar": 6,
+        "endLine": 219,
+        "endChar": 7
+      },
+      "revId": "9aaea20a28477679ea19883f9c4a2e403b07e256",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "047aed3a_10b1c14f",
