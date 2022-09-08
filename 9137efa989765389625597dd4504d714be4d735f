@@ -188,6 +188,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50693bbf_5938df9e",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-08T16:37:49Z",
+      "side": 1,
+      "message": "This process is meant to behave \"just like crosvm\" and crosvm only sends its logs to stderr. In fact, IIRC we have an extra process or thread to make sure crosvm logs actually end up in the file too.\nI would like to keep this as simple as possible, not just in code, but in resources and system calls it makes. At least until it has gone through a few rounds of testing and we are confident there are no issues with it. After that we could try stuff like sending logs to the file and stderr.",
+      "parentUuid": "382a7580_6c716cd0",
+      "range": {
+        "startLine": 61,
+        "startChar": 14,
+        "endLine": 61,
+        "endChar": 38
+      },
+      "revId": "9137efa989765389625597dd4504d714be4d735f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bbb53f51_184b8742",
         "filename": "host/commands/process_restarter/main.cc",
         "patchSetId": 7
