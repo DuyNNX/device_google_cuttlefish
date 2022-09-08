@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3acabdd_df9f3317",
+        "filename": "host/commands/process_restarter/Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-09-08T21:34:30Z",
+      "side": 1,
+      "message": "I was completely unaware of this and appreciate the tip!",
+      "parentUuid": "8912d32b_79080043",
+      "range": {
+        "startLine": 22,
+        "startChar": 12,
+        "endLine": 22,
+        "endChar": 38
+      },
+      "revId": "9137efa989765389625597dd4504d714be4d735f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "022a9cea_dde9ae2f",
@@ -164,6 +188,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6113b485_4c397a31",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-09-08T21:34:30Z",
+      "side": 1,
+      "message": "TIL, thanks for catching that case.",
+      "parentUuid": "9231a691_5f7803bb",
+      "range": {
+        "startLine": 47,
+        "startChar": 23,
+        "endLine": 47,
+        "endChar": 59
+      },
+      "revId": "9137efa989765389625597dd4504d714be4d735f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71bbdb33_dabb3870",
@@ -282,6 +330,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4875ca4f_0064e75e",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-09-08T21:34:30Z",
+      "side": 1,
+      "message": "Swapped to the `StderrLogger`.  \n\nI do agree with Cody that we will want the logs to explicitly end up in the `launcher.log` file, at least eventually.",
+      "parentUuid": "50693bbf_5938df9e",
+      "range": {
+        "startLine": 61,
+        "startChar": 14,
+        "endLine": 61,
+        "endChar": 38
+      },
+      "revId": "9137efa989765389625597dd4504d714be4d735f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbb53f51_184b8742",
@@ -318,6 +390,54 @@
       "writtenOn": "2022-09-07T23:16:20Z",
       "side": 1,
       "message": "Please check `argc` before accessing `argv[1]` and `argv[2]` to make sure that `argv` is actually long enough, otherwise this could access invalid memory.\n\nAlternatively this could use [gflags](https://gflags.github.io/gflags/) or our own [command line parser](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/flag_parser.h;drc\u003d0cfd0f5bffeaadf6a0029b5b9c0e4a54d659ea7c).",
+      "range": {
+        "startLine": 63,
+        "startChar": 47,
+        "endLine": 63,
+        "endChar": 50
+      },
+      "revId": "9137efa989765389625597dd4504d714be4d735f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acf03360_d95f2b1b",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-09-08T21:34:30Z",
+      "side": 1,
+      "message": "I agree, pushing it inside so we can return a `Result` on failures is much better!",
+      "parentUuid": "bbb53f51_184b8742",
+      "range": {
+        "startLine": 63,
+        "startChar": 38,
+        "endLine": 63,
+        "endChar": 42
+      },
+      "revId": "9137efa989765389625597dd4504d714be4d735f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34b9d411_87215aa7",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-09-08T21:34:30Z",
+      "side": 1,
+      "message": "I went with checking `argc` since the inputs are simple, but if you feel like the parsing could be more robust I would be happy to look into one of the alternatives suggested.",
+      "parentUuid": "c088362b_d3ed69dc",
       "range": {
         "startLine": 63,
         "startChar": 47,
