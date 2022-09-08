@@ -47,6 +47,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9ce769a_af4ab185",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-09-08T19:59:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "022a9cea_dde9ae2f",
+      "range": {
+        "startLine": 35,
+        "startChar": 17,
+        "endLine": 35,
+        "endChar": 24
+      },
+      "revId": "9137efa989765389625597dd4504d714be4d735f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea0bb3e2_801535a5",
@@ -95,6 +119,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e1fa7d82_4c17e2a4",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-09-08T19:59:36Z",
+      "side": 1,
+      "message": "I might be misunderstanding, but I think I handle lining all of the arguments properly to the appropriate parameters when the `Command` instance for `process_restarter` is build and then slicing them up in the corresponding way properly the `main` function within this file?  \n\nI actually was bitten by not understanding the required 0th position filename arg to `exec` at one point during development and adjusted change for it.  \n\nCopying arg layout from my comment in `crosvm_manager.cpp`:\n`\u003cprocess_restarter filepath\u003e \u003crestart exit code\u003e \u003ccrosvm filepath\u003e --extended-status run [\u003ccrosvm arg\u003e,...]`\n\nI believe the passed in `argv[2]` and `argv + 2` for `exec_filepath` and `exec_args` properly matches the crosvm filepath and format.  I have also run this version locally and everything appears in the correct place, but maybe that is",
+      "parentUuid": "b01c22bd_af5713af",
+      "range": {
+        "startLine": 43,
+        "startChar": 28,
+        "endLine": 43,
+        "endChar": 37
+      },
+      "revId": "9137efa989765389625597dd4504d714be4d735f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9231a691_5f7803bb",
         "filename": "host/commands/process_restarter/main.cc",
         "patchSetId": 7
@@ -129,6 +177,30 @@
       "writtenOn": "2022-09-07T23:16:57Z",
       "side": 1,
       "message": "please check for `infop.si_code \u003d\u003d CLD_EXITED` too",
+      "range": {
+        "startLine": 53,
+        "startChar": 11,
+        "endLine": 53,
+        "endChar": 47
+      },
+      "revId": "9137efa989765389625597dd4504d714be4d735f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4288da51_3a11cd83",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-09-08T19:59:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71bbdb33_dabb3870",
       "range": {
         "startLine": 53,
         "startChar": 11,
@@ -292,6 +364,30 @@
       "writtenOn": "2022-09-07T23:16:20Z",
       "side": 1,
       "message": "nit: there are two `run` arguments being given to `crosvm` now. Due to the comment mentioned about `execvp` in `process_restarter`, one of them is likely being treated as the \"process name\" of crosvm and not being interpreted as a flag.",
+      "range": {
+        "startLine": 124,
+        "startChar": 2,
+        "endLine": 124,
+        "endChar": 39
+      },
+      "revId": "9137efa989765389625597dd4504d714be4d735f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d722c37b_5020276e",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-09-08T19:59:36Z",
+      "side": 1,
+      "message": "I am not seeing this as the case when I run this locally and check the `launcher.log` file.  I did swap from using `CrosvmBuilder::SetBinary` to explicitly calling `CrosvmBuilder::SetExecutableAndName`\n\nThe arguments appear to be as I expected in the form:\n`\u003cprocess_restarter filepath\u003e \u003crestart exit code\u003e \u003ccrosvm filepath\u003e --extended-status run [\u003ccrosvm arg\u003e,...]`",
+      "parentUuid": "0419166a_854b7c8b",
       "range": {
         "startLine": 124,
         "startChar": 2,

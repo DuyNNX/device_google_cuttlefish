@@ -56,6 +56,24 @@
       "message": "Perhaps the addition to the name is overkill, but since the logic for this method is now specific to `crosvm` and nothing enforces that I felt like it was worth being overly specific.  \n\nThe whole `CrosvmBuilder` class is in a bit of a weird state at this point, since it was used to share setup logic between the `CrosvmManager` and `OpenWrt` classes and those two usage sites have now somewhat diverged.  \n\nI thought about more changes to this class to make the two paths clear, but left it as a minimal changeset for now since there is already some amount of behavior change happening here.  I am happy to hear discussion/suggestions.",
       "revId": "507589835478f007e035971ede57907c40e63e95",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84f2c141_d3354209",
+        "filename": "host/libs/vm_manager/crosvm_builder.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-09-08T19:59:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a3bec72_395742bf",
+      "revId": "507589835478f007e035971ede57907c40e63e95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
