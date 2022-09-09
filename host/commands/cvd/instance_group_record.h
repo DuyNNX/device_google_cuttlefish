@@ -48,6 +48,7 @@ class LocalInstanceGroup {
   const std::string& HomeDir() const { return home_dir_; }
   const std::string& HostBinariesDir() const { return host_binaries_dir_; }
   Result<std::string> GetCuttlefishConfigPath() const;
+  static Result<std::string> GetCuttlefishConfigPath(const std::string& home);
   const Set<LocalInstance> Instances() const { return instances_; }
   /**
    * return error if instance id of instance is taken AND that taken id

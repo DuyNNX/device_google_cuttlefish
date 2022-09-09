@@ -16,6 +16,8 @@
 
 #include "host/commands/cvd/server_command_start_impl.h"
 
+#include <algorithm>
+
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/subprocess.h"
@@ -53,22 +55,32 @@ Result<cvd::Response> CvdStartCommandHandler::Handle(
   auto invocation_info = std::move(*invocation_info_opt);
   auto& envs = invocation_info.envs;
 
-  InstanceNumsCalculator calculator;
-  auto instance_env = envs.find("CUTTLEFISH_INSTANCE");
-  if (instance_env != envs.end()) {
-    calculator.BaseInstanceNum(std::stoi(instance_env->second));
+  const auto n_helps =
+      std::count_if(invocation_info.args.cbegin(), invocation_info.args.cend(),
+                    [](const std::string& arg) -> bool {
+                      return (arg == "--help" || arg == "-help");
+                    });
+  std::string bin_path =
+      invocation_info.host_artifacts_path + "/bin/" + invocation_info.bin;
+  if (n_helps == 0) {
+    InstanceNumsCalculator calculator;
+    auto instance_env = envs.find("CUTTLEFISH_INSTANCE");
+    if (instance_env != envs.end()) {
+      calculator.BaseInstanceNum(std::stoi(instance_env->second));
+    }
+
+    // Track this assembly_dir in the fleet.
+    InstanceManager::InstanceGroupInfo info;
+    info.host_binaries_dir = invocation_info.host_artifacts_path + "/bin/";
+    info.instances = CF_EXPECT(calculator.Calculate());
+    CF_EXPECT(instance_manager_.SetInstanceGroup(invocation_info.home, info),
+              invocation_info.home +
+                  " is already taken so can't create new instance.");
+
+    auto assembly_info =
+        CF_EXPECT(instance_manager_.GetInstanceGroupInfo(invocation_info.home));
+    bin_path = assembly_info.host_binaries_dir + invocation_info.bin;
   }
-
-  // Track this assembly_dir in the fleet.
-  InstanceManager::InstanceGroupInfo info;
-  info.host_binaries_dir = invocation_info.host_artifacts_path + "/bin/";
-  info.instances = CF_EXPECT(calculator.Calculate());
-  instance_manager_.SetInstanceGroup(invocation_info.home, info);
-
-  auto assembly_info =
-      CF_EXPECT(instance_manager_.GetInstanceGroup(invocation_info.home));
-  const std::string bin_path =
-      assembly_info.host_binaries_dir + invocation_info.bin;
 
   Command command = CF_EXPECT(ConstructCommand(
       bin_path, invocation_info.home, invocation_info.args, envs,
