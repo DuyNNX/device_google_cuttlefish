@@ -120,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a9b0b838_7d6501f5",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-09-09T17:37:22Z",
+      "side": 1,
+      "message": "I think we could make it work, but I also think there is more in that class than we need here.",
+      "parentUuid": "ea0bb3e2_801535a5",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 63
+      },
+      "revId": "9137efa989765389625597dd4504d714be4d735f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b01c22bd_af5713af",
         "filename": "host/commands/process_restarter/main.cc",
         "patchSetId": 7
@@ -495,6 +519,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26cb20b4_7c9d45fb",
+        "filename": "host/libs/vm_manager/crosvm_builder.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-09-09T17:37:22Z",
+      "side": 1,
+      "message": "Deleted the whole method since the crosvm command building has diverged in the two spots it was called.  The previous callsites now handle adding the `run` argument and calling `SetExecutableAndName`.",
+      "parentUuid": "a2d2aa5e_04316ee5",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 31
+      },
+      "revId": "9137efa989765389625597dd4504d714be4d735f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0419166a_854b7c8b",
@@ -532,6 +580,30 @@
       "side": 1,
       "message": "I am not seeing this as the case when I run this locally and check the `launcher.log` file.  I did swap from using `CrosvmBuilder::SetBinary` to explicitly calling `CrosvmBuilder::SetExecutableAndName`\n\nThe arguments appear to be as I expected in the form:\n`\u003cprocess_restarter filepath\u003e \u003crestart exit code\u003e \u003ccrosvm filepath\u003e --extended-status run [\u003ccrosvm arg\u003e,...]`",
       "parentUuid": "0419166a_854b7c8b",
+      "range": {
+        "startLine": 124,
+        "startChar": 2,
+        "endLine": 124,
+        "endChar": 39
+      },
+      "revId": "9137efa989765389625597dd4504d714be4d735f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1106ea7e_af0b5e66",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-09-09T17:37:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d722c37b_5020276e",
       "range": {
         "startLine": 124,
         "startChar": 2,
