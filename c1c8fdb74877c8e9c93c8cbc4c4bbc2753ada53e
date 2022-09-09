@@ -136,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f321c35_0058cf3a",
+        "filename": "host/commands/cvd/instance_database.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-09T00:09:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "db99f6f5_f808b4a4",
+      "range": {
+        "startLine": 50,
+        "startChar": 35,
+        "endLine": 50,
+        "endChar": 60
+      },
+      "revId": "c1c8fdb74877c8e9c93c8cbc4c4bbc2753ada53e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae8d48e6_e16c160a",
