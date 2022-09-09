@@ -45,9 +45,10 @@ struct CommandInvocationInfo {
 class CommandHandlerWorker {
  public:
   CommandHandlerWorker(
-      InstanceManager&,
+      InstanceManager& instance_manager,
       const std::map<std::string, std::string>& command_to_binary_map)
-      : command_to_binary_map_(command_to_binary_map) {}
+      : instance_manager_(instance_manager),
+        command_to_binary_map_(command_to_binary_map) {}
 
   // return nullopt if host_artifacts_path is invalid
   // i.e. if not given or not a directory
@@ -61,8 +62,7 @@ class CommandHandlerWorker {
                                    SharedFD out, SharedFD err);
 
  private:
-  // TODO(kwstephen): add this in the next CL
-  //  InstanceManager& instance_manager_;
+  InstanceManager& instance_manager_;
   const std::map<std::string, std::string> command_to_binary_map_;
 };
 

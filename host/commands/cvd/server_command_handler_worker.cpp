@@ -82,7 +82,7 @@ Result<Command> CommandHandlerWorker::ConstructCommand(
   // Set CuttlefishConfig path based on assembly dir,
   // used by subcommands when locating the CuttlefishConfig.
   if (envs.count(kCuttlefishConfigEnvVarName) == 0) {
-    auto config_path = GetCuttlefishConfigPath(home);
+    auto config_path = instance_manager_.GetCuttlefishConfigPath(home);
     if (config_path.ok()) {
       command.AddEnvironmentVariable(kCuttlefishConfigEnvVarName, *config_path);
     }
