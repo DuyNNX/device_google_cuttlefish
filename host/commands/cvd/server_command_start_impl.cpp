@@ -83,7 +83,7 @@ Result<cvd::Response> CvdStartCommandHandler::Handle(
   instance_manager_.SetInstanceGroup(home, info);
 
   Command command("(replaced)");
-  auto assembly_info = CF_EXPECT(instance_manager_.GetInstanceGroup(home));
+  auto assembly_info = CF_EXPECT(instance_manager_.GetInstanceGroupInfo(home));
   command.SetExecutableAndName(assembly_info.host_binaries_dir + bin);
 
   for (const std::string& arg : args_copy) {
@@ -94,7 +94,7 @@ Result<cvd::Response> CvdStartCommandHandler::Handle(
   // used by subcommands when locating the CuttlefishConfig.
   if (request.Message().command_request().env().count(
           kCuttlefishConfigEnvVarName) == 0) {
-    auto config_path = GetCuttlefishConfigPath(home);
+    auto config_path = instance_manager_.GetCuttlefishConfigPath(home);
     if (config_path.ok()) {
       command.AddEnvironmentVariable(kCuttlefishConfigEnvVarName, *config_path);
     }
