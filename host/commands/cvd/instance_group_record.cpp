@@ -31,10 +31,11 @@ LocalInstanceGroup::LocalInstanceGroup(const std::string& home_dir,
       host_binaries_dir_{host_binaries_dir},
       internal_group_name_(GenInternalGroupName()) {}
 
-Result<std::string> LocalInstanceGroup::GetCuttlefishConfigPath() const {
+Result<std::string> LocalInstanceGroup::GetCuttlefishConfigPath(
+    const std::string& home) {
   std::string home_realpath;
-  if (DirectoryExists(HomeDir())) {
-    CF_EXPECT(android::base::Realpath(HomeDir(), &home_realpath));
+  if (DirectoryExists(home)) {
+    CF_EXPECT(android::base::Realpath(home, &home_realpath));
     static const char kSuffix[] = "/cuttlefish_assembly/cuttlefish_config.json";
     std::string config_path = AbsolutePath(home_realpath + kSuffix);
     if (FileExists(config_path)) {
@@ -42,6 +43,10 @@ Result<std::string> LocalInstanceGroup::GetCuttlefishConfigPath() const {
     }
   }
   return {};
+}
+
+Result<std::string> LocalInstanceGroup::GetCuttlefishConfigPath() const {
+  return LocalInstanceGroup::GetCuttlefishConfigPath(HomeDir());
 }
 
 std::size_t LocalInstanceGroup::HashCode() const noexcept {
