@@ -38,7 +38,7 @@ class CvdStartCommandHandler : public CvdServerHandler {
                                 SubprocessWaiter& subprocess_waiter))
       : instance_manager_(instance_manager),
         subprocess_waiter_(subprocess_waiter),
-        handler_worker_(command_to_binary_map_) {}
+        handler_worker_(instance_manager, command_to_binary_map_) {}
 
   Result<bool> CanHandle(const RequestWithStdio& request) const;
   Result<cvd::Response> Handle(const RequestWithStdio& request) override;

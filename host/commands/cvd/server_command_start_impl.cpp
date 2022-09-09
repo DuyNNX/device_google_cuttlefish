@@ -62,7 +62,7 @@ Result<cvd::Response> CvdStartCommandHandler::Handle(
   instance_manager_.SetInstanceGroup(invocation_info.home, info);
 
   auto assembly_info =
-      CF_EXPECT(instance_manager_.GetInstanceGroup(invocation_info.home));
+      CF_EXPECT(instance_manager_.GetInstanceGroupInfo(invocation_info.home));
   std::string bin_path = assembly_info.host_binaries_dir + invocation_info.bin;
 
   Command command = CF_EXPECT(handler_worker_.ConstructCommand(
