@@ -22,6 +22,30 @@
       },
       "revId": "8bfc667dce251b291ce919fafdeabedde7db1805",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4df73253_945b5465",
+        "filename": "host/commands/cvd/proto/cvd_server.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-09T14:39:23Z",
+      "side": 1,
+      "message": "Thank you for the comment/reminder! \n\nIntuitively, we would need more fields:\n 1. Selector-specific arguments including user-defined instance name, substring for search\n 2. Host user information (e.g. uid) as server will serve multiple clients across host users\n 3. Per-instance arguments\n  Even though N instances in multi-tenancy shares one set of arguments for now, I have been told that each would take an independent set of arguments, which does not fit very intuitively with the current proto buffer. \n\nI assume that we may need a protobuffer change. However, we probably need more discussion, and a design document.",
+      "parentUuid": "23b80954_88fb147b",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 1
+      },
+      "revId": "8bfc667dce251b291ce919fafdeabedde7db1805",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
