@@ -44,6 +44,18 @@ class CvdStartCommandHandler : public CvdServerHandler {
   Result<void> Interrupt() override;
 
  private:
+  /*
+   * Update instance database
+   *
+   * return false if the instance database wasn't expected to be set:
+   *  e.g. cvd start --help
+   *
+   * return CF_ERR if anything fails unexpectedly (e.g. HOME directory is taken)
+   */
+  Result<bool> UpdateInstanceDatabase(
+      const CommandInvocationInfo& invocation_info);
+  Result<std::string> MakeBinPathFromDatabase(
+      const CommandInvocationInfo& invocation_info) const;
   Result<void> FireCommand(Command&& command, const bool wait);
   Result<cvd::Response> UnlockAndOrWait(
       const bool wait, std::unique_lock<std::mutex>& interrupt_lock,
