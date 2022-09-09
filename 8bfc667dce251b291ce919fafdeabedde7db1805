@@ -46,6 +46,30 @@
       },
       "revId": "8bfc667dce251b291ce919fafdeabedde7db1805",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dafb02a_bcce9318",
+        "filename": "host/commands/cvd/proto/cvd_server.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-09T17:00:48Z",
+      "side": 1,
+      "message": "Makes sense , Thanks Steve .",
+      "parentUuid": "4df73253_945b5465",
+      "range": {
+        "startLine": 77,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 1
+      },
+      "revId": "8bfc667dce251b291ce919fafdeabedde7db1805",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
