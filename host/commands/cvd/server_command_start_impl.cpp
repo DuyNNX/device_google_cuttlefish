@@ -50,7 +50,7 @@ Result<cvd::Response> CvdStartCommandHandler::Handle(
   auto& invocation_info = *invocation_info_opt;
 
   InstanceNumsCalculator calculator;
-  auto instance_env = invocation_info.envs.find("CUTTLEFISH_INSTANCE");
+  auto instance_env = invocation_info.envs.find(kCuttlefishInstanceEnvVarName);
   if (instance_env != invocation_info.envs.end()) {
     calculator.BaseInstanceNum(std::stoi(instance_env->second));
   }
