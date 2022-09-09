@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e021ecfa_dc3a5468",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-09T18:35:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83c585af_3f3149e7",
+      "range": {
+        "startLine": 257,
+        "startChar": 25,
+        "endLine": 257,
+        "endChar": 77
+      },
+      "revId": "0a53b45ced9d0202011faf97bf036f1d1893e033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f25cf50_aad1259d",
@@ -95,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49b4be3f_d5cd2c15",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-09T18:35:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7380334_ffd2e3b9",
+      "range": {
+        "startLine": 552,
+        "startChar": 2,
+        "endLine": 552,
+        "endChar": 65
+      },
+      "revId": "0a53b45ced9d0202011faf97bf036f1d1893e033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2dea08b9_520cf19e",
@@ -108,6 +156,30 @@
       "writtenOn": "2022-07-28T01:58:05Z",
       "side": 1,
       "message": "Same issue as above in `KmlLocationsChannelHandler::OnMessage`.",
+      "range": {
+        "startLine": 590,
+        "startChar": 13,
+        "endLine": 590,
+        "endChar": 34
+      },
+      "revId": "0a53b45ced9d0202011faf97bf036f1d1893e033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a15d47f5_ec7945c3",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-09T18:35:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2dea08b9_520cf19e",
       "range": {
         "startLine": 590,
         "startChar": 13,
