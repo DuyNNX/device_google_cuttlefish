@@ -26,6 +26,7 @@
 #include "common/libs/utils/subprocess.h"
 #include "host/commands/cvd/instance_manager.h"
 #include "host/commands/cvd/server.h"
+#include "host/commands/cvd/server_command_handler_worker.h"
 #include "host/commands/cvd/server_command_impl.h"
 
 namespace cuttlefish {
@@ -36,7 +37,8 @@ class CvdStartCommandHandler : public CvdServerHandler {
   INJECT(CvdStartCommandHandler(InstanceManager& instance_manager,
                                 SubprocessWaiter& subprocess_waiter))
       : instance_manager_(instance_manager),
-        subprocess_waiter_(subprocess_waiter) {}
+        subprocess_waiter_(subprocess_waiter),
+        handler_worker_(command_to_binary_map_) {}
 
   Result<bool> CanHandle(const RequestWithStdio& request) const;
   Result<cvd::Response> Handle(const RequestWithStdio& request) override;
@@ -45,6 +47,7 @@ class CvdStartCommandHandler : public CvdServerHandler {
  private:
   InstanceManager& instance_manager_;
   SubprocessWaiter& subprocess_waiter_;
+  CommandHandlerWorker handler_worker_;
   std::mutex interruptible_;
   bool interrupted_ = false;
 
