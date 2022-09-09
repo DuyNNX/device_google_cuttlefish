@@ -59,7 +59,7 @@ std::optional<CommandInvocationInfo> CommandHandlerWorker::ExtractInfo(
   const auto host_artifacts_path = host_out_itr->second;
 
   // TODO(kwstephenkim): eat --base_instance_num and --num_instances
-  // or --instance_nums, and override/delete CUTTLEFISH_INSTANCE in envs
+  // or --instance_nums, and override/delete kCuttlefishConfigEnvVarName in envs
 
   CommandInvocationInfo result = {.command = command,
                                   .bin = bin,
