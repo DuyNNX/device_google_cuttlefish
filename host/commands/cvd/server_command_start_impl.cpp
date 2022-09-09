@@ -96,7 +96,7 @@ Result<bool> CvdStartCommandHandler::UpdateInstanceDatabase(
     return {false};
   }
   InstanceNumsCalculator calculator;
-  auto instance_env = envs.find("CUTTLEFISH_INSTANCE");
+  auto instance_env = envs.find(cuttlefish::kCuttlefishInstanceEnvVarName);
   if (instance_env != envs.end()) {
     calculator.BaseInstanceNum(std::stoi(instance_env->second));
   }
