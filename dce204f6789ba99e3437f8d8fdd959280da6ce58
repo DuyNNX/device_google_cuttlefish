@@ -169,6 +169,24 @@
       "message": "You can\u0027t sleep here. The calling thread is an event loop that handles all data channels and other webrtc functionality. If you sleep here you\u0027ll make webrtc unresponsive for too long.\n\nUse a background thread instead. Make that thread a member of this class and post the messages to it.\n\nThe same applies to GPX.",
       "revId": "dce204f6789ba99e3437f8d8fdd959280da6ce58",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faa55820_37793fd3",
+        "filename": "host/frontend/webrtc/kml_locations_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-09T18:34:45Z",
+      "side": 1,
+      "message": "done same way like gpx parser",
+      "parentUuid": "c22a612c_84c5adf1",
+      "revId": "dce204f6789ba99e3437f8d8fdd959280da6ce58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

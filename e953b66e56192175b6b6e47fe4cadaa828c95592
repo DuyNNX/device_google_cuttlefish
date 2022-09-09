@@ -22,6 +22,30 @@
       },
       "revId": "e953b66e56192175b6b6e47fe4cadaa828c95592",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "858dd932_f58f2fcc",
+        "filename": "host/frontend/webrtc/kml_locations_handler.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-09T18:34:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f29fed9_771f5f70",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 10
+      },
+      "revId": "e953b66e56192175b6b6e47fe4cadaa828c95592",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
