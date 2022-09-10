@@ -23,6 +23,7 @@
 #include <vector>
 
 #include "common/libs/utils/result.h"
+#include "host/commands/cvd/instance_database_utils.h"
 #include "host/commands/cvd/instance_group_record.h"
 #include "host/commands/cvd/instance_record.h"
 
@@ -42,10 +43,10 @@ struct TypeDefinition {
   using Queries = std::vector<Query>;
 
   template <typename T>
-  using Set = std::unordered_set<T>;
+  using Set = typename instance_db::Set<T>;
 
   template <typename K, typename V>
-  using Map = std::unordered_map<K, V>;
+  using Map = typename instance_db::Map<K, V>;
 
   template <typename T>
   using ConstHandler = std::function<Result<Set<T>>(const Value&)>;
@@ -118,7 +119,10 @@ class InstanceDatabase : public TypeDefinition<InstanceDatabase> {
 
   // actual Find implementations
   Result<Set<LocalInstanceGroup>> FindGroupsByHome(const Value& home) const;
+  Result<Set<LocalInstanceGroup>> FindGroupsByName(
+      const Value& group_name) const;
   Result<Set<LocalInstance>> FindInstancesById(const Value& id) const;
+  Result<Set<LocalInstance>> FindInstancesByName(const Value& name) const;
 
   std::vector<LocalInstanceGroup> local_instance_groups_;
   Map<FieldName, ConstGroupHandler> group_handlers_;

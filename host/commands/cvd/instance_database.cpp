@@ -17,6 +17,7 @@
 #include "host/commands/cvd/instance_database.h"
 
 #include "host/commands/cvd/instance_database_utils.h"
+#include "host/commands/cvd/selector_constants.h"
 
 namespace cuttlefish {
 namespace instance_db {
@@ -30,15 +31,29 @@ void InstanceDatabase::Register(const FieldName& field,
 
 InstanceDatabase::InstanceDatabase() {
   Register<LocalInstanceGroup>(
-      "home",
-      [this](const Value& field_value) -> Result<Set<LocalInstanceGroup>> {
-        return FindGroupsByHome(field_value);
+      cuttlefish::selector::kHomeField,
+      [this](const Value& home) -> Result<Set<LocalInstanceGroup>> {
+        return FindGroupsByHome(home);
+      },
+      group_handlers_);
+  Register<LocalInstanceGroup>(
+      cuttlefish::selector::kGroupNameField,
+      [this](const Value& group_name) -> Result<Set<LocalInstanceGroup>> {
+        return FindGroupsByName(group_name);
       },
       group_handlers_);
   Register<LocalInstance>(
-      "instance-id",
-      [this](const Value& field_value) -> Result<Set<LocalInstance>> {
-        return FindInstancesById(field_value);
+      cuttlefish::selector::kInstanceIdField,
+      [this](const Value& id) -> Result<Set<LocalInstance>> {
+        return FindInstancesById(id);
+      },
+      instance_handlers_);
+
+  Register<LocalInstance>(
+      cuttlefish::selector::kNameField,
+      // e.g. "cvd-1"
+      [this](const Value& name) -> Result<Set<LocalInstance>> {
+        return FindInstancesByName(name);
       },
       instance_handlers_);
 }

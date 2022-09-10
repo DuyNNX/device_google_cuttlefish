@@ -16,10 +16,21 @@
 
 #pragma once
 
+#include <algorithm>
 #include <string>
+#include <unordered_map>
+#include <unordered_set>
+
+#include "common/libs/utils/result.h"
 
 namespace cuttlefish {
 namespace instance_db {
+
+template <typename T>
+using Set = std::unordered_set<T>;
+
+template <typename K, typename V>
+using Map = std::unordered_map<K, V>;
 
 std::string GenInternalGroupName();
 std::string LocalDeviceNameRule(const std::string& group_name,
@@ -40,6 +51,43 @@ template <typename RetSet, typename AnyContainer, typename... Containers>
 RetSet Intersection(const RetSet& u, AnyContainer&& v, Containers&&... s) {
   RetSet first = Intersection(u, std::forward<AnyContainer>(v));
   return Intersection(first, std::forward<Containers>(s)...);
+}
+
+template <typename T, typename Inputs>
+Result<Set<T>> Collect(std::function<bool(const T&)> predicate,
+                       const std::string& search_key_name,
+                       const bool is_one_expected, Inputs&& inputs) {
+  Set<T> output;
+  auto f = [&output, &predicate](const T& item) -> void {
+    if (predicate(item)) output.insert(item);
+  };
+  std::for_each(inputs.cbegin(), inputs.cend(), f);
+  if (is_one_expected && output.size() > 1) {
+    return CF_ERR("Up to 1 instance could have " << search_key_name << " but "
+                                                 << output.size()
+                                                 << " matched.");
+  }
+  return {output};
+}
+
+template <typename Element, typename Container, typename Containers>
+Result<Set<Element>> CollectElements(
+    std::function<Result<Set<Element>>(const Container&)> collector,
+    const std::string& search_key_name, const bool is_one_expected,
+    Containers&& inputs) {
+  Set<Element> output;
+  for (const auto& container : inputs) {
+    auto subset = CF_EXPECT(collector(container));
+    for (const auto& e : subset) {
+      output.insert(e);
+    }
+    if (is_one_expected && output.size() > 1) {
+      return CF_ERR("Up to 1 instance could have " << search_key_name << " but "
+                                                   << output.size()
+                                                   << " matched.");
+    }
+  }
+  return {output};
 }
 
 }  // namespace instance_db

@@ -23,6 +23,7 @@
 #include <unordered_set>
 
 #include "common/libs/utils/result.h"
+#include "host/commands/cvd/instance_database_utils.h"
 #include "host/commands/cvd/instance_record.h"
 
 namespace cuttlefish {
@@ -47,13 +48,18 @@ class LocalInstanceGroup {
   }
 
   const std::string& InternalGroupName() const { return internal_group_name_; }
+  /**
+   * TODO(kwstephenkim): it may be customized by the user and cvd selector.
+   *
+   * For now, there's no way to set GroupName but one can get it, and use it for
+   * search.
+   */
+  const std::string& GroupName() const { return InternalGroupName(); }
   const std::string& HomeDir() const { return home_dir_; }
   const std::string& HostBinariesDir() const { return host_binaries_dir_; }
   Result<std::string> GetCuttlefishConfigPath() const;
   static Result<std::string> GetCuttlefishConfigPath(const std::string& home);
-  const std::unordered_set<LocalInstance> Instances() const {
-    return instances_;
-  }
+  const Set<LocalInstance> Instances() const { return instances_; }
   /**
    * return error if instance id of instance is taken AND that taken id
    * belongs to this group
@@ -62,10 +68,16 @@ class LocalInstanceGroup {
   Result<void> AddInstance(const LocalInstance& instance);
   bool HasInstance(const int instance_id) const;
 
-  Result<std::unordered_set<LocalInstance>> FindById(const int id) const;
+  Result<Set<LocalInstance>> FindById(const int id) const;
+  Result<Set<LocalInstance>> FindByName(const std::string& name) const;
   std::size_t HashCode() const noexcept;
 
  private:
+  Result<Set<LocalInstance>> Collect(
+      std::function<bool(const LocalInstance& instance)> predicate,
+      const std::string& search_key_name,
+      const bool is_one_expected = true) const;
+
   bool Compare(const LocalInstanceGroup& target) const {
     // list all fields
     return (home_dir_ == target.home_dir_) &&
@@ -78,7 +90,7 @@ class LocalInstanceGroup {
 
   // for now, "cvd", which is "cvd-".remove_suffix(1)
   std::string internal_group_name_;
-  std::unordered_set<LocalInstance> instances_;
+  Set<LocalInstance> instances_;
 };
 
 }  // namespace instance_db

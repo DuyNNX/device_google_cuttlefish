@@ -66,18 +66,28 @@ Result<void> LocalInstanceGroup::AddInstance(const LocalInstance& instance) {
   return AddInstance(instance.InstanceId());
 }
 
-Result<std::unordered_set<LocalInstance>> LocalInstanceGroup::FindById(
-    const int id) const {
-  std::unordered_set<LocalInstance> result;
-  for (const auto& instance : instances_) {
-    if (instance.InstanceId() == id) {
-      result.insert(instance);
-    }
-  }
-  if (result.size() > 1) {
-    return CF_ERR("Up to 1 instance could have " << id << " as instance id");
-  }
-  return {result};
+Result<Set<LocalInstance>> LocalInstanceGroup::Collect(
+    std::function<bool(const LocalInstance& instance)> predicate,
+    const std::string& search_key_name, const bool is_one_expected) const {
+  return instance_db::Collect<LocalInstance>(predicate, search_key_name,
+                                             is_one_expected, instances_);
+}
+
+Result<Set<LocalInstance>> LocalInstanceGroup::FindById(const int id) const {
+  return Collect(
+      [id](const LocalInstance& instance) -> bool {
+        return instance.InstanceId() == id;
+      },
+      "id", /* is_one_expected */ true);
+}
+
+Result<Set<LocalInstance>> LocalInstanceGroup::FindByName(
+    const std::string& name) const {
+  return Collect(
+      [&name](const LocalInstance& instance) -> bool {
+        return instance.Name() == name;
+      },
+      "name", /* is_one_expected */ true);
 }
 
 bool LocalInstanceGroup::HasInstance(const int instance_id) const {

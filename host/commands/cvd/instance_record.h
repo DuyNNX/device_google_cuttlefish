@@ -56,6 +56,16 @@ class LocalInstance {
   const std::string& InternalName() const;
   std::string InternalDeviceName() const;
 
+  /**
+   * For now, internal device name such as cvd-8
+   *
+   * TODO(kwstephenkim): It may be overridden in the future.
+   * For now, there's no way to set Name but one can get it, and use it for
+   * search.
+   *
+   */
+  std::string Name() const { return InternalDeviceName(); }
+
   int InstanceId() const;
 
  private:
