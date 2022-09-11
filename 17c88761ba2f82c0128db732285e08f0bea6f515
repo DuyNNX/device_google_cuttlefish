@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "937d3f4f_74ef2b2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-11T16:39:57Z",
+      "side": 1,
+      "message": "Please also see these two CLs:\n https://android-review.googlesource.com/c/device/google/cuttlefish/+/2213195/2\n https://android-review.googlesource.com/c/device/google/cuttlefish/+/2213203/3\n\n",
+      "revId": "17c88761ba2f82c0128db732285e08f0bea6f515",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
