@@ -27,6 +27,7 @@
 #include "host/commands/cvd/instance_manager.h"
 #include "host/commands/cvd/server.h"
 #include "host/commands/cvd/server_command_impl.h"
+#include "host/commands/cvd/server_command_subprocess_waiter.h"
 
 namespace cuttlefish {
 namespace cvd_cmd_impl {
@@ -43,6 +44,11 @@ class CvdStartCommandHandler : public CvdServerHandler {
   Result<void> Interrupt() override;
 
  private:
+  Result<void> FireCommand(Command&& command, const bool wait);
+  Result<cvd::Response> UnlockAndOrWait(
+      const bool wait, std::unique_lock<std::mutex>& interrupt_lock,
+      cvd::Response& response);
+
   InstanceManager& instance_manager_;
   SubprocessWaiter& subprocess_waiter_;
   std::mutex interruptible_;
