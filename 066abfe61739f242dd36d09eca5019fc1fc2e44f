@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47ab981e_e8ee5be4",
+        "filename": "host/commands/cvd/server_command_start_impl.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-12T21:42:19Z",
+      "side": 1,
+      "message": "Can you please fix the function name ( misleading for readability) \"AndOr\"",
+      "range": {
+        "startLine": 102,
+        "startChar": 46,
+        "endLine": 102,
+        "endChar": 61
+      },
+      "revId": "066abfe61739f242dd36d09eca5019fc1fc2e44f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
