@@ -41,14 +41,14 @@ Result<void> InstanceDatabase::AddInstanceGroup(
 }
 
 Result<void> InstanceDatabase::AddInstance(const LocalInstanceGroup& group,
-                                           const int id) {
+                                           const int id,
+                                           const std::string& instance_name) {
   auto itr = std::find(local_instance_groups_.begin(),
                        local_instance_groups_.end(), group);
-  if (itr == local_instance_groups_.end()) {
-    return CF_ERR("Group at " << group.HomeDir() << " does not exist "
-                              << "inside the Instance Database");
-  }
-  return itr->AddInstance(id);
+  CF_EXPECT(
+      itr != local_instance_groups_.end(),
+      "Adding instances to non-existing group " + group.InternalGroupName());
+  return itr->AddInstance(id, instance_name);
 }
 
 bool InstanceDatabase::RemoveInstanceGroup(const LocalInstanceGroup& group) {

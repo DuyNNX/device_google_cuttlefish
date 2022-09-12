@@ -43,15 +43,8 @@ class InstanceDatabase {
   Result<void> AddInstanceGroup(const std::string& home_dir,
                                 const std::string& host_binaries_dir);
 
-  /** Finds an InstanceGroupRecord, and add new InstanceRecord to it
-   *
-   * returns CF_ERR if group does not exist in this database
-   *
-   * Note that "group" is just a key.
-   * addressof(found_group) != addressof(group)
-   *
-   */
-  Result<void> AddInstance(const LocalInstanceGroup& group, const int id);
+  Result<void> AddInstance(const LocalInstanceGroup& group, const int id,
+                           const std::string& instance_name);
 
   /*
    *  auto group = CF_EXPEC(FindGroups(...));

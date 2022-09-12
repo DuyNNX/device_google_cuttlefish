@@ -54,8 +54,8 @@ class LocalInstanceGroup {
    * return error if instance id of instance is taken AND that taken id
    * belongs to this group
    */
-  Result<void> AddInstance(const int instance_id);
-  Result<void> AddInstance(const LocalInstance& instance);
+  Result<void> AddInstance(const int instance_id,
+                           const std::string& instance_name);
   bool HasInstance(const int instance_id) const;
 
   Result<Set<LocalInstance>> FindById(const int id) const;
