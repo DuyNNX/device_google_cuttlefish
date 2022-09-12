@@ -22,6 +22,30 @@
       },
       "revId": "6b25d86ea46b6f2637e8f757d227e72294f71da7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab22f1ce_11e40d32",
+        "filename": "host/commands/cvd/instance_database_utils.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-12T22:59:07Z",
+      "side": 1,
+      "message": "After discussion with Steve.This enhancement request will be added in another CL.\nfor now this chang is approved",
+      "parentUuid": "a1b4a032_9a509281",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 49
+      },
+      "revId": "6b25d86ea46b6f2637e8f757d227e72294f71da7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
