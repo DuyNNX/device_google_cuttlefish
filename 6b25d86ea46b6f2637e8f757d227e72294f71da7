@@ -46,6 +46,30 @@
       },
       "revId": "6b25d86ea46b6f2637e8f757d227e72294f71da7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b532566_8465146c",
+        "filename": "host/commands/cvd/instance_database_utils.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-12T23:06:19Z",
+      "side": 1,
+      "message": "Correction: Steve currently uses unordered sets for the template not vectors.\nUsing the set_intersection will replace this part in the future:\n\nfor (auto const\u0026 e : v) {\n    if (u.find(e) !\u003d u.end()) {\n      result.insert(e);\n    }\n  }",
+      "parentUuid": "ab22f1ce_11e40d32",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 49
+      },
+      "revId": "6b25d86ea46b6f2637e8f757d227e72294f71da7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
