@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b01f659_4f002238",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-09-12T16:51:19Z",
+      "side": 1,
+      "message": "Updated: rollback these bool variable to global class for now. I need to have a better idea/solution for these bool variables in next CL. Either removing (maybe protected_vm) or using flag.parser or adding an extra noresume flag. I need to think it and change in next CL.\n\nIf I choose to add extra noresume flag, then it means all DEFINE_bool variables need extra noXXX flag. It may be too much and too messy. Let\u0027s discuss this offline before I make the change. Thanks!",
+      "parentUuid": "576a97f3_96dd647c",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 13
+      },
+      "revId": "a9a2d798081270856faa7bb347031ff60ab8a02b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3419103_c1ba90c6",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-30T00:39:01Z",
       "side": 1,
       "message": "Is this future-proofing for a time when it will be possible to resume only one device and not others internally? Otherwise I\u0027m not seeing the advantage of accepting multiple booleans and `and`-ing them together, rather than accepting a single boolean.",
+      "range": {
+        "startLine": 181,
+        "startChar": 6,
+        "endLine": 182,
+        "endChar": 43
+      },
+      "revId": "a9a2d798081270856faa7bb347031ff60ab8a02b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afe2fa7b_ffbf198f",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-09-12T16:51:19Z",
+      "side": 1,
+      "message": "Updated: rollback these bool variable to global class for now. I need to have a better idea/solution for these bool variables in next CL. Either removing (maybe protected_vm) or using flag.parser or adding an extra noresume flag. I need to think it and change in next CL.\n\nThat\u0027s my question too and need discussion. It seems some variables, especially those bool variables may not need to be vectorized. These bool variable may just be only one value and applying to all instance. Need discussion on this.",
+      "parentUuid": "f3419103_c1ba90c6",
       "range": {
         "startLine": 181,
         "startChar": 6,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97509999_85c86089",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-09-12T16:51:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d642af08_cf47c213",
+      "range": {
+        "startLine": 183,
+        "startChar": 17,
+        "endLine": 183,
+        "endChar": 26
+      },
+      "revId": "a9a2d798081270856faa7bb347031ff60ab8a02b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3b1231c_5b446e23",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-08-30T00:39:01Z",
       "side": 1,
       "message": "Should this be a failing error? i.e. using `CF_EXPECT` would let this fail the function.",
+      "range": {
+        "startLine": 190,
+        "startChar": 12,
+        "endLine": 191,
+        "endChar": 42
+      },
+      "revId": "a9a2d798081270856faa7bb347031ff60ab8a02b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acfaab74_088424ac",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-09-12T16:51:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3b1231c_5b446e23",
       "range": {
         "startLine": 190,
         "startChar": 12,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52211864_87b18b6a",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-09-12T16:51:19Z",
+      "side": 1,
+      "message": "Updated: rollback these bool variable to global class for now. I need to have a better idea/solution for these bool variables in next CL. Either removing (maybe protected_vm) or using flag.parser or adding an extra noresume flag. I need to think it and change in next CL.\n\nNeed to discuss these bool variables if we want it to be instance-specific or global.",
+      "parentUuid": "52c86bf9_b88b002e",
+      "range": {
+        "startLine": 244,
+        "startChar": 4,
+        "endLine": 245,
+        "endChar": 54
+      },
+      "revId": "a9a2d798081270856faa7bb347031ff60ab8a02b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d804379_d275814d",
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42c6b94d_341b2e4e",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-09-12T16:51:19Z",
+      "side": 1,
+      "message": "In next line, it will overwrite config to const, and I can\u0027t assign instance value through config after that. That\u0027s why I moved this line before \"auto config \u003d CuttlefishConfig::Get();\". \nSince this movement will cause issue that the created files will be deleted later, I still have to rollback this movement with new naming so that config won\u0027t be overwritten.",
+      "parentUuid": "1d804379_d275814d",
+      "range": {
+        "startLine": 284,
+        "startChar": 35,
+        "endLine": 284,
+        "endChar": 42
+      },
+      "revId": "a9a2d798081270856faa7bb347031ff60ab8a02b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fef25e9d_927c4c2e",
@@ -152,6 +296,30 @@
       "writtenOn": "2022-08-30T00:39:01Z",
       "side": 1,
       "message": "Putting this before `CF_EXPECT(RecursivelyRemoveDirectory(FLAGS_assembly_dir))` will cause problems if `CreateDynamicDiskFiles` creates any files into this directory.",
+      "range": {
+        "startLine": 286,
+        "startChar": 4,
+        "endLine": 286,
+        "endChar": 62
+      },
+      "revId": "a9a2d798081270856faa7bb347031ff60ab8a02b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "246e399a_b77040c5",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-09-12T16:51:19Z",
+      "side": 1,
+      "message": "In next line, it will overwrite config to const, and I can\u0027t assign instance value through config after that. That\u0027s why I moved this line before \"auto config \u003d CuttlefishConfig::Get();\". \nSince this movement will cause issue that the created files will be deleted later, I still have to rollback this movement with new naming so that config won\u0027t be overwritten.",
+      "parentUuid": "fef25e9d_927c4c2e",
       "range": {
         "startLine": 286,
         "startChar": 4,
@@ -208,6 +376,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d45bb56_dd878a57",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-09-12T16:51:19Z",
+      "side": 1,
+      "message": "Changed to auto instance_nums \u003d CF_EXPECT(InstanceNumsCalculator().FromGlobalGflags().Calculate());",
+      "parentUuid": "91775909_6797d8af",
+      "range": {
+        "startLine": 975,
+        "startChar": 2,
+        "endLine": 975,
+        "endChar": 7
+      },
+      "revId": "a9a2d798081270856faa7bb347031ff60ab8a02b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "762510a6_f33eb12c",
@@ -221,6 +413,30 @@
       "writtenOn": "2022-08-30T00:39:01Z",
       "side": 1,
       "message": "Same issue as `flags.cc` about `num` vs `instance_index`.\n\nThe motivation of using `instance_index` versus `num` is that `num` doesn\u0027t always run from 1 to N.\n\nIf someone runs `launch_cvd --base_instance_num\u003d5 --num_instances\u003d2` then for the two iterations of this loop, `num` will be `5` and `6`. That means to use this flag correctly, the user would have to pass e.g. `--x_res\u003d0,0,0,0,1920,1280` to pad the parsed vectors so the values show up at the \"correct\" offsets.",
+      "range": {
+        "startLine": 977,
+        "startChar": 19,
+        "endLine": 977,
+        "endChar": 22
+      },
+      "revId": "a9a2d798081270856faa7bb347031ff60ab8a02b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a91f8eb0_66c20c43",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 977,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-09-12T16:51:19Z",
+      "side": 1,
+      "message": "I didn\u0027t know we have this kind of flags/input parameters. This will break my code logic. Yes, I have to change back to instance_index instead of using num.",
+      "parentUuid": "762510a6_f33eb12c",
       "range": {
         "startLine": 977,
         "startChar": 19,
@@ -254,6 +470,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36f056f4_7001d126",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1069,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-09-12T16:51:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d547457_dbe40598",
+      "range": {
+        "startLine": 1069,
+        "startChar": 6,
+        "endLine": 1069,
+        "endChar": 11
+      },
+      "revId": "a9a2d798081270856faa7bb347031ff60ab8a02b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e38fbeae_2e19f305",
@@ -267,6 +507,30 @@
       "writtenOn": "2022-08-30T00:39:01Z",
       "side": 1,
       "message": "Can `DiskChangesComponent` and `DiskChangesPerInstanceComponent` be merged?\n\nMaybe in another CL in case there\u0027s any strangeness here...",
+      "range": {
+        "startLine": 1151,
+        "startChar": 31,
+        "endLine": 1158,
+        "endChar": 71
+      },
+      "revId": "a9a2d798081270856faa7bb347031ff60ab8a02b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aff0c72_b20096a6",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1158,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-09-12T16:51:19Z",
+      "side": 1,
+      "message": "OK! I will try to merge these two in next CL.",
+      "parentUuid": "e38fbeae_2e19f305",
       "range": {
         "startLine": 1151,
         "startChar": 31,
@@ -300,6 +564,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "deafad36_5e3a218d",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-09-12T16:51:19Z",
+      "side": 1,
+      "message": "Updated: rollback these bool variable to global class for now. I need to have a better idea/solution for these bool variables in next CL. Either removing (maybe protected_vm) or using flag.parser or adding an extra noresume flag. I need to think it and change in next CL.\n\nFor these bool variables, do we need to vectorize them into instance specific?",
+      "parentUuid": "263dc9c0_efb75db9",
+      "range": {
+        "startLine": 341,
+        "startChar": 0,
+        "endLine": 343,
+        "endChar": 66
+      },
+      "revId": "a9a2d798081270856faa7bb347031ff60ab8a02b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "351e241b_1a104edc",
@@ -323,6 +611,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "733a7ec0_9c107352",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 817,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-09-12T16:51:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "351e241b_1a104edc",
+      "range": {
+        "startLine": 817,
+        "startChar": 4,
+        "endLine": 817,
+        "endChar": 34
+      },
+      "revId": "a9a2d798081270856faa7bb347031ff60ab8a02b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cda9b35_a275edc9",
@@ -336,6 +648,30 @@
       "writtenOn": "2022-08-30T00:39:01Z",
       "side": 1,
       "message": "This should be shared between devices as there should only be one AP VM running that interacts with all the devices.\n\nIf it needs to use any device-specific resources like image files, it can reuse the ones from the first device.",
+      "range": {
+        "startLine": 545,
+        "startChar": 4,
+        "endLine": 545,
+        "endChar": 40
+      },
+      "revId": "a9a2d798081270856faa7bb347031ff60ab8a02b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9452662_a7600bcb",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-09-12T16:51:19Z",
+      "side": 1,
+      "message": "Do you mean we only need one ap_rootfs_image flag and share with all instances/devices? I think there are some flags we may not need to vectorize.\n\nMoved back ap_rootfs_image from instance to global class. Added one more flag checking to only take 1st value if user input multiple ap_rootfs_image paths.",
+      "parentUuid": "8cda9b35_a275edc9",
       "range": {
         "startLine": 545,
         "startChar": 4,
