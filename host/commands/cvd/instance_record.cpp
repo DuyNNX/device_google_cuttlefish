@@ -22,10 +22,14 @@ namespace cuttlefish {
 namespace instance_db {
 
 LocalInstance::LocalInstance(const int instance_id,
-                             const std::string& internal_group_name)
+                             const std::string& internal_group_name,
+                             const std::string& group_name,
+                             const std::string& name)
     : instance_id_(instance_id),
       internal_name_(std::to_string(instance_id_)),
-      internal_group_name_(internal_group_name) {}
+      internal_group_name_(internal_group_name),
+      group_name_(group_name),
+      name_(name) {}
 
 int LocalInstance::InstanceId() const { return instance_id_; }
 
@@ -36,6 +40,12 @@ std::string LocalInstance::InternalDeviceName() const {
 const std::string& LocalInstance::InternalName() const {
   return internal_name_;
 }
+
+std::string LocalInstance::DeviceName() const {
+  return LocalDeviceNameRule(group_name_, name_);
+}
+
+const std::string& LocalInstance::Name() const { return name_; }
 
 }  // namespace instance_db
 }  // namespace cuttlefish
