@@ -31,7 +31,9 @@ namespace instance_db {
  */
 class LocalInstance {
  public:
-  LocalInstance(const int instance_id, const std::string& internal_group_name);
+  LocalInstance(const int instance_id, const std::string& internal_group_name,
+                const std::string& group_name,
+                const std::string& instance_name);
   LocalInstance(const LocalInstance&) = default;
   LocalInstance(LocalInstance&&) = default;
   LocalInstance& operator=(const LocalInstance&) = default;
@@ -56,17 +58,28 @@ class LocalInstance {
   std::string InternalDeviceName() const;
 
   int InstanceId() const;
+  const std::string& PerInstanceName() const;
+  std::string DeviceName() const;
 
  private:
   bool Compare(const LocalInstance& target) const {
     // list all fields here
     return (instance_id_ == target.instance_id_) &&
            (internal_name_ == target.internal_name_) &&
-           (internal_group_name_ == target.internal_group_name_);
+           (internal_group_name_ == target.internal_group_name_) &&
+           (per_instance_name_ == target.per_instance_name_);
   }
   int instance_id_;
   std::string internal_name_;  ///< for now, it is to_string(instance_id_)
   std::string internal_group_name_;
+  std::string group_name_;  ///< for now, the same as internal_group_name_
+  /** the instance specific name to be appended to the group name
+   *
+   * by default, to_string(instance_id_). The default value is decided by
+   * InstanceGroupRecord, as that's the only class that will create this
+   * instance
+   */
+  std::string per_instance_name_;
 };
 
 }  // namespace instance_db
