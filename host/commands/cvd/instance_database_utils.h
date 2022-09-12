@@ -54,18 +54,19 @@ Set<T> CollectToSet(Container&& container,
  *  b. As not all Container candidate supports iterator over
  *    the elements, collect is responsible for gathering all
  *    elements in each container.
+ *  c. Not all elements has to be collected
  *
  */
 template <typename Element, typename Container, typename Containers>
-Set<Element> CollectAllElements(
-    std::function<Set<Element>(const Container&)> collector,
+Result<Set<Element>> CollectAllElements(
+    std::function<Result<Set<Element>>(const Container&)> collector,
     const Containers& inputs) {
   Set<Element> output;
   for (const auto& container : inputs) {
-    auto subset = collector(container);
+    auto subset = CF_EXPECT(collector(container));
     output.insert(subset.cbegin(), subset.cend());
   }
-  return output;
+  return {output};
 }
 
 template <typename S>
