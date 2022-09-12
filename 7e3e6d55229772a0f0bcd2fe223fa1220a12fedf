@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "815935a8_3352a245",
+        "filename": "host/commands/cvd/proto/cvd_server.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-12T22:57:20Z",
+      "side": 1,
+      "message": "Rather than trusting the user to provide this information, can we use the uid information that is validated by Linux itself as part of the unix socket messages?\n\nThis is exposed in the [ucred](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/unix_sockets.h;l\u003d43;drc\u003dffd01ef69bea2b409efd9bbeb4763b47f459d230) instance provided with the unix socket. See also the associated [test](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/unix_sockets_test.cpp;l\u003d125;drc\u003ddeb13baf9f502c6af92020d88007aa74c65ca8e8).\n\nThis is documented in the sections on SO_PASSCRED and SCM_CREDENTIALS in [unix(7)](https://man7.org/linux/man-pages/man7/unix.7.html).",
+      "range": {
+        "startLine": 85,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 23
+      },
+      "revId": "7e3e6d55229772a0f0bcd2fe223fa1220a12fedf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
