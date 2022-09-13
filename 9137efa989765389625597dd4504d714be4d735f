@@ -142,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62ea09b9_3d5edb15",
+        "filename": "host/commands/process_restarter/main.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-09-13T14:25:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9b0b838_7d6501f5",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 63
+      },
+      "revId": "9137efa989765389625597dd4504d714be4d735f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b01c22bd_af5713af",
