@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0617fdd1_1c699238",
+        "filename": "host/frontend/webrtc/lib/client_handler.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-13T21:31:45Z",
+      "side": 1,
+      "message": "not the adb data channel anymore",
+      "range": {
+        "startLine": 562,
+        "startChar": 9,
+        "endLine": 562,
+        "endChar": 26
+      },
+      "revId": "e9a460fe6ef0cfc1e54c4a64fc2f0fdede77dc0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
