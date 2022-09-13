@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47c635bf_6b5c41c0",
+        "filename": "shared/auto/device_vendor.mk",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-09-13T21:51:47Z",
+      "side": 0,
+      "message": "FYI I deliberately removed this auto difference because it appears to only be used internally and doesn\u0027t appear in AOSP. I will re-add it on the internal side.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 19
+      },
+      "revId": "8c187d526ec55180c5739668b02db1dc607c8062",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
