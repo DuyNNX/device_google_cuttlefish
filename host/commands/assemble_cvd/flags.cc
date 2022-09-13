@@ -440,6 +440,7 @@ std::optional<CuttlefishConfig::DisplayConfig> ParseDisplayConfig(
 
 #ifdef __ANDROID__
 Result<KernelConfig> ReadKernelConfig() {
+  LOG(INFO) << "test567, flags.cc, ReadKernelConfig case0";
   // QEMU isn't on Android, so always follow host arch
   KernelConfig ret{};
   ret.target_arch = HostArch();
@@ -454,6 +455,9 @@ Result<KernelConfig> ReadKernelConfig() {
   // ikconfig header outside the kernel.
   const std::string kernel_image_path =
       FLAGS_kernel_path.size() ? FLAGS_kernel_path : FLAGS_boot_image;
+
+  LOG(INFO) << "test567, flags.cc, ReadKernelConfig case1, FLAGS_kernel_path: " << FLAGS_kernel_path << ", FLAGS_boot_image: " << FLAGS_boot_image;
+  LOG(INFO) << "test567, flags.cc, ReadKernelConfig case1, kernel_image_path: " << kernel_image_path;
 
   Command ikconfig_cmd(HostBinaryPath("extract-ikconfig"));
   ikconfig_cmd.AddParameter(kernel_image_path);

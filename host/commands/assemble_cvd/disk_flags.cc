@@ -333,6 +333,10 @@ class BootImageRepacker : public SetupFeature {
     // large to be repacked. Skip repack of boot.img on Gem5, as we need to be
     // able to extract the ramdisk.img in a later stage and so this step must
     // not fail (..and the repacked kernel wouldn't be used anyway).
+    LOG(INFO) << "test567, disk_flags.cc BootImageRepacker FLAGS_kernel_path: " << FLAGS_kernel_path;
+    LOG(INFO) << "test567, disk_flags.cc BootImageRepacker FLAGS_boot_image: " << FLAGS_boot_image;
+    LOG(INFO) << "test567, disk_flags.cc BootImageRepacker FLAGS_initramfs_path: " << FLAGS_initramfs_path;
+
     if (FLAGS_kernel_path.size() &&
         config_.vm_manager() != Gem5Manager::name()) {
       const std::string new_boot_image_path =

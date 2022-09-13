@@ -60,6 +60,7 @@ std::string kFetcherConfigFile = "fetcher_config.json";
 FetcherConfig FindFetcherConfig(const std::vector<std::string>& files) {
   FetcherConfig fetcher_config;
   for (const auto& file : files) {
+    LOG(INFO) << "test567, FindFetcherConfig file: " << file;
     if (android::base::EndsWith(file, kFetcherConfigFile)) {
       if (fetcher_config.LoadFromFile(file)) {
         return fetcher_config;
@@ -297,6 +298,9 @@ static void ExtractKernelParamsFromFetcherConfig(
   std::string discovered_ramdisk =
       fetcher_config.FindCvdFileWithSuffix(kInitramfsImg);
 
+  LOG(INFO) << "test567, kernel_path: " << discovered_kernel.c_str();
+  LOG(INFO) << "test567, initramfs_path: " << discovered_ramdisk.c_str();
+
   SetCommandLineOptionWithMode("kernel_path", discovered_kernel.c_str(),
                                google::FlagSettingMode::SET_FLAGS_DEFAULT);
 
@@ -337,6 +341,8 @@ Result<int> AssembleCvdMain(int argc, char** argv) {
                                    << input_fd->StrError() << "\"");
   }
   std::vector<std::string> input_files = android::base::Split(input_files_str, "\n");
+
+  LOG(INFO) << "test567, AssembleCvdMain input_files_str: " << input_files_str;
 
   FetcherConfig fetcher_config = FindFetcherConfig(input_files);
   // set gflags defaults to point to kernel/RD from fetcher config
