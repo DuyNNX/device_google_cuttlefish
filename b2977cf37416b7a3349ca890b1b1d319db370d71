@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4abf590_aef7b5bf",
+        "filename": "host/commands/cvd/instance_database_types.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-14T22:29:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bc30709_b85ecf33",
+      "range": {
+        "startLine": 29,
+        "startChar": 33,
+        "endLine": 29,
+        "endChar": 44
+      },
+      "revId": "b2977cf37416b7a3349ca890b1b1d319db370d71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04f92bd6_a9d735ef",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-14T00:31:21Z",
       "side": 1,
       "message": "nit: the names of these member variables are self explanatory enough that you don\u0027t need the `FieldName` and `Value` types anymore.",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "revId": "b2977cf37416b7a3349ca890b1b1d319db370d71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5279ee29_f20882d4",
+        "filename": "host/commands/cvd/instance_database_types.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-14T22:29:51Z",
+      "side": 1,
+      "message": "Thank you for the review! I will fix this in the coming CLs, or not. The reason is as follows. For now, the assumption is `Value` is always `std::string`, and it is translated into other types (e.g. `int` for `instance_id`) internally. That helped the `Register(Handler)` logic, etc, easier. However, that could change. I\u0027d like to keep the placeholder for a while more.",
+      "parentUuid": "04f92bd6_a9d735ef",
       "range": {
         "startLine": 31,
         "startChar": 2,
