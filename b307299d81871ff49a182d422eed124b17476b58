@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "363d9817_8d129889",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-14T23:20:43Z",
+      "side": 1,
+      "message": "Sorry, just noticing now that this might be a bit redundant with the `return Status::OK` at the end of the function.\n\nFollowing go/apidosdonts#dont-create-your-own-mechanism I think it might actually be fine to leave the response type completely empty and use the existing gRPC error mechanism that is already available.",
+      "range": {
+        "startLine": 137,
+        "startChar": 5,
+        "endLine": 137,
+        "endChar": 75
+      },
+      "revId": "b307299d81871ff49a182d422eed124b17476b58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92319aba_02404f24",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.cpp",
+        "patchSetId": 12
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-14T23:20:43Z",
+      "side": 1,
+      "message": "Since this is accessed outside the locked block, maybe it should be some kind of `std::atomic` type?",
+      "range": {
+        "startLine": 365,
+        "startChar": 61,
+        "endLine": 365,
+        "endChar": 83
+      },
+      "revId": "b307299d81871ff49a182d422eed124b17476b58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdb4a6cf_bbe0e9f9",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-14T23:20:43Z",
+      "side": 1,
+      "message": "nit: `cvd_update_location` uses `double`, should this also use `double`s?",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 7
+      },
+      "revId": "b307299d81871ff49a182d422eed124b17476b58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11d5342e_3da62051",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-14T23:20:43Z",
+      "side": 1,
+      "message": "nit: please mention if this delay is applied between every location or is just an initial delay.",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 24
+      },
+      "revId": "b307299d81871ff49a182d422eed124b17476b58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82f2a69b_d16c1572",
+        "filename": "host/commands/gnss_grpc_proxy/gnss_grpc_proxy.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-14T23:20:43Z",
+      "side": 1,
+      "message": "Would it be possible to use a [Duration](https://cs.android.com/android/platform/superproject/+/master:external/protobuf/src/google/protobuf/duration.proto;l\u003d43;drc\u003d3ed2fc523734b00b1779665e3adbe46139d10407) from the \"standard\" proto types?\n\nSee also go/protodosdonts#do-use-well-known-types-and-common-types\n\nThis may be less convenient without access to go/prototime though which is internal-only.",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 7
+      },
+      "revId": "b307299d81871ff49a182d422eed124b17476b58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a81716e_69e53503",
+        "filename": "host/libs/location/GnssClient.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-14T23:20:43Z",
+      "side": 1,
+      "message": "nit: please mention here what units these are in",
+      "range": {
+        "startLine": 32,
+        "startChar": 10,
+        "endLine": 32,
+        "endChar": 15
+      },
+      "revId": "b307299d81871ff49a182d422eed124b17476b58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
