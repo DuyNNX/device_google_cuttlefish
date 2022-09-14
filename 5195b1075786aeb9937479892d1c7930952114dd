@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45d78db4_bf251c34",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-14T23:27:55Z",
+      "side": 1,
+      "message": "This assumes that `msg` is null-terminated, but I\u0027m not sure if that can be relied on because `size` is also given as an argument. The null termination assumption is documented [here](https://en.cppreference.com/w/cpp/io/basic_ostream/operator_ltlt2) in the overloads categorized in (2).\n\nUsing the [write](https://en.cppreference.com/w/cpp/io/basic_ostream/write) function seems more appropriate.",
+      "range": {
+        "startLine": 341,
+        "startChar": 4,
+        "endLine": 341,
+        "endChar": 20
+      },
+      "revId": "5195b1075786aeb9937479892d1c7930952114dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9100c36_80053a11",
+        "filename": "host/frontend/webrtc/connection_observer.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-14T23:27:55Z",
+      "side": 1,
+      "message": "If the end goal is only to turn `msg` and `size` into a `std::string`, it should work to use one of the `std::string` constructors, e.g.\n\n    std::string msgstr(msg, msg + size);\n    \nThis uses the iterator [constructor](https://en.cppreference.com/w/cpp/string/basic_string/basic_string) (6) because pointers expose the same interface as iterators.\n\nThen you don\u0027t need the `std::stringstream` at all.",
+      "range": {
+        "startLine": 342,
+        "startChar": 4,
+        "endLine": 342,
+        "endChar": 40
+      },
+      "revId": "5195b1075786aeb9937479892d1c7930952114dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
