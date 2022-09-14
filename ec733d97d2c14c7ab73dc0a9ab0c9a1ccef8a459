@@ -1,0 +1,326 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0012f371_9d94e17b",
+        "filename": "host/frontend/webrtc/client/js/location.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-14T00:00:07Z",
+      "side": 1,
+      "message": "please add the following line right after the copyright notice\n```\n\u0027use strict\u0027;\n```",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 3
+      },
+      "revId": "ec733d97d2c14c7ab73dc0a9ab0c9a1ccef8a459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cbceaf8_8a0d75fa",
+        "filename": "host/frontend/webrtc/client/js/location.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-14T00:00:07Z",
+      "side": 1,
+      "message": "It\u0027s idiomatic in JS to declare variables close to where they are used, instead of at the beginning of the function.",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 24
+      },
+      "revId": "ec733d97d2c14c7ab73dc0a9ab0c9a1ccef8a459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87492298_6a062421",
+        "filename": "host/frontend/webrtc/client/js/location.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-14T00:00:07Z",
+      "side": 1,
+      "message": "`var` is rarely used anymore in JS. `let` and `const` are the fashionable way to go now.",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 7
+      },
+      "revId": "ec733d97d2c14c7ab73dc0a9ab0c9a1ccef8a459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6f32482_65f27ea2",
+        "filename": "host/frontend/webrtc/client/js/location.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-14T00:00:07Z",
+      "side": 1,
+      "message": "this declaration hides the function parameter. It should cause the check in line 24 to always be true.",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 13
+      },
+      "revId": "ec733d97d2c14c7ab73dc0a9ab0c9a1ccef8a459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1cac429_0a749d5a",
+        "filename": "host/frontend/webrtc/client/js/location.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-14T00:00:07Z",
+      "side": 1,
+      "message": "nit: just because the parameter passed to the function doesn\u0027t have a property it doesn\u0027t mean the whole thing is not supported by the browser. Something like the \"input parameter is not of file type\" is probably more appropriate.",
+      "range": {
+        "startLine": 28,
+        "startChar": 52,
+        "endLine": 28,
+        "endChar": 83
+      },
+      "revId": "ec733d97d2c14c7ab73dc0a9ab0c9a1ccef8a459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8070bbbd_23fbef39",
+        "filename": "host/frontend/webrtc/client/js/location.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-14T00:00:07Z",
+      "side": 1,
+      "message": "Instead of having this long chain of if-else constructs, it\u0027s best to have something like this:\n```\nif (something_bad) {\n    do_something_about_it();\n    return;\n}\nif (something_else_bad) {\n    do_something_about_it_too();\n    return;\n}\ndo_the_stuff_when_all_is_good();\n```",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 10
+      },
+      "revId": "ec733d97d2c14c7ab73dc0a9ab0c9a1ccef8a459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af2742c1_3f1dbdd8",
+        "filename": "host/frontend/webrtc/client/js/location.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-14T00:00:07Z",
+      "side": 1,
+      "message": "you should subscribe for the error event too and handle that.",
+      "range": {
+        "startLine": 36,
+        "startChar": 11,
+        "endLine": 36,
+        "endChar": 17
+      },
+      "revId": "ec733d97d2c14c7ab73dc0a9ab0c9a1ccef8a459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f6efcf0_e9b85b36",
+        "filename": "host/frontend/webrtc/client/js/location.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-14T00:00:07Z",
+      "side": 1,
+      "message": "nit:\n```\nfr.onload \u003d () \u003d\u003e onload_func(fr.result);\n```",
+      "range": {
+        "startLine": 36,
+        "startChar": 20,
+        "endLine": 36,
+        "endChar": 31
+      },
+      "revId": "ec733d97d2c14c7ab73dc0a9ab0c9a1ccef8a459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0efa030_c417e149",
+        "filename": "host/frontend/webrtc/client/js/location.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-14T00:00:07Z",
+      "side": 1,
+      "message": "nit:\n```\nfor (const child of node.childNodes) {\n    getGpxData(child, result);\n}\n```",
+      "range": {
+        "startLine": 85,
+        "startChar": 3,
+        "endLine": 87,
+        "endChar": 5
+      },
+      "revId": "ec733d97d2c14c7ab73dc0a9ab0c9a1ccef8a459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36aca917_baf0f3f3",
+        "filename": "host/frontend/webrtc/client/js/location.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-14T00:00:07Z",
+      "side": 1,
+      "message": "how is this available? Shouldn\u0027t you import it somewhere?",
+      "range": {
+        "startLine": 94,
+        "startChar": 24,
+        "endLine": 94,
+        "endChar": 35
+      },
+      "revId": "ec733d97d2c14c7ab73dc0a9ab0c9a1ccef8a459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95fd9cd9_63bba098",
+        "filename": "host/frontend/webrtc/client/js/location.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-14T00:00:07Z",
+      "side": 1,
+      "message": "if `point.loc[1]` is `200` (for example), then `result.e` is going to be `200` and `result.w` is going to be `180`. Is that correct?",
+      "range": {
+        "startLine": 107,
+        "startChar": 12,
+        "endLine": 107,
+        "endChar": 65
+      },
+      "revId": "ec733d97d2c14c7ab73dc0a9ab0c9a1ccef8a459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61676b2f_a5fc9477",
+        "filename": "host/frontend/webrtc/client/js/location.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-14T00:00:07Z",
+      "side": 1,
+      "message": "what are these values? probably worth it to use constants here.",
+      "range": {
+        "startLine": 115,
+        "startChar": 42,
+        "endLine": 115,
+        "endChar": 58
+      },
+      "revId": "ec733d97d2c14c7ab73dc0a9ab0c9a1ccef8a459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "720c1ad4_b0e77a32",
+        "filename": "host/frontend/webrtc/client/js/location.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-14T00:00:07Z",
+      "side": 1,
+      "message": "this suggest you\u0027re showing a map in the UI. Can you please add some screenshots or a video of how that looks like?",
+      "range": {
+        "startLine": 122,
+        "startChar": 3,
+        "endLine": 122,
+        "endChar": 84
+      },
+      "revId": "ec733d97d2c14c7ab73dc0a9ab0c9a1ccef8a459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abec31f8_361c251c",
+        "filename": "host/frontend/webrtc/client/js/location.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-14T00:00:07Z",
+      "side": 1,
+      "message": "Please avoid using jQuery unless strictly necessary. This can be replaced with `document.getElementById(\u0027theid\u0027)` or with `document.querySelector(\u0027#theid\u0027)`.",
+      "range": {
+        "startLine": 224,
+        "startChar": 13,
+        "endLine": 224,
+        "endChar": 15
+      },
+      "revId": "ec733d97d2c14c7ab73dc0a9ab0c9a1ccef8a459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
