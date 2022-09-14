@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8ce1d59_bc6daffc",
+        "filename": "host/frontend/webrtc/client/client.html",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-14T00:26:32Z",
+      "side": 1,
+      "message": "What are all this external libraries for?\nExternal libraries, especially those loaded from a CDN, are risky:\n- the CDN may stop working at any time and break our client\n- non google CDNs are a security risk\n- depending on CDN stuff means the client requires an internet connection\n\nWe already have a couple of stuff loaded from a CDN (google fonts and jQuery), but those are issues we need to fix, not expand IMHO.",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 126
+      },
+      "revId": "e7a9a0992e0fb14c7c86202567816cb857a4bd61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "762c6bdb_54588059",
+        "filename": "host/frontend/webrtc/client/js/app.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-14T00:26:32Z",
+      "side": 1,
+      "message": "Use different functions for these (instead of passing different commands to `#onLocationCommand`).",
+      "range": {
+        "startLine": 236,
+        "startChar": 3,
+        "endLine": 240,
+        "endChar": 77
+      },
+      "revId": "e7a9a0992e0fb14c7c86202567816cb857a4bd61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1867b219_cdb5bcdf",
+        "filename": "host/frontend/webrtc/client/js/app.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-14T00:26:32Z",
+      "side": 1,
+      "message": "leftover comment?",
+      "range": {
+        "startLine": 320,
+        "startChar": 4,
+        "endLine": 320,
+        "endChar": 93
+      },
+      "revId": "e7a9a0992e0fb14c7c86202567816cb857a4bd61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11df53f0_f7dfaa2a",
+        "filename": "host/frontend/webrtc/client/js/app.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-14T00:26:32Z",
+      "side": 1,
+      "message": "use debug or verbose logs",
+      "range": {
+        "startLine": 324,
+        "startChar": 6,
+        "endLine": 325,
+        "endChar": 40
+      },
+      "revId": "e7a9a0992e0fb14c7c86202567816cb857a4bd61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89d5f108_843329a7",
+        "filename": "host/frontend/webrtc/client/js/app.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-14T00:26:32Z",
+      "side": 1,
+      "message": "TODOs should have a bug associated with them, something like:\n// TODO (b/XXXXX): add the ....",
+      "range": {
+        "startLine": 339,
+        "startChar": 5,
+        "endLine": 339,
+        "endChar": 13
+      },
+      "revId": "e7a9a0992e0fb14c7c86202567816cb857a4bd61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5827ea1e_395f8e81",
+        "filename": "host/frontend/webrtc/client/js/app.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-14T00:26:32Z",
+      "side": 1,
+      "message": "debug or verbose",
+      "range": {
+        "startLine": 341,
+        "startChar": 13,
+        "endLine": 341,
+        "endChar": 17
+      },
+      "revId": "e7a9a0992e0fb14c7c86202567816cb857a4bd61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "026c99e8_49ccf1ce",
+        "filename": "host/frontend/webrtc/client/js/app.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-14T00:26:32Z",
+      "side": 1,
+      "message": "is this still needed? if yes, then use debug logs",
+      "range": {
+        "startLine": 346,
+        "startChar": 3,
+        "endLine": 348,
+        "endChar": 32
+      },
+      "revId": "e7a9a0992e0fb14c7c86202567816cb857a4bd61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "456f3126_597d3738",
+        "filename": "host/frontend/webrtc/client/js/app.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-14T00:26:32Z",
+      "side": 1,
+      "message": "debug logs",
+      "range": {
+        "startLine": 378,
+        "startChar": 2,
+        "endLine": 380,
+        "endChar": 32
+      },
+      "revId": "e7a9a0992e0fb14c7c86202567816cb857a4bd61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eb26ee5_417b5ce1",
+        "filename": "host/frontend/webrtc/client/js/app.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-14T00:26:32Z",
+      "side": 1,
+      "message": "nit: `} else if`\n\nclang-format mostly works for javascript, some IDEs and editors let you apply the format changes to selected text only. It\u0027d be nice to do that with any new code you add or code you modify, but don\u0027t do it for the entire file to avoid showing too many differences during the code review.",
+      "range": {
+        "startLine": 401,
+        "startChar": 4,
+        "endLine": 401,
+        "endChar": 9
+      },
+      "revId": "e7a9a0992e0fb14c7c86202567816cb857a4bd61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeb0ee07_76132c4c",
+        "filename": "host/frontend/webrtc/client/js/app.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-14T00:26:32Z",
+      "side": 1,
+      "message": "avoid jQuery",
+      "range": {
+        "startLine": 403,
+        "startChar": 24,
+        "endLine": 403,
+        "endChar": 25
+      },
+      "revId": "e7a9a0992e0fb14c7c86202567816cb857a4bd61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4daac803_0b6010f9",
+        "filename": "host/frontend/webrtc/client/style.css",
+        "patchSetId": 12
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-14T00:26:32Z",
+      "side": 1,
+      "message": "this won\u0027t work well in the light or dark themes, you need to use one of the CSS variables defined in the `body` element.",
+      "range": {
+        "startLine": 261,
+        "startChar": 0,
+        "endLine": 263,
+        "endChar": 1
+      },
+      "revId": "e7a9a0992e0fb14c7c86202567816cb857a4bd61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
