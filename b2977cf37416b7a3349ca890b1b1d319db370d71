@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bc30709_b85ecf33",
+        "filename": "host/commands/cvd/instance_database_types.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-14T00:31:21Z",
+      "side": 1,
+      "message": "field_value_?",
+      "range": {
+        "startLine": 29,
+        "startChar": 33,
+        "endLine": 29,
+        "endChar": 44
+      },
+      "revId": "b2977cf37416b7a3349ca890b1b1d319db370d71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04f92bd6_a9d735ef",
+        "filename": "host/commands/cvd/instance_database_types.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-14T00:31:21Z",
+      "side": 1,
+      "message": "nit: the names of these member variables are self explanatory enough that you don\u0027t need the `FieldName` and `Value` types anymore.",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "revId": "b2977cf37416b7a3349ca890b1b1d319db370d71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
