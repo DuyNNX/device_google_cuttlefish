@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38bdb487_f04a12f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-14T17:10:26Z",
+      "side": 1,
+      "message": "This LGTM already, but I\u0027ll wait for the changes you\u0027re doing on some of the parent CLs to look at this again to how it changes",
+      "revId": "c0d50d4f319327b381ee029f2c3b802b5ae34d99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdb487da_941d1552",
+        "filename": "host/commands/cvd/instance_database.cpp",
+        "patchSetId": 24
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-14T17:10:26Z",
+      "side": 1,
+      "message": "nit: the `Register` function may be adding more complexity instead of reducing it:\n```\ngroup_handlers_[kHomeField] \u003d [this](onst Value\u0026 field_value) {\n    return FindGroupsByHome(field_value);\n};\n```\nAlso, you don\u0027t need to specify the return type of the lambda, it can deduce it from the return statement.",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 23
+      },
+      "revId": "c0d50d4f319327b381ee029f2c3b802b5ae34d99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
