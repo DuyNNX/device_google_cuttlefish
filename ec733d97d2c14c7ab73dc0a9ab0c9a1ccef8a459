@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0795a7c3_ba59980c",
+        "filename": "host/frontend/webrtc/client/js/location.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-15T02:59:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0012f371_9d94e17b",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 3
+      },
+      "revId": "ec733d97d2c14c7ab73dc0a9ab0c9a1ccef8a459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1cbceaf8_8a0d75fa",
@@ -93,6 +117,78 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16279ad7_056e51d5",
+        "filename": "host/frontend/webrtc/client/js/location.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-15T02:59:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cbceaf8_8a0d75fa",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 24
+      },
+      "revId": "ec733d97d2c14c7ab73dc0a9ab0c9a1ccef8a459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a578ecc_4f92503e",
+        "filename": "host/frontend/webrtc/client/js/location.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-15T02:59:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87492298_6a062421",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 7
+      },
+      "revId": "ec733d97d2c14c7ab73dc0a9ab0c9a1ccef8a459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d446ee18_4f6dd9ec",
+        "filename": "host/frontend/webrtc/client/js/location.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-15T02:59:49Z",
+      "side": 1,
+      "message": "it was a type and variable re definition , cleaned up",
+      "parentUuid": "c6f32482_65f27ea2",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 13
+      },
+      "revId": "ec733d97d2c14c7ab73dc0a9ab0c9a1ccef8a459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1cac429_0a749d5a",
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0027353b_faca981f",
+        "filename": "host/frontend/webrtc/client/js/location.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-15T02:59:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1cac429_0a749d5a",
+      "range": {
+        "startLine": 28,
+        "startChar": 52,
+        "endLine": 28,
+        "endChar": 83
+      },
+      "revId": "ec733d97d2c14c7ab73dc0a9ab0c9a1ccef8a459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8070bbbd_23fbef39",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-09-14T00:00:07Z",
       "side": 1,
       "message": "Instead of having this long chain of if-else constructs, it\u0027s best to have something like this:\n```\nif (something_bad) {\n    do_something_about_it();\n    return;\n}\nif (something_else_bad) {\n    do_something_about_it_too();\n    return;\n}\ndo_the_stuff_when_all_is_good();\n```",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 10
+      },
+      "revId": "ec733d97d2c14c7ab73dc0a9ab0c9a1ccef8a459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68e9bf3d_2cfffc55",
+        "filename": "host/frontend/webrtc/client/js/location.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-15T02:59:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8070bbbd_23fbef39",
       "range": {
         "startLine": 33,
         "startChar": 4,
@@ -185,6 +329,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb652785_e05517e0",
+        "filename": "host/frontend/webrtc/client/js/location.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-15T02:59:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f6efcf0_e9b85b36",
+      "range": {
+        "startLine": 36,
+        "startChar": 20,
+        "endLine": 36,
+        "endChar": 31
+      },
+      "revId": "ec733d97d2c14c7ab73dc0a9ab0c9a1ccef8a459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0efa030_c417e149",
@@ -198,6 +366,30 @@
       "writtenOn": "2022-09-14T00:00:07Z",
       "side": 1,
       "message": "nit:\n```\nfor (const child of node.childNodes) {\n    getGpxData(child, result);\n}\n```",
+      "range": {
+        "startLine": 85,
+        "startChar": 3,
+        "endLine": 87,
+        "endChar": 5
+      },
+      "revId": "ec733d97d2c14c7ab73dc0a9ab0c9a1ccef8a459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "986b7839_ae4c6735",
+        "filename": "host/frontend/webrtc/client/js/location.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-15T02:59:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0efa030_c417e149",
       "range": {
         "startLine": 85,
         "startChar": 3,
@@ -313,6 +505,30 @@
       "writtenOn": "2022-09-14T00:00:07Z",
       "side": 1,
       "message": "Please avoid using jQuery unless strictly necessary. This can be replaced with `document.getElementById(\u0027theid\u0027)` or with `document.querySelector(\u0027#theid\u0027)`.",
+      "range": {
+        "startLine": 224,
+        "startChar": 13,
+        "endLine": 224,
+        "endChar": 15
+      },
+      "revId": "ec733d97d2c14c7ab73dc0a9ab0c9a1ccef8a459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "212c6ae5_b751da1a",
+        "filename": "host/frontend/webrtc/client/js/location.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-15T02:59:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abec31f8_361c251c",
       "range": {
         "startLine": 224,
         "startChar": 13,
