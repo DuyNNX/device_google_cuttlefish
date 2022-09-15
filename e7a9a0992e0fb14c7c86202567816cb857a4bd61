@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1cfa0c0a_363b4f19",
+        "filename": "host/frontend/webrtc/client/client.html",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-15T02:59:41Z",
+      "side": 1,
+      "message": "These libraries are for generating location tables from xml and gpx iput files.\nas agreed today in the discussion we are going to remove the tables from the front end with all dependencies on them and we are going to keep the maps feature till we agree on the resolution of maps API .\nI\u0027ll do more cleanup for these dependencies as you recommended to avoid future debts and needed maintinance.",
+      "parentUuid": "a8ce1d59_bc6daffc",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 126
+      },
+      "revId": "e7a9a0992e0fb14c7c86202567816cb857a4bd61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "762c6bdb_54588059",
         "filename": "host/frontend/webrtc/client/js/app.js",
         "patchSetId": 12
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-14T00:26:32Z",
       "side": 1,
       "message": "Use different functions for these (instead of passing different commands to `#onLocationCommand`).",
+      "range": {
+        "startLine": 236,
+        "startChar": 3,
+        "endLine": 240,
+        "endChar": 77
+      },
+      "revId": "e7a9a0992e0fb14c7c86202567816cb857a4bd61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad3707e1_2f0bc7f0",
+        "filename": "host/frontend/webrtc/client/js/app.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-15T02:59:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "762c6bdb_54588059",
       "range": {
         "startLine": 236,
         "startChar": 3,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4895f32e_50d1665c",
+        "filename": "host/frontend/webrtc/client/js/app.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-15T02:59:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1867b219_cdb5bcdf",
+      "range": {
+        "startLine": 320,
+        "startChar": 4,
+        "endLine": 320,
+        "endChar": 93
+      },
+      "revId": "e7a9a0992e0fb14c7c86202567816cb857a4bd61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11df53f0_f7dfaa2a",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-09-14T00:26:32Z",
       "side": 1,
       "message": "use debug or verbose logs",
+      "range": {
+        "startLine": 324,
+        "startChar": 6,
+        "endLine": 325,
+        "endChar": 40
+      },
+      "revId": "e7a9a0992e0fb14c7c86202567816cb857a4bd61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d1cded2_6e8c1c59",
+        "filename": "host/frontend/webrtc/client/js/app.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-15T02:59:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11df53f0_f7dfaa2a",
       "range": {
         "startLine": 324,
         "startChar": 6,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2afab8aa_e0f88643",
+        "filename": "host/frontend/webrtc/client/js/app.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-15T02:59:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89d5f108_843329a7",
+      "range": {
+        "startLine": 339,
+        "startChar": 5,
+        "endLine": 339,
+        "endChar": 13
+      },
+      "revId": "e7a9a0992e0fb14c7c86202567816cb857a4bd61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5827ea1e_395f8e81",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-09-14T00:26:32Z",
       "side": 1,
       "message": "debug or verbose",
+      "range": {
+        "startLine": 341,
+        "startChar": 13,
+        "endLine": 341,
+        "endChar": 17
+      },
+      "revId": "e7a9a0992e0fb14c7c86202567816cb857a4bd61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d79cec4b_1c8b4b92",
+        "filename": "host/frontend/webrtc/client/js/app.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-15T02:59:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5827ea1e_395f8e81",
       "range": {
         "startLine": 341,
         "startChar": 13,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6ab6518_4d065255",
+        "filename": "host/frontend/webrtc/client/js/app.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-15T02:59:41Z",
+      "side": 1,
+      "message": "not needed ,removed",
+      "parentUuid": "026c99e8_49ccf1ce",
+      "range": {
+        "startLine": 346,
+        "startChar": 3,
+        "endLine": 348,
+        "endChar": 32
+      },
+      "revId": "e7a9a0992e0fb14c7c86202567816cb857a4bd61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "456f3126_597d3738",
@@ -175,6 +343,30 @@
       "writtenOn": "2022-09-14T00:26:32Z",
       "side": 1,
       "message": "debug logs",
+      "range": {
+        "startLine": 378,
+        "startChar": 2,
+        "endLine": 380,
+        "endChar": 32
+      },
+      "revId": "e7a9a0992e0fb14c7c86202567816cb857a4bd61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ba8b736_aa9f5f84",
+        "filename": "host/frontend/webrtc/client/js/app.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-15T02:59:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "456f3126_597d3738",
       "range": {
         "startLine": 378,
         "startChar": 2,
@@ -208,6 +400,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e072c31a_334b5efe",
+        "filename": "host/frontend/webrtc/client/js/app.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-15T02:59:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eb26ee5_417b5ce1",
+      "range": {
+        "startLine": 401,
+        "startChar": 4,
+        "endLine": 401,
+        "endChar": 9
+      },
+      "revId": "e7a9a0992e0fb14c7c86202567816cb857a4bd61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eeb0ee07_76132c4c",
@@ -231,6 +447,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8a5432f_d6f1d625",
+        "filename": "host/frontend/webrtc/client/js/app.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-15T02:59:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eeb0ee07_76132c4c",
+      "range": {
+        "startLine": 403,
+        "startChar": 24,
+        "endLine": 403,
+        "endChar": 25
+      },
+      "revId": "e7a9a0992e0fb14c7c86202567816cb857a4bd61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4daac803_0b6010f9",
@@ -244,6 +484,30 @@
       "writtenOn": "2022-09-14T00:26:32Z",
       "side": 1,
       "message": "this won\u0027t work well in the light or dark themes, you need to use one of the CSS variables defined in the `body` element.",
+      "range": {
+        "startLine": 261,
+        "startChar": 0,
+        "endLine": 263,
+        "endChar": 1
+      },
+      "revId": "e7a9a0992e0fb14c7c86202567816cb857a4bd61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "248c6b29_ebf3f1dc",
+        "filename": "host/frontend/webrtc/client/style.css",
+        "patchSetId": 12
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-15T02:59:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4daac803_0b6010f9",
       "range": {
         "startLine": 261,
         "startChar": 0,
