@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87fb507e_59a95dd2",
+        "filename": "host/commands/remote/cvdremote_list_hosts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-15T23:57:33Z",
+      "side": 1,
+      "message": "use `std::cerr`.\n\nTypically, stdout is used for output meant to be consumed by other programs (using pipes in bash, for example), while stderr is meant for human readable messages to the user.",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 13
+      },
+      "revId": "395143610aa7e84d1c5067ca1c9f4509a5d3d312",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
