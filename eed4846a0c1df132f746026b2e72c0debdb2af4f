@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "145d8ee0_2ad97458",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1045544
+      },
+      "writtenOn": "2022-09-16T15:07:23Z",
+      "side": 1,
+      "message": "Let\u0027s discuss over mail the reasoning behind this CL (and why we\u0027d rather not apply it right now). Putting a -2 on until we\u0027ve chatted.",
+      "revId": "eed4846a0c1df132f746026b2e72c0debdb2af4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
