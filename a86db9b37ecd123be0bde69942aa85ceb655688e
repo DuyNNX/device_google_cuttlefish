@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27e34cf2_d84e3e51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-09-16T06:40:24Z",
+      "side": 1,
+      "message": "Jason: on this branch, QEMU was not using ANGLE yet, so we need to downgrade to what the old SwiftShader ES supported, which was 3.0.",
+      "revId": "a86db9b37ecd123be0bde69942aa85ceb655688e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
