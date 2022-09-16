@@ -16,6 +16,24 @@
       "message": "Now that I think about it - won\u0027t some wearable devices have telephony in the future?",
       "revId": "2ad8958b41472468f7c0f9333f99e695810e5407",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f82dc94_b22f0ef7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-09-16T16:15:23Z",
+      "side": 1,
+      "message": "Not sure, we should check.",
+      "parentUuid": "53efbdb8_4bebfe95",
+      "revId": "2ad8958b41472468f7c0f9333f99e695810e5407",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
