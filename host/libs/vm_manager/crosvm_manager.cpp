@@ -112,7 +112,7 @@ std::vector<std::string> CrosvmManager::ConfigureGpuMode(
         "androidboot.hardware.hwcomposer=ranchu",
         "androidboot.hardware.egl=angle",
         "androidboot.hardware.vulkan=pastel",
-        "androidboot.opengles.version=196609"};  // OpenGL ES 3.1
+        "androidboot.opengles.version=196608"};  // OpenGL ES 3.0
   }
 
   if (gpu_mode == kGpuModeDrmVirgl) {
