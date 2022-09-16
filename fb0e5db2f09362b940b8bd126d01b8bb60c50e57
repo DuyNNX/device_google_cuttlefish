@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d761a45_670256c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-09-16T06:38:09Z",
+      "side": 1,
+      "message": "Jason: on this branch, crosvm_manager.cpp sets androidboot.hardware.egl\u003dangle, which is think is causing b/241021306, presumably because the ANGLE at that time already supported OpenGL ES 3.1, where we had hard-coded OpenGL ES 3.0.",
+      "revId": "fb0e5db2f09362b940b8bd126d01b8bb60c50e57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
