@@ -35,6 +35,42 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bdf34b6_4e5229f3",
+        "filename": "host/commands/cvd/instance_database_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-16T02:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "150edcb6_207b2a23",
+      "revId": "d61aecf5060edcb45551c22ed1bc26ff275cadd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59442c4d_b4240f71",
+        "filename": "host/commands/cvd/instance_database_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-16T02:13:21Z",
+      "side": 1,
+      "message": "We have discussed this offline. The thing is that some `Container` does not offer iterators at all. Each `container` knows better how to collect items. Thus, we will move `AtMostN` and `Collect` to the `common/libs/utils`, and implement generic `Flatten` there as well. However, we also keep specialized `Flatten` implementation under `host/commands/cvd`.",
+      "parentUuid": "70430ed2_411cc527",
+      "revId": "d61aecf5060edcb45551c22ed1bc26ff275cadd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b652236_292188e7",
@@ -48,6 +84,30 @@
       "writtenOn": "2022-09-12T22:28:43Z",
       "side": 1,
       "message": "nit: This is only used to build the error message. Maybe it\u0027s better to build a more general message here and add the specifics of the search key in the calling function.",
+      "range": {
+        "startLine": 34,
+        "startChar": 42,
+        "endLine": 34,
+        "endChar": 57
+      },
+      "revId": "d61aecf5060edcb45551c22ed1bc26ff275cadd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4f9767d_25432b22",
+        "filename": "host/commands/cvd/instance_database_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-16T02:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b652236_292188e7",
       "range": {
         "startLine": 34,
         "startChar": 42,
@@ -104,6 +164,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4733adc2_587ab0a2",
+        "filename": "host/commands/cvd/instance_database_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-16T02:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92cb90bd_dd4fd610",
+      "range": {
+        "startLine": 35,
+        "startChar": 34,
+        "endLine": 35,
+        "endChar": 55
+      },
+      "revId": "d61aecf5060edcb45551c22ed1bc26ff275cadd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e36674c_daf030ad",
+        "filename": "host/commands/cvd/instance_database_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-16T02:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18ad2030_ce145cf9",
+      "range": {
+        "startLine": 35,
+        "startChar": 57,
+        "endLine": 35,
+        "endChar": 65
+      },
+      "revId": "d61aecf5060edcb45551c22ed1bc26ff275cadd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4561140_1d9d07e3",
@@ -117,6 +225,30 @@
       "writtenOn": "2022-09-12T22:28:43Z",
       "side": 1,
       "message": "nit: this is equivalent and maybe more readable:\n```\nfor (const auto\u0026 item: inputs) {\n    if (predicate(item)) {\n        output.insert(item);\n    }\n}\n```\n\nif you want to do this with the std library you could use\n```\nstd::copy_if(\n        inputs.begin(),\n        inputs.end(),\n        std::inserter(output, output.end()),\n        predicate\n    );\n```",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 51
+      },
+      "revId": "d61aecf5060edcb45551c22ed1bc26ff275cadd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6543f8eb_103d7a9b",
+        "filename": "host/commands/cvd/instance_database_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-16T02:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4561140_1d9d07e3",
       "range": {
         "startLine": 37,
         "startChar": 0,
@@ -150,6 +282,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f19a1104_f717369a",
+        "filename": "host/commands/cvd/instance_database_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-16T02:13:21Z",
+      "side": 1,
+      "message": "Also, discussed offline. The main reason was the `Containers` does not know how `Container` collects `Element`. Sometimes, in this case, `Container` does not offer iterators. Besides, some custom `Container` may have two or more types of items in it. In that case -- which `instance_db` could be the case or not --, `begin()` might be ambiguous -- what to return is not clear.",
+      "parentUuid": "17f2bd1e_214c3500",
+      "range": {
+        "startLine": 64,
+        "startChar": 4,
+        "endLine": 64,
+        "endChar": 67
+      },
+      "revId": "d61aecf5060edcb45551c22ed1bc26ff275cadd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cad3eda3_0413245e",
@@ -163,6 +319,30 @@
       "writtenOn": "2022-09-12T22:28:43Z",
       "side": 1,
       "message": "nit: `output.insert(subset.begin(), subset.end());`",
+      "range": {
+        "startLine": 70,
+        "startChar": 4,
+        "endLine": 72,
+        "endChar": 5
+      },
+      "revId": "d61aecf5060edcb45551c22ed1bc26ff275cadd8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79ec70f9_f84cf12e",
+        "filename": "host/commands/cvd/instance_database_utils.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-16T02:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cad3eda3_0413245e",
       "range": {
         "startLine": 70,
         "startChar": 4,
