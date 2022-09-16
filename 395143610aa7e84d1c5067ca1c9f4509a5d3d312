@@ -22,6 +22,30 @@
       },
       "revId": "395143610aa7e84d1c5067ca1c9f4509a5d3d312",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90dfa72a_1fd3e645",
+        "filename": "host/commands/remote/cvdremote_list_hosts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-09-16T00:35:20Z",
+      "side": 1,
+      "message": "true, done",
+      "parentUuid": "87fb507e_59a95dd2",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 13
+      },
+      "revId": "395143610aa7e84d1c5067ca1c9f4509a5d3d312",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
