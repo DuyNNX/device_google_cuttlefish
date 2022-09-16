@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69633637_a1bd3a16",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-16T23:00:45Z",
+      "side": 1,
+      "message": "We should see if we can figure out an alternate way to pass this information...\n\nThe current solution of `SetCommandLineOptionWithMode` works by passing this information through a global, which is also far from ideal. The new solution of `const_cast`ing `CuttlefishConfig` is also pretty problematic in my view.\n\nA lot of data inside `CuttlefishConfig` is actually used by other processes, but this change is made \"too late\" to be visible. The ordering of operations is:\n\n```\n- InitFilesystemAndCreateConfig\n - InitializeCuttlefishConfiguration\n - SaveConfig\n - CreateDynamicDiskFiles\n  - BootImageRepacker\n```\n\nThe config has to be created in `InitializeCuttlefishConfiguration`, because it\u0027s persisted to the disk in `SaveConfig`. This persisted version is loaded by other processes after `assemble_cvd`, so later changes won\u0027t be reflected in the config.\n\nModifying `CuttlefishConfig` \"late\" happens to work in this case because this value is actually ignored by the other processes and only used by `assemble_cvd`, but it seems precarious to me internally.\n\nAs an immediate fix, what do you think of making the `instance_.kernel_path().size() \u0026\u0026 config_.vm_manager() !\u003d Gem5Manager::name()` test somewhere inside `ParseAndVectorizeVariables` and changing the final boot image path, but without actually doing the `RepackBootImage` work?",
+      "range": {
+        "startLine": 359,
+        "startChar": 6,
+        "endLine": 362,
+        "endChar": 79
+      },
+      "revId": "8b2a603483355179ef9de6483db1646a7a4b52da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7dbec53_1f1a0317",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-16T23:00:45Z",
+      "side": 1,
+      "message": "nit: Can this function have a more specific name? There are other variables that are \"parsed and vectorized\" outside of this function, this one only applies to disk image path flags.",
+      "range": {
+        "startLine": 972,
+        "startChar": 13,
+        "endLine": 972,
+        "endChar": 39
+      },
+      "revId": "8b2a603483355179ef9de6483db1646a7a4b52da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78f1cbc9_d36b7d58",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 1126,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-16T23:00:45Z",
+      "side": 1,
+      "message": "Sorry I missed this the first time, but `const_cast` is an indicator that there\u0027s something wrong here. I\u0027ve posted a more detailed comment above in `BootImageRepacker`.",
+      "range": {
+        "startLine": 1126,
+        "startChar": 2,
+        "endLine": 1126,
+        "endChar": 80
+      },
+      "revId": "8b2a603483355179ef9de6483db1646a7a4b52da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52697b09_7a931be7",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-16T23:00:45Z",
+      "side": 1,
+      "message": "It doesn\u0027t look like the `ap_rootfs_image` variable is used anywhere, the line below still uses `FLAGS_ap_rootfs_image`. Can this be removed, or can the line below use `ap_rootfs_image`?",
+      "range": {
+        "startLine": 691,
+        "startChar": 2,
+        "endLine": 696,
+        "endChar": 3
+      },
+      "revId": "8b2a603483355179ef9de6483db1646a7a4b52da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
