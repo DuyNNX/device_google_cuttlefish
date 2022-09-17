@@ -58,6 +58,14 @@ class GceNetworkInterface {
 
   static GceNetworkInterface Default();
 
+  std::optional<std::string> Network() const;
+  GceNetworkInterface& Network(std::string) &;
+  GceNetworkInterface Network(std::string) &&;
+
+  std::optional<std::string> Subnetwork() const;
+  GceNetworkInterface& Subnetwork(std::string) &;
+  GceNetworkInterface Subnetwork(std::string) &&;
+
   std::optional<std::string> ExternalIp() const;
   std::optional<std::string> InternalIp() const;
 
