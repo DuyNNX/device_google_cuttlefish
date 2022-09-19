@@ -26,6 +26,7 @@
 
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/flag_parser.h"
+#include "host/commands/assemble_cvd/flags_defaults.h"
 #include "host/libs/config/cuttlefish_config.h"
 
 // To support other files that use this from gflags.
@@ -118,7 +119,7 @@ class ConfigFlagImpl : public ConfigFlag {
   INJECT(ConfigFlagImpl(ConfigReader& cr, SystemImageDirFlag& s))
       : config_reader_(cr), system_image_dir_flag_(s) {
     is_default_ = true;
-    config_ = "phone";  // default value
+    config_ = CF_DEFAULTS_CONFIG;  // default value ("phone")
     auto help =
         "Config preset name. Will automatically set flag fields using the "
         "values from this file of presets. See "
