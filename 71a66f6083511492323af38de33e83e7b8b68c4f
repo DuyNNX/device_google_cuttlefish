@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e42fd229_e7114104",
+        "filename": "host/commands/remote/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-19T18:16:43Z",
+      "side": 1,
+      "message": "can this have the `cvdremote_defaults`? that would avoid the long list of libraries",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 34
+      },
+      "revId": "71a66f6083511492323af38de33e83e7b8b68c4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8af672a1_4731edda",
+        "filename": "host/commands/remote/output.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-19T18:16:43Z",
+      "side": 1,
+      "message": "This should be `struct CVDOutput{...};`. I don\u0027t see a reason to use C-style here, especially since the struct uses C++ features.\nAlso, it looks complex enough to be a `class` instead of a `struct`.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 15
+      },
+      "revId": "71a66f6083511492323af38de33e83e7b8b68c4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9eb8c8f_c69efcea",
+        "filename": "host/commands/remote/output.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-19T18:16:43Z",
+      "side": 1,
+      "message": "nit: IIRC `ToString` is commonly used throughout the project for this purpose.",
+      "range": {
+        "startLine": 30,
+        "startChar": 14,
+        "endLine": 30,
+        "endChar": 20
+      },
+      "revId": "71a66f6083511492323af38de33e83e7b8b68c4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
