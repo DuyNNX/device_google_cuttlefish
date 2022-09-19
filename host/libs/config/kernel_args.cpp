@@ -45,11 +45,16 @@ std::vector<std::string> VmManagerKernelCmdline(
     const CuttlefishConfig::InstanceSpecific& instance) {
   std::vector<std::string> vm_manager_cmdline;
   if (config.vm_manager() == QemuManager::name()) {
+    if (config.enable_kernel_log()) {
+      vm_manager_cmdline.push_back("console=hvc0");
+    }
+    if (instance.console()) {
+      vm_manager_cmdline.push_back("console=" + instance.console_dev());
+    }
+
     Arch target_arch = instance.target_arch();
     if (target_arch == Arch::Arm64 || target_arch == Arch::Arm) {
       if (config.enable_kernel_log()) {
-        vm_manager_cmdline.push_back("console=hvc0");
-
         // To update the pl011 address:
         // $ qemu-system-aarch64 -machine virt -cpu cortex-a57 -machine dumpdtb=virt.dtb
         // $ dtc -O dts -o virt.dts -I dtb virt.dtb
@@ -58,8 +63,6 @@ std::vector<std::string> VmManagerKernelCmdline(
       }
     } else {
       if (config.enable_kernel_log()) {
-        vm_manager_cmdline.push_back("console=hvc0");
-
         // To update the uart8250 address:
         // $ qemu-system-x86_64 -kernel bzImage -serial stdio | grep ttyS0
         // Only 'io' mode works; mmio and mmio32 do not
