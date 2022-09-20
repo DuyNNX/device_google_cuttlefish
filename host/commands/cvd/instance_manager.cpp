@@ -45,7 +45,8 @@ Result<std::string> InstanceManager::GetCuttlefishConfigPath(
 }
 
 InstanceManager::InstanceManager(InstanceLockFileManager& lock_manager)
-    : lock_manager_(lock_manager) {}
+    : lock_manager_(lock_manager),
+      unique_id_allocator_(instance_db::GetUniqueIntegerAllocator(1, 30)) {}
 
 bool InstanceManager::HasInstanceGroups() const {
   std::lock_guard lock(instance_groups_mutex_);
