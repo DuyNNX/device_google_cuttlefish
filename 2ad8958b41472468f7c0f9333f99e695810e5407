@@ -34,6 +34,24 @@
       "parentUuid": "53efbdb8_4bebfe95",
       "revId": "2ad8958b41472468f7c0f9333f99e695810e5407",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88421d1b_cda7e511",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1113219
+      },
+      "writtenOn": "2022-09-20T14:24:37Z",
+      "side": 1,
+      "message": "LTE enabled devices have been for sale since 2016 and continue to be produced by watch OEMs.\n\nI don\u0027t think removing telephony here makes sense.",
+      "parentUuid": "0f82dc94_b22f0ef7",
+      "revId": "2ad8958b41472468f7c0f9333f99e695810e5407",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
