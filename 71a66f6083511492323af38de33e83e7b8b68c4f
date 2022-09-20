@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eda573b2_e44f1411",
+        "filename": "host/commands/remote/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-09-20T20:20:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e42fd229_e7114104",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 34
+      },
+      "revId": "71a66f6083511492323af38de33e83e7b8b68c4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8af672a1_4731edda",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9315d241_861f4a43",
+        "filename": "host/commands/remote/output.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-09-20T20:20:54Z",
+      "side": 1,
+      "message": "Used `struct CVDOutput{...};` as suggested.\n\nKept a struct as the methods are helper methods that do not require or enforce any invariant.",
+      "parentUuid": "8af672a1_4731edda",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 15
+      },
+      "revId": "71a66f6083511492323af38de33e83e7b8b68c4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9eb8c8f_c69efcea",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-09-19T18:16:43Z",
       "side": 1,
       "message": "nit: IIRC `ToString` is commonly used throughout the project for this purpose.",
+      "range": {
+        "startLine": 30,
+        "startChar": 14,
+        "endLine": 30,
+        "endChar": 20
+      },
+      "revId": "71a66f6083511492323af38de33e83e7b8b68c4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dd13971_e8bd7133",
+        "filename": "host/commands/remote/output.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-09-20T20:20:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9eb8c8f_c69efcea",
       "range": {
         "startLine": 30,
         "startChar": 14,
