@@ -35,16 +35,20 @@ const std::string TestBinDir() {
   return cuttlefish::StringFromEnv("ANDROID_HOST_OUT", ".");
 }
 
-LocalInstanceGroup Get(const std::string& home_dir,
+const std::string TestGroupName() { return "any_group_name"; }
+
+LocalInstanceGroup Get(const std::string& group_name,
+                       const std::string& home_dir,
                        const std::string& host_binaries_dir) {
-  LocalInstanceGroup group(home_dir, host_binaries_dir);
+  LocalInstanceGroup group(group_name, home_dir, host_binaries_dir);
   return group;
 }
 
 LocalInstanceGroup Get() {
+  const std::string group_name = TestGroupName();
   const std::string home = TestHome();
   const std::string host_binaries_dir = TestBinDir();
-  return Get(home, host_binaries_dir);
+  return Get(group_name, home, host_binaries_dir);
 }
 
 }  // namespace
@@ -52,13 +56,21 @@ LocalInstanceGroup Get() {
 TEST(CvdInstanceGroupUnitTest, OperatorEQ) {
   auto group = Get();
   ASSERT_EQ(group, Get());
-  ASSERT_FALSE(group == Get(TestHome(), "/tmp/host_bin/placeholder"));
-  ASSERT_FALSE(group == Get("/home/placeholder", TestBinDir()));
-  ASSERT_FALSE(group == Get("/home/placeholder", "/tmp/host_bin/placeholder"));
+  // operator== supposed to work like this:
+  //  (field0 == target.field0) && (field2 == target.field2) && ...
+  // Thus, we test what if one field is different
+  ASSERT_FALSE(group ==
+               Get(TestGroupName(), TestHome(), "/tmp/host_bin/placeholder"));
+  ASSERT_FALSE(group ==
+               Get(TestGroupName(), "/home/placeholder", TestBinDir()));
+  ASSERT_FALSE(group == Get("placeholder", TestHome(), TestBinDir()));
+  ASSERT_FALSE(group == Get("placeholder", "/home/placeholder",
+                            "/tmp/host_bin/placeholder"));
 }
 
 TEST(CvdInstanceGroupUnitTest, Fields) {
   auto group = Get();
+  ASSERT_EQ(group.GroupName(), TestGroupName());
   ASSERT_EQ(group.InternalGroupName(), "cvd");
   ASSERT_EQ(group.HomeDir(), TestHome());
   ASSERT_EQ(group.HostBinariesDir(), TestBinDir());
@@ -82,13 +94,14 @@ TEST(CvdInstanceGroupUnitTest, Instances) {
   }
   std::vector<int> instances{more_instances};
   instances.emplace_back(1);
-  for (auto const i : more_instances) {
+  for (auto const i : instances) {
     ASSERT_TRUE(group.HasInstance(i));
     auto result = group.FindById(i);
     ASSERT_TRUE(result.ok());
     cuttlefish::instance_db::Set<LocalInstance> set = *result;
     ASSERT_TRUE(cuttlefish::instance_db::AtMostOne(set, "").ok());
   }
+
   // correct keys
   std::vector<std::string> instance_name_keys = {"tv_instance", "2", "3", "4"};
   for (const auto& key : instance_name_keys) {
