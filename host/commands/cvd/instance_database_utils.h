@@ -27,6 +27,7 @@ namespace cuttlefish {
 namespace instance_db {
 
 std::string GenInternalGroupName();
+std::string GenDefaultGroupName();
 std::string LocalDeviceNameRule(const std::string& group_name,
                                 const std::string& instance_name);
 
