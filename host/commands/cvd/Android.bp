@@ -82,6 +82,15 @@ cc_library_host_static {
     defaults: ["cvd_lib_defaults"],
 }
 
+// library shared by selector front- and back-ends components
+cc_library_host_static {
+    name: "libcvd_selector_common",
+    srcs: [
+        "unique_integer_allocator.cpp",
+    ],
+    defaults: ["cvd_lib_defaults"],
+}
+
 cc_library_host_static {
     name: "libcvd_instance_db",
     srcs: [
@@ -90,6 +99,9 @@ cc_library_host_static {
         "instance_database_utils.cpp",
         "instance_group_record.cpp",
         "instance_record.cpp",
+    ],
+    static_libs: [
+        "libcvd_selector_common",
     ],
     defaults: ["cvd_lib_defaults"],
 }
@@ -133,6 +145,7 @@ cc_defaults {
     static_libs: [
         "libcvd_client",
         "libcvd_instance_db",
+        "libcvd_selector_common",
         "libcvd_selector_frontend",
         "libcvd_server",
         "libfetch_cvd",
