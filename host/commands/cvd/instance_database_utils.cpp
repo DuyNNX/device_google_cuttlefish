@@ -46,6 +46,8 @@ std::string GenInternalGroupName() {
   return std::string(internal_name);
 }
 
+std::string GenDefaultGroupName() { return GenInternalGroupName(); }
+
 std::string LocalDeviceNameRule(const std::string& group_name,
                                 const std::string& instance_name) {
   return group_name + "-" + instance_name;
