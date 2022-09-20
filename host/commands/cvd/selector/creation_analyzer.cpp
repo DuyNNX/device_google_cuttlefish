@@ -1,0 +1,145 @@
+/*
+ * Copyright (C) 2022 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#include "host/commands/cvd/selector/selector_creation_info.h"
+
+#include <regex>
+
+#include <android-base/parseint.h>
+#include <android-base/strings.h>
+
+#include "common/libs/utils/flag_parser.h"
+#include "host/commands/cvd/selector/selector_cmdline_parser.h"
+#include "host/commands/cvd/unique_integer_allocator.h"
+#include "host/common/libs/config/cuttlefish_config.h"
+
+namespace cuttlefish {
+namespace instance_db {
+namespace {
+
+template <typename T>
+std::optional<T> FilterCompatFlag(std::vector<std::string>& args,
+                                  const std::string& flag_name) {
+  const int args_initial_size = args.size();
+  if (args_initial_size == 0) return std::nullopt;
+  T value;
+  ParseFlags({GflagsCompatFlag(flag_name, value)}, args);
+  if (args.size() == args_initial_size) {
+    return std::nullopt;
+  }
+  return {value};
+}
+
+template <typename T>
+bool IsNonNegativeInteger(const std::string& number_string) {
+  std::regex regular_expr("[+]*[0-9]+");
+  return std::regex_match(number_string, regular_expr);
+}
+
+}  // namespace
+
+CreationAnalyzer::CreationAnalyzer(
+    const std::vector<std::string>& cmd_args,
+    const std::unordered_map<std::string, std::string>& envs,
+    const std::string<std::string>& selector_args,
+    std::unique_ptr<UniqueIntegerAllocator>& id_allocator)
+    : args_(cmd_args),
+      envs_(envs),
+      selector_args_(selector_args),
+      n_instances_(0),
+      selector_options_parser_(
+          std::make_unique<SelectorFlagsParser>(selector_args)),
+      id_allocator_(id_allocator) {}
+
+CreationAnalyzer::CreationAnalyzer(
+    const std::vector<std::string>& all_args,
+    const std::unordered_map<std::string, std::string>& envs,
+    std::unique_ptr<UniqueIntegerAllocator>& id_allocator)
+    : envs_(envs), n_instances_(0), id_allocator_(id_allocator) {
+  auto [select_args, cmd_args] = Parse(all_args);
+  args_ = std::move(cmd_args);
+  selector_args_ = std::move(select_args);
+  selector_options_parser_ =
+      std::make_unique<SelectorFlagsParser>(selector_args);
+}
+
+Result<void> CreationAnalyzer::AnalyzeInstanceIds() {
+  std::vector<Flag> flags;
+  const auto instance_nums =
+      FilterCompatFlag<std::string>(args_, "instance_nums");
+  const auto num_instances =
+      FilterCompatFlag<std::int32_t>(args_, "num_instances");
+  const auto base_instance_num =
+      FilterCompatFlag<std::int32_t>(args_, "base_instance_num");
+  // get CUTTLEFISH_INSTANCE
+  // check if it's digit if exists
+  const std::optional<std::string> cuttlefish_instance =
+      (envs_.find(kCuttlefishInstanceEnvVarName) != envs_.end())
+      ? (envs_.at(kCuttlefishInstanceEnvVarName))
+      ? std::nullopt;
+
+  // calculate number of instances
+  std::vector<std::string> instance_ids;
+  if (instance_nums) {
+    instance_ids = android::base::Split(*instance_nums, ",");
+    for (const auto& id : instance_ids) {
+      CF_EXPECT(IsNonNegativeInteger(id),
+                "instance_nums contains invalid token.");
+    }
+    if (num_instances) {
+      CF_EXPECT(
+          instance_ids.size() == num_instances,
+          "Number of tokens in instance_ids does not match num_instances.");
+    }
+    n_instances_ = instance_ids.size();
+  }
+  if (!instance_nums && num_instances) {
+    n_instances_ = *num_instances;
+    CF_EXPECT(n_instances_ > 0);
+  }
+
+  // id creation/assignment
+
+  // needs to create automatically?
+  if (!instance_nums && !num_instances && !base_instance_num &&
+      !cuttlefish_instance) {
+    instance_ids_ =
+        std::move(id_allocator->AllocateUniqueInteger(n_instances_));
+    CF_EXPECT(instance_ids_ != std::nullopt, "instance id allocation failed");
+    return {};
+  }
+
+  if (instance_nums) {
+    std::unordered_set<int> ids;
+    for (const auto& id_string : instance_ids) {
+      int id = -1;
+      CF_EXPECT(android::base::ParseInt(id_string, id));
+      ids.insert(id);
+    }
+    instance_ids_ = std::move(ids);
+    return {};
+  }
+
+  // based on base_instance_num
+}
+
+Result<SelectorGroupCreationReport> CreationAnalyzer::Analyze() {
+  AnalyzeInstanceIds();
+  //  CF_EXPECT(selector_options_parser_.Parse());
+}
+
+}  // namespace instance_db
+}  // namespace cuttlefish
