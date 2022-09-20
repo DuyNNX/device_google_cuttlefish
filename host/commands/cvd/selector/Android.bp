@@ -20,8 +20,12 @@ package {
 cc_library_host_static {
     name: "libcvd_selector_frontend",
     srcs: [
+        "creation_analyzer.cpp",
         "selector_cmdline_parser.cpp",
         "selector_cvd_flags.cpp",
+    ],
+    static_libs: [
+        "libcvd_selector_common_util",
     ],
     defaults: ["cvd_lib_defaults"],
 }
