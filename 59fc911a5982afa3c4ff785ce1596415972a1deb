@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db39135f_28ea4944",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-20T00:18:46Z",
+      "side": 1,
+      "message": "Sorry, I ended up writing this comment [elsewhere](https://android-review.googlesource.com/c/device/google/cuttlefish/+/2221444/2..3/host/commands/assemble_cvd/flags_defaults.h#b109) and forgot to delete this fragment.",
+      "parentUuid": "8e964f94_4545225e",
+      "range": {
+        "startLine": 58,
+        "startChar": 26,
+        "endLine": 58,
+        "endChar": 48
+      },
+      "revId": "59fc911a5982afa3c4ff785ce1596415972a1deb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35a49555_f8e26edd",
