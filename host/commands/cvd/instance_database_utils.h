@@ -31,6 +31,10 @@ std::string GenDefaultGroupName();
 std::string LocalDeviceNameRule(const std::string& group_name,
                                 const std::string& instance_name);
 
+bool IsValidGroupName(const std::string& token);
+bool IsValidInstanceName(const std::string& token);
+bool IsValidDeviceName(const std::string& token);
+
 /**
  * simply returns:
  *
