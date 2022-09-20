@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8577fd3c_fb7114d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1590836
+      },
+      "writtenOn": "2022-09-20T14:57:33Z",
+      "side": 1,
+      "message": "We have made these changes to enable/validate the default CAS implementation.\nWhen we try to boot cuttlefish with these changes we see the following errors :\nW auditd  : type\u003d1327 audit(0.0:38): proctitle\u003d\"/vendor/bin/hw/android.hardware.cas-service.example\"\nW android.hardwar: type\u003d1400 audit(0.0:39): avc: denied { call } for scontext\u003du:r:hal_cas_default:s0 tcontext\u003du:r:servicemanager:s0 tclass\u003dbinder permissive\u003d0\nW android.hardwar: type\u003d1300 audit(0.0:39): arch\u003d40000003 syscall\u003d54 per\u003d8 success\u003dyes exit\u003d0 a0\u003d3 a1\u003dc0306201 a2\u003dffddedd8 a3\u003d0 items\u003d0 ppid\u003d1 auid\u003d4294967295\n uid\u003d1013 gid\u003d1031 euid\u003d1013 suid\u003d1013 fsuid\u003d1013 egid\u003d1031 sgid\u003d1031 fsgid\u003d1031 tty\u003d(none) ses\u003d4294967295 exe\u003d\"/vendor/bin/hw/android.hardware.cas-service.example\" subj\u003du:r:hal_cas_default\n:s0 key\u003d(null)\nW auditd  : type\u003d1327 audit(0.0:39): proctitle\u003d\"/vendor/bin/hw/android.hardware.cas-service.example\"\nF android.hardware.cas-service.example: Error while registering cas service: -129\nF DEBUG   : Cmdline: /vendor/bin/hw/android.hardware.cas-service.example\nF DEBUG   : pid: 426, tid: 426, name: android.hardwar  \u003e\u003e\u003e /vendor/bin/hw/android.hardware.cas-service.example \u003c\u003c\u003c\nF DEBUG   : Abort message: \u0027Error while registering cas service: -129\u0027\nF DEBUG   :       #05 pc 000073ce  /vendor/bin/hw/android.hardware.cas-service.example (main+478) (BuildId: 7a84df609451a674fed259074050986d)\nW android.hardwar: type\u003d1701 audit(0.0:94): auid\u003d4294967295 uid\u003d1013 gid\u003d1031 ses\u003d4294967295 subj\u003du:r:hal_cas_default:s0 exe\u003d\"/vendor/bin/hw/android.hardware.\ncas-service.example\" sig\u003d6 res\u003d1\nI init    : Service \u0027vendor.cas-default\u0027 (pid 426) received signal 6\n\nCan you please suggest possible solutions to the same.",
+      "revId": "976f87892d1c757e529a5fb6b56eacda721ec728",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
