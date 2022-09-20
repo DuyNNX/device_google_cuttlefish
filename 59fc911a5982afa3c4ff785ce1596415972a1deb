@@ -26,6 +26,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "65e9bf5d_67cd84b2",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-20T00:08:44Z",
+      "side": 1,
+      "message": "Can you please elaborate?",
+      "parentUuid": "b3ffd805_998d14cb",
+      "range": {
+        "startLine": 58,
+        "startChar": 26,
+        "endLine": 58,
+        "endChar": 48
+      },
+      "revId": "59fc911a5982afa3c4ff785ce1596415972a1deb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e964f94_4545225e",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-20T00:08:44Z",
+      "side": 1,
+      "message": "can you please elaborate ? Thanks",
+      "parentUuid": "b3ffd805_998d14cb",
+      "range": {
+        "startLine": 58,
+        "startChar": 26,
+        "endLine": 58,
+        "endChar": 48
+      },
+      "revId": "59fc911a5982afa3c4ff785ce1596415972a1deb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "35a49555_f8e26edd",
         "filename": "host/commands/assemble_cvd/flags_defaults.h",
         "patchSetId": 2
@@ -43,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd0401cb_09a6a74c",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-20T00:08:44Z",
+      "side": 1,
+      "message": "I agree , but these flags are currently used in the InitializeCuttlefishConfiguration function.\n\nIf Wei plans to remove them , they can be definitely cleaned",
+      "parentUuid": "35a49555_f8e26edd",
+      "revId": "59fc911a5982afa3c4ff785ce1596415972a1deb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "469cb95d_ed7c69a7",
         "filename": "host/commands/assemble_cvd/flags_defaults.h",
         "patchSetId": 2
@@ -54,6 +120,54 @@
       "writtenOn": "2022-09-19T22:58:15Z",
       "side": 1,
       "message": "These variables seem misleading considering the real defaults are set [here](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/assemble_cvd/disk_flags.cc;l\u003d102;drc\u003d7ed401c6b51803634d264450bb89fcaa1e066e12) in relation to the `--system_image_dir` flag.",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 40
+      },
+      "revId": "59fc911a5982afa3c4ff785ce1596415972a1deb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5606ced_3d770015",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-20T00:08:44Z",
+      "side": 1,
+      "message": "makes sense, this flag shouldn\u0027t be empty string .\nwhat I did simply is as straightforward mapping of the current defaults, please let me know if you\u0027ve better recommendations for the default value",
+      "parentUuid": "469cb95d_ed7c69a7",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 40
+      },
+      "revId": "59fc911a5982afa3c4ff785ce1596415972a1deb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "708ae0bc_20e55b79",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-20T00:08:44Z",
+      "side": 1,
+      "message": "makesense , what I did is straightforward mapping of the current default values.",
+      "parentUuid": "469cb95d_ed7c69a7",
       "range": {
         "startLine": 97,
         "startChar": 0,
@@ -100,6 +214,30 @@
       "writtenOn": "2022-09-19T22:58:15Z",
       "side": 1,
       "message": "What is the TODO here? This is a statement of fact, not a description of future work.\n\nSee https://google.github.io/styleguide/cppguide.html#TODO_Comments",
+      "range": {
+        "startLine": 189,
+        "startChar": 3,
+        "endLine": 189,
+        "endChar": 7
+      },
+      "revId": "59fc911a5982afa3c4ff785ce1596415972a1deb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc73ff9b_d42ea7ca",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-20T00:08:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "731f12b9_bf041e21",
       "range": {
         "startLine": 189,
         "startChar": 3,
