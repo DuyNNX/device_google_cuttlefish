@@ -33,7 +33,7 @@ namespace instance_db {
  */
 class LocalInstanceGroup {
  public:
-  LocalInstanceGroup(const std::string& home_dir,
+  LocalInstanceGroup(const std::string& group_name, const std::string& home_dir,
                      const std::string& host_binaries_dir);
   LocalInstanceGroup(LocalInstanceGroup&&) = default;
   LocalInstanceGroup(const LocalInstanceGroup&) = default;
@@ -45,6 +45,7 @@ class LocalInstanceGroup {
   }
 
   const std::string& InternalGroupName() const { return internal_group_name_; }
+  const std::string& GroupName() const { return group_name_; }
   const std::string& HomeDir() const { return home_dir_; }
   const std::string& HostBinariesDir() const { return host_binaries_dir_; }
   Result<std::string> GetCuttlefishConfigPath() const;
@@ -75,6 +76,7 @@ class LocalInstanceGroup {
     return (home_dir_ == target.home_dir_) &&
            (host_binaries_dir_ == target.host_binaries_dir_) &&
            (internal_group_name_ == target.internal_group_name_) &&
+           (group_name_ == target.group_name_) &&
            (instances_ == target.instances_);
   }
   std::string home_dir_;
@@ -82,6 +84,7 @@ class LocalInstanceGroup {
 
   // for now, "cvd", which is "cvd-".remove_suffix(1)
   std::string internal_group_name_;
+  std::string group_name_;
   Set<LocalInstance> instances_;
 };
 

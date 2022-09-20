@@ -27,30 +27,43 @@ namespace cuttlefish {
 namespace instance_db {
 namespace unittest {
 
+// len > 1 must hold
+std::string GetRandomInstanceNameToken(const unsigned long len);
+
+struct GroupFields {
+  GroupFields() = default;
+  GroupFields(const std::string& desired_group_name,
+              const std::string& home_dir, const std::string& host_bin_dir);
+  std::string group_name;
+  std::string home;
+  std::string host_binaries_dir;
+};
+
 class CvdInstanceDatabaseTest : public ::testing::Test {
  protected:
-  const std::vector<std::string>& Homes() const { return fake_homes_; }
-  const std::string& HostOutDir() const { return android_host_out_; }
-  std::vector<std::unordered_set<std::string>> InstanceNames(
-      const int n_groups) const;
-  static constexpr const unsigned kNGroups = 10;
+  const std::vector<GroupFields>& GroupFieldsList() const {
+    return group_fields_list_;
+  }
   InstanceDatabase& Db() { return db_; }
   bool SetUpOk() const { return setup_ok_; }
+  static constexpr const unsigned kNGroups = 10;
 
   // will be called by gtest to set up this test suite
   static void SetUpTestSuite();
   // will be called by gtest to tear down this test suite
   static void TearDownTestSuite();
+  static std::string GetRandomGroupName(const unsigned long len);
 
  private:
   // static members are shared across test suites, and are created
   // before the first test runs
   static void Clear();
   static bool PrepareWorkSpace();
-  static std::vector<std::string> fake_homes_;
   static std::string android_host_out_;
   static std::string workspace_dir_;
   static bool setup_ok_;
+  static std::unordered_set<std::string> group_names_;
+  static std::vector<GroupFields> group_fields_list_;
 
   // created each test in a test suite
   InstanceDatabase db_;
