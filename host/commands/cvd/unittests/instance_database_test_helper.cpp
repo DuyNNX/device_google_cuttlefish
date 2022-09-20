@@ -27,9 +27,8 @@
 namespace cuttlefish {
 namespace instance_db {
 namespace unittest {
-namespace {
 
-std::string GetRandomInstanceName(const unsigned long len) {
+std::string GetRandomInstanceNameToken(const unsigned long len) {
   std::string alphabets{
       "0123456789"
       "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
@@ -42,21 +41,36 @@ std::string GetRandomInstanceName(const unsigned long len) {
   return token;
 }
 
-}  // namespace
+GroupFields::GroupFields(const std::string& desired_group_name,
+                         const std::string& home_dir,
+                         const std::string& host_bin_dir)
+    : group_name(desired_group_name),
+      home(home_dir),
+      host_binaries_dir(host_bin_dir) {}
+
+std::string DbTester::GetRandomGroupName(const unsigned long len) {
+  std::string token;
+  do {
+    std::string prefix{"g"};  // first charactor to avoid
+    std::string suffix = GetRandomInstanceNameToken(len - 1);
+    token = prefix + suffix;
+  } while (group_names_.find(token) != group_names_.end());
+  group_names_.insert(token);
+  return token;
+}
 
 DbTester::DbTester()
     : android_host_out_(StringFromEnv("ANDROID_HOST_OUT", ".")) {
-  Clear();
+  ClearTmpDirectories();
   SetUp();
 }
 
-DbTester::~DbTester() { Clear(); }
+DbTester::~DbTester() { ClearTmpDirectories(); }
 
-void DbTester::Clear() {
+void DbTester::ClearTmpDirectories() {
   if (!tmp_dir_.empty()) {
     RecursivelyRemoveDirectory(tmp_dir_);
   }
-  fake_homes_.clear();
 }
 
 void DbTester::SetUp() {
@@ -66,25 +80,11 @@ void DbTester::SetUp() {
   tmp_dir_ = (!ptr ? "/tmp/cf_unittest/default_location" : ptr);
   for (int i = 1; i < kNGroups + 1; i++) {
     std::string subdir = tmp_dir_ + "/cf" + std::to_string(i);
-    fake_homes_.emplace_back(subdir);
     EnsureDirectoryExists(subdir);
+    std::string group_name = GetRandomGroupName(8);
+    group_fields_list_.emplace_back(group_name, subdir,
+                                    android_host_out_ + "/bin");
   }
-}
-
-std::vector<std::unordered_set<std::string>> DbTester::InstanceNames(
-    const int n_groups) const {
-  int n_instances = 1;
-  std::vector<std::unordered_set<std::string>> result;
-  for (int group = 0; group < n_groups; group++) {
-    std::unordered_set<std::string> instances;
-    for (int i = 0; i < n_instances; i++) {
-      std::string prefix(1, 'a' + i);
-      instances.insert(prefix + "_" + GetRandomInstanceName(5));
-    }
-    result.emplace_back(std::move(instances));
-    n_instances++;  // one more instance in the next loop
-  }
-  return result;
 }
 
 }  // namespace unittest
