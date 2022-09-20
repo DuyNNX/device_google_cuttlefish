@@ -151,6 +151,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f5e93392_b6eec262",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-20T18:24:14Z",
+      "side": 1,
+      "message": "I checked the code, and I think what you mean that these flags default values are defined through the config_xx.json file based on the device type , and it will be misleading to have a default values for them in the defaults definitions.\nI think you\u0027re right , it will be redundant and confusing..These flags will be cleaned",
+      "parentUuid": "262cb4b9_aab4e869",
+      "revId": "59fc911a5982afa3c4ff785ce1596415972a1deb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "469cb95d_ed7c69a7",
         "filename": "host/commands/assemble_cvd/flags_defaults.h",
         "patchSetId": 2
