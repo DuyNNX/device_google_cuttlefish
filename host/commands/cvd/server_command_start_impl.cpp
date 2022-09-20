@@ -52,9 +52,14 @@ Result<cvd::Response> CvdStartCommandHandler::Handle(
     return response;
   }
 
+  std::vector<std::string> selector_args;
+  for (const auto arg :
+       request.Message().command_request().selector_opts().args()) {
+    selector_args.emplace_back(arg);
+  }
   auto invocation_info = std::move(*invocation_info_opt);
   const std::string bin_path =
-      CF_EXPECT(UpdateInstanceDatabase(invocation_info))
+      CF_EXPECT(UpdateInstanceDatabase(invocation_info, selector_args))
           ? CF_EXPECT(MakeBinPathFromDatabase(invocation_info))
           : invocation_info.host_artifacts_path + "/bin/" + invocation_info.bin;
 
@@ -82,19 +87,24 @@ Result<void> CvdStartCommandHandler::Interrupt() {
   return {};
 }
 
+static bool HasHelp(const std::vector<std::string>& args) {
+  const auto n_helps = std::count_if(
+      args.cbegin(), args.cend(), [](const std::string& arg) -> bool {
+        return (arg == "--help" || arg == "-help");
+      });
+  return n_helps > 0;
+}
+
 Result<bool> CvdStartCommandHandler::UpdateInstanceDatabase(
-    const CommandInvocationInfo& invocation_info) {
+    const CommandInvocationInfo& invocation_info,
+    const std::vector<std::string>& /* selector_args */) {
   auto& envs = invocation_info.envs;
   // inefficient linear search but # of args won't be over 200
   // mostly, less than 5.
-  const auto n_helps =
-      std::count_if(invocation_info.args.cbegin(), invocation_info.args.cend(),
-                    [](const std::string& arg) -> bool {
-                      return (arg == "--help" || arg == "-help");
-                    });
-  if (n_helps > 0) {
+  if (HasHelp(invocation_info.args)) {
     return {false};
   }
+
   InstanceNumsCalculator calculator;
   auto instance_env = envs.find(cuttlefish::kCuttlefishInstanceEnvVarName);
   if (instance_env != envs.end()) {

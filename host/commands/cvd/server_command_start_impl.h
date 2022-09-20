@@ -53,7 +53,8 @@ class CvdStartCommandHandler : public CvdServerHandler {
    * return CF_ERR if anything fails unexpectedly (e.g. HOME directory is taken)
    */
   Result<bool> UpdateInstanceDatabase(
-      const CommandInvocationInfo& invocation_info);
+      const CommandInvocationInfo& invocation_info,
+      const std::vector<std::string>& _selector_opts);
   Result<std::string> MakeBinPathFromDatabase(
       const CommandInvocationInfo& invocation_info) const;
   Result<void> FireCommand(Command&& command, const bool wait);
