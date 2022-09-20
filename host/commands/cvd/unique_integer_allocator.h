@@ -38,9 +38,12 @@ class UniqueIntegerAllocator {
       const std::vector<int>&);
 
  public:
+  // for automatic instance id assignment
   std::optional<int> AllocateUniqueInteger();
   std::optional<std::unordered_set<int>> AllocateUniqueIntegers(const int n);
   std::optional<std::unordered_set<int>> UniqueConsecutiveIntegers(const int n);
+
+  // returns the once-claimed resources
   void Reclaim(const int i);
 
   template <typename IntContainer>
@@ -48,6 +51,31 @@ class UniqueIntegerAllocator {
     for (const auto i : integers) {
       Reclaim(i);
     }
+  }
+
+  // when the instance numbers were given specifically (e.g. --instance_nums)
+
+  /**
+   *  if available, return true, and move i to allocated_resources_
+   */
+  bool Take(const int i);
+
+  /**
+   * Only if all of them are available, returns true, and marks all as taken
+   */
+  template <typename Integers>
+  bool Take(const Integers& numbers) {
+    std::lock_guard<std::mutex> lock(mutex_);
+    for (const auto i : numbers) {
+      if (available_resources_.find(i) == available_resources_.end()) {
+        return false;
+      }
+    }
+    for (const auto i : numbers) {
+      available_resources_.erase(i);
+      allocated_resources_.insert(i);
+    }
+    return true;
   }
 
  private:

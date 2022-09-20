@@ -16,6 +16,7 @@
 
 #pragma once
 
+#include <memory>
 #include <mutex>
 #include <optional>
 #include <set>
@@ -30,6 +31,7 @@
 #include "common/libs/utils/result.h"
 #include "host/commands/cvd/instance_database.h"
 #include "host/commands/cvd/instance_lock.h"
+#include "host/commands/cvd/unique_integer_allocator.h"
 
 namespace cuttlefish {
 
@@ -76,6 +78,7 @@ class InstanceManager {
 
   mutable std::mutex instance_groups_mutex_;
   instance_db::InstanceDatabase instance_db_;
+  std::unique_ptr<instance_db::UniqueIntegerAllocator>& unique_id_allocator_;
 
   using Query = instance_db::Query;
 };

@@ -104,5 +104,9 @@ UniqueIntegerAllocator::UniqueConsecutiveIntegers(const int n) {
   return std::nullopt;
 }
 
+bool UniqueIntegerAllocator::Take(const int i) {
+  return Take(std::unordered_set<int>{i});
+}
+
 }  // namespace instance_db
 }  // namespace cuttlefish
