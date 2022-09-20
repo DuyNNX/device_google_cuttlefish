@@ -27,23 +27,39 @@ namespace cuttlefish {
 namespace instance_db {
 namespace unittest {
 
+// len > 1 must hold
+std::string GetRandomInstanceNameToken(const unsigned long len);
+
+struct GroupFields {
+  GroupFields() = default;
+  GroupFields(const std::string& desired_group_name,
+              const std::string& home_dir, const std::string& host_bin_dir);
+  std::string group_name;
+  std::string home;
+  std::string host_binaries_dir;
+};
+
 class CvdInstanceDatabaseTest : public ::testing::Test {
  protected:
   CvdInstanceDatabaseTest();
   ~CvdInstanceDatabaseTest();
 
-  const std::vector<std::string>& Homes() const { return fake_homes_; }
-  const std::string& HostOutDir() const { return android_host_out_; }
-  std::vector<std::unordered_set<std::string>> InstanceNames(
-      const int n_groups) const;
-  static constexpr const unsigned kNGroups = 10;
+  const std::vector<GroupFields>& GroupFieldsList() const {
+    return group_fields_list_;
+  }
   InstanceDatabase& Db() { return db_; }
   bool SetUpOk() const { return setup_ok_; }
+  static constexpr const unsigned kNGroups = 10;
 
  private:
   void Clear();
   bool PrepareWorkSpace();
-  std::vector<std::string> fake_homes_;
+  void PopulateGroupInfo();
+  // len > 2 must hold
+  std::string GetRandomGroupName(const unsigned long len);
+
+  std::unordered_set<std::string> group_names_;
+  std::vector<GroupFields> group_fields_list_;
   std::string android_host_out_;
   std::string workspace_dir_;
   InstanceDatabase db_;

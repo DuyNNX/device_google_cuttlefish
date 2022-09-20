@@ -32,19 +32,6 @@ namespace instance_db {
 namespace unittest {
 namespace {
 
-std::string GetRandomInstanceName(const unsigned long len) {
-  std::string alphabets{
-      "0123456789"
-      "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-      "abcdefghijklmnopqrstuvwxyz"
-      "_"};
-  std::string token;
-  std::sample(alphabets.begin(), alphabets.end(), std::back_inserter(token),
-              std::min(len, alphabets.size()),
-              std::mt19937{std::random_device{}()});
-  return token;
-}
-
 // mktemp with /tmp/<subdir>.XXXXXX, and if failed,
 // mkdir -p /tmp/<subdir>.<default_suffix>
 std::optional<std::string> CreateTempDirectory(
@@ -75,6 +62,19 @@ bool Touch(const std::string& full_path) {
 
 }  // namespace
 
+std::string GetRandomInstanceNameToken(const unsigned long len) {
+  std::string alphabets{
+      "0123456789"
+      "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+      "abcdefghijklmnopqrstuvwxyz"
+      "_"};
+  std::string token;
+  std::sample(alphabets.begin(), alphabets.end(), std::back_inserter(token),
+              std::min(len, alphabets.size()),
+              std::mt19937{std::random_device{}()});
+  return token;
+}
+
 CvdInstanceDatabaseTest::CvdInstanceDatabaseTest()
     : setup_ok_(PrepareWorkSpace()) {}
 
@@ -86,6 +86,26 @@ void CvdInstanceDatabaseTest::Clear() {
   }
 }
 
+GroupFields::GroupFields(const std::string& desired_group_name,
+                         const std::string& home_dir,
+                         const std::string& host_bin_dir)
+    : group_name(desired_group_name),
+      home(home_dir),
+      host_binaries_dir(host_bin_dir) {}
+
+std::string CvdInstanceDatabaseTest::GetRandomGroupName(
+    const unsigned long len) {
+  std::string token;
+  do {
+    // first character for a group can't be [0-9]
+    std::string prefix{"g"};
+    std::string suffix = GetRandomInstanceNameToken(len - 1);
+    token = prefix + suffix;
+  } while (group_names_.find(token) != group_names_.end());
+  group_names_.insert(token);
+  return token;
+}
+
 bool CvdInstanceDatabaseTest::PrepareWorkSpace() {
   // creating a parent dir of the mock home directories for each fake group
   auto result_opt = CreateTempDirectory("cf_unittest", "default_location");
@@ -93,14 +113,6 @@ bool CvdInstanceDatabaseTest::PrepareWorkSpace() {
     return false;
   }
   workspace_dir_ = std::move(result_opt.value());
-
-  for (int i = 1; i < kNGroups + 1; i++) {
-    std::string subdir = workspace_dir_ + "/cf" + std::to_string(i);
-    fake_homes_.emplace_back(subdir);
-    if (!EnsureDirectoryExists(subdir).ok()) {
-      return false;
-    }
-  }
 
   /* creating a fake host out directory
    *
@@ -117,23 +129,18 @@ bool CvdInstanceDatabaseTest::PrepareWorkSpace() {
   if (!EnsureDirectoryExists(fake_host_bin_dir_path).ok()) {
     return false;
   }
-  return Touch(fake_host_bin_dir_path + "/launch_cvd");
-}
 
-std::vector<std::unordered_set<std::string>>
-CvdInstanceDatabaseTest::InstanceNames(const int n_groups) const {
-  int n_instances = 1;
-  std::vector<std::unordered_set<std::string>> result;
-  for (int group = 0; group < n_groups; group++) {
-    std::unordered_set<std::string> instances;
-    for (int i = 0; i < n_instances; i++) {
-      std::string prefix(1, 'a' + i);
-      instances.insert(prefix + "_" + GetRandomInstanceName(5));
+  for (int i = 1; i < kNGroups + 1; i++) {
+    std::string subdir = workspace_dir_ + "/cf" + std::to_string(i);
+    if (!EnsureDirectoryExists(subdir).ok()) {
+      return false;
     }
-    result.emplace_back(std::move(instances));
-    n_instances++;  // one more instance in the next loop
+    std::string group_name = GetRandomGroupName(8);
+    group_fields_list_.emplace_back(group_name, subdir,
+                                    android_host_out_ + "/bin");
   }
-  return result;
+
+  return Touch(fake_host_bin_dir_path + "/launch_cvd");
 }
 
 }  // namespace unittest
