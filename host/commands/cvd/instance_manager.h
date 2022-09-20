@@ -16,6 +16,7 @@
 
 #pragma once
 
+#include <memory>
 #include <mutex>
 #include <optional>
 #include <set>
@@ -30,6 +31,7 @@
 #include "common/libs/utils/result.h"
 #include "host/commands/cvd/instance_database.h"
 #include "host/commands/cvd/instance_lock.h"
+#include "host/commands/cvd/unique_integer_allocator.h"
 
 namespace cuttlefish {
 
@@ -59,6 +61,28 @@ class InstanceManager {
                        const std::vector<std::string>& args) const;
   static Result<std::string> GetCuttlefishConfigPath(const std::string& home);
 
+  std::optional<int> AllocateUniqueInteger() {
+    if (!unique_id_allocator_) return std::nullopt;
+    return unique_id_allocator_->AllocateUniqueInteger();
+  }
+
+  std::optional<std::unordered_set<int>> AllocateUniqueIntegers(const int n) {
+    if (!unique_id_allocator_) return std::nullopt;
+    return unique_id_allocator_->AllocateUniqueIntegers(n);
+  }
+
+  std::optional<std::unordered_set<int>> UniqueConsecutiveIntegers(
+      const int n) {
+    if (!unique_id_allocator_) return std::nullopt;
+    return unique_id_allocator_->UniqueConsecutiveIntegers(n);
+  }
+
+  template <typename IntContainer>
+  void Reclaim(IntContainer&& integers) {
+    if (!unique_id_allocator_) return;
+    unique_id_allocator_->Reclaim(std::forward<IntContainer>(integers));
+  }
+
  private:
   cvd::Status CvdFleetImpl(const SharedFD& out,
                            const std::optional<std::string>& env_config) const;
@@ -76,6 +100,7 @@ class InstanceManager {
 
   mutable std::mutex instance_groups_mutex_;
   instance_db::InstanceDatabase instance_db_;
+  std::unique_ptr<instance_db::UniqueIntegerAllocator>& unique_id_allocator_;
 
   using Query = instance_db::Query;
 };
