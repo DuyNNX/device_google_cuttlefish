@@ -133,6 +133,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "262cb4b9_aab4e869",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-20T01:30:49Z",
+      "side": 1,
+      "message": "\u003e these flags are currently used in the InitializeCuttlefishConfiguration function.\n\nI don\u0027t understand. The comment about `config_phone.json` talks about where these values come from, but the reference to `InitializeCuttlefishConfiguration` talks about where these values are used. These seem like related but distinct concerns?",
+      "parentUuid": "dd0401cb_09a6a74c",
+      "revId": "59fc911a5982afa3c4ff785ce1596415972a1deb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "469cb95d_ed7c69a7",
         "filename": "host/commands/assemble_cvd/flags_defaults.h",
         "patchSetId": 2
@@ -192,6 +210,30 @@
       "side": 1,
       "message": "makesense , what I did is straightforward mapping of the current default values.",
       "parentUuid": "469cb95d_ed7c69a7",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 40
+      },
+      "revId": "59fc911a5982afa3c4ff785ce1596415972a1deb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c42c483_c5b9d465",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-20T01:30:49Z",
+      "side": 1,
+      "message": "Maybe a common / catch-all `CF_DEFAULTS_DYNAMIC_STRING` and `CF_DEFAULTS_DYNAMIC_INT` to indicate that these flags are set later?",
+      "parentUuid": "c5606ced_3d770015",
       "range": {
         "startLine": 97,
         "startChar": 0,
