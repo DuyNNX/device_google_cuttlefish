@@ -34,6 +34,24 @@
       "parentUuid": "8577fd3c_fb7114d0",
       "revId": "976f87892d1c757e529a5fb6b56eacda721ec728",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2da06199_7533dbf4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1590836
+      },
+      "writtenOn": "2022-09-21T12:58:09Z",
+      "side": 1,
+      "message": "I have referred the link shared and made changes for CAS AIDL service in system/sepolicy.\nhttps://android-review.googlesource.com/c/platform/system/sepolicy/+/2223584",
+      "parentUuid": "1ffd20ef_5de92cad",
+      "revId": "976f87892d1c757e529a5fb6b56eacda721ec728",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
