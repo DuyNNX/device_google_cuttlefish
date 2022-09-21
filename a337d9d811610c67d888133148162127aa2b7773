@@ -22,6 +22,30 @@
       },
       "revId": "a337d9d811610c67d888133148162127aa2b7773",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50ba0d3e_e21f4bb2",
+        "filename": "AndroidProducts.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2022-09-21T15:58:20Z",
+      "side": 1,
+      "message": "I think it\u0027s already there? x86 is at line 32 and x86_64 at line 25. I am not sure what is missing",
+      "parentUuid": "e9080856_e800ca5c",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 20
+      },
+      "revId": "a337d9d811610c67d888133148162127aa2b7773",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
