@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee914914_f6267700",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-09-21T18:43:43Z",
+      "side": 1,
+      "message": "In order to vectorize the flags, I changed the int flags to string so that I could take it as a string. The parse this parse and split by comma. Not sure how you will handle it?",
+      "revId": "eecdaff68a3bb8c5fa552099fcee725a1791d6d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
