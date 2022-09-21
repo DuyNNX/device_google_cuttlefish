@@ -17,9 +17,22 @@ package {
 }
 
 java_test_host {
+    name: "DisplayHotplugTest",
+    srcs: [
+        "src/com/android/cuttlefish/tests/DisplayHotplugTest.java",
+    ],
+    test_suites: [
+        "device-tests",
+    ],
+    libs: [
+        "tradefed",
+    ],
+}
+
+java_test_host {
     name: "GfxstreamEnabledTest",
     srcs: [
-        "src/**/*.java",
+        "src/com/android/cuttlefish/tests/GfxstreamEnabledTest.java",
     ],
     test_options: {
         unit_test: false,
