@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a064b133_f96419ac",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-09-21T01:17:31Z",
+      "side": 1,
+      "message": "Done. Added new_boot_image and new_vendor_boot_image to solve the presubmit issue.",
+      "parentUuid": "69633637_a1bd3a16",
+      "range": {
+        "startLine": 359,
+        "startChar": 6,
+        "endLine": 362,
+        "endChar": 79
+      },
+      "revId": "8b2a603483355179ef9de6483db1646a7a4b52da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7dbec53_1f1a0317",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-16T23:00:45Z",
       "side": 1,
       "message": "nit: Can this function have a more specific name? There are other variables that are \"parsed and vectorized\" outside of this function, this one only applies to disk image path flags.",
+      "range": {
+        "startLine": 972,
+        "startChar": 13,
+        "endLine": 972,
+        "endChar": 39
+      },
+      "revId": "8b2a603483355179ef9de6483db1646a7a4b52da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbac55dc_2c71292c",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 972,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-09-21T01:17:31Z",
+      "side": 1,
+      "message": "How about DiskImageFlagsVectorization?",
+      "parentUuid": "b7dbec53_1f1a0317",
       "range": {
         "startLine": 972,
         "startChar": 13,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "300e6d67_6904a5af",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 1126,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-09-21T01:17:31Z",
+      "side": 1,
+      "message": "Done. Added new_boot_image and new_vendor_boot_image to solve the presubmit issue.",
+      "parentUuid": "78f1cbc9_d36b7d58",
+      "range": {
+        "startLine": 1126,
+        "startChar": 2,
+        "endLine": 1126,
+        "endChar": 80
+      },
+      "revId": "8b2a603483355179ef9de6483db1646a7a4b52da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52697b09_7a931be7",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-09-16T23:00:45Z",
       "side": 1,
       "message": "It doesn\u0027t look like the `ap_rootfs_image` variable is used anywhere, the line below still uses `FLAGS_ap_rootfs_image`. Can this be removed, or can the line below use `ap_rootfs_image`?",
+      "range": {
+        "startLine": 691,
+        "startChar": 2,
+        "endLine": 696,
+        "endChar": 3
+      },
+      "revId": "8b2a603483355179ef9de6483db1646a7a4b52da",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26a9f194_456a62a6",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-09-21T01:17:31Z",
+      "side": 1,
+      "message": "My mistake, I should use ap_rootfs_image the line below.",
+      "parentUuid": "52697b09_7a931be7",
       "range": {
         "startLine": 691,
         "startChar": 2,
