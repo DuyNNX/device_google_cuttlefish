@@ -590,6 +590,12 @@ endif
     $(LOCAL_KEYMINT_PRODUCT_PACKAGE)
 
 #
+# Remote Key Provisioning Daemon
+#
+PRODUCT_PACKAGES += \
+    com.android.rkpd \
+
+#
 # Dice HAL
 #
 PRODUCT_PACKAGES += \
