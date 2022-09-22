@@ -15,14 +15,22 @@
  */
 #include "common/libs/net/netlink_client.h"
 
+#include <stdint.h>
+#include <string.h>
+
 #include <errno.h>
-#include <linux/rtnetlink.h>
-#include <linux/sockios.h>
-#include <net/if.h>
+#include <linux/netlink.h>
 #include <sys/socket.h>
+#include <sys/uio.h>
+
+#include <memory>
+#include <ostream>
+#include <string>
+
+#include <android-base/logging.h>
 
 #include "common/libs/fs/shared_fd.h"
-#include "android-base/logging.h"
+#include "common/libs/net/netlink_request.h"
 
 namespace cuttlefish {
 namespace {
