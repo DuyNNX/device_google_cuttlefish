@@ -16,6 +16,24 @@
       "message": "The CL LGTM, but what about the version of this function that is declared/defined in `instance_manager.h/cpp`?  It appears to be almost the exact same implementation as this version.  \n\nI am not particularly familiar with the `cvd` implementation so there might be some technical reason for the two versions, but it is not immediately clear to me looking at the code.",
       "revId": "91167b5b5024bf34c90543997a453c818feb427f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "800d98dc_198300d2",
+        "filename": "host/commands/cvd/instance_database_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-09-22T22:21:48Z",
+      "side": 1,
+      "message": "Looking at the bug it appears you are trying to replace that `instance_manager` logic with the `instance_database`.  If that understanding is correct then I follow now :)",
+      "parentUuid": "6963a399_3af972cb",
+      "revId": "91167b5b5024bf34c90543997a453c818feb427f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
