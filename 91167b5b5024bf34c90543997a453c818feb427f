@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6963a399_3af972cb",
+        "filename": "host/commands/cvd/instance_database_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-09-22T22:19:57Z",
+      "side": 1,
+      "message": "The CL LGTM, but what about the version of this function that is declared/defined in `instance_manager.h/cpp`?  It appears to be almost the exact same implementation as this version.  \n\nI am not particularly familiar with the `cvd` implementation so there might be some technical reason for the two versions, but it is not immediately clear to me looking at the code.",
+      "revId": "91167b5b5024bf34c90543997a453c818feb427f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
