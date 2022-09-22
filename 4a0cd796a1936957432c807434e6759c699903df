@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffcb09cb_4af42873",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 52
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-09-22T02:26:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "871d07e5_293b8003",
+      "range": {
+        "startLine": 350,
+        "startChar": 10,
+        "endLine": 350,
+        "endChar": 57
+      },
+      "revId": "4a0cd796a1936957432c807434e6759c699903df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac1e82fa_16da7796",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-21T19:52:22Z",
       "side": 1,
       "message": "Can this use `instance_.new_vendor_boot_image()` rather than recalculating it?",
+      "range": {
+        "startLine": 364,
+        "startChar": 10,
+        "endLine": 364,
+        "endChar": 64
+      },
+      "revId": "4a0cd796a1936957432c807434e6759c699903df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b975faad_952c4ec1",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 52
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-09-22T02:26:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac1e82fa_16da7796",
       "range": {
         "startLine": 364,
         "startChar": 10,
