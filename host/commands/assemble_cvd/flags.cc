@@ -262,7 +262,8 @@ DEFINE_string(gem5_debug_file, "", "The file name where gem5 saves debug prints 
 DEFINE_string(gem5_debug_flags, "", "The debug flags gem5 uses to print debugs to file");
 
 DEFINE_bool(restart_subprocesses, true, "Restart any crashed host process");
-DEFINE_bool(enable_vehicle_hal_grpc_server, true, "Enables the vehicle HAL "
+DEFINE_bool(enable_vehicle_hal_grpc_server, false,
+            "Enables the vehicle HAL "
             "emulation gRPC server on the host");
 DEFINE_string(bootloader, "", "Bootloader binary path");
 DEFINE_string(boot_slot, "", "Force booting into the given slot. If empty, "
