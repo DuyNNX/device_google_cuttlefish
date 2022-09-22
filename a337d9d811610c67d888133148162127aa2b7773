@@ -70,6 +70,30 @@
       },
       "revId": "a337d9d811610c67d888133148162127aa2b7773",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82d56da2_7868c9c5",
+        "filename": "AndroidProducts.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2022-09-22T15:28:06Z",
+      "side": 1,
+      "message": "If you\u0027re talking about the common choices, I intentionally switched from 32 to 64 bit, since 32 bit appears to be on its way out. If you think that\u0027s wrong, I can add both again. Otherwise, I am not sure I understand what you\u0027re asking.",
+      "parentUuid": "53a6f69d_a8799668",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 20
+      },
+      "revId": "a337d9d811610c67d888133148162127aa2b7773",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
