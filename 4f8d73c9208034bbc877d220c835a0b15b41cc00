@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fa82e97_506f7ae9",
+        "filename": "common/libs/net/netlink_client.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-22T19:21:19Z",
+      "side": 1,
+      "message": "Perhaps, `\u003ccstdint\u003e` and `\u003ccstring\u003e`, and moving them somewhere below would be more preferred?",
+      "range": {
+        "startLine": 19,
+        "startChar": 18,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "4f8d73c9208034bbc877d220c835a0b15b41cc00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87709a43_c34c4c79",
+        "filename": "common/libs/net/netlink_client.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-22T19:21:19Z",
+      "side": 1,
+      "message": "What would this be for?",
+      "revId": "4f8d73c9208034bbc877d220c835a0b15b41cc00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56648460_f5cfd6f7",
+        "filename": "common/libs/net/netlink_request.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-22T19:21:19Z",
+      "side": 1,
+      "message": "Could you double-check if we need this and cstdint? cstdint is included in the header file already, I guess.",
+      "revId": "4f8d73c9208034bbc877d220c835a0b15b41cc00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fa65220_d138cf0c",
+        "filename": "common/libs/net/netlink_request.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-22T19:21:19Z",
+      "side": 1,
+      "message": "Do we need this one?",
+      "range": {
+        "startLine": 31,
+        "startChar": 10,
+        "endLine": 31,
+        "endChar": 21
+      },
+      "revId": "4f8d73c9208034bbc877d220c835a0b15b41cc00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44a26b93_023d6b85",
+        "filename": "common/libs/net/netlink_request_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-22T19:21:19Z",
+      "side": 1,
+      "message": "I guess this was initially wrong, maybe? These are Google libraries, and thus the C++ standard libraries should come first?",
+      "range": {
+        "startLine": 21,
+        "startChar": 16,
+        "endLine": 21,
+        "endChar": 21
+      },
+      "revId": "4f8d73c9208034bbc877d220c835a0b15b41cc00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
