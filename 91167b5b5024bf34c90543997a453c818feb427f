@@ -34,6 +34,24 @@
       "parentUuid": "6963a399_3af972cb",
       "revId": "91167b5b5024bf34c90543997a453c818feb427f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f91f59a_1f3cc5ae",
+        "filename": "host/commands/cvd/instance_database_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-22T22:59:50Z",
+      "side": 1,
+      "message": "Thank you for the review! I think your understanding is correct. It\u0027d be better include that change not in the next CL but in this CL. Thank you!",
+      "parentUuid": "800d98dc_198300d2",
+      "revId": "91167b5b5024bf34c90543997a453c818feb427f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
