@@ -1,0 +1,77 @@
+/*
+ * Copyright (C) 2022 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package com.android.cuttlefish.tests.utils;
+
+import com.android.tradefed.device.TestDeviceOptions;
+import com.android.tradefed.device.cloud.GceAvdInfo;
+import com.android.tradefed.device.cloud.RemoteAndroidVirtualDevice;
+import com.android.tradefed.device.cloud.RemoteFileUtil;
+import com.android.tradefed.device.cloud.RemoteSshUtil;
+import com.android.tradefed.log.LogUtil.CLog;
+import com.android.tradefed.util.CommandResult;
+
+import java.io.FileNotFoundException;
+import java.nio.file.Paths;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Optional;
+
+import org.junit.Assert;
+
+public class CuttlefishControlRemoteRunner extends CuttlefishControlRunner {
+
+    private static final long DEFAULT_TIMEOUT_MILLIS = 5 * 1000;
+
+    private TestDeviceOptions testDeviceOptions;
+    private GceAvdInfo testDeviceAvdInfo;
+    private String basePath;
+
+    public CuttlefishControlRemoteRunner(RemoteAndroidVirtualDevice testDevice) throws Exception {
+        super();
+
+        this.testDeviceOptions = testDevice.getOptions();
+        this.testDeviceAvdInfo = testDevice.getAvdInfo();
+
+        List<String> basePathCandidates =
+                Arrays.asList("/home/" + this.testDeviceOptions.getInstanceUser(), "/tmp/cfbase/3");
+        Optional<String> basePath =
+                basePathCandidates.stream().filter(x -> remoteFileExists(x)).findFirst();
+        Assert.assertTrue(basePath.isPresent());
+        this.basePath = basePath.get();
+    }
+
+    private boolean remoteFileExists(String path) {
+        return RemoteFileUtil.doesRemoteFileExist(
+                testDeviceAvdInfo, testDeviceOptions, runUtil, DEFAULT_TIMEOUT_MILLIS, path);
+    }
+
+    @Override
+    public CommandResult run(long timeout, String... command) {
+        return RemoteSshUtil.remoteSshCommandExec(
+                testDeviceAvdInfo, testDeviceOptions, runUtil, timeout, command);
+    }
+
+    @Override
+    public String getHostBinaryPath(String basename) throws FileNotFoundException {
+        return Paths.get(this.basePath, basename).toAbsolutePath().toString();
+    }
+
+    @Override
+    public String getHostRuntimePath(String basename) throws FileNotFoundException {
+        return Paths.get(this.basePath, basename).toAbsolutePath().toString();
+    }
+}
