@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e96a1165_7cabd562",
+        "filename": "common/libs/net/netlink_client.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-23T20:56:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fa82e97_506f7ae9",
+      "range": {
+        "startLine": 19,
+        "startChar": 18,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "4f8d73c9208034bbc877d220c835a0b15b41cc00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87709a43_c34c4c79",
@@ -41,6 +65,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b94bb6f6_e699eaad",
+        "filename": "common/libs/net/netlink_client.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-23T20:56:05Z",
+      "side": 1,
+      "message": "When I leave this, out, `iwyu-tool` gives this message:\n\n```\ndevice/google/cuttlefish/common/libs/net/netlink_client.cpp should add these lines:\n#include \"ostream\"                            // for operator\u003c\u003c, basic_ostream\n```\n\nI think it\u0027s for the `LOG(ERROR) \u003c\u003c ...` lines.",
+      "parentUuid": "87709a43_c34c4c79",
+      "revId": "4f8d73c9208034bbc877d220c835a0b15b41cc00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56648460_f5cfd6f7",
@@ -54,6 +96,24 @@
       "writtenOn": "2022-09-22T19:21:19Z",
       "side": 1,
       "message": "Could you double-check if we need this and cstdint? cstdint is included in the header file already, I guess.",
+      "revId": "4f8d73c9208034bbc877d220c835a0b15b41cc00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "330be014_d033b654",
+        "filename": "common/libs/net/netlink_request.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-23T20:56:05Z",
+      "side": 1,
+      "message": "\"included in the header file\" is not enough, following [the style guide](https://google.github.io/styleguide/cppguide.html#Include_What_You_Use).\n\n\u003e Do not rely on transitive inclusions.\n\u003e ...\n\u003e This also applies to related headers - `foo.cc` should include `bar.h` if it uses a symbol from it even if `foo.h` includes `bar.h`.\n\nI got most of these by running `iwyu_tool` ([project readme](https://github.com/include-what-you-use/include-what-you-use/blob/master/README.md)). You can reproduce the messages I was fixing with this CL by running\n\n```\n$ sudo apt install iwyu\n$ iwyu_tool -p . device/google/cuttlefish/common/libs/net -- -Xiwyu --mapping_file\u003ddevice/google/cuttlefish/iwyu.imp -Xiwyu --no_fwd_decls\n```\n\nfrom the root of the Android source tree.",
+      "parentUuid": "56648460_f5cfd6f7",
       "revId": "4f8d73c9208034bbc877d220c835a0b15b41cc00",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -81,6 +141,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88be820c_fe9614e7",
+        "filename": "common/libs/net/netlink_request.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-23T20:56:05Z",
+      "side": 1,
+      "message": "It\u0027s used for `std::swap`.",
+      "parentUuid": "7fa65220_d138cf0c",
+      "range": {
+        "startLine": 31,
+        "startChar": 10,
+        "endLine": 31,
+        "endChar": 21
+      },
+      "revId": "4f8d73c9208034bbc877d220c835a0b15b41cc00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44a26b93_023d6b85",
@@ -94,6 +178,30 @@
       "writtenOn": "2022-09-22T19:21:19Z",
       "side": 1,
       "message": "I guess this was initially wrong, maybe? These are Google libraries, and thus the C++ standard libraries should come first?",
+      "range": {
+        "startLine": 21,
+        "startChar": 16,
+        "endLine": 21,
+        "endChar": 21
+      },
+      "revId": "4f8d73c9208034bbc877d220c835a0b15b41cc00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23f5f7d8_33237e91",
+        "filename": "common/libs/net/netlink_request_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-23T20:56:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44a26b93_023d6b85",
       "range": {
         "startLine": 21,
         "startChar": 16,
