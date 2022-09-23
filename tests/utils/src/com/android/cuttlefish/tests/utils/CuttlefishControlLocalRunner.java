@@ -14,23 +14,35 @@
  * limitations under the License.
  */
 
-package com.android.cuttlefish.tests;
+package com.android.cuttlefish.tests.utils;
 
 import com.android.tradefed.device.ITestDevice;
 import com.android.tradefed.invoker.TestInformation;
 import com.android.tradefed.log.LogUtil.CLog;
 import com.android.tradefed.util.CommandResult;
+import com.android.tradefed.util.IRunUtil;
+import com.android.tradefed.util.RunUtil;
 
 import java.io.File;
+import java.io.FileNotFoundException;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 
 import org.junit.Assert;
 
-public class WmediumdControlLocalRunner extends WmediumdControlRunner {
+public class CuttlefishControlLocalRunner extends CuttlefishControlRunner {
+
     private ITestDevice testDevice;
 
-    public WmediumdControlLocalRunner(ITestDevice testDevice, TestInformation testInformation) throws Exception {
+    private TestInformation testInformation;
+
+    private String runtimeDirectoryPath;
+
+    public CuttlefishControlLocalRunner(ITestDevice testDevice, TestInformation testInformation) throws Exception {
         super();
+
         this.testDevice = testDevice;
+        this.testInformation = testInformation;
 
         String configPath = System.getProperty("user.home") + "/cuttlefish_runtime/cuttlefish_config.json";
         File file = new File(configPath);
@@ -40,12 +52,22 @@ public class WmediumdControlLocalRunner extends WmediumdControlRunner {
             Assert.assertTrue(file.exists());
         }
         runUtil.setEnvVariable("CUTTLEFISH_CONFIG_FILE", configPath);
-        this.wmediumdControlCommand = testInformation.getDependencyFile("wmediumd_control", false).getAbsolutePath();
-        CLog.i("Wmediumd Control Command Path: " + this.wmediumdControlCommand);
+
+        this.runtimeDirectoryPath = Path.of(configPath).getParent().toString();
     }
 
     @Override
-    protected CommandResult run(long timeout, String... command) {
+    public CommandResult run(long timeout, String... command) {
         return runUtil.runTimedCmd(timeout, command);
+    }
+
+    @Override
+    public String getHostBinaryPath(String basename) throws FileNotFoundException {
+        return testInformation.getDependencyFile(basename, false).getAbsolutePath();
+    }
+
+    @Override
+    public String getHostRuntimePath(String basename) throws FileNotFoundException {
+        return Paths.get(this.runtimeDirectoryPath, basename).toAbsolutePath().toString();
     }
 }
