@@ -16,6 +16,24 @@
       "message": "In order to vectorize the flags, I changed the int flags to string so that I could take it as a string. The parse this parse and split by comma. Not sure how you will handle it?",
       "revId": "eecdaff68a3bb8c5fa552099fcee725a1791d6d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8222deec_78d76a87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-23T00:25:21Z",
+      "side": 1,
+      "message": "I updated the flags to follow your string format",
+      "parentUuid": "ee914914_f6267700",
+      "revId": "eecdaff68a3bb8c5fa552099fcee725a1791d6d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
