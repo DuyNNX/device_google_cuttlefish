@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eabecdb4_342ea606",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-23T22:31:16Z",
+      "side": 1,
+      "message": "Could you review this changes? It technically works. I am not sure if this compromise all the license requirements. The details are in the bug report:\n b/246348697\n\nThe reason for the CL is to enable host unit tests in our daily development process.",
+      "revId": "b0c6b9781a605371339418b95b5bc25aa7c52b6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
