@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7460db5_a6eb888c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-23T04:30:56Z",
+      "side": 1,
+      "message": "This was initially in `instance_manager.cpp`. The logic was copied, I believe. The issue was reproducible before I start to send commits for `cvd`.",
+      "revId": "094adde4ef3f67bec588ba4e597a9db10f54b2fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
