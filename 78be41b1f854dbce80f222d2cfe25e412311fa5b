@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fae1008c_36d6b24f",
+        "filename": "host/libs/confui/host_server.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-24T00:23:32Z",
+      "side": 1,
+      "message": "nit: is this still used? Not seeing any new log messages in this file using `std::pair`. Might be left over from debugging.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "78be41b1f854dbce80f222d2cfe25e412311fa5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
