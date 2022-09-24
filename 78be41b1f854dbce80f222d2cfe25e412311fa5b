@@ -46,6 +46,30 @@
       },
       "revId": "78be41b1f854dbce80f222d2cfe25e412311fa5b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7760059a_a6846a6c",
+        "filename": "host/libs/confui/host_server.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-24T00:30:05Z",
+      "side": 1,
+      "message": "Thank you!",
+      "parentUuid": "8d7bc9a5_3527583d",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "78be41b1f854dbce80f222d2cfe25e412311fa5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
