@@ -167,6 +167,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "300889a3_5e16b577",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-26T23:24:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5e93392_b6eec262",
+      "revId": "59fc911a5982afa3c4ff785ce1596415972a1deb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "469cb95d_ed7c69a7",
@@ -299,6 +317,30 @@
       "writtenOn": "2022-09-19T22:58:15Z",
       "side": 1,
       "message": "These defaults are also a bit misleading considering they are overridden by the [device config](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/shared/config/config_phone.json;drc\u003d31250aa22cbec7c554b5d248410729733f005fbb) using [this mechanism](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/config/config_flag.cpp;l\u003d165;drc\u003d5e338486ee8737286c6af62429e18d764a1840c5).",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 29
+      },
+      "revId": "59fc911a5982afa3c4ff785ce1596415972a1deb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fed1357_38f1b212",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-26T23:24:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71e93a21_ea5e73d0",
       "range": {
         "startLine": 131,
         "startChar": 0,
