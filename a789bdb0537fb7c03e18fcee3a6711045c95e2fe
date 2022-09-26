@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35aeea76_5b8e24b5",
+        "filename": "host/commands/cvd/instance_database_impl.cpp",
+        "patchSetId": 38
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-26T23:22:16Z",
+      "side": 1,
+      "message": "nit: this could use `\"HOME dir, \\\"\" \u003c\u003c home_dir \u003c\u003c \"\\\" does not exist\"` since the inside of this macro is passed to an `ostream`.",
+      "range": {
+        "startLine": 35,
+        "startChar": 38,
+        "endLine": 35,
+        "endChar": 39
+      },
+      "revId": "a789bdb0537fb7c03e18fcee3a6711045c95e2fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9a6352c_a4833b97",
+        "filename": "host/commands/cvd/instance_database_impl.cpp",
+        "patchSetId": 38
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-26T23:22:16Z",
+      "side": 1,
+      "message": "Could this be made `unsigned` rather than having the check?",
+      "range": {
+        "startLine": 51,
+        "startChar": 43,
+        "endLine": 51,
+        "endChar": 55
+      },
+      "revId": "a789bdb0537fb7c03e18fcee3a6711045c95e2fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff2755af_bcf12385",
+        "filename": "host/commands/cvd/instance_database_utils.cpp",
+        "patchSetId": 38
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-26T23:22:16Z",
+      "side": 1,
+      "message": "nit: can these `if` checks use curly brackets?",
+      "range": {
+        "startLine": 52,
+        "startChar": 33,
+        "endLine": 52,
+        "endChar": 46
+      },
+      "revId": "a789bdb0537fb7c03e18fcee3a6711045c95e2fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33bd9cce_60db568e",
+        "filename": "host/commands/cvd/instance_database_utils.cpp",
+        "patchSetId": 38
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-26T23:22:16Z",
+      "side": 1,
+      "message": "nit: an alternative here would be to convert `contents` and `launchers` to `std::set`s and use `std::set_intersection` ([docs](https://en.cppreference.com/w/cpp/algorithm/set_intersection))",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 15
+      },
+      "revId": "a789bdb0537fb7c03e18fcee3a6711045c95e2fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "316613c2_347821b4",
+        "filename": "host/commands/cvd/instance_database_utils.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-26T23:22:16Z",
+      "side": 1,
+      "message": "This sounds like an implementation detail. From the [style guide](https://google.github.io/styleguide/cppguide.html#Function_Comments):\n\n\u003e ### Function declarations\n\u003e ...\n\u003e In general, these comments do not describe how the function performs its task. Instead, that should be left to comments in the function definition.\n\nCan this be moved from the declaration in the header file to the definition in the c++ file?",
+      "range": {
+        "startLine": 38,
+        "startChar": 3,
+        "endLine": 38,
+        "endChar": 39
+      },
+      "revId": "a789bdb0537fb7c03e18fcee3a6711045c95e2fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72ae3869_bde35ff2",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 38
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-26T23:22:16Z",
+      "side": 1,
+      "message": "Can this function return a `Result` now rather than silently dropping errors?",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 27
+      },
+      "revId": "a789bdb0537fb7c03e18fcee3a6711045c95e2fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb2c789f_68c6c2c3",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 38
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-26T23:22:16Z",
+      "side": 1,
+      "message": "Sorry about asking to fix existing problems, but can you please make this write to `err` rather than `out`?",
+      "range": {
+        "startLine": 117,
+        "startChar": 11,
+        "endLine": 117,
+        "endChar": 14
+      },
+      "revId": "a789bdb0537fb7c03e18fcee3a6711045c95e2fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ef9f688_8289931b",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 38
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-26T23:22:16Z",
+      "side": 1,
+      "message": "nit: please use curly brackets",
+      "range": {
+        "startLine": 127,
+        "startChar": 45,
+        "endLine": 127,
+        "endChar": 54
+      },
+      "revId": "a789bdb0537fb7c03e18fcee3a6711045c95e2fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faadf4bc_1dffad19",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 38
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-26T23:22:16Z",
+      "side": 1,
+      "message": "Please write human-readable messages to `err` rather than `out`.",
+      "range": {
+        "startLine": 178,
+        "startChar": 13,
+        "endLine": 178,
+        "endChar": 16
+      },
+      "revId": "a789bdb0537fb7c03e18fcee3a6711045c95e2fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "086f36fc_08a266b9",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 38
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-26T23:22:16Z",
+      "side": 1,
+      "message": "Can this log failing results to `err` rather than silently dropping them?",
+      "range": {
+        "startLine": 184,
+        "startChar": 4,
+        "endLine": 184,
+        "endChar": 31
+      },
+      "revId": "a789bdb0537fb7c03e18fcee3a6711045c95e2fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45fa52b8_95f2acc2",
+        "filename": "host/commands/cvd/instance_manager.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-26T23:22:16Z",
+      "side": 1,
+      "message": "nit: if this is now protecting `instance_db_`, can it be `instance_db_mutex_`?",
+      "range": {
+        "startLine": 77,
+        "startChar": 21,
+        "endLine": 77,
+        "endChar": 43
+      },
+      "revId": "a789bdb0537fb7c03e18fcee3a6711045c95e2fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
