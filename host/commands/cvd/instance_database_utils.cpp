@@ -17,6 +17,8 @@
 #include "host/commands/cvd/instance_database_utils.h"
 
 #include <sstream>
+#include <string_view>
+#include <vector>
 
 #include <android-base/file.h>
 
@@ -44,6 +46,18 @@ std::string GenInternalGroupName() {
 std::string LocalDeviceNameRule(const std::string& group_name,
                                 const std::string& instance_name) {
   return group_name + "-" + instance_name;
+}
+
+bool PotentiallyHostBinariesDir(const std::string& host_binaries_dir) {
+  if (host_binaries_dir.empty()) return false;
+  if (!DirectoryExists(host_binaries_dir)) return false;
+  std::vector<std::string> contents = DirectoryContents(host_binaries_dir);
+  const std::vector<std::string> launchers = {"launch_cvd", "cvd"};
+  for (const auto& file_or_dir : contents) {
+    auto itr = std::find(launchers.cbegin(), launchers.cend(), file_or_dir);
+    if (itr != launchers.cend()) return true;
+  }
+  return false;
 }
 
 std::string TooManyInstancesFound(const int n, const std::string& field_name) {
