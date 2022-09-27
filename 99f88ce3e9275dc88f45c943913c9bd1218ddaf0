@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ad7d199_19537e3c",
+        "filename": "host/commands/cvd/server_command_start_impl.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-27T04:56:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d061db8e_34a93c0f",
+      "range": {
+        "startLine": 93,
+        "startChar": 29,
+        "endLine": 93,
+        "endChar": 65
+      },
+      "revId": "99f88ce3e9275dc88f45c943913c9bd1218ddaf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85da6d28_71ea49a8",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-26T23:30:38Z",
       "side": 1,
       "message": "Please use `android::base::ParseInt` ([docs](https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/parseint.h;l\u003d101;drc\u003db7c6e5a1840a0f5875e0bbe839545ef1849ce564)).\n\n`std::stoi` can throw exceptions ([docs](https://en.cppreference.com/w/cpp/string/basic_string/stol)).",
+      "range": {
+        "startLine": 101,
+        "startChar": 31,
+        "endLine": 101,
+        "endChar": 40
+      },
+      "revId": "99f88ce3e9275dc88f45c943913c9bd1218ddaf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e011c831_1e055a3d",
+        "filename": "host/commands/cvd/server_command_start_impl.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-27T04:56:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85da6d28_71ea49a8",
       "range": {
         "startLine": 101,
         "startChar": 31,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f7771d1_940755d2",
+        "filename": "host/commands/cvd/server_command_start_impl.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-27T04:56:23Z",
+      "side": 1,
+      "message": "This will be effectively done in the coming CLs. For now, the main goal is to refactor the existing codes.",
+      "parentUuid": "0a75351d_417633bf",
+      "range": {
+        "startLine": 107,
+        "startChar": 29,
+        "endLine": 107,
+        "endChar": 39
+      },
+      "revId": "99f88ce3e9275dc88f45c943913c9bd1218ddaf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "630e99a4_a50b0d27",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-09-26T23:30:38Z",
       "side": 1,
       "message": "nit: this can use `\u003c\u003c` because the macro uses an `ostream` internally.",
+      "range": {
+        "startLine": 110,
+        "startChar": 27,
+        "endLine": 110,
+        "endChar": 28
+      },
+      "revId": "99f88ce3e9275dc88f45c943913c9bd1218ddaf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "657f3497_7878b6b8",
+        "filename": "host/commands/cvd/server_command_start_impl.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-27T04:56:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "630e99a4_a50b0d27",
       "range": {
         "startLine": 110,
         "startChar": 27,
