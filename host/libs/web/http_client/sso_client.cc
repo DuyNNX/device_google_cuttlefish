@@ -63,7 +63,7 @@ Result<HttpResponse<std::string>> SsoClient::GetToString(
   if (match.size() == 3) {
     body = match[2];
   }
-  return HttpResponse<std::string>{body, status_code};
+  return HttpResponse<std::string>{body, status_code, {}};
 }
 
 Result<HttpResponse<std::string>> SsoClient::PostToString(

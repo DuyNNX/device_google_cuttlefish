@@ -99,7 +99,8 @@ class CurlClient : public HttpClient {
       return true;
     };
     auto http_response = CF_EXPECT(DownloadToCallback(callback, url, headers));
-    return HttpResponse<std::string>{stream.str(), http_response.http_code};
+    return HttpResponse<std::string>{stream.str(), http_response.http_code,
+                                     http_response.redirect_url};
   }
 
   Result<HttpResponse<std::string>> PostToString(
@@ -112,6 +113,7 @@ class CurlClient : public HttpClient {
     CF_EXPECT(curl_ != nullptr, "curl was not initialized");
     auto curl_headers = CF_EXPECT(SlistFromStrings(headers));
     curl_easy_reset(curl_);
+    curl_easy_setopt(curl_, CURLOPT_FOLLOWLOCATION, 0);
     curl_easy_setopt(curl_, CURLOPT_CAINFO,
                      "/etc/ssl/certs/ca-certificates.crt");
     curl_easy_setopt(curl_, CURLOPT_HTTPHEADER, curl_headers.get());
@@ -132,7 +134,8 @@ class CurlClient : public HttpClient {
                   << "Error buffer was \"" << error_buf << "\".");
     long http_code = 0;
     curl_easy_getinfo(curl_, CURLINFO_RESPONSE_CODE, &http_code);
-    return HttpResponse<std::string>{data_to_read.str(), http_code};
+    return HttpResponse<std::string>{data_to_read.str(), http_code,
+                                     RedirectUrl()};
   }
 
   Result<HttpResponse<Json::Value>> PostToJson(
@@ -150,7 +153,7 @@ class CurlClient : public HttpClient {
       json["error"] = "Failed to parse json.";
       json["response"] = contents;
     }
-    return HttpResponse<Json::Value>{json, response.http_code};
+    return HttpResponse<Json::Value>{json, response.http_code, RedirectUrl()};
   }
 
   Result<HttpResponse<Json::Value>> PostToJson(
@@ -173,6 +176,7 @@ class CurlClient : public HttpClient {
               "callback failure");
     auto curl_headers = CF_EXPECT(SlistFromStrings(headers));
     curl_easy_reset(curl_);
+    curl_easy_setopt(curl_, CURLOPT_FOLLOWLOCATION, 0);
     curl_easy_setopt(curl_, CURLOPT_CAINFO,
                      "/etc/ssl/certs/ca-certificates.crt");
     curl_easy_setopt(curl_, CURLOPT_HTTPHEADER, curl_headers.get());
@@ -190,7 +194,7 @@ class CurlClient : public HttpClient {
                   << "Error buffer was \"" << error_buf << "\".");
     long http_code = 0;
     curl_easy_getinfo(curl_, CURLINFO_RESPONSE_CODE, &http_code);
-    return HttpResponse<void>{{}, http_code};
+    return HttpResponse<void>{{}, http_code, RedirectUrl()};
   }
 
   Result<HttpResponse<std::string>> DownloadToFile(
@@ -207,7 +211,8 @@ class CurlClient : public HttpClient {
       return !stream.fail();
     };
     auto http_response = CF_EXPECT(DownloadToCallback(callback, url, headers));
-    return HttpResponse<std::string>{path, http_response.http_code};
+    return HttpResponse<std::string>{path, http_response.http_code,
+                                     http_response.redirect_url};
   }
 
   Result<HttpResponse<Json::Value>> DownloadToJson(
@@ -224,7 +229,7 @@ class CurlClient : public HttpClient {
       json["error"] = "Failed to parse json.";
       json["response"] = contents;
     }
-    return HttpResponse<Json::Value>{json, result.http_code};
+    return HttpResponse<Json::Value>{json, result.http_code, RedirectUrl()};
   }
 
   Result<HttpResponse<Json::Value>> DeleteToJson(
@@ -237,6 +242,7 @@ class CurlClient : public HttpClient {
     CF_EXPECT(curl_ != nullptr, "curl was not initialized");
     auto curl_headers = CF_EXPECT(SlistFromStrings(headers));
     curl_easy_reset(curl_);
+    curl_easy_setopt(curl_, CURLOPT_FOLLOWLOCATION, 0);
     curl_easy_setopt(curl_, CURLOPT_CUSTOMREQUEST, "DELETE");
     curl_easy_setopt(curl_, CURLOPT_CAINFO,
                      "/etc/ssl/certs/ca-certificates.crt");
@@ -268,7 +274,7 @@ class CurlClient : public HttpClient {
       json["error"] = "Failed to parse json.";
       json["response"] = contents;
     }
-    return HttpResponse<Json::Value>{json, http_code};
+    return HttpResponse<Json::Value>{json, http_code, RedirectUrl()};
   }
 
   std::string UrlEscape(const std::string& text) override {
@@ -299,6 +305,16 @@ class CurlClient : public HttpClient {
               std::ostream_iterator<std::string>(resolve_line, ","));
     auto slist = CF_EXPECT(SlistFromStrings({resolve_line.str()}));
     return slist;
+  }
+
+  std::optional<std::string> RedirectUrl() {
+    char* url;
+    curl_easy_getinfo(curl_, CURLINFO_REDIRECT_URL, &url);
+    if (url) {
+      return url;
+    } else {
+      return {};
+    }
   }
 
   CURL* curl_;
@@ -407,6 +423,110 @@ class ServerErrorRetryClient : public HttpClient {
   std::chrono::milliseconds retry_delay_;
 };
 
+class RedirectFollowClient : public HttpClient {
+ public:
+  RedirectFollowClient(HttpClient& inner, int follow_attempts)
+      : inner_client_(inner), follow_attempts_(follow_attempts) {}
+
+  Result<HttpResponse<std::string>> GetToString(
+      const std::string& url, const std::vector<std::string>& headers) {
+    auto fn = [&, this](const std::string& url) {
+      return inner_client_.GetToString(url, headers);
+    };
+    return CF_EXPECT(FollowImpl<std::string>(url, fn));
+  }
+
+  Result<HttpResponse<std::string>> PostToString(
+      const std::string& url, const std::string& data,
+      const std::vector<std::string>& headers) override {
+    auto fn = [&, this](const std::string& url) {
+      return inner_client_.PostToString(url, data, headers);
+    };
+    return CF_EXPECT(FollowImpl<std::string>(url, fn));
+  }
+
+  Result<HttpResponse<Json::Value>> PostToJson(
+      const std::string& url, const Json::Value& data,
+      const std::vector<std::string>& headers) override {
+    auto fn = [&, this](const std::string& url) {
+      return inner_client_.PostToJson(url, data, headers);
+    };
+    return CF_EXPECT(FollowImpl<Json::Value>(url, fn));
+  }
+
+  Result<HttpResponse<Json::Value>> PostToJson(
+      const std::string& url, const std::string& data,
+      const std::vector<std::string>& headers) override {
+    auto fn = [&, this](const std::string& url) {
+      return inner_client_.PostToJson(url, data, headers);
+    };
+    return CF_EXPECT(FollowImpl<Json::Value>(url, fn));
+  }
+
+  Result<HttpResponse<std::string>> DownloadToFile(
+      const std::string& url, const std::string& path,
+      const std::vector<std::string>& headers) {
+    auto fn = [&, this](const std::string& url) {
+      return inner_client_.DownloadToFile(url, path, headers);
+    };
+    return CF_EXPECT(FollowImpl<std::string>(url, fn));
+  }
+
+  Result<HttpResponse<Json::Value>> DownloadToJson(
+      const std::string& url, const std::vector<std::string>& headers) {
+    auto fn = [&, this](const std::string& url) {
+      return inner_client_.DownloadToJson(url, headers);
+    };
+    return CF_EXPECT(FollowImpl<Json::Value>(url, fn));
+  }
+
+  Result<HttpResponse<void>> DownloadToCallback(
+      DataCallback cb, const std::string& url,
+      const std::vector<std::string>& hdrs) override {
+    auto fn = [&, this](const std::string& url) {
+      return inner_client_.DownloadToCallback(cb, url, hdrs);
+    };
+    return CF_EXPECT(FollowImpl<void>(url, fn));
+  }
+
+  Result<HttpResponse<Json::Value>> DeleteToJson(
+      const std::string& url,
+      const std::vector<std::string>& headers) override {
+    auto fn = [&, this](const std::string& url) {
+      return inner_client_.DeleteToJson(url, headers);
+    };
+    return CF_EXPECT(FollowImpl<Json::Value>(url, fn));
+  }
+
+  std::string UrlEscape(const std::string& text) override {
+    return inner_client_.UrlEscape(text);
+  }
+
+ private:
+  template <typename T>
+  Result<HttpResponse<T>> FollowImpl(
+      const std::string& base_url,
+      std::function<Result<HttpResponse<T>>(const std::string& url)>
+          attempt_fn) {
+    std::string url = base_url;
+    HttpResponse<T> response;
+    for (int attempt = 0; attempt != follow_attempts_; ++attempt) {
+      response = CF_EXPECT(attempt_fn(url));
+      if (!response.HttpRedirect()) {
+        return response;
+      }
+      CF_EXPECT(response.redirect_url.has_value(),
+                "http redirect without redirect url");
+      url = *response.redirect_url;
+    }
+    return response;
+  }
+
+ private:
+  HttpClient& inner_client_;
+  int follow_attempts_;
+};
+
 }  // namespace
 
 Result<std::vector<std::string>> GetEntDnsResolve(const std::string& host) {
@@ -439,6 +559,12 @@ Result<std::vector<std::string>> GetEntDnsResolve(const std::string& host) {
     std::chrono::milliseconds retry_delay) {
   return std::unique_ptr<HttpClient>(
       new class ServerErrorRetryClient(inner, retry_attempts, retry_delay));
+}
+
+/* static */ std::unique_ptr<HttpClient> HttpClient::RedirectFollowClient(
+    HttpClient& inner, int follow_attempts) {
+  return std::unique_ptr<HttpClient>(
+      new class RedirectFollowClient(inner, follow_attempts));
 }
 
 HttpClient::~HttpClient() = default;

@@ -352,12 +352,14 @@ Result<void> FetchCvdMain(int argc, char** argv) {
     auto curl = HttpClient::CurlClient(resolver);
     auto retrying_http_client = HttpClient::ServerErrorRetryClient(
         *curl, 10, std::chrono::milliseconds(5000));
+    auto redirect_http_client =
+        HttpClient::RedirectFollowClient(*retrying_http_client, 10);
     std::unique_ptr<CredentialSource> credential_source;
     if (auto crds = TryOpenServiceAccountFile(*curl, FLAGS_credential_source)) {
       credential_source = std::move(crds);
     } else if (FLAGS_credential_source == "gce") {
       credential_source =
-          GceMetadataCredentialSource::make(*retrying_http_client);
+          GceMetadataCredentialSource::make(*redirect_http_client);
     } else if (FLAGS_credential_source == "") {
       std::string file = StringFromEnv("HOME", ".") + "/.acloud_oauth2.dat";
       LOG(VERBOSE) << "Probing acloud credentials at " << file;
@@ -378,7 +380,7 @@ Result<void> FetchCvdMain(int argc, char** argv) {
     } else {
       credential_source = FixedCredentialSource::make(FLAGS_credential_source);
     }
-    BuildApi build_api(*retrying_http_client, credential_source.get(),
+    BuildApi build_api(*redirect_http_client, credential_source.get(),
                        FLAGS_api_key);
 
     auto default_build = CF_EXPECT(ArgumentToBuild(

@@ -42,6 +42,7 @@ struct HttpResponse {
 
   typename std::conditional<std::is_void_v<T>, HttpVoidResponse, T>::type data;
   long http_code;
+  std::optional<std::string> redirect_url;
 };
 
 using NameResolver =
@@ -57,6 +58,8 @@ class HttpClient {
       NameResolver resolver = NameResolver());
   static std::unique_ptr<HttpClient> ServerErrorRetryClient(
       HttpClient&, int retry_attempts, std::chrono::milliseconds retry_delay);
+  static std::unique_ptr<HttpClient> RedirectFollowClient(HttpClient&,
+                                                          int follow_attempts);
 
   virtual ~HttpClient();
 
