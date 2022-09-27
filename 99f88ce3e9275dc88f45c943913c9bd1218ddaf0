@@ -142,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8736c06_924e6be6",
+        "filename": "host/commands/cvd/server_command_start_impl.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-27T21:10:40Z",
+      "side": 1,
+      "message": "Fair enough.",
+      "parentUuid": "4f7771d1_940755d2",
+      "range": {
+        "startLine": 107,
+        "startChar": 29,
+        "endLine": 107,
+        "endChar": 39
+      },
+      "revId": "99f88ce3e9275dc88f45c943913c9bd1218ddaf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "630e99a4_a50b0d27",
