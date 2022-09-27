@@ -353,6 +353,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a10ae53e_271a149d",
+        "filename": "host/frontend/webrtc/client/js/location.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-27T21:08:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af2742c1_3f1dbdd8",
+      "range": {
+        "startLine": 36,
+        "startChar": 11,
+        "endLine": 36,
+        "endChar": 17
+      },
+      "revId": "ec733d97d2c14c7ab73dc0a9ab0c9a1ccef8a459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0efa030_c417e149",
@@ -531,6 +555,30 @@
       "side": 1,
       "message": "These are just any values that will be overwritten by calculated bounds later , I adjusted them to be exact to our office longitude and latitude",
       "parentUuid": "61676b2f_a5fc9477",
+      "range": {
+        "startLine": 115,
+        "startChar": 42,
+        "endLine": 115,
+        "endChar": 58
+      },
+      "revId": "ec733d97d2c14c7ab73dc0a9ab0c9a1ccef8a459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14e99121_004bdbe9",
+        "filename": "host/frontend/webrtc/client/js/location.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-27T21:08:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2dadef84_1b005498",
       "range": {
         "startLine": 115,
         "startChar": 42,
