@@ -16,6 +16,23 @@
       "message": "+EMEA test-cop for review/BCO",
       "revId": "95d747443758fbd554dcdc9faebd55bceb70bada",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6059a7a7_7c1fd4b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1741317
+      },
+      "writtenOn": "2022-09-27T12:35:18Z",
+      "side": 1,
+      "message": "https://android-build.googleplex.com/builds/abtd/run/L05100000956555291 confirms that reverting fixes this.",
+      "revId": "95d747443758fbd554dcdc9faebd55bceb70bada",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
