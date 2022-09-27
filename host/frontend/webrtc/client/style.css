@@ -268,6 +268,11 @@ body {
   text-align: center;
 }
 
+#map_canvas {
+  width: 400px;
+  height: 400px;
+}
+
 .control-panel-column {
   width: 50px;
   /* Items inside this use a column Flexbox.*/

@@ -233,3 +233,16 @@ prebuilt_usr_share_host {
     sub_dir: "webrtc/assets/js",
 }
 
+prebuilt_usr_share_host {
+    name: "webrtc_map_visualizer.js",
+    src: "client/js/map_visualizer.js",
+    filename: "map_visualizer.js",
+    sub_dir: "webrtc/assets/js",
+}
+
+prebuilt_usr_share_host {
+    name: "webrtc_geoxml3.js",
+    src: "client/js/geoxml3.js",
+    filename: "geoxml3.js",
+    sub_dir: "webrtc/assets/js",
+}
