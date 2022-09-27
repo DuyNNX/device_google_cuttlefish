@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e35f74af_29fde8f6",
+        "filename": "host/commands/cvd/instance_database_impl.cpp",
+        "patchSetId": 38
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-27T05:40:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35aeea76_5b8e24b5",
+      "range": {
+        "startLine": 35,
+        "startChar": 38,
+        "endLine": 35,
+        "endChar": 39
+      },
+      "revId": "a789bdb0537fb7c03e18fcee3a6711045c95e2fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9a6352c_a4833b97",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-26T23:22:16Z",
       "side": 1,
       "message": "Could this be made `unsigned` rather than having the check?",
+      "range": {
+        "startLine": 51,
+        "startChar": 43,
+        "endLine": 51,
+        "endChar": 55
+      },
+      "revId": "a789bdb0537fb7c03e18fcee3a6711045c95e2fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14d77293_5b34174e",
+        "filename": "host/commands/cvd/instance_database_impl.cpp",
+        "patchSetId": 38
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-27T05:40:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9a6352c_a4833b97",
       "range": {
         "startLine": 51,
         "startChar": 43,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f4b00b5_63308fa0",
+        "filename": "host/commands/cvd/instance_database_utils.cpp",
+        "patchSetId": 38
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-27T05:40:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff2755af_bcf12385",
+      "range": {
+        "startLine": 52,
+        "startChar": 33,
+        "endLine": 52,
+        "endChar": 46
+      },
+      "revId": "a789bdb0537fb7c03e18fcee3a6711045c95e2fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33bd9cce_60db568e",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-09-26T23:22:16Z",
       "side": 1,
       "message": "nit: an alternative here would be to convert `contents` and `launchers` to `std::set`s and use `std::set_intersection` ([docs](https://en.cppreference.com/w/cpp/algorithm/set_intersection))",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 15
+      },
+      "revId": "a789bdb0537fb7c03e18fcee3a6711045c95e2fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "499e10a5_100a916d",
+        "filename": "host/commands/cvd/instance_database_utils.cpp",
+        "patchSetId": 38
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-27T05:40:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33bd9cce_60db568e",
       "range": {
         "startLine": 55,
         "startChar": 2,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc3b72c6_4e22799d",
+        "filename": "host/commands/cvd/instance_database_utils.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-27T05:40:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "316613c2_347821b4",
+      "range": {
+        "startLine": 38,
+        "startChar": 3,
+        "endLine": 38,
+        "endChar": 39
+      },
+      "revId": "a789bdb0537fb7c03e18fcee3a6711045c95e2fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72ae3869_bde35ff2",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-09-26T23:22:16Z",
       "side": 1,
       "message": "Can this function return a `Result` now rather than silently dropping errors?",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 27
+      },
+      "revId": "a789bdb0537fb7c03e18fcee3a6711045c95e2fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6740f24f_109d7cb9",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 38
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-27T05:40:33Z",
+      "side": 1,
+      "message": "I believe this method will be modified in the coming CLs. I\u0027d leave it here as it was before.",
+      "parentUuid": "72ae3869_bde35ff2",
       "range": {
         "startLine": 72,
         "startChar": 2,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a939d0a7_0ec2a3c9",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 38
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-27T05:40:33Z",
+      "side": 1,
+      "message": "Filed a new bug to fix it:\n [b/249191826](b/249191826)",
+      "parentUuid": "eb2c789f_68c6c2c3",
+      "range": {
+        "startLine": 117,
+        "startChar": 11,
+        "endLine": 117,
+        "endChar": 14
+      },
+      "revId": "a789bdb0537fb7c03e18fcee3a6711045c95e2fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ef9f688_8289931b",
@@ -175,6 +343,30 @@
       "writtenOn": "2022-09-26T23:22:16Z",
       "side": 1,
       "message": "nit: please use curly brackets",
+      "range": {
+        "startLine": 127,
+        "startChar": 45,
+        "endLine": 127,
+        "endChar": 54
+      },
+      "revId": "a789bdb0537fb7c03e18fcee3a6711045c95e2fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc6f609c_9b2a47ad",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 38
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-27T05:40:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ef9f688_8289931b",
       "range": {
         "startLine": 127,
         "startChar": 45,
@@ -208,6 +400,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2527d7e_6275abd0",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 38
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-27T05:40:33Z",
+      "side": 1,
+      "message": "Will do this in another bug.",
+      "parentUuid": "faadf4bc_1dffad19",
+      "range": {
+        "startLine": 178,
+        "startChar": 13,
+        "endLine": 178,
+        "endChar": 16
+      },
+      "revId": "a789bdb0537fb7c03e18fcee3a6711045c95e2fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "086f36fc_08a266b9",
@@ -231,6 +447,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dc55bc7_e9d44086",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 38
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-27T05:40:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "086f36fc_08a266b9",
+      "range": {
+        "startLine": 184,
+        "startChar": 4,
+        "endLine": 184,
+        "endChar": 31
+      },
+      "revId": "a789bdb0537fb7c03e18fcee3a6711045c95e2fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45fa52b8_95f2acc2",
@@ -244,6 +484,30 @@
       "writtenOn": "2022-09-26T23:22:16Z",
       "side": 1,
       "message": "nit: if this is now protecting `instance_db_`, can it be `instance_db_mutex_`?",
+      "range": {
+        "startLine": 77,
+        "startChar": 21,
+        "endLine": 77,
+        "endChar": 43
+      },
+      "revId": "a789bdb0537fb7c03e18fcee3a6711045c95e2fe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87e6cfa1_53bc3c6c",
+        "filename": "host/commands/cvd/instance_manager.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-27T05:40:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45fa52b8_95f2acc2",
       "range": {
         "startLine": 77,
         "startChar": 21,
