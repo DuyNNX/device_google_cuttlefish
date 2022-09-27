@@ -423,6 +423,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee7d5a57_26a07c97",
+        "filename": "host/frontend/webrtc/client/js/location.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-27T08:53:24Z",
+      "side": 1,
+      "message": "this TODO moved to map_visualizer",
+      "parentUuid": "36aca917_baf0f3f3",
+      "range": {
+        "startLine": 94,
+        "startChar": 24,
+        "endLine": 94,
+        "endChar": 35
+      },
+      "revId": "ec733d97d2c14c7ab73dc0a9ab0c9a1ccef8a459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95fd9cd9_63bba098",
@@ -436,6 +460,30 @@
       "writtenOn": "2022-09-14T00:00:07Z",
       "side": 1,
       "message": "if `point.loc[1]` is `200` (for example), then `result.e` is going to be `200` and `result.w` is going to be `180`. Is that correct?",
+      "range": {
+        "startLine": 107,
+        "startChar": 12,
+        "endLine": 107,
+        "endChar": 65
+      },
+      "revId": "ec733d97d2c14c7ab73dc0a9ab0c9a1ccef8a459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa8e9fc4_21daf462",
+        "filename": "host/frontend/webrtc/client/js/location.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-27T08:53:24Z",
+      "side": 1,
+      "message": "200 is invalid values for either longitude or latitude ranges, but your comparison is right to set the map bound to longitude/latitude ranges",
+      "parentUuid": "95fd9cd9_63bba098",
       "range": {
         "startLine": 107,
         "startChar": 12,
@@ -471,6 +519,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2dadef84_1b005498",
+        "filename": "host/frontend/webrtc/client/js/location.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-27T08:53:24Z",
+      "side": 1,
+      "message": "These are just any values that will be overwritten by calculated bounds later , I adjusted them to be exact to our office longitude and latitude",
+      "parentUuid": "61676b2f_a5fc9477",
+      "range": {
+        "startLine": 115,
+        "startChar": 42,
+        "endLine": 115,
+        "endChar": 58
+      },
+      "revId": "ec733d97d2c14c7ab73dc0a9ab0c9a1ccef8a459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "720c1ad4_b0e77a32",
         "filename": "host/frontend/webrtc/client/js/location.js",
         "patchSetId": 13
@@ -482,6 +554,30 @@
       "writtenOn": "2022-09-14T00:00:07Z",
       "side": 1,
       "message": "this suggest you\u0027re showing a map in the UI. Can you please add some screenshots or a video of how that looks like?",
+      "range": {
+        "startLine": 122,
+        "startChar": 3,
+        "endLine": 122,
+        "endChar": 84
+      },
+      "revId": "ec733d97d2c14c7ab73dc0a9ab0c9a1ccef8a459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "727a68cd_83ce6854",
+        "filename": "host/frontend/webrtc/client/js/location.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-27T08:53:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "720c1ad4_b0e77a32",
       "range": {
         "startLine": 122,
         "startChar": 3,
