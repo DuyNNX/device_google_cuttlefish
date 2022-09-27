@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6f1d6f8_b1f017a2",
+        "filename": "host/commands/cvd/server_command_start_impl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-27T21:09:52Z",
+      "side": 1,
+      "message": "Please check the return value of this with `CF_EXPECT`, it returns a boolean if parsing was successful.",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 27
+      },
+      "revId": "d3461a47c6eaf841a7419f970da7d79aac967f62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
