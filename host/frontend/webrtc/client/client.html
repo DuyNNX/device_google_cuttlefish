@@ -21,6 +21,8 @@
         <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined">
         <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
         <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+        <script type="text/javascript"src="https://cdn.jsdelivr.net/gh/geocodezip/geoxml3@f43a77ca/polys/geoxml3.js"></script>
+<script type="text/javascript" src="https://maps.google.com/maps/api/js?sensor=false"></script>
     </head>
 
     <body>
@@ -206,13 +208,14 @@
           <div class='location-text'>
             <input type='file' id='locations_select_file' accept=".gpx, .kml">
             <button id='locations-send-btn' title='Send Locations' class='modal-button-highlight'>Send Locations</button>
-
+            <div id="map_canvas"></div>
           </div>
 
         </div>
 
        <script src="js/adb.js"></script>
        <script src="js/location.js"></script>
+       <script src="js/map_visualizer.js"></script>
        <script src="js/rootcanal.js"></script>
        <script src="js/cf_webrtc.js" type="module"></script>
        <script src="js/controls.js"></script>
