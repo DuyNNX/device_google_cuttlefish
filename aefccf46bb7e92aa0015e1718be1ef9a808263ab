@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1244656_e7e2013b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1889140
+      },
+      "writtenOn": "2022-09-27T20:55:00Z",
+      "side": 1,
+      "message": "By passing presubmits because of flaky test cases:\n\nb/244184479",
+      "revId": "aefccf46bb7e92aa0015e1718be1ef9a808263ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
