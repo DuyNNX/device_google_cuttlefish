@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38a61398_c650bf45",
+        "filename": "host/frontend/webrtc/client/client.html",
+        "patchSetId": 12
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-27T08:27:45Z",
+      "side": 1,
+      "message": "The Tables are fully removed and the maps visualization dependencies are moved fully to next CL",
+      "parentUuid": "1cfa0c0a_363b4f19",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 126
+      },
+      "revId": "e7a9a0992e0fb14c7c86202567816cb857a4bd61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "762c6bdb_54588059",
