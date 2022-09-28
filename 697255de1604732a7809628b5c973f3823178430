@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a72d905_b1407694",
+        "filename": "host/frontend/webrtc/client/js/location.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-28T22:11:20Z",
+      "side": 1,
+      "message": "nit:\n```\nlet file \u003d ...\nlet fs \u003d ...\n```",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 26
+      },
+      "revId": "697255de1604732a7809628b5c973f3823178430",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
