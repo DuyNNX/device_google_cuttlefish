@@ -54,7 +54,7 @@ RemoteRemotelyProvisionedComponent::RemoteRemotelyProvisionedComponent(
 
 ScopedAStatus RemoteRemotelyProvisionedComponent::getHardwareInfo(
     RpcHardwareInfo* info) {
-  info->versionNumber = 2;
+  info->versionNumber = 3;
   info->rpcAuthorName = "Google";
   info->supportedEekCurve = RpcHardwareInfo::CURVE_25519;
   info->uniqueId = "remote keymint";
@@ -62,10 +62,10 @@ ScopedAStatus RemoteRemotelyProvisionedComponent::getHardwareInfo(
 }
 
 ScopedAStatus RemoteRemotelyProvisionedComponent::generateEcdsaP256KeyPair(
-    bool testMode, MacedPublicKey* macedPublicKey,
+    bool /* testMode */, MacedPublicKey* macedPublicKey,
     std::vector<uint8_t>* privateKeyHandle) {
   GenerateRkpKeyRequest request(impl_.message_version());
-  request.test_mode = testMode;
+  request.test_mode = false;
   GenerateRkpKeyResponse response(impl_.message_version());
   impl_.GenerateRkpKey(request, &response);
   if (response.error != KM_ERROR_OK) {
@@ -103,6 +103,27 @@ ScopedAStatus RemoteRemotelyProvisionedComponent::generateCertificateRequest(
   protectedData->protectedData =
       km_utils::kmBlob2vector(response.protected_data_blob);
   *keysToSignMac = km_utils::kmBlob2vector(response.keys_to_sign_mac);
+  return ScopedAStatus::ok();
+}
+
+ScopedAStatus RemoteRemotelyProvisionedComponent::generateCertificateRequestV2(
+    const std::vector<MacedPublicKey>& keysToSign,
+    const std::vector<uint8_t>& challenge, std::vector<uint8_t>* csr) {
+  GenerateCsrV2Request request(impl_.message_version());
+  request.num_keys = keysToSign.size();
+  request.keys_to_sign_array = new KeymasterBlob[keysToSign.size()];
+  for (size_t i = 0; i < keysToSign.size(); i++) {
+    request.SetKeyToSign(i, keysToSign[i].macedKey.data(),
+                         keysToSign[i].macedKey.size());
+  }
+  request.SetChallenge(challenge.data(), challenge.size());
+  GenerateCsrV2Response response(impl_.message_version());
+  impl_.GenerateCsrV2(request, &response);
+
+  if (response.error != KM_ERROR_OK) {
+    return toKeymasterError(response);
+  }
+  *csr = km_utils::kmBlob2vector(response.csr);
   return ScopedAStatus::ok();
 }
 
