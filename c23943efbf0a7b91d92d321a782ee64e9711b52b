@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d1c4373_2ebd87ad",
+        "filename": "guest/hals/confirmationui/Android.bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-28T18:47:05Z",
+      "side": 1,
+      "message": "Could you move this upward, so the list of libraries are in an alphabetical order? While not all Android.bp follows the rule, we are trying.",
+      "revId": "c23943efbf0a7b91d92d321a782ee64e9711b52b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
