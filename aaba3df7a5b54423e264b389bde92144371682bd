@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3958b61_50037707",
+        "filename": "host/commands/cvd/instance_group_record.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-28T17:43:43Z",
+      "side": 1,
+      "message": "I was curious to know about the meaning of this line , isn\u0027t that key value pair ?\nmy understanding that instances_ is unordered set \nwhere we had \"instance_id\" as key mapped to single value \"internal_group_name_\" .\nis it ok to have multiple values mapped to the same key",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 35
+      },
+      "revId": "aaba3df7a5b54423e264b389bde92144371682bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
