@@ -16,6 +16,24 @@
       "message": "The failing presubmit runs include failures with the android13-5.15 and android-4.19-stable kernels, which is expected since they don\u0027t have this feature (it is only in android14-5.15 and later).  Is there a way to only enable this on android14-5.15 and later?",
       "revId": "400cc74fb522d02fa61c1a5ac86568ec65e9cb94",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d625ff0b_bf42875b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-09-28T16:34:21Z",
+      "side": 1,
+      "message": "4.19 isn\u0027t a valid launch kernel for U so we can get that testing removed. \n\nUnfortunately, 13-5.15 is allowed (we must test it), so if you can backport it, it might be a good idea to keep the testing unified, BUT if you think it can\u0027t be backported (breaks KMI, unstable, whatever) then we could try listing the userdata mount twice in the fstab and if the first fails maybe the second can succeed?",
+      "parentUuid": "16f0c514_8ea0e717",
+      "revId": "400cc74fb522d02fa61c1a5ac86568ec65e9cb94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
