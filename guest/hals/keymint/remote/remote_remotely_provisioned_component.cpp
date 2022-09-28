@@ -36,14 +36,15 @@ using namespace cppcose;
 using namespace keymaster;
 
 using ::aidl::android::hardware::security::keymint::km_utils::kmBlob2vector;
+using ::aidl::android::hardware::security::keymint::km_utils::
+    kmError2ScopedAStatus;
 using ::ndk::ScopedAStatus;
 
 // Error codes from the provisioning stack are negated.
 ndk::ScopedAStatus toKeymasterError(const KeymasterResponse& response) {
   auto error =
       static_cast<keymaster_error_t>(-static_cast<int32_t>(response.error));
-  return ::aidl::android::hardware::security::keymint::km_utils::
-      kmError2ScopedAStatus(error);
+  return kmError2ScopedAStatus(error);
 }
 
 }  // namespace
@@ -67,10 +68,10 @@ ScopedAStatus RemoteRemotelyProvisionedComponent::getHardwareInfo(
 }
 
 ScopedAStatus RemoteRemotelyProvisionedComponent::generateEcdsaP256KeyPair(
-    bool testMode, MacedPublicKey* macedPublicKey,
+    bool /* testMode */, MacedPublicKey* macedPublicKey,
     std::vector<uint8_t>* privateKeyHandle) {
   GenerateRkpKeyRequest request(impl_.message_version());
-  request.test_mode = testMode;
+  request.test_mode = false;
   GenerateRkpKeyResponse response(impl_.message_version());
   impl_.GenerateRkpKey(request, &response);
   if (response.error != KM_ERROR_OK) {
@@ -83,31 +84,36 @@ ScopedAStatus RemoteRemotelyProvisionedComponent::generateEcdsaP256KeyPair(
 }
 
 ScopedAStatus RemoteRemotelyProvisionedComponent::generateCertificateRequest(
-    bool testMode, const std::vector<MacedPublicKey>& keysToSign,
-    const std::vector<uint8_t>& endpointEncCertChain,
-    const std::vector<uint8_t>& challenge, DeviceInfo* deviceInfo,
-    ProtectedData* protectedData, std::vector<uint8_t>* keysToSignMac) {
-  GenerateCsrRequest request(impl_.message_version());
-  request.test_mode = testMode;
-  request.num_keys = keysToSign.size();
-  request.keys_to_sign_array = new KeymasterBlob[keysToSign.size()];
+    bool /* testMode */, const std::vector<MacedPublicKey>& /* keysToSign */,
+    const std::vector<uint8_t>& /* endpointEncCertChain */,
+    const std::vector<uint8_t>& /* challenge */, DeviceInfo* /* deviceInfo */,
+    ProtectedData* /* protectedData */,
+    std::vector<uint8_t>* /* keysToSignMac */) {
+  return kmError2ScopedAStatus(static_cast<keymaster_error_t>(
+      BnRemotelyProvisionedComponent::STATUS_REMOVED));
+}
+
+ScopedAStatus RemoteRemotelyProvisionedComponent::generateCertificateRequestV2(
+    const std::vector<MacedPublicKey>& keysToSign,
+    const std::vector<uint8_t>& challenge, std::vector<uint8_t>* csr) {
+  GenerateCsrV2Request request(impl_.message_version());
+  if (!request.InitKeysToSign(keysToSign.size())) {
+    return kmError2ScopedAStatus(static_cast<keymaster_error_t>(
+        BnRemotelyProvisionedComponent::STATUS_FAILED));
+  }
+
   for (size_t i = 0; i < keysToSign.size(); i++) {
     request.SetKeyToSign(i, keysToSign[i].macedKey.data(),
                          keysToSign[i].macedKey.size());
   }
-  request.SetEndpointEncCertChain(endpointEncCertChain.data(),
-                                  endpointEncCertChain.size());
   request.SetChallenge(challenge.data(), challenge.size());
-  GenerateCsrResponse response(impl_.message_version());
-  impl_.GenerateCsr(request, &response);
+  GenerateCsrV2Response response(impl_.message_version());
+  impl_.GenerateCsrV2(request, &response);
 
   if (response.error != KM_ERROR_OK) {
     return toKeymasterError(response);
   }
-  deviceInfo->deviceInfo = km_utils::kmBlob2vector(response.device_info_blob);
-  protectedData->protectedData =
-      km_utils::kmBlob2vector(response.protected_data_blob);
-  *keysToSignMac = km_utils::kmBlob2vector(response.keys_to_sign_mac);
+  *csr = km_utils::kmBlob2vector(response.csr);
   return ScopedAStatus::ok();
 }
 
