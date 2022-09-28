@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c856f7d1_30348257",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1895890
+      },
+      "writtenOn": "2022-09-28T17:24:45Z",
+      "side": 1,
+      "message": "Hi Alistair,\n\nDr.No suggested to commit it to aosp-android13-gsi. So I cherry picked from ag/19775889. Please take a look. Thanks!",
+      "revId": "e6937ddd99939cbee4f1d464bfe46cd6ab60e0c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
