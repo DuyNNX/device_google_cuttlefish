@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73de43d1_be49c1f5",
+        "filename": "host/frontend/webrtc/client/client.html",
+        "patchSetId": 20
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-28T22:27:15Z",
+      "side": 1,
+      "message": "spaces for indentation",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 1
+      },
+      "revId": "0da96cbf2ef4041e06336faacbffdb13bdddd588",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb537feb_2302679b",
+        "filename": "host/frontend/webrtc/client/js/app.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-28T22:27:15Z",
+      "side": 1,
+      "message": "nit: this line is too long",
+      "range": {
+        "startLine": 201,
+        "startChar": 4,
+        "endLine": 201,
+        "endChar": 103
+      },
+      "revId": "0da96cbf2ef4041e06336faacbffdb13bdddd588",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef4848c2_dd0b85e9",
+        "filename": "host/frontend/webrtc/client/js/app.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-28T22:27:15Z",
+      "side": 1,
+      "message": "you can probably use the builtin form validation in html:\nhttps://developer.mozilla.org/en-US/docs/Learn/Forms/Form_validation#using_built-in_form_validation\nThe [required](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/required) attribute in particular.",
+      "range": {
+        "startLine": 378,
+        "startChar": 6,
+        "endLine": 378,
+        "endChar": 47
+      },
+      "revId": "0da96cbf2ef4041e06336faacbffdb13bdddd588",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d61649ab_2d1ef7df",
+        "filename": "host/frontend/webrtc/client/js/app.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-28T22:27:15Z",
+      "side": 1,
+      "message": "nit `location_msg \u003d `",
+      "range": {
+        "startLine": 381,
+        "startChar": 20,
+        "endLine": 381,
+        "endChar": 21
+      },
+      "revId": "0da96cbf2ef4041e06336faacbffdb13bdddd588",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dd5f81f_b6b6f1e6",
+        "filename": "host/frontend/webrtc/client/js/cf_webrtc.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-28T22:27:15Z",
+      "side": 1,
+      "message": "nit: This is generally preferred:\n```\nif (!this.#onLocationMessage) {\n    console.error(\u0027...\u0027);\n    return;\n}\nthis.#onLocationMessage(msg.data);\n```",
+      "range": {
+        "startLine": 153,
+        "startChar": 10,
+        "endLine": 157,
+        "endChar": 11
+      },
+      "revId": "0da96cbf2ef4041e06336faacbffdb13bdddd588",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
