@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16f0c514_8ea0e717",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137063
+      },
+      "writtenOn": "2022-09-28T16:29:05Z",
+      "side": 1,
+      "message": "The failing presubmit runs include failures with the android13-5.15 and android-4.19-stable kernels, which is expected since they don\u0027t have this feature (it is only in android14-5.15 and later).  Is there a way to only enable this on android14-5.15 and later?",
+      "revId": "400cc74fb522d02fa61c1a5ac86568ec65e9cb94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
