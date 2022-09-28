@@ -45,6 +45,30 @@
       },
       "revId": "1248ee131498851385bcd2bf644000b07c036cb3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92d3e064_a7ed9ec0",
+        "filename": "host/commands/cvd/unittests/test_group_record.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-09-28T17:21:45Z",
+      "side": 1,
+      "message": "Oops, duplicate comment",
+      "parentUuid": "453f930a_95411f44",
+      "range": {
+        "startLine": 52,
+        "startChar": 21,
+        "endLine": 52,
+        "endChar": 22
+      },
+      "revId": "1248ee131498851385bcd2bf644000b07c036cb3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
