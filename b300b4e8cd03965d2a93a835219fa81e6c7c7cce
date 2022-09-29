@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33f147dd_a30200d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-29T21:22:30Z",
+      "side": 1,
+      "message": "Please see this comment for more details:\n https://b.corp.google.com/issues/247648503#comment3\n\nThank you!",
+      "revId": "b300b4e8cd03965d2a93a835219fa81e6c7c7cce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
