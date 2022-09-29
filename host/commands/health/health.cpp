@@ -17,9 +17,9 @@
 #include <stdlib.h>
 #include <iostream>
 //
-#include <android-base/logging.h>
 #include <gflags/gflags.h>
 //
+#include "common/libs/utils/init_logging.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/vm_manager/vm_manager.h"
 
@@ -79,7 +79,7 @@ int usage() {
 }
 
 int main(int argc, char** argv) {
-  ::android::base::InitLogging(argv, android::base::StderrLogger);
+  ::cuttlefish::InitLogging(argv, android::base::StderrLogger);
   gflags::SetUsageMessage(USAGE_MESSAGE);
 
   auto config = cuttlefish::CuttlefishConfig::Get();

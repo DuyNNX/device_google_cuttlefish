@@ -21,13 +21,13 @@
 
 #include <zlib.h>
 
-#include <android-base/logging.h>
 #include <android-base/strings.h>
 #include <gflags/gflags.h>
 
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/files.h"
+#include "common/libs/utils/init_logging.h"
 #include "common/libs/utils/result.h"
 
 #define PAD_VALUE (0xff)
@@ -51,7 +51,7 @@ std::string USAGE_MESSAGE =
 }  // namespace
 
 Result<int> MkenvimageSlimMain(int argc, char** argv) {
-  ::android::base::InitLogging(argv, android::base::StderrLogger);
+  InitLogging(argv, android::base::StderrLogger);
   gflags::SetUsageMessage(USAGE_MESSAGE);
   gflags::ParseCommandLineFlags(&argc, &argv, true);
   CF_EXPECT(FLAGS_output_path != "", "Output env path isn't defined.");

@@ -37,13 +37,13 @@
 #include <vector>
 
 #include <android-base/strings.h>
-#include <android-base/logging.h>
 
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/fs/shared_select.h"
 #include "common/libs/utils/environment.h"
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/flag_parser.h"
+#include "common/libs/utils/init_logging.h"
 #include "common/libs/utils/result.h"
 #include "host/commands/run_cvd/runner_defs.h"
 #include "host/libs/allocd/request.h"
@@ -199,7 +199,7 @@ void ReleaseAllocdResources(SharedFD allocd_sock, uint32_t session_id) {
 }
 
 int StopCvdMain(int argc, char** argv) {
-  ::android::base::InitLogging(argv, android::base::StderrLogger);
+  InitLogging(argv, android::base::StderrLogger);
 
   std::vector<Flag> flags;
 

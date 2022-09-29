@@ -15,8 +15,6 @@
 
 #include "logging.h"
 
-#include <android-base/logging.h>
-
 #include "common/libs/utils/tee_logging.h"
 #include "host/libs/config/cuttlefish_config.h"
 
@@ -25,7 +23,7 @@ using android::base::SetLogger;
 namespace cuttlefish {
 
 void DefaultSubprocessLogging(char* argv[]) {
-  ::android::base::InitLogging(argv, android::base::StderrLogger);
+  InitLogging(argv, android::base::StderrLogger);
 
   auto config = CuttlefishConfig::Get();
 

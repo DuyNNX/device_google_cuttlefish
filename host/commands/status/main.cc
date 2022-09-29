@@ -36,12 +36,11 @@
 #include <string>
 #include <vector>
 
-#include <android-base/logging.h>
-
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/fs/shared_select.h"
 #include "common/libs/utils/environment.h"
 #include "common/libs/utils/flag_parser.h"
+#include "common/libs/utils/init_logging.h"
 #include "common/libs/utils/tee_logging.h"
 #include "host/commands/run_cvd/runner_defs.h"
 #include "host/libs/config/cuttlefish_config.h"
@@ -59,7 +58,7 @@
 namespace cuttlefish {
 
 int CvdStatusMain(int argc, char** argv) {
-  ::android::base::InitLogging(argv, android::base::StderrLogger);
+  InitLogging(argv, android::base::StderrLogger);
   ::android::base::SetLogger(LogToStderrAndFiles({}));
 
   std::vector<Flag> flags;
