@@ -22,20 +22,39 @@
 #include <unordered_set>
 #include <vector>
 
+/*
+ * In general, forward declaration is discouraged but here's why.
+ *
+ * UniqueIntegerAllocator is supposed to be a singleton object across
+ * a given process. However, for testing purpose, each TEST() function
+ * should have an individual UniqueIntegerAllocator effectively.
+ *
+ * UniqueIntegerAllocator has a private constructor, and public static
+ * Factory function to return a singleton object, which unit tests can't
+ * use.
+ *
+ * Thus, in the unit tests, we created IdAllocatorTestDriver; it is in
+ * cuttlefish::instance_db::unittest namespace and should still be a
+ * friend class to UniqueIntegerAllocator.
+ *
+ */
+namespace cuttlefish::instance_db::unittest {
+class IdAllocatorTestDriver;
+}  // namespace cuttlefish::instance_db::unittest
+
 namespace cuttlefish {
 namespace instance_db {
-
 /**
  * generate unique integers in the range of [i, j]
  *
  * The implementation is NOT appropriate for a large-sized range
  */
-
 class UniqueIntegerAllocator {
   friend std::unique_ptr<UniqueIntegerAllocator>& GetUniqueIntegerAllocator(
       const int, const int);
   friend std::unique_ptr<UniqueIntegerAllocator>& GetUniqueIntegerAllocator(
       const std::vector<int>&);
+  friend class unittest::IdAllocatorTestDriver;
 
  public:
   std::optional<int> UniqueInteger();
