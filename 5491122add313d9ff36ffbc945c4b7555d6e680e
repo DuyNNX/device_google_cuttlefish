@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3ff0ba1_afa6e2a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-29T22:24:05Z",
+      "side": 1,
+      "message": "LGTM but please fix the spacing issue pointed out by the linter",
+      "revId": "5491122add313d9ff36ffbc945c4b7555d6e680e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
