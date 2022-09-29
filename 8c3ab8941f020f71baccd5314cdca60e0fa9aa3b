@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab2a36a0_3e06a367",
+        "filename": "guest/hals/confirmationui/Android.bp",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-29T21:02:32Z",
+      "side": 1,
+      "message": "Could this one go between`libbase` and `libcutils`?",
+      "revId": "8c3ab8941f020f71baccd5314cdca60e0fa9aa3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
