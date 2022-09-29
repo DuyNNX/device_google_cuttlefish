@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41291045_34a54580",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-29T21:26:58Z",
+      "side": 1,
+      "message": "Please note that we are adding a new field in the `CommandRequest` protobuf message. However, the new field as of this CL is not being used yet.",
+      "revId": "fc5232ea3548cbbd6dc2bcb565b4c4e572c0f2e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
