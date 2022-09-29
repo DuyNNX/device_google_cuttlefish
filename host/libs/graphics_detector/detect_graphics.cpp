@@ -18,11 +18,11 @@
 
 #include <gflags/gflags.h>
 
-#include "android-base/logging.h"
+#include "common/libs/utils/init_logging.h"
 #include "host/libs/graphics_detector/graphics_detector.h"
 
 int main(int argc, char* argv[]) {
-  ::android::base::InitLogging(argv, android::base::StdioLogger);
+  ::cuttlefish::InitLogging(argv, android::base::StdioLogger);
   ::android::base::SetMinimumLogSeverity(android::base::VERBOSE);
   ::gflags::ParseCommandLineFlags(&argc, &argv, true);
   LOG(INFO) << cuttlefish::GetGraphicsAvailabilityWithSubprocessCheck();

@@ -22,9 +22,9 @@
 #include <unistd.h>
 #include <cstdlib>
 
-#include <android-base/logging.h>
 #include <android-base/parseint.h>
 
+#include "common/libs/utils/init_logging.h"
 #include "common/libs/utils/result.h"
 #include "host/libs/config/logging.h"
 
@@ -62,7 +62,7 @@ Result<int> RunProcessRestarter(const char* exit_code_string,
 }  // namespace cuttlefish
 
 int main(int argc, char** argv) {
-  ::android::base::InitLogging(argv, android::base::StderrLogger);
+  ::cuttlefish::InitLogging(argv, android::base::StderrLogger);
   // these stderr logs are directed to log tee and logged at the proper level
   ::android::base::SetMinimumLogSeverity(android::base::VERBOSE);
   if (argc < 3) {

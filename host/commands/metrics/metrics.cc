@@ -13,7 +13,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-#include <android-base/logging.h>
 #include <android-base/strings.h>
 #include <curl/curl.h>
 #include <gflags/gflags.h>
@@ -28,6 +27,7 @@
 #include <ctime>
 #include <iostream>
 
+#include "common/libs/utils/init_logging.h"
 #include "common/libs/utils/tee_logging.h"
 #include "host/commands/metrics/host_receiver.h"
 #include "host/commands/metrics/metrics_defs.h"
@@ -47,7 +47,7 @@ using std::chrono::system_clock;
 
 int main(int argc, char** argv) {
   google::ParseCommandLineFlags(&argc, &argv, true);
-  ::android::base::InitLogging(argv, android::base::StderrLogger);
+  ::cuttlefish::InitLogging(argv, android::base::StderrLogger);
   auto config = cuttlefish::CuttlefishConfig::Get();
   CHECK(config) << "Could not open cuttlefish config";
   auto instance = config->ForDefaultInstance();

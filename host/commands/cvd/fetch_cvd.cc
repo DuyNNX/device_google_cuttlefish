@@ -27,7 +27,6 @@
 #include <string>
 #include <thread>
 
-#include <android-base/logging.h>
 #include <android-base/strings.h>
 #include <gflags/gflags.h>
 
@@ -35,6 +34,7 @@
 #include "common/libs/utils/archive.h"
 #include "common/libs/utils/environment.h"
 #include "common/libs/utils/files.h"
+#include "common/libs/utils/init_logging.h"
 #include "common/libs/utils/result.h"
 #include "common/libs/utils/subprocess.h"
 #include "host/libs/config/fetcher_config.h"
@@ -328,7 +328,7 @@ Result<void> ProcessHostPackage(BuildApi& build_api, const Build& default_build,
 } // namespace
 
 Result<void> FetchCvdMain(int argc, char** argv) {
-  ::android::base::InitLogging(argv, android::base::StderrLogger);
+  InitLogging(argv, android::base::StderrLogger);
   gflags::SetUsageMessage(USAGE_MESSAGE);
   gflags::ParseCommandLineFlags(&argc, &argv, true);
 

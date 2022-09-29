@@ -17,12 +17,12 @@
 #include <sstream>
 #include <fstream>
 
-#include <android-base/logging.h>
 #include <android-base/parseint.h>
 #include <gflags/gflags.h>
 
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
+#include "common/libs/utils/init_logging.h"
 #include "common/libs/utils/subprocess.h"
 #include "host/commands/assemble_cvd/flags_defaults.h"
 #include "host/commands/start/filesystem_explorer.h"
@@ -187,7 +187,7 @@ bool HostToolsUpdated() {
 } // namespace
 
 int main(int argc, char** argv) {
-  ::android::base::InitLogging(argv, android::base::StderrLogger);
+  ::cuttlefish::InitLogging(argv, android::base::StderrLogger);
 
   FlagForwarder forwarder({kAssemblerBin, kRunnerBin});
 

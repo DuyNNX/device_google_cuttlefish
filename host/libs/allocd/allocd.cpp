@@ -14,7 +14,6 @@
  * limitations under the License.
  */
 
-#include <android-base/logging.h>
 #include <asm-generic/socket.h>
 #include <gflags/gflags.h>
 #include <pwd.h>
@@ -34,6 +33,7 @@
 #include <thread>
 
 #include "common/libs/fs/shared_fd.h"
+#include "common/libs/utils/init_logging.h"
 #include "host/libs/allocd/alloc_utils.h"
 #include "host/libs/allocd/request.h"
 #include "host/libs/allocd/resource_manager.h"
@@ -43,7 +43,7 @@ DEFINE_string(socket_path, cuttlefish::kDefaultLocation, "Socket path");
 DEFINE_bool(ebtables_legacy, false, "use ebtables-legacy instead of ebtables");
 
 int main(int argc, char* argv[]) {
-  ::android::base::InitLogging(argv, android::base::StderrLogger);
+  ::cuttlefish::InitLogging(argv, android::base::StderrLogger);
 
   google::ParseCommandLineFlags(&argc, &argv, true);
 

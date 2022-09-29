@@ -14,11 +14,12 @@
  * limitations under the License.
  */
 
-#include <android-base/logging.h>
 #include <common/libs/fs/shared_buf.h>
 #include <gflags/gflags.h>
-#include <host/libs/config/logging.h>
+
+#include "common/libs/utils/init_logging.h"
 #include "host/libs/config/cuttlefish_config.h"
+#include "host/libs/config/logging.h"
 
 #include "host/libs/location/GnssClient.h"
 #include "host/libs/location/GpxParser.h"
@@ -60,7 +61,7 @@ namespace cuttlefish {
 namespace {
 
 int ImportLocationsCvdMain(int argc, char** argv) {
-  ::android::base::InitLogging(argv, android::base::StderrLogger);
+  InitLogging(argv, android::base::StderrLogger);
   google::ParseCommandLineFlags(&argc, &argv, true);
 
   auto config = CuttlefishConfig::Get();
