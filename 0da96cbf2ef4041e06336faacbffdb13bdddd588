@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e501a74_f10c957f",
+        "filename": "host/frontend/webrtc/client/client.html",
+        "patchSetId": 20
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-29T22:21:42Z",
+      "side": 1,
+      "message": "There are tabs in many other places in the file, not just here.",
+      "parentUuid": "0cdcaa77_44b5174f",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 1
+      },
+      "revId": "0da96cbf2ef4041e06336faacbffdb13bdddd588",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb537feb_2302679b",
         "filename": "host/frontend/webrtc/client/js/app.js",
         "patchSetId": 20
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "ef4848c2_dd0b85e9",
+      "range": {
+        "startLine": 378,
+        "startChar": 6,
+        "endLine": 378,
+        "endChar": 47
+      },
+      "revId": "0da96cbf2ef4041e06336faacbffdb13bdddd588",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e887d24a_699fb787",
+        "filename": "host/frontend/webrtc/client/js/app.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-29T22:21:42Z",
+      "side": 1,
+      "message": "You shouldn\u0027t need this alert with that validation, the browser should alert on its own.",
+      "parentUuid": "63e88ae6_965bf24a",
       "range": {
         "startLine": 378,
         "startChar": 6,

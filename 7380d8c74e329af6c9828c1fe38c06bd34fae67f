@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72d96e5b_fa0e2f89",
+        "filename": "host/frontend/webrtc/client/client.html",
+        "patchSetId": 22
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-29T22:21:42Z",
+      "side": 1,
+      "message": "shouldn\u0027t there be a space here?",
+      "range": {
+        "startLine": 192,
+        "startChar": 127,
+        "endLine": 192,
+        "endChar": 128
+      },
+      "revId": "7380d8c74e329af6c9828c1fe38c06bd34fae67f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
