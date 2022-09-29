@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba3395e9_c0146eeb",
+        "filename": "host/commands/run_cvd/server_loop.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-29T18:21:12Z",
+      "side": 1,
+      "message": "Oh , that\u0027s a nice catch for the bug (static loop vs  conditional evaluation).\nnit: pass by reference to fix build warning",
+      "range": {
+        "startLine": 249,
+        "startChar": 17,
+        "endLine": 249,
+        "endChar": 32
+      },
+      "revId": "baf35c65fb9bf82703ff8e6edb833047e513cb27",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
