@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "090055b9_1dffab51",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-29T17:17:10Z",
+      "side": 1,
+      "message": "wow, that\u0027s surprising.\nI tried to force `basename` to modify the input and couldn\u0027t make it work. Do you have an example where this happens? or is this just a preventative meassure?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 51
+      },
+      "revId": "63d49df243ab3ea795af4bb0fa23666782e6c460",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "371fbc3e_e9087998",
+        "filename": "common/libs/utils/init_logging.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-09-29T17:17:10Z",
+      "side": 1,
+      "message": "you can avoid this block by putting `argv0.c_str()` in `mock_argv`. If this doesn\u0027t work because the parameter is `const`, just make a std::string copy instead, something like:\n```\nstd::string argv0_copy \u003d argv0;\nstd::vector\u003cchar*\u003e mock_argv{argv0_copy.c_str(), nullptr};\n```\nThat way you don\u0027t have to delete by hand.",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 5
+      },
+      "revId": "63d49df243ab3ea795af4bb0fa23666782e6c460",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
