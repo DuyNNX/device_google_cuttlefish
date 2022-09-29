@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "999c5467_023ac78d",
+        "filename": "shared/tv/sepolicy/vendor/hal_tv_hdmi_mock.te",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2022-09-29T16:12:39Z",
+      "side": 1,
+      "message": "These `*.te` files can be removed. \nThe default implementation permissions is already be handled in aosp/2223061.\n\nThe HIDL versions that these files are copied from has a separate *.mock binary that we aren\u0027t adding for these AIDL services. There is a `*.service` and `*.service.mock` cc_binary in `hardware/interfaces/tv/cec/1.0/default/`.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 36
+      },
+      "revId": "fda657a847aee4b54319d9e4c2fcddf07eab7a88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81dd2e0f_3c1b226a",
+        "filename": "shared/tv/sepolicy/vendor/hal_tv_hdmi_mock.te",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2022-09-29T16:12:39Z",
+      "side": 1,
+      "message": "Are these files needed?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 36
+      },
+      "revId": "fda657a847aee4b54319d9e4c2fcddf07eab7a88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
