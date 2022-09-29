@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "491867e6_e0ae0a01",
+        "filename": "host/commands/cvd/selector/selector_cmdline_parser.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-29T23:18:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad3b246c_b79a98ea",
+      "range": {
+        "startLine": 33,
+        "startChar": 27,
+        "endLine": 33,
+        "endChar": 44
+      },
+      "revId": "b300b4e8cd03965d2a93a835219fa81e6c7c7cce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7086acd6_eceb742d",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-09-29T22:49:35Z",
       "side": 1,
       "message": "Can you please rename test case for better description",
+      "range": {
+        "startLine": 36,
+        "startChar": 29,
+        "endLine": 36,
+        "endChar": 34
+      },
+      "revId": "b300b4e8cd03965d2a93a835219fa81e6c7c7cce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8bb6c92_95185381",
+        "filename": "host/commands/cvd/unittests/test_selector_cmdline_parser.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-29T23:18:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7086acd6_eceb742d",
       "range": {
         "startLine": 36,
         "startChar": 29,
