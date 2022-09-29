@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c60f578e_1eca57fc",
+        "filename": "host/libs/web/http_client/http_client.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-29T00:52:37Z",
+      "side": 1,
+      "message": "Good catch, I think my text editor inserted this and I didn\u0027t notice.",
+      "parentUuid": "2b1ba0f7_04a2a1a2",
+      "range": {
+        "startLine": 31,
+        "startChar": 23,
+        "endLine": 31,
+        "endChar": 24
+      },
+      "revId": "b86e863b5f24254c9c0721e81bc55dc238848c47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6e5c78d_e06a3b26",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-09-29T00:21:43Z",
       "side": 1,
       "message": "Perhaps, we could reuse something like this?\n https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/strings.h;l\u003d48\nhttps://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/strings.h;l\u003d98",
+      "revId": "b86e863b5f24254c9c0721e81bc55dc238848c47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8750b7ef_08b49b19",
+        "filename": "host/libs/web/http_client/http_client.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-09-29T00:52:37Z",
+      "side": 1,
+      "message": "Good point, used `android::base::Join`.",
+      "parentUuid": "b6e5c78d_e06a3b26",
       "revId": "b86e863b5f24254c9c0721e81bc55dc238848c47",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
