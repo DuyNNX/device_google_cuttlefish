@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1498f7e3_df794308",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-30T00:52:34Z",
+      "side": 1,
+      "message": "LGTM , kindly add comments for proto ..otherwise , looks fine.\nThanks",
+      "revId": "8acb6a6d3b7630939c0db72bc7bdec96d883d8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68aed99f_54912d3f",
+        "filename": "host/commands/cvd/proto/cvd_server.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-30T00:52:34Z",
+      "side": 1,
+      "message": "Can you please add comments for message description ,Thanks",
+      "range": {
+        "startLine": 77,
+        "startChar": 8,
+        "endLine": 77,
+        "endChar": 22
+      },
+      "revId": "8acb6a6d3b7630939c0db72bc7bdec96d883d8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
