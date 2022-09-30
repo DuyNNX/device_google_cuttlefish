@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a24f8a1_27339421",
+        "filename": "host/frontend/webrtc/client/client.html",
+        "patchSetId": 20
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-30T19:06:03Z",
+      "side": 1,
+      "message": "Oh, I need to fix my IDE",
+      "parentUuid": "0e501a74_f10c957f",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 1
+      },
+      "revId": "0da96cbf2ef4041e06336faacbffdb13bdddd588",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb537feb_2302679b",
@@ -180,6 +204,30 @@
       "side": 1,
       "message": "You shouldn\u0027t need this alert with that validation, the browser should alert on its own.",
       "parentUuid": "63e88ae6_965bf24a",
+      "range": {
+        "startLine": 378,
+        "startChar": 6,
+        "endLine": 378,
+        "endChar": 47
+      },
+      "revId": "0da96cbf2ef4041e06336faacbffdb13bdddd588",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fa34797_d71bafbe",
+        "filename": "host/frontend/webrtc/client/js/app.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-09-30T19:06:03Z",
+      "side": 1,
+      "message": "a new CL will be added later for validation and boxes styling for invalid values",
+      "parentUuid": "e887d24a_699fb787",
       "range": {
         "startLine": 378,
         "startChar": 6,
