@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cf1737c_5bd65b67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1965505
+      },
+      "writtenOn": "2022-09-30T20:27:35Z",
+      "side": 1,
+      "message": "Adds the new aosp wifi apex to the default cuttlefish build",
+      "revId": "71fc44ba1a2aa207e0b77e330942aa7afdca8b85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
