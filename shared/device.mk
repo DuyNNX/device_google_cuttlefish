@@ -608,6 +608,17 @@ PRODUCT_PACKAGES += \
 endif
 
 #
+# Thermal HAL
+#
+ifeq ($(LOCAL_PREFER_VENDOR_APEX),true)
+PRODUCT_PACKAGES += com.android.hardware.thermal
+else
+PRODUCT_PACKAGES += \
+    android.hardware.thermal-service.example
+
+endif
+
+#
 # NeuralNetworks HAL
 #
 PRODUCT_PACKAGES += \
