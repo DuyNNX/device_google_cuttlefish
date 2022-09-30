@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eed5c753_b175e0a5",
+        "filename": "host/commands/cvd/instance_database_impl.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-30T19:06:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a737e1a1_3b45e741",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 70
+      },
+      "revId": "6affd733b0dc656e211d46211710dd9cbe27a82d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8e6905a_cf6992cd",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-30T18:36:44Z",
       "side": 1,
       "message": "You could somewhat enforce the minimum length requirement mentioned in the header comment like:\n`unsigned long distance \u003d std::min(std::max(len, 1), alphabets.size());`\n\nIt is possible that might lead to some unexpected behavior, but given that this is a test helper and you have the comment in the header I would say that is acceptable to avoid test bloat.",
+      "range": {
+        "startLine": 39,
+        "startChar": 23,
+        "endLine": 39,
+        "endChar": 26
+      },
+      "revId": "6affd733b0dc656e211d46211710dd9cbe27a82d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "801610e6_a9659684",
+        "filename": "host/commands/cvd/unittests/instance_database_test_helper.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-30T19:06:45Z",
+      "side": 1,
+      "message": "Thank you for the code reviews! \n\nThe intention was, if len \u003d\u003d 0, the test itself should skip rather than silently making the len 1. As agreed, I guessed I was too lazy to add that logic to a test helper for one specific test.",
+      "parentUuid": "f8e6905a_cf6992cd",
       "range": {
         "startLine": 39,
         "startChar": 23,
@@ -64,6 +112,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3308d096_2ef0cc32",
+        "filename": "host/commands/cvd/unittests/test_instance_database.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-30T19:06:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2adc218_1a9140b0",
+      "revId": "6affd733b0dc656e211d46211710dd9cbe27a82d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81aa3526_6c73fedd",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-09-30T18:36:44Z",
       "side": 1,
       "message": "NIT:  You can skip the next line and unpack here without the intermediate `fields` variable.\n\nAnd the same in a couple other places where `fields` itself is unused:  line 80, line 110, line 117, line 170",
+      "range": {
+        "startLine": 63,
+        "startChar": 19,
+        "endLine": 63,
+        "endChar": 25
+      },
+      "revId": "6affd733b0dc656e211d46211710dd9cbe27a82d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0651115b_1f0cc65a",
+        "filename": "host/commands/cvd/unittests/test_instance_database.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-09-30T19:06:45Z",
+      "side": 1,
+      "message": "Thank you!",
+      "parentUuid": "81aa3526_6c73fedd",
       "range": {
         "startLine": 63,
         "startChar": 19,
