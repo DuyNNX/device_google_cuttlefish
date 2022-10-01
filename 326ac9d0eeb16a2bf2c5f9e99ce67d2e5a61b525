@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8a66e24_2776332b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-01T01:25:36Z",
+      "side": 1,
+      "message": "The previous tester part needs severe modification.",
+      "revId": "326ac9d0eeb16a2bf2c5f9e99ce67d2e5a61b525",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
