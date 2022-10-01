@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6ddaf1c_67a895bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2022-10-01T02:07:38Z",
+      "side": 1,
+      "message": "You\u0027d better run wifi cts test to see if the change works.\n\ne.g. CtsWifiTestCases",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 188
+      },
+      "revId": "71fc44ba1a2aa207e0b77e330942aa7afdca8b85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5cf1737c_5bd65b67",
@@ -14,6 +37,29 @@
       "writtenOn": "2022-09-30T20:27:35Z",
       "side": 1,
       "message": "Adds the new aosp wifi apex to the default cuttlefish build",
+      "revId": "71fc44ba1a2aa207e0b77e330942aa7afdca8b85",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bd4c4c6_c1deebaa",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2022-10-01T02:07:38Z",
+      "side": 1,
+      "message": "https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/apex/com.google.cf.wifi_hwsim/Android.bp;l\u003d48\n\nWe need to remove the service from hwsim if you want to install both apexes since both contains the same service binary. We need only one binary on device.",
+      "range": {
+        "startLine": 697,
+        "startChar": 34,
+        "endLine": 697,
+        "endChar": 44
+      },
       "revId": "71fc44ba1a2aa207e0b77e330942aa7afdca8b85",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
