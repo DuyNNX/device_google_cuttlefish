@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a377ee5_2307a9d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-01T05:17:34Z",
+      "side": 1,
+      "message": "I guess the problems have been solved. Re-running presubmit test.",
+      "revId": "df2e95cacca5dc532f056a8682a3f6e64b45d336",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
