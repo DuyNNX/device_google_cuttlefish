@@ -46,6 +46,30 @@
       },
       "revId": "5b6b20c2504706847dc2e3a4d2777fe10619d3bf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95486730_629a53a3",
+        "filename": "host/commands/remote/cvdremote_create_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-10-03T23:17:49Z",
+      "side": 1,
+      "message": "SG, just remember that the feature doesn\u0027t have to be supported in the backend: the client could figure out what\u0027s the latest green build and pass that build id to the backend. Whichever option makes more sense is the one we should pick.",
+      "parentUuid": "28b0fbbb_a79dde59",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 3
+      },
+      "revId": "5b6b20c2504706847dc2e3a4d2777fe10619d3bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
