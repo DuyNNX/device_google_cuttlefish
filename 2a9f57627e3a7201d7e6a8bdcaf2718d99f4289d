@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04839649_3ba4b6e6",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2022-10-03T22:23:45Z",
+      "side": 1,
+      "message": "nit: Can you put a comment with `// Converted to AIDL (see b/205762943)`",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 35
+      },
+      "revId": "2a9f57627e3a7201d7e6a8bdcaf2718d99f4289d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
