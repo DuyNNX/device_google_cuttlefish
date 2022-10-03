@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adf1e27d_1ac365ba",
+        "filename": "host/libs/web/http_client/sso_client.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-10-03T21:14:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea53ea2b_ab0295c3",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 6
+      },
+      "revId": "735eb923024d14f8de100eeaca89df77aa4051dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a04d94ac_2b5e7d79",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d862b927_636426d8",
+        "filename": "host/libs/web/http_client/sso_client.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-10-03T21:14:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a04d94ac_2b5e7d79",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 50
+      },
+      "revId": "735eb923024d14f8de100eeaca89df77aa4051dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7910556_8f092b77",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-10-03T16:52:05Z",
       "side": 1,
       "message": "nit: I think it would be a good idea to assert that this is empty instead of just ignoring it completely. Same for `GetToString`.",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 35
+      },
+      "revId": "735eb923024d14f8de100eeaca89df77aa4051dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12b60ca0_ee7ee9bc",
+        "filename": "host/libs/web/http_client/sso_client.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-10-03T21:14:39Z",
+      "side": 1,
+      "message": "Done. good point, added a TODO for handling the headers.",
+      "parentUuid": "d7910556_8f092b77",
       "range": {
         "startLine": 85,
         "startChar": 4,
