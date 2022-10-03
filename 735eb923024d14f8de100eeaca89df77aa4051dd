@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f26f9dc1_5ca9b65e",
+        "filename": "host/libs/web/http_client/sso_client.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-10-03T22:37:14Z",
+      "side": 1,
+      "message": "Done. good catch.",
+      "parentUuid": "483dd25b_e7fb88d4",
+      "range": {
+        "startLine": 30,
+        "startChar": 18,
+        "endLine": 30,
+        "endChar": 30
+      },
+      "revId": "735eb923024d14f8de100eeaca89df77aa4051dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea53ea2b_ab0295c3",
