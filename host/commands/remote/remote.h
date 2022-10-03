@@ -22,11 +22,23 @@
 
 namespace cuttlefish {
 
+typedef struct {
+  int disk_size_gb;
+  const char* machine_type;
+  const char* min_cpu_platform;
+} GCPInstance;
+
+typedef struct {
+  GCPInstance* gcp;
+} CreateHostInstanceRequest;
+
 class CloudOrchestratorApi {
  public:
   CloudOrchestratorApi(const std::string& service_url, const std::string& zone,
                        HttpClient& http_client);
   ~CloudOrchestratorApi();
+
+  Result<std::string> CreateHost(const CreateHostInstanceRequest& request);
 
   Result<std::vector<std::string>> ListHosts();
 
