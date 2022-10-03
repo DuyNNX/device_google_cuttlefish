@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7b6b2d5_404f1073",
+        "filename": "shared/device.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2022-10-03T17:47:48Z",
+      "side": 1,
+      "message": "This doesn\u0027t exist yet in this topic. This would be an apex version of the default service if you want to do that (I\u0027m not sure what the benefit is).\nI think this is the reason the cuttlefish builds are failing, there is no module being added that includes the manifest fragment `thermal/aidl/default/thermal-default.xml`.\nBut, I\u0027m surprised the build doesn\u0027t fail with `unknown package: com.android.hardware.thermal` or something similar...",
+      "range": {
+        "startLine": 604,
+        "startChar": 20,
+        "endLine": 604,
+        "endChar": 48
+      },
+      "revId": "b75e0b37caa34db949785335bda3b9b65427032c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
