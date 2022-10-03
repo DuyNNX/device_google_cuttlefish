@@ -22,6 +22,30 @@
       },
       "revId": "5b6b20c2504706847dc2e3a4d2777fe10619d3bf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28b0fbbb_a79dde59",
+        "filename": "host/commands/remote/cvdremote_create_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-10-03T23:15:07Z",
+      "side": 1,
+      "message": "Ack. Right now the backend (HO) only supports the build_id/target combination, created b/250703258 to support branch/build_target combination for which the latest build id will be used. After supporting this will com update this client.",
+      "parentUuid": "f8dc907c_a81ffaf0",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 3
+      },
+      "revId": "5b6b20c2504706847dc2e3a4d2777fe10619d3bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
