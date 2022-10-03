@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a909090b_7846dc17",
+        "filename": "host/commands/remote/cvdremote_create_host.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-10-03T17:17:43Z",
+      "side": 1,
+      "message": "this flag is shared among several commands, you should put the DEFINE_ entry in a flags.cpp file and a DECLARE_ entry in a flags.h file that you include from any main file where it\u0027s needed.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 67
+      },
+      "revId": "7c68168d7f67070c89757d10e0cbd03056f77558",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
