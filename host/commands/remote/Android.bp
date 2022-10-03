@@ -34,6 +34,18 @@ cc_defaults {
     defaults: ["cuttlefish_buildhost_only"],
 }
 
+cc_binary {
+    name: "cvdremote_create_host",
+    srcs: [
+        "cvdremote_create_host.cc"
+    ],
+    static_libs: [
+        "libgflags",
+        "libcvdremote",
+    ],
+    defaults: ["cvdremote_defaults"],
+}
+
 cc_library_static {
     name: "libcvdremote",
     srcs: [
