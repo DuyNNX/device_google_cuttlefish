@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8dc907c_a81ffaf0",
+        "filename": "host/commands/remote/cvdremote_create_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-10-03T22:39:49Z",
+      "side": 1,
+      "message": "build id should be optional, when not provided it should get the last green build from the branch.\n\nThe most important thing is to allow the user to specify a branch instead of a build id. It\u0027s OK to do this in a follow up cl though.",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 3
+      },
+      "revId": "5b6b20c2504706847dc2e3a4d2777fe10619d3bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
