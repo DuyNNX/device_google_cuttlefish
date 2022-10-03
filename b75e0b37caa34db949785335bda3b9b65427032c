@@ -46,6 +46,30 @@
       },
       "revId": "b75e0b37caa34db949785335bda3b9b65427032c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7bf80b1_584b3d1e",
+        "filename": "shared/device.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2022-10-03T17:58:05Z",
+      "side": 1,
+      "message": "`thermal/aidl/default/thermal-default.xml` gets added to the device manifest whenever a module is included in PRODUCT_PACKAGES that declares that file as a `vintf_fragment` like you have for `android.hardware.thermal-service.example` here https://android-review.googlesource.com/c/platform/hardware/interfaces/+/2239858/13/thermal/aidl/default/Android.bp.\n\nSo either we remove this `ifeq ($(LOCAL_PREFER_VENDOR_APEX),true)` case and always install `android.hardware.thermal-service.example`, it should work, or create `com.android.hardware.thermal` as an apex module and have that include the `vintf_fragment: \"thermal/aidl/default/thermal-default.xml\",` like the HIDL `com.android.hardware.thermal.mock` does: https://source.corp.google.com/android/hardware/interfaces/thermal/2.0/default/apex/Android.bp;rcl\u003d4821ac34eb3d13479993b64d9d75dc071cc8aad8;l\u003d54",
+      "parentUuid": "9b048625_2e7b3f86",
+      "range": {
+        "startLine": 604,
+        "startChar": 20,
+        "endLine": 604,
+        "endChar": 48
+      },
+      "revId": "b75e0b37caa34db949785335bda3b9b65427032c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
