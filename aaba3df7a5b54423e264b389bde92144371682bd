@@ -22,6 +22,30 @@
       },
       "revId": "aaba3df7a5b54423e264b389bde92144371682bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "911255dd_95144ee6",
+        "filename": "host/commands/cvd/instance_group_record.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-03T23:26:13Z",
+      "side": 1,
+      "message": "Sorry for the late reply. Somehow, missed the line. `instances_` is a set of instances. They should be able to be searched by any/most of the fields. `internal_group_name` is duplicated as the `group_name` is temporarily the same as `internal_group_name` as of this CL. Will differ soon. \n\nThe `group_name` is what users specified. `internal_group_name` is `cvd`, which will satisfy the assumptions of many internal host tools.",
+      "parentUuid": "d3958b61_50037707",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 35
+      },
+      "revId": "aaba3df7a5b54423e264b389bde92144371682bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
