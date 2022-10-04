@@ -29,7 +29,7 @@
 
 namespace cuttlefish {
 namespace cvd {
-namespace instance_db {
+namespace selector {
 namespace unittest {
 namespace {
 
@@ -153,6 +153,6 @@ bool CvdInstanceDatabaseTest::PrepareWorkSpace() {
 }
 
 }  // namespace unittest
-}  // namespace instance_db
+}  // namespace selector
 }  // namespace cvd
 }  // namespace cuttlefish

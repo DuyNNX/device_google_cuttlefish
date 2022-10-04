@@ -27,7 +27,7 @@
 
 namespace cuttlefish {
 namespace cvd {
-namespace instance_db {
+namespace selector {
 
 void InstanceDatabase::Clear() { local_instance_groups_.clear(); }
 
@@ -134,6 +134,6 @@ Result<Set<LocalInstance>> InstanceDatabase::FindInstancesByInstanceName(
                                 1, selector::kInstanceNameField));
 }
 
-}  // namespace instance_db
+}  // namespace selector
 }  // namespace cvd
 }  // namespace cuttlefish

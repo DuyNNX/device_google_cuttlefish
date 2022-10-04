@@ -21,7 +21,7 @@
 
 namespace cuttlefish {
 namespace cvd {
-namespace instance_db {
+namespace selector {
 
 InstanceDatabase::InstanceDatabase() {
   group_handlers_[selector::kHomeField] = [this](const Value& field_value) {
@@ -139,6 +139,6 @@ Result<LocalInstance> InstanceDatabase::FindInstance(
   return FindOne<LocalInstance>(queries, instance_handlers_);
 }
 
-}  // namespace instance_db
+}  // namespace selector
 }  // namespace cvd
 }  // namespace cuttlefish

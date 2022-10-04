@@ -21,7 +21,7 @@
 
 namespace cuttlefish {
 namespace cvd {
-namespace instance_db {
+namespace selector {
 
 LocalInstanceGroup::LocalInstanceGroup(const std::string& group_name,
                                        const std::string& home_dir,
@@ -32,7 +32,7 @@ LocalInstanceGroup::LocalInstanceGroup(const std::string& group_name,
       group_name_(group_name) {}
 
 Result<std::string> LocalInstanceGroup::GetCuttlefishConfigPath() const {
-  return cuttlefish::cvd::instance_db::GetCuttlefishConfigPath(HomeDir());
+  return cuttlefish::cvd::selector::GetCuttlefishConfigPath(HomeDir());
 }
 
 std::size_t LocalInstanceGroup::HashCode() const noexcept {
@@ -80,6 +80,6 @@ bool LocalInstanceGroup::HasInstance(const unsigned instance_id) const {
   return false;
 }
 
-}  // namespace instance_db
+}  // namespace selector
 }  // namespace cvd
 }  // namespace cuttlefish
