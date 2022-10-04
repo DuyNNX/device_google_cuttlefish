@@ -23,6 +23,8 @@
 #include <unordered_set>
 #include <vector>
 
+#include <gtest/gtest.h>
+
 #include "host/commands/cvd/unittests/id_allocator_test_helper.h"
 
 namespace cuttlefish {
@@ -62,6 +64,19 @@ class UniqueAllocator {
       const T& start_inclusive, const T& end_exclusive);
 
  private:
+  /* these lines are needed to use the private members in testing.
+   *
+   * Especially, the constructor should be exposed only to the testers.
+   * GetUniqueAllocator returns the singleton object. But to test the
+   * APIs of the class, we need to create an object per test.
+   */
+  friend class CvdIdAllocatorTest;
+  FRIEND_TEST(CvdIdAllocatorTest, EmptyPool);
+  FRIEND_TEST(CvdIdAllocatorTest, OneByOne);
+  FRIEND_TEST(CvdIdAllocatorTest, NByN);
+  FRIEND_TEST(CvdIdAllocatorTest, Consecutive);
+  FRIEND_TEST(CvdIdAllocatorTest, Take);
+
   template <typename Container>
   UniqueAllocator(const Container& items)
       : available_resources_{items.cbegin(), items.cend()} {}
