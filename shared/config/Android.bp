@@ -86,8 +86,8 @@ prebuilt_etc {
 }
 
 filegroup {
-    name: "manifest_android.hardware.bluetooth@1.1-service.xml",
-    srcs: ["manifest_android.hardware.bluetooth@1.1-service.xml"]
+    name: "manifest_android.hardware.bluetooth-service.xml",
+    srcs: ["manifest_android.hardware.bluetooth-service.xml"]
 }
 
 genrule {
