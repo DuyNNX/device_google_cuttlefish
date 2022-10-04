@@ -20,9 +20,9 @@
 #include <vector>
 
 #include "common/libs/utils/result.h"
-#include "host/commands/cvd/instance_database_types.h"
-#include "host/commands/cvd/instance_group_record.h"
-#include "host/commands/cvd/instance_record.h"
+#include "host/commands/cvd/selector/instance_database_types.h"
+#include "host/commands/cvd/selector/instance_group_record.h"
+#include "host/commands/cvd/selector/instance_record.h"
 
 namespace cuttlefish {
 namespace cvd {

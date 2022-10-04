@@ -15,7 +15,7 @@
 
 #include <gtest/gtest.h>
 
-#include "host/commands/cvd/instance_record.h"
+#include "host/commands/cvd/selector/instance_record.h"
 
 namespace cuttlefish::cvd::selector::unittest {
 

@@ -19,8 +19,8 @@
 
 #include <gtest/gtest.h>
 
-#include "host/commands/cvd/instance_database_types.h"
-#include "host/commands/cvd/instance_database_utils.h"
+#include "host/commands/cvd/selector/instance_database_types.h"
+#include "host/commands/cvd/selector/instance_database_utils.h"
 #include "host/commands/cvd/selector/selector_constants.h"
 #include "host/commands/cvd/unittests/instance_database_test_helper.h"
 

@@ -21,7 +21,7 @@
 
 #include "common/libs/utils/collect.h"
 #include "common/libs/utils/result.h"
-#include "host/commands/cvd/instance_database_types.h"
+#include "host/commands/cvd/selector/instance_database_types.h"
 
 namespace cuttlefish {
 namespace cvd {

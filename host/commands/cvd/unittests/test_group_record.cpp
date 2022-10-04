@@ -21,8 +21,8 @@
 
 #include "common/libs/utils/environment.h"
 #include "common/libs/utils/files.h"
-#include "host/commands/cvd/instance_database_utils.h"
-#include "host/commands/cvd/instance_group_record.h"
+#include "host/commands/cvd/selector/instance_database_utils.h"
+#include "host/commands/cvd/selector/instance_group_record.h"
 
 namespace cuttlefish::cvd::selector::unittest {
 namespace {
