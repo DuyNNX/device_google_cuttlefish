@@ -22,6 +22,7 @@
 #include "host/commands/cvd/server_client.h"
 
 namespace cuttlefish {
+namespace cvd {
 namespace {
 
 std::string BashEscape(const std::string& input) {
@@ -117,4 +118,5 @@ fruit::Component<CommandSequenceExecutor> CommandSequenceExecutorComponent() {
       .addMultibinding<LateInjected, CommandSequenceExecutor>();
 }
 
+}  // namespace cvd
 }  // namespace cuttlefish

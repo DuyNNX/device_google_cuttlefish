@@ -28,6 +28,7 @@
 #include "host/libs/web/build_api.h"
 
 namespace cuttlefish {
+namespace cvd {
 namespace {
 
 Result<SharedFD> LatestCvdAsFd(BuildApi& build_api) {
@@ -119,4 +120,5 @@ CvdRestartComponent() {
       .addMultibinding<CvdServerHandler, CvdRestartHandler>();
 }
 
+}  // namespace cvd
 }  // namespace cuttlefish

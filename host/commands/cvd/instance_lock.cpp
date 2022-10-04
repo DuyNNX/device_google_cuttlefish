@@ -32,6 +32,7 @@
 #include "common/libs/utils/result.h"
 
 namespace cuttlefish {
+namespace cvd {
 
 InstanceLockFile::InstanceLockFile(SharedFD fd, int instance_num)
     : fd_(fd), instance_num_(instance_num) {}
@@ -185,4 +186,5 @@ InstanceLockFileManager::TryAcquireUnusedLock() {
   return {};
 }
 
+}  // namespace cvd
 }  // namespace cuttlefish

@@ -26,6 +26,7 @@
 #include "host/commands/cvd/instance_manager.h"
 
 namespace cuttlefish {
+namespace cvd {
 namespace {
 
 class CvdShutdownHandler : public CvdServerHandler {
@@ -93,4 +94,5 @@ cvdShutdownComponent() {
       .addMultibinding<CvdServerHandler, CvdShutdownHandler>();
 }
 
+}  // namespace cvd
 }  // namespace cuttlefish

@@ -24,6 +24,7 @@
 #include "host/commands/cvd/instance_record.h"
 
 namespace cuttlefish {
+namespace cvd {
 namespace instance_db {
 
 /**
@@ -89,11 +90,12 @@ class LocalInstanceGroup {
 };
 
 }  // namespace instance_db
+}  // namespace cvd
 }  // namespace cuttlefish
 
 template <>
-struct std::hash<cuttlefish::instance_db::LocalInstanceGroup> {
-  using LocalInstanceGroup = cuttlefish::instance_db::LocalInstanceGroup;
+struct std::hash<cuttlefish::cvd::instance_db::LocalInstanceGroup> {
+  using LocalInstanceGroup = cuttlefish::cvd::instance_db::LocalInstanceGroup;
   std::size_t operator()(const LocalInstanceGroup& group) const noexcept {
     return group.HashCode();
   }

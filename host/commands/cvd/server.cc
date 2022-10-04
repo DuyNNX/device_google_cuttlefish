@@ -53,6 +53,7 @@
 #include "host/libs/config/known_paths.h"
 
 namespace cuttlefish {
+namespace cvd {
 
 static constexpr int kNumThreads = 10;
 
@@ -367,4 +368,5 @@ Result<int> CvdServerMain(SharedFD server_fd, SharedFD carryover_client) {
   return 0;
 }
 
+}  // namespace cvd
 }  // namespace cuttlefish

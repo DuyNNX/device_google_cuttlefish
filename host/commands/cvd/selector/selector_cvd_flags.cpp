@@ -24,6 +24,7 @@
 #include "host/commands/cvd/selector/selector_constants.h"
 
 namespace cuttlefish {
+namespace cvd {
 namespace selector {
 
 SelectorFlagsParser::SelectorFlagsParser(const std::vector<std::string>& args)
@@ -96,4 +97,5 @@ bool SelectorFlagsParser::IsNameValid(const std::string& name) const {
 }
 
 }  // namespace selector
+}  // namespace cvd
 }  // namespace cuttlefish

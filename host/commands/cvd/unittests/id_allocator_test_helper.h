@@ -24,8 +24,8 @@
  * a class in cuttlefish::instance_db namespace. Thus, it must be in
  * the exact same namespace, cuttlefish::instance_db.
  */
-namespace cuttlefish::instance_db {
+namespace cuttlefish::cvd::instance_db {
 
 class CvdIdAllocatorTest : public testing::Test {};
 
-}  // namespace cuttlefish::instance_db
+}  // namespace cuttlefish::cvd::instance_db

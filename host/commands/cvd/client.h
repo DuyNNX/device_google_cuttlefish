@@ -30,6 +30,8 @@
 #include "cvd_server.pb.h"
 
 namespace cuttlefish {
+namespace cvd {
+
 class CvdClient {
  public:
   Result<void> ValidateServerVersion(const std::string& host_tool_directory,
@@ -56,4 +58,5 @@ class CvdClient {
   static cvd::Version GetClientVersion();
 };
 
-}  // end of namespace cuttlefish
+}  // namespace cvd
+}  // namespace cuttlefish

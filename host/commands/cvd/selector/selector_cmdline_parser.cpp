@@ -22,6 +22,7 @@
 #include <stack>
 
 namespace cuttlefish {
+namespace cvd {
 namespace selector {
 namespace {
 
@@ -126,4 +127,5 @@ Result<SeparatedArguments> SeparateArguments(
 }
 
 }  // namespace selector
+}  // namespace cvd
 }  // namespace cuttlefish

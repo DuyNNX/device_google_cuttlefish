@@ -31,6 +31,7 @@
 #include "common/libs/utils/unix_sockets.h"
 
 namespace cuttlefish {
+namespace cvd {
 
 Result<UnixMessageSocket> GetClient(const SharedFD& client) {
   UnixMessageSocket result(client);
@@ -122,4 +123,5 @@ std::optional<SharedFD> RequestWithStdio::Extra() const {
 
 std::optional<ucred> RequestWithStdio::Credentials() const { return creds_; }
 
+}  // namespace cvd
 }  // namespace cuttlefish

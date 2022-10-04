@@ -39,6 +39,7 @@
 #include "host/libs/web/build_api.h"
 
 namespace cuttlefish {
+namespace cvd {
 
 class CvdServerHandler {
  public:
@@ -108,4 +109,5 @@ CommandInvocation ParseInvocation(const cvd::Request& request);
 
 Result<int> CvdServerMain(SharedFD server_fd, SharedFD carryover_client);
 
+}  // namespace cvd
 }  // namespace cuttlefish

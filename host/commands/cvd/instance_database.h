@@ -25,6 +25,7 @@
 #include "host/commands/cvd/instance_record.h"
 
 namespace cuttlefish {
+namespace cvd {
 namespace instance_db {
 
 // TODO(kwstephenkim): make this per-user instance database
@@ -99,4 +100,5 @@ class InstanceDatabase {
 };
 
 }  // namespace instance_db
+}  // namespace cvd
 }  // namespace cuttlefish

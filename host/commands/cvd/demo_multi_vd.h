@@ -20,8 +20,10 @@
 #include "host/commands/cvd/command_sequence.h"
 
 namespace cuttlefish {
+namespace cvd {
 
 fruit::Component<fruit::Required<CommandSequenceExecutor>>
 DemoMultiVdComponent();
 
-}
+}  // namespace cvd
+}  // namespace cuttlefish

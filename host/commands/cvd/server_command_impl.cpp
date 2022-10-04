@@ -22,6 +22,7 @@
 #include "host/libs/config/cuttlefish_config.h"
 
 namespace cuttlefish {
+namespace cvd {
 namespace cvd_cmd_impl {
 namespace {
 
@@ -126,4 +127,5 @@ Result<Command> ConstructCommand(const std::string& bin_path,
 }
 
 }  // namespace cvd_cmd_impl
+}  // namespace cvd
 }  // namespace cuttlefish

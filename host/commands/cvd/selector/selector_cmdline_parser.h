@@ -22,6 +22,7 @@
 #include "common/libs/utils/result.h"
 
 namespace cuttlefish {
+namespace cvd {
 namespace selector {
 
 struct SeparatedArguments {
@@ -37,4 +38,5 @@ Result<SeparatedArguments> SeparateArguments(
     const std::vector<std::string>& args);
 
 }  // namespace selector
+}  // namespace cvd
 }  // namespace cuttlefish

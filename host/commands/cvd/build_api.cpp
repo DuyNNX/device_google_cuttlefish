@@ -19,6 +19,7 @@
 #include "host/libs/web/http_client/http_client.h"
 
 namespace cuttlefish {
+namespace cvd {
 
 fruit::Component<BuildApi> BuildApiModule() {
   return fruit::createComponent()
@@ -28,4 +29,5 @@ fruit::Component<BuildApi> BuildApiModule() {
       });
 }
 
+}  // namespace cvd
 }  // namespace cuttlefish

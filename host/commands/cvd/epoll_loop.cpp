@@ -23,6 +23,7 @@
 #include "common/libs/utils/result.h"
 
 namespace cuttlefish {
+namespace cvd {
 
 EpollPool::EpollPool(Epoll epoll) : epoll_(std::move(epoll)) {}
 
@@ -99,4 +100,5 @@ fruit::Component<EpollPool> EpollLoopComponent() {
   });
 }
 
+}  // namespace cvd
 }  // namespace cuttlefish

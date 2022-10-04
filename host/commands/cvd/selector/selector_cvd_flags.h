@@ -25,6 +25,7 @@
 #include "common/libs/utils/result.h"
 
 namespace cuttlefish {
+namespace cvd {
 namespace selector {
 
 // TODO(kwstephenkim): add more selector options
@@ -69,4 +70,5 @@ class SelectorFlagsParser {
 };
 
 }  // namespace selector
+}  // namespace cvd
 }  // namespace cuttlefish

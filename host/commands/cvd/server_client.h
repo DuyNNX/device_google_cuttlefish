@@ -29,6 +29,7 @@
 #include "common/libs/utils/unix_sockets.h"
 
 namespace cuttlefish {
+namespace cvd {
 
 class RequestWithStdio {
  public:
@@ -56,4 +57,5 @@ Result<std::optional<RequestWithStdio>> GetRequest(const SharedFD& client);
 Result<void> SendResponse(const SharedFD& client,
                           const cvd::Response& response);
 
+}  // namespace cvd
 }  // namespace cuttlefish

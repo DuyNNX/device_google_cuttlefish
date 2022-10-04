@@ -24,6 +24,7 @@
 #include "host/commands/cvd/instance_database.h"
 
 namespace cuttlefish {
+namespace cvd {
 namespace instance_db {
 namespace unittest {
 
@@ -71,4 +72,5 @@ class CvdInstanceDatabaseTest : public ::testing::Test {
 
 }  // namespace unittest
 }  // namespace instance_db
+}  // namespace cvd
 }  // namespace cuttlefish

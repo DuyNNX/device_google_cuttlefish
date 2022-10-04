@@ -17,7 +17,7 @@
 
 #include "host/commands/cvd/instance_record.h"
 
-using LocalInstance = cuttlefish::instance_db::LocalInstance;
+using LocalInstance = cuttlefish::cvd::instance_db::LocalInstance;
 
 /**
  * returns default test instance

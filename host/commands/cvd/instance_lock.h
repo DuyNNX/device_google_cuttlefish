@@ -23,6 +23,7 @@
 #include "common/libs/utils/result.h"
 
 namespace cuttlefish {
+namespace cvd {
 
 class InstanceLockFileManager;
 
@@ -66,4 +67,5 @@ class InstanceLockFileManager {
   Result<std::optional<InstanceLockFile>> TryAcquireUnusedLock();
 };
 
+}  // namespace cvd
 }  // namespace cuttlefish

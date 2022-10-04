@@ -36,6 +36,7 @@
 #include "host/libs/config/host_tools_version.h"
 
 namespace cuttlefish {
+namespace cvd {
 namespace {
 bool IsServerModeExpected(const SharedFD& internal_server_fd,
                           const std::string& exec_file) {
@@ -144,10 +145,11 @@ Result<void> CvdMain(int argc, char** argv, char** envp) {
 }
 
 }  // namespace
+}  // namespace cvd
 }  // namespace cuttlefish
 
 int main(int argc, char** argv, char** envp) {
-  auto result = cuttlefish::CvdMain(argc, argv, envp);
+  auto result = cuttlefish::cvd::CvdMain(argc, argv, envp);
   if (result.ok()) {
     return 0;
   } else {

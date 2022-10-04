@@ -25,6 +25,7 @@
 #include "common/libs/utils/subprocess.h"
 
 namespace cuttlefish {
+namespace cvd {
 namespace cvd_cmd_impl {
 
 class SubprocessWaiter {
@@ -42,4 +43,5 @@ class SubprocessWaiter {
 };
 
 }  // namespace cvd_cmd_impl
+}  // namespace cvd
 }  // namespace cuttlefish
