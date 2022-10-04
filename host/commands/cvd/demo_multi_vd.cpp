@@ -31,6 +31,7 @@
 #include "server_client.h"
 
 namespace cuttlefish {
+namespace cvd {
 
 struct DemoCommandSequence {
   std::vector<InstanceLockFile> instance_locks;
@@ -299,4 +300,5 @@ DemoMultiVdComponent() {
       .addMultibinding<CvdServerHandler, SerialPreset>();
 }
 
+}  // namespace cvd
 }  // namespace cuttlefish

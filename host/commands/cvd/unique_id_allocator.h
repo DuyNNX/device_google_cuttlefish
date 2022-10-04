@@ -28,6 +28,7 @@
 #include "host/commands/cvd/unittests/id_allocator_test_helper.h"
 
 namespace cuttlefish {
+namespace cvd {
 namespace instance_db {
 
 template <typename T>
@@ -232,4 +233,5 @@ UniqueAllocator<T>::TakeRange(const T& start_inclusive,
 }
 
 }  // namespace instance_db
+}  // namespace cvd
 }  // namespace cuttlefish

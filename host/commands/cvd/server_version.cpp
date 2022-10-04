@@ -26,6 +26,7 @@
 #include "host/libs/config/host_tools_version.h"
 
 namespace cuttlefish {
+namespace cvd {
 namespace {
 
 class CvdVersionHandler : public CvdServerHandler {
@@ -59,4 +60,5 @@ fruit::Component<> cvdVersionComponent() {
       .addMultibinding<CvdServerHandler, CvdVersionHandler>();
 }
 
+}  // namespace cvd
 }  // namespace cuttlefish

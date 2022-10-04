@@ -21,7 +21,9 @@
 #include "host/libs/web/build_api.h"
 
 namespace cuttlefish {
+namespace cvd {
 
 fruit::Component<BuildApi> BuildApiModule();
 
-}
+}  // namespace cvd
+}  // namespace cuttlefish

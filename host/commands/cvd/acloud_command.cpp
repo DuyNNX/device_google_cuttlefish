@@ -35,7 +35,7 @@
 #include "host/libs/config/cuttlefish_config.h"
 
 namespace cuttlefish {
-
+namespace cvd {
 namespace {
 
 struct ConvertedAcloudCreateCommand {
@@ -432,4 +432,5 @@ AcloudCommandComponent() {
       .addMultibinding<CvdServerHandler, TryAcloudCreateCommand>();
 }
 
+}  // namespace cvd
 }  // namespace cuttlefish

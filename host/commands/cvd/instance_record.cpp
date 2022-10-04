@@ -19,6 +19,7 @@
 #include "host/commands/cvd/instance_database_utils.h"
 
 namespace cuttlefish {
+namespace cvd {
 namespace instance_db {
 
 LocalInstance::LocalInstance(const unsigned instance_id,
@@ -50,4 +51,5 @@ const std::string& LocalInstance::PerInstanceName() const {
 }
 
 }  // namespace instance_db
+}  // namespace cvd
 }  // namespace cuttlefish

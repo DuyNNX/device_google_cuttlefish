@@ -22,6 +22,7 @@
 #include <vector>
 
 namespace cuttlefish {
+namespace cvd {
 namespace instance_db {
 
 using FieldName = std::string;
@@ -41,4 +42,5 @@ template <typename K, typename V>
 using Map = std::unordered_map<K, V>;
 
 }  // namespace instance_db
+}  // namespace cvd
 }  // namespace cuttlefish

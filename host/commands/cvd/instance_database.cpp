@@ -20,6 +20,7 @@
 #include "host/commands/cvd/selector/selector_constants.h"
 
 namespace cuttlefish {
+namespace cvd {
 namespace instance_db {
 
 InstanceDatabase::InstanceDatabase() {
@@ -139,4 +140,5 @@ Result<LocalInstance> InstanceDatabase::FindInstance(
 }
 
 }  // namespace instance_db
+}  // namespace cvd
 }  // namespace cuttlefish

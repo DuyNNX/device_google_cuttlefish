@@ -80,6 +80,7 @@ DEFINE_bool(external_dns_resolver, false,
 #endif
 
 namespace cuttlefish {
+namespace cvd {
 namespace {
 
 const std::string HOST_TOOLS = "cvd-host_package.tar.gz";
@@ -643,4 +644,5 @@ Result<void> FetchCvdMain(int argc, char** argv) {
   return CF_ERR("execv returned " << errno << ":" << strerror(errno));
 }
 
-} // namespace cuttlefish
+}  // namespace cvd
+}  // namespace cuttlefish

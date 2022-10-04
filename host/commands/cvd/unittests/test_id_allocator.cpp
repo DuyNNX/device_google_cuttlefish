@@ -22,7 +22,7 @@
 #include "host/commands/cvd/unique_id_allocator.h"
 #include "host/commands/cvd/unittests/id_allocator_test_helper.h"
 
-namespace cuttlefish::instance_db {
+namespace cuttlefish::cvd::instance_db {
 
 TEST_F(CvdIdAllocatorTest, EmptyPool) {
   std::vector<unsigned> inputs{};
@@ -145,4 +145,4 @@ TEST_F(CvdIdAllocatorTest, Take) {
   }
 }
 
-}  // namespace cuttlefish::instance_db
+}  // namespace cuttlefish::cvd::instance_db

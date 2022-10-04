@@ -24,6 +24,7 @@
 #include "host/commands/cvd/instance_database_types.h"
 
 namespace cuttlefish {
+namespace cvd {
 namespace instance_db {
 
 Result<std::string> GetCuttlefishConfigPath(const std::string& home);
@@ -107,4 +108,5 @@ RetSet Intersection(const RetSet& u, AnyContainer&& v, Containers&&... s) {
 }
 
 }  // namespace instance_db
+}  // namespace cvd
 }  // namespace cuttlefish

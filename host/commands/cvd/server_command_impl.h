@@ -27,6 +27,7 @@
 #include "host/commands/cvd/server_client.h"
 
 namespace cuttlefish {
+namespace cvd {
 namespace cvd_cmd_impl {
 
 // methods shared by CvdCommandHandler and CvdStartCommandHandler
@@ -56,4 +57,5 @@ Result<Command> ConstructCommand(const std::string& bin_path,
                                  SharedFD out, SharedFD err);
 
 }  // namespace cvd_cmd_impl
+}  // namespace cvd
 }  // namespace cuttlefish

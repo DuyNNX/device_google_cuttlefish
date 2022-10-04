@@ -24,7 +24,7 @@ using ArgsSet = std::unordered_set<std::string>;
 
 void SingleRun(const Args& args, const Args& pre_ref, const Args& selector_ref,
                const Args& after_ref) {
-  auto result = cuttlefish::selector::SeparateArguments(args);
+  auto result = cuttlefish::cvd::selector::SeparateArguments(args);
   ASSERT_TRUE(result.ok());
   auto [pre, selector, after] = *result;
   ASSERT_EQ(pre, pre_ref);
@@ -158,7 +158,7 @@ TEST(CvdSelectorFlagTest, SelectorFlagsValid) {
                                           .substring_queries = ArgsSet{"hi"}});
 
   for (const auto& [args, expected_output] : opt_pairs) {
-    cuttlefish::selector::SelectorFlagsParser flag_parser(args);
+    cuttlefish::cvd::selector::SelectorFlagsParser flag_parser(args);
     ASSERT_TRUE(flag_parser.Parse().ok());
     FlagParserReport output{
         .has_valid_name = flag_parser.HasName(),
@@ -191,7 +191,7 @@ TEST(CvdSelectorFlagTest, SelectorFlagsInvalidArgs) {
           .has_valid_name = false, .name = "", .substring_queries = ArgsSet{}});
 
   for (const auto& [args, expected_output] : opt_pairs) {
-    cuttlefish::selector::SelectorFlagsParser flag_parser(args);
+    cuttlefish::cvd::selector::SelectorFlagsParser flag_parser(args);
     ASSERT_FALSE(flag_parser.Parse().ok());
     ASSERT_EQ(flag_parser.HasName(), expected_output.has_valid_name);
     ASSERT_EQ(flag_parser.Name(), expected_output.name);

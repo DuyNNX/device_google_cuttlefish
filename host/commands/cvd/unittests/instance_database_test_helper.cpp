@@ -28,6 +28,7 @@
 #include "common/libs/utils/files.h"
 
 namespace cuttlefish {
+namespace cvd {
 namespace instance_db {
 namespace unittest {
 namespace {
@@ -153,4 +154,5 @@ bool CvdInstanceDatabaseTest::PrepareWorkSpace() {
 
 }  // namespace unittest
 }  // namespace instance_db
+}  // namespace cvd
 }  // namespace cuttlefish

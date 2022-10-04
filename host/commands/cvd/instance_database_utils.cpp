@@ -29,6 +29,7 @@
 #include "host/libs/config/cuttlefish_config.h"
 
 namespace cuttlefish {
+namespace cvd {
 namespace instance_db {
 
 Result<std::string> GetCuttlefishConfigPath(const std::string& home) {
@@ -98,4 +99,5 @@ std::string GenerateTooManyInstancesErrorMsg(const int n,
 }
 
 }  // namespace instance_db
+}  // namespace cvd
 }  // namespace cuttlefish

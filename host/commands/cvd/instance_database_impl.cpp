@@ -26,6 +26,7 @@
 #include "host/commands/cvd/selector/selector_constants.h"
 
 namespace cuttlefish {
+namespace cvd {
 namespace instance_db {
 
 void InstanceDatabase::Clear() { local_instance_groups_.clear(); }
@@ -134,4 +135,5 @@ Result<Set<LocalInstance>> InstanceDatabase::FindInstancesByInstanceName(
 }
 
 }  // namespace instance_db
+}  // namespace cvd
 }  // namespace cuttlefish

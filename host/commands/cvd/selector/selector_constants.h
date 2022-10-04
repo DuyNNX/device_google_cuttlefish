@@ -17,6 +17,7 @@
 #pragma once
 
 namespace cuttlefish {
+namespace cvd {
 namespace selector {
 
 // group_name + "-" + per_instance_name
@@ -37,4 +38,5 @@ constexpr char kInstanceNameField[] = "instance_name";
 constexpr char kNameOpt[] = "name";
 
 }  // namespace selector
+}  // namespace cvd
 }  // namespace cuttlefish

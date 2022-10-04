@@ -22,6 +22,7 @@
 #include "common/libs/utils/result.h"
 
 namespace cuttlefish {
+namespace cvd {
 namespace instance_db {
 
 /**
@@ -80,11 +81,12 @@ class LocalInstance {
 };
 
 }  // namespace instance_db
+}  // namespace cvd
 }  // namespace cuttlefish
 
 template <>
-struct std::hash<cuttlefish::instance_db::LocalInstance> {
-  using LocalInstance = cuttlefish::instance_db::LocalInstance;
+struct std::hash<cuttlefish::cvd::instance_db::LocalInstance> {
+  using LocalInstance = cuttlefish::cvd::instance_db::LocalInstance;
   std::size_t operator()(const LocalInstance& instance) const noexcept {
     return std::hash<int>()(instance.InstanceId());
   }

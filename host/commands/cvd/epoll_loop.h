@@ -27,6 +27,7 @@
 #pragma once
 
 namespace cuttlefish {
+namespace cvd {
 
 using EpollCallback = std::function<Result<void>(EpollEvent)>;
 
@@ -59,4 +60,5 @@ class EpollPool {
 
 fruit::Component<EpollPool> EpollLoopComponent();
 
+}  // namespace cvd
 }  // namespace cuttlefish

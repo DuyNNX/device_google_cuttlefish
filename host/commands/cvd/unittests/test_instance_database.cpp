@@ -24,7 +24,7 @@
 #include "host/commands/cvd/selector/selector_constants.h"
 #include "host/commands/cvd/unittests/instance_database_test_helper.h"
 
-namespace cuttlefish::instance_db::unittest {
+namespace cuttlefish::cvd::instance_db::unittest {
 namespace {
 
 bool Match(const LocalInstanceGroup& group,
@@ -46,14 +46,14 @@ std::enable_if_t<true, void> SearchAndTest(const InstanceDatabase& db,
   auto result_single = db.FindGroup(key);
   ASSERT_TRUE(result_single.ok());
   auto group = *result_single;
-  ASSERT_TRUE(cuttlefish::instance_db::unittest::Match(group, fields));
+  ASSERT_TRUE(cuttlefish::cvd::instance_db::unittest::Match(group, fields));
 }
 
 }  // namespace
-}  // namespace cuttlefish::instance_db::unittest
+}  // namespace cuttlefish::cvd::instance_db::unittest
 
 using CvdInstanceDatabaseTest =
-    cuttlefish::instance_db::unittest::CvdInstanceDatabaseTest;
+    cuttlefish::cvd::instance_db::unittest::CvdInstanceDatabaseTest;
 
 TEST_F(CvdInstanceDatabaseTest, EmptyAddClear) {
   if (!SetUpOk()) {
@@ -88,20 +88,22 @@ TEST_F(CvdInstanceDatabaseTest, EmptyInstanceGroups) {
 
   // single query search
   for (const auto& fields : group_fields_list) {
-    using Query = cuttlefish::instance_db::Query;
-    using cuttlefish::instance_db::unittest::SearchAndTest;
+    using Query = cuttlefish::cvd::instance_db::Query;
+    using cuttlefish::cvd::instance_db::unittest::SearchAndTest;
     SearchAndTest<Query>(db, fields,
-                         {cuttlefish::selector::kHomeField, fields.home});
+                         {cuttlefish::cvd::selector::kHomeField, fields.home});
     SearchAndTest<Query>(
-        db, fields, {cuttlefish::selector::kGroupNameField, fields.group_name});
+        db, fields,
+        {cuttlefish::cvd::selector::kGroupNameField, fields.group_name});
   }
 
   // multi-queries search
   for (const auto& fields : group_fields_list) {
-    using Queries = cuttlefish::instance_db::Queries;
-    Queries queries{{cuttlefish::selector::kHomeField, fields.home},
-                    {cuttlefish::selector::kGroupNameField, fields.group_name}};
-    using cuttlefish::instance_db::unittest::SearchAndTest;
+    using Queries = cuttlefish::cvd::instance_db::Queries;
+    Queries queries{
+        {cuttlefish::cvd::selector::kHomeField, fields.home},
+        {cuttlefish::cvd::selector::kGroupNameField, fields.group_name}};
+    using cuttlefish::cvd::instance_db::unittest::SearchAndTest;
     SearchAndTest<Queries>(db, fields, queries);
   }
 }
@@ -119,23 +121,24 @@ TEST_F(CvdInstanceDatabaseTest, EmptyInstanceGroupsRemoveTest) {
 
   // add, multi-queries search, remove, and search to confirm
   for (const auto& fields : group_fields_list) {
-    using Queries = cuttlefish::instance_db::Queries;
-    Queries queries{{cuttlefish::selector::kHomeField, fields.home},
-                    {cuttlefish::selector::kGroupNameField, fields.group_name}};
+    using Queries = cuttlefish::cvd::instance_db::Queries;
+    Queries queries{
+        {cuttlefish::cvd::selector::kHomeField, fields.home},
+        {cuttlefish::cvd::selector::kGroupNameField, fields.group_name}};
     auto result = db.FindGroup(queries);
     ASSERT_TRUE(result.ok());
     const auto group = *result;
     db.RemoveInstanceGroup(group);
     auto test_after_removal =
-        [&db](const cuttlefish::instance_db::Query& query) {
+        [&db](const cuttlefish::cvd::instance_db::Query& query) {
           auto result = db.FindGroups(query);
           ASSERT_TRUE(result.ok() && (*result).empty());
           // this is not ok if there is not exactly one group found:
           ASSERT_FALSE(db.FindGroup(query).ok());
         };
-    test_after_removal({cuttlefish::selector::kHomeField, fields.home});
+    test_after_removal({cuttlefish::cvd::selector::kHomeField, fields.home});
     test_after_removal(
-        {cuttlefish::selector::kGroupNameField, fields.group_name});
+        {cuttlefish::cvd::selector::kGroupNameField, fields.group_name});
   }
 }
 
@@ -154,7 +157,9 @@ static std::vector<std::vector<std::string>> GenerateInstanceNamesForGroups(
     for (int j = 0; j < i + 1; j++) {
       std::string name;
       do {
-        name = cuttlefish::instance_db::unittest::GetRandomInstanceNameToken(5);
+        name =
+            cuttlefish::cvd::instance_db::unittest::GetRandomInstanceNameToken(
+                5);
       } while (per_group_names.find(name) != per_group_names.end());
       per_group_names.insert(name);
     }
@@ -221,7 +226,7 @@ TEST_F(CvdInstanceDatabaseTest, InstanceAddAndFind) {
 
   // FindById
   for (unsigned j = 1; j <= instance_id; j++) {
-    using namespace cuttlefish::selector;
+    using namespace cuttlefish::cvd::selector;
     auto r = db.FindInstance({kInstanceIdField, std::to_string(j)});
     ASSERT_TRUE(r.ok());
     auto& instance = *r;
@@ -234,7 +239,7 @@ TEST_F(CvdInstanceDatabaseTest, InstanceAddAndFind) {
   // FindByNames
   for (const auto& names : testing_instance_names) {
     for (const auto& name : names) {
-      using namespace cuttlefish::selector;
+      using namespace cuttlefish::cvd::selector;
       auto r = db.FindInstance({kInstanceNameField, name});
       ASSERT_TRUE(r.ok());
       ASSERT_EQ(name, (*r).PerInstanceName());
@@ -243,7 +248,7 @@ TEST_F(CvdInstanceDatabaseTest, InstanceAddAndFind) {
 
   // Testing some invalid instance names
   {
-    using namespace cuttlefish::selector;
+    using namespace cuttlefish::cvd::selector;
     ASSERT_FALSE(db.FindInstance({kInstanceNameField, ""}).ok());
     ASSERT_FALSE(db.FindInstance({kInstanceNameField, "never-exists"}).ok());
   }

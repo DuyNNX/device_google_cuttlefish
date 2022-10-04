@@ -22,6 +22,7 @@
 #include "host/commands/cvd/command_sequence.h"
 
 namespace cuttlefish {
+namespace cvd {
 
 static constexpr char kHelpMessage[] = R"(Cuttlefish Virtual Device (CVD) CLI.
 
@@ -102,4 +103,5 @@ fruit::Component<fruit::Required<CommandSequenceExecutor>> CvdHelpComponent() {
       .addMultibinding<CvdServerHandler, CvdHelpHandler>();
 }
 
+}  // namespace cvd
 }  // namespace cuttlefish

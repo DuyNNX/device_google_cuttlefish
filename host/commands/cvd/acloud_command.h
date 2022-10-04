@@ -21,8 +21,10 @@
 #include "host/commands/cvd/command_sequence.h"
 
 namespace cuttlefish {
+namespace cvd {
 
 fruit::Component<fruit::Required<CommandSequenceExecutor>>
 AcloudCommandComponent();
 
-}
+}  // namespace cvd
+}  // namespace cuttlefish

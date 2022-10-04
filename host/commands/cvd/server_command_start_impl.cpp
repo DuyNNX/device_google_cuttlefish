@@ -28,6 +28,7 @@
 #include "host/libs/config/instance_nums.h"
 
 namespace cuttlefish {
+namespace cvd {
 namespace cvd_cmd_impl {
 
 Result<bool> CvdStartCommandHandler::CanHandle(
@@ -158,4 +159,5 @@ const std::map<std::string, std::string>
 };
 
 }  // namespace cvd_cmd_impl
+}  // namespace cvd
 }  // namespace cuttlefish

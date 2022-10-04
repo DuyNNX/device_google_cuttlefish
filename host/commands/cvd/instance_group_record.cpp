@@ -20,6 +20,7 @@
 #include "host/commands/cvd/selector/selector_constants.h"
 
 namespace cuttlefish {
+namespace cvd {
 namespace instance_db {
 
 LocalInstanceGroup::LocalInstanceGroup(const std::string& group_name,
@@ -31,7 +32,7 @@ LocalInstanceGroup::LocalInstanceGroup(const std::string& group_name,
       group_name_(group_name) {}
 
 Result<std::string> LocalInstanceGroup::GetCuttlefishConfigPath() const {
-  return cuttlefish::instance_db::GetCuttlefishConfigPath(HomeDir());
+  return cuttlefish::cvd::instance_db::GetCuttlefishConfigPath(HomeDir());
 }
 
 std::size_t LocalInstanceGroup::HashCode() const noexcept {
@@ -80,4 +81,5 @@ bool LocalInstanceGroup::HasInstance(const unsigned instance_id) const {
 }
 
 }  // namespace instance_db
+}  // namespace cvd
 }  // namespace cuttlefish

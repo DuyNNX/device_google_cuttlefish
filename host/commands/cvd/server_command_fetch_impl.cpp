@@ -21,6 +21,7 @@
 #include "common/libs/utils/subprocess.h"
 
 namespace cuttlefish {
+namespace cvd {
 namespace cvd_cmd_impl {
 
 Result<bool> CvdFetchHandler::CanHandle(const RequestWithStdio& request) const {
@@ -85,4 +86,5 @@ Result<void> CvdFetchHandler::Interrupt() {
 }
 
 }  // namespace cvd_cmd_impl
+}  // namespace cvd
 }  // namespace cuttlefish

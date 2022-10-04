@@ -17,6 +17,7 @@
 #include "host/commands/cvd/server_command_subprocess_waiter.h"
 
 namespace cuttlefish {
+namespace cvd {
 namespace cvd_cmd_impl {
 
 Result<void> SubprocessWaiter::Setup(Subprocess subprocess) {
@@ -80,4 +81,5 @@ Result<void> SubprocessWaiter::Interrupt() {
 }
 
 }  // namespace cvd_cmd_impl
+}  // namespace cvd
 }  // namespace cuttlefish

@@ -31,6 +31,7 @@
 #include "host/libs/config/host_tools_version.h"
 
 namespace cuttlefish {
+namespace cvd {
 namespace {
 
 Result<SharedFD> ConnectToServer() {
@@ -68,7 +69,7 @@ Result<SharedFD> ConnectToServer() {
   abort();
 }
 
-}  // end of namespace
+}  // namespace
 
 cvd::Version CvdClient::GetClientVersion() {
   cvd::Version client_version;
@@ -340,4 +341,5 @@ Result<std::string> CvdClient::HandleVersion(
   return {result.str()};
 }
 
-}  // end of namespace cuttlefish
+}  // namespace cvd
+}  // namespace cuttlefish

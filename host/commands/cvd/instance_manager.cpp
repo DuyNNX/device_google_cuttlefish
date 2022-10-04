@@ -38,6 +38,7 @@
 #include "host/libs/config/known_paths.h"
 
 namespace cuttlefish {
+namespace cvd {
 
 Result<std::string> InstanceManager::GetCuttlefishConfigPath(
     const std::string& home) {
@@ -215,4 +216,5 @@ cvd::Status InstanceManager::CvdClear(const SharedFD& out,
   return status;
 }
 
+}  // namespace cvd
 }  // namespace cuttlefish

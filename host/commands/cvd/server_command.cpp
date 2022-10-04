@@ -31,6 +31,7 @@
 #include "host/commands/cvd/server_command_start_impl.h"
 
 namespace cuttlefish {
+namespace cvd {
 
 CommandInvocation ParseInvocation(const cvd::Request& request) {
   CommandInvocation invocation;
@@ -68,4 +69,5 @@ fruit::Component<fruit::Required<InstanceManager>> cvdCommandComponent() {
       .addMultibinding<CvdServerHandler, cvd_cmd_impl::CvdFetchHandler>();
 }
 
+}  // namespace cvd
 }  // namespace cuttlefish

@@ -32,6 +32,7 @@
 #include "host/commands/cvd/instance_lock.h"
 
 namespace cuttlefish {
+namespace cvd {
 
 constexpr char kStatusBin[] = "cvd_internal_status";
 constexpr char kStopBin[] = "cvd_internal_stop";
@@ -80,4 +81,5 @@ class InstanceManager {
   using Query = instance_db::Query;
 };
 
+}  // namespace cvd
 }  // namespace cuttlefish

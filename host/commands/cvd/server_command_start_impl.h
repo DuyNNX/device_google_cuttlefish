@@ -33,6 +33,7 @@
 #include "host/commands/cvd/server_command_subprocess_waiter.h"
 
 namespace cuttlefish {
+namespace cvd {
 namespace cvd_cmd_impl {
 
 class CvdStartCommandHandler : public CvdServerHandler {
@@ -86,4 +87,5 @@ class CvdStartCommandHandler : public CvdServerHandler {
 };
 
 }  // namespace cvd_cmd_impl
+}  // namespace cvd
 }  // namespace cuttlefish

@@ -25,6 +25,7 @@
 #include "host/libs/config/inject.h"
 
 namespace cuttlefish {
+namespace cvd {
 
 class CommandSequenceExecutor : public LateInjected {
  public:
@@ -44,4 +45,5 @@ class CommandSequenceExecutor : public LateInjected {
 
 fruit::Component<CommandSequenceExecutor> CommandSequenceExecutorComponent();
 
+}  // namespace cvd
 }  // namespace cuttlefish

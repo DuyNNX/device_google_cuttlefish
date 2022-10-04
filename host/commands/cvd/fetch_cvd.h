@@ -16,6 +16,9 @@
 #include "common/libs/utils/result.h"
 
 namespace cuttlefish {
+namespace cvd {
 
 Result<void> FetchCvdMain(int argc, char** argv);
-}
+
+}  // namespace cvd
+}  // namespace cuttlefish
