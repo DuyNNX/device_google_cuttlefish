@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca426a27_9386a9c7",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-04T21:29:40Z",
+      "side": 1,
+      "message": "at `instance_index \u003d\u003d system_image_dir.size()` it will be out of bounds, because the last valid value is `system_image_dir[system_image_dir.size() - 1`]. The conditional above should be `\u003e` rather than `\u003e\u003d`.",
+      "range": {
+        "startLine": 138,
+        "startChar": 29,
+        "endLine": 138,
+        "endChar": 62
+      },
+      "revId": "317be6caf0e9a007e88d270bd81698d05829bfa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "674bb245_f503ab7c",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-04T21:29:40Z",
+      "side": 1,
+      "message": "Leaving other comments early but I need to review this function still.",
+      "range": {
+        "startLine": 489,
+        "startChar": 53,
+        "endLine": 489,
+        "endChar": 54
+      },
+      "revId": "317be6caf0e9a007e88d270bd81698d05829bfa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a15d1fdd_d6b3807e",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-04T21:29:40Z",
+      "side": 1,
+      "message": "There are multiple `TODO` lines here that refer to the same issue, can you please file a bug and point all the `TODO` comments to refer to the same one?",
+      "range": {
+        "startLine": 584,
+        "startChar": 2,
+        "endLine": 585,
+        "endChar": 39
+      },
+      "revId": "317be6caf0e9a007e88d270bd81698d05829bfa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8efe11e3_ebc1137c",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-04T21:29:40Z",
+      "side": 1,
+      "message": "Please put a `CHECK` that this is within bounds, since the code that sets up `kernel_configs` is somewhat distant from here.",
+      "range": {
+        "startLine": 872,
+        "startChar": 29,
+        "endLine": 872,
+        "endChar": 59
+      },
+      "revId": "317be6caf0e9a007e88d270bd81698d05829bfa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1205e9b_b23953fd",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-04T21:29:40Z",
+      "side": 1,
+      "message": "nit: `TODO`",
+      "range": {
+        "startLine": 1217,
+        "startChar": 5,
+        "endLine": 1217,
+        "endChar": 9
+      },
+      "revId": "317be6caf0e9a007e88d270bd81698d05829bfa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f95744ba_2845e8e5",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1218,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-04T21:29:40Z",
+      "side": 1,
+      "message": "Please enforce this assumption somewhere with a `CF_EXPECT` or `CHECK`. It\u0027s fine to have this as a temporary requirement, but we should give an explicit error if we rely on it and the user input conflicts with our requirement.",
+      "range": {
+        "startLine": 1218,
+        "startChar": 5,
+        "endLine": 1218,
+        "endChar": 61
+      },
+      "revId": "317be6caf0e9a007e88d270bd81698d05829bfa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
