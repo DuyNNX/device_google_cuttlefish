@@ -24,15 +24,13 @@
 #include "host/commands/cvd/instance_database_utils.h"
 #include "host/commands/cvd/instance_group_record.h"
 
-using LocalInstance = cuttlefish::cvd::selector::LocalInstance;
-using LocalInstanceGroup = cuttlefish::cvd::selector::LocalInstanceGroup;
-
+namespace cuttlefish::cvd::selector::unittest {
 namespace {
 
-const std::string TestHome() { return cuttlefish::StringFromEnv("HOME", ""); }
+const std::string TestHome() { return StringFromEnv("HOME", ""); }
 
 const std::string TestBinDir() {
-  return cuttlefish::StringFromEnv("ANDROID_HOST_OUT", ".");
+  return StringFromEnv("ANDROID_HOST_OUT", ".");
 }
 
 const std::string TestGroupName() { return "any_group_name"; }
@@ -98,8 +96,8 @@ TEST(CvdInstanceGroupUnitTest, Instances) {
     ASSERT_TRUE(group.HasInstance(i));
     auto result = group.FindById(i);
     ASSERT_TRUE(result.ok());
-    cuttlefish::cvd::selector::Set<LocalInstance> set = *result;
-    ASSERT_TRUE(cuttlefish::cvd::selector::AtMostOne(set, "").ok());
+    Set<LocalInstance> set = *result;
+    ASSERT_TRUE(AtMostOne(set, "").ok());
   }
 
   // correct keys
@@ -122,3 +120,5 @@ TEST(CvdInstanceGroupUnitTest, Instances) {
     ASSERT_TRUE(subset.empty());
   }
 }
+
+}  // namespace cuttlefish::cvd::selector::unittest
