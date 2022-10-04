@@ -17,7 +17,7 @@
 
 #include "host/commands/cvd/instance_record.h"
 
-using LocalInstance = cuttlefish::cvd::selector::LocalInstance;
+namespace cuttlefish::cvd::selector::unittest {
 
 /**
  * returns default test instance
@@ -52,3 +52,5 @@ TEST(CvdInstanceRecordUnitTest, Fields) {
   ASSERT_EQ(instance.InternalDeviceName(), "cvd-3");
   ASSERT_EQ(instance.DeviceName(), "cool_group-phone");
 }
+
+}  // namespace cuttlefish::cvd::selector::unittest
