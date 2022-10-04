@@ -47,6 +47,53 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "159875ea_9881e414",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-04T21:35:40Z",
+      "side": 1,
+      "message": "Thought I had a meeting now but it was moved.",
+      "parentUuid": "674bb245_f503ab7c",
+      "range": {
+        "startLine": 489,
+        "startChar": 53,
+        "endLine": 489,
+        "endChar": 54
+      },
+      "revId": "317be6caf0e9a007e88d270bd81698d05829bfa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c3dbba2_b9c18693",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-04T21:35:40Z",
+      "side": 1,
+      "message": "These aren\u0027t instance-specific, can they be outside of the loop?",
+      "range": {
+        "startLine": 525,
+        "startChar": 4,
+        "endLine": 530,
+        "endChar": 27
+      },
+      "revId": "317be6caf0e9a007e88d270bd81698d05829bfa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a15d1fdd_d6b3807e",
