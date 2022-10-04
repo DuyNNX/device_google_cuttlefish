@@ -20,7 +20,7 @@
 
 namespace cuttlefish {
 namespace cvd {
-namespace instance_db {
+namespace selector {
 
 LocalInstance::LocalInstance(const unsigned instance_id,
                              const std::string& internal_group_name,
@@ -50,6 +50,6 @@ const std::string& LocalInstance::PerInstanceName() const {
   return per_instance_name_;
 }
 
-}  // namespace instance_db
+}  // namespace selector
 }  // namespace cvd
 }  // namespace cuttlefish

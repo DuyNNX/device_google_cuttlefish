@@ -30,7 +30,7 @@
 
 namespace cuttlefish {
 namespace cvd {
-namespace instance_db {
+namespace selector {
 
 Result<std::string> GetCuttlefishConfigPath(const std::string& home) {
   std::string home_realpath;
@@ -98,6 +98,6 @@ std::string GenerateTooManyInstancesErrorMsg(const int n,
   return s.str();
 }
 
-}  // namespace instance_db
+}  // namespace selector
 }  // namespace cvd
 }  // namespace cuttlefish

@@ -22,10 +22,10 @@
  *
  * Unfortunately, CvdIdAllocatorTest has to test private members of
  * a class in cuttlefish::instance_db namespace. Thus, it must be in
- * the exact same namespace, cuttlefish::instance_db.
+ * the exact same namespace, cuttlefish::cvd::selector
  */
-namespace cuttlefish::cvd::instance_db {
+namespace cuttlefish::cvd::selector {
 
 class CvdIdAllocatorTest : public testing::Test {};
 
-}  // namespace cuttlefish::cvd::instance_db
+}  // namespace cuttlefish::cvd::selector

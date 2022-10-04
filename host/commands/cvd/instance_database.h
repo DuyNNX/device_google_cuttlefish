@@ -26,7 +26,7 @@
 
 namespace cuttlefish {
 namespace cvd {
-namespace instance_db {
+namespace selector {
 
 // TODO(kwstephenkim): make this per-user instance database
 class InstanceDatabase {
@@ -99,6 +99,6 @@ class InstanceDatabase {
   Map<FieldName, ConstInstanceHandler> instance_handlers_;
 };
 
-}  // namespace instance_db
+}  // namespace selector
 }  // namespace cvd
 }  // namespace cuttlefish

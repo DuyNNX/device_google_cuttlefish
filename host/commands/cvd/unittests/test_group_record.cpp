@@ -24,8 +24,8 @@
 #include "host/commands/cvd/instance_database_utils.h"
 #include "host/commands/cvd/instance_group_record.h"
 
-using LocalInstance = cuttlefish::cvd::instance_db::LocalInstance;
-using LocalInstanceGroup = cuttlefish::cvd::instance_db::LocalInstanceGroup;
+using LocalInstance = cuttlefish::cvd::selector::LocalInstance;
+using LocalInstanceGroup = cuttlefish::cvd::selector::LocalInstanceGroup;
 
 namespace {
 
@@ -98,8 +98,8 @@ TEST(CvdInstanceGroupUnitTest, Instances) {
     ASSERT_TRUE(group.HasInstance(i));
     auto result = group.FindById(i);
     ASSERT_TRUE(result.ok());
-    cuttlefish::cvd::instance_db::Set<LocalInstance> set = *result;
-    ASSERT_TRUE(cuttlefish::cvd::instance_db::AtMostOne(set, "").ok());
+    cuttlefish::cvd::selector::Set<LocalInstance> set = *result;
+    ASSERT_TRUE(cuttlefish::cvd::selector::AtMostOne(set, "").ok());
   }
 
   // correct keys

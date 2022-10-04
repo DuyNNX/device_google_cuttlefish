@@ -29,7 +29,7 @@
 
 namespace cuttlefish {
 namespace cvd {
-namespace instance_db {
+namespace selector {
 
 template <typename T>
 class UniqueAllocator;
@@ -232,6 +232,6 @@ UniqueAllocator<T>::TakeRange(const T& start_inclusive,
   return true;
 }
 
-}  // namespace instance_db
+}  // namespace selector
 }  // namespace cvd
 }  // namespace cuttlefish

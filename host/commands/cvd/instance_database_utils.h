@@ -25,7 +25,7 @@
 
 namespace cuttlefish {
 namespace cvd {
-namespace instance_db {
+namespace selector {
 
 Result<std::string> GetCuttlefishConfigPath(const std::string& home);
 
@@ -54,7 +54,7 @@ std::string GenerateTooManyInstancesErrorMsg(const int n,
                                              const std::string& field_name);
 
 // effectively partial specialization of cuttlefish::Collect
-// with instance_db::Set<T>
+// with selector::Set<T>
 template <typename T, typename Container>
 Set<T> CollectToSet(Container&& container,
                     std::function<bool(const T&)> predicate) {
@@ -64,7 +64,7 @@ Set<T> CollectToSet(Container&& container,
 /**
  * Specialized version of cuttlefish::Flatten
  *
- *  a. The result is stored in instance_db::Set<T>
+ *  a. The result is stored in selector::Set<T>
  *  b. As not all Container candidate supports iterator over
  *    the elements, collect is responsible for gathering all
  *    elements in each container.
@@ -107,6 +107,6 @@ RetSet Intersection(const RetSet& u, AnyContainer&& v, Containers&&... s) {
   return Intersection(first, std::forward<Containers>(s)...);
 }
 
-}  // namespace instance_db
+}  // namespace selector
 }  // namespace cvd
 }  // namespace cuttlefish

@@ -25,7 +25,7 @@
 
 namespace cuttlefish {
 namespace cvd {
-namespace instance_db {
+namespace selector {
 namespace unittest {
 
 // len > 1 must hold
@@ -71,6 +71,6 @@ class CvdInstanceDatabaseTest : public ::testing::Test {
 };
 
 }  // namespace unittest
-}  // namespace instance_db
+}  // namespace selector
 }  // namespace cvd
 }  // namespace cuttlefish

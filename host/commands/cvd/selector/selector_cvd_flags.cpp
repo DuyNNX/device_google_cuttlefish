@@ -91,9 +91,8 @@ Result<void> SelectorFlagsParser::FindSubstringsToMatch() {
 }
 
 bool SelectorFlagsParser::IsNameValid(const std::string& name) const {
-  return instance_db::IsValidGroupName(name) ||
-         instance_db::IsValidInstanceName(name) ||
-         instance_db::IsValidDeviceName(name);
+  return IsValidGroupName(name) || IsValidInstanceName(name) ||
+         IsValidDeviceName(name);
 }
 
 }  // namespace selector

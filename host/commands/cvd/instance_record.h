@@ -23,7 +23,7 @@
 
 namespace cuttlefish {
 namespace cvd {
-namespace instance_db {
+namespace selector {
 
 /**
  * TODO(kwstephenkim): add more methods, fields, and abstract out Instance
@@ -80,13 +80,13 @@ class LocalInstance {
   std::string per_instance_name_;
 };
 
-}  // namespace instance_db
+}  // namespace selector
 }  // namespace cvd
 }  // namespace cuttlefish
 
 template <>
-struct std::hash<cuttlefish::cvd::instance_db::LocalInstance> {
-  using LocalInstance = cuttlefish::cvd::instance_db::LocalInstance;
+struct std::hash<cuttlefish::cvd::selector::LocalInstance> {
+  using LocalInstance = cuttlefish::cvd::selector::LocalInstance;
   std::size_t operator()(const LocalInstance& instance) const noexcept {
     return std::hash<int>()(instance.InstanceId());
   }
