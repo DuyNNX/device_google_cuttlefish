@@ -21,81 +21,84 @@
 
 #include "host/commands/cvd/selector/selector_cmdline_parser.h"
 
+namespace cuttlefish {
+namespace selector {
+
 using Args = std::vector<std::string>;
 
-void SingleRun(const Args& args, const Args& pre_ref, const Args& selector_ref,
-               const Args& after_ref) {
-  auto result = cuttlefish::selector::SeparateArguments(args);
+class CvdSelectorSeparateArgsTest : public testing::TestWithParam<Args> {
+ protected:
+  Args ReferenceBeforeSelectorOpts() { return Args{"cvd"}; }
+  Args ReferenceSelectorOpts() {
+    return Args{"--name=start", "--instance_id", "7"};
+  }
+  Args ReferenceAfterSelectorOpts() { return Args{"--nohelp", "--daemon=no"}; }
+};
+
+TEST_P(CvdSelectorSeparateArgsTest, DifferentBrackets) {
+  auto args = GetParam();
+
+  auto result = SeparateArguments(args);
+
   ASSERT_TRUE(result.ok());
-  auto [pre, selector, after] = *result;
-  ASSERT_EQ(pre, pre_ref);
-  ASSERT_EQ(selector, selector_ref);
-  ASSERT_EQ(after, after_ref);
+  auto& [pre, selector, post] = *result;
+  ASSERT_EQ(pre, ReferenceBeforeSelectorOpts());
+  ASSERT_EQ(selector, ReferenceSelectorOpts());
+  ASSERT_EQ(post, ReferenceAfterSelectorOpts());
 }
 
-TEST(CvdSelectorCmdlineTest, BlanksInSelectorOptions) {
-  std::vector<std::string> args_strings = {
-      "cvd [--name=start --instance_id 7 ] --nohelp --daemon=no",
-      "cvd [ --name=start --instance_id 7] --nohelp --daemon=no",
-      "cvd [--name=start --instance_id 7] --nohelp --daemon=no",
-      "cvd [ --name=start --instance_id 7 ] --nohelp --daemon=no"};
+INSTANTIATE_TEST_SUITE_P(
+    SeparateArgsBrackets, CvdSelectorSeparateArgsTest,
+    testing::Values(
+        android::base::Tokenize(
+            "cvd [--name=start --instance_id 7] --nohelp --daemon=no", " "),
+        android::base::Tokenize(
+            "cvd [ --name=start --instance_id 7] --nohelp --daemon=no", " "),
+        android::base::Tokenize(
+            "cvd [--name=start --instance_id 7 ] --nohelp --daemon=no", " "),
+        android::base::Tokenize(
+            "cvd [ --name=start --instance_id 7 ] --nohelp --daemon=no", " ")));
 
-  std::vector<Args> args_list;
-  for (const auto& args_string : args_strings) {
-    auto tokens = android::base::Tokenize(args_string, " ");
-    args_list.emplace_back(std::move(tokens));
-  }
+class CvdSelectorSeparateArgsNoSelectOptionTest
+    : public testing::TestWithParam<Args> {};
 
-  Args pre_ref{"cvd"};
-  Args selector_ref{"--name=start", "--instance_id", "7"};
-  Args after_ref{"--nohelp", "--daemon=no"};
+TEST_P(CvdSelectorSeparateArgsNoSelectOptionTest, NoSelectorOption) {
+  auto args = GetParam();
 
-  for (const auto& args : args_list) {
-    SingleRun(args, pre_ref, selector_ref, after_ref);
-  }
+  auto result = SeparateArguments(args);
+
+  ASSERT_TRUE(result.ok());
+  auto& [pre, selector, post] = *result;
+  ASSERT_TRUE(selector.empty());
 }
 
-TEST(CvdSelectorCmdlineTest, NoSelectorOption) {
-  std::vector<Args> args_list = {{"cvd", "[]", "--nohelp", "--daemon=no"},
-                                 {"cvd", "[", "]", "--nohelp", "--daemon=no"}};
-  Args pre_ref{"cvd"};
-  Args selector_ref;
-  Args after_ref{"--nohelp", "--daemon=no"};
+INSTANTIATE_TEST_SUITE_P(
+    SeparateArgsNoSelector, CvdSelectorSeparateArgsNoSelectOptionTest,
+    testing::Values(Args{"cvd", "[]", "--nohelp", "--daemon=no"},
+                    Args{"cvd", "[", "]", "--nohelp", "--daemon=no"},
+                    Args{"cvd", "--help"}));
 
-  for (const auto& args : args_list) {
-    SingleRun(args, pre_ref, selector_ref, after_ref);
-  }
+TEST(CvdSelectorSeparateArgsNoProgOptionTest, NoProgramPath) {
+  Args args = android::base::Tokenize(
+      "[--name=start --instance_id 7 ] --nohelp --daemon=no", " ");
 
-  SingleRun({"cvd", "--nohelp", "--daemon=no"},
-            {"cvd", "--nohelp", "--daemon=no"}, {}, {});
+  auto result = SeparateArguments(args);
+
+  ASSERT_TRUE(result.ok());
+  ASSERT_TRUE(result->before_selector_opts.empty());
 }
 
-TEST(CvdSelectorCmdlineTest, NoOption) {
+TEST(CvdSelectorSeparateArgsNoOptionTest, NoOptionAtAll) {
   Args args{"cvd"};
-  Args pre_ref{"cvd"};
-  Args selector_ref;
-  Args after_ref;
-  SingleRun(args, pre_ref, selector_ref, after_ref);
+
+  auto result = SeparateArguments(args);
+
+  ASSERT_TRUE(result.ok());
+  ASSERT_FALSE(result->before_selector_opts.empty());
+  ASSERT_EQ(result->before_selector_opts.front(), "cvd");
+  ASSERT_TRUE(result->selector_specific.empty());
+  ASSERT_TRUE(result->after_selector_opts.empty());
 }
 
-TEST(CvdSelectorCmdlineTest, NoProgramPath) {
-  std::vector<std::string> args_strings = {
-      "[--name=start --instance_id 7 ] --nohelp --daemon=no",
-      "[ --name=start --instance_id 7] --nohelp --daemon=no",
-      "[--name=start --instance_id 7] --nohelp --daemon=no",
-      "[ --name=start --instance_id 7 ] --nohelp --daemon=no"};
-
-  std::vector<Args> args_list;
-  for (const auto& args_string : args_strings) {
-    auto tokens = android::base::Tokenize(args_string, " ");
-    args_list.emplace_back(std::move(tokens));
-  }
-
-  Args pre_ref;
-  Args selector_ref{"--name=start", "--instance_id", "7"};
-  Args after_ref{"--nohelp", "--daemon=no"};
-
-  for (const auto& args : args_list) {
-    SingleRun(args, pre_ref, selector_ref, after_ref);
-  }
-}
+}  // namespace selector
+}  // namespace cuttlefish

@@ -37,6 +37,29 @@ Set Collect(const Container& container,
 }
 
 /**
+ * return all the elements in container that satisfies predicate.
+ *
+ * Container has Wrappers, where each Wrapper is typically,
+ * std::unique/shared_ptr of T, or some wrapper of T, etc. Set is a set of T.
+ *
+ * This method returns the Set of T, as long as its corresponding Wrapper in
+ * Container meets the predicate.
+ */
+template <typename T, typename Wrapper, typename Set, typename Container>
+Set Collect(const Container& container,
+            std::function<bool(const Wrapper&)> predicate,
+            std::function<T(const Wrapper&)> convert) {
+  Set output;
+  for (const auto& t : container) {
+    if (!predicate(t)) {
+      continue;
+    }
+    output.insert(convert(t));
+  }
+  return output;
+}
+
+/**
  * Collect all Ts from each container inside the "Containers"
  *
  * Containers are a set/list of Container. Container can be viewed as a set/list
