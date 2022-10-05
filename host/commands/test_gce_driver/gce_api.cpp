@@ -132,8 +132,8 @@ GceNetworkInterface GceNetworkInterface::Default() {
   Json::Value json{Json::ValueType::objectValue};
   json[kNetwork] = "global/networks/default";
   Json::Value accessConfig{Json::ValueType::objectValue};
-  accessConfig["type"] = "ONE_TO_ONE_NAT";
-  accessConfig["name"] = "External NAT";
+  //accessConfig["type"] = "ONE_TO_ONE_NAT";
+  //accessConfig["name"] = "External NAT";
   EnsureArrayMember(json, kGceNetworkAccessConfigs).append(accessConfig);
   return GceNetworkInterface(json);
 }
@@ -182,6 +182,21 @@ std::optional<std::string> GceNetworkInterface::ExternalIp() const {
 constexpr char kGceNetworkInternalIp[] = "networkIP";
 std::optional<std::string> GceNetworkInterface::InternalIp() const {
   return OptStringMember(data_, kGceNetworkInternalIp);
+}
+
+GceNetworkInterface& GceNetworkInterface::AddNatAccessConfig() & {
+  Json::Value accessConfig{Json::ValueType::objectValue};
+  accessConfig["type"] = "ONE_TO_ONE_NAT";
+  accessConfig["name"] = "External NAT";
+  EnsureArrayMember(data_, kGceNetworkAccessConfigs).append(accessConfig);
+  return *this;
+}
+GceNetworkInterface GceNetworkInterface::AddNatAccessConfig() && {
+  Json::Value accessConfig{Json::ValueType::objectValue};
+  accessConfig["type"] = "ONE_TO_ONE_NAT";
+  accessConfig["name"] = "External NAT";
+  EnsureArrayMember(data_, kGceNetworkAccessConfigs).append(accessConfig);
+  return *this;
 }
 
 const Json::Value& GceNetworkInterface::AsJson() const { return data_; }
