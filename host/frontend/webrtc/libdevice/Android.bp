@@ -18,19 +18,15 @@ package {
 }
 
 cc_library_static {
-    name: "libcuttlefish_webrtc",
+    name: "libcuttlefish_webrtc_device",
     srcs: [
-        "audio_device.cpp",
         "audio_track_source_impl.cpp",
         "camera_streamer.cpp",
         "client_handler.cpp",
         "keyboard.cpp",
         "local_recorder.cpp",
-        "port_range_socket_factory.cpp",
         "streamer.cpp",
-        "utils.cpp",
         "video_track_source_impl.cpp",
-        "vp8only_encoder_factory.cpp",
         "server_connection.cpp",
     ],
     cflags: [
@@ -49,6 +45,7 @@ cc_library_static {
         "libcuttlefish_host_config",
         "libcuttlefish_screen_connector",
         "libcuttlefish_wayland_server",
+        "libcuttlefish_webrtc_common",
         "libgflags",
         "libdrm",
         "libffi",
