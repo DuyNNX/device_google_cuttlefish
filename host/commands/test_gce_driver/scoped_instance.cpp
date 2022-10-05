@@ -126,6 +126,9 @@ Result<std::unique_ptr<ScopedGceInstance>> ScopedGceInstance::CreateDefault(
     network_interface.Subnetwork(
         "https://www.googleapis.com/compute/v1/projects/android-treehugger/"
         "regions/us-west1/subnetworks/cloud-tf-vpc");
+    network_interface.AddEmptyNatAccessConfig();
+  } else {
+    network_interface.AddNatAccessConfig();
   }
 
   auto default_instance_info =
@@ -134,6 +137,7 @@ Result<std::unique_ptr<ScopedGceInstance>> ScopedGceInstance::CreateDefault(
           .Zone(zone)
           .MachineType("zones/us-west1-a/machineTypes/n1-standard-4")
           .AddMetadata("ssh-keys", "vsoc-01:" + ssh_pubkey)
+          //.AddNetworkInterface(network_interface)
           .AddNetworkInterface(std::move(network_interface))
           .AddDisk(
               GceInstanceDisk::EphemeralBootDisk()
