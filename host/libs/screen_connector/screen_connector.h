@@ -78,6 +78,24 @@ class ScreenConnector : public ScreenConnectorInfo,
     } else {
       LOG(FATAL) << "Invalid gpu mode: " << config->gpu_mode();
     }
+
+    raw_ptr->SetDisplayEventCallback([](const DisplayEvent& event) {
+      std::visit(
+          [](auto&& e) {
+            using T = std::decay_t<decltype(e)>;
+            if constexpr (std::is_same_v<DisplayCreatedEvent, T>) {
+              LOG(ERROR) << "Display created number:" << e.display_number
+                         << " w:" << e.display_width
+                         << " h:" << e.display_height;
+            } else if constexpr (std::is_same_v<DisplayDestroyedEvent, T>) {
+              LOG(ERROR) << "Display destroyed number:" << e.display_number;
+            } else {
+              static_assert("Unhandled display event.");
+            }
+          },
+          event);
+    });
+
     return std::unique_ptr<ScreenConnector<ProcessedFrameType>>(raw_ptr);
   }
 
@@ -120,6 +138,10 @@ class ScreenConnector : public ScreenConnectorInfo,
       return true;
     }
     return false;
+  }
+
+  void SetDisplayEventCallback(DisplayEventCallback event_callback) {
+    sc_android_src_->SetDisplayEventCallback(std::move(event_callback));
   }
 
   /* returns the processed frame that also includes meta-info such as success/fail
