@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b0cba9fb_0f093260",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-05T08:23:01Z",
+      "side": 1,
+      "message": "I think my code is bad and hard to understand in this way. The logic is first condition \"\u003e\u003d\" means index out of boundary case which covers both \u003d\u003d and \u003e cases. The end condition else means \"\u003c\" and inside the boundary case. So, it is better to change my code to this:\n    if (instance_index \u003c system_image_dir.size()) {\n      cur_system_image_dir \u003d system_image_dir[instance_index];\n    } else {\n      // legacy variable or out of boundary. Vectorize by copy [0] to all instances\n      cur_system_image_dir \u003d system_image_dir[0];\n    }",
+      "parentUuid": "ca426a27_9386a9c7",
+      "range": {
+        "startLine": 138,
+        "startChar": 29,
+        "endLine": 138,
+        "endChar": 62
+      },
+      "revId": "317be6caf0e9a007e88d270bd81698d05829bfa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "674bb245_f503ab7c",
         "filename": "host/commands/assemble_cvd/flags.cc",
         "patchSetId": 5
@@ -94,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98da70d4_fad5f6df",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-05T08:23:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c3dbba2_b9c18693",
+      "range": {
+        "startLine": 525,
+        "startChar": 4,
+        "endLine": 530,
+        "endChar": 27
+      },
+      "revId": "317be6caf0e9a007e88d270bd81698d05829bfa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a15d1fdd_d6b3807e",
@@ -107,6 +155,30 @@
       "writtenOn": "2022-10-04T21:29:40Z",
       "side": 1,
       "message": "There are multiple `TODO` lines here that refer to the same issue, can you please file a bug and point all the `TODO` comments to refer to the same one?",
+      "range": {
+        "startLine": 584,
+        "startChar": 2,
+        "endLine": 585,
+        "endChar": 39
+      },
+      "revId": "317be6caf0e9a007e88d270bd81698d05829bfa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b84c6152_74dee28c",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-05T08:23:01Z",
+      "side": 1,
+      "message": "filed b/250988697 for these TODO lines.",
+      "parentUuid": "a15d1fdd_d6b3807e",
       "range": {
         "startLine": 584,
         "startChar": 2,
@@ -140,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b48b71af_fc334025",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-05T08:23:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8efe11e3_ebc1137c",
+      "range": {
+        "startLine": 872,
+        "startChar": 29,
+        "endLine": 872,
+        "endChar": 59
+      },
+      "revId": "317be6caf0e9a007e88d270bd81698d05829bfa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1205e9b_b23953fd",
@@ -163,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c61d22d4_e0520d50",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-05T08:23:01Z",
+      "side": 1,
+      "message": "Sorry, typo. That\u0027s why I grep and only got 1 TODO.",
+      "parentUuid": "f1205e9b_b23953fd",
+      "range": {
+        "startLine": 1217,
+        "startChar": 5,
+        "endLine": 1217,
+        "endChar": 9
+      },
+      "revId": "317be6caf0e9a007e88d270bd81698d05829bfa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f95744ba_2845e8e5",
@@ -176,6 +296,30 @@
       "writtenOn": "2022-10-04T21:29:40Z",
       "side": 1,
       "message": "Please enforce this assumption somewhere with a `CF_EXPECT` or `CHECK`. It\u0027s fine to have this as a temporary requirement, but we should give an explicit error if we rely on it and the user input conflicts with our requirement.",
+      "range": {
+        "startLine": 1218,
+        "startChar": 5,
+        "endLine": 1218,
+        "endChar": 61
+      },
+      "revId": "317be6caf0e9a007e88d270bd81698d05829bfa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "148dfbbe_863f61bd",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1218,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-05T08:23:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f95744ba_2845e8e5",
       "range": {
         "startLine": 1218,
         "startChar": 5,
