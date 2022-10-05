@@ -126,46 +126,20 @@ const Json::Value& GceInstanceDisk::AsJson() const { return data_; }
 GceNetworkInterface::GceNetworkInterface(const Json::Value& data)
     : data_(data) {}
 
-constexpr char kNetwork[] = "network";
+//constexpr char kNetwork[] = "network";
 constexpr char kGceNetworkAccessConfigs[] = "accessConfigs";
 GceNetworkInterface GceNetworkInterface::Default() {
   Json::Value json{Json::ValueType::objectValue};
-  json[kNetwork] = "global/networks/default";
+  //json[kNetwork] = "global/networks/default";
+  json["network"] = "https://www.googleapis.com/compute/v1/projects/android-treehugger/global/networks/cloud-tf-vpc";
+  json["subnetwork"] = "https://www.googleapis.com/compute/v1/projects/android-treehugger/regions/us-west1/subnetworks/cloud-tf-vpc";
   Json::Value accessConfig{Json::ValueType::objectValue};
-  accessConfig["type"] = "ONE_TO_ONE_NAT";
-  accessConfig["name"] = "External NAT";
+  //accessConfig["type"] = "ONE_TO_ONE_NAT";
+  //accessConfig["name"] = "External NAT";
   EnsureArrayMember(json, kGceNetworkAccessConfigs).append(accessConfig);
   return GceNetworkInterface(json);
 }
 
-std::optional<std::string> GceNetworkInterface::Network() const {
-  return OptStringMember(data_, kNetwork);
-}
-GceNetworkInterface& GceNetworkInterface::Network(
-    const std::string& network) & {
-  data_[kNetwork] = network;
-  return *this;
-}
-GceNetworkInterface GceNetworkInterface::Network(
-    const std::string& network) && {
-  data_[kNetwork] = network;
-  return *this;
-}
-
-constexpr char kSubnetwork[] = "subnetwork";
-std::optional<std::string> GceNetworkInterface::Subnetwork() const {
-  return OptStringMember(data_, kSubnetwork);
-}
-GceNetworkInterface& GceNetworkInterface::Subnetwork(
-    const std::string& subnetwork) & {
-  data_[kSubnetwork] = subnetwork;
-  return *this;
-}
-GceNetworkInterface GceNetworkInterface::Subnetwork(
-    const std::string& subnetwork) && {
-  data_[kSubnetwork] = subnetwork;
-  return *this;
-}
 
 constexpr char kGceNetworkExternalIp[] = "natIP";
 std::optional<std::string> GceNetworkInterface::ExternalIp() const {
@@ -183,6 +157,37 @@ constexpr char kGceNetworkInternalIp[] = "networkIP";
 std::optional<std::string> GceNetworkInterface::InternalIp() const {
   return OptStringMember(data_, kGceNetworkInternalIp);
 }
+
+GceNetworkInterface& GceNetworkInterface::AddNatAccessConfig() & {
+  Json::Value accessConfig{Json::ValueType::objectValue};
+  accessConfig["type"] = "ONE_TO_ONE_NAT";
+  accessConfig["name"] = "External NAT";
+  EnsureArrayMember(data_, kGceNetworkAccessConfigs).append(accessConfig);
+  return *this;
+}
+GceNetworkInterface GceNetworkInterface::AddNatAccessConfig() && {
+  Json::Value accessConfig{Json::ValueType::objectValue};
+  accessConfig["type"] = "ONE_TO_ONE_NAT";
+  accessConfig["name"] = "External NAT";
+  EnsureArrayMember(data_, kGceNetworkAccessConfigs).append(accessConfig);
+  return *this;
+}
+
+GceNetworkInterface& GceNetworkInterface::AddEmptyNatAccessConfig() & {
+  Json::Value accessConfig{Json::ValueType::objectValue};
+  //accessConfig["type"] = "";
+  //accessConfig["name"] = "";
+  EnsureArrayMember(data_, kGceNetworkAccessConfigs).append(accessConfig);
+  return *this;
+}
+GceNetworkInterface GceNetworkInterface::AddEmptyNatAccessConfig() && {
+  Json::Value accessConfig{Json::ValueType::objectValue};
+  //accessConfig["type"] = "";
+  //accessConfig["name"] = "";
+  EnsureArrayMember(data_, kGceNetworkAccessConfigs).append(accessConfig);
+  return *this;
+}
+
 
 const Json::Value& GceNetworkInterface::AsJson() const { return data_; }
 
