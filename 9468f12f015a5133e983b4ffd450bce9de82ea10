@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "347d00bc_bf39f27c",
+        "filename": "shared/device.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-10-05T02:00:43Z",
+      "side": 0,
+      "message": "@jaeman@google.com do we still use this one? if not, we can remove these conditions.",
+      "range": {
+        "startLine": 406,
+        "startChar": 0,
+        "endLine": 407,
+        "endChar": 42
+      },
+      "revId": "9468f12f015a5133e983b4ffd450bce9de82ea10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
