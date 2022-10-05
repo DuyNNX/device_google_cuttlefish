@@ -22,6 +22,7 @@ cc_test_host {
     srcs: [
         "test_group_record.cpp",
         "test_instance_record.cpp",
+        "test_selector_cmdline_parser.cpp",
     ],
     test_options: {
         unit_test: true,
