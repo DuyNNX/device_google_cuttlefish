@@ -61,6 +61,7 @@ cc_defaults {
         "libcuttlefish_host_config",
         "libcuttlefish_web",
         "libgflags",
+        "libgtest",
     ],
     required: [
         "cvd_internal_host_bugreport",
