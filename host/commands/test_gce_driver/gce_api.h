@@ -66,6 +66,12 @@ class GceNetworkInterface {
   GceNetworkInterface& Subnetwork(const std::string&) &;
   GceNetworkInterface Subnetwork(const std::string&) &&;
 
+  GceNetworkInterface& AddNatAccessConfig() &;
+  GceNetworkInterface AddNatAccessConfig() &&;
+
+  GceNetworkInterface& AddEmptyNatAccessConfig() &;
+  GceNetworkInterface AddEmptyNatAccessConfig() &&;
+
   std::optional<std::string> ExternalIp() const;
   std::optional<std::string> InternalIp() const;
 
