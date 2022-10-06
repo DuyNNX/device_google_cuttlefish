@@ -104,7 +104,7 @@ bool CvdInstanceDatabaseTest::AddGroups(
     if (!EnsureDirectoryExists(home).ok()) {
       return false;
     }
-    if (!db_.AddInstanceGroup(home, android_binaries_dir_).ok()) {
+    if (!db_.AddInstanceGroup(base_name, home, android_binaries_dir_).ok()) {
       return false;
     }
   }
