@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40eec9c1_4408debf",
+        "filename": "host/commands/cvd/load_configs.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-06T06:40:11Z",
+      "side": 1,
+      "message": "Just wondering. I guess even though `req_protos` seems to have multiple `cvd::Request`, for now, it\u0027s only one. However, I assume that there will be more coming.\n\nGiven that and given the current status, are those multiple command going to run concurrently, or one by one? \n\nIf concurrently, `selector` WILL assign the instance id and HOME automatically but needs unique name:\n```\n$ cvd [ --name\u003dmy_device-1 ] start --daemon\n$ cvd [ --name another_cool_device-phone_type ] start --daemon\n```\n\nAs this feature is not implemented, if it is intended to run concurrently, I guess, the commands would need unique `HOME`, and an exclusive set of instance ids:\n```\ncvd start --instance_nums\u003d1,5,9 \n```\nwhere 1, 5, and 9 aren\u0027t being used by any other. Also for now, if they are to be stopped at any moment, `cvd server` will need `cvd stop`.",
+      "revId": "e376d31575c084916c093a5da6d3ede2f34f04ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
