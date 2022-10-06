@@ -485,6 +485,11 @@ class DeviceControlApp {
 
     document.querySelectorAll('.device-display-video').forEach((v, i) => {
       let displayDesc = this.#displayDescriptions[i];
+
+      let stream = v.srcObject;
+      console.debug('jasonjason rotate displays, stream');
+      console.debug(stream);
+
       let aspectRatio = displayDesc.x_res / displayDesc.y_res;
 
       let keyFrames = [];
@@ -507,11 +512,12 @@ class DeviceControlApp {
   #updateDeviceDisplaysInfo() {
     let labels = document.querySelectorAll('.device-display-info');
     labels.forEach((l, i) => {
-      let deviceDisplayDescription = this.#displayDescriptions[i];
-      let text = `Display ${i} - ` +
-          `${deviceDisplayDescription.x_res}x` +
-          `${deviceDisplayDescription.y_res} ` +
-          `(${deviceDisplayDescription.dpi} DPI)`;
+      //let deviceDisplayDescription = this.#displayDescriptions[i];
+      //let text = `Display ${i} - ` +
+      //    `${deviceDisplayDescription.x_res}x` +
+      //    `${deviceDisplayDescription.y_res} ` +
+      //    `(${deviceDisplayDescription.dpi} DPI)`;
+      let text = 'TODO';
       if (this.#currentRotation != 0) {
         text += ` (Rotated ${this.#currentRotation}deg)`
       }
@@ -576,21 +582,26 @@ class DeviceControlApp {
   // element for rotating the device only affects the visuals of the element
   // and not its layout.
   #createDeviceDisplays() {
-    console.debug(
-        'Display descriptions: ', this.#deviceConnection.description.displays);
-    this.#displayDescriptions = this.#deviceConnection.description.displays;
     let anyDisplayLoaded = false;
     const deviceDisplays = document.getElementById('device-displays');
-    for (const deviceDisplayDescription of this.#displayDescriptions) {
+
+    const MAX_DISPLAYS = 16;
+    for (let i = 0; i < MAX_DISPLAYS; i++) {
+      const stream_id = "display_" + i.toString();
+
+      if (!this.#deviceConnection.hasStream(stream_id)) {
+        continue;
+      }
+
       let displayFragment =
           document.querySelector('#display-template').content.cloneNode(true);
 
       let deviceDisplayInfo =
           displayFragment.querySelector('.device-display-info');
-      deviceDisplayInfo.id = deviceDisplayDescription.stream_id + '_info';
+      deviceDisplayInfo.id = stream_id + '_info';
 
       let deviceDisplayVideo = displayFragment.querySelector('video');
-      deviceDisplayVideo.id = deviceDisplayDescription.stream_id;
+      deviceDisplayVideo.id = stream_id;
       deviceDisplayVideo.addEventListener('loadeddata', (evt) => {
         if (!anyDisplayLoaded) {
           anyDisplayLoaded = true;
@@ -600,10 +611,18 @@ class DeviceControlApp {
 
       deviceDisplays.appendChild(displayFragment);
 
-      let stream_id = deviceDisplayDescription.stream_id;
       this.#deviceConnection.getStream(stream_id)
           .then(stream => {
             deviceDisplayVideo.srcObject = stream;
+
+            stream.addEventListener('addtrack', (evt) => {
+              console.debug('Display track from ', stream_id, ' added. Refreshing displays...');
+
+            });
+            stream.addEventListener('removetrack', (evt) => {
+              console.debug('Display track from ', stream_id, ' removed. Refreshing displays...');
+
+            });
           })
           .catch(e => console.error('Unable to get display stream: ', e));
     }
@@ -852,7 +871,13 @@ class DeviceControlApp {
   }
 
   #updateDisplayVisibility(displayId, powerMode) {
-    const display = document.getElementById('display_' + displayId).parentElement;
+    const displayVideo = document.getElementById('display_' + displayId);
+    if (displayVideo == null) {
+      console.error('Unknown display id: ' + displayId);
+      return;
+    }
+
+    const display = displayVideo.parentElement;
     if (display == null) {
       console.error('Unknown display id: ' + displayId);
       return;
