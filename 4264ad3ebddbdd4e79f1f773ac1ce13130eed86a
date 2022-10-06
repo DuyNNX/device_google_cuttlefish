@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07365cd1_43e62b1d",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1225,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-06T18:37:57Z",
+      "side": 1,
+      "message": "nit: this returns a `Result` but it isn\u0027t validated, only dereferenced with `-\u003e` which could fail (abort?) if it\u0027s an invalid result. Based on the next comment I think we don\u0027t need this.",
+      "range": {
+        "startLine": 1224,
+        "startChar": 2,
+        "endLine": 1225,
+        "endChar": 62
+      },
+      "revId": "4264ad3ebddbdd4e79f1f773ac1ce13130eed86a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a89084b_015a503e",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1226,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-06T18:37:57Z",
+      "side": 1,
+      "message": "Rather than comparing against `instance_nums-\u003esize()`, can this compare against `kernel_configs.size()`? They should be the same size based on `ReadKernelConfig()`, but it makes the bounds check more obvious here.",
+      "range": {
+        "startLine": 1226,
+        "startChar": 48,
+        "endLine": 1226,
+        "endChar": 70
+      },
+      "revId": "4264ad3ebddbdd4e79f1f773ac1ce13130eed86a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

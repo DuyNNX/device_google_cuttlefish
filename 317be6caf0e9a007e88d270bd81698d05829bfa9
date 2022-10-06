@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d4ef3b92_4568c978",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-06T18:37:57Z",
+      "side": 1,
+      "message": "Ah my mistake, I did misread it the way you describe.",
+      "parentUuid": "b0cba9fb_0f093260",
+      "range": {
+        "startLine": 138,
+        "startChar": 29,
+        "endLine": 138,
+        "endChar": 62
+      },
+      "revId": "317be6caf0e9a007e88d270bd81698d05829bfa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "674bb245_f503ab7c",
         "filename": "host/commands/assemble_cvd/flags.cc",
         "patchSetId": 5
