@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8adc85dd_82707339",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-06T18:53:21Z",
+      "side": 1,
+      "message": "Looks good!",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 35,
+        "endChar": 68
+      },
+      "revId": "20ac98dbb1eb6bd8738545114dcd752de270d738",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97a8808a_c57e921c",
+        "filename": "host/commands/powerwash_cvd/powerwash_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-06T18:53:21Z",
+      "side": 1,
+      "message": "nit: it\u0027s preferable to use references, i.e. `const CuttlefishConfig\u0026` when we want to guarantee to the function implementation that the argument is non-null.",
+      "range": {
+        "startLine": 63,
+        "startChar": 36,
+        "endLine": 63,
+        "endChar": 59
+      },
+      "revId": "20ac98dbb1eb6bd8738545114dcd752de270d738",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a854b984_6816aaf7",
+        "filename": "host/commands/powerwash_cvd/powerwash_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-06T18:53:21Z",
+      "side": 1,
+      "message": "Using `WriteAllBinary` and `ReadExactBinary` sort of gives the impression here that the server loop accepts and produces messages that are multiple bytes, but right now it\u0027s only single-byte messages.\n\nI mention this because the protocol structure would have to be redesigned for multi-byte messages, because the reader needs to know in advance how many bytes it should be reading for messages.",
+      "range": {
+        "startLine": 80,
+        "startChar": 20,
+        "endLine": 80,
+        "endChar": 34
+      },
+      "revId": "20ac98dbb1eb6bd8738545114dcd752de270d738",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "389dfdd8_88188513",
+        "filename": "host/commands/powerwash_cvd/powerwash_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-06T18:53:21Z",
+      "side": 1,
+      "message": "Part of the functionality of `CF_EXPECT` is to unpack `Result` types, so this could be\n\n```\nSharedFD monitor_socket \u003d CF_EXPECT(GetLauncherMonitor(...));\n```\nSame applies for the other conditionals below.",
+      "range": {
+        "startLine": 121,
+        "startChar": 2,
+        "endLine": 122,
+        "endChar": 47
+      },
+      "revId": "20ac98dbb1eb6bd8738545114dcd752de270d738",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
