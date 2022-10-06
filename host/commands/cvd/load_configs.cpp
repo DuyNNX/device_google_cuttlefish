@@ -27,6 +27,7 @@
 #include "common/libs/utils/result.h"
 #include "host/commands/cvd/command_sequence.h"
 #include "host/commands/cvd/server.h"
+#include "load_configs_parser.h"
 #include "server_client.h"
 
 namespace cuttlefish {
@@ -104,6 +105,13 @@ class LoadConfigsCommand : public CvdServerHandler {
     /* cvd load will always crate instances in deamon mode and
     will enable reporting automatically
     */
+
+    std::string fileName = "configs.json";
+    std::vector<std::string> serializedData;
+    if (!ParseCvdConfigs(fileName, serializedData)) {
+      return ret;
+    }
+
     launch_phone.add_args("cvd");
     launch_phone.add_args("start");
     launch_phone.add_args("--daemon");

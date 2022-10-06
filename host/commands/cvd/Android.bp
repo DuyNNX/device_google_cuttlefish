@@ -102,6 +102,7 @@ cc_library_host_static {
         "command_sequence.cpp",
         "demo_multi_vd.cpp",
         "load_configs.cpp",
+        "load_configs_parser.cpp",
         "epoll_loop.cpp",
         "instance_lock.cpp",
         "instance_manager.cpp",
