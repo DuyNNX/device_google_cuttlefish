@@ -26,9 +26,16 @@
 #include "common/libs/utils/flag_parser.h"
 #include "common/libs/utils/result.h"
 #include "host/commands/cvd/command_sequence.h"
+#include "host/commands/cvd/parser/load_configs_parser.h"
 #include "host/commands/cvd/server.h"
 #include "server_client.h"
 
+#define CUSTOM_LOG(req, message)                                       \
+  {                                                                    \
+    static constexpr char log_message[] = message;                     \
+    CF_EXPECT(WriteAll(req.Out(), log_message, sizeof(log_message)) == \
+              sizeof(log_message));                                    \
+  }
 namespace cuttlefish {
 
 struct DemoCommandSequence {
@@ -79,12 +86,14 @@ class LoadConfigsCommand : public CvdServerHandler {
 
     std::vector<Flag> flags;
     flags.emplace_back(GflagsCompatFlag("help", help));
+    std::string config_path;
+    flags.emplace_back(GflagsCompatFlag("config_path", config_path));
+
     auto args = ParseInvocation(request.Message()).arguments;
     CF_EXPECT(ParseFlags(flags, args));
 
     if (help) {
-      static constexpr char kHelp[] = "Usage: cvd load";
-      CF_EXPECT(WriteAll(request.Out(), kHelp, sizeof(kHelp)) == sizeof(kHelp));
+      CUSTOM_LOG(request, "Usage: cvd load");
       return {};
     }
 
@@ -104,10 +113,22 @@ class LoadConfigsCommand : public CvdServerHandler {
     /* cvd load will always crate instances in deamon mode and
     will enable reporting automatically
     */
+
     launch_phone.add_args("cvd");
     launch_phone.add_args("start");
     launch_phone.add_args("--daemon");
     launch_phone.add_args("--report_anonymous_usage_stats=y");
+
+    Json::Value json_configs;
+    std::vector<std::string> serializedData;
+    if (ParseCvdConfigs(json_configs, serializedData)) {
+      CUSTOM_LOG(request, "Parsing succeded");
+      for (auto& parsed_flag : serializedData) {
+        launch_phone.add_args(parsed_flag);
+      }
+    } else {
+      CUSTOM_LOG(request, "Loading Json file failed");
+    }
 
     /*Verbose is disabled by default*/
     auto dev_null = SharedFD::Open("/dev/null", O_RDWR);
