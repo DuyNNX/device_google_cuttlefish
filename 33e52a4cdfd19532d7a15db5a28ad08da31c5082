@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "387daa8b_4d868b03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-06T19:16:09Z",
+      "side": 1,
+      "message": "Thank you for the reviews! Essentially, the data structure for instance groups and instances were stored as an object. The APIs returned the values of the stored item.\n\nPlease read the bug for details. As of this CL, they are stored as in a `unique_ptr` and APIs returns const raw pointer of the stored items.",
+      "revId": "33e52a4cdfd19532d7a15db5a28ad08da31c5082",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
