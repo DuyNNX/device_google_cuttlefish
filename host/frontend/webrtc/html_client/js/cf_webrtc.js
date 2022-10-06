@@ -98,6 +98,7 @@ class DeviceConnection {
 
   #streams;
   #streamPromiseResolvers;
+  #streamChangeCallback;
   #micSenders = [];
   #cameraSenders = [];
   #camera_res_x;
@@ -187,6 +188,11 @@ class DeviceConnection {
           }
           delete this.#streamPromiseResolvers[stream.id];
         }
+
+        const event = new CustomEvent('add-stream', {detail: stream});
+        if (this.#streamChangeCallback) {
+          this.#streamChangeCallback(event);
+        }
       }
     });
   }
@@ -220,6 +226,13 @@ class DeviceConnection {
   }
 
   getStream(stream_id) {
+    if (stream_id in this.#streams) {
+      return this.#streams[stream_id];
+    }
+    return null;
+  }
+
+  onStream(stream_id) {
     return new Promise((resolve, reject) => {
       if (this.#streams[stream_id]) {
         resolve(this.#streams[stream_id]);
@@ -230,6 +243,10 @@ class DeviceConnection {
         this.#streamPromiseResolvers[stream_id].push(resolve);
       }
     });
+  }
+
+  onStreamChange(cb) {
+    this.#streamChangeCallback = cb;
   }
 
   #sendJsonInput(evt) {
@@ -507,6 +524,9 @@ class Controller {
     // renegotiations.
     this.#pc.addEventListener('icecandidate', evt => {
       if (evt.candidate) this.#sendIceCandidate(evt.candidate);
+    });
+    this.#pc.addEventListener('negotiationneeded', evt => {
+      console.debug('negotiationneeded', evt);
     });
     this.#serverConnector.sendToDevice(
         {type: 'request-offer', ice_servers: infraConfig.ice_servers});
