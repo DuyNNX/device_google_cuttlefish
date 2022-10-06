@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d402f2c9_a1d333a3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-10-06T21:39:18Z",
+      "side": 1,
+      "message": "you can mark a cl as work in progress in gerrit to indicate this.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 63
+      },
+      "revId": "20ac98dbb1eb6bd8738545114dcd752de270d738",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8adc85dd_82707339",
@@ -60,6 +83,30 @@
       "writtenOn": "2022-10-06T18:53:21Z",
       "side": 1,
       "message": "Using `WriteAllBinary` and `ReadExactBinary` sort of gives the impression here that the server loop accepts and produces messages that are multiple bytes, but right now it\u0027s only single-byte messages.\n\nI mention this because the protocol structure would have to be redesigned for multi-byte messages, because the reader needs to know in advance how many bytes it should be reading for messages.",
+      "range": {
+        "startLine": 80,
+        "startChar": 20,
+        "endLine": 80,
+        "endChar": 34
+      },
+      "revId": "20ac98dbb1eb6bd8738545114dcd752de270d738",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14957da4_8a6090af",
+        "filename": "host/commands/powerwash_cvd/powerwash_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-10-06T21:39:18Z",
+      "side": 1,
+      "message": "\u003e Using WriteAllBinary and ReadExactBinary sort of gives the impression here that the server loop accepts and produces messages that are multiple bytes ...\n\nI got the same impression from the original implementation:\n\n```\nauto request \u003d LauncherAction::kPowerwash;\nauto bytes_sent \u003d monitor_socket-\u003eSend(\u0026request, sizeof(request), 0);\n```\n\nNothing about that snippet indicates it\u0027s a single byte, and if the protocol is ever changed to use multi-byte messages only the new code will be correct, but there will be no warning if the old version is still in place.",
+      "parentUuid": "a854b984_6816aaf7",
       "range": {
         "startLine": 80,
         "startChar": 20,
