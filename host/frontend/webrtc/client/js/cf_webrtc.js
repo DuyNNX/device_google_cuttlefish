@@ -177,6 +177,9 @@ class DeviceConnection {
     this.#streams = {};
     this.#streamPromiseResolvers = {};
 
+    pc.addEventListener('addtrack', e => {
+      console.debug('Got remote stream from addtrack: ', e);
+    });
     pc.addEventListener('track', e => {
       console.debug('Got remote stream: ', e);
       for (const stream of e.streams) {
@@ -217,6 +220,10 @@ class DeviceConnection {
 
   get cameraEnabled() {
     return this.#cameraSenders && this.#cameraSenders.length > 0;
+  }
+
+  hasStream(stream_id) {
+    return stream_id in this.#streams;
   }
 
   getStream(stream_id) {
@@ -507,6 +514,9 @@ class Controller {
     // renegotiations.
     this.#pc.addEventListener('icecandidate', evt => {
       if (evt.candidate) this.#sendIceCandidate(evt.candidate);
+    });
+    this.#pc.addEventListener('negotiationneeded', evt => {
+      console.debug('negotiationneeded', evt);
     });
     this.#serverConnector.sendToDevice(
         {type: 'request-offer', ice_servers: infraConfig.ice_servers});
