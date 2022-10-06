@@ -41,7 +41,8 @@ class InstanceDatabase {
   bool IsEmpty() const;
 
   // returns CF_ERR if the home_directory is already taken
-  Result<void> AddInstanceGroup(const std::string& home_dir,
+  Result<void> AddInstanceGroup(const std::string& group_name,
+                                const std::string& home_dir,
                                 const std::string& host_binaries_dir);
 
   Result<void> AddInstance(const LocalInstanceGroup* group, const unsigned id,
@@ -96,6 +97,8 @@ class InstanceDatabase {
   // actual Find implementations
   Result<Set<const LocalInstanceGroup*>> FindGroupsByHome(
       const Value& home) const;
+  Result<Set<const LocalInstanceGroup*>> FindGroupsByGroupName(
+      const Value& group_name) const;
   Result<Set<const LocalInstance*>> FindInstancesById(const Value& id) const;
   Result<Set<const LocalInstance*>> FindInstancesByInstanceName(
       const Value& instance_specific_name) const;
