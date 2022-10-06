@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f021510_f7e0ba46",
+        "filename": "host/commands/cvd/unittests/instance_database_test_helper.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-06T19:42:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "472fc4e3_9148fe73",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 62
+      },
+      "revId": "1ddb6a808b21dcabeefef0ebdc1cad7e03067b1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df2677de_0b95feb1",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-04T21:18:01Z",
       "side": 1,
       "message": "Should this provide a third `mode` argument? `SharedFD::Open` [defaults to 0](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/fs/shared_fd.h;l\u003d130;drc\u003d11d43859409a0930f65f14deabbe52bcb83c7640).\n\nThis may create a file with mode `0`.",
+      "range": {
+        "startLine": 68,
+        "startChar": 22,
+        "endLine": 68,
+        "endChar": 68
+      },
+      "revId": "1ddb6a808b21dcabeefef0ebdc1cad7e03067b1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3215bbc4_7afa3086",
+        "filename": "host/commands/cvd/unittests/instance_database_test_helper.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-06T19:42:28Z",
+      "side": 1,
+      "message": "The file did not exist and only should exists. And, the parent directory will be deleted recursively. \n\nChanged `Open` to `Create` with an effective mode 0600",
+      "parentUuid": "df2677de_0b95feb1",
       "range": {
         "startLine": 68,
         "startChar": 22,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ddb4718_b060d975",
+        "filename": "host/commands/cvd/unittests/instance_database_test_helper.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-06T19:42:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e56e3280_e180b9fa",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 20
+      },
+      "revId": "1ddb6a808b21dcabeefef0ebdc1cad7e03067b1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54da0268_361ce861",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-10-04T21:18:01Z",
       "side": 1,
       "message": "nit: could this be\n\n    using cuttlefish::instance_db::unittest::CvdInstanceDatabaseTest;",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 63
+      },
+      "revId": "1ddb6a808b21dcabeefef0ebdc1cad7e03067b1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c463442_319f366b",
+        "filename": "host/commands/cvd/unittests/test_instance_database.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-06T19:42:28Z",
+      "side": 1,
+      "message": "After having a better understanding how gtest components are converted into C++ language components, I\u0027d think these tests should be in `cuttlefish::instance_db` namespace. I\u0027d consider moving them further into `unittest` sub-namespace later on.",
+      "parentUuid": "54da0268_361ce861",
       "range": {
         "startLine": 24,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81edad48_3c6e0edf",
+        "filename": "host/commands/cvd/unittests/test_instance_database.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-06T19:42:28Z",
+      "side": 1,
+      "message": "Thank you so much for the reviews! The tests are re-written.\n\nFirstly, mixing a few different actions in one test made it hard to understand, I guess. Thus, it\u0027s testing one action/behavior per test. \n\nRegarding the set up/configuration, the goal is to make the configuration code as obvious at a glance as possible, I guess. The reason why the previous patch set was very hard to understand was, I think, not just because of `Homes()`.\n\nWhile we avoid complicated set ups as much as possible, I believe these are minimally needed:\n 1. Creating a tmp directory for a workspace (where fake `ANDROID_HOST_OUT` and `HOME` directories are populated as required.)\n 2. Creating a mock host tool directory that has `launch_cvd` in it\n 3. For some tests, pre-creates valid `LocalInstanceGroup`s so we can test adding/searching `LocalInstances` that must belong to a `LocalInstanceGroup`.\n\nAccording to the unit testing practice guide, the set up, action, and checking parts are separated in the source code. Depending on what we check, the last two may be integrated.",
+      "parentUuid": "0d2cf22f_2062bfe7",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 32
+      },
+      "revId": "1ddb6a808b21dcabeefef0ebdc1cad7e03067b1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91a36640_9caca3b0",
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b08b8df7_8e7e2b6c",
+        "filename": "host/commands/cvd/unittests/test_instance_database.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-06T19:42:28Z",
+      "side": 1,
+      "message": "Sorry about that, and thank you! The documentation helped a lot, and the tests are re-designed.",
+      "parentUuid": "91a36640_9caca3b0",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 47
+      },
+      "revId": "1ddb6a808b21dcabeefef0ebdc1cad7e03067b1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eaad3182_563ac157",
@@ -152,6 +296,30 @@
       "writtenOn": "2022-10-04T21:18:01Z",
       "side": 1,
       "message": "The [style guide](https://google.github.io/styleguide/cppguide.html#Namespaces) writes\n\n\u003e Do not use using-directives (e.g., `using namespace foo`)\n\nwith no qualifications.",
+      "range": {
+        "startLine": 124,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 41
+      },
+      "revId": "1ddb6a808b21dcabeefef0ebdc1cad7e03067b1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebec57ee_85a70cbe",
+        "filename": "host/commands/cvd/unittests/test_instance_database.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-06T19:42:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eaad3182_563ac157",
       "range": {
         "startLine": 124,
         "startChar": 4,
