@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70672741_f9baeded",
+        "filename": "tests/utils/src/com/android/cuttlefish/tests/utils/CuttlefishControlLocalRunner.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-10-07T15:05:43Z",
+      "side": 1,
+      "message": "nit -- For ACLOUD_CUTTLEFISH_CONFIG, runtimeDirectoryPath looks like `/tmp/acloud_cvd_temp/local-instance-1/cuttlefish_runtime/instances/cvd-1/`.\n\nWould be there any needs for the path `/tmp/acloud_cvd_temp/local-instance-1/cuttlefish_runtime`?",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 85
+      },
+      "revId": "4002ce503fd47060afeee6f1ba2145598f0d3750",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c895df5c_79e9a29a",
+        "filename": "tests/wmediumd_control/src/com/android/cuttlefish/tests/WmediumdControlE2eTest.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-10-07T15:05:43Z",
+      "side": 1,
+      "message": "Fix typo : wmediumdBinary and wmediumdServer",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 0
+      },
+      "revId": "4002ce503fd47060afeee6f1ba2145598f0d3750",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
