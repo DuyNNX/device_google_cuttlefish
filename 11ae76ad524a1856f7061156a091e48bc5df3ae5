@@ -16,6 +16,29 @@
       "message": "Jeongik and Sundong. Since android.hardware.wifi service is generic we no longer need to put it in a CF specific APEX (here, com.google.cf.wifi_hwsim). It\u0027s moved out of hwsim APEX and put into a new APEX (com.android.hardware.wifi).\n\nThis also removes duplicate definitions (`service` in .rc file and `\u003chal\u003e` entry in .xml file).",
       "revId": "11ae76ad524a1856f7061156a091e48bc5df3ae5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff623b15_579962c0",
+        "filename": "apex/com.google.cf.wifi_hwsim/file_contexts",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2022-10-07T22:39:18Z",
+      "side": 1,
+      "message": "nit: please remove this line as well.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 85
+      },
+      "revId": "11ae76ad524a1856f7061156a091e48bc5df3ae5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
