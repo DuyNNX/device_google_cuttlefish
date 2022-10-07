@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36b573b5_26d3543a",
+        "filename": "host/commands/cvd/unittests/instance_database_test_helper.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-07T22:24:17Z",
+      "side": 1,
+      "message": "nit^2: probably not relevant to this use case, but one difference with the command `touch` is that `Creat` defaults to `O_CREAT|O_WRONLY|O_TRUNC`. `touch` on the command line won\u0027t wipe the current contents of the file, but `O_TRUNC` does.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 32
+      },
+      "revId": "59b1d8298eb2051d5bcfbaf9e7f1307ee5684d68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

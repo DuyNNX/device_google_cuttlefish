@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41339168_552c9eb0",
+        "filename": "host/commands/cvd/unittests/test_instance_database.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-07T22:24:17Z",
+      "side": 1,
+      "message": "Can this write the failure reason? i.e.\n\n```\nif (auto exists \u003d EnsureDirectoryExists(home); !exists) {\n  GTEST_SKIP() \u003c\u003c exists.error().Trace();\n}\n```\n\nSame for the other `GTEST_SKIP();` calls based on `Result`s.",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 17
+      },
+      "revId": "a062be492aa631477cdc0c6bbf7851334868bdd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
