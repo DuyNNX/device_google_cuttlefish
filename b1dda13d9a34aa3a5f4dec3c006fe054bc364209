@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6960db6a_2d08e39a",
+        "filename": "host/frontend/webrtc/display_handler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-10-07T00:02:22Z",
+      "side": 1,
+      "message": "you could use a reference to indicate this is borrowed and can\u0027t be `nullptr`",
+      "range": {
+        "startLine": 68,
+        "startChar": 27,
+        "endLine": 68,
+        "endChar": 29
+      },
+      "revId": "b1dda13d9a34aa3a5f4dec3c006fe054bc364209",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
