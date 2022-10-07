@@ -16,6 +16,24 @@
       "message": "the names of this file and the class within seem to indicate there will be more XAction classes here. Could you elaborate on the purpose of those classes (in comments preferably)? In particularly curious about why the class is preferred over a utility function taking 2 parameters.",
       "revId": "55785b9fa46476c9651283790c4de45662c2aaec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66bac6bf_cfe345cf",
+        "filename": "host/commands/remote/actions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-10-07T22:55:26Z",
+      "side": 1,
+      "message": "Added some comments in the header file, the motivation behind this design is to implement the decorator pattern so we can implement common functionalities for all the actions, i.e check if the LOAS token is up to date, this is something that it\u0027s going to be visible in the implementation file .cc,adding this implementation detail to the public interface could be overwhelming.",
+      "parentUuid": "bc1d632c_da7ff211",
+      "revId": "55785b9fa46476c9651283790c4de45662c2aaec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
