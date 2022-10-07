@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc1d632c_da7ff211",
+        "filename": "host/commands/remote/actions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-10-07T16:53:02Z",
+      "side": 1,
+      "message": "the names of this file and the class within seem to indicate there will be more XAction classes here. Could you elaborate on the purpose of those classes (in comments preferably)? In particularly curious about why the class is preferred over a utility function taking 2 parameters.",
+      "revId": "55785b9fa46476c9651283790c4de45662c2aaec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
