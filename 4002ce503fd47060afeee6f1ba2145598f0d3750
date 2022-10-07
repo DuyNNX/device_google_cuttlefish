@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64369dc1_8b451441",
+        "filename": "tests/utils/src/com/android/cuttlefish/tests/utils/CuttlefishControlLocalRunner.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-10-07T21:28:03Z",
+      "side": 1,
+      "message": "IIUC, `launch_cvd` originally created `~/cuttlefish_runtime/`. Then, I believe it started to create `~/cuttlefish_runtime.\u003cinstance number\u003e` and to symlink `~/cuttlefish_runtime` to `~/cuttlefish_runtime.1` for backwards compatibility. Finally, now `launch_cvd` creates `~/cuttlefish/instances/\u003cinstance name\u003e` and symlinks both `~/cuttlefish_runtime` and `~/cuttlefish_runtime.1` to `~/cuttlefish/instances/cvd-1`.\n\n\u003e Would be there any needs for the path `/tmp/acloud_cvd_temp/local-instance-1/cuttlefish_runtime`?\n\nI believe `/tmp/acloud_cvd_temp/local-instance-1/cuttlefish_runtime` might actually be effectively the individual instance\u0027s `$HOME` directory as set by `acloud` whereas we really want the individual instance\u0027s runtime directory which is the more nested directory. Please correct me if this is wrong.",
+      "parentUuid": "70672741_f9baeded",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 85
+      },
+      "revId": "4002ce503fd47060afeee6f1ba2145598f0d3750",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c895df5c_79e9a29a",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-07T15:05:43Z",
       "side": 1,
       "message": "Fix typo : wmediumdBinary and wmediumdServer",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 0
+      },
+      "revId": "4002ce503fd47060afeee6f1ba2145598f0d3750",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e645a9e3_e000252c",
+        "filename": "tests/wmediumd_control/src/com/android/cuttlefish/tests/WmediumdControlE2eTest.java",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-10-07T21:28:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c895df5c_79e9a29a",
       "range": {
         "startLine": 76,
         "startChar": 0,
