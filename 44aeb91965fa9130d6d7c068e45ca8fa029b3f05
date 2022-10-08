@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49019833_07f2950c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1965505
+      },
+      "writtenOn": "2022-10-08T00:16:41Z",
+      "side": 1,
+      "message": "Deleted the file_contexts line.  Thanks for catching that!",
+      "revId": "44aeb91965fa9130d6d7c068e45ca8fa029b3f05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

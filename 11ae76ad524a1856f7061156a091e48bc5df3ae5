@@ -39,6 +39,30 @@
       },
       "revId": "11ae76ad524a1856f7061156a091e48bc5df3ae5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8930713a_8acdf64d",
+        "filename": "apex/com.google.cf.wifi_hwsim/file_contexts",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1965505
+      },
+      "writtenOn": "2022-10-08T00:16:41Z",
+      "side": 1,
+      "message": "Removed the nitpick line.  Including the git commit comment:\n\nAOSP counterpart of wifi hal apex\n\nBug: 247018693\nTest: CtsWifiTestCases\nChange-Id: I3202e9b2c7c5992caad0172c530d1fae77155cb9\n\n Date:      Fri Oct 7 21:58:39 2022 +0000\n\n On branch bugfix_247018693\n Your branch is ahead of \u0027aosp/master\u0027 by 1 commit.\n   (use \"git push\" to publish your local commits)\n\n Changes to be committed:\n       modified:   apex/com.google.cf.wifi_hwsim/com.google.cf.wifi_hwsim.rc\n       modified:   apex/com.google.cf.wifi_hwsim/com.google.cf.wifi_hwsim.xml\n       modified:   apex/com.google.cf.wifi_hwsim/file_contexts\n       modified:   shared/device.mk",
+      "parentUuid": "ff623b15_579962c0",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 85
+      },
+      "revId": "11ae76ad524a1856f7061156a091e48bc5df3ae5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
