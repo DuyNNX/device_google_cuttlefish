@@ -63,6 +63,30 @@
       },
       "revId": "11ae76ad524a1856f7061156a091e48bc5df3ae5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca4a14e2_5c4d0a0e",
+        "filename": "apex/com.google.cf.wifi_hwsim/file_contexts",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2022-10-08T00:27:18Z",
+      "side": 1,
+      "message": "Out of curiosity, why did you include the git commit comment?",
+      "parentUuid": "8930713a_8acdf64d",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 85
+      },
+      "revId": "11ae76ad524a1856f7061156a091e48bc5df3ae5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
