@@ -19,16 +19,16 @@
 #include <string>
 
 #include "common/libs/utils/files.h"
-#include "load_configs_parser.h"
+#include "host/commands/cvd/parser/load_configs_parser.h"
 
 namespace cuttlefish {
 
 // json parameters definitions
-std::map<std::string, Json::ValueType> configskeyMap = {
+static std::map<std::string, Json::ValueType> kConfigsKeyMap = {
     {"instances", Json::ValueType::arrayValue}};
 
 // Validate data Name and type
-bool validateTypo(const Json::Value& root,
+bool ValidateTypo(const Json::Value& root,
                   std::map<std::string, Json::ValueType>& map) {
   for (const std::string& flag : root.getMemberNames()) {
     if (map.count(flag) == 0) {
@@ -36,7 +36,7 @@ bool validateTypo(const Json::Value& root,
                    << " not recognized";
       return false;
     }
-    if (!root["flag"].isConvertibleTo(map["flag"])) {
+    if (!root[flag].isConvertibleTo(map[flag])) {
       LOG(WARNING) << "Invalid flag type " << flag;
       return false;
     }
@@ -64,7 +64,7 @@ bool ParseJsonFile(std::string file_path, Json::Value& root) {
 
   LOG(DEBUG) << "Loading file completed";
 
-  Json::Reader reader;  //  Reader
+  Json::Reader reader;
   if (!reader.parse(strjson, root)) {
     LOG(WARNING) << "Loading/Parsing JSON file failed";
     return false;
@@ -74,7 +74,7 @@ bool ParseJsonFile(std::string file_path, Json::Value& root) {
 }
 
 bool ValidateJsonCfConfigs(const Json::Value& root) {
-  if (!validateTypo(root, configskeyMap)) {
+  if (!ValidateTypo(root, kConfigsKeyMap)) {
     LOG(WARNING) << "Typo in config main parameters";
     return false;
   }
@@ -100,7 +100,7 @@ bool ParseCvdConfigs(const Json::Value& root,
     return false;
   }
 
-  SerializeConfigs(root, serialized_data);
+  GenerateNumInstancesFlag(root, serialized_data);
   return true;
 }
 
