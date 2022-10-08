@@ -62,7 +62,6 @@ cc_test_host {
         "libgmock",
     ],
     srcs: [
-        "unittest/main_test.cc",
         "unittest/flags_parser_test.cc",
     ],
     defaults: ["cvd_load_defaults"],
