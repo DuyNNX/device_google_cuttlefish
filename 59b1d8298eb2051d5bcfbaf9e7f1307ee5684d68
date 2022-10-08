@@ -22,6 +22,30 @@
       },
       "revId": "59b1d8298eb2051d5bcfbaf9e7f1307ee5684d68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aaa948f_119a9fbd",
+        "filename": "host/commands/cvd/unittests/instance_database_test_helper.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-08T18:12:34Z",
+      "side": 1,
+      "message": "Thank you! For this one, I only need to create a new file under a freshly created tmp directory.",
+      "parentUuid": "36b573b5_26d3543a",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 32
+      },
+      "revId": "59b1d8298eb2051d5bcfbaf9e7f1307ee5684d68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

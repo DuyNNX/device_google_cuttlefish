@@ -22,6 +22,30 @@
       },
       "revId": "a062be492aa631477cdc0c6bbf7851334868bdd5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "911af865_6bafb610",
+        "filename": "host/commands/cvd/unittests/test_instance_database.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-08T18:12:34Z",
+      "side": 1,
+      "message": "Done. I guess somehow `GTEST_SKIP()` with `Trace()`/`Message()` stopped the entire remaining test. Did not have time to dig out. Instead, used a custom enum class/string to record errors that caused `GTEST_SKIP()`",
+      "parentUuid": "41339168_552c9eb0",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 17
+      },
+      "revId": "a062be492aa631477cdc0c6bbf7851334868bdd5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
