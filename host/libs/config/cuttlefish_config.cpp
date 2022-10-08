@@ -60,17 +60,14 @@ int InstanceFromString(std::string instance_str) {
 }
 
 int InstanceFromEnvironment() {
-  static constexpr char kInstanceEnvironmentVariable[] = "CUTTLEFISH_INSTANCE";
-
-  // CUTTLEFISH_INSTANCE environment variable
-  std::string instance_str = StringFromEnv(kInstanceEnvironmentVariable, "");
+  std::string instance_str = StringFromEnv(kCuttlefishInstanceEnvVarName, "");
   if (instance_str.empty()) {
     // Try to get it from the user instead
     instance_str = StringFromEnv("USER", "");
 
     if (instance_str.empty()) {
-      LOG(DEBUG) << "CUTTLEFISH_INSTANCE and USER unset, using instance id "
-                 << kDefaultInstance;
+      LOG(DEBUG) << kCuttlefishInstanceEnvVarName
+                 << " and USER unset, using instance id " << kDefaultInstance;
       return kDefaultInstance;
     }
     if (!android::base::StartsWith(instance_str, kVsocUserPrefix)) {
@@ -183,10 +180,6 @@ bool CuttlefishConfig::enable_gpu_angle() const {
   return (*dictionary_)[kEnableGpuAngle].asBool();
 }
 
-static constexpr char kCpus[] = "cpus";
-int CuttlefishConfig::cpus() const { return (*dictionary_)[kCpus].asInt(); }
-void CuttlefishConfig::set_cpus(int cpus) { (*dictionary_)[kCpus] = cpus; }
-
 static constexpr char kMemoryMb[] = "memory_mb";
 int CuttlefishConfig::memory_mb() const {
   return (*dictionary_)[kMemoryMb].asInt();
@@ -195,39 +188,12 @@ void CuttlefishConfig::set_memory_mb(int memory_mb) {
   (*dictionary_)[kMemoryMb] = memory_mb;
 }
 
-static constexpr char kDisplayConfigs[] = "display_configs";
-static constexpr char kXRes[] = "x_res";
-static constexpr char kYRes[] = "y_res";
-static constexpr char kDpi[] = "dpi";
-static constexpr char kRefreshRateHz[] = "refresh_rate_hz";
-std::vector<CuttlefishConfig::DisplayConfig>
-CuttlefishConfig::display_configs() const {
-  std::vector<DisplayConfig> display_configs;
-  for (auto& display_config_json : (*dictionary_)[kDisplayConfigs]) {
-    DisplayConfig display_config = {};
-    display_config.width = display_config_json[kXRes].asInt();
-    display_config.height = display_config_json[kYRes].asInt();
-    display_config.dpi = display_config_json[kDpi].asInt();
-    display_config.refresh_rate_hz =
-        display_config_json[kRefreshRateHz].asInt();
-    display_configs.emplace_back(std::move(display_config));
-  }
-  return display_configs;
+static constexpr char kDdrMemMb[] = "ddr_mem_mb";
+int CuttlefishConfig::ddr_mem_mb() const {
+  return (*dictionary_)[kDdrMemMb].asInt();
 }
-void CuttlefishConfig::set_display_configs(
-    const std::vector<DisplayConfig>& display_configs) {
-  Json::Value display_configs_json(Json::arrayValue);
-
-  for (const DisplayConfig& display_configs : display_configs) {
-    Json::Value display_config_json(Json::objectValue);
-    display_config_json[kXRes] = display_configs.width;
-    display_config_json[kYRes] = display_configs.height;
-    display_config_json[kDpi] = display_configs.dpi;
-    display_config_json[kRefreshRateHz] = display_configs.refresh_rate_hz;
-    display_configs_json.append(display_config_json);
-  }
-
-  (*dictionary_)[kDisplayConfigs] = display_configs_json;
+void CuttlefishConfig::set_ddr_mem_mb(int ddr_mem_mb) {
+  (*dictionary_)[kDdrMemMb] = ddr_mem_mb;
 }
 
 void CuttlefishConfig::SetPath(const std::string& key,
@@ -235,14 +201,6 @@ void CuttlefishConfig::SetPath(const std::string& key,
   if (!path.empty()) {
     (*dictionary_)[key] = AbsolutePath(path);
   }
-}
-
-static constexpr char kGdbPort[] = "gdb_port";
-int CuttlefishConfig::gdb_port() const {
-  return (*dictionary_)[kGdbPort].asInt();
-}
-void CuttlefishConfig::set_gdb_port(int port) {
-  (*dictionary_)[kGdbPort] = port;
 }
 
 static constexpr char kDeprecatedBootCompleted[] = "deprecated_boot_completed";
@@ -411,30 +369,6 @@ bool CuttlefishConfig::run_as_daemon() const {
 }
 void CuttlefishConfig::set_run_as_daemon(bool run_as_daemon) {
   (*dictionary_)[kRunAsDaemon] = run_as_daemon;
-}
-
-static constexpr char kDataPolicy[] = "data_policy";
-std::string CuttlefishConfig::data_policy() const {
-  return (*dictionary_)[kDataPolicy].asString();
-}
-void CuttlefishConfig::set_data_policy(const std::string& data_policy) {
-  (*dictionary_)[kDataPolicy] = data_policy;
-}
-
-static constexpr char kBlankDataImageMb[] = "blank_data_image_mb";
-int CuttlefishConfig::blank_data_image_mb() const {
-  return (*dictionary_)[kBlankDataImageMb].asInt();
-}
-void CuttlefishConfig::set_blank_data_image_mb(int blank_data_image_mb) {
-  (*dictionary_)[kBlankDataImageMb] = blank_data_image_mb;
-}
-
-static constexpr char kBootloader[] = "bootloader";
-std::string CuttlefishConfig::bootloader() const {
-  return (*dictionary_)[kBootloader].asString();
-}
-void CuttlefishConfig::set_bootloader(const std::string& bootloader) {
-  SetPath(kBootloader, bootloader);
 }
 
 static constexpr char kBootSlot[] = "boot_slot";

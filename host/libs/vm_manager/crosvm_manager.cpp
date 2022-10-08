@@ -77,7 +77,8 @@ std::vector<std::string> CrosvmManager::ConfigureGraphics(
     return {
       "androidboot.cpuvulkan.version=0",
       "androidboot.hardware.gralloc=minigbm",
-      "androidboot.hardware.hwcomposer=drm",
+      "androidboot.hardware.hwcomposer=ranchu",
+      "androidboot.hardware.hwcomposer.mode=client",
       "androidboot.hardware.egl=mesa",
       // No "hardware" Vulkan support, yet
       "androidboot.opengles.version=196608"};  // OpenGL ES 3.0
@@ -109,13 +110,25 @@ std::string CrosvmManager::ConfigureBootDevices(int num_disks) {
 }
 
 constexpr auto crosvm_socket = "crosvm_control.sock";
+constexpr auto process_restarter = "process_restarter";
 
 Result<std::vector<Command>> CrosvmManager::StartCommands(
     const CuttlefishConfig& config) {
   auto instance = config.ForDefaultInstance();
+
   CrosvmBuilder crosvm_cmd;
-  crosvm_cmd.SetBinary(config.crosvm_binary());
-  crosvm_cmd.AddControlSocket(GetControlSocketPath(instance, crosvm_socket));
+  crosvm_cmd.Cmd().SetExecutableAndName(HostBinaryPath(process_restarter));
+  crosvm_cmd.Cmd().AddParameter(kCrosvmVmResetExitCode);
+  crosvm_cmd.Cmd().AddParameter(config.crosvm_binary());
+  // Flag allows exit codes other than 0 or 1, must be before command argument
+  crosvm_cmd.Cmd().AddParameter("--extended-status");
+  crosvm_cmd.Cmd().AddParameter("run");
+  crosvm_cmd.AddControlSocket(GetControlSocketPath(instance, crosvm_socket),
+                              config.crosvm_binary());
+
+  if (HostArch() == Arch::X86_64) {
+    crosvm_cmd.Cmd().AddParameter("--no-i8042");
+  }
 
   if (!config.smt()) {
     crosvm_cmd.Cmd().AddParameter("--no-smt");
@@ -136,9 +149,9 @@ Result<std::vector<Command>> CrosvmManager::StartCommands(
     crosvm_cmd.Cmd().AddParameter("--protected-vm");
   }
 
-  if (config.gdb_port() > 0) {
-    CF_EXPECT(config.cpus() == 1, "CPUs must be 1 for crosvm gdb mode");
-    crosvm_cmd.Cmd().AddParameter("--gdb=", config.gdb_port());
+  if (instance.gdb_port() > 0) {
+    CF_EXPECT(instance.cpus() == 1, "CPUs must be 1 for crosvm gdb mode");
+    crosvm_cmd.Cmd().AddParameter("--gdb=", instance.gdb_port());
   }
 
   const auto gpu_capture_enabled = !config.gpu_capture_binary().empty();
@@ -165,7 +178,7 @@ Result<std::vector<Command>> CrosvmManager::StartCommands(
                                   gpu_common_3d_string, gpu_angle_string);
   }
 
-  for (const auto& display_config : config.display_configs()) {
+  for (const auto& display_config : instance.display_configs()) {
     crosvm_cmd.Cmd().AddParameter(
         "--gpu-display=", "width=", display_config.width, ",",
         "height=", display_config.height);
@@ -176,7 +189,7 @@ Result<std::vector<Command>> CrosvmManager::StartCommands(
 
   // crosvm_cmd.Cmd().AddParameter("--null-audio");
   crosvm_cmd.Cmd().AddParameter("--mem=", config.memory_mb());
-  crosvm_cmd.Cmd().AddParameter("--cpus=", config.cpus());
+  crosvm_cmd.Cmd().AddParameter("--cpus=", instance.cpus());
 
   auto disk_num = instance.virtual_disk_paths().size();
   CF_EXPECT(VmManager::kMaxDisks >= disk_num,
@@ -194,7 +207,7 @@ Result<std::vector<Command>> CrosvmManager::StartCommands(
     auto touch_type_parameter =
         config.enable_webrtc() ? "--multi-touch=" : "--single-touch=";
 
-    auto display_configs = config.display_configs();
+    auto display_configs = instance.display_configs();
     CF_EXPECT(display_configs.size() >= 1);
 
     for (int i = 0; i < display_configs.size(); ++i) {
@@ -373,7 +386,7 @@ Result<std::vector<Command>> CrosvmManager::StartCommands(
   }
 
   // This needs to be the last parameter
-  crosvm_cmd.Cmd().AddParameter("--bios=", config.bootloader());
+  crosvm_cmd.Cmd().AddParameter("--bios=", instance.bootloader());
 
   // TODO(b/199103204): remove this as well when PRODUCT_ENFORCE_MAC80211_HWSIM
   // is removed

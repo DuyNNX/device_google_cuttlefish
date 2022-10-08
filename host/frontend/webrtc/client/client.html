@@ -24,6 +24,17 @@
     </head>
 
     <body>
+      <script>
+        // Set the theme as soon as possible, before most elements in the UI
+        //  have been loaded.
+        const params = new URLSearchParams(location.search);
+        let theme = params.get("theme");
+        if (theme === "light") {
+          document.querySelector('body').classList.add('light-theme');
+        } else if (theme === "dark") {
+          document.querySelector('body').classList.add('dark-theme');
+        }
+      </script>
       <div id="loader"></div>
       <div id="error-message-div">
         <h3 id="error-message" class="hidden">
@@ -31,20 +42,7 @@
         </h3>
       </div>
       <section id="device-connection">
-        <div id='header'>
-          <div id='app-controls'>
-            <div id="keyboard-capture-control" title="Capture Keyboard"></div>
-            <div id="mic-capture-control" title="Capture Microphone"></div>
-            <div id="camera-control" title="Capture Camera"></div>
-            <div id="audio-playback-control" title="Play audio">
-              <audio id="device-audio"></audio>
-            </div>
-            <div id="record-video-control" title="Capture Display as Webm"></div>
-          </div>
-          <div id='status-div'>
-            <h3 id='status-message' class='connecting'>Connecting to device</h3>
-          </div>
-        </div>
+        <audio id="device-audio"></audio>
         <div id='controls-and-displays'>
           <div id='control-panel-default-buttons' class='control-panel-column'>
             <button id='power_btn' title='Power' disabled='true' class='material-icons'>power_settings_new</button>
@@ -57,13 +55,19 @@
             <button id='back_btn' title='Back' disabled='true' class='material-icons'>arrow_back</button>
             <button id='home_btn' title='Home' disabled='true' class='material-icons'>home</button>
             <button id='menu_btn' title='Menu' disabled='true' class='material-icons'>menu</button>
-            <button id='rotate_btn' title='Rotate' disabled='true' class='material-icons' data-adb="true">screen_rotation</button>
+            <button id='rotate_left_btn' title='Rotate left' disabled='true' class='material-icons' data-adb="true">rotate_90_degrees_ccw</button>
+            <button id='rotate_right_btn' title='Rotate right' disabled='true' class='material-icons' data-adb="true">rotate_90_degrees_cw</button>
             <button id='volume_up_btn' title='Volume up' disabled='true' class='material-icons'>volume_up</button>
             <button id='volume_down_btn' title='Volume down' disabled='true' class='material-icons'>volume_down</button>
+            <button id='volume_off_btn' title='Volume off' class='material-icons'>volume_off</button>
+            <button id='camera_off_btn' title='Capture camera' class='material-icons'>videocam_off</button>
+            <button id='record_video_btn' title='Record screen' class='material-icons'>movie_creation</button>
             <button id='mic_btn' title='Microphone' disabled='true' class='material-icons'>mic</button>
+            <button id='location-modal-button' title='location console' class='material-icons'>location_on </button>
           </div>
           <div id='control-panel-custom-buttons' class='control-panel-column'></div>
-          <div id='device-displays'>
+          <!-- tabindex="-1" allows this element to capture keyboard events -->
+          <div id='device-displays' tabindex="-1">
           </div>
         </div>
       </section>
@@ -154,13 +158,74 @@
             <div colspan='2'><textarea id='bluetooth-console-view' readonly rows='10' cols='60'></textarea></div>
             <div width='1'><p id='bluetooth-console-cmd-label'>Command:</p></div>
             <div width='100'><input id='bluetooth-console-input' type='text'></input></div>
+      </div>
+    </div>
+  </div>
+
+  <div id='location-modal' class='modal-wrapper'>
+
+    <!-- location-prompt-modal modal -->
+    <div id='location-prompt-modal' class='modal'>
+      <div id='location-prompt-modal-header' class='modal-header'>
+        <h2>Location</h2>
+        <button id='location-prompt-modal-close' title='Close' class='material-icons modal-close'>close</button>
+      </div>
+      <div>
+        <div id='location-prompt-text' class='location-text'>
+          <div class='location-button'>
+            <button id='location-set-wizard' title='Set location' class='modal-button-highlight'>Set Location</button>
+            <button id='locations-import-wizard' title='Import locations' class='modal-button'>Import Locations</button>
           </div>
         </div>
       </div>
+    </div>
+  </div>
+  <!-- location-set modal -->
+  <div id='location-set-modal' class='modal'>
+    <div id='location-set-modal-header' class='modal-header'>
+      <h2>Set Location</h2>
+      <button id='location-set-modal-close' title='Close' class='material-icons modal-close'>close</button>
+    </div>
+    <div>
+      <div class='location-text-field'><input type=number step=0.01 min="-180" max="180" value=-122.083 id='location-set-longitude' placeholder="Longitude" required></input></div>
+      <div class='location-text-field'><input type=number step=0.01 min="-90" max="90" value=37.415 id='location-set-latitude' placeholder="Latitude" required></input></div>
+      <div class='location-text-field'><input type=number step=0.01 value=0.0 id='location-set-altitude' placeholder="Elevation"required></input>
+    </div>
+      <div class='location-button'>
+        <button id='location-set-confirm' title='Confirm Location' class='modal-button-highlight'>Update Location</button>
+        <button id='location-set-cancel' title='Cancel' class='modal-button'>Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- locations-import modal -->
+  <div id='locations-import-modal' class='modal'>
+    <div id='locations-import-modal-header' class='modal-header'>
+      <h2>Import Locations</h2>
+      <button id='locations-import-modal-close' title='Close' class='material-icons modal-close'>close</button>
+    </div>
+
+          <div class='location-text'>
+            <input type='file' id='locations_select_file' accept=".gpx, .kml">
+            <button id='locations-send-btn' title='Send Locations' class='modal-button-highlight'>Send Locations</button>
+
+          </div>
+
+  </div>
+
        <script src="js/adb.js"></script>
+       <script src="js/location.js"></script>
        <script src="js/rootcanal.js"></script>
        <script src="js/cf_webrtc.js" type="module"></script>
        <script src="js/controls.js"></script>
        <script src="js/app.js"></script>
+       <template id="display-template">
+         <div class="device-display">
+           <div class="device-display-info"></div>
+           <div class="device-video-container">
+             <video autoplay muted class="device-display-video"></video>
+           </div>
+         </div>
+       </template>
     </body>
 </html>
