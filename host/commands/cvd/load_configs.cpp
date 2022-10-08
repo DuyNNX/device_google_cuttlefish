@@ -54,6 +54,7 @@ class LoadConfigsCommand : public CvdServerHandler {
     auto invocation = ParseInvocation(request.Message());
     return invocation.command == "load";
   }
+
   Result<cvd::Response> Handle(const RequestWithStdio& request) override {
     std::unique_lock interrupt_lock(interrupt_mutex_);
     if (interrupted_) {
@@ -125,7 +126,6 @@ class LoadConfigsCommand : public CvdServerHandler {
     terminal) and will enable reporting automatically(to run automatically
     without question during launch)
     */
-
     launch_phone.add_args("cvd");
     launch_phone.add_args("start");
     launch_phone.add_args("--daemon");
