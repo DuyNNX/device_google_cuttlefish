@@ -24,13 +24,13 @@
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/subprocess.h"
+#include "host/commands/assemble_cvd/flags_defaults.h"
 #include "host/commands/start/filesystem_explorer.h"
 #include "host/commands/start/flag_forwarder.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/fetcher_config.h"
 #include "host/libs/config/host_tools_version.h"
 #include "host/libs/config/instance_nums.h"
-
 /**
  * If stdin is a tty, that means a user is invoking launch_cvd on the command
  * line and wants automatic file detection for assemble_cvd.
@@ -41,24 +41,28 @@
  * Controllable with a flag for extraordinary scenarios such as running from a
  * daemon which closes its own stdin.
  */
-DEFINE_bool(run_file_discovery, true,
+DEFINE_bool(run_file_discovery, CF_DEFAULTS_RUN_FILE_DISCOVERY,
             "Whether to run file discovery or get input files from stdin.");
-DEFINE_int32(num_instances, 1, "Number of Android guests to launch");
-DEFINE_string(report_anonymous_usage_stats, "", "Report anonymous usage "
-            "statistics for metrics collection and analysis.");
-DEFINE_int32(base_instance_num,
-             cuttlefish::GetInstance(),
-             "The instance number of the device created. When `-num_instances N`"
-             " is used, N instance numbers are claimed starting at this number.");
-DEFINE_string(instance_nums, "",
+DEFINE_int32(num_instances, CF_DEFAULTS_NUM_INSTANCES,
+             "Number of Android guests to launch");
+DEFINE_string(report_anonymous_usage_stats,
+              CF_DEFAULTS_REPORT_ANONYMOUS_USAGE_STATS,
+              "Report anonymous usage "
+              "statistics for metrics collection and analysis.");
+DEFINE_int32(
+    base_instance_num, CF_DEFAULTS_BASE_INSTANCE_NUM,
+    "The instance number of the device created. When `-num_instances N`"
+    " is used, N instance numbers are claimed starting at this number.");
+DEFINE_string(instance_nums, CF_DEFAULTS_INSTANCE_NUMS,
               "A comma-separated list of instance numbers "
               "to use. Mutually exclusive with base_instance_num.");
-DEFINE_string(verbosity, "INFO", "Console logging verbosity. Options are VERBOSE,"
-                                 "DEBUG,INFO,WARNING,ERROR");
-DEFINE_string(file_verbosity, "DEBUG",
+DEFINE_string(verbosity, CF_DEFAULTS_VERBOSITY,
+              "Console logging verbosity. Options are VERBOSE,"
+              "DEBUG,INFO,WARNING,ERROR");
+DEFINE_string(file_verbosity, CF_DEFAULTS_FILE_VERBOSITY,
               "Log file logging verbosity. Options are VERBOSE,DEBUG,INFO,"
               "WARNING,ERROR");
-DEFINE_bool(use_overlay, true,
+DEFINE_bool(use_overlay, CF_DEFAULTS_USE_OVERLAY,
             "Capture disk writes an overlay. This is a "
             "prerequisite for powerwash_cvd or multiple instances.");
 
@@ -117,19 +121,31 @@ std::string ValidateMetricsConfirmation(std::string use_metrics) {
       }
     }
   }
+
+  std::cout << "===================================================================\n";
+  std::cout << "NOTICE:\n\n";
+  std::cout << "By using this Android Virtual Device, you agree to\n";
+  std::cout << "Google Terms of Service (https://policies.google.com/terms).\n";
+  std::cout << "The Google Privacy Policy (https://policies.google.com/privacy)\n";
+  std::cout << "describes how Google handles information generated as you use\n";
+  std::cout << "Google Services.";
   char ch = !use_metrics.empty() ? tolower(use_metrics.at(0)) : -1;
   if (ch != 'n') {
-    std::cout << "===================================================================\n";
-    std::cout << "NOTICE:\n\n";
-    std::cout << "We collect usage statistics in accordance with our\n"
-                 "Content Licenses (https://source.android.com/setup/start/licenses),\n"
-                 "Contributor License Agreement (https://cla.developers.google.com/),\n"
-                 "Privacy Policy (https://policies.google.com/privacy) and\n"
-                 "Terms of Service (https://policies.google.com/terms).\n";
-    std::cout << "===================================================================\n\n";
     if (use_metrics.empty()) {
-      std::cout << "Do you accept anonymous usage statistics reporting (Y/n)?: ";
+      std::cout << "\n===================================================================\n";
+      std::cout << "Automatically send diagnostic information to Google, such as crash\n";
+      std::cout << "reports and usage data from this Android Virtual Device. You can\n";
+      std::cout << "adjust this permission at any time by running\n";
+      std::cout << "\"launch_cvd -report_anonymous_usage_stats=n\". (Y/n)?:";
+    } else {
+      std::cout << " You can adjust the permission for sending\n";
+      std::cout << "diagnostic information to Google, such as crash reports and usage\n";
+      std::cout << "data from this Android Virtual Device, at any time by running\n";
+      std::cout << "\"launch_cvd -report_anonymous_usage_stats=n\"\n";
+      std::cout << "===================================================================\n\n";
     }
+  } else {
+    std::cout << "\n===================================================================\n\n";
   }
   for (;;) {
     switch (ch) {
@@ -201,7 +217,11 @@ int main(int argc, char** argv) {
 
   auto instance_nums =
       cuttlefish::InstanceNumsCalculator().FromGlobalGflags().Calculate();
-  CHECK(instance_nums.ok()) << instance_nums.error();
+  if (!instance_nums.ok()) {
+    LOG(ERROR) << instance_nums.error().Message();
+    LOG(DEBUG) << instance_nums.error().Trace();
+    abort();
+  }
 
   if (cuttlefish::CuttlefishConfig::ConfigExists()) {
     auto previous_config = cuttlefish::CuttlefishConfig::Get();
@@ -221,7 +241,8 @@ int main(int argc, char** argv) {
 
   CHECK(instance_nums->size() > 0) << "Expected at least one instance";
   auto instance_num_str = std::to_string(*instance_nums->begin());
-  setenv("CUTTLEFISH_INSTANCE", instance_num_str.c_str(), /* overwrite */ 1);
+  setenv(cuttlefish::kCuttlefishInstanceEnvVarName, instance_num_str.c_str(),
+         /* overwrite */ 1);
 
 #if defined(__BIONIC__)
   // These environment variables are needed in case when Bionic is used.
@@ -261,7 +282,8 @@ int main(int argc, char** argv) {
     cuttlefish::SharedFD runner_stdin_in, runner_stdin_out;
     cuttlefish::SharedFD::Pipe(&runner_stdin_out, &runner_stdin_in);
     std::string instance_num_str = std::to_string(instance_num);
-    setenv("CUTTLEFISH_INSTANCE", instance_num_str.c_str(), /* overwrite */ 1);
+    setenv(cuttlefish::kCuttlefishInstanceEnvVarName, instance_num_str.c_str(),
+           /* overwrite */ 1);
 
     auto run_proc = StartRunner(std::move(runner_stdin_out),
                                 forwarder.ArgvForSubprocess(kRunnerBin));
