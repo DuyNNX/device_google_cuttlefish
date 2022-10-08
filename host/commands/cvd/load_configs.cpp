@@ -54,6 +54,7 @@ class LoadConfigsCommand : public CvdServerHandler {
     auto invocation = ParseInvocation(request.Message());
     return invocation.command == "load";
   }
+
   Result<cvd::Response> Handle(const RequestWithStdio& request) override {
     std::unique_lock interrupt_lock(interrupt_mutex_);
     if (interrupted_) {
