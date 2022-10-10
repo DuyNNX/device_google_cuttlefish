@@ -62,6 +62,54 @@
       },
       "revId": "fda657a847aee4b54319d9e4c2fcddf07eab7a88",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a3aeb23_6da2d6e4",
+        "filename": "shared/tv/sepolicy/vendor/hal_tv_hdmi_mock.te",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1068291
+      },
+      "writtenOn": "2022-10-10T08:53:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "999c5467_023ac78d",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 36
+      },
+      "revId": "fda657a847aee4b54319d9e4c2fcddf07eab7a88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56b57558_f770c8a4",
+        "filename": "shared/tv/sepolicy/vendor/hal_tv_hdmi_mock.te",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1068291
+      },
+      "writtenOn": "2022-10-10T08:53:29Z",
+      "side": 1,
+      "message": "I\u0027ve removed them, as they are not needed.",
+      "parentUuid": "81dd2e0f_3c1b226a",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 36
+      },
+      "revId": "fda657a847aee4b54319d9e4c2fcddf07eab7a88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
