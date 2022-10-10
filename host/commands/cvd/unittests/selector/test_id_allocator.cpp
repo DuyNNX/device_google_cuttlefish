@@ -19,7 +19,7 @@
 
 #include <gtest/gtest.h>
 
-#include "host/commands/cvd/unique_id_allocator.h"
+#include "host/commands/cvd/selector/unique_id_allocator.h"
 
 namespace cuttlefish::selector {
 
