@@ -22,6 +22,30 @@
       },
       "revId": "e9df6065fea3ed5283cbada1dc7a1cc692c9ff53",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3781f10_36dee8f2",
+        "filename": "host/frontend/webrtc/libdevice/camera_streamer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-10-10T20:50:07Z",
+      "side": 1,
+      "message": "the contents of the file didn\u0027t change, this fix should go in a different cl",
+      "parentUuid": "bd1a4f5e_c88376cc",
+      "range": {
+        "startLine": 16,
+        "startChar": 9,
+        "endLine": 16,
+        "endChar": 28
+      },
+      "revId": "e9df6065fea3ed5283cbada1dc7a1cc692c9ff53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
