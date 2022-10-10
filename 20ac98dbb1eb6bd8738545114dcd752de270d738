@@ -167,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2711def3_0a3ab05f",
+        "filename": "host/commands/powerwash_cvd/powerwash_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-10-10T23:02:22Z",
+      "side": 1,
+      "message": "`RunnerExitCodes` in `run_cvd/runner_defs.h` is backed by `int`.  Even with the `Write` call happening at [`run_cvd/boot_state_machine.cc:268`](https://source.corp.google.com/android/device/google/cuttlefish/host/commands/run_cvd/boot_state_machine.cc;rcl\u003de2c1f7ef6bde2c0638dedddbece731a1d75af525;l\u003d268), doesn\u0027t that mean multi-byte messages are already happening with the command binaries?  \n\nAs far as changes for when these helpers are moved to a separate library... there is no design need for them to be generic when the intention is communicating back and forth with the server loop.  `WriteToMonitor` could be specialized to only accept a `LauncherAction`, and `ReadFromMonitor` could only expose two versions for `LauncherResponse` and `RunnerExitCodes`.  That should prevent unexpected uses or message sizes that clash with the server loop (and booting notification process).  \n\nOr am I missing some of the details here?",
+      "parentUuid": "14957da4_8a6090af",
+      "range": {
+        "startLine": 80,
+        "startChar": 20,
+        "endLine": 80,
+        "endChar": 34
+      },
+      "revId": "20ac98dbb1eb6bd8738545114dcd752de270d738",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "389dfdd8_88188513",
         "filename": "host/commands/powerwash_cvd/powerwash_cvd.cc",
         "patchSetId": 1
