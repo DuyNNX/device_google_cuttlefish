@@ -26,7 +26,7 @@
 #include "host/commands/cvd/selector/selector_constants.h"
 
 namespace cuttlefish {
-namespace instance_db {
+namespace selector {
 
 std::vector<std::unique_ptr<LocalInstanceGroup>>::iterator
 InstanceDatabase::FindIterator(const LocalInstanceGroup& group) {
@@ -156,5 +156,5 @@ InstanceDatabase::FindInstancesByInstanceName(
       collector, local_instance_groups_);
 }
 
-}  // namespace instance_db
+}  // namespace selector
 }  // namespace cuttlefish

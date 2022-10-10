@@ -44,7 +44,7 @@
  */
 
 namespace cuttlefish {
-namespace instance_db {
+namespace selector {
 
 TEST_F(CvdInstanceDatabaseTest, Empty) {
   if (!SetUpOk()) {
@@ -322,5 +322,5 @@ TEST_F(CvdInstanceDatabaseTest, FindByPerInstanceName) {
   ASSERT_FALSE(result_invalid.ok());
 }
 
-}  // namespace instance_db
+}  // namespace selector
 }  // namespace cuttlefish

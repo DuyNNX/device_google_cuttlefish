@@ -20,7 +20,7 @@
 #include "host/commands/cvd/selector/selector_constants.h"
 
 namespace cuttlefish {
-namespace instance_db {
+namespace selector {
 
 InstanceDatabase::InstanceDatabase() {
   group_handlers_[selector::kHomeField] = [this](const Value& field_value) {
@@ -133,5 +133,5 @@ Result<ConstRef<LocalInstance>> InstanceDatabase::FindInstance(
   return FindOne<LocalInstance>(queries, instance_handlers_);
 }
 
-}  // namespace instance_db
+}  // namespace selector
 }  // namespace cuttlefish
