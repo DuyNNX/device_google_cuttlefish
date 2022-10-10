@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8a77f19_be8d5636",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-10T20:28:05Z",
+      "side": 1,
+      "message": "Sorry it\u0027s still broken, the update was not intentional and I hadn\u0027t changed anything yet.",
+      "parentUuid": "3d846baa_2f8311d1",
+      "range": {
+        "startLine": 10,
+        "startChar": 6,
+        "endLine": 10,
+        "endChar": 7
+      },
+      "revId": "ce528178ae51ea29e029e537dd0f2c95e7e66e32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3e3ef60f_28c96ac9",
