@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd1a4f5e_c88376cc",
+        "filename": "host/frontend/webrtc/libdevice/camera_streamer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-10T20:36:29Z",
+      "side": 1,
+      "message": "nit: path relative to `device/google/cuttlefish`?",
+      "range": {
+        "startLine": 16,
+        "startChar": 9,
+        "endLine": 16,
+        "endChar": 28
+      },
+      "revId": "e9df6065fea3ed5283cbada1dc7a1cc692c9ff53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
