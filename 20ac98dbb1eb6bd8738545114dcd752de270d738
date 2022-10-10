@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7c2fc790_816ab4ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-10-10T22:30:05Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "d402f2c9_a1d333a3",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 63
+      },
+      "revId": "20ac98dbb1eb6bd8738545114dcd752de270d738",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8adc85dd_82707339",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -60,6 +84,30 @@
       "writtenOn": "2022-10-06T18:53:21Z",
       "side": 1,
       "message": "nit: it\u0027s preferable to use references, i.e. `const CuttlefishConfig\u0026` when we want to guarantee to the function implementation that the argument is non-null.",
+      "range": {
+        "startLine": 63,
+        "startChar": 36,
+        "endLine": 63,
+        "endChar": 59
+      },
+      "revId": "20ac98dbb1eb6bd8738545114dcd752de270d738",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a64853f1_1d88916c",
+        "filename": "host/commands/powerwash_cvd/powerwash_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-10-10T22:30:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97a8808a_c57e921c",
       "range": {
         "startLine": 63,
         "startChar": 36,
@@ -130,6 +178,30 @@
       "writtenOn": "2022-10-06T18:53:21Z",
       "side": 1,
       "message": "Part of the functionality of `CF_EXPECT` is to unpack `Result` types, so this could be\n\n```\nSharedFD monitor_socket \u003d CF_EXPECT(GetLauncherMonitor(...));\n```\nSame applies for the other conditionals below.",
+      "range": {
+        "startLine": 121,
+        "startChar": 2,
+        "endLine": 122,
+        "endChar": 47
+      },
+      "revId": "20ac98dbb1eb6bd8738545114dcd752de270d738",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28fe8ada_d092e0be",
+        "filename": "host/commands/powerwash_cvd/powerwash_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-10-10T22:30:05Z",
+      "side": 1,
+      "message": "Much better, thanks for the suggestion!  I was not putting it together that the errors would also bubble up and be returned.",
+      "parentUuid": "389dfdd8_88188513",
       "range": {
         "startLine": 121,
         "startChar": 2,
