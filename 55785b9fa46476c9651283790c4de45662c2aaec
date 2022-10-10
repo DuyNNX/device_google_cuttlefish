@@ -34,6 +34,24 @@
       "parentUuid": "bc1d632c_da7ff211",
       "revId": "55785b9fa46476c9651283790c4de45662c2aaec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "305c5ea1_e155afcb",
+        "filename": "host/commands/remote/actions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-10-10T17:02:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66bac6bf_cfe345cf",
+      "revId": "55785b9fa46476c9651283790c4de45662c2aaec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
