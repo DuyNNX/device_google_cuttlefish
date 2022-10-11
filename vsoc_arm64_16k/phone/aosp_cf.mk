@@ -64,3 +64,18 @@ PRODUCT_MODEL := Cuttlefish arm64 phone 64-bit only (16k page size)
 PRODUCT_VENDOR_PROPERTIES += \
     ro.soc.manufacturer=$(PRODUCT_MANUFACTURER) \
     ro.soc.model=$(PRODUCT_DEVICE)
+
+# System server should not contain compiled code.
+PRODUCT_SYSTEM_SERVER_COMPILER_FILTER := verify
+
+# Use the apex image for preopting.
+DEXPREOPT_USE_ART_IMAGE := true
+
+# Have the runtime pick up the JIT-zygote image.
+PRODUCT_PROPERTY_OVERRIDES += \
+    dalvik.vm.boot-image=boot.art:/nonx/boot-framework.art!/system/etc/boot-image.prof \
+    dalvik.vm.image-dex2oat-filter=assume-verified
+
+DISABLE_DEXPREOPT := true
+
+WITH_DEXPREOPT := false
