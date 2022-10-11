@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aae87e0d_b254bb1f",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1944400
+      },
+      "writtenOn": "2022-10-11T01:03:00Z",
+      "side": 1,
+      "message": "you might need to add some quotes inside the argument, see https://groups.google.com/a/chromium.org/g/crosvm-announce/c/UFe7obFZTw0\n\ni also forwarded you an email about it with more info",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 62
+      },
+      "revId": "9ac3df8d298539b5065c6add659f05d0add14cff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
