@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "296ba7a6_8359e560",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-10-11T22:03:45Z",
+      "side": 1,
+      "message": "Super nice cleanup.",
+      "revId": "e016764f3fec78597d29973959c9cd1f00f436a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95513ed4_ae3ed0f7",
+        "filename": "shared/config/graphics/init_graphics.vendor.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-10-11T22:03:45Z",
+      "side": 1,
+      "message": "I guess we don\u0027t need this?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "e016764f3fec78597d29973959c9cd1f00f436a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
