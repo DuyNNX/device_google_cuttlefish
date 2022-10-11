@@ -46,6 +46,30 @@
       },
       "revId": "9ac3df8d298539b5065c6add659f05d0add14cff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "402d01d3_22a710d2",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1768393
+      },
+      "writtenOn": "2022-10-11T02:24:52Z",
+      "side": 1,
+      "message": "Right, in this particular case this should work because the \"mode\" parameter does not expect a string, but a tuple variant of an enum with the content of the tuple specified between the brackets. This is the scenario for which we made brackets a string delimiter.",
+      "parentUuid": "5ad3a633_fcfeaa1b",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 62
+      },
+      "revId": "9ac3df8d298539b5065c6add659f05d0add14cff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
