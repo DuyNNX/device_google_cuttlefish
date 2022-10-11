@@ -26,6 +26,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9915c5bd_011d39fa",
+        "filename": "host/commands/cvd/load_configs.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-10-11T23:13:51Z",
+      "side": 1,
+      "message": "NIT:  newline to separate method definitions",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 3
+      },
+      "revId": "8f6f9c3e0464deed8b738cc2308e106d52691527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b27f926e_1c468dff",
+        "filename": "host/commands/cvd/load_configs.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-10-11T23:13:51Z",
+      "side": 1,
+      "message": "NIT:  can be shortened to `CF_EXPECT(!interrupted_, \"Interrupted\");`",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 5
+      },
+      "revId": "8f6f9c3e0464deed8b738cc2308e106d52691527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6977e9c5_16a00f68",
+        "filename": "host/commands/cvd/load_configs.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-10-11T23:13:51Z",
+      "side": 1,
+      "message": "Is this an accidental duplicate call?",
+      "range": {
+        "startLine": 62,
+        "startChar": 4,
+        "endLine": 62,
+        "endChar": 23
+      },
+      "revId": "8f6f9c3e0464deed8b738cc2308e106d52691527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c0b0dba_e0da37ad",
         "filename": "host/commands/cvd/load_configs.cpp",
         "patchSetId": 5
@@ -42,6 +111,29 @@
         "startChar": 4,
         "endLine": 109,
         "endChar": 5
+      },
+      "revId": "8f6f9c3e0464deed8b738cc2308e106d52691527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f9ea007_1b8b1f0a",
+        "filename": "host/commands/cvd/load_configs.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-10-11T23:13:51Z",
+      "side": 1,
+      "message": "NIT:  The args below this comment show what is happening with the flags, if we keep the comment can we change it to state why?",
+      "range": {
+        "startLine": 124,
+        "startChar": 7,
+        "endLine": 125,
+        "endChar": 39
       },
       "revId": "8f6f9c3e0464deed8b738cc2308e106d52691527",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -203,6 +295,29 @@
         "startChar": 2,
         "endLine": 68,
         "endChar": 37
+      },
+      "revId": "8f6f9c3e0464deed8b738cc2308e106d52691527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c078c81_c6249456",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-10-11T23:13:51Z",
+      "side": 1,
+      "message": "NIT:  This method could be a bit more functional as something like `GenerateNumInstancesFlag`, returning the value of `flag` and then adding that to the `serialized_data` vector in `ParseCvdConfigs`.  \n\nJust a thought to avoid side effects and simplify the logic a tiny bit.",
+      "range": {
+        "startLine": 88,
+        "startChar": 5,
+        "endLine": 88,
+        "endChar": 22
       },
       "revId": "8f6f9c3e0464deed8b738cc2308e106d52691527",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
