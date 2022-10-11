@@ -22,6 +22,30 @@
       },
       "revId": "9ac3df8d298539b5065c6add659f05d0add14cff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ad3a633_fcfeaa1b",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1120458
+      },
+      "writtenOn": "2022-10-11T01:05:08Z",
+      "side": 1,
+      "message": "Yeah, I saw this email as well, but it appears to work without this (unless I\u0027m missing something). I think that because we do want this to be interpreted as delimiters for the serde object (they aren\u0027t brackets from an older command). Right?",
+      "parentUuid": "aae87e0d_b254bb1f",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 62
+      },
+      "revId": "9ac3df8d298539b5065c6add659f05d0add14cff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
