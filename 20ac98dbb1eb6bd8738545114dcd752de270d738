@@ -213,6 +213,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8018b70c_fccd3c0b",
+        "filename": "host/commands/powerwash_cvd/powerwash_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-10-11T16:41:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02196a21_1b179da0",
+      "range": {
+        "startLine": 80,
+        "startChar": 20,
+        "endLine": 80,
+        "endChar": 34
+      },
+      "revId": "20ac98dbb1eb6bd8738545114dcd752de270d738",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "389dfdd8_88188513",
