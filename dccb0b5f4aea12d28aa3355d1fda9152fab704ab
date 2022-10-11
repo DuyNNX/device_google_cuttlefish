@@ -69,6 +69,30 @@
       },
       "revId": "dccb0b5f4aea12d28aa3355d1fda9152fab704ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09e7223a_0cf8c27e",
+        "filename": "host/frontend/webrtc/libcommon/signaling.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-10-11T18:00:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4deef03_7ca1e414",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 38
+      },
+      "revId": "dccb0b5f4aea12d28aa3355d1fda9152fab704ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
