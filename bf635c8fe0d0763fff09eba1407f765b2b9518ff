@@ -34,6 +34,24 @@
       "parentUuid": "835fb504_db9b4870",
       "revId": "bf635c8fe0d0763fff09eba1407f765b2b9518ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8f67223_a538a821",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1730345
+      },
+      "writtenOn": "2022-10-11T18:13:39Z",
+      "side": 1,
+      "message": "I think you\u0027re right. It looks like that test fails non-deterministically.\n\nhttps://android-build.googleplex.com/builds/tests/search?filter\u003d\u0026query\u003dtest%3A+CtsNativeVerifiedBootTestCases.VerifiedBootTest%23avbHashtreeNotUsingSha1\u0026tab\u003dtests",
+      "parentUuid": "0940eae2_234a9bf2",
+      "revId": "bf635c8fe0d0763fff09eba1407f765b2b9518ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
