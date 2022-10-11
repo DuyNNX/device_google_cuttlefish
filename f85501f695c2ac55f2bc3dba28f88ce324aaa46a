@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfee4b66_06f418f3",
+        "filename": "host/commands/cvd_load/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-10-11T23:25:02Z",
+      "side": 1,
+      "message": "NIT:  Maybe these `std::cout` usages should be `LOG(INFO)`?  I have seen that more often with similar cases like stop_cvd/powerwash_cvd/restart_cvd",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 34,
+        "endChar": 15
+      },
+      "revId": "f85501f695c2ac55f2bc3dba28f88ce324aaa46a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
