@@ -16,6 +16,7 @@
 
 #include "host/commands/cvd/selector/selector_cvd_flags.h"
 
+#include <numeric>
 #include <regex>
 
 #include <android-base/strings.h>
@@ -29,14 +30,91 @@ namespace selector {
 SelectorFlagsParser::SelectorFlagsParser(const std::vector<std::string>& args)
     : parsed_(false), passed_(false), args_(args) {}
 
-bool SelectorFlagsParser::HasName() const {
-  return (opt_value_map_.find(kNameOpt) != opt_value_map_.end() &&
-          !opt_value_map_.at(kNameOpt).empty());
+std::optional<std::string> SelectorFlagsParser::Name() const {
+  if (opt_value_map_.find(kNameOpt) == opt_value_map_.end()) {
+    return std::nullopt;
+  }
+  return opt_value_map_.at(kNameOpt);
 }
 
-std::string SelectorFlagsParser::Name() const {
-  if (!HasName()) return "";
-  return opt_value_map_.at(kNameOpt);
+std::optional<std::string> SelectorFlagsParser::GroupName() const {
+  if (opt_value_map_.find(kGroupNameField) == opt_value_map_.end()) {
+    return std::nullopt;
+  }
+  return opt_value_map_.at(kGroupNameField);
+}
+
+std::optional<std::string> SelectorFlagsParser::PerInstanceName() const {
+  if (opt_value_map_.find(kInstanceNameField) == opt_value_map_.end()) {
+    return std::nullopt;
+  }
+  return opt_value_map_.at(kInstanceNameField);
+}
+
+/*
+ * --name or --device_name should appear alone. And, --group_name and
+ * --instance_name can be given together with each other but not with
+ * --device_name or --name. No option at all is okay
+ *
+ */
+Result<void> SelectorFlagsParser::HandleNames(
+    const std::string& invalid_marker) {
+  std::vector<std::string> opts = {kNameOpt, kDeviceNameOpt, kGroupNameField,
+                                   kInstanceNameField};
+  // delete all invalid_markers
+  for (const auto& opt : opts) {
+    CF_EXPECT(!opt_value_map_[opt].empty(), "Names cannot be empty");
+    if (opt_value_map_[opt] == invalid_marker) {
+      opt_value_map_.erase(opt);
+    }
+  }
+
+  /* the sum of appearance must be 0 or 1
+   * we separate the four options into three groups:
+   *  {name}, {device_name}, {group_name, instance_name}
+   * appearance[i] is whether or not any element in the group
+   * was observed in the flags.
+   */
+  std::vector<size_t> appearance{
+      opt_value_map_.count(kNameOpt), opt_value_map_.count(kDeviceNameOpt),
+      std::max(opt_value_map_.count(kGroupNameField),
+               opt_value_map_.count(kInstanceNameField))};
+  const auto sum = std::accumulate(appearance.cbegin(), appearance.cend(), 0);
+  CF_EXPECT(sum == 0 || sum == 1,
+            "--name, --device_name, --group_name, and/or --instance_name"
+                << "options are invalid.");
+
+  if (opt_value_map_.count(kDeviceNameOpt) != 0) {
+    return HandleDeviceName();
+  }
+
+  if (opt_value_map_.count(kNameOpt) != 0) {
+    CF_EXPECT(IsNameValid(opt_value_map_[kNameOpt]));
+    return {};
+  }
+
+  if (opt_value_map_.count(kGroupNameField)) {
+    CF_EXPECT(IsValidGroupName(opt_value_map_[kGroupNameField]));
+    return {};
+  }
+
+  if (opt_value_map_.count(kInstanceNameField)) {
+    CF_EXPECT(IsValidInstanceName(opt_value_map_[kInstanceNameField]));
+  }
+  return {};
+}
+
+// --device_name="cvd-a8" --> --group_name="cvd", --instance_name="a8"
+Result<void> SelectorFlagsParser::HandleDeviceName() {
+  opt_value_map_.erase(kNameOpt);
+  const auto device_name = opt_value_map_[kDeviceNameOpt];
+  opt_value_map_.erase(kDeviceNameOpt);
+  CF_EXPECT(IsValidDeviceName(device_name));
+  auto tokens = android::base::Tokenize(device_name, "-");
+  CF_EXPECT(tokens.size() == 2);
+  opt_value_map_[kGroupNameField] = tokens.front();
+  opt_value_map_[kInstanceNameField] = tokens.back();
+  return {};
 }
 
 Result<void> SelectorFlagsParser::Parse() {
@@ -46,15 +124,22 @@ Result<void> SelectorFlagsParser::Parse() {
   }
   parsed_ = true;
 
+  // Gflags parser does not tell if an option is consumed and the value is ""
+  // or, the option is not consumed at all.
+  const std::string to_replace = "invalid_((replace))";
+
   // register selector flags
-  std::string name;
-  flags_.emplace_back(GflagsCompatFlag(kNameOpt, name));
+  std::vector<std::string> opts = {
+      // TODO(kwstephenkim): more options
+      kNameOpt, kDeviceNameOpt, kGroupNameField, kInstanceNameField};
+  for (const auto& opt : opts) {
+    opt_value_map_[opt] = std::string(to_replace);
+    flags_.emplace_back(GflagsCompatFlag(opt, opt_value_map_[opt]));
+  }
+
   CF_EXPECT(ParseFlags(flags_, args_));
 
-  if (!name.empty()) {
-    CF_EXPECT(IsNameValid(name));
-    opt_value_map_[kNameOpt] = name;
-  }
+  CF_EXPECT(HandleNames(to_replace));
 
   if (args_.empty()) {
     return {};
