@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d2b2457_ddf8b667",
+        "filename": "host/libs/command_util/util.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-11T23:51:29Z",
+      "side": 1,
+      "message": "nit: `const SharedFD\u0026`",
+      "range": {
+        "startLine": 35,
+        "startChar": 26,
+        "endLine": 35,
+        "endChar": 35
+      },
+      "revId": "3c217e22009d99aece32bfb3e2e806bbaa3656a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8350ba1a_7158f8a1",
+        "filename": "host/libs/command_util/util.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-11T23:51:29Z",
+      "side": 1,
+      "message": "Can the `SharedFD\u0026` arguments of the functions here be `const SharedFD\u0026`?\n\nThe style guide [inputs and outputs section](https://google.github.io/styleguide/cppguide.html#Inputs_and_Outputs) writes\n\n\u003e Non-optional input parameters should usually be values or const references, while non-optional output and input/output parameters should usually be references (which cannot be null).",
+      "range": {
+        "startLine": 26,
+        "startChar": 46,
+        "endLine": 26,
+        "endChar": 55
+      },
+      "revId": "3c217e22009d99aece32bfb3e2e806bbaa3656a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
