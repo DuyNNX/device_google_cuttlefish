@@ -45,6 +45,10 @@
 #include "host/commands/secure_env/tpm_resource_manager.h"
 #include "host/libs/config/logging.h"
 
+#ifdef CUTTLEFISH_KEYMINT_RUST
+#include "host/commands/secure_env/rust/kmr_ta.h"
+#endif
+
 DEFINE_int32(confui_server_fd, -1, "A named socket to serve confirmation UI");
 DEFINE_int32(keymaster_fd_in, -1, "A pipe for keymaster communication");
 DEFINE_int32(keymaster_fd_out, -1, "A pipe for keymaster communication");
@@ -69,8 +73,10 @@ DEFINE_string(gatekeeper_impl, "tpm",
 namespace cuttlefish {
 namespace {
 
+#ifndef CUTTLEFISH_KEYMINT_RUST
 // Copied from AndroidKeymaster4Device
 constexpr size_t kOperationTableSize = 16;
+#endif
 
 // Dup a command line file descriptor into a SharedFD.
 SharedFD DupFdFlag(gflags::int32 fd) {
@@ -201,9 +207,32 @@ int SecureEnvMain(int argc, char** argv) {
       injector(SecureEnvComponent);
   TpmResourceManager* resource_manager = injector.get<TpmResourceManager*>();
   gatekeeper::GateKeeper* gatekeeper = injector.get<gatekeeper::GateKeeper*>();
+
+  std::vector<std::thread> threads;
+
+#ifdef CUTTLEFISH_KEYMINT_RUST
+  // Use the Rust reference implementation of KeyMint.
+  LOG(INFO) << "starting Rust KeyMint implementation";
+  int security_level;
+  if (FLAGS_keymint_impl == "software") {
+    security_level = KM_SECURITY_LEVEL_SOFTWARE;
+  } else if (FLAGS_keymint_impl == "tpm") {
+    security_level = KM_SECURITY_LEVEL_TRUSTED_ENVIRONMENT;
+  } else {
+    LOG(FATAL) << "Unknown keymaster implementation " << FLAGS_keymint_impl;
+    return -1;
+  }
+  int keymaster_in = FLAGS_keymaster_fd_in;
+  int keymaster_out = FLAGS_keymaster_fd_out;
+  threads.emplace_back([keymaster_in, keymaster_out, security_level]() {
+    kmr_ta_main(keymaster_in, keymaster_out, security_level);
+  });
+
+#else
+  // Use the C++ reference implementation of KeyMint.
+  LOG(INFO) << "starting C++ KeyMint implementation";
   keymaster::KeymasterEnforcement* keymaster_enforcement =
       injector.get<keymaster::KeymasterEnforcement*>();
-
   std::unique_ptr<keymaster::KeymasterContext> keymaster_context;
   if (FLAGS_keymint_impl == "software") {
     // TODO: See if this is the right KM version.
@@ -223,15 +252,8 @@ int SecureEnvMain(int argc, char** argv) {
       keymaster::MessageVersion(keymaster::KmVersion::KEYMINT_2,
                                 0 /* km_date */)};
 
-  auto confui_server_fd = DupFdFlag(FLAGS_confui_server_fd);
   auto keymaster_in = DupFdFlag(FLAGS_keymaster_fd_in);
   auto keymaster_out = DupFdFlag(FLAGS_keymaster_fd_out);
-  auto gatekeeper_in = DupFdFlag(FLAGS_gatekeeper_fd_in);
-  auto gatekeeper_out = DupFdFlag(FLAGS_gatekeeper_fd_out);
-  auto kernel_events_fd = DupFdFlag(FLAGS_kernel_events_fd);
-
-  std::vector<std::thread> threads;
-
   threads.emplace_back([keymaster_in, keymaster_out, &keymaster]() {
     while (true) {
       KeymasterChannel keymaster_channel(keymaster_in, keymaster_out);
@@ -242,7 +264,10 @@ int SecureEnvMain(int argc, char** argv) {
       }
     }
   });
+#endif
 
+  auto gatekeeper_in = DupFdFlag(FLAGS_gatekeeper_fd_in);
+  auto gatekeeper_out = DupFdFlag(FLAGS_gatekeeper_fd_out);
   threads.emplace_back([gatekeeper_in, gatekeeper_out, &gatekeeper]() {
     while (true) {
       GatekeeperChannel gatekeeper_channel(gatekeeper_in, gatekeeper_out);
@@ -254,11 +279,14 @@ int SecureEnvMain(int argc, char** argv) {
     }
   });
 
+  auto confui_server_fd = DupFdFlag(FLAGS_confui_server_fd);
   threads.emplace_back([confui_server_fd, resource_manager]() {
     ConfUiSignServer confui_sign_server(*resource_manager, confui_server_fd);
     // no return, infinite loop
     confui_sign_server.MainLoop();
   });
+
+  auto kernel_events_fd = DupFdFlag(FLAGS_kernel_events_fd);
   threads.emplace_back(StartKernelEventMonitor(kernel_events_fd));
 
   for (auto& t : threads) {
