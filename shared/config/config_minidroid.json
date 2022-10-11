@@ -1,7 +1,6 @@
 {
-	"x_res" : 720,
-	"y_res" : 1280,
-	"dpi" : 320,
+	"start_webrtc": false,
+	"gpu_mode": "none",
 	"memory_mb" : 256,
 	"use_sdcard" : false
 }
