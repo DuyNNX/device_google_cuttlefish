@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9816e2a1_90bc793d",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2022-10-11T17:49:34Z",
+      "side": 1,
+      "message": "note for cuttlefish owners:\n\nwe\u0027ll _finally_ be able to fix this and bring cuttlefish up to speed once we get the rkp platform fixes in for U. So cuttlefish will no longer lag.",
+      "range": {
+        "startLine": 171,
+        "startChar": 23,
+        "endLine": 171,
+        "endChar": 31
+      },
+      "revId": "38d26bf332cee399dd6e6a018f5f450b82ee5363",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
