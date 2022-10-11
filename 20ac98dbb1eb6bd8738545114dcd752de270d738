@@ -191,6 +191,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02196a21_1b179da0",
+        "filename": "host/commands/powerwash_cvd/powerwash_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-11T00:01:52Z",
+      "side": 1,
+      "message": "Making `WriteToMonitor` use `LauncherAction` and `ReadFromMonitor` use `LauncherResponse` and `RunnerExitCodes` explicitly works for me.",
+      "parentUuid": "2711def3_0a3ab05f",
+      "range": {
+        "startLine": 80,
+        "startChar": 20,
+        "endLine": 80,
+        "endChar": 34
+      },
+      "revId": "20ac98dbb1eb6bd8738545114dcd752de270d738",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "389dfdd8_88188513",
         "filename": "host/commands/powerwash_cvd/powerwash_cvd.cc",
         "patchSetId": 1
