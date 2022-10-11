@@ -51,13 +51,22 @@ class SelectorFlagsParser {
    * This does not return CF_ERR only if all args_ can be legitimately consumed.
    */
   Result<void> Parse();
-  bool HasName() const;
-  std::string Name() const;
+  std::optional<std::string> Name() const;
+  std::optional<std::string> GroupName() const;
+  std::optional<std::string> PerInstanceName() const;
   const auto& SubstringQueries() const { return substring_queries_; }
 
  private:
   bool IsNameValid(const std::string& name) const;
   Result<void> FindSubstringsToMatch();
+  /*
+   * Regarding the Gflags imlementation, the string that ParseFlags() will
+   * write was initialized as invalid_marker. If opt_value_map_[field] is
+   * empty(), then, there was a flag to set it as "". Otherwise the value
+   * of opt_value_map_[field] is invalid_marker.
+   */
+  Result<void> HandleNames(const std::string& invalid_marker);
+  Result<void> HandleDeviceName();
   bool parsed_;
   bool passed_;
 
