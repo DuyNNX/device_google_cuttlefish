@@ -95,7 +95,13 @@ cc_binary_host {
     static_libs: [
         "libsecure_env",
     ],
-    defaults: ["cuttlefish_buildhost_only", "secure_env_defaults"],
+    shared_libs: [
+        "libkmr_cf_ffi",
+    ],
+    defaults: [
+        "cuttlefish_buildhost_only",
+        "secure_env_defaults",
+    ],
 }
 
 cc_test_host {
