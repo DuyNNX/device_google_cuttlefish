@@ -38,6 +38,7 @@
 #include "host/commands/secure_env/insecure_fallback_storage.h"
 #include "host/commands/secure_env/keymaster_responder.h"
 #include "host/commands/secure_env/proxy_keymaster_context.h"
+#include "host/commands/secure_env/rust/kmr_ta.h"
 #include "host/commands/secure_env/soft_gatekeeper.h"
 #include "host/commands/secure_env/tpm_gatekeeper.h"
 #include "host/commands/secure_env/tpm_keymaster_context.h"
@@ -56,12 +57,12 @@ DEFINE_int32(kernel_events_fd, -1,
              "is used by secure_env to monitor for "
              "device reboots.");
 
-DEFINE_string(tpm_impl,
-              "in_memory",
+DEFINE_string(tpm_impl, "in_memory",
               "The TPM implementation. \"in_memory\" or \"host_device\"");
 
-DEFINE_string(keymint_impl, "tpm",
-              "The keymaster implementation. \"tpm\" or \"software\"");
+DEFINE_string(
+    keymint_impl, "tpm",
+    "The keymaster implementation. \"tpm\", \"software\" or \"rust\"");
 
 DEFINE_string(gatekeeper_impl, "tpm",
               "The gatekeeper implementation. \"tpm\" or \"software\"");
@@ -204,45 +205,53 @@ int SecureEnvMain(int argc, char** argv) {
   keymaster::KeymasterEnforcement* keymaster_enforcement =
       injector.get<keymaster::KeymasterEnforcement*>();
 
-  std::unique_ptr<keymaster::KeymasterContext> keymaster_context;
-  if (FLAGS_keymint_impl == "software") {
-    // TODO: See if this is the right KM version.
-    keymaster_context.reset(new keymaster::PureSoftKeymasterContext(
-        keymaster::KmVersion::KEYMINT_2, KM_SECURITY_LEVEL_SOFTWARE));
-  } else if (FLAGS_keymint_impl == "tpm") {
-    keymaster_context.reset(
-        new TpmKeymasterContext(*resource_manager, *keymaster_enforcement));
-  } else {
-    LOG(FATAL) << "Unknown keymaster implementation " << FLAGS_keymint_impl;
-    return -1;
-  }
-  // keymaster::AndroidKeymaster puts the context pointer into a UniquePtr,
-  // taking ownership.
-  keymaster::AndroidKeymaster keymaster{
-      new ProxyKeymasterContext(*keymaster_context), kOperationTableSize,
-      keymaster::MessageVersion(keymaster::KmVersion::KEYMINT_2,
-                                0 /* km_date */)};
-
-  auto confui_server_fd = DupFdFlag(FLAGS_confui_server_fd);
-  auto keymaster_in = DupFdFlag(FLAGS_keymaster_fd_in);
-  auto keymaster_out = DupFdFlag(FLAGS_keymaster_fd_out);
-  auto gatekeeper_in = DupFdFlag(FLAGS_gatekeeper_fd_in);
-  auto gatekeeper_out = DupFdFlag(FLAGS_gatekeeper_fd_out);
-  auto kernel_events_fd = DupFdFlag(FLAGS_kernel_events_fd);
-
   std::vector<std::thread> threads;
 
-  threads.emplace_back([keymaster_in, keymaster_out, &keymaster]() {
-    while (true) {
-      KeymasterChannel keymaster_channel(keymaster_in, keymaster_out);
-
-      KeymasterResponder keymaster_responder(keymaster_channel, keymaster);
-
-      while (keymaster_responder.ProcessMessage()) {
-      }
+  if (FLAGS_keymint_impl == "rust") {
+    LOG(INFO) << "starting Rust KeyMint implementation";
+    int keymaster_in = FLAGS_keymaster_fd_in;
+    int keymaster_out = FLAGS_keymaster_fd_out;
+    threads.emplace_back([keymaster_in, keymaster_out]() {
+      kmr_ta_main(keymaster_in, keymaster_out,
+                  1 /* SecurityLevel::TRUSTED_ENVIRONMENT */);
+    });
+  } else {
+    LOG(INFO) << "starting C++ KeyMint implementation";
+    std::unique_ptr<keymaster::KeymasterContext> keymaster_context;
+    if (FLAGS_keymint_impl == "software") {
+      // TODO: See if this is the right KM version.
+      keymaster_context.reset(new keymaster::PureSoftKeymasterContext(
+          keymaster::KmVersion::KEYMINT_2, KM_SECURITY_LEVEL_SOFTWARE));
+    } else if (FLAGS_keymint_impl == "tpm") {
+      keymaster_context.reset(
+          new TpmKeymasterContext(*resource_manager, *keymaster_enforcement));
+    } else {
+      LOG(FATAL) << "Unknown keymaster implementation " << FLAGS_keymint_impl;
+      return -1;
     }
-  });
+    // keymaster::AndroidKeymaster puts the context pointer into a UniquePtr,
+    // taking ownership.
+    keymaster::AndroidKeymaster keymaster{
+        new ProxyKeymasterContext(*keymaster_context), kOperationTableSize,
+        keymaster::MessageVersion(keymaster::KmVersion::KEYMINT_2,
+                                  0 /* km_date */)};
 
+    auto keymaster_in = DupFdFlag(FLAGS_keymaster_fd_in);
+    auto keymaster_out = DupFdFlag(FLAGS_keymaster_fd_out);
+    threads.emplace_back([keymaster_in, keymaster_out, &keymaster]() {
+      while (true) {
+        KeymasterChannel keymaster_channel(keymaster_in, keymaster_out);
+
+        KeymasterResponder keymaster_responder(keymaster_channel, keymaster);
+
+        while (keymaster_responder.ProcessMessage()) {
+        }
+      }
+    });
+  }
+
+  auto gatekeeper_in = DupFdFlag(FLAGS_gatekeeper_fd_in);
+  auto gatekeeper_out = DupFdFlag(FLAGS_gatekeeper_fd_out);
   threads.emplace_back([gatekeeper_in, gatekeeper_out, &gatekeeper]() {
     while (true) {
       GatekeeperChannel gatekeeper_channel(gatekeeper_in, gatekeeper_out);
@@ -254,11 +263,14 @@ int SecureEnvMain(int argc, char** argv) {
     }
   });
 
+  auto confui_server_fd = DupFdFlag(FLAGS_confui_server_fd);
   threads.emplace_back([confui_server_fd, resource_manager]() {
     ConfUiSignServer confui_sign_server(*resource_manager, confui_server_fd);
     // no return, infinite loop
     confui_sign_server.MainLoop();
   });
+
+  auto kernel_events_fd = DupFdFlag(FLAGS_kernel_events_fd);
   threads.emplace_back(StartKernelEventMonitor(kernel_events_fd));
 
   for (auto& t : threads) {
