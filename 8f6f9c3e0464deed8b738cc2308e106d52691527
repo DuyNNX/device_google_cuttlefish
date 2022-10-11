@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdee88d7_b3983cad",
+        "filename": "host/commands/cvd/load_configs.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-11T20:01:48Z",
+      "side": 1,
+      "message": "Please use `Err()` for log messages.\n\nAlso FYI, `LOG(severity)` statements were fixed in aosp/2244039 if you would rather use those.",
+      "range": {
+        "startLine": 36,
+        "startChar": 27,
+        "endLine": 36,
+        "endChar": 32
+      },
+      "revId": "8f6f9c3e0464deed8b738cc2308e106d52691527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c0b0dba_e0da37ad",
+        "filename": "host/commands/cvd/load_configs.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-11T20:01:48Z",
+      "side": 1,
+      "message": "Could these instead be `CF_EXPECT` or `return CF_ERR(...)` statements? They seem like errors, and the `Result` return type is built to make returning errors convenient.",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 5
+      },
+      "revId": "8f6f9c3e0464deed8b738cc2308e106d52691527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3a87c0b_ab1d8f64",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-11T20:01:48Z",
+      "side": 1,
+      "message": "Please make this the first include in the file, with a path relative to `device/google/cuttlefish`.\n\nThis is the \"related header\" as defined in the [style guide](https://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes).",
+      "range": {
+        "startLine": 22,
+        "startChar": 9,
+        "endLine": 22,
+        "endChar": 32
+      },
+      "revId": "8f6f9c3e0464deed8b738cc2308e106d52691527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af344397_526b265c",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-11T20:01:48Z",
+      "side": 1,
+      "message": "nit: static",
+      "range": {
+        "startLine": 27,
+        "startChar": 39,
+        "endLine": 27,
+        "endChar": 52
+      },
+      "revId": "8f6f9c3e0464deed8b738cc2308e106d52691527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "873c1d75_5d156ff0",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-11T20:01:48Z",
+      "side": 1,
+      "message": "nit: The style guide says that functions should be [UpperCamelCase](https://google.github.io/styleguide/cppguide.html#Function_Names).",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "8f6f9c3e0464deed8b738cc2308e106d52691527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cf94948_7b4daeaf",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-11T20:01:48Z",
+      "side": 1,
+      "message": "Was this intended to be the variable `flag` rather than the literal string `\"flag\"`?",
+      "range": {
+        "startLine": 39,
+        "startChar": 14,
+        "endLine": 39,
+        "endChar": 20
+      },
+      "revId": "8f6f9c3e0464deed8b738cc2308e106d52691527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "777d61d1_6eb43321",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-11T20:01:48Z",
+      "side": 1,
+      "message": "This could use [android::base::ReadFileToString](https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/file.h;l\u003d82;drc\u003de440199a4ce1454bb36ed55c893b482830b0f180).",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 16
+      },
+      "revId": "8f6f9c3e0464deed8b738cc2308e106d52691527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d6379f9_c1fbdeda",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-11T20:01:48Z",
+      "side": 1,
+      "message": "nit: the style guide section on [implementation comments](https://google.github.io/styleguide/cppguide.html#Implementation_Comments) writes\n\n\u003e In your implementation you should have comments in tricky, non-obvious, interesting, or important parts of your code.\n\nThis comment restates the name and type of the variable.",
+      "range": {
+        "startLine": 67,
+        "startChar": 24,
+        "endLine": 67,
+        "endChar": 34
+      },
+      "revId": "8f6f9c3e0464deed8b738cc2308e106d52691527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0d8d4c9_14d8d969",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-11T20:01:48Z",
+      "side": 1,
+      "message": "`Json::Reader` is [deprecated](https://cs.android.com/android/platform/superproject/+/master:external/jsoncpp/include/json/reader.h;l\u003d33;drc\u003d1601ea0835d235a9f5c498e637e2b559da58e17b).\n\nConsider using [this utility](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/json.cpp;l\u003d20;drc\u003d6d1847f9bfd3069b8e49b280c3f3a499c9b01840) instead, which returns a `Result` that packages both the `Json::Value` and error messages.",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 37
+      },
+      "revId": "8f6f9c3e0464deed8b738cc2308e106d52691527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6e47c5e_37f459ba",
+        "filename": "host/commands/cvd/parser/load_configs_parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-11T20:01:48Z",
+      "side": 1,
+      "message": "Rather than using `root` and `serialized_data` as \"output arguments\", what do you think of returning `Result`s from the functions? That way the input-\u003eoutput relationship is clearer, and the `Result`s can carry richer error messages.\n\nSee the style guide section on [output parameters](https://google.github.io/styleguide/cppguide.html#Inputs_and_Outputs).",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 64
+      },
+      "revId": "8f6f9c3e0464deed8b738cc2308e106d52691527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
