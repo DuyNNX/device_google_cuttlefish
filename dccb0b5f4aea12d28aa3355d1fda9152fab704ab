@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26f227b1_01dc0f75",
+        "filename": "host/frontend/webrtc/libcommon/signaling.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-10-11T16:54:30Z",
+      "side": 1,
+      "message": "This will be used in both the device and the native client, so different observers. I\u0027m still working on the refactor, in future cls this function will be absorbed into a class with even more common functinality.",
+      "parentUuid": "63e66af8_706423e3",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 65
+      },
+      "revId": "dccb0b5f4aea12d28aa3355d1fda9152fab704ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4deef03_7ca1e414",
