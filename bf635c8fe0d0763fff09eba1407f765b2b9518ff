@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "835fb504_db9b4870",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1730345
+      },
+      "writtenOn": "2022-10-11T02:37:45Z",
+      "side": 1,
+      "message": "I\u0027m not sure why the verified boot test is failing sometimes. The test might be reading `partition.system.verified.hash_alg` before it\u0027s available.\n\nSpecifically the test is failing when checking the hash algorithm for the /system partition. The failure indicates that the hash algorithm is empty.\n\nI tested manually with `acloud create --build-target aosp_cf_x86_64_phone-userdebug  --build-id P41898598` and `getprop partition.system.verified.hash_alg` which shows `sha256` as expected.",
+      "revId": "bf635c8fe0d0763fff09eba1407f765b2b9518ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
