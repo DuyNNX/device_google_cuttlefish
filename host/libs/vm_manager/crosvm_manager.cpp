@@ -93,6 +93,15 @@ std::vector<std::string> CrosvmManager::ConfigureGraphics(
             "androidboot.hardware.gltransport=virtio-gpu-asg",
             "androidboot.opengles.version=196608"};  // OpenGL ES 3.0
   }
+
+  if (config.gpu_mode() == kGpuModeNone) {
+    // This function should probably return a result so that empty vec
+    // isn't treated as an error.
+    return {
+      "androidboot.dummy=0",
+    };
+  }
+
   return {};
 }
 

@@ -598,7 +598,8 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   if (tmp_config_obj.gpu_mode() != kGpuModeAuto &&
       tmp_config_obj.gpu_mode() != kGpuModeDrmVirgl &&
       tmp_config_obj.gpu_mode() != kGpuModeGfxStream &&
-      tmp_config_obj.gpu_mode() != kGpuModeGuestSwiftshader) {
+      tmp_config_obj.gpu_mode() != kGpuModeGuestSwiftshader &&
+      tmp_config_obj.gpu_mode() != kGpuModeNone) {
     LOG(FATAL) << "Invalid gpu_mode: " << FLAGS_gpu_mode;
   }
   if (tmp_config_obj.gpu_mode() == kGpuModeAuto) {
@@ -653,6 +654,8 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   if (tmp_config_obj.hwcomposer() == kHwComposerAuto) {
       if (tmp_config_obj.gpu_mode() == kGpuModeDrmVirgl) {
         tmp_config_obj.set_hwcomposer(kHwComposerDrm);
+      } else if (tmp_config_obj.gpu_mode() == kGpuModeNone) {
+        tmp_config_obj.set_hwcomposer(kHwComposerNone);
       } else {
         tmp_config_obj.set_hwcomposer(kHwComposerRanchu);
       }
