@@ -1,3 +1,4 @@
+<<<<<<< TARGET BRANCH (148247 Merge "Refactor webrtc streamer directory structure" am: 360)
 # Non-dynamic, boot critical partitions
 /dev/block/by-name/boot /boot emmc defaults recoveryonly,slotselect,first_stage_mount,avb=boot
 /dev/block/by-name/init_boot /init_boot emmc defaults recoveryonly,slotselect,first_stage_mount,avb=init_boot
@@ -28,3 +29,5 @@ system_dlkm /system_dlkm ext4 noatime,ro,errors=panic wait,logical,first_stage_m
 /dev/block/vdc1 /sdcard vfat defaults recoveryonly
 /devices/*/block/vdc auto auto defaults voldmanaged=sdcard1:auto,encryptable=userdata
 shared /mnt/vendor/shared virtiofs nosuid,nodev,noatime nofail
+=======
+>>>>>>> SOURCE BRANCH (692bec Merge changes from topic "revert-2238685-cf-fstab.ext4-rever)
