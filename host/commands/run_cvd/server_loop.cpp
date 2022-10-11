@@ -16,6 +16,7 @@
 
 #include "host/commands/run_cvd/server_loop.h"
 
+#include <poll.h>
 #include <unistd.h>
 
 #include <algorithm>
@@ -84,10 +85,20 @@ class ServerLoopImpl : public ServerLoop,
 
     ProcessMonitor process_monitor(std::move(process_monitor_properties));
 
-    CF_EXPECT(process_monitor.StartAndMonitorProcesses());
+    auto exit_event = CF_EXPECT(process_monitor.StartAndMonitorProcesses());
 
     while (true) {
-      // TODO: use select to handle simultaneous connections.
+      std::vector<PollSharedFd> poll_shared_fd = {
+          {.fd = exit_event, .events = POLLHUP},
+          {.fd = server_, .events = POLLIN},
+      };
+      CF_EXPECT(SharedFD::Poll(poll_shared_fd, -1) > 0, strerror(errno));
+      if (poll_shared_fd[0].revents & (POLLERR | POLLNVAL | POLLHUP)) {
+        std::exit(0);
+      }
+      CF_EXPECT((poll_shared_fd[1].revents & (POLLERR | POLLNVAL)) == 0);
+      CF_EXPECT(poll_shared_fd[1].revents & POLLIN, "event with no client");
+      // TODO: handle simultaneous connections.
       auto client = SharedFD::Accept(*server_);
       LauncherAction action;
       while (client->IsOpen() && client->Read(&action, sizeof(action)) > 0) {

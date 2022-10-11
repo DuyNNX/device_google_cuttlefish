@@ -27,6 +27,7 @@
 
 #include <algorithm>
 #include <atomic>
+#include <cstdlib>
 #include <future>
 #include <thread>
 
@@ -101,7 +102,34 @@ Result<void> ReadMonitorSocketLoopForStop(std::atomic_bool& running,
   return {};
 }
 
-Result<void> MonitorLoop(const std::atomic_bool& running,
+Result<void> StopSubprocesses(std::vector<MonitorEntry>& monitored) {
+  LOG(DEBUG) << "Stoppping monitored subprocesses";
+  auto stop = [](const auto& it) {
+    auto stop_result = it.proc->Stop();
+    if (stop_result == StopperResult::kStopFailure) {
+      LOG(WARNING) << "Error in stopping \"" << it.cmd->GetShortName() << "\"";
+      return false;
+    }
+    siginfo_t infop;
+    auto success = it.proc->Wait(&infop, WEXITED);
+    if (success < 0) {
+      LOG(WARNING) << "Failed to wait for process " << it.cmd->GetShortName();
+      return false;
+    }
+    if (stop_result == StopperResult::kStopCrash) {
+      LogSubprocessExit(it.cmd->GetShortName(), infop);
+    }
+    return true;
+  };
+  // Processes were started in the order they appear in the vector, stop them in
+  // reverse order for symmetry.
+  size_t stopped = std::count_if(monitored.rbegin(), monitored.rend(), stop);
+  CF_EXPECT(stopped == monitored.size(), "Didn't stop all subprocesses");
+  monitored.clear();
+  return {};
+}
+
+Result<void> MonitorLoop(std::atomic_bool& running,
                          const bool restart_subprocesses,
                          std::vector<MonitorEntry>& monitored) {
   while (running.load()) {
@@ -128,37 +156,18 @@ Result<void> MonitorLoop(const std::atomic_bool& running,
         it->proc.reset(new Subprocess(it->cmd->Start(options)));
       } else {
         monitored.erase(it);
+        running.store(false);
+        if (WIFEXITED(wstatus) && WEXITSTATUS(wstatus) == 0) {
+          return {};
+        } else {
+          return CF_ERR("Process " << pid << " exited");
+        }
       }
     }
   }
   return {};
 }
 
-Result<void> StopSubprocesses(std::vector<MonitorEntry>& monitored) {
-  LOG(DEBUG) << "Stoppping monitored subprocesses";
-  auto stop = [](const auto& it) {
-    auto stop_result = it.proc->Stop();
-    if (stop_result == StopperResult::kStopFailure) {
-      LOG(WARNING) << "Error in stopping \"" << it.cmd->GetShortName() << "\"";
-      return false;
-    }
-    siginfo_t infop;
-    auto success = it.proc->Wait(&infop, WEXITED);
-    if (success < 0) {
-      LOG(WARNING) << "Failed to wait for process " << it.cmd->GetShortName();
-      return false;
-    }
-    if (stop_result == StopperResult::kStopCrash) {
-      LogSubprocessExit(it.cmd->GetShortName(), infop);
-    }
-    return true;
-  };
-  // Processes were started in the order they appear in the vector, stop them in
-  // reverse order for symmetry.
-  size_t stopped = std::count_if(monitored.rbegin(), monitored.rend(), stop);
-  CF_EXPECT(stopped == monitored.size(), "Didn't stop all subprocesses");
-  return {};
-}
 }  // namespace
 
 ProcessMonitor::Properties& ProcessMonitor::Properties::RestartSubprocesses(
@@ -212,7 +221,7 @@ Result<void> ProcessMonitor::StopMonitoredProcesses() {
   return {};
 }
 
-Result<void> ProcessMonitor::StartAndMonitorProcesses() {
+Result<SharedFD> ProcessMonitor::StartAndMonitorProcesses() {
   CF_EXPECT(monitor_ == -1, "The monitor process was already started");
   CF_EXPECT(!monitor_socket_->IsOpen(), "Monitor socket was already opened");
 
@@ -222,8 +231,7 @@ Result<void> ProcessMonitor::StartAndMonitorProcesses() {
   monitor_ = fork();
   if (monitor_ == 0) {
     monitor_socket_ = client_pipe;
-    host_pipe->Close();
-    auto monitor_result = MonitorRoutine();
+    auto monitor_result = MonitorRoutine(host_pipe);
     if (!monitor_result.ok()) {
       LOG(ERROR) << "Monitoring processes failed:\n"
                  << monitor_result.error().Message();
@@ -234,11 +242,11 @@ Result<void> ProcessMonitor::StartAndMonitorProcesses() {
   } else {
     client_pipe->Close();
     monitor_socket_ = host_pipe;
-    return {};
+    return host_pipe;
   }
 }
 
-Result<void> ProcessMonitor::MonitorRoutine() {
+Result<void> ProcessMonitor::MonitorRoutine(const SharedFD& parent_pipe) {
   // Make this process a subreaper to reliably catch subprocess exits.
   // See https://man7.org/linux/man-pages/man2/prctl.2.html
   prctl(PR_SET_CHILD_SUBREAPER, 1);
@@ -252,10 +260,18 @@ Result<void> ProcessMonitor::MonitorRoutine() {
       std::async(std::launch::async, ReadMonitorSocketLoopForStop,
                  std::ref(running), std::ref(monitor_socket_));
 
-  MonitorLoop(running, properties_.restart_subprocesses_, properties_.entries_);
-  CF_EXPECT(parent_comms.get(), "Should have exited if monitoring stopped");
+  CF_EXPECT(MonitorLoop(running, properties_.restart_subprocesses_,
+                        properties_.entries_));
+
+  // Get ReadMonitorSocketLoopForStop to exit by faking a message
+  ParentToChildMessage message;
+  message.stop = true;
+  CF_EXPECT(WriteAllBinary(parent_pipe, &message) == sizeof(message),
+            "Could not read message from parent");
+  CF_EXPECT(parent_comms.get());
 
   StopSubprocesses(properties_.entries_);
+
   LOG(DEBUG) << "Done monitoring subprocesses";
   return {};
 }

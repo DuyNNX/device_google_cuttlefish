@@ -65,13 +65,17 @@ class ProcessMonitor {
   };
   ProcessMonitor(Properties&&);
 
-  // Start all processes given by AddCommand.
-  Result<void> StartAndMonitorProcesses();
+  /**
+   * Start all processes given by AddCommand.
+   *
+   * Returns a file descriptor which will be closed if the guest exits.
+   */
+  Result<SharedFD> StartAndMonitorProcesses();
   // Stops all monitored subprocesses.
   Result<void> StopMonitoredProcesses();
 
  private:
-  Result<void> MonitorRoutine();
+  Result<void> MonitorRoutine(const SharedFD& host_pipe);
 
   Properties properties_;
   pid_t monitor_;
