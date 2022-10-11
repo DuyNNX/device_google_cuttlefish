@@ -16,6 +16,24 @@
       "message": "This change breaks non-auto presubmit because the rename_eth0 task is not run. Please verify your change with aosp_cf_x86_64_phone.",
       "revId": "2678b76196d22028f06d3265c9813e8139db01b3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eaf8703_982947b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1133963
+      },
+      "writtenOn": "2022-10-11T16:14:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8503523_d3512284",
+      "revId": "2678b76196d22028f06d3265c9813e8139db01b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
