@@ -118,6 +118,30 @@
       },
       "revId": "01a6cee0b038bcc361436399ffe23db9e284b9dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0b7b154_c6e78011",
+        "filename": "guest/hals/keymint/remote/remote_keymaster.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2022-10-12T21:48:41Z",
+      "side": 1,
+      "message": "This is fine. I just didn\u0027t read the code closely enough.\n\nHANDLE_MESSAGE_W_RETURN_NO_ARG on the handler side doesn\u0027t even bother parsing the input buffer.",
+      "parentUuid": "a4371f81_7075e1b2",
+      "range": {
+        "startLine": 323,
+        "startChar": 0,
+        "endLine": 324,
+        "endChar": 17
+      },
+      "revId": "01a6cee0b038bcc361436399ffe23db9e284b9dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
