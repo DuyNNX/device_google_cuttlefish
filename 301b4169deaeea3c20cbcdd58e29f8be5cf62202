@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5e2df73_1dbef987",
+        "filename": "host/commands/cvd_load/unittest/flags_parser_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-12T15:30:13Z",
+      "side": 1,
+      "message": "nit: perhaps, `return it !\u003d vec.end()`?",
+      "revId": "301b4169deaeea3c20cbcdd58e29f8be5cf62202",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61f44d19_e0c75b1d",
+        "filename": "host/commands/cvd_load/unittest/flags_parser_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-12T15:30:13Z",
+      "side": 1,
+      "message": "I guess, breaking a line between 51 and 52 would be better:\nhttps://engdoc.corp.google.com/eng/doc/devguide/testing/unit/best-practices.md?cl\u003dhead\u0026polyglot\u003dcpp\n\n\u003e Often, this structure is expressed by laying out the test in three separate\n\u003e  blocks of code, each separated by a blank line. In simple tests where each step\n\u003e requires only a single line (or doesn\u0027t exist at all), the blank lines are\n\u003e usually omitted. In more complex tests where a single step requires multiple\n\u003e blocks, steps are often separated using comments. Comments describing the arrange\n\u003e step are conventionally of the form \"Given [a description of a situation]\", while\n\u003e the act step\u0027s are \"When [a feature is exercised]\", and assert\u0027s are \"Then\n\u003e [something is the case]\".",
+      "revId": "301b4169deaeea3c20cbcdd58e29f8be5cf62202",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47af37e9_a6684533",
+        "filename": "host/commands/cvd_load/unittest/flags_parser_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-12T15:30:13Z",
+      "side": 1,
+      "message": "What\u0027d be your thoughts on removing this bool variable?\ne.g.\n`EXPECT_TRUE(ParseJsonString(...));`",
+      "revId": "301b4169deaeea3c20cbcdd58e29f8be5cf62202",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f14ac1ae_c9679f91",
+        "filename": "host/commands/cvd_load/unittest/flags_parser_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-12T15:30:13Z",
+      "side": 1,
+      "message": "Perhaps, how about breaking a line between 89 and 90, and removing the extra boolean variable?",
+      "revId": "301b4169deaeea3c20cbcdd58e29f8be5cf62202",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e327014_89948902",
+        "filename": "host/commands/cvd_load/unittest/flags_parser_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-12T15:30:13Z",
+      "side": 1,
+      "message": "The same thing like those above.",
+      "revId": "301b4169deaeea3c20cbcdd58e29f8be5cf62202",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
