@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "386cac6e_13479d03",
+        "filename": "guest/hals/keymint/remote/remote_keymaster.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2022-10-12T15:31:09Z",
+      "side": 1,
+      "message": "Why aren\u0027t we using `GetHwInfoRequest` here?",
+      "range": {
+        "startLine": 323,
+        "startChar": 0,
+        "endLine": 324,
+        "endChar": 17
+      },
+      "revId": "01a6cee0b038bcc361436399ffe23db9e284b9dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
