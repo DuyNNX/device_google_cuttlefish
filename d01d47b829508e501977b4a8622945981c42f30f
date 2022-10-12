@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d18e197_1c1abf21",
+        "filename": "host/commands/cvd_load/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-12T15:22:30Z",
+      "side": 1,
+      "message": "I was a bit wondering, reading this code. I guess `LOG(INFO)` will show up in most default commandline options to cuttlefish host tools, and we will find them every time in the `launcher.log` or so. Likewise, this will show up in whatever automated testing system\u0027s log. Thus, my opinion was that we would think one more time before setting the verbosity level as `INFO`.\n\nBesides, I guess `LOG(INFO)` has a few additional information for the process, etc. \n\nWould the flags to be intended to be printed out in `stdout/stderr`?\n\nLooks like `cvd_load` is an individual tool but could you let me know how it would be invoked?",
+      "revId": "d01d47b829508e501977b4a8622945981c42f30f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
