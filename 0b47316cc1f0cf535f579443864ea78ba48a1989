@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef956d0c_94685430",
+        "filename": "host/commands/cvd/demo_multi_vd.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-12T18:39:37Z",
+      "side": 0,
+      "message": "This is intentional. The inner `CF_EXPECT` converts the `Result\u003cbool\u003e` to a `bool`, and the second evaluates if the `bool` is `true`.",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 45
+      },
+      "revId": "0b47316cc1f0cf535f579443864ea78ba48a1989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
