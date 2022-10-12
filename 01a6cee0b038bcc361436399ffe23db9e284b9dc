@@ -94,6 +94,30 @@
       },
       "revId": "01a6cee0b038bcc361436399ffe23db9e284b9dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4371f81_7075e1b2",
+        "filename": "guest/hals/keymint/remote/remote_keymaster.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2022-10-12T20:28:09Z",
+      "side": 1,
+      "message": "Ah, right right. This is CF.\n\nI\u0027m more ok with some shenanigans here. I\u0027ll dig into it a bit more later to see if I can discern if this is a problem (not parsing requests).\n\nIt\u0027s probably fine, but just feems funny.",
+      "parentUuid": "f9844313_e13446dd",
+      "range": {
+        "startLine": 323,
+        "startChar": 0,
+        "endLine": 324,
+        "endChar": 17
+      },
+      "revId": "01a6cee0b038bcc361436399ffe23db9e284b9dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
