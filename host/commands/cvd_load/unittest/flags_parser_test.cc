@@ -23,22 +23,9 @@
 #include <gtest/gtest.h>
 
 #include "host/commands/cvd/parser/load_configs_parser.h"
+#include "host/commands/cvd_load/unittest/test_common.h"
 
 namespace cuttlefish {
-
-namespace {
-bool ParseJsonString(std::string& strjson, Json::Value& root) {
-  Json::Reader reader;  //  Reader
-  return reader.parse(strjson, root);
-}
-
-bool FindConfig(const std::vector<std::string>& vec,
-                const std::string& element) {
-  auto it = find(vec.begin(), vec.end(), element);
-  return it != vec.end();
-}
-}  // namespace
-
 TEST(FlagsParserTest, ParseInvalidJson) {
   const char* test_string = R""""(
     instances=50;
