@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2e839c4_949958fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-12T04:21:43Z",
+      "side": 1,
+      "message": "We moved bootloader to each instance (not config anymore). Could you change to instance.bootloader()\nThanks!",
+      "revId": "9336f9a9a2b0a476dc018134c5084565d5badfd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77ed7fa2_0a871cae",
+        "filename": "host/libs/vm_manager/gem5_manager.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-12T04:21:43Z",
+      "side": 1,
+      "message": "We moved bootloader to each instance (not config anymore). Could you change to instance.bootloader()\nThanks!",
+      "range": {
+        "startLine": 105,
+        "startChar": 102,
+        "endLine": 105,
+        "endChar": 121
+      },
+      "revId": "9336f9a9a2b0a476dc018134c5084565d5badfd2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
