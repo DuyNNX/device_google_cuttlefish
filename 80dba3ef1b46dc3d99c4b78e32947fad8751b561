@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "715ee716_52451147",
+        "filename": "host/commands/remote/actions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-10-12T17:29:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "154ed57e_15f0e8e1",
+      "range": {
+        "startLine": 65,
+        "startChar": 31,
+        "endLine": 65,
+        "endChar": 67
+      },
+      "revId": "80dba3ef1b46dc3d99c4b78e32947fad8751b561",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7dca577_56d045eb",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-11T01:29:52Z",
       "side": 1,
       "message": "nit: `CF_EXPECT(host_.has_value(), \"Create CVD ...\")`",
+      "range": {
+        "startLine": 64,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 5
+      },
+      "revId": "80dba3ef1b46dc3d99c4b78e32947fad8751b561",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a5139f5_18cec6da",
+        "filename": "host/commands/remote/actions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-10-12T17:29:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7dca577_56d045eb",
       "range": {
         "startLine": 64,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaada5d8_7093b8b6",
+        "filename": "host/commands/remote/actions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-10-12T17:29:05Z",
+      "side": 1,
+      "message": "CF_EXPECT, expects an rvalue reference, so preferred the `if` alternatives over others.",
+      "parentUuid": "84a7c52b_094a8316",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 5
+      },
+      "revId": "80dba3ef1b46dc3d99c4b78e32947fad8751b561",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e473e3f_aee1b8b5",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-10-11T01:29:52Z",
       "side": 1,
       "message": "This is not enough to cover all problems of having a class and function with the same name. For example, what\u0027s the type of this variable?: `auto c \u003d CreateCVDAction(api, request, host);`\nIt\u0027s safest to just use different names or different namespaces, for example, the class could be in a namespace named `internal`.",
+      "range": {
+        "startLine": 100,
+        "startChar": 10,
+        "endLine": 100,
+        "endChar": 15
+      },
+      "revId": "80dba3ef1b46dc3d99c4b78e32947fad8751b561",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53f8330a_365d888b",
+        "filename": "host/commands/remote/actions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-10-12T17:29:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e473e3f_aee1b8b5",
       "range": {
         "startLine": 100,
         "startChar": 10,
