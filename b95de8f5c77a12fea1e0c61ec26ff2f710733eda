@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08738f86_5c6f7c93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1730345
+      },
+      "writtenOn": "2022-10-12T17:57:42Z",
+      "side": 1,
+      "message": "It looks like this got reverted due to boot failures on android13-5.10 and android12-5.10. See: https://b.corp.google.com/issues/253200957\n\nAlistair, do you have a preference between backporting to 5.10 or conditionally changing the encryption mode based on kernel version?",
+      "revId": "b95de8f5c77a12fea1e0c61ec26ff2f710733eda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
