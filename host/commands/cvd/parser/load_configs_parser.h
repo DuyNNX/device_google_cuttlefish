@@ -19,7 +19,7 @@
 namespace cuttlefish {
 
 bool ParseJsonFile(std::string file_path, Json::Value& root);
-bool ParseCvdConfigs(const Json::Value& root,
+bool ParseCvdConfigs(Json::Value& root,
                      std::vector<std::string>& serialized_data);
 
 };  // namespace cuttlefish
