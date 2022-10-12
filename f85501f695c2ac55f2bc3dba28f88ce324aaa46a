@@ -22,6 +22,30 @@
       },
       "revId": "f85501f695c2ac55f2bc3dba28f88ce324aaa46a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99bf3a6a_ed433596",
+        "filename": "host/commands/cvd_load/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-12T15:09:50Z",
+      "side": 1,
+      "message": "Thanks Chad , I updated the code with LOG(INFO) and LOG(WARNING) for failure cases and I updated the flow to remove the \"elses\" out of if conditions",
+      "parentUuid": "bfee4b66_06f418f3",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 34,
+        "endChar": 15
+      },
+      "revId": "f85501f695c2ac55f2bc3dba28f88ce324aaa46a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
