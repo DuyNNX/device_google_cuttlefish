@@ -57,7 +57,7 @@ class SerialLaunchCommand : public CvdServerHandler {
     if (interrupted_) {
       return CF_ERR("Interrupted");
     }
-    CF_EXPECT(CF_EXPECT(CanHandle(request)));
+    CF_EXPECT(CanHandle(request));
 
     auto commands = CF_EXPECT(CreateCommandSequence(request));
     interrupt_lock.unlock();
@@ -236,7 +236,7 @@ class SerialPreset : public CvdServerHandler {
     if (interrupted_) {
       return CF_ERR("Interrupted");
     }
-    CF_EXPECT(CF_EXPECT(CanHandle(request)));
+    CF_EXPECT(CanHandle(request));
 
     auto invocation = ParseInvocation(request.Message());
     CF_EXPECT(invocation.arguments.size() >= 1);
