@@ -31,7 +31,6 @@ int CvdLoadMain(int argc, char** argv) {
 
   std::vector<std::string> serialized_data;
 
-
 #if 1
   Json::Value json_configs;
 #else

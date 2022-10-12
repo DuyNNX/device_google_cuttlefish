@@ -22,6 +22,8 @@
 
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/json.h"
+#include "host/commands/cvd/parser/cf_configs_common.h"
+#include "host/commands/cvd/parser/cf_configs_instances.h"
 #include "host/commands/cvd/parser/load_configs_parser.h"
 namespace cuttlefish {
 
@@ -29,22 +31,6 @@ namespace cuttlefish {
 static std::map<std::string, Json::ValueType> kConfigsKeyMap = {
     {"instances", Json::ValueType::arrayValue}};
 
-// Validate data Name and type
-bool ValidateTypo(const Json::Value& root,
-                  std::map<std::string, Json::ValueType>& map) {
-  for (const std::string& flag : root.getMemberNames()) {
-    if (map.count(flag) == 0) {
-      LOG(WARNING) << "Invalid flag name (typo) , Param --> " << flag
-                   << " not recognized";
-      return false;
-    }
-    if (!root[flag].isConvertibleTo(map[flag])) {
-      LOG(WARNING) << "Invalid flag type " << flag;
-      return false;
-    }
-  }
-  return true;
-}
 
 
 Result<Json::Value> ParseJsonFile(std::string file_path) {
@@ -56,12 +42,16 @@ Result<Json::Value> ParseJsonFile(std::string file_path) {
   return root;
 }
 
-bool ValidateJsonCfConfigs(const Json::Value& root) {
+bool ValidateCfConfigs(const Json::Value& root) {
   if (!ValidateTypo(root, kConfigsKeyMap)) {
     LOG(WARNING) << "Typo in config main parameters";
     return false;
   }
   if (!root.isMember("instances")) {
+    return false;
+  }
+
+  if (!ValidateInstancesConfigs(root["instances"])) {
     return false;
   }
 
@@ -76,14 +66,23 @@ void GenerateNumInstancesFlag(const Json::Value& root,
   result.push_back(flag);
 }
 
+void GenerateCfConfigs(const Json::Value& root,
+                       std::vector<std::string>& result) {
+  GenerateNumInstancesFlag(root, result);
+
+  GenerateInstancesConfigs(root["instances"], result);
+}
+
 bool ParseCvdConfigs(Json::Value& root,
                      std::vector<std::string>& serialized_data) {
-  if (!ValidateJsonCfConfigs(root)) {
+  if (!ValidateCfConfigs(root)) {
     LOG(WARNING) << "Loaded Json validation failed";
     return false;
   }
 
-  GenerateNumInstancesFlag(root, serialized_data);
+  InitInstancesConfigs(root["instances"]);
+
+  GenerateCfConfigs(root, serialized_data);
   return true;
 }
 
