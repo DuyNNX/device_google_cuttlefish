@@ -22,6 +22,30 @@
       },
       "revId": "0b47316cc1f0cf535f579443864ea78ba48a1989",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44158aca_7c02644d",
+        "filename": "host/commands/cvd/demo_multi_vd.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-12T21:53:24Z",
+      "side": 0,
+      "message": "Thanks Cody , that was triggered by review comment from. chad and I noticed that we use it also used in acloud component.\n@chadreynolds@google.com",
+      "parentUuid": "ef956d0c_94685430",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 45
+      },
+      "revId": "0b47316cc1f0cf535f579443864ea78ba48a1989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
