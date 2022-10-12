@@ -122,4 +122,35 @@ TEST(FlagsParserTest, ParseBasicJsonTwoInstances) {
   EXPECT_TRUE(isOk);
 }
 
+TEST(FlagsParserTest, ParseTwoInstancesCpuFlag) {
+  const char* test_string = R""""(
+{
+    "instances" :
+    [
+        {
+            "vm": {
+                "cpus": 2
+            }
+        },
+        {
+            "vm": {
+                "cpus": 4
+            }
+        }
+    ]
+}
+  )"""";
+
+  std::vector<std::string> serialized_data;
+  Json::Value json_configs;
+  std::string strjson(test_string);
+  bool isOk;
+  isOk = ParseJsonString(strjson, json_configs);
+  EXPECT_TRUE(isOk);
+  isOk = ParseCvdConfigs(json_configs, serialized_data);
+  EXPECT_TRUE(isOk);
+  isOk = FindConfig(serialized_data, "--cpus=2,4");
+  EXPECT_TRUE(isOk);
+}
+
 }  // namespace cuttlefish
