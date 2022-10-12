@@ -30,12 +30,12 @@ int main(int argc, char** argv) {
   Json::Value json_configs;
   std::vector<std::string> serialized_data;
   if (!cuttlefish::ParseJsonFile(FLAGS_config_file_path, json_configs)) {
-    LOG(WARNING) << "parsing input file failed";
+    LOG(INFO) << "parsing input file failed";
     return 1;
   }
 
   if (!cuttlefish::ParseCvdConfigs(json_configs, serialized_data)) {
-    LOG(WARNING) << "parsing json configs failed";
+    LOG(INFO) << "parsing json configs failed";
     return 1;
   }
 
