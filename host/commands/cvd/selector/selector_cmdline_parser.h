@@ -18,6 +18,7 @@
 
 #include <optional>
 #include <string>
+#include <unordered_map>
 #include <unordered_set>
 #include <vector>
 
@@ -52,7 +53,8 @@ Result<SeparatedArguments> SeparateArguments(
  */
 class SelectorFlagsParser {
  public:
-  SelectorFlagsParser(const std::vector<std::string>& args);
+  SelectorFlagsParser(const std::vector<std::string>& args,
+                      const std::unordered_map<std::string, std::string>& envs);
 
   /*
    * Note: name may or may not be valid. A name could be a
@@ -69,6 +71,9 @@ class SelectorFlagsParser {
   std::optional<std::string> GroupName() const;
   std::optional<std::vector<std::string>> PerInstanceNames() const;
   const auto& SubstringQueries() const { return substring_queries_; }
+  const std::unordered_set<unsigned>& InstanceIds() const {
+    return instance_ids_;
+  }
 
  private:
   bool IsValidName(const std::string& name) const;
@@ -83,6 +88,10 @@ class SelectorFlagsParser {
   Result<void> HandleInstanceNames(
       const std::optional<std::string>& per_instance_names);
   Result<void> HandleGroupName(const std::optional<std::string>& group_name);
+  Result<void> HandleInstanceIds(
+      const std::optional<std::string>& num_instances,
+      const std::optional<std::string>& instance_nums,
+      const std::optional<std::string>& base_instance_num);
 
   bool parsed_;
   bool passed_;
@@ -94,9 +103,16 @@ class SelectorFlagsParser {
   std::optional<std::string> group_name_;
   std::optional<std::vector<std::string>> instance_names_;
   std::unordered_set<std::string> substring_queries_;
+  /**
+   * The set of instance nums guessed based purely on flags
+   *
+   * As opposed to being guessed also based on CUTTLEFISH_INSTANCE,
+   * vsoc-02, etc.
+   */
+  std::unordered_set<unsigned> instance_ids_;
 
-  // temporarily keeps the leftover of the input args
   std::vector<std::string> args_;
+  std::unordered_map<std::string, std::string> envs_;
   std::vector<Flag> flags_;
 };
 

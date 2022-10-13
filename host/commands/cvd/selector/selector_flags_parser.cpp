@@ -24,12 +24,15 @@
 #include "host/commands/cvd/selector/instance_database_utils.h"
 #include "host/commands/cvd/selector/selector_constants.h"
 #include "host/commands/cvd/selector/selector_option_parser_utils.h"
+#include "host/libs/config/instance_nums.h"
 
 namespace cuttlefish {
 namespace selector {
 
-SelectorFlagsParser::SelectorFlagsParser(const std::vector<std::string>& args)
-    : parsed_(false), passed_(false), args_(args) {}
+SelectorFlagsParser::SelectorFlagsParser(
+    const std::vector<std::string>& args,
+    const std::unordered_map<std::string, std::string>& envs)
+    : parsed_(false), passed_(false), args_(args), envs_(envs) {}
 
 std::optional<std::vector<std::string>> SelectorFlagsParser::Names() const {
   return names_;
@@ -162,6 +165,38 @@ Result<void> SelectorFlagsParser::HandleNameOpts(
   return {};
 }
 
+Result<void> SelectorFlagsParser::HandleInstanceIds(
+    const std::optional<std::string>& num_instances,
+    const std::optional<std::string>& instance_nums,
+    const std::optional<std::string>& base_instance_num) {
+  if (!instance_nums && !base_instance_num) {
+    // nothing to do
+    return {};
+  }
+
+  std::vector<std::string> id_calculator_args;
+  auto set_field = [&id_calculator_args](
+                       const std::string& flag_name,
+                       const std::optional<std::string>& opt) {
+    if (!opt) {
+      return;
+    }
+    id_calculator_args.emplace_back("--" + flag_name);
+    id_calculator_args.emplace_back(*opt);
+  };
+
+  set_field("num_instances", num_instances);
+  set_field("instance_nums", instance_nums);
+  set_field("base_instance_num", base_instance_num);
+
+  InstanceNumsCalculator calculator;
+  calculator.FromFlags(id_calculator_args);
+  auto instance_ids = std::move(CF_EXPECT(calculator.CalculateFromFlags()));
+  instance_ids_.clear();
+  instance_ids_.insert(instance_ids.cbegin(), instance_ids.cend());
+  return {};
+}
+
 Result<void> SelectorFlagsParser::ParseOptions() {
   if (parsed_) {
     CF_EXPECT(passed_ == true);
@@ -193,6 +228,15 @@ Result<void> SelectorFlagsParser::ParseOptions() {
   CF_EXPECT(HandleNameOpts(
       key_optional_map[kNameOpt], key_optional_map[kDeviceNameOpt],
       key_optional_map[kGroupNameOpt], key_optional_map[kInstanceNameOpt]));
+
+  std::optional<std::string> num_instances;
+  std::optional<std::string> instance_nums;
+  std::optional<std::string> base_instance_num;
+  // set num_instances as std::nullptr or the value of --num_instances
+  FilterCompatFlag(args_, "num_instances", num_instances);
+  FilterCompatFlag(args_, "instance_nums", instance_nums);
+  FilterCompatFlag(args_, "base_instance_num", base_instance_num);
+  CF_EXPECT(HandleInstanceIds(num_instances, instance_nums, base_instance_num));
 
   if (args_.empty()) {
     passed_ = true;
