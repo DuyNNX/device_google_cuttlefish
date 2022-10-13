@@ -22,6 +22,30 @@
       },
       "revId": "4aec26d73f00bfdb8fc4fbb314200991e4c1efec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13a693cc_77f9f965",
+        "filename": "host/commands/cvd/parser/cf_configs_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-13T18:19:27Z",
+      "side": 1,
+      "message": "I didn\u0027t run clang format yet , I\u0027ll run it on all CLs",
+      "parentUuid": "5c271215_29d7cd89",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 117
+      },
+      "revId": "4aec26d73f00bfdb8fc4fbb314200991e4c1efec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
