@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e192a0e_8284fcd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2022-10-13T22:08:15Z",
+      "side": 1,
+      "message": "Some files still have references to omx configs. Should those entries be removed?\nshared/config/media_codecs.xml\nshared/config/media_codecs_google_video.xml\nshared/config/media_codecs_performance.xml",
+      "revId": "37069fa11ed8c15c9ed307939ea375b9c6cac459",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
