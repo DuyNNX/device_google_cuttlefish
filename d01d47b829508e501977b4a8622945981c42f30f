@@ -16,6 +16,24 @@
       "message": "I was a bit wondering, reading this code. I guess `LOG(INFO)` will show up in most default commandline options to cuttlefish host tools, and we will find them every time in the `launcher.log` or so. Likewise, this will show up in whatever automated testing system\u0027s log. Thus, my opinion was that we would think one more time before setting the verbosity level as `INFO`.\n\nBesides, I guess `LOG(INFO)` has a few additional information for the process, etc. \n\nWould the flags to be intended to be printed out in `stdout/stderr`?\n\nLooks like `cvd_load` is an individual tool but could you let me know how it would be invoked?",
       "revId": "d01d47b829508e501977b4a8622945981c42f30f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3212a025_3351ea75",
+        "filename": "host/commands/cvd_load/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-13T02:01:03Z",
+      "side": 1,
+      "message": "LOG(INFO) messages currently printed to the console when I used them in main file.\nI used them as you mentioned for unit test and debugging without the need to run full instance .\nin my case it doesn\u0027t create any launcher files , so as you mentioned they act as stdout message.\nwe can definitely check the internals of implementation if you\u0027re interested, but at least this is the description of its current behavior.",
+      "parentUuid": "2d18e197_1c1abf21",
+      "revId": "d01d47b829508e501977b4a8622945981c42f30f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
