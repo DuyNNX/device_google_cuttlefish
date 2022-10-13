@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc112545_047dff52",
+        "filename": "host/commands/cvd/parser/cf_configs_instances.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-10-13T21:54:38Z",
+      "side": 1,
+      "message": "NIT:  header ordering and spaces\n\nhttps://engdoc.corp.google.com/eng/doc/devguide/cpp/styleguide.md?cl\u003dhead#Names_and_Order_of_Includes",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 33
+      },
+      "revId": "668b5e73527a954990609162b0bee426645b94e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8d0f650_1fc4dfd1",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-10-13T21:54:38Z",
+      "side": 1,
+      "message": "NIT:  I think we can either combine these conditionals, or add `LOG(WARNING)` statements if they are worth noting distinct `false` cases.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 3
+      },
+      "revId": "668b5e73527a954990609162b0bee426645b94e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
