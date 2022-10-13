@@ -23,6 +23,7 @@ static std::map<std::string, Json::ValueType> kVmKeyMap = {
     {"cpus", Json::ValueType::intValue},
     {"memory_mb", Json::ValueType::intValue},
     {"vm_manager", Json::ValueType::stringValue},
+    {"setupwizard_mode", Json::ValueType::stringValue},
     };
 
 bool ValidateVmConfigs(const Json::Value& root) {
@@ -37,6 +38,7 @@ void InitVmConfigs(Json::Value& instances) {
   InitIntConfig(instances ,"vm", "cpus", CF_DEFAULTS_CPUS);
   InitIntConfig(instances ,"vm", "memory_mb", CF_DEFAULTS_MEMORY_MB);
   InitStringConfig(instances ,"vm", "vm_manager", CF_DEFAULTS_VM_MANAGER);
+  InitStringConfig(instances ,"vm", "setupwizard_mode", CF_DEFAULTS_SETUPWIZARD_MODE);
 }
 
 
@@ -45,6 +47,7 @@ void GenerateVmConfigs(const Json::Value& instances,
   GenerateGflag(instances, result,"cpus", "vm", "cpus");
   GenerateGflag(instances, result,"memory_mb", "vm", "memory_mb");
   GenerateGflag(instances, result,"vm_manager", "vm", "vm_manager");
+  GenerateGflag(instances, result,"setupwizard_mode", "vm", "setupwizard_mode");
 }
 
 }  // namespace cuttlefish
