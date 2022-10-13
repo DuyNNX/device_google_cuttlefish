@@ -179,9 +179,10 @@ Result<std::vector<Command>> CrosvmManager::StartCommands(
   }
 
   for (const auto& display_config : instance.display_configs()) {
-    crosvm_cmd.Cmd().AddParameter("--gpu-display=", "mode=windowed[",
-                                  display_config.width, ",",
-                                  display_config.height, "]");
+    crosvm_cmd.Cmd().AddParameter(
+        "--gpu-display=", "refresh-rate=", display_config.refresh_rate_hz,
+        ",mode=windowed[", display_config.width, ",", display_config.height,
+        "]");
   }
 
   crosvm_cmd.Cmd().AddParameter("--wayland-sock=",
