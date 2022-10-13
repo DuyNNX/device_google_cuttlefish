@@ -13,9 +13,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include <array>
 #include <memory>
 #include <optional>
 #include <string>
+#include <unordered_map>
+#include <unordered_set>
 #include <vector>
 
 #include <android-base/strings.h>
@@ -23,10 +26,12 @@
 
 #include "host/commands/cvd/selector/selector_cmdline_parser.h"
 #include "host/commands/cvd/selector/selector_option_parser_utils.h"
+#include "host/libs/config/cuttlefish_config.h"
 
 namespace cuttlefish {
 namespace selector {
-namespace {
+
+using Envs = std::unordered_map<std::string, std::string>;
 
 struct ExpectedOutput {
   std::optional<std::vector<std::string>> names;
@@ -39,8 +44,6 @@ struct InputOutput {
   ExpectedOutput expected;
 };
 
-}  // namespace
-
 class CvdSelectorParserNamesTest : public testing::TestWithParam<InputOutput> {
  protected:
   CvdSelectorParserNamesTest() { Init(); }
@@ -48,7 +51,7 @@ class CvdSelectorParserNamesTest : public testing::TestWithParam<InputOutput> {
     auto [input, expected_output] = GetParam();
     selector_args_ = android::base::Tokenize(input, " ");
     expected_output_ = std::move(expected_output);
-    parser_ = std::make_unique<SelectorFlagsParser>(selector_args_);
+    parser_ = std::make_unique<SelectorFlagsParser>(selector_args_, Envs{});
   }
 
   std::vector<std::string> selector_args_;
@@ -134,7 +137,7 @@ class CvdSelectorParserInvalidNamesTest
   CvdSelectorParserInvalidNamesTest() {
     auto input = GetParam();
     auto selector_args = android::base::Tokenize(input, " ");
-    parser_ = std::make_unique<SelectorFlagsParser>(selector_args);
+    parser_ = std::make_unique<SelectorFlagsParser>(selector_args, Envs{});
   }
   std::unique_ptr<SelectorFlagsParser> parser_;
 };
@@ -169,7 +172,7 @@ class CvdSelectorParserSubstringTest
   CvdSelectorParserSubstringTest() {
     auto [input, expected] = GetParam();
     auto selector_args = android::base::Tokenize(input, " ");
-    parser_ = std::make_unique<SelectorFlagsParser>(selector_args);
+    parser_ = std::make_unique<SelectorFlagsParser>(selector_args, Envs{});
     expected_result_ = expected;
   }
   bool expected_result_;
@@ -196,6 +199,67 @@ INSTANTIATE_TEST_SUITE_P(
                     SubstringTestInput{"--name cvd ?c ?v,d", true},
                     SubstringTestInput{"--name cvd c", false},
                     SubstringTestInput{"--name cvd c ?v,,d", false}));
+
+struct InstanceIdTestInput {
+  std::string input_args;
+  std::optional<std::string> cuttlefish_instance;
+  std::unordered_set<unsigned> expected_ids;
+  bool expected_result;
+};
+
+class CvdSelectorParserInstanceIdTest
+    : public testing::TestWithParam<InstanceIdTestInput> {
+ protected:
+  CvdSelectorParserInstanceIdTest() {
+    auto [input, cuttlefish_instance, ids, result] = GetParam();
+    auto selector_args = android::base::Tokenize(input, " ");
+    if (cuttlefish_instance) {
+      envs_[kCuttlefishInstanceEnvVarName] = cuttlefish_instance.value();
+    }
+    parser_ = std::make_unique<SelectorFlagsParser>(selector_args, envs_);
+    expected_result_ = result;
+    expected_ids_ = std::move(ids);
+  }
+  bool expected_result_;
+  std::unordered_set<unsigned> expected_ids_;
+  std::unordered_map<std::string, std::string> envs_;
+  std::unique_ptr<SelectorFlagsParser> parser_;
+};
+
+static std::array kInstanceIdInputs{
+    InstanceIdTestInput{.input_args = "",
+                        .cuttlefish_instance = std::nullopt,
+                        .expected_ids = std::unordered_set<unsigned>{},
+                        .expected_result = true},
+    InstanceIdTestInput{.input_args = "--name cvd",
+                        .cuttlefish_instance = std::nullopt,
+                        .expected_ids = std::unordered_set<unsigned>{},
+                        .expected_result = true},
+    InstanceIdTestInput{.input_args = "--name cvd",
+                        .cuttlefish_instance = "8",
+                        .expected_ids = std::unordered_set<unsigned>{8},
+                        .expected_result = true}};
+
+TEST_P(CvdSelectorParserInstanceIdTest, InstanceIdCalculation) {
+  if (!parser_) {
+    // we aren't testing new/delete
+    GTEST_SKIP() << "Memory allocation failed";
+  }
+
+  auto result = parser_->ParseOptions();
+  const auto& ids = parser_->InstanceIds();
+
+  ASSERT_EQ(result.ok(), expected_result_);
+  if (!expected_result_) {
+    return;
+  }
+  ASSERT_EQ(ids, expected_ids_);
+}
+
+INSTANTIATE_TEST_SUITE_P(CvdParser4, CvdSelectorParserInstanceIdTest,
+                         testing::Values(kInstanceIdInputs[0],
+                                         kInstanceIdInputs[1],
+                                         kInstanceIdInputs[2]));
 
 }  // namespace selector
 }  // namespace cuttlefish
