@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c271215_29d7cd89",
+        "filename": "host/commands/cvd/parser/cf_configs_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-10-13T18:15:13Z",
+      "side": 1,
+      "message": "NIT:  newlines around this declaration and also the definition in the `.cpp` file",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 117
+      },
+      "revId": "4aec26d73f00bfdb8fc4fbb314200991e4c1efec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
