@@ -218,9 +218,8 @@ Result<bool> SelectorFlagsParser::FindSubstringsToMatch() {
     auto pattern = substring_match.substr(1);
     auto tokens = android::base::Split(pattern, ",");
     for (const auto& t : tokens) {
-      if (t.empty()) {
-        continue;
-      }
+      CF_EXPECT(!t.empty(),
+                "Empty keyword for substring search is not allowed.");
       substring_queries_.insert(t);
     }
     args_.pop_back();
