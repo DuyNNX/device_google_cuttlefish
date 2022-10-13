@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a14db924_4bef9889",
+        "filename": "host/commands/cvd_load/unittest/vm_configs_test.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-13T04:33:43Z",
+      "side": 1,
+      "message": "https://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes\n\nI guess the order of `#include` lines should change, and two blanks should be added  in the middle appropriately.",
+      "revId": "7d3117efcb39e50773c58359995a4103beabb649",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
