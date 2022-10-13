@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29a235e6_fe0e7ccf",
+        "filename": "host/commands/cvd/parser/instance/cf_vm_configs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-10-13T18:24:25Z",
+      "side": 1,
+      "message": "NIT:  #include ordering\n\n`\u003cheader for current cpp\u003e.h`, `\u003cgoogle/android file\u003e.h`, `\u003ccf file\u003e.h`",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "97fc2b98d3f1d8afaa3266b064d4aad92828cd10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
