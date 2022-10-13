@@ -298,11 +298,14 @@ class CuttlefishConfig {
   void set_wmediumd_api_server_socket(const std::string& path);
   std::string wmediumd_api_server_socket() const;
 
-  void set_ap_rootfs_image(const std::string& path);
-  std::string ap_rootfs_image() const;
+  void set_ap_rootfs_image_x86_64(const std::string& path);
+  std::string ap_rootfs_image_x86_64() const;
 
-  void set_ap_kernel_image(const std::string& path);
-  std::string ap_kernel_image() const;
+  void set_ap_kernel_image_x86_64(const std::string& path);
+  std::string ap_kernel_image_x86_64() const;
+
+  void set_ap_image_arm64(const std::string& path);
+  std::string ap_image_arm64() const;
 
   void set_wmediumd_config(const std::string& path);
   std::string wmediumd_config() const;

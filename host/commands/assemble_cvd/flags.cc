@@ -329,10 +329,12 @@ DEFINE_string(wmediumd_config, CF_DEFAULTS_WMEDIUMD_CONFIG,
               "Path to the wmediumd config file. When missing, the default "
               "configuration is used which adds MAC addresses for up to 16 "
               "cuttlefish instances including AP.");
-DEFINE_string(ap_rootfs_image, CF_DEFAULTS_AP_ROOTFS_IMAGE,
-              "rootfs image for AP instance");
-DEFINE_string(ap_kernel_image, CF_DEFAULTS_AP_KERNEL_IMAGE,
-              "kernel image for AP instance");
+DEFINE_string(ap_rootfs_image_x86_64, CF_DEFAULTS_AP_ROOTFS_IMAGE_X86_64,
+              "OpenWRT rootfs image for x86_64 AP instance");
+DEFINE_string(ap_kernel_image_x86_64, CF_DEFAULTS_AP_KERNEL_IMAGE_X86_64,
+              "OpenWRT kernel image for x86_64 AP instance");
+DEFINE_string(ap_image_arm64, CF_DEFAULTS_AP_IMAGE_ARM64,
+              "OpenWRT image for ARM64 AP instance");
 
 DEFINE_bool(record_screen, CF_DEFAULTS_RECORD_SCREEN,
             "Enable screen recording. "
@@ -718,19 +720,22 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
 
   tmp_config_obj.set_vhost_user_mac80211_hwsim(FLAGS_vhost_user_mac80211_hwsim);
 
-  if ((FLAGS_ap_rootfs_image.empty()) != (FLAGS_ap_kernel_image.empty())) {
-    LOG(FATAL) << "Either both ap_rootfs_image and ap_kernel_image should be "
-                  "set or neither should be set.";
+  if ((FLAGS_ap_rootfs_image_x86_64.empty()) !=
+      (FLAGS_ap_kernel_image_x86_64.empty())) {
+    LOG(FATAL)
+        << "Either both ap_rootfs_image_x86_64 and ap_kernel_image_x86_64 "
+           "should be set or neither should be set.";
   }
   // If user input multiple values, we only take the 1st value and shared with
   // all instances
-  std::string ap_rootfs_image = "";
-  if (!FLAGS_ap_rootfs_image.empty()) {
-    ap_rootfs_image = android::base::Split(FLAGS_ap_rootfs_image, ",")[0];
+  std::string ap_rootfs_image_x86_64 = "";
+  if (!FLAGS_ap_rootfs_image_x86_64.empty()) {
+    ap_rootfs_image_x86_64 =
+        android::base::Split(FLAGS_ap_rootfs_image_x86_64, ",")[0];
   }
 
-  tmp_config_obj.set_ap_rootfs_image(ap_rootfs_image);
-  tmp_config_obj.set_ap_kernel_image(FLAGS_ap_kernel_image);
+  tmp_config_obj.set_ap_rootfs_image_x86_64(ap_rootfs_image_x86_64);
+  tmp_config_obj.set_ap_kernel_image_x86_64(FLAGS_ap_kernel_image_x86_64);
 
   tmp_config_obj.set_wmediumd_config(FLAGS_wmediumd_config);
 
@@ -1063,8 +1068,9 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
     instance.set_start_rootcanal(is_first_instance && !is_bt_netsim &&
                                  (FLAGS_rootcanal_instance_num <= 0));
 
-    instance.set_start_ap(!FLAGS_ap_rootfs_image.empty() &&
-                          !FLAGS_ap_kernel_image.empty() && start_wmediumd);
+    instance.set_start_ap(!FLAGS_ap_rootfs_image_x86_64.empty() &&
+                          !FLAGS_ap_kernel_image_x86_64.empty() &&
+                          start_wmediumd);
 
     is_first_instance = false;
 
