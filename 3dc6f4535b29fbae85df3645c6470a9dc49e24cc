@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dabc890_606a4e0f",
+        "filename": "host/commands/cvd/unique_id_allocator.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-13T20:37:31Z",
+      "side": 1,
+      "message": "What\u0027s the interaction between this and the [instance locking mechanism](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/instance_lock.h;drc\u003db428bb00157ca1a3cdc8d60237d873b089b7fb89)?\n\nInstances created by python `acloud` are accessible through the lock files used by that class, which atomically manages those resources with `flock`.",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 29
+      },
+      "revId": "3dc6f4535b29fbae85df3645c6470a9dc49e24cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
