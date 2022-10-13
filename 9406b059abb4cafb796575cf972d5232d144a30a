@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19cdadff_9521559a",
+        "filename": "host/commands/cvd/parser/cf_configs_common.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-10-13T18:08:50Z",
+      "side": 1,
+      "message": "NIT:  extra space before the commas in the function signatures here and in the `.cpp` file",
+      "range": {
+        "startLine": 26,
+        "startChar": 41,
+        "endLine": 26,
+        "endChar": 43
+      },
+      "revId": "9406b059abb4cafb796575cf972d5232d144a30a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f39233b_695ccf5f",
+        "filename": "host/commands/cvd/parser/instance/cf_vm_configs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-10-13T18:08:50Z",
+      "side": 1,
+      "message": "NIT:  some spacing here and in GenerateVmConfigs as well",
+      "range": {
+        "startLine": 37,
+        "startChar": 25,
+        "endLine": 37,
+        "endChar": 27
+      },
+      "revId": "9406b059abb4cafb796575cf972d5232d144a30a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
