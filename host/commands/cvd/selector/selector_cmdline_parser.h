@@ -16,9 +16,12 @@
 
 #pragma once
 
+#include <optional>
 #include <string>
+#include <unordered_set>
 #include <vector>
 
+#include "common/libs/utils/flag_parser.h"
 #include "common/libs/utils/result.h"
 
 namespace cuttlefish {
@@ -35,6 +38,67 @@ struct SeparatedArguments {
  */
 Result<SeparatedArguments> SeparateArguments(
     const std::vector<std::string>& args);
+
+/**
+ * This class parses the separated SelectorOptions defined in
+ * cvd_server.proto.
+ *
+ * Note that the parsing is from the perspective of syntax.
+ *
+ * In other words, this does not check the following, for example:
+ *  1. If the numeric instance id is duplicated
+ *  2. If the group name is already taken
+ *
+ */
+class SelectorFlagsParser {
+ public:
+  SelectorFlagsParser(const std::vector<std::string>& args);
+
+  /*
+   * Note: name may or may not be valid. A name could be a
+   * group name or a device name or an instance name, depending
+   * on the context: i.e. the operation.
+   *
+   * Here, we only check if the name is a qualified token in
+   * terms of lexing rules.
+   *
+   * This does not return CF_ERR only if all args_ can be legitimately consumed.
+   */
+  Result<void> ParseOptions();
+  std::optional<std::vector<std::string>> Names() const;
+  std::optional<std::string> GroupName() const;
+  std::optional<std::vector<std::string>> PerInstanceNames() const;
+  const auto& SubstringQueries() const { return substring_queries_; }
+
+ private:
+  bool IsValidName(const std::string& name) const;
+  Result<bool> FindSubstringsToMatch();
+  Result<void> HandleNameOpts(const std::optional<std::string>& names,
+                              const std::optional<std::string>& device_names,
+                              const std::optional<std::string>& group_name,
+                              const std::optional<std::string>& instance_names);
+  Result<void> HandleNames(const std::optional<std::string>& names);
+  Result<void> HandleDeviceNames(
+      const std::optional<std::string>& device_names);
+  Result<void> HandleInstanceNames(
+      const std::optional<std::string>& per_instance_names);
+  Result<void> HandleGroupName(const std::optional<std::string>& group_name);
+
+  bool parsed_;
+  bool passed_;
+
+  // Note that --name could be either group_name, device_name, or
+  // instance name depending on the context/operation.
+  // Thus, we defer the decision.
+  std::optional<std::vector<std::string>> names_;
+  std::optional<std::string> group_name_;
+  std::optional<std::vector<std::string>> instance_names_;
+  std::unordered_set<std::string> substring_queries_;
+
+  // temporarily keeps the leftover of the input args
+  std::vector<std::string> args_;
+  std::vector<Flag> flags_;
+};
 
 }  // namespace selector
 }  // namespace cuttlefish
