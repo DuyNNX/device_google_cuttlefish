@@ -392,9 +392,9 @@ DECLARE_string(boot_image);
 DECLARE_string(system_image_dir);
 
 namespace cuttlefish {
-using vm_manager::QemuManager;
 using vm_manager::Gem5Manager;
 using vm_manager::GetVmManager;
+using vm_manager::QemuManager;
 
 namespace {
 
@@ -528,7 +528,7 @@ Result<KernelConfig> ReadKernelConfig() {
 }
 #endif  // #ifdef __ANDROID__
 
-} // namespace
+}  // namespace
 
 CuttlefishConfig InitializeCuttlefishConfiguration(
     const std::string& root_dir, int modem_simulator_count,
@@ -551,7 +551,7 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   tmp_config_obj.set_vm_manager(FLAGS_vm_manager);
 
   const GraphicsAvailability graphics_availability =
-    GetGraphicsAvailabilityWithSubprocessCheck();
+      GetGraphicsAvailabilityWithSubprocessCheck();
 
   LOG(DEBUG) << graphics_availability;
 
@@ -582,8 +582,7 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   } else if (tmp_config_obj.gpu_mode() == kGpuModeGfxStream ||
              tmp_config_obj.gpu_mode() == kGpuModeDrmVirgl) {
     if (!ShouldEnableAcceleratedRendering(graphics_availability)) {
-      LOG(ERROR) << "--gpu_mode="
-                 << tmp_config_obj.gpu_mode()
+      LOG(ERROR) << "--gpu_mode=" << tmp_config_obj.gpu_mode()
                  << " was requested but the prerequisites for accelerated "
                     "rendering were not detected so the device may not "
                     "function correctly. Please consider switching to "
@@ -607,16 +606,16 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   if (!tmp_config_obj.hwcomposer().empty()) {
     if (tmp_config_obj.hwcomposer() == kHwComposerRanchu) {
       CHECK(tmp_config_obj.gpu_mode() != kGpuModeDrmVirgl)
-        << "ranchu hwcomposer not supported with --gpu_mode=drm_virgl";
+          << "ranchu hwcomposer not supported with --gpu_mode=drm_virgl";
     }
   }
 
   if (tmp_config_obj.hwcomposer() == kHwComposerAuto) {
-      if (tmp_config_obj.gpu_mode() == kGpuModeDrmVirgl) {
-        tmp_config_obj.set_hwcomposer(kHwComposerDrm);
-      } else {
-        tmp_config_obj.set_hwcomposer(kHwComposerRanchu);
-      }
+    if (tmp_config_obj.gpu_mode() == kGpuModeDrmVirgl) {
+      tmp_config_obj.set_hwcomposer(kHwComposerDrm);
+    } else {
+      tmp_config_obj.set_hwcomposer(kHwComposerRanchu);
+    }
   }
 
   tmp_config_obj.set_enable_gpu_udmabuf(FLAGS_enable_gpu_udmabuf);
@@ -629,9 +628,9 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   }
 
   if (vmm->ConfigureGraphics(tmp_config_obj).empty()) {
-    LOG(FATAL) << "Invalid (gpu_mode=," << FLAGS_gpu_mode <<
-               " hwcomposer= " << FLAGS_hwcomposer <<
-               ") does not work with vm_manager=" << FLAGS_vm_manager;
+    LOG(FATAL) << "Invalid (gpu_mode=," << FLAGS_gpu_mode
+               << " hwcomposer= " << FLAGS_hwcomposer
+               << ") does not work with vm_manager=" << FLAGS_vm_manager;
   }
 
   CHECK(!FLAGS_smt || FLAGS_cpus % 2 == 0)
@@ -680,9 +679,9 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   tmp_config_obj.set_sig_server_strict(FLAGS_verify_sig_server_certificate);
   tmp_config_obj.set_sig_server_headers_path(FLAGS_sig_server_headers_file);
 
-  auto tcp_range  = ParsePortRange(FLAGS_tcp_port_range);
+  auto tcp_range = ParsePortRange(FLAGS_tcp_port_range);
   tmp_config_obj.set_webrtc_tcp_port_range(tcp_range);
-  auto udp_range  = ParsePortRange(FLAGS_udp_port_range);
+  auto udp_range = ParsePortRange(FLAGS_udp_port_range);
   tmp_config_obj.set_webrtc_udp_port_range(udp_range);
 
   tmp_config_obj.set_enable_modem_simulator(FLAGS_enable_modem_simulator &&
@@ -691,7 +690,7 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   tmp_config_obj.set_modem_simulator_sim_type(FLAGS_modem_simulator_sim_type);
 
   tmp_config_obj.set_webrtc_enable_adb_websocket(
-          FLAGS_webrtc_enable_adb_websocket);
+      FLAGS_webrtc_enable_adb_websocket);
 
   tmp_config_obj.set_run_as_daemon(FLAGS_daemon);
 
@@ -705,7 +704,7 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   tmp_config_obj.set_enable_metrics(FLAGS_report_anonymous_usage_stats);
 
   if (!FLAGS_boot_slot.empty()) {
-      tmp_config_obj.set_boot_slot(FLAGS_boot_slot);
+    tmp_config_obj.set_boot_slot(FLAGS_boot_slot);
   }
 
   tmp_config_obj.set_cuttlefish_env_path(GetCuttlefishEnvPath());
@@ -718,10 +717,6 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
 
   tmp_config_obj.set_vhost_user_mac80211_hwsim(FLAGS_vhost_user_mac80211_hwsim);
 
-  if ((FLAGS_ap_rootfs_image.empty()) != (FLAGS_ap_kernel_image.empty())) {
-    LOG(FATAL) << "Either both ap_rootfs_image and ap_kernel_image should be "
-                  "set or neither should be set.";
-  }
   // If user input multiple values, we only take the 1st value and shared with
   // all instances
   std::string ap_rootfs_image = "";
@@ -746,14 +741,17 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   bool is_bt_netsim = FLAGS_netsim || FLAGS_netsim_bt;
 
   // crosvm should create fifos for Bluetooth
-  tmp_config_obj.set_enable_host_bluetooth(FLAGS_enable_host_bluetooth || is_bt_netsim);
+  tmp_config_obj.set_enable_host_bluetooth(FLAGS_enable_host_bluetooth ||
+                                           is_bt_netsim);
 
   // rootcanal and bt_connector should handle Bluetooth (instead of netsim)
-  tmp_config_obj.set_enable_host_bluetooth_connector(FLAGS_enable_host_bluetooth && !is_bt_netsim);
+  tmp_config_obj.set_enable_host_bluetooth_connector(
+      FLAGS_enable_host_bluetooth && !is_bt_netsim);
 
   // These flags inform NetsimServer::ResultSetup which radios it owns.
   if (is_bt_netsim) {
-    tmp_config_obj.netsim_radio_enable(CuttlefishConfig::NetsimRadio::Bluetooth);
+    tmp_config_obj.netsim_radio_enable(
+        CuttlefishConfig::NetsimRadio::Bluetooth);
   }
 
   tmp_config_obj.set_protected_vm(FLAGS_protected_vm);
@@ -761,7 +759,8 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   tmp_config_obj.set_userdata_format(FLAGS_userdata_format);
 
   // old flags but vectorized for multi-device instances
-  std::vector<std::string> gnss_file_paths = android::base::Split(FLAGS_gnss_file_path, ",");
+  std::vector<std::string> gnss_file_paths =
+      android::base::Split(FLAGS_gnss_file_path, ",");
   std::vector<std::string> fixed_location_file_paths =
       android::base::Split(FLAGS_fixed_location_file_path, ",");
   std::vector<std::string> x_res_vec = android::base::Split(FLAGS_x_res, ",");
@@ -821,7 +820,8 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
     } else {
       instance.set_serial_number(FLAGS_serial_number + std::to_string(num));
     }
-    // call this before all stuff that has vsock server: e.g. touchpad, keyboard, etc
+    // call this before all stuff that has vsock server: e.g. touchpad,
+    // keyboard, etc
     const auto vsock_guest_cid = FLAGS_vsock_guest_cid + num - GetInstance();
     instance.set_vsock_guest_cid(vsock_guest_cid);
     auto calc_vsock_port = [vsock_guest_cid](const int base_port) {
@@ -888,18 +888,20 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
       }
     } else if (dpi_vec.size() == 1) {
       if (!android::base::ParseInt(dpi_vec[0].c_str(), &dpi)) {
-        LOG(ERROR) << "Failed to parse value \"" << dpi_vec[0]
-                   << "\" for dpi";
+        LOG(ERROR) << "Failed to parse value \"" << dpi_vec[0] << "\" for dpi";
       }
     }
     int refresh_rate_hz = 0;
     if (instance_index < refresh_rate_hz_vec.size()) {
-      if (!android::base::ParseInt(refresh_rate_hz_vec[instance_index].c_str(), &refresh_rate_hz)) {
-        LOG(ERROR) << "Failed to parse value \"" << refresh_rate_hz_vec[instance_index]
+      if (!android::base::ParseInt(refresh_rate_hz_vec[instance_index].c_str(),
+                                   &refresh_rate_hz)) {
+        LOG(ERROR) << "Failed to parse value \""
+                   << refresh_rate_hz_vec[instance_index]
                    << "\" for refresh_rate_hz";
       }
     } else if (refresh_rate_hz_vec.size() == 1) {
-      if (!android::base::ParseInt(refresh_rate_hz_vec[0].c_str(), &refresh_rate_hz)) {
+      if (!android::base::ParseInt(refresh_rate_hz_vec[0].c_str(),
+                                   &refresh_rate_hz)) {
         LOG(ERROR) << "Failed to parse value \"" << refresh_rate_hz_vec[0]
                    << "\" for refresh_rate_hz";
       }
@@ -911,9 +913,10 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
             .height = y_res,
             .dpi = dpi,
             .refresh_rate_hz = refresh_rate_hz,
-          });
+        });
       } else {
-        LOG(WARNING) << "Ignoring --x_res and --y_res when --displayN specified.";
+        LOG(WARNING)
+            << "Ignoring --x_res and --y_res when --displayN specified.";
       }
     }
     instance.set_display_configs(display_configs);
@@ -921,13 +924,15 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
     if (instance_index < gem5_binary_dirs.size()) {
       instance.set_gem5_binary_dir(gem5_binary_dirs[instance_index]);
     } else if (gem5_binary_dirs.size() == 1) {
-      // support legacy flag input in multi-device which set one and same flag to all instances
+      // support legacy flag input in multi-device which set one and same flag
+      // to all instances
       instance.set_gem5_binary_dir(gem5_binary_dirs[0]);
     }
     if (instance_index < gem5_checkpoint_dirs.size()) {
       instance.set_gem5_checkpoint_dir(gem5_checkpoint_dirs[instance_index]);
     } else if (gem5_checkpoint_dirs.size() == 1) {
-      // support legacy flag input in multi-device which set one and same flag to all instances
+      // support legacy flag input in multi-device which set one and same flag
+      // to all instances
       instance.set_gem5_checkpoint_dir(gem5_checkpoint_dirs[0]);
     }
     if (instance_index < data_policies.size()) {
@@ -952,7 +957,8 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
     instance.set_adb_ip_and_port("0.0.0.0:" + std::to_string(6520 + num - 1));
     instance.set_tombstone_receiver_port(calc_vsock_port(6600));
     instance.set_vehicle_hal_server_port(9300 + num - 1);
-    instance.set_audiocontrol_server_port(9410);  /* OK to use the same port number across instances */
+    instance.set_audiocontrol_server_port(
+        9410); /* OK to use the same port number across instances */
     instance.set_config_server_port(calc_vsock_port(6800));
 
     if (tmp_config_obj.gpu_mode() != kGpuModeDrmVirgl &&
@@ -963,7 +969,7 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
       }
     }
 
-    instance.set_gnss_grpc_proxy_server_port(7200 + num -1);
+    instance.set_gnss_grpc_proxy_server_port(7200 + num - 1);
 
     if (instance_index < gnss_file_paths.size()) {
       instance.set_gnss_file_path(gnss_file_paths[instance_index]);
@@ -1071,7 +1077,7 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
     // instance.modem_simulator_ports := "" or "[port,]*port"
     if (modem_simulator_count > 0) {
       std::stringstream modem_ports;
-      for (auto index {0}; index < modem_simulator_count - 1; index++) {
+      for (auto index{0}; index < modem_simulator_count - 1; index++) {
         auto port = 9600 + (modem_simulator_count * (num - 1)) + index;
         modem_ports << calc_vsock_port(port) << ",";
       }
@@ -1108,16 +1114,15 @@ void SetDefaultFlagsForQemu(Arch target_arch) {
     // possible to run without any streamer by setting --start_webrtc=false.
     SetCommandLineOptionWithMode("start_webrtc", "true", SET_FLAGS_DEFAULT);
   }
-  std::string default_bootloader =
-      DefaultHostArtifactsPath("etc/bootloader_");
-  if(target_arch == Arch::Arm) {
-      // Bootloader is unstable >512MB RAM on 32-bit ARM
-      SetCommandLineOptionWithMode("memory_mb", "512", SET_FLAGS_VALUE);
-      default_bootloader += "arm";
+  std::string default_bootloader = DefaultHostArtifactsPath("etc/bootloader_");
+  if (target_arch == Arch::Arm) {
+    // Bootloader is unstable >512MB RAM on 32-bit ARM
+    SetCommandLineOptionWithMode("memory_mb", "512", SET_FLAGS_VALUE);
+    default_bootloader += "arm";
   } else if (target_arch == Arch::Arm64) {
-      default_bootloader += "aarch64";
+    default_bootloader += "aarch64";
   } else {
-      default_bootloader += "x86_64";
+    default_bootloader += "x86_64";
   }
   default_bootloader += "/bootloader.qemu";
   SetCommandLineOptionWithMode("bootloader", default_bootloader.c_str(),
@@ -1154,6 +1159,26 @@ void SetDefaultFlagsForGem5() {
   SetCommandLineOptionWithMode("cpus", "1", SET_FLAGS_DEFAULT);
 }
 
+void SetDefaultFlagsForOpenwrt(Arch target_arch) {
+  if (target_arch == Arch::X86_64) {
+    SetCommandLineOptionWithMode(
+        "ap_kernel_image",
+        DefaultHostArtifactsPath("etc/openwrt/images/kernel_for_openwrt_x86_64")
+            .c_str(),
+        SET_FLAGS_DEFAULT);
+    SetCommandLineOptionWithMode(
+        "ap_rootfs_image",
+        DefaultHostArtifactsPath("etc/openwrt/images/openwrt_rootfs_x86_64")
+            .c_str(),
+        SET_FLAGS_DEFAULT);
+  } else if (target_arch == Arch::Arm64) {
+    SetCommandLineOptionWithMode(
+        "ap_kernel_image",
+        DefaultHostArtifactsPath("etc/openwrt/images/openwrt_aarch64").c_str(),
+        SET_FLAGS_DEFAULT);
+  }
+}
+
 Result<KernelConfig> GetKernelConfigAndSetDefaults() {
   CF_EXPECT(ResolveInstanceFiles(), "Failed to resolve instance files");
 
@@ -1183,8 +1208,8 @@ Result<KernelConfig> GetKernelConfigAndSetDefaults() {
   if (FLAGS_vm_manager != Gem5Manager::name()) {
     auto host_operator_present =
         cuttlefish::FileIsSocket(HOST_OPERATOR_SOCKET_PATH);
-    // The default for starting signaling server depends on whether or not webrtc
-    // is to be started and the presence of the host orchestrator.
+    // The default for starting signaling server depends on whether or not
+    // webrtc is to be started and the presence of the host orchestrator.
     SetCommandLineOptionWithMode(
         "start_webrtc_sig_server",
         FLAGS_start_webrtc && !host_operator_present ? "true" : "false",
@@ -1194,6 +1219,9 @@ Result<KernelConfig> GetKernelConfigAndSetDefaults() {
         host_operator_present ? HOST_OPERATOR_SOCKET_PATH : "0.0.0.0",
         SET_FLAGS_DEFAULT);
   }
+
+  SetDefaultFlagsForOpenwrt(kernel_config.target_arch);
+
   // Set the env variable to empty (in case the caller passed a value for it).
   unsetenv(kCuttlefishConfigEnvVarName);
 
@@ -1215,4 +1243,4 @@ std::string GetSeccompPolicyDir() {
   return DefaultHostArtifactsPath(kSeccompDir);
 }
 
-} // namespace cuttlefish
+}  // namespace cuttlefish
