@@ -46,6 +46,30 @@
       },
       "revId": "15e4f2f78d152db163c7444e42a3253729436b01",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43f63555_461096ce",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-10-13T06:46:23Z",
+      "side": 1,
+      "message": "I proceeded with setting these value inside the function `GetKernelConfigAndSetDefaults`. Currently verifying the code at https://android-build.googleplex.com/builds/abtd/run/L19200000956855541, I\u0027ll resolve this comment when this test works well.",
+      "parentUuid": "5e03461f_09f00648",
+      "range": {
+        "startLine": 332,
+        "startChar": 0,
+        "endLine": 337,
+        "endChar": 53
+      },
+      "revId": "15e4f2f78d152db163c7444e42a3253729436b01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
