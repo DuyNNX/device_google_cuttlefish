@@ -34,6 +34,24 @@
       "parentUuid": "2d18e197_1c1abf21",
       "revId": "d01d47b829508e501977b4a8622945981c42f30f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10341f1e_f1645eb9",
+        "filename": "host/commands/cvd_load/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-13T04:29:58Z",
+      "side": 1,
+      "message": "Thank you! I think I was a bit confused:\n\n https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/log_tee/log_tee.cpp;l\u003d28?q\u003dLOG\u0026ss\u003dandroid%2Fplatform%2Fsuperproject:device%2Fgoogle%2Fcuttlefish%2F\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/log_tee/log_tee.cpp;l\u003d41?q\u003dLOG\u0026ss\u003dandroid%2Fplatform%2Fsuperproject:device%2Fgoogle%2Fcuttlefish%2F\n\nAbove looked to me like a typical use. Now, I see that a `logger` is explicitly set to write stuff in the file, or the `stderr` or so is redirected before the process is effectively fork/exec\u0027ed.\n\nAlthough I am not sure where is the default logger, it looks like the messages is printed out in the terminal -- perhaps, it might be `stderr`. \n\nHowever, I guess I am still a bit confused. If this binary is used for `unit test` or `debugging` why should this be installed and published/released?",
+      "parentUuid": "3212a025_3351ea75",
+      "revId": "d01d47b829508e501977b4a8622945981c42f30f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
