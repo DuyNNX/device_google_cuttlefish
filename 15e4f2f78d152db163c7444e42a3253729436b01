@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cb9c388_6fac6186",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-10-13T02:16:34Z",
+      "side": 1,
+      "message": "instead of introducing new flag for arm64 image, we can switch default value per arch(there is a method to query host arch, https://source.corp.google.com/android/device/google/cuttlefish/common/libs/utils/environment.cpp;rcl\u003dHEAD;l\u003d86)\n\nThe logic would be similar to https://source.corp.google.com/android/device/google/cuttlefish/host/commands/assemble_cvd/flags.cc;l\u003d1150?q\u003dCF_DEFAULTS_AP_KERNEL_IMAGE\u0026ss\u003dpiper%2FGoogle%2Fandroid:device%2Fgoogle%2Fcuttlefish%2F",
+      "range": {
+        "startLine": 332,
+        "startChar": 0,
+        "endLine": 337,
+        "endChar": 53
+      },
+      "revId": "15e4f2f78d152db163c7444e42a3253729436b01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
