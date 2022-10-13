@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 #include <android-base/logging.h>
+#include "host/libs/config/cuttlefish_config.h"
 #include "cf_vm_configs.h"
 #include "host/commands/assemble_cvd/flags_defaults.h"
 #include "host/commands/cvd/parser/cf_configs_common.h"
@@ -24,6 +25,7 @@ static std::map<std::string, Json::ValueType> kVmKeyMap = {
     {"memory_mb", Json::ValueType::intValue},
     {"vm_manager", Json::ValueType::stringValue},
     {"setupwizard_mode", Json::ValueType::stringValue},
+    {"uuid", Json::ValueType::stringValue},
     };
 
 bool ValidateVmConfigs(const Json::Value& root) {
@@ -39,6 +41,7 @@ void InitVmConfigs(Json::Value& instances) {
   InitIntConfig(instances ,"vm", "memory_mb", CF_DEFAULTS_MEMORY_MB);
   InitStringConfig(instances ,"vm", "vm_manager", CF_DEFAULTS_VM_MANAGER);
   InitStringConfig(instances ,"vm", "setupwizard_mode", CF_DEFAULTS_SETUPWIZARD_MODE);
+  InitStringConfig(instances ,"vm", "uuid", CF_DEFAULTS_UUID);
 }
 
 
@@ -48,6 +51,7 @@ void GenerateVmConfigs(const Json::Value& instances,
   GenerateGflag(instances, result,"memory_mb", "vm", "memory_mb");
   GenerateGflag(instances, result,"vm_manager", "vm", "vm_manager");
   GenerateGflag(instances, result,"setupwizard_mode", "vm", "setupwizard_mode");
+  GenerateGflag(instances, result,"uuid", "vm", "uuid");
 }
 
 }  // namespace cuttlefish
