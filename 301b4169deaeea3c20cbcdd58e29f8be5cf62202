@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4843b89a_562d4a45",
+        "filename": "host/commands/cvd_load/unittest/flags_parser_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-13T02:01:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5e2df73_1dbef987",
+      "revId": "301b4169deaeea3c20cbcdd58e29f8be5cf62202",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61f44d19_e0c75b1d",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-10-12T15:30:13Z",
       "side": 1,
       "message": "I guess, breaking a line between 51 and 52 would be better:\nhttps://engdoc.corp.google.com/eng/doc/devguide/testing/unit/best-practices.md?cl\u003dhead\u0026polyglot\u003dcpp\n\n\u003e Often, this structure is expressed by laying out the test in three separate\n\u003e  blocks of code, each separated by a blank line. In simple tests where each step\n\u003e requires only a single line (or doesn\u0027t exist at all), the blank lines are\n\u003e usually omitted. In more complex tests where a single step requires multiple\n\u003e blocks, steps are often separated using comments. Comments describing the arrange\n\u003e step are conventionally of the form \"Given [a description of a situation]\", while\n\u003e the act step\u0027s are \"When [a feature is exercised]\", and assert\u0027s are \"Then\n\u003e [something is the case]\".",
+      "revId": "301b4169deaeea3c20cbcdd58e29f8be5cf62202",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e310ecd1_f21001c2",
+        "filename": "host/commands/cvd_load/unittest/flags_parser_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-13T02:01:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61f44d19_e0c75b1d",
       "revId": "301b4169deaeea3c20cbcdd58e29f8be5cf62202",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -52,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d33a8653_8ee40307",
+        "filename": "host/commands/cvd_load/unittest/flags_parser_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-13T02:01:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47af37e9_a6684533",
+      "revId": "301b4169deaeea3c20cbcdd58e29f8be5cf62202",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f14ac1ae_c9679f91",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-10-12T15:30:13Z",
       "side": 1,
       "message": "Perhaps, how about breaking a line between 89 and 90, and removing the extra boolean variable?",
+      "revId": "301b4169deaeea3c20cbcdd58e29f8be5cf62202",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfa248bd_15977fe4",
+        "filename": "host/commands/cvd_load/unittest/flags_parser_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-13T02:01:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f14ac1ae_c9679f91",
       "revId": "301b4169deaeea3c20cbcdd58e29f8be5cf62202",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -86,6 +158,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a540613_1af9655a",
+        "filename": "host/commands/cvd_load/unittest/flags_parser_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-13T02:01:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e327014_89948902",
+      "revId": "301b4169deaeea3c20cbcdd58e29f8be5cf62202",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "716acf48_c829dd0e",
@@ -99,6 +189,24 @@
       "writtenOn": "2022-10-12T15:32:25Z",
       "side": 1,
       "message": "I believe the main function may not be necessary. Somehow, when it\u0027s get automatically tested via `atest`, or in post-submit testing, I guess there is another library that has the main and shall be linked against your host unit tests libraries.",
+      "revId": "301b4169deaeea3c20cbcdd58e29f8be5cf62202",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aa0ad04_ae6cf6e4",
+        "filename": "host/commands/cvd_load/unittest/main_test.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-13T02:01:18Z",
+      "side": 1,
+      "message": "File is remove and make files are updated",
+      "parentUuid": "716acf48_c829dd0e",
       "revId": "301b4169deaeea3c20cbcdd58e29f8be5cf62202",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
