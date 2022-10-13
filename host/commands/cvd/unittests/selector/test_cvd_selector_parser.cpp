@@ -61,6 +61,7 @@ TEST_P(CvdSelectorParserNamesTest, ValidInputs) {
     // we aren't testing new/delete
     GTEST_SKIP() << "Memory allocation failed";
   }
+
   ASSERT_TRUE(parser_->ParseOptions().ok());
 }
 
@@ -145,6 +146,7 @@ TEST_P(CvdSelectorParserInvalidNamesTest, InvalidInputs) {
   }
 
   auto result = parser_->ParseOptions();
+
   ASSERT_FALSE(parser_->ParseOptions().ok()) << result.error().Trace();
 }
 
@@ -155,6 +157,45 @@ INSTANTIATE_TEST_SUITE_P(
                     "--name=x --group_name=cf",
                     "--device_name=z --instance_name=p", "--instance_name=*79a",
                     "--device_name=abcd-e,xyz-f", "--device_name=xyz-e,xyz-e"));
+
+struct SubstringTestInput {
+  std::string input_args;
+  bool expected;
+};
+
+class CvdSelectorParserSubstrignTest
+    : public testing::TestWithParam<SubstringTestInput> {
+ protected:
+  CvdSelectorParserSubstrignTest() {
+    auto [input, expected] = GetParam();
+    auto selector_args = android::base::Tokenize(input, " ");
+    parser_ = std::make_unique<SelectorFlagsParser>(selector_args);
+    expected_result_ = expected;
+  }
+  bool expected_result_;
+  std::unique_ptr<SelectorFlagsParser> parser_;
+};
+
+TEST_P(CvdSelectorParserSubstrignTest, Substring) {
+  if (!parser_) {
+    // we aren't testing new/delete
+    GTEST_SKIP() << "Memory allocation failed";
+  }
+
+  auto result = parser_->ParseOptions();
+
+  ASSERT_EQ(result.ok(), expected_result_);
+}
+
+INSTANTIATE_TEST_SUITE_P(
+    CvdParser3, CvdSelectorParserSubstrignTest,
+    testing::Values(SubstringTestInput{"--name cvd", true},
+                    SubstringTestInput{"--name cvd ?cv", true},
+                    SubstringTestInput{"--name cvd ?c ?v", true},
+                    SubstringTestInput{"--name cvd ?c,v,d", true},
+                    SubstringTestInput{"--name cvd ?c ?v,d", true},
+                    SubstringTestInput{"--name cvd c", false},
+                    SubstringTestInput{"--name cvd c ?v,,d", false}));
 
 }  // namespace selector
 }  // namespace cuttlefish
