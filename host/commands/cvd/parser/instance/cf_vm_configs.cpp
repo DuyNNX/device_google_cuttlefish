@@ -23,7 +23,13 @@ namespace cuttlefish {
 static std::map<std::string, Json::ValueType> kVmKeyMap = {
     {"cpus", Json::ValueType::intValue},
     {"memory_mb", Json::ValueType::intValue},
+<<<<<<< PATCH SET (305594 Add setupwizard_mode gflag to cvd_load component.)
+    {"vm_manager", Json::ValueType::stringValue},
+    {"setupwizard_mode", Json::ValueType::stringValue},
+    };
+=======
     {"vm_manager", Json::ValueType::stringValue}};
+>>>>>>> BASE      (5d541c Add vm_manager gflag unit test.)
 
 bool ValidateVmConfigs(const Json::Value& root) {
   if (!ValidateTypo(root, kVmKeyMap)) {
@@ -34,17 +40,31 @@ bool ValidateVmConfigs(const Json::Value& root) {
 }
 
 void InitVmConfigs(Json::Value& instances) {
+<<<<<<< PATCH SET (305594 Add setupwizard_mode gflag to cvd_load component.)
+  InitIntConfig(instances ,"vm", "cpus", CF_DEFAULTS_CPUS);
+  InitIntConfig(instances ,"vm", "memory_mb", CF_DEFAULTS_MEMORY_MB);
+  InitStringConfig(instances ,"vm", "vm_manager", CF_DEFAULTS_VM_MANAGER);
+  InitStringConfig(instances ,"vm", "setupwizard_mode", CF_DEFAULTS_SETUPWIZARD_MODE);
+=======
   InitIntConfig(instances, "vm", "cpus", CF_DEFAULTS_CPUS);
   InitIntConfig(instances, "vm", "memory_mb", CF_DEFAULTS_MEMORY_MB);
   InitStringConfig(instances, "vm", "vm_manager", CF_DEFAULTS_VM_MANAGER);
+>>>>>>> BASE      (5d541c Add vm_manager gflag unit test.)
 }
 
 void GenerateVmConfigs(const Json::Value& instances,
                        std::vector<std::string>& result) {
+<<<<<<< PATCH SET (305594 Add setupwizard_mode gflag to cvd_load component.)
+  result.emplace_back(GenerateGflag(instances,"cpus", "vm", "cpus"));
+  result.emplace_back(GenerateGflag(instances,"memory_mb", "vm", "memory_mb"));
+  result.emplace_back(GenerateGflag(instances,"vm_manager", "vm", "vm_manager"));
+  result.emplace_back(GenerateGflag(instances,"setupwizard_mode", "vm", "setupwizard_mode"));
+=======
   result.emplace_back(GenerateGflag(instances, "cpus", "vm", "cpus"));
   result.emplace_back(GenerateGflag(instances, "memory_mb", "vm", "memory_mb"));
   result.emplace_back(
       GenerateGflag(instances, "vm_manager", "vm", "vm_manager"));
+>>>>>>> BASE      (5d541c Add vm_manager gflag unit test.)
 }
 
 }  // namespace cuttlefish
