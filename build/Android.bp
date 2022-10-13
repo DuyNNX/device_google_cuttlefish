@@ -104,8 +104,8 @@ cvd_host_tools = [
 ]
 
 cvd_openwrt_images = [
-    "kernel_for_openwrt",
-    "openwrt_rootfs",
+    "kernel_for_openwrt_x86_64",
+    "openwrt_rootfs_x86_64",
     "openwrt_aarch64",
 ]
 
