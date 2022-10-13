@@ -23,9 +23,19 @@ namespace cuttlefish {
 bool ValidateTypo(const Json::Value& root,
                   std::map<std::string, Json::ValueType>& map);
 
+<<<<<<< PATCH SET (9b013e Add vm_manager gflag to cvd_load component.)
+void InitIntConfig(Json::Value& instances , std::string group , std::string json_flag, int default_value);
+
+void InitStringConfig(Json::Value& instances , std::string group , std::string json_flag, std::string default_value);
+std::string GenerateGflag(const Json::Value& instances,
+                      std::string gflag_name,
+                      std::string group ,
+                      std::string json_flag);
+=======
 void InitIntConfig(Json::Value& instances, std::string group,
                    std::string json_flag, int default_value);
 std::string GenerateGflag(const Json::Value& instances, std::string gflag_name,
                           std::string group, std::string json_flag);
+>>>>>>> BASE      (63cc5d Add unit test for memory_mb gflag to cvd_load component.)
 
 }  // namespace cuttlefish

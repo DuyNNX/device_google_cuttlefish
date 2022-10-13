@@ -49,8 +49,24 @@ void InitIntConfig(Json::Value& instances, std::string group,
   }
 }
 
+<<<<<<< PATCH SET (9b013e Add vm_manager gflag to cvd_load component.)
+void InitStringConfig(Json::Value& instances , std::string group , std::string json_flag, std::string default_value){
+  // Allocate and initialize with default values
+  int size = instances.size();
+  for (int i = 0; i < size; i++) {
+    if (!instances[i].isMember(group) || (!instances[i][group].isMember(json_flag))) {
+      instances[i][group][json_flag] = default_value;
+    }
+  }
+}
+std::string GenerateGflag(const Json::Value& instances,
+                      std::string gflag_name,
+                      std::string group ,
+                      std::string json_flag) {
+=======
 std::string GenerateGflag(const Json::Value& instances, std::string gflag_name,
                           std::string group, std::string json_flag) {
+>>>>>>> BASE      (63cc5d Add unit test for memory_mb gflag to cvd_load component.)
   int size = instances.size();
   std::stringstream buff;
   // Append Header
