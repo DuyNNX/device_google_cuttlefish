@@ -22,6 +22,30 @@
       },
       "revId": "15e4f2f78d152db163c7444e42a3253729436b01",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e03461f_09f00648",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-10-13T04:03:33Z",
+      "side": 1,
+      "message": "Though there\u0027s a difference that arm64 won\u0027t use both images unlike x86_64, it looks good to me. I\u0027ll make a function for setting the flag `ap_kernel_image`, and keep the value of CF_DEFAULTS_AP_IMAGE_ARM64 only.",
+      "parentUuid": "5cb9c388_6fac6186",
+      "range": {
+        "startLine": 332,
+        "startChar": 0,
+        "endLine": 337,
+        "endChar": 53
+      },
+      "revId": "15e4f2f78d152db163c7444e42a3253729436b01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
