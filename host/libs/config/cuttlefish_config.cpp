@@ -671,20 +671,30 @@ std::string CuttlefishConfig::wmediumd_api_server_socket() const {
   return (*dictionary_)[kWmediumdApiServerSocket].asString();
 }
 
-static constexpr char kApRootfsImage[] = "ap_rootfs_image";
-std::string CuttlefishConfig::ap_rootfs_image() const {
-  return (*dictionary_)[kApRootfsImage].asString();
+static constexpr char kApRootfsImageX8664[] = "ap_rootfs_image_x86_64";
+std::string CuttlefishConfig::ap_rootfs_image_x86_64() const {
+  return (*dictionary_)[kApRootfsImageX8664].asString();
 }
-void CuttlefishConfig::set_ap_rootfs_image(const std::string& ap_rootfs_image) {
-  (*dictionary_)[kApRootfsImage] = ap_rootfs_image;
+void CuttlefishConfig::set_ap_rootfs_image_x86_64(
+    const std::string& ap_rootfs_image_x86_64) {
+  (*dictionary_)[kApRootfsImageX8664] = ap_rootfs_image_x86_64;
 }
 
-static constexpr char kApKernelImage[] = "ap_kernel_image";
-std::string CuttlefishConfig::ap_kernel_image() const {
-  return (*dictionary_)[kApKernelImage].asString();
+static constexpr char kApKernelImageX8664[] = "ap_kernel_image_x86_64";
+std::string CuttlefishConfig::ap_kernel_image_x86_64() const {
+  return (*dictionary_)[kApKernelImageX8664].asString();
 }
-void CuttlefishConfig::set_ap_kernel_image(const std::string& ap_kernel_image) {
-  (*dictionary_)[kApKernelImage] = ap_kernel_image;
+void CuttlefishConfig::set_ap_kernel_image_x86_64(
+    const std::string& ap_kernel_image_x86_64) {
+  (*dictionary_)[kApKernelImageX8664] = ap_kernel_image_x86_64;
+}
+
+static constexpr char kApImageArm64[] = "ap_image_arm64";
+std::string CuttlefishConfig::ap_image_arm64() const {
+  return (*dictionary_)[kApImageArm64].asString();
+}
+void CuttlefishConfig::set_ap_image_arm64(const std::string& ap_image_arm64) {
+  (*dictionary_)[kApImageArm64] = ap_image_arm64;
 }
 
 static constexpr char kWmediumdConfig[] = "wmediumd_config";

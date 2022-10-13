@@ -135,10 +135,12 @@
 #define CF_DEFAULTS_NETSIM_BT false
 
 // Wifi default parameters
-#define CF_DEFAULTS_AP_KERNEL_IMAGE \
+#define CF_DEFAULTS_AP_KERNEL_IMAGE_X86_64 \
   DefaultHostArtifactsPath("etc/openwrt/images/kernel_for_openwrt")
-#define CF_DEFAULTS_AP_ROOTFS_IMAGE \
+#define CF_DEFAULTS_AP_ROOTFS_IMAGE_X86_64 \
   DefaultHostArtifactsPath("etc/openwrt/images/openwrt_rootfs")
+#define CF_DEFAULTS_AP_IMAGE_ARM64 \
+  DefaultHostArtifactsPath("etc/openwrt/images/openwrt_aarch64")
 #define CF_DEFAULTS_VHOST_NET false
 #define CF_DEFAULTS_VHOST_USER_MAC80211_HWSIM CF_DEFAULTS_DYNAMIC_STRING
 #define CF_DEFAULTS_WMEDIUMD_CONFIG CF_DEFAULTS_DYNAMIC_STRING

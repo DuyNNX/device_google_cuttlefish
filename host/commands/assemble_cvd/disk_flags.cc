@@ -96,7 +96,7 @@ DEFINE_string(
     blank_sdcard_image_mb, CF_DEFAULTS_BLANK_SDCARD_IMAGE_MB,
     "If enabled, the size of the blank sdcard image to generate, MB.");
 
-DECLARE_string(ap_rootfs_image);
+DECLARE_string(ap_rootfs_image_x86_64);
 DECLARE_string(bootloader);
 DECLARE_bool(use_sdcard);
 DECLARE_string(initramfs_path);
@@ -241,14 +241,14 @@ std::vector<ImagePartition> GetOsCompositeDiskConfig(
         .read_only = FLAGS_use_overlay,
     });
   }
-  if (!FLAGS_ap_rootfs_image.empty()) {
-    // In case if there are multiple ap_rootfs_image input
+  if (!FLAGS_ap_rootfs_image_x86_64.empty()) {
+    // In case if there are multiple ap_rootfs_image_x86_64 input
     // we could only take 1st one and shared by all instances
-    std::string ap_rootfs_image =
-      android::base::Split(FLAGS_ap_rootfs_image, ",")[0];
+    std::string ap_rootfs_image_x86_64 =
+        android::base::Split(FLAGS_ap_rootfs_image_x86_64, ",")[0];
     partitions.push_back(ImagePartition{
         .label = "ap_rootfs",
-        .image_file_path = AbsolutePath(ap_rootfs_image),
+        .image_file_path = AbsolutePath(ap_rootfs_image_x86_64),
         .read_only = FLAGS_use_overlay,
     });
   }

@@ -82,7 +82,7 @@ class OpenWrt : public CommandSource {
     ap_cmd.AddSerialConsoleReadOnly(boot_logs_path);
     ap_cmd.AddHvcReadOnly(logs_path);
 
-    ap_cmd.Cmd().AddParameter(config_.ap_kernel_image());
+    ap_cmd.Cmd().AddParameter(config_.ap_kernel_image_x86_64());
 
     std::vector<Command> commands;
     commands.emplace_back(log_tee_.CreateLogTee(ap_cmd.Cmd(), "openwrt"));
