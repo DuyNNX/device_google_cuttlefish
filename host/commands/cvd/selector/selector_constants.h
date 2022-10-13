@@ -19,12 +19,13 @@
 namespace cuttlefish {
 namespace selector {
 
-// group_name + "-" + per_instance_name
-constexpr char kDeviceNameField[] = "device_name";
+/*
+ * These are fields in instance database
+ *
+ */
 constexpr char kGroupNameField[] = "group_name";
 constexpr char kHomeField[] = "home";
 constexpr char kInstanceIdField[] = "instance_id";
-
 /* per_instance_name
  *
  * by default, to_string(instance_id), and users can override it
@@ -32,9 +33,16 @@ constexpr char kInstanceIdField[] = "instance_id";
 constexpr char kInstanceNameField[] = "instance_name";
 
 /**
- * this is used not by instance db but by selector front-end
+ * these are used not by instance db but by selector front-end
+ *
+ * E.g. --name, --device_name, -group_name, etc
+ *
  */
 constexpr char kNameOpt[] = "name";
+// group_name + "-" + per_instance_name
+constexpr char kDeviceNameOpt[] = "device_name";
+constexpr char kGroupNameOpt[] = "group_name";
+constexpr char kInstanceNameOpt[] = "instance_name";
 
 }  // namespace selector
 }  // namespace cuttlefish
