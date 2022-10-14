@@ -57,8 +57,8 @@ bool ValidateInstancesConfigs(const Json::Value& root) {
 }
 
 void InitInstancesConfigs(Json::Value& root) {
-  InitVmConfigs(root); 
-  InitBootConfigs(root);
+   InitVmConfigs(root);
+   InitBootConfigs(root);
 }
 
 void GenerateInstancesConfigs(const Json::Value& root,
