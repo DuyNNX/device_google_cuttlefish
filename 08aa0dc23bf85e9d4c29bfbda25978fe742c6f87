@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56f9cc44_6cd9024c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-14T17:54:12Z",
+      "side": 1,
+      "message": "That\u0027s correct. My understanding is that `Calculate()`, as the last resort, calls `GetInstance()`. `GetInstance()` effectively reads the environment variable, tries to guess based on the user id (e.g. `vsoc-XX`), etc. That\u0027s safe for, say, `webRTC` streamer process but not for `cvd server`, which I guess we both agreed.\n\nHowever, my understanding is that when the user\u0027s `cvd client` has `CUTTLEFISH_INSTANCE`, the value should be honored and taken as it used be taken. This is sent over in the `protobuf` messages. This should be, say, forwarded to the `launch_cvd/cvd__internal_start` or other executables.",
+      "parentUuid": "7e5fec76_e6f67b19",
+      "range": {
+        "startLine": 12,
+        "startChar": 22,
+        "endLine": 12,
+        "endChar": 49
+      },
+      "revId": "08aa0dc23bf85e9d4c29bfbda25978fe742c6f87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d78c5d1d_415c247e",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e64cea09_763587b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-14T17:54:12Z",
+      "side": 1,
+      "message": "Sorry for the miscommunication I caused. Agreed. I am considering to reuse `InstanceNumsCalculator` in order to figure out what these three flags and `CUTTLEFISH_INSTANCE` variable sent from the `cvd client` are basically specifying if any:\n`--base_instance_nums`, `--num_instances`, `--num_instances`. \n\nThe thing is that I cannot simply use `Calculate()` method as the current implementation may calls `InstanceFromEnvironment()`. \n\nAs seen here, `InstanceNumsCalculator::Calculate()` calls `GetInstance()` (especially when none of the three flags are given), I guess. That\u0027s what I called \"a traditional API` that (effectively) reads the environment variable:\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/config/instance_nums.cpp;l\u003d221?q\u003dInstanceNumsCalculator\u0026ss\u003dandroid%2Fplatform%2Fsuperproject:device%2Fgoogle%2Fcuttlefish%2F\n\n`GetInsance()` calls `InstanceFromEnvironment()`:\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/config/cuttlefish_config.cpp;l\u003d948;drc\u003db0193ccac5b8399f9b5ef270d102b5a50f9446ab\n\nThat routine, I guess, has been sitting there for years -- at least joined earlier than myself. It does read `USER` and `CUTTLEFISH_INSTANCE` as of today:\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/config/cuttlefish_config.cpp;drc\u003db0193ccac5b8399f9b5ef270d102b5a50f9446ab;l\u003d62\n\nThus, in my opinion, we should have a new version of `Calculate()` that stops just before going to call `GetInstance()`.",
+      "parentUuid": "d78c5d1d_415c247e",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 9
+      },
+      "revId": "08aa0dc23bf85e9d4c29bfbda25978fe742c6f87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abc4b062_321740f2",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-10-14T01:08:21Z",
       "side": 1,
       "message": "I don\u0027t understand this distinction. The `instance_nums.cpp` implementation does not read this environment variable directly. The caller already has control over this by choosing whether or not to call `BaseInstanceNum` based on the value of `CUTTLEFISH_INSTANCE`.\n\nThis class was designed to start with no data at all, and only accept inputs explicitly when requested by the caller. The closest it gets to reading environment data is `FromGlobalGflags` where it accesses gflags static flag state, but this is still initiated by a caller request.\n\nIn particular, the implementation in [server_command_start_impl.cpp](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/server_command_start_impl.cpp;l\u003d99;drc\u003db0193ccac5b8399f9b5ef270d102b5a50f9446ab) could choose to not invoke `BaseInstanceNum` and still call the same `Calculate()` function. If I understand correctly, that should have the intended behavior.",
+      "range": {
+        "startLine": 60,
+        "startChar": 5,
+        "endLine": 60,
+        "endChar": 24
+      },
+      "revId": "08aa0dc23bf85e9d4c29bfbda25978fe742c6f87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c89f43bf_cac5c8e8",
+        "filename": "host/libs/config/instance_nums.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-14T17:54:12Z",
+      "side": 1,
+      "message": "I am not sure about this part. What if the `cvd client` does not have any command line options at all (any of the three options at all)? Wouldn\u0027t it call `GetInstance()`? \n\nThe current implementation in `server_command_start_impl.cpp` is subject to change very soon. Sorry for the miscommunication I caused. \n\nThe new implementation will only call `CalculateFromFlags()`. If empty, rather than using the `GetInstance()`, it will read the env variables in the protobuf message.",
+      "parentUuid": "abc4b062_321740f2",
       "range": {
         "startLine": 60,
         "startChar": 5,
