@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6afef888_4bded006",
+        "filename": "host/commands/display/main.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-14T21:00:29Z",
+      "side": 1,
+      "message": "nit: static",
+      "range": {
+        "startLine": 39,
+        "startChar": 18,
+        "endLine": 39,
+        "endChar": 24
+      },
+      "revId": "05b6c58d2752a0a962f241590dc5815aeb0226b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6f6f902_7149c260",
+        "filename": "host/commands/display/main.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-14T21:00:29Z",
+      "side": 1,
+      "message": "nit: static",
+      "range": {
+        "startLine": 51,
+        "startChar": 18,
+        "endLine": 51,
+        "endChar": 27
+      },
+      "revId": "05b6c58d2752a0a962f241590dc5815aeb0226b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a35b8b16_3ab5e580",
+        "filename": "host/commands/display/main.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-14T21:00:29Z",
+      "side": 1,
+      "message": "nit: static",
+      "range": {
+        "startLine": 58,
+        "startChar": 18,
+        "endLine": 58,
+        "endChar": 28
+      },
+      "revId": "05b6c58d2752a0a962f241590dc5815aeb0226b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e16e013_634dc863",
+        "filename": "host/commands/display/main.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-14T21:00:29Z",
+      "side": 1,
+      "message": "nit: static",
+      "range": {
+        "startLine": 65,
+        "startChar": 18,
+        "endLine": 65,
+        "endChar": 30
+      },
+      "revId": "05b6c58d2752a0a962f241590dc5815aeb0226b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e83d681_6fc5089a",
+        "filename": "host/commands/display/main.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-14T21:00:29Z",
+      "side": 1,
+      "message": "nit:  can we get this out of DoHelp function  to globals",
+      "range": {
+        "startLine": 112,
+        "startChar": 53,
+        "endLine": 112,
+        "endChar": 70
+      },
+      "revId": "05b6c58d2752a0a962f241590dc5815aeb0226b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c75fea9_166ddf2c",
+        "filename": "host/commands/display/main.cpp",
+        "patchSetId": 22
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-14T21:00:29Z",
+      "side": 1,
+      "message": "nit: do we have outbounds for the width and height max value ?\nJust curious if we need to validate that ( In case we have )",
+      "range": {
+        "startLine": 132,
+        "startChar": 6,
+        "endLine": 132,
+        "endChar": 17
+      },
+      "revId": "05b6c58d2752a0a962f241590dc5815aeb0226b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
