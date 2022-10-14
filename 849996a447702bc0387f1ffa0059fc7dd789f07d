@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "851721be_30b2c569",
+        "filename": "host/commands/display/main.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-10-14T17:07:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e8a5ff6_abd32c33",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 59
+      },
+      "revId": "849996a447702bc0387f1ffa0059fc7dd789f07d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf12515f_2e0d3f3f",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-14T00:55:02Z",
       "side": 1,
       "message": "nit: can this also report `err` even on success?",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 32
+      },
+      "revId": "849996a447702bc0387f1ffa0059fc7dd789f07d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f3373ca_cdbff3de",
+        "filename": "host/commands/display/main.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-10-14T17:07:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf12515f_2e0d3f3f",
       "range": {
         "startLine": 99,
         "startChar": 2,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31c1964b_b1a4d0a7",
+        "filename": "host/commands/display/main.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-10-14T17:07:08Z",
+      "side": 1,
+      "message": "Updated the `DisplayMain` to consume the subcommand (`add/list/remove`) arg.",
+      "parentUuid": "3d491219_a228e9ae",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 3
+      },
+      "revId": "849996a447702bc0387f1ffa0059fc7dd789f07d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2cd1114_b86af3a9",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ddbf0ce_ebc5edd8",
+        "filename": "host/commands/display/main.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-10-14T17:07:08Z",
+      "side": 1,
+      "message": "Done with consuming the subcommand arg and the beginning of this function checking for empty.",
+      "parentUuid": "e2cd1114_b86af3a9",
+      "range": {
+        "startLine": 116,
+        "startChar": 38,
+        "endLine": 116,
+        "endChar": 45
+      },
+      "revId": "849996a447702bc0387f1ffa0059fc7dd789f07d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f428d15_d3d87079",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-10-14T00:55:02Z",
       "side": 1,
       "message": "Please validate that this access is not out of bounds.",
+      "range": {
+        "startLine": 154,
+        "startChar": 24,
+        "endLine": 154,
+        "endChar": 31
+      },
+      "revId": "849996a447702bc0387f1ffa0059fc7dd789f07d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78b029ef_1f4fe316",
+        "filename": "host/commands/display/main.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-10-14T17:07:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f428d15_d3d87079",
       "range": {
         "startLine": 154,
         "startChar": 24,
