@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00e2a9d2_004a4afc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1463276
+      },
+      "writtenOn": "2022-10-14T17:16:13Z",
+      "side": 1,
+      "message": "Friendly ping on this item. Any blockers for submission?",
+      "revId": "2213d3b30c4e0859bce15e5c2f6d610d48ac9d95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
