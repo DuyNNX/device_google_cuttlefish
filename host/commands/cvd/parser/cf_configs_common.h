@@ -26,9 +26,19 @@ bool ValidateTypo(const Json::Value& root,
 void InitIntConfig(Json::Value& instances , std::string group , std::string json_flag, int default_value);
 
 void InitStringConfig(Json::Value& instances , std::string group , std::string json_flag, std::string default_value);
+
+void InitStringConfigSubGroup(Json::Value& instances , std::string group ,
+                std::string subgroup, std::string json_flag, std::string default_value);
+
 std::string GenerateGflag(const Json::Value& instances,
                       std::string gflag_name,
                       std::string group ,
+                      std::string json_flag);
+
+std::string GenerateGflagSubGroup(const Json::Value& instances,
+                      std::string gflag_name,
+                      std::string group ,
+                      std::string subgroup ,
                       std::string json_flag);
 
 }  // namespace cuttlefish
