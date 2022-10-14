@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e5fec76_e6f67b19",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-14T01:08:21Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand this comment. The server should not be messing with its own environment variables through `getenv` and `setenv` in response to client requests, because the server is multi-threaded and could be handling other clients at the same time, and environment variables are global.",
+      "range": {
+        "startLine": 12,
+        "startChar": 22,
+        "endLine": 12,
+        "endChar": 49
+      },
+      "revId": "08aa0dc23bf85e9d4c29bfbda25978fe742c6f87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d78c5d1d_415c247e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-14T01:08:21Z",
+      "side": 1,
+      "message": "Where is this?\n\nThe implementation in [server_command_start_impl.cpp](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/server_command_start_impl.cpp;l\u003d95;drc\u003db0193ccac5b8399f9b5ef270d102b5a50f9446ab) is parsing some data given by the client, not examining `env` or using `getenv`.",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 9
+      },
+      "revId": "08aa0dc23bf85e9d4c29bfbda25978fe742c6f87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abc4b062_321740f2",
+        "filename": "host/libs/config/instance_nums.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-14T01:08:21Z",
+      "side": 1,
+      "message": "I don\u0027t understand this distinction. The `instance_nums.cpp` implementation does not read this environment variable directly. The caller already has control over this by choosing whether or not to call `BaseInstanceNum` based on the value of `CUTTLEFISH_INSTANCE`.\n\nThis class was designed to start with no data at all, and only accept inputs explicitly when requested by the caller. The closest it gets to reading environment data is `FromGlobalGflags` where it accesses gflags static flag state, but this is still initiated by a caller request.\n\nIn particular, the implementation in [server_command_start_impl.cpp](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/server_command_start_impl.cpp;l\u003d99;drc\u003db0193ccac5b8399f9b5ef270d102b5a50f9446ab) could choose to not invoke `BaseInstanceNum` and still call the same `Calculate()` function. If I understand correctly, that should have the intended behavior.",
+      "range": {
+        "startLine": 60,
+        "startChar": 5,
+        "endLine": 60,
+        "endChar": 24
+      },
+      "revId": "08aa0dc23bf85e9d4c29bfbda25978fe742c6f87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
