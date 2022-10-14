@@ -22,8 +22,20 @@
 
 namespace cuttlefish {
 
+std::map<std::string, Json::ValueType> securitykeyMap = {
+    {"serial_number", Json::ValueType::stringValue}};
+
 std::map<std::string, Json::ValueType> kBootKeyMap = {
-    {"extra_bootconfig_args", Json::ValueType::stringValue}};
+    {"extra_bootconfig_args", Json::ValueType::stringValue},
+    {"security", Json::ValueType::objectValue}};
+
+bool ValidateSecurityConfigs(const Json::Value& root) {
+  if (!ValidateTypo(root, securitykeyMap)) {
+    LOG(INFO) << "ValidateSecurityConfigs ValidateTypo fail";
+    return false;
+  }
+  return true;
+}
 
 bool ValidateBootConfigs(const Json::Value& root) {
   if (!ValidateTypo(root, kBootKeyMap)) {
@@ -31,18 +43,35 @@ bool ValidateBootConfigs(const Json::Value& root) {
     return false;
   }
 
+  if (root.isMember("security") && !ValidateSecurityConfigs(root["security"])) {
+    LOG(INFO) << "ValidateSecurityConfigs fail";
+    return false;
+  }
+
   return true;
 }
 
 void InitBootConfigs(Json::Value& instances) {
+<<<<<<< PATCH SET (86dc4b Add serial_number gflag (boot cofigs)to cvd_load component.)
+  InitStringConfig(instances ,"boot", "extra_bootconfig_args", CF_DEFAULTS_EXTRA_BOOTCONFIG_ARGS);
+  InitStringConfigSubGroup(instances ,"boot","security", "serial_number", CF_DEFAULTS_SERIAL_NUMBER);
+=======
   InitStringConfig(instances, "boot", "extra_bootconfig_args",
                    CF_DEFAULTS_EXTRA_BOOTCONFIG_ARGS);
+>>>>>>> BASE      (9f8b6c Add unit test for extra_bootconfig_args gflag to cvd_load co)
 }
 
+
 void GenerateBootConfigs(const Json::Value& instances,
+<<<<<<< PATCH SET (86dc4b Add serial_number gflag (boot cofigs)to cvd_load component.)
+                       std::vector<std::string>& result) {
+  result.emplace_back(GenerateGflag(instances,"extra_bootconfig_args", "boot","extra_bootconfig_args"));
+  result.emplace_back(GenerateGflagSubGroup(instances,"serial_number", "boot","security", "serial_number"));
+=======
                          std::vector<std::string>& result) {
   GenerateGflag(instances, result, "extra_bootconfig_args", "boot",
                 "extra_bootconfig_args");
+>>>>>>> BASE      (9f8b6c Add unit test for extra_bootconfig_args gflag to cvd_load co)
 }
 
 }  // namespace cuttlefish

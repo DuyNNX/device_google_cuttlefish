@@ -61,8 +61,24 @@ void InitStringConfig(Json::Value& instances, std::string group,
   }
 }
 
+<<<<<<< PATCH SET (86dc4b Add serial_number gflag (boot cofigs)to cvd_load component.)
+void InitStringConfigSubGroup(Json::Value& instances , std::string group ,std::string subgroup, std::string json_flag, std::string default_value){
+  // Allocate and initialize with default values
+  int size = instances.size();
+  for (int i = 0; i < size; i++) {
+    if (!instances[i].isMember(group) || (!instances[i][group].isMember(subgroup)) || (!instances[i][group][subgroup].isMember(json_flag))) {
+      instances[i][group][subgroup][json_flag] = default_value;
+    }
+  }
+}
+std::string GenerateGflag(const Json::Value& instances,
+                      std::string gflag_name,
+                      std::string group ,
+                      std::string json_flag) {
+=======
 std::string GenerateGflag(const Json::Value& instances, std::string gflag_name,
                           std::string group, std::string json_flag) {
+>>>>>>> BASE      (9f8b6c Add unit test for extra_bootconfig_args gflag to cvd_load co)
   int size = instances.size();
   std::stringstream buff;
   // Append Header
@@ -75,4 +91,25 @@ std::string GenerateGflag(const Json::Value& instances, std::string gflag_name,
   return buff.str();
 }
 
+<<<<<<< PATCH SET (86dc4b Add serial_number gflag (boot cofigs)to cvd_load component.)
+std::string GenerateGflagSubGroup(const Json::Value& instances,
+                      std::string gflag_name,
+                      std::string group ,
+                      std::string subgroup ,
+                      std::string json_flag) {
+  int size = instances.size();
+  std::stringstream buff;
+  // Append Header
+  buff << "--"
+        << gflag_name
+        << "=";
+  // Append values
+  for (int i = 0; i < size; i++) {
+    buff << instances[i][group][subgroup][json_flag];
+    if (i != size - 1) buff << ",";
+  }
+  return buff.str();
+}
+=======
+>>>>>>> BASE      (9f8b6c Add unit test for extra_bootconfig_args gflag to cvd_load co)
 }  // namespace cuttlefish

@@ -58,8 +58,13 @@ bool ValidateInstancesConfigs(const Json::Value& root) {
 }
 
 void InitInstancesConfigs(Json::Value& root) {
+<<<<<<< PATCH SET (86dc4b Add serial_number gflag (boot cofigs)to cvd_load component.)
+   InitVmConfigs(root);
+   InitBootConfigs(root);
+=======
   InitVmConfigs(root);
   InitBootConfigs(root);
+>>>>>>> BASE      (9f8b6c Add unit test for extra_bootconfig_args gflag to cvd_load co)
 }
 
 void GenerateInstancesConfigs(const Json::Value& root,
