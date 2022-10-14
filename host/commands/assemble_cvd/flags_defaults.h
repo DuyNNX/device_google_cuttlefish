@@ -29,11 +29,11 @@
 
 // Instance specific parameters
 //  VM default parameters
-#define CF_DEFAULTS_CPUS 2
+#define CF_DEFAULTS_CPUS CF_DEFAULTS_DYNAMIC_INT
 #define CF_DEFAULTS_RESUME true
 #define CF_DEFAULTS_DAEMON false
 #define CF_DEFAULTS_VM_MANAGER CF_DEFAULTS_DYNAMIC_STRING
-#define CF_DEFAULTS_VSOCK_GUEST_CID cuttlefish::GetDefaultVsockCid()
+#define CF_DEFAULTS_VSOCK_GUEST_CID std::to_string(cuttlefish::GetDefaultVsockCid())
 #define CF_DEFAULTS_ENABLE_MINIMAL_MODE false
 #define CF_DEFAULTS_RESTART_SUBPROCESSES true
 #define CF_DEFAULTS_SETUPWIZARD_MODE "DISABLED"
