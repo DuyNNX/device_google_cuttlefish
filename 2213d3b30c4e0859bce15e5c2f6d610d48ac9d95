@@ -69,6 +69,24 @@
       "parentUuid": "a7605f13_bdb00e00",
       "revId": "2213d3b30c4e0859bce15e5c2f6d610d48ac9d95",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6876643b_9d215b4a",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1047003
+      },
+      "writtenOn": "2022-10-14T19:11:14Z",
+      "side": 1,
+      "message": "Devin,\nAs suggested, I have moved these lines to a different line and that works for internal branches.",
+      "parentUuid": "6b304521_7040c40c",
+      "revId": "2213d3b30c4e0859bce15e5c2f6d610d48ac9d95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
