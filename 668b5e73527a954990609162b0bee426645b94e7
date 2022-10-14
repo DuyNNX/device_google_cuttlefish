@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ec74daa_09c1f9b4",
+        "filename": "host/commands/cvd/parser/instance/cf_vm_configs.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-14T02:00:23Z",
+      "side": 1,
+      "message": "perfect , I\u0027ll proceed on that",
+      "parentUuid": "c7eaa8a6_745b40d1",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 56
+      },
+      "revId": "668b5e73527a954990609162b0bee426645b94e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8d0f650_1fc4dfd1",
         "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
         "patchSetId": 8
