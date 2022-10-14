@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e8a5ff6_abd32c33",
+        "filename": "host/commands/display/main.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-14T00:55:02Z",
+      "side": 1,
+      "message": "If none of these can be negative, can they use [DEFINE_uint32](https://cs.android.com/android/platform/superproject/+/master:external/gflags/android/gflags/gflags.h;l\u003d518;drc\u003db68ef53bfb513d5495d5fc421dd32f1411028ba3)? I believe there is some validation that users don\u0027t pass negative numbers.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 59
+      },
+      "revId": "849996a447702bc0387f1ffa0059fc7dd789f07d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf12515f_2e0d3f3f",
+        "filename": "host/commands/display/main.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-14T00:55:02Z",
+      "side": 1,
+      "message": "nit: can this also report `err` even on success?",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 32
+      },
+      "revId": "849996a447702bc0387f1ffa0059fc7dd789f07d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d491219_a228e9ae",
+        "filename": "host/commands/display/main.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-14T00:55:02Z",
+      "side": 1,
+      "message": "Is this ever true? Below there\u0027s a block\n\n```\n  if (args.empty()) {\n    args.push_back(\"help\");\n  }\n```\n\nwhich seems to address the same case.\n\nThis seems like it should be `if (args.size() \u003d\u003d 1) { ... }` because that implies `help` with no subcommand.",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 3
+      },
+      "revId": "849996a447702bc0387f1ffa0059fc7dd789f07d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2cd1114_b86af3a9",
+        "filename": "host/commands/display/main.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-14T00:55:02Z",
+      "side": 1,
+      "message": "Please validate that this access is not out of bounds.",
+      "range": {
+        "startLine": 116,
+        "startChar": 38,
+        "endLine": 116,
+        "endChar": 45
+      },
+      "revId": "849996a447702bc0387f1ffa0059fc7dd789f07d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f428d15_d3d87079",
+        "filename": "host/commands/display/main.cpp",
+        "patchSetId": 20
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-14T00:55:02Z",
+      "side": 1,
+      "message": "Please validate that this access is not out of bounds.",
+      "range": {
+        "startLine": 154,
+        "startChar": 24,
+        "endLine": 154,
+        "endChar": 31
+      },
+      "revId": "849996a447702bc0387f1ffa0059fc7dd789f07d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
