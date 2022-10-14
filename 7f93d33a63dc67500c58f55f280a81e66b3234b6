@@ -16,6 +16,24 @@
       "message": "Did you tell Cody that you have this code change? I am OK with that, but it\u0027s better to confirm with Cody since this has big code movement. Thanks!",
       "revId": "7f93d33a63dc67500c58f55f280a81e66b3234b6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2d1a392_9a34dd6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-14T17:57:19Z",
+      "side": 1,
+      "message": "Thank you for the review! No problem, I\u0027d CC Cody, and will ask when Cody is around at the office/or via chat. \n\nActually, all the codes are new and written by me. I am sure Cody would agree with me regarding this decision, or will leave the decision up to me, though.",
+      "parentUuid": "0f2d5ef2_4ab07240",
+      "revId": "7f93d33a63dc67500c58f55f280a81e66b3234b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
