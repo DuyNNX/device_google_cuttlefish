@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59df0727_9486bf94",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-14T22:38:05Z",
+      "side": 1,
+      "message": "is this the right bug Id ? Shouldn\u0027t it be 247648503",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 14
+      },
+      "revId": "8afee5c92252ebb6f4cbb71e7df1366b3f134086",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
