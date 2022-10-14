@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f2d5ef2_4ab07240",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-14T07:07:16Z",
+      "side": 1,
+      "message": "Did you tell Cody that you have this code change? I am OK with that, but it\u0027s better to confirm with Cody since this has big code movement. Thanks!",
+      "revId": "7f93d33a63dc67500c58f55f280a81e66b3234b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
