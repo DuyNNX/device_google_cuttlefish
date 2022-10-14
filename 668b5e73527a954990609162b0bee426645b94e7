@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49eb8a3a_69743373",
+        "filename": "host/commands/cvd/parser/instance/cf_vm_configs.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-14T01:47:56Z",
+      "side": 1,
+      "message": "it seems from this section from the guidelines\n\"Parameters are either inputs to the function, outputs from the function, or both\"\n\nthat I/O \"both\"vectors are acceptable.\n\n......................\nActually we don\u0027t need to return vector since every call we only generate single string .\n......................\nThe proposed change \nstd::string GenerateCpuFlag(const Json::Value\u0026 root);\n\nThen in the caller we can do \n\nstd::vector\u003cstd::string\u003e result;\nresult.push_back(GenerateCpuFlag(root));\n\nif you\u0027re ok with that change I can definitely proceed",
+      "parentUuid": "f367bf9d_2c53bd4d",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 56
+      },
+      "revId": "668b5e73527a954990609162b0bee426645b94e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8d0f650_1fc4dfd1",
         "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
         "patchSetId": 8
