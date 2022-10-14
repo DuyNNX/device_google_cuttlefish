@@ -51,6 +51,24 @@
       "message": "internal master has changes around these lines (merged in the last two days)\nwhich is now causing merge conflicts for this file.\nneed to see how to resolve this.",
       "revId": "2213d3b30c4e0859bce15e5c2f6d610d48ac9d95",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b304521_7040c40c",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2022-10-14T17:55:28Z",
+      "side": 1,
+      "message": "Move it to another line (might be annoying and take multiple tries...) or add this file\u0027s change to internal master by itself",
+      "parentUuid": "a7605f13_bdb00e00",
+      "revId": "2213d3b30c4e0859bce15e5c2f6d610d48ac9d95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
