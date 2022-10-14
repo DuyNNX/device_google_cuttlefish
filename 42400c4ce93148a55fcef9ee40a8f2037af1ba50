@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f17a49e6_622b880b",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-14T15:27:38Z",
+      "side": 1,
+      "message": "flags_defaults are shared definition between json parser and other component.\nchanging the definition will impact the parser component also , since I rely on these definition for \n1- setting the default values\n2- defining the data type for json\n\nso please let\u0027s coordinate the integer/string conversion.\n\nI think there might be other ways to keep the shared file unchanged through two ways\n\n1- in the flags.cc you can add--\u003e  the std::to_string(CF_DEFAULTS_CPUS)\nor \n\n2- Through macros \nadd this macros to flags_defaults.h\n#define STRINGIFY(x) #x\n\nand in the flags.cc file you can add--\u003e STRINGIFY(CF_DEFAULTS_CPUS)",
+      "range": {
+        "startLine": 32,
+        "startChar": 17,
+        "endLine": 32,
+        "endChar": 28
+      },
+      "revId": "42400c4ce93148a55fcef9ee40a8f2037af1ba50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ae8ed67_5c18c1a0",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-14T15:27:38Z",
+      "side": 1,
+      "message": "same like previous comment",
+      "range": {
+        "startLine": 115,
+        "startChar": 8,
+        "endLine": 115,
+        "endChar": 39
+      },
+      "revId": "42400c4ce93148a55fcef9ee40a8f2037af1ba50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebb7167b_29bebf2e",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-14T15:27:38Z",
+      "side": 1,
+      "message": "same like previous comment",
+      "range": {
+        "startLine": 130,
+        "startChar": 8,
+        "endLine": 130,
+        "endChar": 38
+      },
+      "revId": "42400c4ce93148a55fcef9ee40a8f2037af1ba50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
