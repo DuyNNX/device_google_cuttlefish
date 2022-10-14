@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "526b9a95_c7337561",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-14T17:15:22Z",
+      "side": 1,
+      "message": "Reversed back to original file version, and then add std::to_string to flags.cc.",
+      "parentUuid": "f17a49e6_622b880b",
+      "range": {
+        "startLine": 32,
+        "startChar": 17,
+        "endLine": 32,
+        "endChar": 28
+      },
+      "revId": "42400c4ce93148a55fcef9ee40a8f2037af1ba50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ae8ed67_5c18c1a0",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c68da7b_23c68c22",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-14T17:15:22Z",
+      "side": 1,
+      "message": "Reversed back to original file version, and then add std::to_string to flags.cc.",
+      "parentUuid": "3ae8ed67_5c18c1a0",
+      "range": {
+        "startLine": 115,
+        "startChar": 8,
+        "endLine": 115,
+        "endChar": 39
+      },
+      "revId": "42400c4ce93148a55fcef9ee40a8f2037af1ba50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebb7167b_29bebf2e",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-10-14T15:27:38Z",
       "side": 1,
       "message": "same like previous comment",
+      "range": {
+        "startLine": 130,
+        "startChar": 8,
+        "endLine": 130,
+        "endChar": 38
+      },
+      "revId": "42400c4ce93148a55fcef9ee40a8f2037af1ba50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2d2db37_e3af1771",
+        "filename": "host/commands/assemble_cvd/flags_defaults.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-14T17:15:22Z",
+      "side": 1,
+      "message": "Reversed back to original file version, and then add std::to_string to flags.cc.",
+      "parentUuid": "ebb7167b_29bebf2e",
       "range": {
         "startLine": 130,
         "startChar": 8,
