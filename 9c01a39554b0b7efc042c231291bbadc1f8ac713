@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4c8fac8_788bb638",
+        "filename": "host/commands/remote/cvdremote.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-10-14T21:17:58Z",
+      "side": 1,
+      "message": "Done. Very good idea, thanks! Modified the content a little bit.",
+      "parentUuid": "44315165_63b39b88",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 23
+      },
+      "revId": "9c01a39554b0b7efc042c231291bbadc1f8ac713",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5acc64cd_efe69b18",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4cded8c_6040dbba",
+        "filename": "host/commands/remote/cvdremote.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-10-14T21:17:58Z",
+      "side": 1,
+      "message": "Done. good catch, totally agree.",
+      "parentUuid": "5acc64cd_efe69b18",
+      "range": {
+        "startLine": 254,
+        "startChar": 4,
+        "endLine": 254,
+        "endChar": 36
+      },
+      "revId": "9c01a39554b0b7efc042c231291bbadc1f8ac713",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf2cc6d2_6512bc79",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-10-14T20:37:20Z",
       "side": 1,
       "message": "optional: I think this might be easier to parse if you had an `args` vector and pushed defaults into the `args` vector instead of having multiple ternary operators.\n\n```\nstd::vector\u003cstd::string\u003e args;\nfor (int i \u003d 1; i \u003c argc; i++) {\n  args.push_back(argv[i]);\n}\n\nif (args.empty()) {\n  \u003cerror\u003e\n}\n\nif (args.size() \u003d\u003d 1) {\n  args.insert(args.begin(), kResourceCVD);\n}\n\nconst std::string resource \u003d args[0];\nargs.erase(args.begin());\n\u003cfind resource subcommands or error\u003e\n\nif (args.empty()) {\n  \u003cmissing command error\u003e\n}\n\nconst std::string command \u003d args[0];\nargs.erase(args.begin());\n\u003cfind command or error\u003e\n```\n\nWDYT?",
+      "range": {
+        "startLine": 257,
+        "startChar": 25,
+        "endLine": 257,
+        "endChar": 60
+      },
+      "revId": "9c01a39554b0b7efc042c231291bbadc1f8ac713",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01391db7_42dc2a55",
+        "filename": "host/commands/remote/cvdremote.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-10-14T21:17:58Z",
+      "side": 1,
+      "message": "Done. This is way easier to follow, thanks!",
+      "parentUuid": "cf2cc6d2_6512bc79",
       "range": {
         "startLine": 257,
         "startChar": 25,
