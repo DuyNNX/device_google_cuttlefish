@@ -64,5 +64,87 @@ Result<void> ValidateJsonObject(
   return {};
 }
 
+Result<std::unique_ptr<webrtc::SessionDescriptionInterface>>
+ParseSessionDescription(const std::string& type, const Json::Value& message,
+                        webrtc::SdpType sdp_type) {
+  CF_EXPECT(ValidateJsonObject(message, type,
+                               {{"sdp", Json::ValueType::stringValue}}));
+  auto remote_desc_str = message["sdp"].asString();
+  auto remote_desc =
+      webrtc::CreateSessionDescription(sdp_type, remote_desc_str);
+  CF_EXPECT(remote_desc.get(), "Failed to parse sdp.");
+  return remote_desc;
+}
+
+Result<std::unique_ptr<webrtc::IceCandidateInterface>> ParseIceCandidate(
+    const std::string& type, const Json::Value& message) {
+  CF_EXPECT(ValidateJsonObject(message, type,
+                               {{"candidate", Json::ValueType::objectValue}}));
+  auto candidate_json = message["candidate"];
+  CF_EXPECT(ValidateJsonObject(candidate_json, "ice-candidate/candidate",
+                               {
+                                   {"sdpMid", Json::ValueType::stringValue},
+                                   {"candidate", Json::ValueType::stringValue},
+                                   {"sdpMLineIndex", Json::ValueType::intValue},
+                               }));
+  auto mid = candidate_json["sdpMid"].asString();
+  auto candidate_sdp = candidate_json["candidate"].asString();
+  auto line_index = candidate_json["sdpMLineIndex"].asInt();
+
+  auto candidate =
+      std::unique_ptr<webrtc::IceCandidateInterface>(webrtc::CreateIceCandidate(
+          mid, line_index, candidate_sdp, nullptr /*error*/));
+  CF_EXPECT(candidate.get(), "Failed to parse ICE candidate");
+  return candidate;
+}
+
+Result<std::string> ParseError(const std::string& type,
+                               const Json::Value& message) {
+  CF_EXPECT(ValidateJsonObject(message, type,
+                               {{"error", Json::ValueType::stringValue}}));
+  return message["error"].asString();
+}
+
+Result<std::vector<webrtc::PeerConnectionInterface::IceServer>>
+ParseIceServersMessage(const Json::Value& message) {
+  // TODO actually return errors when it makes sense
+  std::vector<webrtc::PeerConnectionInterface::IceServer> ret;
+  if (!message.isMember("ice_servers") || !message["ice_servers"].isArray()) {
+    // Log as verbose since the ice_servers field is optional in some messages
+    LOG(VERBOSE)
+        << "ice_servers field not present in json object or not an array";
+    return ret;
+  }
+  auto& servers = message["ice_servers"];
+  for (const auto& server : servers) {
+    webrtc::PeerConnectionInterface::IceServer ice_server;
+    if (!server.isMember("urls") || !server["urls"].isArray()) {
+      // The urls field is required
+      LOG(WARNING)
+          << "ICE server specification missing urls field or not an array: "
+          << server.toStyledString();
+      continue;
+    }
+    auto urls = server["urls"];
+    for (int url_idx = 0; url_idx < urls.size(); url_idx++) {
+      auto url = urls[url_idx];
+      if (!url.isString()) {
+        LOG(WARNING) << "Non string 'urls' field in ice server: "
+                     << url.toStyledString();
+        continue;
+      }
+      ice_server.urls.push_back(url.asString());
+    }
+    if (server.isMember("credential") && server["credential"].isString()) {
+      ice_server.password = server["credential"].asString();
+    }
+    if (server.isMember("username") && server["username"].isString()) {
+      ice_server.username = server["username"].asString();
+    }
+    ret.push_back(ice_server);
+  }
+  return ret;
+}
+
 }  // namespace webrtc_streaming
 }  // namespace cuttlefish
