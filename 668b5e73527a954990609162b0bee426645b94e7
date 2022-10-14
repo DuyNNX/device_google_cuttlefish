@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7eaa8a6_745b40d1",
+        "filename": "host/commands/cvd/parser/instance/cf_vm_configs.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-14T01:53:02Z",
+      "side": 1,
+      "message": "```\nstd::vector\u003cstd::string\u003e result;\nresult.emplace_back(GenerateCpuFlag(root));\n```\n\nlooks good to me. Only thing to point out is using `emplace_back` over `push_back`, as this actually has less copying.\n\nThe example on the [emplace_back documentation](https://en.cppreference.com/w/cpp/container/vector/emplace_back) demonstrates how it uses less copies.",
+      "parentUuid": "49eb8a3a_69743373",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 56
+      },
+      "revId": "668b5e73527a954990609162b0bee426645b94e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8d0f650_1fc4dfd1",
         "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
         "patchSetId": 8
