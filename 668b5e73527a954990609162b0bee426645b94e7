@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f367bf9d_2c53bd4d",
+        "filename": "host/commands/cvd/parser/instance/cf_vm_configs.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-14T00:37:31Z",
+      "side": 1,
+      "message": "Following the [Inputs and Outputs](https://google.github.io/styleguide/cppguide.html#Inputs_and_Outputs) part of the style guide,\n\n\u003e The output of a C++ function is naturally provided via a return value and sometimes via output parameters (or in/out parameters).\n\nCan this return a `std::vector\u003cstd::string\u003e` rather than appending to an existing one?",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 56
+      },
+      "revId": "668b5e73527a954990609162b0bee426645b94e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f8d0f650_1fc4dfd1",
         "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
         "patchSetId": 8
