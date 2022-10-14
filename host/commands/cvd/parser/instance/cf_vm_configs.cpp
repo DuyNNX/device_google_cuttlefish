@@ -18,6 +18,7 @@
 #include "host/commands/assemble_cvd/flags_defaults.h"
 #include "host/commands/cvd/parser/cf_configs_common.h"
 #include "host/commands/cvd/parser/instance/cf_vm_configs.h"
+#include "host/libs/config/cuttlefish_config.h"
 namespace cuttlefish {
 
 static std::map<std::string, Json::ValueType> kVmKeyMap = {
