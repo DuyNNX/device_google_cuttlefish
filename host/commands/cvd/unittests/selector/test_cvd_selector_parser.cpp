@@ -27,6 +27,9 @@ namespace cuttlefish {
 namespace selector {
 namespace {
 
+using Envs = std::unordered_map<std::string, std::string>;
+using Args = std::vector<std::string>;
+
 struct ExpectedOutput {
   std::optional<std::vector<std::string>> names;
   std::optional<std::string> group_name;
@@ -47,8 +50,8 @@ class CvdSelectorParserNamesTest : public testing::TestWithParam<InputOutput> {
     auto [input, expected_output] = GetParam();
     selector_args_ = android::base::Tokenize(input, " ");
     expected_output_ = std::move(expected_output);
-    auto parse_result =
-        SelectorFlagsParser::ConductSelectFlagsParser(selector_args_);
+    auto parse_result = SelectorFlagsParser::ConductSelectFlagsParser(
+        selector_args_, Args{}, Envs{});
     if (parse_result.ok()) {
       parser_ = std::move(*parse_result);
     }
@@ -140,8 +143,8 @@ class CvdSelectorParserInvalidNamesTest
 };
 
 TEST_P(CvdSelectorParserInvalidNamesTest, InvalidInputs) {
-  auto parse_result =
-      SelectorFlagsParser::ConductSelectFlagsParser(selector_args_);
+  auto parse_result = SelectorFlagsParser::ConductSelectFlagsParser(
+      selector_args_, Args{}, Envs{});
 
   ASSERT_FALSE(parse_result.ok()) << "Failed with " << input_;
 }
@@ -165,8 +168,8 @@ class CvdSelectorParserSubstringTest
   CvdSelectorParserSubstringTest() {
     auto [input, expected] = GetParam();
     auto selector_args = android::base::Tokenize(input, " ");
-    auto parse_result =
-        SelectorFlagsParser::ConductSelectFlagsParser(selector_args);
+    auto parse_result = SelectorFlagsParser::ConductSelectFlagsParser(
+        selector_args, Args{}, Envs{});
     if (parse_result.ok()) {
       parser_ = std::move(*parse_result);
     }

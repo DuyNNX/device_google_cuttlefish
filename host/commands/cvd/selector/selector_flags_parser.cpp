@@ -16,24 +16,32 @@
 
 #include "host/commands/cvd/selector/selector_cmdline_parser.h"
 
+#include <android-base/parseint.h>
 #include <android-base/strings.h>
 
 #include "host/commands/cvd/selector/instance_database_utils.h"
 #include "host/commands/cvd/selector/selector_constants.h"
 #include "host/commands/cvd/selector/selector_option_parser_utils.h"
+#include "host/libs/config/cuttlefish_config.h"
+#include "host/libs/config/instance_nums.h"
 
 namespace cuttlefish {
 namespace selector {
 
 Result<SelectorFlagsParser> SelectorFlagsParser::ConductSelectFlagsParser(
-    const std::vector<std::string>& args) {
-  SelectorFlagsParser parser(args);
+    const std::vector<std::string>& args,
+    const std::vector<std::string>& cmd_args,
+    const std::unordered_map<std::string, std::string>& envs) {
+  SelectorFlagsParser parser(args, cmd_args, envs);
   CF_EXPECT(parser.ParseOptions(), "selector option flag parsing failed.");
   return {std::move(parser)};
 }
 
-SelectorFlagsParser::SelectorFlagsParser(const std::vector<std::string>& args)
-    : args_(args) {}
+SelectorFlagsParser::SelectorFlagsParser(
+    const std::vector<std::string>& selector_args,
+    const std::vector<std::string>& cmd_args,
+    const std::unordered_map<std::string, std::string>& envs)
+    : selector_args_(selector_args), cmd_args_(cmd_args), envs_(envs) {}
 
 std::optional<std::vector<std::string>> SelectorFlagsParser::Names() const {
   return names_;
@@ -166,6 +174,85 @@ SelectorFlagsParser::HandleNameOpts(const NameFlagsParam& name_flags) const {
                           .names = std::nullopt}};
 }
 
+static Result<std::optional<unsigned>> TrySetFromCuttlefishInstance(
+    const std::string& cuttlefish_instance) {
+  if (cuttlefish_instance.empty()) {
+    return std::nullopt;
+  }
+  std::int32_t temp = 0;
+  CF_EXPECT(android::base::ParseInt(cuttlefish_instance, &temp),
+            "CUTTLEFISH_INSTANCE is given but ill-formatted.");
+  return std::optional<unsigned>(static_cast<unsigned>(temp));
+}
+
+static std::optional<unsigned> TrySetFromUser(const std::string& user) {
+  if (user.empty() || !android::base::StartsWith(user, kVsocUserPrefix)) {
+    return std::nullopt;
+  }
+  auto vsoc_num = user.substr(std::string(kVsocUserPrefix).size());
+  std::int32_t vsoc_id = 0;
+  if (!android::base::ParseInt(vsoc_num, &vsoc_id) || vsoc_id <= 0) {
+    return std::nullopt;
+  }
+  return static_cast<unsigned>(vsoc_id);
+}
+
+Result<std::unordered_set<unsigned>>
+SelectorFlagsParser::InstanceFromEnvironment() {
+  // see the logic in cuttlefish::InstanceFromEnvironment()
+  // defined in host/libs/config/cuttlefish_config.cpp
+  std::unordered_set<unsigned> nums;
+  std::optional<unsigned> base;
+  if (envs_.find(kCuttlefishInstanceEnvVarName) != envs_.end()) {
+    base = CF_EXPECT(
+        TrySetFromCuttlefishInstance(envs_.at(kCuttlefishInstanceEnvVarName)));
+  }
+  if (!base && envs_.find("USER") != envs_.end()) {
+    base = TrySetFromUser(envs_.at("USER"));
+  }
+  if (!base) {
+    return std::unordered_set<unsigned>{};
+  }
+  for (unsigned i = 0; i != num_instances_; i++) {
+    nums.insert(static_cast<unsigned>(base.value() + i));
+  }
+  return nums;
+}
+
+Result<void> SelectorFlagsParser::HandleInstanceIds(
+    const std::optional<std::string>& num_instances,
+    const std::optional<std::string>& instance_nums,
+    const std::optional<std::string>& base_instance_num) {
+  if (!instance_nums && !base_instance_num) {
+    auto instance_ids = CF_EXPECT(InstanceFromEnvironment());
+    instance_ids_ = std::move(instance_ids);
+    return {};
+  }
+
+  std::vector<std::string> id_calculator_args;
+  auto set_field = [&id_calculator_args](
+                       const std::string& flag_name,
+                       const std::optional<std::string>& opt) {
+    if (!opt) {
+      return;
+    }
+    id_calculator_args.emplace_back("--" + flag_name);
+    id_calculator_args.emplace_back(*opt);
+  };
+
+  set_field("num_instances", num_instances);
+  set_field("instance_nums", instance_nums);
+  set_field("base_instance_num", base_instance_num);
+
+  InstanceNumsCalculator calculator;
+  calculator.FromFlags(id_calculator_args);
+  auto instance_ids = std::move(CF_EXPECT(calculator.CalculateFromFlags()));
+
+  instance_ids_.clear();
+  instance_ids_.insert(instance_ids.begin(), instance_ids.end());
+  return {};
+}
+
 Result<void> SelectorFlagsParser::ParseOptions() {
   // Handling name-related options
   std::optional<std::string> names;
@@ -197,7 +284,23 @@ Result<void> SelectorFlagsParser::ParseOptions() {
   names_ = parsed_name_flags.names;
   instance_names_ = parsed_name_flags.instance_names;
 
-  if (args_.empty()) {
+  std::optional<std::string> num_instances;
+  std::optional<std::string> instance_nums;
+  std::optional<std::string> base_instance_num;
+  // set num_instances as std::nullptr or the value of --num_instances
+  FilterSelectorFlag(cmd_args_, "num_instances", num_instances);
+  FilterSelectorFlag(cmd_args_, "instance_nums", instance_nums);
+  FilterSelectorFlag(cmd_args_, "base_instance_num", base_instance_num);
+
+  std::int32_t n_instances = 1;
+  if (num_instances) {
+    CF_EXPECT(android::base::ParseInt(num_instances.value(), &n_instances));
+  }
+  num_instances_ = static_cast<unsigned>(n_instances);
+
+  CF_EXPECT(HandleInstanceIds(num_instances, instance_nums, base_instance_num));
+
+  if (selector_args_.empty()) {
     return {};
   }
   substring_queries_ = CF_EXPECT(FindSubstringsToMatch());
@@ -211,20 +314,20 @@ Result<void> SelectorFlagsParser::ParseOptions() {
 Result<std::unordered_set<std::string>>
 SelectorFlagsParser::FindSubstringsToMatch() {
   std::unordered_set<std::string> substring_queries;
-  const auto args_size = args_.size();
-  for (int i = 0; i < args_size; i++) {
+  const auto selector_args_size = selector_args_.size();
+  for (int i = 0; i < selector_args_size; i++) {
     /*
      * Logically, the order does not matter. The reason why we start from
      * behind is that pop_back() of a vector is much cheaper than pop_front()
      */
-    const auto& substring = args_.back();
+    const auto& substring = selector_args_.back();
     auto tokens = android::base::Split(substring, ",");
     for (const auto& t : tokens) {
       CF_EXPECT(!t.empty(),
                 "Empty keyword for substring search is not allowed.");
       substring_queries_.insert(t);
     }
-    args_.pop_back();
+    selector_args_.pop_back();
   }
   return {substring_queries};
 }
