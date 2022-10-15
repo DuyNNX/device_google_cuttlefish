@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49bbe0bf_39f03bbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1011530
+      },
+      "writtenOn": "2022-10-15T00:16:59Z",
+      "side": 1,
+      "message": "This is the CP of ag/20002102 into AOSP to resolve the conflict in tm-qpr-dev-plus-aosp.",
+      "revId": "a6c6e870391c0072ff8595766216a14741324efb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
