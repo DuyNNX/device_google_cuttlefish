@@ -18,6 +18,7 @@
 
 #include <optional>
 #include <string>
+#include <unordered_map>
 #include <unordered_set>
 #include <vector>
 
@@ -52,8 +53,11 @@ Result<SeparatedArguments> SeparateArguments(
  */
 class SelectorFlagsParser {
  public:
-  SelectorFlagsParser(const std::vector<std::string>& args);
+  SelectorFlagsParser(const std::vector<std::string>& selector_args,
+                      const std::vector<std::string>& cmd_args,
+                      const std::unordered_map<std::string, std::string>& envs);
 
+  Result<void> ParseOptions();
   /*
    * Note: name may or may not be valid. A name could be a
    * group name or a device name or an instance name, depending
@@ -62,13 +66,16 @@ class SelectorFlagsParser {
    * Here, we only check if the name is a qualified token in
    * terms of lexing rules.
    *
-   * This does not return CF_ERR only if all args_ can be legitimately consumed.
+   * This does not return CF_ERR only if all selector_args_ can be legitimately
+   * consumed.
    */
-  Result<void> ParseOptions();
   std::optional<std::vector<std::string>> Names() const;
   std::optional<std::string> GroupName() const;
   std::optional<std::vector<std::string>> PerInstanceNames() const;
   const auto& SubstringQueries() const { return substring_queries_; }
+  const std::unordered_set<unsigned>& InstanceIds() const {
+    return instance_ids_;
+  }
 
  private:
   bool IsValidName(const std::string& name) const;
@@ -83,7 +90,12 @@ class SelectorFlagsParser {
   Result<void> HandleInstanceNames(
       const std::optional<std::string>& per_instance_names);
   Result<void> HandleGroupName(const std::optional<std::string>& group_name);
-
+  Result<void> HandleInstanceIds(
+      const std::optional<std::string>& num_instances,
+      const std::optional<std::string>& instance_nums,
+      const std::optional<std::string>& base_instance_num);
+  Result<std::unordered_set<unsigned>> InstanceFromEnvironment(
+      const std::optional<std::string>& num_instances);
   bool parsed_;
   bool passed_;
 
@@ -94,9 +106,17 @@ class SelectorFlagsParser {
   std::optional<std::string> group_name_;
   std::optional<std::vector<std::string>> instance_names_;
   std::unordered_set<std::string> substring_queries_;
+  /**
+   * The set of instance nums guessed based on flags, CUTTLEFISH_INSTANCE,
+   * and the USER name.
+   *
+   * It does not use a default instance id, though.
+   */
+  std::unordered_set<unsigned> instance_ids_;
 
-  // temporarily keeps the leftover of the input args
-  std::vector<std::string> args_;
+  std::vector<std::string> selector_args_;
+  std::vector<std::string> cmd_args_;
+  std::unordered_map<std::string, std::string> envs_;
   std::vector<Flag> flags_;
 };
 
