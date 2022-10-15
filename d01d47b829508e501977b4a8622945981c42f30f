@@ -52,6 +52,24 @@
       "parentUuid": "3212a025_3351ea75",
       "revId": "d01d47b829508e501977b4a8622945981c42f30f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c64d99a9_6f2675bf",
+        "filename": "host/commands/cvd_load/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-15T14:47:04Z",
+      "side": 1,
+      "message": "I created this as independent utility for the compoennt itself if we needed to trigger it on its own for the whole parser functionality , I use this locally for end/end test before integration with cvd component",
+      "parentUuid": "10341f1e_f1645eb9",
+      "revId": "d01d47b829508e501977b4a8622945981c42f30f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
