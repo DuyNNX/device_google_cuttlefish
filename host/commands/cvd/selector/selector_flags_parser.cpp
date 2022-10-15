@@ -196,13 +196,7 @@ static std::optional<unsigned> TrySetFromUser(const std::string& user) {
 }
 
 Result<std::unordered_set<unsigned>>
-SelectorFlagsParser::InstanceFromEnvironment(
-    const std::optional<std::string>& num_instances) {
-  int n_instances = 1;
-  if (num_instances) {
-    CF_EXPECT(android::base::ParseInt(num_instances.value(), &n_instances));
-  }
-
+SelectorFlagsParser::InstanceFromEnvironment() {
   // see the logic in cuttlefish::InstanceFromEnvironment()
   // defined in host/libs/config/cuttlefish_config.cpp
   std::unordered_set<unsigned> nums;
@@ -217,7 +211,7 @@ SelectorFlagsParser::InstanceFromEnvironment(
   if (!base) {
     return std::unordered_set<unsigned>{};
   }
-  for (int i = 0; i < n_instances; i++) {
+  for (unsigned i = 0; i != num_instances_; i++) {
     nums.insert(static_cast<unsigned>(base.value() + i));
   }
   return nums;
@@ -228,7 +222,7 @@ Result<void> SelectorFlagsParser::HandleInstanceIds(
     const std::optional<std::string>& instance_nums,
     const std::optional<std::string>& base_instance_num) {
   if (!instance_nums && !base_instance_num) {
-    auto instance_ids = CF_EXPECT(InstanceFromEnvironment(num_instances));
+    auto instance_ids = CF_EXPECT(InstanceFromEnvironment());
     instance_ids_ = std::move(instance_ids);
     return {};
   }
@@ -296,6 +290,12 @@ Result<void> SelectorFlagsParser::ParseOptions() {
   FilterCompatFlag(cmd_args_, "num_instances", num_instances);
   FilterCompatFlag(cmd_args_, "instance_nums", instance_nums);
   FilterCompatFlag(cmd_args_, "base_instance_num", base_instance_num);
+
+  std::int32_t n_instances = 1;
+  if (num_instances) {
+    CF_EXPECT(android::base::ParseInt(num_instances.value(), &n_instances));
+  }
+  num_instances_ = static_cast<unsigned>(n_instances);
 
   CF_EXPECT(HandleInstanceIds(num_instances, instance_nums, base_instance_num));
 

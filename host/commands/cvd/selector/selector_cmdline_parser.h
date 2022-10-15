@@ -76,6 +76,9 @@ class SelectorFlagsParser {
   const std::unordered_set<unsigned>& InstanceIds() const {
     return instance_ids_;
   }
+  unsigned NumInstances() const {
+    return (num_instances_ ? num_instances_.value() : 1);
+  }
 
  private:
   bool IsValidName(const std::string& name) const;
@@ -94,8 +97,7 @@ class SelectorFlagsParser {
       const std::optional<std::string>& num_instances,
       const std::optional<std::string>& instance_nums,
       const std::optional<std::string>& base_instance_num);
-  Result<std::unordered_set<unsigned>> InstanceFromEnvironment(
-      const std::optional<std::string>& num_instances);
+  Result<std::unordered_set<unsigned>> InstanceFromEnvironment();
   bool parsed_;
   bool passed_;
 
@@ -113,6 +115,7 @@ class SelectorFlagsParser {
    * It does not use a default instance id, though.
    */
   std::unordered_set<unsigned> instance_ids_;
+  unsigned num_instances_;
 
   std::vector<std::string> selector_args_;
   std::vector<std::string> cmd_args_;
