@@ -28,6 +28,8 @@ namespace cuttlefish {
 namespace selector {
 namespace {
 
+using Envs = std::unordered_map<std::string, std::string>;
+
 struct ExpectedOutput {
   std::optional<std::vector<std::string>> names;
   std::optional<std::string> group_name;
@@ -48,7 +50,7 @@ class CvdSelectorParserNamesTest : public testing::TestWithParam<InputOutput> {
     auto [input, expected_output] = GetParam();
     selector_args_ = android::base::Tokenize(input, " ");
     expected_output_ = std::move(expected_output);
-    parser_ = std::make_unique<SelectorFlagsParser>(selector_args_);
+    parser_ = std::make_unique<SelectorFlagsParser>(selector_args_, Envs{});
   }
 
   std::vector<std::string> selector_args_;
@@ -134,7 +136,7 @@ class CvdSelectorParserInvalidNamesTest
   CvdSelectorParserInvalidNamesTest() {
     auto input = GetParam();
     auto selector_args = android::base::Tokenize(input, " ");
-    parser_ = std::make_unique<SelectorFlagsParser>(selector_args);
+    parser_ = std::make_unique<SelectorFlagsParser>(selector_args, Envs{});
   }
   std::unique_ptr<SelectorFlagsParser> parser_;
 };
@@ -169,7 +171,7 @@ class CvdSelectorParserSubstringTest
   CvdSelectorParserSubstringTest() {
     auto [input, expected] = GetParam();
     auto selector_args = android::base::Tokenize(input, " ");
-    parser_ = std::make_unique<SelectorFlagsParser>(selector_args);
+    parser_ = std::make_unique<SelectorFlagsParser>(selector_args, Envs{});
     expected_result_ = expected;
   }
   bool expected_result_;
