@@ -25,13 +25,26 @@ namespace cuttlefish {
 std::map<std::string, Json::ValueType> securitykeyMap = {
     {"serial_number", Json::ValueType::stringValue}};
 
+std::map<std::string, Json::ValueType> kernelkeyMap = {
+    {"extra_kernel_cmdline", Json::ValueType::stringValue},
+};
+
 std::map<std::string, Json::ValueType> kBootKeyMap = {
     {"extra_bootconfig_args", Json::ValueType::stringValue},
-    {"security", Json::ValueType::objectValue}};
+    {"security", Json::ValueType::objectValue},
+    {"kernel", Json::ValueType::objectValue}};
 
 bool ValidateSecurityConfigs(const Json::Value& root) {
   if (!ValidateTypo(root, securitykeyMap)) {
     LOG(INFO) << "ValidateSecurityConfigs ValidateTypo fail";
+    return false;
+  }
+  return true;
+}
+
+bool ValidateKernelConfigs(const Json::Value& root) {
+  if (!ValidateTypo(root, kernelkeyMap)) {
+    LOG(INFO) << "ValidateKernelConfigs ValidateTypo fail";
     return false;
   }
   return true;
@@ -48,22 +61,40 @@ bool ValidateBootConfigs(const Json::Value& root) {
     return false;
   }
 
+  if (root.isMember("kernel") && !ValidateKernelConfigs(root["kernel"])) {
+    LOG(INFO) << "ValidateKernelConfigs fail";
+    return false;
+  }
   return true;
 }
 
 void InitBootConfigs(Json::Value& instances) {
+<<<<<<< PATCH SET (5c9674 Add extra_kernel_cmdline gflag (boot cofigs)to cvd_load comp)
+  InitStringConfig(instances ,"boot", "extra_bootconfig_args", CF_DEFAULTS_EXTRA_BOOTCONFIG_ARGS);
+  InitStringConfigSubGroup(instances ,"boot","security", "serial_number", CF_DEFAULTS_SERIAL_NUMBER);
+  InitStringConfigSubGroup(instances ,"boot","kernel", "extra_kernel_cmdline", CF_DEFAULTS_EXTRA_KERNEL_CMDLINE);
+  
+=======
   InitStringConfig(instances, "boot", "extra_bootconfig_args",
                    CF_DEFAULTS_EXTRA_BOOTCONFIG_ARGS);
   InitStringConfigSubGroup(instances, "boot", "security", "serial_number",
                            CF_DEFAULTS_SERIAL_NUMBER);
+>>>>>>> BASE      (277707 Add unit test for serial_number gflag to cvd_load component.)
 }
 
 void GenerateBootConfigs(const Json::Value& instances,
+<<<<<<< PATCH SET (5c9674 Add extra_kernel_cmdline gflag (boot cofigs)to cvd_load comp)
+                       std::vector<std::string>& result) {
+  result.emplace_back(GenerateGflag(instances,"extra_bootconfig_args", "boot","extra_bootconfig_args"));
+  result.emplace_back(GenerateGflagSubGroup(instances,"serial_number", "boot","security", "serial_number"));
+  result.emplace_back(GenerateGflagSubGroup(instances,"extra_kernel_cmdline","boot", "kernel", "extra_kernel_cmdline"));
+=======
                          std::vector<std::string>& result) {
   result.emplace_back(GenerateGflag(instances, "extra_bootconfig_args", "boot",
                                     "extra_bootconfig_args"));
   result.emplace_back(GenerateGflagSubGroup(instances, "serial_number", "boot",
                                             "security", "serial_number"));
+>>>>>>> BASE      (277707 Add unit test for serial_number gflag to cvd_load component.)
 }
 
 }  // namespace cuttlefish
