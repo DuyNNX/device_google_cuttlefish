@@ -23,13 +23,26 @@ namespace cuttlefish {
 std::map<std::string, Json::ValueType> securitykeyMap = {
     {"serial_number", Json::ValueType::stringValue}};
 
+std::map<std::string, Json::ValueType> kernelkeyMap = {
+    {"extra_kernel_cmdline", Json::ValueType::stringValue},
+};
+
 std::map<std::string, Json::ValueType> kBootKeyMap = {
     {"extra_bootconfig_args", Json::ValueType::stringValue},
-    {"security", Json::ValueType::objectValue}};
+    {"security", Json::ValueType::objectValue},
+    {"kernel", Json::ValueType::objectValue}};
 
 bool ValidateSecurityConfigs(const Json::Value& root) {
   if (!ValidateTypo(root, securitykeyMap)) {
     LOG(INFO) << "ValidateSecurityConfigs ValidateTypo fail";
+    return false;
+  }
+  return true;
+}
+
+bool ValidateKernelConfigs(const Json::Value& root) {
+  if (!ValidateTypo(root, kernelkeyMap)) {
+    LOG(INFO) << "ValidateKernelConfigs ValidateTypo fail";
     return false;
   }
   return true;
@@ -46,12 +59,18 @@ bool ValidateBootConfigs(const Json::Value& root) {
     return false;
   }
 
+  if (root.isMember("kernel") && !ValidateKernelConfigs(root["kernel"])) {
+    LOG(INFO) << "ValidateKernelConfigs fail";
+    return false;
+  }
   return true;
 }
 
 void InitBootConfigs(Json::Value& instances) {
   InitStringConfig(instances ,"boot", "extra_bootconfig_args", CF_DEFAULTS_EXTRA_BOOTCONFIG_ARGS);
   InitStringConfigSubGroup(instances ,"boot","security", "serial_number", CF_DEFAULTS_SERIAL_NUMBER);
+  InitStringConfigSubGroup(instances ,"boot","kernel", "extra_kernel_cmdline", CF_DEFAULTS_EXTRA_KERNEL_CMDLINE);
+  
 }
 
 
@@ -59,6 +78,7 @@ void GenerateBootConfigs(const Json::Value& instances,
                        std::vector<std::string>& result) {
   GenerateGflag(instances, result,"extra_bootconfig_args", "boot","extra_bootconfig_args");
   GenerateGflagSubGroup(instances, result,"serial_number", "boot","security", "serial_number");
+  GenerateGflagSubGroup(instances, result,"extra_kernel_cmdline","boot", "kernel", "extra_kernel_cmdline");
 }
 
 }  // namespace cuttlefish
