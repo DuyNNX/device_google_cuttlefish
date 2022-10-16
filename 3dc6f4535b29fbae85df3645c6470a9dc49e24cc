@@ -22,6 +22,30 @@
       },
       "revId": "3dc6f4535b29fbae85df3645c6470a9dc49e24cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf10de4f_afae824a",
+        "filename": "host/commands/cvd/unique_id_allocator.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-16T01:06:26Z",
+      "side": 1,
+      "message": "Thank you, and as the outcome of the offline talk, I understood the issue. However, I believe we can still submit this change as is. \n\nInstead, I\u0027ll make this belong to `InstanceLockManager`. Also, please note that the file/module has this `AllInstanceNums()` message. So, even though it\u0027s slow, we will tries to lock all of them -- then, we know which is locked by acloud or someone else. We know which locks we already acquired using `cvd server`/`UniqueResourceAllocator`. So, we do:\n 1. Lock everything that `acloud` did not lock at the moment\n 2. Memorize the `allocated` set \n 3. Reset the `UniqueResourceAllocator` with `AllInstanceNums()` - `Acloud-locked-subset`.\n 4. We claim the locks/instance numbers in the saved `allocated` set\n 5. Now, we figure if we could return the requested unused ids\n 6. If we do, we release the locks that we aren\u0027t going to return but are holding right now\n 7. Note that we still hold the locks that we are going to return.. so, let\u0027s return them.",
+      "parentUuid": "0dabc890_606a4e0f",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 29
+      },
+      "revId": "3dc6f4535b29fbae85df3645c6470a9dc49e24cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
