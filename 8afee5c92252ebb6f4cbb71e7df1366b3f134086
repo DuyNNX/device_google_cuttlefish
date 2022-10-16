@@ -22,6 +22,30 @@
       },
       "revId": "8afee5c92252ebb6f4cbb71e7df1366b3f134086",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84405125_162a374e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-16T00:54:32Z",
+      "side": 1,
+      "message": "Thank you! The bug number should be:\n b/248371189\n\nCorrected. Thank you!",
+      "parentUuid": "59df0727_9486bf94",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 14
+      },
+      "revId": "8afee5c92252ebb6f4cbb71e7df1366b3f134086",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
