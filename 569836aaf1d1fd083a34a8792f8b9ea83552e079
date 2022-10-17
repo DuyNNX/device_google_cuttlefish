@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b9f789b_bd2fbf0c",
+        "filename": "host/commands/display/main.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-17T20:22:41Z",
+      "side": 1,
+      "message": "nit: What do you think of printing the subcommand usage here?",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 3
+      },
+      "revId": "569836aaf1d1fd083a34a8792f8b9ea83552e079",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f956c7dc_3137e5ca",
+        "filename": "host/commands/display/main.cpp",
+        "patchSetId": 23
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-17T20:22:41Z",
+      "side": 1,
+      "message": "nit: What do you think of printing the subcommand usage here for an example?",
+      "range": {
+        "startLine": 160,
+        "startChar": 4,
+        "endLine": 160,
+        "endChar": 71
+      },
+      "revId": "569836aaf1d1fd083a34a8792f8b9ea83552e079",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
