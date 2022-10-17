@@ -1,3 +1,7 @@
 s/@userdata_fs_type@/ext4/
 s/@userdata_mount_flags@/errors=panic/
+<<<<<<< TARGET BRANCH (749795 Merge "Handle the renegotiation needed event in the device" )
 s/@userdata_fsmgr_flags@/fileencryption=aes-256-xts:aes-256-cts/
+=======
+s/@userdata_fsmgr_flags@/fileencryption=aes-256-xts:aes-256-hctr2,checkpoint=block/
+>>>>>>> SOURCE BRANCH (98d30f Merge "Use HCTR2 for filename encryption on Cuttlefish")
