@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63e12c8f_ccef9da1",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-17T23:01:35Z",
+      "side": 1,
+      "message": "Changed all ParseInt code, error case, to CHECK instead of if/LOG(ERROR).",
+      "parentUuid": "24e83daa_3ddf7566",
+      "range": {
+        "startLine": 900,
+        "startChar": 8,
+        "endLine": 901,
+        "endChar": 37
+      },
+      "revId": "38614774f1b3eb46384cbeb5821dd09802d0e859",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c48a481b_7873ac55",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a8d4fb0_7dcf775c",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-17T23:01:35Z",
+      "side": 1,
+      "message": "Changed all ParseInt code, error case, to CHECK instead of if/LOG(ERROR)",
+      "parentUuid": "c48a481b_7873ac55",
+      "range": {
+        "startLine": 962,
+        "startChar": 8,
+        "endLine": 963,
+        "endChar": 41
+      },
+      "revId": "38614774f1b3eb46384cbeb5821dd09802d0e859",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d63bb222_e4e66bb7",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-10-17T21:12:01Z",
       "side": 1,
       "message": "nit: This is generally preferred: cover the failure first instead of using else\n\nif (instance_index \u003e\u003d memory_mb_vec.size()) {\n//Handle Errors\n}\n\n.....Handle the normal scenario",
+      "range": {
+        "startLine": 965,
+        "startChar": 6,
+        "endLine": 970,
+        "endChar": 5
+      },
+      "revId": "38614774f1b3eb46384cbeb5821dd09802d0e859",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71a86a3f_820720a6",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 970,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-17T23:01:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d63bb222_e4e66bb7",
       "range": {
         "startLine": 965,
         "startChar": 6,
