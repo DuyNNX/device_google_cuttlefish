@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6b4586e_418ed6bc",
+        "filename": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishDisplayHotplugTest.java",
+        "patchSetId": 25
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-17T20:37:25Z",
+      "side": 1,
+      "message": "This class becomes easier to define with [@AutoValue](https://github.com/google/auto/blob/master/value/userguide/index.md). The main inconvenience comes from adding build dependencies for it. It needs both [\"auto_value_plugin\"](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/tests/integration/Android.bp;l\u003d42;drc\u003df434c6c787031ef6f90d99669c339b8ca6283d7d) and [\"auto_value_annotations\"](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/tests/integration/Android.bp;l\u003d31;drc\u003df434c6c787031ef6f90d99669c339b8ca6283d7d) to be included.",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 37
+      },
+      "revId": "029cd458f087ded30113fdfcaf5f5b6b30e7539b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d09cb90_28c969aa",
+        "filename": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishDisplayHotplugTest.java",
+        "patchSetId": 25
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-17T20:37:25Z",
+      "side": 1,
+      "message": "nit: can these be private with getters, or `final` at a minimum?\n\nSee go/java-practices/visibility#public_fields",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 26
+      },
+      "revId": "029cd458f087ded30113fdfcaf5f5b6b30e7539b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76ecb537_a2ee7905",
+        "filename": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishDisplayHotplugTest.java",
+        "patchSetId": 25
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-17T20:37:25Z",
+      "side": 1,
+      "message": "Rather than returning `null` here and in other tests below, what do you think of throwing an exception to fail the test outright? A runtime exception like `IllegalArgumentException` here seems reasonable and doesn\u0027t require changing the method signatures.",
+      "range": {
+        "startLine": 125,
+        "startChar": 12,
+        "endLine": 125,
+        "endChar": 24
+      },
+      "revId": "029cd458f087ded30113fdfcaf5f5b6b30e7539b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99c9bf8e_8b5a0371",
+        "filename": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishDisplayHotplugTest.java",
+        "patchSetId": 25
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-17T20:37:25Z",
+      "side": 1,
+      "message": "What do you think of letting this exception fall out and fail the test rather than returning `null`? If the format is wrong it seems like the test should fail, and letting the exception fall out ties the failure to the original error. converting it to a `RuntimeException` like `IllegalArgumentException` wouldn\u0027t require changing the method signatures either.",
+      "range": {
+        "startLine": 146,
+        "startChar": 10,
+        "endLine": 149,
+        "endChar": 9
+      },
+      "revId": "029cd458f087ded30113fdfcaf5f5b6b30e7539b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed60d35b_8a52a7fc",
+        "filename": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishDisplayHotplugTest.java",
+        "patchSetId": 25
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-17T20:37:25Z",
+      "side": 1,
+      "message": "Similar to the above comments, this could throw an `IllegalStateException`. Mentioning this here to distinguish the cases of \"a different argument would have made this function work\" versus \"no alternate set of arguments would have made this function work\".",
+      "range": {
+        "startLine": 162,
+        "startChar": 12,
+        "endLine": 162,
+        "endChar": 24
+      },
+      "revId": "029cd458f087ded30113fdfcaf5f5b6b30e7539b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
