@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b8b705b_522ee75b",
+        "filename": "host/commands/cvd_load/Android.bp",
+        "patchSetId": 12
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-17T22:48:59Z",
+      "side": 1,
+      "message": "I\u0027m confused by the directory structure here. What\u0027s the distinction between `host/commands/cvd/parser/` and `host/commands/cvd_load`?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 13
+      },
+      "revId": "78d243336e0b58cf189aa26c7f199ee54588d452",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
