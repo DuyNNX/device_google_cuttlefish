@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26d06836_8b0db673",
+        "filename": "host/commands/cvd_load/unittest/flags_parser_test.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-17T20:11:09Z",
+      "side": 1,
+      "message": "Sorry for being picky. I guess there should be no blank between Google libraries.",
+      "revId": "263e3895e676106a4f7ca89684bdbbfc7eaf4d58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
