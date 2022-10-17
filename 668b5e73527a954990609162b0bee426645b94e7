@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76952ba4_e27c21f4",
+        "filename": "host/commands/cvd/parser/cf_configs_instances.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-17T11:13:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc112545_047dff52",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 33
+      },
+      "revId": "668b5e73527a954990609162b0bee426645b94e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f367bf9d_2c53bd4d",
@@ -119,6 +143,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da77bce2_295ef78b",
+        "filename": "host/commands/cvd/parser/instance/cf_vm_configs.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-17T11:13:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ec74daa_09c1f9b4",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 56
+      },
+      "revId": "668b5e73527a954990609162b0bee426645b94e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8d0f650_1fc4dfd1",
@@ -132,6 +180,30 @@
       "writtenOn": "2022-10-13T21:54:38Z",
       "side": 1,
       "message": "NIT:  I think we can either combine these conditionals, or add `LOG(WARNING)` statements if they are worth noting distinct `false` cases.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 3
+      },
+      "revId": "668b5e73527a954990609162b0bee426645b94e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d13cf0f_21ce8553",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-17T11:13:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8d0f650_1fc4dfd1",
       "range": {
         "startLine": 66,
         "startChar": 0,
