@@ -404,6 +404,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3266247_7a0972c3",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-17T22:38:53Z",
+      "side": 1,
+      "message": "This doesn\u0027t appear fixed in any later commit, since [the latest version of this file](https://android.googlesource.com/device/google/cuttlefish/+/f6aa75a7dfbe80a0890822f9857add366a9b3fb0/host/commands/cvd/parser/load_configs_parser.cpp) from aosp/2257662 stil has this issue.",
+      "parentUuid": "36f26fd2_27448b27",
+      "range": {
+        "startLine": 22,
+        "startChar": 9,
+        "endLine": 22,
+        "endChar": 32
+      },
+      "revId": "8f6f9c3e0464deed8b738cc2308e106d52691527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af344397_526b265c",
         "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
         "patchSetId": 5
