@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f79aa30_8073aaec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-17T19:55:49Z",
+      "side": 1,
+      "message": "Sorry, my mistake. I missed the call to `GetInstance()`, so you are correct that it does read the `CUTTLEFISH_INSTANCE` environment variable.\n\nMy preference for fixing this though is to move the `GetInstance()` call to a new setter instead, e.g.\n\n```\nInstanceNumsCalculator\u0026 BaseInstanceFromEnv() \u0026;\nInstanceNumsCalculator BaseInstanceFromEnv() \u0026\u0026;\n```\n\nThen the caller still always goes through `Calculate()`, but can choose in the setters whether to read the environment variables.",
+      "parentUuid": "e64cea09_763587b3",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 9
+      },
+      "revId": "08aa0dc23bf85e9d4c29bfbda25978fe742c6f87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "abc4b062_321740f2",
         "filename": "host/libs/config/instance_nums.h",
         "patchSetId": 1
