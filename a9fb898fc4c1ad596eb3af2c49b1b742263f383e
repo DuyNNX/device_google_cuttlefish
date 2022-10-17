@@ -117,6 +117,30 @@
       },
       "revId": "a9fb898fc4c1ad596eb3af2c49b1b742263f383e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e25ffec3_ce86e167",
+        "filename": "host/commands/cvd/parser/cf_configs_instances.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-17T23:14:42Z",
+      "side": 1,
+      "message": "The example above is assuming the context of the file being `dir2/foo2.cpp`. The `dir2/foo2.h` include is the \"Related header\".",
+      "parentUuid": "f62d3b74_bdda9244",
+      "range": {
+        "startLine": 20,
+        "startChar": 9,
+        "endLine": 20,
+        "endChar": 58
+      },
+      "revId": "a9fb898fc4c1ad596eb3af2c49b1b742263f383e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
