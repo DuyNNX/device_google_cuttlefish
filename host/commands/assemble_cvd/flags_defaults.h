@@ -131,7 +131,7 @@
 
 // Connectivity default parameters
 #define CF_DEFAULTS_RIL_DNS "8.8.8.8"
-#define CF_DEFAULTS_NETSIM false
+#define CF_DEFAULTS_NETSIM true
 #define CF_DEFAULTS_NETSIM_BT false
 
 // Wifi default parameters
@@ -150,7 +150,7 @@
   "etc/rootcanal/data/default_commands"
 // TODO: Marked as deprecated in the flags.cc file, remove if no longer needed
 #define CF_DEFAULTS_ROOTCANAL_ATTACH_MODE false
-#define CF_DEFAULTS_ENABLE_HOST_BLUETOOTH true
+#define CF_DEFAULTS_ENABLE_HOST_BLUETOOTH false
 #define CF_DEFAULTS_ENABLE_ROOTCANAL_INSTANCE_NUM 0
 
 // Modem Simulator default parameters
