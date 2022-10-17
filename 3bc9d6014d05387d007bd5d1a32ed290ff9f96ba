@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bc9c9a6_7617ea91",
+        "filename": "host/commands/cvd_load/unittest/boot_configs_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-17T22:59:34Z",
+      "side": 1,
+      "message": "There should not be literal quotes in the value given for this.\n\nThe [kernel command line](https://www.kernel.org/doc/html/v6.0/admin-guide/kernel-parameters.html) only promises to accept quotes in values, but that isn\u0027t related to this change.\n\nThis seems to me like it is confusing quotes as a [bash control character](https://www.gnu.org/software/bash/manual/html_node/Double-Quotes.html) with literal quotes in the intended output string.\n\nThere shouldn\u0027t be a bash intermediate between `cvd load` and `cvd start`, so there is nothing to interpret these quotes.",
+      "range": {
+        "startLine": 279,
+        "startChar": 32,
+        "endLine": 279,
+        "endChar": 33
+      },
+      "revId": "3bc9d6014d05387d007bd5d1a32ed290ff9f96ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
