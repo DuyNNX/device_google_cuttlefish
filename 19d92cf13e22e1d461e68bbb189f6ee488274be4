@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d5bbd88_2622c33c",
+        "filename": "host/commands/cvd/parser/instance/cf_boot_configs.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-17T23:07:34Z",
+      "side": 1,
+      "message": "nit: `static`",
+      "range": {
+        "startLine": 25,
+        "startChar": 39,
+        "endLine": 25,
+        "endChar": 50
+      },
+      "revId": "19d92cf13e22e1d461e68bbb189f6ee488274be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
