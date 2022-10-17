@@ -16,6 +16,24 @@
       "message": "I guess this is not yet defined in this CL. I heard that each CL should be successfully built. Could you double-check? Or, might be okay to use `TOPIC`, which combines multiple CLs into inseparable group: i.e. when reverted, they are reverted together.",
       "revId": "f739508955eec90d34893c36d69392afe1326514",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00ef5b75_2886146f",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-17T19:22:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d50acd3f_36bcacf4",
+      "revId": "f739508955eec90d34893c36d69392afe1326514",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
