@@ -22,6 +22,30 @@
       },
       "revId": "b57836eb11dd630e2c885a29c70e814b010ce7bf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54f41704_bf30eb1a",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-17T22:56:01Z",
+      "side": 1,
+      "message": "Done, but I feel it may have merge conflict with my another CL. Anyway, I will fix it.",
+      "parentUuid": "16866db7_3af34da2",
+      "range": {
+        "startLine": 872,
+        "startChar": 8,
+        "endLine": 872,
+        "endChar": 18
+      },
+      "revId": "b57836eb11dd630e2c885a29c70e814b010ce7bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
