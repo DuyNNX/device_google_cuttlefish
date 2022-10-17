@@ -119,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2da49694_2db9ba22",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-17T21:40:18Z",
+      "side": 1,
+      "message": "For this one, I will submit it as is now. Anyway, I would be the only consumer of the API for now, so we may have time to discuss further. \n\n`GetInstance()` calls actually check:\n 1. `CUTTLEFISH_INSTANCE`\n 2. `USER` (e.g. `vsoc-`)\n 3. `kDefaultInstance` (\u003d\u003d 1)\n\nThen, it returns any set, which may start with 1. \n\nWould we offer three additional calls (one per each), and have the clients of `Calculate()` all all of them? What if the logic changes? \n\nI guess, we could also consider:\n`InstanceNumsCalculator\u0026 BaseInstanceFromGetInstance() \u0026` or so. \n\nI\u0027d double-check with you at some point shortly, and will make the change accordingly.\n\nFiled a bug here:\n b/254114142",
+      "parentUuid": "6f79aa30_8073aaec",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 14,
+        "endChar": 9
+      },
+      "revId": "08aa0dc23bf85e9d4c29bfbda25978fe742c6f87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abc4b062_321740f2",
