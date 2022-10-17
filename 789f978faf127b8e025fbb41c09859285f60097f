@@ -22,6 +22,30 @@
       },
       "revId": "789f978faf127b8e025fbb41c09859285f60097f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf43472e_f28a587a",
+        "filename": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishDisplayHotplugTest.java",
+        "patchSetId": 27
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-10-17T21:46:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b83fe5b_6dbce55c",
+      "range": {
+        "startLine": 122,
+        "startChar": 22,
+        "endLine": 122,
+        "endChar": 46
+      },
+      "revId": "789f978faf127b8e025fbb41c09859285f60097f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
