@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89111897_6006aaa2",
+        "filename": "host/commands/cvd/parser/cf_configs_common.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-17T23:13:07Z",
+      "side": 1,
+      "message": "Can this be a `const` reference? It looks like it isn\u0027t mutated.",
+      "range": {
+        "startLine": 25,
+        "startChar": 18,
+        "endLine": 25,
+        "endChar": 57
+      },
+      "revId": "a9fb898fc4c1ad596eb3af2c49b1b742263f383e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0cd45316_5e2833b7",
         "filename": "host/commands/cvd/parser/cf_configs_instances.cpp",
         "patchSetId": 15
@@ -62,6 +85,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "948373bb_6d1010ac",
+      "range": {
+        "startLine": 20,
+        "startChar": 9,
+        "endLine": 20,
+        "endChar": 58
+      },
+      "revId": "a9fb898fc4c1ad596eb3af2c49b1b742263f383e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f62d3b74_bdda9244",
+        "filename": "host/commands/cvd/parser/cf_configs_instances.cpp",
+        "patchSetId": 15
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-17T23:13:07Z",
+      "side": 1,
+      "message": "The [style guide](https://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes) writes\n\n\u003e 1. dir2/foo2.h.\n\u003e 2. A blank line\n\u003e 3. C system headers (more precisely: headers in angle brackets with the .h extension), e.g., \u003cunistd.h\u003e, \u003cstdlib.h\u003e.\n\u003e 4. A blank line\n\u003e 5. C++ standard library headers (without file extension), e.g., \u003calgorithm\u003e, \u003ccstddef\u003e.\n\u003e 6. A blank line\n\u003e 7. Other libraries\u0027 .h files.\n\u003e 8. A blank line\n\u003e 9. Your project\u0027s .h files.\n\u003e 10. Separate each non-empty group with one blank line.\n\nIf you put all the includes together without blank lines, `clang-format` will try to arrange them alphabetically as a single group. However, putting blank lines will make clang only order them alphabetically within a group rather than trying to move them between groups.\n\nThis is thanks to the [`IncludeBlocks: Preserve` attribute](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/.clang-format;l\u003d22;drc\u003dd0261f6359c82100847f70da2ae9d6ed5d81848f) introduced in aosp/1841160.",
+      "parentUuid": "bfb64d2b_a19c74fc",
       "range": {
         "startLine": 20,
         "startChar": 9,
