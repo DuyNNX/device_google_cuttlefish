@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "219a307c_4078d9dd",
+        "filename": "host/commands/cvd/parser/cf_configs_common.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-17T23:04:08Z",
+      "side": 1,
+      "message": "Following the build warnings, can all of these `std::string` arguments be `const std::string\u0026`?",
+      "range": {
+        "startLine": 64,
+        "startChar": 54,
+        "endLine": 66,
+        "endChar": 58
+      },
+      "revId": "e6496364f05892a730f89754a6958c9c1aacce9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15f31064_447dee4b",
+        "filename": "host/commands/cvd/parser/cf_configs_common.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-17T23:04:08Z",
+      "side": 1,
+      "message": "nit: `const std::string\u0026`",
+      "range": {
+        "startLine": 93,
+        "startChar": 34,
+        "endLine": 94,
+        "endChar": 80
+      },
+      "revId": "e6496364f05892a730f89754a6958c9c1aacce9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
