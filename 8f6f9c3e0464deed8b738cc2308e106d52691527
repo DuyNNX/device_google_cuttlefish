@@ -378,6 +378,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36f26fd2_27448b27",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-17T20:56:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c0baaf6_dea23e3c",
+      "range": {
+        "startLine": 22,
+        "startChar": 9,
+        "endLine": 22,
+        "endChar": 32
+      },
+      "revId": "8f6f9c3e0464deed8b738cc2308e106d52691527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af344397_526b265c",
@@ -864,6 +888,30 @@
       "side": 1,
       "message": "`ParseCvdConfigs` is still using an output parameter for `serialized_data`, could it also return a `Result\u003cstd::vector\u003cstd::string\u003e\u003e`?\n\nI didn\u0027t see a change for this in aosp/2250117 which picked up some of the responses to comments in this file.",
       "parentUuid": "e0315617_34bc83c3",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 64
+      },
+      "revId": "8f6f9c3e0464deed8b738cc2308e106d52691527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "624ad562_6b3b61bd",
+        "filename": "host/commands/cvd/parser/load_configs_parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-17T20:56:39Z",
+      "side": 1,
+      "message": "Sure , I\u0027ll add a seperate CL for this change request",
+      "parentUuid": "63bc917f_a1253a44",
       "range": {
         "startLine": 21,
         "startChar": 0,
