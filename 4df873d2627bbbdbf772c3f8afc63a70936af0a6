@@ -16,6 +16,24 @@
       "message": "This particular change may need to be dropped from the topic until the appropriate backend changes have been made to avoid cuttlefish just failing to provision.",
       "revId": "4df873d2627bbbdbf772c3f8afc63a70936af0a6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "604dfd8b_3456c8d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2022-10-17T17:27:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "daf8dac2_f2f30cc7",
+      "revId": "4df873d2627bbbdbf772c3f8afc63a70936af0a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
