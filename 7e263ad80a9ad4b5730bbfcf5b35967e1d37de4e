@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0feb157e_268ad833",
+        "filename": "host/commands/cvd_load/unittest/boot_configs_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-17T23:05:55Z",
+      "side": 1,
+      "message": "Similar to [this comment](https://android-review.googlesource.com/c/device/google/cuttlefish/+/2254429/comment/4bc9c9a6_7617ea91/), there shouldn\u0027t be literal quotes in the output.",
+      "range": {
+        "startLine": 69,
+        "startChar": 52,
+        "endLine": 69,
+        "endChar": 54
+      },
+      "revId": "7e263ad80a9ad4b5730bbfcf5b35967e1d37de4e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
