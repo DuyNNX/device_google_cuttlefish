@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24e83daa_3ddf7566",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 901,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-17T20:41:41Z",
+      "side": 1,
+      "message": "Sorry I missed this before, but can these verifiers also produce a harder failure like a `CHECK`?\n\nAnother CL is fine for this.",
+      "range": {
+        "startLine": 900,
+        "startChar": 8,
+        "endLine": 901,
+        "endChar": 37
+      },
+      "revId": "38614774f1b3eb46384cbeb5821dd09802d0e859",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c48a481b_7873ac55",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 963,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-17T20:41:41Z",
+      "side": 1,
+      "message": "Can this be a hard failure like a `CF_EXPECT` or a `CHECK`?",
+      "range": {
+        "startLine": 962,
+        "startChar": 8,
+        "endLine": 963,
+        "endChar": 41
+      },
+      "revId": "38614774f1b3eb46384cbeb5821dd09802d0e859",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
