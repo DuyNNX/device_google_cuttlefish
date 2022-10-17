@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16866db7_3af34da2",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-17T21:49:26Z",
+      "side": 1,
+      "message": "For all these new `LOG(ERROR)` lines, please fail with an error in these cases, i.e. with a `CHECK`.",
+      "range": {
+        "startLine": 872,
+        "startChar": 8,
+        "endLine": 872,
+        "endChar": 18
+      },
+      "revId": "b57836eb11dd630e2c885a29c70e814b010ce7bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
