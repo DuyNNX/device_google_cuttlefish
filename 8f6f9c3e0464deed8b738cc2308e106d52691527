@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21cee46f_cc0c8cc0",
+        "filename": "host/commands/cvd/load_configs.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-17T06:09:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdee88d7_b3983cad",
+      "range": {
+        "startLine": 36,
+        "startChar": 27,
+        "endLine": 36,
+        "endChar": 32
+      },
+      "revId": "8f6f9c3e0464deed8b738cc2308e106d52691527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9915c5bd_011d39fa",
@@ -84,6 +108,30 @@
       "writtenOn": "2022-10-11T23:13:51Z",
       "side": 1,
       "message": "NIT:  can be shortened to `CF_EXPECT(!interrupted_, \"Interrupted\");`",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 5
+      },
+      "revId": "8f6f9c3e0464deed8b738cc2308e106d52691527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b694c6c_cc4615d4",
+        "filename": "host/commands/cvd/load_configs.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-17T06:09:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b27f926e_1c468dff",
       "range": {
         "startLine": 59,
         "startChar": 4,
@@ -178,6 +226,30 @@
       "writtenOn": "2022-10-11T20:01:48Z",
       "side": 1,
       "message": "Could these instead be `CF_EXPECT` or `return CF_ERR(...)` statements? They seem like errors, and the `Result` return type is built to make returning errors convenient.",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 5
+      },
+      "revId": "8f6f9c3e0464deed8b738cc2308e106d52691527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69aa6c67_29f4fc44",
+        "filename": "host/commands/cvd/load_configs.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-17T06:09:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c0b0dba_e0da37ad",
       "range": {
         "startLine": 102,
         "startChar": 4,
@@ -446,6 +518,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fc0163b_1adb685f",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-17T06:09:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "777d61d1_6eb43321",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 16
+      },
+      "revId": "8f6f9c3e0464deed8b738cc2308e106d52691527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d6379f9_c1fbdeda",
@@ -516,6 +612,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25653d29_2af9350b",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-17T06:09:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0d8d4c9_14d8d969",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 37
+      },
+      "revId": "8f6f9c3e0464deed8b738cc2308e106d52691527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c078c81_c6249456",
@@ -576,6 +696,30 @@
       "writtenOn": "2022-10-11T20:01:48Z",
       "side": 1,
       "message": "Rather than using `root` and `serialized_data` as \"output arguments\", what do you think of returning `Result`s from the functions? That way the input-\u003eoutput relationship is clearer, and the `Result`s can carry richer error messages.\n\nSee the style guide section on [output parameters](https://google.github.io/styleguide/cppguide.html#Inputs_and_Outputs).",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 64
+      },
+      "revId": "8f6f9c3e0464deed8b738cc2308e106d52691527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0315617_34bc83c3",
+        "filename": "host/commands/cvd/parser/load_configs_parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-17T06:09:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6e47c5e_37f459ba",
       "range": {
         "startLine": 21,
         "startChar": 0,
