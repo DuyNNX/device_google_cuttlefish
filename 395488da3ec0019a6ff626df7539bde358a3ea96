@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d5b097b_af8a8294",
+        "filename": "host/commands/cvd/unique_id_allocator.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-17T22:26:09Z",
+      "side": 1,
+      "message": "Something to consider is creating an object to represent the acquisition of the resource, i.e. [RAII](https://en.wikipedia.org/wiki/Resource_acquisition_is_initialization). That makes it harder to misuse the allocations on accident. With this implementation, there is a greater risk of an incorrectly implemented caller `Take`ing and `Reclaim`ing things it shouldn\u0027t.",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 24
+      },
+      "revId": "395488da3ec0019a6ff626df7539bde358a3ea96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e85e0ed_09158428",
+        "filename": "host/commands/cvd/unique_id_allocator.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-17T22:26:09Z",
+      "side": 1,
+      "message": "nit: Does this not work with using `T` directly in the return type?",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 27
+      },
+      "revId": "395488da3ec0019a6ff626df7539bde358a3ea96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5597de1_52030469",
+        "filename": "host/commands/cvd/unique_id_allocator.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-17T22:26:09Z",
+      "side": 1,
+      "message": "Out of curiosity, does this specifically require two `template`s, or would it also work to use `template\u003ctypename T, typename V\u003e`?",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 21
+      },
+      "revId": "395488da3ec0019a6ff626df7539bde358a3ea96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bc54e7f_e672ede5",
+        "filename": "host/commands/cvd/unique_id_allocator.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-17T22:26:09Z",
+      "side": 1,
+      "message": "This looks like it overlaps in implementation with `TakeRange`, is it possible to share code between the two? Maybe in a private function that needs to be called with the lock held.",
+      "range": {
+        "startLine": 116,
+        "startChar": 28,
+        "endLine": 116,
+        "endChar": 50
+      },
+      "revId": "395488da3ec0019a6ff626df7539bde358a3ea96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4acc23e5_53b4d549",
+        "filename": "host/commands/cvd/unique_id_allocator.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-17T22:26:09Z",
+      "side": 1,
+      "message": "nit: got a bit confused by this comment, but the implementation looks correct. Can you please add `if it is contiguous` here to the end?",
+      "range": {
+        "startLine": 126,
+        "startChar": 56,
+        "endLine": 126,
+        "endChar": 68
+      },
+      "revId": "395488da3ec0019a6ff626df7539bde358a3ea96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -46,6 +46,30 @@
       },
       "revId": "3dc6f4535b29fbae85df3645c6470a9dc49e24cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f59105c4_cde8c797",
+        "filename": "host/commands/cvd/unique_id_allocator.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-17T22:26:09Z",
+      "side": 1,
+      "message": "Something I wasn\u0027t that clear on in the in-person discussion is the distinction between locking and instance id status.\n\nAcloud creates files to represent instance-in-use status, and uses [`flock`](https://man7.org/linux/man-pages/man2/flock.2.html) to create a strong cross-process ordering for reads and writes to this status. So this integration should be aware of the distinction between \"instance claimed\" and \"instance status locked\". In particular, the order of operations looks like:\n\n1. `acloud` starts\n2. `acloud` locks the status file for instance N\n3. `acloud` tries to start a device\n4. The device starts successfully or fails\n5. If the device started successfully, `acloud` writes an `in use` status to the file.\n6. `acloud` releases the lock\n\nSo locking is a more ephemeral status than an in-use status.\n\nWhat you\u0027re proposing sounds technically possible, though at best a race between the two distinct locks could still cause unnecessary denials of what would have been valid requests for devices.",
+      "parentUuid": "bf10de4f_afae824a",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 29
+      },
+      "revId": "3dc6f4535b29fbae85df3645c6470a9dc49e24cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
