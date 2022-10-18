@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebdd1be1_b1b57264",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-18T23:11:17Z",
+      "side": 1,
+      "message": "Please use [`android::base::ParseUint`](https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/parseint.h;l\u003d35;drc\u003db7c6e5a1840a0f5875e0bbe839545ef1849ce564) and check the result.",
+      "range": {
+        "startLine": 105,
+        "startChar": 29,
+        "endLine": 105,
+        "endChar": 68
+      },
+      "revId": "3e0a55342b94966100f63d6a65216de063e763e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbf9c59d_cfd49467",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-18T23:11:17Z",
+      "side": 1,
+      "message": "This has to match `--base-instance-num`, as it is locking a particular instance id. I\u0027m not clear on what the difference is between `--local-instance #` and `--base_instance_num` though.",
+      "range": {
+        "startLine": 249,
+        "startChar": 58,
+        "endLine": 249,
+        "endChar": 72
+      },
+      "revId": "3e0a55342b94966100f63d6a65216de063e763e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
