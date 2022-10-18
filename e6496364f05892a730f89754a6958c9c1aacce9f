@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2084ba69_886ac4e6",
+        "filename": "host/commands/cvd/parser/cf_configs_common.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-18T20:18:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cad47ad_20c8ea29",
+      "range": {
+        "startLine": 64,
+        "startChar": 54,
+        "endLine": 66,
+        "endChar": 58
+      },
+      "revId": "e6496364f05892a730f89754a6958c9c1aacce9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15f31064_447dee4b",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Same reason like https://android-review.googlesource.com/c/device/google/cuttlefish/+/2254426/comment/219a307c_4078d9dd/\n\nPlease let me know your thoughts",
       "parentUuid": "15f31064_447dee4b",
+      "range": {
+        "startLine": 93,
+        "startChar": 34,
+        "endLine": 94,
+        "endChar": 80
+      },
+      "revId": "e6496364f05892a730f89754a6958c9c1aacce9f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "542526e6_9f1d671d",
+        "filename": "host/commands/cvd/parser/cf_configs_common.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-18T20:18:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e998ec8_578d5307",
       "range": {
         "startLine": 93,
         "startChar": 34,
