@@ -22,6 +22,30 @@
       },
       "revId": "3bc9d6014d05387d007bd5d1a32ed290ff9f96ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98e67a32_dd9b8c72",
+        "filename": "host/commands/cvd_load/unittest/boot_configs_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-18T15:56:04Z",
+      "side": 1,
+      "message": "After debugging , the solution for that will be as described in a separate CL https://b.corp.google.com/issues/254179073#comment2.",
+      "parentUuid": "4bc9c9a6_7617ea91",
+      "range": {
+        "startLine": 279,
+        "startChar": 32,
+        "endLine": 279,
+        "endChar": 33
+      },
+      "revId": "3bc9d6014d05387d007bd5d1a32ed290ff9f96ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
