@@ -69,7 +69,7 @@ class SelectorFlagsParser {
    * This does not return CF_ERR only if all selector_args_ can be legitimately
    * consumed.
    */
-  std::optional<std::vector<std::string>> Names() const;
+  const std::optional<std::vector<std::string>>& Names() const;
   std::optional<std::string> GroupName() const;
   std::optional<std::vector<std::string>> PerInstanceNames() const;
   const auto& SubstringQueries() const { return substring_queries_; }

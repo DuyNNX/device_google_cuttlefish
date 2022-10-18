@@ -41,7 +41,8 @@ SelectorFlagsParser::SelectorFlagsParser(
       cmd_args_(cmd_args),
       envs_(envs) {}
 
-std::optional<std::vector<std::string>> SelectorFlagsParser::Names() const {
+const std::optional<std::vector<std::string>>& SelectorFlagsParser::Names()
+    const {
   return names_;
 }
 
@@ -295,6 +296,12 @@ Result<void> SelectorFlagsParser::ParseOptions() {
   FilterCompatFlag(cmd_args_, "instance_nums", instance_nums);
   FilterCompatFlag(cmd_args_, "base_instance_num", base_instance_num);
 
+  // TODO(kwstephenkim): Fix a bug
+  // When num_instances, instance_nums, and base_instance_num aren't given
+  // the default instance number should depend on
+  // --name/device_name/instance_name options. Also, when name-related flags are
+  // given, the number of instances should check against instance-id related
+  // options
   std::int32_t n_instances = 1;
   if (num_instances) {
     CF_EXPECT(android::base::ParseInt(num_instances.value(), &n_instances));
