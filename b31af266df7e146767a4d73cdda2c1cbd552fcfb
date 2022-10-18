@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5538e56_2ca8b372",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-10-18T19:24:36Z",
+      "side": 1,
+      "message": "(updated Android.bp to have disabled by default)",
+      "revId": "b31af266df7e146767a4d73cdda2c1cbd552fcfb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
