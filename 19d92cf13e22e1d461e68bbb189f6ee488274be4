@@ -22,6 +22,30 @@
       },
       "revId": "19d92cf13e22e1d461e68bbb189f6ee488274be4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84eafee8_52396421",
+        "filename": "host/commands/cvd/parser/instance/cf_boot_configs.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-18T02:25:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d5bbd88_2622c33c",
+      "range": {
+        "startLine": 25,
+        "startChar": 39,
+        "endLine": 25,
+        "endChar": 50
+      },
+      "revId": "19d92cf13e22e1d461e68bbb189f6ee488274be4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
