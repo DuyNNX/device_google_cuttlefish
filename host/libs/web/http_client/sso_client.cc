@@ -32,7 +32,7 @@ const std::regex kStdoutRegex(
     "HTTP/\\d+\\.\\d+\\s(\\d+)\\s.+\r\n" /* status */
     "(?:.+\r\n)+\r\n"                    /* headers */
     "(.+)?"                              /* body */
-    "\n" /* new line added by the sso_client */);
+    "\n?" /* new line added by the sso_client if a body exists */);
 
 enum class HttpMethod {
   kGet,
@@ -58,6 +58,7 @@ Result<HttpResponse<std::string>> MakeRequest(
   CF_EXPECT(ret == 0,
             "`sso_client` execution failed with combined stdout and stderr: "
                 << stdout_ << stderr_);
+  // std::cout << stdout_ << "END END" << std::endl;
   CF_EXPECT(std::regex_match(stdout_, kStdoutRegex),
             "Failed parsing `sso_client` output. Output:\n"
                 << stdout_);
