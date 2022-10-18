@@ -20,6 +20,7 @@
 #include <vector>
 
 #include <android-base/strings.h>
+#include <android-base/parseint.h>
 
 #include "cvd_server.pb.h"
 
@@ -97,6 +98,36 @@ class ConvertAcloudCreateCommand {
       return true;
     });
     flags.emplace_back(local_instance_flag);
+
+    std::optional<int> base_instance_num;
+    int value_int;
+    flags.emplace_back(Flag()
+                           .Alias({FlagAliasMode::kFlagExact, "--base-instance-num"})
+                           .Setter([&base_instance_num](const FlagMatch& m) {
+                             CHECK(android::base::ParseInt(m.value, &value_int))
+                               << "Invalid --base-instance-num value: " << m.value;
+                             base_instance_num = value_int;
+                             return true;
+                           }));
+
+    std::optional<std::string> flavor;
+    flags.emplace_back(
+        Flag()
+            .Alias({FlagAliasMode::kFlagConsumesFollowing, "--config"})
+            .Alias({FlagAliasMode::kFlagConsumesFollowing, "--flavor"})
+            .Setter([&flavor](const FlagMatch& m) {
+              flavor = m.value;
+              return true;
+            }));
+
+    std::optional<std::string> image_download_dir;
+    flags.emplace_back(
+        Flag()
+            .Alias({FlagAliasMode::kFlagConsumesFollowing, "--image-download-dir"})
+            .Setter([&image_download_dir](const FlagMatch& m) {
+              image_download_dir = m.value;
+              return true;
+            }));
 
     bool verbose = false;
     flags.emplace_back(Flag()
@@ -228,6 +259,9 @@ class ConvertAcloudCreateCommand {
 
     auto dir = TempDir() + "/acloud_cvd_temp/local-instance-" +
                std::to_string(lock->Instance());
+    if (image_download_dir) {
+      dir = image_download_dir.value();
+    }
 
     static constexpr char kAndroidHostOut[] = "ANDROID_HOST_OUT";
 
@@ -312,6 +346,15 @@ class ConvertAcloudCreateCommand {
     start_command.add_args("report_anonymous_usage_stats");
     start_command.add_args("--report_anonymous_usage_stats");
     start_command.add_args("y");
+    if (flavor) {
+      start_command.add_args("-config");
+      start_command.add_args(flavor.value());
+    }
+    if (base_instance_num) {
+      std::string s = std::to_string(base_instance_num.value());
+      start_command.add_args("-base_instance_num");
+      start_command.add_args(s);
+    }
     if (launch_args) {
       for (const auto& arg : CF_EXPECT(BashTokenize(*launch_args))) {
         start_command.add_args(arg);
