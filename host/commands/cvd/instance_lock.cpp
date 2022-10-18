@@ -136,7 +136,10 @@ Result<std::set<InstanceLockFile>> InstanceLockFileManager::TryAcquireLocks(
   return locks;
 }
 
-static Result<std::set<int>> AllInstanceNums() {
+Result<std::set<int>> InstanceLockFileManager::AllInstanceNums() {
+  if (!all_instance_nums_.empty()) {
+    return all_instance_nums_;
+  }
   // Estimate this by looking at available tap devices
   // clang-format off
   /** Sample format:
@@ -170,7 +173,8 @@ cvd-wtap-02:       0       0    0    0    0     0          0         0        0 
   std::set<int> emwtaps;
   std::set_intersection(emtaps.begin(), emtaps.end(), wtaps.begin(),
                         wtaps.end(), std::inserter(emwtaps, emwtaps.begin()));
-  return emwtaps;
+  all_instance_nums_ = std::move(emwtaps);
+  return all_instance_nums_;
 }
 
 Result<std::optional<InstanceLockFile>>

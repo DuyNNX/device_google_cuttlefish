@@ -64,6 +64,10 @@ class InstanceLockFileManager {
 
   // Best-effort attempt to find a free instance id.
   Result<std::optional<InstanceLockFile>> TryAcquireUnusedLock();
+  Result<std::set<unsigned>> AllInstanceNums();
+
+ private:
+  std::set<unsigned> all_instance_nums_;
 };
 
 }  // namespace cuttlefish
