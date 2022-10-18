@@ -426,6 +426,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bb1cbec_6859c82f",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-18T01:54:53Z",
+      "side": 1,
+      "message": "Fixed in patch 14",
+      "parentUuid": "d3266247_7a0972c3",
+      "range": {
+        "startLine": 22,
+        "startChar": 9,
+        "endLine": 22,
+        "endChar": 32
+      },
+      "revId": "8f6f9c3e0464deed8b738cc2308e106d52691527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af344397_526b265c",
