@@ -41,7 +41,8 @@ SelectorFlagsParser::SelectorFlagsParser(
       cmd_args_(cmd_args),
       envs_(envs) {}
 
-std::optional<std::vector<std::string>> SelectorFlagsParser::Names() const {
+const std::optional<std::vector<std::string>>& SelectorFlagsParser::Names()
+    const {
   return names_;
 }
 
