@@ -129,8 +129,7 @@ cc_defaults {
     name: "cvd_and_fetch_cvd_defaults",
     static_libs: [
         "libcvd_client",
-        "libcvd_instance_db",
-        "libcvd_selector_frontend",
+        "libcvd_selector",
         "libcvd_parser",
         "libcvd_server",
         "libfetch_cvd",
