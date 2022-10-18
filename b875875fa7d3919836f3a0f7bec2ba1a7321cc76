@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1460f591_5a74a283",
+        "filename": "host/commands/cvd/parser/cf_configs_common.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-18T18:47:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9f35a05_037f2ba5",
+      "revId": "b875875fa7d3919836f3a0f7bec2ba1a7321cc76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90ad86de_865c8dc5",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-10-18T07:54:09Z",
       "side": 1,
       "message": "nit: can this use curly brackets?",
+      "range": {
+        "startLine": 124,
+        "startChar": 23,
+        "endLine": 124,
+        "endChar": 35
+      },
+      "revId": "b875875fa7d3919836f3a0f7bec2ba1a7321cc76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1b6d661_1e3ee076",
+        "filename": "host/commands/cvd/parser/cf_configs_common.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-18T18:47:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90ad86de_865c8dc5",
       "range": {
         "startLine": 124,
         "startChar": 23,
