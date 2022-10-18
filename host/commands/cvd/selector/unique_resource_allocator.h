@@ -53,8 +53,7 @@ class UniqueResourceAllocator {
   std::optional<std::unordered_set<T>> UniqueItems(const int n);
 
   template <typename V = T>
-  std::enable_if_t<std::is_integral<V>::value,
-                   std::optional<std::unordered_set<T>>>
+  std::enable_if_t<std::is_integral<V>::value, std::optional<std::vector<T>>>
   UniqueConsecutiveItems(const int n);
 
   template <typename Container>
@@ -129,8 +128,7 @@ std::optional<std::unordered_set<T>> UniqueResourceAllocator<T>::UniqueItems(
 
 template <typename T>
 template <typename V>
-std::enable_if_t<std::is_integral<V>::value,
-                 std::optional<std::unordered_set<T>>>
+std::enable_if_t<std::is_integral<V>::value, std::optional<std::vector<T>>>
 UniqueResourceAllocator<T>::UniqueConsecutiveItems(const int n) {
   static_assert(std::is_same<T, V>::value);
   std::lock_guard<std::mutex> lock(mutex_);
@@ -145,7 +143,7 @@ UniqueResourceAllocator<T>::UniqueConsecutiveItems(const int n) {
     }
     std::vector<T> range(n);
     std::iota(range.begin(), range.end(), start_inclusive);
-    return {std::unordered_set<T>(range.cbegin(), range.cend())};
+    return range;
   }
   return std::nullopt;
 }
