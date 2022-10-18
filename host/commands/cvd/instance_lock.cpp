@@ -66,7 +66,8 @@ bool InstanceLockFile::operator<(const InstanceLockFile& other) const {
   return fd_ < other.fd_;
 }
 
-InstanceLockFileManager::InstanceLockFileManager() = default;
+InstanceLockFileManager::InstanceLockFileManager()
+    : all_instance_nums_{InitialValueForAllInstanceNums()} {}
 
 // Replicates tempfile.gettempdir() in Python
 std::string TempDir() {
@@ -136,7 +137,14 @@ Result<std::set<InstanceLockFile>> InstanceLockFileManager::TryAcquireLocks(
   return locks;
 }
 
-static Result<std::set<int>> AllInstanceNums() {
+Result<std::reference_wrapper<const std::set<int>>>
+InstanceLockFileManager::AllInstanceNums() {
+  CF_EXPECT(all_instance_nums_ != std::nullopt);
+  return std::cref(all_instance_nums_.value());
+}
+
+std::optional<std::set<int>>
+InstanceLockFileManager::InitialValueForAllInstanceNums() {
   // Estimate this by looking at available tap devices
   // clang-format off
   /** Sample format:
@@ -148,7 +156,9 @@ cvd-wtap-02:       0       0    0    0    0     0          0         0        0 
   static constexpr char kPath[] = "/proc/net/dev";
   std::string proc_net_dev;
   using android::base::ReadFileToString;
-  CF_EXPECT(ReadFileToString(kPath, &proc_net_dev, /* follow_symlinks */ true));
+  if (!ReadFileToString(kPath, &proc_net_dev, /* follow_symlinks */ true)) {
+    return std::nullopt;
+  }
   auto lines = android::base::Split(proc_net_dev, "\n");
   std::set<int> etaps, mtaps, wtaps;
   for (const auto& line : lines) {
@@ -170,12 +180,12 @@ cvd-wtap-02:       0       0    0    0    0     0          0         0        0 
   std::set<int> emwtaps;
   std::set_intersection(emtaps.begin(), emtaps.end(), wtaps.begin(),
                         wtaps.end(), std::inserter(emwtaps, emwtaps.begin()));
-  return emwtaps;
+  return emwtaps.empty() ? std::nullopt : std::optional{emwtaps};
 }
 
 Result<std::optional<InstanceLockFile>>
 InstanceLockFileManager::TryAcquireUnusedLock() {
-  auto nums = CF_EXPECT(AllInstanceNums());
+  const std::set<int>& nums = CF_EXPECT(AllInstanceNums());
   for (const auto& num : nums) {
     auto lock = CF_EXPECT(TryAcquireLock(num));
     if (lock && CF_EXPECT(lock->Status()) == InUseState::kNotInUse) {
