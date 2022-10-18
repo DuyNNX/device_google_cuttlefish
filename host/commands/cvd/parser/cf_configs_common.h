@@ -18,9 +18,10 @@
 #include <json/json.h>
 #include <iostream>
 
+#include "common/libs/utils/result.h"
 namespace cuttlefish {
 
-bool ValidateTypo(const Json::Value& root,
+Result<bool> ValidateTypo(const Json::Value& root,
                   const std::map<std::string, Json::ValueType>& map);
 
 void InitIntConfig(Json::Value& instances, std::string group,

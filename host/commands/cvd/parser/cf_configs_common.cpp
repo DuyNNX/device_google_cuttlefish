@@ -21,18 +21,11 @@ namespace cuttlefish {
 /**
  * Validate Json data Name and type
  */
-bool ValidateTypo(const Json::Value& root,
+Result<bool> ValidateTypo(const Json::Value& root,
                   const std::map<std::string, Json::ValueType>& map) {
   for (const std::string& flag : root.getMemberNames()) {
-    if (map.count(flag) == 0) {
-      LOG(WARNING) << "Invalid flag name (typo) , Param --> " << flag
-                   << " not recognized";
-      return false;
-    }
-    if (!root[flag].isConvertibleTo(map[flag])) {
-      LOG(WARNING) << "Invalid flag type " << flag;
-      return false;
-    }
+    CF_EXPECT(map.count(flag) != 0 , "Invalid flag name (typo) , Param --> " << flag<< " not recognized");
+    CF_EXPECT(root[flag].isConvertibleTo(map[flag]), "Invalid flag typ"<< flag);
   }
   return true;
 }
