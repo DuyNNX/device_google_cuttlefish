@@ -167,6 +167,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "956ef07e_c7611be0",
+        "filename": "host/commands/cvd/parser/instance/cf_vm_configs.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-18T16:26:32Z",
+      "side": 1,
+      "message": "In my opinion, `push_back` and `emplace_back` may be the same in the example above as we are pushing an object of the vector\u0027s element type. (This knowledge could be out-of-date, though.)\n\nI guess the difference in terms of performance occurs in the following case:\n\n```\nstruct Obj {\n  Obj(const A\u0026, const B\u0026, const C\u0026) {}\n};\n\ntemplate\u003cArgs... args\u003e\nauto std::vector\u003cObj\u003e::emplace_back(Arg\u0026\u0026... args);\n// e.g. emplace_back(const A\u0026, const B\u0026, const B\u0026)\n```\n\nThis case, the object would be directly created in the heap (`std::vector`\u0027s internal buffer). Please correct me if I am wrong. So this case, I guess `push_back` and `emplace_back` seem to be identical.",
+      "parentUuid": "da77bce2_295ef78b",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 56
+      },
+      "revId": "668b5e73527a954990609162b0bee426645b94e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8d0f650_1fc4dfd1",
