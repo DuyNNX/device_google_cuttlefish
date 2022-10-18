@@ -22,6 +22,30 @@
       },
       "revId": "3db1307b6cab4c23a6af4394c3dadf33b15d304a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76270117_fc99ebb1",
+        "filename": "host/commands/cvd_load/unittest/boot_configs_test.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-18T15:55:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b37be8fa_80f976c2",
+      "range": {
+        "startLine": 123,
+        "startChar": 36,
+        "endLine": 123,
+        "endChar": 37
+      },
+      "revId": "3db1307b6cab4c23a6af4394c3dadf33b15d304a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
