@@ -22,6 +22,30 @@
       },
       "revId": "78d243336e0b58cf189aa26c7f199ee54588d452",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e87a75df_3f867014",
+        "filename": "host/commands/cvd_load/Android.bp",
+        "patchSetId": 12
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-18T01:22:35Z",
+      "side": 1,
+      "message": "I added this comment on bugnizer\nhttps://b.corp.google.com/issues/252135063#comment2\n\nThis issue was created initially for adding cvd_load utility for my local verification and testing and to include the test folders , after discussion today with Steve we decided to get rid of the binary cvd_load since it isn\u0027t not needed for production .\nIn addition to that we also decided to move the tes folders to cvd instead , where Steve has his test cases too for consistency",
+      "parentUuid": "3b8b705b_522ee75b",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 13
+      },
+      "revId": "78d243336e0b58cf189aa26c7f199ee54588d452",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
