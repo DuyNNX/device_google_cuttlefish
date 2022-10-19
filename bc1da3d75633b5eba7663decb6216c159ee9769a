@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "506d593e_a588a38a",
+        "filename": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishDisplayHotplugTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-19T00:39:12Z",
+      "side": 1,
+      "message": "Won\u0027t this match the file descriptors open on the `ls` process rather than the ones open on some application? `/proc/self/fd` viewed from `ls` is its own file descriptors.\n\nI\u0027m confused about what this is supposed to be testing.",
+      "range": {
+        "startLine": 229,
+        "startChar": 41,
+        "endLine": 229,
+        "endChar": 92
+      },
+      "revId": "bc1da3d75633b5eba7663decb6216c159ee9769a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "829ee1ac_990c2ca6",
+        "filename": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishDisplayHotplugTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-19T00:39:12Z",
+      "side": 1,
+      "message": "nit: the loop runs from [0, 499] but the assertions only run on iterations 0, 100, 200, 300, and 400. Should the loop be from [0, 500] instead to not waste the last 99 runs?",
+      "range": {
+        "startLine": 284,
+        "startChar": 12,
+        "endLine": 284,
+        "endChar": 31
+      },
+      "revId": "bc1da3d75633b5eba7663decb6216c159ee9769a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
