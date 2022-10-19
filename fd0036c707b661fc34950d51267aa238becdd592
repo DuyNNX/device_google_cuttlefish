@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ff05ead_0ef4cc3c",
+        "filename": "host/commands/status/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-10-19T22:26:21Z",
+      "side": 1,
+      "message": "This is technically a divergence from the original version, albeit one the user will never see.  The logic now always populates the `devices_info` values and the `LOG` write is the only conditional portion.",
+      "range": {
+        "startLine": 121,
+        "startChar": 4,
+        "endLine": 121,
+        "endChar": 35
+      },
+      "revId": "fd0036c707b661fc34950d51267aa238becdd592",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
