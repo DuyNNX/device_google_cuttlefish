@@ -22,6 +22,30 @@
       },
       "revId": "bd523da6d0043619031f721a500273d0812e25f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f9e4bcd_041c4177",
+        "filename": "shared/config/sed.f2fs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1889140
+      },
+      "writtenOn": "2022-10-19T19:03:42Z",
+      "side": 1,
+      "message": "The build process generates configurations files for f2fs and ext4.\nFor the ext4 configuration files, the variables in `sed.ext4` replace the placeholders in `fstab.in`. The same is done for `sed.f2fs`.\n\nSee aosp/2247334 for more info.",
+      "parentUuid": "49da7b0d_8cadf770",
+      "range": {
+        "startLine": 1,
+        "startChar": 21,
+        "endLine": 1,
+        "endChar": 25
+      },
+      "revId": "bd523da6d0043619031f721a500273d0812e25f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
