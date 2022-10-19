@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f6defda_46d014d5",
+        "filename": "guest/hals/keymint/remote/remote_remotely_provisioned_component.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2022-10-19T20:55:16Z",
+      "side": 1,
+      "message": "If we impose a limit on number of keys, should we be checking that here?",
+      "revId": "ffc9bb4ddb08173ca1374ddb96bcedf02f75fca0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
