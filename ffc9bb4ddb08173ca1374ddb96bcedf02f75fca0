@@ -34,6 +34,24 @@
       "parentUuid": "8f6defda_46d014d5",
       "revId": "ffc9bb4ddb08173ca1374ddb96bcedf02f75fca0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ae40f0f_9f2c01ee",
+        "filename": "guest/hals/keymint/remote/remote_remotely_provisioned_component.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1833664
+      },
+      "writtenOn": "2022-10-19T21:22:44Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5283fc37_c0dd6816",
+      "revId": "ffc9bb4ddb08173ca1374ddb96bcedf02f75fca0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
