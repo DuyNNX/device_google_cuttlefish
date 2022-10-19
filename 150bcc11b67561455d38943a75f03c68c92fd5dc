@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b0bcf13_1aa09103",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1945972
+      },
+      "writtenOn": "2022-10-19T18:33:48Z",
+      "side": 1,
+      "message": "[don\u0027t mind me, just adding myself to the cc list]",
+      "revId": "150bcc11b67561455d38943a75f03c68c92fd5dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
