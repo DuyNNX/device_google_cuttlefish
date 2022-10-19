@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9ad6b5e_a28087ac",
+        "filename": "host/libs/command_util/util.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-19T22:29:22Z",
+      "side": 1,
+      "message": "can this be a const reference, i.e. `const CuttlefishConfig::InstanceSpecific\u0026`?",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 44
+      },
+      "revId": "6e332a25f121dcb9f0857992aa3be429704dcdd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
