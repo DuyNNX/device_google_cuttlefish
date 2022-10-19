@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8cbce88_bf802837",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-19T23:41:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebdd1be1_b1b57264",
+      "range": {
+        "startLine": 105,
+        "startChar": 29,
+        "endLine": 105,
+        "endChar": 68
+      },
+      "revId": "3e0a55342b94966100f63d6a65216de063e763e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbf9c59d_cfd49467",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-18T23:11:17Z",
       "side": 1,
       "message": "This has to match `--base-instance-num`, as it is locking a particular instance id. I\u0027m not clear on what the difference is between `--local-instance #` and `--base_instance_num` though.",
+      "range": {
+        "startLine": 249,
+        "startChar": 58,
+        "endLine": 249,
+        "endChar": 72
+      },
+      "revId": "3e0a55342b94966100f63d6a65216de063e763e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b077e22_c5f3622e",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-19T23:41:25Z",
+      "side": 1,
+      "message": "According to Herbert\u0027s response, we could skip \"--base_instance_num\" for local flow.\n\nThis is Herbert\u0027s response:\nFor --local-instance, this is to specify which instance id to use. In Acloud, we limit it to 1 ~ 10.\nAbout --base-instance-num, it is for special case in remote host that infra use it to point to different ADB port.\nI think you can skip it until other users request it.",
+      "parentUuid": "cbf9c59d_cfd49467",
       "range": {
         "startLine": 249,
         "startChar": 58,
