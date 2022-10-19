@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "859f8197_b1e498bf",
+        "filename": "host/commands/restart_cvd/restart_cvd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-10-19T22:25:05Z",
+      "side": 1,
+      "message": "Copy/paste error, revert to \"restart\".",
+      "range": {
+        "startLine": 30,
+        "startChar": 32,
+        "endLine": 30,
+        "endChar": 42
+      },
+      "revId": "db171bfb8bc365da60fd35387a94fd88598cfd64",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
