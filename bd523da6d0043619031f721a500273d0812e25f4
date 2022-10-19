@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49da7b0d_8cadf770",
+        "filename": "shared/config/sed.f2fs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2022-10-19T18:27:51Z",
+      "side": 1,
+      "message": "was supposed to be ext4?",
+      "range": {
+        "startLine": 1,
+        "startChar": 21,
+        "endLine": 1,
+        "endChar": 25
+      },
+      "revId": "bd523da6d0043619031f721a500273d0812e25f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
