@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aca2cde9_38fa2189",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-10-19T00:22:38Z",
+      "side": 1,
+      "message": "(rebase after crosvm merge)",
+      "revId": "3412c4b5f3e0877bedda98989b36f9e20c2a1366",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
