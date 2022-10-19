@@ -43,7 +43,6 @@ TEST(SsoClientTest, GetToStringSucceeds) {
 
   auto result = client.GetToString("https://some.url");
 
-  EXPECT_TRUE(result.ok());
   EXPECT_EQ(result->data, "foo");
   EXPECT_EQ(result->http_code, 222);
 }
@@ -63,9 +62,26 @@ TEST(SsoClientTest, GetToStringSucceedsEmptyBody) {
 
   auto result = client.GetToString("https://some.url");
 
-  EXPECT_TRUE(result.ok());
   EXPECT_EQ(result->data, "");
   EXPECT_EQ(result->http_code, 222);
+}
+
+TEST(SsoClientTest, GetToStringNoBody) {
+  std::string stdout_ =
+      "HTTP/1.1 502 Bad Gateway\r\n"
+      "Content-Type: application/json\r\n"
+      "\r\n";
+  auto exec = [&](Command&&, const std::string*, std::string* out, std::string*,
+                  SubprocessOptions) {
+    *out = stdout_;
+    return 0;
+  };
+  SsoClient client(exec);
+
+  auto result = client.GetToString("https://some.url");
+
+  EXPECT_EQ(result->data, "");
+  EXPECT_EQ(result->http_code, 502);
 }
 
 constexpr char kBashScriptPrefix[] =
