@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57ab4dce_a546fa0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-10-19T17:57:40Z",
+      "side": 1,
+      "message": "A general comment, has there been any thought to automating regeneration of the `.svg` files if the `.dot` is changed?  I was thinking something along the lines of what we were discussing a couple weeks ago about commit hooks or a presubmit test to verify the images are representative of the latest version, similar to b/245367474",
+      "revId": "0d3cdbde27b1cc34dbab342957d811ede4641877",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
