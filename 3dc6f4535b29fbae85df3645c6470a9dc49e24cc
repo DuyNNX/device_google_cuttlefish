@@ -70,6 +70,30 @@
       },
       "revId": "3dc6f4535b29fbae85df3645c6470a9dc49e24cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "597cfe20_f45d9726",
+        "filename": "host/commands/cvd/unique_id_allocator.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-19T18:21:48Z",
+      "side": 1,
+      "message": "Thank you for the code reviews!\n\nAs we\u0027ve discussed offline, \n 1. We figure out what instance IDs might be available regarding network device numbers and so on\n 2. Proactively get the LockFile locks that are not in use\n 3. Make the set as a pool and dump the set to the newly created `id_allocator`\n 4. For those that we aren\u0027t going to use but holding the locks for, we release them",
+      "parentUuid": "f59105c4_cde8c797",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 29
+      },
+      "revId": "3dc6f4535b29fbae85df3645c6470a9dc49e24cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

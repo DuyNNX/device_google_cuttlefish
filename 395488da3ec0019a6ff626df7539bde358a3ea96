@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32158fff_fd2312b3",
+        "filename": "host/commands/cvd/unique_id_allocator.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-19T18:21:48Z",
+      "side": 1,
+      "message": "If we move this code to `common/libs/utils` for generality, it could be necessary. For `cvd selector`, this is not crucial. The `UniqueResourceAllocator` will live in a method scope only.",
+      "parentUuid": "1d5b097b_af8a8294",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 24
+      },
+      "revId": "395488da3ec0019a6ff626df7539bde358a3ea96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e85e0ed_09158428",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-17T22:26:09Z",
       "side": 1,
       "message": "nit: Does this not work with using `T` directly in the return type?",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 27
+      },
+      "revId": "395488da3ec0019a6ff626df7539bde358a3ea96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c69228f5_a1264c50",
+        "filename": "host/commands/cvd/unique_id_allocator.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-19T18:21:48Z",
+      "side": 1,
+      "message": "According to my best Google search that includes StackOverflow, I need to have `TakeRange` as a template method inside an already-templatized class. I should be able to defined this method only when the consecutive range makes sense.",
+      "parentUuid": "7e85e0ed_09158428",
       "range": {
         "startLine": 69,
         "startChar": 2,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9a2345d_20c7ad75",
+        "filename": "host/commands/cvd/unique_id_allocator.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-19T18:21:48Z",
+      "side": 1,
+      "message": "I guess `UniqueConsecutiveItems()` is a template method of a class template. If we do `template \u003ctypename T, typename V\u003e` here, it would not match the declaration. Please correct me if I am missing something, which I think I am. That was the best I could find from stackoverflow.",
+      "parentUuid": "b5597de1_52030469",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 21
+      },
+      "revId": "395488da3ec0019a6ff626df7539bde358a3ea96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bc54e7f_e672ede5",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc4e91ab_81fba1dc",
+        "filename": "host/commands/cvd/unique_id_allocator.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-19T18:21:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bc54e7f_e672ede5",
+      "range": {
+        "startLine": 116,
+        "startChar": 28,
+        "endLine": 116,
+        "endChar": 50
+      },
+      "revId": "395488da3ec0019a6ff626df7539bde358a3ea96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4acc23e5_53b4d549",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-10-17T22:26:09Z",
       "side": 1,
       "message": "nit: got a bit confused by this comment, but the implementation looks correct. Can you please add `if it is contiguous` here to the end?",
+      "range": {
+        "startLine": 126,
+        "startChar": 56,
+        "endLine": 126,
+        "endChar": 68
+      },
+      "revId": "395488da3ec0019a6ff626df7539bde358a3ea96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39195dbf_2f18887a",
+        "filename": "host/commands/cvd/unique_id_allocator.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-19T18:21:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4acc23e5_53b4d549",
       "range": {
         "startLine": 126,
         "startChar": 56,
