@@ -21,7 +21,6 @@
 namespace cuttlefish {
 
 Result<Json::Value> ParseJsonFile(std::string file_path);
-Result<void> ParseCvdConfigs(Json::Value& root,
-                             std::vector<std::string>& serialized_data);
+Result<std::vector<std::string>> ParseCvdConfigs(Json::Value& root);
 
 };  // namespace cuttlefish

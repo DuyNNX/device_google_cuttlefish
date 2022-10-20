@@ -48,4 +48,7 @@ std::string GenerateStrGflagSubGroup(const Json::Value& instances,
                                   const std::string& gflag_name, const std::string& group,
                                   const std::string& subgroup, const std::string& json_flag);
 
+std::vector<std::string> MergeLists(std::vector<std::string> list1,
+                                    std::vector<std::string> list2);
+
 }  // namespace cuttlefish
