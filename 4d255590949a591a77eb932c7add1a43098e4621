@@ -22,6 +22,52 @@
       },
       "revId": "4d255590949a591a77eb932c7add1a43098e4621",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e55f30e_5d9aa4ba",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-20T17:18:05Z",
+      "side": 1,
+      "message": "nit: I like the readability , though This check is kinda redundant, since the \"for loop\" limits will cover it anyway",
+      "range": {
+        "startLine": 590,
+        "startChar": 2,
+        "endLine": 590,
+        "endChar": 34
+      },
+      "revId": "4d255590949a591a77eb932c7add1a43098e4621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d7d3b9a_9fdfe639",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1335,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-20T17:18:05Z",
+      "side": 1,
+      "message": "sharing : I was curious about the error handling for splitting empty string (will we have empty vector and accessing first element will cause memory violations), it seems that the output length of split should always be \u003e 0 \n\nreference : https://cs.android.com/android/platform/superproject/+/master:system/libbase/strings_test.cpp;drc\u003d50251b5af2588301c8a477ea5a7f6b7d0050c49c;l\u003d27",
+      "range": {
+        "startLine": 1335,
+        "startChar": 19,
+        "endLine": 1335,
+        "endChar": 23
+      },
+      "revId": "4d255590949a591a77eb932c7add1a43098e4621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
