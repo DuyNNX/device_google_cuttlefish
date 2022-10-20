@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c7ae4c9_d21e3603",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-20T16:55:39Z",
+      "side": 1,
+      "message": "nit: I like the readability of this section , even to avoid the build warning we can just create string variable with each line using string::append() then push them directly to  display_params vector",
+      "range": {
+        "startLine": 186,
+        "startChar": 4,
+        "endLine": 189,
+        "endChar": 75
+      },
+      "revId": "2f2b4c9f57c91b2900435b47aa5c15a4ffc56c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
