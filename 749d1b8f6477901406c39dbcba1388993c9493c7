@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d9456f1_ff01c499",
+        "filename": "host/commands/cvd/parser/cf_configs_common.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-10-20T19:43:29Z",
+      "side": 1,
+      "message": "NIT:  \"Lists\" is a bit misleading here and in the parameters, since C++ does have a `list` type in the standard library.",
+      "range": {
+        "startLine": 129,
+        "startChar": 25,
+        "endLine": 129,
+        "endChar": 35
+      },
+      "revId": "749d1b8f6477901406c39dbcba1388993c9493c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d211ec1_dad1a609",
+        "filename": "host/commands/cvd/parser/cf_configs_common.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-10-20T19:43:29Z",
+      "side": 1,
+      "message": "`result.reserve(first_list.size() + scond_list.size())` seems like a good suggestion from this [SO post](https://stackoverflow.com/questions/3177241/what-is-the-best-way-to-concatenate-two-vectors)",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 131,
+        "endChar": 34
+      },
+      "revId": "749d1b8f6477901406c39dbcba1388993c9493c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "452066ce_dc741eda",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-10-20T19:43:29Z",
+      "side": 1,
+      "message": "NIT:  `return GenerateCfConfigs(root);` and avoid the intermediate.  That probably gets optimized away, but just to be sure.\n\nSame in the above two methods.",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 16
+      },
+      "revId": "749d1b8f6477901406c39dbcba1388993c9493c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
