@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4354196d_3e686a79",
+        "filename": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishDisplayHotplugTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-10-20T21:31:26Z",
+      "side": 1,
+      "message": "Opps, yes. I was using a different CTS test as a reference which used this but that is a *guest* side test. I was hoping to get something to estimate number of gralloc buffers open across the system. I need some more time to figure out what some of the other surfaceflinger/meminfo stats represent so will use just the ram for now.",
+      "parentUuid": "506d593e_a588a38a",
+      "range": {
+        "startLine": 229,
+        "startChar": 41,
+        "endLine": 229,
+        "endChar": 92
+      },
+      "revId": "bc1da3d75633b5eba7663decb6216c159ee9769a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "829ee1ac_990c2ca6",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-19T00:39:12Z",
       "side": 1,
       "message": "nit: the loop runs from [0, 499] but the assertions only run on iterations 0, 100, 200, 300, and 400. Should the loop be from [0, 500] instead to not waste the last 99 runs?",
+      "range": {
+        "startLine": 284,
+        "startChar": 12,
+        "endLine": 284,
+        "endChar": 31
+      },
+      "revId": "bc1da3d75633b5eba7663decb6216c159ee9769a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "393f01f3_3e984f21",
+        "filename": "tests/graphics/src/com/android/cuttlefish/tests/CuttlefishDisplayHotplugTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-10-20T21:31:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "829ee1ac_990c2ca6",
       "range": {
         "startLine": 284,
         "startChar": 12,
