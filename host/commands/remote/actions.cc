@@ -15,6 +15,8 @@
 
 #include "host/commands/remote/actions.h"
 
+#include <future>
+#include <iostream>
 #include <string>
 
 namespace cuttlefish {
@@ -49,6 +51,37 @@ class CreateHostAction : public Action<std::string> {
  private:
   CloudOrchestratorApi& api_;
   const CreateHostInstanceRequest& request_;
+};
+
+class DeleteHostsAction : public Action<void> {
+ public:
+  DeleteHostsAction(CloudOrchestratorApi& api,
+                    const std::vector<std::string>& names)
+      : api_(api), names_(names) {}
+
+  ~DeleteHostsAction() {}
+
+  Result<void> Execute() override {
+    std::vector<std::future<Result<void>>> results;
+    for (const std::string& name : names_) {
+      results.push_back(std::async([this, name]() -> Result<void> {
+        auto result = api_.DeleteHost(name);
+        if (!result.ok()) {
+          std::cerr << "Failed deleting host instance \"" << name << "\"."
+                    << std::endl;
+        }
+        return result;
+      }));
+    }
+    for (auto& result_fut : results) {
+      result_fut.get();
+    }
+    return {};
+  }
+
+ private:
+  CloudOrchestratorApi& api_;
+  const std::vector<std::string>& names_;
 };
 
 // Creates a cvd.
@@ -94,6 +127,12 @@ std::unique_ptr<Action<std::string>> CreateCVDAction(
     std::string host) {
   return std::unique_ptr<Action<std::string>>(
       new internal::CreateCVDAction(api, request, host));
+}
+
+std::unique_ptr<Action<void>> DeleteHostsAction(
+    CloudOrchestratorApi& api, const std::vector<std::string>& names) {
+  return std::unique_ptr<Action<void>>(
+      new internal::DeleteHostsAction(api, names));
 }
 
 }  // namespace cuttlefish

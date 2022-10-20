@@ -125,14 +125,13 @@ int CommandDeleteHostMain(std::vector<std::string> args) {
     std::cerr << "Missing host name." << std::endl;
     return -1;
   }
-  std::string name = args[0];
-  args.erase(args.begin());
   auto http_client =
       FLAGS_use_sso_client
           ? std::unique_ptr<HttpClient>(new http_client::SsoClient())
           : HttpClient::CurlClient();
   CloudOrchestratorApi api(FLAGS_service_url, FLAGS_zone, *http_client);
-  auto result = api.DeleteHost(name);
+  auto action = DeleteHostsAction(api, args);
+  auto result = action->Execute();
   if (!result.ok()) {
     std::cerr << result.error().Message();
     return -1;
