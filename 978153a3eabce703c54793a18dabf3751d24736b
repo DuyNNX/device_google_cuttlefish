@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b96ff87_91c9adfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-20T05:05:45Z",
+      "side": 1,
+      "message": "FYI this could be submitted independently from the next CL by removing the topic.",
+      "revId": "978153a3eabce703c54793a18dabf3751d24736b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
