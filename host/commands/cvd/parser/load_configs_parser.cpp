@@ -50,29 +50,29 @@ Result<void> ValidateCfConfigs(const Json::Value& root) {
   return {};
 }
 
-void GenerateNumInstancesFlag(const Json::Value& root,
-                              std::vector<std::string>& result) {
+std::string GenerateNumInstancesFlag(const Json::Value& root) {
   int num_instances = root["instances"].size();
   LOG(DEBUG) << "num_instances = " << num_instances;
   std::string flag = "--num_instances=" + std::to_string(num_instances);
-  result.push_back(flag);
+  return flag;
 }
 
-void GenerateCfConfigs(const Json::Value& root,
-                       std::vector<std::string>& result) {
-  GenerateNumInstancesFlag(root, result);
+std::vector<std::string> GenerateCfConfigs(const Json::Value& root) {
+  std::vector<std::string> result;
+  result.emplace_back(GenerateNumInstancesFlag(root));
 
-  GenerateInstancesConfigs(root["instances"], result);
+  result = MergeLists(result, GenerateInstancesConfigs(root["instances"]));
+  return result;
 }
 
-Result<void> ParseCvdConfigs(Json::Value& root,
-                             std::vector<std::string>& serialized_data) {
+Result<std::vector<std::string>> ParseCvdConfigs(Json::Value& root) {
+  std::vector<std::string> result;
   CF_EXPECT(ValidateCfConfigs(root), "Loaded Json validation failed");
 
   InitInstancesConfigs(root["instances"]);
 
-  GenerateCfConfigs(root, serialized_data);
-  return {};
+  result = GenerateCfConfigs(root);
+  return result;
 }
 
 }  // namespace cuttlefish
