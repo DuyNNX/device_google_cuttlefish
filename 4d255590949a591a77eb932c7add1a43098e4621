@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c614625e_a8c43330",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-20T17:41:07Z",
+      "side": 1,
+      "message": "I think this checking should be enough because this is the earliest place to handle flags. If we have validation here which is in the earliest place, all the following codes related to vm_manager flag should be covered.",
+      "parentUuid": "f42832d6_e898af03",
+      "range": {
+        "startLine": 588,
+        "startChar": 2,
+        "endLine": 588,
+        "endChar": 41
+      },
+      "revId": "4d255590949a591a77eb932c7add1a43098e4621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e55f30e_5d9aa4ba",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c70cba3_a5dfdfba",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-20T17:41:07Z",
+      "side": 1,
+      "message": "Thanks for catching this issue.",
+      "parentUuid": "0e55f30e_5d9aa4ba",
+      "range": {
+        "startLine": 590,
+        "startChar": 2,
+        "endLine": 590,
+        "endChar": 34
+      },
+      "revId": "4d255590949a591a77eb932c7add1a43098e4621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d7d3b9a_9fdfe639",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-10-20T17:18:05Z",
       "side": 1,
       "message": "sharing : I was curious about the error handling for splitting empty string (will we have empty vector and accessing first element will cause memory violations), it seems that the output length of split should always be \u003e 0 \n\nreference : https://cs.android.com/android/platform/superproject/+/master:system/libbase/strings_test.cpp;drc\u003d50251b5af2588301c8a477ea5a7f6b7d0050c49c;l\u003d27",
+      "range": {
+        "startLine": 1335,
+        "startChar": 19,
+        "endLine": 1335,
+        "endChar": 23
+      },
+      "revId": "4d255590949a591a77eb932c7add1a43098e4621",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e6fbfae_6d54741d",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1335,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-20T17:41:07Z",
+      "side": 1,
+      "message": "The gflags will check empty string case and report error in string flag cases. gflags only allows bool flags to have empty input value, such as \"--resume\" and \"--noresume\".\n\nString flags in gflags must have input value such as \"--vm_manager\u003dcrosvm\".\n\nIn your string_test.cpp example, it gave empty string input but expects the split part size is 1. I don\u0027t know how could it do that. But it still works for our code logic because even the input is empty, the split size is still 1 which means vm_manager_vec[0]\u003d\u003d\"\".\n\nIn addition line 1323 already checks empty string case and assign default value, therefore, it is impossible to have empty string.",
+      "parentUuid": "5d7d3b9a_9fdfe639",
       "range": {
         "startLine": 1335,
         "startChar": 19,
