@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2567201c_488aa985",
+        "filename": "host/libs/vm_manager/crosvm_manager.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-20T17:02:59Z",
+      "side": 1,
+      "message": "nit: Just out of curiosity , by adding \"display_finder_mode\" will we need to do any adjustments to the init.vendor.rc file",
+      "range": {
+        "startLine": 71,
+        "startChar": 41,
+        "endLine": 71,
+        "endChar": 60
+      },
+      "revId": "367b4bb535f95f5b72eb7e2c5a70ffdebe6526e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
