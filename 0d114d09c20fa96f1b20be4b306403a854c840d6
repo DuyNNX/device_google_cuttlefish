@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "709418a5_09e7ea20",
+        "filename": "host/commands/cvd/instance_lock.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-20T18:47:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb041f07_f27c3f07",
+      "range": {
+        "startLine": 69,
+        "startChar": 54,
+        "endLine": 69,
+        "endChar": 69
+      },
+      "revId": "0d114d09c20fa96f1b20be4b306403a854c840d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0e7110a_fc09189e",
@@ -49,6 +73,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "777a9ad4_323e4aac",
+        "filename": "host/commands/cvd/instance_lock.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-20T18:47:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0e7110a_fc09189e",
+      "range": {
+        "startLine": 75,
+        "startChar": 24,
+        "endLine": 75,
+        "endChar": 54
+      },
+      "revId": "0d114d09c20fa96f1b20be4b306403a854c840d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5907ea41_160d84b1",
         "filename": "host/commands/cvd/instance_lock.h",
         "patchSetId": 5
@@ -60,6 +108,30 @@
       "writtenOn": "2022-10-20T17:49:43Z",
       "side": 1,
       "message": "optional: Maybe just save the `Result\u003cstd::set\u003cint\u003e\u003e` directly instead of manually unpacking in the constructor? Then you might be able to just use `CF_EXPECT(all_instance_nums_)` more directly in the new function?",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 35
+      },
+      "revId": "0d114d09c20fa96f1b20be4b306403a854c840d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31d3eeb8_1851633e",
+        "filename": "host/commands/cvd/instance_lock.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-20T18:47:20Z",
+      "side": 1,
+      "message": "Thank you for the code reviews! \n\nI wanted to separate two failure cases:\n  1. Failed to open the `/proc/net/dev` at all\n  2. Somehow, there is no registered tap devices which may indicate the need of re-installation/installation of the host .deb packages",
+      "parentUuid": "5907ea41_160d84b1",
       "range": {
         "startLine": 76,
         "startChar": 2,
