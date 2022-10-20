@@ -22,6 +22,30 @@
       },
       "revId": "6e332a25f121dcb9f0857992aa3be429704dcdd6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd112b9a_1f51e393",
+        "filename": "host/libs/command_util/util.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-10-20T18:15:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9ad6b5e_a28087ac",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 44
+      },
+      "revId": "6e332a25f121dcb9f0857992aa3be429704dcdd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
