@@ -125,4 +125,19 @@ std::string GenerateStrGflagSubGroup(const Json::Value& instances,
   }
   return buff.str();
 }
+
+std::vector<std::string> MergeLists(std::vector<std::string> first_list,
+                                    std::vector<std::string> scond_list) {
+  std::vector<std::string> result;
+  for (int i = 0; i < first_list.size(); i++) {
+    result.emplace_back(first_list[i]);
+  }
+
+  for (int i = 0; i < scond_list.size(); i++) {
+    result.emplace_back(scond_list[i]);
+  }
+
+  return result;
+}
+
 }  // namespace cuttlefish
