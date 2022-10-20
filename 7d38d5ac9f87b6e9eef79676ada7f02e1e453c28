@@ -16,6 +16,23 @@
       "message": "2262413: Refactor restart_cvd using new util lib | https://android-review.googlesource.com/c/device/google/cuttlefish/+/2262413",
       "revId": "7d38d5ac9f87b6e9eef79676ada7f02e1e453c28",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd0c1ba9_24d06ee5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1972226
+      },
+      "writtenOn": "2022-10-20T22:36:37Z",
+      "side": 1,
+      "message": "2262413: Refactor restart_cvd using new util lib | https://android-review.googlesource.com/c/device/google/cuttlefish/+/2262413",
+      "revId": "7d38d5ac9f87b6e9eef79676ada7f02e1e453c28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
