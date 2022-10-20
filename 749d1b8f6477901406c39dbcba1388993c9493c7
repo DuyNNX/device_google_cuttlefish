@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4e3873c_740e6e81",
+        "filename": "host/commands/cvd/parser/cf_configs_common.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-20T20:04:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d9456f1_ff01c499",
+      "range": {
+        "startLine": 129,
+        "startChar": 25,
+        "endLine": 129,
+        "endChar": 35
+      },
+      "revId": "749d1b8f6477901406c39dbcba1388993c9493c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d211ec1_dad1a609",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58b27ee9_5b8af734",
+        "filename": "host/commands/cvd/parser/cf_configs_common.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-20T20:04:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d211ec1_dad1a609",
+      "range": {
+        "startLine": 131,
+        "startChar": 2,
+        "endLine": 131,
+        "endChar": 34
+      },
+      "revId": "749d1b8f6477901406c39dbcba1388993c9493c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "452066ce_dc741eda",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-10-20T19:43:29Z",
       "side": 1,
       "message": "NIT:  `return GenerateCfConfigs(root);` and avoid the intermediate.  That probably gets optimized away, but just to be sure.\n\nSame in the above two methods.",
+      "range": {
+        "startLine": 73,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 16
+      },
+      "revId": "749d1b8f6477901406c39dbcba1388993c9493c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2544c920_0ae91851",
+        "filename": "host/commands/cvd/parser/load_configs_parser.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-20T20:04:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "452066ce_dc741eda",
       "range": {
         "startLine": 73,
         "startChar": 2,
