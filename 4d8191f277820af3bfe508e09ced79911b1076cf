@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b4d236f_3c1a3b47",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-21T02:08:04Z",
+      "side": 1,
+      "message": "I think the behavior of this feature is more like:\n\n- A new directory D is created inside `--image-download-dir`\n- `fetch_cvd` is run targeting D\n- `launch_cvd` is invoked with `ANDROID_PRODUCT_OUT` and `ANDROID_HOST_OUT` set to D, while the `HOME` is still set to a subdirectory of `/acloud_cvd_temp`\n\nMaybe easier to do just `--config` for this CL?",
+      "range": {
+        "startLine": 251,
+        "startChar": 4,
+        "endLine": 253,
+        "endChar": 5
+      },
+      "revId": "4d8191f277820af3bfe508e09ced79911b1076cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
