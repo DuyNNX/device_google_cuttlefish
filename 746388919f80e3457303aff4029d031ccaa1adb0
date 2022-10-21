@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ca5e902_16ed679a",
+        "filename": "host/libs/web/http_client/unittest/sso_client_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-21T20:25:47Z",
+      "side": 1,
+      "message": "nit: this and the `EXPECT_TRUE` below could also print the trace.",
+      "range": {
+        "startLine": 46,
+        "startChar": 26,
+        "endLine": 46,
+        "endChar": 27
+      },
+      "revId": "746388919f80e3457303aff4029d031ccaa1adb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
