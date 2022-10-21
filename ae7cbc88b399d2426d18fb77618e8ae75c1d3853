@@ -119,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7f73891_bb1664b7",
+        "filename": "host/commands/status/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-10-21T22:46:37Z",
+      "side": 1,
+      "message": "Added default values for the boolean fields.\n\n\nThanks for catching that!  I should take another run through some of the documentation again now that I have been writing code for a bit to catch more of the details.",
+      "parentUuid": "00d9f7a0_65c6cdf3",
+      "range": {
+        "startLine": 46,
+        "startChar": 28,
+        "endLine": 46,
+        "endChar": 50
+      },
+      "revId": "ae7cbc88b399d2426d18fb77618e8ae75c1d3853",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e1f39f2_cb7ab91f",
