@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82d643f2_de124641",
+        "filename": "host/commands/remote/actions.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-10-21T20:43:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70698dcb_44ecbfac",
+      "range": {
+        "startLine": 68,
+        "startChar": 22,
+        "endLine": 72,
+        "endChar": 9
+      },
+      "revId": "0b8fde3a0e9aea52150b42a899da9978e44fb329",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20715ee4_084d383a",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-21T18:46:40Z",
       "side": 1,
       "message": "Should this be \n\n```\nCF_EXPECT(result_fut.get());\n```\n\n? Otherwise, it never propagates the errors?",
+      "range": {
+        "startLine": 77,
+        "startChar": 6,
+        "endLine": 77,
+        "endChar": 23
+      },
+      "revId": "0b8fde3a0e9aea52150b42a899da9978e44fb329",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac475c35_c3042b34",
+        "filename": "host/commands/remote/actions.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-10-21T20:43:32Z",
+      "side": 1,
+      "message": "Done. Good catch, propagating all errors now. Thanks!",
+      "parentUuid": "20715ee4_084d383a",
       "range": {
         "startLine": 77,
         "startChar": 6,
