@@ -400,6 +400,14 @@ void CuttlefishConfig::MutableInstanceSpecific::set_ddr_mem_mb(int ddr_mem_mb) {
   (*Dictionary())[kDdrMemMb] = ddr_mem_mb;
 }
 
+static constexpr char kSetupWizardMode[] = "setupwizard_mode";
+std::string CuttlefishConfig::InstanceSpecific::setupwizard_mode() const {
+  return (*Dictionary())[kSetupWizardMode].asString();
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_setupwizard_mode(const std::string& mode) {
+  (*Dictionary())[kSetupWizardMode] = mode;
+}
+
 static constexpr char kDisplayConfigs[] = "display_configs";
 static constexpr char kXRes[] = "x_res";
 static constexpr char kYRes[] = "y_res";
