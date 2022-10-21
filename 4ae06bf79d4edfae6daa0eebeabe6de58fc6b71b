@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f88745f1_be11a668",
+        "filename": "host/commands/cvd/unittests/parser/instance/boot_configs_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-21T01:36:31Z",
+      "side": 1,
+      "message": "nit: to get the result text in the error message, this should be\n\n```\nEXPECT_TRUE(serialized_data.ok()) \u003c\u003c serialized_data.error().Trace();\n```\n\nSame for the other `EXPECT_TRUE(serialized_data.ok());` lines below.",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 36
+      },
+      "revId": "4ae06bf79d4edfae6daa0eebeabe6de58fc6b71b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
