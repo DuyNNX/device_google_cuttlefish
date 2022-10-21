@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9df04c20_c10d0de7",
+        "filename": "host/commands/status/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-21T00:48:29Z",
+      "side": 1,
+      "message": "nit: `json/value.h`, `android-base/logging.h`, and `gflags/gflags.h` should be in the same group without a separating newline.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 26
+      },
+      "revId": "ae7cbc88b399d2426d18fb77618e8ae75c1d3853",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a32c89be_bdebe130",
+        "filename": "host/commands/status/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-21T00:48:29Z",
+      "side": 1,
+      "message": "Can this use the [Designated Initializer](https://google.github.io/styleguide/cppguide.html#Designated_initializers) format to be more readable?",
+      "range": {
+        "startLine": 46,
+        "startChar": 28,
+        "endLine": 46,
+        "endChar": 50
+      },
+      "revId": "ae7cbc88b399d2426d18fb77618e8ae75c1d3853",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e1f39f2_cb7ab91f",
+        "filename": "host/commands/status/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-21T00:48:29Z",
+      "side": 1,
+      "message": "Following the guidance on [output parameters](https://google.github.io/styleguide/cppguide.html#Inputs_and_Outputs), rather than a mutable `devices_info` argument can this function return a `Json::Value` that the caller assigns into `devices_info[index]`?",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 32
+      },
+      "revId": "ae7cbc88b399d2426d18fb77618e8ae75c1d3853",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c95e0c1c_4c631c93",
+        "filename": "host/commands/status/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-21T00:48:29Z",
+      "side": 1,
+      "message": "The original `std::cout` output for this is significant. `stdout` is for structured output (like this json data). `LOG(...)` lines write to `stderr` which are better for human-readable output like error messages.",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 47
+      },
+      "revId": "ae7cbc88b399d2426d18fb77618e8ae75c1d3853",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "210200ec_33ce5a00",
+        "filename": "host/commands/status/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-21T00:48:29Z",
+      "side": 1,
+      "message": "nit: this was an issue in the existing code, but it should probably be removed and instead just have the `InitLogging` of the parent line.\n\n`LogToStderrAndFiles` will make it write to `launcher.log` which may be somewhat surprising.",
+      "range": {
+        "startLine": 137,
+        "startChar": 29,
+        "endLine": 137,
+        "endChar": 64
+      },
+      "revId": "ae7cbc88b399d2426d18fb77618e8ae75c1d3853",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
