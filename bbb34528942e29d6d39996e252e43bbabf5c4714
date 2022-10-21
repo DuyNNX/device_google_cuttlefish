@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "834da397_546b4cea",
+        "filename": "host/commands/remote/actions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-10-21T21:29:37Z",
+      "side": 1,
+      "message": "I see, in this case, the out-most-`Result` is inherited by implementing the Action \"interface\".",
+      "parentUuid": "51580212_59985a13",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 36
+      },
+      "revId": "bbb34528942e29d6d39996e252e43bbabf5c4714",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c78b0058_634c63e2",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-21T20:51:27Z",
       "side": 1,
       "message": "I think we still want to return -1 if any of the deletes had an error. How about\n```\nbool any_del_had_error \u003d false;\nfor (auto\u0026 del_instance_result : *action_result) {\n  if (!del_instance_result.ok()) {\n     std::cerr \u003c\u003c ...;\n     any_del_had_error \u003d true;\n  }\n}\nif (any_del_had_error) {\n  return -1;\n}\nreturn 0;\n```\n\n?",
+      "range": {
+        "startLine": 139,
+        "startChar": 2,
+        "endLine": 144,
+        "endChar": 3
+      },
+      "revId": "bbb34528942e29d6d39996e252e43bbabf5c4714",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "035e2c74_99d9e29f",
+        "filename": "host/commands/remote/cvdremote.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-10-21T21:29:37Z",
+      "side": 1,
+      "message": "Done. Wanted your input on this one as I was not sure what the expected behavior was. Thanks",
+      "parentUuid": "c78b0058_634c63e2",
       "range": {
         "startLine": 139,
         "startChar": 2,
