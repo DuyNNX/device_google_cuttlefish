@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70698dcb_44ecbfac",
+        "filename": "host/commands/remote/actions.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-10-21T18:46:40Z",
+      "side": 1,
+      "message": "Can this be\n\n```\nCF_EXPECT(api_.DeleteHost(name), \"Failed deleting host instance \" \u003c\u003c name);\nreturn {};\n```\n\n?",
+      "range": {
+        "startLine": 68,
+        "startChar": 22,
+        "endLine": 72,
+        "endChar": 9
+      },
+      "revId": "0b8fde3a0e9aea52150b42a899da9978e44fb329",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20715ee4_084d383a",
+        "filename": "host/commands/remote/actions.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-10-21T18:46:40Z",
+      "side": 1,
+      "message": "Should this be \n\n```\nCF_EXPECT(result_fut.get());\n```\n\n? Otherwise, it never propagates the errors?",
+      "range": {
+        "startLine": 77,
+        "startChar": 6,
+        "endLine": 77,
+        "endChar": 23
+      },
+      "revId": "0b8fde3a0e9aea52150b42a899da9978e44fb329",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
