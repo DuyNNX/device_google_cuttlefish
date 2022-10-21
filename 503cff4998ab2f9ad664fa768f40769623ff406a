@@ -22,6 +22,30 @@
       },
       "revId": "503cff4998ab2f9ad664fa768f40769623ff406a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28809efc_a0a45449",
+        "filename": "host/libs/web/http_client/unittest/sso_client_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-10-21T19:07:27Z",
+      "side": 0,
+      "message": "Done. \n\nAgree, I put it back. Will send you a follow up cl appending the trace message `\u003c\u003c result.error().Trace();` in all of the relevant places in this file.",
+      "parentUuid": "cd9ce5e9_bcc74030",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 27
+      },
+      "revId": "503cff4998ab2f9ad664fa768f40769623ff406a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
