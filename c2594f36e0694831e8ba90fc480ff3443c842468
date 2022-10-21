@@ -22,6 +22,30 @@
       },
       "revId": "c2594f36e0694831e8ba90fc480ff3443c842468",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e064d83_7162707a",
+        "filename": "host/commands/cvd/unittests/parser/flags_parser_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-21T20:31:23Z",
+      "side": 1,
+      "message": "Sure , I\u0027ll work on that and I\u0027ll update the CL soon",
+      "parentUuid": "cd7c24af_15ae2ab5",
+      "range": {
+        "startLine": 53,
+        "startChar": 32,
+        "endLine": 53,
+        "endChar": 57
+      },
+      "revId": "c2594f36e0694831e8ba90fc480ff3443c842468",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
