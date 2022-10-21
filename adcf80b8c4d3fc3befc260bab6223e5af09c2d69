@@ -46,6 +46,30 @@
       },
       "revId": "adcf80b8c4d3fc3befc260bab6223e5af09c2d69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3142be71_ca4acc75",
+        "filename": "host/libs/web/http_client/unittest/sso_client_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-10-21T19:07:59Z",
+      "side": 1,
+      "message": "will send you a follow up cl fixing the relevant names in this file.",
+      "parentUuid": "7743e674_e555903d",
+      "range": {
+        "startLine": 70,
+        "startChar": 14,
+        "endLine": 70,
+        "endChar": 21
+      },
+      "revId": "adcf80b8c4d3fc3befc260bab6223e5af09c2d69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
