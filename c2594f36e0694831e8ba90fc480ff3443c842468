@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd7c24af_15ae2ab5",
+        "filename": "host/commands/cvd/unittests/parser/flags_parser_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-21T20:24:07Z",
+      "side": 1,
+      "message": "nit: this is redundant with the error text already produced by gtest.\n\ne.g. for [this example](https://godbolt.org/z/KenTn8dKh)\n```\nbool MyFalseFunction() {\n    return false;\n}\n\nTEST(HelloTest, BasicAssertions) {\n  EXPECT_TRUE(MyFalseFunction());\n}\n```\nthe output is\n```\n[ RUN      ] HelloTest.BasicAssertions\nexample.cpp:12: Failure\nValue of: MyFalseFunction()\n  Actual: false\nExpected: true\n```\n\nSo in this case, `ParseJsonString` would already be in the generated output.\n\nCan you please review which of the messages are adding more information and which are duplicating the existing output?",
+      "range": {
+        "startLine": 53,
+        "startChar": 32,
+        "endLine": 53,
+        "endChar": 57
+      },
+      "revId": "c2594f36e0694831e8ba90fc480ff3443c842468",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
