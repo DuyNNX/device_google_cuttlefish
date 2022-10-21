@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "223d81ff_4526abd9",
+        "filename": "host/libs/web/http_client/http_client.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-21T22:18:38Z",
+      "side": 1,
+      "message": "Something to think about for a future change, but it occurs to me now that with `Result` and `HttpResponse` with http codes, maybe there is a better way to report parse errors. It\u0027s a bit contradictory to possibly get a successful result with a 200 http code and these contents.",
+      "range": {
+        "startLine": 184,
+        "startChar": 4,
+        "endLine": 189,
+        "endChar": 5
+      },
+      "revId": "9253e58422be5cc525d82e116cf94e1c3c7f7227",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c8cb364_86533457",
+        "filename": "host/libs/web/http_client/http_client.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-21T22:18:38Z",
+      "side": 1,
+      "message": "nit: if the method is not `kPost`, can this validate that `data_to_write` is empty?",
+      "range": {
+        "startLine": 234,
+        "startChar": 4,
+        "endLine": 234,
+        "endChar": 5
+      },
+      "revId": "9253e58422be5cc525d82e116cf94e1c3c7f7227",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
