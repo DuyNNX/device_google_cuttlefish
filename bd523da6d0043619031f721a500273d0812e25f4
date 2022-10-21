@@ -94,6 +94,30 @@
       },
       "revId": "bd523da6d0043619031f721a500273d0812e25f4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd2be3fb_0eb88b07",
+        "filename": "shared/config/sed.f2fs",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1176763
+      },
+      "writtenOn": "2022-10-21T20:49:15Z",
+      "side": 1,
+      "message": "I didn\u0027t try to get the optimal one tho, simply 256MB works. (64MB x 4)",
+      "parentUuid": "59ad7854_42844bc7",
+      "range": {
+        "startLine": 1,
+        "startChar": 21,
+        "endLine": 1,
+        "endChar": 25
+      },
+      "revId": "bd523da6d0043619031f721a500273d0812e25f4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
