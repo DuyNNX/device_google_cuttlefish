@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d492548b_0c4c7027",
+        "filename": "host/libs/web/http_client/http_client.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-21T22:35:32Z",
+      "side": 1,
+      "message": "Ah I see you anticipated this already with aosp/2261125",
+      "parentUuid": "223d81ff_4526abd9",
+      "range": {
+        "startLine": 184,
+        "startChar": 4,
+        "endLine": 189,
+        "endChar": 5
+      },
+      "revId": "9253e58422be5cc525d82e116cf94e1c3c7f7227",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c8cb364_86533457",
