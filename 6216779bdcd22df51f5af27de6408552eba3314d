@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de49f9c4_e704c729",
+        "filename": "host/commands/remote/cvdremote.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-10-21T18:43:24Z",
+      "side": 1,
+      "message": "optional: Maybe `const std::vector\u003cstd::string\u003e\u0026` since the subcommands do not appear to need to consume any arguments? Or if they do, maybe better to make the copy of the `args` vector explicit in the subcommand function. WDYT?",
+      "range": {
+        "startLine": 271,
+        "startChar": 49,
+        "endLine": 271,
+        "endChar": 73
+      },
+      "revId": "6216779bdcd22df51f5af27de6408552eba3314d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
