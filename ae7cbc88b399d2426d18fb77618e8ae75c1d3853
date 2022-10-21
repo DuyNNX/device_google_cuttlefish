@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00d9f7a0_65c6cdf3",
+        "filename": "host/commands/status/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-21T18:57:32Z",
+      "side": 1,
+      "message": "Moving the default to the struct definition works for me, but be careful about uninitialized memory.\n\nAs written here, `print` and `all_instances` are [unitialized memory](https://godbolt.org/z/dhqahMefv). When I run this example I get the output\n```\nwait_for_launcher: 5\ninstance_name: \nprint:85\nall_instances: 21\n```\n\n`instance_name` is safe because `std::string` has a constructor, but the `print` and `all_instances` are uninitialized data.\n\nThe way to fix this is either to make sure every primitive type in the struct definition has an initializer, e.g. `\u003d false` for the booleans, or to write `StatusFlags flag_values{};`. Should be able to verify this by editing the code at the link above.\n\nSee go/cpp-primer#defaultvalues for some more information here.",
+      "parentUuid": "fc5985e1_1e83ba51",
+      "range": {
+        "startLine": 46,
+        "startChar": 28,
+        "endLine": 46,
+        "endChar": 50
+      },
+      "revId": "ae7cbc88b399d2426d18fb77618e8ae75c1d3853",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e1f39f2_cb7ab91f",
         "filename": "host/commands/status/main.cc",
         "patchSetId": 4
