@@ -22,6 +22,30 @@
       },
       "revId": "0261f9d0dc626454a9b5a1657034e87239398e75",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7466e6e_00e2a2c6",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1040,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-21T20:14:28Z",
+      "side": 1,
+      "message": "Good point. However, it is not our parser to check if the value is in the limited set. I think original setupwizard_mode function should check it.\n\nI tested on original CF without this CL, and it seems original CF didn\u0027t validate the value and still let it go. Look at this:\n$ launch_cvd --setupwizard_mode\u003dttt\n\nweihsu@weihsu:~/cuttlefish$ grep ttt * -r\nassembly/cuttlefish_config.json:\t\t\t\"setupwizard_mode\" : \"ttt\",\nassembly/assemble_cvd.log:assemble_cvd D 10-21 13:09:52 1828407 1828407 disk_flags.cc:581] androidboot.setupwizard_mode\u003dttt\nassembly/assemble_cvd.log:assemble_cvd D 10-21 13:09:52 1828407 1828407 disk_flags.cc:581] androidboot.setupwizard_mode\u003dttt\ninstances/cvd-1/cuttlefish_config.json:\t\t\t\"setupwizard_mode\" : \"ttt\",\ninstances/cvd-1/logs/launcher.log:assemble_cvd D 10-21 13:09:52 1828407 1828407 disk_flags.cc:581] androidboot.setupwizard_mode\u003dttt\ninstances/cvd-1/logs/launcher.log:assemble_cvd D 10-21 13:09:52 1828407 1828407 disk_flags.cc:581] androidboot.setupwizard_mode\u003dttt\n\nTODO: I will add a simple validation code inside set_setupwizard_mode() function.",
+      "parentUuid": "88204b2f_7c9fbce6",
+      "range": {
+        "startLine": 1040,
+        "startChar": 15,
+        "endLine": 1040,
+        "endChar": 35
+      },
+      "revId": "0261f9d0dc626454a9b5a1657034e87239398e75",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
