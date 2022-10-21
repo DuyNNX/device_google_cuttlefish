@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82d7373b_b203226f",
+        "filename": "host/commands/status/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-10-21T17:35:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9df04c20_c10d0de7",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 26
+      },
+      "revId": "ae7cbc88b399d2426d18fb77618e8ae75c1d3853",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a32c89be_bdebe130",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-21T00:48:29Z",
       "side": 1,
       "message": "Can this use the [Designated Initializer](https://google.github.io/styleguide/cppguide.html#Designated_initializers) format to be more readable?",
+      "range": {
+        "startLine": 46,
+        "startChar": 28,
+        "endLine": 46,
+        "endChar": 50
+      },
+      "revId": "ae7cbc88b399d2426d18fb77618e8ae75c1d3853",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc5985e1_1e83ba51",
+        "filename": "host/commands/status/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-10-21T17:35:43Z",
+      "side": 1,
+      "message": "Looking at the example linked I had the thought that this struct will never be used for anything else and is using mostly default values, so I moved the initialization to the definition location.  Let me know if you would prefer the value initialized at the usage site!",
+      "parentUuid": "a32c89be_bdebe130",
       "range": {
         "startLine": 46,
         "startChar": 28,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4afcad2c_791da8b7",
+        "filename": "host/commands/status/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-10-21T17:35:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e1f39f2_cb7ab91f",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 32
+      },
+      "revId": "ae7cbc88b399d2426d18fb77618e8ae75c1d3853",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c95e0c1c_4c631c93",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff959883_d834923e",
+        "filename": "host/commands/status/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-10-21T17:35:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c95e0c1c_4c631c93",
+      "range": {
+        "startLine": 127,
+        "startChar": 4,
+        "endLine": 127,
+        "endChar": 47
+      },
+      "revId": "ae7cbc88b399d2426d18fb77618e8ae75c1d3853",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "210200ec_33ce5a00",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-10-21T00:48:29Z",
       "side": 1,
       "message": "nit: this was an issue in the existing code, but it should probably be removed and instead just have the `InitLogging` of the parent line.\n\n`LogToStderrAndFiles` will make it write to `launcher.log` which may be somewhat surprising.",
+      "range": {
+        "startLine": 137,
+        "startChar": 29,
+        "endLine": 137,
+        "endChar": 64
+      },
+      "revId": "ae7cbc88b399d2426d18fb77618e8ae75c1d3853",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b57f0df2_9216c9a2",
+        "filename": "host/commands/status/main.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-10-21T17:35:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "210200ec_33ce5a00",
       "range": {
         "startLine": 137,
         "startChar": 29,
