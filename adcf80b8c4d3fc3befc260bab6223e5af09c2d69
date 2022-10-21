@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c742fd4_7b8a5abe",
+        "filename": "host/libs/web/http_client/unittest/sso_client_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-21T01:03:05Z",
+      "side": 1,
+      "message": "nit: class instance variables should be `var_name_`, but this is a local variable which should be `var_name` [(style guide)](https://en.cppreference.com/w/cpp/utility/variant/get)",
+      "range": {
+        "startLine": 70,
+        "startChar": 14,
+        "endLine": 70,
+        "endChar": 21
+      },
+      "revId": "adcf80b8c4d3fc3befc260bab6223e5af09c2d69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

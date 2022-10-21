@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd9ce5e9_bcc74030",
+        "filename": "host/libs/web/http_client/unittest/sso_client_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-21T01:03:05Z",
+      "side": 0,
+      "message": "This still seems necessary? The current implementation of `-\u003e` delegates to [`std::get(std::variant\u003c...\u003e)`](https://en.cppreference.com/w/cpp/utility/variant/get) which throws an exception if there is an issue so an `EXPECT_TRUE` seems better.\n\nTo get the result error output please use something like\n\n```\nEXPECT_TRUE(result.ok()) \u003c\u003c result.error().Trace();\n```",
+      "range": {
+        "startLine": 46,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 27
+      },
+      "revId": "503cff4998ab2f9ad664fa768f40769623ff406a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
