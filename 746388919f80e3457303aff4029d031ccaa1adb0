@@ -22,6 +22,30 @@
       },
       "revId": "746388919f80e3457303aff4029d031ccaa1adb0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c742ca11_1541e5b9",
+        "filename": "host/libs/web/http_client/unittest/sso_client_test.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-10-21T20:45:54Z",
+      "side": 1,
+      "message": "Ack. Sure, will do it in a follow up cl specifically with this purpose.",
+      "parentUuid": "0ca5e902_16ed679a",
+      "range": {
+        "startLine": 46,
+        "startChar": 26,
+        "endLine": 46,
+        "endChar": 27
+      },
+      "revId": "746388919f80e3457303aff4029d031ccaa1adb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
