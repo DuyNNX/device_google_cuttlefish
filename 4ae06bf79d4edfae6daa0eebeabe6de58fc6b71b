@@ -22,6 +22,30 @@
       },
       "revId": "4ae06bf79d4edfae6daa0eebeabe6de58fc6b71b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6505ae5_1ce929a9",
+        "filename": "host/commands/cvd/unittests/parser/instance/boot_configs_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-21T02:18:45Z",
+      "side": 1,
+      "message": "Fixed for this CL unit test cases , for other unit test cases will be updated in a separate CL soon",
+      "parentUuid": "f88745f1_be11a668",
+      "range": {
+        "startLine": 120,
+        "startChar": 2,
+        "endLine": 120,
+        "endChar": 36
+      },
+      "revId": "4ae06bf79d4edfae6daa0eebeabe6de58fc6b71b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
