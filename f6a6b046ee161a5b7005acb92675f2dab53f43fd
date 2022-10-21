@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "504fadcd_77ad7abf",
+        "filename": "host/commands/cvd/selector/instance_database_utils.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-21T02:01:37Z",
+      "side": 1,
+      "message": "nit: please use curly brackets",
+      "range": {
+        "startLine": 71,
+        "startChar": 26,
+        "endLine": 71,
+        "endChar": 39
+      },
+      "revId": "f6a6b046ee161a5b7005acb92675f2dab53f43fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67562f8e_760e2e6c",
+        "filename": "host/commands/cvd/selector/selector_cvd_flags.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-21T02:01:37Z",
+      "side": 1,
+      "message": "nit: please use curly brackets",
+      "range": {
+        "startLine": 38,
+        "startChar": 18,
+        "endLine": 38,
+        "endChar": 28
+      },
+      "revId": "f6a6b046ee161a5b7005acb92675f2dab53f43fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4b6e71e_71656777",
+        "filename": "host/commands/cvd/selector/selector_cvd_flags.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-21T02:01:37Z",
+      "side": 1,
+      "message": "nit: due to implementation details of `CF_EXPECT`, this will leave `SelectorFlagsParser::Parse` out of the stack trace if `FindSubstringsToMatch` fails. The `CF_EXPECT` at each level is necessary to build the stack trace.\n\nThis should be\n```\nCF_EXPECT(FindSubstringsToMatch());\nreturn {};\n```",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 33
+      },
+      "revId": "f6a6b046ee161a5b7005acb92675f2dab53f43fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cdb5703_75a9fae6",
+        "filename": "host/commands/cvd/selector/selector_cvd_flags.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-21T02:01:37Z",
+      "side": 1,
+      "message": "I\u0027m a bit confused here, where are these question marks coming from?",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 5
+      },
+      "revId": "f6a6b046ee161a5b7005acb92675f2dab53f43fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81ba00eb_f1799215",
+        "filename": "host/commands/cvd/selector/selector_cvd_flags.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-21T02:01:37Z",
+      "side": 1,
+      "message": "nit: the phrasing \"Returns success only if ...\" seems easier to follow than \"Does not return an error only if...\", which is kind of like a double negative.",
+      "range": {
+        "startLine": 51,
+        "startChar": 5,
+        "endLine": 51,
+        "endChar": 32
+      },
+      "revId": "f6a6b046ee161a5b7005acb92675f2dab53f43fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9c9940e_88f6ef71",
+        "filename": "host/commands/cvd/selector/selector_cvd_flags.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-21T02:01:37Z",
+      "side": 1,
+      "message": "Rather than making this a class that is constructed in an \"unparsed\" state and then transitions to either a \"parsed\" state or an \"error\" state, what do you think of structuring the interface as a static factory function, i.e.\n\n`static Result\u003cSelectorFlags\u003e Parse(const std::vector\u003cstd::string\u003e\u0026 args);`\n\ngo/cl-constructors talks about this a bit, notably\n\n\u003e Warning Signs:\n\u003e ...\n\u003e Object not fully initialized after the constructor finishes (watch out for `initialize` methods)\n\nSee also this reference from [stack exchange](https://softwareengineering.stackexchange.com/q/334970).",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 23
+      },
+      "revId": "f6a6b046ee161a5b7005acb92675f2dab53f43fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
