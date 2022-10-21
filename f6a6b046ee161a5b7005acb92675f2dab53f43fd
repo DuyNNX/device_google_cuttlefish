@@ -137,6 +137,30 @@
       },
       "revId": "f6a6b046ee161a5b7005acb92675f2dab53f43fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e03ea8c9_57273af2",
+        "filename": "host/commands/cvd/selector/selector_cvd_flags.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-21T18:56:17Z",
+      "side": 1,
+      "message": "I found a better reference for this: go/cpp-primer#factory-functions\n\nIt mentions using `std::unique_ptr` but I think this strategy works for anything with a private constructor and a public copy or move constructor.",
+      "parentUuid": "a9c9940e_88f6ef71",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 23
+      },
+      "revId": "f6a6b046ee161a5b7005acb92675f2dab53f43fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
