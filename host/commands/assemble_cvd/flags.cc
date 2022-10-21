@@ -821,6 +821,8 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   std::vector<std::string> blank_data_image_mb_vec =
       android::base::Split(FLAGS_blank_data_image_mb, ",");
   std::vector<std::string> gdb_port_vec = android::base::Split(FLAGS_gdb_port, ",");
+  std::vector<std::string> setupwizard_mode_vec =
+      android::base::Split(FLAGS_setupwizard_mode, ",");
 
   // new instance specific flags (moved from common flags)
   std::vector<std::string> gem5_binary_dirs =
@@ -1032,6 +1034,20 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
     }
     instance.set_memory_mb(memory_mb);
     instance.set_ddr_mem_mb(memory_mb * 2);
+
+    int setupwizard_mode;
+    if (instance_index >= setupwizard_mode_vec.size()) {
+      CHECK(android::base::ParseInt(
+          setupwizard_mode_vec[0].c_str(), &setupwizard_mode))
+        << "Failed to parse value \"" << setupwizard_mode_vec[0]
+        << "\" for setupwizard_mode";
+    } else {
+      CHECK(android::base::ParseInt(
+          setupwizard_mode_vec[instance_index].c_str(), &setupwizard_mode))
+        << "Failed to parse value \"" << setupwizard_mode_vec[instance_index]
+        << "\" for setupwizard_mode";
+    }
+    instance.set_setupwizard_mode(setupwizard_mode);
 
     int camera_server_port;
     if (instance_index < camera_server_port_vec.size()) {
