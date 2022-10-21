@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "418d8a60_c6098f07",
+        "filename": "host/commands/cvd/selector/selector_cmdline_parser.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-21T20:37:55Z",
+      "side": 1,
+      "message": "Same concerns as [this comment thread](https://android-review.googlesource.com/c/device/google/cuttlefish/+/2221278/comment/a9c9940e_88f6ef71/).",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 30
+      },
+      "revId": "1fb82185a5010007ccad4902acb82f5224947b45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
