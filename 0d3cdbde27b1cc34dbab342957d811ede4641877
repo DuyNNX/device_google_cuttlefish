@@ -16,6 +16,41 @@
       "message": "A general comment, has there been any thought to automating regeneration of the `.svg` files if the `.dot` is changed?  I was thinking something along the lines of what we were discussing a couple weeks ago about commit hooks or a presubmit test to verify the images are representative of the latest version, similar to b/245367474",
       "revId": "0d3cdbde27b1cc34dbab342957d811ede4641877",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11f1d023_87566f2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-22T01:03:11Z",
+      "side": 1,
+      "message": "This looks technically possible based on the [repohooks documentation](https://android.googlesource.com/platform/tools/repohooks/), so I\u0027ve filed b/254932773 to track this.",
+      "parentUuid": "57ab4dce_a546fa0a",
+      "revId": "0d3cdbde27b1cc34dbab342957d811ede4641877",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14828a98_0e37adf1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-22T01:03:11Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "0d3cdbde27b1cc34dbab342957d811ede4641877",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
