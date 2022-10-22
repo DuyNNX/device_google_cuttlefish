@@ -168,7 +168,7 @@ std::vector<std::string> BootconfigArgsFromConfig(
   }
 
   bootconfig_args.push_back(concat("androidboot.fstab_suffix=cf.",
-                                   config.userdata_format()));
+                                   instance.userdata_format()));
 
   bootconfig_args.push_back(
       concat("androidboot.wifi_mac_prefix=", instance.wifi_mac_prefix()));
