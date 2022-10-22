@@ -22,6 +22,190 @@
       },
       "revId": "1fb82185a5010007ccad4902acb82f5224947b45",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0adebde6_5fd64c0a",
+        "filename": "host/commands/cvd/selector/selector_constants.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-22T00:20:43Z",
+      "side": 1,
+      "message": "A bit unclear what this comment is trying to say. By process of elimination, is it saying the instance name is equal to `group_name + \"-\" + device_name`?",
+      "range": {
+        "startLine": 42,
+        "startChar": 3,
+        "endLine": 42,
+        "endChar": 39
+      },
+      "revId": "1fb82185a5010007ccad4902acb82f5224947b45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c71bfa56_dfa33ae5",
+        "filename": "host/commands/cvd/selector/selector_flags_parser.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-22T00:20:43Z",
+      "side": 1,
+      "message": "nit: seems simpler to use a for-each loop.\n\n```\nfor (const auto\u0026 name : name_list) {\n  if (!IsValidGroupName(name)) {\n    // there is a \"name\" that is eligible for per_instance_name but not for\n    // group_name.\n    return HandleInstanceNames(names);\n  }\n}\n```",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 3
+      },
+      "revId": "1fb82185a5010007ccad4902acb82f5224947b45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "876afd6e_02fae247",
+        "filename": "host/commands/cvd/selector/selector_flags_parser.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-22T00:20:43Z",
+      "side": 1,
+      "message": "nit: similar to [this comment](https://android-review.googlesource.com/c/device/google/cuttlefish/+/2221278/comment/a4b6e71e_71656777/), there has to be a `CF_EXPECT` at every level, otherwise there may be entries missing from the generated stack trace.",
+      "range": {
+        "startLine": 125,
+        "startChar": 4,
+        "endLine": 125,
+        "endChar": 43
+      },
+      "revId": "1fb82185a5010007ccad4902acb82f5224947b45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf252934_d87e62e4",
+        "filename": "host/commands/cvd/selector/selector_flags_parser.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-22T00:20:43Z",
+      "side": 1,
+      "message": "It\u0027s a bit hard to follow that `HandleGroupName` and `HandleInstanceNames` internally modify state. Since these functions are returning `Result\u003cvoid\u003e` anyway, what do you think of making them not state-modifying functions and assign the values like `instance_names_` here at the call site instead? i.e.\n\n```\ninstance_names_ \u003d CF_EXPECT(HandleInstanceNames(instance_names));\n```",
+      "range": {
+        "startLine": 128,
+        "startChar": 2,
+        "endLine": 134,
+        "endChar": 3
+      },
+      "revId": "1fb82185a5010007ccad4902acb82f5224947b45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e11bcbd_3d4c8855",
+        "filename": "host/commands/cvd/selector/selector_option_parser_utils.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-22T00:20:43Z",
+      "side": 1,
+      "message": "nit: this error message might be a bit confusing with some inputs, can you please quote it, i.e.\n\n```\n\"\\\"\" \u003c\u003c device_name \u003c\u003c \"\\\" is not a valid device name.\"\n```",
+      "range": {
+        "startLine": 43,
+        "startChar": 12,
+        "endLine": 43,
+        "endChar": 23
+      },
+      "revId": "1fb82185a5010007ccad4902acb82f5224947b45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01805dd7_b57b57bb",
+        "filename": "host/commands/cvd/selector/selector_option_parser_utils.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-22T00:20:43Z",
+      "side": 1,
+      "message": "nit: the \"Compat\" in `GflagsCompatFlag` is short for \"Compatibility\", but this looks like a entirely new thing.",
+      "range": {
+        "startLine": 31,
+        "startChar": 11,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "1fb82185a5010007ccad4902acb82f5224947b45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e68281fa_54e89555",
+        "filename": "host/commands/cvd/selector/selector_option_parser_utils.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-22T00:20:43Z",
+      "side": 1,
+      "message": "These arguments seem easy to mix up at the call site, what do you think of creating a struct for this?\n\nSee abseil.io/tips/173 / go/totw/173",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 55
+      },
+      "revId": "1fb82185a5010007ccad4902acb82f5224947b45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3c5e32e_81e4826d",
+        "filename": "host/commands/cvd/selector/selector_option_parser_utils.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-22T00:20:43Z",
+      "side": 1,
+      "message": "What do you think of using [`android::base::Tokenize`](https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/strings.h;l\u003d51;drc\u003d50251b5af2588301c8a477ea5a7f6b7d0050c49c) instead? Is it important to actually fail on empty tokens or would it also work to have the library hide them?",
+      "range": {
+        "startLine": 73,
+        "startChar": 33,
+        "endLine": 74,
+        "endChar": 60
+      },
+      "revId": "1fb82185a5010007ccad4902acb82f5224947b45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
