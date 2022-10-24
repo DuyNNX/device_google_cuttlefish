@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64d1eb54_309cb9ec",
+        "filename": "host/commands/gnss_grpc_proxy/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-24T22:00:27Z",
+      "side": 1,
+      "message": "Do you think it will be cleaner to create \"doc\" folder . and move the needed documentation resources to it ?  { png , svg, dot files}",
+      "range": {
+        "startLine": 7,
+        "startChar": 20,
+        "endLine": 7,
+        "endChar": 33
+      },
+      "revId": "642467c24fa0bfa29b4ff85df4d9a747832d33be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
