@@ -22,6 +22,30 @@
       },
       "revId": "54c84314bb99d1a08550cefe193a0f1c4661289e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15d95db6_fe6a91c6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-24T18:00:48Z",
+      "side": 1,
+      "message": "Thanks Jorge , I discussed that  with @schuffelen@google.com and @chadreynolds@google.com and I updated  them last week in this Cl\naosp/2261905 ( Currently merged)",
+      "parentUuid": "7cc3efa9_154798c5",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 16
+      },
+      "revId": "54c84314bb99d1a08550cefe193a0f1c4661289e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
