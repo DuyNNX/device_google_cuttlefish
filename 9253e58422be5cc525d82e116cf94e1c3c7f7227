@@ -69,6 +69,30 @@
       },
       "revId": "9253e58422be5cc525d82e116cf94e1c3c7f7227",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "546a8cbc_e70c31fe",
+        "filename": "host/libs/web/http_client/http_client.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-10-24T17:00:58Z",
+      "side": 1,
+      "message": "Done. Added the validation above with other CF_EXPECT expressions.",
+      "parentUuid": "2c8cb364_86533457",
+      "range": {
+        "startLine": 234,
+        "startChar": 4,
+        "endLine": 234,
+        "endChar": 5
+      },
+      "revId": "9253e58422be5cc525d82e116cf94e1c3c7f7227",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
