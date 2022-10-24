@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11a38418_bdb0934a",
+        "filename": "host/commands/cvd/parser/cf_configs_common.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-24T19:16:34Z",
+      "side": 1,
+      "message": "Can this be `const Json::Value\u0026`? It doesn\u0027t look like `instances` is being mutated.\n\nSame issue for the other `Validate...` methods.",
+      "range": {
+        "startLine": 33,
+        "startChar": 31,
+        "endLine": 33,
+        "endChar": 53
+      },
+      "revId": "e28c60b515495d9b550308d606a4376634c65e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3006d815_2e908de5",
+        "filename": "host/commands/cvd/parser/cf_configs_common.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-24T19:16:34Z",
+      "side": 1,
+      "message": "What do you think of accepting a `std::function\u003cResult\u003cvoid\u003e(int)\u003e` instead? Then the function can return richer error information.",
+      "range": {
+        "startLine": 35,
+        "startChar": 31,
+        "endLine": 35,
+        "endChar": 55
+      },
+      "revId": "e28c60b515495d9b550308d606a4376634c65e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd04bffa_619e11c7",
+        "filename": "host/commands/cvd/parser/cf_configs_common.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-24T19:16:34Z",
+      "side": 1,
+      "message": "Following [the style guide](https://google.github.io/styleguide/cppguide.html#Variable_Names), local variables should be `lower_snake_case`, but this is `lowerCamelCase`.",
+      "range": {
+        "startLine": 35,
+        "startChar": 56,
+        "endLine": 35,
+        "endChar": 70
+      },
+      "revId": "e28c60b515495d9b550308d606a4376634c65e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b15a58a_459e96b2",
+        "filename": "host/commands/cvd/parser/cf_configs_common.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-24T19:16:34Z",
+      "side": 1,
+      "message": "This setup assumes a fixed three level config:\n\n- instances array\n  - config groups\n    - config values\n\nHowever there are already planned config values that fail this structure, e.g.\n\n- instances array\n  - `vmm`\n    - `crosvm`\n      - config settings\n\nwhich has two levels of groups.",
+      "range": {
+        "startLine": 40,
+        "startChar": 21,
+        "endLine": 40,
+        "endChar": 28
+      },
+      "revId": "e28c60b515495d9b550308d606a4376634c65e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecfb1c58_54d541db",
+        "filename": "host/commands/cvd/parser/cf_configs_common.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-24T19:16:34Z",
+      "side": 1,
+      "message": "There is no space at the end of the string here, so errors will look like `Invalid flag value500` for a flag value `500`.\n\nPlease use quotes and a separator, e.g. `\"Invalid flag value \\\"\" \u003c\u003c flag \u003c\u003c \"\\\"\"` to get an error message like `Invalid flag value \"500\"`",
+      "range": {
+        "startLine": 42,
+        "startChar": 57,
+        "endLine": 42,
+        "endChar": 66
+      },
+      "revId": "e28c60b515495d9b550308d606a4376634c65e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca884cc1_0122810e",
+        "filename": "host/commands/cvd/parser/cf_configs_common.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-24T19:16:34Z",
+      "side": 1,
+      "message": "Rather than expanding this into `Group` and `SubGroup` and `SubSubGroup` etc. what do you think of using a [variadic function template](https://en.cppreference.com/w/cpp/language/parameter_pack)?\n\nSomething like\n\n```\ntemplate\u003ctypename T...\u003e\nstd::string GenerateIntGflag(const Json::Value\u0026 instances, const std::string\u0026 gflag_name, T... flag_name) {\n...\n}\n```",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 68
+      },
+      "revId": "e28c60b515495d9b550308d606a4376634c65e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40612ee2_0ce5da2b",
+        "filename": "host/commands/cvd/parser/cf_configs_instances.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-24T19:16:34Z",
+      "side": 1,
+      "message": "nit: Following [the style guide](https://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes)\n\nthis should look like\n\n```\n#include \u003cjson/json.h\u003e\n\n#include \"common/libs/utils/result.h\"\n```\n\nSpecifically note this section:\n\n7. Other libraries\u0027 .h files.\n8. A blank line\n9. Your project\u0027s .h files.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 22
+      },
+      "revId": "e28c60b515495d9b550308d606a4376634c65e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
