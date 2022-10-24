@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19f911f1_fbf77db5",
+        "filename": "host/libs/web/http_client/sso_client.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-10-24T17:49:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8831dc0d_ee8ce89e",
+      "range": {
+        "startLine": 105,
+        "startChar": 2,
+        "endLine": 105,
+        "endChar": 7
+      },
+      "revId": "2705c1a0d3111e5cbe442e27e237bae292cef7a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13bf14b8_137c0728",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-21T22:29:44Z",
       "side": 1,
       "message": "Might help to use [raw strings](https://stackoverflow.com/a/56710079), then you can write literal line breaks and backslashes instead of escaped ones.\n\nCredit to @moelsherif@google.com for frequent use of raw strings ([example](https://android-review.googlesource.com/c/device/google/cuttlefish/+/2254418/12/host/commands/cvd_load/unittest/boot_configs_test.cc)) for reminding me of this.",
+      "range": {
+        "startLine": 156,
+        "startChar": 15,
+        "endLine": 156,
+        "endChar": 64
+      },
+      "revId": "2705c1a0d3111e5cbe442e27e237bae292cef7a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22120067_f2f4de2b",
+        "filename": "host/libs/web/http_client/unittest/sso_client_test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-10-24T17:49:29Z",
+      "side": 1,
+      "message": "Ack. Good idea which applies here, thanks. I\u0027d like to make it in a follow up cl as I\u0027d like to apply the suggestion to the existing \"VerifyCommandArgs\" tests, doing it in this cl will introduce noise when reading the overall change.",
+      "parentUuid": "13bf14b8_137c0728",
       "range": {
         "startLine": 156,
         "startChar": 15,
