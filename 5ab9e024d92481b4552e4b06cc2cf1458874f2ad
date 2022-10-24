@@ -22,6 +22,30 @@
       },
       "revId": "5ab9e024d92481b4552e4b06cc2cf1458874f2ad",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a6e3335_d1872012",
+        "filename": "host/libs/web/http_client/http_client.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-10-24T17:19:59Z",
+      "side": 1,
+      "message": "Done. Appended it to the error field.",
+      "parentUuid": "79cba17e_9464c559",
+      "range": {
+        "startLine": 185,
+        "startChar": 6,
+        "endLine": 185,
+        "endChar": 16
+      },
+      "revId": "5ab9e024d92481b4552e4b06cc2cf1458874f2ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
