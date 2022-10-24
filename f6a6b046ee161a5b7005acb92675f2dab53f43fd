@@ -191,6 +191,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c342e3e9_35503659",
+        "filename": "host/commands/cvd/selector/selector_cvd_flags.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-24T20:33:42Z",
+      "side": 1,
+      "message": "The question mark operator has some [special behavior](https://askubuntu.com/a/435904) in `bash` that is affected by what files are present:\n\n```\nbash $ mkdir temp\nbash $ cd temp\nbash $ echo ?bc\n?bc\nbash $ touch abc\nbash $ echo ?bc\nabc\nbash $ touch dbc\nbash $ echo ?bc\nabc dbc\n```\n\n`zsh` makes this behavior a bit more predictable,\n```\nzsh $ mkdir temp\nzsh $ cd temp\nzsh $ echo ?bc\nzsh: no matches found: ?bc\nzsh $ touch abc\nzsh $ echo ?bc\nabc\nzsh $ touch dbc\nzsh $ echo ?bc\nabc dbc\n```\n\nQuoting also gets you out of it, i.e. `\"?bc\"` or `\u0027?bc\u0027` but that is less user-friendly.",
+      "parentUuid": "947f2b33_e3cfdc0a",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 5
+      },
+      "revId": "f6a6b046ee161a5b7005acb92675f2dab53f43fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "81ba00eb_f1799215",
         "filename": "host/commands/cvd/selector/selector_cvd_flags.h",
         "patchSetId": 18
