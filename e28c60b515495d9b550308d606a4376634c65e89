@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "025f2487_fcffd007",
+        "filename": "host/commands/cvd/parser/cf_configs_common.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-24T20:52:29Z",
+      "side": 1,
+      "message": "\u003e I didn\u0027t want to enforce other modules that uses validator to use `Result\u003cvoid\u003e` which might affect their chain of code calls\n\nIt affects it either way: `std::function\u003cbool(int)\u003e` means \"you cannot report errors other than through `LOG(...)`\", and `std::function\u003cResult\u003cvoid\u003e(int)\u003e` means \"you should report errors through the returned `Result`\". We\u0027re committing to one of these sides right now since there haven\u0027t been too many validators implemented yet.\n\nI apologize for not bringing this up earlier, I should have brought up the `Result` issue on aosp/2264085. @weihsu@google.com what do you think of making these validators return `Result\u003cvoid\u003e`?",
+      "parentUuid": "61956510_16da20ce",
+      "range": {
+        "startLine": 35,
+        "startChar": 31,
+        "endLine": 35,
+        "endChar": 55
+      },
+      "revId": "e28c60b515495d9b550308d606a4376634c65e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b15a58a_459e96b2",
         "filename": "host/commands/cvd/parser/cf_configs_common.cpp",
         "patchSetId": 1
