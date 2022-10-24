@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f0484d5_29c030f9",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-24T19:33:34Z",
+      "side": 1,
+      "message": "While reading this I noticed an issue, filed b/255384523 to track it.",
+      "range": {
+        "startLine": 293,
+        "startChar": 8,
+        "endLine": 293,
+        "endChar": 43
+      },
+      "revId": "0016e187451bc0c8ec94972fa2cbff47f1909223",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
