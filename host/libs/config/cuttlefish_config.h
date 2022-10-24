@@ -26,6 +26,7 @@
 #include <vector>
 
 #include "common/libs/utils/environment.h"
+#include "common/libs/utils/result.h"
 #include "host/libs/config/config_fragment.h"
 
 namespace Json {
@@ -614,7 +615,7 @@ class CuttlefishConfig {
     void set_display_configs(const std::vector<DisplayConfig>& display_configs);
     void set_memory_mb(int memory_mb);
     void set_ddr_mem_mb(int ddr_mem_mb);
-    void set_setupwizard_mode(const std::string& title);
+    Result<void> set_setupwizard_mode(const std::string& title);
 
     // system image files
     void set_boot_image(const std::string& boot_image);
