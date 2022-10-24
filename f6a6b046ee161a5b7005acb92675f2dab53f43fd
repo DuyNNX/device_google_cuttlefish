@@ -213,6 +213,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48bedf89_3f8999bb",
+        "filename": "host/commands/cvd/selector/selector_cvd_flags.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-24T21:19:49Z",
+      "side": 1,
+      "message": "The reason that it has`?` was, initially, the parsing issue. Now that we are going to wrap the selector options with `[]`, I guess it\u0027s okay to take as the substring search keys positional arguments inside the selector options.",
+      "parentUuid": "c342e3e9_35503659",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 5
+      },
+      "revId": "f6a6b046ee161a5b7005acb92675f2dab53f43fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81ba00eb_f1799215",
