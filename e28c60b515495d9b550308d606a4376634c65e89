@@ -168,6 +168,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bb4e033d_b7179be3",
+        "filename": "host/commands/cvd/parser/cf_configs_common.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-24T22:04:18Z",
+      "side": 1,
+      "message": "I am OK with std::function\u003cResult\u003cvoid\u003e(int)\u003e, Result\u003cvoid\u003e. I think there are few (not many) flags need validation. It means most of flags validation are done by gFlags unless something like setupwizrd_mode which is string type but limited in 3 terms only. I believe this kind of case is not much, but we could discuss our flag validation strategy later.",
+      "parentUuid": "025f2487_fcffd007",
+      "range": {
+        "startLine": 35,
+        "startChar": 31,
+        "endLine": 35,
+        "endChar": 55
+      },
+      "revId": "e28c60b515495d9b550308d606a4376634c65e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b15a58a_459e96b2",
         "filename": "host/commands/cvd/parser/cf_configs_common.cpp",
         "patchSetId": 1
