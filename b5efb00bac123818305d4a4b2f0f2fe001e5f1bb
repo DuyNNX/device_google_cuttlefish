@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65705a40_becf2ded",
+        "filename": "host/commands/cvd/selector/selector_cvd_flags.cpp",
+        "patchSetId": 21
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-24T20:37:57Z",
+      "side": 1,
+      "message": "`flags_` is only used within this function, can it be a local variable?",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 8
+      },
+      "revId": "b5efb00bac123818305d4a4b2f0f2fe001e5f1bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
