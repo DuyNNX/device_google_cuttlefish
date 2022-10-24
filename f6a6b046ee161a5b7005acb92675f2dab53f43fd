@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8c38929_9d79c252",
+        "filename": "host/commands/cvd/selector/instance_database_utils.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-24T20:09:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "504fadcd_77ad7abf",
+      "range": {
+        "startLine": 71,
+        "startChar": 26,
+        "endLine": 71,
+        "endChar": 39
+      },
+      "revId": "f6a6b046ee161a5b7005acb92675f2dab53f43fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67562f8e_760e2e6c",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-21T02:01:37Z",
       "side": 1,
       "message": "nit: please use curly brackets",
+      "range": {
+        "startLine": 38,
+        "startChar": 18,
+        "endLine": 38,
+        "endChar": 28
+      },
+      "revId": "f6a6b046ee161a5b7005acb92675f2dab53f43fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72b75063_6963e665",
+        "filename": "host/commands/cvd/selector/selector_cvd_flags.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-24T20:09:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67562f8e_760e2e6c",
       "range": {
         "startLine": 38,
         "startChar": 18,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b82a13ae_527986fc",
+        "filename": "host/commands/cvd/selector/selector_cvd_flags.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-24T20:09:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4b6e71e_71656777",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 33
+      },
+      "revId": "f6a6b046ee161a5b7005acb92675f2dab53f43fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cdb5703_75a9fae6",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "947f2b33_e3cfdc0a",
+        "filename": "host/commands/cvd/selector/selector_cvd_flags.cpp",
+        "patchSetId": 18
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-24T20:09:12Z",
+      "side": 1,
+      "message": "That is a valid token. Cvd selector will have a substring match feature. You can give multiple substrings: we collect all the search results, and will take their intersection in that case. \n\nEach cvd selector substring match flag could be a question mark followed by one or more search keywords separated by commas:\n e.g. ?my,favorite,fruit\n\nAlso, you can have multiple substring search flags:\n e.g. ?my ?favorite,fruit",
+      "parentUuid": "6cdb5703_75a9fae6",
+      "range": {
+        "startLine": 67,
+        "startChar": 4,
+        "endLine": 67,
+        "endChar": 5
+      },
+      "revId": "f6a6b046ee161a5b7005acb92675f2dab53f43fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81ba00eb_f1799215",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-10-21T02:01:37Z",
       "side": 1,
       "message": "nit: the phrasing \"Returns success only if ...\" seems easier to follow than \"Does not return an error only if...\", which is kind of like a double negative.",
+      "range": {
+        "startLine": 51,
+        "startChar": 5,
+        "endLine": 51,
+        "endChar": 32
+      },
+      "revId": "f6a6b046ee161a5b7005acb92675f2dab53f43fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55eff896_1c333e0c",
+        "filename": "host/commands/cvd/selector/selector_cvd_flags.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-24T20:09:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81ba00eb_f1799215",
       "range": {
         "startLine": 51,
         "startChar": 5,
@@ -153,6 +273,30 @@
       "side": 1,
       "message": "I found a better reference for this: go/cpp-primer#factory-functions\n\nIt mentions using `std::unique_ptr` but I think this strategy works for anything with a private constructor and a public copy or move constructor.",
       "parentUuid": "a9c9940e_88f6ef71",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 23
+      },
+      "revId": "f6a6b046ee161a5b7005acb92675f2dab53f43fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce82f3b4_0ce12118",
+        "filename": "host/commands/cvd/selector/selector_cvd_flags.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-24T20:09:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e03ea8c9_57273af2",
       "range": {
         "startLine": 53,
         "startChar": 2,
