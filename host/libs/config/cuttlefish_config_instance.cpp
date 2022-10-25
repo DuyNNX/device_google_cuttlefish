@@ -418,6 +418,14 @@ void CuttlefishConfig::MutableInstanceSpecific::set_setupwizard_mode(const std::
   (*Dictionary())[kSetupWizardMode] = mode;
 }
 
+static constexpr char kResume[] = "resume";
+bool CuttlefishConfig::InstanceSpecific::resume() const {
+  return (*Dictionary())[kResume].asInt();
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_resume(bool resume) {
+  (*Dictionary())[kResume] = resume;
+}
+
 static constexpr char kDisplayConfigs[] = "display_configs";
 static constexpr char kXRes[] = "x_res";
 static constexpr char kYRes[] = "y_res";
