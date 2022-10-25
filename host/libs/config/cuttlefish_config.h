@@ -526,6 +526,7 @@ class CuttlefishConfig {
     int ddr_mem_mb() const;
     std::string setupwizard_mode() const;
     std::string userdata_format() const;
+    bool resume() const;
 
     // system image files
     std::string boot_image() const;
@@ -618,6 +619,7 @@ class CuttlefishConfig {
     void set_ddr_mem_mb(int ddr_mem_mb);
     Result<void> set_setupwizard_mode(const std::string& title);
     void set_userdata_format(const std::string& userdata_format);
+    void set_resume(bool resume);
 
     // system image files
     void set_boot_image(const std::string& boot_image);
