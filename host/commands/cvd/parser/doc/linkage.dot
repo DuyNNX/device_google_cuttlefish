@@ -1,0 +1,153 @@
+graph {
+  stylesheet = "https://g3doc.corp.google.com/frameworks/g3doc/includes/graphviz-style.css"
+  rankdir=LR
+node [shape=record,width=.1,height=.1];
+root--profile_name
+root--num_instances
+root--instance_nums
+root--base_instance_num
+root--assembly_dir
+root--instance_dir
+root--binaries
+       binaries--system_image_dir
+root--instances
+instances--vm
+    vm--cpus
+    vm--resume
+    vm--daemon
+    vm--vm_manager
+    vm--vsock_guest_cid
+    vm--enable_minimal_mode
+    vm--restart_subprocesses
+    vm--setupwizard_mode
+    vm--smt
+    vm--use_allocd
+    vm--use_sdcard
+    vm--uuid
+    vm--file_verbosity
+    vm--verbosity
+    vm--Run_file_discovery
+    vm--config
+    vm--memory_mb
+    vm--custom_action_config
+    vm--custom_actions
+    vm--crosvm
+        crosvm--crosvm_binary
+        crosvm--seccomp_policy_dir
+        crosvm--enable_sandbox
+    vm--qemu
+        qemu--qemu_binary_dir
+    vm--gem5
+        gem5--gem5_binary_dir
+        gem5--gem5_checkpoint_dir
+        gem5--gem5_debug_file
+        gem5--gem5_debug_flags
+instances--boot
+    boot--boot_slot
+    boot--bootloader
+    boot--deprecated_boot_completed
+    boot--enable_bootanimation
+    boot--extra_bootconfig_args
+    boot--pause_in_bootloader
+    boot--reboot_notification_fd
+    boot--security
+        security--guest_enforce_security
+        security--use_random_serial
+        security--serial_number
+        security--secure_hals
+        security--protected_vm
+    boot--kernel
+        kernel--enable_kernel_log
+        kernel--kgdb
+        kernel--gdb_port
+        kernel--console
+        kernel--extra_kernel_cmdline
+        kernel--initramfs_path
+        kernel--kernel_path
+instances--disk
+    disk--blank_metadata_image_mb
+    disk--blank_sdcard_image_mb
+    disk--boot_image
+    disk--data_image
+    disk--init_boot_image
+    disk--metadata_image
+    disk--misc_image
+    disk--otheros_esp_image
+    disk--otheros_initramfs_path
+    disk--otheros_kernel_path
+    disk--otheros_root_image
+    disk--super_image
+    disk--vbmeta_image
+    disk--vbmeta_system_image
+    disk--vendor_boot_image
+    disk--data_image_params
+        data_image_params--data_policy
+        data_image_params--userdata_format
+        data_image_params--blank_data_image_mb
+instances--graphics
+    graphics--hwcomposer
+    graphics--gpu_mode
+    graphics--record_screen
+    graphics--gpu_capture_binary
+    graphics--enable_gpu_udmabuf
+    graphics--enable_gpu_angle
+    graphics--display0
+    graphics--display1
+    graphics--display2
+    graphics--display3
+    graphics--display_params
+        display_params--dpi
+        display_params--refresh_rate_hz
+        display_params--x_res
+        display_params--y_res
+instances--camera
+    camera--camera_server_port
+instances--connectivity
+    connectivity--ril_dns
+    connectivity--netsim
+    connectivity--netsim_bt
+    connectivity--wifi
+        wifi--ap_kernel_image
+        wifi--ap_rootfs_image
+        wifi--vhost_net
+        wifi--vhost_user_mac80211_hwsim
+        wifi--wmediumd_config
+    connectivity--bluetooth
+        bluetooth--bluetooth_controller_properties_file
+        bluetooth--bluetooth_default_commands_file
+        bluetooth--rootcanal_attach_mode
+        bluetooth--enable_host_bluetooth
+    connectivity--modem_simulator
+        modem_simulator--enable_modem_simulator
+        modem_simulator--modem_simulator_sim_type
+        modem_simulator--modem_simulator_count
+instances--audio
+    audio--enable_audio
+instances--streaming
+    streaming--start_webrtc
+    streaming--start_webrtc_sig_server
+    streaming--webrtc_device_id
+    streaming--webrtc_public_ip
+    streaming--webrtc_enable_adb_websocket
+    streaming--sig_server_headers_file
+    streaming--verify_sig_server_certificate
+    streaming--webrtc_assets_dir
+    streaming--webrtc_certs_dir
+    streaming--webrtc_sig_server_addr
+    streaming--webrtc_sig_server_path
+    streaming--webrtc_sig_server_port
+    streaming--webrtc_sig_server_secure
+    streaming--tcp_port_range
+    streaming--udp_port_range
+instances--adb
+    adb--run_adb_connector
+    adb--adb_mode
+instances--vehicle
+    vehicle--enable_vehicle_hal_grpc_server
+instances--location
+    location--start_gnss_proxy
+    location--fixed_location_file_path
+    location--gnss_file_path
+instances--metrics
+    metrics--report_anonymous_usage_stats
+}
