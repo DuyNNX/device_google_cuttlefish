@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "292b9d5a_4b87d93a",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 27
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-10-25T18:07:23Z",
+      "side": 1,
+      "message": "are these values non-zero before the first frame arrives?\nI had to switch to `displayDesc` when refactoring rotation because the stream or the video tag didn\u0027t have the resolution populated at first.",
+      "range": {
+        "startLine": 512,
+        "startChar": 0,
+        "endLine": 513,
+        "endChar": 49
+      },
+      "revId": "9e5d6265031d714366e64b5a7d9835207cdd2797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a068dd24_abea20a2",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 27
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-10-25T18:07:23Z",
+      "side": 1,
+      "message": "nit: I find the logic inside this for loop a bit hard to follow. Maybe it\u0027d be better if it was organized like this:\n```\nfor () {\n    ...\n    const stream_is_active \u003d ...;\n    const device_display_is_present \u003d ...;\n    \n    // The !! converts to boolean before comparing\n    if (!!stream_is_active \u003d\u003d !!device_display_is_present) {\n        continue;\n    }\n    \n    if (!!stream_is_active) {\n        AddDisplay(...);\n    } else {\n        RemoveDisplay(...);\n    }\n}\n```",
+      "range": {
+        "startLine": 644,
+        "startChar": 4,
+        "endLine": 646,
+        "endChar": 65
+      },
+      "revId": "9e5d6265031d714366e64b5a7d9835207cdd2797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8945704_bec7abc7",
+        "filename": "host/frontend/webrtc/html_client/js/app.js",
+        "patchSetId": 27
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-10-25T18:07:23Z",
+      "side": 1,
+      "message": "should this be `stream \u003d\u003d null || !stream.active`?",
+      "range": {
+        "startLine": 665,
+        "startChar": 10,
+        "endLine": 665,
+        "endChar": 24
+      },
+      "revId": "9e5d6265031d714366e64b5a7d9835207cdd2797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e85556f_6cc50288",
+        "filename": "host/frontend/webrtc/html_client/js/cf_webrtc.js",
+        "patchSetId": 27
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-10-25T18:07:23Z",
+      "side": 1,
+      "message": "why is a CustomEvent needed? why not pass just the stream to the callback?",
+      "range": {
+        "startLine": 192,
+        "startChar": 26,
+        "endLine": 192,
+        "endChar": 69
+      },
+      "revId": "9e5d6265031d714366e64b5a7d9835207cdd2797",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
