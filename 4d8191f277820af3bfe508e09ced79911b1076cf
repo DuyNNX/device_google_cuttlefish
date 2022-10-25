@@ -22,6 +22,30 @@
       },
       "revId": "4d8191f277820af3bfe508e09ced79911b1076cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "147dc457_a53e1245",
+        "filename": "host/commands/cvd/acloud_command.cpp",
+        "patchSetId": 13
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-25T21:25:06Z",
+      "side": 1,
+      "message": "In order to have 1st acloud CL submit, I just reduce this CL to only have \"--config\" and \"--flavor\" change only.\n\nThe \"--image-download-dir\" change will be in next CL.",
+      "parentUuid": "0b4d236f_3c1a3b47",
+      "range": {
+        "startLine": 251,
+        "startChar": 4,
+        "endLine": 253,
+        "endChar": 5
+      },
+      "revId": "4d8191f277820af3bfe508e09ced79911b1076cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
