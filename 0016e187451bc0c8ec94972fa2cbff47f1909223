@@ -22,6 +22,30 @@
       },
       "revId": "0016e187451bc0c8ec94972fa2cbff47f1909223",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21e66b6f_1a95653f",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-25T03:38:18Z",
+      "side": 1,
+      "message": "Do you want me to add the fix code in aosp/2266384 or create a new CL?",
+      "parentUuid": "2f0484d5_29c030f9",
+      "range": {
+        "startLine": 293,
+        "startChar": 8,
+        "endLine": 293,
+        "endChar": 43
+      },
+      "revId": "0016e187451bc0c8ec94972fa2cbff47f1909223",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
