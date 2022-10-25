@@ -1,0 +1,140 @@
+graph {
+  stylesheet = "https://g3doc.corp.google.com/frameworks/g3doc/includes/graphviz-style.css"
+  rankdir=LR
+node [shape=record,width=.1,height=.1];
+root--instances
+instances--vm
+    vm--cpus
+    vm--resume
+    vm--vm_manager
+    vm--vsock_guest_cid
+    vm--enable_minimal_mode
+    vm--restart_subprocesses
+    vm--setupwizard_mode
+    vm--smt
+    vm--use_allocd
+    vm--use_sdcard
+    vm--uuid
+    vm--file_verbosity
+    vm--verbosity
+    vm--Run_file_discovery
+    vm--config
+    vm--memory_mb
+    vm--custom_action_config
+    vm--custom_actions
+    vm--crosvm
+        crosvm--binary_dir
+        crosvm--seccomp_policy_dir
+        crosvm--enable_sandbox
+    vm--qemu
+        qemu--binary_dir
+    vm--gem5
+        gem5--binary_dir
+        gem5--checkpoint_dir
+        gem5--debug_file
+        gem5--debug_flags
+instances--security
+    security--guest_enforce_security
+    security--serial_number
+    security--secure_hals
+instances--kernel
+        kernel--enable_kernel_log
+        kernel--kgdb
+        kernel--gdb_port
+        kernel--console
+        kernel--extra_kernel_cmdline
+        kernel--initramfs_path
+        kernel--path
+instances--disk
+    disk--bootloader
+        bootloader--boot_slot
+        bootloader--build
+        bootloader--pause
+    disk--boot
+        boot--build
+        boot--kernel
+        boot--initramfs
+        boot--extra_cmdline
+            extra_cmdline--string
+            extra_cmdline--array
+        boot--extra_bootconfig
+            extra_bootconfig--string
+            extra_bootconfig--array
+    disk--data
+        data--format
+        data--size
+    disk--metadata
+        metadata--size
+    disk--misc
+        misc--size
+    disk--otheros
+        otheros--esp_image
+        otheros--initramfs_path
+        otheros--kernel_path
+        otheros--root_image
+    disk--super
+        super--system
+        super--build
+instances--graphics
+    graphics--hwcomposer
+    graphics--gpu_mode
+    graphics--record_screen
+    graphics--gpu_capture_binary
+    graphics--enable_gpu_udmabuf
+    graphics--enable_gpu_angle
+    graphics--display_params
+        display_params--dpi
+        display_params--refresh_rate_hz
+        display_params--x_res
+        display_params--y_res
+instances--camera
+    camera--camera_server_port
+instances--connectivity
+    connectivity--ril_dns
+    connectivity--netsim
+    connectivity--netsim_bt
+    connectivity--wifi
+        wifi--ap_kernel_image
+        wifi--ap_rootfs_image
+        wifi--vhost_net
+        wifi--vhost_user_mac80211_hwsim
+        wifi--wmediumd_config
+    connectivity--bluetooth
+        bluetooth--controller_properties_file
+        bluetooth--default_commands_file
+        bluetooth--rootcanal_attach_mode
+        bluetooth--enable_host
+    connectivity--modem_simulator
+        modem_simulator--enable
+        modem_simulator--sim_type
+        modem_simulator--count
+instances--audio
+    audio--enable
+instances--streaming
+    streaming--start
+    streaming--start_sig_server
+    streaming--device_id
+    streaming--public_ip
+    streaming--enable_adb_websocket
+    streaming--sig_server_headers_file
+    streaming--verify_sig_server_certificate
+    streaming--assets_dir
+    streaming--certs_dir
+    streaming--sig_server_addr
+    streaming--sig_server_path
+    streaming--sig_server_port
+    streaming--sig_server_secure
+    streaming--tcp_port_range
+    streaming--udp_port_range
+instances--adb
+    adb--run_adb_connector
+    adb--mode
+instances--vehicle
+    vehicle--enable_vehicle_hal_grpc_server
+instances--location
+    location--start_gnss_proxy
+    location--fixed_location_file_path
+    location--gnss_file_path
+instances--metrics
+    metrics--report_anonymous_usage_stats
+}
