@@ -16,6 +16,7 @@
 #include <iostream>
 #include <sstream>
 #include <fstream>
+#include <unordered_set>
 
 #include <android-base/logging.h>
 #include <android-base/parseint.h>
@@ -70,6 +71,11 @@ namespace {
 
 std::string kAssemblerBin = cuttlefish::HostBinaryPath("assemble_cvd");
 std::string kRunnerBin = cuttlefish::HostBinaryPath("run_cvd");
+
+// Hash table for all bool flag names
+// Used to find bool flag and convert "flag"/"noflag" to "--flag=value"
+// This is the solution for vectorize bool flags in gFlags
+std::unordered_set<std::string> bool_flags = {"resume"};
 
 cuttlefish::Subprocess StartAssembler(cuttlefish::SharedFD assembler_stdin,
                                cuttlefish::SharedFD assembler_stdout,
@@ -184,12 +190,108 @@ bool HostToolsUpdated() {
   return true;
 }
 
+bool IsBoolArg(const char* argument, bool& value, std::string& name_str){
+  int state = 0;
+  int name_start = 0;
+  char *name;
+  int name_size;
+
+  // Validate format
+  // we only deal with special bool case: -flag, --flag, -noflag, --noflag
+  // and convert to -flag=true, --flag=true, -flag=false, --flag=false
+  // others not in this format just return false
+  state = 0;
+  for (int j=0; j<strlen(argument); j++) {
+    if (state == 0) {
+      if (argument[j] == '-') {
+        state = 1;
+      } else {
+        // not a valid flag
+        return false;
+      }
+    } else if (state == 1) {
+      if (argument[j] == '-') {
+        j++;
+      }
+      // -flag or --flag case
+      name_start = j;
+      state = 2;
+    } else if (state == 2) {
+      // --flag=value case, it doesn't need convert
+      if (argument[j] == '=') {
+        state = 3;
+        return false;
+      }
+    }
+  }
+
+  // Validate it is part of the set
+  // must be bool flag, -flag or --flag or -noflag or --noflag
+  name_size = sizeof(char)*(strlen(argument) - name_start + 1);
+  name = (char *)malloc(name_size);
+  memset(name, '\0', name_size);
+  strncpy(name, &argument[name_start], name_size);
+  name_str = name;
+  if (bool_flags.find(name_str) != bool_flags.end()) {
+    // matched -flag, --flag
+    value = true;
+    return true;
+  } else if (name_size > 2) {
+    // 2nd chance to check -noflag, --noflag
+    if (name[0] == 'n' && name[1] == 'o') {
+      name = &name[2];
+      name_str = name;
+      if (bool_flags.find(name_str) != bool_flags.end()) {
+        // matched -noflag, --noflag
+        value = false;
+        return true;
+      }
+    }
+  }
+  // return status
+  return false;
+}
+
+char *FormatBoolString(const std::string& name_str, bool value){
+  char *destination;
+  int name_size = name_str.length();
+  std::string new_flag = "--" + name_str;
+
+  if (value) {
+    destination = (char *)malloc(name_size + 7);
+    new_flag += "=true";
+    strncpy(destination, new_flag.c_str(), name_size + 7);
+  } else {
+    destination = (char *)malloc(name_size + 8);
+    new_flag += "=false";
+    strncpy(destination, new_flag.c_str(), name_size + 8);
+  }
+  return destination;
+}
+
+void OverrideBoolArg(int argc, char** argv) {
+  for (int i=0; i<argc; i++) {
+    bool value;
+    std::string name_str;
+    const char* curr_arg= argv[i];
+    if(IsBoolArg(curr_arg, value, name_str)){
+      // Override the value
+      argv[i] = FormatBoolString(name_str, value);
+    }
+  }
+  return;
+}
+
 } // namespace
 
 int main(int argc, char** argv) {
   ::android::base::InitLogging(argv, android::base::StderrLogger);
 
   FlagForwarder forwarder({kAssemblerBin, kRunnerBin});
+
+  // Used to find bool flag and convert "flag"/"noflag" to "--flag=value"
+  // This is the solution for vectorize bool flags in gFlags
+  OverrideBoolArg(argc, argv);
 
   gflags::ParseCommandLineNonHelpFlags(&argc, &argv, false);
 
