@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aed5585_4a212998",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-25T23:43:23Z",
+      "side": 1,
+      "message": "As you might remember it, if we do ctrl-C in `cvd start`, the next `cvd start` does not work. This CL fixes it.",
+      "revId": "84475997d4e26433f5674bcf79c9631ede5b4330",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
