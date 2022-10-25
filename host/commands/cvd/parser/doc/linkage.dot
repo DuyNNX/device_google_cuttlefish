@@ -1,0 +1,18 @@
+graph {
+  stylesheet = "https://g3doc.corp.google.com/frameworks/g3doc/includes/graphviz-style.css"
+  rankdir=LR
+node [shape=record,width=.1,height=.1];
+root--instances
+instances--vm
+instances--security
+instances--kernel
+instances--disk
+instances--graphics
+instances--camera
+instances--connectivity
+instances--audio
+instances--streaming
+instances--adb
+instances--vehicle
+instances--location
+}
