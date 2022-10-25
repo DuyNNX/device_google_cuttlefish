@@ -114,6 +114,29 @@
       },
       "revId": "898fb01b15be395db0a3e71615db270ff45e2f1d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f864a934_4190ec19",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-25T19:06:58Z",
+      "side": 1,
+      "message": "I think user strings and android string libraries be much easier and more concise.\nyou can use split, and find functions .\nI think it will make also code more readable",
+      "range": {
+        "startLine": 212,
+        "startChar": 8,
+        "endLine": 212,
+        "endChar": 31
+      },
+      "revId": "898fb01b15be395db0a3e71615db270ff45e2f1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
