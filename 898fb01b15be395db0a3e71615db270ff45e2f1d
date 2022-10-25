@@ -161,6 +161,30 @@
       },
       "revId": "898fb01b15be395db0a3e71615db270ff45e2f1d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80fd7ba3_80ad3fe3",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-25T22:45:23Z",
+      "side": 1,
+      "message": "Yeah all the direct `char*` manipulation makes me a bit uncomfortable as well in terms of memory safety.\n\nWould it be possible to write a function that goes from one `std::vector\u003cstd::string\u003e` to another `std::vector\u003cstd::string\u003e` and then convert that back into a `char**` at the end for the benefit of the gflags interface?",
+      "parentUuid": "f864a934_4190ec19",
+      "range": {
+        "startLine": 212,
+        "startChar": 8,
+        "endLine": 212,
+        "endChar": 31
+      },
+      "revId": "898fb01b15be395db0a3e71615db270ff45e2f1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
