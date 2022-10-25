@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d696dc6_9501c0a8",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-25T20:19:27Z",
+      "side": 1,
+      "message": "`--resume` has kind of complicated behavior on the host side, I recommend `--guest_enforce_security` as the first flag to convert.",
+      "range": {
+        "startLine": 393,
+        "startChar": 0,
+        "endLine": 398,
+        "endChar": 64
+      },
+      "revId": "c8015dfcd3459f179d24920da66e715f2b46529b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
