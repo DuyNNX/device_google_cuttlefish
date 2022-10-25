@@ -95,6 +95,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3e075a1_d529dddd",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-25T19:30:58Z",
+      "side": 1,
+      "message": "//This is pseudo code of broken down function\n```\nbool IsBoolArg(const std::string \u0026 argument){\n    //Validate format\n    //Validate it is part of the set\n    //return status\n}\n\nstd::string FormatBoolString(const std::string \u0026 input_str){\n    \n}\n\nchar** OverrideBoolArg(int \u0026argc, char** argv) {\n    for (int i\u003d0; i\u003cargc; i++) {\n        std::string curr_arg\u003d argv[i];\n        if(IsBoolArg(curr_arg)){\n            //Override the value\n            argv[i] \u003d FormatBoolString(curr_arg);\n        }\n    }\n    //Return the injected argv or a new  modified copy\n    return argv;\n}\n```",
+      "parentUuid": "eb98a8ad_21ed8b4d",
+      "range": {
+        "startLine": 193,
+        "startChar": 7,
+        "endLine": 193,
+        "endChar": 21
+      },
+      "revId": "898fb01b15be395db0a3e71615db270ff45e2f1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0233095d_21c5738b",
         "filename": "host/commands/start/main.cc",
         "patchSetId": 8
