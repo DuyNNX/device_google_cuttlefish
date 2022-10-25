@@ -190,6 +190,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c41c4413_3d11e6cc",
+        "filename": "host/commands/cvd/parser/cf_configs_common.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-25T01:50:04Z",
+      "side": 1,
+      "message": "Require changes are applied to this CL and aosp/2267125 to adjust return as required",
+      "parentUuid": "bb4e033d_b7179be3",
+      "range": {
+        "startLine": 35,
+        "startChar": 31,
+        "endLine": 35,
+        "endChar": 55
+      },
+      "revId": "e28c60b515495d9b550308d606a4376634c65e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b15a58a_459e96b2",
