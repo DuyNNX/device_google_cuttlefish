@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a6f2360_f8a7c279",
+        "filename": "host/libs/web/http_client/unittest/sso_client_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-25T21:59:36Z",
+      "side": 1,
+      "message": "Can this still be a `constexpr char[]`?\n\nThe [style guide](https://google.github.io/styleguide/cppguide.html#Static_and_Global_Variables) writes\n\n\u003e Objects with static storage duration are forbidden unless they are trivially destructible. Informally this means that the destructor does not do anything, even taking member and base destructors into account.\n\nI haven\u0027t pushed too hard on this in other reviews, but `constexpr char[]` versus `std::string` is one of the places where it is easier to satisfy the style guide without going too far out of our way.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 17
+      },
+      "revId": "9f35410dbf76dcae3bea553e97251f0e5f3a1df6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
