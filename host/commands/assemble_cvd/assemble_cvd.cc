@@ -45,12 +45,6 @@ DEFINE_string(assembly_dir, CF_DEFAULTS_ASSEMBLY_DIR,
 DEFINE_string(instance_dir, CF_DEFAULTS_INSTANCE_DIR,
               "This is a directory that will hold the cuttlefish generated"
               "files, including both instance-specific and common files");
-DEFINE_bool(resume, CF_DEFAULTS_RESUME,
-            "Resume using the disk from the last session, if "
-            "possible. i.e., if --noresume is passed, the disk "
-            "will be reset to the state it was initially launched "
-            "in. This flag is ignored if the underlying partition "
-            "images have been updated since the first launch.");
 DEFINE_int32(modem_simulator_count, CF_DEFAULTS_MODEM_SIMULATOR_COUNT,
              "Modem simulator count corresponding to maximum sim number");
 
@@ -174,11 +168,15 @@ Result<const CuttlefishConfig*> InitFilesystemAndCreateConfig(
                             "cuttlefish configuration initialization failed");
     std::set<std::string> preserving;
     bool creating_os_disk = false;
+    bool resume = true;
     // if any device needs to rebuild its composite disk,
-    // then don't preserve any files and delete everything."
+    // then don't preserve any files and delete everything.
+    // if any device doesn't need resume,
+    // then don't resume
     for (const auto& instance : config.Instances()) {
       auto os_builder = OsCompositeDiskBuilder(config, instance);
       creating_os_disk |= CF_EXPECT(os_builder.WillRebuildCompositeDisk());
+      resume &= instance.resume();
     }
     // TODO(schuffelen): Add smarter decision for when to delete runtime files.
     // Files like NVChip are tightly bound to Android keymint and should be
@@ -186,11 +184,11 @@ Result<const CuttlefishConfig*> InitFilesystemAndCreateConfig(
     // the overlay, then we want to keep this until userdata.img was externally
     // replaced.
     creating_os_disk &= FLAGS_use_overlay;
-    if (FLAGS_resume && creating_os_disk) {
+    if (resume && creating_os_disk) {
       LOG(INFO) << "Requested resuming a previous session (the default behavior) "
                 << "but the base images have changed under the overlay, making the "
                 << "overlay incompatible. Wiping the overlay files.";
-    } else if (FLAGS_resume && !creating_os_disk) {
+    } else if (resume && !creating_os_disk) {
       preserving.insert("overlay.img");
       preserving.insert("ap_overlay.img");
       preserving.insert("os_composite_disk_config.txt");

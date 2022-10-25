@@ -3,6 +3,7 @@
 #include <android-base/logging.h>
 #include <android-base/parsebool.h>
 #include <android-base/parseint.h>
+#include <android-base/parsebool.h>
 #include <android-base/strings.h>
 #include <gflags/gflags.h>
 #include <json/json.h>
@@ -389,6 +390,13 @@ DEFINE_bool(use_overlay, CF_DEFAULTS_USE_OVERLAY,
             "Capture disk writes an overlay. This is a "
             "prerequisite for powerwash_cvd or multiple instances.");
 
+DEFINE_string(resume, CF_DEFAULTS_RESUME?"true":"false",
+            "Resume using the disk from the last session, if "
+            "possible. i.e., if --noresume is passed, the disk "
+            "will be reset to the state it was initially launched "
+            "in. This flag is ignored if the underlying partition "
+            "images have been updated since the first launch.");
+
 DECLARE_string(assembly_dir);
 DECLARE_string(boot_image);
 DECLARE_string(system_image_dir);
@@ -570,6 +578,18 @@ Result<std::vector<KernelConfig>> ReadKernelConfig() {
 }
 
 #endif  // #ifdef __ANDROID__
+
+Result<void> parse_bool(const std::string& flag_str,
+                        const std::string& flag_name) {
+  auto result = android::base::ParseBool(flag_str);
+  CF_EXPECT(result != android::base::ParseBoolResult::kError,
+            "Failed to parse value \"" << flag_str
+            << "\" for " << flag_name);
+  if (result == android::base::ParseBoolResult::kTrue) {
+    return true;
+  }
+  return false;
+}
 
 } // namespace
 
@@ -828,6 +848,8 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
       android::base::Split(FLAGS_setupwizard_mode, ",");
   std::vector<std::string> userdata_format_vec =
       android::base::Split(FLAGS_userdata_format, ",");
+  std::vector<std::string> resume_vec =
+      android::base::Split(FLAGS_resume, ",");
 
   // new instance specific flags (moved from common flags)
   std::vector<std::string> gem5_binary_dirs =
@@ -1054,6 +1076,14 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     } else {
       instance.set_userdata_format(userdata_format_vec[instance_index]);
     }
+
+    bool resume;
+    if (instance_index >= resume_vec.size()) {
+      resume = CF_EXPECT(parse_bool(resume_vec[0], "resume"));
+    } else {
+      resume = CF_EXPECT(parse_bool(resume_vec[instance_index], "resume"));
+    }
+    instance.set_resume(resume);
 
     int camera_server_port;
     if (instance_index < camera_server_port_vec.size()) {
