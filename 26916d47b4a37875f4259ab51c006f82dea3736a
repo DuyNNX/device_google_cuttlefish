@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "744d5b41_634c7f46",
+        "filename": "host/commands/cvd/client.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-10-25T18:08:15Z",
+      "side": 1,
+      "message": "Should this be `\u003d\u003d`?",
+      "range": {
+        "startLine": 212,
+        "startChar": 45,
+        "endLine": 212,
+        "endChar": 47
+      },
+      "revId": "26916d47b4a37875f4259ab51c006f82dea3736a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
