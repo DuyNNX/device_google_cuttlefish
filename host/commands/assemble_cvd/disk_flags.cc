@@ -101,7 +101,6 @@ DECLARE_string(bootloader);
 DECLARE_bool(use_sdcard);
 DECLARE_string(initramfs_path);
 DECLARE_string(kernel_path);
-DECLARE_bool(resume);
 DECLARE_bool(protected_vm);
 DECLARE_bool(use_overlay);
 
@@ -318,7 +317,7 @@ DiskBuilder OsCompositeDiskBuilder(const CuttlefishConfig& config,
       .HeaderPath(instance.PerInstancePath("os_composite_gpt_header.img"))
       .FooterPath(instance.PerInstancePath("os_composite_gpt_footer.img"))
       .CompositeDiskPath(instance.os_composite_disk_path())
-      .ResumeIfPossible(FLAGS_resume);
+      .ResumeIfPossible(instance.resume());
 }
 
 std::vector<ImagePartition> persistent_composite_disk_config(
@@ -920,7 +919,7 @@ class InitializeInstanceCompositeDisk : public SetupFeature {
             .HeaderPath(ipath("persistent_composite_gpt_header.img"))
             .FooterPath(ipath("persistent_composite_gpt_footer.img"))
             .CompositeDiskPath(instance_.persistent_composite_disk_path())
-            .ResumeIfPossible(FLAGS_resume);
+        .ResumeIfPossible(instance_.resume());
 
     CF_EXPECT(persistent_disk_builder.BuildCompositeDiskIfNecessary());
     return {};

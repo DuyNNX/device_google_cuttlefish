@@ -3,6 +3,7 @@
 #include <android-base/logging.h>
 #include <android-base/parsebool.h>
 #include <android-base/parseint.h>
+#include <android-base/parsebool.h>
 #include <android-base/strings.h>
 #include <gflags/gflags.h>
 #include <json/json.h>
@@ -389,6 +390,13 @@ DEFINE_bool(use_overlay, CF_DEFAULTS_USE_OVERLAY,
             "Capture disk writes an overlay. This is a "
             "prerequisite for powerwash_cvd or multiple instances.");
 
+DEFINE_string(resume, CF_DEFAULTS_RESUME?"true":"false",
+            "Resume using the disk from the last session, if "
+            "possible. i.e., if --noresume is passed, the disk "
+            "will be reset to the state it was initially launched "
+            "in. This flag is ignored if the underlying partition "
+            "images have been updated since the first launch.");
+
 DECLARE_string(assembly_dir);
 DECLARE_string(boot_image);
 DECLARE_string(system_image_dir);
@@ -566,6 +574,19 @@ Result<std::vector<KernelConfig>> ReadKernelConfig() {
 }
 
 #endif  // #ifdef __ANDROID__
+
+bool parse_bool(const std::string& s, bool *resume) {
+  switch (android::base::ParseBool(s)) {
+    case android::base::ParseBoolResult::kTrue:
+      *resume = true;
+      return true;
+    case android::base::ParseBoolResult::kFalse:
+      *resume = false;
+      return true;
+    default:
+      return false;
+  }
+}
 
 } // namespace
 
@@ -822,6 +843,8 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
   std::vector<std::string> gdb_port_vec = android::base::Split(FLAGS_gdb_port, ",");
   std::vector<std::string> setupwizard_mode_vec =
       android::base::Split(FLAGS_setupwizard_mode, ",");
+  std::vector<std::string> resume_vec =
+      android::base::Split(FLAGS_resume, ",");
 
   // new instance specific flags (moved from common flags)
   std::vector<std::string> gem5_binary_dirs =
@@ -1039,6 +1062,18 @@ CuttlefishConfig InitializeCuttlefishConfiguration(
     } else {
       instance.set_setupwizard_mode(setupwizard_mode_vec[instance_index]);
     }
+
+    bool resume;
+    if (instance_index >= resume_vec.size()) {
+      CHECK(parse_bool(resume_vec[0], &resume))
+        << "Failed to parse value \"" << resume_vec[0]
+        << "\" for resume";
+    } else {
+      CHECK(parse_bool(resume_vec[instance_index], &resume))
+        << "Failed to parse value \"" << resume_vec[instance_index]
+        << "\" for resume";
+    }
+    instance.set_resume(resume);
 
     int camera_server_port;
     if (instance_index < camera_server_port_vec.size()) {
