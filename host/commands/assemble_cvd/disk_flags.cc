@@ -920,7 +920,7 @@ class InitializeInstanceCompositeDisk : public SetupFeature {
             .HeaderPath(ipath("persistent_composite_gpt_header.img"))
             .FooterPath(ipath("persistent_composite_gpt_footer.img"))
             .CompositeDiskPath(instance_.persistent_composite_disk_path())
-            .ResumeIfPossible(FLAGS_resume);
+        .ResumeIfPossible(FLAGS_resume);
 
     CF_EXPECT(persistent_disk_builder.BuildCompositeDiskIfNecessary());
     return {};
