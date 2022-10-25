@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e40a018_9d9f7956",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-25T18:32:16Z",
+      "side": 1,
+      "message": "Does this mean if we have one instance with resume\u003dfalse , the whole instances behavior will be no resume ?",
+      "range": {
+        "startLine": 178,
+        "startChar": 6,
+        "endLine": 178,
+        "endChar": 34
+      },
+      "revId": "898fb01b15be395db0a3e71615db270ff45e2f1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b789d4b_fce89fe6",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-25T18:32:16Z",
+      "side": 1,
+      "message": "nit : \n1- better naming for s string\n2- split results from input \n\nResult \u003cbool\u003e parse_bool(const std::string\u0026 flag_str)",
+      "range": {
+        "startLine": 578,
+        "startChar": 36,
+        "endLine": 578,
+        "endChar": 37
+      },
+      "revId": "898fb01b15be395db0a3e71615db270ff45e2f1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "219c0951_70557b6a",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-25T18:32:16Z",
+      "side": 1,
+      "message": "nit : - static \n-  use k for global naming style",
+      "range": {
+        "startLine": 78,
+        "startChar": 32,
+        "endLine": 78,
+        "endChar": 42
+      },
+      "revId": "898fb01b15be395db0a3e71615db270ff45e2f1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb98a8ad_21ed8b4d",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-25T18:32:16Z",
+      "side": 1,
+      "message": "I\u0027d recommend splitting this function into smaller sub-functions if possible for better readability and debugging",
+      "range": {
+        "startLine": 193,
+        "startChar": 7,
+        "endLine": 193,
+        "endChar": 21
+      },
+      "revId": "898fb01b15be395db0a3e71615db270ff45e2f1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
