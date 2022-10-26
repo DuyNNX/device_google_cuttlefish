@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22f5c5fe_4db28f4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-10-26T23:47:54Z",
+      "side": 1,
+      "message": "I confirm that there is no issue both in 1443 and 8443 with this CL, thanks!",
+      "revId": "79e3a5eb94f6553e1c5e2492c3c2e4a7784feef2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
