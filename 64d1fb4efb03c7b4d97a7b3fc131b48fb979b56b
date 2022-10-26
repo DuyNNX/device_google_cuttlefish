@@ -16,6 +16,24 @@
       "message": "Do you think anyone is using these flags? Can we just drop them without backward compatibility?",
       "revId": "64d1fb4efb03c7b4d97a7b3fc131b48fb979b56b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46e50c86_2d3ad425",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-10-26T22:09:33Z",
+      "side": 1,
+      "message": "Drop them for now. If we break someone - they\u0027ll complain and you can re-add.",
+      "parentUuid": "a1ca9c77_f6864f44",
+      "revId": "64d1fb4efb03c7b4d97a7b3fc131b48fb979b56b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
