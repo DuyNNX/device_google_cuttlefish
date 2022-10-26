@@ -117,6 +117,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70327b9d_e1d2ef7d",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-26T18:39:50Z",
+      "side": 1,
+      "message": "Thanks for the sample codes. I use these codes with minor change. Please help to review if it is OK.",
+      "parentUuid": "a3e075a1_d529dddd",
+      "range": {
+        "startLine": 193,
+        "startChar": 7,
+        "endLine": 193,
+        "endChar": 21
+      },
+      "revId": "898fb01b15be395db0a3e71615db270ff45e2f1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0233095d_21c5738b",
@@ -177,6 +201,30 @@
       "side": 1,
       "message": "Yeah all the direct `char*` manipulation makes me a bit uncomfortable as well in terms of memory safety.\n\nWould it be possible to write a function that goes from one `std::vector\u003cstd::string\u003e` to another `std::vector\u003cstd::string\u003e` and then convert that back into a `char**` at the end for the benefit of the gflags interface?",
       "parentUuid": "f864a934_4190ec19",
+      "range": {
+        "startLine": 212,
+        "startChar": 8,
+        "endLine": 212,
+        "endChar": 31
+      },
+      "revId": "898fb01b15be395db0a3e71615db270ff45e2f1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae9955c8_ae48097c",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-26T18:39:50Z",
+      "side": 1,
+      "message": "OK! I just try to see if this approach is working or not. Then I will optimize it. Thanks for the suggestion and I am changing to use strings/android strings.\n\nChanged to string type now, but argv[] still need char*, therefore, FormatBoolString function still has to do malloc and return char* for argv[].\n\nPlease help review and see if it is OK.",
+      "parentUuid": "80fd7ba3_80ad3fe3",
       "range": {
         "startLine": 212,
         "startChar": 8,
