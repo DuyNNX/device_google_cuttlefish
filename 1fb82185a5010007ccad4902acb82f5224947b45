@@ -354,6 +354,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ab1fe01_2cad211b",
+        "filename": "host/commands/cvd/selector/selector_option_parser_utils.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-26T00:34:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1613cb02_29ec0cf7",
+      "range": {
+        "startLine": 31,
+        "startChar": 11,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "1fb82185a5010007ccad4902acb82f5224947b45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e68281fa_54e89555",
