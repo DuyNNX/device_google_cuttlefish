@@ -145,6 +145,7 @@ class ClientHandler : public webrtc::PeerConnectionObserver,
 
   int client_id_;
   State state_ = State::kNew;
+  bool need_renegotiation_ = false;
   std::shared_ptr<ConnectionObserver> observer_;
   std::function<void(const Json::Value&)> send_to_client_;
   std::function<void(bool)> on_connection_changed_cb_;

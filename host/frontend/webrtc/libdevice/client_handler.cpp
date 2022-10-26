@@ -980,6 +980,10 @@ void ClientHandler::OnConnectionChange(
             return true;
           });
       on_connection_changed_cb_(true);
+      if (need_renegotiation_) {
+        OnRenegotiationNeeded();
+        need_renegotiation_ = false;
+      }
       break;
     case webrtc::PeerConnectionInterface::PeerConnectionState::kDisconnected:
       LOG(VERBOSE) << "Client " << client_id_ << ": Connection disconnected";
@@ -1041,7 +1045,21 @@ void ClientHandler::OnDataChannel(
 }
 
 void ClientHandler::OnRenegotiationNeeded() {
-  LOG(VERBOSE) << "Client " << client_id_ << " needs renegotiation";
+  switch (state_) {
+    case State::kCreatingOffer:
+    case State::kAwaitingAnswer:
+    case State::kConnecting:
+      LOG(DEBUG) << "Client " << client_id_
+                 << " needs renegotiation: postponed";
+      need_renegotiation_ = true;
+      return;
+    case State::kNew:
+    case State::kConnected:
+    case State::kFailed:
+      LOG(DEBUG) << "Client " << client_id_
+                 << " needs renegotiation: create offer";
+      break;
+  }
   auto result = CreateOffer();
   if (!result.ok()) {
     LOG(ERROR) << "Failed to create offer on renegotiation: "
