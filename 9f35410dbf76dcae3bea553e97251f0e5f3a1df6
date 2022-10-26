@@ -22,6 +22,30 @@
       },
       "revId": "9f35410dbf76dcae3bea553e97251f0e5f3a1df6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1bdabdc_7642c81e",
+        "filename": "host/libs/web/http_client/unittest/sso_client_test.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-10-26T16:33:35Z",
+      "side": 1,
+      "message": "Done. Agree.",
+      "parentUuid": "4a6f2360_f8a7c279",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 17
+      },
+      "revId": "9f35410dbf76dcae3bea553e97251f0e5f3a1df6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
