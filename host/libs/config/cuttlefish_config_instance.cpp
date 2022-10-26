@@ -178,29 +178,29 @@ void CuttlefishConfig::MutableInstanceSpecific::set_otheros_esp_image(
     const std::string& otheros_esp_image) {
   (*Dictionary())[kOtherosEspImage] = otheros_esp_image;
 }
-static constexpr char kOtherosKernelPath[] = "otheros_kernel_path";
-std::string CuttlefishConfig::InstanceSpecific::otheros_kernel_path() const {
-  return (*Dictionary())[kOtherosKernelPath].asString();
+static constexpr char kOtherosLinuxKernelPath[] = "otheros_linux_kernel_path";
+std::string CuttlefishConfig::InstanceSpecific::otheros_linux_kernel_path() const {
+  return (*Dictionary())[kOtherosLinuxKernelPath].asString();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_otheros_kernel_path(
-    const std::string& otheros_kernel_path) {
-  (*Dictionary())[kOtherosKernelPath] = otheros_kernel_path;
+void CuttlefishConfig::MutableInstanceSpecific::set_otheros_linux_kernel_path(
+    const std::string& otheros_linux_kernel_path) {
+  (*Dictionary())[kOtherosLinuxKernelPath] = otheros_linux_kernel_path;
 }
-static constexpr char kOtherosInitramfsPath[] = "otheros_initramfs_path";
-std::string CuttlefishConfig::InstanceSpecific::otheros_initramfs_path() const {
-  return (*Dictionary())[kOtherosInitramfsPath].asString();
+static constexpr char kOtherosLinuxInitramfsPath[] = "otheros_linux_initramfs_path";
+std::string CuttlefishConfig::InstanceSpecific::otheros_linux_initramfs_path() const {
+  return (*Dictionary())[kOtherosLinuxInitramfsPath].asString();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_otheros_initramfs_path(
-    const std::string& otheros_initramfs_path) {
-  (*Dictionary())[kOtherosInitramfsPath] = otheros_initramfs_path;
+void CuttlefishConfig::MutableInstanceSpecific::set_otheros_linux_initramfs_path(
+    const std::string& otheros_linux_initramfs_path) {
+  (*Dictionary())[kOtherosLinuxInitramfsPath] = otheros_linux_initramfs_path;
 }
-static constexpr char kOtherosRootImage[] = "otheros_root_image";
-std::string CuttlefishConfig::InstanceSpecific::otheros_root_image() const {
-  return (*Dictionary())[kOtherosRootImage].asString();
+static constexpr char kOtherosLinuxRootImage[] = "otheros_linux_root_image";
+std::string CuttlefishConfig::InstanceSpecific::otheros_linux_root_image() const {
+  return (*Dictionary())[kOtherosLinuxRootImage].asString();
 }
-void CuttlefishConfig::MutableInstanceSpecific::set_otheros_root_image(
-    const std::string& otheros_root_image) {
-  (*Dictionary())[kOtherosRootImage] = otheros_root_image;
+void CuttlefishConfig::MutableInstanceSpecific::set_otheros_linux_root_image(
+    const std::string& otheros_linux_root_image) {
+  (*Dictionary())[kOtherosLinuxRootImage] = otheros_linux_root_image;
 }
 static constexpr char kBlankMetadataImageMb[] = "blank_metadata_image_mb";
 int CuttlefishConfig::InstanceSpecific::blank_metadata_image_mb() const {
@@ -560,6 +560,18 @@ static constexpr char kMobileBridgeName[] = "mobile_bridge_name";
 
 std::string CuttlefishConfig::InstanceSpecific::audio_server_path() const {
   return AbsolutePath(PerInstanceInternalPath("audio_server.sock"));
+}
+
+CuttlefishConfig::InstanceSpecific::BootFlow CuttlefishConfig::InstanceSpecific::boot_flow() const {
+  const bool linux_arguments_used = !otheros_linux_kernel_path().empty()
+    || !otheros_linux_initramfs_path().empty()
+    || !otheros_linux_root_image().empty();
+
+  if (linux_arguments_used) {
+    return BootFlow::Linux;
+  } else {
+    return BootFlow::Android;
+  }
 }
 
 std::string CuttlefishConfig::InstanceSpecific::mobile_bridge_name() const {
