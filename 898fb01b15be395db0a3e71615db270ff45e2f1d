@@ -233,6 +233,30 @@
       },
       "revId": "898fb01b15be395db0a3e71615db270ff45e2f1d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f758f23_7c3001b2",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-26T22:54:14Z",
+      "side": 1,
+      "message": "\"`ParseCommandLineNonHelpFlags` needs a `char**`\" isn\u0027t equivalent to \"this logic must operate in terms of `char**`\". The proposal here is:\n\n1. Convert `char* argv[]` to `std::vector\u003cstd::string\u003e`\n2. Implement `std::vector\u003cstd::string\u003e ConvertBoolArg(const std::vector\u003cstd::string\u003e\u0026) {}`\n3. Convert the `std::vector\u003cstd::string\u003e` back into a `char* argv[]`\n4. Pass the recreated `char* argv[]` into `ParseCommandLineNonHelpFlags`.\n\nSee [this example](https://godbolt.org/z/x8qfhTfod)",
+      "parentUuid": "ae9955c8_ae48097c",
+      "range": {
+        "startLine": 212,
+        "startChar": 8,
+        "endLine": 212,
+        "endChar": 31
+      },
+      "revId": "898fb01b15be395db0a3e71615db270ff45e2f1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
