@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a31d047_93bf4751",
+        "filename": "host/frontend/webrtc/libdevice/client_handler.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-10-26T07:53:54Z",
+      "side": 1,
+      "message": "Q: can we guarantee whether it is running in single thread? If so, don\u0027t we care about lock for this?",
+      "range": {
+        "startLine": 983,
+        "startChar": 10,
+        "endLine": 983,
+        "endChar": 29
+      },
+      "revId": "49b4d968e2a183348928020776724667990aaf0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
