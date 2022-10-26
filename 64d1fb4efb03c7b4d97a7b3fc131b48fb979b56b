@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "825fa1dd_fb90d180",
+        "filename": "host/commands/assemble_cvd/boot_config.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-10-26T22:59:37Z",
+      "side": 1,
+      "message": "What about bootaa64.efi?",
+      "range": {
+        "startLine": 72,
+        "startChar": 50,
+        "endLine": 72,
+        "endChar": 58
+      },
+      "revId": "64d1fb4efb03c7b4d97a7b3fc131b48fb979b56b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e52bede3_66882f8e",
+        "filename": "host/commands/assemble_cvd/boot_config.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-10-26T22:59:37Z",
+      "side": 1,
+      "message": "Don\u0027t hard-code the load address. I think there\u0027s already an env variable for this (perhaps ${loadaddr} or something?).",
+      "range": {
+        "startLine": 72,
+        "startChar": 31,
+        "endLine": 72,
+        "endChar": 40
+      },
+      "revId": "64d1fb4efb03c7b4d97a7b3fc131b48fb979b56b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8af53292_e300c77e",
         "filename": "host/commands/assemble_cvd/boot_config.cc",
         "patchSetId": 3
