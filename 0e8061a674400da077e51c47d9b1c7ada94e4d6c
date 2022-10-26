@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01788392_68a2c0cc",
+        "filename": "host/commands/cvd/selector/instance_database.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-10-26T19:32:38Z",
+      "side": 1,
+      "message": "NIT:  convert this to a constant to add context.\n\nLooks like that value is used in at least one other place (`common/libs/utils/users.cpp`), and I wonder if there are more places we could be enforcing a max number of devices (ie with port ranges).\n\nMaybe consider putting it somewhere it could be shared, but at least I think we can give it a name within the instance database.",
+      "range": {
+        "startLine": 28,
+        "startChar": 24,
+        "endLine": 28,
+        "endChar": 27
+      },
+      "revId": "0e8061a674400da077e51c47d9b1c7ada94e4d6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d86122be_4f14028c",
+        "filename": "host/commands/cvd/selector/instance_database.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-10-26T19:32:38Z",
+      "side": 1,
+      "message": "NIT:  this should also be included in the `instance_database.cpp` file per the style guide\u0027s suggestion of [include what you use](go/cstyle#Include_What_You_Use)",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 65
+      },
+      "revId": "0e8061a674400da077e51c47d9b1c7ada94e4d6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b1a6234_5ce22722",
+        "filename": "host/commands/cvd/selector/instance_database_impl.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-10-26T19:32:38Z",
+      "side": 1,
+      "message": "Does this method need the `std::optional` wrapped by the `Result`, wouldn\u0027t `Result\u003cint\u003e` work?  This conditional be a `CF_EXPECT` and the `nullopt` case can be handled by an error `Result` (eg `!result.ok()` down in the `group_name` overload of `AddInstanceGroup`).\n\nIf I am following the logic correctly we only need the two cases of either an error or a valid value.  But perhaps I am missing the need for distinguishing between errors and non-null values?",
+      "range": {
+        "startLine": 64,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 3
+      },
+      "revId": "0e8061a674400da077e51c47d9b1c7ada94e4d6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
