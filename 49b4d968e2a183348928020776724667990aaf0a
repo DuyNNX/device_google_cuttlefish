@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b38dab83_dc07cb1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-10-26T17:27:27Z",
+      "side": 1,
+      "message": "This approach causes the negotiation flow to happen twice on every connection. I uploaded aosp/2271708 instead.\n\nI\u0027ll provide more details in the bug.",
+      "revId": "49b4d968e2a183348928020776724667990aaf0a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8a31d047_93bf4751",
