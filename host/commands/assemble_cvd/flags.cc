@@ -1284,7 +1284,8 @@ void SetDefaultFlagsForCrosvm() {
   }
 
   std::set<Arch> supported_archs{Arch::X86_64};
-  bool default_enable_sandbox =
+  // Temporarily disable sandbox
+  bool default_enable_sandbox = false &&
       supported_archs.find(HostArch()) != supported_archs.end() &&
       EnsureDirectoryExists(kCrosvmVarEmptyDir).ok() &&
       IsDirectoryEmpty(kCrosvmVarEmptyDir) && !IsRunningInContainer();
