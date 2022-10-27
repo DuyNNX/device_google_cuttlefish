@@ -15,6 +15,7 @@
 
 #include <optional>
 #include <string>
+#include <unordered_map>
 #include <vector>
 
 #include <android-base/strings.h>
@@ -40,6 +41,9 @@ struct InputOutput {
 
 }  // namespace
 
+using Envs = std::unordered_map<std::string, std::string>;
+using Args = std::vector<std::string>;
+
 class CvdSelectorParserNamesTest : public testing::TestWithParam<InputOutput> {
  protected:
   CvdSelectorParserNamesTest() { Init(); }
@@ -47,8 +51,8 @@ class CvdSelectorParserNamesTest : public testing::TestWithParam<InputOutput> {
     auto [input, expected_output] = GetParam();
     selector_args_ = android::base::Tokenize(input, " ");
     expected_output_ = std::move(expected_output);
-    auto parse_result =
-        SelectorFlagsParser::ConductSelectFlagsParser(selector_args_);
+    auto parse_result = SelectorFlagsParser::ConductSelectFlagsParser(
+        selector_args_, Args{}, Envs{});
     if (parse_result.ok()) {
       parser_ = std::move(*parse_result);
     }
@@ -60,6 +64,10 @@ class CvdSelectorParserNamesTest : public testing::TestWithParam<InputOutput> {
 };
 
 TEST_P(CvdSelectorParserNamesTest, ValidInputs) {
+  auto result = SelectorFlagsParser::ConductSelectFlagsParser(selector_args_,
+                                                              Args{}, Envs{});
+  ASSERT_TRUE(result.ok()) << result.error().Trace();
+
   /*
    * if ParseOptions() is successful, parser_ is not nullopt
    */
@@ -139,8 +147,8 @@ class CvdSelectorParserInvalidNamesTest
 };
 
 TEST_P(CvdSelectorParserInvalidNamesTest, InvalidInputs) {
-  auto parse_result =
-      SelectorFlagsParser::ConductSelectFlagsParser(selector_args_);
+  auto parse_result = SelectorFlagsParser::ConductSelectFlagsParser(
+      selector_args_, Args{}, Envs{});
 
   ASSERT_FALSE(parse_result.ok()) << "Failed with " << input_;
 }
@@ -164,8 +172,8 @@ class CvdSelectorParserSubstringTest
   CvdSelectorParserSubstringTest() {
     auto [input, expected] = GetParam();
     auto selector_args = android::base::Tokenize(input, " ");
-    auto parse_result =
-        SelectorFlagsParser::ConductSelectFlagsParser(selector_args);
+    auto parse_result = SelectorFlagsParser::ConductSelectFlagsParser(
+        selector_args, Args{}, Envs{});
     if (parse_result.ok()) {
       parser_ = std::move(*parse_result);
     }
