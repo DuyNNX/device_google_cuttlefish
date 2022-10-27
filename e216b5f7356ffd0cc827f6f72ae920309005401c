@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4ee8b36_cc64c1a6",
+        "filename": "host/commands/cvd/server_command_generic_impl.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-27T19:36:28Z",
+      "side": 1,
+      "message": "I guess this is the bin_path of the server. I believe it is better to use the bin_path of the client:\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/server_command_impl.h;l\u003d50;bpv\u003d1;bpt\u003d1?q\u003dConstruct\u0026ss\u003dandroid%2Fplatform%2Fsuperproject:device%2Fgoogle%2Fcuttlefish%2Fhost%2Fcommands%2Fcvd%2F\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/server_command_impl.h;l\u003d50;bpv\u003d1;bpt\u003d1?q\u003dConstruct\u0026ss\u003dandroid%2Fplatform%2Fsuperproject:device%2Fgoogle%2Fcuttlefish%2Fhost%2Fcommands%2Fcvd%2F\n\nNow that the client is sending its `ANDROID_HOST_OUT`, always, we could use it. That\u0027s already `invocation_info` (i.e. `host_artifacts_path`)",
+      "revId": "e216b5f7356ffd0cc827f6f72ae920309005401c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
