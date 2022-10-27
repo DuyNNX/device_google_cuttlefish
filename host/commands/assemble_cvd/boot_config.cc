@@ -47,26 +47,56 @@ DECLARE_string(vm_manager);
 namespace cuttlefish {
 namespace {
 
+void WritePausedEntrypoint(std::ostream& env, std::string&& entrypoint) {
+  if (FLAGS_pause_in_bootloader) {
+    env << "if test $paused -ne 1; then paused=1; else " << entrypoint << "; fi";
+  } else {
+    env << entrypoint;
+  }
+
+  env << '\0';
+}
+
+void WriteAndroidEnvironment(const CuttlefishConfig& config,
+                             std::ostream& env) {
+  WritePausedEntrypoint(env, std::move("run bootcmd_android"));
+
+  if (!config.boot_slot().empty()) {
+    env << "android_slot_suffix=_" << config.boot_slot() << '\0';
+  }
+  env << '\0';
+}
+
+void WriteLinuxEnvironment(std::ostream& env) {
+  WritePausedEntrypoint(env, std::move(
+    "if load virtio 0:${devplist} ${loadaddr} efi/boot/bootia64.efi "
+    "|| load virtio 0:${devplist} ${loadaddr} efi/boot/bootia32.efi; "
+    "then bootefi ${loadaddr} ${fdtcontroladdr}; fi"
+  ));
+}
+
 size_t WriteEnvironment(const CuttlefishConfig& config,
+                        const CuttlefishConfig::InstanceSpecific& instance,
                         const std::string& kernel_args,
                         const std::string& env_path) {
   std::ostringstream env;
+
+  env << "loadaddr=" << "0x2400000" << '\0';
 
   if (!kernel_args.empty()) {
     env << "uenvcmd=setenv bootargs \"$cbootargs " << kernel_args << "\" && ";
   } else {
     env << "uenvcmd=setenv bootargs \"$cbootargs\" && ";
   }
-  if (FLAGS_pause_in_bootloader) {
-    env << "if test $paused -ne 1; then paused=1; else run bootcmd_android; fi";
-  } else {
-    env << "run bootcmd_android";
+
+  switch (instance.boot_flow()) {
+    case CuttlefishConfig::InstanceSpecific::BootFlow::Android:
+      WriteAndroidEnvironment(config, env);
+      break;
+    case CuttlefishConfig::InstanceSpecific::BootFlow::Linux:
+      WriteLinuxEnvironment(env);
+      break;
   }
-  env << '\0';
-  if (!config.boot_slot().empty()) {
-    env << "android_slot_suffix=_" << config.boot_slot() << '\0';
-  }
-  env << '\0';
 
   std::string env_str = env.str();
   std::ofstream file_out(env_path.c_str(), std::ios::binary);
@@ -120,7 +150,7 @@ class InitBootloaderEnvPartitionImpl : public InitBootloaderEnvPartition {
       kernel_cmdline += " ";
       kernel_cmdline += bootconfig_args;
     }
-    if (!WriteEnvironment(config_, kernel_cmdline, uboot_env_path)) {
+    if (!WriteEnvironment(config_, instance_, kernel_cmdline, uboot_env_path)) {
       LOG(ERROR) << "Unable to write out plaintext env '" << uboot_env_path
                  << ".'";
       return false;
