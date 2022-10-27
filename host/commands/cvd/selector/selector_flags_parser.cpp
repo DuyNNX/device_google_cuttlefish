@@ -16,6 +16,7 @@
 
 #include "host/commands/cvd/selector/selector_cmdline_parser.h"
 
+#include <android-base/parseint.h>
 #include <android-base/strings.h>
 
 #include "host/commands/cvd/selector/instance_database_utils.h"
@@ -26,14 +27,19 @@ namespace cuttlefish {
 namespace selector {
 
 Result<SelectorFlagsParser> SelectorFlagsParser::ConductSelectFlagsParser(
-    const std::vector<std::string>& args) {
-  SelectorFlagsParser parser(args);
+    const std::vector<std::string>& selector_args,
+    const std::vector<std::string>& cmd_args,
+    const std::unordered_map<std::string, std::string>& envs) {
+  SelectorFlagsParser parser(selector_args, cmd_args, envs);
   CF_EXPECT(parser.ParseOptions(), "selector option flag parsing failed.");
   return {std::move(parser)};
 }
 
-SelectorFlagsParser::SelectorFlagsParser(const std::vector<std::string>& args)
-    : args_(args) {}
+SelectorFlagsParser::SelectorFlagsParser(
+    const std::vector<std::string>& selector_args,
+    const std::vector<std::string>& cmd_args,
+    const std::unordered_map<std::string, std::string>& envs)
+    : selector_args_(selector_args), cmd_args_(cmd_args), envs_(envs) {}
 
 std::optional<std::string> SelectorFlagsParser::GroupName() const {
   return group_name_;
@@ -170,6 +176,129 @@ SelectorFlagsParser::HandleNameOpts(const NameFlagsParam& name_flags) const {
                           .instance_names = std::move(instance_names_output)}};
 }
 
+namespace {
+
+using Envs = std::unordered_map<std::string, std::string>;
+
+std::optional<unsigned> TryFromCuttlefishInstance(const Envs& envs) {
+  if (envs.find(kCuttlefishInstanceEnvVarName) == envs.end()) {
+    return std::nullopt;
+  }
+  const auto cuttlefish_instance = envs.at(kCuttlefishInstanceEnvVarName);
+  if (cuttlefish_instance.empty()) {
+    return std::nullopt;
+  }
+  std::int32_t parsed = 0;
+  if (android::base::ParseInt(cuttlefish_instance, &parsed) || temp <= 0) {
+    return std::nullopt;
+  }
+  return static_cast<unsigned>(parsed);
+}
+
+std::optional<unsigned> TryFromUser(const Envs& envs) {
+  if (envs.find("USER") == envs.find()) {
+    return std::nullopt;
+  }
+  const auto user = envs.at("USER");
+  if (user.empty() || !android::base::StartsWith(user, kVsocUserPrefix)) {
+    return std::nullopt;
+  }
+  auto vsoc_num = user.substr(std::string(kVsocUserPrefix).size());
+  std::int32_t vsoc_id = 0;
+  if (!android::base::ParseInt(vsoc_num, &vsoc_id) || vsoc_id <= 0) {
+    return std::nullopt;
+  }
+  return static_cast<unsigned>(vsoc_id);
+}
+
+}  // namespace
+
+std::optional<std::unordered_set<unsigned>>
+SelectorFlagsParser::InstanceFromEnvironment(
+    const std::optional<unsigned>& cuttlefish_instance_env,
+    const std::optional<unsigned>& vsoc_suffix,
+    const std::optional<std::string>& num_instances) {
+  // see the logic in cuttlefish::InstanceFromEnvironment()
+  // defined in host/libs/config/cuttlefish_config.cpp
+  std::unordered_set<unsigned> nums;
+  std::optional<unsigned> base;
+  if (cuttlefish_instance_env) {
+    base = *cuttlefish_instance_env;
+  }
+  if (!base && vsoc_suffix) {
+    base = *vsoc_suffix;
+  }
+  if (!base) {
+    return std::nullopt;
+  }
+  // this is guaranteed by the caller
+  // assert(num_instances != std::nullopt);
+  for (unsigned i = 0; i != *num_instances; i++) {
+    nums.insert(static_cast<unsigned>(base.value() + i));
+  }
+  return nums;
+}
+
+Result<ParsedInstanceIdsOpt> SelectorFlagsParser::HandleInstanceIds(
+    const InstanceIdsParams& instance_id_params) {
+  auto num_instances = instance_id_params.num_instance;  // may change
+  const auto& instance_nums = instance_id_params.instance_nums;
+  const auto& base_instance_num = instance_id_params.base_instance_num;
+
+  if (!instance_names_.empty()) {
+    int implied_n_instances = instance_names_.size();
+    if (num_instances) {
+      CF_EXPECT(*num_instances == implied_n_instances,
+                "--num_instances requested "
+                    << *num_instances << " instances"
+                    << " while --name/device_name/instance_name implies "
+                    << implied_n_instances << "instances.");
+    }
+    num_instances = implied_n_instances;
+  }
+
+  if (!num_instances && !instance_nums && !base_instance_num) {
+    return ParsedInstanceIdsOpt{.instance_ids = std::nullopt, .n_instances = 1};
+  }
+
+  if (!instance_nums && !base_instance_num) {
+    // num_instances is given. if non-std::nullopt is returned,
+    // the base is also figured out. If base can't be figured out,
+    // std::nullopt is returned.
+    auto instance_ids = CF_EXPECT(InstanceFromEnvironment(num_instances));
+    // the return value, n_instances is the "desired/requested" instances,
+    // and is not always the same as instance_ids.value().size()
+    return ParsedInstanceIdsOpt{.instance_ids = instance_ids,
+                                .n_instances = *num_instances};
+  }
+
+  std::vector<std::string> id_calculator_args;
+  auto set_field = [&id_calculator_args](
+                       const std::string& flag_name,
+                       const std::optional<std::string>& opt) {
+    if (!opt) {
+      return;
+    }
+    id_calculator_args.emplace_back("--" + flag_name);
+    id_calculator_args.emplace_back(*opt);
+  };
+
+  set_field("num_instances", num_instances);
+  set_field("instance_nums", instance_nums);
+  set_field("base_instance_num", base_instance_num);
+
+  InstanceNumsCalculator calculator;
+  calculator.FromFlags(id_calculator_args);
+  auto instance_ids = std::move(CF_EXPECT(calculator.CalculateFromFlags()));
+  CF_EXPECT(!instance_ids.empty(),
+            "CalculateFromFlags() must be called when --num_instances or "
+                << "--base_instance_num is given, and must not return an "
+                << "empty set");
+  return ParsedInstanceIdsOpt{.n_instances = instance_ids.size(),
+                              .instance_ids = std::unordered_set<unsiged>{
+                                  instance_ids.begin(), instance_ids.end()}};
+}
+
 Result<void> SelectorFlagsParser::ParseOptions() {
   // Handling name-related options
   std::optional<std::string> names;
@@ -188,7 +317,7 @@ Result<void> SelectorFlagsParser::ParseOptions() {
   for (auto& [flag_name, value] : key_optional_map) {
     // value is set to std::nullopt if parsing failed or no flag_name flag is
     // given.
-    CF_EXPECT(FilterSelectorFlag(args_, flag_name, value));
+    CF_EXPECT(FilterSelectorFlag(selector_args_, flag_name, value));
   }
 
   NameFlagsParam name_flags_param{
@@ -200,7 +329,25 @@ Result<void> SelectorFlagsParser::ParseOptions() {
   group_name_ = parsed_name_flags.group_name;
   instance_names_ = parsed_name_flags.instance_names;
 
-  if (args_.empty()) {
+  std::optional<std::string> num_instances;
+  std::optional<std::string> instance_nums;
+  std::optional<std::string> base_instance_num;
+  // set num_instances as std::nullptr or the value of --num_instances
+  FilterSelectorFlag(cmd_args_, "num_instances", num_instances);
+  FilterSelectorFlag(cmd_args_, "instance_nums", instance_nums);
+  FilterSelectorFlag(cmd_args_, "base_instance_num", base_instance_num);
+
+  InstanceIdsParam instance_nums_param{
+      .num_instances = std::move(num_instances),
+      .instance_nums = std::move(instance_nums),
+      .base_instance_num = std::move(base_instance_num),
+      .cuttlefish_instance_env = TryFromCuttlefishInstance(envs),
+      .vsoc_suffx = TryFromUser(envs)};
+  auto parsed_ids = CF_EXPECT(HandleInstanceIds(instance_nums_param));
+  requested_num_instances_ = parsed_ids.n_instances;
+  instance_ids_ = std::move(parsed_ids.instance_ids);
+
+  if (selector_args_.empty()) {
     return {};
   }
   substring_queries_ = CF_EXPECT(FindSubstringsToMatch());
@@ -214,20 +361,20 @@ Result<void> SelectorFlagsParser::ParseOptions() {
 Result<std::unordered_set<std::string>>
 SelectorFlagsParser::FindSubstringsToMatch() {
   std::unordered_set<std::string> substring_queries;
-  const auto args_size = args_.size();
-  for (int i = 0; i < args_size; i++) {
+  const auto selector_args_size = selector_args_.size();
+  for (int i = 0; i < selector_args_size; i++) {
     /*
      * Logically, the order does not matter. The reason why we start from
      * behind is that pop_back() of a vector is much cheaper than pop_front()
      */
-    const auto& substring = args_.back();
+    const auto& substring = selector_args_.back();
     auto tokens = android::base::Split(substring, ",");
     for (const auto& t : tokens) {
       CF_EXPECT(!t.empty(),
                 "Empty keyword for substring search is not allowed.");
       substring_queries_.insert(t);
     }
-    args_.pop_back();
+    selector_args_.pop_back();
   }
   return {substring_queries};
 }
