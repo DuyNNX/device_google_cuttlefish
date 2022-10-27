@@ -105,6 +105,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea3c7cd0_891bbfad",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-27T01:27:01Z",
+      "side": 1,
+      "message": "from code search , it seems these flags are not currently used in submitted automation scripts ( python or others) , so hopefully nobody will complain",
+      "parentUuid": "46e50c86_2d3ad425",
+      "revId": "64d1fb4efb03c7b4d97a7b3fc131b48fb979b56b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9332685b_93b781f9",
