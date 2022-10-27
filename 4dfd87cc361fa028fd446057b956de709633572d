@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27057dc5_49f75748",
+        "filename": "host/commands/cvd/selector/instance_database.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-27T17:15:15Z",
+      "side": 1,
+      "message": "If we are planning to always generate the group name automatically as shown in this CL .\nThen this function can be switched to private function.\n\nThough, this change will affect many test scenarios in  instance_database_test_helper and test_instance_database .\n\nPlease let me know your thoughts about that",
+      "range": {
+        "startLine": 46,
+        "startChar": 15,
+        "endLine": 46,
+        "endChar": 31
+      },
+      "revId": "4dfd87cc361fa028fd446057b956de709633572d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d51d4571_abce23fd",
+        "filename": "host/commands/cvd/selector/instance_database_impl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-27T17:15:15Z",
+      "side": 1,
+      "message": "nit: more readable name , ex: match_results",
+      "range": {
+        "startLine": 70,
+        "startChar": 14,
+        "endLine": 70,
+        "endChar": 15
+      },
+      "revId": "4dfd87cc361fa028fd446057b956de709633572d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a30c35e3_2c27e4d4",
+        "filename": "host/commands/cvd/selector/instance_database_impl.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-27T17:15:15Z",
+      "side": 1,
+      "message": "nit: more descriptive name example : group_suffix",
+      "range": {
+        "startLine": 74,
+        "startChar": 9,
+        "endLine": 74,
+        "endChar": 15
+      },
+      "revId": "4dfd87cc361fa028fd446057b956de709633572d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
