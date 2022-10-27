@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0c518c3_62f72713",
+        "filename": "common/libs/utils/result_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-27T00:35:49Z",
+      "side": 1,
+      "message": "If the matcher fails, can it report the error `Trace()` as an explanation of the matcher failure?\n\nIt looks like there is a 4-argument version of `Property` that can report more information.",
+      "range": {
+        "startLine": 38,
+        "startChar": 9,
+        "endLine": 39,
+        "endChar": 45
+      },
+      "revId": "a941fc628c786c8fa3d122b9dfadcf1f002ec6ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45db35bb_994bcc05",
+        "filename": "common/libs/utils/result_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-27T00:35:49Z",
+      "side": 1,
+      "message": "Can these matchers be more publicly visible? They look more generally useful considering we have other unit tests that [manually wrangle these results](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/unix_sockets_test.cpp;l\u003d47;drc\u003d17eff7313dd4b437b66ed773cda9676e8d45ae9c).",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 15
+      },
+      "revId": "a941fc628c786c8fa3d122b9dfadcf1f002ec6ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

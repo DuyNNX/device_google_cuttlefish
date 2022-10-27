@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7717dab4_c57101c4",
+        "filename": "common/libs/utils/result.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-27T00:35:49Z",
+      "side": 1,
+      "message": "nit: can these be surrounded with quotes in the output, i.e.\n\n`\"Expected \\\"\" \u003c\u003c #LHS_RESULT \u003c\u003c \"\\\" \"` ...\n\nThis gives better output on some corner cases like the empty string or whitespace, e.g. `Expected \"\" \u003d\u003d \"value\"` versus `Expected \u003d\u003d value` for `CF_EXPECT_EQ(func(), \"value\")`",
+      "range": {
+        "startLine": 293,
+        "startChar": 38,
+        "endLine": 293,
+        "endChar": 49
+      },
+      "revId": "1065804083063fca6a65358be81a6a9818bd0ea0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeb3e953_3c536689",
+        "filename": "common/libs/utils/result_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-27T00:35:49Z",
+      "side": 1,
+      "message": "Thanks for adding these tests!",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "1065804083063fca6a65358be81a6a9818bd0ea0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84383c09_7a1eacb1",
+        "filename": "common/libs/utils/result_test.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-27T00:35:49Z",
+      "side": 1,
+      "message": "Rather than the `std::move` here, what do you think of writing these tests as\n\n```\nauto inner_func \u003d []() -\u003e Result\u003c...\u003e {\n};\nCF_EXPECT(inner_func());\n```",
+      "range": {
+        "startLine": 109,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 39
+      },
+      "revId": "1065804083063fca6a65358be81a6a9818bd0ea0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
