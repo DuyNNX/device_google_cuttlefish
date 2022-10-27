@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4552cf08_f53ab76c",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-27T22:20:01Z",
+      "side": 1,
+      "message": "b/255601500 has more detailed explain and discussion. The answer is yes, if any of the instance has resume\u003dfalse, then all instance will be no resume.\n\nThis is on going discussion.",
+      "parentUuid": "6e40a018_9d9f7956",
+      "range": {
+        "startLine": 178,
+        "startChar": 6,
+        "endLine": 178,
+        "endChar": 34
+      },
+      "revId": "898fb01b15be395db0a3e71615db270ff45e2f1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3b789d4b_fce89fe6",
         "filename": "host/commands/assemble_cvd/flags.cc",
         "patchSetId": 8
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-25T18:32:16Z",
       "side": 1,
       "message": "nit : \n1- better naming for s string\n2- split results from input \n\nResult \u003cbool\u003e parse_bool(const std::string\u0026 flag_str)",
+      "range": {
+        "startLine": 578,
+        "startChar": 36,
+        "endLine": 578,
+        "endChar": 37
+      },
+      "revId": "898fb01b15be395db0a3e71615db270ff45e2f1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94f5304b_2b326f2c",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-27T22:20:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b789d4b_fce89fe6",
       "range": {
         "startLine": 578,
         "startChar": 36,
@@ -60,6 +108,30 @@
       "writtenOn": "2022-10-25T18:32:16Z",
       "side": 1,
       "message": "nit : - static \n-  use k for global naming style",
+      "range": {
+        "startLine": 78,
+        "startChar": 32,
+        "endLine": 78,
+        "endChar": 42
+      },
+      "revId": "898fb01b15be395db0a3e71615db270ff45e2f1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7e67c90_793a4885",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-27T22:20:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "219c0951_70557b6a",
       "range": {
         "startLine": 78,
         "startChar": 32,
@@ -164,6 +236,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2354660e_ebf76ec5",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-27T22:20:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0233095d_21c5738b",
+      "range": {
+        "startLine": 194,
+        "startChar": 6,
+        "endLine": 194,
+        "endChar": 11
+      },
+      "revId": "898fb01b15be395db0a3e71615db270ff45e2f1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f864a934_4190ec19",
@@ -249,6 +345,30 @@
       "side": 1,
       "message": "\"`ParseCommandLineNonHelpFlags` needs a `char**`\" isn\u0027t equivalent to \"this logic must operate in terms of `char**`\". The proposal here is:\n\n1. Convert `char* argv[]` to `std::vector\u003cstd::string\u003e`\n2. Implement `std::vector\u003cstd::string\u003e ConvertBoolArg(const std::vector\u003cstd::string\u003e\u0026) {}`\n3. Convert the `std::vector\u003cstd::string\u003e` back into a `char* argv[]`\n4. Pass the recreated `char* argv[]` into `ParseCommandLineNonHelpFlags`.\n\nSee [this example](https://godbolt.org/z/x8qfhTfod)",
       "parentUuid": "ae9955c8_ae48097c",
+      "range": {
+        "startLine": 212,
+        "startChar": 8,
+        "endLine": 212,
+        "endChar": 31
+      },
+      "revId": "898fb01b15be395db0a3e71615db270ff45e2f1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc173174_7496530b",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-27T22:20:01Z",
+      "side": 1,
+      "message": "Done, but I changed some parameters in these function because it is easier for me to handle data.\nIn addition, the step 3 converting back char* argv[] is done outside after ConvertBoolArg function.",
+      "parentUuid": "8f758f23_7c3001b2",
       "range": {
         "startLine": 212,
         "startChar": 8,
