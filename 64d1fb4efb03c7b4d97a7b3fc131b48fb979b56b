@@ -47,6 +47,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffad9f88_d1d12173",
+        "filename": "host/commands/assemble_cvd/boot_config.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-10-27T12:51:10Z",
+      "side": 1,
+      "message": "Added bootaa64.efi support. I believe other options can be supported on demand.",
+      "parentUuid": "825fa1dd_fb90d180",
+      "range": {
+        "startLine": 72,
+        "startChar": 50,
+        "endLine": 72,
+        "endChar": 58
+      },
+      "revId": "64d1fb4efb03c7b4d97a7b3fc131b48fb979b56b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09beeee3_c8e304a5",
+        "filename": "host/commands/assemble_cvd/boot_config.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-10-27T12:51:10Z",
+      "side": 1,
+      "message": "Unfortunately it wasn\u0027t set and I wasn\u0027t able to find something applicable here. It\u0027s not ideal, but changed it to setting loadaddr\u003d0x2400000 from launcher code. At least not hardcoding it multiple times now 😊",
+      "parentUuid": "e52bede3_66882f8e",
+      "range": {
+        "startLine": 72,
+        "startChar": 31,
+        "endLine": 72,
+        "endChar": 40
+      },
+      "revId": "64d1fb4efb03c7b4d97a7b3fc131b48fb979b56b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8af53292_e300c77e",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-10-26T22:56:18Z",
       "side": 1,
       "message": "Same nit - I think it should be Linux here.",
+      "range": {
+        "startLine": 94,
+        "startChar": 11,
+        "endLine": 94,
+        "endChar": 18
+      },
+      "revId": "64d1fb4efb03c7b4d97a7b3fc131b48fb979b56b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "346c1a0f_dc2518b0",
+        "filename": "host/commands/assemble_cvd/boot_config.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-10-27T12:51:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8af53292_e300c77e",
       "range": {
         "startLine": 94,
         "startChar": 11,
@@ -123,6 +195,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04ee2ba2_568eae0b",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-10-27T12:51:10Z",
+      "side": 1,
+      "message": "Thank you, removed",
+      "parentUuid": "ea3c7cd0_891bbfad",
+      "revId": "64d1fb4efb03c7b4d97a7b3fc131b48fb979b56b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9332685b_93b781f9",
@@ -136,6 +226,30 @@
       "writtenOn": "2022-10-26T22:56:18Z",
       "side": 1,
       "message": "Nit: I would drop the prefix otheros_ from this method and the assoc methods and vars because all otheros\u0027s are linux based as currently written.",
+      "range": {
+        "startLine": 554,
+        "startChar": 16,
+        "endLine": 554,
+        "endChar": 24
+      },
+      "revId": "64d1fb4efb03c7b4d97a7b3fc131b48fb979b56b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97775a8f_9ad0cb9d",
+        "filename": "host/libs/config/cuttlefish_config.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-10-27T12:51:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9332685b_93b781f9",
       "range": {
         "startLine": 554,
         "startChar": 16,
