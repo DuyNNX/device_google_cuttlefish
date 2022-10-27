@@ -52,6 +52,21 @@ if [ -z $KERNEL_REPO -o -z $UBOOT_REPO ]; then
 	flags_help
 	exit 1
 fi
+
+if [ ! -e "${UBOOT_REPO}" -a x"${UBOOT_REPO}" = x"CI" ]; then
+	UBOOT_REPO=$(mktemp -d)
+	mkdir -p ${UBOOT_REPO}/build
+	cp -f ${script_dir}/download_rockpi_uboot_from_ci.sh \
+	   ${UBOOT_REPO}/build/build.sh
+fi
+
+if [ ! -e "${KERNEL_REPO}" -a x"${KERNEL_REPO}" = x"CI" ]; then
+	KERNEL_REPO=$(mktemp -d)
+	mkdir -p ${KERNEL_REPO}/build
+	cp -f ${script_dir}/download_rockpi_kernel_from_ci.sh \
+	   ${KERNEL_REPO}/build/build.sh
+fi
+
 if [ ! -e "${UBOOT_REPO}" ]; then
 	echo "error: can't find '${UBOOT_REPO}'. aborting..."
 	exit 1
