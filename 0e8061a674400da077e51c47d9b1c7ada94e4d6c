@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69245c04_37512961",
+        "filename": "host/commands/cvd/selector/instance_database.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-10-27T04:22:33Z",
+      "side": 1,
+      "message": "I check the said file. I guess.. the two `100` are not related. In the file, the `group_name` seems like Unix/Linux group name. In this code, the `group_name` is an instance group\u0027s name. \n\nWhen we run Cuttlefish with multi-tenancy, the runtime files of multiple instances are populated under one `HOME` folder. The set of instances are called an `instance group`.\n\nAnd, I need the maximum number of instance groups that are running concurrently at the given moment and that aren\u0027t given by a user a name explicitly. The `100`, which is related with the port range issue might be good, I guess.",
+      "parentUuid": "ed680309_8ebd4104",
+      "range": {
+        "startLine": 28,
+        "startChar": 24,
+        "endLine": 28,
+        "endChar": 27
+      },
+      "revId": "0e8061a674400da077e51c47d9b1c7ada94e4d6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d86122be_4f14028c",
