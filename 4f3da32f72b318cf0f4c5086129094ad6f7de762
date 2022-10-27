@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6db65c3b_8ce57411",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-27T22:34:36Z",
+      "side": 1,
+      "message": "Following the style guide section on [output parameters](https://google.github.io/styleguide/cppguide.html#Inputs_and_Outputs), what do you think of returning an object like\n\n```\nstruct BooleanFlag {\n  bool is_bool_flag;\n  bool bool_flag_value;\n}\n```\n\nrather than having an output reference?",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 51
+      },
+      "revId": "4f3da32f72b318cf0f4c5086129094ad6f7de762",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "368f3c88_bb797b25",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-27T22:34:36Z",
+      "side": 1,
+      "message": "Rather than building this state machine, what do you think of using [`android::base::ConsumePrefix`](https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/strings.h;l\u003d132;drc\u003d50251b5af2588301c8a477ea5a7f6b7d0050c49c) to consume the dashes?",
+      "range": {
+        "startLine": 206,
+        "startChar": 2,
+        "endLine": 206,
+        "endChar": 56
+      },
+      "revId": "4f3da32f72b318cf0f4c5086129094ad6f7de762",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
