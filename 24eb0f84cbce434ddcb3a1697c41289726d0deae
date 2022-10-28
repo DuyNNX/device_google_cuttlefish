@@ -22,6 +22,30 @@
       },
       "revId": "24eb0f84cbce434ddcb3a1697c41289726d0deae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e575f24c_100c1c3f",
+        "filename": "host/commands/assemble_cvd/boot_config.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-10-28T19:00:47Z",
+      "side": 1,
+      "message": "Running arm64 instance on your rockpi and seeing:\n\n`Booting kernel at 0x80200000 with fdt at 80000000 ramdisk 0x84200000:0x0130d463...`",
+      "parentUuid": "d7297cbe_0328ec23",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 47
+      },
+      "revId": "24eb0f84cbce434ddcb3a1697c41289726d0deae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
