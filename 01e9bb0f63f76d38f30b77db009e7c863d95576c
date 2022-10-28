@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57b78184_f3dfa587",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-28T23:08:40Z",
+      "side": 1,
+      "message": "Rather than mutating `argument`, can this be a `const std::string\u0026` and can the flag name be another value in the `BooleanFlag` struct?",
+      "range": {
+        "startLine": 197,
+        "startChar": 22,
+        "endLine": 197,
+        "endChar": 34
+      },
+      "revId": "01e9bb0f63f76d38f30b77db009e7c863d95576c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94a86865_3c4698da",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-28T23:08:40Z",
+      "side": 1,
+      "message": "nit: please run `git-clang-format`",
+      "range": {
+        "startLine": 250,
+        "startChar": 6,
+        "endLine": 250,
+        "endChar": 7
+      },
+      "revId": "01e9bb0f63f76d38f30b77db009e7c863d95576c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
