@@ -34,6 +34,24 @@
       "parentUuid": "76af7608_1dc5a8cb",
       "revId": "967fd0ad932bfff575e4f85b4627003a6cafe28e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88648dec_36c79d4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-10-28T17:02:49Z",
+      "side": 1,
+      "message": "Updated load address with hardcoded values from CONFIG_SYS_LOAD_ADDR",
+      "parentUuid": "bcf9579f_64378355",
+      "revId": "967fd0ad932bfff575e4f85b4627003a6cafe28e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
