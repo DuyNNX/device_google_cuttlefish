@@ -16,6 +16,24 @@
       "message": "Seems",
       "revId": "967fd0ad932bfff575e4f85b4627003a6cafe28e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcf9579f_64378355",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-10-28T13:52:24Z",
+      "side": 1,
+      "message": "Typo. Seems like presubmit is failing on that CL for blk_read_and_flush: read sector aligned to partition bounds (-36028797018832891) I\u0027m wondering if hardcoding the loadaddr is causing issues for arm cuttlefish boot.",
+      "parentUuid": "76af7608_1dc5a8cb",
+      "revId": "967fd0ad932bfff575e4f85b4627003a6cafe28e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
