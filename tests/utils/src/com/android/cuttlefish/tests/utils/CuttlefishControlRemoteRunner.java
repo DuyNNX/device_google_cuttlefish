@@ -63,6 +63,8 @@ public class CuttlefishControlRemoteRunner implements CuttlefishControlRunner {
         }
 
         this.basePath = basePath.get();
+
+        runUtil.setEnvVariable("HOME", this.basePath);
     }
 
     private boolean remoteFileExists(String path) {
