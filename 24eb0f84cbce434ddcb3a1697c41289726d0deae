@@ -70,6 +70,30 @@
       },
       "revId": "24eb0f84cbce434ddcb3a1697c41289726d0deae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f80fde56_43926e9e",
+        "filename": "host/commands/assemble_cvd/boot_config.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-10-28T19:17:22Z",
+      "side": 1,
+      "message": "Yes, this is why we can\u0027t hard-code it. It\u0027s 0x40200000 on QEMU, and 0x80200000 on crosvm.\n\nHow about we patch arch_misc_init() for qemu arm/x86 to do:\n\nenv_set_hex(\"loadaddr\", (ulong)CONFIG_SYS_LOAD_ADDR);\n\n?",
+      "parentUuid": "e575f24c_100c1c3f",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 47
+      },
+      "revId": "24eb0f84cbce434ddcb3a1697c41289726d0deae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
