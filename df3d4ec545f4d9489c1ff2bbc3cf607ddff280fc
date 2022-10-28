@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3a8644e_b0f02dad",
+        "filename": "host/frontend/webrtc/doc/linkage.dot",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-10-28T04:47:21Z",
+      "side": 1,
+      "message": "Maybe call this \"host_renderer\" and have the label be \"gfxstream / virglrenderer\"",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 15
+      },
+      "revId": "df3d4ec545f4d9489c1ff2bbc3cf607ddff280fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f659979_015d00e1",
+        "filename": "host/frontend/webrtc/doc/linkage.dot",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-10-28T04:47:21Z",
+      "side": 1,
+      "message": "Since we have this, maybe also add a \"drm_card\" node with label \"/dev/dri/card0\" and a \"drm_render\" node with label \"/dev/dri/renderD128\". The \"minigbm\", \"mesa\", and \"vulkan_ranchu\" nodes use \"drm_render\". The \"hwcomposer_drm\" and \"hwcomposer_ranchu\" nodes use \"drm_card\".",
+      "range": {
+        "startLine": 18,
+        "startChar": 37,
+        "endLine": 18,
+        "endChar": 46
+      },
+      "revId": "df3d4ec545f4d9489c1ff2bbc3cf607ddff280fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4481d6f1_48682492",
+        "filename": "host/frontend/webrtc/doc/linkage.dot",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-10-28T04:47:21Z",
+      "side": 1,
+      "message": "nit: either label this node as \"Gfxstream Vulkan\" or label the swiftshader node as \"vulkan.pastel\".",
+      "range": {
+        "startLine": 27,
+        "startChar": 28,
+        "endLine": 27,
+        "endChar": 41
+      },
+      "revId": "df3d4ec545f4d9489c1ff2bbc3cf607ddff280fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9effe95e_dccf1292",
+        "filename": "host/frontend/webrtc/doc/linkage.dot",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-10-28T04:47:21Z",
+      "side": 1,
+      "message": "Can we also add \"vulkan -\u003e surfaceflinger\" and \"minigbm -\u003e surfaceflinger\" links? Potentially it would be nice to have \"egl\", \"vulkan\", \"minigbm\", and the two \"hwcomposer\"-s at the same rank/horizontal-alignment. I think the dependency is pulled in via Surfaceflinger -\u003e RenderEngine -\u003e Skia -\u003e Vulkan.",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 23
+      },
+      "revId": "df3d4ec545f4d9489c1ff2bbc3cf607ddff280fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
