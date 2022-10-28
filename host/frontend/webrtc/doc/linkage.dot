@@ -1,0 +1,80 @@
+digraph {
+  rankdir = "BT"
+  browser [label = "Browser"]
+  confirmationui_sign [label = "internal/confui_sign.sock", shape = "rectangle"]
+  host_confirmationui_in [label = "internal/confui_fifo_vm.in", shape = "rectangle"]
+  host_confirmationui_out [label = "internal/confui_fifo_vm.out", shape = "rectangle"]
+  host_renderer [label = "gfxstream / virglrenderer"]
+  keyboard_server [label = "internal/keyboard.sock | vsock:7000", shape = "rectangle"]
+  touch_server [label = "internal/touch_N.sock | vsock:7100", shape = "rectangle"]
+  run_cvd
+  operator
+  secure_env
+  wayland_socket [label = "internal/frames.sock", shape = "rectangle"]
+  webrtc [label = < <B>webrtc</B> >, penwidth = 2]
+  vmm [label = "crosvm / qemu"]
+
+  subgraph cluster_android {
+    label = "Cuttlefish VM"
+    angle
+    confirmationui [label = "ConfirmationUI HAL"]
+    confirmationui_console [label = "/dev/hvc8", shape = "rectangle"]
+    drm_card [label = "/dev/dri/card0"]
+    drm_render [label = "/dev/dri/renderD128"]
+    egl
+    hwcomposer_drm [label = "hwcomposer.drm"]
+    hwcomposer_ranchu [label = "android.hardware.graphics.composer3-service.ranchu"]
+    mesa
+    minigbm [label = "minigbm"]
+    swiftshader [label = "SwiftShader Pastel"]
+    surfaceflinger
+    vulkan
+    vulkan_ranchu [label = "Gfxstream Vulkan"]
+  }
+
+  operator -> browser [label = < <I>HTTP</I> >, dir = both]
+  webrtc -> browser [label = < <I>WebRTC</I> >, dir = both]
+  webrtc -> operator [label = < <I>HTTP</I> >, dir = both]
+  webrtc -> run_cvd [dir = back]
+  wayland_socket -> webrtc [label = < <I>Wayland</I> >, dir = both]
+  vmm -> wayland_socket [label = < <I>Wayland</I> >, dir = both]
+  keyboard_server -> webrtc [dir = back]
+  vmm -> keyboard_server [dir = back]
+  touch_server -> webrtc [dir = back]
+  vmm -> touch_server [dir = back]
+
+  vmm -> host_confirmationui_out
+  host_confirmationui_out -> webrtc
+  host_confirmationui_in -> webrtc
+  vmm -> host_confirmationui_in
+
+  {rank = same; secure_env -> confirmationui_sign [dir = both]}
+  {rank = same; confirmationui_sign -> webrtc [dir = both]}
+
+  { rank = same; vmm -> host_renderer [dir = both] }
+
+  minigbm -> drm_render
+  mesa -> drm_render
+  vulkan_ranchu -> drm_render
+  drm_render -> vmm
+  drm_card -> vmm
+  confirmationui -> confirmationui_console [dir = both]
+  minigbm -> vmm [dir = both]
+  hwcomposer_drm -> drm_card
+  hwcomposer_drm -> minigbm [dir = both, style = dashed]
+  hwcomposer_ranchu -> drm_card
+  hwcomposer_ranchu -> minigbm [dir = both, style = dashed, label = "AIDL (android.hardware.graphics.allocator)"]
+  surfaceflinger -> hwcomposer_ranchu [dir = both, style = dashed, label = "AIDL (android.hardware.graphics.composer3)"]
+  surfaceflinger -> hwcomposer_drm [dir = both, style = dashed, label = "HIDL (android.hardware.graphics.composer)"]
+  egl -> mesa [style = dashed, label = "Symlink"]
+  egl -> angle [style = dashed, label = "Symlink"]
+  angle -> vulkan [label = "Shared library"]
+  vulkan-> swiftshader  [style = dashed, label = "Symlink"]
+  surfaceflinger -> egl [label = "Shared library"]
+  mesa -> vmm
+  vulkan -> vulkan_ranchu [style = dashed, label = "Symlink"]
+  vulkan_ranchu -> vmm
+  confirmationui_console -> vmm [dir = both]
+  surfaceflinger -> vulkan
+  surfaceflinger -> minigbm [dir = both, label = "HIDL (android.hardware.graphics.allocator)"]
+}
