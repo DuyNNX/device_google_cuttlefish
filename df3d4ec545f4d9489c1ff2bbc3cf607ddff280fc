@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a708873_ac4a882e",
+        "filename": "host/frontend/webrtc/doc/linkage.dot",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-10-28T16:38:22Z",
+      "side": 1,
+      "message": "This is missing audio, input and ADB.",
+      "revId": "df3d4ec545f4d9489c1ff2bbc3cf607ddff280fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3a8644e_b0f02dad",
         "filename": "host/frontend/webrtc/doc/linkage.dot",
         "patchSetId": 1
@@ -65,6 +82,52 @@
         "startChar": 28,
         "endLine": 27,
         "endChar": 41
+      },
+      "revId": "df3d4ec545f4d9489c1ff2bbc3cf607ddff280fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdddfc99_3c6100f3",
+        "filename": "host/frontend/webrtc/doc/linkage.dot",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-10-28T16:38:22Z",
+      "side": 1,
+      "message": "not sure if we want to include this, but when the browser connects to port 8443 instead of 1443 it hits a proxy. The proxy doesn\u0027t do anything except forward everything to 1443. It\u0027s basically a compatibility layer.",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 21
+      },
+      "revId": "df3d4ec545f4d9489c1ff2bbc3cf607ddff280fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "096b0a07_d7e35864",
+        "filename": "host/frontend/webrtc/doc/linkage.dot",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-10-28T16:38:22Z",
+      "side": 1,
+      "message": "This uses a unix socket of SOCK_SEQPACKET type now.",
+      "range": {
+        "startLine": 32,
+        "startChar": 35,
+        "endLine": 32,
+        "endChar": 39
       },
       "revId": "df3d4ec545f4d9489c1ff2bbc3cf607ddff280fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
