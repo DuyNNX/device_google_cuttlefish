@@ -1,0 +1,61 @@
+digraph {
+  browser [label = "Browser"]
+  confirmationui_sign [label = "internal/confui_sign.sock", shape = "rectangle"]
+  host_confirmationui_in [label = "internal/confui_fifo_vm.in", shape = "rectangle"]
+  host_confirmationui_out [label = "internal/confui_fifo_vm.out", shape = "rectangle"]
+  vmm [label = "crosvm / qemu"]
+  run_cvd
+  operator
+  secure_env
+  virglrenderer
+  wayland_socket [label = "internal/frames.sock", shape = "rectangle"]
+  webrtc [label = < <B>webrtc</B> >, penwidth = 2]
+
+  subgraph cluster_android {
+    label = "Cuttlefish VM"
+    angle
+    confirmationui [label = "ConfirmationUI HAL"]
+    confirmationui_console [label = "/dev/hvc8", shape = "rectangle"]
+    egl
+    hwcomposer_drm [label = "hwcomposer.drm"]
+    hwcomposer_ranchu [label = "android.hardware.graphics.composer3-service.ranchu"]
+    mesa
+    minigbm [label = "minigbm"]
+    swiftshader [label = "SwiftShader Pastel"]
+    surfaceflinger
+    vulkan
+    vulkan_ranchu [label = "vulkan.ranchu"]
+  }
+
+  browser -> operator [label = < <I>HTTP</I> >, dir = both]
+  browser -> webrtc [label = < <I>WebRTC</I> >, dir = both]
+  operator -> webrtc [label = < <I>HTTP</I> >, dir = both]
+  run_cvd -> webrtc
+  webrtc -> wayland_socket [label = < <I>Wayland</I> >, dir = both]
+  wayland_socket -> vmm [label = < <I>Wayland</I> >, dir = both]
+
+  host_confirmationui_out -> vmm [dir = back]
+  webrtc -> host_confirmationui_out [dir = back]
+  webrtc -> host_confirmationui_in
+  host_confirmationui_in -> vmm
+
+  {rank = same; secure_env -> confirmationui_sign [dir = both]}
+  {rank = same; confirmationui_sign -> webrtc [dir = both]}
+
+  confirmationui_console -> confirmationui [dir = both]
+  vmm -> minigbm [dir = both]
+  { rank = same; vmm -> virglrenderer [dir = both] }
+  minigbm -> hwcomposer_drm [dir = both, style = dashed]
+  minigbm -> hwcomposer_ranchu [dir = both, style = dashed, label = "AIDL (android.hardware.graphics.allocator)"]
+  hwcomposer_ranchu -> surfaceflinger [dir = both, style = dashed, label = "AIDL (android.hardware.graphics.composer3)"]
+  hwcomposer_drm -> surfaceflinger [dir = both, style = dashed, label = "HIDL (android.hardware.graphics.composer)"]
+  mesa -> egl [dir = back, style = dashed, label = "Symlink"]
+  angle -> egl [dir = back, style = dashed, label = "Symlink"]
+  vulkan -> angle [dir = back, label = "Shared library"]
+  swiftshader -> vulkan [dir = back, style = dashed, label = "Symlink"]
+  egl -> surfaceflinger [dir = back, label = "Shared library"]
+  vmm -> mesa [dir = back]
+  vulkan_ranchu -> vulkan [dir = back, style = dashed, label = "Symlink"]
+  vmm -> vulkan_ranchu [dir = back]
+  vmm -> confirmationui_console [dir = both]
+}
