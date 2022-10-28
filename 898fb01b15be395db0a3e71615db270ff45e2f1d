@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77f4491e_d66bbe63",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-28T21:26:16Z",
+      "side": 1,
+      "message": "As we discussed, I will remove all \"resume\" flag related codes and only submit the bool vector functions and framework.",
+      "parentUuid": "4552cf08_f53ab76c",
+      "range": {
+        "startLine": 178,
+        "startChar": 6,
+        "endLine": 178,
+        "endChar": 34
+      },
+      "revId": "898fb01b15be395db0a3e71615db270ff45e2f1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b789d4b_fce89fe6",

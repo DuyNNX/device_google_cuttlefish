@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d0ae8e8_457c9a1a",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-28T21:26:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6db65c3b_8ce57411",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 51
+      },
+      "revId": "4f3da32f72b318cf0f4c5086129094ad6f7de762",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "368f3c88_bb797b25",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1de2041e_3faf7e13",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-28T21:26:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "368f3c88_bb797b25",
+      "range": {
+        "startLine": 206,
+        "startChar": 2,
+        "endLine": 206,
+        "endChar": 56
+      },
+      "revId": "4f3da32f72b318cf0f4c5086129094ad6f7de762",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d5c0f7d_5cdc2173",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-10-27T22:38:36Z",
       "side": 1,
       "message": "nit: would be a bit more concise to check if [`count(argument) \u003e 0`](https://en.cppreference.com/w/cpp/container/unordered_set/count).",
+      "range": {
+        "startLine": 238,
+        "startChar": 2,
+        "endLine": 238,
+        "endChar": 54
+      },
+      "revId": "4f3da32f72b318cf0f4c5086129094ad6f7de762",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caaf6e42_1750f168",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-28T21:26:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d5c0f7d_5cdc2173",
       "range": {
         "startLine": 238,
         "startChar": 2,
