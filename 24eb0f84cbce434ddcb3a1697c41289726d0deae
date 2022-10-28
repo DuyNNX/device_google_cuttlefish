@@ -46,6 +46,30 @@
       },
       "revId": "24eb0f84cbce434ddcb3a1697c41289726d0deae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e218e5f4_42d21d15",
+        "filename": "host/commands/assemble_cvd/boot_config.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-10-28T19:13:09Z",
+      "side": 1,
+      "message": "Ack. Crosvm sets the start of physical memory to 0x80000000\n```\naarch64/src/lib.rs:const AARCH64_PHYS_MEM_START: u64 \u003d 0x80000000;\n```",
+      "parentUuid": "e575f24c_100c1c3f",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 47
+      },
+      "revId": "24eb0f84cbce434ddcb3a1697c41289726d0deae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
