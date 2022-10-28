@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7297cbe_0328ec23",
+        "filename": "host/commands/assemble_cvd/boot_config.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-10-28T18:53:03Z",
+      "side": 1,
+      "message": "I think for arm it\u0027s 0x40200000 per https://android.googlesource.com/platform/external/u-boot/+/refs/heads/master/configs/qemu_arm64_defconfig#12 ?",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 47
+      },
+      "revId": "24eb0f84cbce434ddcb3a1697c41289726d0deae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
