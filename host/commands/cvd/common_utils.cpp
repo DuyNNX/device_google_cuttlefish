@@ -54,7 +54,7 @@ cvd::Request MakeRequest(const MakeRequestParam& args_and_envs,
   if (immutable_env.find("ANDROID_HOST_OUT") == immutable_env.end()) {
     // see b/254418863
     (*command_request->mutable_env())["ANDROID_HOST_OUT"] =
-        android::base::GetExecutableDirectory();
+        android::base::Dirname(android::base::GetExecutableDirectory());
   }
 
   std::unique_ptr<char, void (*)(void*)> cwd(getcwd(nullptr, 0), &free);
