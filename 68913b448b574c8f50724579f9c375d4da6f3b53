@@ -16,6 +16,24 @@
       "message": "This notably breaks all PTS-bot tests. Could we revert it asap and discuss before re-merging this?",
       "revId": "68913b448b574c8f50724579f9c375d4da6f3b53",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeeab329_48389226",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1973560
+      },
+      "writtenOn": "2022-10-28T07:23:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92108dfb_0d148eed",
+      "revId": "68913b448b574c8f50724579f9c375d4da6f3b53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
