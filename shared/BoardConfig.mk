@@ -297,3 +297,21 @@ BOARD_HAVE_BLUETOOTH := true
 
 # Enable the new fingerprint format on cuttlefish
 BOARD_USE_VBMETA_DIGTEST_IN_FINGERPRINT := true
+
+RAMDISK_KERNEL_MODULES :=       failover.ko \
+								net_failover.ko \
+								nd_virtio.ko \
+								virtio-gpu.ko \
+								virtio-rng.ko \
+								virtio_balloon.ko \
+								virtio_blk.ko \
+								virtio_console.ko \
+								virtio_dma_buf.ko \
+								virtio_input.ko \
+								virtio_net.ko \
+								virtio_pci.ko \
+								virtio_pci_modern_dev.ko \
+								virtio_pmem.ko \
+								virtio_snd.ko \
+								vmw_vsock_virtio_transport.ko \
+
