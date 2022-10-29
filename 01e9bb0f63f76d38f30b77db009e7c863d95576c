@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5d8dd53_cc48ac48",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-29T07:34:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e9d2dd1_022fc529",
+      "range": {
+        "startLine": 78,
+        "startChar": 32,
+        "endLine": 78,
+        "endChar": 42
+      },
+      "revId": "01e9bb0f63f76d38f30b77db009e7c863d95576c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57b78184_f3dfa587",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3823293_290808b6",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-29T07:34:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57b78184_f3dfa587",
+      "range": {
+        "startLine": 197,
+        "startChar": 22,
+        "endLine": 197,
+        "endChar": 34
+      },
+      "revId": "01e9bb0f63f76d38f30b77db009e7c863d95576c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94a86865_3c4698da",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-10-28T23:08:40Z",
       "side": 1,
       "message": "nit: please run `git-clang-format`",
+      "range": {
+        "startLine": 250,
+        "startChar": 6,
+        "endLine": 250,
+        "endChar": 7
+      },
+      "revId": "01e9bb0f63f76d38f30b77db009e7c863d95576c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00b254e9_579e1c77",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 29
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-10-29T07:34:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94a86865_3c4698da",
       "range": {
         "startLine": 250,
         "startChar": 6,
