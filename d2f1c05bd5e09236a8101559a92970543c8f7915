@@ -22,6 +22,75 @@
       },
       "revId": "d2f1c05bd5e09236a8101559a92970543c8f7915",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fdf1565_fd37f62d",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-29T00:16:00Z",
+      "side": 1,
+      "message": "nit : If we need to maintain index , we can use classic for loop\n```\nfor (int index\u003d 0; index \u003c args.length; index++) {\nstd::string curr_arg \u003dargs[i]; \n  //\n}\n```",
+      "range": {
+        "startLine": 247,
+        "startChar": 2,
+        "endLine": 247,
+        "endChar": 29
+      },
+      "revId": "d2f1c05bd5e09236a8101559a92970543c8f7915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83325aa6_658e87a4",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-29T00:16:00Z",
+      "side": 1,
+      "message": "argv + 1\n\n[Reference](https://stackoverflow.com/questions/6361606/save-argv-to-vector-or-string)",
+      "range": {
+        "startLine": 269,
+        "startChar": 33,
+        "endLine": 269,
+        "endChar": 37
+      },
+      "revId": "d2f1c05bd5e09236a8101559a92970543c8f7915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c35924b6_a5dd2efa",
+        "filename": "host/commands/start/main.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-10-29T00:16:00Z",
+      "side": 1,
+      "message": "i start from 1 not 0\n@schufflen : what do you think ?",
+      "range": {
+        "startLine": 271,
+        "startChar": 15,
+        "endLine": 271,
+        "endChar": 16
+      },
+      "revId": "d2f1c05bd5e09236a8101559a92970543c8f7915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
