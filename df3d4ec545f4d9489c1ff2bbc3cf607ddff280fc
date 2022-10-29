@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f7495b0_835f995a",
+        "filename": "host/frontend/webrtc/doc/linkage.dot",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-29T01:48:37Z",
+      "side": 1,
+      "message": "Will resolve when addressed in aosp/2276082",
+      "parentUuid": "4a708873_ac4a882e",
+      "revId": "df3d4ec545f4d9489c1ff2bbc3cf607ddff280fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3a8644e_b0f02dad",
         "filename": "host/frontend/webrtc/doc/linkage.dot",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2022-10-28T04:47:21Z",
       "side": 1,
       "message": "Maybe call this \"host_renderer\" and have the label be \"gfxstream / virglrenderer\"",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 15
+      },
+      "revId": "df3d4ec545f4d9489c1ff2bbc3cf607ddff280fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39924e4c_28ebc385",
+        "filename": "host/frontend/webrtc/doc/linkage.dot",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-29T01:48:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3a8644e_b0f02dad",
       "range": {
         "startLine": 10,
         "startChar": 2,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c9f7f5d_1e78f093",
+        "filename": "host/frontend/webrtc/doc/linkage.dot",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-29T01:48:37Z",
+      "side": 1,
+      "message": "Thanks, I couldn\u0027t figure out the relevant `/dev` nodes which is why I handwaved this before.",
+      "parentUuid": "8f659979_015d00e1",
+      "range": {
+        "startLine": 18,
+        "startChar": 37,
+        "endLine": 18,
+        "endChar": 46
+      },
+      "revId": "df3d4ec545f4d9489c1ff2bbc3cf607ddff280fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4481d6f1_48682492",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-10-28T04:47:21Z",
       "side": 1,
       "message": "nit: either label this node as \"Gfxstream Vulkan\" or label the swiftshader node as \"vulkan.pastel\".",
+      "range": {
+        "startLine": 27,
+        "startChar": 28,
+        "endLine": 27,
+        "endChar": 41
+      },
+      "revId": "df3d4ec545f4d9489c1ff2bbc3cf607ddff280fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a177e06_501fd419",
+        "filename": "host/frontend/webrtc/doc/linkage.dot",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-29T01:48:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4481d6f1_48682492",
       "range": {
         "startLine": 27,
         "startChar": 28,
@@ -112,6 +202,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ef289c5_71df5456",
+        "filename": "host/frontend/webrtc/doc/linkage.dot",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-29T01:48:37Z",
+      "side": 1,
+      "message": "Will resolve when addressed in aosp/2276082",
+      "parentUuid": "fdddfc99_3c6100f3",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 21
+      },
+      "revId": "df3d4ec545f4d9489c1ff2bbc3cf607ddff280fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "096b0a07_d7e35864",
         "filename": "host/frontend/webrtc/doc/linkage.dot",
         "patchSetId": 1
@@ -123,6 +237,30 @@
       "writtenOn": "2022-10-28T16:38:22Z",
       "side": 1,
       "message": "This uses a unix socket of SOCK_SEQPACKET type now.",
+      "range": {
+        "startLine": 32,
+        "startChar": 35,
+        "endLine": 32,
+        "endChar": 39
+      },
+      "revId": "df3d4ec545f4d9489c1ff2bbc3cf607ddff280fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdce9455_a8670374",
+        "filename": "host/frontend/webrtc/doc/linkage.dot",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-29T01:48:37Z",
+      "side": 1,
+      "message": "Good point, addressed in aosp/2276082",
+      "parentUuid": "096b0a07_d7e35864",
       "range": {
         "startLine": 32,
         "startChar": 35,
@@ -146,6 +284,30 @@
       "writtenOn": "2022-10-28T04:47:21Z",
       "side": 1,
       "message": "Can we also add \"vulkan -\u003e surfaceflinger\" and \"minigbm -\u003e surfaceflinger\" links? Potentially it would be nice to have \"egl\", \"vulkan\", \"minigbm\", and the two \"hwcomposer\"-s at the same rank/horizontal-alignment. I think the dependency is pulled in via Surfaceflinger -\u003e RenderEngine -\u003e Skia -\u003e Vulkan.",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 23
+      },
+      "revId": "df3d4ec545f4d9489c1ff2bbc3cf607ddff280fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a8a5cc3_07c9127d",
+        "filename": "host/frontend/webrtc/doc/linkage.dot",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-29T01:48:37Z",
+      "side": 1,
+      "message": "I couldn\u0027t get `minigbm` on the same rank in a way that looked good to me while maintaining all of the edges, so I left it with a separate rank. The others listed are all at the same rank now.\n\nAdded the vulkan/surfaceflinger and minigbm/surfaceflinger edges. Also flipped the `rankdir` because there were more `dir\u003dback` edges than regular edges so the `dot` file is hopefully easier to follow.",
+      "parentUuid": "9effe95e_dccf1292",
       "range": {
         "startLine": 56,
         "startChar": 2,
