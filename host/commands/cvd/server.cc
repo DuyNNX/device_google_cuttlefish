@@ -50,6 +50,7 @@
 #include "host/commands/cvd/load_configs.h"
 #include "host/commands/cvd/logger.h"
 #include "host/commands/cvd/server_constants.h"
+#include "host/commands/cvd/server_logger.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/inject.h"
 #include "host/libs/config/known_paths.h"
@@ -347,6 +348,12 @@ static fruit::Component<> ServerComponent() {
 
 Result<int> CvdServerMain(SharedFD server_fd, SharedFD carryover_client) {
   LOG(INFO) << "Starting server";
+
+  // override android::base::InitLogging(argv, StderrLogger)
+  auto file_logger = ServerFileLogger::GenerateServerFileLogger();
+  if (file_logger) {
+    file_logger->InitLogging();
+  }
 
   CF_EXPECT(daemon(0, 0) != -1, strerror(errno));
 

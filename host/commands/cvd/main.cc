@@ -50,6 +50,7 @@ Result<void> RunServer(const SharedFD& internal_server_fd,
         "fd: "
         << internal_server_fd->StrError());
   }
+
   CF_EXPECT(CvdServerMain(internal_server_fd, carryover_client_fd));
   return {};
 }
