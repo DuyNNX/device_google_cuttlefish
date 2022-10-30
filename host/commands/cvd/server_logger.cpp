@@ -56,6 +56,7 @@ void ServerFileLogger::InitLogging() {
   // daemon() is not yet called
   LOG(INFO) << "Cvd server log will be recorded in " << log_file_path_;
   android::base::InitLogging(argv_.data(), GetLogger());
+  LOG(INFO) << "Cvd server logging started";
 }
 
 bool ServerFileLogger::Init() {
