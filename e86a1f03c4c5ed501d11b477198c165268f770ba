@@ -46,6 +46,30 @@
       },
       "revId": "e86a1f03c4c5ed501d11b477198c165268f770ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80fdcf27_edff6390",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1344895
+      },
+      "writtenOn": "2022-10-31T23:51:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20a31b8c_f3cb8718",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 42
+      },
+      "revId": "e86a1f03c4c5ed501d11b477198c165268f770ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
