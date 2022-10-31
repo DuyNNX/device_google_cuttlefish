@@ -138,6 +138,7 @@ static const std::set<std::string> kAlwaysMissingAidl = {
     "android.hardware.audio.common.",
     "android.hardware.biometrics.common.",
     "android.hardware.biometrics.common.",
+    "android.hardware.biometrics.common.",
     "android.hardware.common.",
     "android.hardware.common.",
     "android.hardware.common.fmq.",
@@ -184,6 +185,7 @@ static const std::set<VersionedAidlPackage> kKnownMissingAidl = {
     {"android.hardware.keymaster.", 1},
     {"android.hardware.keymaster.", 2},
     {"android.hardware.keymaster.", 3},
+    {"android.hardware.keymaster.", 4},
 
     // Sound trigger doesn't have a default implementation.
     {"android.hardware.soundtrigger3.", 1},
