@@ -35,23 +35,24 @@ Result<void> ValidateVmConfigs(const Json::Value& root) {
 }
 
 void InitVmConfigs(Json::Value& instances) {
-  InitIntConfig(instances, "vm", "cpus", CF_DEFAULTS_CPUS);
-  InitIntConfig(instances, "vm", "memory_mb", CF_DEFAULTS_MEMORY_MB);
-  InitStringConfig(instances, "vm", "vm_manager", CF_DEFAULTS_VM_MANAGER);
-  InitStringConfig(instances, "vm", "setupwizard_mode",
-                   CF_DEFAULTS_SETUPWIZARD_MODE);
-  InitStringConfig(instances, "vm", "uuid", CF_DEFAULTS_UUID);
+  InitIntConfig(instances, "cpus", CF_DEFAULTS_CPUS, "vm");
+  InitIntConfig(instances, "memory_mb", CF_DEFAULTS_MEMORY_MB, "vm");
+  InitStringConfig(instances, "vm_manager", CF_DEFAULTS_VM_MANAGER, "vm");
+  InitStringConfig(instances, "setupwizard_mode", CF_DEFAULTS_SETUPWIZARD_MODE,
+                   "vm");
+  InitStringConfig(instances, "uuid", CF_DEFAULTS_UUID, "vm");
 }
 
 std::vector<std::string> GenerateVmConfigs(const Json::Value& instances) {
   std::vector<std::string> result;
-  result.emplace_back(GenerateIntGflag(instances, "cpus", "vm", "cpus"));
-  result.emplace_back(GenerateIntGflag(instances, "memory_mb", "vm", "memory_mb"));
+  result.emplace_back(GenerateIntGflag(instances, "cpus", "cpus", "vm"));
   result.emplace_back(
-      GenerateStrGflag(instances, "vm_manager", "vm", "vm_manager"));
+      GenerateIntGflag(instances, "memory_mb", "memory_mb", "vm"));
   result.emplace_back(
-      GenerateStrGflag(instances, "setupwizard_mode", "vm", "setupwizard_mode"));
-  result.emplace_back(GenerateStrGflag(instances, "uuid", "vm", "uuid"));
+      GenerateStrGflag(instances, "vm_manager", "vm_manager", "vm"));
+  result.emplace_back(GenerateStrGflag(instances, "setupwizard_mode",
+                                       "setupwizard_mode", "vm"));
+  result.emplace_back(GenerateStrGflag(instances, "uuid", "uuid", "vm"));
   return result;
 }
 

@@ -53,8 +53,8 @@ Result<void> ValidateInstancesConfigs(const Json::Value& root) {
       CF_EXPECT(ValidateBootConfigs(root[i]["boot"]), "ValidateBootConfigs fail");
     }
   }
-  CF_EXPECT(ValidateStringConfig(root, "vm", "setupwizard_mode",
-                                 ValidateStupWizardMode),
+  CF_EXPECT(ValidateStringConfig(root, "setupwizard_mode",
+                                 ValidateStupWizardMode, "vm"),
             "Invalid value for setupwizard_mode flag");
 
   return {};
