@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aff20c1_32d7d7ae",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2022-10-31T23:36:33Z",
+      "side": 1,
+      "message": "Hmmmm, is this line really needed? We should only have to have one instance here.",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 42
+      },
+      "revId": "e86a1f03c4c5ed501d11b477198c165268f770ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
