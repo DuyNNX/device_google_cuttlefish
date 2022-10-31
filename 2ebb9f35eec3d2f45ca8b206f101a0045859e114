@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6578571f_9eb52910",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-10-31T19:15:31Z",
+      "side": 0,
+      "message": "We cached esp image regardless the fact that arguments may be changed in the future runs (for example passing kernel/root image).",
+      "revId": "2ebb9f35eec3d2f45ca8b206f101a0045859e114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
