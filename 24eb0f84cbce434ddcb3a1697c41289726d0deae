@@ -118,6 +118,30 @@
       },
       "revId": "24eb0f84cbce434ddcb3a1697c41289726d0deae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e930623_fe99a253",
+        "filename": "host/commands/assemble_cvd/boot_config.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-10-31T12:49:13Z",
+      "side": 1,
+      "message": "Blocked due to not working arm u-boot in the AOSP master. Added TODO to get rid of load address hardcode in the future.\n\nCurrently making sure:\n\n1. Android boot flow is not affected for all our configurations\n2. Otheros flow is working on arm/x86 crosvm with current hardcoded values",
+      "parentUuid": "7bf421f0_1939e1e4",
+      "range": {
+        "startLine": 72,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 47
+      },
+      "revId": "24eb0f84cbce434ddcb3a1697c41289726d0deae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
