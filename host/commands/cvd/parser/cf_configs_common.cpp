@@ -30,10 +30,10 @@ Result<void> ValidateTypo(const Json::Value& root,
   return {};
 }
 
-Result<void> ValidateIntConfig(
-    const Json::Value& instances, const std::string& group,
-    const std::string& json_flag,
-    std::function<Result<void>(int)> validate_config) {
+Result<void> ValidateIntConfig(const Json::Value& instances,
+                               const std::string& json_flag,
+                               std::function<Result<void>(int)> validate_config,
+                               const std::string& group) {
   // Allocate and initialize with default values
   int size = instances.size();
   for (int i = 0; i < size; i++) {
@@ -47,9 +47,9 @@ Result<void> ValidateIntConfig(
 }
 
 Result<void> ValidateIntConfigSubGroup(
-    const Json::Value& instances, const std::string& group,
-    const std::string& subgroup, const std::string& json_flag,
-    std::function<Result<void>(int)> validate_config) {
+    const Json::Value& instances, const std::string& json_flag,
+    std::function<Result<void>(int)> validate_config, const std::string& group,
+    const std::string& subgroup) {
   // Allocate and initialize with default values
   int size = instances.size();
   for (int i = 0; i < size; i++) {
@@ -64,9 +64,9 @@ Result<void> ValidateIntConfigSubGroup(
 }
 
 Result<void> ValidateStringConfig(
-    const Json::Value& instances, const std::string& group,
-    const std::string& json_flag,
-    std::function<Result<void>(const std::string&)> validate_config) {
+    const Json::Value& instances, const std::string& json_flag,
+    std::function<Result<void>(const std::string&)> validate_config,
+    const std::string& group) {
   // Allocate and initialize with default values
   int size = instances.size();
   for (int i = 0; i < size; i++) {
@@ -81,9 +81,9 @@ Result<void> ValidateStringConfig(
 }
 
 Result<void> ValidateStringConfigSubGroup(
-    const Json::Value& instances, const std::string& group,
-    const std::string& subgroup, const std::string& json_flag,
-    std::function<Result<void>(const std::string&)> validate_config) {
+    const Json::Value& instances, const std::string& json_flag,
+    std::function<Result<void>(const std::string&)> validate_config,
+    const std::string& group, const std::string& subgroup) {
   // Allocate and initialize with default values
   int size = instances.size();
   for (int i = 0; i < size; i++) {
@@ -97,8 +97,8 @@ Result<void> ValidateStringConfigSubGroup(
   return {};
 }
 
-void InitIntConfig(Json::Value& instances, const std::string& group,
-                   const std::string& json_flag, int default_value) {
+void InitIntConfig(Json::Value& instances, const std::string& json_flag,
+                   int default_value, const std::string& group) {
   // Allocate and initialize with default values
   int size = instances.size();
   for (int i = 0; i < size; i++) {
@@ -109,9 +109,9 @@ void InitIntConfig(Json::Value& instances, const std::string& group,
   }
 }
 
-void InitIntConfigSubGroup(Json::Value& instances, const std::string& group,
-                           const std::string& subgroup,
-                           const std::string& json_flag, int default_value) {
+void InitIntConfigSubGroup(Json::Value& instances, const std::string& json_flag,
+                           int default_value, const std::string& group,
+                           const std::string& subgroup) {
   // Allocate and initialize with default values
   int size = instances.size();
   for (int i = 0; i < size; i++) {
@@ -123,8 +123,9 @@ void InitIntConfigSubGroup(Json::Value& instances, const std::string& group,
   }
 }
 
-void InitStringConfig(Json::Value& instances, const std::string& group,
-                      const std::string& json_flag, const std::string& default_value) {
+void InitStringConfig(Json::Value& instances, const std::string& json_flag,
+                      const std::string& default_value,
+                      const std::string& group) {
   // Allocate and initialize with default values
   int size = instances.size();
   for (int i = 0; i < size; i++) {
@@ -135,10 +136,11 @@ void InitStringConfig(Json::Value& instances, const std::string& group,
   }
 }
 
-void InitStringConfigSubGroup(Json::Value& instances, const std::string& group,
-                              const std::string& subgroup,
+void InitStringConfigSubGroup(Json::Value& instances,
                               const std::string& json_flag,
-                              const std::string& default_value) {
+                              const std::string& default_value,
+                              const std::string& group,
+                              const std::string& subgroup) {
   // Allocate and initialize with default values
   int size = instances.size();
   for (int i = 0; i < size; i++) {
@@ -150,8 +152,8 @@ void InitStringConfigSubGroup(Json::Value& instances, const std::string& group,
   }
 }
 
-void InitBoolConfig(Json::Value& instances, const std::string& group,
-                    const std::string& json_flag, const bool default_value) {
+void InitBoolConfig(Json::Value& instances, const std::string& json_flag,
+                    const bool default_value, const std::string& group) {
   // Allocate and initialize with default values
   int size = instances.size();
   for (int i = 0; i < size; i++) {
@@ -162,10 +164,10 @@ void InitBoolConfig(Json::Value& instances, const std::string& group,
   }
 }
 
-void InitBoolConfigSubGroup(Json::Value& instances, const std::string& group,
-                            const std::string& subgroup,
+void InitBoolConfigSubGroup(Json::Value& instances,
                             const std::string& json_flag,
-                            const bool default_value) {
+                            const bool default_value, const std::string& group,
+                            const std::string& subgroup) {
   // Allocate and initialize with default values
   int size = instances.size();
   for (int i = 0; i < size; i++) {
@@ -177,8 +179,10 @@ void InitBoolConfigSubGroup(Json::Value& instances, const std::string& group,
   }
 }
 
-std::string GenerateIntGflag(const Json::Value& instances, const std::string& gflag_name,
-                          const std::string& group, const std::string& json_flag) {
+std::string GenerateIntGflag(const Json::Value& instances,
+                             const std::string& json_flag,
+                             const std::string& gflag_name,
+                             const std::string& group) {
   int size = instances.size();
   std::stringstream buff;
   // Append Header
@@ -193,10 +197,10 @@ std::string GenerateIntGflag(const Json::Value& instances, const std::string& gf
 
 // TODO(b/255384531) for using variadic functions
 std::string GenerateIntGflagSubGroup(const Json::Value& instances,
+                                     const std::string& json_flag,
                                      const std::string& gflag_name,
                                      const std::string& group,
-                                     const std::string& subgroup,
-                                     const std::string& json_flag) {
+                                     const std::string& subgroup) {
   int size = instances.size();
   std::stringstream buff;
   // Append Header
@@ -210,9 +214,9 @@ std::string GenerateIntGflagSubGroup(const Json::Value& instances,
 }
 
 std::string GenerateStrGflag(const Json::Value& instances,
+                             const std::string& json_flag,
                              const std::string& gflag_name,
-                             const std::string& group,
-                             const std::string& json_flag) {
+                             const std::string& group) {
   int size = instances.size();
   std::stringstream buff;
   // Append Header
@@ -228,10 +232,10 @@ std::string GenerateStrGflag(const Json::Value& instances,
 }
 
 std::string GenerateStrGflagSubGroup(const Json::Value& instances,
+                                     const std::string& json_flag,
                                      const std::string& gflag_name,
                                      const std::string& group,
-                                     const std::string& subgroup,
-                                     const std::string& json_flag) {
+                                     const std::string& subgroup) {
   int size = instances.size();
   std::stringstream buff;
   // Append Header
@@ -247,9 +251,9 @@ std::string GenerateStrGflagSubGroup(const Json::Value& instances,
 inline std::string BoolToString(bool val) { return val ? "true" : "false"; }
 
 std::string GenerateBoolGflag(const Json::Value& instances,
+                              const std::string& json_flag,
                               const std::string& gflag_name,
-                              const std::string& group,
-                              const std::string& json_flag) {
+                              const std::string& group) {
   int size = instances.size();
   std::stringstream buff;
   // Append Header
@@ -265,10 +269,10 @@ std::string GenerateBoolGflag(const Json::Value& instances,
 }
 
 std::string GenerateBoolGflagSubGroup(const Json::Value& instances,
+                                      const std::string& json_flag,
                                       const std::string& gflag_name,
                                       const std::string& group,
-                                      const std::string& subgroup,
-                                      const std::string& json_flag) {
+                                      const std::string& subgroup) {
   int size = instances.size();
   std::stringstream buff;
   // Append Header

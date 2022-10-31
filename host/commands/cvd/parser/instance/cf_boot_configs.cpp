@@ -62,27 +62,27 @@ Result<void> ValidateBootConfigs(const Json::Value& root) {
 }
 
 void InitBootConfigs(Json::Value& instances) {
-  InitStringConfig(instances, "boot", "extra_bootconfig_args",
-                   CF_DEFAULTS_EXTRA_BOOTCONFIG_ARGS);
-  InitBoolConfig(instances, "boot", "enable_bootanimation",
-                 CF_DEFAULTS_ENABLE_BOOTANIMATION);
-  InitStringConfigSubGroup(instances, "boot", "security", "serial_number",
-                           CF_DEFAULTS_SERIAL_NUMBER);
-  InitStringConfigSubGroup(instances, "boot", "kernel", "extra_kernel_cmdline",
-                           CF_DEFAULTS_EXTRA_KERNEL_CMDLINE);
+  InitStringConfig(instances, "extra_bootconfig_args",
+                   CF_DEFAULTS_EXTRA_BOOTCONFIG_ARGS, "boot");
+  InitBoolConfig(instances, "enable_bootanimation",
+                 CF_DEFAULTS_ENABLE_BOOTANIMATION, "boot");
+  InitStringConfigSubGroup(instances, "serial_number",
+                           CF_DEFAULTS_SERIAL_NUMBER, "boot", "security");
+  InitStringConfigSubGroup(instances, "extra_kernel_cmdline",
+                           CF_DEFAULTS_EXTRA_KERNEL_CMDLINE, "boot", "kernel");
 }
 
 std::vector<std::string> GenerateBootConfigs(const Json::Value& instances) {
   std::vector<std::string> result;
-  result.emplace_back(GenerateStrGflag(instances, "extra_bootconfig_args", "boot",
-                                    "extra_bootconfig_args"));
+  result.emplace_back(GenerateStrGflag(instances, "extra_bootconfig_args",
+                                       "extra_bootconfig_args", "boot"));
   result.emplace_back(GenerateStrGflag(instances, "enable_bootanimation",
-                                       "boot", "enable_bootanimation"));
-  result.emplace_back(GenerateStrGflagSubGroup(instances, "serial_number", "boot",
-                                            "security", "serial_number"));
-  result.emplace_back(GenerateStrGflagSubGroup(instances, "extra_kernel_cmdline",
-                                            "boot", "kernel",
-                                            "extra_kernel_cmdline"));
+                                       "enable_bootanimation", "boot"));
+  result.emplace_back(GenerateStrGflagSubGroup(
+      instances, "serial_number", "serial_number", "boot", "security"));
+  result.emplace_back(
+      GenerateStrGflagSubGroup(instances, "extra_kernel_cmdline",
+                               "extra_kernel_cmdline", "boot", "kernel"));
   return result;
 }
 
