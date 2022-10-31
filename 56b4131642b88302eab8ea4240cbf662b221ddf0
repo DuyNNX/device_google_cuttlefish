@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12518c6b_7e7a5d04",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-31T22:06:18Z",
+      "side": 1,
+      "message": "nit: unrelated change?",
+      "revId": "56b4131642b88302eab8ea4240cbf662b221ddf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "969e492a_fbd3d960",
+        "filename": "host/commands/cvd/server.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-31T22:06:18Z",
+      "side": 1,
+      "message": "This will be overridden by the [`ServerLogger` constructor](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/logger.cpp;l\u003d45;drc\u003d409c9b7096c382d7267814114e124911bf0434ac) which calls `android::base::SetLogging` to install that logger, which lives for the lifetime of the `fruit` injector.",
+      "range": {
+        "startLine": 355,
+        "startChar": 4,
+        "endLine": 355,
+        "endChar": 31
+      },
+      "revId": "56b4131642b88302eab8ea4240cbf662b221ddf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84f71a45_59ff10f8",
+        "filename": "host/commands/cvd/server_logger.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-31T22:06:18Z",
+      "side": 1,
+      "message": "Using [`SetLogger`](https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/logging.h;l\u003d161;drc\u003db45a2ea782074944f79fc388df20b06e01f265f7) instead would lift the requirement of needing to keep track of `argv`.",
+      "range": {
+        "startLine": 58,
+        "startChar": 17,
+        "endLine": 58,
+        "endChar": 28
+      },
+      "revId": "56b4131642b88302eab8ea4240cbf662b221ddf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51bc447f_6c026939",
+        "filename": "host/commands/cvd/server_logger.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-31T22:06:18Z",
+      "side": 1,
+      "message": "nit: `std::cerr \u003c\u003c output_string;` avoids having to go through C APIs and `char*` strings.",
+      "range": {
+        "startLine": 106,
+        "startChar": 6,
+        "endLine": 106,
+        "endChar": 43
+      },
+      "revId": "56b4131642b88302eab8ea4240cbf662b221ddf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a669f1b_f69d2606",
+        "filename": "host/commands/cvd/server_logger.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-10-31T22:06:18Z",
+      "side": 1,
+      "message": "Can this be combined with `cvd/logger.h`? It seems like these are serving similar purposes.",
+      "revId": "56b4131642b88302eab8ea4240cbf662b221ddf0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
