@@ -206,6 +206,29 @@
       },
       "revId": "b293faef0c2f3cbf6bb854421c9a309b5a2a6d2f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e72c2f13_d836e5a2",
+        "filename": "host/commands/cvd/selector/selector_flags_parser.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-01T00:09:37Z",
+      "side": 1,
+      "message": "Rather than constructing a gflags argument string only to feed into `calculator.FromFlags`, would it work to instead call the setters like [`BaseInstanceNum`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/config/instance_nums.h;l\u003d35;drc\u003dab589246d5d3780e73a26a839a70dbffe2c1f560) directly?\n\nAt that point, is `SetField` necessary to define?",
+      "range": {
+        "startLine": 330,
+        "startChar": 2,
+        "endLine": 330,
+        "endChar": 43
+      },
+      "revId": "b293faef0c2f3cbf6bb854421c9a309b5a2a6d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
