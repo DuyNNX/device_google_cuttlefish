@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17e8f3e5_2795d034",
+        "filename": "host/commands/cvd/selector/selector_cmdline_parser.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-01T00:06:52Z",
+      "side": 1,
+      "message": "What do you think of using [`std::variant`](https://en.cppreference.com/w/cpp/utility/variant) here? That way it represents the construct of \"some number of instances\" or \"these specific instance ids\" without overlap.",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 125,
+        "endChar": 4
+      },
+      "revId": "b293faef0c2f3cbf6bb854421c9a309b5a2a6d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a09f7251_1822dc1c",
+        "filename": "host/commands/cvd/selector/selector_cmdline_parser.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-01T00:06:52Z",
+      "side": 1,
+      "message": "nit: not the entire `cvd` server process, right?\n\nWhen code uses `CF_EXPECT` everywhere it propagates errors up, but technically any place in the code could choose to have failure handling and recovery logic over the `Result`s.",
+      "range": {
+        "startLine": 127,
+        "startChar": 50,
+        "endLine": 127,
+        "endChar": 74
+      },
+      "revId": "b293faef0c2f3cbf6bb854421c9a309b5a2a6d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58651994_82e4852c",
+        "filename": "host/commands/cvd/selector/selector_cmdline_parser.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-01T00:06:52Z",
+      "side": 1,
+      "message": "What do you think of applying the [argument struct concept](https://abseil.io/tips/173) used with `InstanceIdsParams` to these functions as well?",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 52
+      },
+      "revId": "b293faef0c2f3cbf6bb854421c9a309b5a2a6d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9baf4d59_37f5b94e",
+        "filename": "host/commands/cvd/selector/selector_flags_parser.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-01T00:06:52Z",
+      "side": 1,
+      "message": "nit: [`ParseUint`](https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/parseint.h;l\u003d35;drc\u003db7c6e5a1840a0f5875e0bbe839545ef1849ce564) includes the negative check.",
+      "range": {
+        "startLine": 196,
+        "startChar": 22,
+        "endLine": 196,
+        "endChar": 30
+      },
+      "revId": "b293faef0c2f3cbf6bb854421c9a309b5a2a6d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "074be97b_95f19ab1",
+        "filename": "host/commands/cvd/selector/selector_flags_parser.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-01T00:06:52Z",
+      "side": 1,
+      "message": "nit: can this use [`android::base::ConsumePrefix`](https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/strings.h;l\u003d132;drc\u003d50251b5af2588301c8a477ea5a7f6b7d0050c49c)?",
+      "range": {
+        "startLine": 207,
+        "startChar": 2,
+        "endLine": 210,
+        "endChar": 67
+      },
+      "revId": "b293faef0c2f3cbf6bb854421c9a309b5a2a6d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e18a1a7_66a8c5c1",
+        "filename": "host/commands/cvd/selector/selector_flags_parser.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-01T00:06:52Z",
+      "side": 1,
+      "message": "nit: [`ParseUint`](https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/parseint.h;l\u003d35;drc\u003db7c6e5a1840a0f5875e0bbe839545ef1849ce564) includes the negative check.",
+      "range": {
+        "startLine": 212,
+        "startChar": 22,
+        "endLine": 212,
+        "endChar": 30
+      },
+      "revId": "b293faef0c2f3cbf6bb854421c9a309b5a2a6d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32550690_292580bb",
+        "filename": "host/commands/cvd/selector/selector_flags_parser.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-01T00:06:52Z",
+      "side": 1,
+      "message": "`base` is already a `std::optional\u003cunsigned\u003e`, is the `*` or `+ 1` going to change it to a different type of integer?",
+      "range": {
+        "startLine": 241,
+        "startChar": 16,
+        "endLine": 241,
+        "endChar": 37
+      },
+      "revId": "b293faef0c2f3cbf6bb854421c9a309b5a2a6d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e13b267_586da522",
+        "filename": "host/commands/cvd/selector/selector_flags_parser.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-01T00:06:52Z",
+      "side": 1,
+      "message": "Can this be done through a different mechanism than output arguments? The [style guide](https://google.github.io/styleguide/cppguide.html#Inputs_and_Outputs) writes\n\n\u003e The output of a C++ function is naturally provided via a return value and sometimes via output parameters (or in/out parameters).\n\u003e\n\u003e Prefer using return values over output parameters: they improve readability, and often provide the same or better performance.\n\nabseil.io/tips/176 also talks about this.\n\nI have to say I\u0027m not seeing a good alternative considering the limited API of `std::vector` though...",
+      "range": {
+        "startLine": 247,
+        "startChar": 21,
+        "endLine": 247,
+        "endChar": 65
+      },
+      "revId": "b293faef0c2f3cbf6bb854421c9a309b5a2a6d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98f069b4_ebb7cfd4",
+        "filename": "host/commands/cvd/selector/selector_flags_parser.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-01T00:06:52Z",
+      "side": 1,
+      "message": "`CF_EXPECT_EQ` would also help automatically write some of the error message here.",
+      "range": {
+        "startLine": 274,
+        "startChar": 6,
+        "endLine": 274,
+        "endChar": 15
+      },
+      "revId": "b293faef0c2f3cbf6bb854421c9a309b5a2a6d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
