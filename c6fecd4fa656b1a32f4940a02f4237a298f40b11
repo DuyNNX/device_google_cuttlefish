@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1c524d5_2af0f03d",
+        "filename": "host/frontend/webrtc/libdevice/data_channels.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-01T23:33:09Z",
+      "side": 1,
+      "message": "I don\u0027t understand the distinction between the various classes that are all common parts of the hierarchy, i.e. `DataChannelHandler`, `DataChannelHandlerInner`, and `DataChannelHandlerImpl`. I\u0027m wondering if they can be combined into one class:\n\n```\nclass DataChannelHandler : public webrtc::DataChannelObserver {\n public:\n  DataChannelHandler(\n      rtc::scoped_refptr\u003cwebrtc::DataChannelInterface\u003e channel,\n      std::shared_ptr\u003cConnectionObserver\u003e observer);\n  virtual ~DataChannelHandler() \u003d default;\n  \n  void OnStateChange() final override;\n  void OnMessage(const webrtc::DataBuffer \u0026msg) final override;\n\n protected:\n  // Provide access to the underlying data channel and the connection observer.\n  rtc::scoped_refptr\u003cwebrtc::DataChannelInterface\u003e channel() final;\n  std::shared_ptr\u003cConnectionObserver\u003e observer() final;\n  \n  bool Send(const uint8_t *msg, size_t size, bool binary) final;\n  bool Send(const Json::Value \u0026message) final;\n  \n  std::function\u003cbool(const uint8_t *, size_t len)\u003e GetBinarySender() final;\n  std::function\u003cbool(const Json::Value \u0026)\u003e GetJSONSender() final;\n  \n private:\n  // Subclasses must override this to process messages.\n  virtual void OnMessageInner(const webrtc::DataBuffer \u0026msg) \u003d 0;\n  // Some subclasses may override this to defer some work until the channel is\n  // actually used.\n  virtual void OnFirstMessage() {}\n  virtual void OnStateChangeInner(webrtc::DataChannelInterface::DataState) {}\n  \n  bool first_msg_received_ \u003d false;\n  rtc::scoped_refptr\u003cwebrtc::DataChannelInterface\u003e channel_;\n  std::shared_ptr\u003cConnectionObserver\u003e observer_;\n};\n```\n\nThen other classes like `InputChannelHandler` extend from `DataChannelHandler` and override the `private` `virtual` members, using the `protected` `final` members as support functions. `OnDataChannelOpen` then creates the subclass directly.\n\n`OnMessage` and `OnStateChange` can be implemented to call the class\u0027s own `virtual` methods, rather than getting them through a template.",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 24
+      },
+      "revId": "c6fecd4fa656b1a32f4940a02f4237a298f40b11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ba56053_6603f66b",
+        "filename": "host/frontend/webrtc/libdevice/data_channels.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-01T23:33:09Z",
+      "side": 1,
+      "message": "Does the `DataChannelHandlerInner` interface allow doing something at channel open? Would that be in the constructor?",
+      "range": {
+        "startLine": 236,
+        "startChar": 4,
+        "endLine": 237,
+        "endChar": 23
+      },
+      "revId": "c6fecd4fa656b1a32f4940a02f4237a298f40b11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84593203_b1f8721d",
+        "filename": "host/frontend/webrtc/libdevice/data_channels.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-01T23:33:09Z",
+      "side": 1,
+      "message": "nit: bad copy paste?",
+      "range": {
+        "startLine": 284,
+        "startChar": 45,
+        "endLine": 284,
+        "endChar": 55
+      },
+      "revId": "c6fecd4fa656b1a32f4940a02f4237a298f40b11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
