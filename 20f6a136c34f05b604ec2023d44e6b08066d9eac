@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "486d3650_31ff9bea",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-01T22:00:54Z",
+      "side": 1,
+      "message": "nit: `ParseBool` following the [style guide](https://google.github.io/styleguide/cppguide.html#Function_Names)\n\u003e Ordinarily, functions should start with a capital letter and have a capital letter for each new word.",
+      "range": {
+        "startLine": 574,
+        "startChar": 13,
+        "endLine": 574,
+        "endChar": 23
+      },
+      "revId": "20f6a136c34f05b604ec2023d44e6b08066d9eac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
