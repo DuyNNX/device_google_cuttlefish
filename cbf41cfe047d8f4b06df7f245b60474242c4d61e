@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d194a06b_e0ce80e2",
+        "filename": "host/frontend/webrtc/doc/interface.dot",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-11-01T16:47:35Z",
+      "side": 1,
+      "message": "`operator [label \u003d \"Host Orchestrator\"]`",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 10
+      },
+      "revId": "cbf41cfe047d8f4b06df7f245b60474242c4d61e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c751ddf_49318de0",
+        "filename": "host/frontend/webrtc/doc/interface.dot",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-11-01T16:47:35Z",
+      "side": 1,
+      "message": "The `operator` and the `operator_socket` are part of the host packages, not AOSP. Could we put them in a box?\nWe should probably have 3 separate areas:\n- host package\n- android\n- the rest",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 17
+      },
+      "revId": "cbf41cfe047d8f4b06df7f245b60474242c4d61e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4973c16a_10ef4d26",
+        "filename": "host/frontend/webrtc/doc/interface.dot",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-11-01T16:47:35Z",
+      "side": 1,
+      "message": "`operator_proxy` is started by `run_cvd` and then they don\u0027t talk again until stop time, should there be a line too?",
+      "range": {
+        "startLine": 41,
+        "startChar": 12,
+        "endLine": 41,
+        "endChar": 19
+      },
+      "revId": "cbf41cfe047d8f4b06df7f245b60474242c4d61e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
