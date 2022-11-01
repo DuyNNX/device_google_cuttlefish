@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1537dc3_8d20e917",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-11-01T12:42:16Z",
+      "side": 1,
+      "message": "Can you add the bud id?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 39
+      },
+      "revId": "8d2f7cc63ff0c01b060824b76df215150521fe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63269c59_9375e619",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-11-01T12:42:16Z",
+      "side": 1,
+      "message": "Can you test this on kernel presubmits? I want to make sure that the dlkm loader gracefully fails to load any modules from vendor dlkm when the kernel has been loaded with the majority of modules.\n\nI suspect there may be issues when running android14-5.15 presubmits since those kernel modules checked in will inconsistently be compatible with the kernel from the presubmit run.\n\nIn which case - the problem here becomes preventing the dlkm_loader from loading modules out of vendor_dlkm during kernel presubmits.",
+      "revId": "8d2f7cc63ff0c01b060824b76df215150521fe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e755de5f_8665143f",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 10
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-11-01T12:42:16Z",
+      "side": 1,
+      "message": "Can you replace these tabs with spaces?\n\nThe entirety of this file uses spaces for indentation (and so do the majority of .mk\u0027s) we have.",
+      "range": {
+        "startLine": 347,
+        "startChar": 0,
+        "endLine": 353,
+        "endChar": 8
+      },
+      "revId": "8d2f7cc63ff0c01b060824b76df215150521fe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63d85fd1_c7a77cc4",
+        "filename": "shared/sepolicy/vendor/dlkm_loader.te",
+        "patchSetId": 10
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-11-01T12:42:16Z",
+      "side": 1,
+      "message": "Why does the loader need write access? I remember the sepolicy violation from your presubmit runs but I don\u0027t remember why that is.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 33
+      },
+      "revId": "8d2f7cc63ff0c01b060824b76df215150521fe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
