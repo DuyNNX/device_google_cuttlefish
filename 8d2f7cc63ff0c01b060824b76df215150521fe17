@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7c194144_6ac863be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2022-11-01T21:11:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1537dc3_8d20e917",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 39
+      },
+      "revId": "8d2f7cc63ff0c01b060824b76df215150521fe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "63269c59_9375e619",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 10
@@ -54,6 +78,30 @@
       "writtenOn": "2022-11-01T12:42:16Z",
       "side": 1,
       "message": "Can you replace these tabs with spaces?\n\nThe entirety of this file uses spaces for indentation (and so do the majority of .mk\u0027s) we have.",
+      "range": {
+        "startLine": 347,
+        "startChar": 0,
+        "endLine": 353,
+        "endChar": 8
+      },
+      "revId": "8d2f7cc63ff0c01b060824b76df215150521fe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8718f0e_23218ebf",
+        "filename": "shared/BoardConfig.mk",
+        "patchSetId": 10
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2022-11-01T21:11:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e755de5f_8665143f",
       "range": {
         "startLine": 347,
         "startChar": 0,
