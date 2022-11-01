@@ -164,6 +164,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0cbb8ba5_28a07951",
+        "filename": "host/frontend/webrtc/libdevice/client_handler.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-11-01T23:01:10Z",
+      "side": 1,
+      "message": "nit: Json::Value\u0026 msg?",
+      "range": {
+        "startLine": 709,
+        "startChar": 46,
+        "endLine": 709,
+        "endChar": 62
+      },
+      "revId": "30fee8ae9c3060820e333eeac744fd9de175f7dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "93353f3b_53c7afce",
         "filename": "host/frontend/webrtc/libdevice/client_handler.cpp",
         "patchSetId": 8
