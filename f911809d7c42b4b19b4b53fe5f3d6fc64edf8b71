@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47a6f66a_c978d963",
+        "filename": "host/commands/cvd/unittests/selector/test_cvd_selector_parser_substring.cpp",
+        "patchSetId": 11
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-11-01T20:07:58Z",
+      "side": 1,
+      "message": "Did we intentionally skip these two test cases ?\n\nSubstringTestInput{\"c v --name cvd d\", true},\nSubstringTestInput{\"c --name cvd v\", true},",
+      "range": {
+        "startLine": 62,
+        "startChar": 20,
+        "endLine": 68,
+        "endChar": 69
+      },
+      "revId": "f911809d7c42b4b19b4b53fe5f3d6fc64edf8b71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
