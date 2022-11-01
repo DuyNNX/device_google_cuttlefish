@@ -133,6 +133,30 @@
       },
       "revId": "8d2f7cc63ff0c01b060824b76df215150521fe17",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcb9dfd0_69272619",
+        "filename": "shared/sepolicy/vendor/dlkm_loader.te",
+        "patchSetId": 10
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1710792
+      },
+      "writtenOn": "2022-11-01T21:11:45Z",
+      "side": 1,
+      "message": "The violation was \n\n```\n10-31 20:28:21.503   261   261 I auditd  : type\u003d1400 audit(0.0:4): avc: denied { write } for comm\u003d\"dlkm_loader\" scontext\u003du:r:dlkm_loader:s0 tcontext\u003du:r:dlkm_loader:s0 tclass\u003dkey permissive\u003d0\n```\n\nlikely caused by dlkm_loader trying to load signed kernel modules",
+      "parentUuid": "63d85fd1_c7a77cc4",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 33
+      },
+      "revId": "8d2f7cc63ff0c01b060824b76df215150521fe17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
