@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a643c2a_82fc8ab4",
+        "filename": "host/frontend/webrtc/doc/linkage.dot",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-01T01:58:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f7495b0_835f995a",
+      "revId": "df3d4ec545f4d9489c1ff2bbc3cf607ddff280fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3a8644e_b0f02dad",
@@ -214,6 +232,30 @@
       "side": 1,
       "message": "Will resolve when addressed in aosp/2276082",
       "parentUuid": "fdddfc99_3c6100f3",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 21
+      },
+      "revId": "df3d4ec545f4d9489c1ff2bbc3cf607ddff280fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e961742a_e1e9bfda",
+        "filename": "host/frontend/webrtc/doc/linkage.dot",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-01T01:58:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ef289c5_71df5456",
       "range": {
         "startLine": 30,
         "startChar": 2,
