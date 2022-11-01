@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e639c739_4cb36cd1",
+        "filename": "host/commands/cvd/parser/cf_configs_common.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-01T00:14:41Z",
+      "side": 1,
+      "message": "Based on the suggestion to use [variadic templates](https://en.cppreference.com/w/cpp/language/parameter_pack) ([example 1](https://godbolt.org/z/jW9aGGhMd), [example 2](https://godbolt.org/z/7zPdbe9s6)), it seems better to have `group` as the second-to-last argument, and `json_flag` as the last argument. This makes it easier to work with the variadic template and also makes the argument order match the nesting in the json structure.",
+      "range": {
+        "startLine": 30,
+        "startChar": 31,
+        "endLine": 30,
+        "endChar": 57
+      },
+      "revId": "d9d5e7117697044f466aa2007c71c18ac59eedb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
