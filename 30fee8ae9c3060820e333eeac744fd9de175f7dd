@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47529ecc_9b9ae588",
+        "filename": "host/frontend/webrtc/libcommon/connection_controller.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-01T22:59:49Z",
+      "side": 1,
+      "message": "Can this report `error.type()` as well, in case there is extra information there?\n\nSame for the other `webrtc::RTCError`-handling functions below.",
+      "range": {
+        "startLine": 127,
+        "startChar": 57,
+        "endLine": 127,
+        "endChar": 72
+      },
+      "revId": "30fee8ae9c3060820e333eeac744fd9de175f7dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a39c79b_17ad94ae",
+        "filename": "host/frontend/webrtc/libcommon/connection_controller.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-01T22:59:49Z",
+      "side": 1,
+      "message": "nit: please address these warnings",
+      "range": {
+        "startLine": 199,
+        "startChar": 46,
+        "endLine": 199,
+        "endChar": 71
+      },
+      "revId": "30fee8ae9c3060820e333eeac744fd9de175f7dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73ddcea3_c0626712",
+        "filename": "host/frontend/webrtc/libcommon/connection_controller.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-01T22:59:49Z",
+      "side": 1,
+      "message": "nit: can remove a warning here by leaving out the argument name",
+      "range": {
+        "startLine": 422,
+        "startChar": 43,
+        "endLine": 422,
+        "endChar": 53
+      },
+      "revId": "30fee8ae9c3060820e333eeac744fd9de175f7dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09f82119_5963d8f3",
+        "filename": "host/frontend/webrtc/libcommon/connection_controller.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-01T22:59:49Z",
+      "side": 1,
+      "message": "Is `nullptr` a valid input here? Otherwise, can this be a reference?",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 37
+      },
+      "revId": "30fee8ae9c3060820e333eeac744fd9de175f7dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9af102a_a9168c0d",
+        "filename": "host/frontend/webrtc/libcommon/connection_controller.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-01T22:59:49Z",
+      "side": 1,
+      "message": "Should this have a virtual default destructor?",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 10
+      },
+      "revId": "30fee8ae9c3060820e333eeac744fd9de175f7dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cd7e04e_2f19e9c3",
+        "filename": "host/frontend/webrtc/libcommon/utils.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-01T22:59:49Z",
+      "side": 1,
+      "message": "Something for a future refactoring, but rather than the two-step validate then extract, what do you think of combining these into a single handler, something like\n\n```\nauto candidate_json \u003d CF_EXPECT(JsonMember\u003cJson::Value\u003e(message, \"candidate\"));\n...\nauto mid \u003d CF_EXPECT(JsonMember\u003cstd::string\u003e(candidate_json, \"sdpMid\"));\n...\nauto line_index \u003d CF_EXPECT(JsonMember\u003cint\u003e(candidate_json, \"sdpMLineIndex\"));\n```",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 79
+      },
+      "revId": "30fee8ae9c3060820e333eeac744fd9de175f7dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f366090_be043098",
+        "filename": "host/frontend/webrtc/libcommon/utils.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-01T22:59:49Z",
+      "side": 1,
+      "message": "nit: `CF_EXPECT` works on `bool` types as well, so this could also be\n```\nCF_EXPECT(server.isMember(\"urls\") \u0026\u0026 server[\"urls\"].isArray(), ...)\n```",
+      "range": {
+        "startLine": 133,
+        "startChar": 6,
+        "endLine": 133,
+        "endChar": 20
+      },
+      "revId": "30fee8ae9c3060820e333eeac744fd9de175f7dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93353f3b_53c7afce",
+        "filename": "host/frontend/webrtc/libdevice/client_handler.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-01T22:59:49Z",
+      "side": 1,
+      "message": "I\u0027m confused by this change: `AddDisplay` has some extra logic that tracks the returned `rtc::scoped_refptr` in a collection, but `AddTrack` doesn\u0027t store it anywhere in this class and this is dropping the return value as well. Are these tracks stored anywhere else or are they getting created and then immediately going out of scope and being destroyed here? Is the state tracking inside the `PeerConnectionInterface` implementation?",
+      "range": {
+        "startLine": 724,
+        "startChar": 2,
+        "endLine": 730,
+        "endChar": 3
+      },
+      "revId": "30fee8ae9c3060820e333eeac744fd9de175f7dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "609cbf4f_d0be4164",
+        "filename": "host/frontend/webrtc/libdevice/client_handler.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-01T22:59:49Z",
+      "side": 1,
+      "message": "As a way of cutting down the error spam something I\u0027ve been [trying](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/start/main.cc;l\u003d303;drc\u003d8b7a6b22dd620603d79e2e5c4748f83b8c2c12f1) is putting `Message()` on `ERROR` and `Trace()` on `DEBUG`, what do you think?",
+      "range": {
+        "startLine": 768,
+        "startChar": 4,
+        "endLine": 768,
+        "endChar": 68
+      },
+      "revId": "30fee8ae9c3060820e333eeac744fd9de175f7dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d78d6b6b_9d7dc57a",
+        "filename": "host/frontend/webrtc/libdevice/streamer.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-01T22:59:49Z",
+      "side": 1,
+      "message": "nit: this should be `return CF_EXPECT(...)`, otherwise `Streamer::Impl::Build` will be left out of the stack trace.",
+      "range": {
+        "startLine": 637,
+        "startChar": 2,
+        "endLine": 637,
+        "endChar": 30
+      },
+      "revId": "30fee8ae9c3060820e333eeac744fd9de175f7dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
