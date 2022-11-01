@@ -52,6 +52,24 @@
       "parentUuid": "29548a90_f23140f2",
       "revId": "2ebb9f35eec3d2f45ca8b206f101a0045859e114",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "910cb369_a37eb94d",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-11-01T20:45:59Z",
+      "side": 0,
+      "message": "Moved to separate CL for better history https://android-review.googlesource.com/c/device/google/cuttlefish/+/2280692",
+      "parentUuid": "7c9a350b_8b0735f1",
+      "revId": "2ebb9f35eec3d2f45ca8b206f101a0045859e114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
