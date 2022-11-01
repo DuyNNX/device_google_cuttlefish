@@ -16,6 +16,29 @@
       "message": "Thanks for reviewing!",
       "revId": "ebabb0e6f9be149ae5ab8d8a05a3abfe7cd725bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "706361d6_d4e6c0c9",
+        "filename": "host/frontend/webrtc/doc/graphics.dot",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-11-01T00:56:53Z",
+      "side": 1,
+      "message": "nit: space after `/`",
+      "range": {
+        "startLine": 12,
+        "startChar": 52,
+        "endLine": 12,
+        "endChar": 53
+      },
+      "revId": "ebabb0e6f9be149ae5ab8d8a05a3abfe7cd725bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
