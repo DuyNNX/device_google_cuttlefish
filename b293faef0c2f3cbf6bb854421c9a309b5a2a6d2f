@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93cf5d56_27028794",
+        "filename": "host/commands/cvd/selector/selector_cmdline_parser.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-02T21:29:34Z",
+      "side": 1,
+      "message": "Thank you! I guess the suggestion surely makes sense. The `n_instances` field has to be set only when we can\u0027t figure out `instance_ids` but there is some requirements for the number of instances. If we have `instance_ids`, `instance_ids.size()` is sufficient.\n\nI think, however, that, as we prefer `struct` over `pair/tuple`, it may be okay to give each field a meaningful name for reader. In general, there might be advantages of using `parsed_result.n_instances` over:\n```\nunsigned destination;\nif (std::hold_alternative\u003cunsigned\u003e(parsed_result) {\n  destination \u003d std::get\u003cunsigned\u003e(parsed_result);\n} else {\n  destination \u003d std::get\u003cstd::unordered_set\u003cunsigned\u003e\u003e(parsed_result).size();\n}\n```",
+      "parentUuid": "17e8f3e5_2795d034",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 125,
+        "endChar": 4
+      },
+      "revId": "b293faef0c2f3cbf6bb854421c9a309b5a2a6d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a09f7251_1822dc1c",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-01T00:06:52Z",
       "side": 1,
       "message": "nit: not the entire `cvd` server process, right?\n\nWhen code uses `CF_EXPECT` everywhere it propagates errors up, but technically any place in the code could choose to have failure handling and recovery logic over the `Result`s.",
+      "range": {
+        "startLine": 127,
+        "startChar": 50,
+        "endLine": 127,
+        "endChar": 74
+      },
+      "revId": "b293faef0c2f3cbf6bb854421c9a309b5a2a6d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f035c801_74d9da1d",
+        "filename": "host/commands/cvd/selector/selector_cmdline_parser.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-02T21:29:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a09f7251_1822dc1c",
       "range": {
         "startLine": 127,
         "startChar": 50,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5597efb5_eea4664a",
+        "filename": "host/commands/cvd/selector/selector_cmdline_parser.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-02T21:29:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58651994_82e4852c",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 52
+      },
+      "revId": "b293faef0c2f3cbf6bb854421c9a309b5a2a6d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9baf4d59_37f5b94e",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-11-01T00:06:52Z",
       "side": 1,
       "message": "nit: [`ParseUint`](https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/parseint.h;l\u003d35;drc\u003db7c6e5a1840a0f5875e0bbe839545ef1849ce564) includes the negative check.",
+      "range": {
+        "startLine": 196,
+        "startChar": 22,
+        "endLine": 196,
+        "endChar": 30
+      },
+      "revId": "b293faef0c2f3cbf6bb854421c9a309b5a2a6d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "091d0c5f_bbaef657",
+        "filename": "host/commands/cvd/selector/selector_flags_parser.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-02T21:29:34Z",
+      "side": 1,
+      "message": "I guess 0 is not allowed as well, and the type was anyway std::int32_t, and there might be chances that `ParseInt` changes in the future, it\u0027d be okay to say:\n```\nif (!(parsed \u003e 0)) { // this is an error }\n```",
+      "parentUuid": "9baf4d59_37f5b94e",
       "range": {
         "startLine": 196,
         "startChar": 22,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7a7c2d1_5f530940",
+        "filename": "host/commands/cvd/selector/selector_flags_parser.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-02T21:29:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "074be97b_95f19ab1",
+      "range": {
+        "startLine": 207,
+        "startChar": 2,
+        "endLine": 210,
+        "endChar": 67
+      },
+      "revId": "b293faef0c2f3cbf6bb854421c9a309b5a2a6d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e18a1a7_66a8c5c1",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-11-01T00:06:52Z",
       "side": 1,
       "message": "nit: [`ParseUint`](https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/parseint.h;l\u003d35;drc\u003db7c6e5a1840a0f5875e0bbe839545ef1849ce564) includes the negative check.",
+      "range": {
+        "startLine": 212,
+        "startChar": 22,
+        "endLine": 212,
+        "endChar": 30
+      },
+      "revId": "b293faef0c2f3cbf6bb854421c9a309b5a2a6d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7f9f8c8_553be1aa",
+        "filename": "host/commands/cvd/selector/selector_flags_parser.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-02T21:29:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3e18a1a7_66a8c5c1",
       "range": {
         "startLine": 212,
         "startChar": 22,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeebdf4d_5fbcb239",
+        "filename": "host/commands/cvd/selector/selector_flags_parser.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-02T21:29:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32550690_292580bb",
+      "range": {
+        "startLine": 241,
+        "startChar": 16,
+        "endLine": 241,
+        "endChar": 37
+      },
+      "revId": "b293faef0c2f3cbf6bb854421c9a309b5a2a6d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e13b267_586da522",
@@ -175,6 +343,30 @@
       "writtenOn": "2022-11-01T00:06:52Z",
       "side": 1,
       "message": "Can this be done through a different mechanism than output arguments? The [style guide](https://google.github.io/styleguide/cppguide.html#Inputs_and_Outputs) writes\n\n\u003e The output of a C++ function is naturally provided via a return value and sometimes via output parameters (or in/out parameters).\n\u003e\n\u003e Prefer using return values over output parameters: they improve readability, and often provide the same or better performance.\n\nabseil.io/tips/176 also talks about this.\n\nI have to say I\u0027m not seeing a good alternative considering the limited API of `std::vector` though...",
+      "range": {
+        "startLine": 247,
+        "startChar": 21,
+        "endLine": 247,
+        "endChar": 65
+      },
+      "revId": "b293faef0c2f3cbf6bb854421c9a309b5a2a6d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16bce266_d839f658",
+        "filename": "host/commands/cvd/selector/selector_flags_parser.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-02T21:29:34Z",
+      "side": 1,
+      "message": "Thank you for the code reviews! I guess I\u0027d leave this as is.\n\nWhile using return values is preferred, I am not sure what\u0027d be better alternative here, either. Besides, this one is either lambda function or a very short static method.",
+      "parentUuid": "2e13b267_586da522",
       "range": {
         "startLine": 247,
         "startChar": 21,
@@ -208,6 +400,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "facba9ac_02ab8d0d",
+        "filename": "host/commands/cvd/selector/selector_flags_parser.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-02T21:29:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98f069b4_ebb7cfd4",
+      "range": {
+        "startLine": 274,
+        "startChar": 6,
+        "endLine": 274,
+        "endChar": 15
+      },
+      "revId": "b293faef0c2f3cbf6bb854421c9a309b5a2a6d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e72c2f13_d836e5a2",
@@ -221,6 +437,30 @@
       "writtenOn": "2022-11-01T00:09:37Z",
       "side": 1,
       "message": "Rather than constructing a gflags argument string only to feed into `calculator.FromFlags`, would it work to instead call the setters like [`BaseInstanceNum`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/config/instance_nums.h;l\u003d35;drc\u003dab589246d5d3780e73a26a839a70dbffe2c1f560) directly?\n\nAt that point, is `SetField` necessary to define?",
+      "range": {
+        "startLine": 330,
+        "startChar": 2,
+        "endLine": 330,
+        "endChar": 43
+      },
+      "revId": "b293faef0c2f3cbf6bb854421c9a309b5a2a6d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f238bd61_ed69bdfa",
+        "filename": "host/commands/cvd/selector/selector_flags_parser.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-02T21:29:34Z",
+      "side": 1,
+      "message": "Thank you for the code review. The reason was as follows. I thought that using `BaseInstanceNum` and the friends would imply that the sort-of flag parsing logic is duplicated. I wanted to avoid the duplication.\n\n`--base_instance_num` could be either given or not. So could all the other two flags. Effectively, at this scope, each flag is given as `std::optional\u003cstd::string\u003e`. \n\nIf we use `BaseInstanceNum()` et al, I guess we do these outside the `calculator`:\n 1. See if the flags are set or not\n 2. Parse the flags to `std::int32_t` for `--base_instance_num` and `--num_instances`. \n\nI guess these logic are already implemented in `FromFlags()`. I tried to reuse it.",
+      "parentUuid": "e72c2f13_d836e5a2",
       "range": {
         "startLine": 330,
         "startChar": 2,
