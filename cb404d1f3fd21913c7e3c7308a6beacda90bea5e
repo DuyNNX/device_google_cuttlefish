@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63781b5f_5a51d33f",
+        "filename": "tests/hal/hal_implementation_test.cpp",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2022-11-02T23:14:36Z",
+      "side": 1,
+      "message": "We will want to add the bluetooth HIDL interface here since we are removing the HIDL impl.\nIf you are building/launching cuttlefish then `atest hal_implementation_test` will run this.",
+      "range": {
+        "startLine": 27,
+        "startChar": 35,
+        "endLine": 27,
+        "endChar": 52
+      },
+      "revId": "cb404d1f3fd21913c7e3c7308a6beacda90bea5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
