@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84fb65d2_94a8c929",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1076123
+      },
+      "writtenOn": "2022-11-02T03:15:50Z",
+      "side": 1,
+      "message": "I\u0027ll re-enable this test after the rest of the AIDL support lands.\n\nThanks!",
+      "revId": "4f5e8ad528b5863368de4cbb2d99c3b63e33cd81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
