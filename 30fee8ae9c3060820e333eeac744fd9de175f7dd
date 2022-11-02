@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eba189c6_d5835169",
+        "filename": "host/frontend/webrtc/libcommon/connection_controller.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-11-02T22:14:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47529ecc_9b9ae588",
+      "range": {
+        "startLine": 127,
+        "startChar": 57,
+        "endLine": 127,
+        "endChar": 72
+      },
+      "revId": "30fee8ae9c3060820e333eeac744fd9de175f7dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a39c79b_17ad94ae",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cae29b3a_26e89503",
+        "filename": "host/frontend/webrtc/libcommon/connection_controller.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-11-02T22:14:33Z",
+      "side": 1,
+      "message": "Done where I could, some of this functions/lambdas are required to have that signature by the webrtc library.",
+      "parentUuid": "2a39c79b_17ad94ae",
+      "range": {
+        "startLine": 199,
+        "startChar": 46,
+        "endLine": 199,
+        "endChar": 71
+      },
+      "revId": "30fee8ae9c3060820e333eeac744fd9de175f7dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73ddcea3_c0626712",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-11-01T22:59:49Z",
       "side": 1,
       "message": "nit: can remove a warning here by leaving out the argument name",
+      "range": {
+        "startLine": 422,
+        "startChar": 43,
+        "endLine": 422,
+        "endChar": 53
+      },
+      "revId": "30fee8ae9c3060820e333eeac744fd9de175f7dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "996a27d2_671f3a7d",
+        "filename": "host/frontend/webrtc/libcommon/connection_controller.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-11-02T22:14:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73ddcea3_c0626712",
       "range": {
         "startLine": 422,
         "startChar": 43,
@@ -139,6 +211,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dad6fe2f_05c7fd54",
+        "filename": "host/frontend/webrtc/libcommon/utils.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-11-02T22:14:33Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "3cd7e04e_2f19e9c3",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 79
+      },
+      "revId": "30fee8ae9c3060820e333eeac744fd9de175f7dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f366090_be043098",
@@ -152,6 +248,30 @@
       "writtenOn": "2022-11-01T22:59:49Z",
       "side": 1,
       "message": "nit: `CF_EXPECT` works on `bool` types as well, so this could also be\n```\nCF_EXPECT(server.isMember(\"urls\") \u0026\u0026 server[\"urls\"].isArray(), ...)\n```",
+      "range": {
+        "startLine": 133,
+        "startChar": 6,
+        "endLine": 133,
+        "endChar": 20
+      },
+      "revId": "30fee8ae9c3060820e333eeac744fd9de175f7dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e7ea283_4ec65a86",
+        "filename": "host/frontend/webrtc/libcommon/utils.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-11-02T22:14:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f366090_be043098",
       "range": {
         "startLine": 133,
         "startChar": 6,
@@ -232,6 +352,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a44519f_07cc3401",
+        "filename": "host/frontend/webrtc/libdevice/client_handler.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-11-02T22:14:33Z",
+      "side": 1,
+      "message": "Good catch!\nThe sender shouldn\u0027t be discarded here for display tracks.",
+      "parentUuid": "93353f3b_53c7afce",
+      "range": {
+        "startLine": 724,
+        "startChar": 2,
+        "endLine": 730,
+        "endChar": 3
+      },
+      "revId": "30fee8ae9c3060820e333eeac744fd9de175f7dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "609cbf4f_d0be4164",
@@ -255,6 +399,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bbdd83c_09bd4ce9",
+        "filename": "host/frontend/webrtc/libdevice/client_handler.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 768,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-11-02T22:14:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "609cbf4f_d0be4164",
+      "range": {
+        "startLine": 768,
+        "startChar": 4,
+        "endLine": 768,
+        "endChar": 68
+      },
+      "revId": "30fee8ae9c3060820e333eeac744fd9de175f7dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d78d6b6b_9d7dc57a",
@@ -268,6 +436,30 @@
       "writtenOn": "2022-11-01T22:59:49Z",
       "side": 1,
       "message": "nit: this should be `return CF_EXPECT(...)`, otherwise `Streamer::Impl::Build` will be left out of the stack trace.",
+      "range": {
+        "startLine": 637,
+        "startChar": 2,
+        "endLine": 637,
+        "endChar": 30
+      },
+      "revId": "30fee8ae9c3060820e333eeac744fd9de175f7dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a73f21d2_f8c6ef5f",
+        "filename": "host/frontend/webrtc/libdevice/streamer.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-11-02T22:14:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d78d6b6b_9d7dc57a",
       "range": {
         "startLine": 637,
         "startChar": 2,
