@@ -1,0 +1,16 @@
+
+cc_library_static {
+    name: "h4_packetizer_lib",
+    vendor: true,
+    srcs: [
+        "h4_packetizer.cc",
+        "h4_parser.cc",
+    ],
+    export_include_dirs: [
+        ".",
+    ],
+    shared_libs: [
+        "libbase",
+    ],
+}
+
