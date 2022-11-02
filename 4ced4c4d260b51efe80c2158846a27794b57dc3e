@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc891335_e3f405b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-11-02T23:52:18Z",
+      "side": 1,
+      "message": "i know it is just copy-paste CL, but please fill missing license stuff",
+      "revId": "4ced4c4d260b51efe80c2158846a27794b57dc3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9059f5d1_c0daccab",
+        "filename": "guest/libs/h4_packetizer/h4_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-11-02T23:52:18Z",
+      "side": 1,
+      "message": "please specify year 😊",
+      "range": {
+        "startLine": 2,
+        "startChar": 13,
+        "endLine": 2,
+        "endChar": 15
+      },
+      "revId": "4ced4c4d260b51efe80c2158846a27794b57dc3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
