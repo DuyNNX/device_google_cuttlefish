@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aa8bec6_3fe554d5",
+        "filename": "host/frontend/webrtc/libdevice/data_channels.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-11-02T23:02:12Z",
+      "side": 1,
+      "message": "Merged `DataChannelHandler` and `DataChannelHandlerInner` into a single class.\nMoved the `webrtc::DataChannelObserver` implementation to `DataChannelHandler`.\nKept `DataChannelHandlerImpl` to avoid repeting the constructor taking 2 parameters in each subclass.",
+      "parentUuid": "a1c524d5_2af0f03d",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 24
+      },
+      "revId": "c6fecd4fa656b1a32f4940a02f4237a298f40b11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ba56053_6603f66b",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d756309_30bb9e35",
+        "filename": "host/frontend/webrtc/libdevice/data_channels.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-11-02T23:02:12Z",
+      "side": 1,
+      "message": "That would be in `OnStateChangeInner`, if the new state is \"open\".",
+      "parentUuid": "0ba56053_6603f66b",
+      "range": {
+        "startLine": 236,
+        "startChar": 4,
+        "endLine": 237,
+        "endChar": 23
+      },
+      "revId": "c6fecd4fa656b1a32f4940a02f4237a298f40b11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84593203_b1f8721d",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-11-01T23:33:09Z",
       "side": 1,
       "message": "nit: bad copy paste?",
+      "range": {
+        "startLine": 284,
+        "startChar": 45,
+        "endLine": 284,
+        "endChar": 55
+      },
+      "revId": "c6fecd4fa656b1a32f4940a02f4237a298f40b11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21f43f98_efacd7af",
+        "filename": "host/frontend/webrtc/libdevice/data_channels.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-11-02T23:02:12Z",
+      "side": 1,
+      "message": "Nope, I copied the right comment for this data channel 😊.\nFixed",
+      "parentUuid": "84593203_b1f8721d",
       "range": {
         "startLine": 284,
         "startChar": 45,
