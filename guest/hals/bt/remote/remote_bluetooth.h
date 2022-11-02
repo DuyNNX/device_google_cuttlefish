@@ -22,7 +22,7 @@
 #include <hidl/MQDescriptor.h>
 #include <string>
 #include "async_fd_watcher.h"
-#include "model/hci/h4_packetizer.h"
+#include "h4_protocol.h"
 
 namespace android {
 namespace hardware {
@@ -68,13 +68,14 @@ class BluetoothHci : public IBluetoothHci {
   ::android::sp<V1_0::IBluetoothHciCallbacks> cb_ = nullptr;
   ::android::sp<V1_1::IBluetoothHciCallbacks> cb_1_1_ = nullptr;
 
-  rootcanal::H4Packetizer h4_{fd_,
-                              [](const std::vector<uint8_t>&) {},
-                              [](const std::vector<uint8_t>&) {},
-                              [](const std::vector<uint8_t>&) {},
-                              [](const std::vector<uint8_t>&) {},
-                              [](const std::vector<uint8_t>&) {},
-                              [] {}};
+  android::hardware::bluetooth::hci::H4Protocol h4_{
+      fd_,
+      [](const std::vector<uint8_t>&) {},
+      [](const std::vector<uint8_t>&) {},
+      [](const std::vector<uint8_t>&) {},
+      [](const std::vector<uint8_t>&) {},
+      [](const std::vector<uint8_t>&) {},
+      [] {}};
 
   ::android::hardware::Return<void> initialize_impl(
       const sp<V1_0::IBluetoothHciCallbacks>& cb,
@@ -88,7 +89,7 @@ class BluetoothHci : public IBluetoothHci {
 
   ::android::hardware::bluetooth::async::AsyncFdWatcher fd_watcher_;
 
-  void send(rootcanal::PacketType type,
+  void send(android::hardware::bluetooth::hci::PacketType type,
             const ::android::hardware::hidl_vec<uint8_t>& packet);
 };
 
