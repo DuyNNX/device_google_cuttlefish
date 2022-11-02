@@ -13,7 +13,6 @@ cc_binary {
         "liblog",
     ],
     static_libs: [
-        "h4_packetizer_lib",
         "libgflags",
     ],
     defaults: ["cuttlefish_guest_only"]
