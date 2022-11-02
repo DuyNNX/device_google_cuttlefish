@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd0133f7_27de980f",
+        "filename": "common/libs/utils/contains.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-11-02T23:55:33Z",
+      "side": 1,
+      "message": "opt: maybe just call it `namespace contains_internal {}` to avoid needing a comment explaining so",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 11
+      },
+      "revId": "22afc0e0fbd5f4096a926b0eaa647e8b7ca58451",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
