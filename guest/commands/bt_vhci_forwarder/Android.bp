@@ -13,7 +13,7 @@ cc_binary {
         "liblog",
     ],
     static_libs: [
-        "h4_packetizer_lib",
+        "android.hardware.bluetooth.hci",
         "libgflags",
     ],
     defaults: ["cuttlefish_guest_only"]

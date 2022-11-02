@@ -26,7 +26,7 @@
 
 #include "android-base/logging.h"
 
-#include "model/hci/h4_packetizer.h"
+#include "h4_protocol.h"
 
 // Copied from net/bluetooth/hci.h
 #define HCI_ACLDATA_PKT 0x02
@@ -109,7 +109,7 @@ int main(int argc, char** argv) {
   fds[1].events = POLLIN;
   unsigned char buf[kBufferSize];
 
-  auto h4 = rootcanal::H4Packetizer(
+  auto h4 = android::hardware::bluetooth::hci::H4Protocol(
       virtio_fd,
       [](const std::vector<uint8_t>& /* raw_command */) {
         LOG(ERROR)
@@ -150,7 +150,7 @@ int main(int argc, char** argv) {
     if (fds[1].revents & (POLLIN | POLLERR)) {
       // 'virtio-console to vhci' depends on H4Packetizer because vhci expects
       // full packet, but the data from virtio-console could be partial.
-      h4.OnDataReady(virtio_fd);
+      h4.OnDataReady();
     }
   }
 }

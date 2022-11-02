@@ -125,7 +125,7 @@ Return<void> BluetoothHci::initialize_impl(
     CHECK(death_recipient_->getHasDied())
         << "Error sending init callback, but no death notification.";
   }
-  h4_ = rootcanal::H4Packetizer(
+  h4_ = android::hardware::bluetooth::hci::H4Protocol(
       fd_,
       [](const std::vector<uint8_t>& /* raw_command */) {
         LOG_ALWAYS_FATAL("Unexpected command!");
@@ -145,8 +145,10 @@ Return<void> BluetoothHci::initialize_impl(
         }
       },
       []() { LOG(INFO) << "HCI socket device disconnected"; });
-  fd_watcher_.WatchFdForNonBlockingReads(
-      fd_, [this](int fd) { h4_.OnDataReady(fd); });
+  fd_watcher_.WatchFdForNonBlockingReads(fd_, [this](int fd) {
+    (void)fd;
+    h4_.OnDataReady();
+  });
   return Void();
 }
 
@@ -159,28 +161,28 @@ Return<void> BluetoothHci::close() {
 }
 
 Return<void> BluetoothHci::sendHciCommand(const hidl_vec<uint8_t>& packet) {
-  send(rootcanal::PacketType::COMMAND, packet);
+  send(android::hardware::bluetooth::hci::PacketType::COMMAND, packet);
   return Void();
 }
 
 Return<void> BluetoothHci::sendAclData(const hidl_vec<uint8_t>& packet) {
-  send(rootcanal::PacketType::ACL, packet);
+  send(android::hardware::bluetooth::hci::PacketType::ACL_DATA, packet);
   return Void();
 }
 
 Return<void> BluetoothHci::sendScoData(const hidl_vec<uint8_t>& packet) {
-  send(rootcanal::PacketType::SCO, packet);
+  send(android::hardware::bluetooth::hci::PacketType::SCO_DATA, packet);
   return Void();
 }
 
 Return<void> BluetoothHci::sendIsoData(const hidl_vec<uint8_t>& packet) {
-  send(rootcanal::PacketType::ISO, packet);
+  send(android::hardware::bluetooth::hci::PacketType::ISO_DATA, packet);
   return Void();
 }
 
-void BluetoothHci::send(rootcanal::PacketType type,
+void BluetoothHci::send(android::hardware::bluetooth::hci::PacketType type,
                         const ::android::hardware::hidl_vec<uint8_t>& v) {
-  h4_.Send(static_cast<uint8_t>(type), v.data(), v.size());
+  h4_.Send(type, v.data(), v.size());
 }
 
 /* Fallback to shared library if there is no service. */
