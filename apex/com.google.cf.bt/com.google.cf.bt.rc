@@ -3,6 +3,7 @@ on property:apex.all.ready=true
     start bt_vhci_forwarder
 
 service bt_vhci_forwarder /apex/com.google.cf.bt/bin/bt_vhci_forwarder -virtio_console_dev=${vendor.ser.bt-uart}
+    oneshot
     user bluetooth
     group bluetooth
 
