@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f1e4169_818d897b",
+        "filename": "host/frontend/webrtc/doc/interface.dot",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-11-02T16:42:24Z",
+      "side": 1,
+      "message": "nit: `HTTPS` in 1443 and 8443. There is also `HTTP` in 1080, but that is there only to allow connections through the proxy and may be removed soon.",
+      "range": {
+        "startLine": 40,
+        "startChar": 36,
+        "endLine": 40,
+        "endChar": 40
+      },
+      "revId": "531677b6f8dbe0817349ededf8aab3923ce611b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
