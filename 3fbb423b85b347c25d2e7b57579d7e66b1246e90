@@ -33,6 +33,23 @@
       "message": "Target CtsBluetoothTestCases(module-abi\u003dx86_64) triggered in Build and Test On-Demand passed\n\nhttps://android-build.googleplex.com/builds/abtd/run/L37900000957181156",
       "revId": "3fbb423b85b347c25d2e7b57579d7e66b1246e90",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9069c7b5_0a909559",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1904823
+      },
+      "writtenOn": "2022-11-03T02:05:27Z",
+      "side": 1,
+      "message": "Have you tried to run PTS-bot?",
+      "revId": "3fbb423b85b347c25d2e7b57579d7e66b1246e90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
