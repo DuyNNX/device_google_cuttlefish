@@ -52,6 +52,52 @@
       "parentUuid": "5381298d_9505a0b1",
       "revId": "50221f835d6c49e0468395c2a052d4cc97cd0440",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16ea8107_840ab1e6",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-11-03T20:03:31Z",
+      "side": 1,
+      "message": "It\u0027s better to consistent the naming which is custom_partition_path.",
+      "range": {
+        "startLine": 101,
+        "startChar": 14,
+        "endLine": 101,
+        "endChar": 30
+      },
+      "revId": "50221f835d6c49e0468395c2a052d4cc97cd0440",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fe107c9_8fe48cf3",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1102,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-11-03T20:03:31Z",
+      "side": 1,
+      "message": "It\u0027s better to consistent the naming which is FLAGS_custom_partition_path here.",
+      "range": {
+        "startLine": 1102,
+        "startChar": 27,
+        "endLine": 1102,
+        "endChar": 49
+      },
+      "revId": "50221f835d6c49e0468395c2a052d4cc97cd0440",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
