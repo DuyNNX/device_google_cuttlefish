@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06d7f5c8_327d7446",
+        "filename": "host/commands/cvd/selector/selector_cmdline_parser.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-03T01:40:08Z",
+      "side": 1,
+      "message": "The issue I\u0027m worried about here is there\u0027s nothing enforcing that when `instance_ids` is set, then `n_instances` has the same size.\n\nI think a constructor for `ParsedInstanceIdsOpt` would also work that validates this. Alternatively I also made [this example](https://godbolt.org/z/eKrjaGK7d) which might be a bit more ergonomic to work with than `std::holds_alternative`. It relies on [`std::visit`](https://en.cppreference.com/w/cpp/utility/variant/visit) and overload resolution rather than conditionals.",
+      "parentUuid": "93cf5d56_27028794",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 125,
+        "endChar": 4
+      },
+      "revId": "b293faef0c2f3cbf6bb854421c9a309b5a2a6d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a09f7251_1822dc1c",
         "filename": "host/commands/cvd/selector/selector_cmdline_parser.h",
         "patchSetId": 19
@@ -461,6 +485,30 @@
       "side": 1,
       "message": "Thank you for the code review. The reason was as follows. I thought that using `BaseInstanceNum` and the friends would imply that the sort-of flag parsing logic is duplicated. I wanted to avoid the duplication.\n\n`--base_instance_num` could be either given or not. So could all the other two flags. Effectively, at this scope, each flag is given as `std::optional\u003cstd::string\u003e`. \n\nIf we use `BaseInstanceNum()` et al, I guess we do these outside the `calculator`:\n 1. See if the flags are set or not\n 2. Parse the flags to `std::int32_t` for `--base_instance_num` and `--num_instances`. \n\nI guess these logic are already implemented in `FromFlags()`. I tried to reuse it.",
       "parentUuid": "e72c2f13_d836e5a2",
+      "range": {
+        "startLine": 330,
+        "startChar": 2,
+        "endLine": 330,
+        "endChar": 43
+      },
+      "revId": "b293faef0c2f3cbf6bb854421c9a309b5a2a6d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "378092b9_90f947b2",
+        "filename": "host/commands/cvd/selector/selector_flags_parser.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-03T01:40:08Z",
+      "side": 1,
+      "message": "It doesn\u0027t really feel like reuse when the full flow is\n```\nstring flags -\u003e integer parsing -\u003e string flags -\u003e integer parsing\n```\neither though.",
+      "parentUuid": "f238bd61_ed69bdfa",
       "range": {
         "startLine": 330,
         "startChar": 2,
