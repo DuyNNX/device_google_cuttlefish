@@ -16,6 +16,24 @@
       "message": "Would it be worth extending this feature to allow multiple partitions to be passed in? Say the user has more than 1.",
       "revId": "50221f835d6c49e0468395c2a052d4cc97cd0440",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5381298d_9505a0b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-11-03T19:49:47Z",
+      "side": 1,
+      "message": "I would start with the 1 custom partition to avoid redundant complexity, and extend it to pass more in case it will be needed by real cases. For now, it seems like 1 partition is enough.",
+      "parentUuid": "ce509e17_54e62647",
+      "revId": "50221f835d6c49e0468395c2a052d4cc97cd0440",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
