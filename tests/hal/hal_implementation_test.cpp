@@ -216,11 +216,58 @@ static const std::vector<VersionedAidlPackage> kKnownMissingAidl = {
     {"android.hardware.identity.", 4, 266869317},
     {"android.hardware.identity.", 5, 266869317},
 
+<<<<<<< PATCH SET (76fc94 install se HAL)
+    // No implementations on cuttlefish for omapi aidl hal
+    {"android.se.omapi.", 1},
+
+    // These KeyMaster types are in an AIDL types-only HAL because they're used
+    // by the Identity Credential AIDL HAL. Remove this when fully porting
+    // KeyMaster to AIDL.
+    {"android.hardware.keymaster.", 1},
+    {"android.hardware.keymaster.", 2},
+    {"android.hardware.keymaster.", 3},
+    {"android.hardware.keymaster.", 4},
+
+    // Sound trigger doesn't have a default implementation.
+    {"android.hardware.soundtrigger3.", 1},
+    {"android.media.soundtrigger.", 1},
+
+    // No implementation on cuttlefish for fastboot AIDL hal
+    {"android.hardware.fastboot.", 1},
+
+    // These types are only used in TV.
+    {"android.hardware.tv.hdmi.cec.", 1},
+    {"android.hardware.tv.hdmi.earc.", 1},
+    {"android.hardware.tv.hdmi.connection.", 1},
+
+    // These types are only used in Automotive.
+    {"android.automotive.computepipe.registry.", 1},
+    {"android.automotive.computepipe.runner.", 1},
+    {"android.automotive.watchdog.", 2},
+    {"android.automotive.watchdog.", 3},
+    {"android.frameworks.automotive.display.", 1},
+    {"android.frameworks.automotive.powerpolicy.", 1},
+    {"android.frameworks.automotive.powerpolicy.internal.", 1},
+    {"android.frameworks.automotive.telemetry.", 1},
+    {"android.hardware.automotive.audiocontrol.", 1},
+    {"android.hardware.automotive.audiocontrol.", 2},
+    {"android.hardware.automotive.evs.", 1},
+    {"android.hardware.automotive.occupant_awareness.", 1},
+    {"android.hardware.automotive.remoteaccess.", 1},
+    {"android.hardware.automotive.vehicle.", 1},
+
+    // The interface is in development (b/251850069)
+    {"android.hardware.media.c2.", 1},
+
+    // These types are only used in TV.
+    {"android.hardware.tv.tuner.", 1},
+=======
     {"android.se.omapi.", 1, 266870904},
     {"android.hardware.secure_element.", 1, 123254068},
     {"android.hardware.soundtrigger3.", 1, 266941225},
     {"android.media.soundtrigger.", 1, 266941225},
     {"android.hardware.media.c2.", 1, 251850069},
+>>>>>>> BASE      (0b9cf8 Require a bug number for all exempted AIDL interfaces)
 };
 
 // AOSP packages which are never considered
