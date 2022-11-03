@@ -613,6 +613,9 @@ PRODUCT_PACKAGES += \
     android.hardware.vibrator-service.example
 endif
 
+PRODUCT_PACKAGES += \
+    android.hardware.secure_element-service.example
+
 # BootControl HAL
 PRODUCT_PACKAGES += \
     android.hardware.boot-service.default \
