@@ -163,8 +163,8 @@ DEFINE_string(
  *
  * Also see SetDefaultFlagsForCrosvm()
  */
-DEFINE_bool(
-    enable_sandbox, CF_DEFAULTS_ENABLE_SANDBOX,
+DEFINE_string(
+    enable_sandbox, CF_DEFAULTS_ENABLE_SANDBOX?"true":"false",
     "Enable crosvm sandbox assuming /var/empty and seccomp directories exist. "
     "--noenable-sandbox will disable crosvm sandbox. "
     "When no option is given, sandbox is disabled if Cuttlefish is running "
@@ -316,7 +316,8 @@ DEFINE_bool(enable_modem_simulator, CF_DEFAULTS_ENABLE_MODEM_SIMULATOR,
 DEFINE_int32(modem_simulator_sim_type, CF_DEFAULTS_MODEM_SIMULATOR_SIM_TYPE,
              "Sim type: 1 for normal, 2 for CtsCarrierApiTestCases");
 
-DEFINE_bool(console, CF_DEFAULTS_CONSOLE, "Enable the serial console");
+DEFINE_string(console, CF_DEFAULTS_CONSOLE?"true":"false",
+              "Enable the serial console");
 
 DEFINE_bool(enable_kernel_log, CF_DEFAULTS_ENABLE_KERNEL_LOG,
             "Enable kernel console/dmesg logging");
@@ -692,12 +693,6 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   tmp_config_obj.set_enable_gpu_udmabuf(FLAGS_enable_gpu_udmabuf);
   tmp_config_obj.set_enable_gpu_angle(FLAGS_enable_gpu_angle);
 
-  // Sepolicy rules need to be updated to support gpu mode. Temporarily disable
-  // auto-enabling sandbox when gpu is enabled (b/152323505).
-  if (tmp_config_obj.gpu_mode() != kGpuModeGuestSwiftshader) {
-    SetCommandLineOptionWithMode("enable_sandbox", "false", SET_FLAGS_DEFAULT);
-  }
-
   if (vmm->ConfigureGraphics(tmp_config_obj).empty()) {
     LOG(FATAL) << "Invalid (gpu_mode=," << FLAGS_gpu_mode <<
                " hwcomposer= " << FLAGS_hwcomposer <<
@@ -712,10 +707,6 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
 
   tmp_config_obj.set_extra_kernel_cmdline(FLAGS_extra_kernel_cmdline);
   tmp_config_obj.set_extra_bootconfig_args(FLAGS_extra_bootconfig_args);
-
-  if (FLAGS_console) {
-    SetCommandLineOptionWithMode("enable_sandbox", "false", SET_FLAGS_DEFAULT);
-  }
 
   tmp_config_obj.set_enable_kernel_log(FLAGS_enable_kernel_log);
 
@@ -844,6 +835,12 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
       android::base::Split(FLAGS_guest_enforce_security, ",");
   std::vector<std::string> use_random_serial_vec =
       android::base::Split(FLAGS_use_random_serial, ",");
+  std::vector<std::string> console_vec =
+      android::base::Split(FLAGS_console, ",");
+
+  // At this time, FLAGS_enable_sandbox comes from SetDefaultFlagsForCrosvm
+  std::vector<std::string> enable_sandbox_vec =
+      android::base::Split(FLAGS_enable_sandbox, ",");
 
   // new instance specific flags (moved from common flags)
   std::vector<std::string> gem5_binary_dirs =
@@ -852,6 +849,8 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
       android::base::Split(FLAGS_gem5_checkpoint_dir, ",");
   std::vector<std::string> data_policies =
       android::base::Split(FLAGS_data_policy, ",");
+  std::string default_enable_sandbox = "";
+  std::string comma_str = "";
 
   auto instance_nums = InstanceNumsCalculator().FromGlobalGflags().Calculate();
   if (!instance_nums.ok()) {
@@ -944,12 +943,45 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     CHECK(!FLAGS_smt || cpus_int % 2 == 0)
         << "CPUs must be a multiple of 2 in SMT mode";
 
+    bool console;
+    if (instance_index >= console_vec.size()) {
+      console = CF_EXPECT(ParseBool(console_vec[0],
+                                    "console"));
+    } else {
+      console = CF_EXPECT(ParseBool(
+          console_vec[instance_index], "console"));
+    }
     // new instance specific flags (moved from common flags)
     CHECK(instance_index<kernel_configs.size())
       << "instance_index " << instance_index << " out of boundary " << kernel_configs.size();
     instance.set_target_arch(kernel_configs[instance_index].target_arch);
-    instance.set_console(FLAGS_console);
-    instance.set_kgdb(FLAGS_console && FLAGS_kgdb);
+    instance.set_console(console);
+    instance.set_kgdb(console && FLAGS_kgdb);
+
+    bool enable_sandbox;
+    if (instance_index >= enable_sandbox_vec.size()) {
+      enable_sandbox = CF_EXPECT(ParseBool(enable_sandbox_vec[0],
+                                    "enable_sandbox"));
+    } else {
+      enable_sandbox = CF_EXPECT(ParseBool(
+          enable_sandbox_vec[instance_index], "enable_sandbox"));
+    }
+    // The code below will overwrite original "enable_sandbox" flag value which
+    // is original set by function SetDefaultFlagsForCrosvm.
+    // Overwrite condition: if gpu_mode or console, then overwrite to false,
+    // otherwise keep original value enable_sandbox.
+    // Sepolicy rules need to be updated to support gpu mode. Temporarily disable
+    // auto-enabling sandbox when gpu is enabled (b/152323505).
+    default_enable_sandbox += comma_str;
+    if ((tmp_config_obj.gpu_mode() != kGpuModeGuestSwiftshader) || console ||
+        (enable_sandbox == false)) {
+      default_enable_sandbox += "false";
+      instance.set_enable_sandbox(false);
+    } else if (enable_sandbox) {
+      default_enable_sandbox += "true";
+      instance.set_enable_sandbox(true);
+    }
+    comma_str = ",";
 
     int blank_data_image_mb_int;
     if (instance_index < blank_data_image_mb_vec.size()) {
@@ -1276,7 +1308,10 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   }
   tmp_config_obj.set_instance_names(names);
 
-  tmp_config_obj.set_enable_sandbox(FLAGS_enable_sandbox);
+  // Not sure if other codes will use FLAGS_enable_sandbox,
+  // keep the original code here to set enable_sandbox commandline flag value
+  SetCommandLineOptionWithMode("enable_sandbox", default_enable_sandbox.c_str(),
+                               google::FlagSettingMode::SET_FLAGS_DEFAULT);
 
   tmp_config_obj.set_enable_audio(FLAGS_enable_audio);
 
@@ -1322,14 +1357,12 @@ void SetDefaultFlagsForCrosvm() {
       supported_archs.find(HostArch()) != supported_archs.end() &&
       EnsureDirectoryExists(kCrosvmVarEmptyDir).ok() &&
       IsDirectoryEmpty(kCrosvmVarEmptyDir) && !IsRunningInContainer();
-  SetCommandLineOptionWithMode("enable_sandbox",
-                               (default_enable_sandbox ? "true" : "false"),
-                               SET_FLAGS_DEFAULT);
 
   std::vector<std::string> system_image_dir =
       android::base::Split(FLAGS_system_image_dir, ",");
   std::string cur_system_image_dir = "";
   std::string default_bootloader = "";
+  std::string default_enable_sandbox_str = "";
   auto instance_nums =
       InstanceNumsCalculator().FromGlobalGflags().Calculate();
   for (int instance_index = 0; instance_index < instance_nums->size(); instance_index++) {
@@ -1341,11 +1374,20 @@ void SetDefaultFlagsForCrosvm() {
     cur_system_image_dir += "/bootloader";
     if (instance_index > 0) {
       default_bootloader += ",";
+      default_enable_sandbox_str += ",";
     }
     default_bootloader += cur_system_image_dir;
+    if (default_enable_sandbox) {
+      default_enable_sandbox_str += "true";
+    } else {
+      default_enable_sandbox_str += "false";
+    }
   }
   SetCommandLineOptionWithMode("bootloader", default_bootloader.c_str(),
                                SET_FLAGS_DEFAULT);
+  // This is the 1st place to set "enable_sandbox" flag value
+  SetCommandLineOptionWithMode("enable_sandbox",
+                               default_enable_sandbox_str.c_str(), SET_FLAGS_DEFAULT);
 }
 
 void SetDefaultFlagsForGem5() {
