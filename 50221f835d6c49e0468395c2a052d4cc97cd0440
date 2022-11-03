@@ -77,6 +77,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e9812f2_81180ed0",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-11-03T20:11:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16ea8107_840ab1e6",
+      "range": {
+        "startLine": 101,
+        "startChar": 14,
+        "endLine": 101,
+        "endChar": 30
+      },
+      "revId": "50221f835d6c49e0468395c2a052d4cc97cd0440",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fe107c9_8fe48cf3",
@@ -100,6 +124,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c44eca1_83061175",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1102,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-11-03T20:11:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fe107c9_8fe48cf3",
+      "range": {
+        "startLine": 1102,
+        "startChar": 27,
+        "endLine": 1102,
+        "endChar": 49
+      },
+      "revId": "50221f835d6c49e0468395c2a052d4cc97cd0440",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70c3524a_39c38210",
@@ -113,6 +161,30 @@
       "writtenOn": "2022-11-03T20:04:32Z",
       "side": 1,
       "message": "Since you use custom_partition_path name here, it is better to be consistent.",
+      "range": {
+        "startLine": 238,
+        "startChar": 48,
+        "endLine": 238,
+        "endChar": 69
+      },
+      "revId": "50221f835d6c49e0468395c2a052d4cc97cd0440",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd1fe666_10e05771",
+        "filename": "host/libs/config/cuttlefish_config_instance.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-11-03T20:11:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70c3524a_39c38210",
       "range": {
         "startLine": 238,
         "startChar": 48,
