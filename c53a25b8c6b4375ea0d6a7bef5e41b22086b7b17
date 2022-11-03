@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7999292_7caca5e2",
+        "filename": "host/frontend/webrtc/libcommon/utils.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-03T01:46:05Z",
+      "side": 1,
+      "message": "nit: sorry forgot to mention this before, but maybe put quotes around this? so if it\u0027s a strange value like an empty string or control characters the message still makes sense. Same for the other `CF_EXPECT` below.",
+      "range": {
+        "startLine": 133,
+        "startChar": 17,
+        "endLine": 133,
+        "endChar": 46
+      },
+      "revId": "c53a25b8c6b4375ea0d6a7bef5e41b22086b7b17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
