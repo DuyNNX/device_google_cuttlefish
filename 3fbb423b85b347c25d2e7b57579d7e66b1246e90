@@ -50,6 +50,24 @@
       "message": "Have you tried to run PTS-bot?",
       "revId": "3fbb423b85b347c25d2e7b57579d7e66b1246e90",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "709fc34f_b3b98f74",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1892435
+      },
+      "writtenOn": "2022-11-03T02:43:06Z",
+      "side": 1,
+      "message": "Bailey ran:\n\nTest: atest CtsBluetoothTestCases:android.bluetooth.cts -- --abi x86_64\n\nWhat is the atest target for pts-bot?",
+      "parentUuid": "9069c7b5_0a909559",
+      "revId": "3fbb423b85b347c25d2e7b57579d7e66b1246e90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
