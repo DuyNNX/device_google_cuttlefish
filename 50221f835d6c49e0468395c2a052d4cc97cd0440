@@ -98,6 +98,29 @@
       },
       "revId": "50221f835d6c49e0468395c2a052d4cc97cd0440",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70c3524a_39c38210",
+        "filename": "host/libs/config/cuttlefish_config_instance.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-11-03T20:04:32Z",
+      "side": 1,
+      "message": "Since you use custom_partition_path name here, it is better to be consistent.",
+      "range": {
+        "startLine": 238,
+        "startChar": 48,
+        "endLine": 238,
+        "endChar": 69
+      },
+      "revId": "50221f835d6c49e0468395c2a052d4cc97cd0440",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
