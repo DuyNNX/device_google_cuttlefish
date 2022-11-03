@@ -448,6 +448,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d069cb72_e82746f4",
+        "filename": "host/frontend/webrtc/libdevice/client_handler.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-11-03T17:33:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5de5c284_690a7825",
+      "range": {
+        "startLine": 724,
+        "startChar": 2,
+        "endLine": 730,
+        "endChar": 3
+      },
+      "revId": "30fee8ae9c3060820e333eeac744fd9de175f7dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "609cbf4f_d0be4164",

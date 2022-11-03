@@ -22,6 +22,30 @@
       },
       "revId": "c53a25b8c6b4375ea0d6a7bef5e41b22086b7b17",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7833e790_9f42e877",
+        "filename": "host/frontend/webrtc/libcommon/utils.cpp",
+        "patchSetId": 10
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-11-03T17:33:02Z",
+      "side": 1,
+      "message": "`toStyledString()` will take care of quotes. It\u0027s a json object, so it\u0027ll will never be empty string. IIRC it will be one of `null`, `undefined`, `[...]` or `{...}`.",
+      "parentUuid": "c7999292_7caca5e2",
+      "range": {
+        "startLine": 133,
+        "startChar": 17,
+        "endLine": 133,
+        "endChar": 46
+      },
+      "revId": "c53a25b8c6b4375ea0d6a7bef5e41b22086b7b17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
