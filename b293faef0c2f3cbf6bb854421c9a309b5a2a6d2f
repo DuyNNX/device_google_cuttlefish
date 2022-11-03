@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83d3fa33_09ba378c",
+        "filename": "host/commands/cvd/selector/selector_cmdline_parser.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-03T18:42:07Z",
+      "side": 1,
+      "message": "I guess, I\u0027d like to leave the fields name. I think I prefer the `constructor`s for `ParsedInstanceIdsOpt` more.",
+      "parentUuid": "06d7f5c8_327d7446",
+      "range": {
+        "startLine": 122,
+        "startChar": 2,
+        "endLine": 125,
+        "endChar": 4
+      },
+      "revId": "b293faef0c2f3cbf6bb854421c9a309b5a2a6d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a09f7251_1822dc1c",
@@ -509,6 +533,30 @@
       "side": 1,
       "message": "It doesn\u0027t really feel like reuse when the full flow is\n```\nstring flags -\u003e integer parsing -\u003e string flags -\u003e integer parsing\n```\neither though.",
       "parentUuid": "f238bd61_ed69bdfa",
+      "range": {
+        "startLine": 330,
+        "startChar": 2,
+        "endLine": 330,
+        "endChar": 43
+      },
+      "revId": "b293faef0c2f3cbf6bb854421c9a309b5a2a6d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bdef219_15c2f98f",
+        "filename": "host/commands/cvd/selector/selector_flags_parser.cpp",
+        "patchSetId": 19
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-03T18:42:07Z",
+      "side": 1,
+      "message": "Agreed. After another round of refactoring, I think now that parsing is essentially necessary for only `--base_instance_num`, and that same parsing happens multiple other places. I could use a static function for the same parsing.",
+      "parentUuid": "378092b9_90f947b2",
       "range": {
         "startLine": 330,
         "startChar": 2,
