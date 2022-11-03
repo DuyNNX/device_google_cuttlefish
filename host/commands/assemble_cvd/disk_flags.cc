@@ -306,6 +306,14 @@ std::vector<ImagePartition> android_composite_disk_config(
       .image_file_path = AbsolutePath(instance.new_metadata_image()),
       .read_only = FLAGS_use_overlay,
   });
+  const auto custom_partition_path = instance.custom_partition_path();
+  if (!custom_partition_path.empty()) {
+    partitions.push_back(ImagePartition{
+        .label = "custom",
+        .image_file_path = AbsolutePath(custom_partition_path),
+        .read_only = FLAGS_use_overlay,
+    });
+  }
 
   // TODO: remove after moving ap to otheros flow
   if (!FLAGS_ap_rootfs_image.empty()) {
@@ -1086,6 +1094,9 @@ Result<void> DiskImageFlagsVectorization(CuttlefishConfig& config, const Fetcher
   std::vector<std::string> fuchsia_root_image =
       android::base::Split(FLAGS_fuchsia_root_image, ",");
 
+  std::vector<std::string> custom_partition =
+      android::base::Split(FLAGS_custom_partition, ",");
+
   std::vector<std::string> bootloader =
       android::base::Split(FLAGS_bootloader, ",");
   std::vector<std::string> initramfs_path =
@@ -1194,6 +1205,11 @@ Result<void> DiskImageFlagsVectorization(CuttlefishConfig& config, const Fetcher
       instance.set_fuchsia_root_image(fuchsia_root_image[0]);
     } else {
       instance.set_fuchsia_root_image(fuchsia_root_image[instance_index]);
+    }
+    if (instance_index >= custom_partition.size()) {
+      instance.set_custom_partition_path(custom_partition[0]);
+    } else {
+      instance.set_custom_partition_path(custom_partition[instance_index]);
     }
     if (instance_index >= bootloader.size()) {
       instance.set_bootloader(bootloader[0]);
