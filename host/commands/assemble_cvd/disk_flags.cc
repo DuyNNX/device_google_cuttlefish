@@ -1299,13 +1299,7 @@ Result<void> CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
                                     const CuttlefishConfig& config) {
   for (const auto& instance : config.Instances()) {
     // b/255384523, copy userdata before modifying it
-    std::ofstream data_dest(instance.new_data_image(),
-                            std::ios_base::binary);
-    std::ifstream data_src(instance.data_image(),
-                           std::ios_base::binary);
-    data_dest << data_src.rdbuf();
-    data_dest.close();
-    data_src.close();
+    CF_EXPECT(cuttlefish::Copy(instance.data_image(), instance.new_data_image()));
 
     // TODO(schuffelen): Unify this with the other injector created in
     // assemble_cvd.cpp
