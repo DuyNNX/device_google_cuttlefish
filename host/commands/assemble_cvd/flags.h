@@ -29,5 +29,6 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
 std::string GetConfigFilePath(const CuttlefishConfig& config);
 std::string GetCuttlefishEnvPath();
 std::string GetSeccompPolicyDir();
+std::string BoolToString(bool val);
 
 } // namespace cuttlefish
