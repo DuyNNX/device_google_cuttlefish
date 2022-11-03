@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb921db8_48c5d93f",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-11-03T23:07:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4dbcc54_1eea01c7",
+      "range": {
+        "startLine": 154,
+        "startChar": 41,
+        "endLine": 154,
+        "endChar": 51
+      },
+      "revId": "ed64f07e4c573844decc34c25e9f0b6c9207ff3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e769d0c_d96c1000",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a791cdc_76118a87",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-11-03T23:07:36Z",
+      "side": 1,
+      "message": "Thank you! Really useful one!",
+      "parentUuid": "6e769d0c_d96c1000",
+      "range": {
+        "startLine": 161,
+        "startChar": 4,
+        "endLine": 161,
+        "endChar": 19
+      },
+      "revId": "ed64f07e4c573844decc34c25e9f0b6c9207ff3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab1ba4d6_0bf745b0",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-11-03T22:46:07Z",
       "side": 1,
       "message": "Probably something for another change, but `fstat` and `sendfile` seem like useful additions to [`SharedFD`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/fs/shared_fd.h;drc\u003d11d43859409a0930f65f14deabbe52bcb83c7640).",
+      "range": {
+        "startLine": 172,
+        "startChar": 8,
+        "endLine": 172,
+        "endChar": 16
+      },
+      "revId": "ed64f07e4c573844decc34c25e9f0b6c9207ff3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2b5bd4f_2a6da757",
+        "filename": "common/libs/utils/files.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-11-03T23:07:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ab1ba4d6_0bf745b0",
       "range": {
         "startLine": 172,
         "startChar": 8,
