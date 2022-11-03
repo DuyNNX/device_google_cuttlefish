@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "117b8d42_cf4ee03a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-11-03T20:26:46Z",
+      "side": 1,
+      "message": "Thanks! This is lib function I was looking for.",
+      "revId": "ed64f07e4c573844decc34c25e9f0b6c9207ff3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
