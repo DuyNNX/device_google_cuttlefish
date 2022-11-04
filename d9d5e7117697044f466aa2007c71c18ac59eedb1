@@ -22,6 +22,30 @@
       },
       "revId": "d9d5e7117697044f466aa2007c71c18ac59eedb1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccbc9239_dc6b7134",
+        "filename": "host/commands/cvd/parser/cf_configs_common.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-11-04T14:38:56Z",
+      "side": 1,
+      "message": "makes sense, I\u0027ll work on that ..Thanks Cody",
+      "parentUuid": "e639c739_4cb36cd1",
+      "range": {
+        "startLine": 30,
+        "startChar": 31,
+        "endLine": 30,
+        "endChar": 57
+      },
+      "revId": "d9d5e7117697044f466aa2007c71c18ac59eedb1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
