@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4559774_4709073c",
+        "filename": "host/commands/secure_env/rust/third_party/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-04T23:35:54Z",
+      "side": 1,
+      "message": "This should probably include the license of the places it was copied from.",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 47
+      },
+      "revId": "063cbaa576764b6033793645dd313f29d648819e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
