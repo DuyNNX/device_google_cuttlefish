@@ -25,6 +25,7 @@
 #include "common/libs/utils/environment.h"
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/flag_parser.h"
+#include "common/libs/utils/flags_mapper.h"
 #include "flags.h"
 #include "flags_defaults.h"
 #include "host/commands/assemble_cvd/alloc.h"
@@ -888,12 +889,8 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     auto const_instance =
         const_cast<const CuttlefishConfig&>(tmp_config_obj).ForInstance(num);
     instance.set_use_allocd(FLAGS_use_allocd);
-    if (FLAGS_use_random_serial) {
-      instance.set_serial_number(
-          RandomSerialNumber("CFCVD" + std::to_string(num)));
-    } else {
-      instance.set_serial_number(FLAGS_serial_number + std::to_string(num));
-    }
+    instance.set_serial_number(GenerateSerialNumber(FLAGS_use_random_serial,
+                                                    FLAGS_serial_number, num));
 
     int vsock_guest_cid_int;
     if (instance_index < vsock_guest_cid_vec.size()) {

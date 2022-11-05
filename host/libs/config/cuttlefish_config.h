@@ -697,9 +697,6 @@ std::string GetGlobalConfigFileLink();
 std::string ForCurrentInstance(const char* prefix);
 int ForCurrentInstance(int base);
 
-// Returns a random serial number appeneded to a given prefix.
-std::string RandomSerialNumber(const std::string& prefix);
-
 std::string DefaultHostArtifactsPath(const std::string& file);
 std::string HostBinaryPath(const std::string& file);
 std::string DefaultGuestImagePath(const std::string& file);

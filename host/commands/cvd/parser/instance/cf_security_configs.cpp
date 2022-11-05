@@ -17,6 +17,7 @@
 
 #include <android-base/logging.h>
 
+#include "common/libs/utils/flags_mapper.h"
 #include "host/commands/assemble_cvd/flags_defaults.h"
 #include "host/commands/cvd/parser/cf_configs_common.h"
 #include "host/libs/config/cuttlefish_config.h"
@@ -32,9 +33,27 @@ Result<void> ValidateSecurityConfigs(const Json::Value& root) {
   return {};
 }
 
+/*This function is created to cover the override serial_number flag
+If the json value of serial_number equal "@random"
+generate random value for serial_number gflag and override json tree
+*/
+void OverrideSerialNumber(Json::Value& instances) {
+  int size = instances.size();
+  for (int i = 0; i < size; i++) {
+    std::string serial_number_str =
+        instances[i]["security"]["serial_number"].asString();
+    if (serial_number_str == "@random") {
+      std::string updated_serial_number =
+          GenerateSerialNumber(true, serial_number_str, i);
+      instances[i]["security"]["serial_number"] = updated_serial_number;
+    }
+  }
+}
+
 void InitSecurityConfigs(Json::Value& instances) {
   InitStringConfig(instances, "security", "serial_number",
                    CF_DEFAULTS_SERIAL_NUMBER);
+  OverrideSerialNumber(instances);
 }
 
 std::vector<std::string> GenerateSecurityConfigs(const Json::Value& instances) {
