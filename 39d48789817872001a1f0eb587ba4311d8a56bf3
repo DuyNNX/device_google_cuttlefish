@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1090517_c55ed424",
+        "filename": "vsoc_arm_only/BoardConfig.mk",
+        "patchSetId": 18
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-11-05T03:03:49Z",
+      "side": 1,
+      "message": "device/google/cuttlefish_prebuilts/kernel should be here.",
+      "range": {
+        "startLine": 32,
+        "startChar": 23,
+        "endLine": 32,
+        "endChar": 69
+      },
+      "revId": "39d48789817872001a1f0eb587ba4311d8a56bf3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c493b396_b5529343",
+        "filename": "vsoc_x86_64/BoardConfig.mk",
+        "patchSetId": 18
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-11-05T03:03:49Z",
+      "side": 1,
+      "message": "Can you drop the extra newlines here?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 0
+      },
+      "revId": "39d48789817872001a1f0eb587ba4311d8a56bf3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
