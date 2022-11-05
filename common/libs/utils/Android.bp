@@ -26,6 +26,7 @@ cc_library {
         "files.cpp",
         "flag_parser.cpp",
         "flags_validator.cpp",
+        "flags_mapper.cpp",
         "json.cpp",
         "network.cpp",
         "scope_guard.cpp",
