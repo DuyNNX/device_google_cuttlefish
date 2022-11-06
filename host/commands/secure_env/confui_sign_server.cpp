@@ -54,19 +54,9 @@ ConfUiSignServer::ConfUiSignServer(TpmResourceManager& tpm_resource_manager,
     }
     auto request = request_opt.value();
 
-    // get signing key
-    auto signing_key = PrimaryKeyBuilder::CreateSigningKey(
-        tpm_resource_manager_, "confirmation_token");
-    if (!signing_key) {
-      LOG(ERROR) << "Could not generate signing key";
-      sign_sender.Send(confui::SignMessageError::kUnknownError, {});
-      continue;
-    }
-
-    // hmac
-    auto hmac = TpmHmac(tpm_resource_manager_, signing_key->get(),
-                        TpmAuth(ESYS_TR_PASSWORD), request.payload_.data(),
-                        request.payload_.size());
+    auto hmac =
+        TpmHmacWithContext(tpm_resource_manager_, "confirmation_token",
+                           request.payload_.data(), request.payload_.size());
     if (!hmac) {
       LOG(ERROR) << "Could not calculate confirmation token hmac";
       sign_sender.Send(confui::SignMessageError::kUnknownError, {});
