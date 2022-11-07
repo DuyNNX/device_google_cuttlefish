@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5278a05c_5bf9a95e",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-11-07T22:55:00Z",
+      "side": 1,
+      "message": "nit:\nI was thinking about adding new shared function like this \n```\ninline std::string BoolToString(bool val) { return val ? \"true\" : \"false\"; }\n```\nas simple shared readable utility for all similar DEFINE_string calls.\n\n\n```\nDEFINE_string( enable_sandbox, BoolToString(CF_DEFAULTS_ENABLE_SANDBOX),\"flag documentation\");\n```",
+      "range": {
+        "startLine": 167,
+        "startChar": 47,
+        "endLine": 167,
+        "endChar": 61
+      },
+      "revId": "beebab10294f273cf08e8698344925289af6f34b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c75acceb_d8d46228",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-11-07T22:55:00Z",
+      "side": 1,
+      "message": "are there missing else ?\nwhat about the case where the override is not needed and enable_sandbox  equal false ?\n\nDon\u0027t we need to handle the instance.set_enable_sandbox(false) in this case ?",
+      "range": {
+        "startLine": 983,
+        "startChar": 4,
+        "endLine": 983,
+        "endChar": 5
+      },
+      "revId": "beebab10294f273cf08e8698344925289af6f34b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "181a8713_c2a152da",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1384,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-11-07T22:55:00Z",
+      "side": 1,
+      "message": "nit: similar to the above comment about BoolToString\n\n```\ndefault_enable_sandbox_str +\u003d BoolToString(default_enable_sandbox);\n```",
+      "range": {
+        "startLine": 1380,
+        "startChar": 4,
+        "endLine": 1384,
+        "endChar": 5
+      },
+      "revId": "beebab10294f273cf08e8698344925289af6f34b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
