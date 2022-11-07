@@ -126,7 +126,7 @@ DEFINE_bool(deprecated_boot_completed, CF_DEFAULTS_DEPRECATED_BOOT_COMPLETED,
 
 DEFINE_string(use_allocd, CF_DEFAULTS_USE_ALLOCD?"true":"false",
             "Acquire static resources from the resource allocator daemon.");
-DEFINE_bool(enable_minimal_mode, CF_DEFAULTS_ENABLE_MINIMAL_MODE,
+DEFINE_string(enable_minimal_mode, CF_DEFAULTS_ENABLE_MINIMAL_MODE?"true":"false",
             "Only enable the minimum features to boot a cuttlefish device and "
             "support minimal UI interactions.\nNote: Currently only supports "
             "handheld/phone targets");
@@ -310,10 +310,12 @@ DEFINE_string(fixed_location_file_path, CF_DEFAULTS_FIXED_LOCATION_FILE_PATH,
               "Local fixed location file path for the gnss proxy");
 
 // by default, this modem-simulator is disabled
-DEFINE_bool(enable_modem_simulator, CF_DEFAULTS_ENABLE_MODEM_SIMULATOR,
-            "Enable the modem simulator to process RILD AT commands");
+DEFINE_string(enable_modem_simulator,
+              CF_DEFAULTS_ENABLE_MODEM_SIMULATOR?"true":"false",
+              "Enable the modem simulator to process RILD AT commands");
 // modem_simulator_sim_type=2 for test CtsCarrierApiTestCases
-DEFINE_int32(modem_simulator_sim_type, CF_DEFAULTS_MODEM_SIMULATOR_SIM_TYPE,
+DEFINE_string(modem_simulator_sim_type,
+              std::to_string(CF_DEFAULTS_MODEM_SIMULATOR_SIM_TYPE),
              "Sim type: 1 for normal, 2 for CtsCarrierApiTestCases");
 
 DEFINE_bool(console, CF_DEFAULTS_CONSOLE, "Enable the serial console");
@@ -389,6 +391,10 @@ DEFINE_string(userdata_format, CF_DEFAULTS_USERDATA_FORMAT,
 DEFINE_bool(use_overlay, CF_DEFAULTS_USE_OVERLAY,
             "Capture disk writes an overlay. This is a "
             "prerequisite for powerwash_cvd or multiple instances.");
+
+DEFINE_string(modem_simulator_count,
+              std::to_string(CF_DEFAULTS_MODEM_SIMULATOR_COUNT),
+             "Modem simulator count corresponding to maximum sim number");
 
 DECLARE_string(assembly_dir);
 DECLARE_string(boot_image);
@@ -587,7 +593,7 @@ Result<bool> ParseBool(const std::string& flag_str,
 } // namespace
 
 Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
-    const std::string& root_dir, int modem_simulator_count,
+    const std::string& root_dir,
     const std::vector<KernelConfig>& kernel_configs,
     fruit::Injector<>& injector, const FetcherConfig& fetcher_config) {
   CuttlefishConfig tmp_config_obj;
@@ -746,11 +752,6 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   auto udp_range  = ParsePortRange(FLAGS_udp_port_range);
   tmp_config_obj.set_webrtc_udp_port_range(udp_range);
 
-  tmp_config_obj.set_enable_modem_simulator(FLAGS_enable_modem_simulator &&
-                                            !FLAGS_enable_minimal_mode);
-  tmp_config_obj.set_modem_simulator_instance_number(modem_simulator_count);
-  tmp_config_obj.set_modem_simulator_sim_type(FLAGS_modem_simulator_sim_type);
-
   tmp_config_obj.set_webrtc_enable_adb_websocket(
           FLAGS_webrtc_enable_adb_websocket);
 
@@ -768,8 +769,6 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   tmp_config_obj.set_cuttlefish_env_path(GetCuttlefishEnvPath());
 
   tmp_config_obj.set_ril_dns(FLAGS_ril_dns);
-
-  tmp_config_obj.set_enable_minimal_mode(FLAGS_enable_minimal_mode);
 
   tmp_config_obj.set_vhost_net(FLAGS_vhost_net);
 
@@ -850,6 +849,14 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
       android::base::Split(FLAGS_pause_in_bootloader, ",");
   std::vector<std::string> daemon_vec =
       android::base::Split(FLAGS_daemon, ",");
+  std::vector<std::string> enable_minimal_mode_vec =
+      android::base::Split(FLAGS_enable_minimal_mode, ",");
+  std::vector<std::string> enable_modem_simulator_vec =
+      android::base::Split(FLAGS_enable_modem_simulator, ",");
+  std::vector<std::string> modem_simulator_count_vec =
+      android::base::Split(FLAGS_modem_simulator_count, ",");
+  std::vector<std::string> modem_simulator_sim_type_vec =
+      android::base::Split(FLAGS_modem_simulator_sim_type, ",");
 
   // new instance specific flags (moved from common flags)
   std::vector<std::string> gem5_binary_dirs =
@@ -1098,7 +1105,7 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     bool guest_enforce_security;
     if (instance_index >= guest_enforce_security_vec.size()) {
       guest_enforce_security = CF_EXPECT(ParseBool(guest_enforce_security_vec[0],
-                                    "guest_enforce_security"));
+                                                   "guest_enforce_security"));
     } else {
       guest_enforce_security = CF_EXPECT(ParseBool(
           guest_enforce_security_vec[instance_index], "guest_enforce_security"));
@@ -1122,6 +1129,53 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
       daemon = CF_EXPECT(ParseBool(daemon_vec[instance_index], "daemon"));
     }
     instance.set_run_as_daemon(daemon);
+
+    bool enable_minimal_mode;
+    if (instance_index >= enable_minimal_mode_vec.size()) {
+      enable_minimal_mode = CF_EXPECT(ParseBool(enable_minimal_mode_vec[0],
+                                                "enable_minimal_mode"));
+    } else {
+      enable_minimal_mode = CF_EXPECT(ParseBool(
+          enable_minimal_mode_vec[instance_index], "enable_minimal_mode"));
+    }
+    bool enable_modem_simulator;
+    if (instance_index >= enable_modem_simulator_vec.size()) {
+      enable_modem_simulator = CF_EXPECT(ParseBool(enable_modem_simulator_vec[0],
+                                                   "enable_modem_simulator"));
+    } else {
+      enable_modem_simulator = CF_EXPECT(ParseBool(
+          enable_modem_simulator_vec[instance_index], "enable_modem_simulator"));
+    }
+    int modem_simulator_count;
+    if (instance_index >= modem_simulator_count_vec.size()) {
+      CHECK(android::base::ParseInt(
+          modem_simulator_count_vec[0].c_str(), &modem_simulator_count))
+          << "Failed to parse value \"" << modem_simulator_count_vec[0]
+          << "\" for modem_simulator_count";
+    } else {
+      CHECK(android::base::ParseInt(
+          modem_simulator_count_vec[instance_index].c_str(), &modem_simulator_count))
+          << "Failed to parse value \"" << modem_simulator_count_vec[instance_index]
+          << "\" for modem_simulator_count";
+    }
+    int modem_simulator_sim_type;
+    if (instance_index >= modem_simulator_sim_type_vec.size()) {
+      CHECK(android::base::ParseInt(
+          modem_simulator_sim_type_vec[0].c_str(), &modem_simulator_sim_type))
+          << "Failed to parse value \"" << modem_simulator_sim_type_vec[0]
+          << "\" for modem_simulator_sim_type";
+    } else {
+      CHECK(android::base::ParseInt(
+          modem_simulator_sim_type_vec[instance_index].c_str(), &modem_simulator_sim_type))
+          << "Failed to parse value \"" << modem_simulator_sim_type_vec[instance_index]
+          << "\" for modem_simulator_sim_type";
+    }
+    instance.set_enable_modem_simulator(enable_modem_simulator &&
+                                        !enable_minimal_mode);
+    instance.set_modem_simulator_instance_number(modem_simulator_count);
+    instance.set_modem_simulator_sim_type(modem_simulator_sim_type);
+
+    instance.set_enable_minimal_mode(enable_minimal_mode);
 
     int camera_server_port;
     if (instance_index < camera_server_port_vec.size()) {
