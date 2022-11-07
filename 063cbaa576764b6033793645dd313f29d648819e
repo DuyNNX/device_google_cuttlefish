@@ -22,6 +22,30 @@
       },
       "revId": "063cbaa576764b6033793645dd313f29d648819e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1ee2034_33d08ced",
+        "filename": "host/commands/secure_env/rust/third_party/mod.rs",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2022-11-07T07:04:23Z",
+      "side": 1,
+      "message": "Actually, it looks like the Android version of the `std` has been patched to use `CLOCK_BOOTTIME` at some point since I wrote this, so this whole file can probably be dropped now:\n\n- Android: https://cs.android.com/android/platform/superproject/+/master:prebuilts/rust/linux-x86/1.63.0/src/stdlibs/library/std/src/sys/unix/time.rs;l\u003d276?q\u003dlibc::CLOCK_BOOTTIME\n- Upstream: https://github.com/rust-lang/rust/blob/1.64.0/library/std/src/sys/unix/time.rs#L276",
+      "parentUuid": "f4559774_4709073c",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 47
+      },
+      "revId": "063cbaa576764b6033793645dd313f29d648819e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
