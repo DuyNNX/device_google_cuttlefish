@@ -1,0 +1,9 @@
+graph {
+  stylesheet = "https://g3doc.corp.google.com/frameworks/g3doc/includes/graphviz-style.css"
+  rankdir=LR
+node [shape=record,width=.1,height=.1];
+
+    location--start_gnss_proxy
+    location--fixed_location_file_path
+    location--gnss_file_path
+}
