@@ -1,0 +1,24 @@
+graph {
+  stylesheet = "https://g3doc.corp.google.com/frameworks/g3doc/includes/graphviz-style.css"
+  rankdir=LR
+node [shape=record,width=.1,height=.1];
+
+connectivity--ril_dns
+connectivity--netsim
+connectivity--netsim_bt
+connectivity--wifi
+    wifi--ap_kernel_image
+    wifi--ap_rootfs_image
+    wifi--vhost_net
+    wifi--vhost_user_mac80211_hwsim
+    wifi--wmediumd_config
+connectivity--bluetooth
+    bluetooth--controller_properties_file
+    bluetooth--default_commands_file
+    bluetooth--rootcanal_attach_mode
+    bluetooth--enable_host
+connectivity--modem_simulator
+    modem_simulator--enable
+    modem_simulator--sim_type
+    modem_simulator--count
+}
