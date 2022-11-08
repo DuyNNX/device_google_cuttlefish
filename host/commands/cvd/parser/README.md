@@ -35,3 +35,6 @@ Canonical configs user interface groups and classes
 
 ## vehicle category
 [![streaming category diagram](./doc/vehicle.png)](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/parser/doc/vehicle.svg)
+
+## vm category
+[![vm category diagram](./doc/vm.png)](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/parser/doc/vm.svg)
