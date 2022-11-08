@@ -34,6 +34,7 @@ TEST_P(InstanceIdTest, InstanceIdCalculation) {
     return;
   }
   ASSERT_EQ(parser_->InstanceIds(), expected_ids_);
+  ASSERT_EQ(parser_->RequestedNumInstances(), requested_num_instances_);
 }
 
 INSTANTIATE_TEST_SUITE_P(
@@ -42,50 +43,85 @@ INSTANTIATE_TEST_SUITE_P(
         InstanceIdTestInput{.input_args = "",
                             .cuttlefish_instance = std::nullopt,
                             .expected_ids = std::nullopt,
+                            .requested_num_instances = 1,
                             .expected_result = true},
         InstanceIdTestInput{.input_args = "",
                             .cuttlefish_instance = "8",
                             .expected_ids = std::unordered_set<unsigned>{8},
+                            .requested_num_instances = 1,
+                            .expected_result = true},
+        InstanceIdTestInput{.input_args = "--num_instances=2",
+                            .expected_ids = std::nullopt,
+                            .requested_num_instances = 2,
                             .expected_result = true},
         InstanceIdTestInput{.input_args = "--num_instances=2",
                             .cuttlefish_instance = "8",
                             .expected_ids = std::unordered_set<unsigned>{8, 9},
+                            .requested_num_instances = 2,
                             .expected_result = true},
         InstanceIdTestInput{
             .input_args = "--base_instance_num=10 --num_instances=2",
             .cuttlefish_instance = "8",
             .expected_ids = std::unordered_set<unsigned>{10, 11},
+            .requested_num_instances = 2,
             .expected_result = true},
         InstanceIdTestInput{.input_args = "--instance_nums 2",
                             .cuttlefish_instance = std::nullopt,
                             .expected_ids = std::unordered_set<unsigned>{2},
+                            .requested_num_instances = 1,
                             .expected_result = true},
         InstanceIdTestInput{
             .input_args = "--instance_nums 2,5,6",
             .cuttlefish_instance = std::nullopt,
             .expected_ids = std::unordered_set<unsigned>{2, 5, 6},
+            .requested_num_instances = 3,
             .expected_result = true},
         InstanceIdTestInput{
             .input_args = "--instance_nums 2,5,6 --num_instances=3",
             .cuttlefish_instance = std::nullopt,
             .expected_ids = std::unordered_set<unsigned>{2, 5, 6},
+            .requested_num_instances = 3,
             .expected_result = true},
         InstanceIdTestInput{
-            .input_args = "--instance_nums 2,5,6 --num_instances=7",
+            .input_args = "--instance_nums 2,5,6 --num_instances=3 "
+                          "--device_name=c-1,c-3,c-5",
             .cuttlefish_instance = std::nullopt,
             .expected_ids = std::unordered_set<unsigned>{2, 5, 6},
-            .expected_result = false},
+            .requested_num_instances = 3,
+            .expected_result = true},
+        InstanceIdTestInput{.input_args = "--device_name=c-1,c-3,c-5",
+                            .cuttlefish_instance = std::nullopt,
+                            .expected_ids = std::nullopt,
+                            .requested_num_instances = 3,
+                            .expected_result = true},
         // CUTTLEFISH_INSTANCE should be ignored
         InstanceIdTestInput{
             .input_args = "--instance_nums 2,5,6 --num_instances=3",
             .cuttlefish_instance = "8",
             .expected_ids = std::unordered_set<unsigned>{2, 5, 6},
+            .requested_num_instances = 3,
             .expected_result = true},
+        // instance_nums and num_instances mismatch
+        InstanceIdTestInput{
+            .input_args = "--instance_nums 2,5,6 --num_instances=7",
+            .cuttlefish_instance = std::nullopt,
+            .expected_ids = std::unordered_set<unsigned>{2, 5, 6},
+            .requested_num_instances = 3,
+            .expected_result = false},
+        // device_name requested 2 instances while instance_nums 3.
+        InstanceIdTestInput{
+            .input_args =
+                "--instance_nums 2,5,6 --num_instances=3 --device_name=c-1,c-3",
+            .cuttlefish_instance = std::nullopt,
+            .expected_ids = std::unordered_set<unsigned>{2, 5, 6},
+            .requested_num_instances = 3,
+            .expected_result = false},
         // --base_instance_num is not allowed with --instance_nums
         InstanceIdTestInput{
             .input_args = "--instance_nums 2,5,6 --base_instance_num=7",
             .cuttlefish_instance = std::nullopt,
             .expected_ids = std::unordered_set<unsigned>{2, 5, 6},
+            .requested_num_instances = 3,
             .expected_result = false}));
 
 }  // namespace selector

@@ -19,6 +19,13 @@
 namespace cuttlefish {
 namespace selector {
 
+// The direct parent of auto-generated runtime directories, which
+// must be short
+constexpr char kParentOfDefaultHomeDirectories[] = "/tmp/.cf";
+
+// The name of environment variable that points to the host out directory
+constexpr char kAndroidHostOut[] = "ANDROID_HOST_OUT";
+
 /*
  * These are fields in instance database
  *
@@ -37,14 +44,9 @@ constexpr char kInstanceNameField[] = "instance_name";
  *
  * E.g. --name, --device_name, -group_name, etc
  *
- * A device name is group name followed by "-" followed by a per-
- * instance name (or, interchangeably, instance_name).
- *
- * E.g. "cvd-1" could be a device name, "cvd" being the group name,
- * and "1" being the instance name.
- *
  */
 constexpr char kNameOpt[] = "name";
+// group_name + "-" + per_instance_name
 constexpr char kDeviceNameOpt[] = "device_name";
 constexpr char kGroupNameOpt[] = "group_name";
 constexpr char kInstanceNameOpt[] = "instance_name";

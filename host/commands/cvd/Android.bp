@@ -82,13 +82,19 @@ cc_defaults {
 }
 
 cc_library_host_static {
-    name: "libcvd_server_client",
+    name: "libcvd_client",
+    srcs: [
+        "client.cpp",
+    ],
+    defaults: ["cvd_lib_defaults"],
+}
+
+cc_library_host_static {
+    name: "libcvd_server",
     srcs: [
         "acloud_command.cpp",
         "build_api.cpp",
-        "client.cpp",
         "command_sequence.cpp",
-        "common_utils.cpp",
         "demo_multi_vd.cpp",
         "load_configs.cpp",
         "epoll_loop.cpp",
@@ -122,10 +128,10 @@ cc_library_host_static {
 cc_defaults {
     name: "cvd_and_fetch_cvd_defaults",
     static_libs: [
-        "libcvd_instance_db",
-        "libcvd_selector_frontend",
+        "libcvd_client",
+        "libcvd_selector",
         "libcvd_parser",
-        "libcvd_server_client",
+        "libcvd_server",
         "libfetch_cvd",
     ],
     target: {
