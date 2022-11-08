@@ -1,0 +1,34 @@
+graph {
+  stylesheet = "https://g3doc.corp.google.com/frameworks/g3doc/includes/graphviz-style.css"
+  rankdir=LR
+node [shape=record,width=.1,height=.1];
+    vm--cpus
+    vm--resume
+    vm--vm_manager
+    vm--vsock_guest_cid
+    vm--enable_minimal_mode
+    vm--restart_subprocesses
+    vm--setupwizard_mode
+    vm--smt
+    vm--use_allocd
+    vm--use_sdcard
+    vm--uuid
+    vm--file_verbosity
+    vm--verbosity
+    vm--Run_file_discovery
+    vm--config
+    vm--memory_mb
+    vm--custom_action_config
+    vm--custom_actions
+    vm--crosvm
+        crosvm--binary_dir
+        crosvm--seccomp_policy_dir
+        crosvm--enable_sandbox
+    vm--qemu
+        qemu--binary_dir
+    vm--gem5
+        gem5--binary_dir
+        gem5--checkpoint_dir
+        gem5--debug_file
+        gem5--debug_flags
+}
