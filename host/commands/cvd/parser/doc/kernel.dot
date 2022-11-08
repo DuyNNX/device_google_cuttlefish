@@ -1,0 +1,12 @@
+graph {
+  stylesheet = "https://g3doc.corp.google.com/frameworks/g3doc/includes/graphviz-style.css"
+  rankdir=LR
+node [shape=record,width=.1,height=.1];
+kernel--enable_kernel_log
+kernel--kgdb
+kernel--gdb_port
+kernel--console
+kernel--extra_kernel_cmdline
+kernel--initramfs_path
+kernel--path
+}
