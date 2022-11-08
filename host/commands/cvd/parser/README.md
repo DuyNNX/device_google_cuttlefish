@@ -1,0 +1,31 @@
+<<<<<<< PATCH SET (63cb78 Add location diagram to canonical configs documentation)
+Canonical configs user interface groups and classes
+
+# UI structure and categories
+[![UI structure diagram](./doc/linkage.png)](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/gnss_grpcvd/cvd/parser/doc/linkage.svg)
+
+## adb category
+[![adb category diagram](./doc/adb.png)](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/parser/doc/adb.svg)
+
+## audio category
+[![audio category diagram](./doc/audio.png)](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/parser/doc/audio.svg)
+
+## camera category
+[![camera category diagram](./doc/camera.png)](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/parser/doc/camera.svg)
+
+## connectivity category
+[![connectivity category diagram](./doc/connectivity.png)](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/parser/doc/connectivity.svg)
+
+## disk category
+[![disk category diagram](./doc/disk.png)](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/parser/doc/disk.svg)
+
+## graphics category
+[![graphics category diagram](./doc/graphics.png)](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/parser/doc/graphics.svg)
+
+## kernel category
+[![kernel category diagram](./doc/kernel.png)](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/parser/doc/kernel.svg)
+
+## location category
+[![location category diagram](./doc/location.png)](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/parser/doc/location.svg)
+=======
+>>>>>>> BASE      (2c29c1 Merge "cuttlefish: Enable RKPD")
