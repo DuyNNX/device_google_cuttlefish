@@ -1,0 +1,20 @@
+graph {
+  stylesheet = "https://g3doc.corp.google.com/frameworks/g3doc/includes/graphviz-style.css"
+  rankdir=LR
+node [shape=record,width=.1,height=.1];
+streaming--start
+streaming--start_sig_server
+streaming--device_id
+streaming--public_ip
+streaming--enable_adb_websocket
+streaming--sig_server_headers_file
+streaming--verify_sig_server_certificate
+streaming--assets_dir
+streaming--certs_dir
+streaming--sig_server_addr
+streaming--sig_server_path
+streaming--sig_server_port
+streaming--sig_server_secure
+streaming--tcp_port_range
+streaming--udp_port_range
+}

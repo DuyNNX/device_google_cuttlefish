@@ -29,3 +29,6 @@ Canonical configs user interface groups and classes
 
 ## security category
 [![security category diagram](./doc/security.png)](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/parser/doc/security.svg)
+
+## streaming category
+[![streaming category diagram](./doc/streaming.png)](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/parser/doc/streaming.svg)
