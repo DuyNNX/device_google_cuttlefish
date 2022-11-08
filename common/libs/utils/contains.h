@@ -61,4 +61,18 @@ bool Contains(Container&& container, U&& u) {
   return itr != std::end(container);
 }
 
+template <typename Container, typename F>
+bool ContainsIf(Container&& container, F&& predicate) {
+  using elem_type = typename contains_internal_impl::ElemType<Container>;
+  using const_elem_type = typename std::add_const<elem_type>::type;
+  static_assert(std::is_invocable<F, const_elem_type>::value);
+  static_assert(
+      std::is_same<bool, std::invoke_result_t<F, const_elem_type>>::value ||
+      std::is_same<const bool,
+                   std::invoke_result_t<F, const_elem_type>>::value);
+  const auto itr =
+      std::find_if(std::begin(container), std::end(container), predicate);
+  return itr != std::end(container);
+}
+
 }  // namespace cuttlefish
