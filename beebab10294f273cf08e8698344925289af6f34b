@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae388e95_6a1c085d",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-11-08T21:48:57Z",
+      "side": 1,
+      "message": "Thanks for the code. It\u0027s very useful. And YES, I plan to do code refactory after we finish flag vectorization.",
+      "parentUuid": "5278a05c_5bf9a95e",
+      "range": {
+        "startLine": 167,
+        "startChar": 47,
+        "endLine": 167,
+        "endChar": 61
+      },
+      "revId": "beebab10294f273cf08e8698344925289af6f34b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c75acceb_d8d46228",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4bd9bf7_ca554d2c",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-11-08T21:48:57Z",
+      "side": 1,
+      "message": "Yes, the code is not good because it doesn\u0027t have else case. Although I think it already cover all cases, but it should have else in coding style point of view. Let me change my code if else logic.\n\nTo answer the question, the override cases are (1) (tmp_config_obj.gpu_mode() !\u003d kGpuModeGuestSwiftshader), (2) console \u003d\u003d true. These 2 override cases are in original code line 695 and line 716. I just move the code order into each instance setting block. These are original code at line 695 and line 716.\n  // Sepolicy rules need to be updated to support gpu mode. Temporarily disable\n  // auto-enabling sandbox when gpu is enabled (b/152323505).\n  if (tmp_config_obj.gpu_mode() !\u003d kGpuModeGuestSwiftshader) {\n    SetCommandLineOptionWithMode(\"enable_sandbox\", \"false\", SET_FLAGS_DEFAULT);\n  }\n  if (FLAGS_console) {\n    SetCommandLineOptionWithMode(\"enable_sandbox\", \"false\", SET_FLAGS_DEFAULT);\n  }\n\nTherefore, if it is not override case, then it just follow the original input flag value which is FLAGS_enable_sandbox or enable_sandbox (here after parsing).\nThis is the new code with else case:\nif ((tmp_config_obj.gpu_mode() !\u003d kGpuModeGuestSwiftshader) || console) {\n      // original code, just moved to each instance setting block\n      default_enable_sandbox +\u003d \"false\";\n      instance.set_enable_sandbox(false);\n    } else {\n      default_enable_sandbox +\u003d BoolToString(enable_sandbox);\n      instance.set_enable_sandbox(enable_sandbox);\n    }",
+      "parentUuid": "c75acceb_d8d46228",
+      "range": {
+        "startLine": 983,
+        "startChar": 4,
+        "endLine": 983,
+        "endChar": 5
+      },
+      "revId": "beebab10294f273cf08e8698344925289af6f34b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "181a8713_c2a152da",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-11-07T22:55:00Z",
       "side": 1,
       "message": "nit: similar to the above comment about BoolToString\n\n```\ndefault_enable_sandbox_str +\u003d BoolToString(default_enable_sandbox);\n```",
+      "range": {
+        "startLine": 1380,
+        "startChar": 4,
+        "endLine": 1384,
+        "endChar": 5
+      },
+      "revId": "beebab10294f273cf08e8698344925289af6f34b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cb3db0d_9c59f91b",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1384,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-11-08T21:48:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "181a8713_c2a152da",
       "range": {
         "startLine": 1380,
         "startChar": 4,
