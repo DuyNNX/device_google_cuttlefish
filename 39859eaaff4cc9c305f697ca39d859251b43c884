@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0601541f_4afc6296",
+        "filename": "guest/hals/keymint/remote/remote_keymaster.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2022-11-08T18:54:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6ace774_c7f01a25",
+      "range": {
+        "startLine": 124,
+        "startChar": 2,
+        "endLine": 124,
+        "endChar": 6
+      },
+      "revId": "39859eaaff4cc9c305f697ca39d859251b43c884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b8e1c76_2a446b98",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-11-08T01:13:08Z",
       "side": 1,
       "message": "nit: for a POD struct, suffixing with the \"I\u0027m a member\" underscore seems odd",
+      "range": {
+        "startLine": 31,
+        "startChar": 23,
+        "endLine": 31,
+        "endChar": 29
+      },
+      "revId": "39859eaaff4cc9c305f697ca39d859251b43c884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c413afde_b076495d",
+        "filename": "host/commands/secure_env/tpm_attestation_record.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2022-11-08T18:54:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b8e1c76_2a446b98",
       "range": {
         "startLine": 31,
         "startChar": 23,
