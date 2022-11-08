@@ -1,0 +1,8 @@
+graph {
+  stylesheet = "https://g3doc.corp.google.com/frameworks/g3doc/includes/graphviz-style.css"
+  rankdir=LR
+node [shape=record,width=.1,height=.1];
+security--guest_enforce_security
+security--serial_number
+security--secure_hals
+}
