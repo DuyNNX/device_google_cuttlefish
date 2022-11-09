@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a60cc23_4b0475dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2022-11-09T23:17:24Z",
+      "side": 1,
+      "message": "Thanks for the pointer!\nAttestation ids are usually set from userspace during provisioning. For pixels, we basically do the exact thing we do here, but in a separate provisioning tool. So I think setting attestation IDs from the HAL may be more appropriate than the bootloader in case of cuttlefish.",
+      "parentUuid": "c8b73192_d0c49a39",
+      "revId": "39859eaaff4cc9c305f697ca39d859251b43c884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f6ace774_c7f01a25",
         "filename": "guest/hals/keymint/remote/remote_keymaster.cpp",
         "patchSetId": 1
