@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "989e54e3_fcfbbac2",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-11-09T00:40:03Z",
+      "side": 1,
+      "message": "Just to confirm my thoughts , I think this check here will be enough for the case \n```\nlaunch_cvd --num_instances\u003d5 --daemon\n```\nI was thinking if we might need to add any adjustments to these components { acloud_command.cpp , demo_multi_vd.cpp , load_configs.cpp} \nwhere we use\n``` \nadd_args(\"--daemon\");\n```\nwithout vectorization",
+      "range": {
+        "startLine": 1093,
+        "startChar": 4,
+        "endLine": 1093,
+        "endChar": 46
+      },
+      "revId": "bc8d3a3b12ea496b61e8f16d02c688089a94a967",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
