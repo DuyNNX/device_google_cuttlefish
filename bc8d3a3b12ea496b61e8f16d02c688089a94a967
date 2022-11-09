@@ -22,6 +22,30 @@
       },
       "revId": "bc8d3a3b12ea496b61e8f16d02c688089a94a967",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba55a0fb_bc220dcc",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1093,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-11-09T20:42:09Z",
+      "side": 1,
+      "message": "By default, if the input flag value is not vectorized which mean only one value, then launch_cvd will send this value to all instances.\n\nTherefore, in your case add_args(\"--daemon\"), launch_cvd will set daemon\u003dtrue in all instances.\n\nTo answer your question, even if you don\u0027t vectorize the flag value, launch_cvd will still send/set this value to all instances which is equal to vectorizing flag value like \"--daemon\u003dtrue,true,true,true,.....\"",
+      "parentUuid": "989e54e3_fcfbbac2",
+      "range": {
+        "startLine": 1093,
+        "startChar": 4,
+        "endLine": 1093,
+        "endChar": 46
+      },
+      "revId": "bc8d3a3b12ea496b61e8f16d02c688089a94a967",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
