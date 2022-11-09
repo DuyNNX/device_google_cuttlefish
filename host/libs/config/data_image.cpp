@@ -395,20 +395,86 @@ class InitializeEspImageImpl : public InitializeEspImage {
   std::string Name() const override { return "InitializeEspImageImpl"; }
   std::unordered_set<SetupFeature*> Dependencies() const override { return {}; }
   bool Enabled() const override {
-    auto flow = instance_.boot_flow();
-    return flow == CuttlefishConfig::InstanceSpecific::BootFlow::Linux ||
+    const auto flow = instance_.boot_flow();
+    const auto required_esp = flow == CuttlefishConfig::InstanceSpecific::BootFlow::Linux ||
       flow == CuttlefishConfig::InstanceSpecific::BootFlow::Fuchsia;
+    const auto starting_ap = instance_.start_ap();
+
+    return os_required_esp || starting_ap;
   }
 
  protected:
   bool Setup() override {
-    LOG(DEBUG) << "esp partition image: creating default";
+    if (instance_.start_ap()) {
+      LOG(DEBUG) << "ap esp partition image: creating default";
+      const auto tmp_ap_esp_image = config_.ap_esp_image() + ".tmp";
+      if (!PrepareESP(tmp_ap_esp_image)) {
+        return false;
+      }
+      if (!CopyToMsdos(tmp_ap_esp_image, config_.ap_kernel_image(), "::vmlinuz")) {
+        return false;
+      }
+      if (!cuttlefish::RenameFile(tmp_ap_esp_image, config_.ap_esp_image())) {
+        LOG(ERROR) << "Renaming " << tmp_ap_esp_image << " to "
+                  << config_.ap_esp_image() << " failed";
+        return false;
+      }
+    }
 
+    const auto tmp_esp_image = instance_.otheros_esp_image() + ".tmp";
+    switch (instance_.boot_flow()) {
+      case CuttlefishConfig::InstanceSpecific::BootFlow::Linux:
+        if (!PrepareESP(tmp_esp_image)) {
+          return false;
+        }
+
+        if (!CopyToMsdos(tmp_esp_image, instance_.linux_kernel_path(), "::vmlinuz")) {
+          return false;
+        }
+
+        if (!instance_.linux_initramfs_path().empty()) {
+          if (!CopyToMsdos(tmp_esp_image, instance_.linux_initramfs_path(), "::initrd.img")) {
+            return false;
+          }
+        }
+        if (!cuttlefish::RenameFile(tmp_esp_image, instance_.otheros_esp_image())) {
+          LOG(ERROR) << "Renaming " << tmp_esp_image << " to "
+                    << instance_.otheros_esp_image() << " failed";
+          return false;
+        }
+        break;
+      case CuttlefishConfig::InstanceSpecific::BootFlow::Fuchsia:
+        if (!PrepareESP(tmp_esp_image)) {
+          return false;
+        }
+
+        if (!CopyToMsdos(tmp_esp_image, instance_.fuchsia_zedboot_path(), "::zedboot.zbi")) {
+          return false;
+        }
+        if (!CopyToMsdos(tmp_esp_image,
+                         instance_.fuchsia_multiboot_bin_path(), "::multiboot.bin")) {
+          return false;
+        }
+        if (!cuttlefish::RenameFile(tmp_esp_image, instance_.otheros_esp_image())) {
+          LOG(ERROR) << "Renaming " << tmp_esp_image << " to "
+                    << instance_.otheros_esp_image() << " failed";
+          return false;
+        }
+        break;
+      default:
+        break;
+    }
+
+    return true;
+  }
+
+ private:
+
+  bool PrepareESP(const std::string& esp_image) {
     // newfs_msdos won't make a partition smaller than 257 mb
     // this should be enough for anybody..
-    auto tmp_esp_image = instance_.otheros_esp_image() + ".tmp";
-    if (!NewfsMsdos(tmp_esp_image, 257 /* mb */, 0 /* mb (offset) */)) {
-      LOG(ERROR) << "Failed to create filesystem for " << tmp_esp_image;
+    if (!NewfsMsdos(esp_image, 257 /* mb */, 0 /* mb (offset) */)) {
+      LOG(ERROR) << "Failed to create filesystem for " << esp_image;
       return false;
     }
 
@@ -429,9 +495,9 @@ class InitializeEspImageImpl : public InitializeEspImage {
       // extra directories below and copy the initial grub.cfg there as well
       auto mmd = HostBinaryPath("mmd");
       success =
-          execute({mmd, "-i", tmp_esp_image, "EFI", "EFI/BOOT", "EFI/debian", "EFI/modules"});
+          execute({mmd, "-i", esp_image, "EFI", "EFI/BOOT", "EFI/debian", "EFI/modules"});
       if (success != 0) {
-        LOG(ERROR) << "Failed to create directories in " << tmp_esp_image;
+        LOG(ERROR) << "Failed to create directories in " << esp_image;
         return false;
       }
       size = sizeof(kGrubBlobTable)/sizeof(const std::pair<std::string, std::string>);
@@ -451,7 +517,7 @@ class InitializeEspImageImpl : public InitializeEspImage {
       if (!FileExists(grub.first)) {
         continue;
       }
-      if (!CopyToMsdos(tmp_esp_image, grub.first, "::" + grub.second)) {
+      if (!CopyToMsdos(esp_image, grub.first, "::" + grub.second)) {
         return false;
       }
       copied = true;
@@ -465,47 +531,16 @@ class InitializeEspImageImpl : public InitializeEspImage {
 
     // Skip Gem5 case. Gem5 will never be able to use bootloaders like grub.
     if (config_.vm_manager() != vm_manager::Gem5Manager::name()) {
-      auto grub_cfg = DefaultHostArtifactsPath("etc/grub/grub.cfg");
+      const auto grub_cfg = DefaultHostArtifactsPath("etc/grub/grub.cfg");
       CHECK(FileExists(grub_cfg)) << "Missing file " << grub_cfg << "!";
-      if (!CopyToMsdos(tmp_esp_image, grub_cfg, "::EFI/debian/")) {
+      if (!CopyToMsdos(esp_image, grub_cfg, "::EFI/debian/")) {
         return false;
       }
     }
 
-    switch (instance_.boot_flow()) {
-      case CuttlefishConfig::InstanceSpecific::BootFlow::Linux:
-        if (!CopyToMsdos(tmp_esp_image, instance_.linux_kernel_path(), "::vmlinuz")) {
-          return false;
-        }
-
-        if (!instance_.linux_initramfs_path().empty()) {
-          if (!CopyToMsdos(tmp_esp_image, instance_.linux_initramfs_path(), "::initrd.img")) {
-            return false;
-          }
-        }
-        break;
-      case CuttlefishConfig::InstanceSpecific::BootFlow::Fuchsia:
-        if (!CopyToMsdos(tmp_esp_image, instance_.fuchsia_zedboot_path(), "::zedboot.zbi")) {
-          return false;
-        }
-        if (!CopyToMsdos(tmp_esp_image,
-                         instance_.fuchsia_multiboot_bin_path(), "::multiboot.bin")) {
-          return false;
-        }
-        break;
-      default:
-        break;
-    }
-
-    if (!cuttlefish::RenameFile(tmp_esp_image, instance_.otheros_esp_image())) {
-      LOG(ERROR) << "Renaming " << tmp_esp_image << " to "
-                 << instance_.otheros_esp_image() << " failed";
-      return false;
-    }
     return true;
   }
 
- private:
   const CuttlefishConfig& config_;
   const CuttlefishConfig::InstanceSpecific& instance_;
 };
