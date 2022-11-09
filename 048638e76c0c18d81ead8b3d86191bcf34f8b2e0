@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b4ae3f63_ff9ce824",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2022-11-09T21:24:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12ab0c0b_58485aa0",
+      "revId": "048638e76c0c18d81ead8b3d86191bcf34f8b2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2e3eae4a_4e62074e",
         "filename": "guest/hals/keymint/remote/remote_keymaster.cpp",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2022-11-09T07:10:32Z",
       "side": 1,
       "message": "Maybe worth a comment here to point out that some of the values (IMEI, MEID) aren\u0027t getting populated?",
+      "revId": "048638e76c0c18d81ead8b3d86191bcf34f8b2e0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3073d63b_dfca62fe",
+        "filename": "guest/hals/keymint/remote/remote_keymaster.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2022-11-09T21:24:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e3eae4a_4e62074e",
       "revId": "048638e76c0c18d81ead8b3d86191bcf34f8b2e0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
