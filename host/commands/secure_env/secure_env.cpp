@@ -40,6 +40,7 @@
 #include "host/commands/secure_env/proxy_keymaster_context.h"
 #include "host/commands/secure_env/soft_gatekeeper.h"
 #include "host/commands/secure_env/tpm_gatekeeper.h"
+#include "host/commands/secure_env/tpm_hmac.h"
 #include "host/commands/secure_env/tpm_keymaster_context.h"
 #include "host/commands/secure_env/tpm_keymaster_enforcement.h"
 #include "host/commands/secure_env/tpm_resource_manager.h"
@@ -222,10 +223,12 @@ int SecureEnvMain(int argc, char** argv) {
     LOG(FATAL) << "Unknown keymaster implementation " << FLAGS_keymint_impl;
     return -1;
   }
+
   int keymaster_in = FLAGS_keymaster_fd_in;
   int keymaster_out = FLAGS_keymaster_fd_out;
-  threads.emplace_back([keymaster_in, keymaster_out, security_level]() {
-    kmr_ta_main(keymaster_in, keymaster_out, security_level);
+  TpmResourceManager* rm = resource_manager;
+  threads.emplace_back([rm, keymaster_in, keymaster_out, security_level]() {
+    kmr_ta_main(keymaster_in, keymaster_out, security_level, rm);
   });
 
 #else
