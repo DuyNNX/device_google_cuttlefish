@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81846ef4_b52e6de6",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-10T02:28:37Z",
+      "side": 1,
+      "message": "nit: can this be put below all the `DEFINE`s as part of the other functions?",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 76
+      },
+      "revId": "4aafcededcfca81a26234fca4d64e0230de30142",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "834d2767_6a18a4d6",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-10T02:28:37Z",
+      "side": 1,
+      "message": "\"overwrite\" isn\u0027t exactly correct. The original code uses `SET_FLAGS_DEFAULT`, which changes the default value that is used if the user doesn\u0027t specify the flag.\n\nThis means that these flags lead to these values:\n\n - `--gpu_mode\u003dguest_swiftshader` -\u003e `enable_sandbox\u003dtrue`\n - `--gpu_mode\u003dgfxstream` -\u003e `enable_sandbox\u003dfalse`\n - `--gpu_mode\u003dgfxstream --enable_sandbox\u003dtrue` -\u003e `enable_sandbox\u003dtrue`\n\nIt\u0027s implemented to change defaults rather than overriding because we don\u0027t expect this combination to work, but we don\u0027t want to give a false impression that an invalid configuration works by internally rewriting it into a valid configuration.\n\nAnother option here would be to reject the invalid combination preemptively without even trying it, but preserving the current behavior means allowing the invalid combination to go through here and (likely) letting it fail later.",
+      "range": {
+        "startLine": 987,
+        "startChar": 27,
+        "endLine": 987,
+        "endChar": 36
+      },
+      "revId": "4aafcededcfca81a26234fca4d64e0230de30142",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
