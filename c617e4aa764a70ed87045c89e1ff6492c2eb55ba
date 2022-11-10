@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe6a6456_573055df",
+        "filename": "host/commands/run_cvd/server_loop.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-10T02:49:00Z",
+      "side": 1,
+      "message": "`std::pair` is a bit opaque with `first` and `second`, can this be a dedicated `struct` with clearer names?",
+      "range": {
+        "startLine": 254,
+        "startChar": 16,
+        "endLine": 254,
+        "endChar": 25
+      },
+      "revId": "c617e4aa764a70ed87045c89e1ff6492c2eb55ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2266bfe1_44b021e3",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-10T02:49:00Z",
+      "side": 1,
+      "message": "nit: Since this code is inside the `cuttlefish` namespace can it leave out the namespace prefix/?\n\nSame for the other two uses below.",
+      "range": {
+        "startLine": 417,
+        "startChar": 11,
+        "endLine": 417,
+        "endChar": 33
+      },
+      "revId": "c617e4aa764a70ed87045c89e1ff6492c2eb55ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
