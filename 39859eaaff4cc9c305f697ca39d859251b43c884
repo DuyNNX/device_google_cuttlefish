@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65215def_758ab569",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2022-11-10T20:32:14Z",
+      "side": 1,
+      "message": "Chatted with Cody offline. Patch looks good to him.",
+      "parentUuid": "9a60cc23_4b0475dd",
+      "revId": "39859eaaff4cc9c305f697ca39d859251b43c884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6ace774_c7f01a25",
