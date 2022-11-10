@@ -39,6 +39,30 @@
       },
       "revId": "b6ceb7d750ed8fc1639eb0ced20c1bca2c62d7f6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36b64b0c_c3c5c961",
+        "filename": "host/commands/modem_simulator/network_service.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1121388
+      },
+      "writtenOn": "2022-11-10T18:24:32Z",
+      "side": 1,
+      "message": "The operator\u003d is equivalent to store(). https://en.cppreference.com/w/cpp/atomic/atomic/operator%3D",
+      "parentUuid": "7717cb33_ed6b50fb",
+      "range": {
+        "startLine": 426,
+        "startChar": 2,
+        "endLine": 426,
+        "endChar": 27
+      },
+      "revId": "b6ceb7d750ed8fc1639eb0ced20c1bca2c62d7f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
