@@ -16,6 +16,29 @@
       "message": "Interesting enough, I didn\u0027t observe similar problem with API 30 and under in emulator which doesn\u0027t use modem simulator. My guess is that the problem is only seen when multiple threads are used.",
       "revId": "b6ceb7d750ed8fc1639eb0ced20c1bca2c62d7f6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7717cb33_ed6b50fb",
+        "filename": "host/commands/modem_simulator/network_service.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1046320
+      },
+      "writtenOn": "2022-11-10T18:15:52Z",
+      "side": 1,
+      "message": "do you need to use atomic operation here as well ?",
+      "range": {
+        "startLine": 426,
+        "startChar": 2,
+        "endLine": 426,
+        "endChar": 27
+      },
+      "revId": "b6ceb7d750ed8fc1639eb0ced20c1bca2c62d7f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
