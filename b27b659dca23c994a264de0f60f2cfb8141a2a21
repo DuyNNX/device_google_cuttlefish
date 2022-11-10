@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2a0c8c4_b42ab051",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-11-10T23:34:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e90b9042_069b2cd3",
+      "range": {
+        "startLine": 170,
+        "startChar": 32,
+        "endLine": 170,
+        "endChar": 51
+      },
+      "revId": "b27b659dca23c994a264de0f60f2cfb8141a2a21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b04aea6_af01178d",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-10T02:32:46Z",
       "side": 1,
       "message": "Can these be `CF_EXPECT` instead of `CHECK`?",
+      "range": {
+        "startLine": 1143,
+        "startChar": 6,
+        "endLine": 1143,
+        "endChar": 11
+      },
+      "revId": "b27b659dca23c994a264de0f60f2cfb8141a2a21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20addc71_67a90099",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1143,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-11-10T23:34:55Z",
+      "side": 1,
+      "message": "Changed CHECK to CF_EXPECT, but only in vectorization codes only. The legacy/original code doesn\u0027t change.",
+      "parentUuid": "7b04aea6_af01178d",
       "range": {
         "startLine": 1143,
         "startChar": 6,
