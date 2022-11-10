@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b7d437f_c9edf6ea",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-11-10T15:34:53Z",
+      "side": 1,
+      "message": "nit: rename this function to something like ap_start_flag to indicate it\u0027s a flag and not a function to start the AP.",
+      "range": {
+        "startLine": 183,
+        "startChar": 19,
+        "endLine": 183,
+        "endChar": 27
+      },
+      "revId": "c617e4aa764a70ed87045c89e1ff6492c2eb55ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fe6a6456_573055df",
         "filename": "host/commands/run_cvd/server_loop.cpp",
         "patchSetId": 5
