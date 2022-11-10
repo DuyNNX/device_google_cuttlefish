@@ -225,8 +225,9 @@ int SecureEnvMain(int argc, char** argv) {
 
     int keymaster_in = FLAGS_keymaster_fd_in;
     int keymaster_out = FLAGS_keymaster_fd_out;
-    threads.emplace_back([keymaster_in, keymaster_out, security_level]() {
-      kmr_ta_main(keymaster_in, keymaster_out, security_level);
+    TpmResourceManager* rm = resource_manager;
+    threads.emplace_back([rm, keymaster_in, keymaster_out, security_level]() {
+      kmr_ta_main(keymaster_in, keymaster_out, security_level, rm);
     });
 
   } else {
