@@ -61,4 +61,12 @@ UniqueEsysPtr<TPM2B_DIGEST> TpmHmacWithContext(
     TpmResourceManager& resource_manager, const std::string& context,
     const uint8_t* data, size_t data_size);
 
+/**
+ * Provide an FFI-accessible version of `TpmHmacWithContext`.
+ * Returns 0 on success, 1 on error.
+ */
+extern "C" uint32_t tpm_hmac(void* trm, const uint8_t* unique_data,
+                             uint32_t unique_data_len, const uint8_t* data,
+                             uint32_t data_len, uint8_t* tag, uint32_t tag_len);
+
 }  // namespace cuttlefish
