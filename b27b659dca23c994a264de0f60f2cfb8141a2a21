@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e90b9042_069b2cd3",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-10T02:32:46Z",
+      "side": 1,
+      "message": "nit: needs `git-clang-format`",
+      "range": {
+        "startLine": 170,
+        "startChar": 32,
+        "endLine": 170,
+        "endChar": 51
+      },
+      "revId": "b27b659dca23c994a264de0f60f2cfb8141a2a21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b04aea6_af01178d",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1143,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-10T02:32:46Z",
+      "side": 1,
+      "message": "Can these be `CF_EXPECT` instead of `CHECK`?",
+      "range": {
+        "startLine": 1143,
+        "startChar": 6,
+        "endLine": 1143,
+        "endChar": 11
+      },
+      "revId": "b27b659dca23c994a264de0f60f2cfb8141a2a21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
