@@ -170,4 +170,30 @@ UniqueEsysPtr<TPM2B_DIGEST> TpmHmacWithContext(
                  data, data_size);
 }
 
+extern "C" uint32_t tpm_hmac(void* trm, const uint8_t* unique_data,
+                             uint32_t unique_data_len, const uint8_t* data,
+                             uint32_t data_len, uint8_t* tag,
+                             uint32_t tag_len) {
+  if (trm == nullptr) {
+    LOG(ERROR) << "No TPM resource manager provided";
+    return 1;
+  }
+  TpmResourceManager* resource_manager =
+      reinterpret_cast<TpmResourceManager*>(trm);
+  auto hmac = TpmHmacWithContext(
+      *resource_manager,
+      std::string(reinterpret_cast<const char*>(unique_data), unique_data_len),
+      data, data_len);
+  if (!hmac) {
+    LOG(ERROR) << "Could not calculate HMAC";
+    return 1;
+  } else if (hmac->size != tag_len) {
+    LOG(ERROR) << "HMAC size of " << hmac->size
+               << " different than expected tag len " << tag_len;
+    return 1;
+  }
+  memcpy(tag, hmac->buffer, tag_len);
+  return 0;
+}
+
 }  // namespace cuttlefish
