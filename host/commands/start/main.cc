@@ -189,7 +189,8 @@ bool HostToolsUpdated() {
 // Used to find bool flag and convert "flag"/"noflag" to "--flag=value"
 // This is the solution for vectorize bool flags in gFlags
 std::unordered_set<std::string> kBoolFlags = {"guest_enforce_security",
-  "use_random_serial"};
+  "use_random_serial", "restart_subprocesses", "enable_gpu_udmabuf",
+  "enable_gpu_angle"};
 
 struct BooleanFlag {
   bool is_bool_flag;

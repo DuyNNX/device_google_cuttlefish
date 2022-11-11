@@ -99,21 +99,6 @@ class CuttlefishConfig {
   std::string vm_manager() const;
   void set_vm_manager(const std::string& name);
 
-  std::string gpu_mode() const;
-  void set_gpu_mode(const std::string& name);
-
-  std::string gpu_capture_binary() const;
-  void set_gpu_capture_binary(const std::string&);
-
-  std::string hwcomposer() const;
-  void set_hwcomposer(const std::string&);
-
-  void set_enable_gpu_udmabuf(const bool enable_gpu_udmabuf);
-  bool enable_gpu_udmabuf() const;
-
-  void set_enable_gpu_angle(const bool enable_gpu_angle);
-  bool enable_gpu_angle() const;
-
   struct DisplayConfig {
     int width;
     int height;
@@ -162,9 +147,6 @@ class CuttlefishConfig {
 
   void set_enable_vehicle_hal_grpc_server(bool enable_vhal_server);
   bool enable_vehicle_hal_grpc_server() const;
-
-  void set_restart_subprocesses(bool restart_subprocesses);
-  bool restart_subprocesses() const;
 
   void set_enable_gnss_grpc_proxy(const bool enable_gnss_grpc_proxy);
   bool enable_gnss_grpc_proxy() const;
@@ -532,6 +514,12 @@ class CuttlefishConfig {
     std::string setupwizard_mode() const;
     std::string userdata_format() const;
     bool guest_enforce_security() const;
+    std::string gpu_mode() const;
+    std::string gpu_capture_binary() const;
+    bool restart_subprocesses() const;
+    std::string hwcomposer() const;
+    bool enable_gpu_udmabuf() const;
+    bool enable_gpu_angle() const;
 
     // android artifacts
     std::string boot_image() const;
@@ -636,6 +624,12 @@ class CuttlefishConfig {
     Result<void> set_setupwizard_mode(const std::string& title);
     void set_userdata_format(const std::string& userdata_format);
     void set_guest_enforce_security(bool guest_enforce_security);
+    void set_gpu_mode(const std::string& name);
+    void set_gpu_capture_binary(const std::string&);
+    void set_restart_subprocesses(bool restart_subprocesses);
+    void set_hwcomposer(const std::string&);
+    void set_enable_gpu_udmabuf(const bool enable_gpu_udmabuf);
+    void set_enable_gpu_angle(const bool enable_gpu_angle);
 
     // system image files
     void set_boot_image(const std::string& boot_image);
