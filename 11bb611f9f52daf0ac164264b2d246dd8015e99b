@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cfd9dcc_ba79b030",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1884477
+      },
+      "writtenOn": "2022-11-11T23:27:27Z",
+      "side": 1,
+      "message": "@licorne@google.com is suggesting passing the rootcanal options with a passthrough:\n-rootcanal_args \" .. \". That would replace the various rootcanal options in launch_cvd. What do you think of this ?",
+      "revId": "11bb611f9f52daf0ac164264b2d246dd8015e99b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
