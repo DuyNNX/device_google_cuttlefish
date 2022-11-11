@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "164cff4e_4b1c11ef",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-11-11T18:59:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02be4ca2_83f94616",
+      "range": {
+        "startLine": 7,
+        "startChar": 38,
+        "endLine": 7,
+        "endChar": 46
+      },
+      "revId": "be21f5eb36979531e1b1ba500b402d1fef1db36b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3d5d36e_dbb8d694",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-09T00:51:56Z",
       "side": 1,
       "message": "In-person we discussed generating the random serial number here rather than using the `use_random_serial` flag, is that a change you wanted to make in this CL?",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 5
+      },
+      "revId": "be21f5eb36979531e1b1ba500b402d1fef1db36b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74f25532_a5257b38",
+        "filename": "host/commands/cvd/parser/instance/cf_security_configs.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-11-11T18:59:37Z",
+      "side": 1,
+      "message": "Yes , I did actually the generation that we agreed on on patch number 1, where I moved generation function in a commmon place between UI and backend .\nbut after deep thought I found out that this may cause double generation of random serial keys and affect the logic .\n\nI found out it might be cleaner to add the use_random_serial to our json tree , or any other local storage and pass that to generate list of flags .\n\nyou can notice that \"use_random_serial\" is not part of our json file , it is generated internally based on the value of \"serial_number\" flag in json file",
+      "parentUuid": "a3d5d36e_dbb8d694",
       "range": {
         "startLine": 43,
         "startChar": 4,
