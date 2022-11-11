@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25756c53_310158df",
+        "filename": "apex/com.google.cf.bt/com.google.cf.bt.rc",
+        "patchSetId": 12
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-11-11T08:27:48Z",
+      "side": 1,
+      "message": "instead of setting it root, how about doing sepolicy audit to find out what\u0027s missing when it is running as bluetooth user?",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 21
+      },
+      "revId": "ad019e7761b18ef14f0d0e7bd7ba50cb55aabd28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
