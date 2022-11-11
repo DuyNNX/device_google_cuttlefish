@@ -16,6 +16,24 @@
       "message": "the edges connecting to crosvm are crossing each other",
       "revId": "f95130401f8bf0d28512b5b3c47432995833f8a3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "714e56f0_b50e9213",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-11T02:12:30Z",
+      "side": 1,
+      "message": "I rearranged some things but this problem is still present. I don\u0027t think there is a consistent mitigation for this issue.",
+      "parentUuid": "c78322a5_e7d64306",
+      "revId": "f95130401f8bf0d28512b5b3c47432995833f8a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
