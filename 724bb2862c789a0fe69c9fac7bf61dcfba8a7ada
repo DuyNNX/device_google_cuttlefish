@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db30e297_e2be2cb8",
+        "filename": "host/commands/cvd/parser/instance/cf_security_configs.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-11-11T18:52:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "660ee377_1f522234",
+      "range": {
+        "startLine": 40,
+        "startChar": 25,
+        "endLine": 40,
+        "endChar": 48
+      },
+      "revId": "724bb2862c789a0fe69c9fac7bf61dcfba8a7ada",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27d00499_8a5b643c",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-09T00:47:25Z",
       "side": 1,
       "message": "nit: `\u003cjson/json.h\u003e` should be a in a separate category, i.e.\n\n```\n#include \u003cstring\u003e\n#include \u003cvector\u003e\n\n#include \u003cjson/json.h\u003e\n\n#include \"common/libs/utils/result.h\"\n```\n\nThis is based on the [style guide](https://google.github.io/styleguide/cppguide.html#Names_and_Order_of_Includes) saying\n\n\u003e 5. C++ standard library headers (without file extension), e.g., \u003calgorithm\u003e, \u003ccstddef\u003e.\n\u003e 6. A blank line\n\u003e 7. Other libraries\u0027 .h files.\n\u003e 8. A blank line\n\u003e 9. Your project\u0027s .h files.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 17
+      },
+      "revId": "724bb2862c789a0fe69c9fac7bf61dcfba8a7ada",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce89c07b_151fadc2",
+        "filename": "host/commands/cvd/parser/instance/cf_security_configs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-11-11T18:52:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27d00499_8a5b643c",
       "range": {
         "startLine": 18,
         "startChar": 0,
