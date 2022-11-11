@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfed028a_919c79a6",
+        "filename": "host/commands/secure_env/confui_sign_server.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-11T19:12:11Z",
+      "side": 1,
+      "message": "Thank you for the fix!\n\nThe lines might be simpler if they are:\n```\nauto buffer_start_itr \u003d std::begin(kConfirmationTokenMessageTag);\nstd::vector\u003cstd::uint8_t\u003e data{\n  buffer_start_itr, buffer_start_itr + kConfirmationTokenMessageTagSize};\n```",
+      "revId": "88384afb9cf12dbb8b21b12ab5eafce471602ed4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
