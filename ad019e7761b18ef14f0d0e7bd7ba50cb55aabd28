@@ -70,6 +70,30 @@
       },
       "revId": "ad019e7761b18ef14f0d0e7bd7ba50cb55aabd28",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "142f6baa_c0b6a529",
+        "filename": "apex/com.google.cf.bt/com.google.cf.bt.rc",
+        "patchSetId": 12
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1884477
+      },
+      "writtenOn": "2022-11-11T23:43:27Z",
+      "side": 1,
+      "message": "The device is not booting in this particular case. But I think this is not a sepolicy issue, dmesg did not contain any information for this, the first ioctl would instead fail with EPERM in the new implementation.\nDo you have a tool for getting diagnostics on this ? The setcap / getcap tools are not available on adb shell",
+      "parentUuid": "06bd5afe_71d4d9ce",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 21
+      },
+      "revId": "ad019e7761b18ef14f0d0e7bd7ba50cb55aabd28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
