@@ -15,6 +15,7 @@
 
 #include "host/commands/run_cvd/launch/launch.h"
 
+#include <gflags/gflags.h>
 #include <unordered_set>
 #include <vector>
 
@@ -53,6 +54,11 @@ class RootCanal : public CommandSource {
     // Default commands file
     command.AddParameter("--default_commands_file=",
                          config_.rootcanal_default_commands_file());
+
+    // Generate PCAP traces if requested
+    if (config_.rootcanal_hci_sniffer()) {
+      command.AddParameter("--enable_hci_sniffer");
+    }
 
     std::vector<Command> commands;
     commands.emplace_back(log_tee_.CreateLogTee(command, "rootcanal"));

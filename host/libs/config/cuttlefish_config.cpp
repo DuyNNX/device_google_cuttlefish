@@ -647,6 +647,14 @@ std::string CuttlefishConfig::wmediumd_config() const {
   return (*dictionary_)[kWmediumdConfig].asString();
 }
 
+static constexpr char kRootcanalHciSniffer[] = "rootcanal_hci_sniffer";
+bool CuttlefishConfig::rootcanal_hci_sniffer() const {
+  return (*dictionary_)[kRootcanalHciSniffer].asBool();
+}
+void CuttlefishConfig::set_rootcanal_hci_sniffer(bool rootcanal_hci_sniffer) {
+  (*dictionary_)[kRootcanalHciSniffer] = rootcanal_hci_sniffer;
+}
+
 static constexpr char kRootcanalHciPort[] = "rootcanal_hci_port";
 int CuttlefishConfig::rootcanal_hci_port() const {
   return (*dictionary_)[kRootcanalHciPort].asInt();

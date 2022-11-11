@@ -290,6 +290,9 @@ class CuttlefishConfig {
   void set_wmediumd_config(const std::string& path);
   std::string wmediumd_config() const;
 
+  void set_rootcanal_hci_sniffer(bool rootcanal_hci_sniffer);
+  bool rootcanal_hci_sniffer() const;
+
   void set_rootcanal_hci_port(int rootcanal_hci_port);
   int rootcanal_hci_port() const;
 
