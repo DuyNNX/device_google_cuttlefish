@@ -16,6 +16,24 @@
       "message": "Just resolve the nits specified by the presubmit check?",
       "revId": "99c91bf2570658bab74cef344332b87488a49395",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9455113_62048985",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-11-11T14:33:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecad21dd_344630a9",
+      "revId": "99c91bf2570658bab74cef344332b87488a49395",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
