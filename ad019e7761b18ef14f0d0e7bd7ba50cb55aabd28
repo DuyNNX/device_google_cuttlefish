@@ -22,6 +22,30 @@
       },
       "revId": "ad019e7761b18ef14f0d0e7bd7ba50cb55aabd28",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "709771f0_f92a86bc",
+        "filename": "apex/com.google.cf.bt/com.google.cf.bt.rc",
+        "patchSetId": 12
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1884477
+      },
+      "writtenOn": "2022-11-11T14:58:13Z",
+      "side": 1,
+      "message": "How does that work ? Is it a manual audit or do you have an automated tool to do that ?",
+      "parentUuid": "25756c53_310158df",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 21
+      },
+      "revId": "ad019e7761b18ef14f0d0e7bd7ba50cb55aabd28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
