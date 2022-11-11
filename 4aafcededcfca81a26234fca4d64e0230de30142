@@ -69,6 +69,30 @@
       },
       "revId": "4aafcededcfca81a26234fca4d64e0230de30142",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "060cff50_a3f1a6d1",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-11-11T23:05:37Z",
+      "side": 1,
+      "message": "OK, then my logic is wrong.\nInstead, I have to check if there is an input flag \"enable_sandbox\" which is 1st priority to set enable_sandbox value, then gpu_mode comparing is the 2nd priority to set enable_sandbox.\n\nI need more time to think how to solve this issue.",
+      "parentUuid": "834d2767_6a18a4d6",
+      "range": {
+        "startLine": 987,
+        "startChar": 27,
+        "endLine": 987,
+        "endChar": 36
+      },
+      "revId": "4aafcededcfca81a26234fca4d64e0230de30142",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
