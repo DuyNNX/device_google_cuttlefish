@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c262d02_36d07a7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-11-11T23:55:18Z",
+      "side": 1,
+      "message": "Looks like there is only interface. No real code/function logic yet.",
+      "revId": "27046b85368e3fcebb8160324c726d7b8e244dd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
