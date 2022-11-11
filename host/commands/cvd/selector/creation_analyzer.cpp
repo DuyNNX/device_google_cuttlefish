@@ -61,13 +61,113 @@ CreationAnalyzer::CreationAnalyzer(
       selector_options_parser_{std::move(selector_options_parser)},
       instance_file_lock_manager_{instance_file_lock_manager} {}
 
-static void PlaceHolder(InstanceLockFileManager&) {}
+/*
+ * Attempts to acquire all instance lock files in the pool, and returns
+ * whatever actually are acquired
+ */
+template <typename Pool>
+Result<std::vector<InstanceLockFile>>
+CreationAnalyzer::AttemptToAcquireAsManyAsPossible(const Pool& id_pool) {
+  std::vector<InstanceLockFile> acquired_file_locks;
+  for (const auto id : id_pool) {
+    int id_as_int = static_cast<int>(id);
+    auto lock =
+        CF_EXPECT(instance_file_lock_manager_.TryAcquireLock(id_as_int));
+    if (!lock) {
+      continue;
+    }
+    auto status = CF_EXPECT(lock.value().Status());
+    if (status != InUseState::kNotInUse) {
+      continue;
+    }
+    acquired_file_locks.emplace_back(std::move(lock.value()));
+  }
+  return acquired_file_locks;
+}
+
+Result<std::vector<InstanceLockFile>>
+CreationAnalyzer::AnalyzeInstanceIdsWithLockInternal() {
+  // As this test was done earlier, this line must not fail
+  const auto n_instances = selector_options_parser_.RequestedNumInstances();
+  auto requested_instance_ids = selector_options_parser_.InstanceIds();
+  const std::set<int>& ever_available_ids =
+      CF_EXPECT(instance_file_lock_manager_.AllPotentialInstanceNums());
+  // verify if any of the request IDs is beyond the InstanceFileLockManager
+  if (requested_instance_ids) {
+    for (auto const id : *requested_instance_ids) {
+      CF_EXPECT(Contains(ever_available_ids, id),
+                id << " is not allowed by InstanceFileLockManager.");
+    }
+  }
+
+  auto acquired_all_file_locks =
+      CF_EXPECT(AttemptToAcquireAsManyAsPossible(ever_available_ids));
+  std::vector<unsigned> id_pool;
+  for (const auto& file_lock : acquired_all_file_locks) {
+    id_pool.emplace_back(static_cast<unsigned>(file_lock.Instance()));
+  }
+  // TODO(kwstephenkim): check with instance database
+  IdAllocator unique_id_allocator = IdAllocator::New(id_pool);
+
+  std::optional<std::unordered_set<unsigned>> ids;
+  if (requested_instance_ids) {
+    CF_EXPECT(!requested_instance_ids->empty(),
+              "Instance IDs were specified, so should be one or more.");
+    ids = requested_instance_ids;
+  }
+
+  if (!ids) {
+    // generate n_instances consecutive ids
+    ids = unique_id_allocator.UniqueConsecutiveItems(n_instances);
+  }
+  CF_EXPECT(ids != std::nullopt, "Unique ID allocation failed.");
+
+  std::vector<InstanceLockFile> allocated_ids_with_locks;
+  for (const auto id : *ids) {
+    auto lock_itr = std::find_if(
+        acquired_all_file_locks.begin(), acquired_all_file_locks.end(),
+        [id](const InstanceLockFile& lock_file) {
+          return static_cast<int>(id) == lock_file.Instance();
+        });
+    CF_EXPECT(lock_itr != acquired_all_file_locks.end(),
+              "Instance ID " << id << " cannot be locked.");
+    allocated_ids_with_locks.emplace_back(std::move(*lock_itr));
+  }
+
+  return allocated_ids_with_locks;
+}
+
+static Result<std::vector<PerInstanceInfo>> GenerateInstanceInfo(
+    const std::optional<std::vector<std::string>>& per_instance_names_opt,
+    std::vector<InstanceLockFile>& instance_file_locks) {
+  std::vector<std::string> per_instance_names;
+  if (per_instance_names_opt) {
+    per_instance_names = std::move(per_instance_names_opt.value());
+    CF_EXPECT(per_instance_names.size() == instance_file_locks.size());
+  } else {
+    for (const auto& instance_file_lock : instance_file_locks) {
+      per_instance_names.emplace_back(
+          std::to_string(instance_file_lock.Instance()));
+    }
+  }
+
+  std::vector<PerInstanceInfo> instance_info;
+  for (int i = 0; i < per_instance_names.size(); i++) {
+    InstanceLockFile i_th_file_lock = std::move(instance_file_locks[i]);
+    const auto& instance_name = per_instance_names[i];
+    instance_info.emplace_back(static_cast<unsigned>(i_th_file_lock.Instance()),
+                               instance_name, std::move(i_th_file_lock));
+  }
+  instance_file_locks.clear();
+  return instance_info;
+}
 
 Result<std::vector<PerInstanceInfo>>
 CreationAnalyzer::AnalyzeInstanceIdsWithLock() {
-  // TODO(kwstephenkim): implement AnalyzeInstanceIdsWithLock()
-  PlaceHolder(instance_file_lock_manager_);
-  return std::vector<PerInstanceInfo>{};
+  auto instance_ids_with_lock = CF_EXPECT(AnalyzeInstanceIdsWithLockInternal());
+  auto instance_file_locks = CF_EXPECT(GenerateInstanceInfo(
+      selector_options_parser_.PerInstanceNames(), instance_ids_with_lock));
+  return instance_file_locks;
 }
 
 Result<GroupCreationInfo> CreationAnalyzer::Analyze() {
