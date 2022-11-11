@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d28def52_cb885d73",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-11-11T07:30:16Z",
+      "side": 1,
+      "message": "Changed to regular function and put into common/libs/utils/flag_parser.h, common/libs/utils/flag_parser.cpp",
+      "parentUuid": "81846ef4_b52e6de6",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 76
+      },
+      "revId": "4aafcededcfca81a26234fca4d64e0230de30142",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "834d2767_6a18a4d6",
