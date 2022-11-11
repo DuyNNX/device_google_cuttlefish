@@ -46,6 +46,30 @@
       },
       "revId": "ad019e7761b18ef14f0d0e7bd7ba50cb55aabd28",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06bd5afe_71d4d9ce",
+        "filename": "apex/com.google.cf.bt/com.google.cf.bt.rc",
+        "patchSetId": 12
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-11-11T16:03:17Z",
+      "side": 1,
+      "message": "https://source.android.com/docs/security/features/selinux/validate#using_audit2allow\n\nThere is a tool for that",
+      "parentUuid": "709771f0_f92a86bc",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 21
+      },
+      "revId": "ad019e7761b18ef14f0d0e7bd7ba50cb55aabd28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
