@@ -199,9 +199,20 @@ Result<GroupCreationInfo> CreationAnalyzer::Analyze() {
 }
 
 std::string CreationAnalyzer::AnalyzeGroupName(
-    const std::vector<PerInstanceInfo>&) const {
-  // TODO(kwstephenkim): implement AnalyzeGroupName()
-  return "";
+    const std::vector<PerInstanceInfo>& per_instance_infos) const {
+  if (selector_options_parser_.GroupName()) {
+    return selector_options_parser_.GroupName().value();
+  }
+  // auto-generate group name
+  std::vector<unsigned> ids;
+  for (const auto& per_instance_info : per_instance_infos) {
+    ids.emplace_back(per_instance_info.instance_id_);
+  }
+  std::string base_name = GenDefaultGroupName();
+  if (ids.size() == 1 && ids.front() == 1) {
+    return base_name;
+  }
+  return base_name + "_" + android::base::Join(ids, "_");
 }
 
 Result<std::string> CreationAnalyzer::AnalyzeHome() const {
