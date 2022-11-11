@@ -22,6 +22,7 @@
 #include "common/libs/utils/flags_validator.h"
 #include "host/commands/cvd/parser/cf_configs_common.h"
 #include "host/commands/cvd/parser/instance/cf_boot_configs.h"
+#include "host/commands/cvd/parser/instance/cf_streaming_configs.h"
 #include "host/commands/cvd/parser/instance/cf_vm_configs.h"
 
 namespace cuttlefish {
@@ -52,6 +53,11 @@ Result<void> ValidateInstancesConfigs(const Json::Value& root) {
     if (root[i].isMember("boot")) {
       CF_EXPECT(ValidateBootConfigs(root[i]["boot"]), "ValidateBootConfigs fail");
     }
+
+    if (root[i].isMember("streaming")) {
+      CF_EXPECT(ValidateStreamingConfigs(root[i]["streaming"]),
+                "ValidateStreamingConfigs fail");
+    }
   }
   CF_EXPECT(ValidateStringConfig(root, "vm", "setupwizard_mode",
                                  ValidateStupWizardMode),
@@ -63,11 +69,13 @@ Result<void> ValidateInstancesConfigs(const Json::Value& root) {
 void InitInstancesConfigs(Json::Value& root) {
   InitVmConfigs(root);
   InitBootConfigs(root);
+  InitStreamingConfigs(root);
 }
 
 std::vector<std::string> GenerateInstancesConfigs(const Json::Value& root) {
   std::vector<std::string> result = GenerateVmConfigs(root);
   result = MergeResults(result, GenerateBootConfigs(root));
+  result = MergeResults(result, GenerateStreamingFlags(root));
   return result;
 }
 
