@@ -113,10 +113,10 @@ DEFINE_string(hwcomposer, CF_DEFAULTS_HWCOMPOSER,
 DEFINE_string(gpu_capture_binary, CF_DEFAULTS_GPU_CAPTURE_BINARY,
               "Path to the GPU capture binary to use when capturing GPU traces"
               "(ngfx, renderdoc, etc)");
-DEFINE_bool(enable_gpu_udmabuf, CF_DEFAULTS_ENABLE_GPU_UDMABUF,
+DEFINE_string(enable_gpu_udmabuf, cuttlefish::BoolToString(CF_DEFAULTS_ENABLE_GPU_UDMABUF),
             "Use the udmabuf driver for zero-copy virtio-gpu");
 
-DEFINE_bool(enable_gpu_angle, CF_DEFAULTS_ENABLE_GPU_ANGLE,
+DEFINE_string(enable_gpu_angle, cuttlefish::BoolToString(CF_DEFAULTS_ENABLE_GPU_ANGLE),
             "Use ANGLE to provide GLES implementation (always true for"
             " guest_swiftshader");
 DEFINE_bool(deprecated_boot_completed, CF_DEFAULTS_DEPRECATED_BOOT_COMPLETED,
@@ -272,8 +272,9 @@ DEFINE_string(gem5_debug_file, CF_DEFAULTS_GEM5_DEBUG_FILE,
 DEFINE_string(gem5_debug_flags, CF_DEFAULTS_GEM5_DEBUG_FLAGS,
               "The debug flags gem5 uses to print debugs to file");
 
-DEFINE_bool(restart_subprocesses, CF_DEFAULTS_RESTART_SUBPROCESSES,
-            "Restart any crashed host process");
+DEFINE_string(restart_subprocesses,
+              cuttlefish::BoolToString(CF_DEFAULTS_RESTART_SUBPROCESSES),
+              "Restart any crashed host process");
 DEFINE_bool(enable_vehicle_hal_grpc_server,
             CF_DEFAULTS_ENABLE_VEHICLE_HAL_GRPC_SERVER,
             "Enables the vehicle HAL "
@@ -683,79 +684,6 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
 
   LOG(DEBUG) << graphics_availability;
 
-  tmp_config_obj.set_gpu_mode(FLAGS_gpu_mode);
-  if (tmp_config_obj.gpu_mode() != kGpuModeAuto &&
-      tmp_config_obj.gpu_mode() != kGpuModeDrmVirgl &&
-      tmp_config_obj.gpu_mode() != kGpuModeGfxStream &&
-      tmp_config_obj.gpu_mode() != kGpuModeGuestSwiftshader) {
-    LOG(FATAL) << "Invalid gpu_mode: " << FLAGS_gpu_mode;
-  }
-  if (tmp_config_obj.gpu_mode() == kGpuModeAuto) {
-    if (ShouldEnableAcceleratedRendering(graphics_availability)) {
-      LOG(INFO) << "GPU auto mode: detected prerequisites for accelerated "
-                   "rendering support.";
-      if (vm_manager_vec[0] == QemuManager::name()) {
-        LOG(INFO) << "Enabling --gpu_mode=drm_virgl.";
-        tmp_config_obj.set_gpu_mode(kGpuModeDrmVirgl);
-      } else {
-        LOG(INFO) << "Enabling --gpu_mode=gfxstream.";
-        tmp_config_obj.set_gpu_mode(kGpuModeGfxStream);
-      }
-    } else {
-      LOG(INFO) << "GPU auto mode: did not detect prerequisites for "
-                   "accelerated rendering support, enabling "
-                   "--gpu_mode=guest_swiftshader.";
-      tmp_config_obj.set_gpu_mode(kGpuModeGuestSwiftshader);
-    }
-  } else if (tmp_config_obj.gpu_mode() == kGpuModeGfxStream ||
-             tmp_config_obj.gpu_mode() == kGpuModeDrmVirgl) {
-    if (!ShouldEnableAcceleratedRendering(graphics_availability)) {
-      LOG(ERROR) << "--gpu_mode="
-                 << tmp_config_obj.gpu_mode()
-                 << " was requested but the prerequisites for accelerated "
-                    "rendering were not detected so the device may not "
-                    "function correctly. Please consider switching to "
-                    "--gpu_mode=auto or --gpu_mode=guest_swiftshader.";
-    }
-  }
-
-  tmp_config_obj.set_restart_subprocesses(FLAGS_restart_subprocesses);
-  tmp_config_obj.set_gpu_capture_binary(FLAGS_gpu_capture_binary);
-  if (!tmp_config_obj.gpu_capture_binary().empty()) {
-    CHECK(tmp_config_obj.gpu_mode() == kGpuModeGfxStream)
-        << "GPU capture only supported with --gpu_mode=gfxstream";
-
-    // GPU capture runs in a detached mode where the "launcher" process
-    // intentionally exits immediately.
-    CHECK(!tmp_config_obj.restart_subprocesses())
-        << "GPU capture only supported with --norestart_subprocesses";
-  }
-
-  tmp_config_obj.set_hwcomposer(FLAGS_hwcomposer);
-  if (!tmp_config_obj.hwcomposer().empty()) {
-    if (tmp_config_obj.hwcomposer() == kHwComposerRanchu) {
-      CHECK(tmp_config_obj.gpu_mode() != kGpuModeDrmVirgl)
-        << "ranchu hwcomposer not supported with --gpu_mode=drm_virgl";
-    }
-  }
-
-  if (tmp_config_obj.hwcomposer() == kHwComposerAuto) {
-      if (tmp_config_obj.gpu_mode() == kGpuModeDrmVirgl) {
-        tmp_config_obj.set_hwcomposer(kHwComposerDrm);
-      } else {
-        tmp_config_obj.set_hwcomposer(kHwComposerRanchu);
-      }
-  }
-
-  tmp_config_obj.set_enable_gpu_udmabuf(FLAGS_enable_gpu_udmabuf);
-  tmp_config_obj.set_enable_gpu_angle(FLAGS_enable_gpu_angle);
-
-  if (vmm->ConfigureGraphics(tmp_config_obj).empty()) {
-    LOG(FATAL) << "Invalid (gpu_mode=," << FLAGS_gpu_mode <<
-               " hwcomposer= " << FLAGS_hwcomposer <<
-               ") does not work with vm_manager=" << vm_manager_vec[0];
-  }
-
   tmp_config_obj.set_enable_bootanimation(FLAGS_enable_bootanimation);
 
   auto secure_hals = android::base::Split(FLAGS_secure_hals, ",");
@@ -906,6 +834,19 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   std::vector<std::string> enable_sandbox_vec =
       android::base::Split(FLAGS_enable_sandbox, ",");
 
+  std::vector<std::string> gpu_mode_vec =
+      android::base::Split(FLAGS_gpu_mode, ",");
+  std::vector<std::string> gpu_capture_binary_vec =
+      android::base::Split(FLAGS_gpu_capture_binary, ",");
+  std::vector<std::string> restart_subprocesses_vec =
+      android::base::Split(FLAGS_restart_subprocesses, ",");
+  std::vector<std::string> hwcomposer_vec =
+      android::base::Split(FLAGS_hwcomposer, ",");
+  std::vector<std::string> enable_gpu_udmabuf_vec =
+      android::base::Split(FLAGS_enable_gpu_udmabuf, ",");
+  std::vector<std::string> enable_gpu_angle_vec =
+      android::base::Split(FLAGS_enable_gpu_angle, ",");
+
   // new instance specific flags (moved from common flags)
   std::vector<std::string> gem5_binary_dirs =
       android::base::Split(FLAGS_gem5_binary_dir, ",");
@@ -1046,21 +987,6 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
       enable_sandbox = CF_EXPECT(ParseBool(
           enable_sandbox_vec[instance_index], "enable_sandbox"));
     }
-    // 1. Keep original code order SetCommandLineOptionWithMode("enable_sandbox")
-    // then set_enable_sandbox later.
-    // 2. SetCommandLineOptionWithMode condition: if gpu_mode or console,
-    // then SetCommandLineOptionWithMode false as original code did,
-    // otherwise keep default enable_sandbox value.
-    // 3. Sepolicy rules need to be updated to support gpu mode. Temporarily disable
-    // auto-enabling sandbox when gpu is enabled (b/152323505).
-    default_enable_sandbox += comma_str;
-    if ((tmp_config_obj.gpu_mode() != kGpuModeGuestSwiftshader) || console) {
-      // original code, just moved to each instance setting block
-      default_enable_sandbox += "false";
-    } else {
-      default_enable_sandbox += BoolToString(enable_sandbox);
-    }
-    comma_str = ",";
 
     int blank_data_image_mb_int;
     if (instance_index < blank_data_image_mb_vec.size()) {
@@ -1328,13 +1254,148 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     instance.set_audiocontrol_server_port(9410);  /* OK to use the same port number across instances */
     instance.set_config_server_port(calc_vsock_port(6800));
 
-    if (tmp_config_obj.gpu_mode() != kGpuModeDrmVirgl &&
-        tmp_config_obj.gpu_mode() != kGpuModeGfxStream) {
+    // gpu related settings
+    std::string gpu_mode;
+    if (instance_index >= gpu_mode_vec.size()) {
+      gpu_mode = gpu_mode_vec[0];
+    } else {
+      gpu_mode = gpu_mode_vec[instance_index];
+    }
+    instance.set_gpu_mode(gpu_mode);
+    if (gpu_mode != kGpuModeAuto &&
+        gpu_mode != kGpuModeDrmVirgl &&
+        gpu_mode != kGpuModeGfxStream &&
+        gpu_mode != kGpuModeGuestSwiftshader) {
+      LOG(FATAL) << "Invalid gpu_mode: " << gpu_mode;
+    }
+    if (gpu_mode == kGpuModeAuto) {
+      if (ShouldEnableAcceleratedRendering(graphics_availability)) {
+        LOG(INFO) << "GPU auto mode: detected prerequisites for accelerated "
+            "rendering support.";
+        if (vm_manager_vec[0] == QemuManager::name()) {
+          LOG(INFO) << "Enabling --gpu_mode=drm_virgl.";
+          instance.set_gpu_mode(kGpuModeDrmVirgl);
+        } else {
+          LOG(INFO) << "Enabling --gpu_mode=gfxstream.";
+          instance.set_gpu_mode(kGpuModeGfxStream);
+        }
+      } else {
+        LOG(INFO) << "GPU auto mode: did not detect prerequisites for "
+            "accelerated rendering support, enabling "
+            "--gpu_mode=guest_swiftshader.";
+        instance.set_gpu_mode(kGpuModeGuestSwiftshader);
+      }
+    } else if (gpu_mode == kGpuModeGfxStream ||
+               gpu_mode == kGpuModeDrmVirgl) {
+      if (!ShouldEnableAcceleratedRendering(graphics_availability)) {
+        LOG(ERROR) << "--gpu_mode="
+                   << gpu_mode
+                   << " was requested but the prerequisites for accelerated "
+            "rendering were not detected so the device may not "
+            "function correctly. Please consider switching to "
+            "--gpu_mode=auto or --gpu_mode=guest_swiftshader.";
+      }
+    }
+
+    bool restart_subprocesses;
+    if (instance_index >= restart_subprocesses_vec.size()) {
+      restart_subprocesses = CF_EXPECT(ParseBool(restart_subprocesses_vec[0],
+                                    "restart_subprocesses"));
+    } else {
+      restart_subprocesses = CF_EXPECT(ParseBool(
+          restart_subprocesses_vec[instance_index], "restart_subprocesses"));
+    }
+    instance.set_restart_subprocesses(restart_subprocesses);
+
+    std::string gpu_capture_binary;
+    if (instance_index >= gpu_capture_binary_vec.size()) {
+      gpu_capture_binary = gpu_capture_binary_vec[0];
+    } else {
+      gpu_capture_binary = gpu_capture_binary_vec[instance_index];
+    }
+    instance.set_gpu_capture_binary(gpu_capture_binary);
+    if (!gpu_capture_binary.empty()) {
+      CHECK(gpu_mode == kGpuModeGfxStream)
+          << "GPU capture only supported with --gpu_mode=gfxstream";
+
+      // GPU capture runs in a detached mode where the "launcher" process
+      // intentionally exits immediately.
+      CHECK(!restart_subprocesses)
+          << "GPU capture only supported with --norestart_subprocesses";
+    }
+
+    std::string hwcomposer;
+    if (instance_index >= hwcomposer_vec.size()) {
+      hwcomposer = hwcomposer_vec[0];
+    } else {
+      hwcomposer = hwcomposer_vec[instance_index];
+    }
+    instance.set_hwcomposer(hwcomposer);
+    if (!hwcomposer.empty()) {
+      if (hwcomposer == kHwComposerRanchu) {
+        CHECK(gpu_mode != kGpuModeDrmVirgl)
+            << "ranchu hwcomposer not supported with --gpu_mode=drm_virgl";
+      }
+    }
+
+    if (hwcomposer == kHwComposerAuto) {
+      if (gpu_mode == kGpuModeDrmVirgl) {
+        instance.set_hwcomposer(kHwComposerDrm);
+      } else {
+        instance.set_hwcomposer(kHwComposerRanchu);
+      }
+    }
+
+    bool enable_gpu_udmabuf;
+    if (instance_index >= enable_gpu_udmabuf_vec.size()) {
+      enable_gpu_udmabuf = CF_EXPECT(ParseBool(enable_gpu_udmabuf_vec[0],
+                                    "enable_gpu_udmabuf"));
+    } else {
+      enable_gpu_udmabuf = CF_EXPECT(ParseBool(
+          enable_gpu_udmabuf_vec[instance_index], "enable_gpu_udmabuf"));
+    }
+    instance.set_enable_gpu_udmabuf(enable_gpu_udmabuf);
+
+    bool enable_gpu_angle;
+    if (instance_index >= enable_gpu_angle_vec.size()) {
+      enable_gpu_angle = CF_EXPECT(ParseBool(enable_gpu_angle_vec[0],
+                                    "enable_gpu_angle"));
+    } else {
+      enable_gpu_angle = CF_EXPECT(ParseBool(
+          enable_gpu_angle_vec[instance_index], "enable_gpu_angle"));
+    }
+    instance.set_enable_gpu_angle(enable_gpu_angle);
+
+    // 1. Keep original code order SetCommandLineOptionWithMode("enable_sandbox")
+    // then set_enable_sandbox later.
+    // 2. SetCommandLineOptionWithMode condition: if gpu_mode or console,
+    // then SetCommandLineOptionWithMode false as original code did,
+    // otherwise keep default enable_sandbox value.
+    // 3. Sepolicy rules need to be updated to support gpu mode. Temporarily disable
+    // auto-enabling sandbox when gpu is enabled (b/152323505).
+    default_enable_sandbox += comma_str;
+    if ((gpu_mode != kGpuModeGuestSwiftshader) || console) {
+      // original code, just moved to each instance setting block
+      default_enable_sandbox += "false";
+    } else {
+      default_enable_sandbox += BoolToString(enable_sandbox);
+    }
+    comma_str = ",";
+
+    if (vmm->ConfigureGraphics(const_instance).empty()) {
+      LOG(FATAL) << "Invalid (gpu_mode=," << gpu_mode <<
+          " hwcomposer= " << hwcomposer <<
+          ") does not work with vm_manager=" << vm_manager_vec[0];
+    }
+
+    if (gpu_mode != kGpuModeDrmVirgl &&
+        gpu_mode != kGpuModeGfxStream) {
       if (vm_manager_vec[0] == QemuManager::name()) {
         instance.set_keyboard_server_port(calc_vsock_port(7000));
         instance.set_touch_server_port(calc_vsock_port(7100));
       }
     }
+    // end of gpu related settings
 
     instance.set_gnss_grpc_proxy_server_port(7200 + num -1);
 
@@ -1495,13 +1556,28 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
 }
 
 void SetDefaultFlagsForQemu(Arch target_arch) {
-  // for now, we don't set non-default options for QEMU
-  if (FLAGS_gpu_mode == kGpuModeGuestSwiftshader && !FLAGS_start_webrtc) {
-    // This makes WebRTC the default streamer unless the user requests
-    // another via a --star_<streamer> flag, while at the same time it's
-    // possible to run without any streamer by setting --start_webrtc=false.
-    SetCommandLineOptionWithMode("start_webrtc", "true", SET_FLAGS_DEFAULT);
+  std::string gpu_mode;
+  std::vector<std::string> gpu_mode_vec =
+      android::base::Split(FLAGS_gpu_mode, ",");
+  auto instance_nums =
+      InstanceNumsCalculator().FromGlobalGflags().Calculate();
+  for (int instance_index = 0; instance_index < instance_nums->size(); instance_index++) {
+    if (instance_index >= gpu_mode_vec.size()) {
+      gpu_mode = gpu_mode_vec[0];
+    } else {
+      gpu_mode = gpu_mode_vec[instance_index];
+    }
+
+    // This is the 1st place to set "start_webrtc" flag value
+    // for now, we don't set non-default options for QEMU
+    if (gpu_mode == kGpuModeGuestSwiftshader && !FLAGS_start_webrtc) {
+      // This makes WebRTC the default streamer unless the user requests
+      // another via a --star_<streamer> flag, while at the same time it's
+      // possible to run without any streamer by setting --start_webrtc=false.
+      SetCommandLineOptionWithMode("start_webrtc", "true", SET_FLAGS_DEFAULT);
+    }
   }
+
   std::string default_bootloader =
       DefaultHostArtifactsPath("etc/bootloader_");
   if(target_arch == Arch::Arm) {
@@ -1519,6 +1595,7 @@ void SetDefaultFlagsForQemu(Arch target_arch) {
 }
 
 void SetDefaultFlagsForCrosvm() {
+  // This is the 1st place to set "start_webrtc" flag value
   if (!FLAGS_start_webrtc) {
     // This makes WebRTC the default streamer unless the user requests
     // another via a --star_<streamer> flag, while at the same time it's
