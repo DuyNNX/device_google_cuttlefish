@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b8e3f69_c13bf885",
+        "filename": "host/commands/cvd/selector/creation_analyzer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-11-12T00:07:27Z",
+      "side": 1,
+      "message": "I don\u0027t understand this part and it seems extra code.\n\nIt seems if ids.size()\u003d\u003d1 which means only one instance, and instance id is 1, then you only use base_name as group name.\n\nSo, if ids.size()\u003d\u003d1, but instance is not 1, saying 2, then the group name is base_name_2.\n\nBased on this logic, You may get base_name, base_name_2, base_name_3, ...., base_name_N.\n\nBut my question is why you need this part. Why not set group name is base_name_1 when ids.size()\u003d\u003d1 and instance id is 1. Which means you don\u0027t need this part of code.\n\nI know this part of code doesn\u0027t impact anything, but I am just curious why you need this check for special case \"ids.size()\u003d\u003d1 and instance id is 1\".",
+      "range": {
+        "startLine": 212,
+        "startChar": 2,
+        "endLine": 214,
+        "endChar": 3
+      },
+      "revId": "8a5055a80f54bee1ea1b61e7c9f1e0f2a44b58af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
