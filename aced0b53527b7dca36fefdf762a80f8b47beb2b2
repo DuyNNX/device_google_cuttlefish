@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd7e5cac_14136a45",
+        "filename": "host/commands/cvd/selector/creation_analyzer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-11-12T00:06:31Z",
+      "side": 1,
+      "message": "Not really a request for a change, just curious about this:\n\nSince the default root of this path is already in a hidden directory (\".cf\") is there a reason we are also making the child directories hidden?",
+      "range": {
+        "startLine": 231,
+        "startChar": 30,
+        "endLine": 231,
+        "endChar": 33
+      },
+      "revId": "aced0b53527b7dca36fefdf762a80f8b47beb2b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
