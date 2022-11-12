@@ -50,6 +50,8 @@ void InitStreamingConfigs(Json::Value& instances) {
   InitBoolConfig(instances, "streaming", "start", CF_DEFAULTS_START_WEBRTC);
   InitBoolConfig(instances, "streaming", "start_sig_server",
                  CF_DEFAULTS_START_WEBRTC_SIG_SERVER);
+  InitStringConfig(instances, "streaming", "device_id",
+                   CF_DEFAULTS_WEBRTC_DEVICE_ID);
 }
 
 std::vector<std::string> GenerateStreamingFlags(const Json::Value& instances) {
@@ -58,6 +60,8 @@ std::vector<std::string> GenerateStreamingFlags(const Json::Value& instances) {
       GenerateBoolGflag(instances, "start_webrtc", "streaming", "start"));
   result.emplace_back(GenerateBoolGflag(instances, "start_webrtc_sig_server",
                                         "streaming", "start_sig_server"));
+  result.emplace_back(GenerateStrGflag(instances, "webrtc_device_id",
+                                       "streaming", "device_id"));
 
   return result;
 }
