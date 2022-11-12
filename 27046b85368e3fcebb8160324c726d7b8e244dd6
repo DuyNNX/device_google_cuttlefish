@@ -16,6 +16,24 @@
       "message": "Looks like there is only interface. No real code/function logic yet.",
       "revId": "27046b85368e3fcebb8160324c726d7b8e244dd6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6cce18d_8fbb5bf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-12T20:50:24Z",
+      "side": 1,
+      "message": "Thank you for the review! Yes, that is correct. This CL is mostly the fields and interface. The implementation is coming in the next CLs. \n\nActually, I had about 10 CLs in one CL locally, and split them into 10 or so afterwards.",
+      "parentUuid": "2c262d02_36d07a7a",
+      "revId": "27046b85368e3fcebb8160324c726d7b8e244dd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
