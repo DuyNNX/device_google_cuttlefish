@@ -48,12 +48,16 @@ Result<void> ValidateStreamingConfigs(const Json::Value& root) {
 
 void InitStreamingConfigs(Json::Value& instances) {
   InitBoolConfig(instances, "streaming", "start", CF_DEFAULTS_START_WEBRTC);
+  InitBoolConfig(instances, "streaming", "start_sig_server",
+                 CF_DEFAULTS_START_WEBRTC_SIG_SERVER);
 }
 
 std::vector<std::string> GenerateStreamingFlags(const Json::Value& instances) {
   std::vector<std::string> result;
   result.emplace_back(
       GenerateBoolGflag(instances, "start_webrtc", "streaming", "start"));
+  result.emplace_back(GenerateBoolGflag(instances, "start_webrtc_sig_server",
+                                        "streaming", "start_sig_server"));
 
   return result;
 }
