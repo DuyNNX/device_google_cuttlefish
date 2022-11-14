@@ -22,6 +22,30 @@
       },
       "revId": "aced0b53527b7dca36fefdf762a80f8b47beb2b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35dd84b1_8be84947",
+        "filename": "host/commands/cvd/selector/creation_analyzer.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-14T18:57:41Z",
+      "side": 1,
+      "message": "Thank you for the review, and pointing this out! \n\nThe reason was that I forgot at the moment that the `/tmp/.cf` was a hidden directory.",
+      "parentUuid": "fd7e5cac_14136a45",
+      "range": {
+        "startLine": 231,
+        "startChar": 30,
+        "endLine": 231,
+        "endChar": 33
+      },
+      "revId": "aced0b53527b7dca36fefdf762a80f8b47beb2b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
