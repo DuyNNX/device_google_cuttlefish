@@ -469,7 +469,7 @@ PRODUCT_PACKAGES += \
 # Drm HAL
 #
 PRODUCT_PACKAGES += \
-    android.hardware.drm@latest-service.clearkey \
+    com.android.hardware.clearkey \
     android.hardware.drm@latest-service.widevine
 
 #
