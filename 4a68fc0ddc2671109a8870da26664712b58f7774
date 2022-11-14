@@ -46,6 +46,30 @@
       },
       "revId": "4a68fc0ddc2671109a8870da26664712b58f7774",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93bebdb1_646e8703",
+        "filename": "host/commands/secure_env/tpm_remote_provisioning_context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1124693
+      },
+      "writtenOn": "2022-11-14T20:27:32Z",
+      "side": 1,
+      "message": "I added a VTS test case (which is not in presubmit) that checks that 20 is minimum :)",
+      "parentUuid": "a9f49395_76eae202",
+      "range": {
+        "startLine": 232,
+        "startChar": 34,
+        "endLine": 232,
+        "endChar": 36
+      },
+      "revId": "4a68fc0ddc2671109a8870da26664712b58f7774",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
