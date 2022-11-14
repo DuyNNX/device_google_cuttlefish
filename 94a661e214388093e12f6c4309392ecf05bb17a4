@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8072b265_842d99d0",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-14T20:12:38Z",
+      "side": 1,
+      "message": "Same issue as [this comment](https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2280485/comment/81846ef4_b52e6de6/)",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 76
+      },
+      "revId": "94a661e214388093e12f6c4309392ecf05bb17a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "50482c0b_1260a019",
         "filename": "host/commands/assemble_cvd/flags.cc",
         "patchSetId": 3
@@ -72,6 +95,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "183a5ecf_e62784ff",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1244,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-14T20:12:38Z",
+      "side": 1,
+      "message": "Since this function returns a `Result` it can use `CF_EXPECT`, can that be used instead of `CHECK`?",
+      "range": {
+        "startLine": 1244,
+        "startChar": 6,
+        "endLine": 1244,
+        "endChar": 11
+      },
+      "revId": "94a661e214388093e12f6c4309392ecf05bb17a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e3ccc51e_c246da8b",
         "filename": "host/commands/assemble_cvd/flags.cc",
         "patchSetId": 3
@@ -106,6 +152,30 @@
       "writtenOn": "2022-11-14T18:20:58Z",
       "side": 1,
       "message": "```\nif (!instance_nums.ok()) {\n  LOG(ERROR) \u003c\u003c instance_nums.error().Message();\n  LOG(DEBUG) \u003c\u003c instance_nums.error().Trace();\n  abort();\n}\n```",
+      "range": {
+        "startLine": 1467,
+        "startChar": 2,
+        "endLine": 1467,
+        "endChar": 22
+      },
+      "revId": "94a661e214388093e12f6c4309392ecf05bb17a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b50a5c5b_b30b1143",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1467,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-14T20:12:38Z",
+      "side": 1,
+      "message": "Would rather have `SetDefaultFlagsForQemu` return a `Result` because its only caller also returns a `Result`, then this can use `CF_EXPECT`.",
+      "parentUuid": "90c9aa96_967c95af",
       "range": {
         "startLine": 1467,
         "startChar": 2,
