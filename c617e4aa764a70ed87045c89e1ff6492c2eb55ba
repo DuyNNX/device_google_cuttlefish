@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4edacb1c_821f6830",
+        "filename": "host/commands/assemble_cvd/assemble_cvd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-11-14T00:31:17Z",
+      "side": 1,
+      "message": "I\u0027m agree this is confusing so will rename those types of flags in the separate CL",
+      "parentUuid": "6b7d437f_c9edf6ea",
+      "range": {
+        "startLine": 183,
+        "startChar": 19,
+        "endLine": 183,
+        "endChar": 27
+      },
+      "revId": "c617e4aa764a70ed87045c89e1ff6492c2eb55ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe6a6456_573055df",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7c15bf2_6a2e9163",
+        "filename": "host/commands/run_cvd/server_loop.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-11-14T00:31:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe6a6456_573055df",
+      "range": {
+        "startLine": 254,
+        "startChar": 16,
+        "endLine": 254,
+        "endChar": 25
+      },
+      "revId": "c617e4aa764a70ed87045c89e1ff6492c2eb55ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2266bfe1_44b021e3",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-11-10T02:49:00Z",
       "side": 1,
       "message": "nit: Since this code is inside the `cuttlefish` namespace can it leave out the namespace prefix/?\n\nSame for the other two uses below.",
+      "range": {
+        "startLine": 417,
+        "startChar": 11,
+        "endLine": 417,
+        "endChar": 33
+      },
+      "revId": "c617e4aa764a70ed87045c89e1ff6492c2eb55ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaa3e85f_9da0c83c",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 5
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2022-11-14T00:31:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2266bfe1_44b021e3",
       "range": {
         "startLine": 417,
         "startChar": 11,
