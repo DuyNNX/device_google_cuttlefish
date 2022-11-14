@@ -142,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "720c4412_16aafa77",
+        "filename": "guest/hals/keymint/rust/src/keymint_hal_main.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1678423
+      },
+      "writtenOn": "2022-11-14T15:45:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f9105f94_58a9b0c7",
+      "range": {
+        "startLine": 78,
+        "startChar": 40,
+        "endLine": 78,
+        "endChar": 45
+      },
+      "revId": "e1945cc5c7b0db1f8a63335f36d83918b216d01b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c737f53_741a8c17",
