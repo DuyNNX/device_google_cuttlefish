@@ -94,6 +94,30 @@
       },
       "revId": "ad019e7761b18ef14f0d0e7bd7ba50cb55aabd28",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dd39be5_7b61c912",
+        "filename": "apex/com.google.cf.bt/com.google.cf.bt.rc",
+        "patchSetId": 12
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-11-14T13:25:46Z",
+      "side": 1,
+      "message": "can you run launch_cvd with `--guest_enforce_security\u003dfalse` to disable sepolicy instead of adb command?",
+      "parentUuid": "142f6baa_c0b6a529",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 21
+      },
+      "revId": "ad019e7761b18ef14f0d0e7bd7ba50cb55aabd28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
