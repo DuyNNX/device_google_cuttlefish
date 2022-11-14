@@ -446,4 +446,90 @@ TEST(BootFlagsParserTest, ParseTwoInstancesEnableWebsocketFlagFullJson) {
       << "webrtc_enable_adb_websocket flag is missing or wrongly formatted";
 }
 
+TEST(BootFlagsParserTest, ParseTwoInstancesSigServerHeaderFlagEmptyJson) {
+  const char* test_string = R""""(
+{
+    "instances" :
+    [
+        {
+        },
+        {
+        }
+    ]
+}
+  )"""";
+
+  Json::Value json_configs;
+  std::string json_text(test_string);
+
+  EXPECT_TRUE(ParseJsonString(json_text, json_configs))
+      << "Invalid Json string";
+  auto serialized_data = ParseCvdConfigs(json_configs);
+  EXPECT_TRUE(serialized_data.ok()) << serialized_data.error().Trace();
+  EXPECT_TRUE(FindConfig(*serialized_data, R"(--sig_server_headers_file=,)"))
+      << "sig_server_headers_file flag is missing or wrongly formatted";
+}
+
+TEST(BootFlagsParserTest, ParseTwoInstancesSigServerHeaderFlagPartialJson) {
+  const char* test_string = R""""(
+{
+    "instances" :
+    [
+        {
+            "streaming": {
+            }
+        },
+        {
+            "streaming": {
+                "sig_server_headers_file": "/tmp/file2.txt"
+            }
+        }
+    ]
+}
+  )"""";
+
+  Json::Value json_configs;
+  std::string json_text(test_string);
+
+  EXPECT_TRUE(ParseJsonString(json_text, json_configs))
+      << "Invalid Json string";
+  auto serialized_data = ParseCvdConfigs(json_configs);
+  EXPECT_TRUE(serialized_data.ok()) << serialized_data.error().Trace();
+  EXPECT_TRUE(FindConfig(*serialized_data,
+                         R"(--sig_server_headers_file=,/tmp/file2.txt)"))
+      << "sig_server_headers_file flag is missing or wrongly formatted";
+}
+
+TEST(BootFlagsParserTest, ParseTwoInstancesSigServerHeaderFlagFullJson) {
+  const char* test_string = R""""(
+{
+    "instances" :
+    [
+        {
+            "streaming": {
+                "sig_server_headers_file": "/tmp/file1.txt"
+            }
+        },
+        {
+            "streaming": {
+                "sig_server_headers_file": "/tmp/file2.txt"
+            }
+        }
+    ]
+}
+  )"""";
+
+  Json::Value json_configs;
+  std::string json_text(test_string);
+
+  EXPECT_TRUE(ParseJsonString(json_text, json_configs))
+      << "Invalid Json string";
+  auto serialized_data = ParseCvdConfigs(json_configs);
+  EXPECT_TRUE(serialized_data.ok()) << serialized_data.error().Trace();
+  EXPECT_TRUE(
+      FindConfig(*serialized_data,
+                 R"(--sig_server_headers_file=/tmp/file1.txt,/tmp/file2.txt)"))
+      << "sig_server_headers_file flag is missing or wrongly formatted";
+}
+
 }  // namespace cuttlefish
