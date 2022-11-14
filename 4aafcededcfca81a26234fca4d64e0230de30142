@@ -93,6 +93,30 @@
       },
       "revId": "4aafcededcfca81a26234fca4d64e0230de30142",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7e82361_760c1c33",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 987,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-11-14T20:09:58Z",
+      "side": 1,
+      "message": "Changed code to original code order and logic. Keeps the SetCommandLineOptionWithMode(\"enable_sandbox\") first. Then in the end, program set_enable_sandbox.\nThis should solve the issue, because it keeps same order and logic as original code.",
+      "parentUuid": "060cff50_a3f1a6d1",
+      "range": {
+        "startLine": 987,
+        "startChar": 27,
+        "endLine": 987,
+        "endChar": 36
+      },
+      "revId": "4aafcededcfca81a26234fca4d64e0230de30142",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
