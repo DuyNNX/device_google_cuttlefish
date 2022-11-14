@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b953d28_a17bcda9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-11-14T18:20:58Z",
+      "side": 1,
+      "message": "Include a `Bug: b/\u003c\u003e` tag",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 9
+      },
+      "revId": "94a661e214388093e12f6c4309392ecf05bb17a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fca3935e_7c3ac9ff",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1222,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-11-14T18:20:58Z",
+      "side": 1,
+      "message": "minor nit: indent to line up with the string on line 1219",
+      "range": {
+        "startLine": 1220,
+        "startChar": 12,
+        "endLine": 1222,
+        "endChar": 63
+      },
+      "revId": "94a661e214388093e12f6c4309392ecf05bb17a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3ccc51e_c246da8b",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1304,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-11-14T18:20:58Z",
+      "side": 1,
+      "message": "minor-nit: indent to line up with the string on line 1302",
+      "range": {
+        "startLine": 1303,
+        "startChar": 10,
+        "endLine": 1304,
+        "endChar": 12
+      },
+      "revId": "94a661e214388093e12f6c4309392ecf05bb17a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90c9aa96_967c95af",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1467,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-11-14T18:20:58Z",
+      "side": 1,
+      "message": "```\nif (!instance_nums.ok()) {\n  LOG(ERROR) \u003c\u003c instance_nums.error().Message();\n  LOG(DEBUG) \u003c\u003c instance_nums.error().Trace();\n  abort();\n}\n```",
+      "range": {
+        "startLine": 1467,
+        "startChar": 2,
+        "endLine": 1467,
+        "endChar": 22
+      },
+      "revId": "94a661e214388093e12f6c4309392ecf05bb17a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4e4c8bf_1260009b",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1469,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-11-14T18:20:58Z",
+      "side": 1,
+      "message": "optional: I noticed we have this \n\n```\nstd::vector\u003cstd::string\u003e \u003cflag\u003e_vec \u003d android::base::Split(FLAGS_\u003cflag\u003e, \",\");\nauto instance_nums \u003d InstanceNumsCalculator().FromGlobalGflags().Calculate();\nfor (int instance_index \u003d 0; instance_index \u003c instance_nums-\u003esize(); instance_index++) {\n  if (instance_index \u003e\u003d \u003cflag\u003e_vec.size()) {\n      \u003cflag\u003e \u003d \u003cflag\u003e_vec[0];\n    } else {\n      \u003cflag\u003e \u003d \u003cflag\u003e_vec[instance_index];\n    }\n}\n```\n\npattern in a couple places now. Maybe worth extracting into a helper function?\n\n```\nResult\u003cstd::string\u003e GetFlagValueForInstance(const std::string\u0026 flag, int32_t instance_index)\n```\n\nor something?",
+      "range": {
+        "startLine": 1468,
+        "startChar": 2,
+        "endLine": 1469,
+        "endChar": 90
+      },
+      "revId": "94a661e214388093e12f6c4309392ecf05bb17a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
