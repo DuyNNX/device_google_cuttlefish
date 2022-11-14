@@ -34,6 +34,24 @@
       "parentUuid": "bfed028a_919c79a6",
       "revId": "88384afb9cf12dbb8b21b12ab5eafce471602ed4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d95fb117_bf2b2e0f",
+        "filename": "host/commands/secure_env/confui_sign_server.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2022-11-14T06:19:17Z",
+      "side": 1,
+      "message": "Done (thanks, my C++ is Rusty these days.)",
+      "parentUuid": "b1a129e0_f49dbc3c",
+      "revId": "88384afb9cf12dbb8b21b12ab5eafce471602ed4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
