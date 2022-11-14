@@ -46,6 +46,30 @@
       },
       "revId": "8a5055a80f54bee1ea1b61e7c9f1e0f2a44b58af",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9ad4017_f46ca0fd",
+        "filename": "host/commands/cvd/selector/creation_analyzer.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-14T02:11:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "eaeb2ca2_2df42f56",
+      "range": {
+        "startLine": 212,
+        "startChar": 2,
+        "endLine": 214,
+        "endChar": 3
+      },
+      "revId": "8a5055a80f54bee1ea1b61e7c9f1e0f2a44b58af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
