@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efe3986f_35460042",
+        "filename": "guest/hals/keymint/rust/android.hardware.security.keymint-service.rust.xml",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2022-11-14T07:52:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2947a7c6_e5b3ac4c",
+      "range": {
+        "startLine": 9,
+        "startChar": 17,
+        "endLine": 9,
+        "endChar": 18
+      },
+      "revId": "e1945cc5c7b0db1f8a63335f36d83918b216d01b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "682fa6d8_07089a62",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-14T06:35:51Z",
       "side": 1,
       "message": "Is it better to mention this is the HAL service for communicating with the TA in cuttlefish host?",
+      "range": {
+        "startLine": 16,
+        "startChar": 29,
+        "endLine": 16,
+        "endChar": 46
+      },
+      "revId": "e1945cc5c7b0db1f8a63335f36d83918b216d01b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da4299e3_a2186b42",
+        "filename": "guest/hals/keymint/rust/src/keymint_hal_main.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2022-11-14T07:52:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "682fa6d8_07089a62",
       "range": {
         "startLine": 16,
         "startChar": 29,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f9105f94_58a9b0c7",
+        "filename": "guest/hals/keymint/rust/src/keymint_hal_main.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2022-11-14T07:52:21Z",
+      "side": 1,
+      "message": "I\u0027m not sure either -- setting `with_min_level` of  `Debug` or `Info` seems the most common options in other places that `android_logger` is used.",
+      "parentUuid": "44f85140_cb5ede8b",
+      "range": {
+        "startLine": 78,
+        "startChar": 40,
+        "endLine": 78,
+        "endChar": 45
+      },
+      "revId": "e1945cc5c7b0db1f8a63335f36d83918b216d01b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c737f53_741a8c17",
         "filename": "guest/hals/keymint/rust/src/keymint_hal_main.rs",
         "patchSetId": 8
@@ -83,6 +155,30 @@
       "writtenOn": "2022-11-14T06:35:51Z",
       "side": 1,
       "message": "Nit: Just wonder whether this should be debug!",
+      "range": {
+        "startLine": 136,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 8
+      },
+      "revId": "e1945cc5c7b0db1f8a63335f36d83918b216d01b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d75de3c_97a09c47",
+        "filename": "guest/hals/keymint/rust/src/keymint_hal_main.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2022-11-14T07:52:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c737f53_741a8c17",
       "range": {
         "startLine": 136,
         "startChar": 4,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2f9351b_8d51e5cb",
+        "filename": "guest/hals/keymint/rust/src/keymint_hal_main.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2022-11-14T07:52:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04c54b58_5b4b03b0",
+      "range": {
+        "startLine": 138,
+        "startChar": 26,
+        "endLine": 138,
+        "endChar": 34
+      },
+      "revId": "e1945cc5c7b0db1f8a63335f36d83918b216d01b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4d273c7_7d2151c6",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-11-14T06:35:51Z",
       "side": 1,
       "message": "Is there a typo here?",
+      "range": {
+        "startLine": 187,
+        "startChar": 20,
+        "endLine": 187,
+        "endChar": 28
+      },
+      "revId": "e1945cc5c7b0db1f8a63335f36d83918b216d01b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f005703c_9a85f4d7",
+        "filename": "guest/hals/keymint/rust/src/keymint_hal_main.rs",
+        "patchSetId": 8
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2022-11-14T07:52:21Z",
+      "side": 1,
+      "message": "It wasn\u0027t a typo but it\u0027s also not quite accurate for this error message (it would be more appropriate for the error above) so removed.",
+      "parentUuid": "e4d273c7_7d2151c6",
       "range": {
         "startLine": 187,
         "startChar": 20,
