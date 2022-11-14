@@ -54,6 +54,8 @@ void InitStreamingConfigs(Json::Value& instances) {
                    CF_DEFAULTS_WEBRTC_DEVICE_ID);
   InitStringConfig(instances, "streaming", "public_ip",
                    CF_DEFAULTS_WEBRTC_PUBLIC_IP);
+  InitBoolConfig(instances, "streaming", "enable_adb_websocket",
+                 CF_DEFAULTS_WEBRTC_ENABLE_ADB_WEBSOCKET);
 }
 
 std::vector<std::string> GenerateStreamingFlags(const Json::Value& instances) {
@@ -66,6 +68,9 @@ std::vector<std::string> GenerateStreamingFlags(const Json::Value& instances) {
                                        "streaming", "device_id"));
   result.emplace_back(GenerateStrGflag(instances, "webrtc_public_ip",
                                        "streaming", "public_ip"));
+  result.emplace_back(GenerateBoolGflag(instances,
+                                        "webrtc_enable_adb_websocket",
+                                        "streaming", "enable_adb_websocket"));
 
   return result;
 }
