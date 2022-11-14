@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50482c0b_1260a019",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-11-14T18:27:02Z",
+      "side": 1,
+      "message": "Please create this macro:\n```\n#define DEFINE_vec DEFINE_string\n```\nThat way it\u0027s obvious to the reader that flag is supposed to be vectorized instead of a regular string.\n\nBonus points if you can create `DEFINE_bool_vec`, `DEFINE_int_vec`, etc that create `FLAGS_*` variables of the correct type.",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 13
+      },
+      "revId": "94a661e214388093e12f6c4309392ecf05bb17a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fca3935e_7c3ac9ff",
         "filename": "host/commands/assemble_cvd/flags.cc",
         "patchSetId": 3
