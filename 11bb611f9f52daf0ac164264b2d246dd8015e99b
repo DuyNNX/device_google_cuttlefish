@@ -16,6 +16,24 @@
       "message": "@licorne@google.com is suggesting passing the rootcanal options with a passthrough:\n-rootcanal_args \" .. \". That would replace the various rootcanal options in launch_cvd. What do you think of this ?",
       "revId": "11bb611f9f52daf0ac164264b2d246dd8015e99b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c70f7e43_87fbd663",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-11-14T14:32:08Z",
+      "side": 1,
+      "message": "That sounds good to me. There is already a passthrough option(for kernel) https://source.corp.google.com/android/device/google/cuttlefish/host/libs/config/cuttlefish_config.h;l\u003d207;rcl\u003dHEAD\n\nBTW, I think this option should work with netsim as well. adding schilit@ for visibility.",
+      "parentUuid": "1cfd9dcc_ba79b030",
+      "revId": "11bb611f9f52daf0ac164264b2d246dd8015e99b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
