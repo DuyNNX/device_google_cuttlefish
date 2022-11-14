@@ -22,6 +22,30 @@
       },
       "revId": "4a68fc0ddc2671109a8870da26664712b58f7774",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9f49395_76eae202",
+        "filename": "host/commands/secure_env/tpm_remote_provisioning_context.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1115498
+      },
+      "writtenOn": "2022-11-14T20:25:39Z",
+      "side": 1,
+      "message": "I don\u0027t think we want to unnecessarily boost server load until there\u0027s a plan to process multiple CSRs in one batch on the server.",
+      "parentUuid": "32a86284_8a04fb65",
+      "range": {
+        "startLine": 232,
+        "startChar": 34,
+        "endLine": 232,
+        "endChar": 36
+      },
+      "revId": "4a68fc0ddc2671109a8870da26664712b58f7774",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
