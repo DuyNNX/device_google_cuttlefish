@@ -157,9 +157,6 @@ class CuttlefishConfig {
   void set_webrtc_assets_dir(const std::string& webrtc_assets_dir);
   std::string webrtc_assets_dir() const;
 
-  void set_webrtc_enable_adb_websocket(bool enable);
-  bool webrtc_enable_adb_websocket() const;
-
   void set_enable_vehicle_hal_grpc_server(bool enable_vhal_server);
   bool enable_vehicle_hal_grpc_server() const;
 
