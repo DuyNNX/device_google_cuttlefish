@@ -22,6 +22,30 @@
       },
       "revId": "2a46850d8c48e6b3a0a92d0b43c3e5ac2f30fd1d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7df6e1d_3b6f027a",
+        "filename": "host/commands/cvd/parser/instance/cf_streaming_configs.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-15T00:23:27Z",
+      "side": 1,
+      "message": "FYI @jemoreira@google.com",
+      "parentUuid": "3e959ab0_e4844df9",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 54
+      },
+      "revId": "2a46850d8c48e6b3a0a92d0b43c3e5ac2f30fd1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
