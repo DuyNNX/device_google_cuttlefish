@@ -207,7 +207,8 @@ void ConfigureLogs(const CuttlefishConfig& config,
                    const CuttlefishConfig::InstanceSpecific& instance) {
   auto log_path = instance.launcher_log_path();
 
-  std::ofstream launcher_log_ofstream(log_path.c_str());
+  std::ofstream launcher_log_ofstream(log_path.c_str(),
+                                      std::ios_base::out | std::ios_base::app);
   auto assembly_path = config.AssemblyPath("assemble_cvd.log");
   std::ifstream assembly_log_ifstream(assembly_path);
   if (assembly_log_ifstream) {
