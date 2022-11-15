@@ -39,6 +39,30 @@
       },
       "revId": "8692660de7193c6cedf5f4c118edc04a0d4ec289",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f242740f_b0aaa4c1",
+        "filename": "host/commands/secure_env/rust/tpm.rs",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2022-11-15T16:54:08Z",
+      "side": 1,
+      "message": "Definitely a good idea to use a tool to ensure that the different sides stay in sync, but I\u0027ve opted for `bindgen` as that\u0027s more integrated into the Android build environment.",
+      "parentUuid": "edd105e0_042affec",
+      "range": {
+        "startLine": 82,
+        "startChar": 8,
+        "endLine": 83,
+        "endChar": 21
+      },
+      "revId": "8692660de7193c6cedf5f4c118edc04a0d4ec289",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
