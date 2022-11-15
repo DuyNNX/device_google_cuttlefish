@@ -36,11 +36,11 @@ class OpenWrt : public CommandSource {
     constexpr auto crosvm_for_ap_socket = "ap_control.sock";
 
     CrosvmBuilder ap_cmd;
-    ap_cmd.Cmd().SetExecutableAndName(config_.crosvm_binary());
+    ap_cmd.Cmd().SetExecutableAndName(instance_.crosvm_binary());
     ap_cmd.Cmd().AddParameter("run");
     ap_cmd.AddControlSocket(
         instance_.PerInstanceInternalPath(crosvm_for_ap_socket),
-        config_.crosvm_binary());
+        instance_.crosvm_binary());
 
     if (!config_.vhost_user_mac80211_hwsim().empty()) {
       ap_cmd.Cmd().AddParameter("--vhost-user-mac80211-hwsim=",
@@ -67,7 +67,7 @@ class OpenWrt : public CommandSource {
     }
     if (config_.enable_sandbox()) {
       ap_cmd.Cmd().AddParameter("--seccomp-policy-dir=",
-                                config_.seccomp_policy_dir());
+                                instance_.seccomp_policy_dir());
     } else {
       ap_cmd.Cmd().AddParameter("--disable-sandbox");
     }

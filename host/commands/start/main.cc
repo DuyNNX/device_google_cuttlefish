@@ -195,7 +195,8 @@ std::unordered_set<std::string> kBoolFlags = {"guest_enforce_security",
                                               "pause_in_bootloader",
                                               "daemon",
                                               "enable_minimal_mode",
-                                              "enable_modem_simulator"};
+                                              "enable_modem_simulator",
+                                              "smt"};
 
 struct BooleanFlag {
   bool is_bool_flag;
