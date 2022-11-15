@@ -136,8 +136,19 @@ class CuttlefishConfig {
   void set_webrtc_assets_dir(const std::string& webrtc_assets_dir);
   std::string webrtc_assets_dir() const;
 
+<<<<<<< PATCH SET (88ebf0 Remove webrtc_enable_adb_websocket flag)
+  void set_enable_vehicle_hal_grpc_server(bool enable_vhal_server);
+  bool enable_vehicle_hal_grpc_server() const;
+
+  void set_restart_subprocesses(bool restart_subprocesses);
+  bool restart_subprocesses() const;
+
+  void set_enable_gnss_grpc_proxy(const bool enable_gnss_grpc_proxy);
+  bool enable_gnss_grpc_proxy() const;
+=======
   void set_webrtc_enable_adb_websocket(bool enable);
   bool webrtc_enable_adb_websocket() const;
+>>>>>>> BASE      (ced94c Merge "hal_implementation_test: SE exception")
 
   void set_boot_slot(const std::string& boot_slot);
   std::string boot_slot() const;

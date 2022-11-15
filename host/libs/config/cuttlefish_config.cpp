@@ -249,6 +249,14 @@ std::string CuttlefishConfig::webrtc_assets_dir() const {
   return (*dictionary_)[kWebRTCAssetsDir].asString();
 }
 
+<<<<<<< PATCH SET (88ebf0 Remove webrtc_enable_adb_websocket flag)
+static constexpr char kRestartSubprocesses[] = "restart_subprocesses";
+bool CuttlefishConfig::restart_subprocesses() const {
+  return (*dictionary_)[kRestartSubprocesses].asBool();
+}
+void CuttlefishConfig::set_restart_subprocesses(bool restart_subprocesses) {
+  (*dictionary_)[kRestartSubprocesses] = restart_subprocesses;
+=======
 static constexpr char kWebRTCEnableADBWebSocket[] =
     "webrtc_enable_adb_websocket";
 void CuttlefishConfig::set_webrtc_enable_adb_websocket(bool enable) {
@@ -256,6 +264,7 @@ void CuttlefishConfig::set_webrtc_enable_adb_websocket(bool enable) {
 }
 bool CuttlefishConfig::webrtc_enable_adb_websocket() const {
     return (*dictionary_)[kWebRTCEnableADBWebSocket].asBool();
+>>>>>>> BASE      (ced94c Merge "hal_implementation_test: SE exception")
 }
 
 static constexpr char kBootSlot[] = "boot_slot";
