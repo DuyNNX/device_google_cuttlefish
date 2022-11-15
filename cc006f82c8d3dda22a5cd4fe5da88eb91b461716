@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5b9cd36_7d24a1df",
+        "filename": "host/commands/cvd/selector/creation_analyzer.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-15T23:46:58Z",
+      "side": 1,
+      "message": "A literal value `1` seems like it would be hard to track down the origin for. If we wonder later \"where did this string come from\", a distinctive value like `unknown-cvd-1` would make it easier to track down.",
+      "parentUuid": "3f6d1715_e1eac587",
+      "range": {
+        "startLine": 153,
+        "startChar": 10,
+        "endLine": 153,
+        "endChar": 55
+      },
+      "revId": "cc006f82c8d3dda22a5cd4fe5da88eb91b461716",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b465390d_59e2ed4a",
         "filename": "host/commands/cvd/selector/creation_analyzer.h",
         "patchSetId": 7
