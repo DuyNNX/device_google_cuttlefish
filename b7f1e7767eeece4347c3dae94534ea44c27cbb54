@@ -22,6 +22,30 @@
       },
       "revId": "b7f1e7767eeece4347c3dae94534ea44c27cbb54",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5043ba44_3e2b2607",
+        "filename": "shared/sepolicy/vendor/file_contexts",
+        "patchSetId": 10
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1115498
+      },
+      "writtenOn": "2022-11-15T21:38:22Z",
+      "side": 1,
+      "message": "Whoops, this was sitting in the drafts.",
+      "parentUuid": "383c592f_8445a46a",
+      "range": {
+        "startLine": 106,
+        "startChar": 67,
+        "endLine": 106,
+        "endChar": 102
+      },
+      "revId": "b7f1e7767eeece4347c3dae94534ea44c27cbb54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
