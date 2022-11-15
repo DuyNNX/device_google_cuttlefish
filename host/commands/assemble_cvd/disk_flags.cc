@@ -354,7 +354,7 @@ DiskBuilder OsCompositeDiskBuilder(const CuttlefishConfig& config,
   return DiskBuilder()
       .Partitions(GetOsCompositeDiskConfig(instance))
       .VmManager(config.vm_manager())
-      .CrosvmPath(config.crosvm_binary())
+      .CrosvmPath(instance.crosvm_binary())
       .ConfigPath(instance.PerInstancePath("os_composite_disk_config.txt"))
       .HeaderPath(instance.PerInstancePath("os_composite_gpt_header.img"))
       .FooterPath(instance.PerInstancePath("os_composite_gpt_footer.img"))
@@ -959,7 +959,7 @@ class InitializeInstanceCompositeDisk : public SetupFeature {
             .Partitions(persistent_composite_disk_config(
                 config_, instance_, instance_.uboot_env_image_path()))
             .VmManager(config_.vm_manager())
-            .CrosvmPath(config_.crosvm_binary())
+            .CrosvmPath(instance_.crosvm_binary())
             .ConfigPath(ipath("persistent_composite_disk_config.txt"))
             .HeaderPath(ipath("persistent_composite_gpt_header.img"))
             .FooterPath(ipath("persistent_composite_gpt_footer.img"))
