@@ -347,8 +347,8 @@ DEFINE_bool(record_screen, CF_DEFAULTS_RECORD_SCREEN,
             "Enable screen recording. "
             "Requires --start_webrtc");
 
-DEFINE_bool(smt, CF_DEFAULTS_SMT,
-            "Enable simultaneous multithreading (SMT/HT)");
+DEFINE_vec(smt, cuttlefish::BoolToString(CF_DEFAULTS_SMT),
+           "Enable simultaneous multithreading (SMT/HT)");
 
 DEFINE_string(
     vsock_guest_cid, std::to_string(CF_DEFAULTS_VSOCK_GUEST_CID),
@@ -749,12 +749,8 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
 
   tmp_config_obj.set_deprecated_boot_completed(FLAGS_deprecated_boot_completed);
 
-  tmp_config_obj.set_qemu_binary_dir(FLAGS_qemu_binary_dir);
-  tmp_config_obj.set_crosvm_binary(FLAGS_crosvm_binary);
   tmp_config_obj.set_gem5_debug_flags(FLAGS_gem5_debug_flags);
   tmp_config_obj.set_gem5_debug_file(FLAGS_gem5_debug_file);
-
-  tmp_config_obj.set_seccomp_policy_dir(FLAGS_seccomp_policy_dir);
 
   tmp_config_obj.set_enable_webrtc(FLAGS_start_webrtc);
   tmp_config_obj.set_webrtc_assets_dir(FLAGS_webrtc_assets_dir);
@@ -765,7 +761,6 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   tmp_config_obj.set_sig_server_address(FLAGS_webrtc_sig_server_addr);
   tmp_config_obj.set_sig_server_path(FLAGS_webrtc_sig_server_path);
   tmp_config_obj.set_sig_server_strict(FLAGS_verify_sig_server_certificate);
-  tmp_config_obj.set_sig_server_headers_path(FLAGS_sig_server_headers_file);
 
   auto tcp_range  = ParsePortRange(FLAGS_tcp_port_range);
   tmp_config_obj.set_webrtc_tcp_port_range(tcp_range);
@@ -785,8 +780,6 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   if (!FLAGS_boot_slot.empty()) {
       tmp_config_obj.set_boot_slot(FLAGS_boot_slot);
   }
-
-  tmp_config_obj.set_cuttlefish_env_path(GetCuttlefishEnvPath());
 
   tmp_config_obj.set_ril_dns(FLAGS_ril_dns);
 
@@ -905,6 +898,16 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
       android::base::Split(FLAGS_enable_gpu_udmabuf, ",");
   std::vector<std::string> enable_gpu_angle_vec =
       android::base::Split(FLAGS_enable_gpu_angle, ",");
+  std::vector<bool> smt_vec = CF_EXPECT(GetFlagBoolValueForInstances(
+      FLAGS_smt, instances_size, "smt"));
+  std::vector<std::string> crosvm_binary_vec =
+      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_crosvm_binary, instances_size));
+  std::vector<std::string> seccomp_policy_dir_vec =
+      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_seccomp_policy_dir, instances_size));
+  std::vector<std::string> qemu_binary_dir_vec =
+      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_qemu_binary_dir, instances_size));
+  std::vector<std::string> sig_server_headers_file_vec =
+      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_sig_server_headers_file, instances_size));
 
   // new instance specific flags (moved from common flags)
   std::vector<std::string> gem5_binary_dirs =
@@ -958,7 +961,15 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     auto instance = tmp_config_obj.ForInstance(num);
     auto const_instance =
         const_cast<const CuttlefishConfig&>(tmp_config_obj).ForInstance(num);
+
     instance.set_use_allocd(use_allocd_vec[instance_index]);
+
+    instance.set_cuttlefish_env_path(GetCuttlefishEnvPath());
+    instance.set_crosvm_binary(crosvm_binary_vec[instance_index]);
+    instance.set_seccomp_policy_dir(seccomp_policy_dir_vec[instance_index]);
+    instance.set_qemu_binary_dir(qemu_binary_dir_vec[instance_index]);
+    instance.set_sig_server_headers_path(sig_server_headers_file_vec[instance_index]);
+
     if (use_random_serial) {
       instance.set_serial_number(
           RandomSerialNumber("CFCVD" + std::to_string(num)));
@@ -1000,11 +1011,10 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
                 "Failed to parse value \"" << cpus_vec[0] << "\" for cpus");
     }
     instance.set_cpus(cpus_int);
-    // TODO(weihsu): before vectorizing smt flag,
-    // make sure all instances have multiple of 2 then SMT mode
-    // if any of instance doesn't have multiple of 2 then NOT SMT
-    CF_EXPECT(!FLAGS_smt || cpus_int % 2 == 0,
+
+    CF_EXPECT(!smt_vec[instance_index] || cpus_int % 2 == 0,
               "CPUs must be a multiple of 2 in SMT mode");
+    instance.set_smt(smt_vec[instance_index]);
 
     bool console;
     if (instance_index >= console_vec.size()) {
@@ -1514,8 +1524,6 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     }
     instance_index++;
   }  // end of num_instances loop
-
-  tmp_config_obj.set_smt(FLAGS_smt);
 
   std::vector<std::string> names;
   for (const auto& instance : tmp_config_obj.Instances()) {
