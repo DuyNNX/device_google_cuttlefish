@@ -140,11 +140,44 @@ void CuttlefishConfig::set_vm_manager(const std::string& name) {
   (*dictionary_)[kVmManager] = name;
 }
 
-void CuttlefishConfig::SetPath(const std::string& key,
-                               const std::string& path) {
-  if (!path.empty()) {
-    (*dictionary_)[key] = AbsolutePath(path);
-  }
+static constexpr char kGpuMode[] = "gpu_mode";
+std::string CuttlefishConfig::gpu_mode() const {
+  return (*dictionary_)[kGpuMode].asString();
+}
+void CuttlefishConfig::set_gpu_mode(const std::string& name) {
+  (*dictionary_)[kGpuMode] = name;
+}
+
+static constexpr char kGpuCaptureBinary[] = "gpu_capture_binary";
+std::string CuttlefishConfig::gpu_capture_binary() const {
+  return (*dictionary_)[kGpuCaptureBinary].asString();
+}
+void CuttlefishConfig::set_gpu_capture_binary(const std::string& name) {
+  (*dictionary_)[kGpuCaptureBinary] = name;
+}
+
+static constexpr char kHWComposer[] = "hwcomposer";
+std::string CuttlefishConfig::hwcomposer() const {
+  return (*dictionary_)[kHWComposer].asString();
+}
+void CuttlefishConfig::set_hwcomposer(const std::string& name) {
+  (*dictionary_)[kHWComposer] = name;
+}
+
+static constexpr char kEnableGpuUdmabuf[] = "enable_gpu_udmabuf";
+void CuttlefishConfig::set_enable_gpu_udmabuf(const bool enable_gpu_udmabuf) {
+  (*dictionary_)[kEnableGpuUdmabuf] = enable_gpu_udmabuf;
+}
+bool CuttlefishConfig::enable_gpu_udmabuf() const {
+  return (*dictionary_)[kEnableGpuUdmabuf].asBool();
+}
+
+static constexpr char kEnableGpuAngle[] = "enable_gpu_angle";
+void CuttlefishConfig::set_enable_gpu_angle(const bool enable_gpu_angle) {
+  (*dictionary_)[kEnableGpuAngle] = enable_gpu_angle;
+}
+bool CuttlefishConfig::enable_gpu_angle() const {
+  return (*dictionary_)[kEnableGpuAngle].asBool();
 }
 
 static constexpr char kDeprecatedBootCompleted[] = "deprecated_boot_completed";
@@ -154,14 +187,6 @@ bool CuttlefishConfig::deprecated_boot_completed() const {
 void CuttlefishConfig::set_deprecated_boot_completed(
     bool deprecated_boot_completed) {
   (*dictionary_)[kDeprecatedBootCompleted] = deprecated_boot_completed;
-}
-
-static constexpr char kCuttlefishEnvPath[] = "cuttlefish_env_path";
-void CuttlefishConfig::set_cuttlefish_env_path(const std::string& path) {
-  SetPath(kCuttlefishEnvPath, path);
-}
-std::string CuttlefishConfig::cuttlefish_env_path() const {
-  return (*dictionary_)[kCuttlefishEnvPath].asString();
 }
 
 static SecureHal StringToSecureHal(std::string mode) {
@@ -199,22 +224,6 @@ void CuttlefishConfig::set_enable_bootanimation(bool enable_bootanimation) {
   (*dictionary_)[kEnableBootAnimation] = enable_bootanimation;
 }
 
-static constexpr char kQemuBinaryDir[] = "qemu_binary_dir";
-std::string CuttlefishConfig::qemu_binary_dir() const {
-  return (*dictionary_)[kQemuBinaryDir].asString();
-}
-void CuttlefishConfig::set_qemu_binary_dir(const std::string& qemu_binary_dir) {
-  (*dictionary_)[kQemuBinaryDir] = qemu_binary_dir;
-}
-
-static constexpr char kCrosvmBinary[] = "crosvm_binary";
-std::string CuttlefishConfig::crosvm_binary() const {
-  return (*dictionary_)[kCrosvmBinary].asString();
-}
-void CuttlefishConfig::set_crosvm_binary(const std::string& crosvm_binary) {
-  (*dictionary_)[kCrosvmBinary] = crosvm_binary;
-}
-
 static constexpr char kGem5DebugFile[] = "gem5_debug_file";
 std::string CuttlefishConfig::gem5_debug_file() const {
   return (*dictionary_)[kGem5DebugFile].asString();
@@ -236,18 +245,6 @@ void CuttlefishConfig::set_enable_gnss_grpc_proxy(const bool enable_gnss_grpc_pr
 }
 bool CuttlefishConfig::enable_gnss_grpc_proxy() const {
   return (*dictionary_)[kEnableGnssGrpcProxy].asBool();
-}
-
-static constexpr char kSeccompPolicyDir[] = "seccomp_policy_dir";
-void CuttlefishConfig::set_seccomp_policy_dir(const std::string& seccomp_policy_dir) {
-  if (seccomp_policy_dir.empty()) {
-    (*dictionary_)[kSeccompPolicyDir] = seccomp_policy_dir;
-    return;
-  }
-  SetPath(kSeccompPolicyDir, seccomp_policy_dir);
-}
-std::string CuttlefishConfig::seccomp_policy_dir() const {
-  return (*dictionary_)[kSeccompPolicyDir].asString();
 }
 
 static constexpr char kEnableWebRTC[] = "enable_webrtc";
@@ -368,15 +365,6 @@ void CuttlefishConfig::set_sig_server_strict(bool strict) {
 }
 bool CuttlefishConfig::sig_server_strict() const {
   return (*dictionary_)[kSigServerStrict].asBool();
-}
-
-static constexpr char kSigServerHeadersPath[] =
-    "webrtc_sig_server_headers_path";
-void CuttlefishConfig::set_sig_server_headers_path(const std::string& path) {
-  SetPath(kSigServerHeadersPath, path);
-}
-std::string CuttlefishConfig::sig_server_headers_path() const {
-  return (*dictionary_)[kSigServerHeadersPath].asString();
 }
 
 static constexpr char kHostToolsVersion[] = "host_tools_version";
@@ -633,14 +621,6 @@ void CuttlefishConfig::set_record_screen(bool record_screen) {
 }
 bool CuttlefishConfig::record_screen() const {
   return (*dictionary_)[kRecordScreen].asBool();
-}
-
-static constexpr char kSmt[] = "smt";
-void CuttlefishConfig::set_smt(bool smt) {
-  (*dictionary_)[kSmt] = smt;
-}
-bool CuttlefishConfig::smt() const {
-  return (*dictionary_)[kSmt].asBool();
 }
 
 static constexpr char kEnableAudio[] = "enable_audio";
