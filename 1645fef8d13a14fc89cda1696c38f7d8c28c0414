@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cfb8fde_57bb6f68",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-15T01:35:02Z",
+      "side": 1,
+      "message": "Is this function ever going to be called with different multiple different types? This seems like a case of [you aren\u0027t gonna need it](https://en.wikipedia.org/wiki/You_aren%27t_gonna_need_it) / speculative generality.",
+      "range": {
+        "startLine": 594,
+        "startChar": 0,
+        "endLine": 594,
+        "endChar": 61
+      },
+      "revId": "1645fef8d13a14fc89cda1696c38f7d8c28c0414",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "258d7028_55ce88ab",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-15T01:35:02Z",
+      "side": 1,
+      "message": "What\u0027s the difference between `device_ids` and `tokens`? `android::base::Tokenize` already returns a `std::vector\u003cstd::string\u003e`, and this code looks like it\u0027s making a copy of it.",
+      "range": {
+        "startLine": 614,
+        "startChar": 2,
+        "endLine": 617,
+        "endChar": 3
+      },
+      "revId": "1645fef8d13a14fc89cda1696c38f7d8c28c0414",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15a032f5_c6710111",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-15T01:35:02Z",
+      "side": 1,
+      "message": "Rather than accepting a type that has to be dereferenced (in this case a `Result`) can the caller dereference and instead pass a reference? This code is assuming the value can be provided.",
+      "range": {
+        "startLine": 619,
+        "startChar": 24,
+        "endLine": 619,
+        "endChar": 39
+      },
+      "revId": "1645fef8d13a14fc89cda1696c38f7d8c28c0414",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74bb8579_9d52eb58",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-15T01:35:02Z",
+      "side": 1,
+      "message": "Can this use [`android::base::StringReplace`](https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/strings.h;l\u003d148;drc\u003d50251b5af2588301c8a477ea5a7f6b7d0050c49c)?",
+      "range": {
+        "startLine": 622,
+        "startChar": 4,
+        "endLine": 624,
+        "endChar": 5
+      },
+      "revId": "1645fef8d13a14fc89cda1696c38f7d8c28c0414",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
