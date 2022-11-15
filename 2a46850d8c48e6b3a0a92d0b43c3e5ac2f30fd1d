@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e959ab0_e4844df9",
+        "filename": "host/commands/cvd/parser/instance/cf_streaming_configs.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-15T00:22:59Z",
+      "side": 1,
+      "message": "This isn\u0027t really an instance-specific flag, note in the [description](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/assemble_cvd/flags.cc;l\u003d204;drc\u003d5cf2b1e54fa28538360bedfd1907db7cad6a2a81)\n\n```\nDEFINE_bool(\n    // The actual default for this flag is set with SetCommandLineOption() in\n    // GetKernelConfigsAndSetDefaults() at the end of this file.\n    start_webrtc_sig_server, CF_DEFAULTS_START_WEBRTC_SIG_SERVER,\n    \"Whether to start the webrtc signaling server. This option only applies to \"\n    \"the first instance, if multiple instances are launched they\u0027ll share the \"\n    \"same signaling server, which is owned by the first one.\");\n```\n\nThis is even kind of a legacy flag as the signaling server has been moved into the github project: go/cuttlefish-operator-client-separation",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 54
+      },
+      "revId": "2a46850d8c48e6b3a0a92d0b43c3e5ac2f30fd1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
