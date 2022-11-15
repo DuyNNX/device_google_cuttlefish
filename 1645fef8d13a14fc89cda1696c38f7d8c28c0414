@@ -71,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc34c807_cb76e651",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-15T05:13:00Z",
+      "side": 1,
+      "message": "I guess this might be miscommunication. There are three cases:\n 1. We got multiple tokens and multiple instances in `instance_nums`. \n 2. We got 1 token and multiple instances\n 3. We got 1 token and 1 instance\n\nFor 1, the list of tokens shall be the list of webrtc_device_ids. \n\nFor 2, the single token should include `{num}`. `{num}` is replaced with each instance num in `instance_nums`. \n\nFor 3, the single token is used as the webrtc_device_id.\n\nIn any case, if the `webrtc_device_id` includes `{num}`, it should be replaced with instance num.\n\nI hope it became clearer in the second patch.",
+      "parentUuid": "258d7028_55ce88ab",
+      "range": {
+        "startLine": 614,
+        "startChar": 2,
+        "endLine": 617,
+        "endChar": 3
+      },
+      "revId": "1645fef8d13a14fc89cda1696c38f7d8c28c0414",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15a032f5_c6710111",
@@ -94,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25af63f6_6048faef",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-15T05:13:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15a032f5_c6710111",
+      "range": {
+        "startLine": 619,
+        "startChar": 24,
+        "endLine": 619,
+        "endChar": 39
+      },
+      "revId": "1645fef8d13a14fc89cda1696c38f7d8c28c0414",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74bb8579_9d52eb58",
@@ -107,6 +155,30 @@
       "writtenOn": "2022-11-15T01:35:02Z",
       "side": 1,
       "message": "Can this use [`android::base::StringReplace`](https://cs.android.com/android/platform/superproject/+/master:system/libbase/include/android-base/strings.h;l\u003d148;drc\u003d50251b5af2588301c8a477ea5a7f6b7d0050c49c)?",
+      "range": {
+        "startLine": 622,
+        "startChar": 4,
+        "endLine": 624,
+        "endChar": 5
+      },
+      "revId": "1645fef8d13a14fc89cda1696c38f7d8c28c0414",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3deb9b2a_8426857b",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-15T05:13:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74bb8579_9d52eb58",
       "range": {
         "startLine": 622,
         "startChar": 4,
