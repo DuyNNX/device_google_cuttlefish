@@ -22,6 +22,30 @@
       },
       "revId": "0dc1e6ba4ca7dbe37236bda0a961777904d50a00",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff4f938a_df66498b",
+        "filename": "host/commands/cvd/parser/instance/cf_streaming_configs.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-11-15T00:24:20Z",
+      "side": 1,
+      "message": "I\u0027m glad we are bringing this in , we had a discussion couple of weeks ago  about the overrides of some flags that happens after initialization,  do you think it will be cleaner to \n- create default getter functions that contains all of the logic for each flag\n- make these fictions shared between UI and back-end for consistent behavior\n\n```\n#define CF_DEFAULTS_START_WEBRTC GetDefaultWebRtcStartFlag\n```",
+      "parentUuid": "cf0dc4cb_0e44ca62",
+      "range": {
+        "startLine": 50,
+        "startChar": 50,
+        "endLine": 50,
+        "endChar": 74
+      },
+      "revId": "0dc1e6ba4ca7dbe37236bda0a961777904d50a00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
