@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65f23695_8ce535c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-15T23:48:27Z",
+      "side": 1,
+      "message": "Change looks fine to me if you can fix the presubmit issues.",
+      "revId": "ef4ee9be5c4066c94fe2b5cdb12cd630e1e34322",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
