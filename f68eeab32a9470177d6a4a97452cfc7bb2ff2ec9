@@ -16,6 +16,40 @@
       "message": "I think we need discussion -- I left comments in the design documentation, too. Gflag does not care about the position of the flag. If there is another subcommand in the future that needs `-r` or `--remote` the parser will not be able to determine which sub tool that the arguments should be forwarded.",
       "revId": "f68eeab32a9470177d6a4a97452cfc7bb2ff2ec9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db08fc48_3b6dd33d",
+        "filename": "host/commands/cvd/remote.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-15T21:27:11Z",
+      "side": 1,
+      "message": "I guess this should be `#include \u003ciostream\u003e`",
+      "revId": "f68eeab32a9470177d6a4a97452cfc7bb2ff2ec9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6e8dddc_bceb1cf6",
+        "filename": "host/commands/cvd/remote.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-15T21:27:11Z",
+      "side": 1,
+      "message": "I think this can be `const std::vector\u003cstd::string\u003e\u0026 args`:\n https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/flag_parser.h;l\u003d128?q\u003dArgsToVec\u0026ss\u003dandroid%2Fplatform%2Fsuperproject:device%2Fgoogle%2Fcuttlefish%2F\u0026start\u003d1\n\nAlso, how about returning `Result\u003cint\u003e`?",
+      "revId": "f68eeab32a9470177d6a4a97452cfc7bb2ff2ec9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
