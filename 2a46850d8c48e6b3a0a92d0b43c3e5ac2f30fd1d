@@ -70,6 +70,30 @@
       },
       "revId": "2a46850d8c48e6b3a0a92d0b43c3e5ac2f30fd1d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c6000d7_b95a8273",
+        "filename": "host/commands/cvd/parser/instance/cf_streaming_configs.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-11-15T01:31:52Z",
+      "side": 1,
+      "message": "Thanks Jorge for the feedback.\n\n@schuffelen\nas a solution for that we can :\n- create a shared configs section (in json file) that will be used between instances \n- move this flag to the new common section\n\nis that acceptable solution ?",
+      "parentUuid": "0a48bde2_223a8f95",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 54
+      },
+      "revId": "2a46850d8c48e6b3a0a92d0b43c3e5ac2f30fd1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
