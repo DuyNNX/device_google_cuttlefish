@@ -57,9 +57,8 @@ class CuttlefishEnvironment : public SetupFeature,
                               public DiagnosticInformation {
  public:
   INJECT(
-      CuttlefishEnvironment(const CuttlefishConfig& config,
-                            const CuttlefishConfig::InstanceSpecific& instance))
-      : config_(config), instance_(instance) {}
+      CuttlefishEnvironment(const CuttlefishConfig::InstanceSpecific& instance))
+      : instance_(instance) {}
 
   // DiagnosticInformation
   std::vector<std::string> Diagnostics() const override {
@@ -67,7 +66,7 @@ class CuttlefishEnvironment : public SetupFeature,
     return {
         "Launcher log: " + instance_.launcher_log_path(),
         "Instance configuration: " + config_path,
-        "Instance environment: " + config_.cuttlefish_env_path(),
+        "Instance environment: " + instance_.cuttlefish_env_path(),
     };
   }
 
@@ -79,7 +78,7 @@ class CuttlefishEnvironment : public SetupFeature,
   std::unordered_set<SetupFeature*> Dependencies() const override { return {}; }
   bool Setup() override {
     auto env =
-        SharedFD::Open(config_.cuttlefish_env_path(), O_CREAT | O_RDWR, 0755);
+        SharedFD::Open(instance_.cuttlefish_env_path(), O_CREAT | O_RDWR, 0755);
     if (!env->IsOpen()) {
       LOG(ERROR) << "Unable to create cuttlefish.env file";
       return false;
@@ -98,7 +97,6 @@ class CuttlefishEnvironment : public SetupFeature,
   }
 
  private:
-  const CuttlefishConfig& config_;
   const CuttlefishConfig::InstanceSpecific& instance_;
 };
 
