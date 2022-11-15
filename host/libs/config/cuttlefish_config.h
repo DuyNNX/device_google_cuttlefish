@@ -109,29 +109,17 @@ class CuttlefishConfig {
   bool deprecated_boot_completed() const;
   void set_deprecated_boot_completed(bool deprecated_boot_completed);
 
-  void set_cuttlefish_env_path(const std::string& path);
-  std::string cuttlefish_env_path() const;
-
   void set_secure_hals(const std::set<std::string>& hals);
   std::set<SecureHal> secure_hals() const;
 
   void set_enable_bootanimation(const bool enable_bootanimation);
   bool enable_bootanimation() const;
 
-  void set_qemu_binary_dir(const std::string& qemu_binary_dir);
-  std::string qemu_binary_dir() const;
-
-  void set_crosvm_binary(const std::string& crosvm_binary);
-  std::string crosvm_binary() const;
-
   void set_gem5_debug_file(const std::string& gem5_debug_file);
   std::string gem5_debug_file() const;
 
   void set_gem5_debug_flags(const std::string& gem5_debug_flags);
   std::string gem5_debug_flags() const;
-
-  void set_seccomp_policy_dir(const std::string& seccomp_policy_dir);
-  std::string seccomp_policy_dir() const;
 
   void set_enable_webrtc(bool enable_webrtc);
   bool enable_webrtc() const;
@@ -222,11 +210,6 @@ class CuttlefishConfig {
   void set_sig_server_strict(bool strict);
   bool sig_server_strict() const;
 
-  // A file containing http headers to include in the connection to the
-  // signaling server
-  void set_sig_server_headers_path(const std::string& path);
-  std::string sig_server_headers_path() const;
-
   // The dns address of mobile network (RIL)
   void set_ril_dns(const std::string& ril_dns);
   std::string ril_dns() const;
@@ -283,9 +266,6 @@ class CuttlefishConfig {
 
   void set_record_screen(bool record_screen);
   bool record_screen() const;
-
-  void set_smt(bool smt);
-  bool smt() const;
 
   void set_enable_audio(bool enable);
   bool enable_audio() const;
@@ -514,6 +494,14 @@ class CuttlefishConfig {
     bool use_sdcard() const;
     bool pause_in_bootloader() const;
     bool run_as_daemon() const;
+    bool smt() const;
+    std::string crosvm_binary() const;
+    std::string seccomp_policy_dir() const;
+    std::string qemu_binary_dir() const;
+    std::string cuttlefish_env_path() const;
+    // A file containing http headers to include in the connection to the
+    // signaling server
+    std::string sig_server_headers_path() const;
 
     // Configuration flags for a minimal device
     bool enable_minimal_mode() const;
@@ -635,6 +623,14 @@ class CuttlefishConfig {
     void set_use_sdcard(bool use_sdcard);
     void set_pause_in_bootloader(bool pause_in_bootloader);
     void set_run_as_daemon(bool run_as_daemon);
+    void set_smt(bool smt);
+    void set_crosvm_binary(const std::string& crosvm_binary);
+    void set_seccomp_policy_dir(const std::string& seccomp_policy_dir);
+    void set_qemu_binary_dir(const std::string& qemu_binary_dir);
+    void set_cuttlefish_env_path(const std::string& path);
+    // A file containing http headers to include in the connection to the
+    // signaling server
+    void set_sig_server_headers_path(const std::string& path);
 
     // Configuration flags for a minimal device
     void set_enable_minimal_mode(bool enable_minimal_mode);
@@ -676,12 +672,14 @@ class CuttlefishConfig {
     void set_bootloader(const std::string& bootloader);
     void set_initramfs_path(const std::string& initramfs_path);
     void set_kernel_path(const std::string& kernel_path);
+
+   private:
+    void SetPath(const std::string& key, const std::string& path);
   };
 
  private:
   std::unique_ptr<Json::Value> dictionary_;
 
-  void SetPath(const std::string& key, const std::string& path);
   bool LoadFromFile(const char* file);
   static CuttlefishConfig* BuildConfigImpl(const std::string& path);
 
