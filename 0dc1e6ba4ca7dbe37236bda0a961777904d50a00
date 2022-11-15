@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf0dc4cb_0e44ca62",
+        "filename": "host/commands/cvd/parser/instance/cf_streaming_configs.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-15T00:14:51Z",
+      "side": 1,
+      "message": "This default isn\u0027t so straightforward because in `assemble_cvd` it is dependent on other flag values.\n\nOn `crosvm` it is enabled [by default](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/assemble_cvd/flags.cc;l\u003d1431;drc\u003d5cf2b1e54fa28538360bedfd1907db7cad6a2a81).\n\nFor QEMU it is [enabled](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/assemble_cvd/flags.cc;l\u003d1408;drc\u003d5cf2b1e54fa28538360bedfd1907db7cad6a2a81) depending on `gpu_mode`.\n\nFor gem5 it is never enabled.",
+      "range": {
+        "startLine": 50,
+        "startChar": 50,
+        "endLine": 50,
+        "endChar": 74
+      },
+      "revId": "0dc1e6ba4ca7dbe37236bda0a961777904d50a00",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
