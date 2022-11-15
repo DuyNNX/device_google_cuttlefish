@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e06ac90d_b5fc34b4",
+        "filename": "host/commands/cvd/parser/instance/cf_streaming_configs.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-15T00:58:25Z",
+      "side": 1,
+      "message": "@kwstephenkim@google.com based on the team chat discussion, do you think `device_id` or `webrtc_device_id` should be the name in the config files? Should it still be in the `streaming` section?",
+      "range": {
+        "startLine": 53,
+        "startChar": 44,
+        "endLine": 53,
+        "endChar": 53
+      },
+      "revId": "b77360925da92ab44bd272bc7ec824ea8dca6eb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
