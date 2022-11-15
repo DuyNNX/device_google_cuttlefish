@@ -22,6 +22,30 @@
       },
       "revId": "7f19ff72f59b62be88d27d895af5a1dd79ce7746",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9726b3a7_84c470e2",
+        "filename": "host/commands/secure_env/rust/kmr_ta.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2022-11-15T11:32:38Z",
+      "side": 1,
+      "message": "C often ends up being a least-common-denominator for communicating between different languages, because the symbols don\u0027t get mangled (cf. https://lurklurk.org/linkers/linkers.html#namemangling) and there\u0027s a well-known calling convention.\n\nIf we end up with a lot of C++ \u003c-\u003e Rust interactions then it might make sense to have something less manual, either `bindgen` or maybe the `cxx` crate.",
+      "parentUuid": "617b2204_c6b28ab8",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 16
+      },
+      "revId": "7f19ff72f59b62be88d27d895af5a1dd79ce7746",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
