@@ -58,6 +58,8 @@ void InitStreamingConfigs(Json::Value& instances) {
                  CF_DEFAULTS_WEBRTC_ENABLE_ADB_WEBSOCKET);
   InitStringConfig(instances, "streaming", "sig_server_headers_file",
                    CF_DEFAULTS_SIG_SERVER_HEADERS_FILE);
+  InitBoolConfig(instances, "streaming", "verify_sig_server_certificate",
+                 CF_DEFAULTS_VERIFY_SIG_SERVER_CERTIFICATE);
 }
 
 std::vector<std::string> GenerateStreamingFlags(const Json::Value& instances) {
@@ -75,6 +77,9 @@ std::vector<std::string> GenerateStreamingFlags(const Json::Value& instances) {
                                         "streaming", "enable_adb_websocket"));
   result.emplace_back(GenerateStrGflag(instances, "sig_server_headers_file",
                                        "streaming", "sig_server_headers_file"));
+  result.emplace_back(
+      GenerateBoolGflag(instances, "verify_sig_server_certificate", "streaming",
+                        "verify_sig_server_certificate"));
 
   return result;
 }
