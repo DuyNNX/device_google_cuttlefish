@@ -50,6 +50,70 @@
       "message": "I think this can be `const std::vector\u003cstd::string\u003e\u0026 args`:\n https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/common/libs/utils/flag_parser.h;l\u003d128?q\u003dArgsToVec\u0026ss\u003dandroid%2Fplatform%2Fsuperproject:device%2Fgoogle%2Fcuttlefish%2F\u0026start\u003d1\n\nAlso, how about returning `Result\u003cint\u003e`?",
       "revId": "f68eeab32a9470177d6a4a97452cfc7bb2ff2ec9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "305db5d0_a6347cb4",
+        "filename": "host/commands/cvd/remote.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-11-15T23:08:40Z",
+      "side": 1,
+      "message": "`Result\u003cvoid\u003e` seems like the best choice.",
+      "parentUuid": "e6e8dddc_bceb1cf6",
+      "revId": "f68eeab32a9470177d6a4a97452cfc7bb2ff2ec9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "140965df_77d4adfc",
+        "filename": "host/commands/cvd/remote.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-11-15T23:08:40Z",
+      "side": 1,
+      "message": "why do you need gopath and other go specific elements?\n\n`cvdremote` should be installed as a standalone binary, so you should only need to check that it\u0027s in the `PATH` environment variable.",
+      "range": {
+        "startLine": 55,
+        "startChar": 19,
+        "endLine": 55,
+        "endChar": 27
+      },
+      "revId": "f68eeab32a9470177d6a4a97452cfc7bb2ff2ec9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dbaba78_3137a786",
+        "filename": "host/commands/cvd/remote.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-11-15T23:08:40Z",
+      "side": 1,
+      "message": "if you don\u0027t have a strong reason to use a flag, you could avoid this by using a subcommand instead, something like `cvd remote args...`. The here you just take `args[2:]`",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 3
+      },
+      "revId": "f68eeab32a9470177d6a4a97452cfc7bb2ff2ec9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
