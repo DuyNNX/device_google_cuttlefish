@@ -62,6 +62,8 @@ void InitStreamingConfigs(Json::Value& instances) {
                  CF_DEFAULTS_VERIFY_SIG_SERVER_CERTIFICATE);
   InitStringConfig(instances, "streaming", "assets_dir",
                    CF_DEFAULTS_WEBRTC_ASSETS_DIR);
+  InitStringConfig(instances, "streaming", "certs_dir",
+                   CF_DEFAULTS_WEBRTC_CERTS_DIR);
 }
 
 std::vector<std::string> GenerateStreamingFlags(const Json::Value& instances) {
@@ -84,6 +86,8 @@ std::vector<std::string> GenerateStreamingFlags(const Json::Value& instances) {
                         "verify_sig_server_certificate"));
   result.emplace_back(GenerateStrGflag(instances, "webrtc_assets_dir",
                                        "streaming", "assets_dir"));
+  result.emplace_back(GenerateStrGflag(instances, "webrtc_certs_dir",
+                                       "streaming", "certs_dir"));
 
   return result;
 }
