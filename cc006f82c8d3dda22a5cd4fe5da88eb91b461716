@@ -119,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "970423da_5e0bad72",
+        "filename": "host/commands/cvd/selector/creation_analyzer.cpp",
+        "patchSetId": 7
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-15T23:59:44Z",
+      "side": 1,
+      "message": "What is generated is the suffix of the entire device name. A device name is a group name followed by `-` followed by this instance specific name. \nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/cvd/selector/instance_record.cpp;l\u003d43\n\ngo/cf-naming-clarification\n\nA group name is basically a symbolic name.",
+      "parentUuid": "a5b9cd36_7d24a1df",
+      "range": {
+        "startLine": 153,
+        "startChar": 10,
+        "endLine": 153,
+        "endChar": 55
+      },
+      "revId": "cc006f82c8d3dda22a5cd4fe5da88eb91b461716",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b465390d_59e2ed4a",
