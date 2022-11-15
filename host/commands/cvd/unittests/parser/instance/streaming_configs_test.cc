@@ -650,4 +650,36 @@ TEST(BootFlagsParserTest, ParseTwoInstancesAssetsDirFlagFullJson) {
       << "webrtc_assets_dir flag is missing or wrongly formatted";
 }
 
+TEST(BootFlagsParserTest, ParseTwoInstancesCertsDirFlagFullJson) {
+  const char* test_string = R""""(
+{
+    "instances" :
+    [
+        {
+            "streaming": {
+                "certs_dir": "/tmp/certs_dir1"
+            }
+        },
+        {
+            "streaming": {
+                "certs_dir": "/tmp/certs_dir2"
+            }
+        }
+    ]
+}
+  )"""";
+
+  Json::Value json_configs;
+  std::string json_text(test_string);
+
+  EXPECT_TRUE(ParseJsonString(json_text, json_configs))
+      << "Invalid Json string";
+  auto serialized_data = ParseCvdConfigs(json_configs);
+  EXPECT_TRUE(serialized_data.ok()) << serialized_data.error().Trace();
+  EXPECT_TRUE(
+      FindConfig(*serialized_data,
+                 R"(--webrtc_certs_dir=/tmp/certs_dir1,/tmp/certs_dir2)"))
+      << "webrtc_certs_dir flag is missing or wrongly formatted";
+}
+
 }  // namespace cuttlefish
