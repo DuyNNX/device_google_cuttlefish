@@ -31,6 +31,7 @@
 #include "common/libs/utils/shared_fd_flag.h"
 #include "host/commands/cvd/client.h"
 #include "host/commands/cvd/fetch_cvd.h"
+#include "host/commands/cvd/remote.h"
 #include "host/commands/cvd/selector/selector_cmdline_parser.h"
 #include "host/commands/cvd/server.h"
 #include "host/commands/cvd/server_constants.h"
@@ -55,16 +56,50 @@ Result<void> RunServer(const SharedFD& internal_server_fd,
   return {};
 }
 
-struct ParseResult {
+// Flags specific to the main cvd command.
+struct CvdFlags {
   bool clean_;
+  bool remote_;
+};
+
+// Flags specific to the main cvd command are positioned between `cvd` and the
+// first subcommand or first selector, whichever comes first.
+CvdFlags ParseCvdFlags(std::vector<std::string>& args) {
+  bool clean = false;
+  bool remote = false;
+  int index = 1;
+  while (index < args.size()) {
+    // first selector
+    if (args[index][0] == '[') {
+      break;
+    }
+    // first sub command
+    if (args[index][0] != '-') {
+      break;
+    }
+    if (args[index] == "--clean") {
+      clean = true;
+      args.erase(args.begin() + index);
+      continue;
+    }
+    if (args[index] == "-r" || args[index] == "-remote" ||
+        args[index] == "--remote") {
+      remote = true;
+      args.erase(args.begin() + index);
+      continue;
+    }
+    index++;
+  }
+  return CvdFlags{clean, remote};
+}
+
+struct ParseResult {
   SharedFD internal_server_fd_;
   SharedFD carryover_client_fd_;
 };
 
 Result<ParseResult> Parse(std::vector<std::string>& args) {
   std::vector<Flag> flags;
-  bool clean = false;
-  flags.emplace_back(GflagsCompatFlag("clean", clean));
   SharedFD internal_server_fd;
   flags.emplace_back(SharedFDFlag("INTERNAL_server_fd", internal_server_fd));
   SharedFD carryover_client_fd;
@@ -72,7 +107,7 @@ Result<ParseResult> Parse(std::vector<std::string>& args) {
       SharedFDFlag("INTERNAL_carryover_client_fd", carryover_client_fd));
 
   CF_EXPECT(ParseFlags(flags, args));
-  ParseResult result = {clean, internal_server_fd, carryover_client_fd};
+  ParseResult result = {internal_server_fd, carryover_client_fd};
   return {result};
 }
 
@@ -83,6 +118,15 @@ Result<void> CvdMain(int argc, char** argv, char** envp) {
 
   if (android::base::Basename(all_args[0]) == "fetch_cvd") {
     CF_EXPECT(FetchCvdMain(argc, argv));
+    return {};
+  }
+
+  auto [clean, remote] = ParseCvdFlags(all_args);
+
+  // Special case for the remote flag triggering the remote use.
+  if (remote) {
+    all_args.erase(all_args.begin());
+    CF_EXPECT(RemoteCvdMain(all_args));
     return {};
   }
 
@@ -104,8 +148,7 @@ Result<void> CvdMain(int argc, char** argv, char** envp) {
     return client.HandleAcloud(args, env, host_tool_dir);
   }
 
-  auto [clean, internal_server_fd, carryover_client_fd] =
-      CF_EXPECT(Parse(args));
+  auto [internal_server_fd, carryover_client_fd] = CF_EXPECT(Parse(args));
 
   if (IsServerModeExpected(internal_server_fd, args[0])) {
     return RunServer(internal_server_fd, carryover_client_fd);

@@ -107,6 +107,7 @@ cc_library_host_static {
         "server_restart.cpp",
         "server_shutdown.cpp",
         "server_version.cpp",
+        "remote.cc",
     ],
     defaults: ["cvd_lib_defaults"],
 }
