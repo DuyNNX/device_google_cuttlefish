@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "617b2204_c6b28ab8",
+        "filename": "host/commands/secure_env/rust/kmr_ta.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1678423
+      },
+      "writtenOn": "2022-11-15T06:27:45Z",
+      "side": 1,
+      "message": "Just for my information, why do we need to provide a main function in C?",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 16
+      },
+      "revId": "7f19ff72f59b62be88d27d895af5a1dd79ce7746",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
