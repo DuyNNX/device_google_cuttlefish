@@ -87,6 +87,7 @@ int main(int argc, char** argv) {
     LOG(ERROR) << "Failed to obtain config object";
     return 1;
   }
+  auto instance = config->ForDefaultInstance();
 
   if (argc != 2 && argc != 3) {
     return usage();
@@ -114,7 +115,7 @@ int main(int argc, char** argv) {
     }
   }
 
-  cuttlefish::Command command(config->crosvm_binary());
+  cuttlefish::Command command(instance.crosvm_binary());
   command.AddParameter("battery");
   command.AddParameter("goldfish");
   command.AddParameter(key);

@@ -244,9 +244,9 @@ int main(int argc, char** argv) {
         ServerConfig::Security::kInsecure;
   }
 
-  if (!cvd_config->sig_server_headers_path().empty()) {
+  if (!instance.sig_server_headers_path().empty()) {
     streamer_config.operator_server.http_headers =
-        ParseHttpHeaders(cvd_config->sig_server_headers_path());
+        ParseHttpHeaders(instance.sig_server_headers_path());
   }
 
   KernelLogEventsHandler kernel_logs_event_handler(kernel_log_events_client);
