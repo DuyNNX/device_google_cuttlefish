@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77254650_b9efc1da",
+        "filename": "host/commands/cvd/parser/instance/cf_streaming_configs.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-15T01:17:31Z",
+      "side": 1,
+      "message": "The [description](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/assemble_cvd/flags.cc;l\u003d191;drc\u003d5cf2b1e54fa28538360bedfd1907db7cad6a2a81) of this flag says it is deprecated:\n```\nDEFINE_string(webrtc_public_ip, CF_DEFAULTS_WEBRTC_PUBLIC_IP,\n              \"[Deprecated] Ignored, webrtc can figure out its IP address\");\n```\n\nIt looks like this flag is currently [not used](https://cs.android.com/search?q\u003dwebrtc_public_ip\u0026sq\u003d\u0026ss\u003dandroid%2Fplatform%2Fsuperproject:device%2Fgoogle%2Fcuttlefish%2Fhost%2Fcommands%2Fassemble_cvd%2F).\n\nIs this for backwards compatibility, to support older versions of `launch_cvd` / `assemble_cvd`?",
+      "range": {
+        "startLine": 55,
+        "startChar": 44,
+        "endLine": 55,
+        "endChar": 53
+      },
+      "revId": "8036b96bd886f2059c3a17240c4c4396071057c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
