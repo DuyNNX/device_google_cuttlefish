@@ -89,8 +89,9 @@ int RunCrosvmDisplayCommand(const std::vector<std::string>& args) {
   if (!config) {
     LOG(FATAL) << "Failed to get Cuttlefish config.";
   }
+  auto instance = config->ForDefaultInstance();
 
-  const std::string crosvm_binary_path = config->crosvm_binary();
+  const std::string crosvm_binary_path = instance.crosvm_binary();
   const std::string crosvm_control_path =
       config->ForInstance(FLAGS_instance_num)
           .PerInstanceInternalPath("crosvm_control.sock");
