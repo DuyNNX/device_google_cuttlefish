@@ -46,6 +46,30 @@
       },
       "revId": "2a46850d8c48e6b3a0a92d0b43c3e5ac2f30fd1d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a48bde2_223a8f95",
+        "filename": "host/commands/cvd/parser/instance/cf_streaming_configs.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-11-15T00:32:20Z",
+      "side": 1,
+      "message": "It\u0027s true that this only makes sense to be set for all instances as a whole, user\u0027s shouldn\u0027t specify it for each instance separately.\nThat being said, the signaling server is started as a host process in one of the instances (maybe this could be fixed) so each instance will need to know whether they should start it or not.\nThis is definitely legacy and will eventually be deleted.",
+      "parentUuid": "e7df6e1d_3b6f027a",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 54
+      },
+      "revId": "2a46850d8c48e6b3a0a92d0b43c3e5ac2f30fd1d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
