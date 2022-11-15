@@ -22,6 +22,30 @@
       },
       "revId": "b77360925da92ab44bd272bc7ec824ea8dca6eb6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de8ded3a_3a311fb4",
+        "filename": "host/commands/cvd/parser/instance/cf_streaming_configs.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-15T01:43:40Z",
+      "side": 1,
+      "message": "I am a bit confused. If `device_id` is only a selector option in the sense that it is not passed to `launch_cvd`. \n\nI think we still need `webrtc_device_id` as it tells the webrtc server what name it should display to the user. I guess, for now, it is only used by webrtc, and that\u0027s what I think it should be.\n\nNow, adding `device_id` to `launch/assemble_cvd`, I am not sure why. Internally, if ever any component but webrtc needs to know a name of a given device, I think it has been effectively `cvd-\u003cid\u003e`. Also, it has been so for quite some time, I think. It has backward compatibility issues.\n\nMy suggestion is that we should not add `device_id` to the launcher or config file. We only add it to the `cvd selector`. All the other components but cvd selector and webrtc -- i.e. the components that aren\u0027t directly facing the user or legacy codes that are not fully controlled by us (e.g. adb?) should be able to continue to use `cvd-\u003cid\u003e`. \n\nI do not think that we use anywhere other name than `cvd-\u003cid\u003e` except the `webrtc_device_id`.",
+      "parentUuid": "e06ac90d_b5fc34b4",
+      "range": {
+        "startLine": 53,
+        "startChar": 44,
+        "endLine": 53,
+        "endChar": 53
+      },
+      "revId": "b77360925da92ab44bd272bc7ec824ea8dca6eb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
