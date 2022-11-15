@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "722f7389_c69aa484",
+        "filename": "host/commands/cvd/parser/instance/cf_streaming_configs.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-15T01:59:31Z",
+      "side": 1,
+      "message": "Based on [this discussion](https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2301237/comment/3e959ab0_e4844df9/) this flag should probably be in the same common section.",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 56
+      },
+      "revId": "9177a845f1c7fbd1a273836f8baf843f15f8ba98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
