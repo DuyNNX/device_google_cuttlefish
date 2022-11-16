@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "007c8a9b_9f31cfcc",
+        "filename": "guest/hals/keymint/rust/android.hardware.security.keymint-service.rust.rc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-16T00:02:43Z",
+      "side": 1,
+      "message": "To make sure the `android.hardware.security.keymint-service.rust` target continues to compile in CI, what do you think of including it in `device.mk` but marking this service as `disabled`?",
+      "range": {
+        "startLine": 1,
+        "startChar": 85,
+        "endLine": 1,
+        "endChar": 89
+      },
+      "revId": "14379cb5dcc44e5803abe07a8506c39bae8ce0b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efee330d_81713f29",
+        "filename": "guest/hals/keymint/rust/src/keymint_hal_main.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-16T00:02:43Z",
+      "side": 1,
+      "message": "This seems like it should be a fatal error. If the terminal isn\u0027t in raw mode, the kernel could mangle the binary format of the messages with buffering and interpreting control characters.",
+      "range": {
+        "startLine": 65,
+        "startChar": 8,
+        "endLine": 65,
+        "endChar": 15
+      },
+      "revId": "14379cb5dcc44e5803abe07a8506c39bae8ce0b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "517950f2_687728bc",
+        "filename": "guest/hals/keymint/rust/src/keymint_hal_main.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-16T00:02:43Z",
+      "side": 1,
+      "message": "Will this log to the kernel log as well? The cuttlefish logcat extractor only starts running after keymint is set up, so making this write to the kernel log will be more convenient for debugging.\n\nRelated past change: aosp/1510729",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 30
+      },
+      "revId": "14379cb5dcc44e5803abe07a8506c39bae8ce0b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f90c4f14_e2703807",
+        "filename": "guest/hals/keymint/rust/src/keymint_hal_main.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-16T00:02:43Z",
+      "side": 1,
+      "message": "nit: rather than all the `if let Err(e)` or `unwrap_or_else` calls, what do you think of having `main()` return a `Result` or moving most of the logic to another function that returns a `Result` and let `main` do the error reporting?\n\nA lot of these calls could reduce to a `?` especially if you include `anyhow` to collapse the different errors into one type.",
+      "range": {
+        "startLine": 124,
+        "startChar": 66,
+        "endLine": 124,
+        "endChar": 82
+      },
+      "revId": "14379cb5dcc44e5803abe07a8506c39bae8ce0b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "336d6c60_b879786b",
+        "filename": "guest/hals/keymint/rust/src/keymint_hal_main.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-16T00:02:43Z",
+      "side": 1,
+      "message": "Should this be a fatal error? It seems pretty severe for the bootloader and OS to disagree on this.",
+      "range": {
+        "startLine": 138,
+        "startChar": 8,
+        "endLine": 138,
+        "endChar": 15
+      },
+      "revId": "14379cb5dcc44e5803abe07a8506c39bae8ce0b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
