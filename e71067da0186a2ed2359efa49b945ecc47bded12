@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60ea14f4_b25fcbf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-16T19:50:15Z",
+      "side": 1,
+      "message": "Hi Wei,\n\nFirstly, I have changed the weird condition for the default instance group, which you might remember. \n\nAlso, there is a routine that automatically allocate instance IDs. For the instance IDs to be valid/usable, cvd server process must be able to get a InstanceLock. The logic was implemented. \n\nThe change is that, if the instance ids were already used by any of running Cuttlefish instances, the IDs will not be given again. Cvd generates the instance IDs effectively from a pool. This change removes from the pool all the instance IDs in use. It can be done by looking up InstanceDatabase.\n\nThank you for the review!",
+      "revId": "e71067da0186a2ed2359efa49b945ecc47bded12",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
