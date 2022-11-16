@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c06a705a_e2ea98ae",
+        "filename": "host/commands/cvd/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-11-16T00:40:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6a72c59_2f8a9889",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 1
+      },
+      "revId": "f68eeab32a9470177d6a4a97452cfc7bb2ff2ec9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64a6c183_8d3b0e34",
@@ -207,6 +231,30 @@
       "side": 1,
       "message": "`cvdremote` could be installed through the `Go Tool` which is a package manager as well and that\u0027s the way I\u0027m supporting here as a starting point.\n\nOnce cvdremote ships in a debian package we can modify this logic to support apt as well.",
       "parentUuid": "140965df_77d4adfc",
+      "range": {
+        "startLine": 55,
+        "startChar": 19,
+        "endLine": 55,
+        "endChar": 27
+      },
+      "revId": "f68eeab32a9470177d6a4a97452cfc7bb2ff2ec9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fad80a0e_00a39a70",
+        "filename": "host/commands/cvd/remote.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-11-16T00:40:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "459d8b3b_3095352a",
       "range": {
         "startLine": 55,
         "startChar": 19,
