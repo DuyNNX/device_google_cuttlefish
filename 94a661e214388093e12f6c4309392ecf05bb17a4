@@ -399,6 +399,30 @@
       },
       "revId": "94a661e214388093e12f6c4309392ecf05bb17a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd7dc055_33b987d9",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1469,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-11-16T21:11:42Z",
+      "side": 1,
+      "message": "Added 3 helper functions to parse and extra values into vector. Please let me know if these 3 halper functions work for you. If yes, then I will have another CL to completely change to these 3 helaper function calls which should save lots of code space and make it easier to read.\n\nGetFlagStrValueForInstances(const std::string\u0026 flag_values, int32_t instances_size)\n\nGetFlagIntValueForInstances(\n    const std::string\u0026 flag_values, int32_t instances_size,\n    const std::string\u0026 flag_name)\n\nGetFlagBoolValueForInstances(\n    const std::string\u0026 flag_values, int32_t instances_size,\n    const std::string\u0026 flag_name)",
+      "parentUuid": "05cbf808_4e443539",
+      "range": {
+        "startLine": 1468,
+        "startChar": 2,
+        "endLine": 1469,
+        "endChar": 90
+      },
+      "revId": "94a661e214388093e12f6c4309392ecf05bb17a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
