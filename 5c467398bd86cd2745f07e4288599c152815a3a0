@@ -46,6 +46,30 @@
       },
       "revId": "5c467398bd86cd2745f07e4288599c152815a3a0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "264dd73f_107455f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-11-16T18:20:30Z",
+      "side": 1,
+      "message": "my concern is:\nif I do\n```\nlaunch_cvd\nstop_cvd\nlaunch_cvd\nstop_cvd\n```\nwill launcher.log have the logs from the second run only? or from both?\n\nI\u0027d expect it to have it from the second one only. If that file is never overwritten it could grow until it fills the hard drive.",
+      "parentUuid": "d8681648_930589e2",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 29
+      },
+      "revId": "5c467398bd86cd2745f07e4288599c152815a3a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
