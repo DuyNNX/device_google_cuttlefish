@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f26f8f8_500bcf91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-16T19:54:38Z",
+      "side": 1,
+      "message": "The CL is sort of a transitional change. Eventually, the database and the Linux user have a 1-to-1 relation. (One DB for one user, one user for one DB). \n\nThe thing is that, not only each method of the instance database should be in a critical section protected by a lock per instance database, the const reference to the data stored in the instance database must be accessed in a critical section protected by the same lock.\n\nI guess, logically, the wrapper (i.e. InstanceManager) should keep InstanceDatabase and corresponding locks in that way, and take, for all of its public methods, as an input uid to find the lock and the InstanceDatabase.",
+      "revId": "852bc2e2f09bb21df7a13f5a3ab89a1981de140a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
