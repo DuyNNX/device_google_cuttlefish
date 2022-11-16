@@ -46,6 +46,30 @@
       },
       "revId": "f5fcf1ef665f183cb7669e75833db414def70c7e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38a89831_159328e2",
+        "filename": "host/commands/cvd/selector/instance_database_types.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-11-16T20:34:21Z",
+      "side": 1,
+      "message": "Thanks Steve for your clarification.\n\nIt is within cuttlefish code base, but not part of cuttlefish name space\n\nhttps://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/guest/hals/bt/remote/remote_bluetooth.cpp;drc\u003dacdcf6c9bc427d0ad88be495c044fb12af8ce184;l\u003d48",
+      "parentUuid": "9c394624_412300d1",
+      "range": {
+        "startLine": 27,
+        "startChar": 10,
+        "endLine": 27,
+        "endChar": 23
+      },
+      "revId": "f5fcf1ef665f183cb7669e75833db414def70c7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
