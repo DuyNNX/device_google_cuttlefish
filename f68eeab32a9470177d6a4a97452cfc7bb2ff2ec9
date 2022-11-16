@@ -334,6 +334,30 @@
       },
       "revId": "f68eeab32a9470177d6a4a97452cfc7bb2ff2ec9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67ea75a7_ecbd1179",
+        "filename": "host/commands/cvd/remote.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-11-16T18:05:25Z",
+      "side": 1,
+      "message": "left a comment in the design doc",
+      "parentUuid": "54b28311_ab1e55f0",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 3
+      },
+      "revId": "f68eeab32a9470177d6a4a97452cfc7bb2ff2ec9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
