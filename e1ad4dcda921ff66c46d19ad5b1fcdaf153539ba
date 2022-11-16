@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4441d51_99cdf16d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2022-11-16T07:24:06Z",
+      "side": 1,
+      "message": "How can I test usb on cuttlefish?",
+      "range": {
+        "startLine": 11,
+        "startChar": 6,
+        "endLine": 11,
+        "endChar": 9
+      },
+      "revId": "e1ad4dcda921ff66c46d19ad5b1fcdaf153539ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
