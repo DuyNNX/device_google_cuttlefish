@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b824e679_adb3b68a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1644679
+      },
+      "writtenOn": "2022-11-16T20:56:13Z",
+      "side": 1,
+      "message": "@mylesgw@google.com are the framework clients updated to use the new AIDL Bluetooth interface?",
+      "revId": "cb404d1f3fd21913c7e3c7308a6beacda90bea5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63781b5f_5a51d33f",
