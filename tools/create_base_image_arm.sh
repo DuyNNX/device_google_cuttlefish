@@ -30,7 +30,7 @@ UBOOT_REPO=
 KERNEL_REPO=
 OUTPUT_IMAGE=
 
-FLAGS_HELP="USAGE: $0 <UBOOT_REPO> <KERNEL_REPO> [OUTPUT_IMAGE] [flags]"
+FLAGS_HELP="USAGE: $0 [UBOOT_REPO] [KERNEL_REPO] [OUTPUT_IMAGE] [flags]"
 
 FLAGS "$@" || exit $?
 eval set -- "${FLAGS_ARGV}"
@@ -48,17 +48,18 @@ for arg in "$@" ; do
 	fi
 done
 
-if [ -z $KERNEL_REPO -o -z $UBOOT_REPO ]; then
-	flags_help
-	exit 1
+if [ -z "${KERNEL_REPO}" ]; then
+	OUTPUT_IMAGE="${UBOOT_REPO}"
+	UBOOT_REPO=
 fi
+
 if [ ! -e "${UBOOT_REPO}" ]; then
-	echo "error: can't find '${UBOOT_REPO}'. aborting..."
-	exit 1
+	echo "No UBOOT_REPO, use prebuilts"
+	UBOOT_REPO="${ANDROID_BUILD_TOP}"/device/google/cuttlefish_prebuilts/bootloader/rockpi_aarch64
 fi
 if [ ! -e "${KERNEL_REPO}" ]; then
-	echo "error: can't find '${KERNEL_REPO}'. aborting..."
-	exit 1
+	echo "No KERNEL_REPO, use prebuilts"
+	KERNEL_REPO=$(find "${ANDROID_BUILD_TOP}"/device/google/cuttlefish_prebuilts/kernel -name '*-arm64-rockpi' | sort | tail -n 1)
 fi
 
 WRITE_TO_IMAGE=`[ -z "${OUTPUT_IMAGE}" ] && echo "0" || echo "1"`
@@ -119,17 +120,8 @@ echo "Sha=`${script_dir}/gen_sha.sh --uboot ${UBOOT_REPO} --kernel ${KERNEL_REPO
 ${ANDROID_BUILD_TOP}/device/google/cuttlefish_prebuilts/uboot_tools/mkenvimage -s 32768 -o ${bootenv} - < ${bootenv_src}
 rm -f ${bootenv_src}
 
-cd ${UBOOT_REPO}
-BUILD_CONFIG=u-boot/build.config.rockpi4 build/build.sh -j1
-cd -
-
-cd ${KERNEL_REPO}
-rm -rf out
-BUILD_CONFIG=common/build.config.rockpi4 build/build.sh -j`nproc`
-cd -
-
 IMAGE=`mktemp`
-kernel_dist_dir=$(echo ${KERNEL_REPO}/out/android*/dist)
+kernel_dist_dir=$(echo ${KERNEL_REPO})
 kernel_dist_dir=$(realpath -e ${kernel_dist_dir})
 ${ANDROID_BUILD_TOP}/kernel/tests/net/test/build_rootfs.sh \
 	-a arm64 -s bullseye-rockpi -n ${IMAGE} -r ${IMAGE}.initrd -e -g \
@@ -203,10 +195,10 @@ fi
 
 # idbloader
 if [ ${WRITE_TO_IMAGE} -eq 0 ]; then
-	sudo dd if=${UBOOT_REPO}/out/u-boot-mainline/dist/idbloader.img of=${devicep}1 conv=fsync
+	sudo dd if=${UBOOT_REPO}/idbloader.img of=${devicep}1 conv=fsync
 else
 	idbloader_partition_start=$(partx -g -o START -s -n 1 "${IMAGE}" | xargs)
-	dd if=${UBOOT_REPO}/out/u-boot-mainline/dist/idbloader.img of="${IMAGE}" bs=512 seek=${idbloader_partition_start} conv=fsync,notrunc
+	dd if=${UBOOT_REPO}/idbloader.img of="${IMAGE}" bs=512 seek=${idbloader_partition_start} conv=fsync,notrunc
 fi
 # prebuilt
 # sudo dd if=${ANDROID_BUILD_TOP}/device/google/cuttlefish_prebuilts/uboot_bin/idbloader.img of=${devicep}1 conv=fsync
@@ -220,10 +212,10 @@ else
 fi
 # uboot
 if [ ${WRITE_TO_IMAGE} -eq 0 ]; then
-	sudo dd if=${UBOOT_REPO}/out/u-boot-mainline/dist/u-boot.itb of=${devicep}3 conv=fsync
+	sudo dd if=${UBOOT_REPO}/u-boot.itb of=${devicep}3 conv=fsync
 else
 	uboot_partition_start=$(partx -g -o START -s -n 3 "${IMAGE}" | xargs)
-	dd if=${UBOOT_REPO}/out/u-boot-mainline/dist/u-boot.itb of="${IMAGE}" bs=512 seek=${uboot_partition_start} conv=fsync,notrunc
+	dd if=${UBOOT_REPO}/u-boot.itb of="${IMAGE}" bs=512 seek=${uboot_partition_start} conv=fsync,notrunc
 fi
 # prebuilt
 # sudo dd if=${ANDROID_BUILD_TOP}/device/google/cuttlefish_prebuilts/uboot_bin/u-boot.itb of=${devicep}3 conv=fsync
