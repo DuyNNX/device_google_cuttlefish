@@ -267,6 +267,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "acaf7595_0741a7b5",
+        "filename": "host/commands/cvd/remote.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2022-11-16T17:47:09Z",
+      "side": 1,
+      "message": "AOSP cuttlefish is not like other software products, in the sense that any version is expected to work well, not just the \"latest one\" or the \"stable one\". That means that when something lands on AOSP you\u0027re almost guaranteed to be expected to support it forever.\nThe `cvd` tool should search for `cvdremote` in the `PATH` variable and print a generic error message when not found. How `cvdremote` will make it into `PATH` will vary depending on use cases.",
+      "parentUuid": "fad80a0e_00a39a70",
+      "range": {
+        "startLine": 55,
+        "startChar": 19,
+        "endLine": 55,
+        "endChar": 27
+      },
+      "revId": "f68eeab32a9470177d6a4a97452cfc7bb2ff2ec9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1dbaba78_3137a786",
         "filename": "host/commands/cvd/remote.cc",
         "patchSetId": 1
