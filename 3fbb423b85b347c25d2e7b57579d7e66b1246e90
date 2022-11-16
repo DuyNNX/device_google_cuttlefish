@@ -68,6 +68,24 @@
       "parentUuid": "9069c7b5_0a909559",
       "revId": "3fbb423b85b347c25d2e7b57579d7e66b1246e90",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0232cbe_dfedcfcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1881539
+      },
+      "writtenOn": "2022-11-16T08:09:41Z",
+      "side": 1,
+      "message": "It\u0027s `atest -v pts-bot`, you might need to follow the setup part of go/pts-bot-codelab to make it work however.",
+      "parentUuid": "709fc34f_b3b98f74",
+      "revId": "3fbb423b85b347c25d2e7b57579d7e66b1246e90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
