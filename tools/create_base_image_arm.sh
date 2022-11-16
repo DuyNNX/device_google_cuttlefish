@@ -52,6 +52,29 @@ if [ -z $KERNEL_REPO -o -z $UBOOT_REPO ]; then
 	flags_help
 	exit 1
 fi
+
+if [ ! -e "${UBOOT_REPO}" -a x"${UBOOT_REPO}" = x"PREBUILT" ]; then
+	UBOOT_REPO=$(mktemp -d)
+	mkdir -p ${UBOOT_REPO}/build
+	cat > ${UBOOT_REPO}/build/build.sh <<EOF
+#!/bin/sh
+mkdir -p out/u-boot-mainline/dist
+cp -f ${ANDROID_BUILD_TOP}/device/google/cuttlefish_prebuilts/bootloader/rockpi_aarch64/* out/u-boot-mainline/dist
+EOF
+	chmod a+rx ${UBOOT_REPO}/build/build.sh
+fi
+
+if [ ! -e "${KERNEL_REPO}" -a x"${KERNEL_REPO}" = x"PREBUILT" ]; then
+	KERNEL_REPO=$(mktemp -d)
+	mkdir -p ${KERNEL_REPO}/build
+	cat > ${KERNEL_REPO}/build/build.sh <<EOF
+#!/bin/sh
+mkdir -p out/android14-5.15/dist
+cp -f ${ANDROID_BUILD_TOP}/device/google/cuttlefish_prebuilts/kernel/5.15-arm64-rockpi/* out/android14-5.15/dist
+EOF
+	chmod a+rx ${KERNEL_REPO}/build/build.sh
+fi
+
 if [ ! -e "${UBOOT_REPO}" ]; then
 	echo "error: can't find '${UBOOT_REPO}'. aborting..."
 	exit 1
