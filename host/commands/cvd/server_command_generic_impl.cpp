@@ -48,6 +48,9 @@ Result<cvd::Response> CvdCommandHandler::Handle(
     return CF_ERR("Interrupted");
   }
   CF_EXPECT(CanHandle(request));
+  CF_EXPECT(request.Credentials() != std::nullopt);
+  const uid_t uid = request.Credentials()->uid;
+
   cvd::Response response;
   response.mutable_command_response();
 
@@ -62,7 +65,7 @@ Result<cvd::Response> CvdCommandHandler::Handle(
 
   if (invocation_info.bin == kClearBin) {
     *response.mutable_status() =
-        instance_manager_.CvdClear(request.Out(), request.Err());
+        instance_manager_.CvdClear(uid, request.Out(), request.Err());
     return response;
   }
 
@@ -75,7 +78,7 @@ Result<cvd::Response> CvdCommandHandler::Handle(
   std::string bin_path = invocation_info.bin;
   if (invocation_info.bin != kMkdirBin && invocation_info.bin != kLnBin) {
     auto assembly_info_result =
-        instance_manager_.GetInstanceGroupInfo(invocation_info.home);
+        instance_manager_.GetInstanceGroupInfo(uid, invocation_info.home);
     if (assembly_info_result.ok()) {
       auto assembly_info = assembly_info_result.value();
       bin_path = assembly_info.host_binaries_dir + invocation_info.bin;
@@ -109,7 +112,7 @@ Result<cvd::Response> CvdCommandHandler::Handle(
   auto infop = CF_EXPECT(subprocess_waiter_.Wait());
 
   if (infop.si_code == CLD_EXITED && invocation_info.bin == kStopBin) {
-    instance_manager_.RemoveInstanceGroup(invocation_info.home);
+    instance_manager_.RemoveInstanceGroup(uid, invocation_info.home);
   }
 
   return ResponseFromSiginfo(infop);
@@ -123,8 +126,10 @@ Result<cvd::Status> CvdCommandHandler::HandleCvdFleet(
   if (Contains(envs, kCuttlefishConfigEnvVarName)) {
     config_path = envs.at(kCuttlefishConfigEnvVarName);
   }
-  return instance_manager_.CvdFleet(request.Out(), request.Err(), config_path,
-                                    host_artifacts_path, args);
+  CF_EXPECT(request.Credentials() != std::nullopt);
+  const uid_t uid = request.Credentials()->uid;
+  return instance_manager_.CvdFleet(uid, request.Out(), request.Err(),
+                                    config_path, host_artifacts_path, args);
 }
 
 const std::map<std::string, std::string>
