@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7906e551_948a534c",
+        "filename": "shared/device.mk",
+        "patchSetId": 3
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-11-16T18:01:26Z",
+      "side": 1,
+      "message": "Can mapper4 be removed?",
+      "range": {
+        "startLine": 383,
+        "startChar": 4,
+        "endLine": 383,
+        "endChar": 54
+      },
+      "revId": "a32f45e2336ef69752e6c2fc96d69221f8dd438a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
