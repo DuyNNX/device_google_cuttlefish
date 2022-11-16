@@ -41,6 +41,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a38c47f8_356cbb89",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-11-16T00:37:31Z",
+      "side": 1,
+      "message": "Done. Added logic for parsing cvd specific flags [--clean, -r] as discussed offline.",
+      "parentUuid": "64a6c183_8d3b0e34",
+      "revId": "f68eeab32a9470177d6a4a97452cfc7bb2ff2ec9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c66eb27f_fcb86a80",
@@ -81,6 +99,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "767c1c84_22230bf7",
+        "filename": "host/commands/cvd/remote.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-11-16T00:37:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db08fc48_3b6dd33d",
+      "revId": "f68eeab32a9470177d6a4a97452cfc7bb2ff2ec9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6e8dddc_bceb1cf6",
@@ -116,6 +152,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f48a4336_03583ecd",
+        "filename": "host/commands/cvd/remote.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-11-16T00:37:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "305db5d0_a6347cb4",
+      "revId": "f68eeab32a9470177d6a4a97452cfc7bb2ff2ec9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "140965df_77d4adfc",
@@ -141,6 +195,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "459d8b3b_3095352a",
+        "filename": "host/commands/cvd/remote.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-11-16T00:37:31Z",
+      "side": 1,
+      "message": "`cvdremote` could be installed through the `Go Tool` which is a package manager as well and that\u0027s the way I\u0027m supporting here as a starting point.\n\nOnce cvdremote ships in a debian package we can modify this logic to support apt as well.",
+      "parentUuid": "140965df_77d4adfc",
+      "range": {
+        "startLine": 55,
+        "startChar": 19,
+        "endLine": 55,
+        "endChar": 27
+      },
+      "revId": "f68eeab32a9470177d6a4a97452cfc7bb2ff2ec9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1dbaba78_3137a786",
         "filename": "host/commands/cvd/remote.cc",
         "patchSetId": 1
@@ -152,6 +230,30 @@
       "writtenOn": "2022-11-15T23:08:40Z",
       "side": 1,
       "message": "if you don\u0027t have a strong reason to use a flag, you could avoid this by using a subcommand instead, something like `cvd remote args...`. The here you just take `args[2:]`",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 3
+      },
+      "revId": "f68eeab32a9470177d6a4a97452cfc7bb2ff2ec9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54b28311_ab1e55f0",
+        "filename": "host/commands/cvd/remote.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1772630
+      },
+      "writtenOn": "2022-11-16T00:37:31Z",
+      "side": 1,
+      "message": "discussed that topic with Steve in the design doc, the main reason I prefer the flag is verbosity.",
+      "parentUuid": "1dbaba78_3137a786",
       "range": {
         "startLine": 65,
         "startChar": 2,
