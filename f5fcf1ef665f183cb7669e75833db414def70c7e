@@ -22,6 +22,30 @@
       },
       "revId": "f5fcf1ef665f183cb7669e75833db414def70c7e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c394624_412300d1",
+        "filename": "host/commands/cvd/selector/instance_database_types.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-16T20:12:38Z",
+      "side": 1,
+      "message": "Thank you for the code review!\n\nhttps://google.github.io/styleguide/cppguide.html#Namespace_Names\n\nI believe `vm_manager` and so on are correct. `confui` should have been `conf_ui`. I feel like `V1_1` is not within Cuttlefish code base.",
+      "parentUuid": "53e2b04d_89ba55e5",
+      "range": {
+        "startLine": 27,
+        "startChar": 10,
+        "endLine": 27,
+        "endChar": 23
+      },
+      "revId": "f5fcf1ef665f183cb7669e75833db414def70c7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
