@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f6a72c59_2f8a9889",
+        "filename": "host/commands/cvd/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-16T00:11:16Z",
+      "side": 1,
+      "message": "nit: tab",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 1
+      },
+      "revId": "f68eeab32a9470177d6a4a97452cfc7bb2ff2ec9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "64a6c183_8d3b0e34",
         "filename": "host/commands/cvd/main.cc",
         "patchSetId": 1
@@ -14,6 +37,29 @@
       "writtenOn": "2022-11-15T21:21:12Z",
       "side": 1,
       "message": "I think we need discussion -- I left comments in the design documentation, too. Gflag does not care about the position of the flag. If there is another subcommand in the future that needs `-r` or `--remote` the parser will not be able to determine which sub tool that the arguments should be forwarded.",
+      "revId": "f68eeab32a9470177d6a4a97452cfc7bb2ff2ec9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c66eb27f_fcb86a80",
+        "filename": "host/commands/cvd/main.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-16T00:11:16Z",
+      "side": 1,
+      "message": "Putting this in the client rather than the server means the server can\u0027t hold any persistent state like an open connection or an address. What\u0027s the motivation for creating this separation at the client level?",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 118,
+        "endChar": 3
+      },
       "revId": "f68eeab32a9470177d6a4a97452cfc7bb2ff2ec9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
