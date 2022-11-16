@@ -22,6 +22,30 @@
       },
       "revId": "5c467398bd86cd2745f07e4288599c152815a3a0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8681648_930589e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-16T01:13:26Z",
+      "side": 1,
+      "message": "In the original version of this CL, the entire `assemble_cvd` output was placed between every `run_cvd` invocation which is a pretty big marker, but it made the timestamps a bit disjoint. I\u0027ve changed it now to only keep one copy of this, but the cut-over now looks something like\n```\nrun_cvd D 11-15 17:09:22 3799720 3799720 process_monitor.cc:259] Done monitoring subprocesses\nrun_cvd I 11-15 17:09:22 3799712 3799712 reporting.cpp:33] The following files contain useful debugging information:\n```\nDo you think this is a strong enough indicator?",
+      "parentUuid": "cfd8291f_7be270ac",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 29
+      },
+      "revId": "5c467398bd86cd2745f07e4288599c152815a3a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
