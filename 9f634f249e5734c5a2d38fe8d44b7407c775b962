@@ -22,6 +22,30 @@
       },
       "revId": "9f634f249e5734c5a2d38fe8d44b7407c775b962",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f54ae2b_f1089422",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-11-17T16:59:20Z",
+      "side": 1,
+      "message": "Maybe we just remove the build-from-source path?\n\nWhat if we add flags to specify the path to the necessary binaries which default to the prebuilts location? Then the users can still build u-boot, the kernel, or both themselves, but they have to specify the paths to the output files to the script. I think this would be generally more useful for R\u0026D than having the script build the kernel/bootloader for you, because normally the reason you are building from source is to add a feature or debug something, so the default config won\u0027t cut it anyway.",
+      "parentUuid": "4a8f3f66_fe313bcb",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 57
+      },
+      "revId": "9f634f249e5734c5a2d38fe8d44b7407c775b962",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
