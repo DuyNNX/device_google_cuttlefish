@@ -22,6 +22,30 @@
       },
       "revId": "4bcfa79415e49ae71437596b09063726d0347b8e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30d6ed78_0aedbd26",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1564,
+      "author": {
+        "id": 1928727
+      },
+      "writtenOn": "2022-11-17T23:10:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed294382_b7b8af5d",
+      "range": {
+        "startLine": 1561,
+        "startChar": 2,
+        "endLine": 1564,
+        "endChar": 60
+      },
+      "revId": "4bcfa79415e49ae71437596b09063726d0347b8e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
