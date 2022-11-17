@@ -1,0 +1,295 @@
+/*
+ * Copyright (C) 2022 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#pragma once
+
+#include <functional>
+#include <memory>
+#include <mutex>
+#include <optional>
+#include <type_traits>
+#include <unordered_set>
+#include <vector>
+
+#include "common/libs/utils/contains.h"
+
+namespace cuttlefish {
+
+template <typename T>
+class UniqueResourceAllocator {
+ public:
+  /*
+   * Returning the inner resource to the pool at destruction time
+   *
+   * The pool must live longer than the resources. Use this like you use
+   * std::unique_ptr.
+   */
+  class ResourceWrapper {
+   public:
+    ResourceWrapper(UniqueResourceAllocator& resource_pool, T&& resource)
+        : resource_pool_(std::addressof(resource_pool)),
+          resource_(std::move(resource)) {}
+    ResourceWrapper(UniqueResourceAllocator& resource_pool, const T& resource)
+        : resource_pool_(std::addressof(resource_pool)), resource_(resource) {}
+    ResourceWrapper(const ResourceWrapper&) = delete;
+    ResourceWrapper(ResourceWrapper&& src)
+        : resource_pool_(src.resource_pool_),
+          resource_(std::move(src.resource_)) {
+      src.resource_pool_ = nullptr;
+    }
+    ResourceWrapper& operator=(const ResourceWrapper&) = delete;
+    ResourceWrapper& operator=(ResourceWrapper&& src) = delete;
+
+    bool operator==(const ResourceWrapper& src) const {
+      return resource_pool_ == src.resource_pool_ && resource_ == src.resource_;
+    }
+
+    ~ResourceWrapper() {
+      if (resource_pool_) {
+        resource_pool_->Reclaim(resource_);
+      }
+      resource_pool_ = nullptr;
+    }
+    const T& Get() const { return resource_; }
+
+   private:
+    /*
+     * Don't delete the pointer. It's pointing an address of a reference to
+     * an object that lives and should live longer than ResourceWrapper.
+     *
+     * This should be pointer because when src is moved to dst, the
+     * src.resource_pool_ should be reset so that afterwards the destructor
+     * of src does not call Reclaim().
+     *
+     */
+    UniqueResourceAllocator* resource_pool_;
+    T resource_;
+  };
+
+  struct ResourceWrapperHash {
+    std::size_t operator()(const ResourceWrapper& resource_wrapper) const {
+      return std::hash<T>()(resource_wrapper.Get());
+    }
+  };
+
+  using ResourceWrapperSet =
+      std::unordered_set<ResourceWrapper, ResourceWrapperHash>;
+
+  /*
+   * Creates the singleton object.
+   *
+   * Call this function once during the entire program's life
+   */
+  static UniqueResourceAllocator& Create(const std::vector<T>& pool) {
+    static UniqueResourceAllocator singleton_allocator(pool);
+    return singleton_allocator;
+  }
+
+  /*
+   * use this when a new object for relatively limited scope is required.
+   */
+  static UniqueResourceAllocator New(const std::vector<T>& pool) {
+    return UniqueResourceAllocator(pool);
+  }
+
+  std::optional<ResourceWrapper> UniqueItem();
+  // gives n unique integers from the pool, and then remove them from the pool
+  std::optional<ResourceWrapperSet> UniqueItems(const int n);
+
+  template <typename V = T>
+  std::enable_if_t<std::is_integral<V>::value,
+                   std::optional<ResourceWrapperSet>>
+  UniqueConsecutiveItems(const int n);
+
+  // takes t if available
+  // returns false if not available or not in the pool at all
+  std::optional<ResourceWrapper> Take(const T& t);
+
+  template <typename Container>
+  std::optional<ResourceWrapperSet> TakeAll(const Container& ts);
+
+  /*
+   * If the range is available, returns the resources from the pool
+   *
+   * Otherwise, makes no change in the internal data structure but
+   * returns false.
+   */
+  template <typename V = T>
+  std::enable_if_t<std::is_integral<V>::value,
+                   std::optional<ResourceWrapperSet>>
+  TakeRange(const T& start_inclusive, const T& end_exclusive);
+
+ private:
+  template <typename Container>
+  UniqueResourceAllocator(const Container& items)
+      : available_resources_{items.cbegin(), items.cend()} {}
+
+  // only called by the destructor of ResourceWrapper
+  void Reclaim(const T& t);
+  // only called by the destructor of ResourceWrapper
+  void Reclaim(T&& t);
+
+  /*
+   * If the range is available, returns the resources from the pool
+   *
+   * Otherwise, makes no change in the internal data structure but
+   * returns false.
+   */
+  template <typename V = T>
+  std::enable_if_t<std::is_integral<V>::value,
+                   std::optional<ResourceWrapperSet>>
+  TakeRangeInternal(const T& start_inclusive, const T& end_exclusive);
+
+  std::unordered_set<T> available_resources_;
+  std::mutex mutex_;
+};
+
+template <typename T>
+using ResourceWrapperType =
+    typename UniqueResourceAllocator<T>::ResourceWrapper;
+
+template <typename T>
+using ResourceWrapperSetType =
+    typename UniqueResourceAllocator<T>::ResourceWrapperSet;
+
+template <typename T>
+std::optional<ResourceWrapperType<T>> UniqueResourceAllocator<T>::UniqueItem() {
+  std::lock_guard<std::mutex> lock(mutex_);
+  if (available_resources_.empty()) {
+    return std::nullopt;
+  }
+  auto itr = available_resources_.begin();
+  ResourceWrapper r(*this, std::move(*itr));
+  available_resources_.erase(itr);
+  return {std::move(r)};
+}
+
+template <typename T>
+std::optional<ResourceWrapperSetType<T>>
+UniqueResourceAllocator<T>::UniqueItems(const int n) {
+  std::lock_guard<std::mutex> lock(mutex_);
+  if (n <= 0 || available_resources_.size() < n) {
+    return std::nullopt;
+  }
+  ResourceWrapperSet result;
+  for (int i = 0; i < n; i++) {
+    auto itr = available_resources_.begin();
+    result.emplace(*this, std::move(*itr));
+    available_resources_.erase(itr);
+  }
+  return {std::move(result)};
+}
+
+template <typename T>
+template <typename V>
+std::enable_if_t<std::is_integral<V>::value,
+                 std::optional<ResourceWrapperSetType<T>>>
+UniqueResourceAllocator<T>::UniqueConsecutiveItems(const int n) {
+  static_assert(std::is_same<T, V>::value);
+  std::lock_guard<std::mutex> lock(mutex_);
+  if (n <= 0 || available_resources_.size() < n) {
+    return std::nullopt;
+  }
+
+  for (const auto& available_resource : available_resources_) {
+    auto start_inclusive = available_resource;
+    auto resources_opt =
+        TakeRangeInternal(start_inclusive, start_inclusive + n);
+    if (!resources_opt) {
+      continue;
+    }
+    return resources_opt;
+  }
+  return std::nullopt;
+}
+
+template <typename T>
+void UniqueResourceAllocator<T>::Reclaim(T&& t) {
+  std::lock_guard<std::mutex> lock(mutex_);
+  available_resources_.insert(std::move(t));
+}
+
+template <typename T>
+void UniqueResourceAllocator<T>::Reclaim(const T& t) {
+  std::lock_guard<std::mutex> lock(mutex_);
+  available_resources_.insert(t);
+}
+
+template <typename T>
+std::optional<ResourceWrapperType<T>> UniqueResourceAllocator<T>::Take(
+    const T& t) {
+  std::lock_guard<std::mutex> lock(mutex_);
+  if (!Contains(available_resources_, t)) {
+    return std::nullopt;
+  }
+  auto itr = available_resources_.find(t);
+  ResourceWrapper resource{*this, std::move(*itr)};
+  available_resources_.erase(itr);
+  return resource;
+}
+
+template <typename T>
+template <typename Container>
+std::optional<ResourceWrapperSetType<T>> UniqueResourceAllocator<T>::TakeAll(
+    const Container& ts) {
+  std::lock_guard<std::mutex> lock(mutex_);
+  for (const auto& t : ts) {
+    if (!Contains(available_resources_, t)) {
+      return std::nullopt;
+    }
+  }
+  ResourceWrapperSet resources;
+  for (const auto& t : ts) {
+    auto itr = available_resources_.find(t);
+    resources.emplace(*this, std::move(*itr));
+    available_resources_.erase(itr);
+  }
+  return resources;
+}
+
+template <typename T>
+template <typename V>
+std::enable_if_t<std::is_integral<V>::value,
+                 std::optional<ResourceWrapperSetType<T>>>
+UniqueResourceAllocator<T>::TakeRange(const T& start_inclusive,
+                                      const T& end_exclusive) {
+  static_assert(std::is_same<T, V>::value);
+  std::lock_guard<std::mutex> lock(mutex_);
+  return TakeRangeInternal(start_inclusive, end_exclusive);
+}
+
+template <typename T>
+template <typename V>
+std::enable_if_t<std::is_integral<V>::value,
+                 std::optional<ResourceWrapperSetType<T>>>
+UniqueResourceAllocator<T>::TakeRangeInternal(const T& start_inclusive,
+                                              const T& end_exclusive) {
+  static_assert(std::is_same<T, V>::value);
+  for (auto cursor = start_inclusive; cursor < end_exclusive; cursor++) {
+    if (!Contains(available_resources_, cursor)) {
+      return std::nullopt;
+    }
+  }
+  ResourceWrapperSet resources;
+  for (auto cursor = start_inclusive; cursor < end_exclusive; cursor++) {
+    auto itr = available_resources_.find(cursor);
+    resources.emplace(*this, std::move(*itr));
+    available_resources_.erase(itr);
+  }
+  return resources;
+}
+
+}  // namespace cuttlefish
