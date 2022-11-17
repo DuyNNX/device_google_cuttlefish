@@ -96,6 +96,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4944b0bb_6b0a45c0",
+        "filename": "guest/hals/keymint/rust/android.hardware.security.keymint-service.rust.rc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-17T23:30:28Z",
+      "side": 1,
+      "message": "That conflict looks like it comes from the `android.hardware.security.sharedsecret-service.rust.xml` file, I wonder if there\u0027s any downside from within Android with renaming `ISharedSecret/default` to `ISharedSecret/rust`.\n\nBuilding it locally gave me this whole error\n```\nThe following HALs in device manifest are not declared in FCM \u003c\u003d level 8: \n  android.hardware.security.keymint.IKeyMintDevice/rust (@3)\n  android.hardware.security.keymint.IRemotelyProvisionedComponent/rust (@3)\n  android.hardware.security.secureclock.ISecureClock/rust (@1)\n  android.hardware.security.sharedsecret.ISharedSecret/rust (@1)\nERROR: files are incompatible: The following instances are in the device manifest but not specified in framework compatibility matrix: \n    android.hardware.security.keymint.IKeyMintDevice/rust (@3)\n    android.hardware.security.keymint.IRemotelyProvisionedComponent/rust (@3)\n    android.hardware.security.secureclock.ISecureClock/rust (@1)\n    android.hardware.security.sharedsecret.ISharedSecret/rust (@1)\nSuggested fix:\n1. Update deprecated HALs to the latest version.\n2. Check for any typos in device manifest or framework compatibility matrices with FCM version \u003e\u003d 8.\n3. For new platform HALs, add them to any framework compatibility matrix with FCM version \u003e\u003d 8 where applicable.\n4. For device-specific HALs, add to DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE or DEVICE_PRODUCT_COMPATIBILITY_MATRIX_FILE.: Success\nINCOMPATIBLE\n```\n\nMaybe this is something vendor apexes can solve? It looks like the Cuttlefish radio hal is [provided](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/apex/com.google.cf.rild/Android.bp;l\u003d32;drc\u003dc2bd4ce815557991e37b85fd2efc93f4204d664d) by a vendor apex, and go/vapex sort of promises being able to switch out HALs at boot time but this is starting to feel decreasingly worth pursuing.",
+      "parentUuid": "c26639d6_e957e73b",
+      "range": {
+        "startLine": 1,
+        "startChar": 85,
+        "endLine": 1,
+        "endChar": 89
+      },
+      "revId": "14379cb5dcc44e5803abe07a8506c39bae8ce0b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efee330d_81713f29",
