@@ -46,6 +46,30 @@
       },
       "revId": "9f634f249e5734c5a2d38fe8d44b7407c775b962",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc638992_ac52398a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-11-17T17:14:31Z",
+      "side": 1,
+      "message": "Makes sense to me. Paul - wdyt?",
+      "parentUuid": "1f54ae2b_f1089422",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 57
+      },
+      "revId": "9f634f249e5734c5a2d38fe8d44b7407c775b962",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
