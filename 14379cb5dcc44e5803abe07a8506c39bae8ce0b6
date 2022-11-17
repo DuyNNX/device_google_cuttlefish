@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8b22e28_2a869c46",
+        "filename": "guest/hals/keymint/rust/android.hardware.security.keymint-service.rust.rc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-17T00:14:29Z",
+      "side": 1,
+      "message": "For this CL all I\u0027m asking is adding literally a line saying `disabled` within the group of this `service` (`disabled` is one of the `init.rc` [options](https://android.googlesource.com/platform/system/core/+/master/init/README.md#options)) and adding a `device.mk` entry like\n```\n#\n# Rust Keymint HAL\n#\nPRODUCT_PACKAGES +\u003d \\\n    android.hardware.security.keymint-service.rust\n```\n\nFor the follow-up CL, I recommend looking at the example of [`vsoc_input_service`](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/shared/config/init.vendor.rc;l\u003d125;drc\u003d6263e0cc24c92459eb0b660e7dbca92e4d068636) which is a service we have configured to run dependent on a particular bootconfig property which we can [set up during initialization](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/libs/config/bootconfig_args.cpp;l\u003d129;drc\u003d5cf2b1e54fa28538360bedfd1907db7cad6a2a81). Adding some logic there allows this behavior to be decided dynamically rather than at build time.",
+      "parentUuid": "26641554_b94c16f1",
+      "range": {
+        "startLine": 1,
+        "startChar": 85,
+        "endLine": 1,
+        "endChar": 89
+      },
+      "revId": "14379cb5dcc44e5803abe07a8506c39bae8ce0b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "efee330d_81713f29",
         "filename": "guest/hals/keymint/rust/src/keymint_hal_main.rs",
         "patchSetId": 11
@@ -226,6 +250,30 @@
       "side": 1,
       "message": "The TA side of things will latch with the first set of information that it gets, so I think this is OK -- if and when the bootloader starts transmitting this info, it will get there first and any subsequent copy of the info arriving from the HAL will be ignored.",
       "parentUuid": "336d6c60_b879786b",
+      "range": {
+        "startLine": 138,
+        "startChar": 8,
+        "endLine": 138,
+        "endChar": 15
+      },
+      "revId": "14379cb5dcc44e5803abe07a8506c39bae8ce0b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b064809b_21b46407",
+        "filename": "guest/hals/keymint/rust/src/keymint_hal_main.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-17T00:14:29Z",
+      "side": 1,
+      "message": "Either way is fine with me, but it is a behavioral difference with the prior [keymint implementation](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/guest/hals/keymint/remote/remote_keymaster.cpp;l\u003d81;drc\u003d114a5d1e8e3ba6f6142824b5239c019c0bb95ad6) which [treated it as fatal](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/guest/hals/keymint/remote/service.cpp;l\u003d99;drc\u003db45a2ea782074944f79fc388df20b06e01f265f7) so it seemed worth bringing up.",
+      "parentUuid": "48971807_c4638ee4",
       "range": {
         "startLine": 138,
         "startChar": 8,
