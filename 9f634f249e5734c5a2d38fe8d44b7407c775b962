@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a8f3f66_fe313bcb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-11-17T12:04:29Z",
+      "side": 1,
+      "message": "Can you change it so that specifying no options for kernels/bootloaders defaults to using the prebuilts?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 57
+      },
+      "revId": "9f634f249e5734c5a2d38fe8d44b7407c775b962",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
