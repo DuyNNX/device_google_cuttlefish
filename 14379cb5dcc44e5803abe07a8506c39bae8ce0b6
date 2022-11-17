@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c26639d6_e957e73b",
+        "filename": "guest/hals/keymint/rust/android.hardware.security.keymint-service.rust.rc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2022-11-17T14:37:58Z",
+      "side": 1,
+      "message": "Ah, I understand what you meant now, sorry.\n\nHowever, I gave that a try and it fell foul of a build-time check that\u0027s there\u0027s only a single implementation of each HAL -- because both the .remote and .rust services are installed, there\u0027s errors like: \n\n```\ngetDeviceHalManifest: -2147483648 VINTF parse error: Cannot add manifest fragment /vendor/etc/vintf/manifest/android.hardware.security.sharedsecret-service.rust.xml: HAL \"android.hardware.security.sharedsecret\" has a conflict: Conflicting FqInstance: ISharedSecret/default (@1) (from /vendor/etc/vintf/manifest/android.hardware.security.sharedsecret-service.remote.xml) vs. ISharedSecret/default (@1) (from /vendor/etc/vintf/manifest/android.hardware.security.shared\nsecret-service.rust.xml). Check whether or not multiple modules providing the same HAL are installed.\n```\n\nI do like the idea of ensuring that the CI processes compile the Rust code though; is there maybe some other way to force a build without adding it to the install?",
+      "parentUuid": "c8b22e28_2a869c46",
+      "range": {
+        "startLine": 1,
+        "startChar": 85,
+        "endLine": 1,
+        "endChar": 89
+      },
+      "revId": "14379cb5dcc44e5803abe07a8506c39bae8ce0b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "efee330d_81713f29",
         "filename": "guest/hals/keymint/rust/src/keymint_hal_main.rs",
         "patchSetId": 11
@@ -274,6 +298,30 @@
       "side": 1,
       "message": "Either way is fine with me, but it is a behavioral difference with the prior [keymint implementation](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/guest/hals/keymint/remote/remote_keymaster.cpp;l\u003d81;drc\u003d114a5d1e8e3ba6f6142824b5239c019c0bb95ad6) which [treated it as fatal](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/guest/hals/keymint/remote/service.cpp;l\u003d99;drc\u003db45a2ea782074944f79fc388df20b06e01f265f7) so it seemed worth bringing up.",
       "parentUuid": "48971807_c4638ee4",
+      "range": {
+        "startLine": 138,
+        "startChar": 8,
+        "endLine": 138,
+        "endChar": 15
+      },
+      "revId": "14379cb5dcc44e5803abe07a8506c39bae8ce0b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cecd4f3_8707bb6b",
+        "filename": "guest/hals/keymint/rust/src/keymint_hal_main.rs",
+        "patchSetId": 11
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2022-11-17T14:37:58Z",
+      "side": 1,
+      "message": "Fair point, I\u0027ve shifted to be fatal (and aosp/2304241 changes the TA code to reject a second attempt to set boot info if it\u0027s different than the first).",
+      "parentUuid": "b064809b_21b46407",
       "range": {
         "startLine": 138,
         "startChar": 8,
