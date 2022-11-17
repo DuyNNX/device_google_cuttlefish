@@ -70,6 +70,30 @@
       },
       "revId": "5c467398bd86cd2745f07e4288599c152815a3a0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88e9b979_2cfb6265",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2022-11-17T00:22:01Z",
+      "side": 1,
+      "message": "In the case of multiple `launch_cvd` invocations, the `assemble_cvd` [cleanup logic](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/assemble_cvd/clean.cc) should delete these files. `launcher.log` and its parent directories are not on the [preserved file list](https://cs.android.com/android/platform/superproject/+/master:device/google/cuttlefish/host/commands/assemble_cvd/assemble_cvd.cc;l\u003d200;drc\u003d5cf2b1e54fa28538360bedfd1907db7cad6a2a81).\n\nOnly the second run should be present in that case. This change affects sequences of first `launch_cvd` then only invocations of `restart_cvd` and `powerwash_cvd`. I\u0027ve manually confirmed this now as well.",
+      "parentUuid": "264dd73f_107455f0",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 29
+      },
+      "revId": "5c467398bd86cd2745f07e4288599c152815a3a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
