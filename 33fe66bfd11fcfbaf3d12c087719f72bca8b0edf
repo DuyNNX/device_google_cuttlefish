@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fdd461e_c573f66c",
+        "filename": "apex/com.google.cf.wifi_hwsim/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2022-11-18T06:28:45Z",
+      "side": 1,
+      "message": "nit: There\u0027s internal change to remove this line: ag/20236902\n\nI guess it will take some time. Can we remove this from AOSP and drop the internal change from the topic? (IMO the change doesn\u0027t belong to the topic anyway)\n\nYeah, it\u0027s not related to this change though.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 44
+      },
+      "revId": "33fe66bfd11fcfbaf3d12c087719f72bca8b0edf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8198a49c_c0a42add",
+        "filename": "apex/com.google.cf.wifi_hwsim/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1415877
+      },
+      "writtenOn": "2022-11-18T06:28:45Z",
+      "side": 1,
+      "message": "nit: Can you break these into separate lines?",
+      "range": {
+        "startLine": 60,
+        "startChar": 22,
+        "endLine": 60,
+        "endChar": 99
+      },
+      "revId": "33fe66bfd11fcfbaf3d12c087719f72bca8b0edf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
