@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d3cc692_e352ee95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-11-18T06:52:18Z",
+      "side": 1,
+      "message": "@gbiren@google.com I think we can submit this instead of ag/20236902, WDYT?",
+      "revId": "9f48515974a90cd272d19a2ff389374775034223",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
