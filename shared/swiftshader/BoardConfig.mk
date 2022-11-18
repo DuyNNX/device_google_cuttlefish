@@ -14,4 +14,6 @@
 # limitations under the License.
 #
 
+-include device/google/cuttlefish/shared/BoardConfig.mk
+
 BOARD_VENDOR_SEPOLICY_DIRS += device/google/cuttlefish/shared/swiftshader/sepolicy
