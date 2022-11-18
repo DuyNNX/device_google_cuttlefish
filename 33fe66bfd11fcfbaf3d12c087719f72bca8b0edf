@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b8f5025d_0da35f20",
+        "filename": "apex/com.google.cf.wifi_hwsim/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-11-18T06:51:23Z",
+      "side": 1,
+      "message": "https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2308422",
+      "parentUuid": "2fdd461e_c573f66c",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 44
+      },
+      "revId": "33fe66bfd11fcfbaf3d12c087719f72bca8b0edf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8198a49c_c0a42add",
         "filename": "apex/com.google.cf.wifi_hwsim/Android.bp",
         "patchSetId": 1
