@@ -540,8 +540,8 @@ endif
 #
 # Dice HAL
 #
-PRODUCT_PACKAGES += \
-    android.hardware.security.dice-service.non-secure-software
+#PRODUCT_PACKAGES += \
+#    android.hardware.security.dice-service.non-secure-software
 
 #
 # Power and PowerStats HALs
@@ -564,10 +564,10 @@ PRODUCT_PACKAGES += \
 #
 # NeuralNetworks HAL
 #
-PRODUCT_PACKAGES += \
-    android.hardware.neuralnetworks-service-sample-all \
-    android.hardware.neuralnetworks-service-sample-limited \
-    android.hardware.neuralnetworks-shim-service-sample
+#PRODUCT_PACKAGES += \
+#    android.hardware.neuralnetworks-service-sample-all \
+#    android.hardware.neuralnetworks-service-sample-limited \
+#    android.hardware.neuralnetworks-shim-service-sample
 
 # USB
 PRODUCT_PACKAGES += \
