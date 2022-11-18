@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd4b23e8_8a529f73",
+        "filename": "shared/ANGLE/device_vendor.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-11-18T22:46:49Z",
+      "side": 1,
+      "message": "This cruft is copied from the swiftshader fragment, I think it was added by the auto team for some old reason, perhaps no longer important. I\u0027ll clean it up in a follow-up change.",
+      "parentUuid": "70d96106_5650a434",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 36
+      },
+      "revId": "4a201d21ccccefa08cc7339d926a137d6242a4e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "158e87dd_03e82add",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-18T21:50:50Z",
       "side": 1,
       "message": "nit: Make the `ANGLE` subdirectory lowercase `angle` since that seems to be the style of all of the other cuttlefish subdirectories.",
+      "range": {
+        "startLine": 17,
+        "startChar": 41,
+        "endLine": 17,
+        "endChar": 46
+      },
+      "revId": "4a201d21ccccefa08cc7339d926a137d6242a4e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8bdb3c6_3a13be3a",
+        "filename": "shared/swiftshader/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-11-18T22:46:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "158e87dd_03e82add",
       "range": {
         "startLine": 17,
         "startChar": 41,
