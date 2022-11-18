@@ -42,6 +42,7 @@ pub fn ta_main(fd_in: c_int, fd_out: c_int, security_level: SecurityLevel, trm: 
     let clock = clock::StdClock::default();
     let rsa = BoringRsa::default();
     let ec = BoringEc::default();
+    let hkdf = tpm::KeyDerivation::new(trm);
     let imp = crypto::Implementation {
         rng: &mut rng,
         clock: Some(&clock),
@@ -52,7 +53,7 @@ pub fn ta_main(fd_in: c_int, fd_out: c_int, security_level: SecurityLevel, trm: 
         rsa: &rsa,
         ec: &ec,
         ckdf: &BoringAesCmac,
-        hkdf: &BoringHmac,
+        hkdf: &hkdf,
     };
     let sign_info = attest::CertSignInfo::new();
 
