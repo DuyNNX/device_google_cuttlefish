@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70d96106_5650a434",
+        "filename": "shared/ANGLE/device_vendor.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-11-18T21:50:50Z",
+      "side": 1,
+      "message": "Can this abort if `TARGET_VULKAN_SUPPORT` is not `true`? I guess it doesn\u0027t make sense to have ANGLE and not be targeting Vulkan support.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 36
+      },
+      "revId": "4a201d21ccccefa08cc7339d926a137d6242a4e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "158e87dd_03e82add",
+        "filename": "shared/swiftshader/BoardConfig.mk",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-11-18T21:50:50Z",
+      "side": 1,
+      "message": "nit: Make the `ANGLE` subdirectory lowercase `angle` since that seems to be the style of all of the other cuttlefish subdirectories.",
+      "range": {
+        "startLine": 17,
+        "startChar": 41,
+        "endLine": 17,
+        "endChar": 46
+      },
+      "revId": "4a201d21ccccefa08cc7339d926a137d6242a4e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
