@@ -540,8 +540,8 @@ endif
 #
 # Dice HAL
 #
-PRODUCT_PACKAGES += \
-    android.hardware.security.dice-service.non-secure-software
+#PRODUCT_PACKAGES += \
+#    android.hardware.security.dice-service.non-secure-software
 
 #
 # Power and PowerStats HALs
