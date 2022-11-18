@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08c1f8db_d98fb8d9",
+        "filename": "common/libs/utils/unique_resource_allocator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-18T23:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1385c0d_4ee90a9d",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 23
+      },
+      "revId": "b24a28fd7da03d35e549b138b8a4ad423d6237bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfd9287c_a5e85369",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-17T03:14:52Z",
       "side": 1,
       "message": "This constructor should be private. Making it public allows a user to bypass the `UniqueItem` / `Take*` mechanisms and create a `ResourceWrapper` instance, which will insert a new element into the pool when it is destroyed `Reclaim`ed.\n\n`UniqueResourceAllocator` should be a `friend` class so that it can be the only one that is allowed to access this `private` constructor and maintain its contracts.",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 43
+      },
+      "revId": "b24a28fd7da03d35e549b138b8a4ad423d6237bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "371257a7_94e906f3",
+        "filename": "common/libs/utils/unique_resource_allocator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-18T23:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfd9287c_a5e85369",
       "range": {
         "startLine": 42,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1491a319_45260e4e",
+        "filename": "common/libs/utils/unique_resource_allocator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-18T23:30:36Z",
+      "side": 1,
+      "message": "I guess we can leave it to the programmer. It might be effectively the same as the programmer using an object of `T` after std::move-ing it. Just like `STL` allows this code and leave it to programmer\u0027s responsibility, we could do the same:\n```\nstd::string s(\"X\");\nstd::string t \u003d std::move(s);\n// some code\nstd::cout \u003c\u003c s.size() \u003c\u003c std::endl; // returns 0\n```",
+      "parentUuid": "fe84baa0_be84977c",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 46
+      },
+      "revId": "b24a28fd7da03d35e549b138b8a4ad423d6237bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a77a0204_1456894c",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-11-17T03:14:52Z",
       "side": 1,
       "message": "This looks like it\u0027s working around limitations of `std::move` over integer types, notably that it doesn\u0027t modify the source and only sets the destination.\n\nRather than using a `nullptr` sentinel value for `resource_pool_`, what do you think of making `resource_pool_` into a `UniqueResourceAllocator\u0026` and making `resource_` into something pointing to the entry in the pool? This has some nice attributes:\n\n - `resource_pool_` will never be `nullptr`\n - `T` does not need to implement `operator\u003d\u003d` (used in `ResourceWrapper`\u0027s `operator\u003d\u003d`)\n - Resources don\u0027t have to be moved in and out of the allocator class.",
+      "range": {
+        "startLine": 73,
+        "startChar": 7,
+        "endLine": 75,
+        "endChar": 38
+      },
+      "revId": "b24a28fd7da03d35e549b138b8a4ad423d6237bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28861c90_06fc3da0",
+        "filename": "common/libs/utils/unique_resource_allocator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-18T23:30:36Z",
+      "side": 1,
+      "message": "I will reply to this comment all together in my comment replying to your comment on line 156 below.",
+      "parentUuid": "a77a0204_1456894c",
       "range": {
         "startLine": 73,
         "startChar": 7,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38f9106d_5ec4a0fb",
+        "filename": "common/libs/utils/unique_resource_allocator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-18T23:30:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df25f32d_ccd41474",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 22
+      },
+      "revId": "b24a28fd7da03d35e549b138b8a4ad423d6237bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0892a49_230ac322",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-11-17T03:14:52Z",
       "side": 1,
       "message": "Related to a comment above, rather than moving around `T`s between `ResourceWrapper` instances and `available_resources_`, what do you think of defining something like\n\n```\nclass Reservation {\n  std::unordered_map\u003cT, bool\u003e::iterator entry_;\n  UniqueResourceAllocator\u0026 pool_;\n};\n\nstd::unordered_map\u003cT, bool\u003e resources_;\n```\n\nThis changes the problem from `std::move`-ing `T`s around to copying iterators around. It shares the fast-indexing benefits of `std::unordered_set`. If the pool has a fixed set of elements, the iterators should theoretically never be invalidated.\n\nA possible downside is that this might make it impossible to safely move `UniqueResourceAllocator`. Different stackoverflow answers disagree on whether moving a container either [invalidates](https://stackoverflow.com/a/11022447) or [preserves](https://stackoverflow.com/a/41384937) iterators.\n\nI\u0027ve created a [prototype](https://godbolt.org/z/9rsqW6oMd) so you can see how you feel about this.",
+      "range": {
+        "startLine": 156,
+        "startChar": 2,
+        "endLine": 156,
+        "endChar": 23
+      },
+      "revId": "b24a28fd7da03d35e549b138b8a4ad423d6237bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cb596c7_9278b926",
+        "filename": "common/libs/utils/unique_resource_allocator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-18T23:30:36Z",
+      "side": 1,
+      "message": "I guess the trade-off would be time complexity. The prototype implementation makes `UniqueItem()` `O(n)`. It would make `UniqueConsecutiveItems()` `O(n^3)` -- as it is already `O(n^2)`.\n\nIt looks like `resource_pool_` being a `nullptr` might not be too bad in this particular context. I guess the suggested alternative was:\n```\nReservation(Reservation\u0026\u0026 old) {\n // omitted...\n old.resource_ \u003d MapType::end();\n}\n```\n\nIf a std::move-ed object is mistakenly referred -- it seems like the prototype includes `operator*()` --, it could be a segmentation fault. On the contrary, I guess the `nullptr` would not be referred outside the destructor; and not dereferenced even inside the destructor.\n\nIf we should remove the pointer, I\u0027d suggest that we should use `std::optional\u003creference_wrapper\u003cUniqueResourceAllocator\u003e\u003e resource_pool_`. When a `Reservation` is std::move-ed out, I guess we could set the field as `std::nullopt`. \n\n`operator\u003d\u003d` would be anyway needed: for `std::unordered_set` in this case; and I guess generally good to have one.",
+      "parentUuid": "c0892a49_230ac322",
       "range": {
         "startLine": 156,
         "startChar": 2,
