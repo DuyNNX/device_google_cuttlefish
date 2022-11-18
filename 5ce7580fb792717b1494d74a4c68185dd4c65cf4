@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8d0771a_32a6410a",
+        "filename": "common/libs/utils/unique_resource_allocator_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-11-18T19:36:11Z",
+      "side": 1,
+      "message": "if you\u0027re ok with applying name change for this test case, please note it is also in the header file..Thanks",
+      "range": {
+        "startLine": 31,
+        "startChar": 13,
+        "endLine": 31,
+        "endChar": 26
+      },
+      "revId": "5ce7580fb792717b1494d74a4c68185dd4c65cf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c22075a3_fca28588",
+        "filename": "common/libs/utils/unique_resource_allocator_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1888035
+      },
+      "writtenOn": "2022-11-18T19:36:11Z",
+      "side": 1,
+      "message": "nit: test case name might not be representative ( at least for me , may be subjective)\n\nnit: did we add 1 because we plan to have series of this test cases for having \"1\" \nExample : StrideBeyond1, StrideBeyond2,StrideBeyond3...etc ?",
+      "range": {
+        "startLine": 75,
+        "startChar": 27,
+        "endLine": 75,
+        "endChar": 40
+      },
+      "revId": "5ce7580fb792717b1494d74a4c68185dd4c65cf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
