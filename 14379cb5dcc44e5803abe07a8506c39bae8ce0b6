@@ -120,6 +120,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "764d6ee3_579af940",
+        "filename": "guest/hals/keymint/rust/android.hardware.security.keymint-service.rust.rc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1836235
+      },
+      "writtenOn": "2022-11-18T09:44:31Z",
+      "side": 1,
+      "message": "(I submitted this in the meanwhile, hope that\u0027s OK)\n\nYeah, AIUI the conflict is then that there are two installed XML files that claim to support `ISharedSecret/default` etc.\n\nIt\u0027s definitely possible to have two parallel implementations with different names (`/default` and `/rust` as you tried), because we did a lot of development \u0026 VTS testing using that set up locally.  \n\nHowever, it seems hard to do that for a \"real\" (rather than locally hacked) build because:\n- It requires a change to `hardware/interfaces/compatibility_matrices/compatibility_matrix.current.xml` to allow for the `/rust` variant, and that would affect all sorts of other builds. (However, maybe there\u0027s some device-specific override for that which I\u0027m not aware of?)\n- Keystore is hard-coded to only look for `IKeyMintDevice/default` and `IKeyMintDevice/strongbox` instances.  (When we used this setup, we were just doing VTS testing which goes straight to the device and so this didn\u0027t matter; for real use of the Rust code (and for CTS testing), Keystore needs to be aware of and use the device.)",
+      "parentUuid": "4944b0bb_6b0a45c0",
+      "range": {
+        "startLine": 1,
+        "startChar": 85,
+        "endLine": 1,
+        "endChar": 89
+      },
+      "revId": "14379cb5dcc44e5803abe07a8506c39bae8ce0b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efee330d_81713f29",
