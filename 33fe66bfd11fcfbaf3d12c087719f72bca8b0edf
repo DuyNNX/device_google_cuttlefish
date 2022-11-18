@@ -45,6 +45,30 @@
       },
       "revId": "33fe66bfd11fcfbaf3d12c087719f72bca8b0edf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7770353_44f10fe1",
+        "filename": "apex/com.google.cf.wifi_hwsim/Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1386891
+      },
+      "writtenOn": "2022-11-18T06:37:13Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "8198a49c_c0a42add",
+      "range": {
+        "startLine": 60,
+        "startChar": 22,
+        "endLine": 60,
+        "endChar": 99
+      },
+      "revId": "33fe66bfd11fcfbaf3d12c087719f72bca8b0edf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
