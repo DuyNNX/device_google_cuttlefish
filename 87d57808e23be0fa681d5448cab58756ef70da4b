@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "888b9523_dd1c5038",
+        "filename": "vsoc_arm64/BoardConfig.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-11-18T21:52:53Z",
+      "side": 1,
+      "message": "nit: alphabetize",
+      "range": {
+        "startLine": 22,
+        "startChar": 41,
+        "endLine": 22,
+        "endChar": 46
+      },
+      "revId": "87d57808e23be0fa681d5448cab58756ef70da4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6e75e70_8fb8ae31",
+        "filename": "vsoc_arm64_only/BoardConfig.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-11-18T21:52:53Z",
+      "side": 1,
+      "message": "nit: alphabetize",
+      "range": {
+        "startLine": 22,
+        "startChar": 41,
+        "endLine": 22,
+        "endChar": 46
+      },
+      "revId": "87d57808e23be0fa681d5448cab58756ef70da4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39505dc8_591f320f",
+        "filename": "vsoc_arm_only/BoardConfig.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-11-18T21:52:53Z",
+      "side": 1,
+      "message": "nit: alphabetize",
+      "range": {
+        "startLine": 22,
+        "startChar": 41,
+        "endLine": 22,
+        "endChar": 46
+      },
+      "revId": "87d57808e23be0fa681d5448cab58756ef70da4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbd1b47d_ab3a8524",
+        "filename": "vsoc_x86/BoardConfig.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-11-18T21:52:53Z",
+      "side": 1,
+      "message": "nit: alphabetize",
+      "range": {
+        "startLine": 22,
+        "startChar": 41,
+        "endLine": 22,
+        "endChar": 46
+      },
+      "revId": "87d57808e23be0fa681d5448cab58756ef70da4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2e75902_7c3a858a",
+        "filename": "vsoc_x86_64/BoardConfig.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-11-18T21:52:53Z",
+      "side": 1,
+      "message": "nit: alphabetize",
+      "range": {
+        "startLine": 22,
+        "startChar": 41,
+        "endLine": 22,
+        "endChar": 46
+      },
+      "revId": "87d57808e23be0fa681d5448cab58756ef70da4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40a4a717_f9ea812e",
+        "filename": "vsoc_x86_64_only/BoardConfig.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-11-18T21:52:53Z",
+      "side": 1,
+      "message": "nit: alphabetize",
+      "range": {
+        "startLine": 22,
+        "startChar": 41,
+        "endLine": 22,
+        "endChar": 46
+      },
+      "revId": "87d57808e23be0fa681d5448cab58756ef70da4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0044399_f72c831d",
+        "filename": "vsoc_x86_only/BoardConfig.mk",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-11-18T21:52:53Z",
+      "side": 1,
+      "message": "nit: alphabetize",
+      "range": {
+        "startLine": 22,
+        "startChar": 41,
+        "endLine": 22,
+        "endChar": 46
+      },
+      "revId": "87d57808e23be0fa681d5448cab58756ef70da4b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
