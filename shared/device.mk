@@ -175,10 +175,10 @@ PRODUCT_PACKAGES += \
 #
 
 # ANGLE provides an OpenGL implementation built on top of Vulkan.
-PRODUCT_PACKAGES += \
-    libEGL_angle \
-    libGLESv1_CM_angle \
-    libGLESv2_angle
+#PRODUCT_PACKAGES += \
+#    libEGL_angle \
+#    libGLESv1_CM_angle \
+#    libGLESv2_angle
 
 # ANGLE options:
 #
@@ -190,12 +190,12 @@ PRODUCT_PACKAGES += \
 #     Map unspecified color spaces to PASS_THROUGH to pass
 #     android.media.codec.cts.DecodeEditEncodeTest and
 #     android.media.codec.cts.EncodeDecodeTest.
-PRODUCT_VENDOR_PROPERTIES += \
-    debug.angle.feature_overrides_enabled=preferLinearFilterForYUV:mapUnspecifiedColorSpaceToPassThrough
+#PRODUCT_VENDOR_PROPERTIES += \
+#    debug.angle.feature_overrides_enabled=preferLinearFilterForYUV:mapUnspecifiedColorSpaceToPassThrough
 
 # GL implementation for virgl
-PRODUCT_PACKAGES += \
-    libGLES_mesa \
+#PRODUCT_PACKAGES += \
+#    libGLES_mesa \
 
 #
 # Packages for the Vulkan implementation
@@ -426,13 +426,13 @@ PRODUCT_PACKAGES += \
 #
 # Audio HAL
 #
-ifndef LOCAL_AUDIO_PRODUCT_PACKAGE
-LOCAL_AUDIO_PRODUCT_PACKAGE := \
-    android.hardware.audio.service \
-    android.hardware.audio@7.1-impl.ranchu \
-    android.hardware.audio.effect@7.0-impl \
-    android.hardware.audio.effect.service-aidl.example
-endif
+#ifndef LOCAL_AUDIO_PRODUCT_PACKAGE
+#LOCAL_AUDIO_PRODUCT_PACKAGE := \
+#    android.hardware.audio.service \
+#    android.hardware.audio@7.1-impl.ranchu \
+#    android.hardware.audio.effect@7.0-impl \
+#    android.hardware.audio.effect.service-aidl.example
+#endif
 
 ifndef LOCAL_AUDIO_PRODUCT_COPY_FILES
 LOCAL_AUDIO_PRODUCT_COPY_FILES := \
@@ -567,8 +567,8 @@ endif
 #
 # Dice HAL
 #
-PRODUCT_PACKAGES += \
-    android.hardware.security.dice-service.non-secure-software
+#PRODUCT_PACKAGES += \
+#    android.hardware.security.dice-service.non-secure-software
 
 #
 # Power and PowerStats HALs
@@ -591,10 +591,10 @@ PRODUCT_PACKAGES += \
 #
 # NeuralNetworks HAL
 #
-PRODUCT_PACKAGES += \
-    android.hardware.neuralnetworks-service-sample-all \
-    android.hardware.neuralnetworks-service-sample-limited \
-    android.hardware.neuralnetworks-shim-service-sample
+#PRODUCT_PACKAGES += \
+#    android.hardware.neuralnetworks-service-sample-all \
+#    android.hardware.neuralnetworks-service-sample-limited \
+#    android.hardware.neuralnetworks-shim-service-sample
 
 # USB
 PRODUCT_PACKAGES += \
@@ -729,7 +729,7 @@ endif
 # Host packages to install
 PRODUCT_HOST_PACKAGES += socket_vsock_proxy
 
-PRODUCT_EXTRA_VNDK_VERSIONS := 28 29 30 31
+#PRODUCT_EXTRA_VNDK_VERSIONS := 28 29 30 31
 
 PRODUCT_SOONG_NAMESPACES += external/mesa3d
 
