@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e4fdd12_f03ff650",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-11-19T00:25:34Z",
+      "side": 1,
+      "message": "Looking at the docs for std::unordered_map::try_emplace I think this implementation can be simplified to `return instance_dbs_.try_emplace(uid).first;`, right?\n\n`try_emplace` should add the element of be a no-op if the `InstanceDatabase` already exists for the `uid`, and it returns either the newly inserted element or the existing one in its result pair.  I think the `Contains` call should be implicit in the `try_emplace` call.\n\n\nhttps://en.cppreference.com/w/cpp/container/unordered_map/try_emplace",
+      "range": {
+        "startLine": 51,
+        "startChar": 45,
+        "endLine": 51,
+        "endChar": 58
+      },
+      "revId": "2879323f8273c0e80eb8edc540f8ee9f714f7aba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
