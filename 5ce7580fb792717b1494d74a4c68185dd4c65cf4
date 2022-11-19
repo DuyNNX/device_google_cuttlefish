@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18f0e965_16ac0968",
+        "filename": "common/libs/utils/unique_resource_allocator_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-19T00:38:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8d0771a_32a6410a",
+      "range": {
+        "startLine": 31,
+        "startChar": 13,
+        "endLine": 31,
+        "endChar": 26
+      },
+      "revId": "5ce7580fb792717b1494d74a4c68185dd4c65cf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c22075a3_fca28588",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-18T19:36:11Z",
       "side": 1,
       "message": "nit: test case name might not be representative ( at least for me , may be subjective)\n\nnit: did we add 1 because we plan to have series of this test cases for having \"1\" \nExample : StrideBeyond1, StrideBeyond2,StrideBeyond3...etc ?",
+      "range": {
+        "startLine": 75,
+        "startChar": 27,
+        "endLine": 75,
+        "endChar": 40
+      },
+      "revId": "5ce7580fb792717b1494d74a4c68185dd4c65cf4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11cc1753_cf00f473",
+        "filename": "common/libs/utils/unique_resource_allocator_test.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-19T00:38:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c22075a3_fca28588",
       "range": {
         "startLine": 75,
         "startChar": 27,
