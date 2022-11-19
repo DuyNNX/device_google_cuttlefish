@@ -121,9 +121,7 @@ class BoringSslKeyPair : public KeyPair {
   Result<std::string> OpenSshPublicKey() const override {
     auto pem_pubkey =
         CF_EXPECT(PemPublicKey(), "Failed to get pem public key: ");
-    auto fd = SharedFD::MemfdCreateWithData("", pem_pubkey);
-    CF_EXPECT(fd->IsOpen(),
-              "Could not create pubkey memfd: " << fd->StrError());
+    auto fd = CF_EXPECT(SharedFD::MemfdCreateWithData("", pem_pubkey));
     Command cmd("/usr/bin/ssh-keygen");
     cmd.AddParameter("-i");
     cmd.AddParameter("-f");

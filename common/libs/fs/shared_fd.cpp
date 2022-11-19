@@ -364,17 +364,14 @@ SharedFD SharedFD::MemfdCreate(const std::string& name, unsigned int flags) {
   return std::shared_ptr<FileInstance>(new FileInstance(fd, error_num));
 }
 
-SharedFD SharedFD::MemfdCreateWithData(const std::string& name, const std::string& data, unsigned int flags) {
+Result<SharedFD> SharedFD::MemfdCreateWithData(const std::string& name,
+                                               const std::string& data,
+                                               unsigned int flags) {
   auto memfd = MemfdCreate(name, flags);
-  if (WriteAll(memfd, data) != data.size()) {
-    return ErrorFD(errno);
-  }
-  if (memfd->LSeek(0, SEEK_SET) != 0) {
-    return ErrorFD(memfd->GetErrno());
-  }
-  if (!memfd->Chmod(0700)) {
-    return ErrorFD(memfd->GetErrno());
-  }
+  CF_EXPECT(memfd->IsOpen(), "Failed to open memfd: " << memfd->StrError());
+  CF_EXPECT(WriteAll(memfd, data) == data.size(), memfd->StrError());
+  CF_EXPECT(memfd->LSeek(0, SEEK_SET) != 0, memfd->StrError());
+  CF_EXPECT(memfd->Chmod(0700), memfd->StrError());
   return memfd;
 }
 
