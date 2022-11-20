@@ -282,7 +282,7 @@ DEFINE_bool(enable_vehicle_hal_grpc_server,
             "Enables the vehicle HAL "
             "emulation gRPC server on the host");
 DEFINE_string(bootloader, CF_DEFAULTS_BOOTLOADER, "Bootloader binary path");
-DEFINE_string(boot_slot, CF_DEFAULTS_BOOT_SLOT,
+DEFINE_vec(boot_slot, CF_DEFAULTS_BOOT_SLOT,
               "Force booting into the given slot. If empty, "
               "the slot will be chosen based on the misc partition if using a "
               "bootloader. It will default to 'a' if empty and not using a "
@@ -298,7 +298,7 @@ DEFINE_string(report_anonymous_usage_stats,
               "statistics for metrics collection and analysis.");
 DEFINE_string(ril_dns, CF_DEFAULTS_RIL_DNS,
               "DNS address of mobile network (RIL)");
-DEFINE_bool(kgdb, CF_DEFAULTS_KGDB,
+DEFINE_vec(kgdb, cuttlefish::BoolToString(CF_DEFAULTS_KGDB),
             "Configure the virtual device for debugging the kernel "
             "with kgdb/kdb. The kernel must have been built with "
             "kgdb support, and serial console must be enabled.");
@@ -324,7 +324,8 @@ DEFINE_string(modem_simulator_sim_type,
 DEFINE_string(console, cuttlefish::BoolToString(CF_DEFAULTS_CONSOLE),
               "Enable the serial console");
 
-DEFINE_bool(enable_kernel_log, CF_DEFAULTS_ENABLE_KERNEL_LOG,
+DEFINE_vec(enable_kernel_log,
+           cuttlefish::BoolToString(CF_DEFAULTS_ENABLE_KERNEL_LOG),
             "Enable kernel console/dmesg logging");
 
 DEFINE_bool(vhost_net, CF_DEFAULTS_VHOST_NET,
@@ -384,7 +385,7 @@ DEFINE_string(secure_hals, CF_DEFAULTS_SECURE_HALS,
 DEFINE_string(use_sdcard, CF_DEFAULTS_USE_SDCARD?"true":"false",
             "Create blank SD-Card image and expose to guest");
 
-DEFINE_bool(protected_vm, CF_DEFAULTS_PROTECTED_VM,
+DEFINE_vec(protected_vm, cuttlefish::BoolToString(CF_DEFAULTS_PROTECTED_VM),
             "Boot in Protected VM mode");
 
 DEFINE_bool(enable_audio, CF_DEFAULTS_ENABLE_AUDIO,
@@ -747,8 +748,6 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   tmp_config_obj.set_extra_kernel_cmdline(FLAGS_extra_kernel_cmdline);
   tmp_config_obj.set_extra_bootconfig_args(FLAGS_extra_bootconfig_args);
 
-  tmp_config_obj.set_enable_kernel_log(FLAGS_enable_kernel_log);
-
   tmp_config_obj.set_host_tools_version(HostToolsCrc());
 
   tmp_config_obj.set_deprecated_boot_completed(FLAGS_deprecated_boot_completed);
@@ -756,7 +755,6 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   tmp_config_obj.set_qemu_binary_dir(FLAGS_qemu_binary_dir);
   tmp_config_obj.set_crosvm_binary(FLAGS_crosvm_binary);
   tmp_config_obj.set_gem5_debug_flags(FLAGS_gem5_debug_flags);
-  tmp_config_obj.set_gem5_debug_file(FLAGS_gem5_debug_file);
 
   tmp_config_obj.set_seccomp_policy_dir(FLAGS_seccomp_policy_dir);
 
@@ -785,10 +783,6 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
       FLAGS_enable_vehicle_hal_grpc_server);
 
   tmp_config_obj.set_enable_metrics(FLAGS_report_anonymous_usage_stats);
-
-  if (!FLAGS_boot_slot.empty()) {
-      tmp_config_obj.set_boot_slot(FLAGS_boot_slot);
-  }
 
   tmp_config_obj.set_cuttlefish_env_path(GetCuttlefishEnvPath());
 
@@ -840,8 +834,6 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   if (is_bt_netsim) {
     tmp_config_obj.netsim_radio_enable(CuttlefishConfig::NetsimRadio::Bluetooth);
   }
-
-  tmp_config_obj.set_protected_vm(FLAGS_protected_vm);
 
   auto instance_nums =
       CF_EXPECT(InstanceNumsCalculator().FromGlobalGflags().Calculate());
@@ -897,6 +889,18 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
       android::base::Split(FLAGS_modem_simulator_sim_type, ",");
   std::vector<std::string> console_vec =
       android::base::Split(FLAGS_console, ",");
+
+  std::vector<std::string> gem5_debug_file_vec =
+      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_gem5_debug_file, instances_size));
+  std::vector<bool> protected_vm_vec = CF_EXPECT(GetFlagBoolValueForInstances(
+      FLAGS_protected_vm, instances_size, "protected_vm"));
+  std::vector<bool> enable_kernel_log_vec = CF_EXPECT(GetFlagBoolValueForInstances(
+      FLAGS_enable_kernel_log, instances_size, "enable_kernel_log"));
+  std::vector<bool> kgdb_vec = CF_EXPECT(GetFlagBoolValueForInstances(
+      FLAGS_kgdb, instances_size, "kgdb"));
+  std::vector<std::string> boot_slot_vec =
+      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_boot_slot, instances_size));
+
 
   // At this time, FLAGS_enable_sandbox comes from SetDefaultFlagsForCrosvm
   std::vector<std::string> enable_sandbox_vec =
@@ -968,6 +972,12 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     auto const_instance =
         const_cast<const CuttlefishConfig&>(tmp_config_obj).ForInstance(num);
     instance.set_use_allocd(use_allocd_vec[instance_index]);
+    instance.set_gem5_debug_file(gem5_debug_file_vec[instance_index]);
+    instance.set_protected_vm(protected_vm_vec[instance_index]);
+    instance.set_enable_kernel_log(enable_kernel_log_vec[instance_index]);
+    if (!boot_slot_vec[instance_index].empty()) {
+      instance.set_boot_slot(boot_slot_vec[instance_index]);
+    }
     if (use_random_serial) {
       instance.set_serial_number(
           RandomSerialNumber("CFCVD" + std::to_string(num)));
@@ -1029,7 +1039,7 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
                                 << kernel_configs.size());
     instance.set_target_arch(kernel_configs[instance_index].target_arch);
     instance.set_console(console);
-    instance.set_kgdb(console && FLAGS_kgdb);
+    instance.set_kgdb(console && kgdb_vec[instance_index]);
 
     bool enable_sandbox;
     if (instance_index >= enable_sandbox_vec.size()) {
@@ -1414,7 +1424,7 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     std::vector<std::string> virtual_disk_paths;
 
     bool os_overlay = true;
-    os_overlay &= !FLAGS_protected_vm;
+    os_overlay &= !protected_vm_vec[instance_index];
     // Gem5 already uses CoW wrappers around disk images
     os_overlay &= vm_manager_vec[0] != Gem5Manager::name();
     os_overlay &= FLAGS_use_overlay;
@@ -1426,7 +1436,7 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     }
 
     bool persistent_disk = true;
-    persistent_disk &= !FLAGS_protected_vm;
+    persistent_disk &= !protected_vm_vec[instance_index];
     persistent_disk &= vm_manager_vec[0] != Gem5Manager::name();
     if (persistent_disk) {
       auto path = const_instance.PerInstancePath("persistent_composite.img");
@@ -1445,7 +1455,7 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
 
     bool sdcard = true;
     sdcard &= use_sdcard;
-    sdcard &= !FLAGS_protected_vm;
+    sdcard &= !protected_vm_vec[instance_index];
     if (sdcard) {
       virtual_disk_paths.push_back(const_instance.sdcard_path());
     }
