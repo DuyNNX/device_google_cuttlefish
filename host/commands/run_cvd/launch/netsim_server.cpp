@@ -83,10 +83,10 @@ class NetsimServer : public CommandSource {
     devices_.clear();
     // Bluetooth controller properties file
     cmd.AddParameter("--rootcanal_controller_properties_file=",
-                     config_.rootcanal_config_file());
+                     instance_.rootcanal_config_file());
     // Default commands file
     cmd.AddParameter("--rootcanal_default_commands_file=",
-                     config_.rootcanal_default_commands_file());
+                     instance_.rootcanal_default_commands_file());
     return single_element_emplace(std::move(cmd));
   }
 
@@ -119,7 +119,7 @@ class NetsimServer : public CommandSource {
     for (const auto& instance : config_.Instances()) {
       Device device(instance.adb_ip_and_port());
       // Add bluetooth chip if enabled
-      if (config_.netsim_radio_enabled(
+      if (instance_.netsim_radio_enabled(
               CuttlefishConfig::NetsimRadio::Bluetooth)) {
         Chip chip("BLUETOOTH");
         CF_EXPECT(MakeFifo(instance, "bt_fifo_vm.in", chip.fd_in));
