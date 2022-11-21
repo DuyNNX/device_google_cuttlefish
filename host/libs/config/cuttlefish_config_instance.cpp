@@ -599,6 +599,81 @@ bool CuttlefishConfig::InstanceSpecific::enable_gnss_grpc_proxy() const {
   return (*Dictionary())[kEnableGnssGrpcProxy].asBool();
 }
 
+static constexpr char kVhostNet[] = "vhost_net";
+void CuttlefishConfig::MutableInstanceSpecific::set_vhost_net(bool vhost_net) {
+  (*Dictionary())[kVhostNet] = vhost_net;
+}
+bool CuttlefishConfig::InstanceSpecific::vhost_net() const {
+  return (*Dictionary())[kVhostNet].asBool();
+}
+
+static constexpr char kVhostUserMac80211Hwsim[] = "vhost_user_mac80211_hwsim";
+void CuttlefishConfig::MutableInstanceSpecific::set_vhost_user_mac80211_hwsim(const std::string& path) {
+  (*Dictionary())[kVhostUserMac80211Hwsim] = path;
+}
+std::string CuttlefishConfig::InstanceSpecific::vhost_user_mac80211_hwsim() const {
+  return (*Dictionary())[kVhostUserMac80211Hwsim].asString();
+}
+
+static constexpr char kRootcanalConfigFile[] = "rootcanal_config_file";
+std::string CuttlefishConfig::InstanceSpecific::rootcanal_config_file() const {
+  return (*Dictionary())[kRootcanalConfigFile].asString();
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_rootcanal_config_file(
+    const std::string& rootcanal_config_file) {
+  (*Dictionary())[kRootcanalConfigFile] =
+      DefaultHostArtifactsPath(rootcanal_config_file);
+}
+
+static constexpr char kRootcanalDefaultCommandsFile[] =
+    "rootcanal_default_commands_file";
+std::string CuttlefishConfig::InstanceSpecific::rootcanal_default_commands_file() const {
+  return (*Dictionary())[kRootcanalDefaultCommandsFile].asString();
+}
+void CuttlefishConfig::MutableInstanceSpecific::set_rootcanal_default_commands_file(
+    const std::string& rootcanal_default_commands_file) {
+  (*Dictionary())[kRootcanalDefaultCommandsFile] =
+      DefaultHostArtifactsPath(rootcanal_default_commands_file);
+}
+
+static constexpr char kenableHostBluetooth[] = "enable_host_bluetooth";
+void CuttlefishConfig::MutableInstanceSpecific::set_enable_host_bluetooth(bool enable_host_bluetooth) {
+  (*Dictionary())[kenableHostBluetooth] = enable_host_bluetooth;
+}
+bool CuttlefishConfig::InstanceSpecific::enable_host_bluetooth() const {
+  return (*Dictionary())[kenableHostBluetooth].asBool();
+}
+
+static constexpr char kenableHostBluetoothConnector[] = "enable_host_bluetooth_connector";
+void CuttlefishConfig::MutableInstanceSpecific::set_enable_host_bluetooth_connector(bool enable_host_bluetooth) {
+  (*Dictionary())[kenableHostBluetoothConnector] = enable_host_bluetooth;
+}
+bool CuttlefishConfig::InstanceSpecific::enable_host_bluetooth_connector() const {
+  return (*Dictionary())[kenableHostBluetoothConnector].asBool();
+}
+
+static constexpr char kRilDns[] = "ril_dns";
+void CuttlefishConfig::MutableInstanceSpecific::set_ril_dns(const std::string& ril_dns) {
+  (*Dictionary())[kRilDns] = ril_dns;
+}
+std::string CuttlefishConfig::InstanceSpecific::ril_dns() const {
+  return (*Dictionary())[kRilDns].asString();
+}
+
+static constexpr char kNetsimRadios[] = "netsim_radios";
+void CuttlefishConfig::MutableInstanceSpecific::netsim_radio_enable(NetsimRadio flag) {
+  if (Dictionary()->isMember(kNetsimRadios)) {
+    // OR the radio to current set of radios
+    (*Dictionary())[kNetsimRadios] = (*Dictionary())[kNetsimRadios].asInt() | flag;
+  } else {
+    (*Dictionary())[kNetsimRadios] = flag;
+  }
+}
+
+bool CuttlefishConfig::InstanceSpecific::netsim_radio_enabled(NetsimRadio flag) const {
+  return (*Dictionary())[kNetsimRadios].asInt() & flag;
+}
+
 static constexpr char kDisplayConfigs[] = "display_configs";
 static constexpr char kXRes[] = "x_res";
 static constexpr char kYRes[] = "y_res";
