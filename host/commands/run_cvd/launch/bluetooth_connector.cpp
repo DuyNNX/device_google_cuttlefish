@@ -38,7 +38,7 @@ class BluetoothConnector : public CommandSource {
 
   // SetupFeature
   std::string Name() const override { return "BluetoothConnector"; }
-  bool Enabled() const override { return config_.enable_host_bluetooth_connector(); }
+  bool Enabled() const override { return instance_.enable_host_bluetooth_connector(); }
 
  private:
   std::unordered_set<SetupFeature*> Dependencies() const override { return {}; }
