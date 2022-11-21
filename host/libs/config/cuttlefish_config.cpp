@@ -299,37 +299,6 @@ std::map<std::string, uint32_t> CuttlefishConfig::host_tools_version() const {
   return versions;
 }
 
-static constexpr char kenableHostBluetooth[] = "enable_host_bluetooth";
-void CuttlefishConfig::set_enable_host_bluetooth(bool enable_host_bluetooth) {
-  (*dictionary_)[kenableHostBluetooth] = enable_host_bluetooth;
-}
-bool CuttlefishConfig::enable_host_bluetooth() const {
-  return (*dictionary_)[kenableHostBluetooth].asBool();
-}
-
-static constexpr char kenableHostBluetoothConnector[] = "enable_host_bluetooth_connector";
-void CuttlefishConfig::set_enable_host_bluetooth_connector(bool enable_host_bluetooth) {
-  (*dictionary_)[kenableHostBluetoothConnector] = enable_host_bluetooth;
-}
-bool CuttlefishConfig::enable_host_bluetooth_connector() const {
-  return (*dictionary_)[kenableHostBluetoothConnector].asBool();
-}
-
-static constexpr char kNetsimRadios[] = "netsim_radios";
-
-void CuttlefishConfig::netsim_radio_enable(NetsimRadio flag) {
-  if (dictionary_->isMember(kNetsimRadios)) {
-    // OR the radio to current set of radios
-    (*dictionary_)[kNetsimRadios] = (*dictionary_)[kNetsimRadios].asInt() | flag;
-  } else {
-    (*dictionary_)[kNetsimRadios] = flag;
-  }
-}
-
-bool CuttlefishConfig::netsim_radio_enabled(NetsimRadio flag) const {
-  return (*dictionary_)[kNetsimRadios].asInt() & flag;
-}
-
 static constexpr char kEnableMetrics[] = "enable_metrics";
 void CuttlefishConfig::set_enable_metrics(std::string enable_metrics) {
   (*dictionary_)[kEnableMetrics] = kUnknown;
@@ -390,30 +359,6 @@ std::vector<std::string> CuttlefishConfig::extra_bootconfig_args() const {
     bootconfig.push_back(arg.asString());
   }
   return bootconfig;
-}
-
-static constexpr char kRilDns[] = "ril_dns";
-void CuttlefishConfig::set_ril_dns(const std::string& ril_dns) {
-  (*dictionary_)[kRilDns] = ril_dns;
-}
-std::string CuttlefishConfig::ril_dns() const {
-  return (*dictionary_)[kRilDns].asString();
-}
-
-static constexpr char kVhostNet[] = "vhost_net";
-void CuttlefishConfig::set_vhost_net(bool vhost_net) {
-  (*dictionary_)[kVhostNet] = vhost_net;
-}
-bool CuttlefishConfig::vhost_net() const {
-  return (*dictionary_)[kVhostNet].asBool();
-}
-
-static constexpr char kVhostUserMac80211Hwsim[] = "vhost_user_mac80211_hwsim";
-void CuttlefishConfig::set_vhost_user_mac80211_hwsim(const std::string& path) {
-  (*dictionary_)[kVhostUserMac80211Hwsim] = path;
-}
-std::string CuttlefishConfig::vhost_user_mac80211_hwsim() const {
-  return (*dictionary_)[kVhostUserMac80211Hwsim].asString();
 }
 
 static constexpr char kWmediumdApiServerSocket[] = "wmediumd_api_server_socket";
@@ -504,27 +449,6 @@ int CuttlefishConfig::rootcanal_test_port() const {
 }
 void CuttlefishConfig::set_rootcanal_test_port(int rootcanal_test_port) {
   (*dictionary_)[kRootcanalTestPort] = rootcanal_test_port;
-}
-
-static constexpr char kRootcanalConfigFile[] = "rootcanal_config_file";
-std::string CuttlefishConfig::rootcanal_config_file() const {
-  return (*dictionary_)[kRootcanalConfigFile].asString();
-}
-void CuttlefishConfig::set_rootcanal_config_file(
-    const std::string& rootcanal_config_file) {
-  (*dictionary_)[kRootcanalConfigFile] =
-      DefaultHostArtifactsPath(rootcanal_config_file);
-}
-
-static constexpr char kRootcanalDefaultCommandsFile[] =
-    "rootcanal_default_commands_file";
-std::string CuttlefishConfig::rootcanal_default_commands_file() const {
-  return (*dictionary_)[kRootcanalDefaultCommandsFile].asString();
-}
-void CuttlefishConfig::set_rootcanal_default_commands_file(
-    const std::string& rootcanal_default_commands_file) {
-  (*dictionary_)[kRootcanalDefaultCommandsFile] =
-      DefaultHostArtifactsPath(rootcanal_default_commands_file);
 }
 
 static constexpr char kSmt[] = "smt";
