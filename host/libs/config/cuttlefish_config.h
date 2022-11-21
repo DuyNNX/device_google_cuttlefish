@@ -136,22 +136,12 @@ class CuttlefishConfig {
   void set_boot_slot(const std::string& boot_slot);
   std::string boot_slot() const;
 
-  void set_enable_host_bluetooth(bool enable_host_bluetooth);
-  bool enable_host_bluetooth() const;
-
-  // Bluetooth is enabled by bt_connector and rootcanal
-  void set_enable_host_bluetooth_connector(bool enable_host_bluetooth);
-  bool enable_host_bluetooth_connector() const;
-
   // Flags for the set of radios that are connected to netsim
   enum NetsimRadio {
     Bluetooth = 0b00000001,
     Wifi      = 0b00000010,
     Uwb       = 0b00000100,
   };
-
-  void netsim_radio_enable(NetsimRadio flag);
-  bool netsim_radio_enabled(NetsimRadio flag) const;
 
   enum Answer {
     kUnknown = 0,
@@ -212,22 +202,12 @@ class CuttlefishConfig {
   void set_sig_server_headers_path(const std::string& path);
   std::string sig_server_headers_path() const;
 
-  // The dns address of mobile network (RIL)
-  void set_ril_dns(const std::string& ril_dns);
-  std::string ril_dns() const;
-
   // Kernel and bootloader logging
   void set_enable_kernel_log(bool enable_kernel_log);
   bool enable_kernel_log() const;
 
   void set_host_tools_version(const std::map<std::string, uint32_t>&);
   std::map<std::string, uint32_t> host_tools_version() const;
-
-  void set_vhost_net(bool vhost_net);
-  bool vhost_net() const;
-
-  void set_vhost_user_mac80211_hwsim(const std::string& path);
-  std::string vhost_user_mac80211_hwsim() const;
 
   void set_wmediumd_api_server_socket(const std::string& path);
   std::string wmediumd_api_server_socket() const;
@@ -258,13 +238,6 @@ class CuttlefishConfig {
 
   void set_rootcanal_test_port(int rootcanal_test_port);
   int rootcanal_test_port() const;
-
-  void set_rootcanal_config_file(const std::string& rootcanal_config_file);
-  std::string rootcanal_config_file() const;
-
-  void set_rootcanal_default_commands_file(
-      const std::string& rootcanal_default_commands_file);
-  std::string rootcanal_default_commands_file() const;
 
   void set_smt(bool smt);
   bool smt() const;
@@ -514,6 +487,18 @@ class CuttlefishConfig {
     bool enable_gnss_grpc_proxy() const;
     bool enable_bootanimation() const;
     bool record_screen() const;
+    bool vhost_net() const;
+    std::string vhost_user_mac80211_hwsim() const;
+    std::string rootcanal_config_file() const;
+    std::string rootcanal_default_commands_file() const;
+    bool enable_host_bluetooth() const;
+    bool netsim_radio_enabled(NetsimRadio flag) const;
+
+    // Bluetooth is enabled by bt_connector and rootcanal
+    bool enable_host_bluetooth_connector() const;
+
+    // The dns address of mobile network (RIL)
+    std::string ril_dns() const;
 
     // Configuration flags for a minimal device
     bool enable_minimal_mode() const;
@@ -640,6 +625,19 @@ class CuttlefishConfig {
     void set_enable_gnss_grpc_proxy(const bool enable_gnss_grpc_proxy);
     void set_enable_bootanimation(const bool enable_bootanimation);
     void set_record_screen(bool record_screen);
+    void set_vhost_net(bool vhost_net);
+    void set_vhost_user_mac80211_hwsim(const std::string& path);
+    void set_rootcanal_config_file(const std::string& rootcanal_config_file);
+    void set_rootcanal_default_commands_file(
+      const std::string& rootcanal_default_commands_file);
+    void set_enable_host_bluetooth(bool enable_host_bluetooth);
+    void netsim_radio_enable(NetsimRadio flag);
+
+    // Bluetooth is enabled by bt_connector and rootcanal
+    void set_enable_host_bluetooth_connector(bool enable_host_bluetooth);
+
+    // The dns address of mobile network (RIL)
+    void set_ril_dns(const std::string& ril_dns);
 
     // Configuration flags for a minimal device
     void set_enable_minimal_mode(bool enable_minimal_mode);
