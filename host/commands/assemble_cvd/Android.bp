@@ -32,6 +32,7 @@ cc_binary {
         "misc_info.cc",
         "super_image_mixer.cc",
     ],
+    include_dirs: ["external/erofs-utils/include"],
     header_libs: [
         "bootimg_headers",
     ],

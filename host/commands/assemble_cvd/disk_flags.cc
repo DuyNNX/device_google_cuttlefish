@@ -23,10 +23,15 @@
 #include <fruit/fruit.h>
 #include <gflags/gflags.h>
 #include <sys/statvfs.h>
+#include <unistd.h>
 
+#include <cstdlib>
+#include <cstring>
 #include <fstream>
+#include <string_view>
 
 #include "common/libs/fs/shared_buf.h"
+#include "common/libs/fs/shared_fd.h"
 #include "common/libs/utils/environment.h"
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/size_utils.h"
@@ -39,12 +44,14 @@
 #include "host/libs/config/bootconfig_args.h"
 #include "host/libs/config/cuttlefish_config.h"
 #include "host/libs/config/data_image.h"
+#include "host/libs/config/feature.h"
 #include "host/libs/config/inject.h"
 #include "host/libs/config/instance_nums.h"
 #include "host/libs/vm_manager/crosvm_manager.h"
 #include "host/libs/vm_manager/gem5_manager.h"
 
-// Taken from external/avb/libavb/avb_slot_verify.c; this define is not in the headers
+// Taken from external/avb/libavb/avb_slot_verify.c; this define is not in the
+// headers
 #define VBMETA_MAX_SIZE 65536ul
 // Taken from external/avb/avbtool.py; this define is not in the headers
 #define MAX_AVB_METADATA_SIZE 69632ul
@@ -88,19 +95,23 @@ DEFINE_string(linux_kernel_path, CF_DEFAULTS_LINUX_KERNEL_PATH,
               "Location of linux kernel for cuttlefish otheros flow.");
 DEFINE_string(linux_initramfs_path, CF_DEFAULTS_LINUX_INITRAMFS_PATH,
               "Location of linux initramfs.img for cuttlefish otheros flow.");
-DEFINE_string(linux_root_image, CF_DEFAULTS_LINUX_ROOT_IMAGE,
-              "Location of linux root filesystem image for cuttlefish otheros flow.");
+DEFINE_string(
+    linux_root_image, CF_DEFAULTS_LINUX_ROOT_IMAGE,
+    "Location of linux root filesystem image for cuttlefish otheros flow.");
 
 DEFINE_string(fuchsia_zedboot_path, CF_DEFAULTS_FUCHSIA_ZEDBOOT_PATH,
               "Location of fuchsia zedboot path for cuttlefish otheros flow.");
-DEFINE_string(fuchsia_multiboot_bin_path, CF_DEFAULTS_FUCHSIA_MULTIBOOT_BIN_PATH,
-              "Location of fuchsia multiboot bin path for cuttlefish otheros flow.");
-DEFINE_string(fuchsia_root_image, CF_DEFAULTS_FUCHSIA_ROOT_IMAGE,
-              "Location of fuchsia root filesystem image for cuttlefish otheros flow.");
+DEFINE_string(
+    fuchsia_multiboot_bin_path, CF_DEFAULTS_FUCHSIA_MULTIBOOT_BIN_PATH,
+    "Location of fuchsia multiboot bin path for cuttlefish otheros flow.");
+DEFINE_string(
+    fuchsia_root_image, CF_DEFAULTS_FUCHSIA_ROOT_IMAGE,
+    "Location of fuchsia root filesystem image for cuttlefish otheros flow.");
 
-DEFINE_string(custom_partition_path, CF_DEFAULTS_CUSTOM_PARTITION_PATH,
-              "Location of custom image that will be passed as a \"custom\" partition"
-              "to rootfs and can be used by /dev/block/by-name/custom");
+DEFINE_string(
+    custom_partition_path, CF_DEFAULTS_CUSTOM_PARTITION_PATH,
+    "Location of custom image that will be passed as a \"custom\" partition"
+    "to rootfs and can be used by /dev/block/by-name/custom");
 
 DEFINE_string(blank_metadata_image_mb, CF_DEFAULTS_BLANK_METADATA_IMAGE_MB,
               "The size of the blank metadata image to generate, MB.");
@@ -142,11 +153,13 @@ Result<void> ResolveInstanceFiles() {
   std::string comma_str = "";
   auto instance_nums =
       CF_EXPECT(InstanceNumsCalculator().FromGlobalGflags().Calculate());
-  for (int instance_index = 0; instance_index < instance_nums.size(); instance_index++) {
+  for (int instance_index = 0; instance_index < instance_nums.size();
+       instance_index++) {
     if (instance_index < system_image_dir.size()) {
       cur_system_image_dir = system_image_dir[instance_index];
     } else {
-      // legacy variable or out of boundary. Vectorize by copy [0] to all instances
+      // legacy variable or out of boundary. Vectorize by copy [0] to all
+      // instances
       cur_system_image_dir = system_image_dir[0];
     }
     if (instance_index > 0) {
@@ -156,16 +169,20 @@ Result<void> ResolveInstanceFiles() {
     // If user did not specify location of either of these files, expect them to
     // be placed in --system_image_dir location.
     default_boot_image += comma_str + cur_system_image_dir + "/boot.img";
-    default_init_boot_image += comma_str + cur_system_image_dir + "/init_boot.img";
+    default_init_boot_image +=
+        comma_str + cur_system_image_dir + "/init_boot.img";
     default_data_image += comma_str + cur_system_image_dir + "/userdata.img";
-    default_metadata_image += comma_str + cur_system_image_dir + "/metadata.img";
+    default_metadata_image +=
+        comma_str + cur_system_image_dir + "/metadata.img";
     default_super_image += comma_str + cur_system_image_dir + "/super.img";
     default_misc_image += comma_str + cur_system_image_dir + "/misc.img";
     default_esp_image += comma_str + cur_system_image_dir + "/esp.img";
     default_ap_esp_image += comma_str + cur_system_image_dir + "/ap_esp.img";
-    default_vendor_boot_image += comma_str + cur_system_image_dir + "/vendor_boot.img";
+    default_vendor_boot_image +=
+        comma_str + cur_system_image_dir + "/vendor_boot.img";
     default_vbmeta_image += comma_str + cur_system_image_dir + "/vbmeta.img";
-    default_vbmeta_system_image += comma_str + cur_system_image_dir + "/vbmeta_system.img";
+    default_vbmeta_system_image +=
+        comma_str + cur_system_image_dir + "/vbmeta_system.img";
   }
   SetCommandLineOptionWithMode("boot_image", default_boot_image.c_str(),
                                google::FlagSettingMode::SET_FLAGS_DEFAULT);
@@ -315,7 +332,8 @@ std::vector<ImagePartition> android_composite_disk_config(
   return partitions;
 }
 
-std::vector<ImagePartition> GetApCompositeDiskConfig(const CuttlefishConfig& config) {
+std::vector<ImagePartition> GetApCompositeDiskConfig(
+    const CuttlefishConfig& config) {
   std::vector<ImagePartition> partitions;
 
   partitions.push_back(ImagePartition{
@@ -335,7 +353,6 @@ std::vector<ImagePartition> GetApCompositeDiskConfig(const CuttlefishConfig& con
 
 std::vector<ImagePartition> GetOsCompositeDiskConfig(
     const CuttlefishConfig::InstanceSpecific& instance) {
-
   switch (instance.boot_flow()) {
     case CuttlefishConfig::InstanceSpecific::BootFlow::Android:
       return android_composite_disk_config(instance);
@@ -349,7 +366,8 @@ std::vector<ImagePartition> GetOsCompositeDiskConfig(
   }
 }
 
-DiskBuilder OsCompositeDiskBuilder(const CuttlefishConfig& config,
+DiskBuilder OsCompositeDiskBuilder(
+    const CuttlefishConfig& config,
     const CuttlefishConfig::InstanceSpecific& instance) {
   return DiskBuilder()
       .Partitions(GetOsCompositeDiskConfig(instance))
@@ -362,7 +380,8 @@ DiskBuilder OsCompositeDiskBuilder(const CuttlefishConfig& config,
       .ResumeIfPossible(FLAGS_resume);
 }
 
-DiskBuilder ApCompositeDiskBuilder(const CuttlefishConfig& config,
+DiskBuilder ApCompositeDiskBuilder(
+    const CuttlefishConfig& config,
     const CuttlefishConfig::InstanceSpecific& instance) {
   return DiskBuilder()
       .Partitions(GetApCompositeDiskConfig(config))
@@ -510,13 +529,178 @@ class BootImageRepacker : public SetupFeature {
   const CuttlefishConfig::InstanceSpecific& instance_;
 };
 
+class VendorDLKMRepacker : public SetupFeature {
+ public:
+  INJECT(VendorDLKMRepacker(const CuttlefishConfig& config,
+                            const CuttlefishConfig::InstanceSpecific& instance,
+                            BootImageRepacker& bir))
+      : config_(config), instance_(instance), bir_(bir) {}
+
+  // SetupFeature
+  std::string Name() const override { return "VendorDLKMRepacker"; }
+
+  std::unordered_set<SetupFeature*> Dependencies() const override {
+    return {&bir_};
+  }
+
+  bool Enabled() const override {
+    // If we are booting a protected VM, for now, assume that image repacking
+    // isn't trusted. Repacking requires resigning the image and keys from an
+    // android host aren't trusted.
+    return !config_.protected_vm();
+  }
+
+ protected:
+  static bool ExtractVendorDLKM(const std::string& superimg_path,
+                                const std::string& output_dir) {
+    EnsureDirectoryExists(output_dir);
+    const auto lpunpack = HostBinaryPath("lpunpack");
+    Command unpack_cmd(lpunpack);
+    unpack_cmd.AddParameter("--partition=vendor_dlkm_a");
+    unpack_cmd.AddParameter(superimg_path);
+    unpack_cmd.AddParameter(output_dir);
+    const int success = unpack_cmd.Start().Wait();
+    if (success != 0) {
+      LOG(ERROR) << "Unable to run lpunpack. Exited with status " << success;
+      return false;
+    }
+
+    return true;
+  }
+  static bool IsEROFSImage(const std::string& path) {
+    std::ifstream in(path, std::ios::in | std::ios::binary);
+    constexpr std::string_view kEROFSMagic = "\xE2\xE1\xF5\xE0";
+    in.seekg(1024, std::ios::end);
+    char magic[kEROFSMagic.size()];
+    in.read(magic, kEROFSMagic.size());
+    return magic == kEROFSMagic;
+  }
+  static int GetDiskUsage(const std::string& path) {
+    Command du_cmd("du");
+    du_cmd.AddParameter("-b");
+    du_cmd.AddParameter("-k");
+    du_cmd.AddParameter("-s");
+    du_cmd.AddParameter(path);
+    SharedFD read_fd;
+    SharedFD write_fd;
+    SharedFD::Pipe(&read_fd, &write_fd);
+    du_cmd.RedirectStdIO(Subprocess::StdIOChannel::kStdOut, write_fd);
+    auto subprocess = du_cmd.Start();
+    std::array<char, 1024> text_output{};
+    const auto bytes_read =
+        read_fd->Read(text_output.data(), text_output.size());
+    CHECK_GT(bytes_read, 0) << "Failed to read from pipe " << strerror(errno);
+    std::move(subprocess).Wait();
+    return atoi(text_output.data()) * 1024;
+  }
+  static bool BuildVendorDLKM(const std::string& src_dir, const bool is_erofs,
+                              const std::string& output_image) {
+    if (is_erofs) {
+      LOG(ERROR)
+          << "Building vendor_dlkm in EROFS format is currently not supported!";
+      return false;
+    }
+    const auto fs_size = GetDiskUsage(src_dir) + 256 * 1024;
+    LOG(INFO) << "vendor_dlkm src dir " << src_dir << " has size "
+              << fs_size / 1024 << " KB";
+    const auto mkfs = HostBinaryPath("mkuserimg_mke2fs");
+    Command mkfs_cmd(mkfs);
+    mkfs_cmd.AddParameter(src_dir);
+    mkfs_cmd.AddParameter(output_image);
+    mkfs_cmd.AddParameter("ext4");
+    mkfs_cmd.AddParameter("/vendor_dlkm");
+    mkfs_cmd.AddParameter(std::to_string(fs_size));
+    int exit_code = mkfs_cmd.Start().Wait();
+    if (exit_code != 0) {
+      LOG(ERROR) << "Failed to build vendor_dlkm ext4 image";
+      return false;
+    }
+    auto avbtool_path = HostBinaryPath("avbtool");
+    Command avb_cmd(avbtool_path);
+    avb_cmd.AddParameter("add_hash_footer");
+    avb_cmd.AddParameter("--image");
+    avb_cmd.AddParameter(output_image);
+    avb_cmd.AddParameter("--partition_size");
+    avb_cmd.AddParameter(FileSize(output_image) + 256 * 1024);
+    avb_cmd.AddParameter("--partition_name");
+    avb_cmd.AddParameter("vendor_dlkm");
+
+    exit_code = avb_cmd.Start().Wait();
+    if (exit_code != 0) {
+      LOG(ERROR) << "Failed to add avb footer to vendor_dlkm image "
+                 << output_image;
+      return false;
+    }
+
+    return true;
+  }
+  static bool RepackSuperWithVendorDLKM(const std::string& superimg_path,
+                                        const std::string& vendor_dlkm_path) {
+    Command lpadd(HostBinaryPath("lpadd"));
+    lpadd.AddParameter("--replace");
+    lpadd.AddParameter(superimg_path);
+    lpadd.AddParameter("vendor_dlkm_a");
+    lpadd.AddParameter("google_vendor_dynamic_partitions_a");
+    lpadd.AddParameter(vendor_dlkm_path);
+    const auto exit_code = lpadd.Start().Wait();
+    return exit_code == 0;
+  }
+  bool Setup() override {
+    LOG(ERROR) << "Config: " << config_.boot_slot()
+               << ", instance: " << instance_.vendor_boot_image() << ", "
+               << instance_.new_vendor_boot_image() << ", "
+               << instance_.super_image();
+
+    const auto bootimg_build_dir = instance_.instance_dir() + "/vendorboot";
+    if (!UnpackVendorBootImageIfNotUnpacked(instance_.vendor_boot_image(),
+                                            bootimg_build_dir)) {
+      LOG(ERROR) << "Failed to unpack boot image "
+                 << instance_.vendor_boot_image() << " to dir "
+                 << bootimg_build_dir;
+      return false;
+    }
+    const auto dlkm_build_dir = instance_.instance_dir() + "/vendor_dlkm";
+    if (!SplitVendorBootKernelModules(
+            instance_.vendor_boot_image(), instance_.new_vendor_boot_image(),
+            bootimg_build_dir, dlkm_build_dir + "/lib/modules",
+            config_.bootconfig_supported())) {
+      LOG(ERROR) << "Failed to split kernel modules in vendor boot ramdisk "
+                 << instance_.vendor_boot_image();
+      return false;
+    }
+    const auto superimg_build_dir = instance_.instance_dir() + "/superimg";
+    if (!ExtractVendorDLKM(instance_.super_image(), superimg_build_dir)) {
+      return false;
+    }
+    const auto new_vendor_dlkm_img =
+        superimg_build_dir + "/vendor_dlkm_repacked.img";
+    if (!BuildVendorDLKM(
+            dlkm_build_dir,
+            IsEROFSImage(superimg_build_dir + "/vendor_dlkm_a.img"),
+            new_vendor_dlkm_img)) {
+      return false;
+    }
+    if (!RepackSuperWithVendorDLKM(instance_.super_image(),
+                                   new_vendor_dlkm_img)) {
+      LOG(ERROR) << "Failed to replace existing vendor_dlkm in super image "
+                 << instance_.super_image();
+      return false;
+    }
+
+    return true;
+  }
+
+ private:
+  const CuttlefishConfig& config_;
+  const CuttlefishConfig::InstanceSpecific& instance_;
+  BootImageRepacker& bir_;
+};
+
 class Gem5ImageUnpacker : public SetupFeature {
  public:
-  INJECT(Gem5ImageUnpacker(
-      const CuttlefishConfig& config,
-      BootImageRepacker& bir))
-      : config_(config),
-        bir_(bir) {}
+  INJECT(Gem5ImageUnpacker(const CuttlefishConfig& config,
+                           BootImageRepacker& bir))
+      : config_(config), bir_(bir) {}
 
   // SetupFeature
   std::string Name() const override { return "Gem5ImageUnpacker"; }
@@ -566,7 +750,8 @@ class Gem5ImageUnpacker : public SetupFeature {
               "Failed to extract the vendor boot image");
 
     // Assume the user specified a kernel manually which is a vmlinux
-    CF_EXPECT(cuttlefish::Copy(instance_.kernel_path(), unpack_dir + "/kernel"));
+    CF_EXPECT(
+        cuttlefish::Copy(instance_.kernel_path(), unpack_dir + "/kernel"));
 
     // Gem5 needs the bootloader binary to be a specific directory structure
     // to find it. Create a 'binaries' directory and copy it into there
@@ -575,15 +760,16 @@ class Gem5ImageUnpacker : public SetupFeature {
                     S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH) == 0 ||
                   errno == EEXIST,
               "\"" << binaries_dir << "\": " << strerror(errno));
-    CF_EXPECT(cuttlefish::Copy(instance_.bootloader(),
+    CF_EXPECT(cuttlefish::Copy(
+        instance_.bootloader(),
         binaries_dir + "/" + cpp_basename(instance_.bootloader())));
 
     // Gem5 also needs the ARM version of the bootloader, even though it
     // doesn't use it. It'll even open it to check it's a valid ELF file.
     // Work around this by copying such a named file from the same directory
-    CF_EXPECT(cuttlefish::Copy(
-        cpp_dirname(instance_.bootloader()) + "/boot.arm",
-        binaries_dir + "/boot.arm"));
+    CF_EXPECT(
+        cuttlefish::Copy(cpp_dirname(instance_.bootloader()) + "/boot.arm",
+                         binaries_dir + "/boot.arm"));
 
     return {};
   }
@@ -601,12 +787,8 @@ class GeneratePersistentBootconfig : public SetupFeature {
       : config_(config), instance_(instance) {}
 
   // SetupFeature
-  std::string Name() const override {
-    return "GeneratePersistentBootconfig";
-  }
-  bool Enabled() const override {
-    return (!config_.protected_vm());
-  }
+  std::string Name() const override { return "GeneratePersistentBootconfig"; }
+  bool Enabled() const override { return (!config_.protected_vm()); }
 
  private:
   std::unordered_set<SetupFeature*> Dependencies() const override { return {}; }
@@ -616,7 +798,7 @@ class GeneratePersistentBootconfig : public SetupFeature {
     //  device is stopped (via stop_cvd). This is rarely an issue since OTA
     //  testing run on cuttlefish is done within one launch cycle of the device.
     //  If this ever becomes an issue, this code will have to be rewritten.
-    if(!config_.bootconfig_supported()) {
+    if (!config_.bootconfig_supported()) {
       return {};
     }
 
@@ -695,12 +877,8 @@ class GeneratePersistentVbmeta : public SetupFeature {
         bootconfig_(bootconfig) {}
 
   // SetupFeature
-  std::string Name() const override {
-    return "GeneratePersistentVbmeta";
-  }
-  bool Enabled() const override {
-    return (!config_.protected_vm());
-  }
+  std::string Name() const override { return "GeneratePersistentVbmeta"; }
+  bool Enabled() const override { return (!config_.protected_vm()); }
 
  private:
   std::unordered_set<SetupFeature*> Dependencies() const override {
@@ -727,9 +905,9 @@ class GeneratePersistentVbmeta : public SetupFeature {
                             DefaultHostArtifactsPath("etc/cvd.avbpubkey"));
 
     if (config_.bootconfig_supported()) {
-        vbmeta_cmd.AddParameter("--chain_partition");
-        vbmeta_cmd.AddParameter("bootconfig:2:" +
-                                DefaultHostArtifactsPath("etc/cvd.avbpubkey"));
+      vbmeta_cmd.AddParameter("--chain_partition");
+      vbmeta_cmd.AddParameter("bootconfig:2:" +
+                              DefaultHostArtifactsPath("etc/cvd.avbpubkey"));
     }
 
     bool success = vbmeta_cmd.Start().Wait();
@@ -777,7 +955,8 @@ class InitializeMetadataImage : public SetupFeature {
   std::unordered_set<SetupFeature*> Dependencies() const override { return {}; }
   Result<void> ResultSetup() override {
     if (FileExists(instance_.metadata_image()) &&
-        FileSize(instance_.metadata_image()) == instance_.blank_metadata_image_mb() << 20) {
+        FileSize(instance_.metadata_image()) ==
+            instance_.blank_metadata_image_mb() << 20) {
       return {};
     }
 
@@ -931,12 +1110,8 @@ class InitializeInstanceCompositeDisk : public SetupFeature {
   INJECT(InitializeInstanceCompositeDisk(
       const CuttlefishConfig& config,
       const CuttlefishConfig::InstanceSpecific& instance,
-      InitializeFactoryResetProtected& frp,
-      GeneratePersistentVbmeta& vbmeta))
-      : config_(config),
-        instance_(instance),
-        frp_(frp),
-        vbmeta_(vbmeta) {}
+      InitializeFactoryResetProtected& frp, GeneratePersistentVbmeta& vbmeta))
+      : config_(config), instance_(instance), frp_(frp), vbmeta_(vbmeta) {}
 
   std::string Name() const override {
     return "InitializeInstanceCompositeDisk";
@@ -969,16 +1144,16 @@ class InitializeInstanceCompositeDisk : public SetupFeature {
 
     if (instance_.start_ap()) {
       auto persistent_ap_disk_builder =
-        DiskBuilder()
-            .Partitions(persistent_composite_disk_config(
-                config_, instance_, instance_.ap_uboot_env_image_path()))
-            .VmManager(config_.vm_manager())
-            .CrosvmPath(config_.crosvm_binary())
-            .ConfigPath(ipath("ap_persistent_composite_disk_config.txt"))
-            .HeaderPath(ipath("ap_persistent_composite_gpt_header.img"))
-            .FooterPath(ipath("ap_persistent_composite_gpt_footer.img"))
-            .CompositeDiskPath(instance_.persistent_ap_composite_disk_path())
-            .ResumeIfPossible(FLAGS_resume);
+          DiskBuilder()
+              .Partitions(persistent_composite_disk_config(
+                  config_, instance_, instance_.ap_uboot_env_image_path()))
+              .VmManager(config_.vm_manager())
+              .CrosvmPath(config_.crosvm_binary())
+              .ConfigPath(ipath("ap_persistent_composite_disk_config.txt"))
+              .HeaderPath(ipath("ap_persistent_composite_gpt_header.img"))
+              .FooterPath(ipath("ap_persistent_composite_gpt_footer.img"))
+              .CompositeDiskPath(instance_.persistent_ap_composite_disk_path())
+              .ResumeIfPossible(FLAGS_resume);
       CF_EXPECT(persistent_ap_disk_builder.BuildCompositeDiskIfNecessary());
     }
 
@@ -1054,6 +1229,7 @@ static fruit::Component<> DiskChangesComponent(
       .addMultibinding<SetupFeature, VbmetaEnforceMinimumSize>()
       .addMultibinding<SetupFeature, BootloaderPresentCheck>()
       .addMultibinding<SetupFeature, Gem5ImageUnpacker>()
+      .addMultibinding<SetupFeature, VendorDLKMRepacker>()
       .install(InitializeMiscImageComponent)
       // Create esp if necessary
       .install(InitializeEspImageComponent)
@@ -1079,7 +1255,8 @@ static fruit::Component<> DiskChangesPerInstanceComponent(
       .install(InitBootloaderEnvPartitionComponent);
 }
 
-Result<void> DiskImageFlagsVectorization(CuttlefishConfig& config, const FetcherConfig& fetcher_config) {
+Result<void> DiskImageFlagsVectorization(CuttlefishConfig& config,
+                                         const FetcherConfig& fetcher_config) {
   std::vector<std::string> boot_image =
       android::base::Split(FLAGS_boot_image, ",");
   std::vector<std::string> init_boot_image =
@@ -1225,7 +1402,8 @@ Result<void> DiskImageFlagsVectorization(CuttlefishConfig& config, const Fetcher
     if (instance_index >= fuchsia_multiboot_bin_path.size()) {
       instance.set_fuchsia_multiboot_bin_path(fuchsia_multiboot_bin_path[0]);
     } else {
-      instance.set_fuchsia_multiboot_bin_path(fuchsia_multiboot_bin_path[instance_index]);
+      instance.set_fuchsia_multiboot_bin_path(
+          fuchsia_multiboot_bin_path[instance_index]);
     }
     if (instance_index >= fuchsia_root_image.size()) {
       instance.set_fuchsia_root_image(fuchsia_root_image[0]);
@@ -1256,10 +1434,8 @@ Result<void> DiskImageFlagsVectorization(CuttlefishConfig& config, const Fetcher
     instance.set_initramfs_path(cur_initramfs_path);
 
     if (instance_index >= blank_metadata_image_mb.size()) {
-      CHECK(android::base::ParseInt(blank_metadata_image_mb[0],
-                                    &value))
-          << "Invalid 'blank_metadata_image_mb' "
-          << blank_metadata_image_mb[0];
+      CHECK(android::base::ParseInt(blank_metadata_image_mb[0], &value))
+          << "Invalid 'blank_metadata_image_mb' " << blank_metadata_image_mb[0];
     } else {
       CHECK(android::base::ParseInt(blank_metadata_image_mb[instance_index],
                                     &value))
@@ -1270,10 +1446,8 @@ Result<void> DiskImageFlagsVectorization(CuttlefishConfig& config, const Fetcher
     cur_blank_metadata_image_mb = value;
 
     if (instance_index >= blank_sdcard_image_mb.size()) {
-      CHECK(android::base::ParseInt(blank_sdcard_image_mb[0],
-                                    &value))
-          << "Invalid 'blank_sdcard_image_mb' "
-          << blank_sdcard_image_mb[0];
+      CHECK(android::base::ParseInt(blank_sdcard_image_mb[0], &value))
+          << "Invalid 'blank_sdcard_image_mb' " << blank_sdcard_image_mb[0];
     } else {
       CHECK(android::base::ParseInt(blank_sdcard_image_mb[instance_index],
                                     &value))
@@ -1283,10 +1457,11 @@ Result<void> DiskImageFlagsVectorization(CuttlefishConfig& config, const Fetcher
     instance.set_blank_sdcard_image_mb(value);
 
     // Repacking a boot.img changes boot_image and vendor_boot_image paths
-    const CuttlefishConfig& const_config = const_cast<const CuttlefishConfig&>(config);
-    const CuttlefishConfig::InstanceSpecific const_instance = const_config.ForInstance(num);
-    if (cur_kernel_path.size() &&
-        config.vm_manager() != Gem5Manager::name()) {
+    const CuttlefishConfig& const_config =
+        const_cast<const CuttlefishConfig&>(config);
+    const CuttlefishConfig::InstanceSpecific const_instance =
+        const_config.ForInstance(num);
+    if (cur_kernel_path.size() && config.vm_manager() != Gem5Manager::name()) {
       const std::string new_boot_image_path =
           const_instance.PerInstancePath("boot_repacked.img");
       // change the new flag value to corresponding instance
@@ -1378,7 +1553,8 @@ Result<void> CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
     }
 
     auto os_disk_builder = OsCompositeDiskBuilder(config, instance);
-    const auto os_built_composite = CF_EXPECT(os_disk_builder.BuildCompositeDiskIfNecessary());
+    const auto os_built_composite =
+        CF_EXPECT(os_disk_builder.BuildCompositeDiskIfNecessary());
 
     auto ap_disk_builder = ApCompositeDiskBuilder(config, instance);
     if (instance.start_ap()) {
@@ -1431,4 +1607,4 @@ Result<void> CreateDynamicDiskFiles(const FetcherConfig& fetcher_config,
   return {};
 }
 
-} // namespace cuttlefish
+}  // namespace cuttlefish
