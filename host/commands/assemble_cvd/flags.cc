@@ -135,7 +135,7 @@ DEFINE_vec(
     pause_in_bootloader, CF_DEFAULTS_PAUSE_IN_BOOTLOADER?"true":"false",
     "Stop the bootflow in u-boot. You can continue the boot by connecting "
     "to the device console and typing in \"boot\".");
-DEFINE_bool(enable_host_bluetooth, CF_DEFAULTS_ENABLE_HOST_BLUETOOTH,
+DEFINE_vec(enable_host_bluetooth, cuttlefish::BoolToString(CF_DEFAULTS_ENABLE_HOST_BLUETOOTH),
             "Enable the root-canal which is Bluetooth emulator in the host.");
 DEFINE_int32(
     rootcanal_instance_num, CF_DEFAULTS_ENABLE_ROOTCANAL_INSTANCE_NUM,
@@ -144,17 +144,17 @@ DEFINE_int32(
     "with rootcanal_instance_num. Else, launch a new rootcanal instance");
 DEFINE_string(rootcanal_args, CF_DEFAULTS_ROOTCANAL_ARGS,
               "Space-separated list of rootcanal args. ");
-DEFINE_bool(netsim, CF_DEFAULTS_NETSIM,
+DEFINE_vec(netsim, cuttlefish::BoolToString(CF_DEFAULTS_NETSIM),
             "[Experimental] Connect all radios to netsim.");
 
-DEFINE_bool(netsim_bt, CF_DEFAULTS_NETSIM_BT,
+DEFINE_vec(netsim_bt, cuttlefish::BoolToString(CF_DEFAULTS_NETSIM_BT),
             "[Experimental] Connect Bluetooth radio to netsim.");
 
-DEFINE_string(bluetooth_controller_properties_file,
+DEFINE_vec(bluetooth_controller_properties_file,
               CF_DEFAULTS_BLUETOOTH_CONTROLLER_PROPERTIES_FILE,
               "The configuartion file path for root-canal which is a Bluetooth "
               "emulator.");
-DEFINE_string(
+DEFINE_vec(
     bluetooth_default_commands_file,
     CF_DEFAULTS_BLUETOOTH_DEFAULT_COMMANDS_FILE,
     "The default commands which root-canal executes when it launches.");
@@ -292,7 +292,7 @@ DEFINE_string(report_anonymous_usage_stats,
               CF_DEFAULTS_REPORT_ANONYMOUS_USAGE_STATS,
               "Report anonymous usage "
               "statistics for metrics collection and analysis.");
-DEFINE_string(ril_dns, CF_DEFAULTS_RIL_DNS,
+DEFINE_vec(ril_dns, CF_DEFAULTS_RIL_DNS,
               "DNS address of mobile network (RIL)");
 DEFINE_bool(kgdb, CF_DEFAULTS_KGDB,
             "Configure the virtual device for debugging the kernel "
@@ -323,7 +323,7 @@ DEFINE_vec(console, cuttlefish::BoolToString(CF_DEFAULTS_CONSOLE),
 DEFINE_bool(enable_kernel_log, CF_DEFAULTS_ENABLE_KERNEL_LOG,
             "Enable kernel console/dmesg logging");
 
-DEFINE_bool(vhost_net, CF_DEFAULTS_VHOST_NET,
+DEFINE_vec(vhost_net, cuttlefish::BoolToString(CF_DEFAULTS_VHOST_NET),
             "Enable vhost acceleration of networking");
 
 DEFINE_string(
@@ -781,15 +781,11 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
 
   tmp_config_obj.set_cuttlefish_env_path(GetCuttlefishEnvPath());
 
-  tmp_config_obj.set_ril_dns(FLAGS_ril_dns);
-
-  tmp_config_obj.set_vhost_net(FLAGS_vhost_net);
-
-  tmp_config_obj.set_vhost_user_mac80211_hwsim(FLAGS_vhost_user_mac80211_hwsim);
-
+  // TODO(weihsu): vectorize ap_rootfs_image, ap_esp_image, ap_kernel_image, wmediumd_config
+  // and move these codes into instance loop below
   if ((FLAGS_ap_rootfs_image.empty()) != (FLAGS_ap_kernel_image.empty())) {
     LOG(FATAL) << "Either both ap_rootfs_image and ap_kernel_image should be "
-                  "set or neither should be set.";
+        "set or neither should be set.";
   }
   // If user input multiple values, we only take the 1st value and shared with
   // all instances
@@ -807,28 +803,7 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   tmp_config_obj.set_ap_kernel_image(FLAGS_ap_kernel_image);
 
   tmp_config_obj.set_wmediumd_config(FLAGS_wmediumd_config);
-
-  tmp_config_obj.set_rootcanal_config_file(
-      FLAGS_bluetooth_controller_properties_file);
-  tmp_config_obj.set_rootcanal_default_commands_file(
-      FLAGS_bluetooth_default_commands_file);
-
-  tmp_config_obj.set_record_screen(FLAGS_record_screen);
-
-  // netsim flags allow all radios or selecting a specific radio
-  bool is_any_netsim = FLAGS_netsim || FLAGS_netsim_bt;
-  bool is_bt_netsim = FLAGS_netsim || FLAGS_netsim_bt;
-
-  // crosvm should create fifos for Bluetooth
-  tmp_config_obj.set_enable_host_bluetooth(FLAGS_enable_host_bluetooth || is_bt_netsim);
-
-  // rootcanal and bt_connector should handle Bluetooth (instead of netsim)
-  tmp_config_obj.set_enable_host_bluetooth_connector(FLAGS_enable_host_bluetooth && !is_bt_netsim);
-
-  // These flags inform NetsimServer::ResultSetup which radios it owns.
-  if (is_bt_netsim) {
-    tmp_config_obj.netsim_radio_enable(CuttlefishConfig::NetsimRadio::Bluetooth);
-  }
+  // end of vectorize ap_rootfs_image, ap_esp_image, ap_kernel_image, wmediumd_config
 
   tmp_config_obj.set_protected_vm(FLAGS_protected_vm);
 
@@ -893,6 +868,22 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
       FLAGS_enable_vehicle_hal_grpc_server, instances_size, "enable_vehicle_hal_grpc_server"));
   std::vector<bool> start_gnss_proxy_vec = CF_EXPECT(GetFlagBoolValueForInstances(
       FLAGS_start_gnss_proxy, instances_size, "start_gnss_proxy"));
+  std::vector<bool> vhost_net_vec = CF_EXPECT(GetFlagBoolValueForInstances(
+      FLAGS_vhost_net, instances_size, "vhost_net"));
+  std::vector<std::string> vhost_user_mac80211_hwsim_vec =
+      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_vhost_user_mac80211_hwsim, instances_size));
+  std::vector<std::string> bluetooth_controller_properties_file_vec =
+      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_bluetooth_controller_properties_file, instances_size));
+  std::vector<std::string> bluetooth_default_commands_file_vec =
+      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_bluetooth_default_commands_file, instances_size));
+  std::vector<bool> enable_host_bluetooth_vec = CF_EXPECT(GetFlagBoolValueForInstances(
+      FLAGS_enable_host_bluetooth, instances_size, "enable_host_bluetooth"));
+  std::vector<std::string> ril_dns_vec =
+      CF_EXPECT(GetFlagStrValueForInstances(FLAGS_ril_dns, instances_size));
+  std::vector<bool> netsim_vec = CF_EXPECT(GetFlagBoolValueForInstances(
+      FLAGS_netsim, instances_size, "netsim"));
+  std::vector<bool> netsim_bt_vec = CF_EXPECT(GetFlagBoolValueForInstances(
+      FLAGS_netsim_bt, instances_size, "netsim_bt"));
 
   // At this time, FLAGS_enable_sandbox comes from SetDefaultFlagsForCrosvm
   std::vector<bool> enable_sandbox_vec = CF_EXPECT(GetFlagBoolValueForInstances(
@@ -962,6 +953,38 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     instance.set_enable_vehicle_hal_grpc_server(
       enable_vehicle_hal_grpc_server_vec[instance_index]);
     instance.set_enable_gnss_grpc_proxy(start_gnss_proxy_vec[instance_index]);
+
+    // wifi, bluetooth, connectivity setup
+    instance.set_ril_dns(ril_dns_vec[instance_index]);
+
+    instance.set_vhost_net(vhost_net_vec[instance_index]);
+    instance.set_vhost_user_mac80211_hwsim(vhost_user_mac80211_hwsim_vec[instance_index]);
+
+    // TODO(weihsu): vectorize ap_rootfs_image, ap_esp_image, ap_kernel_image, wmediumd_config
+    // and put codes here
+
+    instance.set_rootcanal_config_file(bluetooth_controller_properties_file_vec[instance_index]);
+
+    instance.set_rootcanal_default_commands_file(
+      bluetooth_default_commands_file_vec[instance_index]);
+
+    tmp_config_obj.set_record_screen(FLAGS_record_screen);
+
+    // netsim flags allow all radios or selecting a specific radio
+    bool is_any_netsim = netsim_vec[instance_index] || netsim_bt_vec[instance_index];
+    bool is_bt_netsim = netsim_vec[instance_index] || netsim_bt_vec[instance_index];
+
+    // crosvm should create fifos for Bluetooth
+    instance.set_enable_host_bluetooth(enable_host_bluetooth_vec[instance_index] || is_bt_netsim);
+
+    // rootcanal and bt_connector should handle Bluetooth (instead of netsim)
+    instance.set_enable_host_bluetooth_connector(enable_host_bluetooth_vec[instance_index] && !is_bt_netsim);
+
+    // These flags inform NetsimServer::ResultSetup which radios it owns.
+    if (is_bt_netsim) {
+      instance.netsim_radio_enable(CuttlefishConfig::NetsimRadio::Bluetooth);
+    }
+    // end of wifi, bluetooth, connectivity setup
 
     if (use_random_serial_vec[instance_index]) {
       instance.set_serial_number(
@@ -1232,7 +1255,7 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     // Start wmediumd process for the first instance if
     // vhost_user_mac80211_hwsim is not specified.
     const bool start_wmediumd =
-        FLAGS_vhost_user_mac80211_hwsim.empty() && is_first_instance;
+        vhost_user_mac80211_hwsim_vec[instance_index].empty() && is_first_instance;
 #endif
 
     if (start_wmediumd) {
@@ -1242,7 +1265,7 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
       auto wmediumd_api_socket_path =
           const_instance.PerInstanceInternalPath("wmediumd_api_server");
 
-      tmp_config_obj.set_vhost_user_mac80211_hwsim(vhost_user_socket_path);
+      instance.set_vhost_user_mac80211_hwsim(vhost_user_socket_path);
       tmp_config_obj.set_wmediumd_api_server_socket(wmediumd_api_socket_path);
       instance.set_start_wmediumd(true);
     } else {

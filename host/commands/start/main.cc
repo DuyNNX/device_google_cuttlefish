@@ -204,7 +204,11 @@ std::unordered_set<std::string> kBoolFlags = {"guest_enforce_security",
                                               "enable_gpu_angle",
                                               "enable_audio",
                                               "enable_vehicle_hal_grpc_server",
-                                              "start_gnss_proxy"};
+                                              "start_gnss_proxy",
+                                              "vhost_net",
+                                              "enable_host_bluetooth",
+                                              "netsim",
+                                              "netsim_bt"};
 
 struct BooleanFlag {
   bool is_bool_flag;
