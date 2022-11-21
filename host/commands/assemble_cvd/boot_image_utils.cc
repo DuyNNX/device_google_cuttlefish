@@ -36,26 +36,30 @@ const char STRIPPED_RD[] = "stripped_ramdisk";
 const char CONCATENATED_VENDOR_RAMDISK[] = "concatenated_vendor_ramdisk";
 namespace cuttlefish {
 namespace {
-std::string ExtractValue(const std::string& dictionary, const std::string& key) {
+std::string ExtractValue(const std::string& dictionary,
+                         const std::string& key) {
   std::size_t index = dictionary.find(key);
   if (index != std::string::npos) {
     std::size_t end_index = dictionary.find('\n', index + key.length());
     if (end_index != std::string::npos) {
       return dictionary.substr(index + key.length(),
-          end_index - index - key.length());
+                               end_index - index - key.length());
     }
   }
   return "";
 }
 
-// Though it is just as fast to overwrite the existing boot images with the newly generated ones,
-// the cuttlefish composite disk generator checks the age of each of the components and
-// regenerates the disk outright IF any one of the components is younger/newer than the current
-// composite disk. If this file overwrite occurs, that condition is fulfilled. This action then
-// causes data in the userdata partition from previous boots to be lost (which is not expected by
-// the user if they've been booting the same kernel/ramdisk combination repeatedly).
-// Consequently, the file is checked for differences and ONLY overwritten if there is a diff.
-bool DeleteTmpFileIfNotChanged(const std::string& tmp_file, const std::string& current_file) {
+// Though it is just as fast to overwrite the existing boot images with the
+// newly generated ones, the cuttlefish composite disk generator checks the age
+// of each of the components and regenerates the disk outright IF any one of the
+// components is younger/newer than the current composite disk. If this file
+// overwrite occurs, that condition is fulfilled. This action then causes data
+// in the userdata partition from previous boots to be lost (which is not
+// expected by the user if they've been booting the same kernel/ramdisk
+// combination repeatedly). Consequently, the file is checked for differences
+// and ONLY overwritten if there is a diff.
+bool DeleteTmpFileIfNotChanged(const std::string& tmp_file,
+                               const std::string& current_file) {
   if (!FileExists(current_file) ||
       ReadFile(current_file) != ReadFile(tmp_file)) {
     if (!RenameFile(tmp_file, current_file)) {
@@ -71,15 +75,14 @@ bool DeleteTmpFileIfNotChanged(const std::string& tmp_file, const std::string& c
   return true;
 }
 
-void RepackVendorRamdisk(const std::string& kernel_modules_ramdisk_path,
-                         const std::string& original_ramdisk_path,
-                         const std::string& new_ramdisk_path,
-                         const std::string& build_dir) {
-  int success = execute({"/bin/bash", "-c", HostBinaryPath("lz4") + " -c -d -l " +
-                        original_ramdisk_path + " > " + original_ramdisk_path + CPIO_EXT});
+void UnpackVendorRamdisk(const std::string& original_ramdisk_path,
+                         const std::string& ramdisk_stage_dir) {
+  int success =
+      execute({"/bin/bash", "-c",
+               HostBinaryPath("lz4") + " -c -d -l " + original_ramdisk_path +
+                   " > " + original_ramdisk_path + CPIO_EXT});
   CHECK(success == 0) << "Unable to run lz4. Exited with status " << success;
 
-  const std::string ramdisk_stage_dir = build_dir + "/" + TMP_RD_DIR;
   success =
       mkdir(ramdisk_stage_dir.c_str(), S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH);
   CHECK(success == 0) << "Could not mkdir \"" << ramdisk_stage_dir
@@ -91,31 +94,155 @@ void RepackVendorRamdisk(const std::string& kernel_modules_ramdisk_path,
            " cpio -idu; do :; done) < " + original_ramdisk_path + CPIO_EXT});
   CHECK(success == 0) << "Unable to run cd or cpio. Exited with status "
                       << success;
+}
 
-  success = execute({"rm", "-rf", ramdisk_stage_dir + "/lib/modules"});
+void MakeRamdisk(const std::string& ramdisk_stage_dir,
+                 const std::string& new_ramdisk_path) {
+  int success = execute({"/bin/bash", "-c",
+                         HostBinaryPath("mkbootfs") + " " + ramdisk_stage_dir +
+                             " > " + new_ramdisk_path + CPIO_EXT});
+  CHECK(success == 0) << "Unable to run cd or cpio. Exited with status "
+                      << success;
+
+  success =
+      execute({"/bin/bash", "-c",
+               HostBinaryPath("lz4") + " -c -l -12 --favor-decSpeed " +
+                   new_ramdisk_path + CPIO_EXT + " > " + new_ramdisk_path});
+  CHECK(success == 0) << "Unable to run lz4. Exited with status " << success;
+}
+
+void RepackVendorRamdisk(const std::string& kernel_modules_ramdisk_path,
+                         const std::string& original_ramdisk_path,
+                         const std::string& new_ramdisk_path,
+                         const std::string& build_dir) {
+  const std::string ramdisk_stage_dir = build_dir + "/" + TMP_RD_DIR;
+  UnpackVendorRamdisk(original_ramdisk_path, ramdisk_stage_dir);
+
+  int success = execute({"rm", "-rf", ramdisk_stage_dir + "/lib/modules"});
   CHECK(success == 0) << "Could not rmdir \"lib/modules\" in TMP_RD_DIR. "
                       << "Exited with status " << success;
 
   const std::string stripped_ramdisk_path = build_dir + "/" + STRIPPED_RD;
-  success = execute({"/bin/bash", "-c",
-                     HostBinaryPath("mkbootfs") + " " + ramdisk_stage_dir +
-                         " > " + stripped_ramdisk_path + CPIO_EXT});
-  CHECK(success == 0) << "Unable to run cd or cpio. Exited with status "
-                      << success;
+  MakeRamdisk(ramdisk_stage_dir, stripped_ramdisk_path);
 
-  success = execute({"/bin/bash", "-c", HostBinaryPath("lz4") +
-                     " -c -l -12 --favor-decSpeed " + stripped_ramdisk_path + CPIO_EXT + " > " +
-                     stripped_ramdisk_path});
-  CHECK(success == 0) << "Unable to run lz4. Exited with status " << success;
-
-  // Concatenates the stripped ramdisk and input ramdisk and places the result at new_ramdisk_path
-  std::ofstream final_rd(new_ramdisk_path, std::ios_base::binary | std::ios_base::trunc);
+  // Concatenates the stripped ramdisk and input ramdisk and places the result
+  // at new_ramdisk_path
+  std::ofstream final_rd(new_ramdisk_path,
+                         std::ios_base::binary | std::ios_base::trunc);
   std::ifstream ramdisk_a(stripped_ramdisk_path, std::ios_base::binary);
   std::ifstream ramdisk_b(kernel_modules_ramdisk_path, std::ios_base::binary);
   final_rd << ramdisk_a.rdbuf() << ramdisk_b.rdbuf();
 }
 
+bool MakeVendorBootImage(const std::string& unpack_dir,
+                         const std::string& new_vendor_boot_image_path,
+                         const std::string& ramdisk_path,
+                         const size_t partition_size,
+                         const bool bootconfig_supported) {
+  const auto vendor_boot_params = ReadFile(unpack_dir + "/vendor_boot_params");
+  const auto bootconfig = ReadFile(unpack_dir + "/bootconfig");
+  auto kernel_cmdline =
+      ExtractValue(vendor_boot_params, "vendor command line args: ") +
+      (bootconfig_supported
+           ? ""
+           : " " + android::base::StringReplace(bootconfig, "\n", " ", true));
+  if (!bootconfig_supported) {
+    // TODO(b/182417593): Until we pass the module parameters through
+    // modules.options, we pass them through bootconfig using
+    // 'kernel.<key>=<value>' But if we don't support bootconfig, we need to
+    // rename them back to the old cmdline version
+    kernel_cmdline =
+        android::base::StringReplace(kernel_cmdline, " kernel.", " ", true);
+  }
+  const auto repack_path = HostBinaryPath("mkbootimg");
+  Command repack_cmd(repack_path);
+  repack_cmd.AddParameter("--vendor_ramdisk");
+  repack_cmd.AddParameter(ramdisk_path);
+  repack_cmd.AddParameter("--header_version");
+  repack_cmd.AddParameter("4");
+  repack_cmd.AddParameter("--vendor_cmdline");
+  repack_cmd.AddParameter(kernel_cmdline);
+  repack_cmd.AddParameter("--vendor_boot");
+  repack_cmd.AddParameter(new_vendor_boot_image_path);
+  repack_cmd.AddParameter("--dtb");
+  repack_cmd.AddParameter(unpack_dir + "/dtb");
+  if (bootconfig_supported) {
+    repack_cmd.AddParameter("--vendor_bootconfig");
+    repack_cmd.AddParameter(unpack_dir + "/bootconfig");
+  }
+
+  int success = repack_cmd.Start().Wait();
+  if (success != 0) {
+    LOG(ERROR) << "Unable to run mkbootimg. Exited with status " << success;
+    return false;
+  }
+
+  const auto avbtool_path = HostBinaryPath("avbtool");
+  Command avb_cmd(avbtool_path);
+  avb_cmd.AddParameter("add_hash_footer");
+  avb_cmd.AddParameter("--image");
+  avb_cmd.AddParameter(new_vendor_boot_image_path);
+  avb_cmd.AddParameter("--partition_size");
+  avb_cmd.AddParameter(partition_size);
+  avb_cmd.AddParameter("--partition_name");
+  avb_cmd.AddParameter("vendor_boot");
+  success = avb_cmd.Start().Wait();
+  if (success != 0) {
+    LOG(ERROR) << "Unable to run avbtool. Exited with status " << success;
+    return false;
+  }
+  return true;
+}
+
+constexpr std::array<std::string_view, 8> kFirstStageKernelModules = {
+    "failover.ko",   "net_failover.ko",
+    "nd_virtio.ko",  "virtio-rng.ko",
+    "virtio_blk.ko", "virtio_console.ko",
+    "virtio_pci.ko", "virtio_pci_modern_dev.ko",
+};
+
+constexpr bool IsFirstStageModule(std::string_view module_name) {
+  return std::find(kFirstStageKernelModules.begin(),
+                   kFirstStageKernelModules.end(),
+                   module_name) != kFirstStageKernelModules.end();
+}
 }  // namespace
+
+bool SplitVendorBootKernelModules(const std::string& original_image_path,
+                                  const std::string& new_image_path,
+                                  const std::string& build_dir,
+                                  const std::string& extra_modules_dir,
+                                  bool bootconfig_supported) {
+  if (const auto res = EnsureDirectoryExists(extra_modules_dir); !res.ok()) {
+    LOG(ERROR) << "Failed to create directory " << extra_modules_dir << ", "
+               << res.error().Message();
+    return false;
+  }
+  CHECK(UnpackVendorBootImageIfNotUnpacked(original_image_path, build_dir));
+  const auto ramdisk_unpack_dir = build_dir + "/extracted_ramdisk";
+  UnpackVendorRamdisk(build_dir + "/" + CONCATENATED_VENDOR_RAMDISK,
+                      ramdisk_unpack_dir);
+  auto files = DirectoryContents(ramdisk_unpack_dir + "/lib/modules");
+  std::vector<std::string> moved_modules;
+  for (const auto& filename : files) {
+    const auto src = ramdisk_unpack_dir + "/lib/modules/" + filename;
+    const auto dst = extra_modules_dir + "/" + filename;
+    if (android::base::EndsWith(filename, ".ko")) {
+      if (!IsFirstStageModule(filename)) {
+        LOG(INFO) << "Moving module " << filename << " to vendor_dlkm";
+        CHECK(RenameFile(src, dst))
+            << "Failed to rename " << src << " to " << dst;
+      }
+    } else if (android::base::StartsWith(filename, "modules.")) {
+      Copy(src, dst);
+    }
+  }
+  const auto new_ramdisk = build_dir + "/vendor_ramdisk_repacked";
+  MakeRamdisk(ramdisk_unpack_dir, new_ramdisk);
+  return MakeVendorBootImage(build_dir, new_image_path, new_ramdisk,
+                             FileSize(original_image_path),
+                             bootconfig_supported);
+}
 
 bool UnpackBootImage(const std::string& boot_image_path,
                      const std::string& unpack_dir) {
@@ -151,6 +278,7 @@ bool UnpackVendorBootImageIfNotUnpacked(
   if (FileExists(unpack_dir + "/vendor_boot_params")) {
     return true;
   }
+  EnsureDirectoryExists(unpack_dir);
 
   auto unpack_path = HostBinaryPath("unpack_bootimg");
   Command unpack_cmd(unpack_path);
@@ -167,7 +295,8 @@ bool UnpackVendorBootImageIfNotUnpacked(
   unpack_cmd.RedirectStdIO(Subprocess::StdIOChannel::kStdOut, output_file);
   int success = unpack_cmd.Start().Wait();
   if (success != 0) {
-    LOG(ERROR) << "Unable to run unpack_bootimg. Exited with status " << success;
+    LOG(ERROR) << "Unable to run unpack_bootimg. Exited with status "
+               << success;
     return false;
   }
 
@@ -261,66 +390,16 @@ bool RepackVendorBootImage(const std::string& new_ramdisk,
   } else {
     ramdisk_path = unpack_dir + "/" + CONCATENATED_VENDOR_RAMDISK;
   }
-
-  std::string bootconfig = ReadFile(unpack_dir + "/bootconfig");
-  LOG(DEBUG) << "Bootconfig parameters from vendor boot image are "
-             << bootconfig;
-  std::string vendor_boot_params = ReadFile(unpack_dir + "/vendor_boot_params");
-  auto kernel_cmdline =
-      ExtractValue(vendor_boot_params, "vendor command line args: ") +
-      (bootconfig_supported
-           ? ""
-           : " " + android::base::StringReplace(bootconfig, "\n", " ", true));
-  if (!bootconfig_supported) {
-    // TODO(b/182417593): Until we pass the module parameters through
-    // modules.options, we pass them through bootconfig using
-    // 'kernel.<key>=<value>' But if we don't support bootconfig, we need to
-    // rename them back to the old cmdline version
-    kernel_cmdline = android::base::StringReplace(
-        kernel_cmdline, " kernel.", " ", true);
-  }
-  LOG(DEBUG) << "Cmdline from vendor boot image is " << kernel_cmdline;
-
-  auto tmp_vendor_boot_image_path = new_vendor_boot_image_path + TMP_EXTENSION;
-  auto repack_path = HostBinaryPath("mkbootimg");
-  Command repack_cmd(repack_path);
-  repack_cmd.AddParameter("--vendor_ramdisk");
-  repack_cmd.AddParameter(ramdisk_path);
-  repack_cmd.AddParameter("--header_version");
-  repack_cmd.AddParameter("4");
-  repack_cmd.AddParameter("--vendor_cmdline");
-  repack_cmd.AddParameter(kernel_cmdline);
-  repack_cmd.AddParameter("--vendor_boot");
-  repack_cmd.AddParameter(tmp_vendor_boot_image_path);
-  repack_cmd.AddParameter("--dtb");
-  repack_cmd.AddParameter(unpack_dir + "/dtb");
-  if (bootconfig_supported) {
-    repack_cmd.AddParameter("--vendor_bootconfig");
-    repack_cmd.AddParameter(unpack_dir + "/bootconfig");
-  }
-
-  int success = repack_cmd.Start().Wait();
-  if (success != 0) {
-    LOG(ERROR) << "Unable to run mkbootimg. Exited with status " << success;
+  const auto tmp_vendor_boot_image_path =
+      new_vendor_boot_image_path + TMP_EXTENSION;
+  if (!MakeVendorBootImage(unpack_dir, tmp_vendor_boot_image_path, ramdisk_path,
+                           FileSize(vendor_boot_image_path),
+                           bootconfig_supported)) {
     return false;
   }
 
-  auto avbtool_path = HostBinaryPath("avbtool");
-  Command avb_cmd(avbtool_path);
-  avb_cmd.AddParameter("add_hash_footer");
-  avb_cmd.AddParameter("--image");
-  avb_cmd.AddParameter(tmp_vendor_boot_image_path);
-  avb_cmd.AddParameter("--partition_size");
-  avb_cmd.AddParameter(FileSize(vendor_boot_image_path));
-  avb_cmd.AddParameter("--partition_name");
-  avb_cmd.AddParameter("vendor_boot");
-  success = avb_cmd.Start().Wait();
-  if (success != 0) {
-    LOG(ERROR) << "Unable to run avbtool. Exited with status " << success;
-    return false;
-  }
-
-  return DeleteTmpFileIfNotChanged(tmp_vendor_boot_image_path, new_vendor_boot_image_path);
+  return DeleteTmpFileIfNotChanged(tmp_vendor_boot_image_path,
+                                   new_vendor_boot_image_path);
 }
 
 bool RepackVendorBootImageWithEmptyRamdisk(
@@ -343,29 +422,29 @@ void RepackGem5BootImage(const std::string& initrd_path,
   std::ofstream final_rd(initrd_path,
                          std::ios_base::binary | std::ios_base::trunc);
 
-  std::ifstream boot_ramdisk(unpack_dir + "/ramdisk",
-                             std::ios_base::binary);
+  std::ifstream boot_ramdisk(unpack_dir + "/ramdisk", std::ios_base::binary);
   std::string new_ramdisk_path = unpack_dir + "/vendor_ramdisk_repacked";
-  // Test to make sure new ramdisk hasn't already been repacked if input ramdisk is provided
+  // Test to make sure new ramdisk hasn't already been repacked if input ramdisk
+  // is provided
   if (FileExists(input_ramdisk_path) && !FileExists(new_ramdisk_path)) {
     RepackVendorRamdisk(input_ramdisk_path,
                         unpack_dir + "/" + CONCATENATED_VENDOR_RAMDISK,
                         new_ramdisk_path, unpack_dir);
   }
-  std::ifstream vendor_boot_ramdisk(FileExists(new_ramdisk_path) ? new_ramdisk_path : unpack_dir +
-                                    "/concatenated_vendor_ramdisk",
-                                    std::ios_base::binary);
+  std::ifstream vendor_boot_ramdisk(
+      FileExists(new_ramdisk_path)
+          ? new_ramdisk_path
+          : unpack_dir + "/concatenated_vendor_ramdisk",
+      std::ios_base::binary);
 
-  std::ifstream vendor_boot_bootconfig(unpack_dir + "/bootconfig",
-                                       std::ios_base::binary |
-                                       std::ios_base::ate);
+  std::ifstream vendor_boot_bootconfig(
+      unpack_dir + "/bootconfig", std::ios_base::binary | std::ios_base::ate);
 
   auto vb_size = vendor_boot_bootconfig.tellg();
   vendor_boot_bootconfig.seekg(0);
 
-  std::ifstream persistent_bootconfig(bootconfig_path,
-                                      std::ios_base::binary |
-                                      std::ios_base::ate);
+  std::ifstream persistent_bootconfig(
+      bootconfig_path, std::ios_base::binary | std::ios_base::ate);
 
   auto pb_size = persistent_bootconfig.tellg();
   persistent_bootconfig.seekg(0);
@@ -374,9 +453,9 @@ void RepackGem5BootImage(const std::string& initrd_path,
   // and trailer bytes
 
   std::string bootconfig =
-    "androidboot.slot_suffix=_a\n"
-    "androidboot.force_normal_boot=1\n"
-    "androidboot.verifiedbootstate=orange\n";
+      "androidboot.slot_suffix=_a\n"
+      "androidboot.force_normal_boot=1\n"
+      "androidboot.verifiedbootstate=orange\n";
   auto bootconfig_size = bootconfig.size();
   bootconfig.resize(bootconfig_size + (uint64_t)(vb_size + pb_size), '\0');
   vendor_boot_bootconfig.read(&bootconfig[bootconfig_size], vb_size);
@@ -385,12 +464,11 @@ void RepackGem5BootImage(const std::string& initrd_path,
   bootconfig.erase(bootconfig.find_last_not_of('\0'));
 
   // Write out the ramdisks and bootconfig blocks
-  final_rd << boot_ramdisk.rdbuf() << vendor_boot_ramdisk.rdbuf()
-           << bootconfig;
+  final_rd << boot_ramdisk.rdbuf() << vendor_boot_ramdisk.rdbuf() << bootconfig;
 
   // Append bootconfig length
   bootconfig_size = bootconfig.size();
-  final_rd.write(reinterpret_cast<const char *>(&bootconfig_size),
+  final_rd.write(reinterpret_cast<const char*>(&bootconfig_size),
                  sizeof(uint32_t));
 
   // Append bootconfig checksum
@@ -398,11 +476,11 @@ void RepackGem5BootImage(const std::string& initrd_path,
   for (auto i = 0; i < bootconfig_size; i++) {
     bootconfig_csum += bootconfig[i];
   }
-  final_rd.write(reinterpret_cast<const char *>(&bootconfig_csum),
+  final_rd.write(reinterpret_cast<const char*>(&bootconfig_csum),
                  sizeof(uint32_t));
 
   // Append bootconfig trailer
   final_rd << "#BOOTCONFIG\n";
   final_rd.close();
 }
-} // namespace cuttlefish
+}  // namespace cuttlefish
