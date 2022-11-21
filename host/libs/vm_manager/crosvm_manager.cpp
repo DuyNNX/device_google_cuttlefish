@@ -137,14 +137,14 @@ Result<std::vector<Command>> CrosvmManager::StartCommands(
     crosvm_cmd.Cmd().AddParameter("--no-smt");
   }
 
-  if (config.vhost_net()) {
+  if (instance.vhost_net()) {
     crosvm_cmd.Cmd().AddParameter("--vhost-net");
   }
 
 #ifdef ENFORCE_MAC80211_HWSIM
-  if (!config.vhost_user_mac80211_hwsim().empty()) {
+  if (!instance.vhost_user_mac80211_hwsim().empty()) {
     crosvm_cmd.Cmd().AddParameter("--vhost-user-mac80211-hwsim=",
-                                  config.vhost_user_mac80211_hwsim());
+                                  instance.vhost_user_mac80211_hwsim());
   }
 #endif
 
@@ -352,7 +352,7 @@ Result<std::vector<Command>> CrosvmManager::StartCommands(
       instance.PerInstanceInternalPath("gatekeeper_fifo_vm.out"),
       instance.PerInstanceInternalPath("gatekeeper_fifo_vm.in"));
 
-  if (config.enable_host_bluetooth()) {
+  if (instance.enable_host_bluetooth()) {
     crosvm_cmd.AddHvcReadWrite(
         instance.PerInstanceInternalPath("bt_fifo_vm.out"),
         instance.PerInstanceInternalPath("bt_fifo_vm.in"));

@@ -35,7 +35,7 @@ class WmediumdServer : public CommandSource {
   // CommandSource
   Result<std::vector<Command>> Commands() override {
     Command cmd(WmediumdBinary());
-    cmd.AddParameter("-u", config_.vhost_user_mac80211_hwsim());
+    cmd.AddParameter("-u", instance_.vhost_user_mac80211_hwsim());
     cmd.AddParameter("-a", config_.wmediumd_api_server_socket());
     cmd.AddParameter("-c", config_path_);
 
