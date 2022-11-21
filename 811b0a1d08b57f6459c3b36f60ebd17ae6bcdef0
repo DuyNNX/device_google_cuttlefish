@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2076631f_7104539b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1293738
+      },
+      "writtenOn": "2022-11-21T19:04:23Z",
+      "side": 1,
+      "message": "Hung-ying: I\u0027m working on a PoC for riscv64 which doesn\u0027t have these old VNDKs. I think this change is safe and won\u0027t break our testing.",
+      "revId": "811b0a1d08b57f6459c3b36f60ebd17ae6bcdef0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
