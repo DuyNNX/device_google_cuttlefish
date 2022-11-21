@@ -43,13 +43,13 @@ class ModemServiceTest : public ::testing::Test {
       cuttlefish::CuttlefishConfig tmp_config_obj;
       std::string config_file = tmp_test_dir + "/.cuttlefish_config.json";
       tmp_config_obj.set_root_dir(tmp_test_dir + "/cuttlefish");
-      tmp_config_obj.set_ril_dns("8.8.8.8");
       std::vector<int> instance_nums;
       for (int i = 0; i < 1; i++) {
         instance_nums.push_back(cuttlefish::GetInstance() + i);
       }
       for (const auto &num : instance_nums) {
-        tmp_config_obj.ForInstance(num);  // Trigger creation in map
+        auto instance = tmp_config_obj.ForInstance(num);  // Trigger creation in map
+        instance.set_ril_dns("8.8.8.8");
       }
 
       for (auto instance : tmp_config_obj.Instances()) {
