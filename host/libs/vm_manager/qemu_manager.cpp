@@ -457,7 +457,7 @@ Result<std::vector<Command>> QemuManager::StartCommands(
 
   add_hvc(instance.PerInstanceInternalPath("keymaster_fifo_vm"));
   add_hvc(instance.PerInstanceInternalPath("gatekeeper_fifo_vm"));
-  if (config.enable_host_bluetooth()) {
+  if (instance.enable_host_bluetooth()) {
     add_hvc(instance.PerInstanceInternalPath("bt_fifo_vm"));
   } else {
     add_hvc_sink();
@@ -570,7 +570,7 @@ Result<std::vector<Command>> QemuManager::StartCommands(
   qemu_cmd.AddParameter("-device");
   qemu_cmd.AddParameter("virtio-keyboard-pci,disable-legacy=on");
 
-  auto vhost_net = config.vhost_net() ? ",vhost=on" : "";
+  auto vhost_net = instance.vhost_net() ? ",vhost=on" : "";
 
   qemu_cmd.AddParameter("-device");
   qemu_cmd.AddParameter("virtio-balloon-pci-non-transitional,id=balloon0");
