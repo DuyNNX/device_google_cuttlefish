@@ -22,6 +22,30 @@
       },
       "revId": "2879323f8273c0e80eb8edc540f8ee9f714f7aba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d7831d4_76bd9281",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-21T20:11:33Z",
+      "side": 1,
+      "message": "It is actually:\n```\nreturn instance_dbs_.try_emplace(uid).first-\u003esecond;\n```",
+      "parentUuid": "8e4fdd12_f03ff650",
+      "range": {
+        "startLine": 51,
+        "startChar": 45,
+        "endLine": 51,
+        "endChar": 58
+      },
+      "revId": "2879323f8273c0e80eb8edc540f8ee9f714f7aba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
