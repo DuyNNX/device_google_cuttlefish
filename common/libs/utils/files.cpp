@@ -51,7 +51,7 @@
 namespace cuttlefish {
 
 bool FileExists(const std::string& path, bool follow_symlinks) {
-  struct stat st;
+  struct stat st {};
   return (follow_symlinks ? stat : lstat)(path.c_str(), &st) == 0;
 }
 
@@ -73,7 +73,7 @@ std::vector<std::string> DirectoryContents(const std::string& path) {
 }
 
 bool DirectoryExists(const std::string& path, bool follow_symlinks) {
-  struct stat st;
+  struct stat st {};
   if ((follow_symlinks ? stat : lstat)(path.c_str(), &st) == -1) {
     return false;
   }
@@ -84,6 +84,10 @@ bool DirectoryExists(const std::string& path, bool follow_symlinks) {
 }
 
 Result<void> EnsureDirectoryExists(const std::string& directory_path) {
+  const auto parent_dir = cpp_dirname(directory_path);
+  if (parent_dir.size() > 1) {
+    CF_EXPECT(EnsureDirectoryExists(parent_dir));
+  }
   if (!DirectoryExists(directory_path)) {
     LOG(DEBUG) << "Setting up " << directory_path;
     if (mkdir(directory_path.c_str(), S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH) <
@@ -160,7 +164,7 @@ bool Copy(const std::string& from, const std::string& to) {
     return false;
   }
 
-  struct stat from_stat;
+  struct stat from_stat {};
   fstat(fd_from.get(), &from_stat);
 
   off_t offset = 0;
@@ -199,7 +203,7 @@ std::string AbsolutePath(const std::string& path) {
 }
 
 off_t FileSize(const std::string& path) {
-  struct stat st;
+  struct stat st {};
   if (stat(path.c_str(), &st) == -1) {
     return 0;
   }
@@ -213,7 +217,7 @@ bool MakeFileExecutable(const std::string& path) {
 
 // TODO(schuffelen): Use std::filesystem::last_write_time when on C++17
 std::chrono::system_clock::time_point FileModificationTime(const std::string& path) {
-  struct stat st;
+  struct stat st {};
   if (stat(path.c_str(), &st) == -1) {
     return std::chrono::system_clock::time_point();
   }
@@ -324,7 +328,7 @@ std::string cpp_dirname(const std::string& str) {
 }
 
 bool FileIsSocket(const std::string& path) {
-  struct stat st;
+  struct stat st {};
   return stat(path.c_str(), &st) == 0 && S_ISSOCK(st.st_mode);
 }
 

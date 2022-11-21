@@ -40,4 +40,10 @@ void RepackGem5BootImage(const std::string& initrd_path,
                          const std::string& bootconfig_path,
                          const std::string& unpack_dir,
                          const std::string& input_ramdisk_path);
+
+bool SplitVendorBootKernelModules(const std::string& original_image_path,
+                                  const std::string& new_image_path,
+                                  const std::string& build_dir,
+                                  const std::string& extra_modules_dir,
+                                  const bool bootconfig_supported);
 }
