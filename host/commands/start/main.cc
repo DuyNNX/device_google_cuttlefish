@@ -201,7 +201,10 @@ std::unordered_set<std::string> kBoolFlags = {"guest_enforce_security",
                                               "enable_sandbox",
                                               "restart_subprocesses",
                                               "enable_gpu_udmabuf",
-                                              "enable_gpu_angle"};
+                                              "enable_gpu_angle",
+                                              "deprecated_boot_completed",
+                                              "enable_bootanimation",
+                                              "record_screen"};
 
 struct BooleanFlag {
   bool is_bool_flag;

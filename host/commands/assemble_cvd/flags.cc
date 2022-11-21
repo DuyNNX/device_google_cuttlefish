@@ -121,10 +121,11 @@ DEFINE_vec(enable_gpu_udmabuf, cuttlefish::BoolToString(CF_DEFAULTS_ENABLE_GPU_U
 DEFINE_vec(enable_gpu_angle, cuttlefish::BoolToString(CF_DEFAULTS_ENABLE_GPU_ANGLE),
             "Use ANGLE to provide GLES implementation (always true for"
             " guest_swiftshader");
-DEFINE_bool(deprecated_boot_completed, CF_DEFAULTS_DEPRECATED_BOOT_COMPLETED,
-            "Log boot completed message to"
-            " host kernel. This is only used during transition of our clients."
-            " Will be deprecated soon.");
+DEFINE_vec(deprecated_boot_completed,
+           cuttlefish::BoolToString(CF_DEFAULTS_DEPRECATED_BOOT_COMPLETED),
+           "Log boot completed message to"
+           " host kernel. This is only used during transition of our clients."
+           " Will be deprecated soon.");
 
 DEFINE_string(use_allocd, CF_DEFAULTS_USE_ALLOCD?"true":"false",
             "Acquire static resources from the resource allocator daemon.");
@@ -258,8 +259,9 @@ DEFINE_string(daemon, CF_DEFAULTS_DAEMON?"true":"false",
 
 DEFINE_string(setupwizard_mode, CF_DEFAULTS_SETUPWIZARD_MODE,
               "One of DISABLED,OPTIONAL,REQUIRED");
-DEFINE_bool(enable_bootanimation, CF_DEFAULTS_ENABLE_BOOTANIMATION,
-            "Whether to enable the boot animation.");
+DEFINE_vec(enable_bootanimation,
+           cuttlefish::BoolToString(CF_DEFAULTS_ENABLE_BOOTANIMATION),
+           "Whether to enable the boot animation.");
 
 DEFINE_string(qemu_binary_dir, CF_DEFAULTS_QEMU_BINARY_DIR,
               "Path to the directory containing the qemu binary to use");
@@ -347,7 +349,7 @@ DEFINE_string(ap_rootfs_image, CF_DEFAULTS_AP_ROOTFS_IMAGE,
 DEFINE_string(ap_kernel_image, CF_DEFAULTS_AP_KERNEL_IMAGE,
               "kernel image for AP instance");
 
-DEFINE_bool(record_screen, CF_DEFAULTS_RECORD_SCREEN,
+DEFINE_vec(record_screen, cuttlefish::BoolToString(CF_DEFAULTS_RECORD_SCREEN),
             "Enable screen recording. "
             "Requires --start_webrtc");
 
@@ -738,8 +740,6 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
 
   LOG(DEBUG) << graphics_availability;
 
-  tmp_config_obj.set_enable_bootanimation(FLAGS_enable_bootanimation);
-
   auto secure_hals = android::base::Split(FLAGS_secure_hals, ",");
   tmp_config_obj.set_secure_hals(
       std::set<std::string>(secure_hals.begin(), secure_hals.end()));
@@ -750,8 +750,6 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   tmp_config_obj.set_enable_kernel_log(FLAGS_enable_kernel_log);
 
   tmp_config_obj.set_host_tools_version(HostToolsCrc());
-
-  tmp_config_obj.set_deprecated_boot_completed(FLAGS_deprecated_boot_completed);
 
   tmp_config_obj.set_qemu_binary_dir(FLAGS_qemu_binary_dir);
   tmp_config_obj.set_crosvm_binary(FLAGS_crosvm_binary);
@@ -824,8 +822,6 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
   tmp_config_obj.set_rootcanal_default_commands_file(
       FLAGS_bluetooth_default_commands_file);
 
-  tmp_config_obj.set_record_screen(FLAGS_record_screen);
-
   // netsim flags allow all radios or selecting a specific radio
   bool is_any_netsim = FLAGS_netsim || FLAGS_netsim_bt;
   bool is_bt_netsim = FLAGS_netsim || FLAGS_netsim_bt;
@@ -897,6 +893,15 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
       android::base::Split(FLAGS_modem_simulator_sim_type, ",");
   std::vector<std::string> console_vec =
       android::base::Split(FLAGS_console, ",");
+  std::vector<bool> deprecated_boot_completed_vec =
+      CF_EXPECT(GetFlagBoolValueForInstances(FLAGS_deprecated_boot_completed,
+      instances_size, "deprecated_boot_completed"));
+  std::vector<bool> enable_bootanimation_vec =
+      CF_EXPECT(GetFlagBoolValueForInstances(FLAGS_enable_bootanimation,
+      instances_size, "enable_bootanimation"));
+  std::vector<bool> record_screen_vec =
+      CF_EXPECT(GetFlagBoolValueForInstances(FLAGS_record_screen,
+      instances_size, "record_screen"));
 
   // At this time, FLAGS_enable_sandbox comes from SetDefaultFlagsForCrosvm
   std::vector<std::string> enable_sandbox_vec =
@@ -968,6 +973,9 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
     auto const_instance =
         const_cast<const CuttlefishConfig&>(tmp_config_obj).ForInstance(num);
     instance.set_use_allocd(use_allocd_vec[instance_index]);
+    instance.set_deprecated_boot_completed(deprecated_boot_completed_vec[instance_index]);
+    instance.set_enable_bootanimation(enable_bootanimation_vec[instance_index]);
+    instance.set_record_screen(record_screen_vec[instance_index]);
     if (use_random_serial) {
       instance.set_serial_number(
           RandomSerialNumber("CFCVD" + std::to_string(num)));

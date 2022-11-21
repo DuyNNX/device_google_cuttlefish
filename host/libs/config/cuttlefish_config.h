@@ -106,17 +106,11 @@ class CuttlefishConfig {
     int refresh_rate_hz;
   };
 
-  bool deprecated_boot_completed() const;
-  void set_deprecated_boot_completed(bool deprecated_boot_completed);
-
   void set_cuttlefish_env_path(const std::string& path);
   std::string cuttlefish_env_path() const;
 
   void set_secure_hals(const std::set<std::string>& hals);
   std::set<SecureHal> secure_hals() const;
-
-  void set_enable_bootanimation(const bool enable_bootanimation);
-  bool enable_bootanimation() const;
 
   void set_qemu_binary_dir(const std::string& qemu_binary_dir);
   std::string qemu_binary_dir() const;
@@ -280,9 +274,6 @@ class CuttlefishConfig {
   void set_rootcanal_default_commands_file(
       const std::string& rootcanal_default_commands_file);
   std::string rootcanal_default_commands_file() const;
-
-  void set_record_screen(bool record_screen);
-  bool record_screen() const;
 
   void set_smt(bool smt);
   bool smt() const;
@@ -514,6 +505,9 @@ class CuttlefishConfig {
     bool use_sdcard() const;
     bool pause_in_bootloader() const;
     bool run_as_daemon() const;
+    bool deprecated_boot_completed() const;
+    bool enable_bootanimation() const;
+    bool record_screen() const;
 
     // Configuration flags for a minimal device
     bool enable_minimal_mode() const;
@@ -635,6 +629,9 @@ class CuttlefishConfig {
     void set_use_sdcard(bool use_sdcard);
     void set_pause_in_bootloader(bool pause_in_bootloader);
     void set_run_as_daemon(bool run_as_daemon);
+    void set_deprecated_boot_completed(bool deprecated_boot_completed);
+    void set_enable_bootanimation(const bool enable_bootanimation);
+    void set_record_screen(bool record_screen);
 
     // Configuration flags for a minimal device
     void set_enable_minimal_mode(bool enable_minimal_mode);
