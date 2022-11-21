@@ -42,9 +42,9 @@ class OpenWrt : public CommandSource {
         instance_.PerInstanceInternalPath(crosvm_for_ap_socket),
         config_.crosvm_binary());
 
-    if (!config_.vhost_user_mac80211_hwsim().empty()) {
+    if (!instance_.vhost_user_mac80211_hwsim().empty()) {
       ap_cmd.Cmd().AddParameter("--vhost-user-mac80211-hwsim=",
-                                config_.vhost_user_mac80211_hwsim());
+                                instance_.vhost_user_mac80211_hwsim());
     }
     SharedFD wifi_tap = ap_cmd.AddTap(instance_.wifi_tap_name());
     // Only run the leases workaround if we are not using the new network
