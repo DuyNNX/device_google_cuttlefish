@@ -98,7 +98,7 @@ func (c *cvdHostPackage) GenerateAndroidBuildActions(ctx android.ModuleContext) 
 		Input(zipFile)
 
 	output := android.PathForModuleOut(ctx, "package.tar.gz")
-	builder.Command().Text("tar Scfz").
+	builder.Command().Text("GZIP=-4 tar Scfz").
 		Output(output).
 		FlagWithArg("-C ", packageDir.String()).
 		Flag("--mtime='2020-01-01'"). // to have reproducible builds
