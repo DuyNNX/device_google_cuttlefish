@@ -187,19 +187,9 @@ Result<void> CvdStartCommandHandler::Interrupt() {
 
 Result<void> CvdStartCommandHandler::UpdateInstanceDatabase(
     const uid_t uid, const selector::GroupCreationInfo& group_creation_info) {
-  auto& instance_list = group_creation_info.instances;
-  InstanceManager::InstanceGroupInfo info;
-  info.host_artifacts_path = group_creation_info.host_artifacts_path;
-  for (const auto& instance_info : instance_list) {
-    const auto instance_id = instance_info.instance_id_;
-    // TODO(kwstephenkim): change InstanceManager's SetInstanceGroup()
-    // so that it can take unsigned.
-    info.instances.insert(static_cast<int>(instance_id));
-  }
-  CF_EXPECT(
-      instance_manager_.SetInstanceGroup(uid, group_creation_info.home, info),
-      group_creation_info.home
-          << " is already taken so can't create new instance.");
+  CF_EXPECT(instance_manager_.SetInstanceGroup(uid, group_creation_info),
+            group_creation_info.home
+                << " is already taken so can't create new instance.");
   return {};
 }
 
