@@ -93,22 +93,22 @@ std::optional<CommandInvocationInfo> ExtractInfo(
   return {result};
 }
 
-Result<Command> ConstructCommand(const std::string& bin_path,
-                                 const std::string& home,
-                                 const std::vector<std::string>& args,
-                                 const Envs& envs,
-                                 const std::string& working_dir,
-                                 const std::string& command_name, SharedFD in,
-                                 SharedFD out, SharedFD err) {
-  Command command(command_name);
-  command.SetExecutable(bin_path);
-  for (const std::string& arg : args) {
+Result<Command> ConstructCommand(const ConstructCommandParam& param) {
+  const auto& envs = param.envs;
+  const auto& working_dir = param.working_dir;
+  SharedFD in = std::move(param.in);
+  SharedFD out = std::move(param.out);
+  SharedFD err = std::move(param.err);
+
+  Command command(param.command_name);
+  command.SetExecutable(param.bin_path);
+  for (const std::string& arg : param.args) {
     command.AddParameter(arg);
   }
   // Set CuttlefishConfig path based on assembly dir,
   // used by subcommands when locating the CuttlefishConfig.
   if (envs.count(cuttlefish::kCuttlefishConfigEnvVarName) == 0) {
-    auto config_path = InstanceManager::GetCuttlefishConfigPath(home);
+    auto config_path = InstanceManager::GetCuttlefishConfigPath(param.home);
     if (config_path.ok()) {
       command.AddEnvironmentVariable(cuttlefish::kCuttlefishConfigEnvVarName,
                                      *config_path);
