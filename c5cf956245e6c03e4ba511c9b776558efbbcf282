@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8364a393_1898643a",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1510,
+      "author": {
+        "id": 1950816
+      },
+      "writtenOn": "2022-11-22T01:31:00Z",
+      "side": 1,
+      "message": "nit : How about moving this inside the conditional statement above? (`if (start_wmediumd)`)",
+      "revId": "c5cf956245e6c03e4ba511c9b776558efbbcf282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
