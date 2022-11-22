@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22e7c9ec_5dbe618f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-11-22T16:32:31Z",
+      "side": 1,
+      "message": "There\u0027s a number of rather large errors in this preventing me from getting to the main error you\u0027re having issues with (getting verity error when booting with newly added vendor_dlkm).\n1. looks like you\u0027re reapacking the vendor_boot image from scratch twice according to the assemble_cvd.log. Once in the feature for boot image repacking and another in the super image repack. I would guess some of the artifacts from the first repack mess with assumptions about the state of the directory when you do the second vendor boot image repack. It would make debugging easier if you got rid of the second repack.\n2. Per the logs - it looks like you\u0027re modifying the super image in place. This means future runs will need a rebuild since the super image is corrupted. Please copy the super image to something like super_image_repacked.img before modifying it.\n3. can you reduce all the code to one feature? It will make debug of kernel/ramdisk hotswaps easier if the control flow stays in one feature. \n\nYou can carve functions in the following way to attain your desired cleanliness. i.e.\n```\n{\nif(new kernel) {\n... repack vendor boot image\n}\nif (new ramdisk) {\n... unpack vendor boot image\n... unpack vendor ramdisk\n... unpack new ramdisk\n... make new vendor boot ramdisk (path to unpacked new ramdisk, path to unpack vendor ramdisk)\n... make new vendor boot image (i.e. vendor_boot_repacked.img)\n... copy super image to to a repacked file (You could either do straight copy or a QCOW copy)\n... create new vendor_dlkm (path to unpacked new ramdisk, whether it is EROFS or EXT4)\n... replace vendor_dlkm A+B in super_repacked.img with new vendor_dlkm // AFAIK, there are no deps between the old vendor dlkm and the new one, CMIIW\n}\n}\n```\n4. what\u0027s the point for `mkbootfs`? IIUC, it replaces usage of `cpio` from toybox but I\u0027m not sure why that\u0027s necessary.",
+      "revId": "4af10cf013efa251a792e8df465c1d60ea8c512c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
