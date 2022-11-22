@@ -24,9 +24,17 @@
 
 namespace cuttlefish {
 namespace cvd_cmd_impl {
-namespace {
 
-Envs ConvertMap(
+std::vector<std::string> ConvertProtoArguments(
+    const google::protobuf::RepeatedPtrField<std::string>& proto_args) {
+  std::vector<std::string> args;
+  for (const auto& proto_arg : proto_args) {
+    args.emplace_back(proto_arg);
+  }
+  return args;
+}
+
+Envs ConvertProtoMap(
     const google::protobuf::Map<std::string, std::string>& proto_map) {
   Envs envs;
   for (const auto& entry : proto_map) {
@@ -34,8 +42,6 @@ Envs ConvertMap(
   }
   return envs;
 }
-
-}  // namespace
 
 cuttlefish::cvd::Response ResponseFromSiginfo(siginfo_t infop) {
   cvd::Response response;
@@ -72,7 +78,7 @@ std::optional<CommandInvocationInfo> ExtractInfo(
     return std::nullopt;
   }
   const auto& bin = command_to_binary_map.at(command);
-  Envs envs = ConvertMap(request.Message().command_request().env());
+  Envs envs = ConvertProtoMap(request.Message().command_request().env());
   std::string home =
       Contains(envs, "HOME") ? envs.at("HOME") : StringFromEnv("HOME", ".");
   if (!Contains(envs, "ANDROID_HOST_OUT") ||
