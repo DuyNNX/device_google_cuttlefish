@@ -45,6 +45,54 @@
       },
       "revId": "4763c8d5475d216b297747fde68f3451e2596d7f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a2667f3_cbfbdde0",
+        "filename": "tools/create_base_image_arm.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1955333
+      },
+      "writtenOn": "2022-11-22T04:49:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b4e2b67_3bbca491",
+      "range": {
+        "startLine": 33,
+        "startChar": 23,
+        "endLine": 33,
+        "endChar": 33
+      },
+      "revId": "4763c8d5475d216b297747fde68f3451e2596d7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f6614da_94d52421",
+        "filename": "tools/create_base_image_arm.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1955333
+      },
+      "writtenOn": "2022-11-22T04:49:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df957fdc_bbe7e7bc",
+      "range": {
+        "startLine": 33,
+        "startChar": 36,
+        "endLine": 33,
+        "endChar": 47
+      },
+      "revId": "4763c8d5475d216b297747fde68f3451e2596d7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
