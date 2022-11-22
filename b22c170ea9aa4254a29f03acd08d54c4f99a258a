@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e54c214c_aef8e34e",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1561731
+      },
+      "writtenOn": "2022-11-22T23:42:47Z",
+      "side": 1,
+      "message": "If this always expects a credential, should it not be optional?",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 40
+      },
+      "revId": "b22c170ea9aa4254a29f03acd08d54c4f99a258a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
