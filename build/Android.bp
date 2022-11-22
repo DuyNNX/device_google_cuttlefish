@@ -90,6 +90,7 @@ cvd_host_tools = [
     "mkbootfs",
     "mkbootimg",
     "mkenvimage_slim",
+    "mkuserimg_mke2fs",
     "modem_simulator",
     "ms-tpm-20-ref",
     "mcopy",
