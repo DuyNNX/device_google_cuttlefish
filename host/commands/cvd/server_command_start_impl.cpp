@@ -22,6 +22,7 @@
 #include <cstdlib>
 
 #include <android-base/parseint.h>
+#include <android-base/strings.h>
 
 #include "common/libs/fs/shared_buf.h"
 #include "common/libs/fs/shared_fd.h"
@@ -29,7 +30,6 @@
 #include "common/libs/utils/flag_parser.h"
 #include "common/libs/utils/subprocess.h"
 #include "host/libs/config/cuttlefish_config.h"
-#include "host/libs/config/instance_nums.h"
 
 namespace cuttlefish {
 namespace cvd_cmd_impl {
@@ -99,6 +99,34 @@ Result<Command> CvdStartCommandHandler::ConstructCvdNonHelpCommand(
   return non_help_command;
 }
 
+Result<selector::GroupCreationInfo>
+CvdStartCommandHandler::UpdateWebrtcDeviceId(
+    selector::GroupCreationInfo&& group_creation_info) {
+  selector::GroupCreationInfo new_group_info = std::move(group_creation_info);
+  std::string flag_value;
+  std::vector<Flag> webrtc_device_id_flag{
+      GflagsCompatFlag("webrtc_device_id", flag_value)};
+  std::vector<std::string> copied_args{new_group_info.args};
+  CF_EXPECT(ParseFlags(webrtc_device_id_flag, copied_args));
+
+  if (!flag_value.empty()) {
+    return new_group_info;
+  }
+
+  const std::string& group_name = new_group_info.group_name;
+  std::vector<std::string> device_name_list;
+  for (const auto& instance : new_group_info.instances) {
+    const auto& per_instance_name = instance.per_instance_name_;
+    std::string device_name = group_name + "-" + per_instance_name;
+    device_name_list.emplace_back(device_name);
+  }
+  // take --webrtc_device_id flag away
+  new_group_info.args = std::move(copied_args);
+  new_group_info.args.emplace_back("--webrtc_device_id=" +
+                                   android::base::Join(device_name_list, ","));
+  return new_group_info;
+}
+
 // call this only if !is_help
 Result<selector::GroupCreationInfo>
 CvdStartCommandHandler::GetGroupCreationInfo(
@@ -115,7 +143,9 @@ CvdStartCommandHandler::GetGroupCreationInfo(
   auto cred = *(request.Credentials());
   auto group_creation_info =
       CF_EXPECT(instance_manager_.Analyze(subcmd, analyzer_param, cred));
-  return group_creation_info;
+  auto group_creation_info_with_webrtc_device_id =
+      CF_EXPECT(UpdateWebrtcDeviceId(std::move(group_creation_info)));
+  return group_creation_info_with_webrtc_device_id;
 }
 
 Result<cvd::Response> CvdStartCommandHandler::Handle(
