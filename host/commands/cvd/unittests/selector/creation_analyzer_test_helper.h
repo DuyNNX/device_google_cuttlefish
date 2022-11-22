@@ -64,6 +64,7 @@ class CreationInfoGenTest : public testing::TestWithParam<InputOutput> {
   void Init();
 
   std::vector<std::string> selector_args_;
+  std::string subcmd_;
   std::vector<std::string> cmd_args_;
   std::unordered_map<std::string, std::string> envs_;
   std::optional<ucred> credential_;
