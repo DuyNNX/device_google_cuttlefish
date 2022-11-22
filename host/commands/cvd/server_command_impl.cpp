@@ -24,9 +24,17 @@
 
 namespace cuttlefish {
 namespace cvd_cmd_impl {
-namespace {
 
-Envs ConvertMap(
+std::vector<std::string> ConvertProtoArguments(
+    const google::protobuf::RepeatedPtrField<std::string>& proto_args) {
+  std::vector<std::string> args;
+  for (const auto& proto_arg : proto_args) {
+    args.emplace_back(proto_arg);
+  }
+  return args;
+}
+
+Envs ConvertProtoMap(
     const google::protobuf::Map<std::string, std::string>& proto_map) {
   Envs envs;
   for (const auto& entry : proto_map) {
@@ -34,8 +42,6 @@ Envs ConvertMap(
   }
   return envs;
 }
-
-}  // namespace
 
 cuttlefish::cvd::Response ResponseFromSiginfo(siginfo_t infop) {
   cvd::Response response;
@@ -72,7 +78,7 @@ std::optional<CommandInvocationInfo> ExtractInfo(
     return std::nullopt;
   }
   const auto& bin = command_to_binary_map.at(command);
-  Envs envs = ConvertMap(request.Message().command_request().env());
+  Envs envs = ConvertProtoMap(request.Message().command_request().env());
   std::string home =
       Contains(envs, "HOME") ? envs.at("HOME") : StringFromEnv("HOME", ".");
   if (!Contains(envs, "ANDROID_HOST_OUT") ||
@@ -127,6 +133,46 @@ Result<Command> ConstructCommand(const ConstructCommandParam& param) {
     command.SetWorkingDirectory(fd);
   }
   return {std::move(command)};
+}
+
+Result<Command> ConstructCvdHelpCommand(
+    const std::string& bin_file, const Envs& envs,
+    const std::vector<std::string>& subcmd_args,
+    const RequestWithStdio& request) {
+  const auto host_artifacts_path = envs.at("ANDROID_HOST_OUT");
+  const auto bin_path = host_artifacts_path + "/bin/" + bin_file;
+  const std::string home = GuessClientHome(envs);
+  Envs envs_copy{envs};
+  envs_copy["HOME"] = home;
+  ConstructCommandParam construct_cmd_param{
+      .bin_path = bin_path,
+      .home = home,
+      .args = subcmd_args,
+      .envs = envs,
+      .working_dir = request.Message().command_request().working_directory(),
+      .command_name = bin_file,
+      .in = request.In(),
+      .out = request.Out(),
+      .err = request.Err()};
+  Command help_command = CF_EXPECT(ConstructCommand(construct_cmd_param));
+  return help_command;
+}
+
+std::string GuessClientHome(const Envs& client_envs) {
+  std::vector<std::string> client_side_variables{"HOME", "PWD"};
+  std::vector<std::string> server_side_variables{"HOME", "PWD"};
+  for (const auto& client_var : client_side_variables) {
+    if (Contains(client_envs, client_var)) {
+      return client_envs.at(client_var);
+    }
+  }
+  for (const auto& server_var : server_side_variables) {
+    const auto value = StringFromEnv(server_var, ".");
+    if (!value.empty()) {
+      return value;
+    }
+  }
+  return AbsolutePath(".");
 }
 
 }  // namespace cvd_cmd_impl
