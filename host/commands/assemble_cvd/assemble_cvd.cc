@@ -78,6 +78,7 @@ std::string GetLegacyConfigFilePath(const CuttlefishConfig& config) {
 
 Result<void> SaveConfig(const CuttlefishConfig& tmp_config_obj) {
   auto config_file = GetConfigFilePath(tmp_config_obj);
+  LOG(INFO) << "Saving config to " << config_file;
   auto config_link = GetGlobalConfigFileLink();
   // Save the config object before starting any host process
   CF_EXPECT(tmp_config_obj.SaveToFile(config_file),
