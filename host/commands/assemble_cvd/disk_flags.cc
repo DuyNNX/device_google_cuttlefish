@@ -27,7 +27,6 @@
 #include <fstream>
 
 #include "common/libs/fs/shared_buf.h"
-#include "common/libs/utils/environment.h"
 #include "common/libs/utils/files.h"
 #include "common/libs/utils/size_utils.h"
 #include "common/libs/utils/subprocess.h"
@@ -41,7 +40,6 @@
 #include "host/libs/config/data_image.h"
 #include "host/libs/config/inject.h"
 #include "host/libs/config/instance_nums.h"
-#include "host/libs/vm_manager/crosvm_manager.h"
 #include "host/libs/vm_manager/gem5_manager.h"
 
 // Taken from external/avb/libavb/avb_slot_verify.c; this define is not in the headers
@@ -192,6 +190,7 @@ Result<void> ResolveInstanceFiles() {
   SetCommandLineOptionWithMode("vbmeta_system_image",
                                default_vbmeta_system_image.c_str(),
                                google::FlagSettingMode::SET_FLAGS_DEFAULT);
+  LOG(INFO) << "Initialized disk flags with default value";
 
   return {};
 }
@@ -293,7 +292,7 @@ std::vector<ImagePartition> android_composite_disk_config(
   });
   partitions.push_back(ImagePartition{
       .label = "super",
-      .image_file_path = AbsolutePath(instance.super_image()),
+      .image_file_path = AbsolutePath(instance.new_super_image()),
       .read_only = FLAGS_use_overlay,
   });
   partitions.push_back(ImagePartition{
@@ -461,6 +460,76 @@ class BootImageRepacker : public SetupFeature {
   }
 
  protected:
+  static int GetDiskUsage(const std::string& path) {
+    Command du_cmd("du");
+    du_cmd.AddParameter("-b");
+    du_cmd.AddParameter("-k");
+    du_cmd.AddParameter("-s");
+    du_cmd.AddParameter(path);
+    SharedFD read_fd;
+    SharedFD write_fd;
+    SharedFD::Pipe(&read_fd, &write_fd);
+    du_cmd.RedirectStdIO(Subprocess::StdIOChannel::kStdOut, write_fd);
+    auto subprocess = du_cmd.Start();
+    std::array<char, 1024> text_output{};
+    const auto bytes_read =
+        read_fd->Read(text_output.data(), text_output.size());
+    CHECK_GT(bytes_read, 0) << "Failed to read from pipe " << strerror(errno);
+    std::move(subprocess).Wait();
+    return atoi(text_output.data()) * 1024;
+  }
+  static bool BuildVendorDLKM(const std::string& src_dir, const bool is_erofs,
+                              const std::string& output_image) {
+    if (is_erofs) {
+      LOG(ERROR)
+          << "Building vendor_dlkm in EROFS format is currently not supported!";
+      return false;
+    }
+    const auto fs_size = GetDiskUsage(src_dir) + 256 * 1024;
+    LOG(INFO) << "vendor_dlkm src dir " << src_dir << " has size "
+              << fs_size / 1024 << " KB";
+    const auto mkfs = HostBinaryPath("mkuserimg_mke2fs");
+    Command mkfs_cmd(mkfs);
+    mkfs_cmd.AddParameter(src_dir);
+    mkfs_cmd.AddParameter(output_image);
+    mkfs_cmd.AddParameter("ext4");
+    mkfs_cmd.AddParameter("/vendor_dlkm");
+    mkfs_cmd.AddParameter(std::to_string(fs_size));
+    int exit_code = mkfs_cmd.Start().Wait();
+    if (exit_code != 0) {
+      LOG(ERROR) << "Failed to build vendor_dlkm ext4 image";
+      return false;
+    }
+    auto avbtool_path = HostBinaryPath("avbtool");
+    Command avb_cmd(avbtool_path);
+    avb_cmd.AddParameter("add_hash_footer");
+    avb_cmd.AddParameter("--image");
+    avb_cmd.AddParameter(output_image);
+    avb_cmd.AddParameter("--partition_size");
+    avb_cmd.AddParameter(FileSize(output_image) + 256 * 1024);
+    avb_cmd.AddParameter("--partition_name");
+    avb_cmd.AddParameter("vendor_dlkm");
+
+    exit_code = avb_cmd.Start().Wait();
+    if (exit_code != 0) {
+      LOG(ERROR) << "Failed to add avb footer to vendor_dlkm image "
+                 << output_image;
+      return false;
+    }
+
+    return true;
+  }
+  static bool RepackSuperWithVendorDLKM(const std::string& superimg_path,
+                                        const std::string& vendor_dlkm_path) {
+    Command lpadd(HostBinaryPath("lpadd"));
+    lpadd.AddParameter("--replace");
+    lpadd.AddParameter(superimg_path);
+    lpadd.AddParameter("vendor_dlkm_a");
+    lpadd.AddParameter("google_vendor_dynamic_partitions_a");
+    lpadd.AddParameter(vendor_dlkm_path);
+    const auto exit_code = lpadd.Start().Wait();
+    return exit_code == 0;
+  }
   bool Setup() override {
     if (!FileHasContent(instance_.boot_image())) {
       LOG(ERROR) << "File not found: " << instance_.boot_image();
@@ -524,6 +593,38 @@ class BootImageRepacker : public SetupFeature {
         SetCommandLineOptionWithMode(
             "vendor_boot_image", new_vendor_boot_image_path.c_str(),
             google::FlagSettingMode::SET_FLAGS_DEFAULT);
+        const auto superimg_build_dir = instance_.instance_dir() + "/superimg";
+        const auto vendor_dlkm_build_dir = superimg_build_dir + "/vendor_dlkm";
+        const auto new_vendor_dlkm_img =
+            superimg_build_dir + "/vendor_dlkm_repacked.img";
+        if (!EnsureDirectoryExists(vendor_dlkm_build_dir).ok()) {
+          LOG(ERROR) << "Failed to create directory " << vendor_dlkm_build_dir;
+          return false;
+        }
+        // TODO(b/149866755) For now, we assume that vendor_dlkm is ext4. Add
+        // logic to handle EROFS once the feature stablizes.
+        if (!BuildVendorDLKM(vendor_dlkm_build_dir, false,
+                             new_vendor_dlkm_img)) {
+          LOG(ERROR) << "Failed to build vendor_dlkm image from "
+                     << vendor_dlkm_build_dir;
+        }
+        const auto new_super_img = instance_.new_super_image();
+        if (!Copy(instance_.super_image(), new_super_img)) {
+          PLOG(ERROR) << "Failed to copy super image "
+                      << instance_.super_image() << " to " << new_super_img;
+          return false;
+        }
+        if (!RepackSuperWithVendorDLKM(new_super_img, new_vendor_dlkm_img)) {
+          LOG(ERROR)
+              << "Failed to repack super image with new vendor dlkm image.";
+          return false;
+        }
+        std::string super_img_option;
+        SetCommandLineOptionWithMode(
+            "super_image", new_super_img.c_str(),
+            google::FlagSettingMode::SET_FLAGS_DEFAULT);
+        gflags::GetCommandLineOption("super_image", &super_img_option);
+        LOG(INFO) << "New super image: " << super_img_option;
       }
     }
     return true;
@@ -1164,6 +1265,7 @@ Result<void> DiskImageFlagsVectorization(CuttlefishConfig& config, const Fetcher
   std::string cur_initramfs_path;
   std::string cur_boot_image;
   std::string cur_vendor_boot_image;
+  std::string cur_super_image;
   std::string cur_metadata_image;
   std::string cur_misc_image;
   int cur_blank_metadata_image_mb;
@@ -1212,10 +1314,12 @@ Result<void> DiskImageFlagsVectorization(CuttlefishConfig& config, const Fetcher
       instance.set_vbmeta_system_image(vbmeta_system_image[instance_index]);
     }
     if (instance_index >= super_image.size()) {
-      instance.set_super_image(super_image[0]);
+      cur_super_image = super_image[0];
     } else {
-      instance.set_super_image(super_image[instance_index]);
+      cur_super_image = super_image[instance_index];
     }
+    instance.set_super_image(cur_super_image);
+    instance.set_new_super_image(cur_super_image);
     if (instance_index >= data_image.size()) {
       instance.set_data_image(data_image[0]);
     } else {
@@ -1330,6 +1434,9 @@ Result<void> DiskImageFlagsVectorization(CuttlefishConfig& config, const Fetcher
       if (cur_initramfs_path.size()) {
         // change the new flag value to corresponding instance
         instance.set_new_vendor_boot_image(new_vendor_boot_image_path.c_str());
+        const std::string new_super_image_path =
+            const_instance.PerInstancePath("super_repacked.img");
+        instance.set_super_image(new_super_image_path.c_str());
       }
     }
 
