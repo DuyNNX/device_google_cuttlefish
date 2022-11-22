@@ -51,11 +51,11 @@ class CvdStartCommandHandler : public CvdServerHandler {
       const uid_t uid, const selector::GroupCreationInfo& group_creation_info);
   Result<void> FireCommand(Command&& command, const bool wait);
   bool HasHelpOpts(const std::vector<std::string>& args) const;
+
   struct PreconditionVerification {
     bool is_ok;
     std::string error_message;
   };
-
   PreconditionVerification VerifyPrecondition(
       const RequestWithStdio& request) const;
 
@@ -73,6 +73,13 @@ class CvdStartCommandHandler : public CvdServerHandler {
   Result<selector::GroupCreationInfo> GetGroupCreationInfo(
       const std::string& subcmd, const std::vector<std::string>& subcmd_args,
       const Envs& envs, const RequestWithStdio& request);
+
+  /*
+   * Updates webrtc_device_id flags according to device names
+   *
+   */
+  Result<selector::GroupCreationInfo> UpdateWebrtcDeviceId(
+      selector::GroupCreationInfo&& group_creation_info);
 
   InstanceManager& instance_manager_;
   SubprocessWaiter& subprocess_waiter_;
