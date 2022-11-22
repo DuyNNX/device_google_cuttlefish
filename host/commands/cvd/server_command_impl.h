@@ -63,5 +63,11 @@ struct ConstructCommandParam {
 };
 Result<Command> ConstructCommand(const ConstructCommandParam& cmd_param);
 
+Envs ConvertProtoMap(
+    const google::protobuf::Map<std::string, std::string>& proto_map);
+
+std::vector<std::string> ConvertProtoArguments(
+    const google::protobuf::RepeatedPtrField<std::string>& proto_args);
+
 }  // namespace cvd_cmd_impl
 }  // namespace cuttlefish
