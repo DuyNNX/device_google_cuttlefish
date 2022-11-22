@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d22e82f_0bde77f7",
+        "filename": "host/commands/wmediumd_control/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2022-11-22T06:48:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dc48fcc_8e4bb715",
+      "range": {
+        "startLine": 174,
+        "startChar": 68,
+        "endLine": 174,
+        "endChar": 79
+      },
+      "revId": "ffee2ed915f63dfac52b2fdcdaa9b411cfefca5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0704768_49108f3a",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-22T02:55:35Z",
       "side": 1,
       "message": "ditto : `\"\\\"\\t\\\"\"`",
+      "range": {
+        "startLine": 175,
+        "startChar": 32,
+        "endLine": 175,
+        "endChar": 45
+      },
+      "revId": "ffee2ed915f63dfac52b2fdcdaa9b411cfefca5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98ac3d3c_75f45861",
+        "filename": "host/commands/wmediumd_control/main.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2022-11-22T06:48:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0704768_49108f3a",
       "range": {
         "startLine": 175,
         "startChar": 32,
@@ -64,6 +112,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c6a6fce_f365b641",
+        "filename": "tests/wmediumd_control/src/com/android/cuttlefish/tests/StationInfo.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2022-11-22T06:48:01Z",
+      "side": 1,
+      "message": "Done. I mistakenly run git-clang-format on Java file, but the formater shouldn\u0027t be used for Java files.",
+      "parentUuid": "19e52ca8_0e2fa159",
+      "revId": "ffee2ed915f63dfac52b2fdcdaa9b411cfefca5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ae643dd_f8b4c136",
@@ -81,6 +147,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0425fdd9_141d540f",
+        "filename": "tests/wmediumd_control/src/com/android/cuttlefish/tests/WmediumdControlE2eTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2022-11-22T06:48:01Z",
+      "side": 1,
+      "message": "wmediumd_controls always prints \"\" around strings, so we need to remove them manually to compare the strings. Alternatively we check equality with \"\\\"\" + testLci + \"\\\"\". But I think that comparing between actual contents make more sense.",
+      "parentUuid": "8ae643dd_f8b4c136",
+      "revId": "ffee2ed915f63dfac52b2fdcdaa9b411cfefca5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "467a887d_f82e1685",
@@ -94,6 +178,24 @@
       "writtenOn": "2022-11-22T02:55:35Z",
       "side": 1,
       "message": "ditto",
+      "revId": "ffee2ed915f63dfac52b2fdcdaa9b411cfefca5f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8e1ea96_e82a3411",
+        "filename": "tests/wmediumd_control/src/com/android/cuttlefish/tests/WmediumdControlE2eTest.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1019013
+      },
+      "writtenOn": "2022-11-22T06:48:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "467a887d_f82e1685",
       "revId": "ffee2ed915f63dfac52b2fdcdaa9b411cfefca5f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
