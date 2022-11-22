@@ -155,7 +155,6 @@ class CreationAnalyzer {
   std::string home_;
   std::string host_artifacts_path_;  ///< e.g. out/host/linux-x86
   std::string group_name_;
-  std::optional<std::vector<std::string>> per_instance_names_;
 
   // internal, temporary
   SelectorFlagsParser selector_options_parser_;
