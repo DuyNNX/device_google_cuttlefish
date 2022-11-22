@@ -63,5 +63,28 @@ struct ConstructCommandParam {
 };
 Result<Command> ConstructCommand(const ConstructCommandParam& cmd_param);
 
+// Constructs a command for cvd whatever --help or --help-related-option
+Result<Command> ConstructCvdHelpCommand(
+    const std::string& bin_file, const Envs& envs,
+    const std::vector<std::string>& subcmd_args,
+    const RequestWithStdio& request);
+
+Envs ConvertProtoMap(
+    const google::protobuf::Map<std::string, std::string>& proto_map);
+
+std::vector<std::string> ConvertProtoArguments(
+    const google::protobuf::RepeatedPtrField<std::string>& proto_args);
+
+/*
+ * Returns the client's home in this order.
+ *
+ * 1. client_envs[HOME]
+ * 2. client_envs[PWD]
+ * 3. server_envs[HOME]
+ * 4. server_envs[PWD]
+ * 5. "."
+ */
+std::string GuessClientHome(const Envs& client_envs);
+
 }  // namespace cvd_cmd_impl
 }  // namespace cuttlefish
