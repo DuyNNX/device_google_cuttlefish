@@ -127,12 +127,6 @@ class CuttlefishConfig {
   void set_seccomp_policy_dir(const std::string& seccomp_policy_dir);
   std::string seccomp_policy_dir() const;
 
-  void set_enable_webrtc(bool enable_webrtc);
-  bool enable_webrtc() const;
-
-  void set_webrtc_assets_dir(const std::string& webrtc_assets_dir);
-  std::string webrtc_assets_dir() const;
-
   void set_boot_slot(const std::string& boot_slot);
   std::string boot_slot() const;
 
@@ -179,14 +173,6 @@ class CuttlefishConfig {
   // to bind to it and by the webrtc process to connect to and register itself
   void set_sig_server_port(int port);
   int sig_server_port() const;
-
-  // The range of UDP ports available for webrtc sessions.
-  void set_webrtc_udp_port_range(std::pair<uint16_t, uint16_t> range);
-  std::pair<uint16_t, uint16_t> webrtc_udp_port_range() const;
-
-  // The range of TCP ports available for webrtc sessions.
-  void set_webrtc_tcp_port_range(std::pair<uint16_t, uint16_t> range);
-  std::pair<uint16_t, uint16_t> webrtc_tcp_port_range() const;
 
   // The address of the signaling server
   void set_sig_server_address(const std::string& addr);
@@ -515,6 +501,15 @@ class CuttlefishConfig {
     bool enable_bootanimation() const;
     bool record_screen() const;
 
+    bool enable_webrtc() const;
+    std::string webrtc_assets_dir() const;
+
+    // The range of TCP ports available for webrtc sessions.
+    std::pair<uint16_t, uint16_t> webrtc_tcp_port_range() const;
+
+    // The range of UDP ports available for webrtc sessions.
+    std::pair<uint16_t, uint16_t> webrtc_udp_port_range() const;
+
     // Configuration flags for a minimal device
     bool enable_minimal_mode() const;
     bool enable_modem_simulator() const;
@@ -640,6 +635,14 @@ class CuttlefishConfig {
     void set_enable_gnss_grpc_proxy(const bool enable_gnss_grpc_proxy);
     void set_enable_bootanimation(const bool enable_bootanimation);
     void set_record_screen(bool record_screen);
+    void set_enable_webrtc(bool enable_webrtc);
+    void set_webrtc_assets_dir(const std::string& webrtc_assets_dir);
+
+    // The range of TCP ports available for webrtc sessions.
+    void set_webrtc_tcp_port_range(std::pair<uint16_t, uint16_t> range);
+
+    // The range of UDP ports available for webrtc sessions.
+    void set_webrtc_udp_port_range(std::pair<uint16_t, uint16_t> range);
 
     // Configuration flags for a minimal device
     void set_enable_minimal_mode(bool enable_minimal_mode);
