@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9d9dddd_5e28e4db",
+        "filename": "host/commands/cvd/server_command_impl.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1956996
+      },
+      "writtenOn": "2022-11-23T17:35:54Z",
+      "side": 1,
+      "message": "NIT:  Your choice whether to change this code or not, but I wonder if it might be better to put this logic up with the definition of `home` up on lines 76,77.  That way we keep all of the related logic together rather than spreading it out and risking losing related context.\n\nSomething like:\n```\nif (!Contains(envs, \"HOME\")) {\n  envs[\"HOME\"] \u003d StringFromEnv(\"HOME\", \".\");\n}\n\nhome \u003d envs[\"HOME\"];\n```",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 29
+      },
+      "revId": "e61893c154022cb15243faac8676e7e29e27b0ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
