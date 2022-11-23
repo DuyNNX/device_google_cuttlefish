@@ -22,6 +22,30 @@
       },
       "revId": "b22c170ea9aa4254a29f03acd08d54c4f99a258a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f04cc19_da9d70d4",
+        "filename": "host/commands/cvd/instance_manager.cpp",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-23T01:04:51Z",
+      "side": 1,
+      "message": "Thank you for the code review, and you are right. \n\nIt was planned to be fixed here:\n https://android-review.git.corp.google.com/c/device/google/cuttlefish/+/2313339/1",
+      "parentUuid": "e54c214c_aef8e34e",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 40
+      },
+      "revId": "b22c170ea9aa4254a29f03acd08d54c4f99a258a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
