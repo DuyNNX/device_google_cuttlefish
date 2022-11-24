@@ -46,6 +46,30 @@
       },
       "revId": "e61893c154022cb15243faac8676e7e29e27b0ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c49ee3ec_39044089",
+        "filename": "host/commands/cvd/server_command_impl.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1649564
+      },
+      "writtenOn": "2022-11-24T00:54:47Z",
+      "side": 1,
+      "message": "Sorry for the late reply. This  method itself will be soon deprecated. (hopefully.)\n\nThank you for the code review!",
+      "parentUuid": "1c56e8c8_19e619d9",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 29
+      },
+      "revId": "e61893c154022cb15243faac8676e7e29e27b0ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
