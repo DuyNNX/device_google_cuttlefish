@@ -128,7 +128,8 @@ class CreationAnalyzer {
    * auto-generated group name will be just GenDefaultGroupName()
    *
    */
-  std::string AnalyzeGroupName(const std::vector<PerInstanceInfo>&) const;
+  Result<std::string> AnalyzeGroupName(
+      const std::vector<PerInstanceInfo>&) const;
 
   /**
    * Figures out the HOME directory
@@ -155,7 +156,6 @@ class CreationAnalyzer {
   std::string home_;
   std::string host_artifacts_path_;  ///< e.g. out/host/linux-x86
   std::string group_name_;
-  std::optional<std::vector<std::string>> per_instance_names_;
 
   // internal, temporary
   SelectorFlagsParser selector_options_parser_;
