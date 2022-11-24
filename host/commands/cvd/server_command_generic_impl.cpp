@@ -77,6 +77,11 @@ Result<cvd::Response> CvdCommandHandler::Handle(
     return response;
   }
 
+  if (invocation_info.bin == kDeviceListBin) {
+    *response.mutable_status() = CF_EXPECT(HandleCvdDeviceList(request));
+    return response;
+  }
+
   std::string bin_path = invocation_info.bin;
   if (invocation_info.bin != kMkdirBin && invocation_info.bin != kLnBin) {
     auto assembly_info_result =
@@ -141,6 +146,13 @@ Result<cvd::Status> CvdCommandHandler::HandleCvdFleet(
                                     config_path, host_artifacts_path, args);
 }
 
+Result<cvd::Status> CvdCommandHandler::HandleCvdDeviceList(
+    const RequestWithStdio& request) {
+  CF_EXPECT(request.Credentials() != std::nullopt);
+  const uid_t uid = request.Credentials()->uid;
+  return instance_manager_.CvdDeviceList(uid, request.Out(), request.Err());
+}
+
 const std::map<std::string, std::string>
     CvdCommandHandler::command_to_binary_map_ = {
         {"host_bugreport", kHostBugreportBin},
@@ -153,6 +165,7 @@ const std::map<std::string, std::string>
         {"mkdir", kMkdirBin},
         {"ln", kLnBin},
         {"fleet", kFleetBin},
+        {"device-list", kDeviceListBin},
         {"display", kDisplayBin},
 };
 
