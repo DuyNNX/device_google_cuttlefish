@@ -72,6 +72,8 @@ class InstanceManager {
                                const std::optional<std::string>& env_config,
                                const std::string& host_tool_dir,
                                const std::vector<std::string>& args);
+  Result<cvd::Status> CvdDeviceList(const uid_t uid, const SharedFD& out,
+                                    const SharedFD& err);
   static Result<std::string> GetCuttlefishConfigPath(const std::string& home);
 
  private:
