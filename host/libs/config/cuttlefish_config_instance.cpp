@@ -983,12 +983,15 @@ bool CuttlefishConfig::InstanceSpecific::start_netsim() const {
   return (*Dictionary())[kStartNetsim].asBool();
 }
 
-static constexpr char kStartAp[] = "start_ap";
-void CuttlefishConfig::MutableInstanceSpecific::set_start_ap(bool start) {
-  (*Dictionary())[kStartAp] = start;
+static constexpr char kApBootFlow[] = "ap_boot_flow";
+void CuttlefishConfig::MutableInstanceSpecific::set_ap_boot_flow(
+    CuttlefishConfig::InstanceSpecific::APBootFlow flow) {
+  (*Dictionary())[kApBootFlow] = static_cast<int>(flow);
 }
-bool CuttlefishConfig::InstanceSpecific::start_ap() const {
-  return (*Dictionary())[kStartAp].asBool();
+CuttlefishConfig::InstanceSpecific::APBootFlow
+CuttlefishConfig::InstanceSpecific::ap_boot_flow() const {
+  return static_cast<CuttlefishConfig::InstanceSpecific::APBootFlow>(
+      (*Dictionary())[kApBootFlow].asInt());
 }
 
 std::string CuttlefishConfig::InstanceSpecific::touch_socket_path(
