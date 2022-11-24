@@ -56,7 +56,7 @@ class GnssGrpcProxyServer : public CommandSource {
   // SetupFeature
   std::string Name() const override { return "GnssGrpcProxyServer"; }
   bool Enabled() const override {
-    return config_.enable_gnss_grpc_proxy() &&
+    return instance_.enable_gnss_grpc_proxy() &&
            FileExists(GnssGrpcProxyBinary());
   }
 

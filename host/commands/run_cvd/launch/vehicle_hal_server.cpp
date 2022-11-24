@@ -50,7 +50,7 @@ class VehicleHalServer : public CommandSource {
   // SetupFeature
   std::string Name() const override { return "VehicleHalServer"; }
   bool Enabled() const override {
-    return config_.enable_vehicle_hal_grpc_server() &&
+    return instance_.enable_vehicle_hal_grpc_server() &&
            FileExists(VehicleHalGrpcServerBinary());
   }
 
