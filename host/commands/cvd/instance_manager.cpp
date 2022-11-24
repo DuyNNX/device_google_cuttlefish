@@ -22,6 +22,7 @@
 
 #include <android-base/file.h>
 #include <fruit/fruit.h>
+#include <json/value.h>
 
 #include "cvd_server.pb.h"
 
@@ -244,6 +245,51 @@ cvd::Status InstanceManager::CvdClear(const uid_t uid, const SharedFD& out,
   WriteAll(err, "Stopped all known instances\n");
 
   instance_db.Clear();
+  status.set_code(cvd::Status::OK);
+  return status;
+}
+
+Result<cvd::Status> InstanceManager::CvdDeviceList(const uid_t uid,
+                                                   const SharedFD& out,
+                                                   const SharedFD& err) {
+  std::lock_guard lock(instance_db_mutex_);
+  auto& instance_db = GetInstanceDB(uid);
+  cvd::Status status;
+  const auto& instance_groups = instance_db.InstanceGroups();
+  // TODO(kwstephenkim): move json creation logic to group/instance
+  Json::Value group_list_json;
+  for (const auto& group_ptr : instance_groups) {
+    if (!group_ptr) {
+      WriteAll(err, "InstanceDatabase is spoiled and has a nullptr group.\n");
+      status.set_code(cvd::Status::INTERNAL);
+      return status;
+    }
+    Json::Value group_json;
+    group_json["group_name"] = group_ptr->GroupName();
+    Json::Value instances_json;
+    const auto& instances = group_ptr->Instances();
+    for (const auto& instance_ptr : instances) {
+      Json::Value instance_json;
+      if (!instance_ptr) {
+        WriteAll(err,
+                 "InstanceDatabase is spoiled and has a nullptr instance.\n");
+        status.set_code(cvd::Status::INTERNAL);
+        return status;
+      }
+      const auto id = instance_ptr->InstanceId();
+      instance_json["instance_num"] = id;
+      instance_json["device_name"] = instance_ptr->DeviceName();
+      instance_json["internal_name"] = instance_ptr->InternalDeviceName();
+      instances_json[instance_ptr->DeviceName()] = instance_json;
+    }
+    group_json["instances"] = std::move(instances_json);
+    group_list_json[group_ptr->GroupName()] = std::move(group_json);
+  }
+  WriteAll(out, "[\n");
+  if (!instance_groups.empty()) {
+    WriteAll(out, group_list_json.toStyledString());
+  }
+  WriteAll(out, "]\n");
   status.set_code(cvd::Status::OK);
   return status;
 }
