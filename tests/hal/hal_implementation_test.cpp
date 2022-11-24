@@ -203,6 +203,9 @@ static const std::set<VersionedAidlPackage> kKnownMissingAidl = {
     // No implementation on cuttlefish for power stats hal
     {"android.hardware.power.stats.", 2},
 
+    // No implementation on cuttlefish for health AIDL hal.
+    {"android.hardware.health.", 2},
+
     // These types are only used in TV.
     {"android.hardware.tv.hdmi.cec.", 1},
     {"android.hardware.tv.hdmi.earc.", 1},
