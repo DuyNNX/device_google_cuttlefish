@@ -32,6 +32,7 @@ Commands:
   help <command>      Print help for a command.
   start               Start a device.
   stop                Stop a running device.
+  device-list         Start a device.
   clear               Stop all running devices and delete all instance and assembly directories.
   fleet               View the current fleet status.
   kill-server         Kill the cvd_server background process.
