@@ -47,6 +47,8 @@ class CvdCommandHandler : public CvdServerHandler {
   Result<cvd::Status> HandleCvdFleet(const RequestWithStdio& request,
                                      const std::vector<std::string>& args,
                                      const std::string& host_artifacts_path);
+  Result<cvd::Status> HandleCvdDeviceList(const RequestWithStdio& request);
+
   InstanceManager& instance_manager_;
   SubprocessWaiter& subprocess_waiter_;
   std::mutex interruptible_;
@@ -61,6 +63,8 @@ class CvdCommandHandler : public CvdServerHandler {
       "clear_placeholder";  // Unused, runs CvdClear()
   static constexpr char kFleetBin[] =
       "fleet_placeholder";  // Unused, runs CvdFleet()
+  static constexpr char kDeviceListBin[] =
+      "device_list_placeholder";  // Unused, runs CvdFleet()
 
   static const std::map<std::string, std::string> command_to_binary_map_;
 };
