@@ -86,5 +86,8 @@ std::vector<std::string> ConvertProtoArguments(
  */
 std::string GuessClientHome(const Envs& client_envs);
 
+// e.g. cvd start --help, cvd stop --help
+bool IsHelpSubcmd(const std::vector<std::string>& args);
+
 }  // namespace cvd_cmd_impl
 }  // namespace cuttlefish
