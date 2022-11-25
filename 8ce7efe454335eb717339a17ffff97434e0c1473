@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "234607a5_53070e1b",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-11-25T15:45:33Z",
+      "side": 1,
+      "message": "You should be able to get rid of these guards IF this is only called for the grub case.",
+      "range": {
+        "startLine": 417,
+        "startChar": 2,
+        "endLine": 417,
+        "endChar": 88
+      },
+      "revId": "8ce7efe454335eb717339a17ffff97434e0c1473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b546ba8_e5eba65f",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-11-25T15:45:33Z",
+      "side": 1,
+      "message": "Grub. Vbmeta shouldn\u0027t be needed otherwise.",
+      "range": {
+        "startLine": 739,
+        "startChar": 84,
+        "endLine": 739,
+        "endChar": 88
+      },
+      "revId": "8ce7efe454335eb717339a17ffff97434e0c1473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f012a52d_7aee4adc",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-11-25T15:45:33Z",
+      "side": 1,
+      "message": "This should only trigger IF you\u0027re booting w/ grub. No need for the persistent disk if Uboot isn\u0027t around.",
+      "range": {
+        "startLine": 1004,
+        "startChar": 8,
+        "endLine": 1004,
+        "endChar": 88
+      },
+      "revId": "8ce7efe454335eb717339a17ffff97434e0c1473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5769faa8_3a2c0efa",
+        "filename": "host/commands/assemble_cvd/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1259,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-11-25T15:45:33Z",
+      "side": 1,
+      "message": "can you check that the EFI binary corresponding to the target_arch() is present? OR just make this `\u0026\u0026` to simplify the logic for the failover?",
+      "range": {
+        "startLine": 1259,
+        "startChar": 10,
+        "endLine": 1259,
+        "endChar": 69
+      },
+      "revId": "8ce7efe454335eb717339a17ffff97434e0c1473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "025ef625_a22456cc",
+        "filename": "host/commands/run_cvd/launch/open_wrt.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-11-25T15:45:33Z",
+      "side": 1,
+      "message": "This should be shifted to the Grub case in the switch statement below.",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 75
+      },
+      "revId": "8ce7efe454335eb717339a17ffff97434e0c1473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65b3940e_37afa557",
+        "filename": "host/libs/config/cuttlefish_config_instance.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-11-25T15:45:33Z",
+      "side": 1,
+      "message": "nit - alias this with the using keyword - https://en.cppreference.com/w/cpp/language/namespace#Using-directives ?",
+      "range": {
+        "startLine": 988,
+        "startChar": 4,
+        "endLine": 988,
+        "endChar": 50
+      },
+      "revId": "8ce7efe454335eb717339a17ffff97434e0c1473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80fdfe16_8d719db2",
+        "filename": "host/libs/config/data_image.cpp",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-11-25T15:45:33Z",
+      "side": 1,
+      "message": "Nit: you can just evaluate the function in the if statement.",
+      "range": {
+        "startLine": 339,
+        "startChar": 0,
+        "endLine": 340,
+        "endChar": 40
+      },
+      "revId": "8ce7efe454335eb717339a17ffff97434e0c1473",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
