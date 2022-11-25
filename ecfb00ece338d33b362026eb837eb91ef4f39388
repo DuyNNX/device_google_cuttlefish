@@ -16,6 +16,24 @@
       "message": "What is the purpose of moving it from Enabled()",
       "revId": "ecfb00ece338d33b362026eb837eb91ef4f39388",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2580fc34_acb4de24",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2022-11-25T20:09:36Z",
+      "side": 1,
+      "message": "GeneratePersistentBootconfig is considered a required feature that\u0027s baked into the dependency map at compile time. We worked around this in the past by skipping the contents of the function if no bootconfig support was detected in the guest kernel.\n\nI\u0027m reverting it to that functionality to avoid breakages that occur when booting R devices w/ kernels that don\u0027t support the bootconfig.\n\nThe proper fix would be to make the bootconfig generation an optional feature but  I\u0027m not quite sure how to do that yet. So for the time being, I\u0027m going with a workaround.",
+      "parentUuid": "4552ae39_7634c9fd",
+      "revId": "ecfb00ece338d33b362026eb837eb91ef4f39388",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
